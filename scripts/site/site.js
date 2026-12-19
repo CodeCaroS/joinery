@@ -1,0 +1,68 @@
+// The docs site: search and kind filter on the index, the framework switch for code, copy buttons.
+const fwKey = "joinery-docs-framework";
+
+// Copy buttons copy the code block they belong to (enhance.js reads data-value on click).
+const fillCopy = () => {
+  for (const button of document.querySelectorAll("[data-copy-from]")) {
+    button.dataset.value = document.getElementById(button.dataset.copyFrom)?.textContent ?? "";
+  }
+};
+fillCopy();
+document.addEventListener("joinery:theme-css", fillCopy);
+
+// One framework switch per page, remembered for the whole site.
+const fwSwitch = document.querySelector("[data-fw-switch]");
+if (fwSwitch) {
+  const showFw = fw => {
+    for (const o of fwSwitch.querySelectorAll(".jn-segmented__option")) o.setAttribute("aria-pressed", String(o.dataset.value === fw));
+    for (const p of document.querySelectorAll(".site-code__panel")) p.hidden = p.dataset.fw !== fw;
+  };
+  let saved = "html";
+  try { saved = localStorage.getItem(fwKey) ?? "html"; } catch { /* not remembered */ }
+  if (fwSwitch.querySelector(`[data-value="${CSS.escape(saved)}"]`)) showFw(saved);
+  fwSwitch.addEventListener("click", event => {
+    const o = event.target.closest(".jn-segmented__option");
+    if (!o) return;
+    showFw(o.dataset.value);
+    try { localStorage.setItem(fwKey, o.dataset.value); } catch { /* not remembered */ }
+  });
+}
+
+// Index: filter by words and by kind; the count is announced.
+const form = document.querySelector("[data-filter]");
+if (form) {
+  const input = form.querySelector("input[type=search]");
+  const kinds = form.querySelector("[data-kind-filter]");
+  const count = form.querySelector("[data-count]");
+  const empty = document.querySelector("[data-empty]");
+  const params = new URLSearchParams(location.search);
+  let kind = ["foundation", "component", "pattern"].includes(params.get("kind")) ? params.get("kind") : "";
+  input.value = params.get("q") ?? "";
+  const run = () => {
+    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const group of document.querySelectorAll(".site-group")) {
+      let inGroup = 0;
+      for (const item of group.querySelectorAll("[data-search]")) {
+        const hit = (!kind || group.dataset.kind === kind) && words.every(w => item.dataset.search.includes(w));
+        item.hidden = !hit;
+        if (hit) inGroup++;
+      }
+      group.hidden = inGroup === 0;
+      shown += inGroup;
+    }
+    for (const o of kinds.querySelectorAll(".jn-segmented__option")) o.setAttribute("aria-pressed", String(o.dataset.value === kind));
+    count.textContent = `${shown} ${shown === 1 ? "element" : "elements"}`;
+    empty.hidden = shown > 0;
+    const url = new URL(location.href);
+    for (const [k, v] of [["q", input.value], ["kind", kind]]) v ? url.searchParams.set(k, v) : url.searchParams.delete(k);
+    history.replaceState(null, "", url);
+  };
+  form.addEventListener("submit", event => event.preventDefault());
+  input.addEventListener("input", run);
+  kinds.addEventListener("click", event => {
+    const o = event.target.closest(".jn-segmented__option");
+    if (o) { kind = o.dataset.value; run(); }
+  });
+  run();
+}
