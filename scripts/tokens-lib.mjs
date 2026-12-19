@@ -1,14 +1,16 @@
 // Reads tokens/tokens.json and flattens it into a list of tokens.
 // Shared by build-tokens, check-registry, build-docs and the tests.
 import { readFileSync, readdirSync } from "node:fs";
+import { withCodeColors } from "../packages/core/behaviors/create-theme.js";
 
 export const PREFIX = "jn";
 const THEME_DIR = new URL("../tokens/themes/", import.meta.url);
 
-/** Every theme in tokens/themes/*.json: plain first (the default), then by name. */
+/** Every theme in tokens/themes/*.json: plain first (the default), then by name; missing code colors derived. */
 export function loadThemes(dir = THEME_DIR) {
   return readdirSync(dir).filter(f => f.endsWith(".json"))
     .map(f => ({ file: f, ...JSON.parse(readFileSync(new URL(f, dir), "utf8")) }))
+    .map(t => (t.colors ? withCodeColors(t) : t))
     .sort((a, b) => (a.name === "plain" ? -1 : b.name === "plain" ? 1 : a.name.localeCompare(b.name)));
 }
 export const THEMES = loadThemes().map(t => t.name);

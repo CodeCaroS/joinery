@@ -55,13 +55,14 @@ Source files: [react](../../packages/react/src/Tooltip.jsx), [vue](../../package
 - The bubble describes the trigger (aria-describedby); an icon-only trigger still needs its own aria-label.
 - Keyboard focus shows it at once, Escape hides it without moving focus.
 - The shortcut is announced through aria-keyshortcuts, the visible key is aria-hidden.
+- On touch a long press (500 ms) shows it; the tap that ends the press does not activate the trigger, and the tooltip hides 1.5 s after the finger lifts.
 
 ## Rules
 
 - The first tooltip waits (700 ms); for 300 ms after one closes, the next opens without delay and without animation, so moving along a toolbar feels fast. ([lexikon-tooltip-skip-delay](#source-lexikon-tooltip-skip-delay), [radix-tooltip](#source-radix-tooltip))
 - It enters from --jn-motion-enter with a fade, like every appearing surface. ([lexikon-scale-from-097](#source-lexikon-scale-from-097))
 - Show the shortcut in the tooltip, also on keyboard focus, not only on hover. ([lexikon-shortcut-hints](#source-lexikon-shortcut-hints), [nng-accelerators](#source-nng-accelerators))
-- Never the only place for essential information: touch has no hover. ([lexikon-shortcut-hints](#source-lexikon-shortcut-hints))
+- Never the only place for essential information: on touch it only appears on a long press, which few people try. ([lexikon-shortcut-hints](#source-lexikon-shortcut-hints))
 
 ## Relations
 
@@ -98,7 +99,7 @@ Written in Gherkin in [tooltip.feature](../../registry/components/tooltip.featur
 
 ```gherkin
 Feature: Tooltip
-  Describes its trigger. Hover waits for the delay; keyboard focus shows it at once; Escape and leaving hide it.
+  Describes its trigger. Hover waits for the delay; keyboard focus shows it at once; on touch a long press shows it; Escape and leaving hide it.
 
   Background:
     Given the Tooltip with:
@@ -129,6 +130,17 @@ Feature: Tooltip
     When I press Escape
     Then the tooltip is hidden
     And the button "Copy" is focused
+
+  Scenario: On touch a long press shows it, and it goes after a moment
+    When I hold the button "Copy" with a finger for 600 ms
+    Then the tooltip is shown
+    When I wait 1700 ms
+    Then the tooltip is hidden
+
+  Scenario: A short tap does not show it
+    When I hold the button "Copy" with a finger for 100 ms
+    And I wait 600 ms
+    Then the tooltip is hidden
 ```
 
 ## Examples

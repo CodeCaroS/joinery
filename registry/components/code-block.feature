@@ -47,3 +47,23 @@ Feature: CodeBlock
       """
     And the window is 320 px wide
     Then the code "HTML" wraps
+
+  Scenario: Code is highlighted and numbered line by line
+    Given the CodeBlock with:
+      """
+      { "props": { "label": "TypeScript", "language": "ts", "lineNumbers": true, "code": "// Two lines\nconst ready: boolean = 'yes' === 1;" } }
+      """
+    Then the code "TypeScript" has 2 lines
+    And "const" in the code "TypeScript" is marked as keyword
+    And "'yes'" in the code "TypeScript" is marked as string
+    And "// Two lines" in the code "TypeScript" is marked as comment
+    And the code "TypeScript" shows line numbers that are not part of its text
+
+  Scenario: Copying takes the code without line numbers
+    Given the CodeBlock with:
+      """
+      { "props": { "label": "PHP", "language": "php", "lineNumbers": true, "code": "<?php echo $name; ?>" } }
+      """
+    And the clipboard works
+    When I click the button "Copy PHP"
+    Then the clipboard holds "<?php echo $name; ?>"

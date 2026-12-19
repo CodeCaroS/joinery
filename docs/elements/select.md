@@ -73,7 +73,7 @@ Source files: [react](../../packages/react/src/Select.jsx), [vue](../../packages
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-paper`, `--jn-color-ink`, `--jn-color-error`
 - uses foundation [Motion](motion.md) via `--jn-motion-slow`, `--jn-motion-ease`
-- uses foundation [Radius](radius.md) via `--jn-radius-m`
+- uses foundation [Radius](radius.md) via `--jn-radius-m`, `--jn-radius-s`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`
 - uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-2`, `--jn-space-3`
 - uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-text-m`, `--jn-text-s`
@@ -96,6 +96,7 @@ Source files: [react](../../packages/react/src/Select.jsx), [vue](../../packages
 | `--jn-text-s` | `0.875rem` |
 | `--jn-motion-slow` | `400ms` |
 | `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
+| `--jn-radius-s` | `3px` |
 
 ## Behavior
 

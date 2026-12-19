@@ -57,6 +57,12 @@ export const steps = [
   [/^I click the (\w+) "(.+)"$/, async (w, role, name) => { await byRole(w, role, name).click({ force: true }); }],
   [/^I double-click the (\w+) "(.+)"$/, async (w, role, name) => { await byRole(w, role, name).dblClick({ force: true }); }],
   [/^I press the pointer on the (\w+) "(.+)"$/, async (w, role, name) => { w.held = el(w, role, name); pointer(w.held, "pointerdown"); }],
+  [/^I hold the (\w+) "(.+)" with a finger for (\d+) ms$/, async (w, role, name, ms) => {
+    const t = el(w, role, name), r = t.getBoundingClientRect();
+    const touch = type => t.dispatchEvent(new PointerEvent(type, { bubbles: type !== "pointerleave", pointerId: 2, isPrimary: true, pointerType: "touch", clientX: r.x + 5, clientY: r.y + 5 }));
+    touch("pointerdown"); await wait(Number(ms)); touch("pointerup"); touch("pointerleave");
+    t.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+  }],
   [/^I release the pointer$/, async w => { pointer(w.held, "pointerup"); }],
   [/^the pointer leaves the (\w+) "(.+)"$/, async (w, role, name) => {
     // What the browser sends when the pointer leaves: pointerout (bubbles, React listens to it), then pointerleave.
@@ -317,6 +323,19 @@ export const steps = [
       const r = [...w.mounted.target.querySelectorAll(".jn-timeline__tick")].map(t => t.getBoundingClientRect()).filter(b => b.width);
       return r.length > 1 && r.every((b, i) => !i || b.left >= r[i - 1].right);
     }).toBe(true);
+  }],
+  [/^the code "(.+)" has (\d+) lines?$/, async (w, name, n) => {
+    const code = w.mounted.target.querySelector(`pre[aria-label="${name}"]`);
+    expect(code.textContent.split("\n")).toHaveLength(Number(n));
+  }],
+  [/^"(.+)" in the code "(.+)" is marked as (\w+)$/, async (w, text, name, type) => {
+    const code = w.mounted.target.querySelector(`pre[aria-label="${name}"]`);
+    expect([...code.querySelectorAll(`.jn-code__${type}`)].map(e => e.textContent)).toContain(text);
+  }],
+  [/^the code "(.+)" shows line numbers that are not part of its text$/, async (w, name) => {
+    const code = w.mounted.target.querySelector(`pre[aria-label="${name}"]`), first = code.querySelector(".jn-code__line");
+    expect(getComputedStyle(first, "::before").content).toMatch(/counter/);
+    expect(code.textContent.startsWith("1")).toBe(false);
   }],
   [/^there is a banner$/, async w => { expect(w.mounted.target.querySelector("header")).not.toBe(null); }],
   [/^no other link is marked as the current page$/, async w => {

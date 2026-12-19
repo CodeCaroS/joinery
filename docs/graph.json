@@ -387,7 +387,10 @@
         "color-accent",
         "color-on-accent",
         "color-error",
-        "color-ok"
+        "color-ok",
+        "color-code-keyword",
+        "color-code-string",
+        "color-code-literal"
       ]
     },
     {
@@ -2768,7 +2771,7 @@
       "kind": "component",
       "name": "CodeBlock",
       "status": "stable",
-      "summary": "Shown code with its name and a copy button in a bar on top, as one box: the code always gets the full width and scrolls inside it.",
+      "summary": "Shown code with its name and a copy button in a bar on top, as one box: highlighted by language, line by line with optional line numbers, always the full width, scrolling inside the box.",
       "whenToUse": "Code people read or paste: snippets in docs, generated CSS, a command to run.",
       "whenNotToUse": "A short value in running text (use <code>), or a single value to copy without reading it (use CopyButton).",
       "css": [
@@ -2787,6 +2790,10 @@
           "role": "Long lines wrap instead of scrolling sideways (prose-like code, narrow places)."
         },
         {
+          "part": "jn-code--numbered",
+          "role": "Shows a number before every line (lineNumbers): generated content with empty alternative text, so it is neither selected, copied nor read."
+        },
+        {
           "part": "jn-code__bar",
           "role": "One line at least 44 px high: the label at the start, the CopyButton at the end; wraps when narrow."
         },
@@ -2801,6 +2808,42 @@
         {
           "part": "jn-code__body",
           "role": "The <pre>, named by the label and focusable, so keyboards can scroll it."
+        },
+        {
+          "part": "jn-code__line",
+          "role": "One line of code; lines are separated by real line breaks, so copying a selection keeps them."
+        },
+        {
+          "part": "jn-code__comment",
+          "role": "Comments, in quiet."
+        },
+        {
+          "part": "jn-code__keyword",
+          "role": "Keywords, in code-keyword."
+        },
+        {
+          "part": "jn-code__tag",
+          "role": "Tag and component names, in code-keyword."
+        },
+        {
+          "part": "jn-code__meta",
+          "role": "Delimiters: < and >, <?php, {{ }}, {% %}, decorators, doctype; in code-keyword."
+        },
+        {
+          "part": "jn-code__string",
+          "role": "Strings and attribute values, in code-string."
+        },
+        {
+          "part": "jn-code__literal",
+          "role": "Numbers, true/false/null, colors and lengths, in code-literal."
+        },
+        {
+          "part": "jn-code__attr",
+          "role": "Attribute, property and key names, in code-literal."
+        },
+        {
+          "part": "jn-code__variable",
+          "role": "Variables ($name, --custom-property), in code-literal."
         }
       ],
       "props": [
@@ -2817,7 +2860,13 @@
         {
           "name": "language",
           "type": "string",
-          "description": "Optional; set as class language-<x> on <code> for a highlighter."
+          "description": "Highlights the code: html, vue, svelte, css, js, ts, jsx, tsx, json, php, python, bash, jinja, sql, yaml (and aliases like typescript, py, sh, yml). Also set as class language-<x> on <code>. Unknown or missing: plain text."
+        },
+        {
+          "name": "lineNumbers",
+          "type": "boolean",
+          "default": "false",
+          "description": "Numbers every line; the numbers are not copied."
         },
         {
           "name": "copyLabel",
@@ -2852,7 +2901,8 @@
       "a11y": [
         "The code region is named by its label and takes focus, so it can be scrolled with arrow keys.",
         "The copy button says what it copies (\"Copy HTML\"); the status is shown and announced without changing the name.",
-        "The bar is at least 44 px high and the button sits at its end, so the target never shifts the code."
+        "The bar is at least 44 px high and the button sits at its end, so the target never shifts the code.",
+        "Highlighting only colors text (4.5:1 on soft and paper in every theme, 7:1 in contrast); the line numbers are hidden from screen readers and selection."
       ],
       "rules": [
         {
@@ -2874,6 +2924,13 @@
           "sources": [
             "mdn-clipboard-writetext"
           ]
+        },
+        {
+          "text": "Color in code is a reading aid: every color reaches 4.5:1 against the code background, and nothing depends on telling the colors apart.",
+          "sources": [
+            "wcag-contrast",
+            "wcag-use-of-color"
+          ]
         }
       ],
       "relations": [
@@ -2891,7 +2948,26 @@
             "language": "html",
             "code": "<p class=\"jn-hint\">Saved</p>"
           },
-          "html": "<div class=\"jn-code\"><div class=\"jn-code__bar\"><p class=\"jn-code__label\">HTML</p><span class=\"jn-copy\"><button type=\"button\" class=\"jn-button jn-button--secondary jn-button--small jn-copy__button\" data-value=\"&lt;p class=&quot;jn-hint&quot;&gt;Saved&lt;/p&gt;\"><span class=\"jn-button__label\">Copy HTML</span></button><span class=\"jn-copy__status\" role=\"status\"></span></span></div><pre class=\"jn-code__body\" tabindex=\"0\" aria-label=\"HTML\"><code class=\"language-html\">&lt;p class=&quot;jn-hint&quot;&gt;Saved&lt;/p&gt;</code></pre></div>"
+          "html": "<div class=\"jn-code\"><div class=\"jn-code__bar\"><p class=\"jn-code__label\">HTML</p><span class=\"jn-copy\"><button type=\"button\" class=\"jn-button jn-button--secondary jn-button--small jn-copy__button\" data-value=\"&lt;p class=&quot;jn-hint&quot;&gt;Saved&lt;/p&gt;\"><span class=\"jn-button__label\">Copy HTML</span></button><span class=\"jn-copy__status\" role=\"status\"></span></span></div><pre class=\"jn-code__body\" tabindex=\"0\" aria-label=\"HTML\"><code class=\"language-html\"><span class=\"jn-code__line\"><span class=\"jn-code__meta\">&lt;</span><span class=\"jn-code__tag\">p</span> <span class=\"jn-code__attr\">class</span>=<span class=\"jn-code__string\">&quot;jn-hint&quot;</span><span class=\"jn-code__meta\">&gt;</span>Saved<span class=\"jn-code__meta\">&lt;/</span><span class=\"jn-code__tag\">p</span><span class=\"jn-code__meta\">&gt;</span></span></code></pre></div>"
+        },
+        {
+          "name": "TypeScript with line numbers",
+          "props": {
+            "label": "TypeScript",
+            "language": "ts",
+            "lineNumbers": true,
+            "code": "import { createTheme } from \"@codecaros/joinery-core/behaviors/create-theme.js\";\n\n// One accent in, a whole theme out\nconst theme = createTheme({ name: \"harbor\", accent: \"#0b6e99\" });\nexport const ready: boolean = theme.colors.ink.length === 2;"
+          },
+          "html": "<div class=\"jn-code jn-code--numbered\"><div class=\"jn-code__bar\"><p class=\"jn-code__label\">TypeScript</p><span class=\"jn-copy\"><button type=\"button\" class=\"jn-button jn-button--secondary jn-button--small jn-copy__button\" data-value=\"import { createTheme } from &quot;@codecaros/joinery-core/behaviors/create-theme.js&quot;;\n\n// One accent in, a whole theme out\nconst theme = createTheme({ name: &quot;harbor&quot;, accent: &quot;#0b6e99&quot; });\nexport const ready: boolean = theme.colors.ink.length === 2;\"><span class=\"jn-button__label\">Copy TypeScript</span></button><span class=\"jn-copy__status\" role=\"status\"></span></span></div><pre class=\"jn-code__body\" tabindex=\"0\" aria-label=\"TypeScript\"><code class=\"language-ts\"><span class=\"jn-code__line\"><span class=\"jn-code__keyword\">import</span> { createTheme } <span class=\"jn-code__keyword\">from</span> <span class=\"jn-code__string\">&quot;@codecaros/joinery-core/behaviors/create-theme.js&quot;</span>;</span>\n<span class=\"jn-code__line\"></span>\n<span class=\"jn-code__line\"><span class=\"jn-code__comment\">// One accent in, a whole theme out</span></span>\n<span class=\"jn-code__line\"><span class=\"jn-code__keyword\">const</span> theme = createTheme({ name: <span class=\"jn-code__string\">&quot;harbor&quot;</span>, accent: <span class=\"jn-code__string\">&quot;#0b6e99&quot;</span> });</span>\n<span class=\"jn-code__line\"><span class=\"jn-code__keyword\">export</span> <span class=\"jn-code__keyword\">const</span> ready: <span class=\"jn-code__keyword\">boolean</span> = theme.colors.ink.length === <span class=\"jn-code__literal\">2</span>;</span></code></pre></div>"
+        },
+        {
+          "name": "PHP",
+          "props": {
+            "label": "PHP",
+            "language": "php",
+            "code": "<?php\n$items = ['csv' => 12, 'pdf' => 3];\nforeach ($items as $type => $count) {\n    echo \"{$type}: {$count}\\n\"; # one line each\n}"
+          },
+          "html": "<div class=\"jn-code\"><div class=\"jn-code__bar\"><p class=\"jn-code__label\">PHP</p><span class=\"jn-copy\"><button type=\"button\" class=\"jn-button jn-button--secondary jn-button--small jn-copy__button\" data-value=\"&lt;?php\n$items = [&#x27;csv&#x27; =&gt; 12, &#x27;pdf&#x27; =&gt; 3];\nforeach ($items as $type =&gt; $count) {\n    echo &quot;{$type}: {$count}\\n&quot;; # one line each\n}\"><span class=\"jn-button__label\">Copy PHP</span></button><span class=\"jn-copy__status\" role=\"status\"></span></span></div><pre class=\"jn-code__body\" tabindex=\"0\" aria-label=\"PHP\"><code class=\"language-php\"><span class=\"jn-code__line\"><span class=\"jn-code__meta\">&lt;?php</span></span>\n<span class=\"jn-code__line\"><span class=\"jn-code__variable\">$items</span> = [<span class=\"jn-code__string\">&#x27;csv&#x27;</span> =&gt; <span class=\"jn-code__literal\">12</span>, <span class=\"jn-code__string\">&#x27;pdf&#x27;</span> =&gt; <span class=\"jn-code__literal\">3</span>];</span>\n<span class=\"jn-code__line\"><span class=\"jn-code__keyword\">foreach</span> (<span class=\"jn-code__variable\">$items</span> <span class=\"jn-code__keyword\">as</span> <span class=\"jn-code__variable\">$type</span> =&gt; <span class=\"jn-code__variable\">$count</span>) {</span>\n<span class=\"jn-code__line\">    <span class=\"jn-code__keyword\">echo</span> <span class=\"jn-code__string\">&quot;{$type}: {$count}\\n&quot;</span>; <span class=\"jn-code__comment\"># one line each</span></span>\n<span class=\"jn-code__line\">}</span></code></pre></div>"
         },
         {
           "name": "Wrapping a long line",
@@ -2899,9 +2975,10 @@
             "label": "Command",
             "copyLabel": "Copy command",
             "code": "npm run theme -- new harbor --accent '#0b6e99' && npm run build && npm run site",
-            "wrap": true
+            "wrap": true,
+            "language": "bash"
           },
-          "html": "<div class=\"jn-code jn-code--wrap\"><div class=\"jn-code__bar\"><p class=\"jn-code__label\">Command</p><span class=\"jn-copy\"><button type=\"button\" class=\"jn-button jn-button--secondary jn-button--small jn-copy__button\" data-value=\"npm run theme -- new harbor --accent &#x27;#0b6e99&#x27; &amp;&amp; npm run build &amp;&amp; npm run site\"><span class=\"jn-button__label\">Copy command</span></button><span class=\"jn-copy__status\" role=\"status\"></span></span></div><pre class=\"jn-code__body\" tabindex=\"0\" aria-label=\"Command\"><code>npm run theme -- new harbor --accent &#x27;#0b6e99&#x27; &amp;&amp; npm run build &amp;&amp; npm run site</code></pre></div>"
+          "html": "<div class=\"jn-code jn-code--wrap\"><div class=\"jn-code__bar\"><p class=\"jn-code__label\">Command</p><span class=\"jn-copy\"><button type=\"button\" class=\"jn-button jn-button--secondary jn-button--small jn-copy__button\" data-value=\"npm run theme -- new harbor --accent &#x27;#0b6e99&#x27; &amp;&amp; npm run build &amp;&amp; npm run site\"><span class=\"jn-button__label\">Copy command</span></button><span class=\"jn-copy__status\" role=\"status\"></span></span></div><pre class=\"jn-code__body\" tabindex=\"0\" aria-label=\"Command\"><code class=\"language-bash\"><span class=\"jn-code__line\">npm run theme -- new harbor <span class=\"jn-code__attr\">--accent</span> <span class=\"jn-code__string\">&#x27;#0b6e99&#x27;</span> &amp;&amp; npm run build &amp;&amp; npm run site</span></code></pre></div>"
         }
       ],
       "file": "registry/components/code-block.json",
@@ -2928,7 +3005,10 @@
         "color-line",
         "weight-heavy",
         "leading-body",
-        "focus-width"
+        "focus-width",
+        "color-code-keyword",
+        "color-code-string",
+        "color-code-literal"
       ]
     },
     {
@@ -6610,7 +6690,8 @@
         "color-error",
         "text-s",
         "motion-slow",
-        "motion-ease"
+        "motion-ease",
+        "radius-s"
       ]
     },
     {
@@ -7394,7 +7475,8 @@
       "a11y": [
         "Label is a real <label for>.",
         "Hint and error are read with the control via aria-describedby.",
-        "Font size at least 16px."
+        "Font size at least 16px.",
+        "type=\"color\" shows the native picker as a swatch exactly as high as a text field, so fields in a row line up."
       ],
       "rules": [
         {
@@ -7495,7 +7577,8 @@
         "color-error",
         "text-s",
         "motion-slow",
-        "motion-ease"
+        "motion-ease",
+        "radius-s"
       ]
     },
     {
@@ -8207,7 +8290,8 @@
       "a11y": [
         "The bubble describes the trigger (aria-describedby); an icon-only trigger still needs its own aria-label.",
         "Keyboard focus shows it at once, Escape hides it without moving focus.",
-        "The shortcut is announced through aria-keyshortcuts, the visible key is aria-hidden."
+        "The shortcut is announced through aria-keyshortcuts, the visible key is aria-hidden.",
+        "On touch a long press (500 ms) shows it; the tap that ends the press does not activate the trigger, and the tooltip hides 1.5 s after the finger lifts."
       ],
       "rules": [
         {
@@ -8231,7 +8315,7 @@
           ]
         },
         {
-          "text": "Never the only place for essential information: touch has no hover.",
+          "text": "Never the only place for essential information: on touch it only appears on a long press, which few people try.",
           "sources": [
             "lexikon-shortcut-hints"
           ]
@@ -10528,14 +10612,14 @@
       "from": "code-block",
       "to": "color",
       "type": "uses-foundation",
-      "note": "color-ink, color-paper, color-soft, color-error, color-quiet, color-line",
+      "note": "color-ink, color-paper, color-soft, color-error, color-quiet, color-line, color-code-keyword, color-code-string, color-code-literal",
       "declared": false
     },
     {
       "from": "color",
       "to": "code-block",
       "type": "used-by",
-      "note": "color-ink, color-paper, color-soft, color-error, color-quiet, color-line",
+      "note": "color-ink, color-paper, color-soft, color-error, color-quiet, color-line, color-code-keyword, color-code-string, color-code-literal",
       "declared": false
     },
     {
@@ -13300,14 +13384,14 @@
       "from": "select",
       "to": "radius",
       "type": "uses-foundation",
-      "note": "radius-m",
+      "note": "radius-m, radius-s",
       "declared": false
     },
     {
       "from": "radius",
       "to": "select",
       "type": "used-by",
-      "note": "radius-m",
+      "note": "radius-m, radius-s",
       "declared": false
     },
     {
@@ -13944,14 +14028,14 @@
       "from": "text-field",
       "to": "radius",
       "type": "uses-foundation",
-      "note": "radius-m",
+      "note": "radius-m, radius-s",
       "declared": false
     },
     {
       "from": "radius",
       "to": "text-field",
       "type": "used-by",
-      "note": "radius-m",
+      "note": "radius-m, radius-s",
       "declared": false
     },
     {
@@ -15465,6 +15549,90 @@
         "pencil": [
           "#206b38",
           "#7cd591"
+        ]
+      }
+    },
+    {
+      "name": "color-code-keyword",
+      "group": "color",
+      "var": "--jn-color-code-keyword",
+      "description": "Keywords, tags and template delimiters in a CodeBlock. Optional in a theme file: derived (blue-violet) and pushed to 4.5:1 on soft and paper when missing.",
+      "themes": {
+        "plain": [
+          "#444da4",
+          "#aab9ff"
+        ],
+        "blue": [
+          "#444da4",
+          "#aab9ff"
+        ],
+        "contrast": [
+          "#353b91",
+          "#bfcbff"
+        ],
+        "csv": [
+          "#444da4",
+          "#aab9ff"
+        ],
+        "pencil": [
+          "#444da4",
+          "#aab9ff"
+        ]
+      }
+    },
+    {
+      "name": "color-code-string",
+      "group": "color",
+      "var": "--jn-color-code-string",
+      "description": "Strings in a CodeBlock (green when derived). Comments use quiet.",
+      "themes": {
+        "plain": [
+          "#006a3a",
+          "#81d39f"
+        ],
+        "blue": [
+          "#006a3a",
+          "#81d39f"
+        ],
+        "contrast": [
+          "#00572f",
+          "#98e2b1"
+        ],
+        "csv": [
+          "#006a3a",
+          "#81d39f"
+        ],
+        "pencil": [
+          "#006a3a",
+          "#81d39f"
+        ]
+      }
+    },
+    {
+      "name": "color-code-literal",
+      "group": "color",
+      "var": "--jn-color-code-literal",
+      "description": "Numbers, true/false/null, attribute and property names and variables in a CodeBlock (amber-brown when derived).",
+      "themes": {
+        "plain": [
+          "#8b3f00",
+          "#f7a97c"
+        ],
+        "blue": [
+          "#8b3f00",
+          "#f7a97c"
+        ],
+        "contrast": [
+          "#733200",
+          "#ffbd98"
+        ],
+        "csv": [
+          "#8b3f00",
+          "#f7a97c"
+        ],
+        "pencil": [
+          "#8b3f00",
+          "#f7a97c"
         ]
       }
     },

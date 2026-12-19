@@ -1,5 +1,5 @@
 Feature: Tooltip
-  Describes its trigger. Hover waits for the delay; keyboard focus shows it at once; Escape and leaving hide it.
+  Describes its trigger. Hover waits for the delay; keyboard focus shows it at once; on touch a long press shows it; Escape and leaving hide it.
 
   Background:
     Given the Tooltip with:
@@ -30,3 +30,14 @@ Feature: Tooltip
     When I press Escape
     Then the tooltip is hidden
     And the button "Copy" is focused
+
+  Scenario: On touch a long press shows it, and it goes after a moment
+    When I hold the button "Copy" with a finger for 600 ms
+    Then the tooltip is shown
+    When I wait 1700 ms
+    Then the tooltip is hidden
+
+  Scenario: A short tap does not show it
+    When I hold the button "Copy" with a finger for 100 ms
+    And I wait 600 ms
+    Then the tooltip is hidden

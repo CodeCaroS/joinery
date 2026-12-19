@@ -20,8 +20,16 @@ export const CONTRAST_PAIRS = [
   ["ok", "paper", 4.5, "success text"],
   ["accent", "paper", 3, "running status, progress fill, rail marker (non-text)"],
   ["quiet", "paper", 3, "text field border (non-text)"],
+  ["code-keyword", "soft", 4.5, "keywords and tags in a CodeBlock"],
+  ["code-string", "soft", 4.5, "strings in a CodeBlock"],
+  ["code-literal", "soft", 4.5, "numbers, names and values in a CodeBlock"],
+  ["code-keyword", "paper", 4.5, "highlighted code on the page"],
+  ["code-string", "paper", 4.5, "highlighted code on the page"],
+  ["code-literal", "paper", 4.5, "highlighted code on the page"],
 ];
-export const COLOR_NAMES = ["paper", "ink", "quiet", "line", "edge", "soft", "raised", "marker", "marker-text", "marker-edge", "accent", "on-accent", "error", "ok"];
+export const COLOR_NAMES = ["paper", "ink", "quiet", "line", "edge", "soft", "raised", "marker", "marker-text", "marker-edge", "accent", "on-accent", "error", "ok", "code-keyword", "code-string", "code-literal"];
+// Code colors are optional in a theme file: what is missing is derived (codeColors) and checked like the rest.
+export const CODE_COLOR_NAMES = ["code-keyword", "code-string", "code-literal"];
 export const NAME_PATTERN = /^[a-z][a-z0-9-]{0,30}$/;
 
 // sRGB hex <-> OKLCH (Björn Ottosson's OKLab, https://bottosson.github.io/posts/oklab/).
@@ -82,6 +90,27 @@ function push(hex, bg, min) {
   return hex;
 }
 
+// Three hues far apart (blue-violet, green, amber-brown), dark enough on light ground and light enough on
+// dark ground, then moved until they reach 4.5:1 on soft and paper.
+const CODE_HUES = { "code-keyword": 275, "code-string": 155, "code-literal": 50 };
+function codeColors(colors, dark) {
+  const out = {};
+  for (const [k, h] of Object.entries(CODE_HUES)) {
+    let hex = colors[k] ?? oklchToHex(dark ? { l: 0.8, c: 0.11, h } : { l: 0.46, c: 0.14, h });
+    for (let i = 0; i < 3; i++) for (const bg of ["soft", "paper"]) hex = push(hex, colors[bg], 4.5);
+    out[k] = hex;
+  }
+  return out;
+}
+
+/** A theme from a file, with the code colors it leaves out derived from its own paper and soft. */
+export function withCodeColors(theme) {
+  const colors = { ...theme.colors };
+  const [light, dark] = [0, 1].map(i => codeColors(Object.fromEntries(Object.entries(colors).map(([k, v]) => [k, v[i]])), i === 1));
+  for (const k of CODE_COLOR_NAMES) colors[k] ??= [light[k], dark[k]];
+  return { ...theme, colors };
+}
+
 function scheme(accent, dark, overrides) {
   const { c, h } = accent;
   const n = (l, chroma = 0.008) => oklchToHex({ l, c: Math.min(chroma, c), h });
@@ -97,7 +126,7 @@ function scheme(accent, dark, overrides) {
   colors["marker-edge"] = "transparent";
   colors["on-accent"] = dark ? colors.paper : "#ffffff";
   colors.edge = `${colors.ink}1f`;
-  Object.assign(colors, overrides);
+  Object.assign(colors, codeColors(colors, dark), overrides);
   // Fix what fails: foregrounds move away from their background.
   for (let round = 0; round < 3; round++) {
     for (const [fg, bg, min] of CONTRAST_PAIRS) {

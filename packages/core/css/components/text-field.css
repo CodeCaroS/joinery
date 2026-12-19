@@ -18,3 +18,10 @@ textarea.jn-field__control { min-height: calc(var(--jn-size-target) * 2.2); resi
   .jn-field[data-shake] .jn-field__control { animation: jn-field-shake var(--jn-motion-slow) var(--jn-motion-ease); }
 }
 @keyframes jn-field-shake { 20%, 60% { translate: calc(var(--jn-space-2) * -1) 0; } 40%, 80% { translate: var(--jn-space-2) 0; } }
+
+/* A color field: the native picker as a swatch exactly as high as a text field, so it lines up with the
+   fields beside it. */
+.jn-field__control[type="color"] { width: calc(var(--jn-size-target) * 2); padding: var(--jn-space-1); cursor: pointer; }
+.jn-field__control[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+.jn-field__control[type="color"]::-webkit-color-swatch { border: 0; border-radius: var(--jn-radius-s); }
+.jn-field__control[type="color"]::-moz-color-swatch { border: 0; border-radius: var(--jn-radius-s); }

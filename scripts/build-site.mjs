@@ -7,14 +7,42 @@
 import { cpSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { loadRegistry, exists, read_ } from "./registry-lib.mjs";
 import { loadThemes } from "./tokens-lib.mjs";
+import { highlightLines } from "../packages/core/behaviors/highlight.js";
 
 const themes = loadThemes();
 const { elements, byId, edges, sources, relationTypes, tokenByName } = loadRegistry();
 const version = JSON.parse(read_("package.json")).version;
 const out = new URL("../site/", import.meta.url);
-// The CodeBlock component's markup (registry/components/code-block.json). The copy button reads the code
-// from the <pre> (data-copy-from, see site.js) instead of carrying it a second time in data-value.
-const codeBlock = (id, label, code) => `<div class="jn-code"><div class="jn-code__bar"><p class="jn-code__label">${esc(label)}</p><span class="jn-copy"><button type="button" class="jn-button jn-button--secondary jn-button--small jn-copy__button" data-copy-from="${id}"><span class="jn-button__label">Copy ${esc(label)}</span></button><span class="jn-copy__status" role="status"></span></span></div><pre class="jn-code__body" id="${id}" tabindex="0" aria-label="${esc(label)}"><code>${esc(code)}</code></pre></div>`;
+// The CodeBlock component's markup (registry/components/code-block.json), highlighted with the same
+// tokenizer. The copy button reads the code from the <pre> (data-copy-from, see site.js) instead of
+// carrying it a second time in data-value.
+const codeLines = (code, language) => highlightLines(code, language)
+  .map(line => `<span class="jn-code__line">${line.map(t => (t.t ? `<span class="jn-code__${t.t}">${esc(t.s)}</span>` : esc(t.s))).join("")}</span>`).join("\n");
+const codeBlock = (id, label, code, language) => `<div class="jn-code"><div class="jn-code__bar"><p class="jn-code__label">${esc(label)}</p><span class="jn-copy"><button type="button" class="jn-button jn-button--secondary jn-button--small jn-copy__button" data-copy-from="${id}"><span class="jn-button__label">Copy ${esc(label)}</span></button><span class="jn-copy__status" role="status"></span></span></div><pre class="jn-code__body" id="${id}" tabindex="0" aria-label="${esc(label)}"><code${language ? ` class="language-${language}"` : ""}>${codeLines(code, language)}</code></pre></div>`;
+
+// Example HTML over several lines: block elements start a new, indented line; inline content (text,
+// buttons, links, spans, inputs) stays where it is, so the whitespace added never changes the layout.
+const BLOCK = new Set("div section article aside header footer nav main ul ol li p fieldset legend form dialog table thead tbody tr td th figure figcaption details summary h1 h2 h3 h4 h5 h6 pre".split(" "));
+function formatHtml(html) {
+  const parts = html.match(/<!--[\s\S]*?-->|<\/?[A-Za-z][^>]*>|[^<]+/g) ?? [];
+  let out = "", depth = 0, inPre = 0, open = null; // open: the block whose line has no other block yet
+  for (const part of parts) {
+    const m = /^<(\/?)([A-Za-z][\w-]*)/.exec(part), name = m?.[2].toLowerCase(), closing = Boolean(m?.[1]);
+    if (!m || !BLOCK.has(name) || (inPre && name !== "pre")) { out += part; continue; }
+    if (name === "pre") inPre += closing ? -1 : 1;
+    if (closing) {
+      depth--;
+      // <p>Saved</p> stays on one line: no block was opened inside it.
+      out += open === name ? part : `\n${"  ".repeat(Math.max(0, depth))}${part}`;
+      open = null;
+    } else {
+      out += `${out ? "\n" : ""}${"  ".repeat(depth)}${part}`;
+      depth++;
+      open = name;
+    }
+  }
+  return out;
+}
 rmSync(out, { recursive: true, force: true });
 for (const dir of ["", "examples/", "compare/", "assets/"]) mkdirSync(new URL(dir, out), { recursive: true });
 cpSync(new URL("../packages/core/css/", import.meta.url), new URL("assets/joinery/css/", out), { recursive: true });
@@ -104,7 +132,7 @@ function codeFor(el, ex) {
   const jinjaArgs = Object.entries(ex.props ?? {}).map(([k, v]) => `${k === "class" ? "class_" : k}=${py(v)}`);
   const call = `${el.name}(${jinjaArgs.length > 2 ? `\n    ${jinjaArgs.join(",\n    ")}\n` : jinjaArgs.join(", ")})`;
   return {
-    html: ex.html,
+    html: formatHtml(ex.html),
     react: `import { ${el.name} } from "@codecaros/joinery-react";\n\n${tag(el.name, jsxAttrs(ex.props), body)}`,
     vue: `<script setup>\nimport { ${el.name} } from "@codecaros/joinery-vue";\n</script>\n\n<template>\n${tag(el.name, vueAttrs(ex.props), body)}\n</template>`,
     svelte: `<script>\n  import { ${el.name} } from "@codecaros/joinery-svelte";\n</script>\n\n${tag(el.name, jsxAttrs(ex.props), body)}`,
@@ -112,6 +140,7 @@ function codeFor(el, ex) {
   };
 }
 const FW = [["html", "HTML"], ["react", "React"], ["vue", "Vue"], ["svelte", "Svelte"], ["jinja", "Jinja"]];
+const FW_LANGUAGE = { html: "html", react: "jsx", vue: "vue", svelte: "svelte", jinja: "jinja" };
 
 // ---------- Gherkin, rendered as readable lists ----------
 function gherkin(text) {
@@ -167,7 +196,7 @@ for (const el of elements) {
       return `<figure class="site-example" aria-labelledby="ex-${i}">
   <figcaption><h3 id="ex-${i}">${esc(ex.name)}</h3> <a href="examples/${el.id}-${i + 1}.html">Open alone</a> <a href="compare/${el.id}-${i + 1}.html">Compare themes</a></figcaption>
   <iframe class="site-frame" src="examples/${el.id}-${i + 1}.html" title="${esc(`${el.name} example: ${ex.name}`)}" loading="lazy"></iframe>
-  <div class="site-code" data-code>${FW.map(([k, label]) => `<div class="site-code__panel" data-fw="${k}"${k === "html" ? "" : " hidden"}>${codeBlock(`code-${i}-${k}`, label, code[k])}</div>`).join("")}</div>
+  <div class="site-code" data-code>${FW.map(([k, label]) => `<div class="site-code__panel" data-fw="${k}"${k === "html" ? "" : " hidden"}>${codeBlock(`code-${i}-${k}`, label, code[k], FW_LANGUAGE[k])}</div>`).join("")}</div>
 </figure>`;
     }).join("\n")}`);
   }
@@ -257,13 +286,13 @@ writeFileSync(new URL("themes.html", out), shell({
 <section aria-labelledby="custom"><h2 id="custom">Make your own</h2>
 <p>Pick one accent color. joinery derives the rest in OKLCH and checks every pair against WCAG AA. The same function runs in <code>npm run theme -- new &lt;name&gt; --accent &lt;color&gt;</code>.</p>
 <form class="site-maker" data-theme-maker>
-  <div class="jn-field"><label class="jn-field__label" for="accent">Accent color</label><input id="accent" class="jn-field__control site-color" type="color" value="#2f6f4f"></div>
+  <div class="jn-field"><label class="jn-field__label" for="accent">Accent color</label><input id="accent" class="jn-field__control" type="color" value="#2f6f4f"></div>
   <div class="jn-field"><label class="jn-field__label" for="accent-hex">As hex</label><input id="accent-hex" class="jn-field__control" type="text" value="#2f6f4f" pattern="#[0-9a-fA-F]{6}" spellcheck="false" aria-describedby="accent-hint"><p class="jn-field__hint" id="accent-hint">Six digits, like #2f6f4f.</p></div>
 </form>
 <p role="status" class="site-quiet" data-maker-status></p>
 <div class="site-maker__preview">${["light", "dark"].map(s => `<div class="site-maker__look" data-maker-look data-scheme="${s}"><p class="site-maker__label">${s}</p>${sample}</div>`).join("")}</div>
 <h3>CSS</h3>
-${codeBlock("maker-css", "Theme CSS", "")}
+${codeBlock("maker-css", "Theme CSS", "", "css")}
 </section>`,
 }));
 

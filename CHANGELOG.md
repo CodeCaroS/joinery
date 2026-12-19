@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.27.0
+
+Highlighted, multi-line code, and three fixes from phones (closes #105, #106, #107, #108).
+
+- `CodeBlock` highlights code by `language`: html, vue, svelte, css, js, ts, jsx, tsx, json, php, python, bash, jinja, sql and yaml (plus aliases such as typescript, py, sh, yml). The grammars are data (`behaviors/highlight-grammars.js`). One tokenizer in JavaScript and the same loop in Python (`jn_highlight_lines`) read them, so all four integrations render the same HTML, and a test compares the two on every language. Nothing is parsed as HTML, and there are no inline styles.
+- Code is rendered line by line. `lineNumbers` numbers the lines with generated content that is not selected, copied or read.
+- New theme colors `code-keyword`, `code-string` and `code-literal` (comments use `quiet`). They are optional in a theme file: missing ones are derived and pushed to 4.5:1 on soft and paper. The contrast theme sets its own at 7:1. `createTheme` includes them.
+- Docs site: every code panel is highlighted, and the HTML examples are shown over several indented lines instead of one long line.
+- TextField: `type="color"` is a swatch exactly as high as a text field. The theme maker's fields align at the top, so the color picker no longer sits lower than the hex field on phones.
+- RangeSlider with one thumb: the fill starts at the very beginning of the track (the first few percent were grey).
+- Tooltip on touch: a long press (500 ms) shows it, the tap that ends the press does not activate the trigger, and it hides 1.5 s later or at the next touch elsewhere. There is no system callout.
+- Test normalizer: text is escaped before whitespace between tags is collapsed, so a `>` that Svelte writes unescaped in text no longer swallows a space.
+
 ## 0.26.1
 
 Timeline on phones (closes #103).

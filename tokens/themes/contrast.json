@@ -59,6 +59,18 @@
     "ok": [
       "#206b38",
       "#7cd591"
+    ],
+    "code-keyword": [
+      "#353b91",
+      "#bfcbff"
+    ],
+    "code-string": [
+      "#00572f",
+      "#98e2b1"
+    ],
+    "code-literal": [
+      "#733200",
+      "#ffbd98"
     ]
   }
 }
