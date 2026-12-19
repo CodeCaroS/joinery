@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0
+
+- New foundation Anti-patterns: the 20 AI design slop indicators from the Lexikon, each marked never or limited with a reason. Nine of them are checked in the CSS and one in the examples by `npm run check`, like a lint rule.
+- StatusTag is in normal case instead of capitals; StatTile has no box and no negative letter spacing.
+
 ## 0.2.0
 
 - Behavior in Gherkin: one `.feature` file per component (31 scenarios), run in a real Chromium against React, Vue and Svelte. Shown on each docs page; the registry check requires a feature file.

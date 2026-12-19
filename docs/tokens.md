@@ -13,10 +13,10 @@ One accent, and it means one thing. In the plain theme that is the yellow marker
 | `--jn-color-paper` | `#ffffff` / `#121212` | `#ffffff` / `#121417` | [Base](elements/base.md), [Color](elements/color.md), [Button](elements/button.md), [Dialog](elements/dialog.md), [HoldButton](elements/hold-button.md), [TextField](elements/text-field.md) | Page background. Always white or neutral dark, never tinted. |
 | `--jn-color-ink` | `#111111` / `#ededed` | `#1d3557` / `#f1faee` | [Base](elements/base.md), [Color](elements/color.md), [Button](elements/button.md), [Dialog](elements/dialog.md), [HoldButton](elements/hold-button.md), [NavRail](elements/nav-rail.md), [TextField](elements/text-field.md) | Main text, primary buttons, focus ring. |
 | `--jn-color-quiet` | `#5c5c5c` / `#a8a8a8` | `#4f6b82` / `#a3b8c2` | [Base](elements/base.md), [Color](elements/color.md), [NavRail](elements/nav-rail.md), [SegmentedControl](elements/segmented-control.md), [StatTile](elements/stat-tile.md), [StatusTag](elements/status-tag.md), [TextField](elements/text-field.md) | Secondary text: hints, meta data, inactive tabs. Passes 4.5:1 on paper and soft. |
-| `--jn-color-line` | `#dedede` / `#333333` | `#dce6ea` / `#2b343c` | [Color](elements/color.md), [Dialog](elements/dialog.md), [Disclosure](elements/disclosure.md), [SegmentedControl](elements/segmented-control.md), [StatTile](elements/stat-tile.md), [StatusTag](elements/status-tag.md) | Borders and dividers. Decorative only, never the only signal of a state. |
+| `--jn-color-line` | `#dedede` / `#333333` | `#dce6ea` / `#2b343c` | [Color](elements/color.md), [Dialog](elements/dialog.md), [Disclosure](elements/disclosure.md), [SegmentedControl](elements/segmented-control.md), [StatusTag](elements/status-tag.md) | Borders and dividers. Decorative only, never the only signal of a state. |
 | `--jn-color-soft` | `#f4f4f4` / `#1c1c1c` | `#f6f9fa` / `#1a1f24` | [Color](elements/color.md), [Button](elements/button.md), [HoldButton](elements/hold-button.md), [NavRail](elements/nav-rail.md), [ProgressLine](elements/progress-line.md) | Recessed surfaces: input areas, tracks, panels. |
 | `--jn-color-marker` | `#ffe14d` / `#ffe14d` | `#a8dadc` / `#a8dadc` | [Color](elements/color.md), [Mark](elements/mark.md), [StatTile](elements/stat-tile.md) | The highlighter. The only accent of the plain theme. |
-| `--jn-color-marker-text` | `#111111` / `#111111` | `#1d3557` / `#1d3557` | [Color](elements/color.md), [Mark](elements/mark.md), [StatTile](elements/stat-tile.md) | Text on the marker. Stays dark in dark mode because the marker stays bright. |
+| `--jn-color-marker-text` | `#111111` / `#111111` | `#1d3557` / `#1d3557` | [Color](elements/color.md), [Mark](elements/mark.md) | Text on the marker. Stays dark in dark mode because the marker stays bright. |
 | `--jn-color-marker-edge` | `transparent` / `transparent` | `#e63946` / `#e63946` | [Color](elements/color.md), [Mark](elements/mark.md) | Second signal next to the marker. In blue the marker alone is too weak behind text, so a red edge carries it. |
 | `--jn-color-accent` | `#111111` / `#ededed` | `#457b9d` / `#457b9d` | [Color](elements/color.md), [NavRail](elements/nav-rail.md), [ProgressLine](elements/progress-line.md), [SegmentedControl](elements/segmented-control.md), [StatusTag](elements/status-tag.md) | Fill for progress and the pressed state in the blue theme; equals ink in plain. |
 | `--jn-color-on-accent` | `#ffffff` / `#121212` | `#ffffff` / `#ffffff` | [Color](elements/color.md), [SegmentedControl](elements/segmented-control.md) | Text on accent fills. |
@@ -30,8 +30,8 @@ Spacing scale 4, 8, 16, 24, 32, 48. Smaller inside a group than between groups; 
 | Token | Value | Used by | Description |
 |---|---|---|---|
 | `--jn-space-1` | `4px` | [Space](elements/space.md), [NavRail](elements/nav-rail.md), [SegmentedControl](elements/segmented-control.md), [StatTile](elements/stat-tile.md), [StatusTag](elements/status-tag.md), [TextField](elements/text-field.md) |  |
-| `--jn-space-2` | `8px` | [Space](elements/space.md), [Button](elements/button.md), [Dialog](elements/dialog.md), [Disclosure](elements/disclosure.md), [HoldButton](elements/hold-button.md), [NavRail](elements/nav-rail.md), [StatusTag](elements/status-tag.md), [TextField](elements/text-field.md) |  |
-| `--jn-space-3` | `16px` | [Space](elements/space.md), [Button](elements/button.md), [Dialog](elements/dialog.md), [Disclosure](elements/disclosure.md), [HoldButton](elements/hold-button.md), [SegmentedControl](elements/segmented-control.md), [StatTile](elements/stat-tile.md), [TextField](elements/text-field.md) |  |
+| `--jn-space-2` | `8px` | [Space](elements/space.md), [Button](elements/button.md), [Dialog](elements/dialog.md), [Disclosure](elements/disclosure.md), [HoldButton](elements/hold-button.md), [NavRail](elements/nav-rail.md), [StatTile](elements/stat-tile.md), [StatusTag](elements/status-tag.md), [TextField](elements/text-field.md) |  |
+| `--jn-space-3` | `16px` | [Space](elements/space.md), [Button](elements/button.md), [Dialog](elements/dialog.md), [Disclosure](elements/disclosure.md), [HoldButton](elements/hold-button.md), [SegmentedControl](elements/segmented-control.md), [TextField](elements/text-field.md) |  |
 | `--jn-space-4` | `24px` | [Space](elements/space.md), [Dialog](elements/dialog.md) |  |
 | `--jn-space-5` | `32px` | [Space](elements/space.md), [Dialog](elements/dialog.md) |  |
 | `--jn-space-6` | `48px` | [Space](elements/space.md), [Dialog](elements/dialog.md) |  |
@@ -44,7 +44,7 @@ Small radii. Large rounded pills are reserved for status dots.
 |---|---|---|---|
 | `--jn-radius-s` | `3px` | [Radius](elements/radius.md), [Mark](elements/mark.md), [StatusTag](elements/status-tag.md) |  |
 | `--jn-radius-m` | `6px` | [Radius](elements/radius.md), [Button](elements/button.md), [HoldButton](elements/hold-button.md), [SegmentedControl](elements/segmented-control.md), [TextField](elements/text-field.md) |  |
-| `--jn-radius-l` | `8px` | [Radius](elements/radius.md), [Dialog](elements/dialog.md), [NavRail](elements/nav-rail.md), [StatTile](elements/stat-tile.md) |  |
+| `--jn-radius-l` | `8px` | [Radius](elements/radius.md), [Dialog](elements/dialog.md), [NavRail](elements/nav-rail.md) |  |
 | `--jn-radius-round` | `999px` | [Radius](elements/radius.md), [NavRail](elements/nav-rail.md), [ProgressLine](elements/progress-line.md), [StatusTag](elements/status-tag.md) |  |
 
 ## font

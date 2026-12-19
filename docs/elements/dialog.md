@@ -64,6 +64,7 @@ Source files: [react](../../packages/react/src/Dialog.jsx), [vue](../../packages
 
 ## Relations
 
+- is constrained by [Anti-patterns](anti-patterns.md): Keeps its border: it is a layer above the page.
 - contains [Button](button.md): Actions in the footer are Buttons; at most one primary.
 - is an alternative to [HoldButton](hold-button.md): A confirmation dialog interrupts everyone who triggers the action; holding only asks for a deliberate gesture. Use the dialog when the user must read something before deciding.
 - is constrained by [One primary action](one-primary-action.md): A dialog is its own screen: one primary in its footer.

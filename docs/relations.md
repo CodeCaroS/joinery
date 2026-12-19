@@ -9,6 +9,7 @@ How the elements of joinery depend on each other. Declared relations come from `
 ```mermaid
 flowchart LR
   subgraph foundations
+    anti_patterns[(Anti-patterns)]
     base[(Base)]
     color[(Color)]
     focus[(Focus)]
@@ -40,6 +41,10 @@ flowchart LR
     thumb_zone{{Thumb zone}}
     undo{{Undo instead of asking}}
   end
+  anti_patterns -- constrains --> status_tag
+  anti_patterns -- constrains --> stat_tile
+  anti_patterns -- constrains --> disclosure
+  anti_patterns -- constrains --> dialog
   dialog -- contains --> button
   hold_button -- extends --> button
   hold_button -- implements --> hold_to_confirm
@@ -96,7 +101,6 @@ flowchart LR
   segmented_control -.-> space
   segmented_control -.-> typography
   stat_tile -.-> color
-  stat_tile -.-> radius
   stat_tile -.-> sizing
   stat_tile -.-> space
   stat_tile -.-> typography
@@ -129,6 +133,10 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 
 | From | Relation | To | Note |
 |---|---|---|---|
+| [Anti-patterns](elements/anti-patterns.md) | constrains | [StatusTag](elements/status-tag.md) | The only tag in joinery: for a changing state, in normal case. |
+| [Anti-patterns](elements/anti-patterns.md) | constrains | [StatTile](elements/stat-tile.md) | No box: tiles are set apart by space; the flag is a line under the tile. |
+| [Anti-patterns](elements/anti-patterns.md) | constrains | [Disclosure](elements/disclosure.md) | Its lines are the only separation between items, so they stay. |
+| [Anti-patterns](elements/anti-patterns.md) | constrains | [Dialog](elements/dialog.md) | Keeps its border: it is a layer above the page. |
 | [Dialog](elements/dialog.md) | contains | [Button](elements/button.md) | Actions in the footer are Buttons; at most one primary. |
 | [HoldButton](elements/hold-button.md) | extends | [Button](elements/button.md) | Uses the danger variant of Button and adds the hold behavior. |
 | [HoldButton](elements/hold-button.md) | implements | [Hold to confirm](elements/hold-to-confirm.md) |  |
@@ -152,16 +160,16 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 
 Which component uses which foundation, and through how many tokens.
 
-| Component | Color | Focus | Motion | Radius | Sizing | Space | Typography |
-|---|---|---|---|---|---|---|---|
-| [Button](elements/button.md) | 4 |  | 3 | 1 | 2 | 2 | 2 |
-| [Dialog](elements/dialog.md) | 3 |  |  | 1 |  | 5 | 2 |
-| [Disclosure](elements/disclosure.md) | 1 |  | 2 |  | 1 | 2 | 1 |
-| [HoldButton](elements/hold-button.md) | 4 |  | 4 | 1 | 2 | 2 | 2 |
-| [Mark](elements/mark.md) | 3 |  |  | 1 |  |  |  |
-| [NavRail](elements/nav-rail.md) | 4 |  |  | 2 | 1 | 2 | 2 |
-| [ProgressLine](elements/progress-line.md) | 2 |  | 2 | 1 | 1 |  |  |
-| [SegmentedControl](elements/segmented-control.md) | 4 |  |  | 1 | 1 | 2 | 2 |
-| [StatTile](elements/stat-tile.md) | 4 |  |  | 1 | 1 | 2 | 4 |
-| [StatusTag](elements/status-tag.md) | 5 |  |  | 2 |  | 2 | 3 |
-| [TextField](elements/text-field.md) | 4 |  |  | 1 | 1 | 3 | 3 |
+| Component | Anti-patterns | Color | Focus | Motion | Radius | Sizing | Space | Typography |
+|---|---|---|---|---|---|---|---|---|
+| [Button](elements/button.md) |  | 4 |  | 3 | 1 | 2 | 2 | 2 |
+| [Dialog](elements/dialog.md) |  | 3 |  |  | 1 |  | 5 | 2 |
+| [Disclosure](elements/disclosure.md) |  | 1 |  | 2 |  | 1 | 2 | 1 |
+| [HoldButton](elements/hold-button.md) |  | 4 |  | 4 | 1 | 2 | 2 | 2 |
+| [Mark](elements/mark.md) |  | 3 |  |  | 1 |  |  |  |
+| [NavRail](elements/nav-rail.md) |  | 4 |  |  | 2 | 1 | 2 | 2 |
+| [ProgressLine](elements/progress-line.md) |  | 2 |  | 2 | 1 | 1 |  |  |
+| [SegmentedControl](elements/segmented-control.md) |  | 4 |  |  | 1 | 1 | 2 | 2 |
+| [StatTile](elements/stat-tile.md) |  | 2 |  |  |  | 1 | 2 | 4 |
+| [StatusTag](elements/status-tag.md) |  | 5 |  |  | 2 |  | 2 | 3 |
+| [TextField](elements/text-field.md) |  | 4 |  |  | 1 | 1 | 3 | 3 |

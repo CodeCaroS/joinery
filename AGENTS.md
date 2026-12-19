@@ -20,4 +20,4 @@ joinery is a design system whose documentation is data. Read it before you build
 
 ## Taste
 
-Black and white with one accent that means one thing. No tinted backgrounds (beige, cream, sage), no serif display faces, no gradients or glass for decoration. Small radii. When a design decision is open, don't take the first obvious answer.
+Black and white with one accent that means one thing. No tinted backgrounds (beige, cream, sage), no serif display faces, no gradients or glass for decoration. Small radii. The full list of what joinery doesn't do is the [Anti-patterns](docs/elements/anti-patterns.md) foundation; the CSS side of it is checked by `npm run check`, so a new violation fails CI. When a design decision is open, don't take the first obvious answer.

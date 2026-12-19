@@ -169,5 +169,15 @@
     "kind": "docs",
     "title": "WAI-ARIA Authoring Practices: Feed pattern",
     "url": "https://www.w3.org/WAI/ARIA/apg/patterns/feed/"
+  },
+  "lexikon-ai-slop": {
+    "kind": "lexikon",
+    "title": "Lexikon entry KI-Design-Slop - 20 Erkennungsmerkmale (an opinion list from a screenshot, author unknown; it names the indicators without reasons)",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/KI-Design-Slop%20-%2020%20Erkennungsmerkmale.md"
+  },
+  "lead-lint-rules": {
+    "kind": "lead",
+    "title": "Video: Lauren Tan, \"All Code is Slop Except Mine\": encode agent corrections as lint rules, because agents copy what they see in the code",
+    "url": "https://vm.tiktok.com/YGWae45Vf/"
   }
 }

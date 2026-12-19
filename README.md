@@ -18,7 +18,7 @@ A design system you can come back to: every element, every rule and every relati
 
 ## The elements
 
-**Foundations:** Color, Space, Radius, Typography, Sizing, Focus, Motion, Base.
+**Foundations:** Color, Space, Radius, Typography, Sizing, Focus, Motion, Base, Anti-patterns (what joinery deliberately doesn't do, checked in CSS).
 **Components:** Button, HoldButton, Mark, StatusTag, SegmentedControl, TextField, ProgressLine, Disclosure, NavRail, StatTile, Dialog.
 **Patterns:** Hold to confirm, Undo instead of asking, Thumb zone, Navigation rail, One primary action, Instant feedback, Long lists.
 
@@ -36,7 +36,7 @@ Every rule names its sources, and every source has a kind: **standard** (WCAG), 
 
 `npm run verify` runs everything CI runs:
 
-- **Registry check** ([`scripts/check-registry.mjs`](scripts/check-registry.mjs)): ids, kinds, relation targets and sources exist; every component has CSS, all three implementations, examples and a feature file; every CSS class is documented in the anatomy and every anatomy part has CSS; every token used exists; relations aren't declared twice.
+- **Registry check** ([`scripts/check-registry.mjs`](scripts/check-registry.mjs)): ids, kinds, relation targets and sources exist; every component has CSS, all three implementations, examples and a feature file; every CSS class is documented in the anatomy and every anatomy part has CSS; every token used exists; relations aren't declared twice; no CSS uses an anti-pattern (italics, all caps, negative letter spacing, gradients, serif or monospace faces, radii outside the tokens); example titles end without a period.
 - **Parity test** ([`tests/parity.test.js`](tests/parity.test.js)): every example is rendered on the server by React, Vue and Svelte and must match the documented HTML exactly.
 - **Contrast test** ([`tests/contrast.test.js`](tests/contrast.test.js)): text pairs reach 4.5:1 and component edges 3:1, in both themes and both schemes.
 - **Behavior scenarios** ([`tests/behavior/`](tests/behavior/)): every Gherkin scenario runs in a real Chromium against the React, Vue and Svelte component, with real clicks, keys and the native dialog. Steps speak in roles and accessible names, so a scenario also checks what a screen reader gets.

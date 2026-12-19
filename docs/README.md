@@ -8,6 +8,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 
 | Element | Summary |
 |---|---|
+| [Anti-patterns](elements/anti-patterns.md) | What joinery deliberately does not do, after the list of 20 AI design slop indicators. Each indicator is marked never or limited, with the reason; the ones that can be seen in CSS are checked automatically like a lint rule. |
 | [Base](elements/base.md) | The few page-wide rules every component relies on: font, background, box sizing, focus ring, screen-reader-only text. Scoped to .jn-root so joinery can live inside an existing page. |
 | [Color](elements/color.md) | Two themes, plain and blue, each with a light and a dark side. The page stays white or neutral dark; color is spent on meaning, not decoration. |
 | [Focus](elements/focus.md) | A 3px ink outline on :focus-visible, everywhere, never removed. |
@@ -29,7 +30,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [NavRail](elements/nav-rail.md) | A narrow vertical column of three to seven top-level destinations, each with a visible label. |
 | [ProgressLine](elements/progress-line.md) | A thin bar for progress. With a value it fills; without one it runs. |
 | [SegmentedControl](elements/segmented-control.md) | Two to five mutually exclusive options, all visible, one pressed. |
-| [StatTile](elements/stat-tile.md) | One number with its label and a comparison. Only the outlier is flagged. |
+| [StatTile](elements/stat-tile.md) | One number with its label and a comparison, without a box around it. Only the outlier is flagged. |
 | [StatusTag](elements/status-tag.md) | A short state word in a thin frame: queued, running, failed, done. |
 | [TextField](elements/text-field.md) | A labelled input or textarea with an optional hint and error below. |
 
@@ -85,3 +86,5 @@ Kinds: **standard** and **docs** are primary sources; **lexikon** entries are ch
 | lead-sidebar | lead | [Video: build a sidebar right (two levels, shrink to a rail first, second signal for the active item)](https://vm.tiktok.com/YGWnxQN6p/) |
 | lead-ania-kubow | lead | [Ania Kubow's CSS videos (@aniakubow): light-dark(), details name, dialog, accent-color, 16 px inputs on iOS, prefers-reduced-motion](https://www.tiktok.com/@aniakubow) |
 | apg-feed | docs | [WAI-ARIA Authoring Practices: Feed pattern](https://www.w3.org/WAI/ARIA/apg/patterns/feed/) |
+| lexikon-ai-slop | lexikon | [Lexikon entry KI-Design-Slop - 20 Erkennungsmerkmale (an opinion list from a screenshot, author unknown; it names the indicators without reasons)](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/KI-Design-Slop%20-%2020%20Erkennungsmerkmale.md) |
+| lead-lint-rules | lead | [Video: Lauren Tan, "All Code is Slop Except Mine": encode agent corrections as lint rules, because agents copy what they see in the code](https://vm.tiktok.com/YGWae45Vf/) |

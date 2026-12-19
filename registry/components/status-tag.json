@@ -1,27 +1,86 @@
 {
-  "id": "status-tag", "kind": "component", "name": "StatusTag", "status": "stable",
+  "id": "status-tag",
+  "kind": "component",
+  "name": "StatusTag",
+  "status": "stable",
   "summary": "A short state word in a thin frame: queued, running, failed, done.",
   "whenToUse": "Next to an item whose state changes: a job, an upload, a build.",
   "whenNotToUse": "For categories or tags that never change: plain text is enough.",
-  "css": ["components/status-tag.css"],
-  "anatomy": [{ "part": "jn-status", "role": "The tag. Running adds a pulsing dot before the word." }],
-  "props": [
-    { "name": "state", "type": "\"neutral\" | \"running\" | \"failed\" | \"ok\"", "default": "\"neutral\"", "description": "Sets the color and, for running, the dot." },
-    { "name": "children / default slot", "type": "content", "description": "The state word. Always present." }
+  "css": [
+    "components/status-tag.css"
   ],
-  "states": ["neutral", "running", "failed", "ok"],
-  "a11y": ["The word carries the state; color and dot only repeat it.", "The pulse stops under reduced motion."],
+  "anatomy": [
+    {
+      "part": "jn-status",
+      "role": "The tag. Running adds a pulsing dot before the word."
+    }
+  ],
+  "props": [
+    {
+      "name": "state",
+      "type": "\"neutral\" | \"running\" | \"failed\" | \"ok\"",
+      "default": "\"neutral\"",
+      "description": "Sets the color and, for running, the dot."
+    },
+    {
+      "name": "children / default slot",
+      "type": "content",
+      "description": "The state word. Always present."
+    }
+  ],
+  "states": [
+    "neutral",
+    "running",
+    "failed",
+    "ok"
+  ],
+  "a11y": [
+    "The word carries the state; color and dot only repeat it.",
+    "The pulse stops under reduced motion."
+  ],
   "rules": [
-    { "text": "Color is never the only signal.", "sources": ["wcag-use-of-color"] },
-    { "text": "Hide the tag for the normal end state (done) when the list shows results anyway.", "sources": ["unsaid-ui"] }
+    {
+      "text": "Color is never the only signal.",
+      "sources": [
+        "wcag-use-of-color"
+      ]
+    },
+    {
+      "text": "Hide the tag for the normal end state (done) when the list shows results anyway.",
+      "sources": [
+        "unsaid-ui"
+      ]
+    },
+    {
+      "text": "Normal case: the state word is not set in capitals.",
+      "sources": [
+        "lexikon-ai-slop"
+      ]
+    }
   ],
   "relations": [
-    { "type": "pairs-with", "target": "progress-line", "note": "The tag names the state of one item; the line shows progress of the whole set." }
+    {
+      "type": "pairs-with",
+      "target": "progress-line",
+      "note": "The tag names the state of one item; the line shows progress of the whole set."
+    }
   ],
   "examples": [
-    { "name": "Running", "props": { "state": "running" }, "text": "running",
-      "html": "<span class=\"jn-status jn-status--running\">running</span>" },
-    { "name": "Failed", "props": { "state": "failed" }, "text": "failed",
-      "html": "<span class=\"jn-status jn-status--failed\">failed</span>" }
+    {
+      "name": "Running",
+      "props": {
+        "state": "running"
+      },
+      "text": "running",
+      "html": "<span class=\"jn-status jn-status--running\">running</span>"
+    },
+    {
+      "name": "Failed",
+      "props": {
+        "state": "failed"
+      },
+      "text": "failed",
+      "html": "<span class=\"jn-status jn-status--failed\">failed</span>"
+    }
   ]
 }
