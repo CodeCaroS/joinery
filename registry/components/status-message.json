@@ -1,0 +1,103 @@
+{
+  "id": "status-message",
+  "kind": "component",
+  "name": "StatusMessage",
+  "status": "stable",
+  "summary": "A line next to what it is about, announced when its text changes: a result, or an error that needs action.",
+  "whenToUse": "Results of an action on this page (\"Saved 3 videos\"), and errors that need action, next to their cause.",
+  "whenNotToUse": "A field's own error (TextField error), a confirmation the user may miss without harm away from the action (Toast), or progress (ProgressLine).",
+  "css": [
+    "components/status-message.css"
+  ],
+  "anatomy": [
+    {
+      "part": "jn-message",
+      "role": "<p> with role=status (info, ok) or role=alert (error). Rendered from the start, empty."
+    },
+    {
+      "part": "jn-message__icon",
+      "role": "A symbol for the tone (✓ ok, ! error), aria-hidden; the words say it too."
+    },
+    {
+      "part": "jn-message__text",
+      "role": "The message."
+    }
+  ],
+  "props": [
+    {
+      "name": "tone",
+      "type": "\"info\" | \"ok\" | \"error\"",
+      "default": "\"info\"",
+      "description": "error makes it an alert, read at once."
+    },
+    {
+      "name": "children / default slot",
+      "type": "content",
+      "description": "The message; empty until there is one."
+    }
+  ],
+  "states": [
+    "empty",
+    "info",
+    "ok",
+    "error"
+  ],
+  "a11y": [
+    "Polite for results, assertive (alert) only for errors that need action.",
+    "The region exists before the message arrives, so it is announced.",
+    "Tone is shown by a symbol and the words, never by color alone."
+  ],
+  "rules": [
+    {
+      "text": "Status messages are announced without moving focus.",
+      "sources": [
+        "wcag-status-messages",
+        "mdn-live-regions"
+      ]
+    },
+    {
+      "text": "role=alert only for important, time-sensitive messages; it interrupts.",
+      "sources": [
+        "apg-alert"
+      ]
+    },
+    {
+      "text": "Color is never the only signal.",
+      "sources": [
+        "wcag-use-of-color"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "toast",
+      "note": "StatusMessage stays next to its cause; Toast is a passing note."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Result",
+      "props": {
+        "tone": "ok"
+      },
+      "text": "Saved 3 videos",
+      "html": "<p class=\"jn-message jn-message--ok\" role=\"status\"><span class=\"jn-message__icon\" aria-hidden=\"true\">✓</span><span class=\"jn-message__text\">Saved 3 videos</span></p>"
+    },
+    {
+      "name": "Error",
+      "props": {
+        "tone": "error"
+      },
+      "text": "Could not reach the server. Try again in a minute.",
+      "html": "<p class=\"jn-message jn-message--error\" role=\"alert\"><span class=\"jn-message__icon\" aria-hidden=\"true\">!</span><span class=\"jn-message__text\">Could not reach the server. Try again in a minute.</span></p>"
+    },
+    {
+      "name": "Empty, waiting",
+      "props": {
+        "tone": "info"
+      },
+      "html": "<p class=\"jn-message jn-message--info\" role=\"status\"></p>"
+    }
+  ]
+}

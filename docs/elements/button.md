@@ -38,6 +38,7 @@ Source files: [react](../../packages/react/src/Button.jsx), [vue](../../packages
 | Name | Type | Default | Description |
 |---|---|---|---|
 | variant | `"primary" | "secondary" | "quiet" | "danger"` | `"primary"` | Visual weight. One primary per screen. |
+| size | `"medium" | "small"` | `"medium"` | small for dense rows and cards: 24 px high, the WCAG 2.5.8 minimum. Space small buttons at least 24 px apart; never for the main action. |
 | type | `"button" | "submit" | "reset"` | `"button"` | Native button type. Defaults to button so it never submits a form by accident. |
 | disabled | `boolean` | `false` | Sets aria-disabled and blocks clicks. Point aria-describedby at the text that says why. |
 | loading | `boolean` | `false` | Sets aria-busy, keeps the width, shows a running line, blocks clicks. |
@@ -64,11 +65,13 @@ Source files: [react](../../packages/react/src/Button.jsx), [vue](../../packages
 - While loading keep the width and ignore further clicks. ([lead-button-rules](#source-lead-button-rules))
 - A disabled button says why, in visible text next to it. ([lead-button-rules](#source-lead-button-rules), [mdn-aria-disabled](#source-mdn-aria-disabled))
 - At least 44 by 44 px. ([wcag-target-aaa](#source-wcag-target-aaa))
+- A small size still keeps 24 by 24 CSS px, and small targets are spaced so a 24 px circle around each touches no other. ([wcag-target-aa](#source-wcag-target-aa))
 
 ## Relations
 
 - is used inside [ConfirmDialog](confirm-dialog.md): A secondary Button for the safe outcome, a danger Button for the risky one.
 - is used inside [ConsentBanner](consent-banner.md)
+- is used inside [CopyButton](copy-button.md): The trigger is a Button.
 - is used inside [Dialog](dialog.md): Actions in the footer are Buttons; at most one primary.
 - is used inside [EmptyState](empty-state.md): One primary Button at most.
 - is used inside [FileUpload](file-upload.md): Quiet buttons for Retry and Remove.
@@ -88,9 +91,9 @@ Source files: [react](../../packages/react/src/Button.jsx), [vue](../../packages
 - uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`, `--jn-color-error`
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`, `--jn-motion-press`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-line`
-- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`
-- uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-weight-regular`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-target-min`, `--jn-size-line`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-1`
+- uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-weight-regular`, `--jn-text-s`
 
 ## Tokens
 
@@ -108,6 +111,9 @@ Source files: [react](../../packages/react/src/Button.jsx), [vue](../../packages
 | `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24 |
 | `--jn-weight-regular` | `400` |
 | `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97 |
+| `--jn-size-target-min` | `24px` |
+| `--jn-space-1` | `4px` |
+| `--jn-text-s` | `0.875rem` |
 | `--jn-size-line` | `4px` |
 | `--jn-motion-slow` | `400ms` |
 | `--jn-motion-press` | `0.97` |
@@ -160,6 +166,13 @@ Feature: Button
     And I click the button "Publish"
     Then "click" is reported 1 time
     And the button "Publish" has no "aria-disabled"
+
+  Scenario: A small button still meets the minimum target size
+    Given the Button with:
+      """
+      { "props": { "variant": "secondary", "size": "small" }, "text": "Retry" }
+      """
+    Then the button "Retry" is at least 24 px high
 ```
 
 ## Examples
@@ -196,8 +209,19 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 <button type="button" class="jn-button jn-button--primary" aria-disabled="true" aria-describedby="publish-why"><span class="jn-button__label">Publish</span></button>
 ```
 
+### Small, in a dense row
+
+```json
+{"props":{"variant":"secondary","size":"small"},"text":"Retry"}
+```
+
+```html
+<button type="button" class="jn-button jn-button--secondary jn-button--small"><span class="jn-button__label">Retry</span></button>
+```
+
 ## Sources
 
 - <a id="source-lead-button-rules"></a>**lead-button-rules** (lead): [Video: six rules for buttons (44 px, label names the action, one primary, keep width while loading, keep focus ring, disabled with a reason)](https://vm.tiktok.com/YG75TeHYp/)
 - <a id="source-mdn-aria-disabled"></a>**mdn-aria-disabled** (docs): [MDN: aria-disabled](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-disabled)
 - <a id="source-wcag-target-aaa"></a>**wcag-target-aaa** (standard): [WCAG 2.2 SC 2.5.5 Target Size (Enhanced), 44 by 44 CSS px](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html)
+- <a id="source-wcag-target-aa"></a>**wcag-target-aa** (standard): [WCAG 2.2 SC 2.5.8 Target Size (Minimum), 24 by 24 CSS px](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)

@@ -35,6 +35,7 @@ flowchart LR
     command_menu[CommandMenu]
     confirm_dialog[ConfirmDialog]
     consent_banner[ConsentBanner]
+    copy_button[CopyButton]
     dialog[Dialog]
     disclosure[Disclosure]
     drawer[Drawer]
@@ -48,11 +49,14 @@ flowchart LR
     popover[Popover]
     progress_line[ProgressLine]
     segmented_control[SegmentedControl]
+    select[Select]
     skeleton[Skeleton]
     stat_tile[StatTile]
+    status_message[StatusMessage]
     status_tag[StatusTag]
     text_field[TextField]
     theme_switch[ThemeSwitch]
+    toast[Toast]
     toggle_switch[ToggleSwitch]
     tooltip[Tooltip]
     undo_toast[UndoToast]
@@ -117,6 +121,7 @@ flowchart LR
   consent_banner -- contains --> checkbox
   consent_banner -- contains --> button
   consent_banner -- pairs-with --> footer
+  copy_button -- contains --> button
   dialog -- contains --> button
   drawer -- extends --> dialog
   drawer -- alternative-to --> nav_rail
@@ -139,12 +144,16 @@ flowchart LR
   popover -- contains --> button
   popover -- alternative-to --> dialog
   popover -- alternative-to --> tooltip
+  select -- extends --> text_field
+  select -- alternative-to --> segmented_control
   skeleton -- alternative-to --> progress_line
   skeleton -- implements --> instant_feedback
   stat_tile -- pairs-with --> mark
+  status_message -- alternative-to --> toast
   status_tag -- pairs-with --> progress_line
   text_field -- pairs-with --> button
   theme_switch -- contains --> segmented_control
+  toast -- alternative-to --> undo_toast
   toggle_switch -- alternative-to --> segmented_control
   toggle_switch -- pairs-with --> text_field
   toggle_switch -- implements --> optimistic_updates
@@ -228,6 +237,12 @@ flowchart LR
   consent_banner -.-> radius
   consent_banner -.-> space
   consent_banner -.-> typography
+  copy_button -.-> color
+  copy_button -.-> motion
+  copy_button -.-> radius
+  copy_button -.-> sizing
+  copy_button -.-> space
+  copy_button -.-> typography
   dialog -.-> color
   dialog -.-> motion
   dialog -.-> radius
@@ -294,6 +309,12 @@ flowchart LR
   segmented_control -.-> sizing
   segmented_control -.-> space
   segmented_control -.-> typography
+  select -.-> color
+  select -.-> motion
+  select -.-> radius
+  select -.-> sizing
+  select -.-> space
+  select -.-> typography
   skeleton -.-> color
   skeleton -.-> radius
   skeleton -.-> space
@@ -301,6 +322,10 @@ flowchart LR
   stat_tile -.-> sizing
   stat_tile -.-> space
   stat_tile -.-> typography
+  status_message -.-> color
+  status_message -.-> radius
+  status_message -.-> space
+  status_message -.-> typography
   status_tag -.-> color
   status_tag -.-> radius
   status_tag -.-> space
@@ -312,6 +337,13 @@ flowchart LR
   text_field -.-> space
   text_field -.-> typography
   theme_switch -.-> space
+  toast -.-> color
+  toast -.-> focus
+  toast -.-> motion
+  toast -.-> radius
+  toast -.-> sizing
+  toast -.-> space
+  toast -.-> typography
   toggle_switch -.-> color
   toggle_switch -.-> motion
   toggle_switch -.-> radius
@@ -392,6 +424,7 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [ConsentBanner](elements/consent-banner.md) | contains | [Checkbox](elements/checkbox.md) |  |
 | [ConsentBanner](elements/consent-banner.md) | contains | [Button](elements/button.md) |  |
 | [ConsentBanner](elements/consent-banner.md) | pairs-with | [Footer](elements/footer.md) | The footer link reopens the choice. |
+| [CopyButton](elements/copy-button.md) | contains | [Button](elements/button.md) | The trigger is a Button. |
 | [Dialog](elements/dialog.md) | contains | [Button](elements/button.md) | Actions in the footer are Buttons; at most one primary. |
 | [Drawer](elements/drawer.md) | extends | [Dialog](elements/dialog.md) | Same native modal; slides in from the side instead of scaling in, adds a close button and a navigation list. |
 | [Drawer](elements/drawer.md) | alternative-to | [NavRail](elements/nav-rail.md) | NavRail keeps three to seven destinations visible; Drawer holds many, hidden. |
@@ -414,12 +447,16 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [Popover](elements/popover.md) | contains | [Button](elements/button.md) | The trigger is a Button with popovertarget. |
 | [Popover](elements/popover.md) | alternative-to | [Dialog](elements/dialog.md) | Dialog blocks the page for a decision; Popover leaves it usable. |
 | [Popover](elements/popover.md) | alternative-to | [Tooltip](elements/tooltip.md) | Tooltip describes on hover and focus; Popover opens on click and can hold controls. |
+| [Select](elements/select.md) | extends | [TextField](elements/text-field.md) | Same frame, label, hint and error; a native select instead of an input. |
+| [Select](elements/select.md) | alternative-to | [SegmentedControl](elements/segmented-control.md) | SegmentedControl keeps two to five options visible; Select folds more away. |
 | [Skeleton](elements/skeleton.md) | alternative-to | [ProgressLine](elements/progress-line.md) | Skeleton for the first load of a known layout, the line for work in progress. |
 | [Skeleton](elements/skeleton.md) | implements | [Instant feedback](elements/instant-feedback.md) |  |
 | [StatTile](elements/stat-tile.md) | pairs-with | [Mark](elements/mark.md) | A flagged tile uses the marker color as its bottom edge: the same meaning as Mark, so never flag a tile and mark text on the same screen for different reasons. |
+| [StatusMessage](elements/status-message.md) | alternative-to | [Toast](elements/toast.md) | StatusMessage stays next to its cause; Toast is a passing note. |
 | [StatusTag](elements/status-tag.md) | pairs-with | [ProgressLine](elements/progress-line.md) | The tag names the state of one item; the line shows progress of the whole set. |
 | [TextField](elements/text-field.md) | pairs-with | [Button](elements/button.md) | The submit button sits below the last field, left aligned with it. |
 | [ThemeSwitch](elements/theme-switch.md) | contains | [SegmentedControl](elements/segmented-control.md) | One for the color mode, one for the theme. |
+| [Toast](elements/toast.md) | alternative-to | [UndoToast](elements/undo-toast.md) | UndoToast when the action can be taken back; Toast when there is nothing to undo. |
 | [ToggleSwitch](elements/toggle-switch.md) | alternative-to | [SegmentedControl](elements/segmented-control.md) | SegmentedControl when both states need a name of their own (plain / blue); a switch for on and off. |
 | [ToggleSwitch](elements/toggle-switch.md) | pairs-with | [TextField](elements/text-field.md) | In settings: switches act at once, text fields often need Save; keep the two groups apart. |
 | [ToggleSwitch](elements/toggle-switch.md) | implements | [Optimistic updates](elements/optimistic-updates.md) | It acts at once; when the setting is saved on a server, flip first and flip back if saving fails. |
@@ -468,29 +505,33 @@ Which component uses which foundation, and through how many tokens.
 | [BottomBar](elements/bottom-bar.md) |  |  | 5 |  | 1 |  |  |  |  | 1 |  | 1 | 3 | 3 |
 | [BottomSheet](elements/bottom-sheet.md) |  |  | 6 |  |  |  |  |  | 4 | 3 |  | 1 | 6 | 2 |
 | [Breadcrumbs](elements/breadcrumbs.md) |  |  | 2 |  |  |  |  |  |  |  |  | 1 | 1 | 2 |
-| [Button](elements/button.md) |  |  | 4 |  |  |  |  |  | 4 | 1 |  | 2 | 2 | 2 |
+| [Button](elements/button.md) |  |  | 4 |  |  |  |  |  | 4 | 1 |  | 3 | 3 | 3 |
 | [Checkbox](elements/checkbox.md) |  |  | 3 |  |  |  |  |  |  |  |  | 1 | 2 | 2 |
 | [CommandMenu](elements/command-menu.md) |  |  | 8 |  | 1 |  |  |  | 3 | 1 |  | 2 | 5 | 4 |
 | [ConfirmDialog](elements/confirm-dialog.md) |  |  | 4 |  |  |  |  |  | 3 | 1 |  |  | 5 | 2 |
 | [ConsentBanner](elements/consent-banner.md) |  |  | 2 |  |  |  |  |  |  | 1 |  |  | 3 | 2 |
+| [CopyButton](elements/copy-button.md) |  |  | 5 |  |  |  |  |  | 4 | 1 |  | 3 | 3 | 3 |
 | [Dialog](elements/dialog.md) |  |  | 4 |  |  |  |  |  | 3 | 1 |  |  | 5 | 2 |
 | [Disclosure](elements/disclosure.md) |  |  | 1 |  |  |  |  |  | 2 |  |  | 1 | 2 | 1 |
 | [Drawer](elements/drawer.md) |  |  | 8 |  |  |  |  |  | 4 | 3 |  | 1 | 5 | 3 |
 | [EmptyState](elements/empty-state.md) |  |  | 1 |  |  |  |  |  |  |  |  |  | 3 | 3 |
-| [FileUpload](elements/file-upload.md) |  |  | 8 |  | 2 |  |  |  | 4 | 4 |  | 2 | 5 | 4 |
-| [HoldButton](elements/hold-button.md) |  |  | 4 |  |  |  |  |  | 5 | 1 |  | 2 | 2 | 2 |
-| [LoadMore](elements/load-more.md) |  |  | 5 |  |  |  |  |  | 4 | 1 |  | 2 | 2 | 2 |
+| [FileUpload](elements/file-upload.md) |  |  | 8 |  | 2 |  |  |  | 4 | 4 |  | 3 | 5 | 4 |
+| [HoldButton](elements/hold-button.md) |  |  | 4 |  |  |  |  |  | 5 | 1 |  | 3 | 3 | 3 |
+| [LoadMore](elements/load-more.md) |  |  | 5 |  |  |  |  |  | 4 | 1 |  | 3 | 3 | 3 |
 | [Mark](elements/mark.md) |  |  | 3 |  |  |  |  |  |  | 1 |  |  |  |  |
 | [NavRail](elements/nav-rail.md) |  |  | 4 |  |  |  |  |  |  | 2 |  | 1 | 2 | 3 |
 | [Pagination](elements/pagination.md) |  |  | 3 |  |  |  |  |  |  | 1 |  | 2 | 2 | 1 |
-| [Popover](elements/popover.md) |  |  | 6 |  |  |  |  |  | 4 | 1 |  | 2 | 3 | 2 |
+| [Popover](elements/popover.md) |  |  | 6 |  |  |  |  |  | 4 | 1 |  | 3 | 3 | 3 |
 | [ProgressLine](elements/progress-line.md) |  |  | 2 |  |  |  |  |  | 2 | 1 |  | 1 |  |  |
 | [SegmentedControl](elements/segmented-control.md) |  |  | 4 |  |  |  |  |  | 3 | 1 |  | 1 | 2 | 2 |
+| [Select](elements/select.md) |  |  | 4 |  |  |  |  |  | 2 | 1 |  | 1 | 3 | 3 |
 | [Skeleton](elements/skeleton.md) |  |  | 1 |  |  |  |  |  |  | 2 |  |  | 1 |  |
 | [StatTile](elements/stat-tile.md) |  |  | 2 |  |  |  |  |  |  |  |  | 1 | 2 | 4 |
+| [StatusMessage](elements/status-message.md) |  |  | 2 |  |  |  |  |  |  | 1 |  |  | 1 | 3 |
 | [StatusTag](elements/status-tag.md) |  |  | 6 |  |  |  |  |  |  | 2 |  |  | 2 | 3 |
 | [TextField](elements/text-field.md) |  |  | 4 |  |  |  |  |  | 2 | 1 |  | 1 | 3 | 3 |
 | [ThemeSwitch](elements/theme-switch.md) |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
+| [Toast](elements/toast.md) |  |  | 2 |  | 1 |  |  |  | 3 | 2 |  | 1 | 5 | 1 |
 | [ToggleSwitch](elements/toggle-switch.md) |  |  | 4 |  |  |  |  |  | 2 | 1 |  | 2 | 3 |  |
 | [Tooltip](elements/tooltip.md) |  |  | 3 |  |  |  |  |  | 3 | 1 |  |  | 2 | 3 |
 | [UndoToast](elements/undo-toast.md) |  |  | 2 |  | 1 |  |  |  | 3 | 2 |  | 1 | 5 | 1 |

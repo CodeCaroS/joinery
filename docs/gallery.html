@@ -54,6 +54,7 @@
   <figure><div class="g-demo"><button type="button" class="jn-button jn-button--primary"><span class="jn-button__label">Save changes</span></button></div><figcaption>Primary</figcaption></figure>
   <figure><div class="g-demo"><button type="button" class="jn-button jn-button--secondary" aria-busy="true"><span class="jn-button__label">Export</span></button></div><figcaption>Secondary while loading</figcaption></figure>
   <figure><div class="g-demo"><button type="button" class="jn-button jn-button--primary" aria-disabled="true" aria-describedby="publish-why"><span class="jn-button__label">Publish</span></button></div><figcaption>Disabled with a reason</figcaption></figure>
+  <figure><div class="g-demo"><button type="button" class="jn-button jn-button--secondary jn-button--small"><span class="jn-button__label">Retry</span></button></div><figcaption>Small, in a dense row</figcaption></figure>
 </section>
 <section class="g-item" id="checkbox">
   <h2>Checkbox <a class="g-doc" href="elements/checkbox.md">docs</a></h2>
@@ -75,6 +76,11 @@
   <h2>ConsentBanner <a class="g-doc" href="elements/consent-banner.md">docs</a></h2>
   <p class="g-sum">Asks before anything that tracks or stores on the device runs. Reject all and Accept all are equal buttons side by side; Choose shows one unchecked box per purpose.</p>
   <figure><div class="g-demo"><section class="jn-consent" aria-labelledby="consent-title"><h2 class="jn-consent__title" id="consent-title">Cookies on joinery docs</h2><p class="jn-consent__text">We count visits and can show embedded videos. Both are off until you agree. <a class="jn-consent__link" href="/privacy">Privacy policy</a></p><ul class="jn-consent__purposes" aria-label="Purposes" hidden=""><li><div class="jn-check"><input type="checkbox" id="consent-stats" class="jn-check__input" aria-describedby="consent-stats-hint"/><label class="jn-check__label" for="consent-stats">Count visits to improve the docs</label><p class="jn-check__hint" id="consent-stats-hint">Anonymous page counts, kept for 13 months.</p></div></li><li><div class="jn-check"><input type="checkbox" id="consent-video" class="jn-check__input" aria-describedby="consent-video-hint"/><label class="jn-check__label" for="consent-video">Show embedded videos</label><p class="jn-check__hint" id="consent-video-hint">Loads players from the video host, which sets its own cookies.</p></div></li></ul><div class="jn-consent__actions"><button type="button" class="jn-button jn-button--secondary"><span class="jn-button__label">Reject all</span></button><button type="button" class="jn-button jn-button--secondary"><span class="jn-button__label">Accept all</span></button><button type="button" class="jn-button jn-button--quiet"><span class="jn-button__label">Choose</span></button></div></section></div><figcaption>Two purposes</figcaption></figure>
+</section>
+<section class="g-item" id="copy-button">
+  <h2>CopyButton <a class="g-doc" href="elements/copy-button.md">docs</a></h2>
+  <p class="g-sum">A Button that puts a value on the clipboard and says so beside it, shown and announced; if the browser refuses, it says how to copy by hand.</p>
+  <figure><div class="g-demo"><span class="jn-copy"><button type="button" class="jn-button jn-button--secondary jn-copy__button" data-value="https://example.com/v/42"><span class="jn-button__label">Copy link</span></button><span class="jn-copy__status" role="status"></span></span></div><figcaption>Copy a link</figcaption></figure>
 </section>
 <section class="g-item" id="dialog">
   <h2>Dialog <a class="g-doc" href="elements/dialog.md">docs</a></h2>
@@ -146,6 +152,11 @@
   <p class="g-sum">Two to five mutually exclusive options, all visible, one pressed.</p>
   <figure><div class="g-demo"><div class="jn-segmented" role="group" aria-label="Theme"><button type="button" class="jn-segmented__option" data-value="plain" aria-pressed="true">plain</button><button type="button" class="jn-segmented__option" data-value="blue" aria-pressed="false">blue</button></div></div><figcaption>Theme switch</figcaption></figure>
 </section>
+<section class="g-item" id="select">
+  <h2>Select <a class="g-doc" href="elements/select.md">docs</a></h2>
+  <p class="g-sum">A native &lt;select&gt; with a visible label, hint and error, in the TextField frame.</p>
+  <figure><div class="g-demo"><div class="jn-field"><label class="jn-field__label" for="sort">Sort by</label><select id="sort" class="jn-field__control jn-select"><option value="new" selected="">Newest first</option><option value="old">Oldest first</option><option value="long">Longest first</option></select></div></div><figcaption>Sort order</figcaption></figure>
+</section>
 <section class="g-item" id="skeleton">
   <h2>Skeleton <a class="g-doc" href="elements/skeleton.md">docs</a></h2>
   <p class="g-sum">Static grey blocks in the shape of the content to come, for the first load of a page or list whose layout is known.</p>
@@ -155,6 +166,13 @@
   <h2>StatTile <a class="g-doc" href="elements/stat-tile.md">docs</a></h2>
   <p class="g-sum">One number with its label and a comparison, without a box around it. Only the outlier is flagged.</p>
   <figure><div class="g-demo"><div class="jn-stat jn-stat--flag"><p class="jn-stat__label">Failed jobs</p><p class="jn-stat__value">12</p><p class="jn-stat__compare">3 last week</p></div></div><figcaption>Flagged</figcaption></figure>
+</section>
+<section class="g-item" id="status-message">
+  <h2>StatusMessage <a class="g-doc" href="elements/status-message.md">docs</a></h2>
+  <p class="g-sum">A line next to what it is about, announced when its text changes: a result, or an error that needs action.</p>
+  <figure><div class="g-demo"><p class="jn-message jn-message--ok" role="status"><span class="jn-message__icon" aria-hidden="true">✓</span><span class="jn-message__text">Saved 3 videos</span></p></div><figcaption>Result</figcaption></figure>
+  <figure><div class="g-demo"><p class="jn-message jn-message--error" role="alert"><span class="jn-message__icon" aria-hidden="true">!</span><span class="jn-message__text">Could not reach the server. Try again in a minute.</span></p></div><figcaption>Error</figcaption></figure>
+  <figure><div class="g-demo"><p class="jn-message jn-message--info" role="status"></p></div><figcaption>Empty, waiting</figcaption></figure>
 </section>
 <section class="g-item" id="status-tag">
   <h2>StatusTag <a class="g-doc" href="elements/status-tag.md">docs</a></h2>
@@ -175,6 +193,11 @@
   <p class="g-sum">Light, dark or the system's setting, and the theme: applied to the page at once and remembered.</p>
   <figure><div class="g-demo"><div class="jn-theme-switch"><div class="jn-segmented" role="group" aria-label="Color mode"><button type="button" class="jn-segmented__option" data-value="light" aria-pressed="false">Light</button><button type="button" class="jn-segmented__option" data-value="dark" aria-pressed="false">Dark</button><button type="button" class="jn-segmented__option" data-value="system" aria-pressed="true">System</button></div><div class="jn-segmented" role="group" aria-label="Theme"><button type="button" class="jn-segmented__option" data-value="plain" aria-pressed="true">plain</button><button type="button" class="jn-segmented__option" data-value="blue" aria-pressed="false">blue</button></div></div></div><figcaption>Mode and theme</figcaption></figure>
   <figure><div class="g-demo"><div class="jn-theme-switch"><div class="jn-segmented" role="group" aria-label="Color mode"><button type="button" class="jn-segmented__option" data-value="light" aria-pressed="false">Light</button><button type="button" class="jn-segmented__option" data-value="dark" aria-pressed="false">Dark</button><button type="button" class="jn-segmented__option" data-value="system" aria-pressed="true">System</button></div></div></div><figcaption>One theme, mode only</figcaption></figure>
+</section>
+<section class="g-item" id="toast">
+  <h2>Toast <a class="g-doc" href="elements/toast.md">docs</a></h2>
+  <p class="g-sum">A short confirmation that needs no answer ("Copied", "Saved"): the UndoToast's box without Undo.</p>
+  <figure><div class="g-demo"><div class="jn-toast jn-toast--plain" role="status" data-duration="4000"></div></div><figcaption>Closed (as rendered on the server)</figcaption></figure>
 </section>
 <section class="g-item" id="toggle-switch">
   <h2>ToggleSwitch <a class="g-doc" href="elements/toggle-switch.md">docs</a></h2>

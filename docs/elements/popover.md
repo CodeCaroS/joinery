@@ -75,9 +75,9 @@ Source files: [react](../../packages/react/src/Popover.jsx), [vue](../../package
 - uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`, `--jn-color-error`, `--jn-color-edge`, `--jn-color-raised`
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`, `--jn-motion-press`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-line`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-target-min`, `--jn-size-line`
 - uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-1`
-- uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-weight-regular`
+- uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-weight-regular`, `--jn-text-s`
 
 ## Tokens
 
@@ -95,12 +95,14 @@ Source files: [react](../../packages/react/src/Popover.jsx), [vue](../../package
 | `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24 |
 | `--jn-weight-regular` | `400` |
 | `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97 |
+| `--jn-size-target-min` | `24px` |
+| `--jn-space-1` | `4px` |
+| `--jn-text-s` | `0.875rem` |
 | `--jn-size-line` | `4px` |
 | `--jn-motion-slow` | `400ms` |
 | `--jn-motion-press` | `0.97` |
 | `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f |
 | `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2e3033 |
-| `--jn-space-1` | `4px` |
 
 ## Behavior
 

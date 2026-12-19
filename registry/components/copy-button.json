@@ -1,0 +1,103 @@
+{
+  "id": "copy-button",
+  "kind": "component",
+  "name": "CopyButton",
+  "status": "stable",
+  "summary": "A Button that puts a value on the clipboard and says so beside it, shown and announced; if the browser refuses, it says how to copy by hand.",
+  "whenToUse": "A value people paste elsewhere: a link, a transcript, all found text at once (\"Copy all\").",
+  "whenNotToUse": "Sharing to apps (the Web Share API), or text that is short and selectable anyway.",
+  "css": [
+    "components/button.css",
+    "components/copy-button.css"
+  ],
+  "behavior": "packages/core/behaviors/copy.js",
+  "anatomy": [
+    {
+      "part": "jn-copy",
+      "role": "Wrapper with the button and its status."
+    },
+    {
+      "part": "jn-copy__button",
+      "role": "A Button carrying the value in data-value. Its name never changes."
+    },
+    {
+      "part": "jn-copy__status",
+      "role": "role=status beside the button: \"Copied\" for two seconds, or how to copy by hand."
+    }
+  ],
+  "props": [
+    {
+      "name": "value",
+      "type": "string",
+      "description": "What is copied."
+    },
+    {
+      "name": "texts",
+      "type": "{ label, copied, failed }",
+      "description": "Overrides the English defaults (COPY_TEXTS)."
+    },
+    {
+      "name": "variant",
+      "type": "string",
+      "default": "\"secondary\"",
+      "description": "The button's variant."
+    },
+    {
+      "name": "size",
+      "type": "\"medium\" | \"small\"",
+      "default": "\"medium\"",
+      "description": "The button's size."
+    },
+    {
+      "name": "children / default slot",
+      "type": "content",
+      "description": "The button's label, e.g. \"Copy link\"."
+    }
+  ],
+  "events": [
+    {
+      "name": "copy",
+      "description": "After a successful copy, with the value. React: onCopy, Vue: @copy, Svelte: oncopy."
+    }
+  ],
+  "states": [
+    "idle",
+    "copied",
+    "failed"
+  ],
+  "a11y": [
+    "The confirmation is shown and announced, without changing the button's name.",
+    "A refused copy is explained, and the message stays until the next try."
+  ],
+  "rules": [
+    {
+      "text": "writeText needs a secure context and may be refused; handle the failure.",
+      "sources": [
+        "mdn-clipboard-writetext"
+      ]
+    },
+    {
+      "text": "The result is announced as a status message.",
+      "sources": [
+        "wcag-status-messages"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "contains",
+      "target": "button",
+      "note": "The trigger is a Button."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Copy a link",
+      "props": {
+        "value": "https://example.com/v/42"
+      },
+      "text": "Copy link",
+      "html": "<span class=\"jn-copy\"><button type=\"button\" class=\"jn-button jn-button--secondary jn-copy__button\" data-value=\"https://example.com/v/42\"><span class=\"jn-button__label\">Copy link</span></button><span class=\"jn-copy__status\" role=\"status\"></span></span>"
+    }
+  ]
+}

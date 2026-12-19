@@ -69,6 +69,7 @@ Source files: [react](../../packages/react/src/UndoToast.jsx), [vue](../../packa
 
 ## Relations
 
+- is an alternative to [Toast](toast.md): UndoToast when the action can be taken back; Toast when there is nothing to undo.
 - implements [Undo instead of asking](undo.md)
 - is an alternative to [ConfirmDialog](confirm-dialog.md): Undo for reversible actions, asking for irreversible ones.
 - pairs with [HoldButton](hold-button.md): Hold first, then a short undo window.

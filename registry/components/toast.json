@@ -1,0 +1,93 @@
+{
+  "id": "toast",
+  "kind": "component",
+  "name": "Toast",
+  "status": "stable",
+  "summary": "A short confirmation that needs no answer (\"Copied\", \"Saved\"): the UndoToast's box without Undo.",
+  "whenToUse": "Confirming an action whose result is not visible where the user is, when nothing can or needs to be undone.",
+  "whenNotToUse": "Errors or anything the user must act on (StatusMessage next to the cause), anything that can be undone (UndoToast), or a result that is already visible on screen.",
+  "css": [
+    "components/undo-toast.css",
+    "components/toast.css"
+  ],
+  "anatomy": [
+    {
+      "part": "jn-toast",
+      "role": "The live region (role=status), always rendered, with jn-toast--plain."
+    },
+    {
+      "part": "jn-toast__box",
+      "role": "The dark box, only while open."
+    },
+    {
+      "part": "jn-toast__message",
+      "role": "The message."
+    }
+  ],
+  "props": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows the box and starts the countdown."
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "description": "What happened, in a few words."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "4000",
+      "description": "Milliseconds until it goes; paused while the pointer rests on it or the page is hidden."
+    }
+  ],
+  "events": [
+    {
+      "name": "expire",
+      "description": "The time is up; set open to false. React: onExpire, Vue: @expire, Svelte: onexpire."
+    }
+  ],
+  "states": [
+    "open",
+    "closed"
+  ],
+  "a11y": [
+    "The live region is in place before it speaks, so the message is announced.",
+    "No control inside: nothing can be missed when it goes.",
+    "The time pauses while the pointer rests on it."
+  ],
+  "rules": [
+    {
+      "text": "A status message is announced without moving focus.",
+      "sources": [
+        "wcag-status-messages",
+        "mdn-live-regions"
+      ]
+    },
+    {
+      "text": "What disappears on a timer holds nothing the user needs to act on.",
+      "sources": [
+        "wcag-timing",
+        "lexikon-undo-toasts"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "undo-toast",
+      "note": "UndoToast when the action can be taken back; Toast when there is nothing to undo."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Closed (as rendered on the server)",
+      "props": {
+        "message": "Link copied"
+      },
+      "html": "<div class=\"jn-toast jn-toast--plain\" role=\"status\" data-duration=\"4000\"></div>"
+    }
+  ]
+}

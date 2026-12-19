@@ -979,5 +979,25 @@
     "kind": "docs",
     "title": "Android Developers: Badges (Jetpack Compose)",
     "url": "https://developer.android.com/develop/ui/compose/components/badges"
+  },
+  "mdn-select": {
+    "kind": "docs",
+    "title": "MDN: <select> element, accessibility and styling",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/select"
+  },
+  "mdn-clipboard-writetext": {
+    "kind": "docs",
+    "title": "MDN: Clipboard.writeText(), secure context and permissions",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText"
+  },
+  "apg-alert": {
+    "kind": "standard",
+    "title": "WAI-ARIA Authoring Practices: Alert pattern",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/alert/"
+  },
+  "mdn-live-regions": {
+    "kind": "docs",
+    "title": "MDN: ARIA live regions",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions"
   }
 }

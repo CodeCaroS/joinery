@@ -1,41 +1,151 @@
 {
-  "id": "button", "kind": "component", "name": "Button", "status": "stable",
+  "id": "button",
+  "kind": "component",
+  "name": "Button",
+  "status": "stable",
   "summary": "Starts an action. Four variants: primary, secondary, quiet and danger.",
   "whenToUse": "For actions on the current page: save, add, export, open a dialog.",
   "whenNotToUse": "For going to another page: use a link. For a destructive action that can't be undone: use Hold button.",
-  "css": ["components/button.css"],
+  "css": [
+    "components/button.css"
+  ],
   "anatomy": [
-    { "part": "jn-button", "role": "The <button> element. Carries the variant class and the states." },
-    { "part": "jn-button__label", "role": "The text. Stays in place while loading so the width doesn't change." }
+    {
+      "part": "jn-button",
+      "role": "The <button> element. Carries the variant class and the states."
+    },
+    {
+      "part": "jn-button__label",
+      "role": "The text. Stays in place while loading so the width doesn't change."
+    }
   ],
   "props": [
-    { "name": "variant", "type": "\"primary\" | \"secondary\" | \"quiet\" | \"danger\"", "default": "\"primary\"", "description": "Visual weight. One primary per screen." },
-    { "name": "type", "type": "\"button\" | \"submit\" | \"reset\"", "default": "\"button\"", "description": "Native button type. Defaults to button so it never submits a form by accident." },
-    { "name": "disabled", "type": "boolean", "default": "false", "description": "Sets aria-disabled and blocks clicks. Point aria-describedby at the text that says why." },
-    { "name": "loading", "type": "boolean", "default": "false", "description": "Sets aria-busy, keeps the width, shows a running line, blocks clicks." },
-    { "name": "children / default slot", "type": "content", "description": "The label. It names the action: \"Create workspace\", not \"Submit\"." }
+    {
+      "name": "variant",
+      "type": "\"primary\" | \"secondary\" | \"quiet\" | \"danger\"",
+      "default": "\"primary\"",
+      "description": "Visual weight. One primary per screen."
+    },
+    {
+      "name": "size",
+      "type": "\"medium\" | \"small\"",
+      "default": "\"medium\"",
+      "description": "small for dense rows and cards: 24 px high, the WCAG 2.5.8 minimum. Space small buttons at least 24 px apart; never for the main action."
+    },
+    {
+      "name": "type",
+      "type": "\"button\" | \"submit\" | \"reset\"",
+      "default": "\"button\"",
+      "description": "Native button type. Defaults to button so it never submits a form by accident."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "description": "Sets aria-disabled and blocks clicks. Point aria-describedby at the text that says why."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "default": "false",
+      "description": "Sets aria-busy, keeps the width, shows a running line, blocks clicks."
+    },
+    {
+      "name": "children / default slot",
+      "type": "content",
+      "description": "The label. It names the action: \"Create workspace\", not \"Submit\"."
+    }
   ],
-  "events": [{ "name": "click", "description": "Not fired while disabled or loading." }],
-  "states": ["hover", "focus-visible", "aria-disabled", "aria-busy"],
+  "events": [
+    {
+      "name": "click",
+      "description": "Not fired while disabled or loading."
+    }
+  ],
+  "states": [
+    "hover",
+    "focus-visible",
+    "aria-disabled",
+    "aria-busy"
+  ],
   "a11y": [
     "Uses aria-disabled instead of the disabled attribute: the button stays in the tab order and screen readers can reach the reason.",
     "aria-busy tells assistive tech that the action is running; the label is still read.",
     "Minimum size 44 by 44 px."
   ],
   "rules": [
-    { "text": "The label names the action and its object.", "sources": ["lead-button-rules"] },
-    { "text": "At most one primary button per screen.", "sources": ["lead-button-rules"] },
-    { "text": "While loading keep the width and ignore further clicks.", "sources": ["lead-button-rules"] },
-    { "text": "A disabled button says why, in visible text next to it.", "sources": ["lead-button-rules", "mdn-aria-disabled"] },
-    { "text": "At least 44 by 44 px.", "sources": ["wcag-target-aaa"] }
+    {
+      "text": "The label names the action and its object.",
+      "sources": [
+        "lead-button-rules"
+      ]
+    },
+    {
+      "text": "At most one primary button per screen.",
+      "sources": [
+        "lead-button-rules"
+      ]
+    },
+    {
+      "text": "While loading keep the width and ignore further clicks.",
+      "sources": [
+        "lead-button-rules"
+      ]
+    },
+    {
+      "text": "A disabled button says why, in visible text next to it.",
+      "sources": [
+        "lead-button-rules",
+        "mdn-aria-disabled"
+      ]
+    },
+    {
+      "text": "At least 44 by 44 px.",
+      "sources": [
+        "wcag-target-aaa"
+      ]
+    },
+    {
+      "text": "A small size still keeps 24 by 24 CSS px, and small targets are spaced so a 24 px circle around each touches no other.",
+      "sources": [
+        "wcag-target-aa"
+      ]
+    }
   ],
   "relations": [],
   "examples": [
-    { "name": "Primary", "props": {}, "text": "Save changes",
-      "html": "<button type=\"button\" class=\"jn-button jn-button--primary\"><span class=\"jn-button__label\">Save changes</span></button>" },
-    { "name": "Secondary while loading", "props": { "variant": "secondary", "loading": true }, "text": "Export",
-      "html": "<button type=\"button\" class=\"jn-button jn-button--secondary\" aria-busy=\"true\"><span class=\"jn-button__label\">Export</span></button>" },
-    { "name": "Disabled with a reason", "props": { "disabled": true, "aria-describedby": "publish-why" }, "text": "Publish",
-      "html": "<button type=\"button\" class=\"jn-button jn-button--primary\" aria-disabled=\"true\" aria-describedby=\"publish-why\"><span class=\"jn-button__label\">Publish</span></button>" }
+    {
+      "name": "Primary",
+      "props": {},
+      "text": "Save changes",
+      "html": "<button type=\"button\" class=\"jn-button jn-button--primary\"><span class=\"jn-button__label\">Save changes</span></button>"
+    },
+    {
+      "name": "Secondary while loading",
+      "props": {
+        "variant": "secondary",
+        "loading": true
+      },
+      "text": "Export",
+      "html": "<button type=\"button\" class=\"jn-button jn-button--secondary\" aria-busy=\"true\"><span class=\"jn-button__label\">Export</span></button>"
+    },
+    {
+      "name": "Disabled with a reason",
+      "props": {
+        "disabled": true,
+        "aria-describedby": "publish-why"
+      },
+      "text": "Publish",
+      "html": "<button type=\"button\" class=\"jn-button jn-button--primary\" aria-disabled=\"true\" aria-describedby=\"publish-why\"><span class=\"jn-button__label\">Publish</span></button>"
+    },
+    {
+      "name": "Small, in a dense row",
+      "props": {
+        "variant": "secondary",
+        "size": "small"
+      },
+      "text": "Retry",
+      "html": "<button type=\"button\" class=\"jn-button jn-button--secondary jn-button--small\"><span class=\"jn-button__label\">Retry</span></button>"
+    }
   ]
 }

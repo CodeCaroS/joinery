@@ -28,3 +28,7 @@ export { default as ThemeSwitch } from "./ThemeSwitch.svelte";
 export { default as Badge } from "./Badge.svelte";
 export { default as Drawer } from "./Drawer.svelte";
 export { default as Popover } from "./Popover.svelte";
+export { default as Select } from "./Select.svelte";
+export { default as Toast } from "./Toast.svelte";
+export { default as StatusMessage } from "./StatusMessage.svelte";
+export { default as CopyButton } from "./CopyButton.svelte";

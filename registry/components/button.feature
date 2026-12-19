@@ -41,3 +41,10 @@ Feature: Button
     And I click the button "Publish"
     Then "click" is reported 1 time
     And the button "Publish" has no "aria-disabled"
+
+  Scenario: A small button still meets the minimum target size
+    Given the Button with:
+      """
+      { "props": { "variant": "secondary", "size": "small" }, "text": "Retry" }
+      """
+    Then the button "Retry" is at least 24 px high

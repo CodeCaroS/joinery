@@ -6,7 +6,7 @@
 // value in event.detail, e.g. joinery:confirm (HoldButton, ConfirmDialog), joinery:change (pressed option,
 // switch, checkbox, text, page, theme), joinery:close, joinery:cancel, joinery:run (command id),
 // joinery:add (File objects), joinery:retry / joinery:remove (file id), joinery:more, joinery:undo,
-// joinery:expire, joinery:decide (ids agreed to), joinery:click (a Button that is not disabled or busy).
+// joinery:expire, joinery:decide (ids agreed to), joinery:copy (the value copied), joinery:click (a Button that is not disabled or busy).
 //
 // What the app can change: every enhanced element has element.joinery = { get(key), set(key, value),
 // destroy() }, for the state a framework would hold: "open" (Dialog, ConfirmDialog, BottomSheet,
@@ -19,6 +19,7 @@ import { filterCommands, moveActive } from "./commands.js";
 import { readTheme, saveTheme, applyTheme, STORAGE_KEY } from "./theme-store.js";
 import { setVar } from "./css-var.js";
 import { syncPopover, onPopoverClose, isOpen } from "./popover.js";
+import { copyText, COPY_TEXTS, COPIED_MS } from "./copy.js";
 
 const emit = (el, name, detail) => el.dispatchEvent(new CustomEvent(`joinery:${name}`, { bubbles: true, detail }));
 const num = (value, fallback) => (value === undefined || value === "" || Number.isNaN(Number(value)) ? fallback : Number(value));
@@ -152,6 +153,20 @@ const ENHANCERS = {
     };
   },
 
+  // CopyButton: the value is in data-value; texts other than the defaults in data-copied / data-failed.
+  ".jn-copy": (el, c) => {
+    const button = el.querySelector(".jn-copy__button");
+    const status = el.querySelector(".jn-copy__status");
+    let timer = null;
+    c.push(() => clearTimeout(timer));
+    on(button, "click", async () => {
+      clearTimeout(timer);
+      const ok = await copyText(button.dataset.value ?? "");
+      status.textContent = ok ? el.dataset.copied ?? COPY_TEXTS.copied : el.dataset.failed ?? COPY_TEXTS.failed;
+      if (ok) { timer = setTimeout(() => { status.textContent = ""; }, COPIED_MS); emit(el, "copy", button.dataset.value); }
+    }, c);
+  },
+
   ".jn-command": (el, c) => {
     const input = el.querySelector(".jn-command__input");
     const list = el.querySelector(".jn-command__list");
@@ -198,8 +213,10 @@ const ENHANCERS = {
     };
   },
 
+  // UndoToast, and Toast (jn-toast--plain): the same box without Undo.
   ".jn-toast": (el, c) => {
-    const duration = num(el.dataset.duration, UNDO_DURATION);
+    const plain = el.classList.contains("jn-toast--plain");
+    const duration = num(el.dataset.duration, plain ? 4000 : UNDO_DURATION);
     let countdown = null;
     let message = el.querySelector(".jn-toast__message")?.textContent ?? "";
     const undoLabel = el.querySelector(".jn-toast__undo")?.textContent ?? "Undo";
@@ -210,7 +227,7 @@ const ENHANCERS = {
       const p = Object.assign(document.createElement("p"), { className: "jn-toast__message", textContent: message });
       const undo = Object.assign(document.createElement("button"), { type: "button", className: "jn-toast__undo", textContent: undoLabel });
       undo.addEventListener("click", () => { close(); emit(el, "undo"); });
-      box.append(p, undo);
+      box.append(...(plain ? [p] : [p, undo]));
       el.append(box);
       countdown = createCountdown(box, duration, () => { close(); emit(el, "expire"); });
     };

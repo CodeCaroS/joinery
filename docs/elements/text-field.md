@@ -68,6 +68,7 @@ Source files: [react](../../packages/react/src/TextField.jsx), [vue](../../packa
 ## Relations
 
 - pairs with [Checkbox](checkbox.md): Same label, hint and error structure in a form.
+- is extended by [Select](select.md): Same frame, label, hint and error; a native select instead of an input.
 - pairs with [Button](button.md): The submit button sits below the last field, left aligned with it.
 - pairs with [ToggleSwitch](toggle-switch.md): In settings: switches act at once, text fields often need Save; keep the two groups apart.
 - is constrained by [Date input](date-input.md): type=date with min and max.

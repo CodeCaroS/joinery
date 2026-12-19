@@ -1,0 +1,134 @@
+{
+  "id": "select",
+  "kind": "component",
+  "name": "Select",
+  "status": "stable",
+  "summary": "A native <select> with a visible label, hint and error, in the TextField frame.",
+  "whenToUse": "One choice out of a few known options: sort order, a single filter, a language.",
+  "whenNotToUse": "Two or three options that should stay visible (SegmentedControl), many options people search in (a TextField with suggestions), or several choices at once (Checkbox list, filter chips).",
+  "css": [
+    "components/text-field.css",
+    "components/select.css"
+  ],
+  "anatomy": [
+    {
+      "part": "jn-field",
+      "role": "Wrapper: label, control, hint, error."
+    },
+    {
+      "part": "jn-field__label",
+      "role": "Visible <label for>."
+    },
+    {
+      "part": "jn-select",
+      "role": "The native <select> (also jn-field__control); the browser draws arrow and list."
+    },
+    {
+      "part": "jn-field__hint",
+      "role": "Optional help, referenced by aria-describedby."
+    },
+    {
+      "part": "jn-field__error",
+      "role": "Optional error, referenced by aria-describedby; sets aria-invalid."
+    }
+  ],
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "description": "Required; ties label, hint and error to the control."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": "Visible label."
+    },
+    {
+      "name": "options",
+      "type": "{ value, label }[]",
+      "description": "The choices, in the order shown."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "description": "The chosen value. React: value + onChange(value), Vue: v-model, Svelte: bind:value."
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "description": "Help below the control."
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "description": "Error below the control."
+    }
+  ],
+  "events": [
+    {
+      "name": "change",
+      "description": "The new value. React: onChange(value), Vue: update:modelValue, Svelte: onchange(value)."
+    }
+  ],
+  "model": "value",
+  "states": [
+    "default",
+    "invalid"
+  ],
+  "a11y": [
+    "The native control: arrow keys, type-ahead and the platform's touch picker work everywhere.",
+    "A visible label, never a first option standing in for one."
+  ],
+  "rules": [
+    {
+      "text": "Every control has a visible label; a select's first option is not a label.",
+      "sources": [
+        "wcag-labels",
+        "mdn-select"
+      ]
+    },
+    {
+      "text": "Keep the native select: custom listboxes have to rebuild keyboard, type-ahead and mobile pickers.",
+      "sources": [
+        "mdn-select"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "extends",
+      "target": "text-field",
+      "note": "Same frame, label, hint and error; a native select instead of an input."
+    },
+    {
+      "type": "alternative-to",
+      "target": "segmented-control",
+      "note": "SegmentedControl keeps two to five options visible; Select folds more away."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Sort order",
+      "props": {
+        "id": "sort",
+        "label": "Sort by",
+        "value": "new",
+        "options": [
+          {
+            "value": "new",
+            "label": "Newest first"
+          },
+          {
+            "value": "old",
+            "label": "Oldest first"
+          },
+          {
+            "value": "long",
+            "label": "Longest first"
+          }
+        ]
+      },
+      "html": "<div class=\"jn-field\"><label class=\"jn-field__label\" for=\"sort\">Sort by</label><select id=\"sort\" class=\"jn-field__control jn-select\"><option value=\"new\" selected=\"\">Newest first</option><option value=\"old\">Oldest first</option><option value=\"long\">Longest first</option></select></div>"
+    }
+  ]
+}
