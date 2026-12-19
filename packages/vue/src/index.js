@@ -21,6 +21,7 @@ export { default as BottomSheet } from "./BottomSheet.vue";
 export { default as Checkbox } from "./Checkbox.vue";
 export { default as BottomBar } from "./BottomBar.vue";
 export { default as Breadcrumbs } from "./Breadcrumbs.vue";
+export { default as Stepper } from "./Stepper.vue";
 export { default as UndoToast } from "./UndoToast.vue";
 export { default as Skeleton } from "./Skeleton.vue";
 export { default as ConsentBanner } from "./ConsentBanner.vue";

@@ -67,6 +67,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [StatTile](elements/stat-tile.md) | One number with its label and a comparison, without a box around it. Only the outlier is flagged. |
 | [StatusMessage](elements/status-message.md) | A line next to what it is about, announced when its text changes: a result, or an error that needs action. |
 | [StatusTag](elements/status-tag.md) | A short state word in a thin frame: queued, running, failed, done. |
+| [Stepper](elements/stepper.md) | The steps of a wizard and where you are: a count line in words, then the steps in order, done ones checked, the current one marked. |
 | [TextField](elements/text-field.md) | A labelled input or textarea with an optional hint and error below. |
 | [ThemeSwitch](elements/theme-switch.md) | Light, dark or the system's setting, and the theme: applied to the page at once and remembered. |
 | [Timeline](elements/timeline.md) | Parallel lanes on one time axis, for example what a video says and what it only shows. Every event is a button that jumps to its start; overlapping events stack. |
@@ -310,3 +311,6 @@ Kinds: **standard** and **docs** are primary sources; **lexikon** entries are ch
 | apg-landmarks | docs | [WAI-ARIA APG: Landmark Regions](https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/) |
 | webaim-skipnav | docs | [WebAIM: "Skip Navigation" Links](https://webaim.org/techniques/skipnav/) |
 | wcag-headings-labels | standard | [WCAG 2.2 SC 2.4.6 Headings and Labels](https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html) |
+| lexikon-stepper | lexikon | [Lexikon entry Stepper, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Stepper.md) |
+| nng-wizards | docs | [Nielsen Norman Group: Wizards, Definition and Design Recommendations](https://www.nngroup.com/articles/wizards/) |
+| aria-current | standard | [WAI-ARIA 1.2: aria-current (state) with the value step](https://www.w3.org/TR/wai-aria-1.2/#aria-current) |

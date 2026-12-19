@@ -63,6 +63,7 @@ flowchart LR
     stat_tile[StatTile]
     status_message[StatusMessage]
     status_tag[StatusTag]
+    stepper[Stepper]
     text_field[TextField]
     theme_switch[ThemeSwitch]
     timeline[Timeline]
@@ -181,6 +182,9 @@ flowchart LR
   stat_tile -- pairs-with --> mark
   status_message -- alternative-to --> toast
   status_tag -- pairs-with --> progress_line
+  stepper -- alternative-to --> breadcrumbs
+  stepper -- alternative-to --> disclosure
+  stepper -- pairs-with --> button
   text_field -- pairs-with --> button
   theme_switch -- contains --> segmented_control
   timeline -- pairs-with --> mark
@@ -401,6 +405,11 @@ flowchart LR
   status_tag -.-> radius
   status_tag -.-> space
   status_tag -.-> typography
+  stepper -.-> color
+  stepper -.-> radius
+  stepper -.-> sizing
+  stepper -.-> space
+  stepper -.-> typography
   text_field -.-> color
   text_field -.-> motion
   text_field -.-> radius
@@ -550,6 +559,9 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [StatTile](elements/stat-tile.md) | pairs-with | [Mark](elements/mark.md) | A flagged tile uses the marker color as its bottom edge: the same meaning as Mark, so never flag a tile and mark text on the same screen for different reasons. |
 | [StatusMessage](elements/status-message.md) | alternative-to | [Toast](elements/toast.md) | StatusMessage stays next to its cause; Toast is a passing note. |
 | [StatusTag](elements/status-tag.md) | pairs-with | [ProgressLine](elements/progress-line.md) | The tag names the state of one item; the line shows progress of the whole set. |
+| [Stepper](elements/stepper.md) | alternative-to | [Breadcrumbs](elements/breadcrumbs.md) | Breadcrumbs for a place in a hierarchy, Stepper for a place in a flow. |
+| [Stepper](elements/stepper.md) | alternative-to | [Disclosure](elements/disclosure.md) | Disclosure sections when the order is free. |
+| [Stepper](elements/stepper.md) | pairs-with | [Button](elements/button.md) | Back and next buttons below the step, labelled with what happens ("Continue to payment"). |
 | [TextField](elements/text-field.md) | pairs-with | [Button](elements/button.md) | The submit button sits below the last field, left aligned with it. |
 | [ThemeSwitch](elements/theme-switch.md) | contains | [SegmentedControl](elements/segmented-control.md) | One for the color mode, one for the theme. |
 | [Timeline](elements/timeline.md) | pairs-with | [Mark](elements/mark.md) | The marker lane uses the same highlighter color as Mark. |
@@ -636,6 +648,7 @@ Which component uses which foundation, and through how many tokens.
 | [StatTile](elements/stat-tile.md) |  |  | 2 |  |  |  |  |  |  |  |  | 1 | 2 | 4 |
 | [StatusMessage](elements/status-message.md) |  |  | 2 |  |  |  |  |  |  | 1 |  |  | 1 | 3 |
 | [StatusTag](elements/status-tag.md) |  |  | 6 |  |  |  |  |  |  | 2 |  |  | 2 | 3 |
+| [Stepper](elements/stepper.md) |  |  | 3 |  |  |  |  |  |  | 1 |  | 1 | 2 | 2 |
 | [TextField](elements/text-field.md) |  |  | 4 |  |  |  |  |  | 2 | 1 |  | 1 | 3 | 3 |
 | [ThemeSwitch](elements/theme-switch.md) |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
 | [Timeline](elements/timeline.md) |  |  | 6 |  |  |  |  |  |  | 1 |  | 1 | 3 | 2 |
