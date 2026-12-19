@@ -101,6 +101,14 @@ export const steps = [
   [/^I press (\w+)$/, async (w, key) => { await userEvent.keyboard(`{${key}}`); }],
   [/^I press and keep holding (\w+)$/, async (w, key) => { w.key = KEYS[key]; w.keyTarget = document.activeElement; keyEvent(w.keyTarget, "keydown", w.key); }],
   [/^I let go of (\w+)$/, async (w, key) => { keyEvent(w.keyTarget, "keyup", KEYS[key]); }],
+  // As a pointer drag ends: the input gets the new value and fires input, like the browser does.
+  [/^I drag the slider "(.+)" to (\d+)$/, async (w, name, n) => {
+    const input = el(w, "slider", name);
+    // The prototype's setter, as the browser itself sets it, so React's value tracker sees a change.
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(input, n);
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+  }],
   [/^I type "(.*)" into the (\w+) "(.+)"$/, async (w, text, role, name) => { await byRole(w, role, name).fill(text); }],
   [/^focus moves away$/, async w => { document.activeElement?.blur(); }],
   // A new visit: the component and the page's theme attributes are gone, storage stays.
@@ -270,6 +278,10 @@ export const steps = [
     const current = w.mounted.target.querySelectorAll("[aria-current=step]");
     expect(current).toHaveLength(1);
     expect(current[0].querySelector(".jn-stepper__label")?.textContent.trim() ?? current[0].textContent.trim()).toBe(text);
+  }],
+  [/^the slider "(.+)" is at (\d+)$/, async (w, name, n) => { await expect.poll(() => el(w, "slider", name).value).toBe(n); }],
+  [/^the slider "(.+)" reads "(.+)"$/, async (w, name, text) => {
+    await expect.poll(() => el(w, "slider", name).getAttribute("aria-valuetext")).toBe(text);
   }],
   [/^the link "(.+)" leads to "(.+)"$/, async (w, name, href) => { expect(el(w, "link", name).getAttribute("href")).toBe(href); }],
   [/^the first link is "(.+)"$/, async (w, name) => { expect(w.mounted.target.querySelector("a")?.textContent.trim()).toBe(name); }],
