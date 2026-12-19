@@ -63,6 +63,7 @@ Source files: [react](../../packages/react/src/NavRail.jsx), [vue](../../package
 - is constrained by [Icons](icons.md): Rail icons: size and stroke, bold on the current item.
 - is constrained by [Keyboard and access](keyboard.md): Plain links in reading order; the current one has aria-current="page".
 - is constrained by [Layout and viewport](layout.md): Rail from medium windows up.
+- is constrained by [Security](security.md): safeHref() on every destination.
 - is an alternative to [BottomBar](bottom-bar.md): Same destinations; the window size decides.
 - pairs with [Breadcrumbs](breadcrumbs.md): The rail shows the top level, breadcrumbs the way down from it.
 - implements [Navigation rail](navigation-rail.md)
@@ -116,6 +117,16 @@ Feature: NavRail
   Scenario: Only the current page is marked
     Then the link "Queue" is marked as the current page
     And no other link is marked as the current page
+
+  Scenario: A javascript: URL from data never becomes a link
+    Given the NavRail with:
+      """
+      { "props": { "label": "Main", "items": [ { "href": "/", "label": "Queue", "current": true },
+                                               { "href": " JavaScript:alert(1)", "label": "Prize" } ] } }
+      """
+    Then there is a link named "Queue"
+    And there is no link named "Prize"
+    And the text "Prize" is shown
 
   Scenario: Tab reaches the links in reading order
     When I press Tab

@@ -1,3 +1,4 @@
+import { safeHref } from "@joinery/core/behaviors/url.js";
 import { cx } from "./cx.js";
 
 /**
@@ -11,7 +12,7 @@ export function BottomBar({ label, items, className, ...rest }) {
       <ul className="jn-bar__list">
         {items.map(item => (
           <li key={item.href}>
-            <a className="jn-bar__item" href={item.href} aria-current={item.current ? "page" : undefined}>
+            <a className="jn-bar__item" href={safeHref(item.href)} aria-current={item.current ? "page" : undefined}>
               {item.icon && <span className="jn-bar__icon" aria-hidden="true">{item.icon}</span>}
               <span className="jn-bar__label">{item.label}</span>
             </a>

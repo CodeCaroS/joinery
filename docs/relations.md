@@ -19,6 +19,7 @@ flowchart LR
     layout[(Layout and viewport)]
     motion[(Motion)]
     radius[(Radius)]
+    security[(Security)]
     sizing[(Sizing)]
     space[(Space)]
     typography[(Typography)]
@@ -81,6 +82,13 @@ flowchart LR
   layout -- constrains --> nav_rail
   layout -- constrains --> bottom_sheet
   layout -- constrains --> bottom_bar
+  security -- constrains --> file_upload
+  security -- constrains --> nav_rail
+  security -- constrains --> bottom_bar
+  security -- constrains --> breadcrumbs
+  security -- constrains --> pagination
+  security -- constrains --> progress_line
+  security -- constrains --> hold_button
   bottom_bar -- implements --> thumb_zone
   bottom_bar -- implements --> navigation_rail
   bottom_bar -- alternative-to --> nav_rail
@@ -310,6 +318,13 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [Layout and viewport](elements/layout.md) | constrains | [NavRail](elements/nav-rail.md) | Rail from medium windows up. |
 | [Layout and viewport](elements/layout.md) | constrains | [BottomSheet](elements/bottom-sheet.md) | dvh height, safe area, contained scrolling. |
 | [Layout and viewport](elements/layout.md) | constrains | [BottomBar](elements/bottom-bar.md) | Compact windows only. |
+| [Security](elements/security.md) | constrains | [FileUpload](elements/file-upload.md) | accept and checkFiles() help the person; the server decides. |
+| [Security](elements/security.md) | constrains | [NavRail](elements/nav-rail.md) | safeHref() on every destination. |
+| [Security](elements/security.md) | constrains | [BottomBar](elements/bottom-bar.md) | safeHref() on every destination. |
+| [Security](elements/security.md) | constrains | [Breadcrumbs](elements/breadcrumbs.md) | safeHref() on every ancestor. |
+| [Security](elements/security.md) | constrains | [Pagination](elements/pagination.md) | safeHref() on the filled template. |
+| [Security](elements/security.md) | constrains | [ProgressLine](elements/progress-line.md) | Value through the CSSOM and attr(), no style attribute. |
+| [Security](elements/security.md) | constrains | [HoldButton](elements/hold-button.md) | Duration through the CSSOM. |
 | [BottomBar](elements/bottom-bar.md) | implements | [Thumb zone](elements/thumb-zone.md) |  |
 | [BottomBar](elements/bottom-bar.md) | implements | [Navigation rail](elements/navigation-rail.md) | Its small-window half. |
 | [BottomBar](elements/bottom-bar.md) | alternative-to | [NavRail](elements/nav-rail.md) | Same destinations; the window size decides. |
@@ -382,30 +397,30 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 
 Which component uses which foundation, and through how many tokens.
 
-| Component | Anti-patterns | Color | Elevation and surfaces | Focus | Icons | Keyboard and access | Layout and viewport | Motion | Radius | Sizing | Space | Typography |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| [BottomBar](elements/bottom-bar.md) |  | 5 |  | 1 |  |  |  |  | 1 | 1 | 3 | 3 |
-| [BottomSheet](elements/bottom-sheet.md) |  | 6 |  |  |  |  |  | 4 | 3 | 1 | 6 | 2 |
-| [Breadcrumbs](elements/breadcrumbs.md) |  | 2 |  |  |  |  |  |  |  | 1 | 1 | 2 |
-| [Button](elements/button.md) |  | 4 |  |  |  |  |  | 4 | 1 | 2 | 2 | 2 |
-| [Checkbox](elements/checkbox.md) |  | 3 |  |  |  |  |  |  |  | 1 | 2 | 2 |
-| [CommandMenu](elements/command-menu.md) |  | 8 |  | 1 |  |  |  | 3 | 1 | 2 | 5 | 4 |
-| [ConfirmDialog](elements/confirm-dialog.md) |  | 4 |  |  |  |  |  | 3 | 1 |  | 5 | 2 |
-| [Dialog](elements/dialog.md) |  | 4 |  |  |  |  |  | 3 | 1 |  | 5 | 2 |
-| [Disclosure](elements/disclosure.md) |  | 1 |  |  |  |  |  | 2 |  | 1 | 2 | 1 |
-| [EmptyState](elements/empty-state.md) |  | 1 |  |  |  |  |  |  |  |  | 3 | 3 |
-| [FileUpload](elements/file-upload.md) |  | 8 |  | 2 |  |  |  | 4 | 4 | 2 | 5 | 4 |
-| [HoldButton](elements/hold-button.md) |  | 4 |  |  |  |  |  | 5 | 1 | 2 | 2 | 2 |
-| [LoadMore](elements/load-more.md) |  | 5 |  |  |  |  |  | 4 | 1 | 2 | 2 | 2 |
-| [Mark](elements/mark.md) |  | 3 |  |  |  |  |  |  | 1 |  |  |  |
-| [NavRail](elements/nav-rail.md) |  | 4 |  |  |  |  |  |  | 2 | 1 | 2 | 3 |
-| [Pagination](elements/pagination.md) |  | 3 |  |  |  |  |  |  | 1 | 2 | 2 | 1 |
-| [ProgressLine](elements/progress-line.md) |  | 2 |  |  |  |  |  | 2 | 1 | 1 |  |  |
-| [SegmentedControl](elements/segmented-control.md) |  | 4 |  |  |  |  |  | 3 | 1 | 1 | 2 | 2 |
-| [Skeleton](elements/skeleton.md) |  | 1 |  |  |  |  |  |  | 2 |  | 1 |  |
-| [StatTile](elements/stat-tile.md) |  | 2 |  |  |  |  |  |  |  | 1 | 2 | 4 |
-| [StatusTag](elements/status-tag.md) |  | 5 |  |  |  |  |  |  | 2 |  | 2 | 3 |
-| [TextField](elements/text-field.md) |  | 4 |  |  |  |  |  | 2 | 1 | 1 | 3 | 3 |
-| [ToggleSwitch](elements/toggle-switch.md) |  | 4 |  |  |  |  |  | 2 | 1 | 2 | 3 |  |
-| [Tooltip](elements/tooltip.md) |  | 3 |  |  |  |  |  | 3 | 1 |  | 2 | 3 |
-| [UndoToast](elements/undo-toast.md) |  | 2 |  | 1 |  |  |  | 3 | 2 | 1 | 5 | 1 |
+| Component | Anti-patterns | Color | Elevation and surfaces | Focus | Icons | Keyboard and access | Layout and viewport | Motion | Radius | Security | Sizing | Space | Typography |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| [BottomBar](elements/bottom-bar.md) |  | 5 |  | 1 |  |  |  |  | 1 |  | 1 | 3 | 3 |
+| [BottomSheet](elements/bottom-sheet.md) |  | 6 |  |  |  |  |  | 4 | 3 |  | 1 | 6 | 2 |
+| [Breadcrumbs](elements/breadcrumbs.md) |  | 2 |  |  |  |  |  |  |  |  | 1 | 1 | 2 |
+| [Button](elements/button.md) |  | 4 |  |  |  |  |  | 4 | 1 |  | 2 | 2 | 2 |
+| [Checkbox](elements/checkbox.md) |  | 3 |  |  |  |  |  |  |  |  | 1 | 2 | 2 |
+| [CommandMenu](elements/command-menu.md) |  | 8 |  | 1 |  |  |  | 3 | 1 |  | 2 | 5 | 4 |
+| [ConfirmDialog](elements/confirm-dialog.md) |  | 4 |  |  |  |  |  | 3 | 1 |  |  | 5 | 2 |
+| [Dialog](elements/dialog.md) |  | 4 |  |  |  |  |  | 3 | 1 |  |  | 5 | 2 |
+| [Disclosure](elements/disclosure.md) |  | 1 |  |  |  |  |  | 2 |  |  | 1 | 2 | 1 |
+| [EmptyState](elements/empty-state.md) |  | 1 |  |  |  |  |  |  |  |  |  | 3 | 3 |
+| [FileUpload](elements/file-upload.md) |  | 8 |  | 2 |  |  |  | 4 | 4 |  | 2 | 5 | 4 |
+| [HoldButton](elements/hold-button.md) |  | 4 |  |  |  |  |  | 5 | 1 |  | 2 | 2 | 2 |
+| [LoadMore](elements/load-more.md) |  | 5 |  |  |  |  |  | 4 | 1 |  | 2 | 2 | 2 |
+| [Mark](elements/mark.md) |  | 3 |  |  |  |  |  |  | 1 |  |  |  |  |
+| [NavRail](elements/nav-rail.md) |  | 4 |  |  |  |  |  |  | 2 |  | 1 | 2 | 3 |
+| [Pagination](elements/pagination.md) |  | 3 |  |  |  |  |  |  | 1 |  | 2 | 2 | 1 |
+| [ProgressLine](elements/progress-line.md) |  | 2 |  |  |  |  |  | 2 | 1 |  | 1 |  |  |
+| [SegmentedControl](elements/segmented-control.md) |  | 4 |  |  |  |  |  | 3 | 1 |  | 1 | 2 | 2 |
+| [Skeleton](elements/skeleton.md) |  | 1 |  |  |  |  |  |  | 2 |  |  | 1 |  |
+| [StatTile](elements/stat-tile.md) |  | 2 |  |  |  |  |  |  |  |  | 1 | 2 | 4 |
+| [StatusTag](elements/status-tag.md) |  | 5 |  |  |  |  |  |  | 2 |  |  | 2 | 3 |
+| [TextField](elements/text-field.md) |  | 4 |  |  |  |  |  | 2 | 1 |  | 1 | 3 | 3 |
+| [ToggleSwitch](elements/toggle-switch.md) |  | 4 |  |  |  |  |  | 2 | 1 |  | 2 | 3 |  |
+| [Tooltip](elements/tooltip.md) |  | 3 |  |  |  |  |  | 3 | 1 |  |  | 2 | 3 |
+| [UndoToast](elements/undo-toast.md) |  | 2 |  | 1 |  |  |  | 3 | 2 |  | 1 | 5 | 1 |

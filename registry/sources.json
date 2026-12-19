@@ -754,5 +754,70 @@
     "kind": "docs",
     "title": "WAI-ARIA Authoring Practices: Date Picker Dialog example",
     "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/"
+  },
+  "owasp-top10-2025": {
+    "kind": "standard",
+    "title": "OWASP Top 10:2025",
+    "url": "https://top10.owasp.org/2025/"
+  },
+  "lexikon-xss": {
+    "kind": "lexikon",
+    "title": "Lexikon entry XSS, after the OWASP cheat sheet",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/Sicherheit/XSS.md"
+  },
+  "owasp-xss": {
+    "kind": "docs",
+    "title": "OWASP Cheat Sheet Series: Cross Site Scripting Prevention",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"
+  },
+  "lexikon-csp": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Content Security Policy, after MDN",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/Sicherheit/Content%20Security%20Policy.md"
+  },
+  "mdn-csp": {
+    "kind": "docs",
+    "title": "MDN: Content Security Policy (CSP), strict CSP, nonces and hashes",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP"
+  },
+  "mdn-attr": {
+    "kind": "docs",
+    "title": "MDN: attr() with type()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/attr"
+  },
+  "lexikon-exposed-uploads": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Exposed Uploads, after the OWASP File Upload cheat sheet",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/Sicherheit/Exposed%20Uploads.md"
+  },
+  "lexikon-package-manager": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Package Manager",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/Sicherheit/Package%20Manager.md"
+  },
+  "owasp-dependencies": {
+    "kind": "docs",
+    "title": "OWASP Cheat Sheet Series: Vulnerable Dependency Management",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html"
+  },
+  "lexikon-secrets": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Secrets-Management",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/Sicherheit/Secrets-Management.md"
+  },
+  "github-actions-hardening": {
+    "kind": "docs",
+    "title": "GitHub Docs: Security hardening for GitHub Actions (pin actions to a full commit SHA, least-privilege GITHUB_TOKEN)",
+    "url": "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions"
+  },
+  "npm-provenance": {
+    "kind": "docs",
+    "title": "npm Docs: Generating provenance statements",
+    "url": "https://docs.npmjs.com/generating-provenance-statements"
+  },
+  "whatwg-url-scheme": {
+    "kind": "standard",
+    "title": "WHATWG URL Standard: the parser strips leading C0 controls and spaces and removes tabs and newlines",
+    "url": "https://url.spec.whatwg.org/#concept-basic-url-parser"
   }
 }

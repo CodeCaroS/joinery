@@ -55,7 +55,7 @@
         "label": "Queue",
         "value": 40
       },
-      "html": "<div class=\"jn-progress\" role=\"progressbar\" aria-label=\"Queue\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"40\" style=\"--jn-progress:40%\"><span class=\"jn-progress__fill\"></span></div>"
+      "html": "<div class=\"jn-progress\" role=\"progressbar\" aria-label=\"Queue\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"40\"><span class=\"jn-progress__fill\"></span></div>"
     },
     {
       "name": "Unknown",

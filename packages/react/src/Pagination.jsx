@@ -1,4 +1,5 @@
 import { pageWindow, fill } from "@joinery/core/behaviors/pages.js";
+import { safeHref } from "@joinery/core/behaviors/url.js";
 import { cx } from "./cx.js";
 
 export const PAGINATION_TEXTS = { label: "Pages", previous: "Previous", next: "Next", page: "Page {page}" };
@@ -14,7 +15,7 @@ export function Pagination({ page = 1, count = 1, href, around = 1, texts, onCha
     const common = { className: "jn-pagination__link", ...extra };
     if (off) return <span {...common} role="link" aria-disabled="true">{content}</span>;
     return href
-      ? <a {...common} href={fill(href, { page: n })}>{content}</a>
+      ? <a {...common} href={safeHref(fill(href, { page: n }))}>{content}</a>
       : <button {...common} type="button" onClick={() => onChange?.(n)}>{content}</button>;
   };
   return (

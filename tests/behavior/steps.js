@@ -17,6 +17,7 @@ const reported = (w, type) => w.mounted.events.filter(e => e.type === type);
 export const steps = [
   // Given
   [/^the (\w+) with:$/, async (w, name, doc) => {
+    w.mounted?.destroy(); // a scenario's own Given replaces the Background's component
     w.mounted = await mountComponent(w.framework, name, JSON.parse(doc));
   }],
   [/^the window is (\d+) px wide$/, async (w, px) => { await page.viewport(Number(px), 896); w.resized = true; }],
@@ -176,6 +177,13 @@ export const steps = [
   }],
   [/^the progressbar "(.+)" reports (\d+)$/, async (w, name, n) => {
     await expect.poll(() => el(w, "progressbar", name).getAttribute("aria-valuenow")).toBe(n);
+  }],
+  [/^the progressbar "(.+)" is filled to (\d+)%$/, async (w, name, n) => {
+    // Set through the CSSOM, never as a style attribute in the markup (strict CSP).
+    await expect.poll(() => getComputedStyle(el(w, "progressbar", name)).getPropertyValue("--jn-progress").trim()).toBe(`${n}%`);
+  }],
+  [/^the progressbar "(.+)" has no fill value$/, async (w, name) => {
+    expect(el(w, "progressbar", name).style.getPropertyValue("--jn-progress")).toBe("");
   }],
   [/^the progressbar "(.+)" reports no value$/, async (w, name) => {
     await expect.poll(() => el(w, "progressbar", name).hasAttribute("aria-valuenow")).toBe(false);

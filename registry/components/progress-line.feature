@@ -7,8 +7,10 @@ Feature: ProgressLine
       { "props": { "label": "Queue", "value": 40 } }
       """
     Then the progressbar "Queue" reports 40
+    And the progressbar "Queue" is filled to 40%
     When the app sets "value" to 75
     Then the progressbar "Queue" reports 75
+    And the progressbar "Queue" is filled to 75%
 
   Scenario: Values outside 0 to 100 are clamped
     Given the ProgressLine with:
@@ -23,3 +25,4 @@ Feature: ProgressLine
       { "props": { "label": "Loading" } }
       """
     Then the progressbar "Loading" reports no value
+    And the progressbar "Loading" has no fill value

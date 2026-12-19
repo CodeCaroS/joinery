@@ -3,6 +3,7 @@
 // buttons and "change" carries the page number. The current page has aria-current="page".
 import { computed } from "vue";
 import { pageWindow, fill } from "@joinery/core/behaviors/pages.js";
+import { safeHref } from "@joinery/core/behaviors/url.js";
 const TEXTS = { label: "Pages", previous: "Previous", next: "Next", page: "Page {page}" };
 const props = defineProps({ page: { type: Number, default: 1 }, count: { type: Number, default: 1 }, href: String,
   around: { type: Number, default: 1 }, texts: Object });
@@ -10,7 +11,7 @@ const emit = defineEmits(["change"]);
 const t = computed(() => ({ ...TEXTS, ...props.texts }));
 const items = computed(() => pageWindow(props.page, props.count, props.around).map((n, i) => (n === "gap" ? { gap: true, key: `gap${i}` } : { n, key: n })));
 const off = n => n < 1 || n > props.count;
-const url = n => fill(props.href, { page: n });
+const url = n => safeHref(fill(props.href, { page: n }));
 </script>
 
 <template>

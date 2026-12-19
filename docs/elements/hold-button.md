@@ -65,6 +65,7 @@ Source files: [react](../../packages/react/src/HoldButton.jsx), [vue](../../pack
 ## Relations
 
 - is constrained by [Keyboard and access](keyboard.md): Holding Space or Enter does what holding the pointer does; letting go or losing focus cancels.
+- is constrained by [Security](security.md): Duration through the CSSOM.
 - is an alternative to [ConfirmDialog](confirm-dialog.md): HoldButton when one rare destructive button needs friction without a dialog; ConfirmDialog when the consequence needs words.
 - extends [Button](button.md): Uses the danger variant of Button and adds the hold behavior.
 - implements [Hold to confirm](hold-to-confirm.md)
@@ -173,7 +174,7 @@ Every example is rendered by React, Vue and Svelte in `tests/parity.test.js` and
 ```
 
 ```html
-<button type="button" class="jn-button jn-button--danger jn-hold" data-state="idle" style="--jn-hold-duration:1500ms"><span class="jn-hold__fill" aria-hidden="true"></span><span class="jn-button__label">Delete all</span><span class="jn-sr">Press and hold to confirm.</span></button>
+<button type="button" class="jn-button jn-button--danger jn-hold" data-state="idle"><span class="jn-hold__fill" aria-hidden="true"></span><span class="jn-button__label">Delete all</span><span class="jn-sr">Press and hold to confirm.</span></button>
 ```
 
 ## Sources

@@ -1,3 +1,4 @@
+import { safeHref } from "@joinery/core/behaviors/url.js";
 import { cx } from "./cx.js";
 
 /**
@@ -10,7 +11,7 @@ export function NavRail({ label, items, className, ...rest }) {
       <ul className="jn-rail__list">
         {items.map(item => (
           <li key={item.href}>
-            <a className="jn-rail__item" href={item.href} aria-current={item.current ? "page" : undefined}>
+            <a className="jn-rail__item" href={safeHref(item.href)} aria-current={item.current ? "page" : undefined}>
               {item.icon && <span className="jn-rail__icon" aria-hidden="true">{item.icon}</span>}
               <span className="jn-rail__label">{item.label}</span>
             </a>

@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createHold, HOLD_KEYS } from "@joinery/core/behaviors/hold.js";
+import { setVar } from "@joinery/core/behaviors/css-var.js";
 import { cx } from "./cx.js";
 
 /** Hold-to-confirm for destructive actions. onConfirm runs once the button was held for `duration` ms. */
@@ -13,14 +14,16 @@ export function HoldButton({ duration = 1200, onConfirm, hint = "Press and hold 
     hold.current = createHold({ duration, onChange: setState, onConfirm: () => confirm.current?.() });
   }
   useEffect(() => () => hold.current.destroy(), []);
+  const el = useRef(null);
+  useLayoutEffect(() => setVar(el.current, "--jn-hold-duration", `${duration}ms`), [duration]);
   const h = hold.current;
   return (
     <button
       {...rest}
+      ref={el}
       type="button"
       className={cx("jn-button", "jn-button--danger", "jn-hold", className)}
       data-state={state}
-      style={{ "--jn-hold-duration": `${duration}ms` }}
       onPointerDown={event => { event.currentTarget.setPointerCapture?.(event.pointerId); h.start(); }}
       onPointerUp={() => h.cancel()}
       onPointerCancel={() => h.cancel()}

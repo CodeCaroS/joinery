@@ -1,0 +1,145 @@
+{
+  "id": "security",
+  "kind": "foundation",
+  "name": "Security",
+  "summary": "What a component library can do about the OWASP Top 10:2025: render data as text, let only navigating URLs into links, work under a strict Content Security Policy, help but never replace server checks for uploads, and keep its own supply chain pinned and audited.",
+  "tokenGroups": [],
+  "rules": [
+    {
+      "text": "Data is rendered as text through the framework's escaping. No component uses an HTML sink (innerHTML, outerHTML, insertAdjacentHTML, document.write, dangerouslySetInnerHTML, v-html, {@html}) or builds code from strings (eval, new Function, string timers). A check enforces it.",
+      "sources": [
+        "owasp-xss",
+        "lexikon-xss",
+        "owasp-top10-2025"
+      ]
+    },
+    {
+      "text": "Links that come from props (NavRail, BottomBar, Breadcrumbs, Pagination) pass safeHref(): relative URLs and http, https, mailto and tel stay; javascript:, data:, vbscript: and the rest become no href at all. Control characters and spaces are removed before the scheme is read, like browsers do.",
+      "sources": [
+        "owasp-xss",
+        "whatwg-url-scheme"
+      ]
+    },
+    {
+      "text": "Components work under a strict CSP: script-src with nonces or hashes, style-src without 'unsafe-inline', object-src 'none', base-uri 'none', frame-ancestors 'none'. They render no style attributes and no inline event handlers; custom properties are set through the CSSOM (setVar() in behaviors/css-var.js), which a CSP does not block. A check enforces it.",
+      "sources": [
+        "lexikon-csp",
+        "mdn-csp"
+      ]
+    },
+    {
+      "text": "ProgressLine reads its value from aria-valuenow with typed attr() where supported, so server-rendered pages show the fill before script runs without a style attribute.",
+      "sources": [
+        "mdn-attr"
+      ]
+    },
+    {
+      "text": "CSP is defense in depth, not the main protection: escaping comes first. Recommended headers for pages that use joinery: Content-Security-Policy as above, X-Content-Type-Options: nosniff, and HSTS on HTTPS.",
+      "sources": [
+        "lexikon-xss",
+        "lexikon-csp"
+      ]
+    },
+    {
+      "text": "FileUpload's accept is a hint for the file dialog; dropped files bypass it. checkFiles() in behaviors/upload.js sorts files by type and size for a clear message. The server checks again and decides: extension allowlist, type by content (not the Content-Type sent), size limits, a new storage name, storage outside the web root, no execute rights.",
+      "sources": [
+        "lexikon-exposed-uploads",
+        "owasp-file-upload",
+        "owasp-input-validation"
+      ]
+    },
+    {
+      "text": "Supply chain: npm ci from the committed lockfile, npm audit in CI, Dependabot for npm and GitHub Actions, actions pinned to full commit SHAs, the workflow token read-only. Packages are published with npm provenance (#6).",
+      "sources": [
+        "lexikon-package-manager",
+        "owasp-dependencies",
+        "github-actions-hardening",
+        "npm-provenance"
+      ]
+    },
+    {
+      "text": "No secrets in the repository, the examples or the docs; CI needs none to verify.",
+      "sources": [
+        "lexikon-secrets"
+      ]
+    },
+    {
+      "text": "Vulnerabilities are reported privately as SECURITY.md describes, not in public issues.",
+      "sources": [
+        "owasp-dependencies"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "html-sinks",
+      "number": 1,
+      "text": "HTML sinks and code from strings",
+      "status": "never",
+      "reason": "Data is rendered as text; a sink turns it into markup or code (XSS).",
+      "source": "innerHTML|outerHTML|insertAdjacentHTML|document\\.write|dangerouslySetInnerHTML|v-html|\\{@html|\\beval\\(|new Function\\(|set(Timeout|Interval)\\(\\s*[\"'`]"
+    },
+    {
+      "id": "style-attributes",
+      "number": 2,
+      "text": "style attributes in components or examples",
+      "status": "never",
+      "reason": "A strict CSP blocks them; set custom properties with setVar().",
+      "source": "\\bstyle=\\{|:style=|\\bstyle:[\\w-]|\\bstyle=\"",
+      "html": "\\sstyle=\""
+    },
+    {
+      "id": "unsafe-urls",
+      "number": 3,
+      "text": "javascript:, data: or vbscript: URLs and inline handlers in examples",
+      "status": "never",
+      "reason": "Examples are copied; they must not show code in URLs or attributes.",
+      "html": "(javascript|vbscript|data):|\\son[a-z]+=\""
+    },
+    {
+      "id": "raw-href",
+      "number": 4,
+      "text": "A link href straight from data",
+      "status": "never",
+      "reason": "hrefs from props go through safeHref().",
+      "source": "href=\\{item\\.href\\}|:href=\"item\\.href\""
+    }
+  ],
+  "relations": [
+    {
+      "type": "constrains",
+      "target": "file-upload",
+      "note": "accept and checkFiles() help the person; the server decides."
+    },
+    {
+      "type": "constrains",
+      "target": "nav-rail",
+      "note": "safeHref() on every destination."
+    },
+    {
+      "type": "constrains",
+      "target": "bottom-bar",
+      "note": "safeHref() on every destination."
+    },
+    {
+      "type": "constrains",
+      "target": "breadcrumbs",
+      "note": "safeHref() on every ancestor."
+    },
+    {
+      "type": "constrains",
+      "target": "pagination",
+      "note": "safeHref() on the filled template."
+    },
+    {
+      "type": "constrains",
+      "target": "progress-line",
+      "note": "Value through the CSSOM and attr(), no style attribute."
+    },
+    {
+      "type": "constrains",
+      "target": "hold-button",
+      "note": "Duration through the CSSOM."
+    }
+  ]
+}

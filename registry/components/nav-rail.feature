@@ -17,6 +17,16 @@ Feature: NavRail
     Then the link "Queue" is marked as the current page
     And no other link is marked as the current page
 
+  Scenario: A javascript: URL from data never becomes a link
+    Given the NavRail with:
+      """
+      { "props": { "label": "Main", "items": [ { "href": "/", "label": "Queue", "current": true },
+                                               { "href": " JavaScript:alert(1)", "label": "Prize" } ] } }
+      """
+    Then there is a link named "Queue"
+    And there is no link named "Prize"
+    And the text "Prize" is shown
+
   Scenario: Tab reaches the links in reading order
     When I press Tab
     Then the link "Queue" is focused
