@@ -69,6 +69,7 @@ Source files: [react](../../packages/react/src/Button.jsx), [vue](../../packages
 
 ## Relations
 
+- is used inside [Card](card.md): Actions are small Buttons.
 - is used inside [ConfirmDialog](confirm-dialog.md): A secondary Button for the safe outcome, a danger Button for the risky one.
 - is used inside [ConsentBanner](consent-banner.md)
 - is used inside [CopyButton](copy-button.md): The trigger is a Button.

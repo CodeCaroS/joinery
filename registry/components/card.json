@@ -1,0 +1,197 @@
+{
+  "id": "card",
+  "kind": "component",
+  "name": "Card",
+  "status": "stable",
+  "summary": "One item of a collection with its picture, title, meta line and a few actions. The title is the link and covers the card; actions stay usable above it.",
+  "whenToUse": "Collections people scan by picture: videos, documents, products. Several in a jn-card-grid list.",
+  "whenNotToUse": "Lists people read or compare line by line (ListRow or a table), a single item on its own page, or content that needs a box to stand out (it doesn't: space does that).",
+  "css": [
+    "components/card.css"
+  ],
+  "anatomy": [
+    {
+      "part": "jn-card",
+      "role": "<article>, labelled by its title. --portrait and --square change the picture's ratio."
+    },
+    {
+      "part": "jn-card__media",
+      "role": "The picture area, 16:9 by default, soft background while loading."
+    },
+    {
+      "part": "jn-card__image",
+      "role": "<img>, lazy, alt \"\" by default: the title names the item."
+    },
+    {
+      "part": "jn-card__empty",
+      "role": "\"No preview\" when there is no picture: a plain word, no pattern."
+    },
+    {
+      "part": "jn-card__duration",
+      "role": "Duration on the picture, with a hidden \"Duration\" before it."
+    },
+    {
+      "part": "jn-card__title",
+      "role": "The heading (level, default 3)."
+    },
+    {
+      "part": "jn-card__link",
+      "role": "The only link; its ::after covers the card so the picture opens it too."
+    },
+    {
+      "part": "jn-card__meta",
+      "role": "One quiet line: channel, date, size."
+    },
+    {
+      "part": "jn-card__body",
+      "role": "Optional content above the link layer, selectable."
+    },
+    {
+      "part": "jn-card__actions",
+      "role": "A few small Buttons or a CopyButton, above the link layer."
+    },
+    {
+      "part": "jn-card-grid",
+      "role": "<ul> that lays cards out in columns of at least 14rem; one <li> per card."
+    },
+    {
+      "part": "jn-sr",
+      "role": "\"Duration\", for screen readers."
+    }
+  ],
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "description": "Required; the title id is derived from it."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "description": "The item's name, the link text."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "description": "Where the card goes; passes safeHref."
+    },
+    {
+      "name": "image",
+      "type": "{ src, alt? }",
+      "description": "The picture; without it emptyText shows."
+    },
+    {
+      "name": "duration",
+      "type": "string",
+      "description": "\"1:25\", shown on the picture."
+    },
+    {
+      "name": "durationLabel",
+      "type": "string",
+      "default": "\"Duration\"",
+      "description": "Read before the duration."
+    },
+    {
+      "name": "meta",
+      "type": "string",
+      "description": "One quiet line below the title."
+    },
+    {
+      "name": "level",
+      "type": "number",
+      "default": "3",
+      "description": "Heading level of the title."
+    },
+    {
+      "name": "ratio",
+      "type": "\"landscape\" | \"portrait\" | \"square\"",
+      "default": "\"landscape\"",
+      "description": "Picture ratio: 16:9, 3:4 or 1:1."
+    },
+    {
+      "name": "emptyText",
+      "type": "string",
+      "default": "\"No preview\"",
+      "description": "Shown without a picture."
+    },
+    {
+      "name": "actions",
+      "type": "content",
+      "description": "React: actions prop, Vue: #actions slot, Svelte: actions snippet."
+    },
+    {
+      "name": "children / default slot",
+      "type": "content",
+      "description": "Optional body, e.g. found text."
+    }
+  ],
+  "states": [
+    "with picture",
+    "no preview"
+  ],
+  "a11y": [
+    "One link per card, named by the title: screen readers don't hear the whole card read as a link.",
+    "The focus ring goes around the whole card, the area the link covers.",
+    "Body and actions sit above the link layer, so text stays selectable and buttons work."
+  ],
+  "rules": [
+    {
+      "text": "A card groups the information about one item; in a collection, cards are scanned by picture and title.",
+      "sources": [
+        "nng-cards"
+      ]
+    },
+    {
+      "text": "Make the title the link and stretch its click area over the card, instead of wrapping the card in a link.",
+      "sources": [
+        "inclusive-cards",
+        "roselli-block-links"
+      ]
+    },
+    {
+      "text": "No border or box: the card sits on the page.",
+      "sources": [
+        "lexikon-ai-slop"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "contains",
+      "target": "button",
+      "note": "Actions are small Buttons."
+    },
+    {
+      "type": "pairs-with",
+      "target": "filter-bar",
+      "note": "A FilterBar above a jn-card-grid narrows the collection."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Video with picture",
+      "props": {
+        "id": "v42",
+        "title": "Why CSS has no parent selector",
+        "href": "/result/42",
+        "image": {
+          "src": "/media/42.jpg"
+        },
+        "duration": "1:25",
+        "meta": "@aniakubow · 3 days ago"
+      },
+      "html": "<article class=\"jn-card\" aria-labelledby=\"v42-title\"><div class=\"jn-card__media\"><img class=\"jn-card__image\" src=\"/media/42.jpg\" alt=\"\" loading=\"lazy\" decoding=\"async\"/><span class=\"jn-card__duration\"><span class=\"jn-sr\">Duration </span>1:25</span></div><h3 class=\"jn-card__title\" id=\"v42-title\"><a class=\"jn-card__link\" href=\"/result/42\">Why CSS has no parent selector</a></h3><p class=\"jn-card__meta\">@aniakubow · 3 days ago</p></article>"
+    },
+    {
+      "name": "No preview, portrait",
+      "props": {
+        "id": "v43",
+        "title": "Five shortcuts for faster Git",
+        "href": "/result/43",
+        "ratio": "portrait",
+        "meta": "@thehypekevin"
+      },
+      "html": "<article class=\"jn-card jn-card--portrait\" aria-labelledby=\"v43-title\"><div class=\"jn-card__media\"><span class=\"jn-card__empty\">No preview</span></div><h3 class=\"jn-card__title\" id=\"v43-title\"><a class=\"jn-card__link\" href=\"/result/43\">Five shortcuts for faster Git</a></h3><p class=\"jn-card__meta\">@thehypekevin</p></article>"
+    }
+  ]
+}

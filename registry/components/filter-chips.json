@@ -1,0 +1,178 @@
+{
+  "id": "filter-chips",
+  "kind": "component",
+  "name": "FilterChips",
+  "status": "stable",
+  "summary": "Toggle buttons that narrow a list, one per option, with an optional count. Square-cornered, and a pressed chip carries a check mark.",
+  "whenToUse": "Narrowing a collection by tags or categories, several at once, with the choice visible.",
+  "whenNotToUse": "One choice out of a few (SegmentedControl or Select), main actions (Button), status (StatusTag) or decoration (anti-pattern 1).",
+  "css": [
+    "components/button.css",
+    "components/filter-chips.css"
+  ],
+  "behavior": "packages/core/behaviors/chips.js",
+  "model": "value",
+  "anatomy": [
+    {
+      "part": "jn-chips",
+      "role": "role=group, labelled by its label; data-visible when it folds."
+    },
+    {
+      "part": "jn-chips__label",
+      "role": "The group's visible name."
+    },
+    {
+      "part": "jn-chips__list",
+      "role": "<ul> of chips; folded ones are hidden."
+    },
+    {
+      "part": "jn-chip",
+      "role": "<button aria-pressed>, filled with a check mark when pressed."
+    },
+    {
+      "part": "jn-chip__label",
+      "role": "The option's name."
+    },
+    {
+      "part": "jn-chip__count",
+      "role": "Optional number of items, part of the button's name."
+    },
+    {
+      "part": "jn-chips__more",
+      "role": "A small quiet Button, \"Show n more\" / \"Show fewer\", aria-expanded."
+    }
+  ],
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "description": "Required; label and list ids are derived from it."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": "Names the group, e.g. \"Tags\"."
+    },
+    {
+      "name": "options",
+      "type": "{ value, label, count? }[]",
+      "description": "The chips, in the order shown."
+    },
+    {
+      "name": "value",
+      "type": "string[]",
+      "default": "[]",
+      "description": "Chosen values. React: value + onChange(values), Vue: v-model, Svelte: bind:value."
+    },
+    {
+      "name": "visible",
+      "type": "number",
+      "default": "all",
+      "description": "How many show before the rest fold behind \"Show n more\". Chosen chips always show."
+    },
+    {
+      "name": "texts",
+      "type": "{ more, less }",
+      "description": "\"Show {n} more\" and \"Show fewer\" by default."
+    }
+  ],
+  "events": [
+    {
+      "name": "change",
+      "description": "The new array of values, in the order of the options."
+    }
+  ],
+  "states": [
+    "off",
+    "on",
+    "folded",
+    "expanded"
+  ],
+  "a11y": [
+    "Each chip is a toggle button: aria-pressed says whether it is on.",
+    "The check mark has empty alternative text, so it is not read; the pressed state is.",
+    "Chips are at least 24 px high with 8 px between them (WCAG 2.5.8)."
+  ],
+  "rules": [
+    {
+      "text": "Filter chips narrow content from a set of options; input chips stand for something the user entered.",
+      "sources": [
+        "lexikon-chips",
+        "android-chip"
+      ]
+    },
+    {
+      "text": "Filter chips are toggles: they need a pressed state for screen readers (aria-pressed).",
+      "sources": [
+        "lexikon-chips",
+        "apg-button"
+      ]
+    },
+    {
+      "text": "Not for main actions or status, and never pill-shaped.",
+      "sources": [
+        "lexikon-chips",
+        "lexikon-ai-slop"
+      ]
+    },
+    {
+      "text": "State is not told by color alone: pressed chips are filled and carry a check mark.",
+      "sources": [
+        "wcag-use-of-color"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "segmented-control",
+      "note": "SegmentedControl for one choice of a few; FilterChips for several at once."
+    },
+    {
+      "type": "alternative-to",
+      "target": "checkbox",
+      "note": "Checkboxes in a form; chips above a list that changes as you press."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Tags with counts, folded",
+      "props": {
+        "id": "tags",
+        "label": "Tags",
+        "value": [
+          "css"
+        ],
+        "visible": 3,
+        "options": [
+          {
+            "value": "css",
+            "label": "CSS",
+            "count": 12
+          },
+          {
+            "value": "git",
+            "label": "Git",
+            "count": 7
+          },
+          {
+            "value": "ai",
+            "label": "AI",
+            "count": 31
+          },
+          {
+            "value": "a11y",
+            "label": "Accessibility",
+            "count": 4
+          },
+          {
+            "value": "sql",
+            "label": "SQL",
+            "count": 2
+          }
+        ]
+      },
+      "html": "<div class=\"jn-chips\" role=\"group\" aria-labelledby=\"tags-label\" data-visible=\"3\"><span class=\"jn-chips__label\" id=\"tags-label\">Tags</span><ul class=\"jn-chips__list\" id=\"tags-list\"><li><button type=\"button\" class=\"jn-chip\" aria-pressed=\"true\" data-value=\"css\"><span class=\"jn-chip__label\">CSS</span><span class=\"jn-chip__count\">12</span></button></li><li><button type=\"button\" class=\"jn-chip\" aria-pressed=\"false\" data-value=\"git\"><span class=\"jn-chip__label\">Git</span><span class=\"jn-chip__count\">7</span></button></li><li><button type=\"button\" class=\"jn-chip\" aria-pressed=\"false\" data-value=\"ai\"><span class=\"jn-chip__label\">AI</span><span class=\"jn-chip__count\">31</span></button></li><li hidden=\"\"><button type=\"button\" class=\"jn-chip\" aria-pressed=\"false\" data-value=\"a11y\"><span class=\"jn-chip__label\">Accessibility</span><span class=\"jn-chip__count\">4</span></button></li><li hidden=\"\"><button type=\"button\" class=\"jn-chip\" aria-pressed=\"false\" data-value=\"sql\"><span class=\"jn-chip__label\">SQL</span><span class=\"jn-chip__count\">2</span></button></li></ul><button type=\"button\" class=\"jn-button jn-button--quiet jn-button--small jn-chips__more\" aria-expanded=\"false\" aria-controls=\"tags-list\" data-more=\"Show {n} more\" data-less=\"Show fewer\"><span class=\"jn-button__label\">Show 2 more</span></button></div>"
+    }
+  ]
+}

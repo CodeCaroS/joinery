@@ -112,7 +112,7 @@
           "number": 1,
           "text": "Tags and pills",
           "status": "limited",
-          "reason": "Only StatusTag for a state that changes, and Badge as a square-cornered count or a dot. No decorative tags, no pill-shaped buttons or badges."
+          "reason": "Only StatusTag for a state that changes, Badge as a square-cornered count or a dot, and square-cornered filter and input chips that do something. No decorative tags, no pill-shaped buttons or badges."
         },
         {
           "id": "italics",
@@ -1291,6 +1291,139 @@
       ]
     },
     {
+      "id": "active-filters",
+      "kind": "component",
+      "name": "ActiveFilters",
+      "status": "stable",
+      "summary": "What narrows the list right now: one input chip per filter with its own remove button, and \"Clear filters\".",
+      "whenToUse": "Above a filtered list, when filters come from several controls or from the URL and people need to see and undo them.",
+      "whenNotToUse": "A single filter that is visible in its own control already.",
+      "css": [
+        "components/button.css",
+        "components/filter-chips.css",
+        "components/active-filters.css"
+      ],
+      "behavior": "packages/core/behaviors/chips.js",
+      "anatomy": [
+        {
+          "part": "jn-active-filters",
+          "role": "role=group labelled \"Active filters\"; rendered only with items."
+        },
+        {
+          "part": "jn-chip",
+          "role": "An input chip (jn-chip--input): the filter's name and a remove button."
+        },
+        {
+          "part": "jn-chip__remove",
+          "role": "<button> named \"Remove {label}\", at least 24 px."
+        },
+        {
+          "part": "jn-active-filters__clear",
+          "role": "A small quiet Button that removes all."
+        }
+      ],
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Required; the label id is derived from it."
+        },
+        {
+          "name": "items",
+          "type": "{ id, label }[]",
+          "description": "The active filters."
+        },
+        {
+          "name": "texts",
+          "type": "{ active, remove, clear }",
+          "description": "\"Active filters\", \"Remove {label}\", \"Clear filters\" by default."
+        }
+      ],
+      "events": [
+        {
+          "name": "remove",
+          "description": "The filter's id. React: onRemove, Vue: @remove, Svelte: onremove."
+        },
+        {
+          "name": "clear",
+          "description": "Remove all. React: onClear, Vue: @clear, Svelte: onclear."
+        }
+      ],
+      "states": [
+        "with filters",
+        "none (not rendered)"
+      ],
+      "a11y": [
+        "Every remove button names what it removes.",
+        "After a removal, focus moves to the next remove button, or to Clear, never to the page start."
+      ],
+      "rules": [
+        {
+          "text": "Input chips need a remove control that keyboard and screen-reader users can reach.",
+          "sources": [
+            "lexikon-chips",
+            "wcag-keyboard"
+          ]
+        },
+        {
+          "text": "Removing an element must not throw focus to the page start.",
+          "sources": [
+            "wcag-focus-order"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "pairs-with",
+          "target": "filter-chips",
+          "note": "FilterChips set filters; ActiveFilters shows and removes them."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Two filters",
+          "props": {
+            "id": "active",
+            "items": [
+              {
+                "id": "css",
+                "label": "CSS"
+              },
+              {
+                "id": "unread",
+                "label": "Not read"
+              }
+            ]
+          },
+          "html": "<div class=\"jn-active-filters\" role=\"group\" aria-labelledby=\"active-label\"><span class=\"jn-chips__label\" id=\"active-label\">Active filters</span><ul class=\"jn-chips__list\"><li><span class=\"jn-chip jn-chip--input\"><span class=\"jn-chip__label\">CSS</span><button type=\"button\" class=\"jn-chip__remove\" aria-label=\"Remove CSS\" data-id=\"css\"><span aria-hidden=\"true\">✕</span></button></span></li><li><span class=\"jn-chip jn-chip--input\"><span class=\"jn-chip__label\">Not read</span><button type=\"button\" class=\"jn-chip__remove\" aria-label=\"Remove Not read\" data-id=\"unread\"><span aria-hidden=\"true\">✕</span></button></span></li></ul><button type=\"button\" class=\"jn-button jn-button--quiet jn-button--small jn-active-filters__clear\"><span class=\"jn-button__label\">Clear filters</span></button></div>"
+        }
+      ],
+      "file": "registry/components/active-filters.json",
+      "tokens": [
+        "space-2",
+        "size-target",
+        "space-3",
+        "weight-bold",
+        "color-ink",
+        "radius-m",
+        "color-paper",
+        "motion-fast",
+        "motion-ease",
+        "color-soft",
+        "weight-regular",
+        "color-error",
+        "size-target-min",
+        "space-1",
+        "text-s",
+        "size-line",
+        "motion-slow",
+        "motion-press",
+        "leading-tight",
+        "color-quiet",
+        "radius-s"
+      ]
+    },
+    {
       "id": "badge",
       "kind": "component",
       "name": "Badge",
@@ -2069,6 +2202,222 @@
         "size-line",
         "motion-slow",
         "motion-press"
+      ]
+    },
+    {
+      "id": "card",
+      "kind": "component",
+      "name": "Card",
+      "status": "stable",
+      "summary": "One item of a collection with its picture, title, meta line and a few actions. The title is the link and covers the card; actions stay usable above it.",
+      "whenToUse": "Collections people scan by picture: videos, documents, products. Several in a jn-card-grid list.",
+      "whenNotToUse": "Lists people read or compare line by line (ListRow or a table), a single item on its own page, or content that needs a box to stand out (it doesn't: space does that).",
+      "css": [
+        "components/card.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-card",
+          "role": "<article>, labelled by its title. --portrait and --square change the picture's ratio."
+        },
+        {
+          "part": "jn-card__media",
+          "role": "The picture area, 16:9 by default, soft background while loading."
+        },
+        {
+          "part": "jn-card__image",
+          "role": "<img>, lazy, alt \"\" by default: the title names the item."
+        },
+        {
+          "part": "jn-card__empty",
+          "role": "\"No preview\" when there is no picture: a plain word, no pattern."
+        },
+        {
+          "part": "jn-card__duration",
+          "role": "Duration on the picture, with a hidden \"Duration\" before it."
+        },
+        {
+          "part": "jn-card__title",
+          "role": "The heading (level, default 3)."
+        },
+        {
+          "part": "jn-card__link",
+          "role": "The only link; its ::after covers the card so the picture opens it too."
+        },
+        {
+          "part": "jn-card__meta",
+          "role": "One quiet line: channel, date, size."
+        },
+        {
+          "part": "jn-card__body",
+          "role": "Optional content above the link layer, selectable."
+        },
+        {
+          "part": "jn-card__actions",
+          "role": "A few small Buttons or a CopyButton, above the link layer."
+        },
+        {
+          "part": "jn-card-grid",
+          "role": "<ul> that lays cards out in columns of at least 14rem; one <li> per card."
+        },
+        {
+          "part": "jn-sr",
+          "role": "\"Duration\", for screen readers."
+        }
+      ],
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Required; the title id is derived from it."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "description": "The item's name, the link text."
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "description": "Where the card goes; passes safeHref."
+        },
+        {
+          "name": "image",
+          "type": "{ src, alt? }",
+          "description": "The picture; without it emptyText shows."
+        },
+        {
+          "name": "duration",
+          "type": "string",
+          "description": "\"1:25\", shown on the picture."
+        },
+        {
+          "name": "durationLabel",
+          "type": "string",
+          "default": "\"Duration\"",
+          "description": "Read before the duration."
+        },
+        {
+          "name": "meta",
+          "type": "string",
+          "description": "One quiet line below the title."
+        },
+        {
+          "name": "level",
+          "type": "number",
+          "default": "3",
+          "description": "Heading level of the title."
+        },
+        {
+          "name": "ratio",
+          "type": "\"landscape\" | \"portrait\" | \"square\"",
+          "default": "\"landscape\"",
+          "description": "Picture ratio: 16:9, 3:4 or 1:1."
+        },
+        {
+          "name": "emptyText",
+          "type": "string",
+          "default": "\"No preview\"",
+          "description": "Shown without a picture."
+        },
+        {
+          "name": "actions",
+          "type": "content",
+          "description": "React: actions prop, Vue: #actions slot, Svelte: actions snippet."
+        },
+        {
+          "name": "children / default slot",
+          "type": "content",
+          "description": "Optional body, e.g. found text."
+        }
+      ],
+      "states": [
+        "with picture",
+        "no preview"
+      ],
+      "a11y": [
+        "One link per card, named by the title: screen readers don't hear the whole card read as a link.",
+        "The focus ring goes around the whole card, the area the link covers.",
+        "Body and actions sit above the link layer, so text stays selectable and buttons work."
+      ],
+      "rules": [
+        {
+          "text": "A card groups the information about one item; in a collection, cards are scanned by picture and title.",
+          "sources": [
+            "nng-cards"
+          ]
+        },
+        {
+          "text": "Make the title the link and stretch its click area over the card, instead of wrapping the card in a link.",
+          "sources": [
+            "inclusive-cards",
+            "roselli-block-links"
+          ]
+        },
+        {
+          "text": "No border or box: the card sits on the page.",
+          "sources": [
+            "lexikon-ai-slop"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "contains",
+          "target": "button",
+          "note": "Actions are small Buttons."
+        },
+        {
+          "type": "pairs-with",
+          "target": "filter-bar",
+          "note": "A FilterBar above a jn-card-grid narrows the collection."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Video with picture",
+          "props": {
+            "id": "v42",
+            "title": "Why CSS has no parent selector",
+            "href": "/result/42",
+            "image": {
+              "src": "/media/42.jpg"
+            },
+            "duration": "1:25",
+            "meta": "@aniakubow · 3 days ago"
+          },
+          "html": "<article class=\"jn-card\" aria-labelledby=\"v42-title\"><div class=\"jn-card__media\"><img class=\"jn-card__image\" src=\"/media/42.jpg\" alt=\"\" loading=\"lazy\" decoding=\"async\"/><span class=\"jn-card__duration\"><span class=\"jn-sr\">Duration </span>1:25</span></div><h3 class=\"jn-card__title\" id=\"v42-title\"><a class=\"jn-card__link\" href=\"/result/42\">Why CSS has no parent selector</a></h3><p class=\"jn-card__meta\">@aniakubow · 3 days ago</p></article>"
+        },
+        {
+          "name": "No preview, portrait",
+          "props": {
+            "id": "v43",
+            "title": "Five shortcuts for faster Git",
+            "href": "/result/43",
+            "ratio": "portrait",
+            "meta": "@thehypekevin"
+          },
+          "html": "<article class=\"jn-card jn-card--portrait\" aria-labelledby=\"v43-title\"><div class=\"jn-card__media\"><span class=\"jn-card__empty\">No preview</span></div><h3 class=\"jn-card__title\" id=\"v43-title\"><a class=\"jn-card__link\" href=\"/result/43\">Five shortcuts for faster Git</a></h3><p class=\"jn-card__meta\">@thehypekevin</p></article>"
+        }
+      ],
+      "file": "registry/components/card.json",
+      "tokens": [
+        "space-2",
+        "radius-m",
+        "color-soft",
+        "text-s",
+        "color-quiet",
+        "space-1",
+        "weight-bold",
+        "color-paper",
+        "color-ink",
+        "radius-s",
+        "text-m",
+        "leading-tight",
+        "focus-width",
+        "focus-offset",
+        "space-5",
+        "space-4"
       ]
     },
     {
@@ -3764,6 +4113,335 @@
         "radius-l",
         "focus-width",
         "focus-offset"
+      ]
+    },
+    {
+      "id": "filter-bar",
+      "kind": "component",
+      "name": "FilterBar",
+      "status": "stable",
+      "summary": "Search, filters and sort above a list, with one politely announced line for the result count. Optionally sticky.",
+      "whenToUse": "A long collection people narrow down: a library, search results.",
+      "whenNotToUse": "A short list (show it all) or a single search field (a TextField is enough).",
+      "css": [
+        "components/filter-bar.css"
+      ],
+      "behavior": "packages/core/behaviors/chips.js",
+      "anatomy": [
+        {
+          "part": "jn-filterbar",
+          "role": "<section> named by label; --sticky keeps it at the top and sets --jn-filterbar-height on the page."
+        },
+        {
+          "part": "jn-filterbar__controls",
+          "role": "The controls: TextField (type=search, visible label), Select, FilterChips, ActiveFilters."
+        },
+        {
+          "part": "jn-filterbar__result",
+          "role": "role=status: \"24 of 130 videos\", announced when it changes."
+        }
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "\"Filters\"",
+          "description": "Names the region."
+        },
+        {
+          "name": "result",
+          "type": "string",
+          "description": "The result count line."
+        },
+        {
+          "name": "sticky",
+          "type": "boolean",
+          "default": "false",
+          "description": "Stays at the top while the list scrolls."
+        },
+        {
+          "name": "children / default slot",
+          "type": "content",
+          "description": "The controls."
+        }
+      ],
+      "states": [
+        "static",
+        "sticky"
+      ],
+      "a11y": [
+        "The result count is a status message: announced, focus stays in the control.",
+        "Sticky, it keeps focused elements from scrolling under it (scroll-padding from its measured height).",
+        "Search fields keep a visible label."
+      ],
+      "rules": [
+        {
+          "text": "The new result count is announced without moving focus.",
+          "sources": [
+            "wcag-status-messages"
+          ]
+        },
+        {
+          "text": "A sticky bar must not hide the focused element.",
+          "sources": [
+            "wcag-focus-not-obscured"
+          ]
+        },
+        {
+          "text": "Every control has a visible label, a search field too.",
+          "sources": [
+            "wcag-labels"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "contains",
+          "target": "filter-chips",
+          "note": "Tags and categories."
+        },
+        {
+          "type": "contains",
+          "target": "active-filters",
+          "note": "What is active, with Clear filters."
+        },
+        {
+          "type": "contains",
+          "target": "select",
+          "note": "Sort order."
+        },
+        {
+          "type": "contains",
+          "target": "text-field",
+          "note": "Search, with a visible label."
+        }
+      ],
+      "examples": [
+        {
+          "name": "With a result line",
+          "props": {
+            "result": "24 of 130 videos"
+          },
+          "text": "",
+          "html": "<section class=\"jn-filterbar\" aria-label=\"Filters\"><div class=\"jn-filterbar__controls\"></div><p class=\"jn-filterbar__result\" role=\"status\">24 of 130 videos</p></section>"
+        }
+      ],
+      "cssVars": [
+        {
+          "name": "filterbar-height",
+          "description": "Set on the page by a sticky FilterBar: its measured height, used for scroll-padding."
+        }
+      ],
+      "file": "registry/components/filter-bar.json",
+      "tokens": [
+        "space-3",
+        "color-paper",
+        "space-2",
+        "space-4",
+        "text-s",
+        "color-quiet"
+      ]
+    },
+    {
+      "id": "filter-chips",
+      "kind": "component",
+      "name": "FilterChips",
+      "status": "stable",
+      "summary": "Toggle buttons that narrow a list, one per option, with an optional count. Square-cornered, and a pressed chip carries a check mark.",
+      "whenToUse": "Narrowing a collection by tags or categories, several at once, with the choice visible.",
+      "whenNotToUse": "One choice out of a few (SegmentedControl or Select), main actions (Button), status (StatusTag) or decoration (anti-pattern 1).",
+      "css": [
+        "components/button.css",
+        "components/filter-chips.css"
+      ],
+      "behavior": "packages/core/behaviors/chips.js",
+      "model": "value",
+      "anatomy": [
+        {
+          "part": "jn-chips",
+          "role": "role=group, labelled by its label; data-visible when it folds."
+        },
+        {
+          "part": "jn-chips__label",
+          "role": "The group's visible name."
+        },
+        {
+          "part": "jn-chips__list",
+          "role": "<ul> of chips; folded ones are hidden."
+        },
+        {
+          "part": "jn-chip",
+          "role": "<button aria-pressed>, filled with a check mark when pressed."
+        },
+        {
+          "part": "jn-chip__label",
+          "role": "The option's name."
+        },
+        {
+          "part": "jn-chip__count",
+          "role": "Optional number of items, part of the button's name."
+        },
+        {
+          "part": "jn-chips__more",
+          "role": "A small quiet Button, \"Show n more\" / \"Show fewer\", aria-expanded."
+        }
+      ],
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Required; label and list ids are derived from it."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Names the group, e.g. \"Tags\"."
+        },
+        {
+          "name": "options",
+          "type": "{ value, label, count? }[]",
+          "description": "The chips, in the order shown."
+        },
+        {
+          "name": "value",
+          "type": "string[]",
+          "default": "[]",
+          "description": "Chosen values. React: value + onChange(values), Vue: v-model, Svelte: bind:value."
+        },
+        {
+          "name": "visible",
+          "type": "number",
+          "default": "all",
+          "description": "How many show before the rest fold behind \"Show n more\". Chosen chips always show."
+        },
+        {
+          "name": "texts",
+          "type": "{ more, less }",
+          "description": "\"Show {n} more\" and \"Show fewer\" by default."
+        }
+      ],
+      "events": [
+        {
+          "name": "change",
+          "description": "The new array of values, in the order of the options."
+        }
+      ],
+      "states": [
+        "off",
+        "on",
+        "folded",
+        "expanded"
+      ],
+      "a11y": [
+        "Each chip is a toggle button: aria-pressed says whether it is on.",
+        "The check mark has empty alternative text, so it is not read; the pressed state is.",
+        "Chips are at least 24 px high with 8 px between them (WCAG 2.5.8)."
+      ],
+      "rules": [
+        {
+          "text": "Filter chips narrow content from a set of options; input chips stand for something the user entered.",
+          "sources": [
+            "lexikon-chips",
+            "android-chip"
+          ]
+        },
+        {
+          "text": "Filter chips are toggles: they need a pressed state for screen readers (aria-pressed).",
+          "sources": [
+            "lexikon-chips",
+            "apg-button"
+          ]
+        },
+        {
+          "text": "Not for main actions or status, and never pill-shaped.",
+          "sources": [
+            "lexikon-chips",
+            "lexikon-ai-slop"
+          ]
+        },
+        {
+          "text": "State is not told by color alone: pressed chips are filled and carry a check mark.",
+          "sources": [
+            "wcag-use-of-color"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "alternative-to",
+          "target": "segmented-control",
+          "note": "SegmentedControl for one choice of a few; FilterChips for several at once."
+        },
+        {
+          "type": "alternative-to",
+          "target": "checkbox",
+          "note": "Checkboxes in a form; chips above a list that changes as you press."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Tags with counts, folded",
+          "props": {
+            "id": "tags",
+            "label": "Tags",
+            "value": [
+              "css"
+            ],
+            "visible": 3,
+            "options": [
+              {
+                "value": "css",
+                "label": "CSS",
+                "count": 12
+              },
+              {
+                "value": "git",
+                "label": "Git",
+                "count": 7
+              },
+              {
+                "value": "ai",
+                "label": "AI",
+                "count": 31
+              },
+              {
+                "value": "a11y",
+                "label": "Accessibility",
+                "count": 4
+              },
+              {
+                "value": "sql",
+                "label": "SQL",
+                "count": 2
+              }
+            ]
+          },
+          "html": "<div class=\"jn-chips\" role=\"group\" aria-labelledby=\"tags-label\" data-visible=\"3\"><span class=\"jn-chips__label\" id=\"tags-label\">Tags</span><ul class=\"jn-chips__list\" id=\"tags-list\"><li><button type=\"button\" class=\"jn-chip\" aria-pressed=\"true\" data-value=\"css\"><span class=\"jn-chip__label\">CSS</span><span class=\"jn-chip__count\">12</span></button></li><li><button type=\"button\" class=\"jn-chip\" aria-pressed=\"false\" data-value=\"git\"><span class=\"jn-chip__label\">Git</span><span class=\"jn-chip__count\">7</span></button></li><li><button type=\"button\" class=\"jn-chip\" aria-pressed=\"false\" data-value=\"ai\"><span class=\"jn-chip__label\">AI</span><span class=\"jn-chip__count\">31</span></button></li><li hidden=\"\"><button type=\"button\" class=\"jn-chip\" aria-pressed=\"false\" data-value=\"a11y\"><span class=\"jn-chip__label\">Accessibility</span><span class=\"jn-chip__count\">4</span></button></li><li hidden=\"\"><button type=\"button\" class=\"jn-chip\" aria-pressed=\"false\" data-value=\"sql\"><span class=\"jn-chip__label\">SQL</span><span class=\"jn-chip__count\">2</span></button></li></ul><button type=\"button\" class=\"jn-button jn-button--quiet jn-button--small jn-chips__more\" aria-expanded=\"false\" aria-controls=\"tags-list\" data-more=\"Show {n} more\" data-less=\"Show fewer\"><span class=\"jn-button__label\">Show 2 more</span></button></div>"
+        }
+      ],
+      "file": "registry/components/filter-chips.json",
+      "tokens": [
+        "space-2",
+        "size-target",
+        "space-3",
+        "weight-bold",
+        "color-ink",
+        "radius-m",
+        "color-paper",
+        "motion-fast",
+        "motion-ease",
+        "color-soft",
+        "weight-regular",
+        "color-error",
+        "size-target-min",
+        "space-1",
+        "text-s",
+        "size-line",
+        "motion-slow",
+        "motion-press",
+        "leading-tight",
+        "color-quiet",
+        "radius-s"
       ]
     },
     {
@@ -7245,6 +7923,118 @@
       "declared": false
     },
     {
+      "from": "active-filters",
+      "to": "filter-chips",
+      "type": "pairs-with",
+      "note": "FilterChips set filters; ActiveFilters shows and removes them.",
+      "declared": true
+    },
+    {
+      "from": "filter-chips",
+      "to": "active-filters",
+      "type": "pairs-with",
+      "note": "FilterChips set filters; ActiveFilters shows and removes them.",
+      "declared": false
+    },
+    {
+      "from": "active-filters",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "active-filters",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "active-filters",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-ink, color-paper, color-soft, color-error, color-quiet",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "active-filters",
+      "type": "used-by",
+      "note": "color-ink, color-paper, color-soft, color-error, color-quiet",
+      "declared": false
+    },
+    {
+      "from": "active-filters",
+      "to": "motion",
+      "type": "uses-foundation",
+      "note": "motion-fast, motion-ease, motion-slow, motion-press",
+      "declared": false
+    },
+    {
+      "from": "motion",
+      "to": "active-filters",
+      "type": "used-by",
+      "note": "motion-fast, motion-ease, motion-slow, motion-press",
+      "declared": false
+    },
+    {
+      "from": "active-filters",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-m, radius-s",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "active-filters",
+      "type": "used-by",
+      "note": "radius-m, radius-s",
+      "declared": false
+    },
+    {
+      "from": "active-filters",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-target, size-target-min, size-line",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "active-filters",
+      "type": "used-by",
+      "note": "size-target, size-target-min, size-line",
+      "declared": false
+    },
+    {
+      "from": "active-filters",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-2, space-3, space-1",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "active-filters",
+      "type": "used-by",
+      "note": "space-2, space-3, space-1",
+      "declared": false
+    },
+    {
+      "from": "active-filters",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "weight-bold, weight-regular, text-s, leading-tight",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "active-filters",
+      "type": "used-by",
+      "note": "weight-bold, weight-regular, text-s, leading-tight",
+      "declared": false
+    },
+    {
       "from": "badge",
       "to": "nav-rail",
       "type": "pairs-with",
@@ -7788,6 +8578,118 @@
       "to": "button",
       "type": "used-by",
       "note": "weight-bold, weight-regular, text-s",
+      "declared": false
+    },
+    {
+      "from": "card",
+      "to": "button",
+      "type": "contains",
+      "note": "Actions are small Buttons.",
+      "declared": true
+    },
+    {
+      "from": "button",
+      "to": "card",
+      "type": "contained-in",
+      "note": "Actions are small Buttons.",
+      "declared": false
+    },
+    {
+      "from": "card",
+      "to": "filter-bar",
+      "type": "pairs-with",
+      "note": "A FilterBar above a jn-card-grid narrows the collection.",
+      "declared": true
+    },
+    {
+      "from": "filter-bar",
+      "to": "card",
+      "type": "pairs-with",
+      "note": "A FilterBar above a jn-card-grid narrows the collection.",
+      "declared": false
+    },
+    {
+      "from": "card",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "card",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "card",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-soft, color-quiet, color-paper, color-ink",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "card",
+      "type": "used-by",
+      "note": "color-soft, color-quiet, color-paper, color-ink",
+      "declared": false
+    },
+    {
+      "from": "card",
+      "to": "focus",
+      "type": "uses-foundation",
+      "note": "focus-width, focus-offset",
+      "declared": false
+    },
+    {
+      "from": "focus",
+      "to": "card",
+      "type": "used-by",
+      "note": "focus-width, focus-offset",
+      "declared": false
+    },
+    {
+      "from": "card",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-m, radius-s",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "card",
+      "type": "used-by",
+      "note": "radius-m, radius-s",
+      "declared": false
+    },
+    {
+      "from": "card",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-2, space-1, space-5, space-4",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "card",
+      "type": "used-by",
+      "note": "space-2, space-1, space-5, space-4",
+      "declared": false
+    },
+    {
+      "from": "card",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "text-s, weight-bold, text-m, leading-tight",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "card",
+      "type": "used-by",
+      "note": "text-s, weight-bold, text-m, leading-tight",
       "declared": false
     },
     {
@@ -8992,6 +9894,244 @@
       "to": "file-upload",
       "type": "used-by",
       "note": "text-s, weight-bold, leading-body, weight-regular",
+      "declared": false
+    },
+    {
+      "from": "filter-bar",
+      "to": "filter-chips",
+      "type": "contains",
+      "note": "Tags and categories.",
+      "declared": true
+    },
+    {
+      "from": "filter-chips",
+      "to": "filter-bar",
+      "type": "contained-in",
+      "note": "Tags and categories.",
+      "declared": false
+    },
+    {
+      "from": "filter-bar",
+      "to": "active-filters",
+      "type": "contains",
+      "note": "What is active, with Clear filters.",
+      "declared": true
+    },
+    {
+      "from": "active-filters",
+      "to": "filter-bar",
+      "type": "contained-in",
+      "note": "What is active, with Clear filters.",
+      "declared": false
+    },
+    {
+      "from": "filter-bar",
+      "to": "select",
+      "type": "contains",
+      "note": "Sort order.",
+      "declared": true
+    },
+    {
+      "from": "select",
+      "to": "filter-bar",
+      "type": "contained-in",
+      "note": "Sort order.",
+      "declared": false
+    },
+    {
+      "from": "filter-bar",
+      "to": "text-field",
+      "type": "contains",
+      "note": "Search, with a visible label.",
+      "declared": true
+    },
+    {
+      "from": "text-field",
+      "to": "filter-bar",
+      "type": "contained-in",
+      "note": "Search, with a visible label.",
+      "declared": false
+    },
+    {
+      "from": "filter-bar",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "filter-bar",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "filter-bar",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-paper, color-quiet",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "filter-bar",
+      "type": "used-by",
+      "note": "color-paper, color-quiet",
+      "declared": false
+    },
+    {
+      "from": "filter-bar",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-3, space-2, space-4",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "filter-bar",
+      "type": "used-by",
+      "note": "space-3, space-2, space-4",
+      "declared": false
+    },
+    {
+      "from": "filter-bar",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "text-s",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "filter-bar",
+      "type": "used-by",
+      "note": "text-s",
+      "declared": false
+    },
+    {
+      "from": "filter-chips",
+      "to": "segmented-control",
+      "type": "alternative-to",
+      "note": "SegmentedControl for one choice of a few; FilterChips for several at once.",
+      "declared": true
+    },
+    {
+      "from": "segmented-control",
+      "to": "filter-chips",
+      "type": "alternative-to",
+      "note": "SegmentedControl for one choice of a few; FilterChips for several at once.",
+      "declared": false
+    },
+    {
+      "from": "filter-chips",
+      "to": "checkbox",
+      "type": "alternative-to",
+      "note": "Checkboxes in a form; chips above a list that changes as you press.",
+      "declared": true
+    },
+    {
+      "from": "checkbox",
+      "to": "filter-chips",
+      "type": "alternative-to",
+      "note": "Checkboxes in a form; chips above a list that changes as you press.",
+      "declared": false
+    },
+    {
+      "from": "filter-chips",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "filter-chips",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "filter-chips",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-ink, color-paper, color-soft, color-error, color-quiet",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "filter-chips",
+      "type": "used-by",
+      "note": "color-ink, color-paper, color-soft, color-error, color-quiet",
+      "declared": false
+    },
+    {
+      "from": "filter-chips",
+      "to": "motion",
+      "type": "uses-foundation",
+      "note": "motion-fast, motion-ease, motion-slow, motion-press",
+      "declared": false
+    },
+    {
+      "from": "motion",
+      "to": "filter-chips",
+      "type": "used-by",
+      "note": "motion-fast, motion-ease, motion-slow, motion-press",
+      "declared": false
+    },
+    {
+      "from": "filter-chips",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-m, radius-s",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "filter-chips",
+      "type": "used-by",
+      "note": "radius-m, radius-s",
+      "declared": false
+    },
+    {
+      "from": "filter-chips",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-target, size-target-min, size-line",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "filter-chips",
+      "type": "used-by",
+      "note": "size-target, size-target-min, size-line",
+      "declared": false
+    },
+    {
+      "from": "filter-chips",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-2, space-3, space-1",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "filter-chips",
+      "type": "used-by",
+      "note": "space-2, space-3, space-1",
+      "declared": false
+    },
+    {
+      "from": "filter-chips",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "weight-bold, weight-regular, text-s, leading-tight",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "filter-chips",
+      "type": "used-by",
+      "note": "weight-bold, weight-regular, text-s, leading-tight",
       "declared": false
     },
     {
@@ -12825,6 +13965,31 @@
       "kind": "docs",
       "title": "MDN: ARIA live regions",
       "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions"
+    },
+    "nng-cards": {
+      "kind": "docs",
+      "title": "Nielsen Norman Group: Cards, UI-component definition",
+      "url": "https://www.nngroup.com/articles/cards-component/"
+    },
+    "inclusive-cards": {
+      "kind": "docs",
+      "title": "Heydon Pickering, Inclusive Components: Cards (the title link stretched over the card)",
+      "url": "https://inclusive-components.design/cards/"
+    },
+    "roselli-block-links": {
+      "kind": "docs",
+      "title": "Adrian Roselli: Block Links, Cards, Clickable Regions, Rows, Etc.",
+      "url": "https://adrianroselli.com/2020/02/block-links-cards-clickable-regions-etc.html"
+    },
+    "lexikon-chips": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Chips, after Android Developers",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Chips.md"
+    },
+    "android-chip": {
+      "kind": "docs",
+      "title": "Android Developers: Chip (Jetpack Compose)",
+      "url": "https://developer.android.com/develop/ui/compose/components/chip"
     }
   }
 }

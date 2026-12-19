@@ -119,6 +119,7 @@ export const steps = [
   }],
   [/^"(\w+)" is not reported$/, async (w, type) => { expect(reported(w, type)).toHaveLength(0); }],
   [/^"(\w+)" is reported with (true|false|\d+)$/, async (w, type, json) => { expect(reported(w, type).at(-1)?.value).toBe(JSON.parse(json)); }],
+  [/^"(\w+)" is reported with (\[.*\])$/, async (w, type, json) => { expect(reported(w, type).at(-1)?.value).toEqual(JSON.parse(json)); }],
   [/^"(\w+)" is reported with (\{.*\})$/, async (w, type, json) => { expect(reported(w, type).at(-1)?.value).toEqual(JSON.parse(json)); }],
   [/^"([\w-]+)" is stored as (\{.*\})$/, async (w, key, json) => { expect(JSON.parse(localStorage.getItem(key))).toEqual(JSON.parse(json)); }],
   [/^the page has "([\w-]+)" set to "(.*)"$/, async (w, attr, value) => {
@@ -172,7 +173,7 @@ export const steps = [
     expect(Math.round(el(w, role, name).getBoundingClientRect().width)).toBe(w.width);
   }],
   [/^I note the width of the (\w+) "(.+)"$/, async (w, role, name) => { w.width = Math.round(el(w, role, name).getBoundingClientRect().width); }],
-  [/^there is a (\w+) named "(.+)"$/, async (w, role, name) => { await expect.element(byRole(w, role, name)).toBeInTheDocument(); }],
+  [/^there is an? (\w+) named "(.+)"$/, async (w, role, name) => { await expect.element(byRole(w, role, name)).toBeInTheDocument(); }],
   [/^the text "(.+)" is shown$/, async (w, text) => { expect(w.mounted.target.textContent).toContain(text); }],
   [/^the text "(.+)" is marked$/, async (w, text) => {
     expect([...w.mounted.target.querySelectorAll("mark")].map(m => m.textContent.trim())).toContain(text);
@@ -238,6 +239,19 @@ export const steps = [
   }],
   [/^the combobox "(.+)" shows "(.+)"$/, async (w, name, label) => {
     await expect.poll(() => { const s = el(w, "combobox", name); return s.options[s.selectedIndex]?.textContent; }).toBe(label);
+  }],
+  [/^the card has (\d+) links?$/, async (w, n) => { expect(w.mounted.target.querySelectorAll("a")).toHaveLength(Number(n)); }],
+  [/^a click on the picture reaches the link "(.+)"$/, async (w, name) => {
+    const box = w.mounted.target.querySelector(".jn-card__media").getBoundingClientRect();
+    expect(document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2)?.closest("a")).toBe(el(w, "link", name));
+  }],
+  [/^a click on the body does not reach the link$/, async w => {
+    const box = w.mounted.target.querySelector(".jn-card__body").getBoundingClientRect();
+    expect(document.elementFromPoint(box.left + 4, box.top + box.height / 2)?.closest("a")).toBe(null);
+  }],
+  [/^the page knows the filter bar's height$/, async w => {
+    const bar = w.mounted.target.querySelector(".jn-filterbar");
+    await expect.poll(() => document.documentElement.style.getPropertyValue("--jn-filterbar-height")).toBe(`${Math.ceil(bar.getBoundingClientRect().height)}px`);
   }],
   [/^the dialog is modal$/, async w => { expect(w.mounted.target.querySelector("dialog").matches(":modal")).toBe(true); }],
   [/^the disclosure "(.+)" is (open|closed)$/, async (w, text, state) => {

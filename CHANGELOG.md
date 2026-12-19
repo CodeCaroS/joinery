@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.20.0
+
+The library building blocks for unsaid (closes #61, #63, #65).
+
+- `Card`: one item with picture (16:9, 3:4 or 1:1), duration on the picture, title link, meta line, body and actions. The title is the only link; its area covers the card, body and actions stay above it. No border: it sits on the page. `jn-card-grid` lays cards out in columns.
+- `FilterChips`: toggle buttons (`aria-pressed`) with optional counts, square-cornered, check mark when pressed; `visible` folds the rest behind "Show n more" and never hides a chosen chip. Values come back in the order of the options.
+- `ActiveFilters`: input chips with a named remove button each and "Clear filters"; focus moves to the next remove button after a removal. Events `remove`, `clear`.
+- `FilterBar`: named region for search, Select and chips, with the result count as a status message; `sticky` stays at the top and sets `--jn-filterbar-height` so focused elements scroll into view below it.
+- Anti-pattern 1 now names filter and input chips as allowed, square-cornered.
+
 ## 0.19.0
 
 First building blocks so that unsaid can be built from joinery (closes #64, #66, #69, #70, #72).

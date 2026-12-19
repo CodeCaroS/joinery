@@ -1,0 +1,109 @@
+{
+  "id": "active-filters",
+  "kind": "component",
+  "name": "ActiveFilters",
+  "status": "stable",
+  "summary": "What narrows the list right now: one input chip per filter with its own remove button, and \"Clear filters\".",
+  "whenToUse": "Above a filtered list, when filters come from several controls or from the URL and people need to see and undo them.",
+  "whenNotToUse": "A single filter that is visible in its own control already.",
+  "css": [
+    "components/button.css",
+    "components/filter-chips.css",
+    "components/active-filters.css"
+  ],
+  "behavior": "packages/core/behaviors/chips.js",
+  "anatomy": [
+    {
+      "part": "jn-active-filters",
+      "role": "role=group labelled \"Active filters\"; rendered only with items."
+    },
+    {
+      "part": "jn-chip",
+      "role": "An input chip (jn-chip--input): the filter's name and a remove button."
+    },
+    {
+      "part": "jn-chip__remove",
+      "role": "<button> named \"Remove {label}\", at least 24 px."
+    },
+    {
+      "part": "jn-active-filters__clear",
+      "role": "A small quiet Button that removes all."
+    }
+  ],
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "description": "Required; the label id is derived from it."
+    },
+    {
+      "name": "items",
+      "type": "{ id, label }[]",
+      "description": "The active filters."
+    },
+    {
+      "name": "texts",
+      "type": "{ active, remove, clear }",
+      "description": "\"Active filters\", \"Remove {label}\", \"Clear filters\" by default."
+    }
+  ],
+  "events": [
+    {
+      "name": "remove",
+      "description": "The filter's id. React: onRemove, Vue: @remove, Svelte: onremove."
+    },
+    {
+      "name": "clear",
+      "description": "Remove all. React: onClear, Vue: @clear, Svelte: onclear."
+    }
+  ],
+  "states": [
+    "with filters",
+    "none (not rendered)"
+  ],
+  "a11y": [
+    "Every remove button names what it removes.",
+    "After a removal, focus moves to the next remove button, or to Clear, never to the page start."
+  ],
+  "rules": [
+    {
+      "text": "Input chips need a remove control that keyboard and screen-reader users can reach.",
+      "sources": [
+        "lexikon-chips",
+        "wcag-keyboard"
+      ]
+    },
+    {
+      "text": "Removing an element must not throw focus to the page start.",
+      "sources": [
+        "wcag-focus-order"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "pairs-with",
+      "target": "filter-chips",
+      "note": "FilterChips set filters; ActiveFilters shows and removes them."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Two filters",
+      "props": {
+        "id": "active",
+        "items": [
+          {
+            "id": "css",
+            "label": "CSS"
+          },
+          {
+            "id": "unread",
+            "label": "Not read"
+          }
+        ]
+      },
+      "html": "<div class=\"jn-active-filters\" role=\"group\" aria-labelledby=\"active-label\"><span class=\"jn-chips__label\" id=\"active-label\">Active filters</span><ul class=\"jn-chips__list\"><li><span class=\"jn-chip jn-chip--input\"><span class=\"jn-chip__label\">CSS</span><button type=\"button\" class=\"jn-chip__remove\" aria-label=\"Remove CSS\" data-id=\"css\"><span aria-hidden=\"true\">✕</span></button></span></li><li><span class=\"jn-chip jn-chip--input\"><span class=\"jn-chip__label\">Not read</span><button type=\"button\" class=\"jn-chip__remove\" aria-label=\"Remove Not read\" data-id=\"unread\"><span aria-hidden=\"true\">✕</span></button></span></li></ul><button type=\"button\" class=\"jn-button jn-button--quiet jn-button--small jn-active-filters__clear\"><span class=\"jn-button__label\">Clear filters</span></button></div>"
+    }
+  ]
+}

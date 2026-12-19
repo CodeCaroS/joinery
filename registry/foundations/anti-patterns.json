@@ -24,7 +24,7 @@
       "number": 1,
       "text": "Tags and pills",
       "status": "limited",
-      "reason": "Only StatusTag for a state that changes, and Badge as a square-cornered count or a dot. No decorative tags, no pill-shaped buttons or badges."
+      "reason": "Only StatusTag for a state that changes, Badge as a square-cornered count or a dot, and square-cornered filter and input chips that do something. No decorative tags, no pill-shaped buttons or badges."
     },
     {
       "id": "italics",

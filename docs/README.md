@@ -28,11 +28,13 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 
 | Element | Summary |
 |---|---|
+| [ActiveFilters](elements/active-filters.md) | What narrows the list right now: one input chip per filter with its own remove button, and "Clear filters". |
 | [Badge](elements/badge.md) | A count or a dot inside another element, e.g. unread messages on a navigation item. The number is capped on screen; the full count is read as part of the element's name. |
 | [BottomBar](elements/bottom-bar.md) | Three to five top-level destinations in a bar at the bottom of compact windows, each with a visible label. |
 | [BottomSheet](elements/bottom-sheet.md) | A modal Dialog anchored to the bottom edge, for short tasks on phones. Slides up, can be swiped down, always has a close button. |
 | [Breadcrumbs](elements/breadcrumbs.md) | The path from home to the current page in the hierarchy, as a line of links ending in the current page as text. |
 | [Button](elements/button.md) | Starts an action. Four variants: primary, secondary, quiet and danger. |
+| [Card](elements/card.md) | One item of a collection with its picture, title, meta line and a few actions. The title is the link and covers the card; actions stay usable above it. |
 | [Checkbox](elements/checkbox.md) | A native checkbox with its label beside it, for choices sent with a form and for consent. |
 | [CommandMenu](elements/command-menu.md) | A searchable list of commands in a modal: type to filter, arrows to move, Enter to run. Each entry shows its shortcut. |
 | [ConfirmDialog](elements/confirm-dialog.md) | A Dialog that asks before a rare, serious action: it names the consequence, and both buttons name an outcome. |
@@ -43,6 +45,8 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [Drawer](elements/drawer.md) | A modal navigation drawer on <dialog>, sliding in from the inline start edge. A click beside it, Escape or its close button closes it. |
 | [EmptyState](elements/empty-state.md) | What stands in an empty place: what is missing, why, and one way to fill it. |
 | [FileUpload](elements/file-upload.md) | A drop zone that is also the file button, and one row per file with its own state, progress and error. |
+| [FilterBar](elements/filter-bar.md) | Search, filters and sort above a list, with one politely announced line for the result count. Optionally sticky. |
+| [FilterChips](elements/filter-chips.md) | Toggle buttons that narrow a list, one per option, with an optional count. Square-cornered, and a pressed chip carries a check mark. |
 | [HoldButton](elements/hold-button.md) | A danger button that only fires after being held. The fill shows how long is left; letting go early cancels. |
 | [LoadMore](elements/load-more.md) | How many items are shown, and a button for the next batch. Works with or without a known total. |
 | [Mark](elements/mark.md) | The highlighter. Marks the one thing on a screen a reader must not miss. |
@@ -289,3 +293,8 @@ Kinds: **standard** and **docs** are primary sources; **lexikon** entries are ch
 | mdn-clipboard-writetext | docs | [MDN: Clipboard.writeText(), secure context and permissions](https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText) |
 | apg-alert | standard | [WAI-ARIA Authoring Practices: Alert pattern](https://www.w3.org/WAI/ARIA/apg/patterns/alert/) |
 | mdn-live-regions | docs | [MDN: ARIA live regions](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions) |
+| nng-cards | docs | [Nielsen Norman Group: Cards, UI-component definition](https://www.nngroup.com/articles/cards-component/) |
+| inclusive-cards | docs | [Heydon Pickering, Inclusive Components: Cards (the title link stretched over the card)](https://inclusive-components.design/cards/) |
+| roselli-block-links | docs | [Adrian Roselli: Block Links, Cards, Clickable Regions, Rows, Etc.](https://adrianroselli.com/2020/02/block-links-cards-clickable-regions-etc.html) |
+| lexikon-chips | lexikon | [Lexikon entry Chips, after Android Developers](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Chips.md) |
+| android-chip | docs | [Android Developers: Chip (Jetpack Compose)](https://developer.android.com/develop/ui/compose/components/chip) |

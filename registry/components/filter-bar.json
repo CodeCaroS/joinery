@@ -1,0 +1,118 @@
+{
+  "id": "filter-bar",
+  "kind": "component",
+  "name": "FilterBar",
+  "status": "stable",
+  "summary": "Search, filters and sort above a list, with one politely announced line for the result count. Optionally sticky.",
+  "whenToUse": "A long collection people narrow down: a library, search results.",
+  "whenNotToUse": "A short list (show it all) or a single search field (a TextField is enough).",
+  "css": [
+    "components/filter-bar.css"
+  ],
+  "behavior": "packages/core/behaviors/chips.js",
+  "anatomy": [
+    {
+      "part": "jn-filterbar",
+      "role": "<section> named by label; --sticky keeps it at the top and sets --jn-filterbar-height on the page."
+    },
+    {
+      "part": "jn-filterbar__controls",
+      "role": "The controls: TextField (type=search, visible label), Select, FilterChips, ActiveFilters."
+    },
+    {
+      "part": "jn-filterbar__result",
+      "role": "role=status: \"24 of 130 videos\", announced when it changes."
+    }
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Filters\"",
+      "description": "Names the region."
+    },
+    {
+      "name": "result",
+      "type": "string",
+      "description": "The result count line."
+    },
+    {
+      "name": "sticky",
+      "type": "boolean",
+      "default": "false",
+      "description": "Stays at the top while the list scrolls."
+    },
+    {
+      "name": "children / default slot",
+      "type": "content",
+      "description": "The controls."
+    }
+  ],
+  "states": [
+    "static",
+    "sticky"
+  ],
+  "a11y": [
+    "The result count is a status message: announced, focus stays in the control.",
+    "Sticky, it keeps focused elements from scrolling under it (scroll-padding from its measured height).",
+    "Search fields keep a visible label."
+  ],
+  "rules": [
+    {
+      "text": "The new result count is announced without moving focus.",
+      "sources": [
+        "wcag-status-messages"
+      ]
+    },
+    {
+      "text": "A sticky bar must not hide the focused element.",
+      "sources": [
+        "wcag-focus-not-obscured"
+      ]
+    },
+    {
+      "text": "Every control has a visible label, a search field too.",
+      "sources": [
+        "wcag-labels"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "contains",
+      "target": "filter-chips",
+      "note": "Tags and categories."
+    },
+    {
+      "type": "contains",
+      "target": "active-filters",
+      "note": "What is active, with Clear filters."
+    },
+    {
+      "type": "contains",
+      "target": "select",
+      "note": "Sort order."
+    },
+    {
+      "type": "contains",
+      "target": "text-field",
+      "note": "Search, with a visible label."
+    }
+  ],
+  "examples": [
+    {
+      "name": "With a result line",
+      "props": {
+        "result": "24 of 130 videos"
+      },
+      "text": "",
+      "html": "<section class=\"jn-filterbar\" aria-label=\"Filters\"><div class=\"jn-filterbar__controls\"></div><p class=\"jn-filterbar__result\" role=\"status\">24 of 130 videos</p></section>"
+    }
+  ],
+  "cssVars": [
+    {
+      "name": "filterbar-height",
+      "description": "Set on the page by a sticky FilterBar: its measured height, used for scroll-padding."
+    }
+  ]
+}

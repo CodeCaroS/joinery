@@ -34,7 +34,7 @@ Short transitions on transform and opacity, one easing, and a reduced-motion bra
 ## Relations
 
 - is constrained by [Carousel](carousel.md): No movement without a pause control.
-- used by [BottomSheet](bottom-sheet.md), [Button](button.md), [CommandMenu](command-menu.md), [ConfirmDialog](confirm-dialog.md), [CopyButton](copy-button.md), [Dialog](dialog.md), [Disclosure](disclosure.md), [Drawer](drawer.md), [FileUpload](file-upload.md), [HoldButton](hold-button.md), [LoadMore](load-more.md), [Popover](popover.md), [ProgressLine](progress-line.md), [SegmentedControl](segmented-control.md), [Select](select.md), [TextField](text-field.md), [Toast](toast.md), [ToggleSwitch](toggle-switch.md), [Tooltip](tooltip.md), [UndoToast](undo-toast.md)
+- used by [ActiveFilters](active-filters.md), [BottomSheet](bottom-sheet.md), [Button](button.md), [CommandMenu](command-menu.md), [ConfirmDialog](confirm-dialog.md), [CopyButton](copy-button.md), [Dialog](dialog.md), [Disclosure](disclosure.md), [Drawer](drawer.md), [FileUpload](file-upload.md), [FilterChips](filter-chips.md), [HoldButton](hold-button.md), [LoadMore](load-more.md), [Popover](popover.md), [ProgressLine](progress-line.md), [SegmentedControl](segmented-control.md), [Select](select.md), [TextField](text-field.md), [Toast](toast.md), [ToggleSwitch](toggle-switch.md), [Tooltip](tooltip.md), [UndoToast](undo-toast.md)
 
 ## Tokens
 

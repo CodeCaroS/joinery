@@ -32,3 +32,7 @@ export { default as Select } from "./Select.vue";
 export { default as Toast } from "./Toast.vue";
 export { default as StatusMessage } from "./StatusMessage.vue";
 export { default as CopyButton } from "./CopyButton.vue";
+export { default as Card } from "./Card.vue";
+export { default as FilterChips } from "./FilterChips.vue";
+export { default as ActiveFilters } from "./ActiveFilters.vue";
+export { default as FilterBar } from "./FilterBar.vue";

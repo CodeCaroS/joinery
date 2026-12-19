@@ -26,11 +26,13 @@ flowchart LR
     typography[(Typography)]
   end
   subgraph components
+    active_filters[ActiveFilters]
     badge[Badge]
     bottom_bar[BottomBar]
     bottom_sheet[BottomSheet]
     breadcrumbs[Breadcrumbs]
     button[Button]
+    card[Card]
     checkbox[Checkbox]
     command_menu[CommandMenu]
     confirm_dialog[ConfirmDialog]
@@ -41,6 +43,8 @@ flowchart LR
     drawer[Drawer]
     empty_state[EmptyState]
     file_upload[FileUpload]
+    filter_bar[FilterBar]
+    filter_chips[FilterChips]
     hold_button[HoldButton]
     load_more[LoadMore]
     mark[Mark]
@@ -101,6 +105,7 @@ flowchart LR
   security -- constrains --> pagination
   security -- constrains --> progress_line
   security -- constrains --> hold_button
+  active_filters -- pairs-with --> filter_chips
   badge -- pairs-with --> nav_rail
   badge -- alternative-to --> status_tag
   bottom_bar -- implements --> thumb_zone
@@ -109,6 +114,8 @@ flowchart LR
   bottom_sheet -- extends --> dialog
   bottom_sheet -- implements --> thumb_zone
   breadcrumbs -- pairs-with --> nav_rail
+  card -- contains --> button
+  card -- pairs-with --> filter_bar
   checkbox -- alternative-to --> toggle_switch
   checkbox -- pairs-with --> text_field
   command_menu -- extends --> dialog
@@ -133,6 +140,12 @@ flowchart LR
   file_upload -- contains --> status_tag
   file_upload -- contains --> button
   file_upload -- implements --> instant_feedback
+  filter_bar -- contains --> filter_chips
+  filter_bar -- contains --> active_filters
+  filter_bar -- contains --> select
+  filter_bar -- contains --> text_field
+  filter_chips -- alternative-to --> segmented_control
+  filter_chips -- alternative-to --> checkbox
   hold_button -- extends --> button
   hold_button -- implements --> hold_to_confirm
   hold_button -- alternative-to --> dialog
@@ -191,6 +204,12 @@ flowchart LR
   thumb_zone -- constrains --> button
   thumb_zone -- constrains --> hold_button
   thumb_zone -- constrains --> nav_rail
+  active_filters -.-> color
+  active_filters -.-> motion
+  active_filters -.-> radius
+  active_filters -.-> sizing
+  active_filters -.-> space
+  active_filters -.-> typography
   badge -.-> color
   badge -.-> radius
   badge -.-> space
@@ -217,6 +236,11 @@ flowchart LR
   button -.-> sizing
   button -.-> space
   button -.-> typography
+  card -.-> color
+  card -.-> focus
+  card -.-> radius
+  card -.-> space
+  card -.-> typography
   checkbox -.-> color
   checkbox -.-> sizing
   checkbox -.-> space
@@ -269,6 +293,15 @@ flowchart LR
   file_upload -.-> sizing
   file_upload -.-> space
   file_upload -.-> typography
+  filter_bar -.-> color
+  filter_bar -.-> space
+  filter_bar -.-> typography
+  filter_chips -.-> color
+  filter_chips -.-> motion
+  filter_chips -.-> radius
+  filter_chips -.-> sizing
+  filter_chips -.-> space
+  filter_chips -.-> typography
   hold_button -.-> color
   hold_button -.-> motion
   hold_button -.-> radius
@@ -404,6 +437,7 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [Security](elements/security.md) | constrains | [Pagination](elements/pagination.md) | safeHref() on the filled template. |
 | [Security](elements/security.md) | constrains | [ProgressLine](elements/progress-line.md) | Value through the CSSOM and attr(), no style attribute. |
 | [Security](elements/security.md) | constrains | [HoldButton](elements/hold-button.md) | Duration through the CSSOM. |
+| [ActiveFilters](elements/active-filters.md) | pairs-with | [FilterChips](elements/filter-chips.md) | FilterChips set filters; ActiveFilters shows and removes them. |
 | [Badge](elements/badge.md) | pairs-with | [NavRail](elements/nav-rail.md) | A count on a destination, inside the item's label. |
 | [Badge](elements/badge.md) | alternative-to | [StatusTag](elements/status-tag.md) | StatusTag names a state that changes; Badge counts things. |
 | [BottomBar](elements/bottom-bar.md) | implements | [Thumb zone](elements/thumb-zone.md) |  |
@@ -412,6 +446,8 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [BottomSheet](elements/bottom-sheet.md) | extends | [Dialog](elements/dialog.md) | Same native modal; slides up from the bottom instead of scaling in, adds a drag bar and a close button. |
 | [BottomSheet](elements/bottom-sheet.md) | implements | [Thumb zone](elements/thumb-zone.md) | Its actions sit low on small screens; check the thumb zone rules before relying on that. |
 | [Breadcrumbs](elements/breadcrumbs.md) | pairs-with | [NavRail](elements/nav-rail.md) | The rail shows the top level, breadcrumbs the way down from it. |
+| [Card](elements/card.md) | contains | [Button](elements/button.md) | Actions are small Buttons. |
+| [Card](elements/card.md) | pairs-with | [FilterBar](elements/filter-bar.md) | A FilterBar above a jn-card-grid narrows the collection. |
 | [Checkbox](elements/checkbox.md) | alternative-to | [ToggleSwitch](elements/toggle-switch.md) | Checkbox for choices sent with a form, switch for settings that act at once. |
 | [Checkbox](elements/checkbox.md) | pairs-with | [TextField](elements/text-field.md) | Same label, hint and error structure in a form. |
 | [CommandMenu](elements/command-menu.md) | extends | [Dialog](elements/dialog.md) | Same native modal and backdrop; replaces title and footer with the search field, the list and a key hint. |
@@ -436,6 +472,12 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [FileUpload](elements/file-upload.md) | contains | [StatusTag](elements/status-tag.md) | The file's state as a word. |
 | [FileUpload](elements/file-upload.md) | contains | [Button](elements/button.md) | Quiet buttons for Retry and Remove. |
 | [FileUpload](elements/file-upload.md) | implements | [Instant feedback](elements/instant-feedback.md) | Files appear in the list as soon as they are chosen, before the upload ends. |
+| [FilterBar](elements/filter-bar.md) | contains | [FilterChips](elements/filter-chips.md) | Tags and categories. |
+| [FilterBar](elements/filter-bar.md) | contains | [ActiveFilters](elements/active-filters.md) | What is active, with Clear filters. |
+| [FilterBar](elements/filter-bar.md) | contains | [Select](elements/select.md) | Sort order. |
+| [FilterBar](elements/filter-bar.md) | contains | [TextField](elements/text-field.md) | Search, with a visible label. |
+| [FilterChips](elements/filter-chips.md) | alternative-to | [SegmentedControl](elements/segmented-control.md) | SegmentedControl for one choice of a few; FilterChips for several at once. |
+| [FilterChips](elements/filter-chips.md) | alternative-to | [Checkbox](elements/checkbox.md) | Checkboxes in a form; chips above a list that changes as you press. |
 | [HoldButton](elements/hold-button.md) | extends | [Button](elements/button.md) | Uses the danger variant of Button and adds the hold behavior. |
 | [HoldButton](elements/hold-button.md) | implements | [Hold to confirm](elements/hold-to-confirm.md) |  |
 | [HoldButton](elements/hold-button.md) | alternative-to | [Dialog](elements/dialog.md) | A confirmation dialog interrupts everyone who triggers the action; holding only asks for a deliberate gesture. Use the dialog when the user must read something before deciding. |
@@ -501,11 +543,13 @@ Which component uses which foundation, and through how many tokens.
 
 | Component | Accessibility | Anti-patterns | Color | Elevation and surfaces | Focus | Icons | Keyboard and access | Layout and viewport | Motion | Radius | Security | Sizing | Space | Typography |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| [ActiveFilters](elements/active-filters.md) |  |  | 5 |  |  |  |  |  | 4 | 2 |  | 3 | 3 | 4 |
 | [Badge](elements/badge.md) |  |  | 2 |  |  |  |  |  |  | 2 |  |  | 1 | 2 |
 | [BottomBar](elements/bottom-bar.md) |  |  | 5 |  | 1 |  |  |  |  | 1 |  | 1 | 3 | 3 |
 | [BottomSheet](elements/bottom-sheet.md) |  |  | 6 |  |  |  |  |  | 4 | 3 |  | 1 | 6 | 2 |
 | [Breadcrumbs](elements/breadcrumbs.md) |  |  | 2 |  |  |  |  |  |  |  |  | 1 | 1 | 2 |
 | [Button](elements/button.md) |  |  | 4 |  |  |  |  |  | 4 | 1 |  | 3 | 3 | 3 |
+| [Card](elements/card.md) |  |  | 4 |  | 2 |  |  |  |  | 2 |  |  | 4 | 4 |
 | [Checkbox](elements/checkbox.md) |  |  | 3 |  |  |  |  |  |  |  |  | 1 | 2 | 2 |
 | [CommandMenu](elements/command-menu.md) |  |  | 8 |  | 1 |  |  |  | 3 | 1 |  | 2 | 5 | 4 |
 | [ConfirmDialog](elements/confirm-dialog.md) |  |  | 4 |  |  |  |  |  | 3 | 1 |  |  | 5 | 2 |
@@ -516,6 +560,8 @@ Which component uses which foundation, and through how many tokens.
 | [Drawer](elements/drawer.md) |  |  | 8 |  |  |  |  |  | 4 | 3 |  | 1 | 5 | 3 |
 | [EmptyState](elements/empty-state.md) |  |  | 1 |  |  |  |  |  |  |  |  |  | 3 | 3 |
 | [FileUpload](elements/file-upload.md) |  |  | 8 |  | 2 |  |  |  | 4 | 4 |  | 3 | 5 | 4 |
+| [FilterBar](elements/filter-bar.md) |  |  | 2 |  |  |  |  |  |  |  |  |  | 3 | 1 |
+| [FilterChips](elements/filter-chips.md) |  |  | 5 |  |  |  |  |  | 4 | 2 |  | 3 | 3 | 4 |
 | [HoldButton](elements/hold-button.md) |  |  | 4 |  |  |  |  |  | 5 | 1 |  | 3 | 3 | 3 |
 | [LoadMore](elements/load-more.md) |  |  | 5 |  |  |  |  |  | 4 | 1 |  | 3 | 3 | 3 |
 | [Mark](elements/mark.md) |  |  | 3 |  |  |  |  |  |  | 1 |  |  |  |  |
