@@ -67,7 +67,7 @@ Source files: [react](../../packages/react/src/SegmentedControl.jsx), [vue](../.
 - is used inside [ThemeSwitch](theme-switch.md): One for the color mode, one for the theme.
 - is an alternative to [ToggleSwitch](toggle-switch.md): SegmentedControl when both states need a name of their own (plain / blue); a switch for on and off.
 - uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-quiet`, `--jn-color-accent`, `--jn-color-on-accent`
+- uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-paper`, `--jn-color-quiet`, `--jn-color-accent`, `--jn-color-on-accent`
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-press`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target-min`
@@ -84,6 +84,7 @@ Source files: [react](../../packages/react/src/SegmentedControl.jsx), [vue](../.
 | `--jn-space-1` | `4px` |
 | `--jn-space-3` | `16px` |
 | `--jn-text-s` | `0.875rem` |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
 | `--jn-motion-fast` | `120ms` |
 | `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
