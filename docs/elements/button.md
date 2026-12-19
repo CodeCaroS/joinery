@@ -74,9 +74,11 @@ Source files: [react](../../packages/react/src/Button.jsx), [vue](../../packages
 - is used inside [LoadMore](load-more.md): A secondary Button with the loading state.
 - pairs with [TextField](text-field.md): The submit button sits below the last field, left aligned with it.
 - pairs with [Tooltip](tooltip.md): Mostly around a quiet or icon-only Button.
+- pairs with [Forms](forms.md): One primary submit Button; it shows loading while the form is sent.
 - is constrained by [Instant feedback](instant-feedback.md): Loading buttons keep their width and show the line.
 - is constrained by [Long lists](long-lists.md): Load more is a secondary Button that names the count: "Show 20 more".
 - is constrained by [One primary action](one-primary-action.md)
+- is constrained by [Optimistic updates](optimistic-updates.md): No loading state for an action that is shown optimistically.
 - is constrained by [Thumb zone](thumb-zone.md): On phones the primary Button of a screen sits low and central, not in a corner.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`, `--jn-color-error`

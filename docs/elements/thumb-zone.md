@@ -15,6 +15,7 @@ On phones held in one hand, some areas are easy to reach and others need a stret
 
 ## Relations
 
+- is implemented by [BottomSheet](bottom-sheet.md): Its actions sit low on small screens; check the thumb zone rules before relying on that.
 - constrains [Button](button.md): On phones the primary Button of a screen sits low and central, not in a corner.
 - constrains [HoldButton](hold-button.md): Keep it apart from the routine controls, not tucked into a corner.
 - constrains [NavRail](nav-rail.md): On phones the rail becomes a bottom bar of at most five items (planned component).

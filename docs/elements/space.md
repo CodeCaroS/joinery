@@ -14,7 +14,7 @@ A six-step spacing scale. Distances inside a group are smaller than distances be
 
 ## Relations
 
-- used by [Button](button.md), [CommandMenu](command-menu.md), [ConfirmDialog](confirm-dialog.md), [Dialog](dialog.md), [Disclosure](disclosure.md), [EmptyState](empty-state.md), [FileUpload](file-upload.md), [HoldButton](hold-button.md), [LoadMore](load-more.md), [NavRail](nav-rail.md), [Pagination](pagination.md), [SegmentedControl](segmented-control.md), [StatTile](stat-tile.md), [StatusTag](status-tag.md), [TextField](text-field.md), [ToggleSwitch](toggle-switch.md), [Tooltip](tooltip.md)
+- used by [BottomSheet](bottom-sheet.md), [Button](button.md), [Checkbox](checkbox.md), [CommandMenu](command-menu.md), [ConfirmDialog](confirm-dialog.md), [Dialog](dialog.md), [Disclosure](disclosure.md), [EmptyState](empty-state.md), [FileUpload](file-upload.md), [HoldButton](hold-button.md), [LoadMore](load-more.md), [NavRail](nav-rail.md), [Pagination](pagination.md), [SegmentedControl](segmented-control.md), [StatTile](stat-tile.md), [StatusTag](status-tag.md), [TextField](text-field.md), [ToggleSwitch](toggle-switch.md), [Tooltip](tooltip.md)
 
 ## Tokens
 

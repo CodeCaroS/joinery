@@ -18,6 +18,7 @@ The interface reacts at once: keep showing the last known content, replace it wh
 - is implemented by [FileUpload](file-upload.md): Files appear in the list as soon as they are chosen, before the upload ends.
 - constrains [ProgressLine](progress-line.md): The line is the loading signal; no spinners.
 - constrains [Button](button.md): Loading buttons keep their width and show the line.
+- pairs with [Optimistic updates](optimistic-updates.md): Optimistic updates are instant feedback for actions that need a server.
 
 ## Sources
 

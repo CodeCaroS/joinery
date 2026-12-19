@@ -23,7 +23,9 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 
 | Element | Summary |
 |---|---|
+| [BottomSheet](elements/bottom-sheet.md) | A modal Dialog anchored to the bottom edge, for short tasks on phones. Slides up, can be swiped down, always has a close button. |
 | [Button](elements/button.md) | Starts an action. Four variants: primary, secondary, quiet and danger. |
+| [Checkbox](elements/checkbox.md) | A native checkbox with its label beside it, for choices sent with a form and for consent. |
 | [CommandMenu](elements/command-menu.md) | A searchable list of commands in a modal: type to filter, arrows to move, Enter to run. Each entry shows its shortcut. |
 | [ConfirmDialog](elements/confirm-dialog.md) | A Dialog that asks before a rare, serious action: it names the consequence, and both buttons name an outcome. |
 | [Dialog](elements/dialog.md) | A modal on native <dialog>. The page behind is blurred, not darkened. |
@@ -47,11 +49,13 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 
 | Element | Summary |
 |---|---|
+| [Forms](elements/forms.md) | How forms check input, show errors and ask for codes and consent, beyond the single field. |
 | [Hold to confirm](elements/hold-to-confirm.md) | A consequential action fires only after the control has been held for one to two seconds, with visible progress; letting go early cancels. Less disruptive than a confirmation dialog, but it costs every user a wait every time. |
 | [Instant feedback](elements/instant-feedback.md) | The interface reacts at once: keep showing the last known content, replace it when the new one arrives, and show work with a thin line rather than a spinner. |
 | [Long lists](elements/long-lists.md) | Showing more items than fit: numbered pages, a load-more button or infinite scroll. Each fits a different job. |
 | [Navigation rail](elements/navigation-rail.md) | Top-level navigation as a narrow column at the edge with three to seven destinations: the large-screen counterpart of the bottom bar on phones. |
 | [One primary action](elements/one-primary-action.md) | Each screen has at most one primary button: the thing most people came to do. Everything else is secondary or quiet. |
+| [Optimistic updates](elements/optimistic-updates.md) | Show the expected result at once, before the server answers, and take it back if the request fails. |
 | [Thumb zone](elements/thumb-zone.md) | On phones held in one hand, some areas are easy to reach and others need a stretch or a change of grip. The grip changes all the time, and touches are most accurate towards the middle of the screen. |
 | [Undo instead of asking](elements/undo.md) (planned) | Do the action at once and offer to take it back, instead of asking first. Asking only works for actions that cannot be undone. |
 
@@ -146,3 +150,22 @@ Kinds: **standard** and **docs** are primary sources; **lexikon** entries are ch
 | nng-empty-state | docs | [Nielsen Norman Group: Designing Empty States in Complex Applications: 3 Guidelines](https://www.nngroup.com/articles/empty-state-interface-design/) |
 | lexikon-cursor-pagination | lexikon | [Lexikon entry Cursor-Pagination (keyset pagination), after Markus Winand](https://github.com/CodeCaroS/lexikon/blob/main/API%20und%20Kommunikation/Cursor-Pagination.md) |
 | winand-no-offset | docs | [Markus Winand: We need tool support for keyset pagination (use-the-index-luke.com/no-offset)](https://use-the-index-luke.com/no-offset) |
+| lexikon-bottom-sheet | lexikon | [Lexikon entry Bottom Sheet, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Bottom%20Sheet.md) |
+| nng-bottom-sheet | docs | [Nielsen Norman Group: Bottom Sheets, Definition and UX Guidelines](https://www.nngroup.com/articles/bottom-sheet/) |
+| lexikon-swipe-sheets | lexikon | [Lexikon entry Swipe-to-dismiss Sheets, after Apple HIG and Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Swipe-to-dismiss%20Sheets.md) |
+| apple-hig-sheets | docs | [Apple Human Interface Guidelines: Sheets (detents, grabber, swipe down to dismiss)](https://developer.apple.com/design/human-interface-guidelines/sheets) |
+| lexikon-rubber-banding | lexikon | [Lexikon entry Rubber Banding, after WebKit and Kivy](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Rubber%20Banding.md) |
+| kivy-damped-scroll | docs | [Kivy: Damped scroll effect (coefficient 0.55, critically damped spring)](https://kivy.org/doc/master/api-kivy.effects.dampedscroll.html) |
+| lexikon-velocity-springs | lexikon | [Lexikon entry Velocity Springs](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Velocity%20Springs.md) |
+| lexikon-predictive-back | lexikon | [Lexikon entry Predictive Back, after Android Developers](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Predictive%20Back.md) |
+| lexikon-optimistic-updates | lexikon | [Lexikon entry Optimistic Updates, after TanStack Query](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Optimistic%20Updates.md) |
+| tanstack-optimistic | docs | [TanStack Query: Optimistic Updates (via the UI or via the cache, rollback, refetch)](https://tanstack.com/query/latest/docs/framework/react/guides/optimistic-updates) |
+| lexikon-input-validation | lexikon | [Lexikon entry Eingabevalidierung (input validation), after OWASP](https://github.com/CodeCaroS/lexikon/blob/main/Sicherheit/Eingabevalidierung.md) |
+| owasp-input-validation | docs | [OWASP: Input Validation Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html) |
+| lexikon-shake-on-error | lexikon | [Lexikon entry Shake on Error](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Shake%20on%20Error.md) |
+| lexikon-login-limit | lexikon | [Lexikon entry Limit für Fehlversuche (failed attempts limit), after OWASP and NIST](https://github.com/CodeCaroS/lexikon/blob/main/Sicherheit/Limit%20f%C3%BCr%20Fehlversuche.md) |
+| owasp-authentication | docs | [OWASP: Authentication Cheat Sheet (account lockout, throttling, generic errors)](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html) |
+| lexikon-otp-autofill | lexikon | [Lexikon entry One-Time-Code Autofill, after web.dev](https://github.com/CodeCaroS/lexikon/blob/main/Sicherheit/One-Time-Code%20Autofill.md) |
+| webdev-sms-otp | docs | [web.dev: SMS OTP form best practices](https://web.dev/articles/sms-otp-form) |
+| lexikon-consent-forms | lexikon | [Lexikon entry Einwilligung in Formularen (consent in forms), after UWG § 7 and GDPR Art. 17](https://github.com/CodeCaroS/lexikon/blob/main/Recht%20und%20Datenschutz/Einwilligung%20in%20Formularen.md) |
+| uwg-7 | standard | [German Unfair Competition Act (UWG) § 7: unsolicited advertising](https://www.gesetze-im-internet.de/uwg_2004/__7.html) |

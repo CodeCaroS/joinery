@@ -424,5 +424,100 @@
     "kind": "docs",
     "title": "Markus Winand: We need tool support for keyset pagination (use-the-index-luke.com/no-offset)",
     "url": "https://use-the-index-luke.com/no-offset"
+  },
+  "lexikon-bottom-sheet": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Bottom Sheet, after Nielsen Norman Group",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Bottom%20Sheet.md"
+  },
+  "nng-bottom-sheet": {
+    "kind": "docs",
+    "title": "Nielsen Norman Group: Bottom Sheets, Definition and UX Guidelines",
+    "url": "https://www.nngroup.com/articles/bottom-sheet/"
+  },
+  "lexikon-swipe-sheets": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Swipe-to-dismiss Sheets, after Apple HIG and Nielsen Norman Group",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Swipe-to-dismiss%20Sheets.md"
+  },
+  "apple-hig-sheets": {
+    "kind": "docs",
+    "title": "Apple Human Interface Guidelines: Sheets (detents, grabber, swipe down to dismiss)",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/sheets"
+  },
+  "lexikon-rubber-banding": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Rubber Banding, after WebKit and Kivy",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Rubber%20Banding.md"
+  },
+  "kivy-damped-scroll": {
+    "kind": "docs",
+    "title": "Kivy: Damped scroll effect (coefficient 0.55, critically damped spring)",
+    "url": "https://kivy.org/doc/master/api-kivy.effects.dampedscroll.html"
+  },
+  "lexikon-velocity-springs": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Velocity Springs",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Velocity%20Springs.md"
+  },
+  "lexikon-predictive-back": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Predictive Back, after Android Developers",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Predictive%20Back.md"
+  },
+  "lexikon-optimistic-updates": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Optimistic Updates, after TanStack Query",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Optimistic%20Updates.md"
+  },
+  "tanstack-optimistic": {
+    "kind": "docs",
+    "title": "TanStack Query: Optimistic Updates (via the UI or via the cache, rollback, refetch)",
+    "url": "https://tanstack.com/query/latest/docs/framework/react/guides/optimistic-updates"
+  },
+  "lexikon-input-validation": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Eingabevalidierung (input validation), after OWASP",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/Sicherheit/Eingabevalidierung.md"
+  },
+  "owasp-input-validation": {
+    "kind": "docs",
+    "title": "OWASP: Input Validation Cheat Sheet",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+  },
+  "lexikon-shake-on-error": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Shake on Error",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Shake%20on%20Error.md"
+  },
+  "lexikon-login-limit": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Limit für Fehlversuche (failed attempts limit), after OWASP and NIST",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/Sicherheit/Limit%20f%C3%BCr%20Fehlversuche.md"
+  },
+  "owasp-authentication": {
+    "kind": "docs",
+    "title": "OWASP: Authentication Cheat Sheet (account lockout, throttling, generic errors)",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+  },
+  "lexikon-otp-autofill": {
+    "kind": "lexikon",
+    "title": "Lexikon entry One-Time-Code Autofill, after web.dev",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/Sicherheit/One-Time-Code%20Autofill.md"
+  },
+  "webdev-sms-otp": {
+    "kind": "docs",
+    "title": "web.dev: SMS OTP form best practices",
+    "url": "https://web.dev/articles/sms-otp-form"
+  },
+  "lexikon-consent-forms": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Einwilligung in Formularen (consent in forms), after UWG § 7 and GDPR Art. 17",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/Recht%20und%20Datenschutz/Einwilligung%20in%20Formularen.md"
+  },
+  "uwg-7": {
+    "kind": "standard",
+    "title": "German Unfair Competition Act (UWG) § 7: unsolicited advertising",
+    "url": "https://www.gesetze-im-internet.de/uwg_2004/__7.html"
   }
 }

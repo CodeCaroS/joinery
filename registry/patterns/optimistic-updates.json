@@ -1,0 +1,18 @@
+{
+  "id": "optimistic-updates",
+  "kind": "pattern",
+  "name": "Optimistic updates",
+  "summary": "Show the expected result at once, before the server answers, and take it back if the request fails.",
+  "rules": [
+    { "text": "Use it where people would otherwise feel the wait, such as adding an item to a list.", "sources": ["lexikon-optimistic-updates", "tanstack-optimistic"] },
+    { "text": "If one place shows the change, render it from the pending request (for example a half-transparent new row); on failure keep the input for a Retry, no rollback needed.", "sources": ["lexikon-optimistic-updates", "tanstack-optimistic"] },
+    { "text": "If several places show it, change the cache: save the old state first, restore it on error, and always refetch when the request settles.", "sources": ["lexikon-optimistic-updates", "tanstack-optimistic"] },
+    { "text": "The shown state can briefly differ from the server, and a rollback is not always right; refetching is often the safer end.", "sources": ["lexikon-optimistic-updates", "tanstack-optimistic"] },
+    { "text": "An optimistic action shows no loading state on its button: the result is already there.", "sources": ["lexikon-optimistic-updates"] }
+  ],
+  "relations": [
+    { "type": "constrains", "target": "button", "note": "No loading state for an action that is shown optimistically." },
+    { "type": "pairs-with", "target": "instant-feedback", "note": "Optimistic updates are instant feedback for actions that need a server." },
+    { "type": "pairs-with", "target": "undo", "note": "A failed optimistic change is rolled back; a successful one can still be undone." }
+  ]
+}

@@ -603,6 +603,10 @@
             {
               "file": "motion.css",
               "reason": "directional slides for view transitions"
+            },
+            {
+              "file": "components/text-field.css",
+              "reason": "shake on error, plays once"
             }
           ]
         },
@@ -773,6 +777,190 @@
       ]
     },
     {
+      "id": "bottom-sheet",
+      "kind": "component",
+      "name": "BottomSheet",
+      "status": "stable",
+      "summary": "A modal Dialog anchored to the bottom edge, for short tasks on phones. Slides up, can be swiped down, always has a close button.",
+      "whenToUse": "Short, temporary context on small screens: a few options or details about the thing behind it, in reach of the thumb.",
+      "whenNotToUse": "Long or complex content, a replacement for a page (product details), or a sheet on top of a sheet. On wide screens a Dialog is usually clearer.",
+      "css": [
+        "components/dialog.css",
+        "components/bottom-sheet.css"
+      ],
+      "behavior": "packages/core/behaviors/sheet.js",
+      "anatomy": [
+        {
+          "part": "jn-dialog",
+          "role": "The native <dialog> (class jn-dialog jn-sheet), opened with showModal()."
+        },
+        {
+          "part": "jn-sheet",
+          "role": "Full width up to 40rem, at the bottom, at most 85% of the dynamic viewport height; scrolls inside with overscroll contained."
+        },
+        {
+          "part": "jn-sheet__bar",
+          "role": "Sticky top bar: the drag handle. data-dragging on the sheet while it is dragged."
+        },
+        {
+          "part": "jn-sheet__grabber",
+          "role": "The visible handle; decorative."
+        },
+        {
+          "part": "jn-dialog__title",
+          "role": "<h2>, names the sheet."
+        },
+        {
+          "part": "jn-sheet__close",
+          "role": "A visible close button, named by closeLabel."
+        },
+        {
+          "part": "jn-dialog__body",
+          "role": "Content."
+        }
+      ],
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Required; the title id is derived from it."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "description": "Sheet title."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "default": "false",
+          "description": "Opens with showModal(), closes with close()."
+        },
+        {
+          "name": "closeLabel",
+          "type": "string",
+          "default": "\"Close\"",
+          "description": "Accessible name of the close button."
+        },
+        {
+          "name": "children / default slot",
+          "type": "content",
+          "description": "Short content or a few actions."
+        }
+      ],
+      "events": [
+        {
+          "name": "close",
+          "description": "On the close button, Escape or a swipe down. Keep your open state in sync here. React: onClose, Vue: @close, Svelte: onclose."
+        }
+      ],
+      "states": [
+        "open",
+        "dragging",
+        "closed"
+      ],
+      "a11y": [
+        "A modal dialog: the page behind is inert, focus stays inside, Escape closes, labelled by its title.",
+        "Swiping is never the only way out: the close button is visible and named.",
+        "Under reduced motion it fades instead of sliding."
+      ],
+      "rules": [
+        {
+          "text": "For short, temporary context; not for long or complex content, not instead of a page, and never one sheet on another.",
+          "sources": [
+            "lexikon-bottom-sheet",
+            "nng-bottom-sheet"
+          ]
+        },
+        {
+          "text": "A visible close button at the top, not only the grabber; Escape and the back action close it too.",
+          "sources": [
+            "lexikon-bottom-sheet",
+            "nng-bottom-sheet"
+          ]
+        },
+        {
+          "text": "Swiping down dismisses it, as people expect from sheets; pulled far enough or flicked fast it closes, otherwise it springs back.",
+          "sources": [
+            "lexikon-swipe-sheets",
+            "apple-hig-sheets"
+          ]
+        },
+        {
+          "text": "Pulled up past its top it gives way less and less (rubber banding, coefficient 0.55).",
+          "sources": [
+            "lexikon-rubber-banding",
+            "kivy-damped-scroll"
+          ]
+        },
+        {
+          "text": "The spring back is a CSS transition: it does not carry the finger's speed the way a native velocity spring does.",
+          "sources": [
+            "lexikon-velocity-springs"
+          ]
+        },
+        {
+          "text": "The web has no predictive back preview; Android's back gesture is native-only.",
+          "sources": [
+            "lexikon-predictive-back"
+          ]
+        },
+        {
+          "text": "That a sheet at the bottom is easier to reach does not hold in general.",
+          "sources": [
+            "lexikon-bottom-sheet",
+            "nng-bottom-sheet"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "extends",
+          "target": "dialog",
+          "note": "Same native modal; slides up from the bottom instead of scaling in, adds a drag bar and a close button."
+        },
+        {
+          "type": "implements",
+          "target": "thumb-zone",
+          "note": "Its actions sit low on small screens; check the thumb zone rules before relying on that."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Closed (as rendered on the server)",
+          "props": {
+            "id": "share",
+            "title": "Share video"
+          },
+          "text": "Copy the link or send it to the queue.",
+          "html": "<dialog id=\"share\" class=\"jn-dialog jn-sheet\" aria-labelledby=\"share-title\"><div class=\"jn-sheet__bar\"><span class=\"jn-sheet__grabber\" aria-hidden=\"true\"></span><h2 class=\"jn-dialog__title\" id=\"share-title\">Share video</h2><button type=\"button\" class=\"jn-sheet__close\" aria-label=\"Close\"><span aria-hidden=\"true\">✕</span></button></div><div class=\"jn-dialog__body\">Copy the link or send it to the queue.</div></dialog>"
+        }
+      ],
+      "file": "registry/components/bottom-sheet.json",
+      "tokens": [
+        "space-3",
+        "space-4",
+        "color-line",
+        "radius-l",
+        "color-paper",
+        "color-ink",
+        "space-6",
+        "motion-fast",
+        "motion-ease",
+        "motion-enter",
+        "space-2",
+        "text-l",
+        "leading-tight",
+        "space-5",
+        "motion-slow",
+        "space-1",
+        "radius-round",
+        "size-target",
+        "radius-m",
+        "color-soft"
+      ]
+    },
+    {
       "id": "button",
       "kind": "component",
       "name": "Button",
@@ -918,6 +1106,144 @@
         "size-line",
         "motion-slow",
         "motion-press"
+      ]
+    },
+    {
+      "id": "checkbox",
+      "kind": "component",
+      "name": "Checkbox",
+      "status": "stable",
+      "summary": "A native checkbox with its label beside it, for choices sent with a form and for consent.",
+      "whenToUse": "Yes/no choices that apply when the form is sent; consent, one box per purpose.",
+      "whenNotToUse": "Settings that apply at once: ToggleSwitch. One of several options: SegmentedControl or radio buttons.",
+      "model": "checked",
+      "css": [
+        "components/checkbox.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-check",
+          "role": "Row: box, label, then hint and error under the label."
+        },
+        {
+          "part": "jn-check__input",
+          "role": "Native <input type=\"checkbox\">, 24px, accent color when checked."
+        },
+        {
+          "part": "jn-check__label",
+          "role": "<label for>: what is chosen or agreed to."
+        },
+        {
+          "part": "jn-check__hint",
+          "role": "Optional detail, linked with aria-describedby."
+        },
+        {
+          "part": "jn-check__error",
+          "role": "Error text, linked with aria-describedby; the input gets aria-invalid."
+        }
+      ],
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Required; ties label, hint and error to the box."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "What is chosen."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "description": "Optional detail."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "description": "Error text."
+        },
+        {
+          "name": "checked",
+          "type": "boolean",
+          "default": "false",
+          "description": "React and Svelte: checked (bindable in Svelte). Vue: v-model."
+        }
+      ],
+      "events": [
+        {
+          "name": "change",
+          "description": "With the new boolean. React: onChange, Vue: update:modelValue, Svelte: onchange."
+        }
+      ],
+      "states": [
+        "unchecked",
+        "checked",
+        "invalid"
+      ],
+      "a11y": [
+        "A native checkbox with a real label: the label is part of the target, Space toggles it.",
+        "Hint and error are its description; aria-invalid marks an error."
+      ],
+      "rules": [
+        {
+          "text": "A checkbox applies when the form is sent; something that acts at once is a switch.",
+          "sources": [
+            "lexikon-toggle-switch",
+            "nng-toggle"
+          ]
+        },
+        {
+          "text": "Consent is given separately and explicitly, before the data is used, and can be withdrawn; advertising e-mails without it are unlawful in Germany. So consent boxes start unchecked: ticking is the explicit act (own reading).",
+          "sources": [
+            "lexikon-consent-forms",
+            "uwg-7"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "alternative-to",
+          "target": "toggle-switch",
+          "note": "Checkbox for choices sent with a form, switch for settings that act at once."
+        },
+        {
+          "type": "pairs-with",
+          "target": "text-field",
+          "note": "Same label, hint and error structure in a form."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Consent, unchecked",
+          "props": {
+            "id": "news",
+            "label": "Send me the monthly joinery newsletter by e-mail",
+            "hint": "You can unsubscribe in every issue."
+          },
+          "html": "<div class=\"jn-check\"><input type=\"checkbox\" id=\"news\" class=\"jn-check__input\" aria-describedby=\"news-hint\"><label class=\"jn-check__label\" for=\"news\">Send me the monthly joinery newsletter by e-mail</label><p class=\"jn-check__hint\" id=\"news-hint\">You can unsubscribe in every issue.</p></div>"
+        },
+        {
+          "name": "Checked with an error",
+          "props": {
+            "id": "terms",
+            "label": "I have read the terms",
+            "checked": true,
+            "error": "Please confirm again after the update."
+          },
+          "html": "<div class=\"jn-check\"><input type=\"checkbox\" id=\"terms\" class=\"jn-check__input\" aria-describedby=\"terms-error\" aria-invalid=\"true\" checked=\"\"><label class=\"jn-check__label\" for=\"terms\">I have read the terms</label><p class=\"jn-check__error\" id=\"terms-error\">Please confirm again after the update.</p></div>"
+        }
+      ],
+      "file": "registry/components/checkbox.json",
+      "tokens": [
+        "space-1",
+        "space-2",
+        "size-target-min",
+        "color-accent",
+        "text-s",
+        "color-quiet",
+        "weight-bold",
+        "color-error"
       ]
     },
     {
@@ -3067,6 +3393,13 @@
           "sources": [
             "wcag-non-text"
           ]
+        },
+        {
+          "text": "For a one-time code use type=text with inputmode=numeric and autocomplete=one-time-code: the phone offers the code, and leading zeros survive.",
+          "sources": [
+            "lexikon-otp-autofill",
+            "webdev-sms-otp"
+          ]
         }
       ],
       "relations": [
@@ -3096,6 +3429,16 @@
             "error": "Enter an address with an @."
           },
           "html": "<div class=\"jn-field\"><label class=\"jn-field__label\" for=\"email\">Email</label><input type=\"email\" id=\"email\" class=\"jn-field__control\" aria-describedby=\"email-error\" aria-invalid=\"true\"><p class=\"jn-field__error\" id=\"email-error\">Enter an address with an @.</p></div>"
+        },
+        {
+          "name": "One-time code",
+          "props": {
+            "id": "otp",
+            "label": "Code from the SMS",
+            "autocomplete": "one-time-code",
+            "inputmode": "numeric"
+          },
+          "html": "<div class=\"jn-field\"><label class=\"jn-field__label\" for=\"otp\">Code from the SMS</label><input autocomplete=\"one-time-code\" inputmode=\"numeric\" id=\"otp\" class=\"jn-field__control\"></div>"
         }
       ],
       "file": "registry/components/text-field.json",
@@ -3111,7 +3454,9 @@
         "color-paper",
         "color-ink",
         "color-error",
-        "text-s"
+        "text-s",
+        "motion-slow",
+        "motion-ease"
       ]
     },
     {
@@ -3224,6 +3569,11 @@
           "type": "pairs-with",
           "target": "text-field",
           "note": "In settings: switches act at once, text fields often need Save; keep the two groups apart."
+        },
+        {
+          "type": "implements",
+          "target": "optimistic-updates",
+          "note": "It acts at once; when the setting is saved on a server, flip first and flip back if saving fails."
         }
       ],
       "examples": [
@@ -3407,6 +3757,81 @@
         "motion-fast",
         "motion-ease"
       ]
+    },
+    {
+      "id": "forms",
+      "kind": "pattern",
+      "name": "Forms",
+      "summary": "How forms check input, show errors and ask for codes and consent, beyond the single field.",
+      "rules": [
+        {
+          "text": "Check in the browser for quick feedback, and always again on the server: the browser check can be bypassed.",
+          "sources": [
+            "lexikon-input-validation",
+            "owasp-input-validation"
+          ]
+        },
+        {
+          "text": "Check against what is allowed (an allowlist), syntax and meaning (an end date after the start date), and reject invalid input with a clear message instead of repairing it.",
+          "sources": [
+            "lexikon-input-validation",
+            "owasp-input-validation"
+          ]
+        },
+        {
+          "text": "Don't reject real input to look safe: blocking apostrophes rejects real names and still doesn't prevent injection.",
+          "sources": [
+            "lexikon-input-validation",
+            "owasp-input-validation"
+          ]
+        },
+        {
+          "text": "After a failed submit, shake only the field in error, once, with shake() from behaviors/shake.js; it adds to the error text and aria-invalid and never replaces them. Not while typing. Under reduced motion the error border is the signal.",
+          "sources": [
+            "lexikon-shake-on-error"
+          ]
+        },
+        {
+          "text": "Login errors don't say whether the name or the password was wrong; throttle failed attempts per account and keep \"Forgot password\" open during a lockout.",
+          "sources": [
+            "lexikon-login-limit",
+            "owasp-authentication"
+          ]
+        },
+        {
+          "text": "One-time codes: type=text, inputmode=numeric, autocomplete=one-time-code. SMS codes alone are not phishing-resistant.",
+          "sources": [
+            "lexikon-otp-autofill",
+            "webdev-sms-otp"
+          ]
+        },
+        {
+          "text": "Consent is asked for each purpose separately and explicitly, before the data is used, and can be withdrawn.",
+          "sources": [
+            "lexikon-consent-forms",
+            "uwg-7"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "constrains",
+          "target": "text-field",
+          "note": "Errors after submit with text, aria-invalid and an optional shake; one-time codes with the right input attributes."
+        },
+        {
+          "type": "constrains",
+          "target": "checkbox",
+          "note": "Consent boxes start unchecked, one per purpose."
+        },
+        {
+          "type": "pairs-with",
+          "target": "button",
+          "note": "One primary submit Button; it shows loading while the form is sent."
+        }
+      ],
+      "file": "registry/patterns/forms.json",
+      "tokens": []
     },
     {
       "id": "hold-to-confirm",
@@ -3615,6 +4040,67 @@
       "tokens": []
     },
     {
+      "id": "optimistic-updates",
+      "kind": "pattern",
+      "name": "Optimistic updates",
+      "summary": "Show the expected result at once, before the server answers, and take it back if the request fails.",
+      "rules": [
+        {
+          "text": "Use it where people would otherwise feel the wait, such as adding an item to a list.",
+          "sources": [
+            "lexikon-optimistic-updates",
+            "tanstack-optimistic"
+          ]
+        },
+        {
+          "text": "If one place shows the change, render it from the pending request (for example a half-transparent new row); on failure keep the input for a Retry, no rollback needed.",
+          "sources": [
+            "lexikon-optimistic-updates",
+            "tanstack-optimistic"
+          ]
+        },
+        {
+          "text": "If several places show it, change the cache: save the old state first, restore it on error, and always refetch when the request settles.",
+          "sources": [
+            "lexikon-optimistic-updates",
+            "tanstack-optimistic"
+          ]
+        },
+        {
+          "text": "The shown state can briefly differ from the server, and a rollback is not always right; refetching is often the safer end.",
+          "sources": [
+            "lexikon-optimistic-updates",
+            "tanstack-optimistic"
+          ]
+        },
+        {
+          "text": "An optimistic action shows no loading state on its button: the result is already there.",
+          "sources": [
+            "lexikon-optimistic-updates"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "constrains",
+          "target": "button",
+          "note": "No loading state for an action that is shown optimistically."
+        },
+        {
+          "type": "pairs-with",
+          "target": "instant-feedback",
+          "note": "Optimistic updates are instant feedback for actions that need a server."
+        },
+        {
+          "type": "pairs-with",
+          "target": "undo",
+          "note": "A failed optimistic change is rolled back; a successful one can still be undone."
+        }
+      ],
+      "file": "registry/patterns/optimistic-updates.json",
+      "tokens": []
+    },
+    {
       "id": "thumb-zone",
       "kind": "pattern",
       "name": "Thumb zone",
@@ -3818,6 +4304,132 @@
       "declared": false
     },
     {
+      "from": "bottom-sheet",
+      "to": "dialog",
+      "type": "extends",
+      "note": "Same native modal; slides up from the bottom instead of scaling in, adds a drag bar and a close button.",
+      "declared": true
+    },
+    {
+      "from": "dialog",
+      "to": "bottom-sheet",
+      "type": "extended-by",
+      "note": "Same native modal; slides up from the bottom instead of scaling in, adds a drag bar and a close button.",
+      "declared": false
+    },
+    {
+      "from": "bottom-sheet",
+      "to": "thumb-zone",
+      "type": "implements",
+      "note": "Its actions sit low on small screens; check the thumb zone rules before relying on that.",
+      "declared": true
+    },
+    {
+      "from": "thumb-zone",
+      "to": "bottom-sheet",
+      "type": "implemented-by",
+      "note": "Its actions sit low on small screens; check the thumb zone rules before relying on that.",
+      "declared": false
+    },
+    {
+      "from": "bottom-sheet",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "bottom-sheet",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "bottom-sheet",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-line, color-paper, color-ink, color-soft",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "bottom-sheet",
+      "type": "used-by",
+      "note": "color-line, color-paper, color-ink, color-soft",
+      "declared": false
+    },
+    {
+      "from": "bottom-sheet",
+      "to": "motion",
+      "type": "uses-foundation",
+      "note": "motion-fast, motion-ease, motion-enter, motion-slow",
+      "declared": false
+    },
+    {
+      "from": "motion",
+      "to": "bottom-sheet",
+      "type": "used-by",
+      "note": "motion-fast, motion-ease, motion-enter, motion-slow",
+      "declared": false
+    },
+    {
+      "from": "bottom-sheet",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-l, radius-round, radius-m",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "bottom-sheet",
+      "type": "used-by",
+      "note": "radius-l, radius-round, radius-m",
+      "declared": false
+    },
+    {
+      "from": "bottom-sheet",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-target",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "bottom-sheet",
+      "type": "used-by",
+      "note": "size-target",
+      "declared": false
+    },
+    {
+      "from": "bottom-sheet",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-3, space-4, space-6, space-2, space-5, space-1",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "bottom-sheet",
+      "type": "used-by",
+      "note": "space-3, space-4, space-6, space-2, space-5, space-1",
+      "declared": false
+    },
+    {
+      "from": "bottom-sheet",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "text-l, leading-tight",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "bottom-sheet",
+      "type": "used-by",
+      "note": "text-l, leading-tight",
+      "declared": false
+    },
+    {
       "from": "button",
       "to": "base",
       "type": "uses-foundation",
@@ -3913,6 +4525,104 @@
       "to": "button",
       "type": "used-by",
       "note": "weight-bold, weight-regular",
+      "declared": false
+    },
+    {
+      "from": "checkbox",
+      "to": "toggle-switch",
+      "type": "alternative-to",
+      "note": "Checkbox for choices sent with a form, switch for settings that act at once.",
+      "declared": true
+    },
+    {
+      "from": "toggle-switch",
+      "to": "checkbox",
+      "type": "alternative-to",
+      "note": "Checkbox for choices sent with a form, switch for settings that act at once.",
+      "declared": false
+    },
+    {
+      "from": "checkbox",
+      "to": "text-field",
+      "type": "pairs-with",
+      "note": "Same label, hint and error structure in a form.",
+      "declared": true
+    },
+    {
+      "from": "text-field",
+      "to": "checkbox",
+      "type": "pairs-with",
+      "note": "Same label, hint and error structure in a form.",
+      "declared": false
+    },
+    {
+      "from": "checkbox",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "checkbox",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "checkbox",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-accent, color-quiet, color-error",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "checkbox",
+      "type": "used-by",
+      "note": "color-accent, color-quiet, color-error",
+      "declared": false
+    },
+    {
+      "from": "checkbox",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-target-min",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "checkbox",
+      "type": "used-by",
+      "note": "size-target-min",
+      "declared": false
+    },
+    {
+      "from": "checkbox",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-1, space-2",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "checkbox",
+      "type": "used-by",
+      "note": "space-1, space-2",
+      "declared": false
+    },
+    {
+      "from": "checkbox",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "text-s, weight-bold",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "checkbox",
+      "type": "used-by",
+      "note": "text-s, weight-bold",
       "declared": false
     },
     {
@@ -5541,6 +6251,20 @@
     },
     {
       "from": "text-field",
+      "to": "motion",
+      "type": "uses-foundation",
+      "note": "motion-slow, motion-ease",
+      "declared": false
+    },
+    {
+      "from": "motion",
+      "to": "text-field",
+      "type": "used-by",
+      "note": "motion-slow, motion-ease",
+      "declared": false
+    },
+    {
+      "from": "text-field",
       "to": "radius",
       "type": "uses-foundation",
       "note": "radius-m",
@@ -5621,6 +6345,20 @@
       "to": "toggle-switch",
       "type": "pairs-with",
       "note": "In settings: switches act at once, text fields often need Save; keep the two groups apart.",
+      "declared": false
+    },
+    {
+      "from": "toggle-switch",
+      "to": "optimistic-updates",
+      "type": "implements",
+      "note": "It acts at once; when the setting is saved on a server, flip first and flip back if saving fails.",
+      "declared": true
+    },
+    {
+      "from": "optimistic-updates",
+      "to": "toggle-switch",
+      "type": "implemented-by",
+      "note": "It acts at once; when the setting is saved on a server, flip first and flip back if saving fails.",
       "declared": false
     },
     {
@@ -5820,6 +6558,48 @@
       "declared": false
     },
     {
+      "from": "forms",
+      "to": "text-field",
+      "type": "constrains",
+      "note": "Errors after submit with text, aria-invalid and an optional shake; one-time codes with the right input attributes.",
+      "declared": true
+    },
+    {
+      "from": "text-field",
+      "to": "forms",
+      "type": "constrained-by",
+      "note": "Errors after submit with text, aria-invalid and an optional shake; one-time codes with the right input attributes.",
+      "declared": false
+    },
+    {
+      "from": "forms",
+      "to": "checkbox",
+      "type": "constrains",
+      "note": "Consent boxes start unchecked, one per purpose.",
+      "declared": true
+    },
+    {
+      "from": "checkbox",
+      "to": "forms",
+      "type": "constrained-by",
+      "note": "Consent boxes start unchecked, one per purpose.",
+      "declared": false
+    },
+    {
+      "from": "forms",
+      "to": "button",
+      "type": "pairs-with",
+      "note": "One primary submit Button; it shows loading while the form is sent.",
+      "declared": true
+    },
+    {
+      "from": "button",
+      "to": "forms",
+      "type": "pairs-with",
+      "note": "One primary submit Button; it shows loading while the form is sent.",
+      "declared": false
+    },
+    {
       "from": "hold-to-confirm",
       "to": "undo",
       "type": "alternative-to",
@@ -5915,6 +6695,48 @@
       "to": "one-primary-action",
       "type": "constrained-by",
       "note": "A dialog is its own screen: one primary in its footer.",
+      "declared": false
+    },
+    {
+      "from": "optimistic-updates",
+      "to": "button",
+      "type": "constrains",
+      "note": "No loading state for an action that is shown optimistically.",
+      "declared": true
+    },
+    {
+      "from": "button",
+      "to": "optimistic-updates",
+      "type": "constrained-by",
+      "note": "No loading state for an action that is shown optimistically.",
+      "declared": false
+    },
+    {
+      "from": "optimistic-updates",
+      "to": "instant-feedback",
+      "type": "pairs-with",
+      "note": "Optimistic updates are instant feedback for actions that need a server.",
+      "declared": true
+    },
+    {
+      "from": "instant-feedback",
+      "to": "optimistic-updates",
+      "type": "pairs-with",
+      "note": "Optimistic updates are instant feedback for actions that need a server.",
+      "declared": false
+    },
+    {
+      "from": "optimistic-updates",
+      "to": "undo",
+      "type": "pairs-with",
+      "note": "A failed optimistic change is rolled back; a successful one can still be undone.",
+      "declared": true
+    },
+    {
+      "from": "undo",
+      "to": "optimistic-updates",
+      "type": "pairs-with",
+      "note": "A failed optimistic change is rolled back; a successful one can still be undone.",
       "declared": false
     },
     {
@@ -6796,6 +7618,101 @@
       "kind": "docs",
       "title": "Markus Winand: We need tool support for keyset pagination (use-the-index-luke.com/no-offset)",
       "url": "https://use-the-index-luke.com/no-offset"
+    },
+    "lexikon-bottom-sheet": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Bottom Sheet, after Nielsen Norman Group",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Bottom%20Sheet.md"
+    },
+    "nng-bottom-sheet": {
+      "kind": "docs",
+      "title": "Nielsen Norman Group: Bottom Sheets, Definition and UX Guidelines",
+      "url": "https://www.nngroup.com/articles/bottom-sheet/"
+    },
+    "lexikon-swipe-sheets": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Swipe-to-dismiss Sheets, after Apple HIG and Nielsen Norman Group",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Swipe-to-dismiss%20Sheets.md"
+    },
+    "apple-hig-sheets": {
+      "kind": "docs",
+      "title": "Apple Human Interface Guidelines: Sheets (detents, grabber, swipe down to dismiss)",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/sheets"
+    },
+    "lexikon-rubber-banding": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Rubber Banding, after WebKit and Kivy",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Rubber%20Banding.md"
+    },
+    "kivy-damped-scroll": {
+      "kind": "docs",
+      "title": "Kivy: Damped scroll effect (coefficient 0.55, critically damped spring)",
+      "url": "https://kivy.org/doc/master/api-kivy.effects.dampedscroll.html"
+    },
+    "lexikon-velocity-springs": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Velocity Springs",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Velocity%20Springs.md"
+    },
+    "lexikon-predictive-back": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Predictive Back, after Android Developers",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Predictive%20Back.md"
+    },
+    "lexikon-optimistic-updates": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Optimistic Updates, after TanStack Query",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Optimistic%20Updates.md"
+    },
+    "tanstack-optimistic": {
+      "kind": "docs",
+      "title": "TanStack Query: Optimistic Updates (via the UI or via the cache, rollback, refetch)",
+      "url": "https://tanstack.com/query/latest/docs/framework/react/guides/optimistic-updates"
+    },
+    "lexikon-input-validation": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Eingabevalidierung (input validation), after OWASP",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/Sicherheit/Eingabevalidierung.md"
+    },
+    "owasp-input-validation": {
+      "kind": "docs",
+      "title": "OWASP: Input Validation Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+    },
+    "lexikon-shake-on-error": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Shake on Error",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Shake%20on%20Error.md"
+    },
+    "lexikon-login-limit": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Limit für Fehlversuche (failed attempts limit), after OWASP and NIST",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/Sicherheit/Limit%20f%C3%BCr%20Fehlversuche.md"
+    },
+    "owasp-authentication": {
+      "kind": "docs",
+      "title": "OWASP: Authentication Cheat Sheet (account lockout, throttling, generic errors)",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+    },
+    "lexikon-otp-autofill": {
+      "kind": "lexikon",
+      "title": "Lexikon entry One-Time-Code Autofill, after web.dev",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/Sicherheit/One-Time-Code%20Autofill.md"
+    },
+    "webdev-sms-otp": {
+      "kind": "docs",
+      "title": "web.dev: SMS OTP form best practices",
+      "url": "https://web.dev/articles/sms-otp-form"
+    },
+    "lexikon-consent-forms": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Einwilligung in Formularen (consent in forms), after UWG § 7 and GDPR Art. 17",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/Recht%20und%20Datenschutz/Einwilligung%20in%20Formularen.md"
+    },
+    "uwg-7": {
+      "kind": "standard",
+      "title": "German Unfair Competition Act (UWG) § 7: unsolicited advertising",
+      "url": "https://www.gesetze-im-internet.de/uwg_2004/__7.html"
     }
   }
 }

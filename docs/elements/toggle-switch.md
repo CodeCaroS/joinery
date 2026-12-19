@@ -65,8 +65,10 @@ Source files: [react](../../packages/react/src/ToggleSwitch.jsx), [vue](../../pa
 
 ## Relations
 
+- is an alternative to [Checkbox](checkbox.md): Checkbox for choices sent with a form, switch for settings that act at once.
 - is an alternative to [SegmentedControl](segmented-control.md): SegmentedControl when both states need a name of their own (plain / blue); a switch for on and off.
 - pairs with [TextField](text-field.md): In settings: switches act at once, text fields often need Save; keep the two groups apart.
+- implements [Optimistic updates](optimistic-updates.md): It acts at once; when the setting is saved on a server, flip first and flip back if saving fails.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-paper`, `--jn-color-accent`, `--jn-color-on-accent`
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`

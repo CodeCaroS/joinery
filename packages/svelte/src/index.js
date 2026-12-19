@@ -17,3 +17,5 @@ export { default as ToggleSwitch } from "./ToggleSwitch.svelte";
 export { default as EmptyState } from "./EmptyState.svelte";
 export { default as Pagination } from "./Pagination.svelte";
 export { default as LoadMore } from "./LoadMore.svelte";
+export { default as BottomSheet } from "./BottomSheet.svelte";
+export { default as Checkbox } from "./Checkbox.svelte";
