@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.25.1
+
+Found while switching unsaid to joinery (closes #89).
+
+- `setTheme` (and with it the ThemeSwitch) turns transitions off with a constructed stylesheet instead of a `<style>` element, so it works under a strict Content-Security-Policy (`style-src 'self'`) without a console error.
+- `SegmentedControl` wraps its options when the line is too short and stretches them to fill each row, so a ThemeSwitch with all five themes fits a 320 px window (WCAG 1.4.10). The separators are now 1px gaps over the line color, also in forced colors.
+
 ## 0.25.0
 
 Range slider (closes #60).

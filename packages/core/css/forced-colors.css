@@ -17,6 +17,9 @@
   .jn-button[aria-busy="true"]::after {
     forced-color-adjust: none; background: Highlight; color: HighlightText;
   }
+  /* Segmented control: the separators are gaps over the control's ground, so the ground keeps a line color. */
+  .jn-segmented { forced-color-adjust: none; background: CanvasText; border-color: CanvasText; }
+  .jn-segmented__option:not([aria-pressed="true"]) { forced-color-adjust: none; background: Canvas; color: CanvasText; }
   .jn-switch__track, .jn-progress { forced-color-adjust: none; border: 1px solid CanvasText; background: Canvas; }
   .jn-switch__thumb { forced-color-adjust: none; background: CanvasText; }
   .jn-switch[aria-checked="true"] .jn-switch__thumb { background: HighlightText; }
