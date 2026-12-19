@@ -205,7 +205,7 @@ ${S.map(([id, h, html]) => `<section aria-labelledby="${id}"><h2 id="${id}">${es
 <script type="module" src="../assets/joinery/behaviors/auto.js"></script>
 <script type="module" src="../assets/preview.js"></script>
 </head>
-<body class="jn-root"><main class="pv" data-element="${el.id}"><h1 class="jn-sr">${esc(`${el.name}: ${ex.name}`)}</h1>
+<body class="jn-root"><main id="main" tabindex="-1" class="pv" data-element="${el.id}"><h1 class="jn-sr">${esc(`${el.name}: ${ex.name}`)}</h1>
 ${html}
 </main></body></html>
 `);
