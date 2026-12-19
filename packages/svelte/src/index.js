@@ -9,3 +9,6 @@ export { default as Disclosure } from "./Disclosure.svelte";
 export { default as NavRail } from "./NavRail.svelte";
 export { default as StatTile } from "./StatTile.svelte";
 export { default as Dialog } from "./Dialog.svelte";
+export { default as ConfirmDialog } from "./ConfirmDialog.svelte";
+export { default as CommandMenu } from "./CommandMenu.svelte";
+export { default as FileUpload } from "./FileUpload.svelte";

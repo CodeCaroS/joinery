@@ -18,6 +18,10 @@ A 3px ink outline on :focus-visible, everywhere, never removed.
 
 - Never remove the focus ring. Style it, don't hide it. ([wcag-focus](#source-wcag-focus), [lead-button-rules](#source-lead-button-rules))
 
+## Relations
+
+- used by [CommandMenu](command-menu.md), [FileUpload](file-upload.md)
+
 ## Tokens
 
 | Token | Value |

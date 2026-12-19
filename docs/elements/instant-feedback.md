@@ -14,6 +14,8 @@ The interface reacts at once: keep showing the last known content, replace it wh
 
 ## Relations
 
+- is implemented by [CommandMenu](command-menu.md): The list filters on every keystroke.
+- is implemented by [FileUpload](file-upload.md): Files appear in the list as soon as they are chosen, before the upload ends.
 - constrains [ProgressLine](progress-line.md): The line is the loading signal; no spinners.
 - constrains [Button](button.md): Loading buttons keep their width and show the line.
 

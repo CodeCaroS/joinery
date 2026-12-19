@@ -10,6 +10,16 @@ import { mountSvelte } from "./mount-svelte.svelte.js";
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
+// Events that end a dialog (cancel, run) close it, like an app would; the rest are only recorded.
+// Values: a command or file id, or the names of added files joined with ", ".
+export const decisions = (record, close) => ({
+  onCancel: () => { close(); record("cancel"); },
+  onRun: id => { close(); record("run", id); },
+  onAdd: files => record("add", files.map(f => f.name).join(", ")),
+  onRetry: id => record("retry", id),
+  onRemove: id => record("remove", id),
+});
+
 function mountReact(name, { props, text }, record, target) {
   let setOuter, current = props;
   function Harness() {
@@ -19,10 +29,11 @@ function mountReact(name, { props, text }, record, target) {
     return createElement(React[name], {
       ...state,
       onClick: () => record("click"),
-      onConfirm: () => record("confirm"),
+      onConfirm: () => { setState(s => ("open" in s ? { ...s, open: false } : s)); record("confirm"); },
       // React's TextField passes the input event; every other change passes the new value.
       onChange: arg => { const value = arg?.target ? arg.target.value : arg; setState(s => ({ ...s, value })); record("change", value); },
       onClose: () => { setState(s => ({ ...s, open: false })); record("close"); },
+      ...decisions(record, () => setState(s => ({ ...s, open: false }))),
     }, text);
   }
   const root = createRoot(target);
@@ -44,9 +55,10 @@ function mountVue(name, { props, text }, record, target) {
       return h(Vue[name], {
         ...p,
         onClick: () => record("click"),
-        onConfirm: () => record("confirm"),
+        onConfirm: () => { if ("open" in state) state.open = false; record("confirm"); },
         "onUpdate:modelValue": value => { state.value = value; record("change", value); },
         onClose: () => { state.open = false; record("close"); },
+        ...decisions(record, () => { state.open = false; }),
       }, text ? { default: () => text } : undefined);
     },
   });

@@ -14,7 +14,7 @@ A six-step spacing scale. Distances inside a group are smaller than distances be
 
 ## Relations
 
-- used by [Button](button.md), [Dialog](dialog.md), [Disclosure](disclosure.md), [HoldButton](hold-button.md), [NavRail](nav-rail.md), [SegmentedControl](segmented-control.md), [StatTile](stat-tile.md), [StatusTag](status-tag.md), [TextField](text-field.md)
+- used by [Button](button.md), [CommandMenu](command-menu.md), [ConfirmDialog](confirm-dialog.md), [Dialog](dialog.md), [Disclosure](disclosure.md), [FileUpload](file-upload.md), [HoldButton](hold-button.md), [NavRail](nav-rail.md), [SegmentedControl](segmented-control.md), [StatTile](stat-tile.md), [StatusTag](status-tag.md), [TextField](text-field.md)
 
 ## Tokens
 
