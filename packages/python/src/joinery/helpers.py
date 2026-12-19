@@ -296,3 +296,35 @@ def highlight_lines(code, language=None):
             else:
                 line.append({"t": tok["t"], "s": part})
     return lines
+
+
+# ---------- Table (same as packages/core/behaviors/table.js) ----------
+def cell_text(value):
+    """The text shown in a table cell, as JavaScript's String(value)."""
+    return "" if value is None else _text(value)
+
+
+def _sort_key(value, numeric):
+    if numeric:
+        if value is None or value == "" or isinstance(value, bool):
+            return -math.inf
+        try:
+            n = float(value)
+        except (TypeError, ValueError):
+            return -math.inf
+        return -math.inf if math.isnan(n) else n
+    return cell_text(value).lower()
+
+
+def sort_rows(rows, column=None, direction=None):
+    """Rows sorted by column["key"] like sortRows in JavaScript: stable, numbers or text without case."""
+    rows = list(rows)
+    if not column or direction not in ("ascending", "descending"):
+        return rows
+    keyed = [(_sort_key(row.get(column["key"]), column.get("numeric")), i, row) for i, row in enumerate(rows)]
+    keyed.sort(key=lambda x: x[0], reverse=direction == "descending")
+    return [row for _, _, row in keyed]
+
+
+def find_column(columns, key):
+    return next((c for c in columns if c.get("key") == key), None)

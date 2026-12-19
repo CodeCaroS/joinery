@@ -1,0 +1,234 @@
+{
+  "id": "table",
+  "kind": "component",
+  "name": "Table",
+  "status": "stable",
+  "summary": "A real table for data people compare across rows: caption, header cells with scope, numbers right-aligned in tabular figures, optional sorting from the header, and a scrolling region on narrow screens.",
+  "whenToUse": "Data with the same fields per row that people scan, compare or sort: files, orders, prices, results.",
+  "whenNotToUse": "Layout, or items with one main line each (use ListRow); on a phone with more than about four columns, consider a list of cards instead.",
+  "css": [
+    "components/table.css"
+  ],
+  "behavior": "packages/core/behaviors/table.js",
+  "anatomy": [
+    {
+      "part": "jn-table",
+      "role": "Wrapper: a region named by the caption that takes focus and scrolls sideways when the table is wider than the screen."
+    },
+    {
+      "part": "jn-table__table",
+      "role": "The <table>."
+    },
+    {
+      "part": "jn-table__caption",
+      "role": "The <caption>: the table's visible name."
+    },
+    {
+      "part": "jn-table__head",
+      "role": "Column header <th scope=col>; aria-sort on the sorted one."
+    },
+    {
+      "part": "jn-table__head--numeric",
+      "role": "Header of a numeric column, aligned to the end like its numbers."
+    },
+    {
+      "part": "jn-table__sort",
+      "role": "Button inside a sortable header; its name is the column label."
+    },
+    {
+      "part": "jn-table__arrow",
+      "role": "Direction arrow (↕ ↑ ↓) as generated content, hidden from screen readers; aria-sort says the same."
+    },
+    {
+      "part": "jn-table__cell",
+      "role": "A data cell <td>."
+    },
+    {
+      "part": "jn-table__cell--row",
+      "role": "The cell that heads its row: <th scope=row> (the first column or rowHeader)."
+    },
+    {
+      "part": "jn-table__cell--numeric",
+      "role": "A number, right-aligned in tabular figures, so digits line up."
+    }
+  ],
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "description": "Id of the table; the caption gets <id>-caption and names the region."
+    },
+    {
+      "name": "caption",
+      "type": "string",
+      "description": "Visible name of the table."
+    },
+    {
+      "name": "columns",
+      "type": "{ key, label, numeric?, sortable? }[]",
+      "description": "The columns in order. numeric aligns and sorts as numbers."
+    },
+    {
+      "name": "rows",
+      "type": "object[]",
+      "description": "One object per row, keyed by column key. Values are shown as text."
+    },
+    {
+      "name": "rowHeader",
+      "type": "string",
+      "default": "first column",
+      "description": "Key of the column whose cell heads each row."
+    },
+    {
+      "name": "sort",
+      "type": "{ key, direction }",
+      "description": "Sort to start with; direction \"ascending\" or \"descending\". Rows are rendered in that order, also on the server."
+    }
+  ],
+  "events": [
+    {
+      "name": "sort",
+      "description": "After a header was pressed, with { key, direction }. React: onSort, Vue: @sort, Svelte: onsort."
+    }
+  ],
+  "states": [
+    "unsorted",
+    "ascending",
+    "descending",
+    "focus-visible"
+  ],
+  "a11y": [
+    "The caption names the table and its scroll region; header cells have scope, the first cell of each row is a row header.",
+    "A sortable header holds a button and the cell carries aria-sort; the arrow is decoration.",
+    "The region takes focus only to scroll with the keyboard on narrow screens; the page never scrolls sideways."
+  ],
+  "rules": [
+    {
+      "text": "Use a real <table> with <caption>, <th scope=col> and <th scope=row>, so every cell is read with its headers.",
+      "sources": [
+        "html-table",
+        "wai-tables-caption",
+        "wai-tables-headers",
+        "wcag-info-relationships"
+      ]
+    },
+    {
+      "text": "Sort with a button in the header cell and aria-sort on that cell; only one column is sorted at a time.",
+      "sources": [
+        "apg-table-sortable"
+      ]
+    },
+    {
+      "text": "Numbers are right-aligned in tabular figures, so place values line up.",
+      "sources": [
+        "lexikon-tabular-numbers"
+      ]
+    },
+    {
+      "text": "A wide table scrolls inside its own focusable region, named by its caption; the page keeps its width.",
+      "sources": [
+        "wcag-reflow",
+        "axe-scrollable-region-focusable"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "list-row",
+      "note": "ListRow for items with one main line; Table when fields are compared across rows."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Files, sorted by size",
+      "props": {
+        "id": "files",
+        "caption": "Files",
+        "columns": [
+          {
+            "key": "name",
+            "label": "Name",
+            "sortable": true
+          },
+          {
+            "key": "type",
+            "label": "Type"
+          },
+          {
+            "key": "size",
+            "label": "Size (KB)",
+            "numeric": true,
+            "sortable": true
+          },
+          {
+            "key": "date",
+            "label": "Changed",
+            "sortable": true
+          }
+        ],
+        "rows": [
+          {
+            "name": "invoice-march.csv",
+            "type": "CSV",
+            "size": 12.4,
+            "date": "2026-03-02"
+          },
+          {
+            "name": "Price list.pdf",
+            "type": "PDF",
+            "size": 348,
+            "date": "2026-01-15"
+          },
+          {
+            "name": "stock.xlsx",
+            "type": "Excel",
+            "size": 96,
+            "date": "2026-02-20"
+          }
+        ],
+        "sort": {
+          "key": "size",
+          "direction": "descending"
+        }
+      },
+      "html": "<div class=\"jn-table\" role=\"region\" aria-labelledby=\"files-caption\" tabindex=\"0\"><table class=\"jn-table__table\" id=\"files\"><caption class=\"jn-table__caption\" id=\"files-caption\">Files</caption><thead><tr><th scope=\"col\" class=\"jn-table__head\"><button type=\"button\" class=\"jn-table__sort\" data-key=\"name\">Name<span class=\"jn-table__arrow\" aria-hidden=\"true\"></span></button></th><th scope=\"col\" class=\"jn-table__head\">Type</th><th scope=\"col\" class=\"jn-table__head jn-table__head--numeric\" aria-sort=\"descending\"><button type=\"button\" class=\"jn-table__sort\" data-key=\"size\">Size (KB)<span class=\"jn-table__arrow\" aria-hidden=\"true\"></span></button></th><th scope=\"col\" class=\"jn-table__head\"><button type=\"button\" class=\"jn-table__sort\" data-key=\"date\">Changed<span class=\"jn-table__arrow\" aria-hidden=\"true\"></span></button></th></tr></thead><tbody><tr><th scope=\"row\" class=\"jn-table__cell jn-table__cell--row\">Price list.pdf</th><td class=\"jn-table__cell\">PDF</td><td class=\"jn-table__cell jn-table__cell--numeric\">348</td><td class=\"jn-table__cell\">2026-01-15</td></tr><tr><th scope=\"row\" class=\"jn-table__cell jn-table__cell--row\">stock.xlsx</th><td class=\"jn-table__cell\">Excel</td><td class=\"jn-table__cell jn-table__cell--numeric\">96</td><td class=\"jn-table__cell\">2026-02-20</td></tr><tr><th scope=\"row\" class=\"jn-table__cell jn-table__cell--row\">invoice-march.csv</th><td class=\"jn-table__cell\">CSV</td><td class=\"jn-table__cell jn-table__cell--numeric\">12.4</td><td class=\"jn-table__cell\">2026-03-02</td></tr></tbody></table></div>"
+    },
+    {
+      "name": "Without sorting",
+      "props": {
+        "id": "prices",
+        "caption": "Prices per month",
+        "columns": [
+          {
+            "key": "plan",
+            "label": "Plan"
+          },
+          {
+            "key": "price",
+            "label": "Price (€)",
+            "numeric": true
+          },
+          {
+            "key": "seats",
+            "label": "Seats",
+            "numeric": true
+          }
+        ],
+        "rows": [
+          {
+            "plan": "Solo",
+            "price": 4,
+            "seats": 1
+          },
+          {
+            "plan": "Team",
+            "price": 19,
+            "seats": 10
+          }
+        ]
+      },
+      "html": "<div class=\"jn-table\" role=\"region\" aria-labelledby=\"prices-caption\" tabindex=\"0\"><table class=\"jn-table__table\" id=\"prices\"><caption class=\"jn-table__caption\" id=\"prices-caption\">Prices per month</caption><thead><tr><th scope=\"col\" class=\"jn-table__head\">Plan</th><th scope=\"col\" class=\"jn-table__head jn-table__head--numeric\">Price (€)</th><th scope=\"col\" class=\"jn-table__head jn-table__head--numeric\">Seats</th></tr></thead><tbody><tr><th scope=\"row\" class=\"jn-table__cell jn-table__cell--row\">Solo</th><td class=\"jn-table__cell jn-table__cell--numeric\">4</td><td class=\"jn-table__cell jn-table__cell--numeric\">1</td></tr><tr><th scope=\"row\" class=\"jn-table__cell jn-table__cell--row\">Team</th><td class=\"jn-table__cell jn-table__cell--numeric\">19</td><td class=\"jn-table__cell jn-table__cell--numeric\">10</td></tr></tbody></table></div>"
+    }
+  ]
+}

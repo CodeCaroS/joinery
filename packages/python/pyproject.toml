@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "codecaros-joinery"
-version = "0.27.0"
+version = "0.28.0"
 description = "joinery for Python web apps: Jinja macros that render the same HTML as the React, Vue and Svelte components, plus the CSS."
 readme = "README.md"
 license = "MIT"

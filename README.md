@@ -23,7 +23,7 @@ A design system you can come back to: every element, every rule and every relati
 <!-- elements:start -->
 **Foundations (15):** Accessibility, Anti-patterns, Base, Color, Elevation and surfaces, Focus, Icons, Keyboard and access, Layout and viewport, Motion, Radius, Security, Sizing, Space, Typography.
 
-**Components (47):** ActiveFilters, AppBar, Badge, BottomBar, BottomSheet, Breadcrumbs, Button, Card, Checkbox, CodeBlock, CommandMenu, ConfirmDialog, ConsentBanner, CopyButton, Dialog, Disclosure, Drawer, EmptyState, FileUpload, FilterBar, FilterChips, HoldButton, ListGroup, ListRow, ListSummary, LoadMore, Mark, NavRail, Pagination, Popover, ProgressLine, RangeSlider, SegmentedControl, Select, Skeleton, SkipLink, StatTile, StatusMessage, StatusTag, Stepper, TextField, ThemeSwitch, Timeline, Toast, ToggleSwitch, Tooltip, UndoToast.
+**Components (48):** ActiveFilters, AppBar, Badge, BottomBar, BottomSheet, Breadcrumbs, Button, Card, Checkbox, CodeBlock, CommandMenu, ConfirmDialog, ConsentBanner, CopyButton, Dialog, Disclosure, Drawer, EmptyState, FileUpload, FilterBar, FilterChips, HoldButton, ListGroup, ListRow, ListSummary, LoadMore, Mark, NavRail, Pagination, Popover, ProgressLine, RangeSlider, SegmentedControl, Select, Skeleton, SkipLink, StatTile, StatusMessage, StatusTag, Stepper, Table, TextField, ThemeSwitch, Timeline, Toast, ToggleSwitch, Tooltip, UndoToast.
 
 **Patterns (15):** Carousel, Dark patterns, Date input, Footer, Forms, Hamburger menu, Hold to confirm, Instant feedback, Long lists, Mega menu, Navigation rail, One primary action, Optimistic updates, Thumb zone, Undo instead of asking.
 

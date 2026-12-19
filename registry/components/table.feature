@@ -1,0 +1,40 @@
+Feature: Table
+  A table with a caption, headers for every cell, and sorting from the header: pressing a sortable header
+  sorts by it, ascending first, and pressing it again flips the direction.
+
+  Background:
+    Given the Table with:
+      """
+      { "props": { "id": "files", "caption": "Files",
+        "columns": [ { "key": "name", "label": "Name", "sortable": true }, { "key": "size", "label": "Size (KB)", "numeric": true, "sortable": true } ],
+        "rows": [ { "name": "invoice.csv", "size": 12.4 }, { "name": "Price list.pdf", "size": 348 }, { "name": "stock.xlsx", "size": 96 } ],
+        "sort": { "key": "size", "direction": "descending" } } }
+      """
+
+  Scenario: The caption names the table, and every row has a header
+    Then there is a table named "Files"
+    And there is a rowheader named "invoice.csv"
+    And the column "Size (KB)" is sorted descending
+    And the table "Files" starts with "Price list.pdf"
+
+  Scenario: Pressing a header sorts by it, ascending first
+    When I click the button "Name"
+    Then the column "Name" is sorted ascending
+    And the column "Size (KB)" is not sorted
+    And the table "Files" starts with "invoice.csv"
+    And "sort" is reported with {"key":"name","direction":"ascending"}
+
+  Scenario: Pressing it again flips the direction
+    When I click the button "Name"
+    And I click the button "Name"
+    Then the column "Name" is sorted descending
+    And the table "Files" starts with "stock.xlsx"
+
+  Scenario: Numbers sort as numbers
+    When I click the button "Size (KB)"
+    Then the column "Size (KB)" is sorted ascending
+    And the table "Files" starts with "invoice.csv"
+
+  Scenario: A wide table scrolls in its own region on a phone
+    Given the window is 320 px wide
+    Then the region "Files" can be reached with Tab

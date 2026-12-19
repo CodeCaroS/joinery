@@ -1,0 +1,33 @@
+{#- Table for data people compare across rows. columns: [{key, label, numeric, sortable}]; rows: dicts keyed
+    by column. The first column (or rowHeader) heads each row. sort: {key, direction} renders the rows in
+    that order; joinery.js sorts when a header is pressed and sends joinery:sort. The wrapper is a focusable
+    region named by the caption that scrolls sideways when the table is wider than the screen. -#}
+{%- macro Table(id, caption, columns, rows, rowHeader=none, sort=none, class_=none) -%}
+{%- set head = rowHeader or (columns[0].key if columns else none) -%}
+{%- set shown = jn_sort_rows(rows, jn_find_column(columns, sort.key) if sort else none, sort.direction if sort else none) -%}
+<div{{ jn_attrs(kwargs, {"class": jn_cx("jn-table", class_), "role": "region", "aria-labelledby": id ~ "-caption", "tabindex": "0"}) }}>
+<table class="jn-table__table" id="{{ id }}">
+<caption class="jn-table__caption" id="{{ id }}-caption">{{ caption }}</caption>
+<thead><tr>
+{%- for c in columns -%}
+<th scope="col" class="{{ jn_cx('jn-table__head', 'jn-table__head--numeric' if c.numeric else none) }}"{% if c.sortable and sort and sort.key == c.key %} aria-sort="{{ sort.direction }}"{% endif %}>
+{%- if c.sortable %}<button type="button" class="jn-table__sort" data-key="{{ c.key }}">{{ c.label }}<span class="jn-table__arrow" aria-hidden="true"></span></button>{% else %}{{ c.label }}{% endif -%}
+</th>
+{%- endfor -%}
+</tr></thead>
+<tbody>
+{%- for row in shown -%}
+<tr>
+{%- for c in columns -%}
+{%- if c.key == head -%}
+<th scope="row" class="{{ jn_cx('jn-table__cell', 'jn-table__cell--row', 'jn-table__cell--numeric' if c.numeric else none) }}">{{ jn_cell_text(row.get(c.key)) }}</th>
+{%- else -%}
+<td class="{{ jn_cx('jn-table__cell', 'jn-table__cell--numeric' if c.numeric else none) }}">{{ jn_cell_text(row.get(c.key)) }}</td>
+{%- endif -%}
+{%- endfor -%}
+</tr>
+{%- endfor -%}
+</tbody>
+</table>
+</div>
+{%- endmacro %}

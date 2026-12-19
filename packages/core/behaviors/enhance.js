@@ -6,7 +6,7 @@
 // value in event.detail, e.g. joinery:confirm (HoldButton, ConfirmDialog), joinery:change (pressed option,
 // switch, checkbox, text, page, theme), joinery:close, joinery:cancel, joinery:run (command id),
 // joinery:add (File objects), joinery:retry / joinery:remove (file id), joinery:more, joinery:undo,
-// joinery:expire, joinery:decide (ids agreed to), joinery:change also for RangeSlider (number or [low, high]), joinery:copy (the value copied), joinery:clear (ActiveFilters), joinery:click (a Button that is not disabled or busy).
+// joinery:expire, joinery:decide (ids agreed to), joinery:change also for RangeSlider (number or [low, high]), joinery:copy (the value copied), joinery:clear (ActiveFilters), joinery:sort ({ key, direction }, Table), joinery:click (a Button that is not disabled or busy).
 //
 // What the app can change: every enhanced element has element.joinery = { get(key), set(key, value),
 // destroy() }, for the state a framework would hold: "open" (Dialog, ConfirmDialog, BottomSheet,
@@ -23,6 +23,7 @@ import { moveThumb, placeRange, rangeText } from "./range.js";
 import { syncPopover, onPopoverClose, isOpen } from "./popover.js";
 import { copyText, COPY_TEXTS, COPIED_MS } from "./copy.js";
 import { fill, folded, toggleValue, refocusAfterRemove, watchStickyHeight } from "./chips.js";
+import { nextDirection, sortRows } from "./table.js";
 
 const emit = (el, name, detail) => el.dispatchEvent(new CustomEvent(`joinery:${name}`, { bubbles: true, detail }));
 const num = (value, fallback) => (value === undefined || value === "" || Number.isNaN(Number(value)) ? fallback : Number(value));
@@ -104,6 +105,25 @@ const ENHANCERS = {
       if (!option) return;
       for (const o of el.querySelectorAll(".jn-segmented__option")) o.setAttribute("aria-pressed", o === option ? "true" : "false");
       emit(el, "change", option.dataset.value);
+    }, c);
+  },
+
+  // Table: a sortable header sorts the rows in place (by cell text, numbers for numeric columns).
+  ".jn-table": (el, c) => {
+    const heads = [...el.querySelectorAll("thead th")];
+    let sort = null;
+    const current = heads.find(th => th.hasAttribute("aria-sort"));
+    if (current) sort = { key: current.querySelector(".jn-table__sort")?.dataset.key, direction: current.getAttribute("aria-sort") };
+    on(el, "click", event => {
+      const button = event.target.closest(".jn-table__sort");
+      if (!button) return;
+      const key = button.dataset.key, th = button.closest("th"), index = heads.indexOf(th);
+      sort = { key, direction: nextDirection(sort, key) };
+      const body = el.querySelector("tbody");
+      const rows = [...body.rows].map(tr => ({ tr, [key]: tr.cells[index]?.textContent ?? "" }));
+      for (const r of sortRows(rows, { key, numeric: th.classList.contains("jn-table__head--numeric") }, sort.direction)) body.append(r.tr);
+      for (const h of heads) if (h === th) h.setAttribute("aria-sort", sort.direction); else h.removeAttribute("aria-sort");
+      emit(el, "sort", { ...sort });
     }, c);
   },
 
