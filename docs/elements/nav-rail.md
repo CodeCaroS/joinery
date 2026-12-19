@@ -63,8 +63,11 @@ Source files: [react](../../packages/react/src/NavRail.jsx), [vue](../../package
 - is constrained by [Icons](icons.md): Rail icons: size and stroke, bold on the current item.
 - is constrained by [Keyboard and access](keyboard.md): Plain links in reading order; the current one has aria-current="page".
 - is constrained by [Layout and viewport](layout.md): Rail from medium windows up.
+- is an alternative to [BottomBar](bottom-bar.md): Same destinations; the window size decides.
+- pairs with [Breadcrumbs](breadcrumbs.md): The rail shows the top level, breadcrumbs the way down from it.
 - implements [Navigation rail](navigation-rail.md)
-- is constrained by [Thumb zone](thumb-zone.md): On phones the rail becomes a bottom bar of at most five items (planned component).
+- is an alternative to [Hamburger menu](hamburger-menu.md): Hidden instead of visible navigation; the rail wins on medium and expanded windows.
+- is constrained by [Thumb zone](thumb-zone.md): On phones the rail becomes a BottomBar of at most five items.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-soft`, `--jn-color-accent`
 - uses foundation [Radius](radius.md) via `--jn-radius-l`, `--jn-radius-round`

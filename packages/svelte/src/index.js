@@ -19,3 +19,5 @@ export { default as Pagination } from "./Pagination.svelte";
 export { default as LoadMore } from "./LoadMore.svelte";
 export { default as BottomSheet } from "./BottomSheet.svelte";
 export { default as Checkbox } from "./Checkbox.svelte";
+export { default as BottomBar } from "./BottomBar.svelte";
+export { default as Breadcrumbs } from "./Breadcrumbs.svelte";

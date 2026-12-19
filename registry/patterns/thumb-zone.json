@@ -43,7 +43,7 @@
     {
       "type": "constrains",
       "target": "nav-rail",
-      "note": "On phones the rail becomes a bottom bar of at most five items (planned component)."
+      "note": "On phones the rail becomes a BottomBar of at most five items."
     }
   ]
 }

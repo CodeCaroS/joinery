@@ -42,6 +42,12 @@
       ]
     },
     {
+      "text": ".jn-compact-only shows a part only under 600px, .jn-wide-only only from 600px: put BottomBar and NavRail on the page with the same destinations and one class each.",
+      "sources": [
+        "android-layout-nav"
+      ]
+    },
+    {
       "text": "No vh: on phones it equals lvh and pushes content under the address bar. Use svh for heights that must stay visible (command list, offsets) and dvh where a surface fills the screen exactly (BottomSheet's 85dvh); dvh can jump while scrolling.",
       "sources": [
         "lexikon-dynamic-viewport",
@@ -83,6 +89,14 @@
       "type": "constrains",
       "target": "bottom-sheet",
       "note": "dvh height, safe area, contained scrolling."
+    },
+    {
+      "type": "constrains",
+      "target": "bottom-bar",
+      "note": "Compact windows only."
     }
+  ],
+  "css": [
+    "layout.css"
   ]
 }

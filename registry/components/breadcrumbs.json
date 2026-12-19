@@ -1,0 +1,121 @@
+{
+  "id": "breadcrumbs",
+  "kind": "component",
+  "name": "Breadcrumbs",
+  "status": "stable",
+  "summary": "The path from home to the current page in the hierarchy, as a line of links ending in the current page as text.",
+  "whenToUse": "Sites with three or more levels, under the main navigation.",
+  "whenNotToUse": "Flat (one or two levels) or linear sites. Never as a history of visited pages.",
+  "css": [
+    "components/breadcrumbs.css"
+  ],
+  "anatomy": [
+    {
+      "part": "jn-crumbs",
+      "role": "<nav> named \"Breadcrumb\"."
+    },
+    {
+      "part": "jn-crumbs__list",
+      "role": "<ol>, one line; separators come from CSS with empty alternative text."
+    },
+    {
+      "part": "jn-crumbs__item",
+      "role": "<li> per level."
+    },
+    {
+      "part": "jn-crumbs__link",
+      "role": "Link to an ancestor page."
+    },
+    {
+      "part": "jn-crumbs__current",
+      "role": "The current page: text with aria-current=page, not a link."
+    }
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Breadcrumb\"",
+      "description": "Names the navigation."
+    },
+    {
+      "name": "items",
+      "type": "{ href, label }[]",
+      "description": "From home to the current page; the last item is the current page and needs no href."
+    }
+  ],
+  "states": [
+    "hover",
+    "focus-visible",
+    "compact"
+  ],
+  "a11y": [
+    "An ordered list inside a named nav; the current page has aria-current=page.",
+    "Separators are CSS content with empty alternative text, so they are not read."
+  ],
+  "rules": [
+    {
+      "text": "Show the place in the hierarchy, not the session history; one path even where a page has several parents, not personalised.",
+      "sources": [
+        "lexikon-breadcrumbs",
+        "nng-breadcrumbs"
+      ]
+    },
+    {
+      "text": "Start with home and end with the current page, which is not a link: never a link that does nothing.",
+      "sources": [
+        "lexikon-breadcrumbs",
+        "nng-breadcrumbs"
+      ]
+    },
+    {
+      "text": "Only real pages, no categories without a page. They complement the main and local navigation, never replace them.",
+      "sources": [
+        "lexikon-breadcrumbs",
+        "nng-breadcrumbs"
+      ]
+    },
+    {
+      "text": "On phones one line, not wrapped, with targets large enough: in compact windows only the parent and the current page stay, and the link is 44px high. On the desktop the whole trail.",
+      "sources": [
+        "lexikon-breadcrumbs",
+        "nng-breadcrumbs",
+        "wcag-target-aaa"
+      ]
+    },
+    {
+      "text": "A nav named Breadcrumb with an ordered list, and aria-current=page on the current page.",
+      "sources": [
+        "apg-breadcrumb"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "pairs-with",
+      "target": "nav-rail",
+      "note": "The rail shows the top level, breadcrumbs the way down from it."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Three levels",
+      "props": {
+        "items": [
+          {
+            "href": "/",
+            "label": "Home"
+          },
+          {
+            "href": "/components",
+            "label": "Components"
+          },
+          {
+            "label": "Breadcrumbs"
+          }
+        ]
+      },
+      "html": "<nav class=\"jn-crumbs\" aria-label=\"Breadcrumb\"><ol class=\"jn-crumbs__list\"><li class=\"jn-crumbs__item\"><a class=\"jn-crumbs__link\" href=\"/\">Home</a></li><li class=\"jn-crumbs__item\"><a class=\"jn-crumbs__link\" href=\"/components\">Components</a></li><li class=\"jn-crumbs__item\"><span class=\"jn-crumbs__current\" aria-current=\"page\">Breadcrumbs</span></li></ol></nav>"
+    }
+  ]
+}

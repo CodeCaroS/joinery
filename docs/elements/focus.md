@@ -20,7 +20,7 @@ A 3px ink outline on :focus-visible, everywhere, never removed.
 
 ## Relations
 
-- used by [CommandMenu](command-menu.md), [FileUpload](file-upload.md)
+- used by [BottomBar](bottom-bar.md), [CommandMenu](command-menu.md), [FileUpload](file-upload.md)
 
 ## Tokens
 

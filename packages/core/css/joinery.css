@@ -6,7 +6,10 @@
 @import "./keyboard.css";
 @import "./surfaces.css";
 @import "./icons.css";
+@import "./layout.css";
+@import "./components/bottom-bar.css";
 @import "./components/bottom-sheet.css";
+@import "./components/breadcrumbs.css";
 @import "./components/button.css";
 @import "./components/checkbox.css";
 @import "./components/command-menu.css";

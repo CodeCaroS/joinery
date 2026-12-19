@@ -1,0 +1,48 @@
+{
+  "id": "footer",
+  "kind": "pattern",
+  "name": "Footer",
+  "summary": "The area at the bottom of every page: a second chance for people who did not find what they wanted above, and the place people scroll to on purpose for contact, legal and company details.",
+  "rules": [
+    {
+      "text": "Utility links (contact, privacy, terms) on every site; a doormat repeating the main navigation on long pages; a full sitemap only for about 25 pages or fewer.",
+      "sources": [
+        "lexikon-footer",
+        "nng-footers"
+      ]
+    },
+    {
+      "text": "At most two levels, plain link names (not \"Resources\"), readable size and contrast; never hidden or collapsed.",
+      "sources": [
+        "lexikon-footer",
+        "nng-footers",
+        "wcag-contrast"
+      ]
+    },
+    {
+      "text": "With infinite scroll there is no end of page: a small footer elsewhere, or LoadMore so the footer stays reachable.",
+      "sources": [
+        "lexikon-footer",
+        "nng-footers"
+      ]
+    },
+    {
+      "text": "It complements the main navigation and never replaces visible navigation at the top.",
+      "sources": [
+        "lexikon-footer",
+        "lexikon-hamburger"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "pairs-with",
+      "target": "long-lists",
+      "note": "Infinite scroll needs a footer elsewhere; LoadMore keeps it reachable."
+    },
+    {
+      "type": "pairs-with",
+      "target": "load-more"
+    }
+  ]
+}

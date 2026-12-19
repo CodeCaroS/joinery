@@ -26,7 +26,9 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 
 | Element | Summary |
 |---|---|
+| [BottomBar](elements/bottom-bar.md) | Three to five top-level destinations in a bar at the bottom of compact windows, each with a visible label. |
 | [BottomSheet](elements/bottom-sheet.md) | A modal Dialog anchored to the bottom edge, for short tasks on phones. Slides up, can be swiped down, always has a close button. |
+| [Breadcrumbs](elements/breadcrumbs.md) | The path from home to the current page in the hierarchy, as a line of links ending in the current page as text. |
 | [Button](elements/button.md) | Starts an action. Four variants: primary, secondary, quiet and danger. |
 | [Checkbox](elements/checkbox.md) | A native checkbox with its label beside it, for choices sent with a form and for consent. |
 | [CommandMenu](elements/command-menu.md) | A searchable list of commands in a modal: type to filter, arrows to move, Enter to run. Each entry shows its shortcut. |
@@ -52,10 +54,13 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 
 | Element | Summary |
 |---|---|
+| [Footer](elements/footer.md) | The area at the bottom of every page: a second chance for people who did not find what they wanted above, and the place people scroll to on purpose for contact, legal and company details. |
 | [Forms](elements/forms.md) | How forms check input, show errors and ask for codes and consent, beyond the single field. |
+| [Hamburger menu](elements/hamburger-menu.md) | Main navigation hidden behind a three-line icon. It saves space and costs discoverability: hidden navigation is used far less than visible navigation. joinery has no hamburger component; it shows navigation instead. |
 | [Hold to confirm](elements/hold-to-confirm.md) | A consequential action fires only after the control has been held for one to two seconds, with visible progress; letting go early cancels. Less disruptive than a confirmation dialog, but it costs every user a wait every time. |
 | [Instant feedback](elements/instant-feedback.md) | The interface reacts at once: keep showing the last known content, replace it when the new one arrives, and show work with a thin line rather than a spinner. |
 | [Long lists](elements/long-lists.md) | Showing more items than fit: numbered pages, a load-more button or infinite scroll. Each fits a different job. |
+| [Mega menu](elements/mega-menu.md) | A large, two-dimensional dropdown that shows many grouped options at once, for sites with many sections. joinery documents the rules; it has no component yet. |
 | [Navigation rail](elements/navigation-rail.md) | Top-level navigation as a narrow column at the edge with three to seven destinations: the large-screen counterpart of the bottom bar on phones. |
 | [One primary action](elements/one-primary-action.md) | Each screen has at most one primary button: the thing most people came to do. Everything else is secondary or quiet. |
 | [Optimistic updates](elements/optimistic-updates.md) | Show the expected result at once, before the server answers, and take it back if the request fails. |
@@ -199,3 +204,13 @@ Kinds: **standard** and **docs** are primary sources; **lexikon** entries are ch
 | mdn-font-variant-numeric | docs | [MDN: font-variant-numeric](https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-numeric) |
 | lexikon-icon-stroke | lexikon | [Lexikon entry Icon-Strichstärke](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Icon-Strichst%C3%A4rke.md) |
 | gitlab-icons-lighten | docs | [GitLab Blog: Hey icons, lighten up (1.5px strokes next to 16px regular text)](https://about.gitlab.com/blog/hey-icons-lighten-up/) |
+| lexikon-breadcrumbs | lexikon | [Lexikon entry Breadcrumbs, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Breadcrumbs.md) |
+| nng-breadcrumbs | docs | [Nielsen Norman Group: Breadcrumbs, 11 Design Guidelines for Desktop and Mobile (2018)](https://www.nngroup.com/articles/breadcrumbs/) |
+| apg-breadcrumb | docs | [WAI-ARIA Authoring Practices: Breadcrumb pattern](https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/) |
+| lexikon-hamburger | lexikon | [Lexikon entry Hamburger-Menü, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Hamburger-Men%C3%BC.md) |
+| nng-hamburger | docs | [Nielsen Norman Group: Hamburger Menus and Hidden Navigation Hurt UX Metrics (2016)](https://www.nngroup.com/articles/hamburger-menus/) |
+| nng-mobile-nav | docs | [Nielsen Norman Group: How to Make Navigation (Even a Hamburger) Discoverable on Mobile (2016)](https://www.nngroup.com/articles/find-navigation-mobile-even-hamburger/) |
+| lexikon-mega-menu | lexikon | [Lexikon entry Mega-Menü, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Mega-Men%C3%BC.md) |
+| nng-mega-menu | docs | [Nielsen Norman Group: Mega Menus Work Well for Site Navigation (2017)](https://www.nngroup.com/articles/mega-menus-work-well/) |
+| lexikon-footer | lexikon | [Lexikon entry Footer, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Footer.md) |
+| nng-footers | docs | [Nielsen Norman Group: Footers 101, Design Patterns and When to Use Each (2019)](https://www.nngroup.com/articles/footers/) |

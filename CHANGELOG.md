@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.0
+
+- BottomBar: three to five destinations at the bottom of compact windows, sticky, padded by the bottom safe area, with full-height touch targets and two signals on the current item. The small-window half of the navigation rail pattern.
+- Breadcrumbs: the path from home to the current page, which is text with `aria-current`, never a link. Separators come from CSS with empty alternative text. In compact windows only the parent and the current page stay, and the link is a full touch target.
+- `layout.css`: `.jn-compact-only` and `.jn-wide-only` to show BottomBar or NavRail by window size.
+- Patterns Hamburger menu, Mega menu and Footer, after the Nielsen Norman Group studies in the Lexikon.
+- Test harness: steps to set the window width and to measure target height; the current page as text.
+
 ## 0.8.0
 
 - Foundation Elevation and surfaces: new tokens `--jn-color-raised` (lighter than paper in dark mode, after Material's elevation overlay) and `--jn-color-edge` (semi-transparent border). Dialog, BottomSheet and CommandMenu sit on the raised surface with an alpha edge. CommandMenu's options get concentric corners. `.jn-scroll-fade` (in `surfaces.css`) fades a scroll area only on the side with more to scroll, via a scroll-driven mask; the CommandMenu list uses it.

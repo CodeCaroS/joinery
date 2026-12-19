@@ -654,5 +654,55 @@
     "kind": "docs",
     "title": "GitLab Blog: Hey icons, lighten up (1.5px strokes next to 16px regular text)",
     "url": "https://about.gitlab.com/blog/hey-icons-lighten-up/"
+  },
+  "lexikon-breadcrumbs": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Breadcrumbs, after Nielsen Norman Group",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Breadcrumbs.md"
+  },
+  "nng-breadcrumbs": {
+    "kind": "docs",
+    "title": "Nielsen Norman Group: Breadcrumbs, 11 Design Guidelines for Desktop and Mobile (2018)",
+    "url": "https://www.nngroup.com/articles/breadcrumbs/"
+  },
+  "apg-breadcrumb": {
+    "kind": "docs",
+    "title": "WAI-ARIA Authoring Practices: Breadcrumb pattern",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/"
+  },
+  "lexikon-hamburger": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Hamburger-Menü, after Nielsen Norman Group",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Hamburger-Men%C3%BC.md"
+  },
+  "nng-hamburger": {
+    "kind": "docs",
+    "title": "Nielsen Norman Group: Hamburger Menus and Hidden Navigation Hurt UX Metrics (2016)",
+    "url": "https://www.nngroup.com/articles/hamburger-menus/"
+  },
+  "nng-mobile-nav": {
+    "kind": "docs",
+    "title": "Nielsen Norman Group: How to Make Navigation (Even a Hamburger) Discoverable on Mobile (2016)",
+    "url": "https://www.nngroup.com/articles/find-navigation-mobile-even-hamburger/"
+  },
+  "lexikon-mega-menu": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Mega-Menü, after Nielsen Norman Group",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Mega-Men%C3%BC.md"
+  },
+  "nng-mega-menu": {
+    "kind": "docs",
+    "title": "Nielsen Norman Group: Mega Menus Work Well for Site Navigation (2017)",
+    "url": "https://www.nngroup.com/articles/mega-menus-work-well/"
+  },
+  "lexikon-footer": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Footer, after Nielsen Norman Group",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Footer.md"
+  },
+  "nng-footers": {
+    "kind": "docs",
+    "title": "Nielsen Norman Group: Footers 101, Design Patterns and When to Use Each (2019)",
+    "url": "https://www.nngroup.com/articles/footers/"
   }
 }
