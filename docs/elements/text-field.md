@@ -66,6 +66,7 @@ Source files: [react](../../packages/react/src/TextField.jsx), [vue](../../packa
 ## Relations
 
 - pairs with [Button](button.md): The submit button sits below the last field, left aligned with it.
+- pairs with [ToggleSwitch](toggle-switch.md): In settings: switches act at once, text fields often need Save; keep the two groups apart.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-paper`, `--jn-color-ink`, `--jn-color-error`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`

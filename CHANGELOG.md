@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.0
+
+- Tooltip: describes its trigger, first one after 700 ms, the next within 300 ms at once and without animation; shows the shortcut and sets `aria-keyshortcuts`; anchored with CSS anchor positioning where available. `behaviors/tooltip.js`.
+- ToggleSwitch: `role=switch` button for settings that apply at once; the label says what is on.
+- EmptyState: what is missing, why, and one action.
+- Pagination (links with a URL template, or buttons) and LoadMore (count as a status message, works without a total for cursors). `behaviors/pages.js`.
+- Fix: `joinery.css` now imports every component (ConfirmDialog, CommandMenu and FileUpload were missing); the registry check enforces it. FileUpload's label and hint keep a space between them in the accessible name.
+- Examples can have an element child (`"child": { "tag": "button", "text": "Copy" }`).
+
 ## 0.5.0
 
 - ConfirmDialog: a Dialog that names the consequence, with outcome buttons ("Keep file" / "Delete file"); the safe one comes first and takes the focus. Reports confirm or cancel once (Escape cancels). OK and Cancel in an example fail the check.

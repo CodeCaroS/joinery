@@ -28,15 +28,20 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [ConfirmDialog](elements/confirm-dialog.md) | A Dialog that asks before a rare, serious action: it names the consequence, and both buttons name an outcome. |
 | [Dialog](elements/dialog.md) | A modal on native <dialog>. The page behind is blurred, not darkened. |
 | [Disclosure](elements/disclosure.md) | Native details and summary: a heading that opens the content below it. |
+| [EmptyState](elements/empty-state.md) | What stands in an empty place: what is missing, why, and one way to fill it. |
 | [FileUpload](elements/file-upload.md) | A drop zone that is also the file button, and one row per file with its own state, progress and error. |
 | [HoldButton](elements/hold-button.md) | A danger button that only fires after being held. The fill shows how long is left; letting go early cancels. |
+| [LoadMore](elements/load-more.md) | How many items are shown, and a button for the next batch. Works with or without a known total. |
 | [Mark](elements/mark.md) | The highlighter. Marks the one thing on a screen a reader must not miss. |
 | [NavRail](elements/nav-rail.md) | A narrow vertical column of three to seven top-level destinations, each with a visible label. |
+| [Pagination](elements/pagination.md) | Previous, numbered pages with gaps, next. Links when pages have URLs, buttons otherwise. |
 | [ProgressLine](elements/progress-line.md) | A thin bar for progress. With a value it fills; without one it runs. |
 | [SegmentedControl](elements/segmented-control.md) | Two to five mutually exclusive options, all visible, one pressed. |
 | [StatTile](elements/stat-tile.md) | One number with its label and a comparison, without a box around it. Only the outlier is flagged. |
 | [StatusTag](elements/status-tag.md) | A short state word in a thin frame: queued, running, failed, done. |
 | [TextField](elements/text-field.md) | A labelled input or textarea with an optional hint and error below. |
+| [ToggleSwitch](elements/toggle-switch.md) | An on/off switch for a setting that applies at once. The label says what is on. |
+| [Tooltip](elements/tooltip.md) | A short label above its trigger, with the shortcut if there is one. The first waits, the following ones come at once. |
 
 ## Patterns
 
@@ -132,3 +137,12 @@ Kinds: **standard** and **docs** are primary sources; **lexikon** entries are ch
 | owasp-file-upload | docs | [OWASP: File Upload Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html) |
 | tus-protocol | standard | [tus resumable upload protocol 1.0.0](https://github.com/tus/tus-resumable-upload-protocol/blob/main/protocol.md) |
 | nng-skeleton | docs | [Nielsen Norman Group: Skeleton Screens 101 (progress bars for uploads and long waits)](https://www.nngroup.com/articles/skeleton-screens/) |
+| lexikon-tooltip-skip-delay | lexikon | [Lexikon entry Tooltip Skip Delay, after Radix UI](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Tooltip%20Skip%20Delay.md) |
+| radix-tooltip | docs | [Radix UI: Tooltip (delayDuration 700 ms, skipDelayDuration 300 ms)](https://www.radix-ui.com/primitives/docs/components/tooltip) |
+| lexikon-toggle-switch | lexikon | [Lexikon entry Toggle Switch, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Toggle%20Switch.md) |
+| nng-toggle | docs | [Nielsen Norman Group: Toggle-Switch Guidelines](https://www.nngroup.com/articles/toggle-switch-guidelines/) |
+| apg-switch | docs | [WAI-ARIA Authoring Practices: Switch pattern (role=switch, aria-checked)](https://www.w3.org/WAI/ARIA/apg/patterns/switch/) |
+| lexikon-empty-state | lexikon | [Lexikon entry Empty State, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Empty%20State.md) |
+| nng-empty-state | docs | [Nielsen Norman Group: Designing Empty States in Complex Applications: 3 Guidelines](https://www.nngroup.com/articles/empty-state-interface-design/) |
+| lexikon-cursor-pagination | lexikon | [Lexikon entry Cursor-Pagination (keyset pagination), after Markus Winand](https://github.com/CodeCaroS/lexikon/blob/main/API%20und%20Kommunikation/Cursor-Pagination.md) |
+| winand-no-offset | docs | [Markus Winand: We need tool support for keyset pagination (use-the-index-luke.com/no-offset)](https://use-the-index-luke.com/no-offset) |

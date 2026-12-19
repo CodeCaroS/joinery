@@ -1,0 +1,131 @@
+{
+  "id": "toggle-switch",
+  "kind": "component",
+  "name": "ToggleSwitch",
+  "status": "stable",
+  "summary": "An on/off switch for a setting that applies at once. The label says what is on.",
+  "whenToUse": "Settings with two opposite states that take effect immediately, without Save.",
+  "whenNotToUse": "Choices sent later with a form: use a checkbox. More than two options: SegmentedControl or radio buttons.",
+  "model": "checked",
+  "css": [
+    "components/toggle-switch.css"
+  ],
+  "anatomy": [
+    {
+      "part": "jn-switch",
+      "role": "<button role=\"switch\"> with aria-checked; the whole row is the target."
+    },
+    {
+      "part": "jn-switch__label",
+      "role": "What is on: \"Autoplay videos\". Never a question."
+    },
+    {
+      "part": "jn-switch__track",
+      "role": "Decorative: outlined when off, filled with the accent when on."
+    },
+    {
+      "part": "jn-switch__thumb",
+      "role": "Decorative: left when off, right when on (mirrored in right-to-left)."
+    }
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "description": "What is on."
+    },
+    {
+      "name": "checked",
+      "type": "boolean",
+      "default": "false",
+      "description": "React and Svelte: checked (bindable in Svelte). Vue: v-model."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "description": "aria-disabled: stays focusable so the reason can be read."
+    }
+  ],
+  "events": [
+    {
+      "name": "change",
+      "description": "With the new boolean. React: onChange, Vue: update:modelValue, Svelte: onchange."
+    }
+  ],
+  "states": [
+    "off",
+    "on",
+    "disabled"
+  ],
+  "cssVars": [
+    {
+      "name": "switch-thumb",
+      "description": "Thumb size, derived from the small target size."
+    }
+  ],
+  "a11y": [
+    "role=switch with aria-checked, named by its visible label (APG switch pattern).",
+    "A native button: Tab reaches it, Space and Enter toggle it.",
+    "On and off differ by position and fill, not by color alone."
+  ],
+  "rules": [
+    {
+      "text": "A switch acts at once. If a change only applies after Save or Submit, it is a checkbox.",
+      "sources": [
+        "lexikon-toggle-switch",
+        "nng-toggle"
+      ]
+    },
+    {
+      "text": "The label says what happens when it is on; read it aloud with \"on\" or \"off\" after it to test. No questions.",
+      "sources": [
+        "lexikon-toggle-switch",
+        "nng-toggle"
+      ]
+    },
+    {
+      "text": "Keep switches apart from fields that need a Save button, and use them the same way everywhere.",
+      "sources": [
+        "lexikon-toggle-switch",
+        "nng-toggle"
+      ]
+    },
+    {
+      "text": "Use role=switch with aria-checked on a button.",
+      "sources": [
+        "apg-switch"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "segmented-control",
+      "note": "SegmentedControl when both states need a name of their own (plain / blue); a switch for on and off."
+    },
+    {
+      "type": "pairs-with",
+      "target": "text-field",
+      "note": "In settings: switches act at once, text fields often need Save; keep the two groups apart."
+    }
+  ],
+  "examples": [
+    {
+      "name": "On",
+      "props": {
+        "label": "Autoplay videos",
+        "checked": true
+      },
+      "html": "<button type=\"button\" role=\"switch\" class=\"jn-switch\" aria-checked=\"true\"><span class=\"jn-switch__label\">Autoplay videos</span><span class=\"jn-switch__track\" aria-hidden=\"true\"><span class=\"jn-switch__thumb\"></span></span></button>"
+    },
+    {
+      "name": "Off and disabled",
+      "props": {
+        "label": "Sync over mobile data",
+        "disabled": true
+      },
+      "html": "<button type=\"button\" role=\"switch\" class=\"jn-switch\" aria-checked=\"false\" aria-disabled=\"true\"><span class=\"jn-switch__label\">Sync over mobile data</span><span class=\"jn-switch__track\" aria-hidden=\"true\"><span class=\"jn-switch__thumb\"></span></span></button>"
+    }
+  ]
+}

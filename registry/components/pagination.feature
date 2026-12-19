@@ -1,0 +1,29 @@
+Feature: Pagination
+  A named navigation with the current page marked. As buttons, choosing a page reports its number.
+
+  Scenario: Links mark the current page and leave out the middle
+    Given the Pagination with:
+      """
+      { "props": { "page": 5, "count": 10, "href": "?page={page}" } }
+      """
+    Then there is a navigation named "Pages"
+    And the link "Page 5" is marked as the current page
+    And the link "Next" has "href" set to "?page=6"
+    And there is no link named "Page 3"
+
+  Scenario: Buttons report the chosen page
+    Given the Pagination with:
+      """
+      { "props": { "page": 1, "count": 3 } }
+      """
+    When I click the button "Page 3"
+    Then "change" is reported with 3
+    When I click the button "Next"
+    Then "change" is reported with 2
+
+  Scenario: Previous is disabled on the first page
+    Given the Pagination with:
+      """
+      { "props": { "page": 1, "count": 3 } }
+      """
+    Then the link "Previous" has "aria-disabled" set to "true"

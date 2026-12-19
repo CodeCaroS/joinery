@@ -1,0 +1,135 @@
+{
+  "id": "load-more",
+  "kind": "component",
+  "name": "LoadMore",
+  "status": "stable",
+  "summary": "How many items are shown, and a button for the next batch. Works with or without a known total.",
+  "whenToUse": "Lists people read on, where they decide when more comes; with cursor pagination when the data changes between loads.",
+  "whenNotToUse": "When people need to jump to a page or compare across pages: use Pagination.",
+  "css": [
+    "components/button.css",
+    "components/load-more.css"
+  ],
+  "anatomy": [
+    {
+      "part": "jn-more",
+      "role": "Wrapper below the list."
+    },
+    {
+      "part": "jn-more__status",
+      "role": "role=status: \"Showing 20 of 134\", announced when the count changes."
+    },
+    {
+      "part": "jn-button__label",
+      "role": "The Button: \"Show 20 more\", loading while the batch comes."
+    }
+  ],
+  "props": [
+    {
+      "name": "shown",
+      "type": "number",
+      "default": "0",
+      "description": "Items shown so far."
+    },
+    {
+      "name": "total",
+      "type": "number",
+      "description": "All items, if the server knows (offset). Leave out for a cursor."
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "default": "20",
+      "description": "Batch size, named on the button."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "default": "false",
+      "description": "The next batch is on its way."
+    },
+    {
+      "name": "done",
+      "type": "boolean",
+      "default": "false",
+      "description": "No more items (a cursor came back empty)."
+    },
+    {
+      "name": "texts",
+      "type": "object",
+      "description": "status, statusOpen, more, end, with {shown}, {total} and {step}."
+    }
+  ],
+  "events": [
+    {
+      "name": "more",
+      "description": "Asks for the next batch. React: onMore, Vue: @more, Svelte: onmore."
+    }
+  ],
+  "states": [
+    "more to load",
+    "loading",
+    "all shown"
+  ],
+  "a11y": [
+    "The count is a status message: screen readers hear \"Showing 40 of 134\" when the batch arrives, without losing their place.",
+    "The button keeps focus and width while loading (Button's loading state)."
+  ],
+  "rules": [
+    {
+      "text": "A load-more button is the middle way between pages and infinite scroll: the user decides when more comes.",
+      "sources": [
+        "lexikon-infinite-scroll"
+      ]
+    },
+    {
+      "text": "With changing data, load the next batch by cursor (after the last item seen), so nothing shows twice or goes missing.",
+      "sources": [
+        "lexikon-cursor-pagination",
+        "winand-no-offset"
+      ]
+    },
+    {
+      "text": "Say how many are shown and, if known, how many there are.",
+      "sources": []
+    }
+  ],
+  "relations": [
+    {
+      "type": "implements",
+      "target": "long-lists",
+      "note": "The load-more way; the feed variant adds role=feed and aria-busy on the list."
+    },
+    {
+      "type": "contains",
+      "target": "button",
+      "note": "A secondary Button with the loading state."
+    }
+  ],
+  "examples": [
+    {
+      "name": "20 of 134",
+      "props": {
+        "shown": 20,
+        "total": 134
+      },
+      "html": "<div class=\"jn-more\"><p class=\"jn-more__status\" role=\"status\">Showing 20 of 134</p><button type=\"button\" class=\"jn-button jn-button--secondary\"><span class=\"jn-button__label\">Show 20 more</span></button></div>"
+    },
+    {
+      "name": "All shown",
+      "props": {
+        "shown": 134,
+        "total": 134
+      },
+      "html": "<div class=\"jn-more\"><p class=\"jn-more__status\" role=\"status\">All 134 shown</p></div>"
+    },
+    {
+      "name": "Cursor, total unknown, loading",
+      "props": {
+        "shown": 40,
+        "loading": true
+      },
+      "html": "<div class=\"jn-more\"><p class=\"jn-more__status\" role=\"status\">Showing 40</p><button type=\"button\" class=\"jn-button jn-button--secondary\" aria-busy=\"true\"><span class=\"jn-button__label\">Show 20 more</span></button></div>"
+    }
+  ]
+}

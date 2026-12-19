@@ -55,6 +55,8 @@ export const steps = [
     for (const f of files(names)) data.items.add(f);
     for (const type of ["dragenter", "dragover", "drop"]) zone.dispatchEvent(new DragEvent(type, { bubbles: true, cancelable: true, dataTransfer: data }));
   }],
+  [/^I hover the (\w+) "(.+)"$/, async (w, role, name) => { await byRole(w, role, name).hover(); }],
+  [/^I stop hovering$/, async w => { await userEvent.unhover(w.mounted.target.querySelector(".jn-tooltip")); }],
   [/^I press (\w+)$/, async (w, key) => { await userEvent.keyboard(`{${key}}`); }],
   [/^I press and keep holding (\w+)$/, async (w, key) => { w.key = KEYS[key]; w.keyTarget = document.activeElement; keyEvent(w.keyTarget, "keydown", w.key); }],
   [/^I let go of (\w+)$/, async (w, key) => { keyEvent(w.keyTarget, "keyup", KEYS[key]); }],
@@ -65,6 +67,7 @@ export const steps = [
   // Then
   [/^"(\w+)" is reported (\d+) times?$/, async (w, type, n) => { expect(reported(w, type)).toHaveLength(Number(n)); }],
   [/^"(\w+)" is not reported$/, async (w, type) => { expect(reported(w, type)).toHaveLength(0); }],
+  [/^"(\w+)" is reported with (true|false|\d+)$/, async (w, type, json) => { expect(reported(w, type).at(-1)?.value).toBe(JSON.parse(json)); }],
   [/^"(\w+)" is reported with "(.*)"$/, async (w, type, value) => { expect(reported(w, type).at(-1)?.value).toBe(value); }],
   [/^the (\w+) "(.+)" has "([\w-]+)" set to "(.*)"$/, async (w, role, name, attr, value) => {
     await expect.poll(() => el(w, role, name).getAttribute(attr)).toBe(value);
@@ -99,6 +102,20 @@ export const steps = [
     expect(words).toBe(text);
   }],
   [/^the app's "(\w+)" is (.+)$/, async (w, key, json) => { await expect.poll(() => w.mounted.get(key)).toBe(JSON.parse(json)); }],
+  [/^the (\w+) "(.+)" is described by the tooltip "(.+)"$/, async (w, role, name, text) => {
+    // The bubble is visibility: hidden until shown, so it is referenced, not computed: browsers include a hidden
+    // element named in aria-describedby, the test library's accessible-description check does not.
+    const ids = el(w, role, name).getAttribute("aria-describedby").split(" ");
+    const tip = ids.map(id => document.getElementById(id)).find(e => e?.role === "tooltip");
+    expect(tip?.textContent.replace(tip.querySelector("kbd")?.textContent ?? "", "")).toBe(text);
+  }],
+  [/^the tooltip is (shown|hidden)$/, async (w, state) => {
+    await expect.poll(() => w.mounted.target.querySelector(".jn-tooltip").hasAttribute("data-open")).toBe(state === "shown");
+  }],
+  [/^there is no (\w+) named "(.+)"$/, async (w, role, name) => { await expect.element(byRole(w, role, name)).not.toBeInTheDocument(); }],
+  [/^the (\w+) "(.+)" is described by "(.+)"$/, async (w, role, name, text) => {
+    await expect.element(byRole(w, role, name)).toHaveAccessibleDescription(text);
+  }],
   [/^the dialog is (open|closed)$/, async (w, state) => {
     await expect.poll(() => w.mounted.target.querySelector("dialog").open).toBe(state === "open");
   }],
@@ -118,8 +135,5 @@ export const steps = [
   }],
   [/^the progressbar "(.+)" reports no value$/, async (w, name) => {
     await expect.poll(() => el(w, "progressbar", name).hasAttribute("aria-valuenow")).toBe(false);
-  }],
-  [/^the (textbox) "(.+)" is described by "(.+)"$/, async (w, role, name, text) => {
-    await expect.element(byRole(w, role, name)).toHaveAccessibleDescription(text);
   }],
 ];

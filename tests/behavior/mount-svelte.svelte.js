@@ -2,9 +2,9 @@
 // (value, open) and the test's changes both flow through it.
 import { createRawSnippet, mount, unmount, flushSync } from "svelte";
 import * as Svelte from "@joinery/svelte";
-import { decisions } from "./mount.js";
+import { decisions, childHtml } from "./mount.js";
 
-export function mountSvelte(name, { props, text }, record, target) {
+export function mountSvelte(name, { props, text, child }, record, target) {
   const state = $state({ ...props });
   const handlers = {
     onclick: () => record("click"),
@@ -14,10 +14,11 @@ export function mountSvelte(name, { props, text }, record, target) {
     ...Object.fromEntries(Object.entries(decisions(record, () => { state.open = false; })).map(([k, v]) => [k.toLowerCase(), v])),
   };
   const all = new Proxy(state, {
-    get: (t, k) => (k === "children" && text ? createRawSnippet(() => ({ render: () => `<span>${text}</span>` }))
+    get: (t, k) => (k === "children" && child ? createRawSnippet(() => ({ render: () => childHtml(child) }))
+      : k === "children" && text ? createRawSnippet(() => ({ render: () => `<span>${text}</span>` }))
       : k in handlers ? handlers[k] : t[k]),
-    has: (t, k) => k in t || k in handlers || (k === "children" && !!text),
-    ownKeys: t => [...new Set([...Reflect.ownKeys(t), ...Object.keys(handlers), ...(text ? ["children"] : [])])],
+    has: (t, k) => k in t || k in handlers || (k === "children" && !!(text || child)),
+    ownKeys: t => [...new Set([...Reflect.ownKeys(t), ...Object.keys(handlers), ...(text || child ? ["children"] : [])])],
     getOwnPropertyDescriptor: (t, k) => ({ enumerable: true, configurable: true, value: all[k] }),
     set: (t, k, v) => { t[k] = v; return true; },
   });

@@ -1,0 +1,128 @@
+{
+  "id": "pagination",
+  "kind": "component",
+  "name": "Pagination",
+  "status": "stable",
+  "summary": "Previous, numbered pages with gaps, next. Links when pages have URLs, buttons otherwise.",
+  "whenToUse": "Lists people search or compare in, where jumping to a page or coming back to one matters (offset pagination).",
+  "whenNotToUse": "Feeds whose items change between loads: offsets shift and show doubles; use LoadMore with a cursor.",
+  "css": [
+    "components/pagination.css"
+  ],
+  "behavior": "packages/core/behaviors/pages.js",
+  "anatomy": [
+    {
+      "part": "jn-pagination",
+      "role": "<nav> named by texts.label (\"Pages\")."
+    },
+    {
+      "part": "jn-pagination__list",
+      "role": "<ul> of the steps."
+    },
+    {
+      "part": "jn-pagination__link",
+      "role": "A link (with href) or button; aria-current=\"page\" on the current one, aria-disabled where there is no previous or next."
+    },
+    {
+      "part": "jn-pagination__gap",
+      "role": "\"…\" where pages are left out; hidden from screen readers."
+    }
+  ],
+  "props": [
+    {
+      "name": "page",
+      "type": "number",
+      "default": "1",
+      "description": "The current page."
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "default": "1",
+      "description": "Number of pages."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "description": "URL template, e.g. \"?page={page}\". Without it the pages are buttons."
+    },
+    {
+      "name": "around",
+      "type": "number",
+      "default": "1",
+      "description": "Pages shown on each side of the current one."
+    },
+    {
+      "name": "texts",
+      "type": "object",
+      "description": "label, previous, next, page (\"Page {page}\")."
+    }
+  ],
+  "events": [
+    {
+      "name": "change",
+      "description": "Buttons only: the page number. React: onChange, Vue: @change, Svelte: onchange."
+    }
+  ],
+  "states": [
+    "first page",
+    "middle",
+    "last page"
+  ],
+  "a11y": [
+    "A named navigation landmark; the current page has aria-current=\"page\".",
+    "Each number is named \"Page n\", which contains its visible text.",
+    "Previous on the first page and Next on the last stay in place but are aria-disabled, so the layout doesn't jump."
+  ],
+  "rules": [
+    {
+      "text": "Numbered pages let people jump to a page and come back to it; a URL per page makes that bookmarkable.",
+      "sources": [
+        "lexikon-offset-pagination",
+        "lexikon-infinite-scroll"
+      ]
+    },
+    {
+      "text": "Show the first, the last and the pages around the current one, with a gap for the rest.",
+      "sources": []
+    },
+    {
+      "text": "Offsets shift when items are added in front, and large offsets get slow: for changing data use a cursor.",
+      "sources": [
+        "lexikon-cursor-pagination",
+        "winand-no-offset"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "implements",
+      "target": "long-lists",
+      "note": "The numbered-pages way."
+    },
+    {
+      "type": "alternative-to",
+      "target": "load-more",
+      "note": "Pages to find and compare; LoadMore to keep reading."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Page 5 of 10, as links",
+      "props": {
+        "page": 5,
+        "count": 10,
+        "href": "?page={page}"
+      },
+      "html": "<nav class=\"jn-pagination\" aria-label=\"Pages\"><ul class=\"jn-pagination__list\"><li><a class=\"jn-pagination__link\" rel=\"prev\" href=\"?page=4\">Previous</a></li><li><a class=\"jn-pagination__link\" aria-label=\"Page 1\" href=\"?page=1\">1</a></li><li><span class=\"jn-pagination__gap\" aria-hidden=\"true\">…</span></li><li><a class=\"jn-pagination__link\" aria-label=\"Page 4\" href=\"?page=4\">4</a></li><li><a class=\"jn-pagination__link\" aria-label=\"Page 5\" aria-current=\"page\" href=\"?page=5\">5</a></li><li><a class=\"jn-pagination__link\" aria-label=\"Page 6\" href=\"?page=6\">6</a></li><li><span class=\"jn-pagination__gap\" aria-hidden=\"true\">…</span></li><li><a class=\"jn-pagination__link\" aria-label=\"Page 10\" href=\"?page=10\">10</a></li><li><a class=\"jn-pagination__link\" rel=\"next\" href=\"?page=6\">Next</a></li></ul></nav>"
+    },
+    {
+      "name": "First of 3, as buttons",
+      "props": {
+        "page": 1,
+        "count": 3
+      },
+      "html": "<nav class=\"jn-pagination\" aria-label=\"Pages\"><ul class=\"jn-pagination__list\"><li><span class=\"jn-pagination__link\" role=\"link\" aria-disabled=\"true\">Previous</span></li><li><button class=\"jn-pagination__link\" aria-label=\"Page 1\" aria-current=\"page\" type=\"button\">1</button></li><li><button class=\"jn-pagination__link\" aria-label=\"Page 2\" type=\"button\">2</button></li><li><button class=\"jn-pagination__link\" aria-label=\"Page 3\" type=\"button\">3</button></li><li><button class=\"jn-pagination__link\" type=\"button\">Next</button></li></ul></nav>"
+    }
+  ]
+}
