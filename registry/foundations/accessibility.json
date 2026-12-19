@@ -1,0 +1,83 @@
+{
+  "id": "accessibility",
+  "kind": "foundation",
+  "name": "Accessibility",
+  "summary": "WCAG 2.2 AA is the floor. Each criterion that can be tested is tested on every example in React, Vue and Svelte; the rest is written down as a rule here.",
+  "tokenGroups": [],
+  "css": [
+    "forced-colors.css"
+  ],
+  "rules": [
+    {
+      "text": "axe-core checks every registry example in React, Vue and Svelte, closed and open, in plain and blue, light and dark, against all WCAG 2.0, 2.1 and 2.2 A and AA rules (tests/behavior/a11y.test.js). One violation fails CI. That covers contrast in the real rendering, names, roles and states, labels, list and landmark structure and target size, among others.",
+      "sources": [
+        "axe-core-rules",
+        "wcag-contrast",
+        "wcag-name-role-value",
+        "wcag-info-relationships",
+        "wcag-target-aa"
+      ]
+    },
+    {
+      "text": "Text is checked at rest: after a dialog's entrance and the theme switch, never mid-fade. axe found that blue's accent reaches only 4.0:1 as text in dark; the running StatusTag now keeps its word in ink and uses the accent for the frame and dot.",
+      "sources": [
+        "wcag-contrast",
+        "wcag-non-text"
+      ]
+    },
+    {
+      "text": "Reflow: every example fits a 320 px window without scrolling sideways, and a 640 px window with the root font at 200%.",
+      "sources": [
+        "wcag-reflow",
+        "wcag-resize-text"
+      ]
+    },
+    {
+      "text": "Forced colors (Windows high contrast): every state shown with a fill (pressed option, on switch, progress and hold fill, current rail item, marker, running dot) gets a system color pair, and floating surfaces get an edge. tests/behavior/forced-colors.test.js emulates forced colors and checks that the states stay apart.",
+      "sources": [
+        "mdn-forced-colors",
+        "mdn-forced-color-adjust",
+        "wcag-use-of-color"
+      ]
+    },
+    {
+      "text": "Modal surfaces (Dialog, ConfirmDialog, BottomSheet, CommandMenu) take focus when they open, keep Tab inside, and give focus back to the control that opened them; each feature file has a scenario for it.",
+      "sources": [
+        "apg-dialog",
+        "wcag-focus-order"
+      ]
+    },
+    {
+      "text": "A focused control is never entirely hidden under the BottomBar or the UndoToast (checked with 40 controls scrolled past them); scroll-padding keeps scrolling to focus above them.",
+      "sources": [
+        "wcag-focus-not-obscured"
+      ]
+    },
+    {
+      "text": "The focus ring is the same everywhere and never removed (see Focus); keyboard paths are in the Gherkin scenarios (see Keyboard and access).",
+      "sources": [
+        "wcag-focus-visible",
+        "wcag-keyboard"
+      ]
+    },
+    {
+      "text": "Dragging is never the only way: the BottomSheet closes by button and Escape too, uploads have a file button besides the drop zone.",
+      "sources": [
+        "wcag-dragging"
+      ]
+    },
+    {
+      "text": "Motion respects prefers-reduced-motion in every file that moves (see Motion), and the undo window pauses on hover and focus.",
+      "sources": [
+        "wcag-motion",
+        "wcag-timing"
+      ]
+    },
+    {
+      "text": "Tools find only part of the problems. Before a release, one pass with a screen reader (VoiceOver or NVDA) through the gallery is still needed; what it finds becomes a scenario.",
+      "sources": [
+        "lexikon-accessibility"
+      ]
+    }
+  ]
+}

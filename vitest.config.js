@@ -39,6 +39,10 @@ export default defineConfig({
             headless: true,
             provider: playwright(),
             instances: [{ browser: "chromium" }],
+            // Media features the tests switch on, e.g. Windows high contrast (forced-colors: active).
+            commands: {
+              emulateMedia: async (ctx, options) => { await ctx.page.emulateMedia(options); },
+            },
           },
         },
       },

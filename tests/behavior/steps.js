@@ -22,6 +22,13 @@ export const steps = [
     w.mounted = await mountComponent(w.framework, ...w.example);
   }],
   [/^the browser has stored "([\w-]+)" as (.+)$/, async (w, key, value) => { localStorage.setItem(key, value); }],
+  // An opener outside the component, as in an app: the button that opened a dialog gets focus back.
+  [/^the focus is on a button "(.+)" outside it$/, async (w, name) => {
+    w.outside = Object.assign(document.createElement("button"), { type: "button", textContent: name });
+    w.mounted.target.before(w.outside);
+    w.outside.focus();
+    w.cleanup = [...(w.cleanup ?? []), () => w.outside.remove()];
+  }],
   [/^the window is (\d+) px wide$/, async (w, px) => { await page.viewport(Number(px), 896); w.resized = true; }],
   [/^the app sets "(\w+)" to (.+)$/, async (w, key, json) => { await w.mounted.set(key, JSON.parse(json)); }],
 
@@ -86,6 +93,7 @@ export const steps = [
     for (const key of ["theme", "scheme"]) delete document.documentElement.dataset[key];
     w.mounted = await mountComponent(w.framework, ...w.example);
   }],
+  [/^I press Tab (\d+) times$/, async (w, n) => { for (let i = 0; i < Number(n); i++) await userEvent.keyboard("{Tab}"); }],
   [/^I wait (\d+) ms$/, async (w, ms) => { await wait(Number(ms)); }],
 
   // Then
@@ -180,6 +188,12 @@ export const steps = [
     const sheet = w.mounted.target.querySelector("dialog");
     await expect.poll(() => sheet.open).toBe(true);
     await Promise.all(sheet.getAnimations().map(a => a.finished));
+  }],
+  [/^the focus is inside the dialog$/, async w => {
+    await expect.poll(() => !!document.activeElement?.closest("dialog[open]") && w.mounted.target.contains(document.activeElement)).toBe(true);
+  }],
+  [/^the button "(.+)" outside it is focused again$/, async (w, name) => {
+    await expect.poll(() => document.activeElement === w.outside && w.outside.textContent === name).toBe(true);
   }],
   [/^the dialog is modal$/, async w => { expect(w.mounted.target.querySelector("dialog").matches(":modal")).toBe(true); }],
   [/^the disclosure "(.+)" is (open|closed)$/, async (w, text, state) => {

@@ -9,6 +9,7 @@ How the elements of joinery depend on each other. Declared relations come from `
 ```mermaid
 flowchart LR
   subgraph foundations
+    accessibility[(Accessibility)]
     anti_patterns[(Anti-patterns)]
     base[(Base)]
     color[(Color)]
@@ -424,32 +425,32 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 
 Which component uses which foundation, and through how many tokens.
 
-| Component | Anti-patterns | Color | Elevation and surfaces | Focus | Icons | Keyboard and access | Layout and viewport | Motion | Radius | Security | Sizing | Space | Typography |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| [BottomBar](elements/bottom-bar.md) |  | 5 |  | 1 |  |  |  |  | 1 |  | 1 | 3 | 3 |
-| [BottomSheet](elements/bottom-sheet.md) |  | 6 |  |  |  |  |  | 4 | 3 |  | 1 | 6 | 2 |
-| [Breadcrumbs](elements/breadcrumbs.md) |  | 2 |  |  |  |  |  |  |  |  | 1 | 1 | 2 |
-| [Button](elements/button.md) |  | 4 |  |  |  |  |  | 4 | 1 |  | 2 | 2 | 2 |
-| [Checkbox](elements/checkbox.md) |  | 3 |  |  |  |  |  |  |  |  | 1 | 2 | 2 |
-| [CommandMenu](elements/command-menu.md) |  | 8 |  | 1 |  |  |  | 3 | 1 |  | 2 | 5 | 4 |
-| [ConfirmDialog](elements/confirm-dialog.md) |  | 4 |  |  |  |  |  | 3 | 1 |  |  | 5 | 2 |
-| [ConsentBanner](elements/consent-banner.md) |  | 2 |  |  |  |  |  |  | 1 |  |  | 3 | 2 |
-| [Dialog](elements/dialog.md) |  | 4 |  |  |  |  |  | 3 | 1 |  |  | 5 | 2 |
-| [Disclosure](elements/disclosure.md) |  | 1 |  |  |  |  |  | 2 |  |  | 1 | 2 | 1 |
-| [EmptyState](elements/empty-state.md) |  | 1 |  |  |  |  |  |  |  |  |  | 3 | 3 |
-| [FileUpload](elements/file-upload.md) |  | 8 |  | 2 |  |  |  | 4 | 4 |  | 2 | 5 | 4 |
-| [HoldButton](elements/hold-button.md) |  | 4 |  |  |  |  |  | 5 | 1 |  | 2 | 2 | 2 |
-| [LoadMore](elements/load-more.md) |  | 5 |  |  |  |  |  | 4 | 1 |  | 2 | 2 | 2 |
-| [Mark](elements/mark.md) |  | 3 |  |  |  |  |  |  | 1 |  |  |  |  |
-| [NavRail](elements/nav-rail.md) |  | 4 |  |  |  |  |  |  | 2 |  | 1 | 2 | 3 |
-| [Pagination](elements/pagination.md) |  | 3 |  |  |  |  |  |  | 1 |  | 2 | 2 | 1 |
-| [ProgressLine](elements/progress-line.md) |  | 2 |  |  |  |  |  | 2 | 1 |  | 1 |  |  |
-| [SegmentedControl](elements/segmented-control.md) |  | 4 |  |  |  |  |  | 3 | 1 |  | 1 | 2 | 2 |
-| [Skeleton](elements/skeleton.md) |  | 1 |  |  |  |  |  |  | 2 |  |  | 1 |  |
-| [StatTile](elements/stat-tile.md) |  | 2 |  |  |  |  |  |  |  |  | 1 | 2 | 4 |
-| [StatusTag](elements/status-tag.md) |  | 5 |  |  |  |  |  |  | 2 |  |  | 2 | 3 |
-| [TextField](elements/text-field.md) |  | 4 |  |  |  |  |  | 2 | 1 |  | 1 | 3 | 3 |
-| [ThemeSwitch](elements/theme-switch.md) |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
-| [ToggleSwitch](elements/toggle-switch.md) |  | 4 |  |  |  |  |  | 2 | 1 |  | 2 | 3 |  |
-| [Tooltip](elements/tooltip.md) |  | 3 |  |  |  |  |  | 3 | 1 |  |  | 2 | 3 |
-| [UndoToast](elements/undo-toast.md) |  | 2 |  | 1 |  |  |  | 3 | 2 |  | 1 | 5 | 1 |
+| Component | Accessibility | Anti-patterns | Color | Elevation and surfaces | Focus | Icons | Keyboard and access | Layout and viewport | Motion | Radius | Security | Sizing | Space | Typography |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| [BottomBar](elements/bottom-bar.md) |  |  | 5 |  | 1 |  |  |  |  | 1 |  | 1 | 3 | 3 |
+| [BottomSheet](elements/bottom-sheet.md) |  |  | 6 |  |  |  |  |  | 4 | 3 |  | 1 | 6 | 2 |
+| [Breadcrumbs](elements/breadcrumbs.md) |  |  | 2 |  |  |  |  |  |  |  |  | 1 | 1 | 2 |
+| [Button](elements/button.md) |  |  | 4 |  |  |  |  |  | 4 | 1 |  | 2 | 2 | 2 |
+| [Checkbox](elements/checkbox.md) |  |  | 3 |  |  |  |  |  |  |  |  | 1 | 2 | 2 |
+| [CommandMenu](elements/command-menu.md) |  |  | 8 |  | 1 |  |  |  | 3 | 1 |  | 2 | 5 | 4 |
+| [ConfirmDialog](elements/confirm-dialog.md) |  |  | 4 |  |  |  |  |  | 3 | 1 |  |  | 5 | 2 |
+| [ConsentBanner](elements/consent-banner.md) |  |  | 2 |  |  |  |  |  |  | 1 |  |  | 3 | 2 |
+| [Dialog](elements/dialog.md) |  |  | 4 |  |  |  |  |  | 3 | 1 |  |  | 5 | 2 |
+| [Disclosure](elements/disclosure.md) |  |  | 1 |  |  |  |  |  | 2 |  |  | 1 | 2 | 1 |
+| [EmptyState](elements/empty-state.md) |  |  | 1 |  |  |  |  |  |  |  |  |  | 3 | 3 |
+| [FileUpload](elements/file-upload.md) |  |  | 8 |  | 2 |  |  |  | 4 | 4 |  | 2 | 5 | 4 |
+| [HoldButton](elements/hold-button.md) |  |  | 4 |  |  |  |  |  | 5 | 1 |  | 2 | 2 | 2 |
+| [LoadMore](elements/load-more.md) |  |  | 5 |  |  |  |  |  | 4 | 1 |  | 2 | 2 | 2 |
+| [Mark](elements/mark.md) |  |  | 3 |  |  |  |  |  |  | 1 |  |  |  |  |
+| [NavRail](elements/nav-rail.md) |  |  | 4 |  |  |  |  |  |  | 2 |  | 1 | 2 | 3 |
+| [Pagination](elements/pagination.md) |  |  | 3 |  |  |  |  |  |  | 1 |  | 2 | 2 | 1 |
+| [ProgressLine](elements/progress-line.md) |  |  | 2 |  |  |  |  |  | 2 | 1 |  | 1 |  |  |
+| [SegmentedControl](elements/segmented-control.md) |  |  | 4 |  |  |  |  |  | 3 | 1 |  | 1 | 2 | 2 |
+| [Skeleton](elements/skeleton.md) |  |  | 1 |  |  |  |  |  |  | 2 |  |  | 1 |  |
+| [StatTile](elements/stat-tile.md) |  |  | 2 |  |  |  |  |  |  |  |  | 1 | 2 | 4 |
+| [StatusTag](elements/status-tag.md) |  |  | 6 |  |  |  |  |  |  | 2 |  |  | 2 | 3 |
+| [TextField](elements/text-field.md) |  |  | 4 |  |  |  |  |  | 2 | 1 |  | 1 | 3 | 3 |
+| [ThemeSwitch](elements/theme-switch.md) |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
+| [ToggleSwitch](elements/toggle-switch.md) |  |  | 4 |  |  |  |  |  | 2 | 1 |  | 2 | 3 |  |
+| [Tooltip](elements/tooltip.md) |  |  | 3 |  |  |  |  |  | 3 | 1 |  |  | 2 | 3 |
+| [UndoToast](elements/undo-toast.md) |  |  | 2 |  | 1 |  |  |  | 3 | 2 |  | 1 | 5 | 1 |

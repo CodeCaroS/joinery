@@ -60,7 +60,7 @@ Source files: [react](../../packages/react/src/StatusTag.jsx), [vue](../../packa
 - is used inside [FileUpload](file-upload.md): The file's state as a word.
 - pairs with [ProgressLine](progress-line.md): The tag names the state of one item; the line shows progress of the whole set.
 - uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-quiet`, `--jn-color-accent`, `--jn-color-error`, `--jn-color-ok`
+- uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-quiet`, `--jn-color-accent`, `--jn-color-ink`, `--jn-color-error`, `--jn-color-ok`
 - uses foundation [Radius](radius.md) via `--jn-radius-s`, `--jn-radius-round`
 - uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-2`
 - uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`, `--jn-leading-body`
@@ -78,6 +78,7 @@ Source files: [react](../../packages/react/src/StatusTag.jsx), [vue](../../packa
 | `--jn-radius-s` | `3px` |
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2 |
 | `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee |
 | `--jn-radius-round` | `999px` |
 | `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97 |
 | `--jn-color-ok` | plain #1e6b34 / #7fd69a, blue #2f6f5e / #a8dadc |

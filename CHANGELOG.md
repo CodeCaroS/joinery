@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.16.0
+
+Accessibility, WCAG 2.2 AA (#52).
+
+- axe-core runs over every registry example in React, Vue and Svelte, closed and open, in all four looks (plain/blue, light/dark). CI fails on any WCAG 2.0–2.2 A/AA violation.
+- Fixed what it found: the running StatusTag's word was blue's accent on dark (4.0:1); it is ink now, the accent stays on frame and dot.
+- Forced colors (Windows high contrast): `forced-colors.css` keeps pressed, on, filled, current and marked states apart with system colors and gives floating surfaces an edge; tested with forced colors emulated.
+- Reflow at 320 px and at 200% text, checked for every example.
+- Dialog, ConfirmDialog, BottomSheet and CommandMenu: new scenarios for focus in on open, Tab staying inside, and focus back to the opener on close.
+- Focus not obscured: tested under BottomBar and UndoToast; both set scroll-padding while shown.
+- New foundation Accessibility: which criterion is covered by which test, and what still needs a screen reader pass.
+
 ## 0.15.0
 
 Python (#50, first part): `codecaros-joinery` on PyPI.

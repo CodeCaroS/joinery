@@ -90,7 +90,7 @@ Source files: [react](../../packages/react/src/FileUpload.jsx), [vue](../../pack
 - contains [Button](button.md): Quiet buttons for Retry and Remove.
 - implements [Instant feedback](instant-feedback.md): Files appear in the list as soon as they are chosen, before the upload ends.
 - uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-soft`, `--jn-color-accent`, `--jn-color-line`, `--jn-color-quiet`, `--jn-color-error`, `--jn-color-ok`, `--jn-color-ink`, `--jn-color-paper`
+- uses foundation [Color](color.md) via `--jn-color-soft`, `--jn-color-accent`, `--jn-color-line`, `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-error`, `--jn-color-ok`, `--jn-color-paper`
 - uses foundation [Focus](focus.md) via `--jn-focus-width`, `--jn-focus-offset`
 - uses foundation [Motion](motion.md) via `--jn-motion-slow`, `--jn-motion-ease`, `--jn-motion-fast`, `--jn-motion-press`
 - uses foundation [Radius](radius.md) via `--jn-radius-round`, `--jn-radius-s`, `--jn-radius-m`, `--jn-radius-l`
@@ -116,11 +116,11 @@ Source files: [react](../../packages/react/src/FileUpload.jsx), [vue](../../pack
 | `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c |
 | `--jn-radius-s` | `3px` |
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2 |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee |
 | `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97 |
 | `--jn-color-ok` | plain #1e6b34 / #7fd69a, blue #2f6f5e / #a8dadc |
 | `--jn-size-target` | `44px` |
 | `--jn-space-3` | `16px` |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee |
 | `--jn-radius-m` | `6px` |
 | `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417 |
 | `--jn-motion-fast` | `120ms` |

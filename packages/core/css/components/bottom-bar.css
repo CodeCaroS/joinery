@@ -21,3 +21,5 @@
 .jn-bar__item:focus-visible { outline-offset: calc(var(--jn-focus-width) * -1); }
 .jn-bar__icon { width: var(--jn-icon-size); height: var(--jn-icon-size); display: grid; place-items: center; font-size: var(--jn-text-m); }
 .jn-bar__label { overflow-wrap: anywhere; }
+/* Focus Not Obscured (WCAG 2.4.11): the page scrolls a focused element above the bar, not under it. */
+:root:has(.jn-bar) { scroll-padding-block-end: calc(var(--jn-size-target) + var(--jn-space-2) + env(safe-area-inset-bottom, 0px)); }

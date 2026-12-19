@@ -40,3 +40,12 @@ Feature: BottomSheet
     And I drag the sheet down 8 px slowly
     Then the dialog is open
     And "close" is not reported
+
+  Scenario: Focus goes in when it opens, stays in on Tab, and returns to the opener
+    Given the focus is on a button "Open" outside it
+    When the app sets "open" to true
+    Then the focus is inside the dialog
+    When I press Tab 6 times
+    Then the focus is inside the dialog
+    When I press Escape
+    Then the button "Open" outside it is focused again
