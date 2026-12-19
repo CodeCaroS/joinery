@@ -1,0 +1,9 @@
+{#- Toast: a short confirmation that needs no answer. The live region is always rendered; the box only
+    while open. joinery.js runs the countdown and sends joinery:expire. -#}
+{%- macro Toast(message=none, open=false, duration=4000, class_=none) -%}
+<div{{ jn_attrs(kwargs, {"class": jn_cx("jn-toast", "jn-toast--plain", class_), "role": "status", "data-duration": duration}) }}>
+{%- if open -%}
+<div class="jn-toast__box"><p class="jn-toast__message">{{ message }}</p></div>
+{%- endif -%}
+</div>
+{%- endmacro %}

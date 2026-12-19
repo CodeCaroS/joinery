@@ -18,7 +18,7 @@ The system sans at four sizes in rem and four weights. Hierarchy comes from weig
 
 ## Relations
 
-- used by [Badge](badge.md), [BottomBar](bottom-bar.md), [BottomSheet](bottom-sheet.md), [Breadcrumbs](breadcrumbs.md), [Button](button.md), [Checkbox](checkbox.md), [CommandMenu](command-menu.md), [ConfirmDialog](confirm-dialog.md), [ConsentBanner](consent-banner.md), [Dialog](dialog.md), [Disclosure](disclosure.md), [Drawer](drawer.md), [EmptyState](empty-state.md), [FileUpload](file-upload.md), [HoldButton](hold-button.md), [LoadMore](load-more.md), [NavRail](nav-rail.md), [Pagination](pagination.md), [Popover](popover.md), [SegmentedControl](segmented-control.md), [StatTile](stat-tile.md), [StatusTag](status-tag.md), [TextField](text-field.md), [Tooltip](tooltip.md), [UndoToast](undo-toast.md)
+- used by [Badge](badge.md), [BottomBar](bottom-bar.md), [BottomSheet](bottom-sheet.md), [Breadcrumbs](breadcrumbs.md), [Button](button.md), [Checkbox](checkbox.md), [CommandMenu](command-menu.md), [ConfirmDialog](confirm-dialog.md), [ConsentBanner](consent-banner.md), [CopyButton](copy-button.md), [Dialog](dialog.md), [Disclosure](disclosure.md), [Drawer](drawer.md), [EmptyState](empty-state.md), [FileUpload](file-upload.md), [HoldButton](hold-button.md), [LoadMore](load-more.md), [NavRail](nav-rail.md), [Pagination](pagination.md), [Popover](popover.md), [SegmentedControl](segmented-control.md), [Select](select.md), [StatTile](stat-tile.md), [StatusMessage](status-message.md), [StatusTag](status-tag.md), [TextField](text-field.md), [Toast](toast.md), [Tooltip](tooltip.md), [UndoToast](undo-toast.md)
 
 ## Tokens
 

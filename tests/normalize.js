@@ -2,7 +2,7 @@
 // across frameworks. Only differences that don't change the DOM are removed: comments (hydration markers),
 // attribute and class order, the case of attribute names, empty attributes on boolean attributes, and spacing
 // inside style values.
-const BOOLEAN = new Set(["open", "disabled", "hidden", "checked", "required", "multiple", "readonly"]);
+const BOOLEAN = new Set(["open", "disabled", "hidden", "checked", "required", "multiple", "readonly", "selected"]);
 
 export function normalize(html) {
   return html

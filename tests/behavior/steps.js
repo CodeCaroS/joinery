@@ -29,6 +29,12 @@ export const steps = [
     w.outside.focus();
     w.cleanup = [...(w.cleanup ?? []), () => w.outside.remove()];
   }],
+  // The clipboard, replaced for the scenario: headless browsers may refuse the real one.
+  [/^the clipboard (works|is blocked)$/, async (w, state) => {
+    const writeText = async text => { if (state !== "works") throw new DOMException("Denied", "NotAllowedError"); w.clipboard = text; };
+    Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
+    w.cleanup = [...(w.cleanup ?? []), () => delete navigator.clipboard];
+  }],
   [/^the window is (\d+) px wide$/, async (w, px) => { await page.viewport(Number(px), 896); w.resized = true; }],
   [/^the app sets "(\w+)" to (.+)$/, async (w, key, json) => { await w.mounted.set(key, JSON.parse(json)); }],
 
@@ -39,6 +45,10 @@ export const steps = [
     const box = w.mounted.target.querySelector(".jn-drawer").getBoundingClientRect();
     await commands.clickAt(Math.round((box.right + innerWidth) / 2), Math.round(innerHeight / 2));
   }],
+  [/^I choose "(.+)" in the combobox "(.+)"$/, async (w, option, name) => {
+    await userEvent.selectOptions(el(w, "combobox", name), option);
+  }],
+  [/^I hover the toast$/, async w => { await page.elementLocator(w.mounted.target.querySelector(".jn-toast__box")).hover({ force: true }); }],
   [/^I click the summary "(.+)"$/, async (w, text) => { await userEvent.click(summary(w, text)); }],
   [/^I click the label "(.+)"$/, async (w, text) => {
     await userEvent.click([...w.mounted.target.querySelectorAll("label")].find(l => l.textContent.trim() === text));
@@ -219,6 +229,16 @@ export const steps = [
     expect(badge.textContent).toBe(spoken);
   }],
   [/^there is no badge$/, async w => { expect(w.mounted.target.querySelector(".jn-badge")).toBe(null); }],
+  [/^the clipboard holds "(.*)"$/, async (w, text) => { await expect.poll(() => w.clipboard).toBe(text); }],
+  [/^the (status|alert) reads "(.*)"$/, async (w, role, text) => {
+    await expect.poll(() => w.mounted.target.querySelector(`[role=${role}]`)?.textContent.trim()).toBe(text);
+  }],
+  [/^the symbol is hidden from screen readers$/, async w => {
+    expect(w.mounted.target.querySelector(".jn-message__icon").getAttribute("aria-hidden")).toBe("true");
+  }],
+  [/^the combobox "(.+)" shows "(.+)"$/, async (w, name, label) => {
+    await expect.poll(() => { const s = el(w, "combobox", name); return s.options[s.selectedIndex]?.textContent; }).toBe(label);
+  }],
   [/^the dialog is modal$/, async w => { expect(w.mounted.target.querySelector("dialog").matches(":modal")).toBe(true); }],
   [/^the disclosure "(.+)" is (open|closed)$/, async (w, text, state) => {
     const details = summary(w, text).parentElement;

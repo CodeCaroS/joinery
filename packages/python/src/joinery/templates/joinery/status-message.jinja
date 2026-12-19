@@ -1,0 +1,10 @@
+{#- Status message: a line announced when its text changes. tone: info | ok | error; error is an alert.
+    Render it from the start, empty, and change only the text. -#}
+{%- macro StatusMessage(tone="info", class_=none) -%}
+{%- set text = caller() if caller else "" -%}
+{%- set icon = {"ok": "✓", "error": "!"}.get(tone) -%}
+<p{{ jn_attrs(kwargs, {"class": jn_cx("jn-message", "jn-message--" ~ tone, class_), "role": "alert" if tone == "error" else "status"}) }}>
+{%- if text and icon %}<span class="jn-message__icon" aria-hidden="true">{{ icon }}</span>{% endif -%}
+{%- if text %}<span class="jn-message__text">{{ text }}</span>{% endif -%}
+</p>
+{%- endmacro %}

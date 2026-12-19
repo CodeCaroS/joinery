@@ -1928,6 +1928,12 @@
           "description": "Visual weight. One primary per screen."
         },
         {
+          "name": "size",
+          "type": "\"medium\" | \"small\"",
+          "default": "\"medium\"",
+          "description": "small for dense rows and cards: 24 px high, the WCAG 2.5.8 minimum. Space small buttons at least 24 px apart; never for the main action."
+        },
+        {
           "name": "type",
           "type": "\"button\" | \"submit\" | \"reset\"",
           "default": "\"button\"",
@@ -1999,6 +2005,12 @@
           "sources": [
             "wcag-target-aaa"
           ]
+        },
+        {
+          "text": "A small size still keeps 24 by 24 CSS px, and small targets are spaced so a 24 px circle around each touches no other.",
+          "sources": [
+            "wcag-target-aa"
+          ]
         }
       ],
       "relations": [],
@@ -2026,6 +2038,15 @@
           },
           "text": "Publish",
           "html": "<button type=\"button\" class=\"jn-button jn-button--primary\" aria-disabled=\"true\" aria-describedby=\"publish-why\"><span class=\"jn-button__label\">Publish</span></button>"
+        },
+        {
+          "name": "Small, in a dense row",
+          "props": {
+            "variant": "secondary",
+            "size": "small"
+          },
+          "text": "Retry",
+          "html": "<button type=\"button\" class=\"jn-button jn-button--secondary jn-button--small\"><span class=\"jn-button__label\">Retry</span></button>"
         }
       ],
       "file": "registry/components/button.json",
@@ -2042,6 +2063,9 @@
         "color-soft",
         "weight-regular",
         "color-error",
+        "size-target-min",
+        "space-1",
+        "text-s",
         "size-line",
         "motion-slow",
         "motion-press"
@@ -2785,6 +2809,131 @@
         "text-l",
         "leading-tight",
         "space-2"
+      ]
+    },
+    {
+      "id": "copy-button",
+      "kind": "component",
+      "name": "CopyButton",
+      "status": "stable",
+      "summary": "A Button that puts a value on the clipboard and says so beside it, shown and announced; if the browser refuses, it says how to copy by hand.",
+      "whenToUse": "A value people paste elsewhere: a link, a transcript, all found text at once (\"Copy all\").",
+      "whenNotToUse": "Sharing to apps (the Web Share API), or text that is short and selectable anyway.",
+      "css": [
+        "components/button.css",
+        "components/copy-button.css"
+      ],
+      "behavior": "packages/core/behaviors/copy.js",
+      "anatomy": [
+        {
+          "part": "jn-copy",
+          "role": "Wrapper with the button and its status."
+        },
+        {
+          "part": "jn-copy__button",
+          "role": "A Button carrying the value in data-value. Its name never changes."
+        },
+        {
+          "part": "jn-copy__status",
+          "role": "role=status beside the button: \"Copied\" for two seconds, or how to copy by hand."
+        }
+      ],
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "description": "What is copied."
+        },
+        {
+          "name": "texts",
+          "type": "{ label, copied, failed }",
+          "description": "Overrides the English defaults (COPY_TEXTS)."
+        },
+        {
+          "name": "variant",
+          "type": "string",
+          "default": "\"secondary\"",
+          "description": "The button's variant."
+        },
+        {
+          "name": "size",
+          "type": "\"medium\" | \"small\"",
+          "default": "\"medium\"",
+          "description": "The button's size."
+        },
+        {
+          "name": "children / default slot",
+          "type": "content",
+          "description": "The button's label, e.g. \"Copy link\"."
+        }
+      ],
+      "events": [
+        {
+          "name": "copy",
+          "description": "After a successful copy, with the value. React: onCopy, Vue: @copy, Svelte: oncopy."
+        }
+      ],
+      "states": [
+        "idle",
+        "copied",
+        "failed"
+      ],
+      "a11y": [
+        "The confirmation is shown and announced, without changing the button's name.",
+        "A refused copy is explained, and the message stays until the next try."
+      ],
+      "rules": [
+        {
+          "text": "writeText needs a secure context and may be refused; handle the failure.",
+          "sources": [
+            "mdn-clipboard-writetext"
+          ]
+        },
+        {
+          "text": "The result is announced as a status message.",
+          "sources": [
+            "wcag-status-messages"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "contains",
+          "target": "button",
+          "note": "The trigger is a Button."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Copy a link",
+          "props": {
+            "value": "https://example.com/v/42"
+          },
+          "text": "Copy link",
+          "html": "<span class=\"jn-copy\"><button type=\"button\" class=\"jn-button jn-button--secondary jn-copy__button\" data-value=\"https://example.com/v/42\"><span class=\"jn-button__label\">Copy link</span></button><span class=\"jn-copy__status\" role=\"status\"></span></span>"
+        }
+      ],
+      "file": "registry/components/copy-button.json",
+      "tokens": [
+        "space-2",
+        "size-target",
+        "space-3",
+        "weight-bold",
+        "color-ink",
+        "radius-m",
+        "color-paper",
+        "motion-fast",
+        "motion-ease",
+        "color-soft",
+        "weight-regular",
+        "color-error",
+        "size-target-min",
+        "space-1",
+        "text-s",
+        "size-line",
+        "motion-slow",
+        "motion-press",
+        "color-quiet"
       ]
     },
     {
@@ -3608,6 +3757,7 @@
         "color-paper",
         "motion-fast",
         "weight-regular",
+        "size-target-min",
         "motion-press",
         "space-5",
         "space-4",
@@ -3748,6 +3898,9 @@
         "color-soft",
         "weight-regular",
         "color-error",
+        "size-target-min",
+        "space-1",
+        "text-s",
         "size-line",
         "motion-slow",
         "motion-press",
@@ -3902,6 +4055,9 @@
         "color-soft",
         "weight-regular",
         "color-error",
+        "size-target-min",
+        "space-1",
+        "text-s",
         "size-line",
         "motion-slow",
         "motion-press",
@@ -4382,12 +4538,14 @@
         "color-soft",
         "weight-regular",
         "color-error",
+        "size-target-min",
+        "space-1",
+        "text-s",
         "size-line",
         "motion-slow",
         "motion-press",
         "color-edge",
-        "color-raised",
-        "space-1"
+        "color-raised"
       ]
     },
     {
@@ -4575,6 +4733,157 @@
         "color-on-accent",
         "weight-bold",
         "motion-press"
+      ]
+    },
+    {
+      "id": "select",
+      "kind": "component",
+      "name": "Select",
+      "status": "stable",
+      "summary": "A native <select> with a visible label, hint and error, in the TextField frame.",
+      "whenToUse": "One choice out of a few known options: sort order, a single filter, a language.",
+      "whenNotToUse": "Two or three options that should stay visible (SegmentedControl), many options people search in (a TextField with suggestions), or several choices at once (Checkbox list, filter chips).",
+      "css": [
+        "components/text-field.css",
+        "components/select.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-field",
+          "role": "Wrapper: label, control, hint, error."
+        },
+        {
+          "part": "jn-field__label",
+          "role": "Visible <label for>."
+        },
+        {
+          "part": "jn-select",
+          "role": "The native <select> (also jn-field__control); the browser draws arrow and list."
+        },
+        {
+          "part": "jn-field__hint",
+          "role": "Optional help, referenced by aria-describedby."
+        },
+        {
+          "part": "jn-field__error",
+          "role": "Optional error, referenced by aria-describedby; sets aria-invalid."
+        }
+      ],
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Required; ties label, hint and error to the control."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Visible label."
+        },
+        {
+          "name": "options",
+          "type": "{ value, label }[]",
+          "description": "The choices, in the order shown."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "description": "The chosen value. React: value + onChange(value), Vue: v-model, Svelte: bind:value."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "description": "Help below the control."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "description": "Error below the control."
+        }
+      ],
+      "events": [
+        {
+          "name": "change",
+          "description": "The new value. React: onChange(value), Vue: update:modelValue, Svelte: onchange(value)."
+        }
+      ],
+      "model": "value",
+      "states": [
+        "default",
+        "invalid"
+      ],
+      "a11y": [
+        "The native control: arrow keys, type-ahead and the platform's touch picker work everywhere.",
+        "A visible label, never a first option standing in for one."
+      ],
+      "rules": [
+        {
+          "text": "Every control has a visible label; a select's first option is not a label.",
+          "sources": [
+            "wcag-labels",
+            "mdn-select"
+          ]
+        },
+        {
+          "text": "Keep the native select: custom listboxes have to rebuild keyboard, type-ahead and mobile pickers.",
+          "sources": [
+            "mdn-select"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "extends",
+          "target": "text-field",
+          "note": "Same frame, label, hint and error; a native select instead of an input."
+        },
+        {
+          "type": "alternative-to",
+          "target": "segmented-control",
+          "note": "SegmentedControl keeps two to five options visible; Select folds more away."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Sort order",
+          "props": {
+            "id": "sort",
+            "label": "Sort by",
+            "value": "new",
+            "options": [
+              {
+                "value": "new",
+                "label": "Newest first"
+              },
+              {
+                "value": "old",
+                "label": "Oldest first"
+              },
+              {
+                "value": "long",
+                "label": "Longest first"
+              }
+            ]
+          },
+          "html": "<div class=\"jn-field\"><label class=\"jn-field__label\" for=\"sort\">Sort by</label><select id=\"sort\" class=\"jn-field__control jn-select\"><option value=\"new\" selected=\"\">Newest first</option><option value=\"old\">Oldest first</option><option value=\"long\">Longest first</option></select></div>"
+        }
+      ],
+      "file": "registry/components/select.json",
+      "tokens": [
+        "space-1",
+        "weight-bold",
+        "size-target",
+        "space-2",
+        "space-3",
+        "text-m",
+        "color-quiet",
+        "radius-m",
+        "color-paper",
+        "color-ink",
+        "color-error",
+        "text-s",
+        "motion-slow",
+        "motion-ease"
       ]
     },
     {
@@ -4790,6 +5099,119 @@
         "leading-tight",
         "size-line",
         "color-marker"
+      ]
+    },
+    {
+      "id": "status-message",
+      "kind": "component",
+      "name": "StatusMessage",
+      "status": "stable",
+      "summary": "A line next to what it is about, announced when its text changes: a result, or an error that needs action.",
+      "whenToUse": "Results of an action on this page (\"Saved 3 videos\"), and errors that need action, next to their cause.",
+      "whenNotToUse": "A field's own error (TextField error), a confirmation the user may miss without harm away from the action (Toast), or progress (ProgressLine).",
+      "css": [
+        "components/status-message.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-message",
+          "role": "<p> with role=status (info, ok) or role=alert (error). Rendered from the start, empty."
+        },
+        {
+          "part": "jn-message__icon",
+          "role": "A symbol for the tone (✓ ok, ! error), aria-hidden; the words say it too."
+        },
+        {
+          "part": "jn-message__text",
+          "role": "The message."
+        }
+      ],
+      "props": [
+        {
+          "name": "tone",
+          "type": "\"info\" | \"ok\" | \"error\"",
+          "default": "\"info\"",
+          "description": "error makes it an alert, read at once."
+        },
+        {
+          "name": "children / default slot",
+          "type": "content",
+          "description": "The message; empty until there is one."
+        }
+      ],
+      "states": [
+        "empty",
+        "info",
+        "ok",
+        "error"
+      ],
+      "a11y": [
+        "Polite for results, assertive (alert) only for errors that need action.",
+        "The region exists before the message arrives, so it is announced.",
+        "Tone is shown by a symbol and the words, never by color alone."
+      ],
+      "rules": [
+        {
+          "text": "Status messages are announced without moving focus.",
+          "sources": [
+            "wcag-status-messages",
+            "mdn-live-regions"
+          ]
+        },
+        {
+          "text": "role=alert only for important, time-sensitive messages; it interrupts.",
+          "sources": [
+            "apg-alert"
+          ]
+        },
+        {
+          "text": "Color is never the only signal.",
+          "sources": [
+            "wcag-use-of-color"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "alternative-to",
+          "target": "toast",
+          "note": "StatusMessage stays next to its cause; Toast is a passing note."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Result",
+          "props": {
+            "tone": "ok"
+          },
+          "text": "Saved 3 videos",
+          "html": "<p class=\"jn-message jn-message--ok\" role=\"status\"><span class=\"jn-message__icon\" aria-hidden=\"true\">✓</span><span class=\"jn-message__text\">Saved 3 videos</span></p>"
+        },
+        {
+          "name": "Error",
+          "props": {
+            "tone": "error"
+          },
+          "text": "Could not reach the server. Try again in a minute.",
+          "html": "<p class=\"jn-message jn-message--error\" role=\"alert\"><span class=\"jn-message__icon\" aria-hidden=\"true\">!</span><span class=\"jn-message__text\">Could not reach the server. Try again in a minute.</span></p>"
+        },
+        {
+          "name": "Empty, waiting",
+          "props": {
+            "tone": "info"
+          },
+          "html": "<p class=\"jn-message jn-message--info\" role=\"status\"></p>"
+        }
+      ],
+      "file": "registry/components/status-message.json",
+      "tokens": [
+        "space-2",
+        "text-s",
+        "weight-heavy",
+        "radius-s",
+        "color-ok",
+        "color-error",
+        "weight-bold"
       ]
     },
     {
@@ -5189,6 +5611,117 @@
       "file": "registry/components/theme-switch.json",
       "tokens": [
         "space-2"
+      ]
+    },
+    {
+      "id": "toast",
+      "kind": "component",
+      "name": "Toast",
+      "status": "stable",
+      "summary": "A short confirmation that needs no answer (\"Copied\", \"Saved\"): the UndoToast's box without Undo.",
+      "whenToUse": "Confirming an action whose result is not visible where the user is, when nothing can or needs to be undone.",
+      "whenNotToUse": "Errors or anything the user must act on (StatusMessage next to the cause), anything that can be undone (UndoToast), or a result that is already visible on screen.",
+      "css": [
+        "components/undo-toast.css",
+        "components/toast.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-toast",
+          "role": "The live region (role=status), always rendered, with jn-toast--plain."
+        },
+        {
+          "part": "jn-toast__box",
+          "role": "The dark box, only while open."
+        },
+        {
+          "part": "jn-toast__message",
+          "role": "The message."
+        }
+      ],
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "default": "false",
+          "description": "Shows the box and starts the countdown."
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "description": "What happened, in a few words."
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "default": "4000",
+          "description": "Milliseconds until it goes; paused while the pointer rests on it or the page is hidden."
+        }
+      ],
+      "events": [
+        {
+          "name": "expire",
+          "description": "The time is up; set open to false. React: onExpire, Vue: @expire, Svelte: onexpire."
+        }
+      ],
+      "states": [
+        "open",
+        "closed"
+      ],
+      "a11y": [
+        "The live region is in place before it speaks, so the message is announced.",
+        "No control inside: nothing can be missed when it goes.",
+        "The time pauses while the pointer rests on it."
+      ],
+      "rules": [
+        {
+          "text": "A status message is announced without moving focus.",
+          "sources": [
+            "wcag-status-messages",
+            "mdn-live-regions"
+          ]
+        },
+        {
+          "text": "What disappears on a timer holds nothing the user needs to act on.",
+          "sources": [
+            "wcag-timing",
+            "lexikon-undo-toasts"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "alternative-to",
+          "target": "undo-toast",
+          "note": "UndoToast when the action can be taken back; Toast when there is nothing to undo."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Closed (as rendered on the server)",
+          "props": {
+            "message": "Link copied"
+          },
+          "html": "<div class=\"jn-toast jn-toast--plain\" role=\"status\" data-duration=\"4000\"></div>"
+        }
+      ],
+      "file": "registry/components/toast.json",
+      "tokens": [
+        "space-4",
+        "space-3",
+        "space-1",
+        "radius-l",
+        "color-ink",
+        "color-paper",
+        "space-2",
+        "space-5",
+        "motion-fast",
+        "motion-ease",
+        "motion-slow",
+        "size-target",
+        "weight-bold",
+        "radius-m",
+        "focus-width"
       ]
     },
     {
@@ -7219,42 +7752,42 @@
       "from": "button",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-target, size-line",
+      "note": "size-target, size-target-min, size-line",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "button",
       "type": "used-by",
-      "note": "size-target, size-line",
+      "note": "size-target, size-target-min, size-line",
       "declared": false
     },
     {
       "from": "button",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-2, space-3",
+      "note": "space-2, space-3, space-1",
       "declared": false
     },
     {
       "from": "space",
       "to": "button",
       "type": "used-by",
-      "note": "space-2, space-3",
+      "note": "space-2, space-3, space-1",
       "declared": false
     },
     {
       "from": "button",
       "to": "typography",
       "type": "uses-foundation",
-      "note": "weight-bold, weight-regular",
+      "note": "weight-bold, weight-regular, text-s",
       "declared": false
     },
     {
       "from": "typography",
       "to": "button",
       "type": "used-by",
-      "note": "weight-bold, weight-regular",
+      "note": "weight-bold, weight-regular, text-s",
       "declared": false
     },
     {
@@ -7759,6 +8292,118 @@
       "to": "consent-banner",
       "type": "used-by",
       "note": "text-l, leading-tight",
+      "declared": false
+    },
+    {
+      "from": "copy-button",
+      "to": "button",
+      "type": "contains",
+      "note": "The trigger is a Button.",
+      "declared": true
+    },
+    {
+      "from": "button",
+      "to": "copy-button",
+      "type": "contained-in",
+      "note": "The trigger is a Button.",
+      "declared": false
+    },
+    {
+      "from": "copy-button",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "copy-button",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "copy-button",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-ink, color-paper, color-soft, color-error, color-quiet",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "copy-button",
+      "type": "used-by",
+      "note": "color-ink, color-paper, color-soft, color-error, color-quiet",
+      "declared": false
+    },
+    {
+      "from": "copy-button",
+      "to": "motion",
+      "type": "uses-foundation",
+      "note": "motion-fast, motion-ease, motion-slow, motion-press",
+      "declared": false
+    },
+    {
+      "from": "motion",
+      "to": "copy-button",
+      "type": "used-by",
+      "note": "motion-fast, motion-ease, motion-slow, motion-press",
+      "declared": false
+    },
+    {
+      "from": "copy-button",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-m",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "copy-button",
+      "type": "used-by",
+      "note": "radius-m",
+      "declared": false
+    },
+    {
+      "from": "copy-button",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-target, size-target-min, size-line",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "copy-button",
+      "type": "used-by",
+      "note": "size-target, size-target-min, size-line",
+      "declared": false
+    },
+    {
+      "from": "copy-button",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-2, space-3, space-1",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "copy-button",
+      "type": "used-by",
+      "note": "space-2, space-3, space-1",
+      "declared": false
+    },
+    {
+      "from": "copy-button",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "weight-bold, weight-regular, text-s",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "copy-button",
+      "type": "used-by",
+      "note": "weight-bold, weight-regular, text-s",
       "declared": false
     },
     {
@@ -8311,14 +8956,14 @@
       "from": "file-upload",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-line, size-target",
+      "note": "size-line, size-target, size-target-min",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "file-upload",
       "type": "used-by",
-      "note": "size-line, size-target",
+      "note": "size-line, size-target, size-target-min",
       "declared": false
     },
     {
@@ -8451,42 +9096,42 @@
       "from": "hold-button",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-target, size-line",
+      "note": "size-target, size-target-min, size-line",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "hold-button",
       "type": "used-by",
-      "note": "size-target, size-line",
+      "note": "size-target, size-target-min, size-line",
       "declared": false
     },
     {
       "from": "hold-button",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-2, space-3",
+      "note": "space-2, space-3, space-1",
       "declared": false
     },
     {
       "from": "space",
       "to": "hold-button",
       "type": "used-by",
-      "note": "space-2, space-3",
+      "note": "space-2, space-3, space-1",
       "declared": false
     },
     {
       "from": "hold-button",
       "to": "typography",
       "type": "uses-foundation",
-      "note": "weight-bold, weight-regular",
+      "note": "weight-bold, weight-regular, text-s",
       "declared": false
     },
     {
       "from": "typography",
       "to": "hold-button",
       "type": "used-by",
-      "note": "weight-bold, weight-regular",
+      "note": "weight-bold, weight-regular, text-s",
       "declared": false
     },
     {
@@ -8577,42 +9222,42 @@
       "from": "load-more",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-target, size-line",
+      "note": "size-target, size-target-min, size-line",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "load-more",
       "type": "used-by",
-      "note": "size-target, size-line",
+      "note": "size-target, size-target-min, size-line",
       "declared": false
     },
     {
       "from": "load-more",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-2, space-3",
+      "note": "space-2, space-3, space-1",
       "declared": false
     },
     {
       "from": "space",
       "to": "load-more",
       "type": "used-by",
-      "note": "space-2, space-3",
+      "note": "space-2, space-3, space-1",
       "declared": false
     },
     {
       "from": "load-more",
       "to": "typography",
       "type": "uses-foundation",
-      "note": "weight-bold, weight-regular",
+      "note": "weight-bold, weight-regular, text-s",
       "declared": false
     },
     {
       "from": "typography",
       "to": "load-more",
       "type": "used-by",
-      "note": "weight-bold, weight-regular",
+      "note": "weight-bold, weight-regular, text-s",
       "declared": false
     },
     {
@@ -8969,14 +9614,14 @@
       "from": "popover",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-target, size-line",
+      "note": "size-target, size-target-min, size-line",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "popover",
       "type": "used-by",
-      "note": "size-target, size-line",
+      "note": "size-target, size-target-min, size-line",
       "declared": false
     },
     {
@@ -8997,14 +9642,14 @@
       "from": "popover",
       "to": "typography",
       "type": "uses-foundation",
-      "note": "weight-bold, weight-regular",
+      "note": "weight-bold, weight-regular, text-s",
       "declared": false
     },
     {
       "from": "typography",
       "to": "popover",
       "type": "used-by",
-      "note": "weight-bold, weight-regular",
+      "note": "weight-bold, weight-regular, text-s",
       "declared": false
     },
     {
@@ -9173,6 +9818,132 @@
       "to": "segmented-control",
       "type": "used-by",
       "note": "text-s, weight-bold",
+      "declared": false
+    },
+    {
+      "from": "select",
+      "to": "text-field",
+      "type": "extends",
+      "note": "Same frame, label, hint and error; a native select instead of an input.",
+      "declared": true
+    },
+    {
+      "from": "text-field",
+      "to": "select",
+      "type": "extended-by",
+      "note": "Same frame, label, hint and error; a native select instead of an input.",
+      "declared": false
+    },
+    {
+      "from": "select",
+      "to": "segmented-control",
+      "type": "alternative-to",
+      "note": "SegmentedControl keeps two to five options visible; Select folds more away.",
+      "declared": true
+    },
+    {
+      "from": "segmented-control",
+      "to": "select",
+      "type": "alternative-to",
+      "note": "SegmentedControl keeps two to five options visible; Select folds more away.",
+      "declared": false
+    },
+    {
+      "from": "select",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "select",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "select",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-quiet, color-paper, color-ink, color-error",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "select",
+      "type": "used-by",
+      "note": "color-quiet, color-paper, color-ink, color-error",
+      "declared": false
+    },
+    {
+      "from": "select",
+      "to": "motion",
+      "type": "uses-foundation",
+      "note": "motion-slow, motion-ease",
+      "declared": false
+    },
+    {
+      "from": "motion",
+      "to": "select",
+      "type": "used-by",
+      "note": "motion-slow, motion-ease",
+      "declared": false
+    },
+    {
+      "from": "select",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-m",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "select",
+      "type": "used-by",
+      "note": "radius-m",
+      "declared": false
+    },
+    {
+      "from": "select",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-target",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "select",
+      "type": "used-by",
+      "note": "size-target",
+      "declared": false
+    },
+    {
+      "from": "select",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-1, space-2, space-3",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "select",
+      "type": "used-by",
+      "note": "space-1, space-2, space-3",
+      "declared": false
+    },
+    {
+      "from": "select",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "weight-bold, text-m, text-s",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "select",
+      "type": "used-by",
+      "note": "weight-bold, text-m, text-s",
       "declared": false
     },
     {
@@ -9341,6 +10112,90 @@
       "to": "stat-tile",
       "type": "used-by",
       "note": "text-s, text-xl, weight-heavy, leading-tight",
+      "declared": false
+    },
+    {
+      "from": "status-message",
+      "to": "toast",
+      "type": "alternative-to",
+      "note": "StatusMessage stays next to its cause; Toast is a passing note.",
+      "declared": true
+    },
+    {
+      "from": "toast",
+      "to": "status-message",
+      "type": "alternative-to",
+      "note": "StatusMessage stays next to its cause; Toast is a passing note.",
+      "declared": false
+    },
+    {
+      "from": "status-message",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "status-message",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "status-message",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-ok, color-error",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "status-message",
+      "type": "used-by",
+      "note": "color-ok, color-error",
+      "declared": false
+    },
+    {
+      "from": "status-message",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-s",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "status-message",
+      "type": "used-by",
+      "note": "radius-s",
+      "declared": false
+    },
+    {
+      "from": "status-message",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-2",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "status-message",
+      "type": "used-by",
+      "note": "space-2",
+      "declared": false
+    },
+    {
+      "from": "status-message",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "text-s, weight-heavy, weight-bold",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "status-message",
+      "type": "used-by",
+      "note": "text-s, weight-heavy, weight-bold",
       "declared": false
     },
     {
@@ -9579,6 +10434,132 @@
       "to": "theme-switch",
       "type": "used-by",
       "note": "space-2",
+      "declared": false
+    },
+    {
+      "from": "toast",
+      "to": "undo-toast",
+      "type": "alternative-to",
+      "note": "UndoToast when the action can be taken back; Toast when there is nothing to undo.",
+      "declared": true
+    },
+    {
+      "from": "undo-toast",
+      "to": "toast",
+      "type": "alternative-to",
+      "note": "UndoToast when the action can be taken back; Toast when there is nothing to undo.",
+      "declared": false
+    },
+    {
+      "from": "toast",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "toast",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "toast",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-ink, color-paper",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "toast",
+      "type": "used-by",
+      "note": "color-ink, color-paper",
+      "declared": false
+    },
+    {
+      "from": "toast",
+      "to": "focus",
+      "type": "uses-foundation",
+      "note": "focus-width",
+      "declared": false
+    },
+    {
+      "from": "focus",
+      "to": "toast",
+      "type": "used-by",
+      "note": "focus-width",
+      "declared": false
+    },
+    {
+      "from": "toast",
+      "to": "motion",
+      "type": "uses-foundation",
+      "note": "motion-fast, motion-ease, motion-slow",
+      "declared": false
+    },
+    {
+      "from": "motion",
+      "to": "toast",
+      "type": "used-by",
+      "note": "motion-fast, motion-ease, motion-slow",
+      "declared": false
+    },
+    {
+      "from": "toast",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-l, radius-m",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "toast",
+      "type": "used-by",
+      "note": "radius-l, radius-m",
+      "declared": false
+    },
+    {
+      "from": "toast",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-target",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "toast",
+      "type": "used-by",
+      "note": "size-target",
+      "declared": false
+    },
+    {
+      "from": "toast",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-4, space-3, space-1, space-2, space-5",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "toast",
+      "type": "used-by",
+      "note": "space-4, space-3, space-1, space-2, space-5",
+      "declared": false
+    },
+    {
+      "from": "toast",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "weight-bold",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "toast",
+      "type": "used-by",
+      "note": "weight-bold",
       "declared": false
     },
     {
@@ -11824,6 +12805,26 @@
       "kind": "docs",
       "title": "Android Developers: Badges (Jetpack Compose)",
       "url": "https://developer.android.com/develop/ui/compose/components/badges"
+    },
+    "mdn-select": {
+      "kind": "docs",
+      "title": "MDN: <select> element, accessibility and styling",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/select"
+    },
+    "mdn-clipboard-writetext": {
+      "kind": "docs",
+      "title": "MDN: Clipboard.writeText(), secure context and permissions",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText"
+    },
+    "apg-alert": {
+      "kind": "standard",
+      "title": "WAI-ARIA Authoring Practices: Alert pattern",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/alert/"
+    },
+    "mdn-live-regions": {
+      "kind": "docs",
+      "title": "MDN: ARIA live regions",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions"
     }
   }
 }

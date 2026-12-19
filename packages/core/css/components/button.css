@@ -22,6 +22,13 @@
 .jn-button--danger { border-color: var(--jn-color-error); background: var(--jn-color-paper); color: var(--jn-color-error); }
 .jn-button--danger:hover { filter: none; background: var(--jn-color-soft); }
 
+/* Small: for dense rows and cards. Still 24 px high (WCAG 2.5.8); keep a 24 px circle around it free of
+   other targets, so space small buttons apart. Never the main action of a screen. */
+.jn-button--small {
+  min-height: var(--jn-size-target-min); min-width: var(--jn-size-target-min);
+  padding: 2px var(--jn-space-2); gap: var(--jn-space-1); font-size: var(--jn-text-s);
+}
+
 /* Disabled stays focusable (aria-disabled), so its reason can be read and announced. */
 .jn-button[aria-disabled="true"] { opacity: .45; cursor: not-allowed; filter: none; }
 

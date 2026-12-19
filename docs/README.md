@@ -37,6 +37,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [CommandMenu](elements/command-menu.md) | A searchable list of commands in a modal: type to filter, arrows to move, Enter to run. Each entry shows its shortcut. |
 | [ConfirmDialog](elements/confirm-dialog.md) | A Dialog that asks before a rare, serious action: it names the consequence, and both buttons name an outcome. |
 | [ConsentBanner](elements/consent-banner.md) | Asks before anything that tracks or stores on the device runs. Reject all and Accept all are equal buttons side by side; Choose shows one unchecked box per purpose. |
+| [CopyButton](elements/copy-button.md) | A Button that puts a value on the clipboard and says so beside it, shown and announced; if the browser refuses, it says how to copy by hand. |
 | [Dialog](elements/dialog.md) | A modal on native <dialog>. The page behind is blurred, not darkened. |
 | [Disclosure](elements/disclosure.md) | Native details and summary: a heading that opens the content below it. |
 | [Drawer](elements/drawer.md) | A modal navigation drawer on <dialog>, sliding in from the inline start edge. A click beside it, Escape or its close button closes it. |
@@ -50,11 +51,14 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [Popover](elements/popover.md) | A button and a non-modal layer on the native Popover API. The page stays usable; Escape or a click beside it closes it. |
 | [ProgressLine](elements/progress-line.md) | A thin bar for progress. With a value it fills; without one it runs. |
 | [SegmentedControl](elements/segmented-control.md) | Two to five mutually exclusive options, all visible, one pressed. |
+| [Select](elements/select.md) | A native <select> with a visible label, hint and error, in the TextField frame. |
 | [Skeleton](elements/skeleton.md) | Static grey blocks in the shape of the content to come, for the first load of a page or list whose layout is known. |
 | [StatTile](elements/stat-tile.md) | One number with its label and a comparison, without a box around it. Only the outlier is flagged. |
+| [StatusMessage](elements/status-message.md) | A line next to what it is about, announced when its text changes: a result, or an error that needs action. |
 | [StatusTag](elements/status-tag.md) | A short state word in a thin frame: queued, running, failed, done. |
 | [TextField](elements/text-field.md) | A labelled input or textarea with an optional hint and error below. |
 | [ThemeSwitch](elements/theme-switch.md) | Light, dark or the system's setting, and the theme: applied to the page at once and remembered. |
+| [Toast](elements/toast.md) | A short confirmation that needs no answer ("Copied", "Saved"): the UndoToast's box without Undo. |
 | [ToggleSwitch](elements/toggle-switch.md) | An on/off switch for a setting that applies at once. The label says what is on. |
 | [Tooltip](elements/tooltip.md) | A short label above its trigger, with the shortcut if there is one. The first waits, the following ones come at once. |
 | [UndoToast](elements/undo-toast.md) | A short message that an action has happened, with an Undo button for a few seconds. The action is already done; Undo takes it back. |
@@ -281,3 +285,7 @@ Kinds: **standard** and **docs** are primary sources; **lexikon** entries are ch
 | mdn-anchor-positioning | docs | [MDN: Using CSS anchor positioning](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_anchor_positioning/Using) |
 | lexikon-badges | lexikon | [Lexikon entry Badges, after Android Developers](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Badges.md) |
 | android-badges | docs | [Android Developers: Badges (Jetpack Compose)](https://developer.android.com/develop/ui/compose/components/badges) |
+| mdn-select | docs | [MDN: <select> element, accessibility and styling](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/select) |
+| mdn-clipboard-writetext | docs | [MDN: Clipboard.writeText(), secure context and permissions](https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText) |
+| apg-alert | standard | [WAI-ARIA Authoring Practices: Alert pattern](https://www.w3.org/WAI/ARIA/apg/patterns/alert/) |
+| mdn-live-regions | docs | [MDN: ARIA live regions](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions) |

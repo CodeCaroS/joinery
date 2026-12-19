@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.19.0
+
+First building blocks so that unsaid can be built from joinery (closes #64, #66, #69, #70, #72).
+
+- `Select`: a native `<select>` in the TextField frame, with visible label, hint and error. React `value` + `onChange(value)`, Vue `v-model`, Svelte `bind:value`.
+- `CopyButton`: copies `value` to the clipboard and says so beside the button, shown and announced; a refused copy explains how to copy by hand. Event `copy`. `behaviors/copy.js`, `COPY_TEXTS`.
+- `StatusMessage`: a live line for results (`role="status"`) and errors that need action (`role="alert"`), tone shown by symbol and words.
+- `Toast`: UndoToast's box without Undo, for confirmations like "Link copied". `enhance.js` handles both (`jn-toast--plain`).
+- `Button` `size="small"`: 24 px high (WCAG 2.5.8 minimum), for dense rows and cards.
+
 ## 0.18.0
 
 Drawer, Popover and Badge, from the Lexikon backlog (#31; closes #56, #57, #58).

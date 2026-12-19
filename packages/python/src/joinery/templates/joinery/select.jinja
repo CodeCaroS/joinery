@@ -1,0 +1,15 @@
+{#- Select: a native <select> with a visible label, hint and error. options: [{value, label}]; value is
+    the chosen one. Other attributes (name, required ...) go to the control. -#}
+{%- macro Select(id, label, options, value=none, hint=none, error=none, class_=none) -%}
+{%- set described = [id ~ "-hint" if hint, id ~ "-error" if error] | select | join(" ") -%}
+<div class="{{ jn_cx('jn-field', class_) }}">
+<label class="jn-field__label" for="{{ id }}">{{ label }}</label>
+<select{{ jn_attrs(kwargs, {"id": id, "class": "jn-field__control jn-select", "aria-describedby": described or none, "aria-invalid": "true" if error else none}) }}>
+{%- for o in options -%}
+<option{{ jn_attrs({"value": o.value, "selected": o.value == value}) }}>{{ o.label }}</option>
+{%- endfor -%}
+</select>
+{%- if hint %}<p class="jn-field__hint" id="{{ id }}-hint">{{ hint }}</p>{% endif -%}
+{%- if error %}<p class="jn-field__error" id="{{ id }}-error">{{ error }}</p>{% endif -%}
+</div>
+{%- endmacro %}

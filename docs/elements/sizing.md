@@ -15,7 +15,7 @@ Minimum target sizes and the height of thin progress lines.
 
 ## Relations
 
-- used by [BottomBar](bottom-bar.md), [BottomSheet](bottom-sheet.md), [Breadcrumbs](breadcrumbs.md), [Button](button.md), [Checkbox](checkbox.md), [CommandMenu](command-menu.md), [Disclosure](disclosure.md), [Drawer](drawer.md), [FileUpload](file-upload.md), [HoldButton](hold-button.md), [LoadMore](load-more.md), [NavRail](nav-rail.md), [Pagination](pagination.md), [Popover](popover.md), [ProgressLine](progress-line.md), [SegmentedControl](segmented-control.md), [StatTile](stat-tile.md), [TextField](text-field.md), [ToggleSwitch](toggle-switch.md), [UndoToast](undo-toast.md)
+- used by [BottomBar](bottom-bar.md), [BottomSheet](bottom-sheet.md), [Breadcrumbs](breadcrumbs.md), [Button](button.md), [Checkbox](checkbox.md), [CommandMenu](command-menu.md), [CopyButton](copy-button.md), [Disclosure](disclosure.md), [Drawer](drawer.md), [FileUpload](file-upload.md), [HoldButton](hold-button.md), [LoadMore](load-more.md), [NavRail](nav-rail.md), [Pagination](pagination.md), [Popover](popover.md), [ProgressLine](progress-line.md), [SegmentedControl](segmented-control.md), [Select](select.md), [StatTile](stat-tile.md), [TextField](text-field.md), [Toast](toast.md), [ToggleSwitch](toggle-switch.md), [UndoToast](undo-toast.md)
 
 ## Tokens
 

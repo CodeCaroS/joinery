@@ -94,7 +94,7 @@ Source files: [react](../../packages/react/src/FileUpload.jsx), [vue](../../pack
 - uses foundation [Focus](focus.md) via `--jn-focus-width`, `--jn-focus-offset`
 - uses foundation [Motion](motion.md) via `--jn-motion-slow`, `--jn-motion-ease`, `--jn-motion-fast`, `--jn-motion-press`
 - uses foundation [Radius](radius.md) via `--jn-radius-round`, `--jn-radius-s`, `--jn-radius-m`, `--jn-radius-l`
-- uses foundation [Sizing](sizing.md) via `--jn-size-line`, `--jn-size-target`
+- uses foundation [Sizing](sizing.md) via `--jn-size-line`, `--jn-size-target`, `--jn-size-target-min`
 - uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-2`, `--jn-space-3`, `--jn-space-5`, `--jn-space-4`
 - uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`, `--jn-leading-body`, `--jn-weight-regular`
 
@@ -125,6 +125,7 @@ Source files: [react](../../packages/react/src/FileUpload.jsx), [vue](../../pack
 | `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417 |
 | `--jn-motion-fast` | `120ms` |
 | `--jn-weight-regular` | `400` |
+| `--jn-size-target-min` | `24px` |
 | `--jn-motion-press` | `0.97` |
 | `--jn-space-5` | `32px` |
 | `--jn-space-4` | `24px` |
