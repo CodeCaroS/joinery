@@ -63,6 +63,23 @@ Source files: [react](../../packages/react/src/Mark.jsx), [vue](../../packages/v
 | `--jn-radius-s` | `3px` |
 | `--jn-color-marker-edge` | plain transparent / transparent, blue #e63946 / #e63946 |
 
+## Behavior
+
+Written in Gherkin in [mark.feature](../../registry/components/mark.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component.
+
+```gherkin
+Feature: Mark
+  The marker highlights one passage. It is a <mark> element, so the highlight is in the markup,
+  not only in the color.
+
+  Scenario: The marked text is a mark element
+    Given the Mark with:
+      """
+      { "props": {}, "text": "only shown" }
+      """
+    Then the text "only shown" is marked
+```
+
 ## Examples
 
 Every example is rendered by React, Vue and Svelte in `tests/parity.test.js` and must produce exactly this HTML.

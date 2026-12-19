@@ -1,0 +1,105 @@
+// The step vocabulary for all feature files. Steps talk about what a user sees and does
+// (roles and accessible names), never about framework internals, so one scenario fits React, Vue and Svelte.
+import { expect } from "vitest";
+import { page, userEvent } from "vitest/browser";
+import { mountComponent } from "./mount.js";
+
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const byRole = (w, role, name) => page.elementLocator(w.mounted.target).getByRole(role, { name });
+const el = (w, role, name) => byRole(w, role, name).element();
+const pointer = (target, type) => target.dispatchEvent(new PointerEvent(type, { bubbles: type !== "pointerleave", pointerId: 1, isPrimary: true }));
+const keyEvent = (target, type, key) => target.dispatchEvent(new KeyboardEvent(type, { key, code: key === " " ? "Space" : key, bubbles: true, cancelable: true }));
+const KEYS = { Space: " ", Enter: "Enter", Escape: "Escape" };
+const summary = (w, text) => [...w.mounted.target.querySelectorAll("summary")].find(s => s.textContent.trim() === text);
+const reported = (w, type) => w.mounted.events.filter(e => e.type === type);
+
+export const steps = [
+  // Given
+  [/^the (\w+) with:$/, async (w, name, doc) => {
+    w.mounted = await mountComponent(w.framework, name, JSON.parse(doc));
+  }],
+  [/^the app sets "(\w+)" to (.+)$/, async (w, key, json) => { await w.mounted.set(key, JSON.parse(json)); }],
+
+  // When (specific steps first: the first matching definition wins)
+  [/^I click the summary "(.+)"$/, async (w, text) => { await userEvent.click(summary(w, text)); }],
+  [/^I click the label "(.+)"$/, async (w, text) => {
+    await userEvent.click([...w.mounted.target.querySelectorAll("label")].find(l => l.textContent.trim() === text));
+  }],
+  [/^I focus the summary "(.+)"$/, async (w, text) => { summary(w, text).focus(); }],
+  [/^I click the (\w+) "(.+)"$/, async (w, role, name) => { await byRole(w, role, name).click({ force: true }); }],
+  [/^I double-click the (\w+) "(.+)"$/, async (w, role, name) => { await byRole(w, role, name).dblClick({ force: true }); }],
+  [/^I press the pointer on the (\w+) "(.+)"$/, async (w, role, name) => { w.held = el(w, role, name); pointer(w.held, "pointerdown"); }],
+  [/^I release the pointer$/, async w => { pointer(w.held, "pointerup"); }],
+  [/^the pointer leaves the (\w+) "(.+)"$/, async (w, role, name) => {
+    // What the browser sends when the pointer leaves: pointerout (bubbles, React listens to it), then pointerleave.
+    const t = el(w, role, name); pointer(t, "pointerout"); pointer(t, "pointerleave");
+  }],
+  [/^I hold the (\w+) "(.+)" for (\d+) ms$/, async (w, role, name, ms) => {
+    const t = el(w, role, name);
+    pointer(t, "pointerdown"); await wait(Number(ms)); pointer(t, "pointerup");
+  }],
+  [/^I focus the (\w+) "(.+)"$/, async (w, role, name) => { el(w, role, name).focus(); }],
+  [/^I hold the key (\w+) for (\d+) ms$/, async (w, key, ms) => {
+    const t = document.activeElement, k = KEYS[key];
+    keyEvent(t, "keydown", k);
+    for (let left = Number(ms); left > 0; left -= 50) { await wait(Math.min(50, left)); keyEvent(t, "keydown", k); t.dispatchEvent(new KeyboardEvent("keydown", { key: k, repeat: true, bubbles: true })); }
+    keyEvent(t, "keyup", k);
+  }],
+  [/^I press (\w+)$/, async (w, key) => { await userEvent.keyboard(`{${key}}`); }],
+  [/^I press and keep holding (\w+)$/, async (w, key) => { w.key = KEYS[key]; w.keyTarget = document.activeElement; keyEvent(w.keyTarget, "keydown", w.key); }],
+  [/^I let go of (\w+)$/, async (w, key) => { keyEvent(w.keyTarget, "keyup", KEYS[key]); }],
+  [/^I type "(.*)" into the (\w+) "(.+)"$/, async (w, text, role, name) => { await byRole(w, role, name).fill(text); }],
+  [/^focus moves away$/, async w => { document.activeElement?.blur(); }],
+  [/^I wait (\d+) ms$/, async (w, ms) => { await wait(Number(ms)); }],
+
+  // Then
+  [/^"(\w+)" is reported (\d+) times?$/, async (w, type, n) => { expect(reported(w, type)).toHaveLength(Number(n)); }],
+  [/^"(\w+)" is not reported$/, async (w, type) => { expect(reported(w, type)).toHaveLength(0); }],
+  [/^"(\w+)" is reported with "(.*)"$/, async (w, type, value) => { expect(reported(w, type).at(-1)?.value).toBe(value); }],
+  [/^the (\w+) "(.+)" has "([\w-]+)" set to "(.*)"$/, async (w, role, name, attr, value) => {
+    await expect.poll(() => el(w, role, name).getAttribute(attr)).toBe(value);
+  }],
+  [/^the (\w+) "(.+)" has no "([\w-]+)"$/, async (w, role, name, attr) => {
+    await expect.poll(() => el(w, role, name).hasAttribute(attr)).toBe(false);
+  }],
+  [/^the (\w+) "(.+)" is focused$/, async (w, role, name) => { await expect.element(byRole(w, role, name)).toHaveFocus(); }],
+  [/^the (\w+) "(.+)" can be reached with Tab$/, async (w, role, name) => { expect(el(w, role, name).tabIndex).toBeGreaterThanOrEqual(0); }],
+  [/^the (\w+) "(.+)" keeps its width$/, async (w, role, name) => {
+    expect(Math.round(el(w, role, name).getBoundingClientRect().width)).toBe(w.width);
+  }],
+  [/^I note the width of the (\w+) "(.+)"$/, async (w, role, name) => { w.width = Math.round(el(w, role, name).getBoundingClientRect().width); }],
+  [/^there is a (\w+) named "(.+)"$/, async (w, role, name) => { await expect.element(byRole(w, role, name)).toBeInTheDocument(); }],
+  [/^the text "(.+)" is shown$/, async (w, text) => { expect(w.mounted.target.textContent).toContain(text); }],
+  [/^the text "(.+)" is marked$/, async (w, text) => {
+    expect([...w.mounted.target.querySelectorAll("mark")].map(m => m.textContent.trim())).toContain(text);
+  }],
+  [/^the text reads "(.+)"$/, async (w, text) => {
+    const words = [...w.mounted.target.querySelectorAll("p, span, a, button, summary, label")]
+      .filter(e => !e.children.length).map(e => e.textContent.trim()).filter(Boolean).join(" ");
+    expect(words).toBe(text);
+  }],
+  [/^the app's "(\w+)" is (.+)$/, async (w, key, json) => { await expect.poll(() => w.mounted.get(key)).toBe(JSON.parse(json)); }],
+  [/^the dialog is (open|closed)$/, async (w, state) => {
+    await expect.poll(() => w.mounted.target.querySelector("dialog").open).toBe(state === "open");
+  }],
+  [/^the dialog is modal$/, async w => { expect(w.mounted.target.querySelector("dialog").matches(":modal")).toBe(true); }],
+  [/^the disclosure "(.+)" is (open|closed)$/, async (w, text, state) => {
+    const details = summary(w, text).parentElement;
+    await expect.poll(() => details.open).toBe(state === "open");
+  }],
+  [/^the link "(.+)" is marked as the current page$/, async (w, name) => {
+    expect(el(w, "link", name).getAttribute("aria-current")).toBe("page");
+  }],
+  [/^no other link is marked as the current page$/, async w => {
+    expect(w.mounted.target.querySelectorAll("[aria-current]")).toHaveLength(1);
+  }],
+  [/^the progressbar "(.+)" reports (\d+)$/, async (w, name, n) => {
+    await expect.poll(() => el(w, "progressbar", name).getAttribute("aria-valuenow")).toBe(n);
+  }],
+  [/^the progressbar "(.+)" reports no value$/, async (w, name) => {
+    await expect.poll(() => el(w, "progressbar", name).hasAttribute("aria-valuenow")).toBe(false);
+  }],
+  [/^the (textbox) "(.+)" is described by "(.+)"$/, async (w, role, name, text) => {
+    await expect.element(byRole(w, role, name)).toHaveAccessibleDescription(text);
+  }],
+];

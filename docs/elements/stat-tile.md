@@ -83,6 +83,22 @@ Source files: [react](../../packages/react/src/StatTile.jsx), [vue](../../packag
 | `--jn-size-line` | `4px` |
 | `--jn-color-marker` | plain #ffe14d / #ffe14d, blue #a8dadc / #a8dadc |
 
+## Behavior
+
+Written in Gherkin in [stat-tile.feature](../../registry/components/stat-tile.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component.
+
+```gherkin
+Feature: StatTile
+  Read in order, the tile says what is counted, the number, and what it is compared with.
+
+  Scenario: Label, value and comparison read in order
+    Given the StatTile with:
+      """
+      { "props": { "label": "Failed jobs", "value": "12", "compare": "3 last week", "flag": true } }
+      """
+    Then the text reads "Failed jobs 12 3 last week"
+```
+
 ## Examples
 
 Every example is rendered by React, Vue and Svelte in `tests/parity.test.js` and must produce exactly this HTML.

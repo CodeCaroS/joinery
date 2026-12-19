@@ -13,6 +13,7 @@ A design system you can come back to: every element, every rule and every relati
 | Behaviors | [`packages/core/behaviors/`](packages/core/behaviors/) | Framework-free logic shared by the wrappers, e.g. the hold-to-confirm state machine. |
 | Components | [`packages/react`](packages/react/src/), [`packages/vue`](packages/vue/src/), [`packages/svelte`](packages/svelte/src/) | Thin wrappers that render the same HTML. |
 | Registry | [`registry/`](registry/) | One JSON file per foundation, component and pattern: purpose, anatomy, props, accessibility, rules with sources, relations, examples. |
+| Behavior | [`registry/components/*.feature`](registry/components/) | What each component does, in Gherkin (Given/When/Then). The same scenarios run as tests in React, Vue and Svelte. |
 | Docs | [`docs/`](docs/README.md) | Generated from the registry: a page per element, the [relation map](docs/relations.md), [token tables](docs/tokens.md), [`graph.json`](docs/graph.json) for tools and agents, and a [gallery](docs/gallery.html). |
 
 ## The elements
@@ -35,10 +36,11 @@ Every rule names its sources, and every source has a kind: **standard** (WCAG), 
 
 `npm run verify` runs everything CI runs:
 
-- **Registry check** ([`scripts/check-registry.mjs`](scripts/check-registry.mjs)): ids, kinds, relation targets and sources exist; every component has CSS, all three implementations and examples; every CSS class is documented in the anatomy and every anatomy part has CSS; every token used exists; relations aren't declared twice.
+- **Registry check** ([`scripts/check-registry.mjs`](scripts/check-registry.mjs)): ids, kinds, relation targets and sources exist; every component has CSS, all three implementations, examples and a feature file; every CSS class is documented in the anatomy and every anatomy part has CSS; every token used exists; relations aren't declared twice.
 - **Parity test** ([`tests/parity.test.js`](tests/parity.test.js)): every example is rendered on the server by React, Vue and Svelte and must match the documented HTML exactly.
 - **Contrast test** ([`tests/contrast.test.js`](tests/contrast.test.js)): text pairs reach 4.5:1 and component edges 3:1, in both themes and both schemes.
-- **Behavior test** ([`tests/hold.test.js`](tests/hold.test.js)): hold-to-confirm only fires after the full hold.
+- **Behavior scenarios** ([`tests/behavior/`](tests/behavior/)): every Gherkin scenario runs in a real Chromium against the React, Vue and Svelte component, with real clicks, keys and the native dialog. Steps speak in roles and accessible names, so a scenario also checks what a screen reader gets.
+- **Unit test** ([`tests/hold.test.js`](tests/hold.test.js)): the hold-to-confirm state machine.
 - Generated files (`docs/`, `tokens.css`) must be committed.
 
 ## Use it
@@ -86,6 +88,7 @@ Put `class="jn-root"` on `<body>`. Set `data-theme="blue"` on `<html>` for the b
 
 ```sh
 npm install
+npx playwright install chromium   # once, for the behavior scenarios
 npm run verify      # tokens, registry check, docs, tests
 open docs/gallery.html
 ```

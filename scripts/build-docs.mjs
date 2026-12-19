@@ -1,7 +1,7 @@
 // Generates docs/ from the registry, the tokens and the CSS. Never edit docs/ by hand: change
 // registry/*.json, tokens/tokens.json or the CSS and run `npm run docs`.
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
-import { loadRegistry, FRAMEWORKS, CSS_DIR } from "./registry-lib.mjs";
+import { loadRegistry, FRAMEWORKS, CSS_DIR, exists, read_ } from "./registry-lib.mjs";
 import { groupDescriptions, loadTokens } from "./tokens-lib.mjs";
 
 const reg = loadRegistry();
@@ -69,6 +69,12 @@ for (const el of elements) {
       return `| \`--jn-${n}\` | ${t.themes ? `plain ${t.themes.plain.join(" / ")}, blue ${t.themes.blue.join(" / ")}` : `\`${t.value}\``} |`;
     }), "");
     if (el.cssVars?.length) L.push("Component variables (set by the component, not tokens):", "", ...el.cssVars.map(v => `- \`--jn-${v.name}\`: ${v.description}`), "");
+  }
+
+  const featurePath = `registry/components/${el.id}.feature`;
+  if (el.kind === "component" && exists(featurePath)) {
+    L.push("## Behavior", "", `Written in Gherkin in [${el.id}.feature](../../${featurePath}). \`tests/behavior\` runs every scenario in a real browser against the React, Vue and Svelte component.`, "",
+      "```gherkin", read_(featurePath).trimEnd(), "```", "");
   }
 
   if (el.examples?.length) {

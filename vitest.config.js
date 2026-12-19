@@ -1,9 +1,36 @@
 import { defineConfig } from "vitest/config";
 import vue from "@vitejs/plugin-vue";
 import { svelte } from "@sveltejs/vite-plugin-svelte";
+import { playwright } from "@vitest/browser-playwright";
+
+const plugins = () => [vue(), svelte()];
 
 export default defineConfig({
-  plugins: [vue(), svelte()],
   esbuild: { jsx: "automatic" },
-  test: { include: ["tests/**/*.test.js"], environment: "node" },
+  test: {
+    projects: [
+      {
+        // Server rendering, tokens, registry: plain Node.
+        plugins: plugins(),
+        esbuild: { jsx: "automatic" },
+        test: { name: "node", include: ["tests/*.test.js"], environment: "node" },
+      },
+      {
+        // Behavior: the Gherkin scenarios in registry/components/*.feature, in a real Chromium.
+        plugins: plugins(),
+        esbuild: { jsx: "automatic" },
+        optimizeDeps: { include: ["react", "react-dom/client", "react/jsx-dev-runtime", "vue", "svelte", "@cucumber/gherkin", "@cucumber/messages"] },
+        test: {
+          name: "behavior",
+          include: ["tests/behavior/*.test.js"],
+          browser: {
+            enabled: true,
+            headless: true,
+            provider: playwright(),
+            instances: [{ browser: "chromium" }],
+          },
+        },
+      },
+    ],
+  },
 });

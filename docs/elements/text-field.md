@@ -90,6 +90,48 @@ Source files: [react](../../packages/react/src/TextField.jsx), [vue](../../packa
 | `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97 |
 | `--jn-text-s` | `14px` |
 
+## Behavior
+
+Written in Gherkin in [text-field.feature](../../registry/components/text-field.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component.
+
+```gherkin
+Feature: TextField
+  The field is found by its visible label, reads its hint and error with it, and keeps the
+  app's value in sync while typing.
+
+  Scenario: Label and hint belong to the field
+    Given the TextField with:
+      """
+      { "props": { "id": "links", "label": "Links", "hint": "One per line.", "multiline": true, "value": "" } }
+      """
+    Then there is a textbox named "Links"
+    And the textbox "Links" is described by "One per line."
+
+  Scenario: An error is read with the field and marks it invalid
+    Given the TextField with:
+      """
+      { "props": { "id": "email", "label": "Email", "type": "email", "error": "Enter an address with an @.", "value": "" } }
+      """
+    Then the textbox "Email" is described by "Enter an address with an @."
+    And the textbox "Email" has "aria-invalid" set to "true"
+
+  Scenario: Typing updates the app's value
+    Given the TextField with:
+      """
+      { "props": { "id": "name", "label": "Name", "value": "" } }
+      """
+    When I type "Caro" into the textbox "Name"
+    Then the app's "value" is "Caro"
+
+  Scenario: Clicking the label focuses the field
+    Given the TextField with:
+      """
+      { "props": { "id": "name", "label": "Name", "value": "" } }
+      """
+    When I click the label "Name"
+    Then the textbox "Name" is focused
+```
+
 ## Examples
 
 Every example is rendered by React, Vue and Svelte in `tests/parity.test.js` and must produce exactly this HTML.

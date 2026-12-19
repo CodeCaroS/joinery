@@ -74,6 +74,33 @@ Source files: [react](../../packages/react/src/Disclosure.jsx), [vue](../../pack
 | `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
 | `--jn-space-3` | `16px` |
 
+## Behavior
+
+Written in Gherkin in [disclosure.feature](../../registry/components/disclosure.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component.
+
+```gherkin
+Feature: Disclosure
+  A native details element: the summary opens and closes it, by pointer and by keyboard.
+
+  Background:
+    Given the Disclosure with:
+      """
+      { "props": { "summary": "What is read" }, "text": "Speech and on-screen text." }
+      """
+
+  Scenario: Clicking the summary opens and closes it
+    Then the disclosure "What is read" is closed
+    When I click the summary "What is read"
+    Then the disclosure "What is read" is open
+    When I click the summary "What is read"
+    Then the disclosure "What is read" is closed
+
+  Scenario: Enter on the summary opens it
+    When I focus the summary "What is read"
+    And I press Enter
+    Then the disclosure "What is read" is open
+```
+
 ## Examples
 
 Every example is rendered by React, Vue and Svelte in `tests/parity.test.js` and must produce exactly this HTML.

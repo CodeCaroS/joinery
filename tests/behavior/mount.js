@@ -1,0 +1,76 @@
+// Mounts a joinery component in a real DOM in one of the three frameworks, with the same props,
+// and reports its events under one name each: click, confirm, change, close.
+// Like an app would, the harness keeps controlled state: change updates value, close sets open to false.
+import { createElement, useState, act } from "react";
+import { createRoot } from "react-dom/client";
+import { createApp, h, reactive, nextTick } from "vue";
+import * as React from "@joinery/react";
+import * as Vue from "@joinery/vue";
+import { mountSvelte } from "./mount-svelte.svelte.js";
+
+globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+
+function mountReact(name, { props, text }, record, target) {
+  let setOuter, current = props;
+  function Harness() {
+    const [state, setState] = useState(props);
+    setOuter = setState;
+    current = state;
+    return createElement(React[name], {
+      ...state,
+      onClick: () => record("click"),
+      onConfirm: () => record("confirm"),
+      // React's TextField passes the input event; every other change passes the new value.
+      onChange: arg => { const value = arg?.target ? arg.target.value : arg; setState(s => ({ ...s, value })); record("change", value); },
+      onClose: () => { setState(s => ({ ...s, open: false })); record("close"); },
+    }, text);
+  }
+  const root = createRoot(target);
+  act(() => root.render(createElement(Harness)));
+  return {
+    set(key, value) { act(() => setOuter(s => ({ ...s, [key]: value }))); },
+    get: key => current[key],
+    destroy() { act(() => root.unmount()); },
+  };
+}
+
+function mountVue(name, { props, text }, record, target) {
+  const state = reactive({ ...props });
+  const app = createApp({
+    render: () => {
+      const p = { ...state };
+      // Components with v-model take the value as modelValue.
+      if ("value" in p && Vue[name].props?.modelValue) { p.modelValue = p.value; delete p.value; }
+      return h(Vue[name], {
+        ...p,
+        onClick: () => record("click"),
+        onConfirm: () => record("confirm"),
+        "onUpdate:modelValue": value => { state.value = value; record("change", value); },
+        onClose: () => { state.open = false; record("close"); },
+      }, text ? { default: () => text } : undefined);
+    },
+  });
+  app.mount(target);
+  return {
+    async set(key, value) { state[key] = value; await nextTick(); },
+    get: key => state[key],
+    destroy() { app.unmount(); },
+  };
+}
+
+export const FRAMEWORKS = { react: mountReact, vue: mountVue, svelte: mountSvelte };
+
+export async function mountComponent(framework, name, example) {
+  const target = document.createElement("div");
+  document.body.append(target);
+  const events = [];
+  const record = (type, value) => events.push({ type, value });
+  const handle = FRAMEWORKS[framework](name, example, record, target);
+  await new Promise(r => setTimeout(r, 0));
+  return {
+    target, events,
+    set: async (k, v) => { await handle.set(k, v); await new Promise(r => setTimeout(r, 0)); },
+    get: k => handle.get(k),
+    destroy: () => { handle.destroy(); target.remove(); },
+  };
+}

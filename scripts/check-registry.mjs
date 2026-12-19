@@ -1,6 +1,7 @@
 // Fails when the documentation and the code disagree. Run with `npm run check`.
 import { loadRegistry, FRAMEWORKS, exists, tokensUsedIn, CSS_DIR, read_ } from "./registry-lib.mjs";
 import { readdirSync } from "node:fs";
+import { parseFeature } from "./gherkin-lib.mjs";
 
 const { tokens, tokenByName, relationTypes, sources, elements, byId } = loadRegistry();
 const errors = [], warnings = [];
@@ -50,6 +51,17 @@ for (const el of elements) {
     }
     for (const p of parts) if (!css.includes(`.${p}`) && p !== "jn-sr") err(el, `anatomy part ${p} has no CSS`);
     for (const ex of el.examples ?? []) if (!ex.name || typeof ex.html !== "string") err(el, "example needs name and html");
+    // Behavior is described in Gherkin next to the registry entry and run in all three frameworks.
+    const featurePath = `registry/components/${el.id}.feature`;
+    if (!exists(featurePath)) err(el, `missing behavior spec ${featurePath}`);
+    else {
+      try {
+        const feature = parseFeature(read_(featurePath), featurePath);
+        if (feature.name !== el.name) err(el, `${featurePath}: Feature name "${feature.name}" must be "${el.name}"`);
+        if (!feature.scenarios.length) err(el, `${featurePath}: no scenarios`);
+        el._scenarios = feature.scenarios.length;
+      } catch (e) { err(el, `${featurePath}: ${e.message.split("\n")[0]}`); }
+    }
   }
 }
 
@@ -77,4 +89,5 @@ if (errors.length) {
   process.exit(1);
 }
 const count = kind => elements.filter(e => e.kind === kind).length;
-console.log(`registry ok: ${count("foundation")} foundations, ${count("component")} components, ${count("pattern")} patterns, ${tokens.length} tokens, ${Object.keys(sources).length} sources.`);
+const scenarios = elements.reduce((n, e) => n + (e._scenarios ?? 0), 0);
+console.log(`registry ok: ${count("foundation")} foundations, ${count("component")} components (${scenarios} behavior scenarios), ${count("pattern")} patterns, ${tokens.length} tokens, ${Object.keys(sources).length} sources.`);
