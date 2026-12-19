@@ -19,6 +19,7 @@ export const steps = [
   [/^the (\w+) with:$/, async (w, name, doc) => {
     w.mounted = await mountComponent(w.framework, name, JSON.parse(doc));
   }],
+  [/^the window is (\d+) px wide$/, async (w, px) => { await page.viewport(Number(px), 896); w.resized = true; }],
   [/^the app sets "(\w+)" to (.+)$/, async (w, key, json) => { await w.mounted.set(key, JSON.parse(json)); }],
 
   // When (specific steps first: the first matching definition wins)
@@ -100,6 +101,9 @@ export const steps = [
   }],
   [/^the (\w+) "(.+)" is focused$/, async (w, role, name) => { await expect.element(byRole(w, role, name)).toHaveFocus(); }],
   [/^the (\w+) "(.+)" can be reached with Tab$/, async (w, role, name) => { expect(el(w, role, name).tabIndex).toBeGreaterThanOrEqual(0); }],
+  [/^the (\w+) "(.+)" is at least (\d+) px high$/, async (w, role, name, px) => {
+    expect(el(w, role, name).getBoundingClientRect().height).toBeGreaterThanOrEqual(Number(px));
+  }],
   [/^the (\w+) "(.+)" keeps its width$/, async (w, role, name) => {
     expect(Math.round(el(w, role, name).getBoundingClientRect().width)).toBe(w.width);
   }],
@@ -144,6 +148,11 @@ export const steps = [
   }],
   [/^the link "(.+)" is marked as the current page$/, async (w, name) => {
     expect(el(w, "link", name).getAttribute("aria-current")).toBe("page");
+  }],
+  [/^the text "(.+)" is marked as the current page$/, async (w, text) => {
+    const current = w.mounted.target.querySelector("[aria-current=page]");
+    expect(current?.textContent.trim()).toBe(text);
+    expect(current.closest("a")).toBe(null);
   }],
   [/^no other link is marked as the current page$/, async w => {
     expect(w.mounted.target.querySelectorAll("[aria-current]")).toHaveLength(1);

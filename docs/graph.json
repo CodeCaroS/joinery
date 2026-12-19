@@ -647,6 +647,12 @@
           ]
         },
         {
+          "text": ".jn-compact-only shows a part only under 600px, .jn-wide-only only from 600px: put BottomBar and NavRail on the page with the same destinations and one class each.",
+          "sources": [
+            "android-layout-nav"
+          ]
+        },
+        {
           "text": "No vh: on phones it equals lvh and pushes content under the address bar. Use svh for heights that must stay visible (command list, offsets) and dvh where a surface fills the screen exactly (BottomSheet's 85dvh); dvh can jump while scrolling.",
           "sources": [
             "lexikon-dynamic-viewport",
@@ -688,7 +694,15 @@
           "type": "constrains",
           "target": "bottom-sheet",
           "note": "dvh height, safe area, contained scrolling."
+        },
+        {
+          "type": "constrains",
+          "target": "bottom-bar",
+          "note": "Compact windows only."
         }
+      ],
+      "css": [
+        "layout.css"
       ],
       "file": "registry/foundations/layout.json",
       "tokens": []
@@ -1040,6 +1054,153 @@
       ]
     },
     {
+      "id": "bottom-bar",
+      "kind": "component",
+      "name": "BottomBar",
+      "status": "stable",
+      "summary": "Three to five top-level destinations in a bar at the bottom of compact windows, each with a visible label.",
+      "whenToUse": "Phones and other compact windows (under 600px) with three to five main sections.",
+      "whenNotToUse": "Medium and expanded windows: NavRail. More than five destinations: keep the five most used and link the rest from a page, not a hamburger.",
+      "css": [
+        "components/bottom-bar.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-bar",
+          "role": "<nav> with an aria-label, sticky at the bottom, padded by the bottom safe area."
+        },
+        {
+          "part": "jn-bar__list",
+          "role": "<ul>, one equal column per destination, no gaps."
+        },
+        {
+          "part": "jn-bar__item",
+          "role": "A link at least 44px high. aria-current=page marks where you are."
+        },
+        {
+          "part": "jn-bar__icon",
+          "role": "Optional icon above the label, hidden from screen readers."
+        },
+        {
+          "part": "jn-bar__label",
+          "role": "Always visible text."
+        }
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Names the navigation, e.g. \"Main\"."
+        },
+        {
+          "name": "items",
+          "type": "{ href, label, icon?, current? }[]",
+          "description": "Three to five destinations."
+        }
+      ],
+      "states": [
+        "hover",
+        "focus-visible",
+        "aria-current"
+      ],
+      "a11y": [
+        "aria-current=page on the current item.",
+        "The current item has two signals: bold text and a line on its top edge.",
+        "Labels stay visible; icons are aria-hidden."
+      ],
+      "rules": [
+        {
+          "text": "Three to five destinations; navigation in the thumb zone instead of a hamburger menu at the top.",
+          "sources": [
+            "lexikon-thumb-zone",
+            "lexikon-navigation-rail"
+          ]
+        },
+        {
+          "text": "Only in compact windows: from 600px the same destinations move to a NavRail. Render both and let .jn-compact-only and .jn-wide-only pick one.",
+          "sources": [
+            "android-layout-nav",
+            "android-window-size-classes"
+          ]
+        },
+        {
+          "text": "Pads itself with env(safe-area-inset-bottom) so the home indicator never covers it.",
+          "sources": [
+            "lexikon-safe-area",
+            "mdn-env"
+          ]
+        },
+        {
+          "text": "Links navigate: never a button that changes the page.",
+          "sources": [
+            "lead-sidebar"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "implements",
+          "target": "thumb-zone"
+        },
+        {
+          "type": "implements",
+          "target": "navigation-rail",
+          "note": "Its small-window half."
+        },
+        {
+          "type": "alternative-to",
+          "target": "nav-rail",
+          "note": "Same destinations; the window size decides."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Four destinations",
+          "props": {
+            "label": "Main",
+            "items": [
+              {
+                "href": "/",
+                "label": "Queue",
+                "current": true
+              },
+              {
+                "href": "/found",
+                "label": "Found"
+              },
+              {
+                "href": "/search",
+                "label": "Search"
+              },
+              {
+                "href": "/settings",
+                "label": "Settings"
+              }
+            ]
+          },
+          "html": "<nav class=\"jn-bar\" aria-label=\"Main\"><ul class=\"jn-bar__list\"><li><a class=\"jn-bar__item\" href=\"/\" aria-current=\"page\"><span class=\"jn-bar__label\">Queue</span></a></li><li><a class=\"jn-bar__item\" href=\"/found\"><span class=\"jn-bar__label\">Found</span></a></li><li><a class=\"jn-bar__item\" href=\"/search\"><span class=\"jn-bar__label\">Search</span></a></li><li><a class=\"jn-bar__item\" href=\"/settings\"><span class=\"jn-bar__label\">Settings</span></a></li></ul></nav>"
+        }
+      ],
+      "file": "registry/components/bottom-bar.json",
+      "tokens": [
+        "color-paper",
+        "color-line",
+        "space-1",
+        "size-target",
+        "space-2",
+        "text-s",
+        "color-quiet",
+        "color-ink",
+        "weight-bold",
+        "space-3",
+        "radius-s",
+        "color-accent",
+        "focus-width",
+        "icon-size",
+        "text-m"
+      ]
+    },
+    {
       "id": "bottom-sheet",
       "kind": "component",
       "name": "BottomSheet",
@@ -1223,6 +1384,136 @@
         "size-target",
         "radius-m",
         "color-soft"
+      ]
+    },
+    {
+      "id": "breadcrumbs",
+      "kind": "component",
+      "name": "Breadcrumbs",
+      "status": "stable",
+      "summary": "The path from home to the current page in the hierarchy, as a line of links ending in the current page as text.",
+      "whenToUse": "Sites with three or more levels, under the main navigation.",
+      "whenNotToUse": "Flat (one or two levels) or linear sites. Never as a history of visited pages.",
+      "css": [
+        "components/breadcrumbs.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-crumbs",
+          "role": "<nav> named \"Breadcrumb\"."
+        },
+        {
+          "part": "jn-crumbs__list",
+          "role": "<ol>, one line; separators come from CSS with empty alternative text."
+        },
+        {
+          "part": "jn-crumbs__item",
+          "role": "<li> per level."
+        },
+        {
+          "part": "jn-crumbs__link",
+          "role": "Link to an ancestor page."
+        },
+        {
+          "part": "jn-crumbs__current",
+          "role": "The current page: text with aria-current=page, not a link."
+        }
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "\"Breadcrumb\"",
+          "description": "Names the navigation."
+        },
+        {
+          "name": "items",
+          "type": "{ href, label }[]",
+          "description": "From home to the current page; the last item is the current page and needs no href."
+        }
+      ],
+      "states": [
+        "hover",
+        "focus-visible",
+        "compact"
+      ],
+      "a11y": [
+        "An ordered list inside a named nav; the current page has aria-current=page.",
+        "Separators are CSS content with empty alternative text, so they are not read."
+      ],
+      "rules": [
+        {
+          "text": "Show the place in the hierarchy, not the session history; one path even where a page has several parents, not personalised.",
+          "sources": [
+            "lexikon-breadcrumbs",
+            "nng-breadcrumbs"
+          ]
+        },
+        {
+          "text": "Start with home and end with the current page, which is not a link: never a link that does nothing.",
+          "sources": [
+            "lexikon-breadcrumbs",
+            "nng-breadcrumbs"
+          ]
+        },
+        {
+          "text": "Only real pages, no categories without a page. They complement the main and local navigation, never replace them.",
+          "sources": [
+            "lexikon-breadcrumbs",
+            "nng-breadcrumbs"
+          ]
+        },
+        {
+          "text": "On phones one line, not wrapped, with targets large enough: in compact windows only the parent and the current page stay, and the link is 44px high. On the desktop the whole trail.",
+          "sources": [
+            "lexikon-breadcrumbs",
+            "nng-breadcrumbs",
+            "wcag-target-aaa"
+          ]
+        },
+        {
+          "text": "A nav named Breadcrumb with an ordered list, and aria-current=page on the current page.",
+          "sources": [
+            "apg-breadcrumb"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "pairs-with",
+          "target": "nav-rail",
+          "note": "The rail shows the top level, breadcrumbs the way down from it."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Three levels",
+          "props": {
+            "items": [
+              {
+                "href": "/",
+                "label": "Home"
+              },
+              {
+                "href": "/components",
+                "label": "Components"
+              },
+              {
+                "label": "Breadcrumbs"
+              }
+            ]
+          },
+          "html": "<nav class=\"jn-crumbs\" aria-label=\"Breadcrumb\"><ol class=\"jn-crumbs__list\"><li class=\"jn-crumbs__item\"><a class=\"jn-crumbs__link\" href=\"/\">Home</a></li><li class=\"jn-crumbs__item\"><a class=\"jn-crumbs__link\" href=\"/components\">Components</a></li><li class=\"jn-crumbs__item\"><span class=\"jn-crumbs__current\" aria-current=\"page\">Breadcrumbs</span></li></ol></nav>"
+        }
+      ],
+      "file": "registry/components/breadcrumbs.json",
+      "tokens": [
+        "text-s",
+        "space-2",
+        "color-quiet",
+        "color-ink",
+        "weight-bold",
+        "size-target"
       ]
     },
     {
@@ -4029,6 +4320,56 @@
       ]
     },
     {
+      "id": "footer",
+      "kind": "pattern",
+      "name": "Footer",
+      "summary": "The area at the bottom of every page: a second chance for people who did not find what they wanted above, and the place people scroll to on purpose for contact, legal and company details.",
+      "rules": [
+        {
+          "text": "Utility links (contact, privacy, terms) on every site; a doormat repeating the main navigation on long pages; a full sitemap only for about 25 pages or fewer.",
+          "sources": [
+            "lexikon-footer",
+            "nng-footers"
+          ]
+        },
+        {
+          "text": "At most two levels, plain link names (not \"Resources\"), readable size and contrast; never hidden or collapsed.",
+          "sources": [
+            "lexikon-footer",
+            "nng-footers",
+            "wcag-contrast"
+          ]
+        },
+        {
+          "text": "With infinite scroll there is no end of page: a small footer elsewhere, or LoadMore so the footer stays reachable.",
+          "sources": [
+            "lexikon-footer",
+            "nng-footers"
+          ]
+        },
+        {
+          "text": "It complements the main navigation and never replaces visible navigation at the top.",
+          "sources": [
+            "lexikon-footer",
+            "lexikon-hamburger"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "pairs-with",
+          "target": "long-lists",
+          "note": "Infinite scroll needs a footer elsewhere; LoadMore keeps it reachable."
+        },
+        {
+          "type": "pairs-with",
+          "target": "load-more"
+        }
+      ],
+      "file": "registry/patterns/footer.json",
+      "tokens": []
+    },
+    {
       "id": "forms",
       "kind": "pattern",
       "name": "Forms",
@@ -4101,6 +4442,51 @@
         }
       ],
       "file": "registry/patterns/forms.json",
+      "tokens": []
+    },
+    {
+      "id": "hamburger-menu",
+      "kind": "pattern",
+      "name": "Hamburger menu",
+      "summary": "Main navigation hidden behind a three-line icon. It saves space and costs discoverability: hidden navigation is used far less than visible navigation. joinery has no hamburger component; it shows navigation instead.",
+      "rules": [
+        {
+          "text": "Not on the desktop: in NN/g's study 27 % used hidden navigation on the desktop against 48 % visible and 50 % combined, and tasks took at least 39 % longer. Keep the main items visible at the top or in a NavRail.",
+          "sources": [
+            "lexikon-hamburger",
+            "nng-hamburger"
+          ]
+        },
+        {
+          "text": "On phones show four or fewer main links (BottomBar); with more, show the most used and put the rest in a menu, combined navigation (86 % found it, 57 % with everything hidden).",
+          "sources": [
+            "lexikon-hamburger",
+            "nng-hamburger",
+            "nng-mobile-nav"
+          ]
+        },
+        {
+          "text": "If there must be a menu: at the top, apart from the logo, labelled \"Menu\" next to the icon, looking like a button, ideally next to a visible search field.",
+          "sources": [
+            "lexikon-hamburger",
+            "nng-mobile-nav",
+            "lexikon-navigation-rail"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "alternative-to",
+          "target": "nav-rail",
+          "note": "Hidden instead of visible navigation; the rail wins on medium and expanded windows."
+        },
+        {
+          "type": "alternative-to",
+          "target": "bottom-bar",
+          "note": "The bar wins on phones with up to five destinations."
+        }
+      ],
+      "file": "registry/patterns/hamburger-menu.json",
       "tokens": []
     },
     {
@@ -4244,6 +4630,57 @@
         }
       ],
       "file": "registry/patterns/long-lists.json",
+      "tokens": []
+    },
+    {
+      "id": "mega-menu",
+      "kind": "pattern",
+      "name": "Mega menu",
+      "summary": "A large, two-dimensional dropdown that shows many grouped options at once, for sites with many sections. joinery documents the rules; it has no component yet.",
+      "rules": [
+        {
+          "text": "Group options into related groups with short, descriptive labels; the most important group top left; every option once.",
+          "sources": [
+            "lexikon-mega-menu",
+            "nng-mega-menu"
+          ]
+        },
+        {
+          "text": "Hover timing: open after the pointer rests 0.5 s, appear within 0.1 s, close 0.5 s after the pointer left item and panel; keep it open while the pointer moves diagonally towards the panel.",
+          "sources": [
+            "lexikon-mega-menu",
+            "nng-mega-menu"
+          ]
+        },
+        {
+          "text": "No form widgets inside; search stays visible outside the menu.",
+          "sources": [
+            "lexikon-mega-menu",
+            "nng-mega-menu"
+          ]
+        },
+        {
+          "text": "Every top item is also a link to a plain page listing all its options, so the menu is never the only way in (keyboard, screen readers, touch).",
+          "sources": [
+            "lexikon-mega-menu",
+            "nng-mega-menu",
+            "wcag-keyboard"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "alternative-to",
+          "target": "hamburger-menu",
+          "note": "Many options visible at once instead of hidden."
+        },
+        {
+          "type": "pairs-with",
+          "target": "footer",
+          "note": "The footer's doormat repeats the menu's groups."
+        }
+      ],
+      "file": "registry/patterns/mega-menu.json",
       "tokens": []
     },
     {
@@ -4415,7 +4852,7 @@
         {
           "type": "constrains",
           "target": "nav-rail",
-          "note": "On phones the rail becomes a bottom bar of at most five items (planned component)."
+          "note": "On phones the rail becomes a BottomBar of at most five items."
         }
       ],
       "file": "registry/patterns/thumb-zone.json",
@@ -4658,6 +5095,160 @@
       "declared": false
     },
     {
+      "from": "layout",
+      "to": "bottom-bar",
+      "type": "constrains",
+      "note": "Compact windows only.",
+      "declared": true
+    },
+    {
+      "from": "bottom-bar",
+      "to": "layout",
+      "type": "constrained-by",
+      "note": "Compact windows only.",
+      "declared": false
+    },
+    {
+      "from": "bottom-bar",
+      "to": "thumb-zone",
+      "type": "implements",
+      "note": "",
+      "declared": true
+    },
+    {
+      "from": "thumb-zone",
+      "to": "bottom-bar",
+      "type": "implemented-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "bottom-bar",
+      "to": "navigation-rail",
+      "type": "implements",
+      "note": "Its small-window half.",
+      "declared": true
+    },
+    {
+      "from": "navigation-rail",
+      "to": "bottom-bar",
+      "type": "implemented-by",
+      "note": "Its small-window half.",
+      "declared": false
+    },
+    {
+      "from": "bottom-bar",
+      "to": "nav-rail",
+      "type": "alternative-to",
+      "note": "Same destinations; the window size decides.",
+      "declared": true
+    },
+    {
+      "from": "nav-rail",
+      "to": "bottom-bar",
+      "type": "alternative-to",
+      "note": "Same destinations; the window size decides.",
+      "declared": false
+    },
+    {
+      "from": "bottom-bar",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "bottom-bar",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "bottom-bar",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-paper, color-line, color-quiet, color-ink, color-accent",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "bottom-bar",
+      "type": "used-by",
+      "note": "color-paper, color-line, color-quiet, color-ink, color-accent",
+      "declared": false
+    },
+    {
+      "from": "bottom-bar",
+      "to": "focus",
+      "type": "uses-foundation",
+      "note": "focus-width",
+      "declared": false
+    },
+    {
+      "from": "focus",
+      "to": "bottom-bar",
+      "type": "used-by",
+      "note": "focus-width",
+      "declared": false
+    },
+    {
+      "from": "bottom-bar",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-s",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "bottom-bar",
+      "type": "used-by",
+      "note": "radius-s",
+      "declared": false
+    },
+    {
+      "from": "bottom-bar",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-target",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "bottom-bar",
+      "type": "used-by",
+      "note": "size-target",
+      "declared": false
+    },
+    {
+      "from": "bottom-bar",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-1, space-2, space-3",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "bottom-bar",
+      "type": "used-by",
+      "note": "space-1, space-2, space-3",
+      "declared": false
+    },
+    {
+      "from": "bottom-bar",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "text-s, weight-bold, text-m",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "bottom-bar",
+      "type": "used-by",
+      "note": "text-s, weight-bold, text-m",
+      "declared": false
+    },
+    {
       "from": "bottom-sheet",
       "to": "dialog",
       "type": "extends",
@@ -4781,6 +5372,90 @@
       "to": "bottom-sheet",
       "type": "used-by",
       "note": "text-l, leading-tight",
+      "declared": false
+    },
+    {
+      "from": "breadcrumbs",
+      "to": "nav-rail",
+      "type": "pairs-with",
+      "note": "The rail shows the top level, breadcrumbs the way down from it.",
+      "declared": true
+    },
+    {
+      "from": "nav-rail",
+      "to": "breadcrumbs",
+      "type": "pairs-with",
+      "note": "The rail shows the top level, breadcrumbs the way down from it.",
+      "declared": false
+    },
+    {
+      "from": "breadcrumbs",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "breadcrumbs",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "breadcrumbs",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-quiet, color-ink",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "breadcrumbs",
+      "type": "used-by",
+      "note": "color-quiet, color-ink",
+      "declared": false
+    },
+    {
+      "from": "breadcrumbs",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-target",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "breadcrumbs",
+      "type": "used-by",
+      "note": "size-target",
+      "declared": false
+    },
+    {
+      "from": "breadcrumbs",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-2",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "breadcrumbs",
+      "type": "used-by",
+      "note": "space-2",
+      "declared": false
+    },
+    {
+      "from": "breadcrumbs",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "text-s, weight-bold",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "breadcrumbs",
+      "type": "used-by",
+      "note": "text-s, weight-bold",
       "declared": false
     },
     {
@@ -6912,6 +7587,34 @@
       "declared": false
     },
     {
+      "from": "footer",
+      "to": "long-lists",
+      "type": "pairs-with",
+      "note": "Infinite scroll needs a footer elsewhere; LoadMore keeps it reachable.",
+      "declared": true
+    },
+    {
+      "from": "long-lists",
+      "to": "footer",
+      "type": "pairs-with",
+      "note": "Infinite scroll needs a footer elsewhere; LoadMore keeps it reachable.",
+      "declared": false
+    },
+    {
+      "from": "footer",
+      "to": "load-more",
+      "type": "pairs-with",
+      "note": "",
+      "declared": true
+    },
+    {
+      "from": "load-more",
+      "to": "footer",
+      "type": "pairs-with",
+      "note": "",
+      "declared": false
+    },
+    {
       "from": "forms",
       "to": "text-field",
       "type": "constrains",
@@ -6951,6 +7654,34 @@
       "to": "forms",
       "type": "pairs-with",
       "note": "One primary submit Button; it shows loading while the form is sent.",
+      "declared": false
+    },
+    {
+      "from": "hamburger-menu",
+      "to": "nav-rail",
+      "type": "alternative-to",
+      "note": "Hidden instead of visible navigation; the rail wins on medium and expanded windows.",
+      "declared": true
+    },
+    {
+      "from": "nav-rail",
+      "to": "hamburger-menu",
+      "type": "alternative-to",
+      "note": "Hidden instead of visible navigation; the rail wins on medium and expanded windows.",
+      "declared": false
+    },
+    {
+      "from": "hamburger-menu",
+      "to": "bottom-bar",
+      "type": "alternative-to",
+      "note": "The bar wins on phones with up to five destinations.",
+      "declared": true
+    },
+    {
+      "from": "bottom-bar",
+      "to": "hamburger-menu",
+      "type": "alternative-to",
+      "note": "The bar wins on phones with up to five destinations.",
       "declared": false
     },
     {
@@ -7021,6 +7752,34 @@
       "to": "long-lists",
       "type": "constrained-by",
       "note": "While the next page loads, a line under the list, not a spinner.",
+      "declared": false
+    },
+    {
+      "from": "mega-menu",
+      "to": "hamburger-menu",
+      "type": "alternative-to",
+      "note": "Many options visible at once instead of hidden.",
+      "declared": true
+    },
+    {
+      "from": "hamburger-menu",
+      "to": "mega-menu",
+      "type": "alternative-to",
+      "note": "Many options visible at once instead of hidden.",
+      "declared": false
+    },
+    {
+      "from": "mega-menu",
+      "to": "footer",
+      "type": "pairs-with",
+      "note": "The footer's doormat repeats the menu's groups.",
+      "declared": true
+    },
+    {
+      "from": "footer",
+      "to": "mega-menu",
+      "type": "pairs-with",
+      "note": "The footer's doormat repeats the menu's groups.",
       "declared": false
     },
     {
@@ -7125,14 +7884,14 @@
       "from": "thumb-zone",
       "to": "nav-rail",
       "type": "constrains",
-      "note": "On phones the rail becomes a bottom bar of at most five items (planned component).",
+      "note": "On phones the rail becomes a BottomBar of at most five items.",
       "declared": true
     },
     {
       "from": "nav-rail",
       "to": "thumb-zone",
       "type": "constrained-by",
-      "note": "On phones the rail becomes a bottom bar of at most five items (planned component).",
+      "note": "On phones the rail becomes a BottomBar of at most five items.",
       "declared": false
     }
   ],
@@ -8255,6 +9014,56 @@
       "kind": "docs",
       "title": "GitLab Blog: Hey icons, lighten up (1.5px strokes next to 16px regular text)",
       "url": "https://about.gitlab.com/blog/hey-icons-lighten-up/"
+    },
+    "lexikon-breadcrumbs": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Breadcrumbs, after Nielsen Norman Group",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Breadcrumbs.md"
+    },
+    "nng-breadcrumbs": {
+      "kind": "docs",
+      "title": "Nielsen Norman Group: Breadcrumbs, 11 Design Guidelines for Desktop and Mobile (2018)",
+      "url": "https://www.nngroup.com/articles/breadcrumbs/"
+    },
+    "apg-breadcrumb": {
+      "kind": "docs",
+      "title": "WAI-ARIA Authoring Practices: Breadcrumb pattern",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/"
+    },
+    "lexikon-hamburger": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Hamburger-Menü, after Nielsen Norman Group",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Hamburger-Men%C3%BC.md"
+    },
+    "nng-hamburger": {
+      "kind": "docs",
+      "title": "Nielsen Norman Group: Hamburger Menus and Hidden Navigation Hurt UX Metrics (2016)",
+      "url": "https://www.nngroup.com/articles/hamburger-menus/"
+    },
+    "nng-mobile-nav": {
+      "kind": "docs",
+      "title": "Nielsen Norman Group: How to Make Navigation (Even a Hamburger) Discoverable on Mobile (2016)",
+      "url": "https://www.nngroup.com/articles/find-navigation-mobile-even-hamburger/"
+    },
+    "lexikon-mega-menu": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Mega-Menü, after Nielsen Norman Group",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Mega-Men%C3%BC.md"
+    },
+    "nng-mega-menu": {
+      "kind": "docs",
+      "title": "Nielsen Norman Group: Mega Menus Work Well for Site Navigation (2017)",
+      "url": "https://www.nngroup.com/articles/mega-menus-work-well/"
+    },
+    "lexikon-footer": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Footer, after Nielsen Norman Group",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Footer.md"
+    },
+    "nng-footers": {
+      "kind": "docs",
+      "title": "Nielsen Norman Group: Footers 101, Design Patterns and When to Use Each (2019)",
+      "url": "https://www.nngroup.com/articles/footers/"
     }
   }
 }

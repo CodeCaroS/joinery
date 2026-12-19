@@ -19,6 +19,7 @@ One page for every width, switched at three window sizes. Heights use the small 
 - One page adapts to the device with fluid sizes, flexible images and media queries; no separate mobile site. ([lexikon-responsive](#source-lexikon-responsive))
 - Switch layout at window size classes, not device names: compact under 600px, medium under 840px, expanded from 840px (Android's dp, here CSS px). Media queries cannot read custom properties, so the numbers are written in the query: @media (width >= 600px), @media (width >= 840px). ([android-window-size-classes](#source-android-window-size-classes))
 - Navigation follows the window, not the device: bottom bar in compact windows, NavRail in medium and expanded ones. The same bottom bar on every size is wrong. ([lexikon-navigation-rail](#source-lexikon-navigation-rail), [android-layout-nav](#source-android-layout-nav))
+- .jn-compact-only shows a part only under 600px, .jn-wide-only only from 600px: put BottomBar and NavRail on the page with the same destinations and one class each. ([android-layout-nav](#source-android-layout-nav))
 - No vh: on phones it equals lvh and pushes content under the address bar. Use svh for heights that must stay visible (command list, offsets) and dvh where a surface fills the screen exactly (BottomSheet's 85dvh); dvh can jump while scrolling. ([lexikon-dynamic-viewport](#source-lexikon-dynamic-viewport), [mdn-viewport-units](#source-mdn-viewport-units))
 - Anything fixed to an edge pads itself with env(safe-area-inset-*) so the notch and the home indicator never cover it: padding-bottom: calc(var(--jn-space-4) + env(safe-area-inset-bottom)). Names are case-sensitive. ([lexikon-safe-area](#source-lexikon-safe-area), [mdn-env](#source-mdn-env))
 - Scroll areas inside overlays (Dialog, BottomSheet, CommandMenu list) set overscroll-behavior: contain, so scrolling stops at their end instead of moving the page behind. Normal pages keep the platform's bounce. ([lexikon-overscroll](#source-lexikon-overscroll), [mdn-overscroll](#source-mdn-overscroll))
@@ -27,6 +28,7 @@ One page for every width, switched at three window sizes. Heights use the small 
 
 - constrains [NavRail](nav-rail.md): Rail from medium windows up.
 - constrains [BottomSheet](bottom-sheet.md): dvh height, safe area, contained scrolling.
+- constrains [BottomBar](bottom-bar.md): Compact windows only.
 
 ## Sources
 

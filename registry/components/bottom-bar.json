@@ -1,0 +1,129 @@
+{
+  "id": "bottom-bar",
+  "kind": "component",
+  "name": "BottomBar",
+  "status": "stable",
+  "summary": "Three to five top-level destinations in a bar at the bottom of compact windows, each with a visible label.",
+  "whenToUse": "Phones and other compact windows (under 600px) with three to five main sections.",
+  "whenNotToUse": "Medium and expanded windows: NavRail. More than five destinations: keep the five most used and link the rest from a page, not a hamburger.",
+  "css": [
+    "components/bottom-bar.css"
+  ],
+  "anatomy": [
+    {
+      "part": "jn-bar",
+      "role": "<nav> with an aria-label, sticky at the bottom, padded by the bottom safe area."
+    },
+    {
+      "part": "jn-bar__list",
+      "role": "<ul>, one equal column per destination, no gaps."
+    },
+    {
+      "part": "jn-bar__item",
+      "role": "A link at least 44px high. aria-current=page marks where you are."
+    },
+    {
+      "part": "jn-bar__icon",
+      "role": "Optional icon above the label, hidden from screen readers."
+    },
+    {
+      "part": "jn-bar__label",
+      "role": "Always visible text."
+    }
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "description": "Names the navigation, e.g. \"Main\"."
+    },
+    {
+      "name": "items",
+      "type": "{ href, label, icon?, current? }[]",
+      "description": "Three to five destinations."
+    }
+  ],
+  "states": [
+    "hover",
+    "focus-visible",
+    "aria-current"
+  ],
+  "a11y": [
+    "aria-current=page on the current item.",
+    "The current item has two signals: bold text and a line on its top edge.",
+    "Labels stay visible; icons are aria-hidden."
+  ],
+  "rules": [
+    {
+      "text": "Three to five destinations; navigation in the thumb zone instead of a hamburger menu at the top.",
+      "sources": [
+        "lexikon-thumb-zone",
+        "lexikon-navigation-rail"
+      ]
+    },
+    {
+      "text": "Only in compact windows: from 600px the same destinations move to a NavRail. Render both and let .jn-compact-only and .jn-wide-only pick one.",
+      "sources": [
+        "android-layout-nav",
+        "android-window-size-classes"
+      ]
+    },
+    {
+      "text": "Pads itself with env(safe-area-inset-bottom) so the home indicator never covers it.",
+      "sources": [
+        "lexikon-safe-area",
+        "mdn-env"
+      ]
+    },
+    {
+      "text": "Links navigate: never a button that changes the page.",
+      "sources": [
+        "lead-sidebar"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "implements",
+      "target": "thumb-zone"
+    },
+    {
+      "type": "implements",
+      "target": "navigation-rail",
+      "note": "Its small-window half."
+    },
+    {
+      "type": "alternative-to",
+      "target": "nav-rail",
+      "note": "Same destinations; the window size decides."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Four destinations",
+      "props": {
+        "label": "Main",
+        "items": [
+          {
+            "href": "/",
+            "label": "Queue",
+            "current": true
+          },
+          {
+            "href": "/found",
+            "label": "Found"
+          },
+          {
+            "href": "/search",
+            "label": "Search"
+          },
+          {
+            "href": "/settings",
+            "label": "Settings"
+          }
+        ]
+      },
+      "html": "<nav class=\"jn-bar\" aria-label=\"Main\"><ul class=\"jn-bar__list\"><li><a class=\"jn-bar__item\" href=\"/\" aria-current=\"page\"><span class=\"jn-bar__label\">Queue</span></a></li><li><a class=\"jn-bar__item\" href=\"/found\"><span class=\"jn-bar__label\">Found</span></a></li><li><a class=\"jn-bar__item\" href=\"/search\"><span class=\"jn-bar__label\">Search</span></a></li><li><a class=\"jn-bar__item\" href=\"/settings\"><span class=\"jn-bar__label\">Settings</span></a></li></ul></nav>"
+    }
+  ]
+}

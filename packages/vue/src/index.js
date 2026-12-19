@@ -19,3 +19,5 @@ export { default as Pagination } from "./Pagination.vue";
 export { default as LoadMore } from "./LoadMore.vue";
 export { default as BottomSheet } from "./BottomSheet.vue";
 export { default as Checkbox } from "./Checkbox.vue";
+export { default as BottomBar } from "./BottomBar.vue";
+export { default as Breadcrumbs } from "./Breadcrumbs.vue";

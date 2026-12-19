@@ -15,6 +15,7 @@ Top-level navigation as a narrow column at the edge with three to seven destinat
 
 ## Relations
 
+- is implemented by [BottomBar](bottom-bar.md): Its small-window half.
 - is implemented by [NavRail](nav-rail.md)
 
 ## Sources
