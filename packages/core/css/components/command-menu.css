@@ -2,7 +2,7 @@
    The active option is marked by a line in the accent color and a soft background, not by color alone. */
 .jn-dialog.jn-command {
   width: min(36rem, calc(100vw - 2 * var(--jn-space-3)));
-  margin-block: 12vh auto; padding: 0; overflow: hidden;
+  margin-block: 12svh auto; padding: 0; overflow: hidden;
 }
 .jn-command__input {
   width: 100%; min-height: var(--jn-size-target); padding: var(--jn-space-3) var(--jn-space-4);
@@ -11,11 +11,12 @@
 }
 .jn-command__input::placeholder { color: var(--jn-color-quiet); }
 .jn-command__input:focus-visible { outline-offset: calc(var(--jn-focus-width) * -1); }
-.jn-command__list { list-style: none; margin: 0; padding: var(--jn-space-2); max-height: min(20rem, 50vh); overflow-y: auto; }
+.jn-command__list { list-style: none; margin: 0; padding: var(--jn-space-2); max-height: min(20rem, 50svh); overflow-y: auto; overscroll-behavior: contain; }
 .jn-command__option {
   display: flex; align-items: center; justify-content: space-between; gap: var(--jn-space-3);
   min-height: var(--jn-size-target); padding: var(--jn-space-2) var(--jn-space-3);
-  border-radius: var(--jn-radius-s); cursor: pointer;
+  border-radius: max(0px, calc(var(--jn-radius-l) - var(--jn-space-2))); /* concentric: dialog radius minus list padding */
+  cursor: pointer;
 }
 .jn-command__option[aria-selected="true"] {
   background: var(--jn-color-soft); box-shadow: inset var(--jn-size-line) 0 var(--jn-color-accent);

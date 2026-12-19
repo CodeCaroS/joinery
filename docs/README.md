@@ -11,13 +11,16 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [Anti-patterns](elements/anti-patterns.md) | What joinery deliberately does not do, after the list of 20 AI design slop indicators. Each indicator is marked never or limited, with the reason; the ones that can be seen in CSS are checked automatically like a lint rule. |
 | [Base](elements/base.md) | The few page-wide rules every component relies on: font, background, box sizing, focus ring, screen-reader-only text. Scoped to .jn-root so joinery can live inside an existing page. |
 | [Color](elements/color.md) | Two themes, plain and blue, each with a light and a dark side. The page stays white or neutral dark; color is spent on meaning, not decoration. |
+| [Elevation and surfaces](elements/elevation.md) | Two levels: paper for the page, raised for what floats above it (Dialog, BottomSheet, CommandMenu). In light mode a shadow lifts the raised surface; in dark mode it is lighter instead. Edges are semi-transparent, nested corners concentric, and scroll areas fade only where there is more. |
 | [Focus](elements/focus.md) | A 3px ink outline on :focus-visible, everywhere, never removed. |
+| [Icons](elements/icons.md) | Stroke icons sized in em, with a stroke width matched to the text next to them. An icon names nothing on its own: the label stays. |
 | [Keyboard and access](elements/keyboard.md) | Everything works without a mouse, in the order it is read, with a visible focus ring. Images say what they show. Shortcuts are shown where their action lives and are never the only way in. |
+| [Layout and viewport](elements/layout.md) | One page for every width, switched at three window sizes. Heights use the small or dynamic viewport, edges keep the safe area free, and scroll areas inside overlays stop at their end. |
 | [Motion](elements/motion.md) | Short transitions on transform and opacity, one easing, and a reduced-motion branch in every file that moves. Decoration stops under prefers-reduced-motion; motion that carries information stays. |
 | [Radius](elements/radius.md) | Small radii keep the look technical. round is only for dots and thin lines. |
 | [Sizing](elements/sizing.md) | Minimum target sizes and the height of thin progress lines. |
 | [Space](elements/space.md) | A six-step spacing scale. Distances inside a group are smaller than distances between groups. |
-| [Typography](elements/typography.md) | The system sans at four sizes and four weights. Hierarchy comes from weight and size, not from a second typeface. |
+| [Typography](elements/typography.md) | The system sans at four sizes in rem and four weights. Hierarchy comes from weight and size, not from a second typeface. Text survives zoom and the reader's own spacing. |
 
 ## Components
 
@@ -85,7 +88,7 @@ Kinds: **standard** and **docs** are primary sources; **lexikon** entries are ch
 | material-nav-rail | docs | [Material Design 3: Navigation rail](https://m3.material.io/components/navigation-rail/overview) |
 | lexikon-hold-to-confirm | lexikon | [Lexikon entry Hold-to-Confirm, after Baymard Institute](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Hold-to-Confirm.md) |
 | lexikon-thumb-zone | lexikon | [Lexikon entry Daumenzone (thumb zone), after Steven Hoober](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Daumenzone.md) |
-| lexikon-navigation-rail | lexikon | [Lexikon entry Navigation Rail (added in PR #36)](https://github.com/CodeCaroS/lexikon/pull/36) |
+| lexikon-navigation-rail | lexikon | [Lexikon entry Navigation Rail, after Android Developers and Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Navigation%20Rail.md) |
 | lexikon-infinite-scroll | lexikon | [Lexikon entry Infinite Scroll, after Nielsen Norman Group and the WAI-ARIA feed pattern](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Infinite%20Scroll.md) |
 | lexikon-offset-pagination | lexikon | [Lexikon entry Offset-Pagination](https://github.com/CodeCaroS/lexikon/blob/main/API%20und%20Kommunikation/Offset-Pagination.md) |
 | lexikon-prefetching | lexikon | [Lexikon entry Prefetching](https://github.com/CodeCaroS/lexikon/blob/main/Web-Plattform/Prefetching.md) |
@@ -169,3 +172,30 @@ Kinds: **standard** and **docs** are primary sources; **lexikon** entries are ch
 | webdev-sms-otp | docs | [web.dev: SMS OTP form best practices](https://web.dev/articles/sms-otp-form) |
 | lexikon-consent-forms | lexikon | [Lexikon entry Einwilligung in Formularen (consent in forms), after UWG § 7 and GDPR Art. 17](https://github.com/CodeCaroS/lexikon/blob/main/Recht%20und%20Datenschutz/Einwilligung%20in%20Formularen.md) |
 | uwg-7 | standard | [German Unfair Competition Act (UWG) § 7: unsolicited advertising](https://www.gesetze-im-internet.de/uwg_2004/__7.html) |
+| lexikon-dark-mode-depth | lexikon | [Lexikon entry Dark Mode Depth, after Material Design and Atlassian](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Dark%20Mode%20Depth.md) |
+| material-dark-theme | docs | [Material Design 2: Dark theme (elevation as lighter surfaces)](https://m2.material.io/design/color/dark-theme) |
+| atlassian-elevation | docs | [Atlassian Design: Elevation](https://atlassian.design/foundations/elevation) |
+| lexikon-alpha-borders | lexikon | [Lexikon entry Alpha Borders](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Alpha%20Borders.md) |
+| lexikon-concentric-radius | lexikon | [Lexikon entry Concentric Radius](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Concentric%20Radius.md) |
+| lexikon-masked-edges | lexikon | [Lexikon entry Masked Edges, after MDN](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Masked%20Edges.md) |
+| mdn-mask-image | docs | [MDN: mask-image](https://developer.mozilla.org/en-US/docs/Web/CSS/mask-image) |
+| mdn-scroll-timeline | docs | [MDN: CSS scroll-driven animations](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations) |
+| lexikon-responsive | lexikon | [Lexikon entry Responsive Webdesign](https://github.com/CodeCaroS/lexikon/blob/main/Web-Plattform/Responsive%20Webdesign.md) |
+| android-window-size-classes | docs | [Android Developers: Use window size classes (compact under 600dp, medium under 840dp, expanded from 840dp)](https://developer.android.com/develop/adaptive-apps/guides/use-window-size-classes) |
+| android-layout-nav | docs | [Android Developers: Layouts and navigation patterns (adaptive navigation)](https://developer.android.com/design/ui/mobile/guides/layout-and-content/layout-and-nav-patterns) |
+| lexikon-dynamic-viewport | lexikon | [Lexikon entry Dynamic Viewport](https://github.com/CodeCaroS/lexikon/blob/main/Web-Plattform/Dynamic%20Viewport.md) |
+| mdn-viewport-units | docs | [MDN: <length>, viewport units svh, lvh, dvh](https://developer.mozilla.org/en-US/docs/Web/CSS/length) |
+| lexikon-safe-area | lexikon | [Lexikon entry Safe Area Insets](https://github.com/CodeCaroS/lexikon/blob/main/Web-Plattform/Safe%20Area%20Insets.md) |
+| mdn-env | docs | [MDN: env() and safe-area-inset-*](https://developer.mozilla.org/en-US/docs/Web/CSS/env) |
+| lexikon-overscroll | lexikon | [Lexikon entry overscroll-behavior](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/overscroll-behavior.md) |
+| mdn-overscroll | docs | [MDN: overscroll-behavior](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overscroll-behavior) |
+| lexikon-web-typography | lexikon | [Lexikon entry Web-Typografie, after WCAG 2.2 and MDN](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Web-Typografie.md) |
+| wcag-resize-text | standard | [WCAG 2.2, 1.4.4 Resize Text (AA)](https://www.w3.org/TR/WCAG22/#resize-text) |
+| wcag-text-spacing | standard | [WCAG 2.2, 1.4.12 Text Spacing (AA)](https://www.w3.org/TR/WCAG22/#text-spacing) |
+| wcag-visual-presentation | standard | [WCAG 2.2, 1.4.8 Visual Presentation (AAA)](https://www.w3.org/TR/WCAG22/#visual-presentation) |
+| lexikon-balanced-headlines | lexikon | [Lexikon entry Balanced Headlines](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Balanced%20Headlines.md) |
+| mdn-text-wrap-style | docs | [MDN: text-wrap-style (balance, pretty)](https://developer.mozilla.org/en-US/docs/Web/CSS/text-wrap-style) |
+| lexikon-tabular-numbers | lexikon | [Lexikon entry Tabular Numbers](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Tabular%20Numbers.md) |
+| mdn-font-variant-numeric | docs | [MDN: font-variant-numeric](https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-numeric) |
+| lexikon-icon-stroke | lexikon | [Lexikon entry Icon-Strichstärke](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Icon-Strichst%C3%A4rke.md) |
+| gitlab-icons-lighten | docs | [GitLab Blog: Hey icons, lighten up (1.5px strokes next to 16px regular text)](https://about.gitlab.com/blog/hey-icons-lighten-up/) |

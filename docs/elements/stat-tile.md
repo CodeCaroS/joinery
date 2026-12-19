@@ -73,9 +73,9 @@ Source files: [react](../../packages/react/src/StatTile.jsx), [vue](../../packag
 |---|---|
 | `--jn-space-1` | `4px` |
 | `--jn-space-2` | `8px` |
-| `--jn-text-s` | `14px` |
+| `--jn-text-s` | `0.875rem` |
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2 |
-| `--jn-text-xl` | `30px` |
+| `--jn-text-xl` | `1.875rem` |
 | `--jn-weight-heavy` | `800` |
 | `--jn-leading-tight` | `1.1` |
 | `--jn-size-line` | `4px` |

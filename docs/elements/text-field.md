@@ -87,13 +87,13 @@ Source files: [react](../../packages/react/src/TextField.jsx), [vue](../../packa
 | `--jn-size-target` | `44px` |
 | `--jn-space-2` | `8px` |
 | `--jn-space-3` | `16px` |
-| `--jn-text-m` | `16px` |
+| `--jn-text-m` | `1rem` |
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2 |
 | `--jn-radius-m` | `6px` |
 | `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417 |
 | `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee |
 | `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97 |
-| `--jn-text-s` | `14px` |
+| `--jn-text-s` | `0.875rem` |
 | `--jn-motion-slow` | `400ms` |
 | `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
 

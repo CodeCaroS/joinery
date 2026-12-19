@@ -27,7 +27,7 @@ What joinery deliberately does not do, after the list of 20 AI design slop indic
 | 13 | Eyebrows (small label above a title) | never | A title stands alone; context goes into the title or below it. |  |
 | 14 | Dithering | never | No texture or noise on surfaces. | yes, in CSS |
 | 15 | ASCII art | never | No text-drawn graphics. |  |
-| 16 | Squircles (heavily rounded corners) | never | Radii only from the radius tokens (3, 6, 8 px); round is for dots and thin lines. | yes, in CSS |
+| 16 | Squircles (heavily rounded corners) | never | Radii only from the radius tokens (3, 6, 8 px) or derived from them for concentric corners; round is for dots and thin lines. | yes, in CSS |
 | 17 | Too many monospace fonts | never | No monospace in the interface; code only where code is shown. | yes, in CSS |
 | 18 | ALL CAPS subtitles | never | Words keep their case. StatusTag used to be uppercase and is now in normal case. | yes, in CSS |
 | 19 | Gradient backgrounds | never | Flat paper; the only colored areas are the marker and accents with meaning. | yes, in CSS |

@@ -144,8 +144,8 @@
       "number": 16,
       "text": "Squircles (heavily rounded corners)",
       "status": "never",
-      "reason": "Radii only from the radius tokens (3, 6, 8 px); round is for dots and thin lines.",
-      "css": "corner-shape|border-radius:(?!\\s*(0[\\s;]|var\\(|inherit))"
+      "reason": "Radii only from the radius tokens (3, 6, 8 px) or derived from them for concentric corners; round is for dots and thin lines.",
+      "css": "corner-shape|border-radius:(?!\\s*(0[\\s;]|var\\(|inherit|max\\(0px,\\s*calc\\(var\\())"
     },
     {
       "id": "monospace",
@@ -169,7 +169,7 @@
       "text": "Gradient backgrounds",
       "status": "never",
       "reason": "Flat paper; the only colored areas are the marker and accents with meaning.",
-      "css": "(linear|radial|conic)-gradient"
+      "css": "^(?!\\s*(-webkit-)?mask).*(linear|radial|conic)-gradient"
     },
     {
       "id": "periods-in-titles",

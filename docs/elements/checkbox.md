@@ -82,7 +82,7 @@ Source files: [react](../../packages/react/src/Checkbox.jsx), [vue](../../packag
 | `--jn-space-2` | `8px` |
 | `--jn-size-target-min` | `24px` |
 | `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d |
-| `--jn-text-s` | `14px` |
+| `--jn-text-s` | `0.875rem` |
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2 |
 | `--jn-weight-bold` | `700` |
 | `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97 |

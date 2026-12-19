@@ -147,8 +147,8 @@
           "number": 16,
           "text": "Squircles (heavily rounded corners)",
           "status": "never",
-          "reason": "Radii only from the radius tokens (3, 6, 8 px); round is for dots and thin lines.",
-          "css": "corner-shape|border-radius:(?!\\s*(0[\\s;]|var\\(|inherit))"
+          "reason": "Radii only from the radius tokens (3, 6, 8 px) or derived from them for concentric corners; round is for dots and thin lines.",
+          "css": "corner-shape|border-radius:(?!\\s*(0[\\s;]|var\\(|inherit|max\\(0px,\\s*calc\\(var\\())"
         },
         {
           "id": "monospace",
@@ -172,7 +172,7 @@
           "text": "Gradient backgrounds",
           "status": "never",
           "reason": "Flat paper; the only colored areas are the marker and accents with meaning.",
-          "css": "(linear|radial|conic)-gradient"
+          "css": "^(?!\\s*(-webkit-)?mask).*(linear|radial|conic)-gradient"
         },
         {
           "id": "periods-in-titles",
@@ -283,7 +283,9 @@
         "color-ink",
         "color-quiet",
         "color-line",
+        "color-edge",
         "color-soft",
+        "color-raised",
         "color-marker",
         "color-marker-text",
         "color-marker-edge",
@@ -291,6 +293,83 @@
         "color-on-accent",
         "color-error",
         "color-ok"
+      ]
+    },
+    {
+      "id": "elevation",
+      "kind": "foundation",
+      "name": "Elevation and surfaces",
+      "summary": "Two levels: paper for the page, raised for what floats above it (Dialog, BottomSheet, CommandMenu). In light mode a shadow lifts the raised surface; in dark mode it is lighter instead. Edges are semi-transparent, nested corners concentric, and scroll areas fade only where there is more.",
+      "tokenGroups": [],
+      "css": [
+        "surfaces.css"
+      ],
+      "rules": [
+        {
+          "text": "Higher is lighter in dark mode: raised is paper with a white overlay of about 12 % (#2e2e2e on #121212), because shadows barely show on dark ground. The shadow stays as an extra.",
+          "sources": [
+            "lexikon-dark-mode-depth",
+            "material-dark-theme",
+            "atlassian-elevation"
+          ]
+        },
+        {
+          "text": "Two levels are enough for now: paper and raised (--jn-color-raised). soft is recessed, not raised. A new level needs a component that sits on a raised surface and must stand out from it.",
+          "sources": [
+            "atlassian-elevation"
+          ]
+        },
+        {
+          "text": "Raised surfaces have a semi-transparent edge (--jn-color-edge) instead of a solid line, with background-clip: padding-box so their own background does not show through it.",
+          "sources": [
+            "lexikon-alpha-borders"
+          ]
+        },
+        {
+          "text": "Nested corners are concentric: inner radius = outer radius minus the gap (and border), never below 0. CommandMenu's options: 8px dialog radius minus 8px list padding = square. Where the gap is larger than the outer radius, the inner element keeps its own radius (own reading: its corner no longer reads as nested).",
+          "sources": [
+            "lexikon-concentric-radius"
+          ]
+        },
+        {
+          "text": "Scroll areas fade at an edge only where there is more to scroll: .jn-scroll-fade uses mask-image with stops moved by a scroll-driven animation. A list that fits shows no fade, and browsers without scroll timelines show none either.",
+          "sources": [
+            "lexikon-masked-edges",
+            "mdn-mask-image",
+            "mdn-scroll-timeline"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "constrains",
+          "target": "dialog",
+          "note": "Raised surface, alpha edge."
+        },
+        {
+          "type": "constrains",
+          "target": "command-menu",
+          "note": "Concentric option corners, masked list edges."
+        },
+        {
+          "type": "constrains",
+          "target": "bottom-sheet",
+          "note": "Raised surface, bar on the same surface."
+        }
+      ],
+      "cssVars": [
+        {
+          "name": "fade-start",
+          "description": "Length of the fade at the top; 0 when scrolled to the top."
+        },
+        {
+          "name": "fade-end",
+          "description": "Length of the fade at the bottom; 0 when scrolled to the end."
+        }
+      ],
+      "file": "registry/foundations/elevation.json",
+      "tokens": [
+        "space-4"
       ]
     },
     {
@@ -324,6 +403,59 @@
       "tokens": [
         "focus-width",
         "focus-offset"
+      ]
+    },
+    {
+      "id": "icons",
+      "kind": "foundation",
+      "name": "Icons",
+      "summary": "Stroke icons sized in em, with a stroke width matched to the text next to them. An icon names nothing on its own: the label stays.",
+      "tokenGroups": [
+        "icon"
+      ],
+      "css": [
+        "icons.css"
+      ],
+      "rules": [
+        {
+          "text": "The stroke matches the weight of the text beside it: 1.5px next to regular text (--jn-icon-stroke), 2px next to bold text and on the current item (--jn-icon-stroke-bold). Heavier icons compete with the text.",
+          "sources": [
+            "lexikon-icon-stroke",
+            "gitlab-icons-lighten"
+          ]
+        },
+        {
+          "text": "One stroke width across the set; vector-effect: non-scaling-stroke keeps it in px whatever the viewBox.",
+          "sources": [
+            "lexikon-icon-stroke"
+          ]
+        },
+        {
+          "text": "Icons are sized in em (--jn-icon-size, 1.25em) so they grow with the text when it is zoomed or enlarged.",
+          "sources": [
+            "lexikon-web-typography",
+            "wcag-resize-text"
+          ]
+        },
+        {
+          "text": "Icons next to a label are decorative: aria-hidden on the svg, the label names the action (NavRail keeps its labels).",
+          "sources": [
+            "wcag-non-text-content"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "constrains",
+          "target": "nav-rail",
+          "note": "Rail icons: size and stroke, bold on the current item."
+        }
+      ],
+      "file": "registry/foundations/icons.json",
+      "tokens": [
+        "icon-size",
+        "icon-stroke",
+        "icon-stroke-bold"
       ]
     },
     {
@@ -472,6 +604,96 @@
       ]
     },
     {
+      "id": "layout",
+      "kind": "foundation",
+      "name": "Layout and viewport",
+      "summary": "One page for every width, switched at three window sizes. Heights use the small or dynamic viewport, edges keep the safe area free, and scroll areas inside overlays stop at their end.",
+      "tokenGroups": [],
+      "breakpoints": [
+        {
+          "name": "compact",
+          "width": "under 600px",
+          "navigation": "bottom bar, 3 to 5 destinations"
+        },
+        {
+          "name": "medium",
+          "width": "600px to 839px",
+          "navigation": "NavRail"
+        },
+        {
+          "name": "expanded",
+          "width": "840px and wider",
+          "navigation": "NavRail"
+        }
+      ],
+      "rules": [
+        {
+          "text": "One page adapts to the device with fluid sizes, flexible images and media queries; no separate mobile site.",
+          "sources": [
+            "lexikon-responsive"
+          ]
+        },
+        {
+          "text": "Switch layout at window size classes, not device names: compact under 600px, medium under 840px, expanded from 840px (Android's dp, here CSS px). Media queries cannot read custom properties, so the numbers are written in the query: @media (width >= 600px), @media (width >= 840px).",
+          "sources": [
+            "android-window-size-classes"
+          ]
+        },
+        {
+          "text": "Navigation follows the window, not the device: bottom bar in compact windows, NavRail in medium and expanded ones. The same bottom bar on every size is wrong.",
+          "sources": [
+            "lexikon-navigation-rail",
+            "android-layout-nav"
+          ]
+        },
+        {
+          "text": "No vh: on phones it equals lvh and pushes content under the address bar. Use svh for heights that must stay visible (command list, offsets) and dvh where a surface fills the screen exactly (BottomSheet's 85dvh); dvh can jump while scrolling.",
+          "sources": [
+            "lexikon-dynamic-viewport",
+            "mdn-viewport-units"
+          ]
+        },
+        {
+          "text": "Anything fixed to an edge pads itself with env(safe-area-inset-*) so the notch and the home indicator never cover it: padding-bottom: calc(var(--jn-space-4) + env(safe-area-inset-bottom)). Names are case-sensitive.",
+          "sources": [
+            "lexikon-safe-area",
+            "mdn-env"
+          ]
+        },
+        {
+          "text": "Scroll areas inside overlays (Dialog, BottomSheet, CommandMenu list) set overscroll-behavior: contain, so scrolling stops at their end instead of moving the page behind. Normal pages keep the platform's bounce.",
+          "sources": [
+            "lexikon-overscroll",
+            "mdn-overscroll"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "id": "vh-unit",
+          "number": 1,
+          "text": "vh for heights",
+          "status": "never",
+          "reason": "On phones vh is the large viewport; use svh or dvh.",
+          "css": "\\d(\\.\\d+)?vh\\b"
+        }
+      ],
+      "relations": [
+        {
+          "type": "constrains",
+          "target": "nav-rail",
+          "note": "Rail from medium windows up."
+        },
+        {
+          "type": "constrains",
+          "target": "bottom-sheet",
+          "note": "dvh height, safe area, contained scrolling."
+        }
+      ],
+      "file": "registry/foundations/layout.json",
+      "tokens": []
+    },
+    {
       "id": "motion",
       "kind": "foundation",
       "name": "Motion",
@@ -607,6 +829,10 @@
             {
               "file": "components/text-field.css",
               "reason": "shake on error, plays once"
+            },
+            {
+              "file": "surfaces.css",
+              "reason": "masked edges, driven by scrolling, not by time"
             }
           ]
         },
@@ -617,7 +843,13 @@
           "status": "never",
           "reason": "A file that animates or transitions anything also has a prefers-reduced-motion rule.",
           "css": "\\b(transition|animation)\\s*:",
-          "unless": "prefers-reduced-motion"
+          "unless": "prefers-reduced-motion",
+          "allow": [
+            {
+              "file": "surfaces.css",
+              "reason": "the mask follows the scroll position; nothing moves on its own"
+            }
+          ]
         }
       ],
       "file": "registry/foundations/motion.json",
@@ -735,7 +967,7 @@
       "id": "typography",
       "kind": "foundation",
       "name": "Typography",
-      "summary": "The system sans at four sizes and four weights. Hierarchy comes from weight and size, not from a second typeface.",
+      "summary": "The system sans at four sizes in rem and four weights. Hierarchy comes from weight and size, not from a second typeface. Text survives zoom and the reader's own spacing.",
       "tokenGroups": [
         "font",
         "text",
@@ -750,30 +982,61 @@
           ]
         },
         {
-          "text": "Form controls never go below 16px, or iOS Safari zooms in on focus.",
+          "text": "Form controls never go below 1rem (16px by default), or iOS Safari zooms in on focus.",
           "sources": [
             "lead-ania-kubow"
           ]
         },
         {
-          "text": "Numbers that are compared use tabular figures.",
+          "text": "Sizes are rem, so text follows the reader's font size setting, not only zoom; text can be enlarged to 200 % without losing content.",
           "sources": [
+            "lexikon-web-typography",
+            "wcag-resize-text"
+          ]
+        },
+        {
+          "text": "Nothing breaks when readers set line height 1.5, paragraph spacing 2, letter spacing 0.12 and word spacing 0.16 times the font size: no fixed heights on boxes that hold text, min-height instead.",
+          "sources": [
+            "lexikon-web-typography",
+            "wcag-text-spacing"
+          ]
+        },
+        {
+          "text": "Running text in .jn-prose: about 65 characters per line (max-inline-size: 65ch), under the 80 of WCAG 1.4.8, unitless line height of 1.55.",
+          "sources": [
+            "lexikon-web-typography",
+            "wcag-visual-presentation"
+          ]
+        },
+        {
+          "text": "Headings use text-wrap: balance (Chromium balances up to 6 lines, Firefox up to 10), paragraphs text-wrap: pretty against a lone last word.",
+          "sources": [
+            "lexikon-balanced-headlines",
+            "mdn-text-wrap-style"
+          ]
+        },
+        {
+          "text": "Numbers that are compared or that count use tabular figures (font-variant-numeric: tabular-nums): StatTile, Pagination, LoadMore, .jn-kbd. Not in running text.",
+          "sources": [
+            "lexikon-tabular-numbers",
+            "mdn-font-variant-numeric",
             "unsaid-ui"
           ]
         }
       ],
+      "css": [
+        "base.css"
+      ],
       "file": "registry/foundations/typography.json",
       "tokens": [
-        "font-sans",
-        "text-s",
         "text-m",
-        "text-l",
-        "text-xl",
-        "weight-regular",
-        "weight-bold",
-        "weight-heavy",
-        "leading-tight",
-        "leading-body"
+        "leading-body",
+        "font-sans",
+        "color-paper",
+        "color-ink",
+        "focus-width",
+        "focus-offset",
+        "color-quiet"
       ]
     },
     {
@@ -940,14 +1203,15 @@
       "tokens": [
         "space-3",
         "space-4",
-        "color-line",
+        "color-edge",
         "radius-l",
-        "color-paper",
+        "color-raised",
         "color-ink",
         "space-6",
         "motion-fast",
         "motion-ease",
         "motion-enter",
+        "color-paper",
         "space-2",
         "text-l",
         "leading-tight",
@@ -955,6 +1219,7 @@
         "motion-slow",
         "space-1",
         "radius-round",
+        "color-line",
         "size-target",
         "radius-m",
         "color-soft"
@@ -1453,14 +1718,15 @@
       "tokens": [
         "space-3",
         "space-4",
-        "color-line",
+        "color-edge",
         "radius-l",
-        "color-paper",
+        "color-raised",
         "color-ink",
         "space-6",
         "motion-fast",
         "motion-ease",
         "motion-enter",
+        "color-paper",
         "space-2",
         "text-l",
         "leading-tight",
@@ -1469,8 +1735,8 @@
         "weight-bold",
         "color-quiet",
         "size-target",
+        "color-line",
         "focus-width",
-        "radius-s",
         "color-soft",
         "size-line",
         "color-accent"
@@ -1657,14 +1923,15 @@
       "tokens": [
         "space-3",
         "space-4",
-        "color-line",
+        "color-edge",
         "radius-l",
-        "color-paper",
+        "color-raised",
         "color-ink",
         "space-6",
         "motion-fast",
         "motion-ease",
         "motion-enter",
+        "color-paper",
         "space-2",
         "text-l",
         "leading-tight",
@@ -1776,14 +2043,15 @@
       "tokens": [
         "space-3",
         "space-4",
-        "color-line",
+        "color-edge",
         "radius-l",
-        "color-paper",
+        "color-raised",
         "color-ink",
         "space-6",
         "motion-fast",
         "motion-ease",
         "motion-enter",
+        "color-paper",
         "space-2",
         "text-l",
         "leading-tight",
@@ -2751,7 +3019,9 @@
         "color-soft",
         "weight-bold",
         "radius-round",
-        "color-accent"
+        "color-accent",
+        "icon-size",
+        "text-m"
       ]
     },
     {
@@ -4234,6 +4504,62 @@
       "declared": false
     },
     {
+      "from": "elevation",
+      "to": "dialog",
+      "type": "constrains",
+      "note": "Raised surface, alpha edge.",
+      "declared": true
+    },
+    {
+      "from": "dialog",
+      "to": "elevation",
+      "type": "constrained-by",
+      "note": "Raised surface, alpha edge.",
+      "declared": false
+    },
+    {
+      "from": "elevation",
+      "to": "command-menu",
+      "type": "constrains",
+      "note": "Concentric option corners, masked list edges.",
+      "declared": true
+    },
+    {
+      "from": "command-menu",
+      "to": "elevation",
+      "type": "constrained-by",
+      "note": "Concentric option corners, masked list edges.",
+      "declared": false
+    },
+    {
+      "from": "elevation",
+      "to": "bottom-sheet",
+      "type": "constrains",
+      "note": "Raised surface, bar on the same surface.",
+      "declared": true
+    },
+    {
+      "from": "bottom-sheet",
+      "to": "elevation",
+      "type": "constrained-by",
+      "note": "Raised surface, bar on the same surface.",
+      "declared": false
+    },
+    {
+      "from": "icons",
+      "to": "nav-rail",
+      "type": "constrains",
+      "note": "Rail icons: size and stroke, bold on the current item.",
+      "declared": true
+    },
+    {
+      "from": "nav-rail",
+      "to": "icons",
+      "type": "constrained-by",
+      "note": "Rail icons: size and stroke, bold on the current item.",
+      "declared": false
+    },
+    {
       "from": "keyboard",
       "to": "dialog",
       "type": "constrains",
@@ -4304,6 +4630,34 @@
       "declared": false
     },
     {
+      "from": "layout",
+      "to": "nav-rail",
+      "type": "constrains",
+      "note": "Rail from medium windows up.",
+      "declared": true
+    },
+    {
+      "from": "nav-rail",
+      "to": "layout",
+      "type": "constrained-by",
+      "note": "Rail from medium windows up.",
+      "declared": false
+    },
+    {
+      "from": "layout",
+      "to": "bottom-sheet",
+      "type": "constrains",
+      "note": "dvh height, safe area, contained scrolling.",
+      "declared": true
+    },
+    {
+      "from": "bottom-sheet",
+      "to": "layout",
+      "type": "constrained-by",
+      "note": "dvh height, safe area, contained scrolling.",
+      "declared": false
+    },
+    {
       "from": "bottom-sheet",
       "to": "dialog",
       "type": "extends",
@@ -4349,14 +4703,14 @@
       "from": "bottom-sheet",
       "to": "color",
       "type": "uses-foundation",
-      "note": "color-line, color-paper, color-ink, color-soft",
+      "note": "color-edge, color-raised, color-ink, color-paper, color-line, color-soft",
       "declared": false
     },
     {
       "from": "color",
       "to": "bottom-sheet",
       "type": "used-by",
-      "note": "color-line, color-paper, color-ink, color-soft",
+      "note": "color-edge, color-raised, color-ink, color-paper, color-line, color-soft",
       "declared": false
     },
     {
@@ -4671,14 +5025,14 @@
       "from": "command-menu",
       "to": "color",
       "type": "uses-foundation",
-      "note": "color-line, color-paper, color-ink, color-quiet, color-soft, color-accent",
+      "note": "color-edge, color-raised, color-ink, color-paper, color-quiet, color-line, color-soft, color-accent",
       "declared": false
     },
     {
       "from": "color",
       "to": "command-menu",
       "type": "used-by",
-      "note": "color-line, color-paper, color-ink, color-quiet, color-soft, color-accent",
+      "note": "color-edge, color-raised, color-ink, color-paper, color-quiet, color-line, color-soft, color-accent",
       "declared": false
     },
     {
@@ -4713,14 +5067,14 @@
       "from": "command-menu",
       "to": "radius",
       "type": "uses-foundation",
-      "note": "radius-l, radius-s",
+      "note": "radius-l",
       "declared": false
     },
     {
       "from": "radius",
       "to": "command-menu",
       "type": "used-by",
-      "note": "radius-l, radius-s",
+      "note": "radius-l",
       "declared": false
     },
     {
@@ -4839,14 +5193,14 @@
       "from": "confirm-dialog",
       "to": "color",
       "type": "uses-foundation",
-      "note": "color-line, color-paper, color-ink",
+      "note": "color-edge, color-raised, color-ink, color-paper",
       "declared": false
     },
     {
       "from": "color",
       "to": "confirm-dialog",
       "type": "used-by",
-      "note": "color-line, color-paper, color-ink",
+      "note": "color-edge, color-raised, color-ink, color-paper",
       "declared": false
     },
     {
@@ -4937,14 +5291,14 @@
       "from": "dialog",
       "to": "color",
       "type": "uses-foundation",
-      "note": "color-line, color-paper, color-ink",
+      "note": "color-edge, color-raised, color-ink, color-paper",
       "declared": false
     },
     {
       "from": "color",
       "to": "dialog",
       "type": "used-by",
-      "note": "color-line, color-paper, color-ink",
+      "note": "color-edge, color-raised, color-ink, color-paper",
       "declared": false
     },
     {
@@ -5749,14 +6103,14 @@
       "from": "nav-rail",
       "to": "typography",
       "type": "uses-foundation",
-      "note": "text-s, weight-bold",
+      "note": "text-s, weight-bold, text-m",
       "declared": false
     },
     {
       "from": "typography",
       "to": "nav-rail",
       "type": "used-by",
-      "note": "text-s, weight-bold",
+      "note": "text-s, weight-bold, text-m",
       "declared": false
     },
     {
@@ -6848,6 +7202,22 @@
       }
     },
     {
+      "name": "color-edge",
+      "group": "color",
+      "var": "--jn-color-edge",
+      "description": "Semi-transparent border for raised surfaces: it mixes with whatever is behind it. Use with background-clip: padding-box so the surface does not show through.",
+      "themes": {
+        "plain": [
+          "#0000001f",
+          "#ffffff1f"
+        ],
+        "blue": [
+          "#1d35571f",
+          "#f1faee1f"
+        ]
+      }
+    },
+    {
       "name": "color-soft",
       "group": "color",
       "var": "--jn-color-soft",
@@ -6860,6 +7230,22 @@
         "blue": [
           "#f6f9fa",
           "#1a1f24"
+        ]
+      }
+    },
+    {
+      "name": "color-raised",
+      "group": "color",
+      "var": "--jn-color-raised",
+      "description": "Surfaces above the page: Dialog, BottomSheet, CommandMenu. White in light mode, where a shadow lifts them; in dark mode lighter than paper, because shadows barely show on dark ground (white overlay of 11.9 %, elevation 8 in the Material formula).",
+      "themes": {
+        "plain": [
+          "#ffffff",
+          "#2e2e2e"
+        ],
+        "blue": [
+          "#ffffff",
+          "#2e3033"
         ]
       }
     },
@@ -7057,28 +7443,28 @@
       "group": "text",
       "var": "--jn-text-s",
       "description": "",
-      "value": "14px"
+      "value": "0.875rem"
     },
     {
       "name": "text-m",
       "group": "text",
       "var": "--jn-text-m",
       "description": "",
-      "value": "16px"
+      "value": "1rem"
     },
     {
       "name": "text-l",
       "group": "text",
       "var": "--jn-text-l",
       "description": "",
-      "value": "22px"
+      "value": "1.375rem"
     },
     {
       "name": "text-xl",
       "group": "text",
       "var": "--jn-text-xl",
       "description": "",
-      "value": "30px"
+      "value": "1.875rem"
     },
     {
       "name": "weight-regular",
@@ -7114,6 +7500,27 @@
       "var": "--jn-leading-body",
       "description": "",
       "value": "1.55"
+    },
+    {
+      "name": "icon-size",
+      "group": "icon",
+      "var": "--jn-icon-size",
+      "description": "",
+      "value": "1.25em"
+    },
+    {
+      "name": "icon-stroke",
+      "group": "icon",
+      "var": "--jn-icon-stroke",
+      "description": "Next to regular text.",
+      "value": "1.5px"
+    },
+    {
+      "name": "icon-stroke-bold",
+      "group": "icon",
+      "var": "--jn-icon-stroke-bold",
+      "description": "Next to bold text and on the current item.",
+      "value": "2px"
     },
     {
       "name": "size-target",
@@ -7296,8 +7703,8 @@
     },
     "lexikon-navigation-rail": {
       "kind": "lexikon",
-      "title": "Lexikon entry Navigation Rail (added in PR #36)",
-      "url": "https://github.com/CodeCaroS/lexikon/pull/36"
+      "title": "Lexikon entry Navigation Rail, after Android Developers and Nielsen Norman Group",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Navigation%20Rail.md"
     },
     "lexikon-infinite-scroll": {
       "kind": "lexikon",
@@ -7713,6 +8120,141 @@
       "kind": "standard",
       "title": "German Unfair Competition Act (UWG) § 7: unsolicited advertising",
       "url": "https://www.gesetze-im-internet.de/uwg_2004/__7.html"
+    },
+    "lexikon-dark-mode-depth": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Dark Mode Depth, after Material Design and Atlassian",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Dark%20Mode%20Depth.md"
+    },
+    "material-dark-theme": {
+      "kind": "docs",
+      "title": "Material Design 2: Dark theme (elevation as lighter surfaces)",
+      "url": "https://m2.material.io/design/color/dark-theme"
+    },
+    "atlassian-elevation": {
+      "kind": "docs",
+      "title": "Atlassian Design: Elevation",
+      "url": "https://atlassian.design/foundations/elevation"
+    },
+    "lexikon-alpha-borders": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Alpha Borders",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Alpha%20Borders.md"
+    },
+    "lexikon-concentric-radius": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Concentric Radius",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Concentric%20Radius.md"
+    },
+    "lexikon-masked-edges": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Masked Edges, after MDN",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Masked%20Edges.md"
+    },
+    "mdn-mask-image": {
+      "kind": "docs",
+      "title": "MDN: mask-image",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/mask-image"
+    },
+    "mdn-scroll-timeline": {
+      "kind": "docs",
+      "title": "MDN: CSS scroll-driven animations",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations"
+    },
+    "lexikon-responsive": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Responsive Webdesign",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/Web-Plattform/Responsive%20Webdesign.md"
+    },
+    "android-window-size-classes": {
+      "kind": "docs",
+      "title": "Android Developers: Use window size classes (compact under 600dp, medium under 840dp, expanded from 840dp)",
+      "url": "https://developer.android.com/develop/adaptive-apps/guides/use-window-size-classes"
+    },
+    "android-layout-nav": {
+      "kind": "docs",
+      "title": "Android Developers: Layouts and navigation patterns (adaptive navigation)",
+      "url": "https://developer.android.com/design/ui/mobile/guides/layout-and-content/layout-and-nav-patterns"
+    },
+    "lexikon-dynamic-viewport": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Dynamic Viewport",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/Web-Plattform/Dynamic%20Viewport.md"
+    },
+    "mdn-viewport-units": {
+      "kind": "docs",
+      "title": "MDN: <length>, viewport units svh, lvh, dvh",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/length"
+    },
+    "lexikon-safe-area": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Safe Area Insets",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/Web-Plattform/Safe%20Area%20Insets.md"
+    },
+    "mdn-env": {
+      "kind": "docs",
+      "title": "MDN: env() and safe-area-inset-*",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/env"
+    },
+    "lexikon-overscroll": {
+      "kind": "lexikon",
+      "title": "Lexikon entry overscroll-behavior",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/overscroll-behavior.md"
+    },
+    "mdn-overscroll": {
+      "kind": "docs",
+      "title": "MDN: overscroll-behavior",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overscroll-behavior"
+    },
+    "lexikon-web-typography": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Web-Typografie, after WCAG 2.2 and MDN",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Web-Typografie.md"
+    },
+    "wcag-resize-text": {
+      "kind": "standard",
+      "title": "WCAG 2.2, 1.4.4 Resize Text (AA)",
+      "url": "https://www.w3.org/TR/WCAG22/#resize-text"
+    },
+    "wcag-text-spacing": {
+      "kind": "standard",
+      "title": "WCAG 2.2, 1.4.12 Text Spacing (AA)",
+      "url": "https://www.w3.org/TR/WCAG22/#text-spacing"
+    },
+    "wcag-visual-presentation": {
+      "kind": "standard",
+      "title": "WCAG 2.2, 1.4.8 Visual Presentation (AAA)",
+      "url": "https://www.w3.org/TR/WCAG22/#visual-presentation"
+    },
+    "lexikon-balanced-headlines": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Balanced Headlines",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Balanced%20Headlines.md"
+    },
+    "mdn-text-wrap-style": {
+      "kind": "docs",
+      "title": "MDN: text-wrap-style (balance, pretty)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/text-wrap-style"
+    },
+    "lexikon-tabular-numbers": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Tabular Numbers",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Tabular%20Numbers.md"
+    },
+    "mdn-font-variant-numeric": {
+      "kind": "docs",
+      "title": "MDN: font-variant-numeric",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-numeric"
+    },
+    "lexikon-icon-stroke": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Icon-Strichstärke",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Icon-Strichst%C3%A4rke.md"
+    },
+    "gitlab-icons-lighten": {
+      "kind": "docs",
+      "title": "GitLab Blog: Hey icons, lighten up (1.5px strokes next to 16px regular text)",
+      "url": "https://about.gitlab.com/blog/hey-icons-lighten-up/"
     }
   }
 }

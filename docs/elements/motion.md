@@ -14,8 +14,8 @@ Short transitions on transform and opacity, one easing, and a reduced-motion bra
 |---|---|---|---|---|
 | 1 | Transitions on layout properties (left, top, width, height, margin, padding) or on all | limited | Only transform and opacity animate. Allowed in: `components/disclosure.css` (smooth height to auto, behind @supports). | yes, in CSS |
 | 2 | Appearing from scale 0 | never | Appearing surfaces start at --jn-motion-enter. | yes, in CSS |
-| 3 | Keyframe animations | limited | Keyframes cannot turn around when interrupted, so state changes use transitions; keyframes are for loops and view transitions. Allowed in: `components/button.css` (loading line, a loop); `components/progress-line.css` (indeterminate line, a loop); `components/status-tag.css` (running dot, a loop); `motion.css` (directional slides for view transitions); `components/text-field.css` (shake on error, plays once). | yes, in CSS |
-| 4 | Motion without a reduced-motion branch | never | A file that animates or transitions anything also has a prefers-reduced-motion rule. | yes, in CSS |
+| 3 | Keyframe animations | limited | Keyframes cannot turn around when interrupted, so state changes use transitions; keyframes are for loops and view transitions. Allowed in: `components/button.css` (loading line, a loop); `components/progress-line.css` (indeterminate line, a loop); `components/status-tag.css` (running dot, a loop); `motion.css` (directional slides for view transitions); `components/text-field.css` (shake on error, plays once); `surfaces.css` (masked edges, driven by scrolling, not by time). | yes, in CSS |
+| 4 | Motion without a reduced-motion branch | never | A file that animates or transitions anything also has a prefers-reduced-motion rule. Allowed in: `surfaces.css` (the mask follows the scroll position; nothing moves on its own). | yes, in CSS |
 
 ## Rules
 

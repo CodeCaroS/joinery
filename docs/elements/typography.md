@@ -4,13 +4,17 @@
 
 Foundation · id `typography`
 
-The system sans at four sizes and four weights. Hierarchy comes from weight and size, not from a second typeface.
+The system sans at four sizes in rem and four weights. Hierarchy comes from weight and size, not from a second typeface. Text survives zoom and the reader's own spacing.
 
 ## Rules
 
 - No serif display face. Headings are heavy system sans with slightly negative letter spacing. ([unsaid-ui](#source-unsaid-ui))
-- Form controls never go below 16px, or iOS Safari zooms in on focus. ([lead-ania-kubow](#source-lead-ania-kubow))
-- Numbers that are compared use tabular figures. ([unsaid-ui](#source-unsaid-ui))
+- Form controls never go below 1rem (16px by default), or iOS Safari zooms in on focus. ([lead-ania-kubow](#source-lead-ania-kubow))
+- Sizes are rem, so text follows the reader's font size setting, not only zoom; text can be enlarged to 200 % without losing content. ([lexikon-web-typography](#source-lexikon-web-typography), [wcag-resize-text](#source-wcag-resize-text))
+- Nothing breaks when readers set line height 1.5, paragraph spacing 2, letter spacing 0.12 and word spacing 0.16 times the font size: no fixed heights on boxes that hold text, min-height instead. ([lexikon-web-typography](#source-lexikon-web-typography), [wcag-text-spacing](#source-wcag-text-spacing))
+- Running text in .jn-prose: about 65 characters per line (max-inline-size: 65ch), under the 80 of WCAG 1.4.8, unitless line height of 1.55. ([lexikon-web-typography](#source-lexikon-web-typography), [wcag-visual-presentation](#source-wcag-visual-presentation))
+- Headings use text-wrap: balance (Chromium balances up to 6 lines, Firefox up to 10), paragraphs text-wrap: pretty against a lone last word. ([lexikon-balanced-headlines](#source-lexikon-balanced-headlines), [mdn-text-wrap-style](#source-mdn-text-wrap-style))
+- Numbers that are compared or that count use tabular figures (font-variant-numeric: tabular-nums): StatTile, Pagination, LoadMore, .jn-kbd. Not in running text. ([lexikon-tabular-numbers](#source-lexikon-tabular-numbers), [mdn-font-variant-numeric](#source-mdn-font-variant-numeric), [unsaid-ui](#source-unsaid-ui))
 
 ## Relations
 
@@ -20,18 +24,24 @@ The system sans at four sizes and four weights. Hierarchy comes from weight and 
 
 | Token | Value |
 |---|---|
-| `--jn-font-sans` | `system-ui, -apple-system, "Segoe UI", sans-serif` |
-| `--jn-text-s` | `14px` |
-| `--jn-text-m` | `16px` |
-| `--jn-text-l` | `22px` |
-| `--jn-text-xl` | `30px` |
-| `--jn-weight-regular` | `400` |
-| `--jn-weight-bold` | `700` |
-| `--jn-weight-heavy` | `800` |
-| `--jn-leading-tight` | `1.1` |
+| `--jn-text-m` | `1rem` |
 | `--jn-leading-body` | `1.55` |
+| `--jn-font-sans` | `system-ui, -apple-system, "Segoe UI", sans-serif` |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417 |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee |
+| `--jn-focus-width` | `3px` |
+| `--jn-focus-offset` | `2px` |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2 |
 
 ## Sources
 
 - <a id="source-unsaid-ui"></a>**unsaid-ui** (product): [unsaid web UI, themes plain and blue (CodeCaroS/unsaid, src/unsaid/static/app.css)](https://github.com/CodeCaroS/unsaid)
 - <a id="source-lead-ania-kubow"></a>**lead-ania-kubow** (lead): [Ania Kubow's CSS videos (@aniakubow): light-dark(), details name, dialog, accent-color, 16 px inputs on iOS, prefers-reduced-motion](https://www.tiktok.com/@aniakubow)
+- <a id="source-lexikon-web-typography"></a>**lexikon-web-typography** (lexikon): [Lexikon entry Web-Typografie, after WCAG 2.2 and MDN](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Web-Typografie.md)
+- <a id="source-wcag-resize-text"></a>**wcag-resize-text** (standard): [WCAG 2.2, 1.4.4 Resize Text (AA)](https://www.w3.org/TR/WCAG22/#resize-text)
+- <a id="source-wcag-text-spacing"></a>**wcag-text-spacing** (standard): [WCAG 2.2, 1.4.12 Text Spacing (AA)](https://www.w3.org/TR/WCAG22/#text-spacing)
+- <a id="source-wcag-visual-presentation"></a>**wcag-visual-presentation** (standard): [WCAG 2.2, 1.4.8 Visual Presentation (AAA)](https://www.w3.org/TR/WCAG22/#visual-presentation)
+- <a id="source-lexikon-balanced-headlines"></a>**lexikon-balanced-headlines** (lexikon): [Lexikon entry Balanced Headlines](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Balanced%20Headlines.md)
+- <a id="source-mdn-text-wrap-style"></a>**mdn-text-wrap-style** (docs): [MDN: text-wrap-style (balance, pretty)](https://developer.mozilla.org/en-US/docs/Web/CSS/text-wrap-style)
+- <a id="source-lexikon-tabular-numbers"></a>**lexikon-tabular-numbers** (lexikon): [Lexikon entry Tabular Numbers](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Tabular%20Numbers.md)
+- <a id="source-mdn-font-variant-numeric"></a>**mdn-font-variant-numeric** (docs): [MDN: font-variant-numeric](https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-numeric)

@@ -19,6 +19,6 @@ Top-level navigation as a narrow column at the edge with three to seven destinat
 
 ## Sources
 
-- <a id="source-lexikon-navigation-rail"></a>**lexikon-navigation-rail** (lexikon): [Lexikon entry Navigation Rail (added in PR #36)](https://github.com/CodeCaroS/lexikon/pull/36)
+- <a id="source-lexikon-navigation-rail"></a>**lexikon-navigation-rail** (lexikon): [Lexikon entry Navigation Rail, after Android Developers and Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Navigation%20Rail.md)
 - <a id="source-material-nav-rail"></a>**material-nav-rail** (docs): [Material Design 3: Navigation rail](https://m3.material.io/components/navigation-rail/overview)
 - <a id="source-lead-sidebar"></a>**lead-sidebar** (lead): [Video: build a sidebar right (two levels, shrink to a rail first, second signal for the active item)](https://vm.tiktok.com/YGWnxQN6p/)
