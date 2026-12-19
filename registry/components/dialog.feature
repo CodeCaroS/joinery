@@ -26,3 +26,10 @@ Feature: Dialog
     When the app sets "open" to true
     And the app sets "open" to false
     Then the dialog is closed
+
+  Scenario: Focus goes in when it opens and returns to the opener
+    Given the focus is on a button "Open" outside it
+    When the app sets "open" to true
+    Then the focus is inside the dialog
+    When I press Escape
+    Then the button "Open" outside it is focused again

@@ -1,0 +1,97 @@
+// axe-core over every registry example, mounted in React, Vue and Svelte, in both themes and both
+// color schemes: no WCAG 2.0, 2.1 or 2.2 A/AA violation may be found. Components with an open state
+// (Dialog, BottomSheet, CommandMenu, ...) are also checked open, since axe skips hidden content.
+import { afterEach, describe, expect, test } from "vitest";
+import axe from "axe-core";
+import { page } from "vitest/browser";
+import "@codecaros/joinery-core/joinery.css";
+import { mountComponent } from "./mount.js";
+import { setTheme } from "@codecaros/joinery-core/behaviors/theme.js";
+
+const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa"];
+const LOOKS = [["plain", "light"], ["plain", "dark"], ["blue", "light"], ["blue", "dark"]];
+const root = document.documentElement;
+// As in an app: the page itself carries the paper color and the text color (base.css).
+document.body.classList.add("jn-root");
+let mounted;
+afterEach(() => { mounted?.destroy(); mounted = undefined; delete root.dataset.theme; delete root.dataset.scheme; });
+
+const components = Object.values(import.meta.glob("../../registry/components/*.json", { import: "default", eager: true }));
+const variants = el => el.examples.flatMap(ex => {
+  const opens = (el.props ?? []).some(p => p.name === "open") && !ex.props?.open;
+  return opens ? [ex, { ...ex, name: `${ex.name}, open`, props: { ...ex.props, open: true } }] : [ex];
+});
+const describeViolation = v => `${v.id}: ${v.help}\n${v.nodes.map(n => `  ${n.target.join(" ")}: ${n.failureSummary}`).join("\n")}`;
+
+for (const el of components) {
+  describe(el.name, () => {
+    for (const ex of variants(el)) {
+      for (const framework of ["react", "vue", "svelte"]) {
+        test(`${ex.name} (${framework})`, async () => {
+          mounted = await mountComponent(framework, el.name, ex);
+          for (const [theme, scheme] of LOOKS) {
+            await setTheme(root, { theme, scheme });
+            // Colors are checked at rest: after a dialog's entrance and any other running animation.
+            // (Endless and scroll-driven animations never finish and are left out.)
+            const finite = document.getAnimations().filter(a => a.timeline === document.timeline && a.effect?.getComputedTiming().endTime !== Infinity);
+            await Promise.all(finite.map(a => a.finished.catch(() => {})));
+            // A modal dialog makes the rest of the page inert, so the check runs on the whole document.
+            const { violations } = await axe.run(document, { runOnly: { type: "tag", values: TAGS }, resultTypes: ["violations"] });
+            expect(violations.map(describeViolation), `${theme} ${scheme}`).toEqual([]);
+          }
+        });
+      }
+    }
+  });
+}
+
+// Reflow (WCAG 1.4.10) and text resize (1.4.4): every example fits a 320 px wide window without
+// scrolling sideways, and still fits when the text is twice as large (640 px window, 200% root font).
+describe("Reflow", () => {
+  afterEach(async () => { root.style.removeProperty("font-size"); await page.viewport(414, 896); });
+  for (const el of components) {
+    for (const ex of variants(el)) {
+      test(`${el.name}: ${ex.name}`, async () => {
+        for (const [width, fontSize] of [[320, null], [640, "200%"]]) {
+          await page.viewport(width, 800);
+          if (fontSize) root.style.setProperty("font-size", fontSize);
+          for (const framework of ["react", "vue", "svelte"]) {
+            mounted = await mountComponent(framework, el.name, ex);
+            expect(root.scrollWidth, `${framework} at ${width} px${fontSize ? `, text ${fontSize}` : ""}`).toBeLessThanOrEqual(width);
+            mounted.destroy(); mounted = undefined;
+          }
+        }
+      });
+    }
+  }
+});
+
+// Focus Not Obscured (WCAG 2.4.11): a control that gets focus is never entirely hidden under the bottom bar
+// or the undo toast. The list sits in the same container as the bar, as in an app.
+describe("Focus not obscured", () => {
+  const cases = [
+    ["BottomBar", { props: { label: "Main", items: [{ href: "/", label: "Queue", current: true }, { href: "/found", label: "Found" }, { href: "/settings", label: "Settings" }] } }, ".jn-bar"],
+    ["UndoToast", { props: { open: true, message: "Moved 3 videos to the archive" } }, ".jn-toast__box"],
+  ];
+  for (const [name, example, cover] of cases) {
+    for (const framework of ["react", "vue", "svelte"]) {
+      test(`${name} (${framework})`, async () => {
+        const list = document.createElement("div");
+        list.append(...Array.from({ length: 40 }, (_, i) => Object.assign(document.createElement("button"), { type: "button", textContent: `Item ${i + 1}`, className: "jn-button jn-button--secondary" })));
+        list.style.cssText = "display: grid; gap: 8px";
+        mounted = await mountComponent(framework, name, example);
+        mounted.target.prepend(list);
+        try {
+          for (const button of list.querySelectorAll("button")) {
+            button.focus();
+            const covering = document.querySelector(cover).getBoundingClientRect();
+            const focused = button.getBoundingClientRect();
+            const hidden = focused.top >= covering.top && focused.bottom <= covering.bottom
+              && focused.left >= covering.left && focused.right <= covering.right;
+            expect(hidden, `${button.textContent} under the ${name}`).toBe(false);
+          }
+        } finally { scrollTo(0, 0); }
+      });
+    }
+  }
+});

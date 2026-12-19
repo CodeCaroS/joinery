@@ -11,6 +11,7 @@ let world;
 // Scenarios run in a compact window (Vitest's default 414 x 896); one that resizes it gets it back afterwards.
 afterEach(async () => {
   world?.mounted?.destroy();
+  for (const undo of world?.cleanup ?? []) undo();
   // A ThemeSwitch writes to the page and to storage; the next scenario starts clean.
   localStorage.clear();
   for (const key of ["theme", "scheme"]) delete document.documentElement.dataset[key];

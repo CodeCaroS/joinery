@@ -1,7 +1,7 @@
 {
   "name": "joinery",
   "private": true,
-  "version": "0.15.0",
+  "version": "0.16.0",
   "description": "Design system: tokens, shared CSS, React/Vue/Svelte components and a documented map of how every element relates to the others.",
   "type": "module",
   "license": "MIT",
@@ -22,6 +22,7 @@
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@vitejs/plugin-vue": "^6.0.0",
     "@vitest/browser-playwright": "^5.1.2",
+    "axe-core": "^4.14.1",
     "playwright": "^1.66.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",

@@ -26,3 +26,5 @@
   .jn-toast__box { transition: opacity var(--jn-motion-fast) linear; }
   @starting-style { .jn-toast__box { translate: none; } }
 }
+/* Focus Not Obscured (WCAG 2.4.11): while the toast shows, focus scrolls into view above it. */
+:root:has(.jn-toast__box) { scroll-padding-block-end: calc(var(--jn-size-target) * 2 + var(--jn-space-4) + env(safe-area-inset-bottom, 0px)); }

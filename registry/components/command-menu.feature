@@ -57,3 +57,12 @@ Feature: CommandMenu
     And I press Escape
     Then the dialog is closed
     And "close" is reported 1 time
+
+  Scenario: Focus goes in when it opens, stays in on Tab, and returns to the opener
+    Given the focus is on a button "Open" outside it
+    When the app sets "open" to true
+    Then the focus is inside the dialog
+    When I press Tab 6 times
+    Then the focus is inside the dialog
+    When I press Escape
+    Then the button "Open" outside it is focused again
