@@ -48,6 +48,7 @@ flowchart LR
     stat_tile[StatTile]
     status_tag[StatusTag]
     text_field[TextField]
+    theme_switch[ThemeSwitch]
     toggle_switch[ToggleSwitch]
     tooltip[Tooltip]
     undo_toast[UndoToast]
@@ -131,6 +132,7 @@ flowchart LR
   stat_tile -- pairs-with --> mark
   status_tag -- pairs-with --> progress_line
   text_field -- pairs-with --> button
+  theme_switch -- contains --> segmented_control
   toggle_switch -- alternative-to --> segmented_control
   toggle_switch -- pairs-with --> text_field
   toggle_switch -- implements --> optimistic_updates
@@ -280,6 +282,7 @@ flowchart LR
   text_field -.-> sizing
   text_field -.-> space
   text_field -.-> typography
+  theme_switch -.-> space
   toggle_switch -.-> color
   toggle_switch -.-> motion
   toggle_switch -.-> radius
@@ -379,6 +382,7 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [StatTile](elements/stat-tile.md) | pairs-with | [Mark](elements/mark.md) | A flagged tile uses the marker color as its bottom edge: the same meaning as Mark, so never flag a tile and mark text on the same screen for different reasons. |
 | [StatusTag](elements/status-tag.md) | pairs-with | [ProgressLine](elements/progress-line.md) | The tag names the state of one item; the line shows progress of the whole set. |
 | [TextField](elements/text-field.md) | pairs-with | [Button](elements/button.md) | The submit button sits below the last field, left aligned with it. |
+| [ThemeSwitch](elements/theme-switch.md) | contains | [SegmentedControl](elements/segmented-control.md) | One for the color mode, one for the theme. |
 | [ToggleSwitch](elements/toggle-switch.md) | alternative-to | [SegmentedControl](elements/segmented-control.md) | SegmentedControl when both states need a name of their own (plain / blue); a switch for on and off. |
 | [ToggleSwitch](elements/toggle-switch.md) | pairs-with | [TextField](elements/text-field.md) | In settings: switches act at once, text fields often need Save; keep the two groups apart. |
 | [ToggleSwitch](elements/toggle-switch.md) | implements | [Optimistic updates](elements/optimistic-updates.md) | It acts at once; when the setting is saved on a server, flip first and flip back if saving fails. |
@@ -445,6 +449,7 @@ Which component uses which foundation, and through how many tokens.
 | [StatTile](elements/stat-tile.md) |  | 2 |  |  |  |  |  |  |  |  | 1 | 2 | 4 |
 | [StatusTag](elements/status-tag.md) |  | 5 |  |  |  |  |  |  | 2 |  |  | 2 | 3 |
 | [TextField](elements/text-field.md) |  | 4 |  |  |  |  |  | 2 | 1 |  | 1 | 3 | 3 |
+| [ThemeSwitch](elements/theme-switch.md) |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
 | [ToggleSwitch](elements/toggle-switch.md) |  | 4 |  |  |  |  |  | 2 | 1 |  | 2 | 3 |  |
 | [Tooltip](elements/tooltip.md) |  | 3 |  |  |  |  |  | 3 | 1 |  |  | 2 | 3 |
 | [UndoToast](elements/undo-toast.md) |  | 2 |  | 1 |  |  |  | 3 | 2 |  | 1 | 5 | 1 |

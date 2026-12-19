@@ -40,7 +40,12 @@ function mountReact(name, { props, text, child }, record, target) {
       onClick: () => record("click"),
       onConfirm: () => { setState(s => ("open" in s ? { ...s, open: false } : s)); record("confirm"); },
       // React's TextField passes the input event; every other change passes the new value.
-      onChange: arg => { const value = arg?.target ? arg.target.value : arg; setState(s => ({ ...s, [modelKey(s)]: value })); record("change", value); },
+      // A component without a value of its own (ThemeSwitch) only reports.
+      onChange: arg => {
+        const value = arg?.target ? arg.target.value : arg;
+        setState(s => (modelKey(s) in s ? { ...s, [modelKey(s)]: value } : s));
+        record("change", value);
+      },
       onClose: () => { setState(s => ({ ...s, open: false })); record("close"); },
       ...decisions(record, () => setState(s => ({ ...s, open: false }))),
     }, child ? createElement(child.tag, childAttrs(child), child.text) : text);

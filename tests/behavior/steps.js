@@ -18,8 +18,10 @@ export const steps = [
   // Given
   [/^the (\w+) with:$/, async (w, name, doc) => {
     w.mounted?.destroy(); // a scenario's own Given replaces the Background's component
-    w.mounted = await mountComponent(w.framework, name, JSON.parse(doc));
+    w.example = [name, JSON.parse(doc)];
+    w.mounted = await mountComponent(w.framework, ...w.example);
   }],
+  [/^the browser has stored "([\w-]+)" as (.+)$/, async (w, key, value) => { localStorage.setItem(key, value); }],
   [/^the window is (\d+) px wide$/, async (w, px) => { await page.viewport(Number(px), 896); w.resized = true; }],
   [/^the app sets "(\w+)" to (.+)$/, async (w, key, json) => { await w.mounted.set(key, JSON.parse(json)); }],
 
@@ -78,6 +80,12 @@ export const steps = [
   [/^I let go of (\w+)$/, async (w, key) => { keyEvent(w.keyTarget, "keyup", KEYS[key]); }],
   [/^I type "(.*)" into the (\w+) "(.+)"$/, async (w, text, role, name) => { await byRole(w, role, name).fill(text); }],
   [/^focus moves away$/, async w => { document.activeElement?.blur(); }],
+  // A new visit: the component and the page's theme attributes are gone, storage stays.
+  [/^the page is loaded again$/, async w => {
+    w.mounted.destroy();
+    for (const key of ["theme", "scheme"]) delete document.documentElement.dataset[key];
+    w.mounted = await mountComponent(w.framework, ...w.example);
+  }],
   [/^I wait (\d+) ms$/, async (w, ms) => { await wait(Number(ms)); }],
 
   // Then
@@ -87,6 +95,14 @@ export const steps = [
   }],
   [/^"(\w+)" is not reported$/, async (w, type) => { expect(reported(w, type)).toHaveLength(0); }],
   [/^"(\w+)" is reported with (true|false|\d+)$/, async (w, type, json) => { expect(reported(w, type).at(-1)?.value).toBe(JSON.parse(json)); }],
+  [/^"(\w+)" is reported with (\{.*\})$/, async (w, type, json) => { expect(reported(w, type).at(-1)?.value).toEqual(JSON.parse(json)); }],
+  [/^"([\w-]+)" is stored as (\{.*\})$/, async (w, key, json) => { expect(JSON.parse(localStorage.getItem(key))).toEqual(JSON.parse(json)); }],
+  [/^the page has "([\w-]+)" set to "(.*)"$/, async (w, attr, value) => {
+    await expect.poll(() => document.documentElement.getAttribute(attr)).toBe(value);
+  }],
+  [/^the page has no "([\w-]+)"$/, async (w, attr) => {
+    await expect.poll(() => document.documentElement.hasAttribute(attr)).toBe(false);
+  }],
   [/^"(\w+)" is reported with "(.*)"$/, async (w, type, value) => { expect(reported(w, type).at(-1)?.value).toBe(value); }],
   [/^the (\w+) "(.+)" has "([\w-]+)" set to "(.*)"$/, async (w, role, name, attr, value) => {
     await expect.poll(() => el(w, role, name).getAttribute(attr)).toBe(value);

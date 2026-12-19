@@ -50,6 +50,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [StatTile](elements/stat-tile.md) | One number with its label and a comparison, without a box around it. Only the outlier is flagged. |
 | [StatusTag](elements/status-tag.md) | A short state word in a thin frame: queued, running, failed, done. |
 | [TextField](elements/text-field.md) | A labelled input or textarea with an optional hint and error below. |
+| [ThemeSwitch](elements/theme-switch.md) | Light, dark or the system's setting, and the theme: applied to the page at once and remembered. |
 | [ToggleSwitch](elements/toggle-switch.md) | An on/off switch for a setting that applies at once. The label says what is on. |
 | [Tooltip](elements/tooltip.md) | A short label above its trigger, with the shortcut if there is one. The first waits, the following ones come at once. |
 | [UndoToast](elements/undo-toast.md) | A short message that an action has happened, with an Undo button for a few seconds. The action is already done; Undo takes it back. |
@@ -95,6 +96,9 @@ Kinds: **standard** and **docs** are primary sources; **lexikon** entries are ch
 | apg-dialog | docs | [WAI-ARIA Authoring Practices: Dialog (Modal) pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) |
 | mdn-dialog | docs | [MDN: <dialog> element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog) |
 | mdn-details | docs | [MDN: <details> element, including the name attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details) |
+| mdn-prefers-color-scheme | docs | [MDN: prefers-color-scheme](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme) |
+| mdn-color-scheme | docs | [MDN: color-scheme](https://developer.mozilla.org/en-US/docs/Web/CSS/color-scheme) |
+| mdn-local-storage | docs | [MDN: Window.localStorage (exceptions)](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage) |
 | mdn-light-dark | docs | [MDN: light-dark() CSS function](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark) |
 | mdn-aria-disabled | docs | [MDN: aria-disabled](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-disabled) |
 | material-nav-rail | docs | [Material Design 3: Navigation rail](https://m3.material.io/components/navigation-rail/overview) |
