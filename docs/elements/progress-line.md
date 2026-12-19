@@ -21,7 +21,7 @@ Waits under about a second: show the old content instead and replace it when the
 | React | `import { ProgressLine } from "@codecaros/joinery-react"` |
 | Vue | `import { ProgressLine } from "@codecaros/joinery-vue"` |
 | Svelte | `import { ProgressLine } from "@codecaros/joinery-svelte"` |
-| Jinja (Python) | `{% from "joinery/progress-line.jinja" import ProgressLine %}` |
+| Jinja (Python) | `{% from "joinery/progress-line.jinja" import ProgressLine %}`, behavior from `behaviors/auto.js` |
 | CSS | `@codecaros/joinery-core/css/components/progress-line.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/ProgressLine.jsx), [vue](../../packages/vue/src/ProgressLine.vue), [svelte](../../packages/svelte/src/ProgressLine.svelte), [components/progress-line.css](../../packages/core/css/components/progress-line.css).
@@ -84,7 +84,7 @@ Component variables (set by the component, not tokens):
 
 ## Behavior
 
-Written in Gherkin in [progress-line.feature](../../registry/components/progress-line.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component.
+Written in Gherkin in [progress-line.feature](../../registry/components/progress-line.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component, and against the Jinja HTML wired by `behaviors/enhance.js`.
 
 ```gherkin
 Feature: ProgressLine

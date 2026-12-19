@@ -5,7 +5,7 @@
 {%- macro step(n, content, rel) -%}
 {%- if n < 1 or n > count %}<span class="jn-pagination__link" role="link" aria-disabled="true">{{ content }}</span>
 {%- elif href %}<a{{ jn_attrs({"class": "jn-pagination__link", "rel": rel, "href": jn_safe_href(jn_fill(href, page=n))}) }}>{{ content }}</a>
-{%- else %}<button class="jn-pagination__link" type="button">{{ content }}</button>{% endif -%}
+{%- else %}<button class="jn-pagination__link" type="button" data-page="{{ n }}">{{ content }}</button>{% endif -%}
 {%- endmacro -%}
 <nav{{ jn_attrs(kwargs, {"class": jn_cx("jn-pagination", class_), "aria-label": t.label}) }}>
 <ul class="jn-pagination__list">
@@ -16,7 +16,7 @@
 {%- else -%}
 {%- set a = {"class": "jn-pagination__link", "aria-label": jn_fill(t.page, page=n), "aria-current": "page" if n == page else none} -%}
 {%- if href %}<a{{ jn_attrs(a, {"href": jn_safe_href(jn_fill(href, page=n))}) }}>{{ n }}</a>
-{%- else %}<button{{ jn_attrs({"type": "button"}, a) }}>{{ n }}</button>{% endif -%}
+{%- else %}<button{{ jn_attrs({"type": "button", "data-page": n}, a) }}>{{ n }}</button>{% endif -%}
 {%- endif -%}
 </li>
 {%- endfor -%}

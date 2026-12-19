@@ -21,7 +21,7 @@ Choices sent later with a form: use a checkbox. More than two options: Segmented
 | React | `import { ToggleSwitch } from "@codecaros/joinery-react"` |
 | Vue | `import { ToggleSwitch } from "@codecaros/joinery-vue"` |
 | Svelte | `import { ToggleSwitch } from "@codecaros/joinery-svelte"` |
-| Jinja (Python) | `{% from "joinery/toggle-switch.jinja" import ToggleSwitch %}` |
+| Jinja (Python) | `{% from "joinery/toggle-switch.jinja" import ToggleSwitch %}`, behavior from `behaviors/auto.js` |
 | CSS | `@codecaros/joinery-core/css/components/toggle-switch.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/ToggleSwitch.jsx), [vue](../../packages/vue/src/ToggleSwitch.vue), [svelte](../../packages/svelte/src/ToggleSwitch.svelte), [components/toggle-switch.css](../../packages/core/css/components/toggle-switch.css).
@@ -100,7 +100,7 @@ Component variables (set by the component, not tokens):
 
 ## Behavior
 
-Written in Gherkin in [toggle-switch.feature](../../registry/components/toggle-switch.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component.
+Written in Gherkin in [toggle-switch.feature](../../registry/components/toggle-switch.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component, and against the Jinja HTML wired by `behaviors/enhance.js`.
 
 ```gherkin
 Feature: ToggleSwitch

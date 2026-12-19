@@ -128,7 +128,7 @@
         "open": true,
         "message": "Moved 3 videos to the archive"
       },
-      "html": "<div class=\"jn-toast\" role=\"status\"><div class=\"jn-toast__box\"><p class=\"jn-toast__message\">Moved 3 videos to the archive</p><button type=\"button\" class=\"jn-toast__undo\">Undo</button></div></div>"
+      "html": "<div class=\"jn-toast\" role=\"status\" data-duration=\"6000\"><div class=\"jn-toast__box\"><p class=\"jn-toast__message\">Moved 3 videos to the archive</p><button type=\"button\" class=\"jn-toast__undo\">Undo</button></div></div>"
     }
   ]
 }

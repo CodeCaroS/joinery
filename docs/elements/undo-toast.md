@@ -21,7 +21,7 @@ Actions that cannot be undone: ConfirmDialog or HoldButton first (then an undo w
 | React | `import { UndoToast } from "@codecaros/joinery-react"` |
 | Vue | `import { UndoToast } from "@codecaros/joinery-vue"` |
 | Svelte | `import { UndoToast } from "@codecaros/joinery-svelte"` |
-| Jinja (Python) | `{% from "joinery/undo-toast.jinja" import UndoToast %}` |
+| Jinja (Python) | `{% from "joinery/undo-toast.jinja" import UndoToast %}`, behavior from `behaviors/auto.js` |
 | CSS | `@codecaros/joinery-core/css/components/undo-toast.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/UndoToast.jsx), [vue](../../packages/vue/src/UndoToast.vue), [svelte](../../packages/svelte/src/UndoToast.svelte), [components/undo-toast.css](../../packages/core/css/components/undo-toast.css).
@@ -103,7 +103,7 @@ Source files: [react](../../packages/react/src/UndoToast.jsx), [vue](../../packa
 
 ## Behavior
 
-Written in Gherkin in [undo-toast.feature](../../registry/components/undo-toast.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component.
+Written in Gherkin in [undo-toast.feature](../../registry/components/undo-toast.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component, and against the Jinja HTML wired by `behaviors/enhance.js`.
 
 ```gherkin
 Feature: UndoToast
@@ -156,7 +156,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<div class="jn-toast" role="status"><div class="jn-toast__box"><p class="jn-toast__message">Moved 3 videos to the archive</p><button type="button" class="jn-toast__undo">Undo</button></div></div>
+<div class="jn-toast" role="status" data-duration="6000"><div class="jn-toast__box"><p class="jn-toast__message">Moved 3 videos to the archive</p><button type="button" class="jn-toast__undo">Undo</button></div></div>
 ```
 
 ## Sources

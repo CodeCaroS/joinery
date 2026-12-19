@@ -21,7 +21,7 @@ For categories or tags that never change: plain text is enough.
 | React | `import { StatusTag } from "@codecaros/joinery-react"` |
 | Vue | `import { StatusTag } from "@codecaros/joinery-vue"` |
 | Svelte | `import { StatusTag } from "@codecaros/joinery-svelte"` |
-| Jinja (Python) | `{% from "joinery/status-tag.jinja" import StatusTag %}` |
+| Jinja (Python) | `{% from "joinery/status-tag.jinja" import StatusTag %}`, behavior from `behaviors/auto.js` |
 | CSS | `@codecaros/joinery-core/css/components/status-tag.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/StatusTag.jsx), [vue](../../packages/vue/src/StatusTag.vue), [svelte](../../packages/svelte/src/StatusTag.svelte), [components/status-tag.css](../../packages/core/css/components/status-tag.css).
@@ -85,7 +85,7 @@ Source files: [react](../../packages/react/src/StatusTag.jsx), [vue](../../packa
 
 ## Behavior
 
-Written in Gherkin in [status-tag.feature](../../registry/components/status-tag.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component.
+Written in Gherkin in [status-tag.feature](../../registry/components/status-tag.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component, and against the Jinja HTML wired by `behaviors/enhance.js`.
 
 ```gherkin
 Feature: StatusTag

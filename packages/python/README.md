@@ -27,4 +27,13 @@ app.mount("/static/joinery", StaticFiles(directory=joinery.STATIC), name="joiner
 
 Props are named as in the other frameworks (`closeLabel`, `privacyHref`); `class_` adds a class, and any other keyword becomes an attribute (`type="date"`, `**{"aria-describedby": "why"}`). Text is escaped by Jinja's autoescaping, links from data pass the same scheme check as in JavaScript.
 
-Interactive behavior (hold to confirm, the command menu's filtering, the theme switch's memory) needs JavaScript; that part comes in a later release. Every component, rule and relation is documented at https://github.com/CodeCaroS/joinery. MIT license.
+Behavior comes from one module script, the same code the React, Vue and Svelte components use:
+
+```html
+<script src="/static/joinery/behaviors/theme-boot.js"></script>   <!-- in <head>: stored theme before the first paint -->
+<script type="module" src="/static/joinery/behaviors/auto.js"></script>
+```
+
+It wires every component on the page and every one added later (htmx swaps included). Components report what happens as bubbling `joinery:<event>` events (`joinery:confirm`, `joinery:change` with the value in `event.detail`, `joinery:close` ...), and `element.joinery.set("open", true)` opens a dialog, sheet, command menu or toast. Every Gherkin scenario runs against the Jinja HTML with this script too.
+
+Every component, rule and relation is documented at https://github.com/CodeCaroS/joinery. MIT license.

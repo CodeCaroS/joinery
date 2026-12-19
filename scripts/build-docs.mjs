@@ -37,7 +37,7 @@ for (const el of elements) {
     L.push(`| React | \`import { ${el.name} } from "@codecaros/joinery-react"\` |`);
     L.push(`| Vue | \`import { ${el.name} } from "@codecaros/joinery-vue"\` |`);
     L.push(`| Svelte | \`import { ${el.name} } from "@codecaros/joinery-svelte"\` |`);
-    L.push(`| Jinja (Python) | \`{% from "joinery/${el.id}.jinja" import ${el.name} %}\` |`);
+    L.push(`| Jinja (Python) | \`{% from "joinery/${el.id}.jinja" import ${el.name} %}\`, behavior from \`behaviors/auto.js\` |`);
     L.push(`| CSS | ${el.css.map(f => `\`@codecaros/joinery-core/css/${f}\``).join(", ")} (or all of \`@codecaros/joinery-core/joinery.css\`) |`, "");
     L.push("Source files: " + Object.entries(FRAMEWORKS).map(([fw, { dir, ext }]) => `[${fw}](../../${dir}${el.name}${ext})`).join(", ")
       + ", " + el.css.map(f => `[${f}](../../${CSS_DIR}${f})`).join(", ") + (el.behavior ? `, [behavior](../../${el.behavior})` : "") + ".", "");
@@ -80,7 +80,7 @@ for (const el of elements) {
 
   const featurePath = `registry/components/${el.id}.feature`;
   if (el.kind === "component" && exists(featurePath)) {
-    L.push("## Behavior", "", `Written in Gherkin in [${el.id}.feature](../../${featurePath}). \`tests/behavior\` runs every scenario in a real browser against the React, Vue and Svelte component.`, "",
+    L.push("## Behavior", "", `Written in Gherkin in [${el.id}.feature](../../${featurePath}). \`tests/behavior\` runs every scenario in a real browser against the React, Vue and Svelte component, and against the Jinja HTML wired by \`behaviors/enhance.js\`.`, "",
       "```gherkin", read_(featurePath).trimEnd(), "```", "");
   }
 

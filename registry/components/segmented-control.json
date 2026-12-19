@@ -24,6 +24,6 @@
   "relations": [],
   "examples": [
     { "name": "Theme switch", "props": { "label": "Theme", "value": "plain", "options": [{ "value": "plain", "label": "plain" }, { "value": "blue", "label": "blue" }] },
-      "html": "<div class=\"jn-segmented\" role=\"group\" aria-label=\"Theme\"><button type=\"button\" class=\"jn-segmented__option\" aria-pressed=\"true\">plain</button><button type=\"button\" class=\"jn-segmented__option\" aria-pressed=\"false\">blue</button></div>" }
+      "html": "<div class=\"jn-segmented\" role=\"group\" aria-label=\"Theme\"><button type=\"button\" class=\"jn-segmented__option\" data-value=\"plain\" aria-pressed=\"true\">plain</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"blue\" aria-pressed=\"false\">blue</button></div>" }
   ]
 }

@@ -21,7 +21,7 @@ When people need to jump to a page or compare across pages: use Pagination.
 | React | `import { LoadMore } from "@codecaros/joinery-react"` |
 | Vue | `import { LoadMore } from "@codecaros/joinery-vue"` |
 | Svelte | `import { LoadMore } from "@codecaros/joinery-svelte"` |
-| Jinja (Python) | `{% from "joinery/load-more.jinja" import LoadMore %}` |
+| Jinja (Python) | `{% from "joinery/load-more.jinja" import LoadMore %}`, behavior from `behaviors/auto.js` |
 | CSS | `@codecaros/joinery-core/css/components/button.css`, `@codecaros/joinery-core/css/components/load-more.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/LoadMore.jsx), [vue](../../packages/vue/src/LoadMore.vue), [svelte](../../packages/svelte/src/LoadMore.svelte), [components/button.css](../../packages/core/css/components/button.css), [components/load-more.css](../../packages/core/css/components/load-more.css).
@@ -101,7 +101,7 @@ Source files: [react](../../packages/react/src/LoadMore.jsx), [vue](../../packag
 
 ## Behavior
 
-Written in Gherkin in [load-more.feature](../../registry/components/load-more.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component.
+Written in Gherkin in [load-more.feature](../../registry/components/load-more.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component, and against the Jinja HTML wired by `behaviors/enhance.js`.
 
 ```gherkin
 Feature: LoadMore

@@ -15,7 +15,7 @@
   const undo = () => { countdown?.stop(); onundo?.(); };
 </script>
 
-<div {...rest} class={["jn-toast", className]} role="status">
+<div {...rest} class={["jn-toast", className]} role="status" data-duration={duration}>
   {#if open}
     <div class="jn-toast__box" bind:this={box}>
       <p class="jn-toast__message">{message}</p>

@@ -24,6 +24,7 @@ export function HoldButton({ duration = 1200, onConfirm, hint = "Press and hold 
       type="button"
       className={cx("jn-button", "jn-button--danger", "jn-hold", className)}
       data-state={state}
+      data-duration={duration}
       onPointerDown={event => { event.currentTarget.setPointerCapture?.(event.pointerId); h.start(); }}
       onPointerUp={() => h.cancel()}
       onPointerCancel={() => h.cancel()}

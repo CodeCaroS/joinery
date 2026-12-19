@@ -24,7 +24,7 @@ const undo = () => { stop(); emit("undo"); };
 </script>
 
 <template>
-  <div class="jn-toast" role="status">
+  <div class="jn-toast" role="status" :data-duration="duration">
     <div v-if="open" ref="box" class="jn-toast__box">
       <p class="jn-toast__message">{{ message }}</p>
       <button type="button" class="jn-toast__undo" @click="undo">{{ undoLabel }}</button>

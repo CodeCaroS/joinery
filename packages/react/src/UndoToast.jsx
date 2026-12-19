@@ -19,7 +19,7 @@ export function UndoToast({ open = false, message, undoLabel = "Undo", duration 
   }, [open, duration]);
   const undo = () => { countdown.current?.stop(); onUndo?.(); };
   return (
-    <div {...rest} className={cx("jn-toast", className)} role="status">
+    <div {...rest} className={cx("jn-toast", className)} role="status" data-duration={duration}>
       {open && (
         <div className="jn-toast__box" ref={box}>
           <p className="jn-toast__message">{message}</p>

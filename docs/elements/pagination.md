@@ -21,7 +21,7 @@ Feeds whose items change between loads: offsets shift and show doubles; use Load
 | React | `import { Pagination } from "@codecaros/joinery-react"` |
 | Vue | `import { Pagination } from "@codecaros/joinery-vue"` |
 | Svelte | `import { Pagination } from "@codecaros/joinery-svelte"` |
-| Jinja (Python) | `{% from "joinery/pagination.jinja" import Pagination %}` |
+| Jinja (Python) | `{% from "joinery/pagination.jinja" import Pagination %}`, behavior from `behaviors/auto.js` |
 | CSS | `@codecaros/joinery-core/css/components/pagination.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/Pagination.jsx), [vue](../../packages/vue/src/Pagination.vue), [svelte](../../packages/svelte/src/Pagination.svelte), [components/pagination.css](../../packages/core/css/components/pagination.css), [behavior](../../packages/core/behaviors/pages.js).
@@ -93,7 +93,7 @@ Source files: [react](../../packages/react/src/Pagination.jsx), [vue](../../pack
 
 ## Behavior
 
-Written in Gherkin in [pagination.feature](../../registry/components/pagination.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component.
+Written in Gherkin in [pagination.feature](../../registry/components/pagination.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component, and against the Jinja HTML wired by `behaviors/enhance.js`.
 
 ```gherkin
 Feature: Pagination
@@ -148,7 +148,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<nav class="jn-pagination" aria-label="Pages"><ul class="jn-pagination__list"><li><span class="jn-pagination__link" role="link" aria-disabled="true">Previous</span></li><li><button class="jn-pagination__link" aria-label="Page 1" aria-current="page" type="button">1</button></li><li><button class="jn-pagination__link" aria-label="Page 2" type="button">2</button></li><li><button class="jn-pagination__link" aria-label="Page 3" type="button">3</button></li><li><button class="jn-pagination__link" type="button">Next</button></li></ul></nav>
+<nav class="jn-pagination" aria-label="Pages"><ul class="jn-pagination__list"><li><span class="jn-pagination__link" role="link" aria-disabled="true">Previous</span></li><li><button class="jn-pagination__link" aria-label="Page 1" aria-current="page" type="button" data-page="1">1</button></li><li><button class="jn-pagination__link" aria-label="Page 2" type="button" data-page="2">2</button></li><li><button class="jn-pagination__link" aria-label="Page 3" type="button" data-page="3">3</button></li><li><button class="jn-pagination__link" type="button" data-page="2">Next</button></li></ul></nav>
 ```
 
 ## Sources

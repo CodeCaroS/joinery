@@ -12,6 +12,7 @@ export function SegmentedControl({ label, options, value, onChange, className, .
           key={option.value}
           type="button"
           className="jn-segmented__option"
+          data-value={option.value}
           aria-pressed={option.value === value ? "true" : "false"}
           onClick={() => onChange?.(option.value)}
         >{option.label}</button>

@@ -23,8 +23,8 @@ export function ConsentBanner({ id, title, text, purposes = [], privacyHref, tex
         {text}
         {privacyHref && <>{" "}<a className="jn-consent__link" href={safeHref(privacyHref)}>{t.privacy}</a></>}
       </p>
-      {choosing && (
-        <ul className="jn-consent__purposes" aria-label={t.purposes}>
+      {purposes.length > 0 && (
+        <ul className="jn-consent__purposes" aria-label={t.purposes} hidden={!choosing}>
           {purposes.map(p => (
             <li key={p.id}>
               <Checkbox id={`${id}-${p.id}`} label={p.label} hint={p.hint} checked={chosen.includes(p.id)} onChange={on => toggle(p.id, on)} />

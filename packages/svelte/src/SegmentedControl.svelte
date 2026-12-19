@@ -9,6 +9,7 @@
     <button
       type="button"
       class="jn-segmented__option"
+      data-value={option.value}
       aria-pressed={option.value === value ? "true" : "false"}
       onclick={() => { value = option.value; onchange?.(option.value); }}
     >{option.label}</button>

@@ -14,7 +14,7 @@
 {#snippet step(n, content, rel)}
   {#if off(n)}<span class="jn-pagination__link" role="link" aria-disabled="true">{content}</span>
   {:else if href}<a class="jn-pagination__link" {rel} href={url(n)}>{content}</a>
-  {:else}<button class="jn-pagination__link" type="button" onclick={() => onchange?.(n)}>{content}</button>{/if}
+  {:else}<button class="jn-pagination__link" type="button" data-page={n} onclick={() => onchange?.(n)}>{content}</button>{/if}
 {/snippet}
 
 <nav {...rest} class={["jn-pagination", className]} aria-label={t.label}>
@@ -25,7 +25,7 @@
         {#if item.gap}<span class="jn-pagination__gap" aria-hidden="true">…</span>
         {:else if href}<a class="jn-pagination__link" href={url(item.n)} aria-label={fill(t.page, { page: item.n })}
           aria-current={item.n === page ? "page" : undefined}>{item.n}</a>
-        {:else}<button class="jn-pagination__link" type="button" aria-label={fill(t.page, { page: item.n })}
+        {:else}<button class="jn-pagination__link" type="button" data-page={item.n} aria-label={fill(t.page, { page: item.n })}
           aria-current={item.n === page ? "page" : undefined} onclick={() => onchange?.(item.n)}>{item.n}</button>{/if}
       </li>
     {/each}

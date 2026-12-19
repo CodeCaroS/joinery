@@ -21,7 +21,7 @@ A handful of actions: show them as buttons. As the only way to an action: every 
 | React | `import { CommandMenu } from "@codecaros/joinery-react"` |
 | Vue | `import { CommandMenu } from "@codecaros/joinery-vue"` |
 | Svelte | `import { CommandMenu } from "@codecaros/joinery-svelte"` |
-| Jinja (Python) | `{% from "joinery/command-menu.jinja" import CommandMenu %}` |
+| Jinja (Python) | `{% from "joinery/command-menu.jinja" import CommandMenu %}`, behavior from `behaviors/auto.js` |
 | CSS | `@codecaros/joinery-core/css/components/dialog.css`, `@codecaros/joinery-core/css/keyboard.css`, `@codecaros/joinery-core/css/components/command-menu.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/CommandMenu.jsx), [vue](../../packages/vue/src/CommandMenu.vue), [svelte](../../packages/svelte/src/CommandMenu.svelte), [components/dialog.css](../../packages/core/css/components/dialog.css), [keyboard.css](../../packages/core/css/keyboard.css), [components/command-menu.css](../../packages/core/css/components/command-menu.css), [behavior](../../packages/core/behaviors/commands.js).
@@ -123,7 +123,7 @@ Source files: [react](../../packages/react/src/CommandMenu.jsx), [vue](../../pac
 
 ## Behavior
 
-Written in Gherkin in [command-menu.feature](../../registry/components/command-menu.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component.
+Written in Gherkin in [command-menu.feature](../../registry/components/command-menu.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component, and against the Jinja HTML wired by `behaviors/enhance.js`.
 
 ```gherkin
 Feature: CommandMenu
@@ -207,7 +207,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<dialog id="cmd" class="jn-dialog jn-command" aria-label="Commands"><input class="jn-command__input" type="text" role="combobox" aria-label="Commands" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list" aria-activedescendant="cmd-found" placeholder="Type a command" autocomplete="off" value=""><ul class="jn-command__list" id="cmd-list" role="listbox" aria-label="Commands"><li class="jn-command__option" id="cmd-found" role="option" aria-selected="true" aria-keyshortcuts="Control+2"><span class="jn-command__label">Show found text</span><kbd class="jn-kbd" aria-hidden="true">Ctrl+2</kbd></li><li class="jn-command__option" id="cmd-queue" role="option" aria-selected="false" aria-keyshortcuts="Control+1"><span class="jn-command__label">Open queue</span><kbd class="jn-kbd" aria-hidden="true">Ctrl+1</kbd></li><li class="jn-command__option" id="cmd-theme" role="option" aria-selected="false"><span class="jn-command__label">Switch theme</span></li></ul><p class="jn-command__footer" aria-hidden="true"><span>Run</span><kbd class="jn-kbd">Enter</kbd></p></dialog>
+<dialog id="cmd" class="jn-dialog jn-command" aria-label="Commands"><input class="jn-command__input" type="text" role="combobox" aria-label="Commands" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list" aria-activedescendant="cmd-found" placeholder="Type a command" autoComplete="off" value=""/><ul class="jn-command__list" id="cmd-list" role="listbox" aria-label="Commands"><li class="jn-command__option" id="cmd-found" role="option" aria-selected="true" data-id="found" data-keywords="results" aria-keyshortcuts="Control+2"><span class="jn-command__label">Show found text</span><kbd class="jn-kbd" aria-hidden="true">Ctrl+2</kbd></li><li class="jn-command__option" id="cmd-queue" role="option" aria-selected="false" data-id="queue" aria-keyshortcuts="Control+1"><span class="jn-command__label">Open queue</span><kbd class="jn-kbd" aria-hidden="true">Ctrl+1</kbd></li><li class="jn-command__option" id="cmd-theme" role="option" aria-selected="false" data-id="theme"><span class="jn-command__label">Switch theme</span></li></ul><p class="jn-command__footer" aria-hidden="true"><span>Run</span><kbd class="jn-kbd">Enter</kbd></p></dialog>
 ```
 
 ## Sources

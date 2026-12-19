@@ -6,7 +6,10 @@ import { createRoot } from "react-dom/client";
 import { createApp, h, reactive, nextTick } from "vue";
 import * as React from "@codecaros/joinery-react";
 import * as Vue from "@codecaros/joinery-vue";
+import { inject } from "vitest";
+import { enhance } from "@codecaros/joinery-core/behaviors/enhance.js";
 import { mountSvelte } from "./mount-svelte.svelte.js";
+import { jinjaKey } from "./jinja-key.js";
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -87,7 +90,39 @@ function mountVue(name, { props, text, child }, record, target) {
   };
 }
 
-export const FRAMEWORKS = { react: mountReact, vue: mountVue, svelte: mountSvelte };
+// Jinja: the HTML comes from the macros (rendered in Node by jinja-setup.js), the behavior from
+// enhance() in @codecaros/joinery-core/behaviors/enhance.js, the events from "joinery:<name>".
+const EVENTS = ["click", "confirm", "change", "close", "cancel", "run", "add", "retry", "remove", "more", "undo", "expire", "decide"];
+function mountJinja(name, example, record, target) {
+  const html = inject("jinja")[jinjaKey(name, example)];
+  if (html === undefined) throw new Error(`no Jinja rendering for ${name}; is it mounted by a "Given the ${name} with:" step?`);
+  target.innerHTML = html;
+  const state = { ...example.props };
+  const listeners = EVENTS.map(type => [`joinery:${type}`, event => {
+    let value = event.detail;
+    if (type === "add") value = value.map(f => f.name).join(", ");
+    if (type === "decide") value = value.join(", ");
+    if (type === "change") state[modelKey(state)] = value;
+    if (["confirm", "cancel", "run", "undo", "expire"].includes(type) && "open" in state) state.open = false;
+    if (type === "close") state.open = false;
+    record(type, value);
+  }]);
+  for (const [type, fn] of listeners) target.addEventListener(type, fn);
+  const enhanced = enhance(target);
+  const root = target.firstElementChild;
+  return {
+    // As a framework would get the whole state: a toast opened by the app gets its message with it.
+    set(key, value) {
+      state[key] = value;
+      if (key === "open" && value && state.message !== undefined) root.joinery?.set("message", state.message);
+      root.joinery?.set(key, value);
+    },
+    get: key => root.joinery?.get(key) ?? state[key],
+    destroy() { enhanced.destroy(); for (const [type, fn] of listeners) target.removeEventListener(type, fn); target.replaceChildren(); },
+  };
+}
+
+export const FRAMEWORKS = { react: mountReact, vue: mountVue, svelte: mountSvelte, jinja: mountJinja };
 
 export async function mountComponent(framework, name, example) {
   const target = document.createElement("div");

@@ -23,6 +23,7 @@
   type="button"
   class={["jn-button", "jn-button--danger", "jn-hold", className]}
   data-state={state}
+  data-duration={duration}
   onpointerdown={down}
   onpointerup={() => hold.cancel()}
   onpointercancel={() => hold.cancel()}

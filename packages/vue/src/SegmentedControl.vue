@@ -16,6 +16,7 @@ const emit = defineEmits(["update:modelValue"]);
       :key="option.value"
       type="button"
       class="jn-segmented__option"
+      :data-value="option.value"
       :aria-pressed="option.value === modelValue ? 'true' : 'false'"
       @click="emit('update:modelValue', option.value)"
     >{{ option.label }}</button>

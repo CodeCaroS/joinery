@@ -21,7 +21,7 @@ Under a second (show nothing), longer than ten seconds or with known progress (P
 | React | `import { Skeleton } from "@codecaros/joinery-react"` |
 | Vue | `import { Skeleton } from "@codecaros/joinery-vue"` |
 | Svelte | `import { Skeleton } from "@codecaros/joinery-svelte"` |
-| Jinja (Python) | `{% from "joinery/skeleton.jinja" import Skeleton %}` |
+| Jinja (Python) | `{% from "joinery/skeleton.jinja" import Skeleton %}`, behavior from `behaviors/auto.js` |
 | CSS | `@codecaros/joinery-core/css/components/skeleton.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/Skeleton.jsx), [vue](../../packages/vue/src/Skeleton.vue), [svelte](../../packages/svelte/src/Skeleton.svelte), [components/skeleton.css](../../packages/core/css/components/skeleton.css).
@@ -77,7 +77,7 @@ Source files: [react](../../packages/react/src/Skeleton.jsx), [vue](../../packag
 
 ## Behavior
 
-Written in Gherkin in [skeleton.feature](../../registry/components/skeleton.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component.
+Written in Gherkin in [skeleton.feature](../../registry/components/skeleton.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component, and against the Jinja HTML wired by `behaviors/enhance.js`.
 
 ```gherkin
 Feature: Skeleton

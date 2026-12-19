@@ -10,7 +10,7 @@
   "placeholder": placeholder, "autocomplete": "off", "value": ""}) }}>
 <ul class="jn-command__list" id="{{ id }}-list" role="listbox" aria-label="{{ label }}">
 {%- for command in shown -%}
-<li{{ jn_attrs({"class": "jn-command__option", "id": id ~ "-" ~ command.id, "role": "option", "aria-selected": "true" if loop.first else "false",
+<li{{ jn_attrs({"class": "jn-command__option", "id": id ~ "-" ~ command.id, "role": "option", "aria-selected": "true" if loop.first else "false", "data-id": command.id, "data-keywords": command.keywords | join(",") if command.keywords else none,
   "aria-keyshortcuts": jn_aria_key_shortcuts(command.shortcut, apple) if command.shortcut else none}) }}>
 <span class="jn-command__label">{{ command.label }}</span>
 {%- if command.shortcut %}<kbd class="jn-kbd" aria-hidden="true">{{ jn_format_shortcut(command.shortcut, apple) }}</kbd>{% endif -%}

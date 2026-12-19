@@ -1,7 +1,7 @@
 {#- Tooltip around one trigger (the call block: a button or link). shortcut is written with Mod; apple picks
     the Mac signs (the server can't know the platform, so say it, e.g. from the User-Agent). -#}
 {%- macro Tooltip(id, text, shortcut=none, apple=false, delay=none, skip=none, class_=none) -%}
-<span{{ jn_attrs(kwargs, {"class": jn_cx("jn-tooltip", class_)}) }}>{{ caller() if caller else "" }}<span{{ jn_attrs({"class": "jn-tooltip__bubble", "id": id, "role": "tooltip",
+<span{{ jn_attrs(kwargs, {"class": jn_cx("jn-tooltip", class_), "data-delay": delay, "data-skip": skip}) }}>{{ caller() if caller else "" }}<span{{ jn_attrs({"class": "jn-tooltip__bubble", "id": id, "role": "tooltip",
   "data-keyshortcuts": jn_aria_key_shortcuts(shortcut, apple) if shortcut else none}) }}>{{ text }}
 {%- if shortcut %}<kbd class="jn-kbd" aria-hidden="true">{{ jn_format_shortcut(shortcut, apple) }}</kbd>{% endif %}</span></span>
 {%- endmacro %}
