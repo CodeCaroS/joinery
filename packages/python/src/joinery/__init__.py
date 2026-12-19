@@ -41,6 +41,9 @@ GLOBALS = {
     "jn_order_commands": helpers.order_commands,
     "jn_layout_timeline": helpers.layout_timeline,
     "jn_highlight_lines": helpers.highlight_lines,
+    "jn_sort_rows": helpers.sort_rows,
+    "jn_cell_text": helpers.cell_text,
+    "jn_find_column": helpers.find_column,
     "jn_themes": THEMES,
 }
 

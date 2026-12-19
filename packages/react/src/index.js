@@ -35,6 +35,7 @@ export { Toast } from "./Toast.jsx";
 export { StatusMessage } from "./StatusMessage.jsx";
 export { CopyButton, COPY_TEXTS } from "./CopyButton.jsx";
 export { CodeBlock } from "./CodeBlock.jsx";
+export { Table } from "./Table.jsx";
 export { Card } from "./Card.jsx";
 export { FilterChips } from "./FilterChips.jsx";
 export { ActiveFilters } from "./ActiveFilters.jsx";

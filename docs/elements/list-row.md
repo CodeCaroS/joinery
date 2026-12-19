@@ -82,6 +82,7 @@ Sits inside a `<ul>` (the component renders the item, the page the list).
 - contains [ProgressLine](progress-line.md): While the item runs.
 - pairs with [Button](button.md): Small Buttons as row actions.
 - is an alternative to [Card](card.md): Card when people pick by picture, ListRow when they watch states.
+- is an alternative to [Table](table.md): ListRow for items with one main line; Table when fields are compared across rows.
 - is an alternative to [Timeline](timeline.md): A list when the order matters more than how events overlap in time.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-quiet`, `--jn-color-error`

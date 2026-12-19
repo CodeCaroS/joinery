@@ -70,6 +70,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [StatusMessage](elements/status-message.md) | A line next to what it is about, announced when its text changes: a result, or an error that needs action. |
 | [StatusTag](elements/status-tag.md) | A short state word in a thin frame: queued, running, failed, done. |
 | [Stepper](elements/stepper.md) | The steps of a wizard and where you are: a count line in words, then the steps in order, done ones checked, the current one marked. |
+| [Table](elements/table.md) | A real table for data people compare across rows: caption, header cells with scope, numbers right-aligned in tabular figures, optional sorting from the header, and a scrolling region on narrow screens. |
 | [TextField](elements/text-field.md) | A labelled input or textarea with an optional hint and error below. |
 | [ThemeSwitch](elements/theme-switch.md) | Light, dark or the system's setting, and the theme: applied to the page at once and remembered. |
 | [Timeline](elements/timeline.md) | Parallel lanes on one time axis, for example what a video says and what it only shows. Every event is a button that jumps to its start; overlapping events stack. |
@@ -322,3 +323,7 @@ Kinds: **standard** and **docs** are primary sources; **lexikon** entries are ch
 | mdn-input-range | docs | [MDN: <input type="range">](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/range) |
 | mdn-pre | docs | [MDN: <pre> element, preformatted text and its accessibility](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/pre) |
 | axe-scrollable-region-focusable | docs | [axe rule: scrollable regions must be reachable by keyboard](https://dequeuniversity.com/rules/axe/4.10/scrollable-region-focusable) |
+| apg-table-sortable | standard | [WAI-ARIA Authoring Practices: Sortable table example (aria-sort on the header, button inside)](https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/) |
+| wai-tables-caption | standard | [W3C WAI tutorial: Caption and summary for tables](https://www.w3.org/WAI/tutorials/tables/caption-summary/) |
+| wai-tables-headers | standard | [W3C WAI tutorial: Tables with two headers (scope col and row)](https://www.w3.org/WAI/tutorials/tables/two-headers/) |
+| html-table | standard | [HTML Living Standard: The table element](https://html.spec.whatwg.org/multipage/tables.html#the-table-element) |

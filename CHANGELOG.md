@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.28.0
+
+Table (closes #112).
+
+- `Table`: a real `<table>` with a caption, `<th scope="col">` and a row header per row, numbers right-aligned in tabular figures, and optional sorting. A sortable header holds a button and the sorted cell carries `aria-sort`, ascending first, then flipping. Sorting is shared (`behaviors/table.js`, and `sort_rows` in Python), so a `sort` prop renders the same order on the server. `enhance.js` sorts server-rendered tables and fires `joinery:sort`.
+- The wrapper is a focusable region named by the caption. It scrolls sideways when the table is wider than the screen, and cells don't wrap.
+
 ## 0.27.0
 
 Highlighted, multi-line code, and three fixes from phones (closes #105, #106, #107, #108).

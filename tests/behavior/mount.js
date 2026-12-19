@@ -28,6 +28,7 @@ export const decisions = (record, close) => ({
   onCopy: value => record("copy", value),
   onClear: () => record("clear"),
   onSeek: start => record("seek", start),
+  onSort: sort => record("sort", sort),
 });
 
 // An example's child is text or one element ({ tag, text }), e.g. the button a Tooltip describes.
@@ -95,7 +96,7 @@ function mountVue(name, { props, text, child }, record, target) {
 
 // Jinja: the HTML comes from the macros (rendered in Node by jinja-setup.js), the behavior from
 // enhance() in @codecaros/joinery-core/behaviors/enhance.js, the events from "joinery:<name>".
-const EVENTS = ["click", "confirm", "change", "close", "cancel", "run", "add", "retry", "remove", "more", "undo", "expire", "decide", "copy", "clear", "seek"];
+const EVENTS = ["click", "confirm", "change", "close", "cancel", "run", "add", "retry", "remove", "more", "undo", "expire", "decide", "copy", "clear", "seek", "sort"];
 function mountJinja(name, example, record, target) {
   const html = inject("jinja")[jinjaKey(name, example)];
   if (html === undefined) throw new Error(`no Jinja rendering for ${name}; is it mounted by a "Given the ${name} with:" step?`);

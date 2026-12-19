@@ -337,6 +337,13 @@ export const steps = [
     expect(getComputedStyle(first, "::before").content).toMatch(/counter/);
     expect(code.textContent.startsWith("1")).toBe(false);
   }],
+  [/^the column "(.+)" is (sorted (ascending|descending)|not sorted)$/, async (w, name, _, direction) => {
+    const head = expect.element(byRole(w, "columnheader", name));
+    await (direction ? head.toHaveAttribute("aria-sort", direction) : head.not.toHaveAttribute("aria-sort"));
+  }],
+  [/^the table "(.+)" starts with "(.+)"$/, async (w, name, text) => {
+    await expect.poll(() => el(w, "table", name).tBodies[0].rows[0].cells[0].textContent).toBe(text);
+  }],
   [/^there is a banner$/, async w => { expect(w.mounted.target.querySelector("header")).not.toBe(null); }],
   [/^no other link is marked as the current page$/, async w => {
     expect(w.mounted.target.querySelectorAll("[aria-current]")).toHaveLength(1);
