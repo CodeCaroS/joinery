@@ -57,6 +57,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [ListSummary](elements/list-summary.md) | One line of counts for a whole list, with an optional note such as the time left. |
 | [LoadMore](elements/load-more.md) | How many items are shown, and a button for the next batch. Works with or without a known total. |
 | [Mark](elements/mark.md) | The highlighter. Marks the one thing on a screen a reader must not miss. |
+| [Menu](elements/menu.md) | A button that opens a list of actions (APG menu button) with groups, separators, shortcuts and destructive items; the same list as a context menu on a right click or a long press. |
 | [NavRail](elements/nav-rail.md) | A narrow vertical column of three to seven top-level destinations, each with a visible label. |
 | [Pagination](elements/pagination.md) | Previous, numbered pages with gaps, next. Links when pages have URLs, buttons otherwise. |
 | [Popover](elements/popover.md) | A button and a non-modal layer on the native Popover API. The page stays usable; Escape or a click beside it closes it. |
@@ -327,3 +328,7 @@ Kinds: **standard** and **docs** are primary sources; **lexikon** entries are ch
 | wai-tables-caption | standard | [W3C WAI tutorial: Caption and summary for tables](https://www.w3.org/WAI/tutorials/tables/caption-summary/) |
 | wai-tables-headers | standard | [W3C WAI tutorial: Tables with two headers (scope col and row)](https://www.w3.org/WAI/tutorials/tables/two-headers/) |
 | html-table | standard | [HTML Living Standard: The table element](https://html.spec.whatwg.org/multipage/tables.html#the-table-element) |
+| apg-menu-button | standard | [WAI-ARIA Authoring Practices: Menu Button pattern](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/) |
+| apg-menu | standard | [WAI-ARIA Authoring Practices: Menu and Menubar pattern (keyboard, typeahead, groups, separators)](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/) |
+| nng-contextual-menus | docs | [Nielsen Norman Group: Contextual Menus, guidelines](https://www.nngroup.com/articles/contextual-menus-guidelines/) |
+| lexikon-dropdown | lexikon | [Lexikon entry Dropdown, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Dropdown.md) |

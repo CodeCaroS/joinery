@@ -29,6 +29,7 @@ export { default as ConsentBanner } from "./ConsentBanner.svelte";
 export { default as ThemeSwitch } from "./ThemeSwitch.svelte";
 export { default as Badge } from "./Badge.svelte";
 export { default as Drawer } from "./Drawer.svelte";
+export { default as Menu } from "./Menu.svelte";
 export { default as Popover } from "./Popover.svelte";
 export { default as Select } from "./Select.svelte";
 export { default as Toast } from "./Toast.svelte";

@@ -53,6 +53,7 @@ flowchart LR
     list_summary[ListSummary]
     load_more[LoadMore]
     mark[Mark]
+    menu[Menu]
     nav_rail[NavRail]
     pagination[Pagination]
     popover[Popover]
@@ -173,6 +174,9 @@ flowchart LR
   list_summary -- pairs-with --> status_message
   load_more -- implements --> long_lists
   load_more -- contains --> button
+  menu -- contains --> button
+  menu -- alternative-to --> select
+  menu -- alternative-to --> command_menu
   nav_rail -- implements --> navigation_rail
   pagination -- implements --> long_lists
   pagination -- alternative-to --> load_more
@@ -369,6 +373,13 @@ flowchart LR
   load_more -.-> typography
   mark -.-> color
   mark -.-> radius
+  menu -.-> color
+  menu -.-> focus
+  menu -.-> motion
+  menu -.-> radius
+  menu -.-> sizing
+  menu -.-> space
+  menu -.-> typography
   nav_rail -.-> color
   nav_rail -.-> radius
   nav_rail -.-> sizing
@@ -572,6 +583,9 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [ListSummary](elements/list-summary.md) | pairs-with | [StatusMessage](elements/status-message.md) | The summary shows the state, the message announces a result. |
 | [LoadMore](elements/load-more.md) | implements | [Long lists](elements/long-lists.md) | The load-more way; the feed variant adds role=feed and aria-busy on the list. |
 | [LoadMore](elements/load-more.md) | contains | [Button](elements/button.md) | A secondary Button with the loading state. |
+| [Menu](elements/menu.md) | contains | [Button](elements/button.md) | The trigger is a Button with popovertarget. |
+| [Menu](elements/menu.md) | alternative-to | [Select](elements/select.md) | Select picks a value that stays shown; Menu runs an action and closes. |
+| [Menu](elements/menu.md) | alternative-to | [CommandMenu](elements/command-menu.md) | CommandMenu searches many commands; Menu lists a few for one thing. |
 | [NavRail](elements/nav-rail.md) | implements | [Navigation rail](elements/navigation-rail.md) |  |
 | [Pagination](elements/pagination.md) | implements | [Long lists](elements/long-lists.md) | The numbered-pages way. |
 | [Pagination](elements/pagination.md) | alternative-to | [LoadMore](elements/load-more.md) | Pages to find and compare; LoadMore to keep reading. |
@@ -668,6 +682,7 @@ Which component uses which foundation, and through how many tokens.
 | [ListSummary](elements/list-summary.md) |  |  | 2 |  |  |  |  |  |  |  |  |  | 2 | 2 |
 | [LoadMore](elements/load-more.md) |  |  | 5 |  |  |  |  |  | 4 | 1 |  | 3 | 3 | 3 |
 | [Mark](elements/mark.md) |  |  | 3 |  |  |  |  |  |  | 1 |  |  |  |  |
+| [Menu](elements/menu.md) |  |  | 9 |  | 1 |  |  |  | 4 | 1 |  | 3 | 4 | 3 |
 | [NavRail](elements/nav-rail.md) |  |  | 4 |  |  |  |  |  |  | 2 |  | 1 | 2 | 3 |
 | [Pagination](elements/pagination.md) |  |  | 3 |  |  |  |  |  |  | 1 |  | 2 | 2 | 1 |
 | [Popover](elements/popover.md) |  |  | 6 |  |  |  |  |  | 4 | 1 |  | 3 | 3 | 3 |

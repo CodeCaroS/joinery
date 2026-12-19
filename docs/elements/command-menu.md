@@ -82,6 +82,7 @@ Source files: [react](../../packages/react/src/CommandMenu.jsx), [vue](../../pac
 - is constrained by [Elevation and surfaces](elevation.md): Concentric option corners, masked list edges.
 - extends [Dialog](dialog.md): Same native modal and backdrop; replaces title and footer with the search field, the list and a key hint.
 - implements [Instant feedback](instant-feedback.md): The list filters on every keystroke.
+- is an alternative to [Menu](menu.md): CommandMenu searches many commands; Menu lists a few for one thing.
 - pairs with [Tooltip](tooltip.md): Both teach shortcuts: the tooltip where the action lives, the menu for all of them.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-edge`, `--jn-color-raised`, `--jn-color-ink`, `--jn-color-paper`, `--jn-color-quiet`, `--jn-color-line`, `--jn-color-soft`, `--jn-color-accent`
