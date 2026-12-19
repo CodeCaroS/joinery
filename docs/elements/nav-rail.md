@@ -60,7 +60,9 @@ Source files: [react](../../packages/react/src/NavRail.jsx), [vue](../../package
 
 ## Relations
 
+- is constrained by [Icons](icons.md): Rail icons: size and stroke, bold on the current item.
 - is constrained by [Keyboard and access](keyboard.md): Plain links in reading order; the current one has aria-current="page".
+- is constrained by [Layout and viewport](layout.md): Rail from medium windows up.
 - implements [Navigation rail](navigation-rail.md)
 - is constrained by [Thumb zone](thumb-zone.md): On phones the rail becomes a bottom bar of at most five items (planned component).
 - uses foundation [Base](base.md) via its base styles
@@ -68,7 +70,7 @@ Source files: [react](../../packages/react/src/NavRail.jsx), [vue](../../package
 - uses foundation [Radius](radius.md) via `--jn-radius-l`, `--jn-radius-round`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`
 - uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`
-- uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`
+- uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`, `--jn-text-m`
 
 ## Tokens
 
@@ -77,7 +79,7 @@ Source files: [react](../../packages/react/src/NavRail.jsx), [vue](../../package
 | `--jn-space-2` | `8px` |
 | `--jn-space-1` | `4px` |
 | `--jn-size-target` | `44px` |
-| `--jn-text-s` | `14px` |
+| `--jn-text-s` | `0.875rem` |
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2 |
 | `--jn-radius-l` | `8px` |
 | `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee |
@@ -85,6 +87,8 @@ Source files: [react](../../packages/react/src/NavRail.jsx), [vue](../../package
 | `--jn-weight-bold` | `700` |
 | `--jn-radius-round` | `999px` |
 | `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d |
+| `--jn-icon-size` | `1.25em` |
+| `--jn-text-m` | `1rem` |
 
 ## Behavior
 
@@ -135,7 +139,7 @@ Every example is rendered by React, Vue and Svelte in `tests/parity.test.js` and
 
 ## Sources
 
-- <a id="source-lexikon-navigation-rail"></a>**lexikon-navigation-rail** (lexikon): [Lexikon entry Navigation Rail (added in PR #36)](https://github.com/CodeCaroS/lexikon/pull/36)
+- <a id="source-lexikon-navigation-rail"></a>**lexikon-navigation-rail** (lexikon): [Lexikon entry Navigation Rail, after Android Developers and Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Navigation%20Rail.md)
 - <a id="source-material-nav-rail"></a>**material-nav-rail** (docs): [Material Design 3: Navigation rail](https://m3.material.io/components/navigation-rail/overview)
 - <a id="source-lead-sidebar"></a>**lead-sidebar** (lead): [Video: build a sidebar right (two levels, shrink to a rail first, second signal for the active item)](https://vm.tiktok.com/YGWnxQN6p/)
 - <a id="source-wcag-use-of-color"></a>**wcag-use-of-color** (standard): [WCAG 2.2 SC 1.4.1 Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)

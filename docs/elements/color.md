@@ -26,7 +26,9 @@ Two themes, plain and blue, each with a light and a dark side. The page stays wh
 | `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee |
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2 |
 | `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c |
+| `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f |
 | `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24 |
+| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2e3033 |
 | `--jn-color-marker` | plain #ffe14d / #ffe14d, blue #a8dadc / #a8dadc |
 | `--jn-color-marker-text` | plain #111111 / #111111, blue #1d3557 / #1d3557 |
 | `--jn-color-marker-edge` | plain transparent / transparent, blue #e63946 / #e63946 |

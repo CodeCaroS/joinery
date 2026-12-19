@@ -78,14 +78,15 @@ Source files: [react](../../packages/react/src/CommandMenu.jsx), [vue](../../pac
 
 ## Relations
 
+- is constrained by [Elevation and surfaces](elevation.md): Concentric option corners, masked list edges.
 - extends [Dialog](dialog.md): Same native modal and backdrop; replaces title and footer with the search field, the list and a key hint.
 - implements [Instant feedback](instant-feedback.md): The list filters on every keystroke.
 - pairs with [Tooltip](tooltip.md): Both teach shortcuts: the tooltip where the action lives, the menu for all of them.
 - uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-paper`, `--jn-color-ink`, `--jn-color-quiet`, `--jn-color-soft`, `--jn-color-accent`
+- uses foundation [Color](color.md) via `--jn-color-edge`, `--jn-color-raised`, `--jn-color-ink`, `--jn-color-paper`, `--jn-color-quiet`, `--jn-color-line`, `--jn-color-soft`, `--jn-color-accent`
 - uses foundation [Focus](focus.md) via `--jn-focus-width`
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-enter`
-- uses foundation [Radius](radius.md) via `--jn-radius-l`, `--jn-radius-s`
+- uses foundation [Radius](radius.md) via `--jn-radius-l`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-line`
 - uses foundation [Space](space.md) via `--jn-space-3`, `--jn-space-4`, `--jn-space-6`, `--jn-space-2`, `--jn-space-5`
 - uses foundation [Typography](typography.md) via `--jn-text-l`, `--jn-leading-tight`, `--jn-text-s`, `--jn-weight-bold`
@@ -96,24 +97,25 @@ Source files: [react](../../packages/react/src/CommandMenu.jsx), [vue](../../pac
 |---|---|
 | `--jn-space-3` | `16px` |
 | `--jn-space-4` | `24px` |
-| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c |
+| `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f |
 | `--jn-radius-l` | `8px` |
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417 |
+| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2e3033 |
 | `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee |
 | `--jn-space-6` | `48px` |
 | `--jn-motion-fast` | `120ms` |
 | `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
 | `--jn-motion-enter` | `0.97` |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417 |
 | `--jn-space-2` | `8px` |
-| `--jn-text-l` | `22px` |
+| `--jn-text-l` | `1.375rem` |
 | `--jn-leading-tight` | `1.1` |
 | `--jn-space-5` | `32px` |
-| `--jn-text-s` | `14px` |
+| `--jn-text-s` | `0.875rem` |
 | `--jn-weight-bold` | `700` |
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2 |
 | `--jn-size-target` | `44px` |
+| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c |
 | `--jn-focus-width` | `3px` |
-| `--jn-radius-s` | `3px` |
 | `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24 |
 | `--jn-size-line` | `4px` |
 | `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d |

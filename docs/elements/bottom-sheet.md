@@ -73,10 +73,12 @@ Source files: [react](../../packages/react/src/BottomSheet.jsx), [vue](../../pac
 
 ## Relations
 
+- is constrained by [Elevation and surfaces](elevation.md): Raised surface, bar on the same surface.
+- is constrained by [Layout and viewport](layout.md): dvh height, safe area, contained scrolling.
 - extends [Dialog](dialog.md): Same native modal; slides up from the bottom instead of scaling in, adds a drag bar and a close button.
 - implements [Thumb zone](thumb-zone.md): Its actions sit low on small screens; check the thumb zone rules before relying on that.
 - uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-paper`, `--jn-color-ink`, `--jn-color-soft`
+- uses foundation [Color](color.md) via `--jn-color-edge`, `--jn-color-raised`, `--jn-color-ink`, `--jn-color-paper`, `--jn-color-line`, `--jn-color-soft`
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-enter`, `--jn-motion-slow`
 - uses foundation [Radius](radius.md) via `--jn-radius-l`, `--jn-radius-round`, `--jn-radius-m`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`
@@ -89,21 +91,23 @@ Source files: [react](../../packages/react/src/BottomSheet.jsx), [vue](../../pac
 |---|---|
 | `--jn-space-3` | `16px` |
 | `--jn-space-4` | `24px` |
-| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c |
+| `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f |
 | `--jn-radius-l` | `8px` |
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417 |
+| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2e3033 |
 | `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee |
 | `--jn-space-6` | `48px` |
 | `--jn-motion-fast` | `120ms` |
 | `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
 | `--jn-motion-enter` | `0.97` |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417 |
 | `--jn-space-2` | `8px` |
-| `--jn-text-l` | `22px` |
+| `--jn-text-l` | `1.375rem` |
 | `--jn-leading-tight` | `1.1` |
 | `--jn-space-5` | `32px` |
 | `--jn-motion-slow` | `400ms` |
 | `--jn-space-1` | `4px` |
 | `--jn-radius-round` | `999px` |
+| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c |
 | `--jn-size-target` | `44px` |
 | `--jn-radius-m` | `6px` |
 | `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24 |

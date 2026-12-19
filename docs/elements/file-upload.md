@@ -108,7 +108,7 @@ Source files: [react](../../packages/react/src/FileUpload.jsx), [vue](../../pack
 | `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
 | `--jn-space-1` | `4px` |
 | `--jn-space-2` | `8px` |
-| `--jn-text-s` | `14px` |
+| `--jn-text-s` | `0.875rem` |
 | `--jn-weight-bold` | `700` |
 | `--jn-leading-body` | `1.55` |
 | `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c |

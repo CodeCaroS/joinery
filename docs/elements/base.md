@@ -18,7 +18,7 @@ The few page-wide rules every component relies on: font, background, box sizing,
 
 | Token | Value |
 |---|---|
-| `--jn-text-m` | `16px` |
+| `--jn-text-m` | `1rem` |
 | `--jn-leading-body` | `1.55` |
 | `--jn-font-sans` | `system-ui, -apple-system, "Segoe UI", sans-serif` |
 | `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417 |

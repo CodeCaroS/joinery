@@ -12,8 +12,11 @@ flowchart LR
     anti_patterns[(Anti-patterns)]
     base[(Base)]
     color[(Color)]
+    elevation[(Elevation and surfaces)]
     focus[(Focus)]
+    icons[(Icons)]
     keyboard[(Keyboard and access)]
+    layout[(Layout and viewport)]
     motion[(Motion)]
     radius[(Radius)]
     sizing[(Sizing)]
@@ -58,11 +61,17 @@ flowchart LR
   anti_patterns -- constrains --> stat_tile
   anti_patterns -- constrains --> disclosure
   anti_patterns -- constrains --> dialog
+  elevation -- constrains --> dialog
+  elevation -- constrains --> command_menu
+  elevation -- constrains --> bottom_sheet
+  icons -- constrains --> nav_rail
   keyboard -- constrains --> dialog
   keyboard -- constrains --> segmented_control
   keyboard -- constrains --> hold_button
   keyboard -- constrains --> disclosure
   keyboard -- constrains --> nav_rail
+  layout -- constrains --> nav_rail
+  layout -- constrains --> bottom_sheet
   bottom_sheet -- extends --> dialog
   bottom_sheet -- implements --> thumb_zone
   checkbox -- alternative-to --> toggle_switch
@@ -243,11 +252,17 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [Anti-patterns](elements/anti-patterns.md) | constrains | [StatTile](elements/stat-tile.md) | No box: tiles are set apart by space; the flag is a line under the tile. |
 | [Anti-patterns](elements/anti-patterns.md) | constrains | [Disclosure](elements/disclosure.md) | Its lines are the only separation between items, so they stay. |
 | [Anti-patterns](elements/anti-patterns.md) | constrains | [Dialog](elements/dialog.md) | Keeps its border: it is a layer above the page. |
+| [Elevation and surfaces](elements/elevation.md) | constrains | [Dialog](elements/dialog.md) | Raised surface, alpha edge. |
+| [Elevation and surfaces](elements/elevation.md) | constrains | [CommandMenu](elements/command-menu.md) | Concentric option corners, masked list edges. |
+| [Elevation and surfaces](elements/elevation.md) | constrains | [BottomSheet](elements/bottom-sheet.md) | Raised surface, bar on the same surface. |
+| [Icons](elements/icons.md) | constrains | [NavRail](elements/nav-rail.md) | Rail icons: size and stroke, bold on the current item. |
 | [Keyboard and access](elements/keyboard.md) | constrains | [Dialog](elements/dialog.md) | Focus moves into the dialog on open and back to the opener on close; Escape closes. |
 | [Keyboard and access](elements/keyboard.md) | constrains | [SegmentedControl](elements/segmented-control.md) | Each option is a button in the tab order: Tab moves between them, Space and Enter choose. |
 | [Keyboard and access](elements/keyboard.md) | constrains | [HoldButton](elements/hold-button.md) | Holding Space or Enter does what holding the pointer does; letting go or losing focus cancels. |
 | [Keyboard and access](elements/keyboard.md) | constrains | [Disclosure](elements/disclosure.md) | The summary is focusable; Enter and Space open and close it. |
 | [Keyboard and access](elements/keyboard.md) | constrains | [NavRail](elements/nav-rail.md) | Plain links in reading order; the current one has aria-current="page". |
+| [Layout and viewport](elements/layout.md) | constrains | [NavRail](elements/nav-rail.md) | Rail from medium windows up. |
+| [Layout and viewport](elements/layout.md) | constrains | [BottomSheet](elements/bottom-sheet.md) | dvh height, safe area, contained scrolling. |
 | [BottomSheet](elements/bottom-sheet.md) | extends | [Dialog](elements/dialog.md) | Same native modal; slides up from the bottom instead of scaling in, adds a drag bar and a close button. |
 | [BottomSheet](elements/bottom-sheet.md) | implements | [Thumb zone](elements/thumb-zone.md) | Its actions sit low on small screens; check the thumb zone rules before relying on that. |
 | [Checkbox](elements/checkbox.md) | alternative-to | [ToggleSwitch](elements/toggle-switch.md) | Checkbox for choices sent with a form, switch for settings that act at once. |
@@ -303,26 +318,26 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 
 Which component uses which foundation, and through how many tokens.
 
-| Component | Anti-patterns | Color | Focus | Keyboard and access | Motion | Radius | Sizing | Space | Typography |
-|---|---|---|---|---|---|---|---|---|---|
-| [BottomSheet](elements/bottom-sheet.md) |  | 4 |  |  | 4 | 3 | 1 | 6 | 2 |
-| [Button](elements/button.md) |  | 4 |  |  | 4 | 1 | 2 | 2 | 2 |
-| [Checkbox](elements/checkbox.md) |  | 3 |  |  |  |  | 1 | 2 | 2 |
-| [CommandMenu](elements/command-menu.md) |  | 6 | 1 |  | 3 | 2 | 2 | 5 | 4 |
-| [ConfirmDialog](elements/confirm-dialog.md) |  | 3 |  |  | 3 | 1 |  | 5 | 2 |
-| [Dialog](elements/dialog.md) |  | 3 |  |  | 3 | 1 |  | 5 | 2 |
-| [Disclosure](elements/disclosure.md) |  | 1 |  |  | 2 |  | 1 | 2 | 1 |
-| [EmptyState](elements/empty-state.md) |  | 1 |  |  |  |  |  | 3 | 3 |
-| [FileUpload](elements/file-upload.md) |  | 8 | 2 |  | 4 | 4 | 2 | 5 | 4 |
-| [HoldButton](elements/hold-button.md) |  | 4 |  |  | 5 | 1 | 2 | 2 | 2 |
-| [LoadMore](elements/load-more.md) |  | 5 |  |  | 4 | 1 | 2 | 2 | 2 |
-| [Mark](elements/mark.md) |  | 3 |  |  |  | 1 |  |  |  |
-| [NavRail](elements/nav-rail.md) |  | 4 |  |  |  | 2 | 1 | 2 | 2 |
-| [Pagination](elements/pagination.md) |  | 3 |  |  |  | 1 | 2 | 2 | 1 |
-| [ProgressLine](elements/progress-line.md) |  | 2 |  |  | 2 | 1 | 1 |  |  |
-| [SegmentedControl](elements/segmented-control.md) |  | 4 |  |  | 3 | 1 | 1 | 2 | 2 |
-| [StatTile](elements/stat-tile.md) |  | 2 |  |  |  |  | 1 | 2 | 4 |
-| [StatusTag](elements/status-tag.md) |  | 5 |  |  |  | 2 |  | 2 | 3 |
-| [TextField](elements/text-field.md) |  | 4 |  |  | 2 | 1 | 1 | 3 | 3 |
-| [ToggleSwitch](elements/toggle-switch.md) |  | 4 |  |  | 2 | 1 | 2 | 3 |  |
-| [Tooltip](elements/tooltip.md) |  | 3 |  |  | 3 | 1 |  | 2 | 3 |
+| Component | Anti-patterns | Color | Elevation and surfaces | Focus | Icons | Keyboard and access | Layout and viewport | Motion | Radius | Sizing | Space | Typography |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| [BottomSheet](elements/bottom-sheet.md) |  | 6 |  |  |  |  |  | 4 | 3 | 1 | 6 | 2 |
+| [Button](elements/button.md) |  | 4 |  |  |  |  |  | 4 | 1 | 2 | 2 | 2 |
+| [Checkbox](elements/checkbox.md) |  | 3 |  |  |  |  |  |  |  | 1 | 2 | 2 |
+| [CommandMenu](elements/command-menu.md) |  | 8 |  | 1 |  |  |  | 3 | 1 | 2 | 5 | 4 |
+| [ConfirmDialog](elements/confirm-dialog.md) |  | 4 |  |  |  |  |  | 3 | 1 |  | 5 | 2 |
+| [Dialog](elements/dialog.md) |  | 4 |  |  |  |  |  | 3 | 1 |  | 5 | 2 |
+| [Disclosure](elements/disclosure.md) |  | 1 |  |  |  |  |  | 2 |  | 1 | 2 | 1 |
+| [EmptyState](elements/empty-state.md) |  | 1 |  |  |  |  |  |  |  |  | 3 | 3 |
+| [FileUpload](elements/file-upload.md) |  | 8 |  | 2 |  |  |  | 4 | 4 | 2 | 5 | 4 |
+| [HoldButton](elements/hold-button.md) |  | 4 |  |  |  |  |  | 5 | 1 | 2 | 2 | 2 |
+| [LoadMore](elements/load-more.md) |  | 5 |  |  |  |  |  | 4 | 1 | 2 | 2 | 2 |
+| [Mark](elements/mark.md) |  | 3 |  |  |  |  |  |  | 1 |  |  |  |
+| [NavRail](elements/nav-rail.md) |  | 4 |  |  |  |  |  |  | 2 | 1 | 2 | 3 |
+| [Pagination](elements/pagination.md) |  | 3 |  |  |  |  |  |  | 1 | 2 | 2 | 1 |
+| [ProgressLine](elements/progress-line.md) |  | 2 |  |  |  |  |  | 2 | 1 | 1 |  |  |
+| [SegmentedControl](elements/segmented-control.md) |  | 4 |  |  |  |  |  | 3 | 1 | 1 | 2 | 2 |
+| [StatTile](elements/stat-tile.md) |  | 2 |  |  |  |  |  |  |  | 1 | 2 | 4 |
+| [StatusTag](elements/status-tag.md) |  | 5 |  |  |  |  |  |  | 2 |  | 2 | 3 |
+| [TextField](elements/text-field.md) |  | 4 |  |  |  |  |  | 2 | 1 | 1 | 3 | 3 |
+| [ToggleSwitch](elements/toggle-switch.md) |  | 4 |  |  |  |  |  | 2 | 1 | 2 | 3 |  |
+| [Tooltip](elements/tooltip.md) |  | 3 |  |  |  |  |  | 3 | 1 |  | 2 | 3 |

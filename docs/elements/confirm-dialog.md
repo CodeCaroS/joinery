@@ -85,7 +85,7 @@ Source files: [react](../../packages/react/src/ConfirmDialog.jsx), [vue](../../p
 - is an alternative to [HoldButton](hold-button.md): HoldButton when one rare destructive button needs friction without a dialog; ConfirmDialog when the consequence needs words.
 - is an alternative to [Undo instead of asking](undo.md): Undo instead of asking for anything frequent or reversible; keep Undo after a confirmation too.
 - uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-paper`, `--jn-color-ink`
+- uses foundation [Color](color.md) via `--jn-color-edge`, `--jn-color-raised`, `--jn-color-ink`, `--jn-color-paper`
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-enter`
 - uses foundation [Radius](radius.md) via `--jn-radius-l`
 - uses foundation [Space](space.md) via `--jn-space-3`, `--jn-space-4`, `--jn-space-6`, `--jn-space-2`, `--jn-space-5`
@@ -97,16 +97,17 @@ Source files: [react](../../packages/react/src/ConfirmDialog.jsx), [vue](../../p
 |---|---|
 | `--jn-space-3` | `16px` |
 | `--jn-space-4` | `24px` |
-| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c |
+| `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f |
 | `--jn-radius-l` | `8px` |
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417 |
+| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2e3033 |
 | `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee |
 | `--jn-space-6` | `48px` |
 | `--jn-motion-fast` | `120ms` |
 | `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
 | `--jn-motion-enter` | `0.97` |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417 |
 | `--jn-space-2` | `8px` |
-| `--jn-text-l` | `22px` |
+| `--jn-text-l` | `1.375rem` |
 | `--jn-leading-tight` | `1.1` |
 | `--jn-space-5` | `32px` |
 

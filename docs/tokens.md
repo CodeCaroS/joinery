@@ -10,11 +10,13 @@ One accent, and it means one thing. In the plain theme that is the yellow marker
 
 | Token | plain | blue | Used by | Description |
 |---|---|---|---|---|
-| `--jn-color-paper` | `#ffffff` / `#121212` | `#ffffff` / `#121417` | [Base](elements/base.md), [Color](elements/color.md), [BottomSheet](elements/bottom-sheet.md), [Button](elements/button.md), [CommandMenu](elements/command-menu.md), [ConfirmDialog](elements/confirm-dialog.md), [Dialog](elements/dialog.md), [FileUpload](elements/file-upload.md), [HoldButton](elements/hold-button.md), [LoadMore](elements/load-more.md), [TextField](elements/text-field.md), [ToggleSwitch](elements/toggle-switch.md), [Tooltip](elements/tooltip.md) | Page background. Always white or neutral dark, never tinted. |
-| `--jn-color-ink` | `#111111` / `#ededed` | `#1d3557` / `#f1faee` | [Base](elements/base.md), [Color](elements/color.md), [BottomSheet](elements/bottom-sheet.md), [Button](elements/button.md), [CommandMenu](elements/command-menu.md), [ConfirmDialog](elements/confirm-dialog.md), [Dialog](elements/dialog.md), [FileUpload](elements/file-upload.md), [HoldButton](elements/hold-button.md), [LoadMore](elements/load-more.md), [NavRail](elements/nav-rail.md), [TextField](elements/text-field.md), [Tooltip](elements/tooltip.md) | Main text, primary buttons, focus ring. |
-| `--jn-color-quiet` | `#5c5c5c` / `#a8a8a8` | `#4f6b82` / `#a3b8c2` | [Base](elements/base.md), [Color](elements/color.md), [Keyboard and access](elements/keyboard.md), [Checkbox](elements/checkbox.md), [CommandMenu](elements/command-menu.md), [EmptyState](elements/empty-state.md), [FileUpload](elements/file-upload.md), [LoadMore](elements/load-more.md), [NavRail](elements/nav-rail.md), [Pagination](elements/pagination.md), [SegmentedControl](elements/segmented-control.md), [StatTile](elements/stat-tile.md), [StatusTag](elements/status-tag.md), [TextField](elements/text-field.md), [ToggleSwitch](elements/toggle-switch.md), [Tooltip](elements/tooltip.md) | Secondary text: hints, meta data, inactive tabs. Passes 4.5:1 on paper and soft. |
-| `--jn-color-line` | `#dedede` / `#333333` | `#dce6ea` / `#2b343c` | [Color](elements/color.md), [BottomSheet](elements/bottom-sheet.md), [CommandMenu](elements/command-menu.md), [ConfirmDialog](elements/confirm-dialog.md), [Dialog](elements/dialog.md), [Disclosure](elements/disclosure.md), [FileUpload](elements/file-upload.md), [SegmentedControl](elements/segmented-control.md), [StatusTag](elements/status-tag.md) | Borders and dividers. Decorative only, never the only signal of a state. |
+| `--jn-color-paper` | `#ffffff` / `#121212` | `#ffffff` / `#121417` | [Base](elements/base.md), [Color](elements/color.md), [Typography](elements/typography.md), [BottomSheet](elements/bottom-sheet.md), [Button](elements/button.md), [CommandMenu](elements/command-menu.md), [ConfirmDialog](elements/confirm-dialog.md), [Dialog](elements/dialog.md), [FileUpload](elements/file-upload.md), [HoldButton](elements/hold-button.md), [LoadMore](elements/load-more.md), [TextField](elements/text-field.md), [ToggleSwitch](elements/toggle-switch.md), [Tooltip](elements/tooltip.md) | Page background. Always white or neutral dark, never tinted. |
+| `--jn-color-ink` | `#111111` / `#ededed` | `#1d3557` / `#f1faee` | [Base](elements/base.md), [Color](elements/color.md), [Typography](elements/typography.md), [BottomSheet](elements/bottom-sheet.md), [Button](elements/button.md), [CommandMenu](elements/command-menu.md), [ConfirmDialog](elements/confirm-dialog.md), [Dialog](elements/dialog.md), [FileUpload](elements/file-upload.md), [HoldButton](elements/hold-button.md), [LoadMore](elements/load-more.md), [NavRail](elements/nav-rail.md), [TextField](elements/text-field.md), [Tooltip](elements/tooltip.md) | Main text, primary buttons, focus ring. |
+| `--jn-color-quiet` | `#5c5c5c` / `#a8a8a8` | `#4f6b82` / `#a3b8c2` | [Base](elements/base.md), [Color](elements/color.md), [Keyboard and access](elements/keyboard.md), [Typography](elements/typography.md), [Checkbox](elements/checkbox.md), [CommandMenu](elements/command-menu.md), [EmptyState](elements/empty-state.md), [FileUpload](elements/file-upload.md), [LoadMore](elements/load-more.md), [NavRail](elements/nav-rail.md), [Pagination](elements/pagination.md), [SegmentedControl](elements/segmented-control.md), [StatTile](elements/stat-tile.md), [StatusTag](elements/status-tag.md), [TextField](elements/text-field.md), [ToggleSwitch](elements/toggle-switch.md), [Tooltip](elements/tooltip.md) | Secondary text: hints, meta data, inactive tabs. Passes 4.5:1 on paper and soft. |
+| `--jn-color-line` | `#dedede` / `#333333` | `#dce6ea` / `#2b343c` | [Color](elements/color.md), [BottomSheet](elements/bottom-sheet.md), [CommandMenu](elements/command-menu.md), [Disclosure](elements/disclosure.md), [FileUpload](elements/file-upload.md), [SegmentedControl](elements/segmented-control.md), [StatusTag](elements/status-tag.md) | Borders and dividers. Decorative only, never the only signal of a state. |
+| `--jn-color-edge` | `#0000001f` / `#ffffff1f` | `#1d35571f` / `#f1faee1f` | [Color](elements/color.md), [BottomSheet](elements/bottom-sheet.md), [CommandMenu](elements/command-menu.md), [ConfirmDialog](elements/confirm-dialog.md), [Dialog](elements/dialog.md) | Semi-transparent border for raised surfaces: it mixes with whatever is behind it. Use with background-clip: padding-box so the surface does not show through. |
 | `--jn-color-soft` | `#f4f4f4` / `#1c1c1c` | `#f6f9fa` / `#1a1f24` | [Color](elements/color.md), [BottomSheet](elements/bottom-sheet.md), [Button](elements/button.md), [CommandMenu](elements/command-menu.md), [FileUpload](elements/file-upload.md), [HoldButton](elements/hold-button.md), [LoadMore](elements/load-more.md), [NavRail](elements/nav-rail.md), [Pagination](elements/pagination.md), [ProgressLine](elements/progress-line.md) | Recessed surfaces: input areas, tracks, panels. |
+| `--jn-color-raised` | `#ffffff` / `#2e2e2e` | `#ffffff` / `#2e3033` | [Color](elements/color.md), [BottomSheet](elements/bottom-sheet.md), [CommandMenu](elements/command-menu.md), [ConfirmDialog](elements/confirm-dialog.md), [Dialog](elements/dialog.md) | Surfaces above the page: Dialog, BottomSheet, CommandMenu. White in light mode, where a shadow lifts them; in dark mode lighter than paper, because shadows barely show on dark ground (white overlay of 11.9 %, elevation 8 in the Material formula). |
 | `--jn-color-marker` | `#ffe14d` / `#ffe14d` | `#a8dadc` / `#a8dadc` | [Color](elements/color.md), [Mark](elements/mark.md), [StatTile](elements/stat-tile.md) | The highlighter. The only accent of the plain theme. |
 | `--jn-color-marker-text` | `#111111` / `#111111` | `#1d3557` / `#1d3557` | [Color](elements/color.md), [Mark](elements/mark.md) | Text on the marker. Stays dark in dark mode because the marker stays bright. |
 | `--jn-color-marker-edge` | `transparent` / `transparent` | `#e63946` / `#e63946` | [Color](elements/color.md), [Mark](elements/mark.md) | Second signal next to the marker. In blue the marker alone is too weak behind text, so a red edge carries it. |
@@ -32,7 +34,7 @@ Spacing scale 4, 8, 16, 24, 32, 48. Smaller inside a group than between groups; 
 | `--jn-space-1` | `4px` | [Space](elements/space.md), [BottomSheet](elements/bottom-sheet.md), [Checkbox](elements/checkbox.md), [FileUpload](elements/file-upload.md), [NavRail](elements/nav-rail.md), [Pagination](elements/pagination.md), [SegmentedControl](elements/segmented-control.md), [StatTile](elements/stat-tile.md), [StatusTag](elements/status-tag.md), [TextField](elements/text-field.md), [ToggleSwitch](elements/toggle-switch.md), [Tooltip](elements/tooltip.md) |  |
 | `--jn-space-2` | `8px` | [Space](elements/space.md), [BottomSheet](elements/bottom-sheet.md), [Button](elements/button.md), [Checkbox](elements/checkbox.md), [CommandMenu](elements/command-menu.md), [ConfirmDialog](elements/confirm-dialog.md), [Dialog](elements/dialog.md), [Disclosure](elements/disclosure.md), [EmptyState](elements/empty-state.md), [FileUpload](elements/file-upload.md), [HoldButton](elements/hold-button.md), [LoadMore](elements/load-more.md), [NavRail](elements/nav-rail.md), [Pagination](elements/pagination.md), [StatTile](elements/stat-tile.md), [StatusTag](elements/status-tag.md), [TextField](elements/text-field.md), [Tooltip](elements/tooltip.md) |  |
 | `--jn-space-3` | `16px` | [Space](elements/space.md), [BottomSheet](elements/bottom-sheet.md), [Button](elements/button.md), [CommandMenu](elements/command-menu.md), [ConfirmDialog](elements/confirm-dialog.md), [Dialog](elements/dialog.md), [Disclosure](elements/disclosure.md), [EmptyState](elements/empty-state.md), [FileUpload](elements/file-upload.md), [HoldButton](elements/hold-button.md), [LoadMore](elements/load-more.md), [SegmentedControl](elements/segmented-control.md), [TextField](elements/text-field.md), [ToggleSwitch](elements/toggle-switch.md) |  |
-| `--jn-space-4` | `24px` | [Space](elements/space.md), [BottomSheet](elements/bottom-sheet.md), [CommandMenu](elements/command-menu.md), [ConfirmDialog](elements/confirm-dialog.md), [Dialog](elements/dialog.md), [FileUpload](elements/file-upload.md) |  |
+| `--jn-space-4` | `24px` | [Elevation and surfaces](elements/elevation.md), [Space](elements/space.md), [BottomSheet](elements/bottom-sheet.md), [CommandMenu](elements/command-menu.md), [ConfirmDialog](elements/confirm-dialog.md), [Dialog](elements/dialog.md), [FileUpload](elements/file-upload.md) |  |
 | `--jn-space-5` | `32px` | [Space](elements/space.md), [BottomSheet](elements/bottom-sheet.md), [CommandMenu](elements/command-menu.md), [ConfirmDialog](elements/confirm-dialog.md), [Dialog](elements/dialog.md), [EmptyState](elements/empty-state.md), [FileUpload](elements/file-upload.md) |  |
 | `--jn-space-6` | `48px` | [Motion](elements/motion.md), [Space](elements/space.md), [BottomSheet](elements/bottom-sheet.md), [CommandMenu](elements/command-menu.md), [ConfirmDialog](elements/confirm-dialog.md), [Dialog](elements/dialog.md), [ToggleSwitch](elements/toggle-switch.md) |  |
 
@@ -42,7 +44,7 @@ Small radii. Large rounded pills are reserved for status dots.
 
 | Token | Value | Used by | Description |
 |---|---|---|---|
-| `--jn-radius-s` | `3px` | [Radius](elements/radius.md), [CommandMenu](elements/command-menu.md), [FileUpload](elements/file-upload.md), [Mark](elements/mark.md), [StatusTag](elements/status-tag.md), [Tooltip](elements/tooltip.md) |  |
+| `--jn-radius-s` | `3px` | [Radius](elements/radius.md), [FileUpload](elements/file-upload.md), [Mark](elements/mark.md), [StatusTag](elements/status-tag.md), [Tooltip](elements/tooltip.md) |  |
 | `--jn-radius-m` | `6px` | [Radius](elements/radius.md), [BottomSheet](elements/bottom-sheet.md), [Button](elements/button.md), [FileUpload](elements/file-upload.md), [HoldButton](elements/hold-button.md), [LoadMore](elements/load-more.md), [Pagination](elements/pagination.md), [SegmentedControl](elements/segmented-control.md), [TextField](elements/text-field.md) |  |
 | `--jn-radius-l` | `8px` | [Radius](elements/radius.md), [BottomSheet](elements/bottom-sheet.md), [CommandMenu](elements/command-menu.md), [ConfirmDialog](elements/confirm-dialog.md), [Dialog](elements/dialog.md), [FileUpload](elements/file-upload.md), [NavRail](elements/nav-rail.md) |  |
 | `--jn-radius-round` | `999px` | [Radius](elements/radius.md), [BottomSheet](elements/bottom-sheet.md), [FileUpload](elements/file-upload.md), [NavRail](elements/nav-rail.md), [ProgressLine](elements/progress-line.md), [StatusTag](elements/status-tag.md), [ToggleSwitch](elements/toggle-switch.md) |  |
@@ -55,29 +57,39 @@ Small radii. Large rounded pills are reserved for status dots.
 
 ## text
 
-Type sizes. Inputs never go below m (16px): iOS zooms into smaller form fields.
+Type sizes in rem, so they follow the reader's own font size setting as well as zoom. Inputs never go below m (1rem, 16px by default): iOS zooms into smaller form fields.
 
 | Token | Value | Used by | Description |
 |---|---|---|---|
-| `--jn-text-s` | `14px` | [Keyboard and access](elements/keyboard.md), [Typography](elements/typography.md), [Checkbox](elements/checkbox.md), [CommandMenu](elements/command-menu.md), [FileUpload](elements/file-upload.md), [NavRail](elements/nav-rail.md), [SegmentedControl](elements/segmented-control.md), [StatTile](elements/stat-tile.md), [StatusTag](elements/status-tag.md), [TextField](elements/text-field.md), [Tooltip](elements/tooltip.md) |  |
-| `--jn-text-m` | `16px` | [Base](elements/base.md), [Typography](elements/typography.md), [TextField](elements/text-field.md) |  |
-| `--jn-text-l` | `22px` | [Typography](elements/typography.md), [BottomSheet](elements/bottom-sheet.md), [CommandMenu](elements/command-menu.md), [ConfirmDialog](elements/confirm-dialog.md), [Dialog](elements/dialog.md), [EmptyState](elements/empty-state.md) |  |
-| `--jn-text-xl` | `30px` | [Typography](elements/typography.md), [StatTile](elements/stat-tile.md) |  |
+| `--jn-text-s` | `0.875rem` | [Keyboard and access](elements/keyboard.md), [Checkbox](elements/checkbox.md), [CommandMenu](elements/command-menu.md), [FileUpload](elements/file-upload.md), [NavRail](elements/nav-rail.md), [SegmentedControl](elements/segmented-control.md), [StatTile](elements/stat-tile.md), [StatusTag](elements/status-tag.md), [TextField](elements/text-field.md), [Tooltip](elements/tooltip.md) |  |
+| `--jn-text-m` | `1rem` | [Base](elements/base.md), [Typography](elements/typography.md), [NavRail](elements/nav-rail.md), [TextField](elements/text-field.md) |  |
+| `--jn-text-l` | `1.375rem` | [BottomSheet](elements/bottom-sheet.md), [CommandMenu](elements/command-menu.md), [ConfirmDialog](elements/confirm-dialog.md), [Dialog](elements/dialog.md), [EmptyState](elements/empty-state.md) |  |
+| `--jn-text-xl` | `1.875rem` | [StatTile](elements/stat-tile.md) |  |
 
 ## weight
 
 | Token | Value | Used by | Description |
 |---|---|---|---|
-| `--jn-weight-regular` | `400` | [Typography](elements/typography.md), [Button](elements/button.md), [FileUpload](elements/file-upload.md), [HoldButton](elements/hold-button.md), [LoadMore](elements/load-more.md) |  |
-| `--jn-weight-bold` | `700` | [Keyboard and access](elements/keyboard.md), [Typography](elements/typography.md), [Button](elements/button.md), [Checkbox](elements/checkbox.md), [CommandMenu](elements/command-menu.md), [Disclosure](elements/disclosure.md), [EmptyState](elements/empty-state.md), [FileUpload](elements/file-upload.md), [HoldButton](elements/hold-button.md), [LoadMore](elements/load-more.md), [NavRail](elements/nav-rail.md), [Pagination](elements/pagination.md), [SegmentedControl](elements/segmented-control.md), [StatusTag](elements/status-tag.md), [TextField](elements/text-field.md), [Tooltip](elements/tooltip.md) |  |
-| `--jn-weight-heavy` | `800` | [Typography](elements/typography.md), [StatTile](elements/stat-tile.md) |  |
+| `--jn-weight-regular` | `400` | [Button](elements/button.md), [FileUpload](elements/file-upload.md), [HoldButton](elements/hold-button.md), [LoadMore](elements/load-more.md) |  |
+| `--jn-weight-bold` | `700` | [Keyboard and access](elements/keyboard.md), [Button](elements/button.md), [Checkbox](elements/checkbox.md), [CommandMenu](elements/command-menu.md), [Disclosure](elements/disclosure.md), [EmptyState](elements/empty-state.md), [FileUpload](elements/file-upload.md), [HoldButton](elements/hold-button.md), [LoadMore](elements/load-more.md), [NavRail](elements/nav-rail.md), [Pagination](elements/pagination.md), [SegmentedControl](elements/segmented-control.md), [StatusTag](elements/status-tag.md), [TextField](elements/text-field.md), [Tooltip](elements/tooltip.md) |  |
+| `--jn-weight-heavy` | `800` | [StatTile](elements/stat-tile.md) |  |
 
 ## leading
 
 | Token | Value | Used by | Description |
 |---|---|---|---|
-| `--jn-leading-tight` | `1.1` | [Typography](elements/typography.md), [BottomSheet](elements/bottom-sheet.md), [CommandMenu](elements/command-menu.md), [ConfirmDialog](elements/confirm-dialog.md), [Dialog](elements/dialog.md), [EmptyState](elements/empty-state.md), [StatTile](elements/stat-tile.md), [Tooltip](elements/tooltip.md) |  |
+| `--jn-leading-tight` | `1.1` | [BottomSheet](elements/bottom-sheet.md), [CommandMenu](elements/command-menu.md), [ConfirmDialog](elements/confirm-dialog.md), [Dialog](elements/dialog.md), [EmptyState](elements/empty-state.md), [StatTile](elements/stat-tile.md), [Tooltip](elements/tooltip.md) |  |
 | `--jn-leading-body` | `1.55` | [Base](elements/base.md), [Typography](elements/typography.md), [FileUpload](elements/file-upload.md), [StatusTag](elements/status-tag.md) |  |
+
+## icon
+
+Icons sit in the line of text: size in em, stroke width matched to the weight of the text beside them.
+
+| Token | Value | Used by | Description |
+|---|---|---|---|
+| `--jn-icon-size` | `1.25em` | [Icons](elements/icons.md), [NavRail](elements/nav-rail.md) |  |
+| `--jn-icon-stroke` | `1.5px` | [Icons](elements/icons.md) | Next to regular text. |
+| `--jn-icon-stroke-bold` | `2px` | [Icons](elements/icons.md) | Next to bold text and on the current item. |
 
 ## size
 
@@ -91,8 +103,8 @@ Type sizes. Inputs never go below m (16px): iOS zooms into smaller form fields.
 
 | Token | Value | Used by | Description |
 |---|---|---|---|
-| `--jn-focus-width` | `3px` | [Base](elements/base.md), [Focus](elements/focus.md), [CommandMenu](elements/command-menu.md), [FileUpload](elements/file-upload.md) |  |
-| `--jn-focus-offset` | `2px` | [Base](elements/base.md), [Focus](elements/focus.md), [FileUpload](elements/file-upload.md) |  |
+| `--jn-focus-width` | `3px` | [Base](elements/base.md), [Focus](elements/focus.md), [Typography](elements/typography.md), [CommandMenu](elements/command-menu.md), [FileUpload](elements/file-upload.md) |  |
+| `--jn-focus-offset` | `2px` | [Base](elements/base.md), [Focus](elements/focus.md), [Typography](elements/typography.md), [FileUpload](elements/file-upload.md) |  |
 
 ## motion
 

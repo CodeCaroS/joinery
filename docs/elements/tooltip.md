@@ -77,7 +77,7 @@ Source files: [react](../../packages/react/src/Tooltip.jsx), [vue](../../package
 
 | Token | Value |
 |---|---|
-| `--jn-text-s` | `14px` |
+| `--jn-text-s` | `0.875rem` |
 | `--jn-weight-bold` | `700` |
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2 |
 | `--jn-space-2` | `8px` |

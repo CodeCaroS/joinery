@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.0
+
+- Foundation Elevation and surfaces: new tokens `--jn-color-raised` (lighter than paper in dark mode, after Material's elevation overlay) and `--jn-color-edge` (semi-transparent border). Dialog, BottomSheet and CommandMenu sit on the raised surface with an alpha edge. CommandMenu's options get concentric corners. `.jn-scroll-fade` (in `surfaces.css`) fades a scroll area only on the side with more to scroll, via a scroll-driven mask; the CommandMenu list uses it.
+- Foundation Layout and viewport: window sizes compact, medium and expanded (600px, 840px), bottom bar versus NavRail, svh and dvh instead of vh (new check), safe-area insets, `overscroll-behavior: contain` in Dialog and the CommandMenu list.
+- Typography: type sizes are rem now, so they follow the reader's font size; headings `text-wrap: balance`, paragraphs `pretty`; `.jn-prose` keeps running text to 65 characters; rules for zoom and text spacing (WCAG 1.4.4, 1.4.12, 1.4.8); tabular figures cite the Lexikon.
+- Foundation Icons: `.jn-icon` (in `icons.css`), size in em, stroke 1.5px next to regular text and 2px next to bold text and on the current NavRail item. New tokens `--jn-icon-size`, `--jn-icon-stroke`, `--jn-icon-stroke-bold`.
+- Checks: concentric radii derived from tokens pass the squircle check; gradients in masks are not gradient backgrounds.
+
 ## 0.7.0
 
 - BottomSheet: a modal Dialog at the bottom edge that slides up, keeps a visible close button, scrolls inside without leaking into the page and keeps the safe area free. The bar drags it down (`behaviors/sheet.js`: closes past a quarter of its height or on a fast flick, rubber-bands when pulled up, springs back otherwise).

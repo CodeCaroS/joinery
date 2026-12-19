@@ -70,7 +70,7 @@ Source files: [react](../../packages/react/src/StatusTag.jsx), [vue](../../packa
 |---|---|
 | `--jn-space-1` | `4px` |
 | `--jn-space-2` | `8px` |
-| `--jn-text-s` | `14px` |
+| `--jn-text-s` | `0.875rem` |
 | `--jn-weight-bold` | `700` |
 | `--jn-leading-body` | `1.55` |
 | `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c |

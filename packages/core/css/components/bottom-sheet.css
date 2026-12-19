@@ -16,7 +16,7 @@
 .jn-sheet__bar {
   position: sticky; top: 0; z-index: 1;
   display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--jn-space-2);
-  padding: var(--jn-space-4) 0 var(--jn-space-2); background: var(--jn-color-paper);
+  padding: var(--jn-space-4) 0 var(--jn-space-2); background: var(--jn-color-raised);
   touch-action: none; cursor: grab;
 }
 .jn-sheet__grabber {

@@ -102,8 +102,8 @@
   },
   "lexikon-navigation-rail": {
     "kind": "lexikon",
-    "title": "Lexikon entry Navigation Rail (added in PR #36)",
-    "url": "https://github.com/CodeCaroS/lexikon/pull/36"
+    "title": "Lexikon entry Navigation Rail, after Android Developers and Nielsen Norman Group",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Navigation%20Rail.md"
   },
   "lexikon-infinite-scroll": {
     "kind": "lexikon",
@@ -519,5 +519,140 @@
     "kind": "standard",
     "title": "German Unfair Competition Act (UWG) § 7: unsolicited advertising",
     "url": "https://www.gesetze-im-internet.de/uwg_2004/__7.html"
+  },
+  "lexikon-dark-mode-depth": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Dark Mode Depth, after Material Design and Atlassian",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Dark%20Mode%20Depth.md"
+  },
+  "material-dark-theme": {
+    "kind": "docs",
+    "title": "Material Design 2: Dark theme (elevation as lighter surfaces)",
+    "url": "https://m2.material.io/design/color/dark-theme"
+  },
+  "atlassian-elevation": {
+    "kind": "docs",
+    "title": "Atlassian Design: Elevation",
+    "url": "https://atlassian.design/foundations/elevation"
+  },
+  "lexikon-alpha-borders": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Alpha Borders",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Alpha%20Borders.md"
+  },
+  "lexikon-concentric-radius": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Concentric Radius",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Concentric%20Radius.md"
+  },
+  "lexikon-masked-edges": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Masked Edges, after MDN",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Masked%20Edges.md"
+  },
+  "mdn-mask-image": {
+    "kind": "docs",
+    "title": "MDN: mask-image",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/mask-image"
+  },
+  "mdn-scroll-timeline": {
+    "kind": "docs",
+    "title": "MDN: CSS scroll-driven animations",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations"
+  },
+  "lexikon-responsive": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Responsive Webdesign",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/Web-Plattform/Responsive%20Webdesign.md"
+  },
+  "android-window-size-classes": {
+    "kind": "docs",
+    "title": "Android Developers: Use window size classes (compact under 600dp, medium under 840dp, expanded from 840dp)",
+    "url": "https://developer.android.com/develop/adaptive-apps/guides/use-window-size-classes"
+  },
+  "android-layout-nav": {
+    "kind": "docs",
+    "title": "Android Developers: Layouts and navigation patterns (adaptive navigation)",
+    "url": "https://developer.android.com/design/ui/mobile/guides/layout-and-content/layout-and-nav-patterns"
+  },
+  "lexikon-dynamic-viewport": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Dynamic Viewport",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/Web-Plattform/Dynamic%20Viewport.md"
+  },
+  "mdn-viewport-units": {
+    "kind": "docs",
+    "title": "MDN: <length>, viewport units svh, lvh, dvh",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/length"
+  },
+  "lexikon-safe-area": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Safe Area Insets",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/Web-Plattform/Safe%20Area%20Insets.md"
+  },
+  "mdn-env": {
+    "kind": "docs",
+    "title": "MDN: env() and safe-area-inset-*",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/env"
+  },
+  "lexikon-overscroll": {
+    "kind": "lexikon",
+    "title": "Lexikon entry overscroll-behavior",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/overscroll-behavior.md"
+  },
+  "mdn-overscroll": {
+    "kind": "docs",
+    "title": "MDN: overscroll-behavior",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overscroll-behavior"
+  },
+  "lexikon-web-typography": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Web-Typografie, after WCAG 2.2 and MDN",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Web-Typografie.md"
+  },
+  "wcag-resize-text": {
+    "kind": "standard",
+    "title": "WCAG 2.2, 1.4.4 Resize Text (AA)",
+    "url": "https://www.w3.org/TR/WCAG22/#resize-text"
+  },
+  "wcag-text-spacing": {
+    "kind": "standard",
+    "title": "WCAG 2.2, 1.4.12 Text Spacing (AA)",
+    "url": "https://www.w3.org/TR/WCAG22/#text-spacing"
+  },
+  "wcag-visual-presentation": {
+    "kind": "standard",
+    "title": "WCAG 2.2, 1.4.8 Visual Presentation (AAA)",
+    "url": "https://www.w3.org/TR/WCAG22/#visual-presentation"
+  },
+  "lexikon-balanced-headlines": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Balanced Headlines",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Balanced%20Headlines.md"
+  },
+  "mdn-text-wrap-style": {
+    "kind": "docs",
+    "title": "MDN: text-wrap-style (balance, pretty)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/text-wrap-style"
+  },
+  "lexikon-tabular-numbers": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Tabular Numbers",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Tabular%20Numbers.md"
+  },
+  "mdn-font-variant-numeric": {
+    "kind": "docs",
+    "title": "MDN: font-variant-numeric",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-numeric"
+  },
+  "lexikon-icon-stroke": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Icon-Strichstärke",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Icon-Strichst%C3%A4rke.md"
+  },
+  "gitlab-icons-lighten": {
+    "kind": "docs",
+    "title": "GitLab Blog: Hey icons, lighten up (1.5px strokes next to 16px regular text)",
+    "url": "https://about.gitlab.com/blog/hey-icons-lighten-up/"
   }
 }

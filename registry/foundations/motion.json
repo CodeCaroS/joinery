@@ -134,6 +134,10 @@
         {
           "file": "components/text-field.css",
           "reason": "shake on error, plays once"
+        },
+        {
+          "file": "surfaces.css",
+          "reason": "masked edges, driven by scrolling, not by time"
         }
       ]
     },
@@ -144,7 +148,13 @@
       "status": "never",
       "reason": "A file that animates or transitions anything also has a prefers-reduced-motion rule.",
       "css": "\\b(transition|animation)\\s*:",
-      "unless": "prefers-reduced-motion"
+      "unless": "prefers-reduced-motion",
+      "allow": [
+        {
+          "file": "surfaces.css",
+          "reason": "the mask follows the scroll position; nothing moves on its own"
+        }
+      ]
     }
   ]
 }
