@@ -1,0 +1,20 @@
+{#- Stepper: the steps of a wizard and where you are. steps: [{label, href?}]; current is the 0-based index of the
+    current step. Done steps with href link back. count_text ("Step {n} of {total}") and done_label are the words. -#}
+{%- macro _inner(step, i, state, done_label) -%}
+<span class="jn-stepper__mark" aria-hidden="true">{{ "✓" if state == "done" else i + 1 }}</span><span class="jn-stepper__label">{{ step.label }}{% if state == "done" %}<span class="jn-sr"> ({{ done_label }})</span>{% endif %}</span>
+{%- endmacro -%}
+{%- macro Stepper(steps=[], current=0, label="Steps", count_text="Step {n} of {total}", done_label="done", class_=none) -%}
+<div{{ jn_attrs(kwargs, {"class": jn_cx("jn-stepper", class_)}) }}>
+<p class="jn-stepper__count">{{ count_text.replace("{n}", (current + 1) | string).replace("{total}", steps | length | string) }}: {{ steps[current].label if current < steps | length else "" }}</p>
+<ol{{ jn_attrs({"class": "jn-stepper__list", "aria-label": label}) }}>
+{%- for step in steps -%}
+{%- set i = loop.index0 -%}
+{%- set state = "done" if i < current else ("current" if i == current else "upcoming") -%}
+<li{{ jn_attrs({"class": "jn-stepper__step jn-stepper__step--" ~ state, "aria-current": "step" if state == "current" else none}) }}>
+{%- if state == "done" and step.href %}<a{{ jn_attrs({"class": "jn-stepper__link", "href": jn_safe_href(step.href)}) }}>{{ _inner(step, i, state, done_label) }}</a>
+{%- else %}{{ _inner(step, i, state, done_label) }}{% endif -%}
+</li>
+{%- endfor -%}
+</ol>
+</div>
+{%- endmacro %}

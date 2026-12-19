@@ -80,6 +80,7 @@ Source files: [react](../../packages/react/src/Button.jsx), [vue](../../packages
 - pairs with [ListRow](list-row.md): Small Buttons as row actions.
 - is used inside [LoadMore](load-more.md): A secondary Button with the loading state.
 - is used inside [Popover](popover.md): The trigger is a Button with popovertarget.
+- pairs with [Stepper](stepper.md): Back and next buttons below the step, labelled with what happens ("Continue to payment").
 - pairs with [TextField](text-field.md): The submit button sits below the last field, left aligned with it.
 - pairs with [Tooltip](tooltip.md): Mostly around a quiet or icon-only Button.
 - is constrained by [Dark patterns](dark-patterns.md): Equal choices look equal.

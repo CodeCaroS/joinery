@@ -1,11 +1,17 @@
 # Changelog
 
-## 0.23.1
+## 0.24.1
 
 Found while switching unsaid to joinery (closes #89).
 
 - `setTheme` (and with it the ThemeSwitch) turns transitions off with a constructed stylesheet instead of a `<style>` element, so it works under a strict Content-Security-Policy (`style-src 'self'`) without a console error.
 - `SegmentedControl` wraps its options when the line is too short and stretches them to fill each row, so a ThemeSwitch with all five themes fits a 320 px window (WCAG 1.4.10). The separators are now 1px gaps over the line color, also in forced colors.
+
+## 0.24.0
+
+Stepper (closes #59).
+
+- `Stepper`: where you are in a wizard. A count line in words ("Step 2 of 4: Payment"), then the steps as an ordered list; done steps get a check mark, say "(done)" and can link back, the current one has `aria-current="step"` and a filled mark, upcoming steps are never links. In compact windows only the marks and the current name stay; the count line says the rest. Rules after Nielsen Norman Group's wizard guidelines and the Lexikon entry.
 
 ## 0.23.0
 

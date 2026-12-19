@@ -266,6 +266,11 @@ export const steps = [
     expect(current?.textContent.trim()).toBe(text);
     expect(current.closest("a")).toBe(null);
   }],
+  [/^the text "(.+)" is marked as the current step$/, async (w, text) => {
+    const current = w.mounted.target.querySelectorAll("[aria-current=step]");
+    expect(current).toHaveLength(1);
+    expect(current[0].querySelector(".jn-stepper__label")?.textContent.trim() ?? current[0].textContent.trim()).toBe(text);
+  }],
   [/^the link "(.+)" leads to "(.+)"$/, async (w, name, href) => { expect(el(w, "link", name).getAttribute("href")).toBe(href); }],
   [/^the first link is "(.+)"$/, async (w, name) => { expect(w.mounted.target.querySelector("a")?.textContent.trim()).toBe(name); }],
   // On screen: the element's box overlaps the viewport. A skip link waits off screen until it is focused.
