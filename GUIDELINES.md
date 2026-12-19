@@ -97,6 +97,7 @@ A component is done when all of these are true:
 - [ ] axe clean in all looks, reflow at 320 px and 200 % text, forced colors.
 - [ ] Manual keyboard and screen reader run for interactive components (#80).
 - [ ] CHANGELOG entry and version raised; `npm run verify` green.
+- [ ] The `critic` subagent (`.claude/agents/critic.md`) reviewed the diff; its findings are fixed or answered in the PR.
 
 ## Reference standards
 

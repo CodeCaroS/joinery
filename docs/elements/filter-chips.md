@@ -73,6 +73,7 @@ Source files: [react](../../packages/react/src/FilterChips.jsx), [vue](../../pac
 ## Relations
 
 - pairs with [ActiveFilters](active-filters.md): FilterChips set filters; ActiveFilters shows and removes them.
+- is an alternative to [Combobox](combobox.md): FilterChips show every option at once; Combobox searches many and shows the chosen ones as chips.
 - is used inside [FilterBar](filter-bar.md): Tags and categories.
 - is an alternative to [SegmentedControl](segmented-control.md): SegmentedControl for one choice of a few; FilterChips for several at once.
 - is an alternative to [Checkbox](checkbox.md): Checkboxes in a form; chips above a list that changes as you press.

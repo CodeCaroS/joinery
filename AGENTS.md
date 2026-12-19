@@ -19,6 +19,7 @@ joinery is a design system whose documentation is data. Read it before you build
 4. A component needs CSS in `packages/core/css/components/`, an implementation in all three packages (`packages/react/src/<Name>.jsx`, `packages/vue/src/<Name>.vue`, `packages/svelte/src/<Name>.svelte`), an export in each `index.js`, a Jinja macro in `packages/python/src/joinery/templates/joinery/<id>.jinja` (its behavior, if any, in `packages/core/behaviors/enhance.js`, so the scenarios pass for Jinja too), and at least one example with its expected HTML.
 5. Declare a relation on one side only; the reverse and the foundation links are generated.
 6. Run `npm run verify`. It rebuilds tokens and docs, checks the registry against the code and runs the tests. Commit the regenerated `docs/` and `packages/core/css/tokens.css`.
+7. Before you commit or open a PR, have the `critic` subagent (`.claude/agents/critic.md`, Claude Code) review the diff, and fix what it finds or say why not. The `explorer` subagent finds files and returns `file:line` only.
 
 ## Taste
 

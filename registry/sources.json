@@ -1129,5 +1129,10 @@
     "kind": "lexikon",
     "title": "Lexikon entry Dropdown, after Nielsen Norman Group",
     "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Dropdown.md"
+  },
+  "apg-combobox-autocomplete": {
+    "kind": "standard",
+    "title": "WAI-ARIA Authoring Practices: Editable Combobox With List Autocomplete example",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-autocomplete-list/"
   }
 }

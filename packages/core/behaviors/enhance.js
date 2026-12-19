@@ -6,11 +6,11 @@
 // value in event.detail, e.g. joinery:confirm (HoldButton, ConfirmDialog), joinery:change (pressed option,
 // switch, checkbox, text, page, theme), joinery:close, joinery:cancel, joinery:run (command id),
 // joinery:add (File objects), joinery:retry / joinery:remove (file id), joinery:more, joinery:undo,
-// joinery:expire, joinery:decide (ids agreed to), joinery:change also for RangeSlider (number or [low, high]), joinery:copy (the value copied), joinery:clear (ActiveFilters), joinery:sort ({ key, direction }, Table), joinery:select (the item's value, Menu), joinery:click (a Button that is not disabled or busy).
+// joinery:expire, joinery:decide (ids agreed to), joinery:change also for RangeSlider (number or [low, high]), joinery:copy (the value copied), joinery:clear (ActiveFilters), joinery:sort ({ key, direction }, Table), joinery:select (the item's value, Menu), joinery:search (the text typed in a Combobox), joinery:click (a Button that is not disabled or busy).
 //
 // What the app can change: every enhanced element has element.joinery = { get(key), set(key, value),
 // destroy() }, for the state a framework would hold: "open" (Dialog, ConfirmDialog, BottomSheet,
-// CommandMenu, UndoToast, Drawer, Popover), "value" (ProgressLine), "loading" and "disabled" (Button).
+// CommandMenu, UndoToast, Drawer, Popover), "value" (ProgressLine), "loading" and "options" (Combobox), "loading" and "disabled" (Button).
 import { createHold, HOLD_KEYS } from "./hold.js";
 import { createTooltip } from "./tooltip.js";
 import { createSheetDrag } from "./sheet.js";
@@ -22,6 +22,7 @@ import { placeTimeline } from "./timeline.js";
 import { moveThumb, placeRange, rangeText } from "./range.js";
 import { syncPopover, onPopoverClose, isOpen } from "./popover.js";
 import { createMenu } from "./menu.js";
+import { createCombobox, COMBOBOX_TEXTS } from "./combobox.js";
 import { copyText, COPY_TEXTS, COPIED_MS } from "./copy.js";
 import { fill, folded, toggleValue, refocusAfterRemove, watchStickyHeight } from "./chips.js";
 import { nextDirection, sortRows } from "./table.js";
@@ -138,7 +139,7 @@ const ENHANCERS = {
   },
 
   ".jn-check__input": (el, c) => { on(el, "change", () => emit(el, "change", el.checked), c); },
-  ".jn-field__control": (el, c) => { on(el, "input", () => emit(el, "change", el.value), c); },
+  ".jn-field__control:not(.jn-combobox__input)": (el, c) => { on(el, "input", () => emit(el, "change", el.value), c); },
 
   ".jn-progress": el => {
     const apply = () => {
@@ -194,6 +195,53 @@ const ENHANCERS = {
     return {
       get: key => (key === "open" ? isOpen(panel) : undefined),
       set: (key, value) => { if (key === "open") syncPopover(panel, trigger, value); },
+    };
+  },
+
+  // Combobox: filtering, the active option and the status line come from createCombobox. With several
+  // choices the chips are rebuilt here from the new value, as a framework would render them.
+  ".jn-combobox": (el, c) => {
+    const chosen = el.querySelector(".jn-combobox__chosen");
+    const list = el.querySelector(".jn-combobox__list");
+    const labelOf = value => [...el.querySelectorAll('[role="option"], .jn-combobox__chip')]
+      .find(x => x.dataset.value === value)?.textContent.trim() || value;
+    const chips = values => {
+      const labels = Object.fromEntries(values.map(v => [v, labelOf(v)]));
+      chosen.replaceChildren(...values.map(v => {
+        const li = document.createElement("li");
+        const button = document.createElement("button");
+        const x = document.createElement("span");
+        button.type = "button"; button.className = "jn-combobox__chip"; button.dataset.value = v;
+        button.setAttribute("aria-label", fill(el.dataset.textRemove ?? COMBOBOX_TEXTS.remove, { label: labels[v] }));
+        x.className = "jn-combobox__x"; x.setAttribute("aria-hidden", "true");
+        button.append(labels[v], x); li.append(button);
+        return li;
+      }));
+    };
+    const ctl = createCombobox(el, {
+      onChange: value => { if (chosen) chips(value); emit(el, "change", value); ctl.refresh(); },
+      onSearch: query => emit(el, "search", query),
+    });
+    c.push(() => ctl.destroy());
+    return {
+      get: key => (key === "value" ? (chosen ? [...chosen.querySelectorAll(".jn-combobox__chip")].map(b => b.dataset.value) : el.dataset.value)
+        : key === "loading" ? list.getAttribute("aria-busy") === "true" : undefined),
+      set: (key, value) => {
+        if (key === "loading") { value ? list.setAttribute("aria-busy", "true") : list.removeAttribute("aria-busy"); ctl.refresh(); }
+        // New options, e.g. results the page fetched after joinery:search: [{ value, label }].
+        if (key === "options") {
+          const id = el.querySelector(".jn-combobox__input").id;
+          const values = chosen ? [...chosen.querySelectorAll(".jn-combobox__chip")].map(b => b.dataset.value) : [];
+          list.replaceChildren(...value.map((o, i) => {
+            const li = document.createElement("li");
+            li.id = `${id}-opt-${i}`; li.className = "jn-combobox__option"; li.setAttribute("role", "option");
+            li.dataset.value = o.value; li.setAttribute("aria-selected", String(values.includes(o.value)));
+            li.textContent = o.label;
+            return li;
+          }));
+          ctl.refresh();
+        }
+      },
     };
   },
 

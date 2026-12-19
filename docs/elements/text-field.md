@@ -69,6 +69,7 @@ Source files: [react](../../packages/react/src/TextField.jsx), [vue](../../packa
 ## Relations
 
 - pairs with [Checkbox](checkbox.md): Same label, hint and error structure in a form.
+- is extended by [Combobox](combobox.md): The same frame, label, hint and error.
 - is used inside [FilterBar](filter-bar.md): Search, with a visible label.
 - pairs with [RangeSlider](range-slider.md): Number fields next to it for exact values.
 - is extended by [Select](select.md): Same frame, label, hint and error; a native select instead of an input.

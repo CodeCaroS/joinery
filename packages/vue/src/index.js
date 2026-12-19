@@ -10,6 +10,7 @@ export { default as NavRail } from "./NavRail.vue";
 export { default as StatTile } from "./StatTile.vue";
 export { default as Dialog } from "./Dialog.vue";
 export { default as ConfirmDialog } from "./ConfirmDialog.vue";
+export { default as Combobox } from "./Combobox.vue";
 export { default as CommandMenu } from "./CommandMenu.vue";
 export { default as FileUpload } from "./FileUpload.vue";
 export { default as Tooltip } from "./Tooltip.vue";
