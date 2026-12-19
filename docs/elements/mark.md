@@ -59,10 +59,10 @@ Source files: [react](../../packages/react/src/Mark.jsx), [vue](../../packages/v
 
 | Token | Value |
 |---|---|
-| `--jn-color-marker` | plain #ffe14d / #ffe14d, blue #a8dadc / #a8dadc |
-| `--jn-color-marker-text` | plain #111111 / #111111, blue #1d3557 / #1d3557 |
+| `--jn-color-marker` | plain #ffe14d / #ffe14d, blue #a8dadc / #a8dadc, contrast #00e5ff / #00e5ff, csv #fca311 / #fca311, pencil #ffc9bd / #ffc9bd |
+| `--jn-color-marker-text` | plain #111111 / #111111, blue #1d3557 / #1d3557, contrast #000000 / #000000, csv #14213d / #000000, pencil #24262b / #24262b |
 | `--jn-radius-s` | `3px` |
-| `--jn-color-marker-edge` | plain transparent / transparent, blue #e63946 / #e63946 |
+| `--jn-color-marker-edge` | plain transparent / transparent, blue #e63946 / #e63946, contrast #000000 / #ffffff, csv transparent / transparent, pencil transparent / transparent |
 
 ## Behavior
 

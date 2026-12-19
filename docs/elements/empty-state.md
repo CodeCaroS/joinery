@@ -77,7 +77,7 @@ Source files: [react](../../packages/react/src/EmptyState.jsx), [vue](../../pack
 | `--jn-text-l` | `1.375rem` |
 | `--jn-weight-bold` | `700` |
 | `--jn-leading-tight` | `1.1` |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2 |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
 | `--jn-space-3` | `16px` |
 
 ## Behavior

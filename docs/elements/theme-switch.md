@@ -36,7 +36,7 @@ Source files: [react](../../packages/react/src/ThemeSwitch.jsx), [vue](../../pac
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| themes | `{ value, label }[]` |  | The themes, the first is the default. Default: plain and blue. With one theme the theme choice is not shown. |
+| themes | `{ value, label }[]` |  | The themes, the first is the default. Default: every built-in theme (THEMES, generated from tokens/themes/). With one theme the theme choice is not shown. |
 | labels | `{ scheme, light, dark, system, theme }` |  | The visible words, for other languages. Defaults: Color mode, Light, Dark, System, Theme. |
 | storageKey | `string` |  | The localStorage key. Default joinery-theme; theme-boot.js reads the same key (data-key on its script tag). |
 
@@ -156,7 +156,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<div class="jn-theme-switch"><div class="jn-segmented" role="group" aria-label="Color mode"><button type="button" class="jn-segmented__option" data-value="light" aria-pressed="false">Light</button><button type="button" class="jn-segmented__option" data-value="dark" aria-pressed="false">Dark</button><button type="button" class="jn-segmented__option" data-value="system" aria-pressed="true">System</button></div><div class="jn-segmented" role="group" aria-label="Theme"><button type="button" class="jn-segmented__option" data-value="plain" aria-pressed="true">plain</button><button type="button" class="jn-segmented__option" data-value="blue" aria-pressed="false">blue</button></div></div>
+<div class="jn-theme-switch"><div class="jn-segmented" role="group" aria-label="Color mode"><button type="button" class="jn-segmented__option" data-value="light" aria-pressed="false">Light</button><button type="button" class="jn-segmented__option" data-value="dark" aria-pressed="false">Dark</button><button type="button" class="jn-segmented__option" data-value="system" aria-pressed="true">System</button></div><div class="jn-segmented" role="group" aria-label="Theme"><button type="button" class="jn-segmented__option" data-value="plain" aria-pressed="true">plain</button><button type="button" class="jn-segmented__option" data-value="blue" aria-pressed="false">blue</button><button type="button" class="jn-segmented__option" data-value="contrast" aria-pressed="false">contrast</button><button type="button" class="jn-segmented__option" data-value="csv" aria-pressed="false">csv</button><button type="button" class="jn-segmented__option" data-value="pencil" aria-pressed="false">pencil</button></div></div>
 ```
 
 ### One theme, mode only

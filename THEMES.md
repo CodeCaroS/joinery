@@ -1,0 +1,76 @@
+# Themes
+
+A theme sets joinery's colors (light and dark) and, if it wants, its font. Everything else (space, size,
+radius, motion) stays the same, so every component works in every theme. joinery ships five:
+
+| Theme | Character |
+|---|---|
+| `plain` (default) | Black and white with one yellow highlighter. |
+| `blue` | Navy, powder blue and a red underline on a white or neutral dark page. |
+| `contrast` | For low vision: black and white, text at 7:1 or more, a marker with an edge, Atkinson Hyperlegible or Verdana. |
+| `csv` | The CSV & Co. brand: navy ink, amber marker, Archivo where installed. |
+| `pencil` | Graphite and the salmon red of a carpenter's pencil mark, rounded system font. |
+
+[docs/themes.md](docs/themes.md) lists every color of every theme.
+
+## Use a theme
+
+Set `data-theme` on `<html>`; leave it out for `plain`. `data-scheme="light"` or `"dark"` forces a scheme,
+otherwise the system decides.
+
+```html
+<html data-theme="pencil">
+```
+
+The ThemeSwitch component offers every built-in theme and remembers the choice. Pass `themes` to offer
+fewer, or your own:
+
+```jsx
+<ThemeSwitch themes={[{ value: "plain", label: "Plain" }, { value: "shop", label: "Shop" }]} />
+```
+
+## Make your own
+
+### Inside this repository
+
+```sh
+npm run theme -- new shop --accent "#2a9d8f"
+npm run build
+```
+
+`new` derives every color from the one accent in OKLCH, with even lightness steps, and moves colors
+lighter or darker until each pair joinery promises reaches its contrast (4.5:1 for text, 3:1 for
+controls). Options: `--marker "#ffd6a8"` for an own highlighter color, `--font "Inter, system-ui,
+sans-serif"`, `--label`, `--description`, `--force` to replace a file.
+
+The result is `tokens/themes/shop.json`. Change single colors there if you like: `npm run build` checks
+every theme again and stops on a color pair below its contrast, an unknown color name, or a font stack
+that is not sans (serif and monospace faces are anti-patterns 3 and 17). The theme then appears in
+`tokens.css`, in the ThemeSwitch's default list, in the Jinja `jn_themes` global and in the docs.
+
+### In an app that installs joinery
+
+No build needed. Print the CSS once and add it after joinery's CSS:
+
+```sh
+node --input-type=module -e "import { createTheme, themeCss } from '@codecaros/joinery-core/behaviors/create-theme.js'; process.stdout.write(themeCss(createTheme({ name: 'shop', accent: '#2a9d8f' })))" > shop-theme.css
+```
+
+or, from a clone of this repository, `npm run theme -- css shop --accent "#2a9d8f"`. Or make it in the
+browser at runtime:
+
+```js
+import { createTheme, themeCss } from "@codecaros/joinery-core/behaviors/create-theme.js";
+
+const sheet = new CSSStyleSheet();
+sheet.replaceSync(themeCss(createTheme({ name: "shop", accent: "#2a9d8f", font: "Inter, system-ui, sans-serif" })));
+document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+```
+
+`themeCss` refuses anything that is not a `#rrggbb` color or a plain font stack, so a value from a
+settings page can't inject other CSS. A constructed stylesheet also works under a strict Content
+Security Policy without `'unsafe-inline'`.
+
+By hand, a theme is one block with all fourteen colors as `light-dark(light, dark)` pairs. Copy one from
+`packages/core/css/tokens.css` and change the values; check them against the pairs in
+`packages/core/behaviors/create-theme.js` (`CONTRAST_PAIRS`).

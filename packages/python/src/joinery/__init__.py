@@ -14,16 +14,20 @@ Serve joinery.STATIC under a URL of your choice, e.g. /static/joinery/: it holds
 """
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 from jinja2 import ChoiceLoader, Environment, PackageLoader, select_autoescape
 
 from . import helpers
 
-__all__ = ["TEMPLATES", "STATIC", "GLOBALS", "environment", "loader", "setup"]
+__all__ = ["TEMPLATES", "STATIC", "GLOBALS", "THEMES", "environment", "loader", "setup"]
 
 TEMPLATES = Path(__file__).parent / "templates"
 STATIC = Path(__file__).parent / "static"
+# The built-in themes, [{"value", "label"}], the first is the default; written by npm run build
+# from tokens/themes/. ThemeSwitch offers them unless you pass your own list.
+THEMES = json.loads((Path(__file__).parent / "themes.json").read_text(encoding="utf-8"))
 
 GLOBALS = {
     "jn_attrs": helpers.attrs,
@@ -35,6 +39,7 @@ GLOBALS = {
     "jn_format_shortcut": helpers.format_shortcut,
     "jn_aria_key_shortcuts": helpers.aria_key_shortcuts,
     "jn_order_commands": helpers.order_commands,
+    "jn_themes": THEMES,
 }
 
 

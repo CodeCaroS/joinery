@@ -43,7 +43,7 @@ Everything works without a mouse, in the order it is read, with a visible focus 
 |---|---|
 | `--jn-text-s` | `0.875rem` |
 | `--jn-weight-bold` | `700` |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2 |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
 
 ## Sources
 

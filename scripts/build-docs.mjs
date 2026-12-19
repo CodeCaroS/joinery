@@ -2,7 +2,8 @@
 // registry/*.json, tokens/tokens.json or the CSS and run `npm run docs`.
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { loadRegistry, FRAMEWORKS, CSS_DIR, exists, read_ } from "./registry-lib.mjs";
-import { groupDescriptions, loadTokens } from "./tokens-lib.mjs";
+import { groupDescriptions, loadTokens, loadThemes } from "./tokens-lib.mjs";
+const themes = loadThemes();
 
 const reg = loadRegistry();
 const { elements, byId, edges, sources, relationTypes, tokens, tokenByName } = reg;
@@ -73,7 +74,7 @@ for (const el of elements) {
     L.push("## Tokens", "");
     if (el._tokens.length) L.push("| Token | Value |", "|---|---|", ...el._tokens.map(n => {
       const t = tokenByName.get(n);
-      return `| \`--jn-${n}\` | ${t.themes ? `plain ${t.themes.plain.join(" / ")}, blue ${t.themes.blue.join(" / ")}` : `\`${t.value}\``} |`;
+      return `| \`--jn-${n}\` | ${t.themes ? themes.map(th => `${th.name} ${t.themes[th.name].join(" / ")}`).join(", ") : `\`${t.value}\``} |`;
     }), "");
     if (el.cssVars?.length) L.push("Component variables (set by the component, not tokens):", "", ...el.cssVars.map(v => `- \`--jn-${v.name}\`: ${v.description}`), "");
   }
@@ -123,21 +124,29 @@ writeFileSync(new URL("relations.md", out), header + R.join("\n") + "\n");
 
 // Tokens page.
 const groups = groupDescriptions(loadTokens());
-const T = ["# Tokens", "", "Generated from `tokens/tokens.json`. Colors carry light / dark values per theme.", ""];
+const T = ["# Tokens", "", "Generated from `tokens/tokens.json` and `tokens/themes/*.json`. Colors carry light / dark values per theme; [themes.md](themes.md) shows each theme.", ""];
 for (const [g, desc] of Object.entries(groups)) {
   T.push(`## ${g}`, "", ...(desc ? [desc, ""] : []));
   const list = tokens.filter(t => t.group === g);
-  if (list[0]?.themes) T.push("| Token | plain | blue | Used by | Description |", "|---|---|---|---|---|");
+  if (list[0]?.themes) T.push(`| Token | ${themes.map(th => th.name).join(" | ")} | Used by | Description |`, `|---|${themes.map(() => "---").join("|")}|---|---|`);
   else T.push("| Token | Value | Used by | Description |", "|---|---|---|---|");
   for (const t of list) {
     const users = elements.filter(e => e._tokens.includes(t.name)).map(e => link(e.id, "root")).join(", ");
     T.push(t.themes
-      ? `| \`--jn-${t.name}\` | ${t.themes.plain.map(v => `\`${v}\``).join(" / ")} | ${t.themes.blue.map(v => `\`${v}\``).join(" / ")} | ${users} | ${t.description} |`
+      ? `| \`--jn-${t.name}\` | ${themes.map(th => t.themes[th.name].map(v => `\`${v}\``).join(" / ")).join(" | ")} | ${users} | ${t.description} |`
       : `| \`--jn-${t.name}\` | \`${t.value}\` | ${users} | ${t.description} |`);
   }
   T.push("");
 }
 writeFileSync(new URL("tokens.md", out), header + T.join("\n"));
+
+// Themes page: every theme with its font and the colors that carry its character.
+const TH = ["# Themes", "", "Generated from `tokens/themes/*.json`. Every theme passes the same contrast checks in light and dark; a theme that fails does not build. Make your own with `npm run theme -- new <name> --accent <#rrggbb>` (see [THEMES.md](../THEMES.md)).", ""];
+for (const th of themes) {
+  TH.push(`## ${th.name}${th === themes[0] ? " (default)" : ""}`, "", th.description, "", `Font: ${th.font ? `\`${th.font}\`` : "the default system stack"}`, "",
+    "| Color | Light | Dark |", "|---|---|---|", ...["paper", "ink", "quiet", "accent", "marker", "marker-edge", "error", "ok"].map(k => `| ${k} | \`${th.colors[k][0]}\` | \`${th.colors[k][1]}\` |`), "");
+}
+writeFileSync(new URL("themes.md", out), header + TH.join("\n"));
 
 // Index.
 const I = ["# joinery docs", "", "Generated from the registry. Start with [relations](relations.md) for the map, or pick an element.", ""];
@@ -189,7 +198,7 @@ const gallery = `<!DOCTYPE html>
 </style></head>
 <body class="jn-root"><main>
 <header><h1>join<mark class="jn-mark">ery</mark></h1>
-  <div class="jn-segmented" role="group" aria-label="Theme" data-set="theme"><button type="button" class="jn-segmented__option" aria-pressed="true" data-value="plain">plain</button><button type="button" class="jn-segmented__option" aria-pressed="false" data-value="blue">blue</button></div>
+  <div class="jn-segmented" role="group" aria-label="Theme" data-set="theme">${themes.map((th, i) => `<button type="button" class="jn-segmented__option" aria-pressed="${i === 0}" data-value="${th.name}">${th.label ?? th.name}</button>`).join("")}</div>
   <div class="jn-segmented" role="group" aria-label="Scheme" data-set="scheme"><button type="button" class="jn-segmented__option" aria-pressed="true" data-value="">system</button><button type="button" class="jn-segmented__option" aria-pressed="false" data-value="light">light</button><button type="button" class="jn-segmented__option" aria-pressed="false" data-value="dark">dark</button></div>
 </header>
 <p class="g-sum">Every example from the registry, as plain HTML with the shared CSS. React, Vue, Svelte and the Jinja macros render exactly this markup. <a href="relations.md">How the elements relate</a>.</p>

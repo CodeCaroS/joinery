@@ -1,0 +1,64 @@
+{
+  "name": "contrast",
+  "label": "contrast",
+  "description": "For low vision: pure black and white, text at 7:1 or more, a marker with a black edge as second signal, and a typeface made for legibility (Atkinson Hyperlegible if installed, else Verdana).",
+  "font": "\"Atkinson Hyperlegible\", Verdana, system-ui, sans-serif",
+  "colors": {
+    "paper": [
+      "#ffffff",
+      "#000000"
+    ],
+    "ink": [
+      "#000000",
+      "#ffffff"
+    ],
+    "quiet": [
+      "#333333",
+      "#d6d6d6"
+    ],
+    "line": [
+      "#767676",
+      "#8a8a8a"
+    ],
+    "edge": [
+      "#0000001f",
+      "#ffffff1f"
+    ],
+    "soft": [
+      "#f2f2f2",
+      "#141414"
+    ],
+    "raised": [
+      "#ffffff",
+      "#1f1f1f"
+    ],
+    "marker": [
+      "#00e5ff",
+      "#00e5ff"
+    ],
+    "marker-text": [
+      "#000000",
+      "#000000"
+    ],
+    "marker-edge": [
+      "#000000",
+      "#ffffff"
+    ],
+    "accent": [
+      "#0033cc",
+      "#7aa2ff"
+    ],
+    "on-accent": [
+      "#ffffff",
+      "#000000"
+    ],
+    "error": [
+      "#a00000",
+      "#ff9c9c"
+    ],
+    "ok": [
+      "#206b38",
+      "#7cd591"
+    ]
+  }
+}

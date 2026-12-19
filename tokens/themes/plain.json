@@ -1,0 +1,63 @@
+{
+  "name": "plain",
+  "label": "plain",
+  "description": "Black and white with one yellow highlighter: the marker is the only accent.",
+  "colors": {
+    "paper": [
+      "#ffffff",
+      "#121212"
+    ],
+    "ink": [
+      "#111111",
+      "#ededed"
+    ],
+    "quiet": [
+      "#5c5c5c",
+      "#a8a8a8"
+    ],
+    "line": [
+      "#dedede",
+      "#333333"
+    ],
+    "edge": [
+      "#0000001f",
+      "#ffffff1f"
+    ],
+    "soft": [
+      "#f4f4f4",
+      "#1c1c1c"
+    ],
+    "raised": [
+      "#ffffff",
+      "#2e2e2e"
+    ],
+    "marker": [
+      "#ffe14d",
+      "#ffe14d"
+    ],
+    "marker-text": [
+      "#111111",
+      "#111111"
+    ],
+    "marker-edge": [
+      "transparent",
+      "transparent"
+    ],
+    "accent": [
+      "#111111",
+      "#ededed"
+    ],
+    "on-accent": [
+      "#ffffff",
+      "#121212"
+    ],
+    "error": [
+      "#b3261e",
+      "#ff8a80"
+    ],
+    "ok": [
+      "#1e6b34",
+      "#7fd69a"
+    ]
+  }
+}

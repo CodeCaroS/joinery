@@ -72,7 +72,7 @@ Source files: [react](../../packages/react/src/Skeleton.jsx), [vue](../../packag
 |---|---|
 | `--jn-space-2` | `8px` |
 | `--jn-radius-l` | `8px` |
-| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24 |
+| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
 | `--jn-radius-s` | `3px` |
 
 ## Behavior

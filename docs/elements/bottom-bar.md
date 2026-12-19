@@ -80,18 +80,18 @@ Source files: [react](../../packages/react/src/BottomBar.jsx), [vue](../../packa
 
 | Token | Value |
 |---|---|
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417 |
-| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
+| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2b2b2b, pencil #e1e2e5 / #33363c |
 | `--jn-space-1` | `4px` |
 | `--jn-size-target` | `44px` |
 | `--jn-space-2` | `8px` |
 | `--jn-text-s` | `0.875rem` |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2 |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
 | `--jn-weight-bold` | `700` |
 | `--jn-space-3` | `16px` |
 | `--jn-radius-s` | `3px` |
-| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d |
+| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
 | `--jn-focus-width` | `3px` |
 | `--jn-icon-size` | `1.25em` |
 | `--jn-text-m` | `1rem` |

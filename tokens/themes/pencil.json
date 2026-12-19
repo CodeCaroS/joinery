@@ -1,0 +1,64 @@
+{
+  "name": "pencil",
+  "label": "pencil",
+  "description": "Graphite on white and the salmon red of a carpenter's pencil mark, the mark on the workpiece that joinery is named after. Rounded system font where there is one.",
+  "font": "ui-rounded, \"SF Pro Rounded\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "colors": {
+    "paper": [
+      "#ffffff",
+      "#141518"
+    ],
+    "ink": [
+      "#24262b",
+      "#ecedf0"
+    ],
+    "quiet": [
+      "#5d6169",
+      "#a9adb5"
+    ],
+    "line": [
+      "#e1e2e5",
+      "#33363c"
+    ],
+    "edge": [
+      "#24262b1f",
+      "#ecedf01f"
+    ],
+    "soft": [
+      "#f5f5f6",
+      "#1c1d21"
+    ],
+    "raised": [
+      "#ffffff",
+      "#2d2f34"
+    ],
+    "marker": [
+      "#ffc9bd",
+      "#ffc9bd"
+    ],
+    "marker-text": [
+      "#24262b",
+      "#24262b"
+    ],
+    "marker-edge": [
+      "transparent",
+      "transparent"
+    ],
+    "accent": [
+      "#4a5160",
+      "#b9bfca"
+    ],
+    "on-accent": [
+      "#ffffff",
+      "#141518"
+    ],
+    "error": [
+      "#b32322",
+      "#ff958d"
+    ],
+    "ok": [
+      "#206b38",
+      "#7cd591"
+    ]
+  }
+}

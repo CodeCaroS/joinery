@@ -75,12 +75,12 @@ Source files: [react](../../packages/react/src/StatTile.jsx), [vue](../../packag
 | `--jn-space-1` | `4px` |
 | `--jn-space-2` | `8px` |
 | `--jn-text-s` | `0.875rem` |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2 |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
 | `--jn-text-xl` | `1.875rem` |
 | `--jn-weight-heavy` | `800` |
 | `--jn-leading-tight` | `1.1` |
 | `--jn-size-line` | `4px` |
-| `--jn-color-marker` | plain #ffe14d / #ffe14d, blue #a8dadc / #a8dadc |
+| `--jn-color-marker` | plain #ffe14d / #ffe14d, blue #a8dadc / #a8dadc, contrast #00e5ff / #00e5ff, csv #fca311 / #fca311, pencil #ffc9bd / #ffc9bd |
 
 ## Behavior
 

@@ -90,8 +90,8 @@ Source files: [react](../../packages/react/src/UndoToast.jsx), [vue](../../packa
 | `--jn-space-3` | `16px` |
 | `--jn-space-1` | `4px` |
 | `--jn-radius-l` | `8px` |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee |
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417 |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
 | `--jn-space-2` | `8px` |
 | `--jn-space-5` | `32px` |
 | `--jn-motion-fast` | `120ms` |

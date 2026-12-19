@@ -1,0 +1,63 @@
+{
+  "name": "blue",
+  "label": "blue",
+  "description": "Navy, powder blue and a red underline (coolors e63946 f1faee a8dadc 457b9d 1d3557) as accents on a white or neutral dark page.",
+  "colors": {
+    "paper": [
+      "#ffffff",
+      "#121417"
+    ],
+    "ink": [
+      "#1d3557",
+      "#f1faee"
+    ],
+    "quiet": [
+      "#4f6b82",
+      "#a3b8c2"
+    ],
+    "line": [
+      "#dce6ea",
+      "#2b343c"
+    ],
+    "edge": [
+      "#1d35571f",
+      "#f1faee1f"
+    ],
+    "soft": [
+      "#f6f9fa",
+      "#1a1f24"
+    ],
+    "raised": [
+      "#ffffff",
+      "#2e3033"
+    ],
+    "marker": [
+      "#a8dadc",
+      "#a8dadc"
+    ],
+    "marker-text": [
+      "#1d3557",
+      "#1d3557"
+    ],
+    "marker-edge": [
+      "#e63946",
+      "#e63946"
+    ],
+    "accent": [
+      "#457b9d",
+      "#457b9d"
+    ],
+    "on-accent": [
+      "#ffffff",
+      "#ffffff"
+    ],
+    "error": [
+      "#c62834",
+      "#ff8f97"
+    ],
+    "ok": [
+      "#2f6f5e",
+      "#a8dadc"
+    ]
+  }
+}

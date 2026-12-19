@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.21.0
+
+Themes: several built-in ones and your own in one command (closes #75; the OKLCH part of #25).
+
+- Each theme is a file in `tokens/themes/` with light and dark colors and an optional font. `tokens.json` keeps what each color means.
+- Three new themes: `contrast` (low vision: 7:1 text, marker with an edge, Atkinson Hyperlegible or Verdana), `csv` (CSV & Co. brand: navy, amber, Archivo) and `pencil` (graphite and a carpenter's pencil red, rounded system font).
+- `npm run theme -- new <name> --accent <#rrggbb>` derives a whole theme from one accent in OKLCH and lifts or lowers colors until every contrast pair passes. `behaviors/create-theme.js` (`createTheme`, `themeCss`, `CONTRAST_PAIRS`) does the same at runtime in any app; `themeCss` only accepts colors and plain font stacks.
+- `npm run build` refuses a theme that misses a contrast pair, lacks a color, or sets a serif or monospace font.
+- ThemeSwitch offers every built-in theme by default (`behaviors/themes.js`, Python `joinery.THEMES` / `jn_themes`). axe-core now runs in every theme, light and dark. New docs page `docs/themes.md` and guide `THEMES.md`.
+
 ## 0.20.0
 
 The library building blocks for unsaid (closes #61, #63, #65).

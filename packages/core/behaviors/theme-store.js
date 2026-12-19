@@ -2,10 +2,12 @@
 // Values are checked on read: a stored value that isn't one of the known ones is ignored, so a
 // tampered or outdated entry can never set an arbitrary attribute.
 import { setTheme } from "./theme.js";
+import { THEMES } from "./themes.js";
 
 export const SCHEMES = ["light", "dark", "system"];
 export const STORAGE_KEY = "joinery-theme";
-export const DEFAULT_THEMES = [{ value: "plain", label: "plain" }, { value: "blue", label: "blue" }];
+// The built-in themes (generated from tokens/themes/); pass your own list to offer fewer or custom ones.
+export const DEFAULT_THEMES = THEMES;
 
 const storageOf = storage => {
   if (storage !== undefined) return storage;
