@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.25.1
+## 0.25.2
 
 Docs fixes from an outside review (closes #92).
 
@@ -8,6 +8,13 @@ Docs fixes from an outside review (closes #92).
 - `npm run verify` now also builds the docs site and runs its checks, as the README always claimed; CI runs it once.
 - README speaks of four integrations (React, Vue, Svelte, Jinja) throughout, the React example is a complete component, and the note on JSX/`.vue` tooling says what it means.
 - RELEASING.md uses `<next-version>` instead of an old version number; the Python README links the docs site; Button's accessibility line names the 24 px small size.
+
+## 0.25.1
+
+Found while switching unsaid to joinery (closes #89).
+
+- `setTheme` (and with it the ThemeSwitch) turns transitions off with a constructed stylesheet instead of a `<style>` element, so it works under a strict Content-Security-Policy (`style-src 'self'`) without a console error.
+- `SegmentedControl` wraps its options when the line is too short and stretches them to fill each row, so a ThemeSwitch with all five themes fits a 320 px window (WCAG 1.4.10). The separators are now 1px gaps over the line color, also in forced colors.
 
 ## 0.25.0
 

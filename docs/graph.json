@@ -6278,6 +6278,7 @@
         "space-1",
         "space-3",
         "text-s",
+        "color-paper",
         "color-quiet",
         "motion-fast",
         "motion-ease",
@@ -12845,14 +12846,14 @@
       "from": "segmented-control",
       "to": "color",
       "type": "uses-foundation",
-      "note": "color-line, color-quiet, color-accent, color-on-accent",
+      "note": "color-line, color-paper, color-quiet, color-accent, color-on-accent",
       "declared": false
     },
     {
       "from": "color",
       "to": "segmented-control",
       "type": "used-by",
-      "note": "color-line, color-quiet, color-accent, color-on-accent",
+      "note": "color-line, color-paper, color-quiet, color-accent, color-on-accent",
       "declared": false
     },
     {
