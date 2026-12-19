@@ -10,7 +10,7 @@ import { mountSvelte } from "./mount-svelte.svelte.js";
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
-// Events that end a dialog (cancel, run) close it, like an app would; the rest are only recorded.
+// Events that end a dialog or toast (cancel, run, undo, expire) close it, like an app would; the rest are only recorded.
 // Values: a command or file id, or the names of added files joined with ", ".
 export const decisions = (record, close) => ({
   onCancel: () => { close(); record("cancel"); },
@@ -19,6 +19,8 @@ export const decisions = (record, close) => ({
   onRetry: id => record("retry", id),
   onRemove: id => record("remove", id),
   onMore: () => record("more"),
+  onUndo: () => { close(); record("undo"); },
+  onExpire: () => { close(); record("expire"); },
 });
 
 // An example's child is text or one element ({ tag, text }), e.g. the button a Tooltip describes.

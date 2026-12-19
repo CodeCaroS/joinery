@@ -72,6 +72,7 @@ Source files: [react](../../packages/react/src/Dialog.jsx), [vue](../../packages
 - is extended by [ConfirmDialog](confirm-dialog.md): Same element and classes; adds the two outcome buttons and the confirm and cancel events.
 - contains [Button](button.md): Actions in the footer are Buttons; at most one primary.
 - is an alternative to [HoldButton](hold-button.md): A confirmation dialog interrupts everyone who triggers the action; holding only asks for a deliberate gesture. Use the dialog when the user must read something before deciding.
+- pairs with [Date input](date-input.md): A custom calendar lives in a modal Dialog.
 - is constrained by [One primary action](one-primary-action.md): A dialog is its own screen: one primary in its footer.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-edge`, `--jn-color-raised`, `--jn-color-ink`, `--jn-color-paper`

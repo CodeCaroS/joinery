@@ -82,6 +82,10 @@
             {
               "file": "components/dialog.css",
               "reason": "backdrop and shadow derive from paper and ink"
+            },
+            {
+              "file": "components/undo-toast.css",
+              "reason": "shadow from ink, hover tint from paper on the dark box"
             }
           ]
         },
@@ -3643,6 +3647,111 @@
       ]
     },
     {
+      "id": "skeleton",
+      "kind": "component",
+      "name": "Skeleton",
+      "status": "stable",
+      "summary": "Static grey blocks in the shape of the content to come, for the first load of a page or list whose layout is known.",
+      "whenToUse": "First load of a whole page or list with a known structure, expected to take about one to ten seconds.",
+      "whenNotToUse": "Under a second (show nothing), longer than ten seconds or with known progress (ProgressLine with a value), uploads and downloads (FileUpload), and reloads: keep the old content and show the line instead.",
+      "css": [
+        "components/skeleton.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-skeleton",
+          "role": "Container, aria-hidden. The region that loads carries aria-busy=true."
+        },
+        {
+          "part": "jn-skeleton__media",
+          "role": "Optional 16:9 block for an image."
+        },
+        {
+          "part": "jn-skeleton__line",
+          "role": "One line of text; the last of several is shorter."
+        }
+      ],
+      "props": [
+        {
+          "name": "lines",
+          "type": "number",
+          "default": "3",
+          "description": "Number of text lines."
+        },
+        {
+          "name": "media",
+          "type": "boolean",
+          "default": "false",
+          "description": "A block for an image above the lines."
+        }
+      ],
+      "states": [
+        "static"
+      ],
+      "a11y": [
+        "Hidden from screen readers; the loading region says aria-busy=true and the content arrives as itself.",
+        "No animation, so nothing to switch off under reduced motion."
+      ],
+      "rules": [
+        {
+          "text": "Under one second show nothing; up to about ten seconds a skeleton for a whole page; longer, a progress indicator with a value; uploads, downloads and conversions always a progress bar.",
+          "sources": [
+            "lexikon-skeleton",
+            "nng-skeleton"
+          ]
+        },
+        {
+          "text": "Mirror the real structure (lines, image block); a frame alone (header and footer only) is not a skeleton.",
+          "sources": [
+            "lexikon-skeleton",
+            "nng-skeleton"
+          ]
+        },
+        {
+          "text": "Static, not shimmering: animation can distract and cause accessibility problems.",
+          "sources": [
+            "lexikon-skeleton",
+            "nng-skeleton"
+          ]
+        },
+        {
+          "text": "Only for the first load: on reload keep the last content and show the line (Instant feedback). A skeleton does not replace making it faster.",
+          "sources": [
+            "lexikon-skeleton",
+            "lead-raycast"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "alternative-to",
+          "target": "progress-line",
+          "note": "Skeleton for the first load of a known layout, the line for work in progress."
+        },
+        {
+          "type": "implements",
+          "target": "instant-feedback"
+        }
+      ],
+      "examples": [
+        {
+          "name": "Card loading",
+          "props": {
+            "lines": 2,
+            "media": true
+          },
+          "html": "<div class=\"jn-skeleton\" aria-hidden=\"true\"><span class=\"jn-skeleton__media\"></span><span class=\"jn-skeleton__line\"></span><span class=\"jn-skeleton__line\"></span></div>"
+        }
+      ],
+      "file": "registry/components/skeleton.json",
+      "tokens": [
+        "space-2",
+        "radius-l",
+        "color-soft",
+        "radius-s"
+      ]
+    },
+    {
       "id": "stat-tile",
       "kind": "component",
       "name": "StatTile",
@@ -4000,6 +4109,18 @@
             "inputmode": "numeric"
           },
           "html": "<div class=\"jn-field\"><label class=\"jn-field__label\" for=\"otp\">Code from the SMS</label><input autocomplete=\"one-time-code\" inputmode=\"numeric\" id=\"otp\" class=\"jn-field__control\"></div>"
+        },
+        {
+          "name": "Date with a range",
+          "props": {
+            "id": "publish",
+            "label": "Publish on",
+            "type": "date",
+            "min": "2026-12-19",
+            "max": "2027-12-31",
+            "hint": "Within the next year."
+          },
+          "html": "<div class=\"jn-field\"><label class=\"jn-field__label\" for=\"publish\">Publish on</label><input type=\"date\" min=\"2026-12-19\" max=\"2027-12-31\" id=\"publish\" class=\"jn-field__control\" aria-describedby=\"publish-hint\"/><p class=\"jn-field__hint\" id=\"publish-hint\">Within the next year.</p></div>"
         }
       ],
       "file": "registry/components/text-field.json",
@@ -4320,6 +4441,206 @@
       ]
     },
     {
+      "id": "undo-toast",
+      "kind": "component",
+      "name": "UndoToast",
+      "status": "stable",
+      "summary": "A short message that an action has happened, with an Undo button for a few seconds. The action is already done; Undo takes it back.",
+      "whenToUse": "Frequent, reversible actions: archive, remove from a list, move, mark as read.",
+      "whenNotToUse": "Actions that cannot be undone: ConfirmDialog or HoldButton first (then an undo window can still follow). Errors and messages that need reading: not a toast.",
+      "css": [
+        "components/undo-toast.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-toast",
+          "role": "role=status live region, fixed low in the middle above the safe area; always rendered, no look of its own."
+        },
+        {
+          "part": "jn-toast__box",
+          "role": "The visible box, only while open: message and Undo."
+        },
+        {
+          "part": "jn-toast__message",
+          "role": "What happened, in words: \"Moved 3 videos to the archive\"."
+        },
+        {
+          "part": "jn-toast__undo",
+          "role": "Button that takes the action back; a 44px target."
+        }
+      ],
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "default": "false",
+          "description": "Shows the box and starts the window."
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "description": "What happened."
+        },
+        {
+          "name": "undoLabel",
+          "type": "string",
+          "default": "\"Undo\"",
+          "description": "Button text."
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "default": "6000",
+          "description": "Milliseconds until the action is final; paused while hovered, focused or the page is hidden."
+        }
+      ],
+      "events": [
+        {
+          "name": "undo",
+          "description": "Undo was pressed: restore the item and close. React: onUndo, Vue: undo, Svelte: onundo."
+        },
+        {
+          "name": "expire",
+          "description": "The window ended: make the action final (empty the trash) and close. React: onExpire, Vue: expire, Svelte: onexpire."
+        }
+      ],
+      "states": [
+        "closed",
+        "open",
+        "paused"
+      ],
+      "a11y": [
+        "The live region (role=status) exists before it speaks, so the message is announced without moving focus.",
+        "The timer pauses while the pointer is over the box or focus is inside it, and while the page is hidden.",
+        "Undo is a real button and reachable with Tab."
+      ],
+      "rules": [
+        {
+          "text": "Where an action can be undone, do it at once and offer undo instead of a warning: confirmations get clicked away out of habit.",
+          "sources": [
+            "lexikon-undo-toasts",
+            "ala-never-warning"
+          ]
+        },
+        {
+          "text": "When the window ends the action becomes final; soft delete can keep the item in a trash for longer.",
+          "sources": [
+            "lexikon-undo-toasts"
+          ]
+        },
+        {
+          "text": "The window stops while the user hovers or focuses the toast, so it never disappears while being read or reached (own reading of WCAG 2.2.1).",
+          "sources": [
+            "wcag-timing"
+          ]
+        },
+        {
+          "text": "The message is a status message: announced by a live region, without taking focus.",
+          "sources": [
+            "wcag-status-messages"
+          ]
+        },
+        {
+          "text": "Low in the middle of the screen, where the thumb reaches and away from the routine controls.",
+          "sources": [
+            "lexikon-thumb-zone"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "implements",
+          "target": "undo"
+        },
+        {
+          "type": "alternative-to",
+          "target": "confirm-dialog",
+          "note": "Undo for reversible actions, asking for irreversible ones."
+        },
+        {
+          "type": "pairs-with",
+          "target": "hold-button",
+          "note": "Hold first, then a short undo window."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Archived",
+          "props": {
+            "open": true,
+            "message": "Moved 3 videos to the archive"
+          },
+          "html": "<div class=\"jn-toast\" role=\"status\"><div class=\"jn-toast__box\"><p class=\"jn-toast__message\">Moved 3 videos to the archive</p><button type=\"button\" class=\"jn-toast__undo\">Undo</button></div></div>"
+        }
+      ],
+      "file": "registry/components/undo-toast.json",
+      "tokens": [
+        "space-4",
+        "space-3",
+        "space-1",
+        "radius-l",
+        "color-ink",
+        "color-paper",
+        "space-2",
+        "space-5",
+        "motion-fast",
+        "motion-ease",
+        "motion-slow",
+        "size-target",
+        "weight-bold",
+        "radius-m",
+        "focus-width"
+      ]
+    },
+    {
+      "id": "date-input",
+      "kind": "pattern",
+      "name": "Date input",
+      "summary": "Dates go into a native date field first. joinery ships no calendar widget; a custom one is only worth building with the full keyboard model of the WAI-ARIA date picker dialog.",
+      "rules": [
+        {
+          "text": "Use TextField with type=\"date\": the browser shows its own picker in the reader's language, and the value is always yyyy-mm-dd. min and max limit the range and are checked by constraint validation.",
+          "sources": [
+            "lexikon-date-picker",
+            "mdn-input-date"
+          ]
+        },
+        {
+          "text": "type=\"time\" and type=\"datetime-local\" for times.",
+          "sources": [
+            "mdn-input-date"
+          ]
+        },
+        {
+          "text": "A custom calendar only when the calendar itself must show something (ranges, blocked days): a field plus a \"Choose date\" button opening a modal Dialog with a grid of day buttons, one of them in the Tab order; arrows move by day and week, Page Up and Down by month, Shift with them by year, Home and End to the week's ends, Enter picks, Escape closes and focus returns to the button.",
+          "sources": [
+            "lexikon-date-picker",
+            "apg-datepicker"
+          ]
+        },
+        {
+          "text": "Dates far in the past, like a birthday, are faster typed than browsed month by month (own reading in the Lexikon).",
+          "sources": [
+            "lexikon-date-picker"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "constrains",
+          "target": "text-field",
+          "note": "type=date with min and max."
+        },
+        {
+          "type": "pairs-with",
+          "target": "dialog",
+          "note": "A custom calendar lives in a modal Dialog."
+        }
+      ],
+      "file": "registry/patterns/date-input.json",
+      "tokens": []
+    },
+    {
       "id": "footer",
       "kind": "pattern",
       "name": "Footer",
@@ -4556,6 +4877,20 @@
           "text": "Load what is needed next before it is asked for, when the next step is easy to predict.",
           "sources": [
             "lexikon-prefetching"
+          ]
+        },
+        {
+          "text": "A first load with a known layout may show a static Skeleton; reloads keep the old content.",
+          "sources": [
+            "lexikon-skeleton",
+            "nng-skeleton"
+          ]
+        },
+        {
+          "text": "Images reserve their space (width and height or aspect-ratio) and can show a small blurred placeholder decoded from a stored BlurHash string (20 to 30 characters, usually 4 x 3 components) until they arrive.",
+          "sources": [
+            "lexikon-blurhash",
+            "blurhash"
           ]
         }
       ],
@@ -4863,7 +5198,6 @@
       "kind": "pattern",
       "name": "Undo instead of asking",
       "summary": "Do the action at once and offer to take it back, instead of asking first. Asking only works for actions that cannot be undone.",
-      "status": "planned",
       "rules": [
         {
           "text": "For reversible actions, act at once and offer undo; it is the best solution from the user's point of view.",
@@ -4875,6 +5209,13 @@
           "text": "Hold-to-confirm and an undo window can be combined: hold first, then a short window to take it back.",
           "sources": [
             "lexikon-hold-to-confirm"
+          ]
+        },
+        {
+          "text": "UndoToast is the component: the action happens, the toast says what happened and offers Undo for a few seconds.",
+          "sources": [
+            "lexikon-undo-toasts",
+            "ala-never-warning"
           ]
         }
       ],
@@ -7069,6 +7410,90 @@
       "declared": false
     },
     {
+      "from": "skeleton",
+      "to": "progress-line",
+      "type": "alternative-to",
+      "note": "Skeleton for the first load of a known layout, the line for work in progress.",
+      "declared": true
+    },
+    {
+      "from": "progress-line",
+      "to": "skeleton",
+      "type": "alternative-to",
+      "note": "Skeleton for the first load of a known layout, the line for work in progress.",
+      "declared": false
+    },
+    {
+      "from": "skeleton",
+      "to": "instant-feedback",
+      "type": "implements",
+      "note": "",
+      "declared": true
+    },
+    {
+      "from": "instant-feedback",
+      "to": "skeleton",
+      "type": "implemented-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "skeleton",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "skeleton",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "skeleton",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-soft",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "skeleton",
+      "type": "used-by",
+      "note": "color-soft",
+      "declared": false
+    },
+    {
+      "from": "skeleton",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-l, radius-s",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "skeleton",
+      "type": "used-by",
+      "note": "radius-l, radius-s",
+      "declared": false
+    },
+    {
+      "from": "skeleton",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-2",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "skeleton",
+      "type": "used-by",
+      "note": "space-2",
+      "declared": false
+    },
+    {
       "from": "stat-tile",
       "to": "mark",
       "type": "pairs-with",
@@ -7584,6 +8009,188 @@
       "to": "tooltip",
       "type": "used-by",
       "note": "text-s, weight-bold, leading-tight",
+      "declared": false
+    },
+    {
+      "from": "undo-toast",
+      "to": "undo",
+      "type": "implements",
+      "note": "",
+      "declared": true
+    },
+    {
+      "from": "undo",
+      "to": "undo-toast",
+      "type": "implemented-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "undo-toast",
+      "to": "confirm-dialog",
+      "type": "alternative-to",
+      "note": "Undo for reversible actions, asking for irreversible ones.",
+      "declared": true
+    },
+    {
+      "from": "confirm-dialog",
+      "to": "undo-toast",
+      "type": "alternative-to",
+      "note": "Undo for reversible actions, asking for irreversible ones.",
+      "declared": false
+    },
+    {
+      "from": "undo-toast",
+      "to": "hold-button",
+      "type": "pairs-with",
+      "note": "Hold first, then a short undo window.",
+      "declared": true
+    },
+    {
+      "from": "hold-button",
+      "to": "undo-toast",
+      "type": "pairs-with",
+      "note": "Hold first, then a short undo window.",
+      "declared": false
+    },
+    {
+      "from": "undo-toast",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "undo-toast",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "undo-toast",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-ink, color-paper",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "undo-toast",
+      "type": "used-by",
+      "note": "color-ink, color-paper",
+      "declared": false
+    },
+    {
+      "from": "undo-toast",
+      "to": "focus",
+      "type": "uses-foundation",
+      "note": "focus-width",
+      "declared": false
+    },
+    {
+      "from": "focus",
+      "to": "undo-toast",
+      "type": "used-by",
+      "note": "focus-width",
+      "declared": false
+    },
+    {
+      "from": "undo-toast",
+      "to": "motion",
+      "type": "uses-foundation",
+      "note": "motion-fast, motion-ease, motion-slow",
+      "declared": false
+    },
+    {
+      "from": "motion",
+      "to": "undo-toast",
+      "type": "used-by",
+      "note": "motion-fast, motion-ease, motion-slow",
+      "declared": false
+    },
+    {
+      "from": "undo-toast",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-l, radius-m",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "undo-toast",
+      "type": "used-by",
+      "note": "radius-l, radius-m",
+      "declared": false
+    },
+    {
+      "from": "undo-toast",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-target",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "undo-toast",
+      "type": "used-by",
+      "note": "size-target",
+      "declared": false
+    },
+    {
+      "from": "undo-toast",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-4, space-3, space-1, space-2, space-5",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "undo-toast",
+      "type": "used-by",
+      "note": "space-4, space-3, space-1, space-2, space-5",
+      "declared": false
+    },
+    {
+      "from": "undo-toast",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "weight-bold",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "undo-toast",
+      "type": "used-by",
+      "note": "weight-bold",
+      "declared": false
+    },
+    {
+      "from": "date-input",
+      "to": "text-field",
+      "type": "constrains",
+      "note": "type=date with min and max.",
+      "declared": true
+    },
+    {
+      "from": "text-field",
+      "to": "date-input",
+      "type": "constrained-by",
+      "note": "type=date with min and max.",
+      "declared": false
+    },
+    {
+      "from": "date-input",
+      "to": "dialog",
+      "type": "pairs-with",
+      "note": "A custom calendar lives in a modal Dialog.",
+      "declared": true
+    },
+    {
+      "from": "dialog",
+      "to": "date-input",
+      "type": "pairs-with",
+      "note": "A custom calendar lives in a modal Dialog.",
       "declared": false
     },
     {
@@ -9064,6 +9671,56 @@
       "kind": "docs",
       "title": "Nielsen Norman Group: Footers 101, Design Patterns and When to Use Each (2019)",
       "url": "https://www.nngroup.com/articles/footers/"
+    },
+    "lexikon-undo-toasts": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Undo Toasts",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Undo%20Toasts.md"
+    },
+    "ala-never-warning": {
+      "kind": "docs",
+      "title": "A List Apart (Aza Raskin): Never Use a Warning When You Mean Undo",
+      "url": "https://alistapart.com/article/neveruseawarning"
+    },
+    "wcag-timing": {
+      "kind": "standard",
+      "title": "WCAG 2.2, 2.2.1 Timing Adjustable (A)",
+      "url": "https://www.w3.org/TR/WCAG22/#timing-adjustable"
+    },
+    "wcag-status-messages": {
+      "kind": "standard",
+      "title": "WCAG 2.2, 4.1.3 Status Messages (AA)",
+      "url": "https://www.w3.org/TR/WCAG22/#status-messages"
+    },
+    "lexikon-skeleton": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Skeleton Loaders, after Nielsen Norman Group",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Skeleton%20Loaders.md"
+    },
+    "lexikon-blurhash": {
+      "kind": "lexikon",
+      "title": "Lexikon entry BlurHash",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/BlurHash.md"
+    },
+    "blurhash": {
+      "kind": "docs",
+      "title": "woltapp/blurhash: compact image placeholders",
+      "url": "https://github.com/woltapp/blurhash"
+    },
+    "lexikon-date-picker": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Date Picker, after MDN and WAI-ARIA APG",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Date%20Picker.md"
+    },
+    "mdn-input-date": {
+      "kind": "docs",
+      "title": "MDN: <input type=\"date\"> (value yyyy-mm-dd, min and max)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/date"
+    },
+    "apg-datepicker": {
+      "kind": "docs",
+      "title": "WAI-ARIA Authoring Practices: Date Picker Dialog example",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/"
     }
   }
 }

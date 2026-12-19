@@ -69,6 +69,7 @@ Source files: [react](../../packages/react/src/HoldButton.jsx), [vue](../../pack
 - extends [Button](button.md): Uses the danger variant of Button and adds the hold behavior.
 - implements [Hold to confirm](hold-to-confirm.md)
 - is an alternative to [Dialog](dialog.md): A confirmation dialog interrupts everyone who triggers the action; holding only asks for a deliberate gesture. Use the dialog when the user must read something before deciding.
+- pairs with [UndoToast](undo-toast.md): Hold first, then a short undo window.
 - is constrained by [Thumb zone](thumb-zone.md): Keep it apart from the routine controls, not tucked into a corner.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`, `--jn-color-error`

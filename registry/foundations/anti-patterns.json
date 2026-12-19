@@ -79,6 +79,10 @@
         {
           "file": "components/dialog.css",
           "reason": "backdrop and shadow derive from paper and ink"
+        },
+        {
+          "file": "components/undo-toast.css",
+          "reason": "shadow from ink, hover tint from paper on the dark box"
         }
       ]
     },
