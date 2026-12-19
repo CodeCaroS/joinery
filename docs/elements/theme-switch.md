@@ -64,6 +64,7 @@ Source files: [react](../../packages/react/src/ThemeSwitch.jsx), [vue](../../pac
 
 ## Relations
 
+- pairs with [AppBar](app-bar.md): Usually at the end of the bar.
 - contains [SegmentedControl](segmented-control.md): One for the color mode, one for the theme.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Space](space.md) via `--jn-space-2`

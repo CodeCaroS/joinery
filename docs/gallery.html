@@ -18,6 +18,7 @@
   figcaption { font-size: var(--jn-text-s); color: var(--jn-color-quiet); margin-top: var(--jn-space-1); }
   .g-demo .jn-dialog { position: static; width: 100%; box-shadow: none; }
   .g-demo .jn-progress { margin: var(--jn-space-3) 0; }
+  .g-plain { margin: 0; padding: 0; }
 </style></head>
 <body class="jn-root"><main>
 <header><h1>join<mark class="jn-mark">ery</mark></h1>
@@ -30,6 +31,12 @@
   <h2>ActiveFilters <a class="g-doc" href="elements/active-filters.md">docs</a></h2>
   <p class="g-sum">What narrows the list right now: one input chip per filter with its own remove button, and "Clear filters".</p>
   <figure><div class="g-demo"><div class="jn-active-filters" role="group" aria-labelledby="active-label"><span class="jn-chips__label" id="active-label">Active filters</span><ul class="jn-chips__list"><li><span class="jn-chip jn-chip--input"><span class="jn-chip__label">CSS</span><button type="button" class="jn-chip__remove" aria-label="Remove CSS" data-id="css"><span aria-hidden="true">✕</span></button></span></li><li><span class="jn-chip jn-chip--input"><span class="jn-chip__label">Not read</span><button type="button" class="jn-chip__remove" aria-label="Remove Not read" data-id="unread"><span aria-hidden="true">✕</span></button></span></li></ul><button type="button" class="jn-button jn-button--quiet jn-button--small jn-active-filters__clear"><span class="jn-button__label">Clear filters</span></button></div></div><figcaption>Two filters</figcaption></figure>
+</section>
+<section class="g-item" id="app-bar">
+  <h2>AppBar <a class="g-doc" href="elements/app-bar.md">docs</a></h2>
+  <p class="g-sum">The page header: a skip link, the name linking home, the main navigation with the current page marked, and room for tools such as the ThemeSwitch.</p>
+  <figure><div class="g-demo"><header class="jn-appbar"><a class="jn-skip" href="#main">Skip to content</a><a class="jn-appbar__home" href="/"><span class="jn-appbar__title">unsaid</span></a><nav class="jn-appbar__nav" aria-label="Main"><ul class="jn-appbar__list"><li><a class="jn-appbar__item" href="/" aria-current="page">Queue</a></li><li><a class="jn-appbar__item" href="/library">Library</a></li><li><a class="jn-appbar__item" href="/settings">Settings</a></li></ul></nav></header></div><figcaption>Three destinations</figcaption></figure>
+  <figure><div class="g-demo"><header class="jn-appbar"><a class="jn-appbar__home" href="/"><span class="jn-appbar__title">joinery</span></a></header></div><figcaption>Name only, no skip link</figcaption></figure>
 </section>
 <section class="g-item" id="badge">
   <h2>Badge <a class="g-doc" href="elements/badge.md">docs</a></h2>
@@ -134,6 +141,23 @@
   <p class="g-sum">A danger button that only fires after being held. The fill shows how long is left; letting go early cancels.</p>
   <figure><div class="g-demo"><button type="button" class="jn-button jn-button--danger jn-hold" data-state="idle" data-duration="1500"><span class="jn-hold__fill" aria-hidden="true"></span><span class="jn-button__label">Delete all</span><span class="jn-sr">Press and hold to confirm.</span></button></div><figcaption>Delete all</figcaption></figure>
 </section>
+<section class="g-item" id="list-group">
+  <h2>ListGroup <a class="g-doc" href="elements/list-group.md">docs</a></h2>
+  <p class="g-sum">A heading with the number of items, the rows under it, and a link to all of them when only some are shown.</p>
+  <figure><div class="g-demo"><section class="jn-group"><h2 class="jn-group__title">Waiting <span class="jn-group__count">24</span></h2><ul class="jn-group__list"><li>Recipe video</li></ul><a class="jn-group__more" href="/queue?state=waiting">Show all 24</a></section></div><figcaption>Waiting, partly shown</figcaption></figure>
+</section>
+<section class="g-item" id="list-row">
+  <h2>ListRow <a class="g-doc" href="elements/list-row.md">docs</a></h2>
+  <p class="g-sum">One item of a queue-like list: its state as a word, the title, where it comes from, progress while it runs, an error and a hint, and its actions.</p>
+  <figure><div class="g-demo"><ul class="g-plain"><li class="jn-row"><span class="jn-status jn-status--running jn-row__state">Running</span><div class="jn-row__body"><p class="jn-row__title"><a class="jn-row__link" href="/r/42">Interview, part 2</a></p><p class="jn-row__source">tiktok.com/@codecaros</p><div class="jn-progress jn-row__progress" role="progressbar" aria-label="Interview, part 2: progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"><span class="jn-progress__fill"></span></div></div></li></ul></div><figcaption>Running</figcaption></figure>
+  <figure><div class="g-demo"><ul class="g-plain"><li class="jn-row"><span class="jn-status jn-status--failed jn-row__state">Failed</span><div class="jn-row__body"><p class="jn-row__title">Lecture 7</p><p class="jn-row__source">lecture-7.mp4</p><p class="jn-row__error">The file has no audio track.</p><p class="jn-row__hint">Check the export settings, then retry.</p></div><div class="jn-row__actions"><button type="button">Retry</button></div></li></ul></div><figcaption>Failed, with a hint</figcaption></figure>
+  <figure><div class="g-demo"><ul class="g-plain"><li class="jn-row"><span class="jn-status jn-status--neutral jn-row__state">Waiting</span><div class="jn-row__body"><p class="jn-row__title">Recipe video</p><p class="jn-row__source">youtube.com</p></div></li></ul></div><figcaption>Waiting</figcaption></figure>
+</section>
+<section class="g-item" id="list-summary">
+  <h2>ListSummary <a class="g-doc" href="elements/list-summary.md">docs</a></h2>
+  <p class="g-sum">One line of counts for a whole list, with an optional note such as the time left.</p>
+  <figure><div class="g-demo"><p class="jn-summary"><span class="jn-summary__item"><span class="jn-summary__count">3</span> running</span><span class="jn-summary__item"><span class="jn-summary__count">12</span> waiting</span><span class="jn-summary__item"><span class="jn-summary__count">1</span> failed</span><span class="jn-summary__note">about 4 min left</span></p></div><figcaption>Queue</figcaption></figure>
+</section>
 <section class="g-item" id="load-more">
   <h2>LoadMore <a class="g-doc" href="elements/load-more.md">docs</a></h2>
   <p class="g-sum">How many items are shown, and a button for the next batch. Works with or without a known total.</p>
@@ -183,6 +207,11 @@
   <p class="g-sum">Static grey blocks in the shape of the content to come, for the first load of a page or list whose layout is known.</p>
   <figure><div class="g-demo"><div class="jn-skeleton" aria-hidden="true"><span class="jn-skeleton__media"></span><span class="jn-skeleton__line"></span><span class="jn-skeleton__line"></span></div></div><figcaption>Card loading</figcaption></figure>
 </section>
+<section class="g-item" id="skip-link">
+  <h2>SkipLink <a class="g-doc" href="elements/skip-link.md">docs</a></h2>
+  <p class="g-sum">The first link on a page: hidden until a keyboard reaches it, then it jumps past the header to the main content.</p>
+  <figure><div class="g-demo"><a class="jn-skip" href="#main">Skip to content</a></div><figcaption>To the main content</figcaption></figure>
+</section>
 <section class="g-item" id="stat-tile">
   <h2>StatTile <a class="g-doc" href="elements/stat-tile.md">docs</a></h2>
   <p class="g-sum">One number with its label and a comparison, without a box around it. Only the outlier is flagged.</p>
@@ -214,6 +243,12 @@
   <p class="g-sum">Light, dark or the system's setting, and the theme: applied to the page at once and remembered.</p>
   <figure><div class="g-demo"><div class="jn-theme-switch"><div class="jn-segmented" role="group" aria-label="Color mode"><button type="button" class="jn-segmented__option" data-value="light" aria-pressed="false">Light</button><button type="button" class="jn-segmented__option" data-value="dark" aria-pressed="false">Dark</button><button type="button" class="jn-segmented__option" data-value="system" aria-pressed="true">System</button></div><div class="jn-segmented" role="group" aria-label="Theme"><button type="button" class="jn-segmented__option" data-value="plain" aria-pressed="true">plain</button><button type="button" class="jn-segmented__option" data-value="blue" aria-pressed="false">blue</button><button type="button" class="jn-segmented__option" data-value="contrast" aria-pressed="false">contrast</button><button type="button" class="jn-segmented__option" data-value="csv" aria-pressed="false">csv</button><button type="button" class="jn-segmented__option" data-value="pencil" aria-pressed="false">pencil</button></div></div></div><figcaption>Mode and theme</figcaption></figure>
   <figure><div class="g-demo"><div class="jn-theme-switch"><div class="jn-segmented" role="group" aria-label="Color mode"><button type="button" class="jn-segmented__option" data-value="light" aria-pressed="false">Light</button><button type="button" class="jn-segmented__option" data-value="dark" aria-pressed="false">Dark</button><button type="button" class="jn-segmented__option" data-value="system" aria-pressed="true">System</button></div></div></div><figcaption>One theme, mode only</figcaption></figure>
+</section>
+<section class="g-item" id="timeline">
+  <h2>Timeline <a class="g-doc" href="elements/timeline.md">docs</a></h2>
+  <p class="g-sum">Parallel lanes on one time axis, for example what a video says and what it only shows. Every event is a button that jumps to its start; overlapping events stack.</p>
+  <figure><div class="g-demo"><section class="jn-timeline" aria-label="Said and shown"><div class="jn-timeline__lane"><p class="jn-timeline__name"><span class="jn-timeline__swatch" aria-hidden="true"></span>Said</p><ul class="jn-timeline__track" aria-label="Said" data-rows="1"><li class="jn-timeline__event" data-at="0" data-span="0.2" data-row="0"><button type="button" class="jn-timeline__block" data-start="0"><span class="jn-sr">0:00 to 0:12: </span>Hello and welcome</button></li><li class="jn-timeline__event" data-at="0.2" data-span="0.3" data-row="0"><button type="button" class="jn-timeline__block" data-start="12"><span class="jn-sr">0:12 to 0:30: </span>Three tools for tables</button></li><li class="jn-timeline__event" data-at="0.5" data-span="0.4167" data-row="0"><button type="button" class="jn-timeline__block" data-start="30"><span class="jn-sr">0:30 to 0:55: </span>How to start</button></li></ul></div><div class="jn-timeline__lane"><p class="jn-timeline__name"><span class="jn-timeline__swatch jn-timeline__swatch--marker" aria-hidden="true"></span>Shown</p><ul class="jn-timeline__track" aria-label="Shown" data-rows="2"><li class="jn-timeline__event" data-at="0.0833" data-span="0.1667" data-row="0"><button type="button" class="jn-timeline__block jn-timeline__block--marker" data-start="5"><span class="jn-sr">0:05 to 0:15: </span>Price list</button></li><li class="jn-timeline__event" data-at="0.1667" data-span="0.1667" data-row="1"><button type="button" class="jn-timeline__block jn-timeline__block--marker" data-start="10"><span class="jn-sr">0:10 to 0:20: </span>Only today</button></li><li class="jn-timeline__event" data-at="0.6833" data-span="0.0167" data-row="0"><button type="button" class="jn-timeline__block jn-timeline__block--marker" data-start="41"><span class="jn-sr">0:41 to 0:42: </span>Link in bio</button></li></ul></div><div class="jn-timeline__axis" aria-hidden="true"><span class="jn-timeline__tick" data-at="0">0:00</span><span class="jn-timeline__tick" data-at="0.1667">0:10</span><span class="jn-timeline__tick" data-at="0.3333">0:20</span><span class="jn-timeline__tick" data-at="0.5">0:30</span><span class="jn-timeline__tick" data-at="0.6667">0:40</span><span class="jn-timeline__tick" data-at="0.8333">0:50</span><span class="jn-timeline__tick" data-at="1">1:00</span></div></section></div><figcaption>Said and shown</figcaption></figure>
+  <figure><div class="g-demo"><section class="jn-timeline" aria-label="Chapters"><div class="jn-timeline__lane"><p class="jn-timeline__name"><span class="jn-timeline__swatch" aria-hidden="true"></span>Chapters</p><ul class="jn-timeline__track" aria-label="Chapters" data-rows="1"><li class="jn-timeline__event" data-at="0" data-span="0.1611" data-row="0"><button type="button" class="jn-timeline__block" data-start="0"><span class="jn-sr">0:00 to 10:00: </span>Intro</button></li><li class="jn-timeline__event" data-at="0.1611" data-span="0.4832" data-row="0"><button type="button" class="jn-timeline__block" data-start="600"><span class="jn-sr">10:00 to 40:00: </span>Formulas</button></li><li class="jn-timeline__event" data-at="0.6443" data-span="0.3557" data-row="0"><button type="button" class="jn-timeline__block" data-start="2400"><span class="jn-sr">40:00 to 1:02:05: </span>Questions</button></li></ul></div><div class="jn-timeline__axis" aria-hidden="true"><span class="jn-timeline__tick" data-at="0">0:00</span><span class="jn-timeline__tick" data-at="0.1611">10:00</span><span class="jn-timeline__tick" data-at="0.3221">20:00</span><span class="jn-timeline__tick" data-at="0.4832">30:00</span><span class="jn-timeline__tick" data-at="0.6443">40:00</span><span class="jn-timeline__tick" data-at="0.8054">50:00</span><span class="jn-timeline__tick" data-at="0.9664">1:00:00</span></div></section></div><figcaption>One lane, an hour long</figcaption></figure>
 </section>
 <section class="g-item" id="toast">
   <h2>Toast <a class="g-doc" href="elements/toast.md">docs</a></h2>

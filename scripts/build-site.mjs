@@ -198,13 +198,14 @@ ${S.map(([id, h, html]) => `<section aria-labelledby="${id}"><h2 id="${id}">${es
   (el.examples ?? []).forEach((ex, i) => {
     let html = ex.html;
     if (/^<dialog /.test(html)) html = html.replace("<dialog ", "<dialog open "); // shown in place, as in the gallery
+    if (el.parent) html = `<${el.parent}>${html}</${el.parent}>`; // a ListRow is an <li>: show it in its list
     // Example pictures point at an app's own files; here they get a plain stand-in of the same shape.
     html = html.replace(/(<img\b[^>]*?\ssrc=")(?!data:)[^"]*"/g, `$1${PLACEHOLDER}"`);
     writeFileSync(new URL(`examples/${el.id}-${i + 1}.html`, out), `${head({ title: `${el.name}: ${ex.name} · joinery preview`, depth: 1, extra: '<link rel="stylesheet" href="../assets/preview.css">' })}
 <script type="module" src="../assets/joinery/behaviors/auto.js"></script>
 <script type="module" src="../assets/preview.js"></script>
 </head>
-<body class="jn-root"><main class="pv" data-element="${el.id}"><h1 class="jn-sr">${esc(`${el.name}: ${ex.name}`)}</h1>
+<body class="jn-root"><main id="main" tabindex="-1" class="pv" data-element="${el.id}"><h1 class="jn-sr">${esc(`${el.name}: ${ex.name}`)}</h1>
 ${html}
 </main></body></html>
 `);

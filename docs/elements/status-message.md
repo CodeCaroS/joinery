@@ -59,6 +59,7 @@ Source files: [react](../../packages/react/src/StatusMessage.jsx), [vue](../../p
 
 ## Relations
 
+- pairs with [ListSummary](list-summary.md): The summary shows the state, the message announces a result.
 - is an alternative to [Toast](toast.md): StatusMessage stays next to its cause; Toast is a passing note.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-ok`, `--jn-color-error`

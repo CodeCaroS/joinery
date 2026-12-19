@@ -1,0 +1,32 @@
+Feature: AppBar
+  The page header: skip link first, the name linking home, the main navigation with the current page marked.
+
+  Background:
+    Given the AppBar with:
+      """
+      { "props": { "title": "unsaid", "items": [ { "href": "#queue", "label": "Queue", "current": true },
+                                                 { "href": "#library", "label": "Library" } ] } }
+      """
+
+  Scenario: Skip link first, then home
+    Then the first link is "Skip to content"
+    And the link "Skip to content" leads to "#main"
+    And there is a link named "unsaid"
+    And there is a banner
+
+  Scenario: The navigation is named and marks the current page
+    Then there is a navigation named "Main"
+    And the link "Queue" is marked as the current page
+    And no other link is marked as the current page
+
+  Scenario: Destinations are full touch targets
+    Given the window is 400 px wide
+    Then the link "Library" is at least 44 px high
+
+  Scenario: No skip link when asked
+    Given the AppBar with:
+      """
+      { "props": { "title": "joinery", "skipTo": null } }
+      """
+    Then there is no link named "Skip to content"
+    And there is a link named "joinery"

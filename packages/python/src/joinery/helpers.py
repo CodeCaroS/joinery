@@ -146,3 +146,64 @@ def attrs(*groups):
 
 
 _NAME = re.compile(r"^[a-zA-Z_:][a-zA-Z0-9_:.-]*$")
+
+
+# Timeline lanes: the same layout as behaviors/timeline.js, so the Jinja HTML matches the other renderers.
+_STEPS = [1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 900, 1800, 3600, 7200]
+TIMELINE_MIN_SHARE = 0.03
+
+
+def format_time(seconds):
+    """0:07, 1:05:09. Seconds, rounded down."""
+    try:
+        s = max(0, int(float(seconds or 0) // 1))
+    except (TypeError, ValueError):
+        s = 0
+    h, m, r = s // 3600, (s % 3600) // 60, s % 60
+    return f"{h}:{m:02d}:{r:02d}" if h else f"{m}:{r:02d}"
+
+
+def _num(v):
+    """A float as JavaScript prints it: 12 rather than 12.0."""
+    return int(v) if float(v).is_integer() else v
+
+
+def _round4(v):
+    return _num(math.floor(v * 10000 + 0.5) / 10000)
+
+
+def timeline_ticks(duration):
+    d = max(0.0, float(duration or 0))
+    if not d:
+        return []
+    step = next((s for s in _STEPS if d / s <= 8), math.ceil(d / 8))
+    out, t = [], 0
+    while t <= d + 1e-9:
+        out.append({"at": _round4(t / d), "time": t, "label": format_time(t)})
+        t += step
+    return out
+
+
+def layout_timeline(duration, lanes=()):
+    d = max(float(duration or 0), 1e-9)
+    clamp = lambda v: min(1.0, max(0.0, v))  # noqa: E731
+    out = []
+    for lane in lanes or ():
+        ends = []
+        events = []
+        raw = [dict(e, start=_num(float(e.get("start") or 0)), end=_num(max(float(e.get("end") or 0), float(e.get("start") or 0))))
+               for e in lane.get("events") or ()]
+        for e in sorted(raw, key=lambda e: (e["start"], e["end"])):
+            at = clamp(e["start"] / d)
+            span = clamp(e["end"] / d) - at
+            reach = at + max(span, TIMELINE_MIN_SHARE)
+            row = next((i for i, end in enumerate(ends) if end <= at), -1)
+            if row == -1:
+                row = len(ends)
+                ends.append(reach)
+            else:
+                ends[row] = reach
+            events.append(dict(e, at=_round4(at), span=_round4(span), row=row,
+                               label=f"{format_time(e['start'])} to {format_time(e['end'])}"))
+        out.append(dict(lane, events=events, rows=max(1, len(ends))))
+    return {"ticks": timeline_ticks(duration), "lanes": out}

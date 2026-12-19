@@ -328,7 +328,7 @@
       "id": "color",
       "kind": "foundation",
       "name": "Color",
-      "summary": "Two themes, plain and blue, each with a light and a dark side. The page stays white or neutral dark; color is spent on meaning, not decoration.",
+      "summary": "Five built-in themes (plain, blue, contrast, csv, pencil) and your own, each with a light and a dark side. The page stays white or neutral dark; color is spent on meaning, not decoration.",
       "tokenGroups": [
         "color"
       ],
@@ -1421,6 +1421,205 @@
         "leading-tight",
         "color-quiet",
         "radius-s"
+      ]
+    },
+    {
+      "id": "app-bar",
+      "kind": "component",
+      "name": "AppBar",
+      "status": "stable",
+      "summary": "The page header: a skip link, the name linking home, the main navigation with the current page marked, and room for tools such as the ThemeSwitch.",
+      "whenToUse": "At the top of every page of a site or web app with a few top-level destinations.",
+      "whenNotToUse": "For more than about seven destinations (use a NavRail or a Drawer) or for actions on the current page (put those in the page).",
+      "css": [
+        "components/app-bar.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-appbar",
+          "role": "<header>, the banner landmark of the page; a line below, no fill."
+        },
+        {
+          "part": "jn-appbar__home",
+          "role": "Link home, named by the title."
+        },
+        {
+          "part": "jn-appbar__logo",
+          "role": "Optional logo before the title, hidden from screen readers: the title names the link."
+        },
+        {
+          "part": "jn-appbar__title",
+          "role": "The name of the site or app."
+        },
+        {
+          "part": "jn-appbar__nav",
+          "role": "<nav> named by navLabel, the main navigation."
+        },
+        {
+          "part": "jn-appbar__list",
+          "role": "<ul> of destinations; wraps under the title in narrow windows."
+        },
+        {
+          "part": "jn-appbar__item",
+          "role": "A destination link; the current page has aria-current=page, ink, bold and an accent underline."
+        },
+        {
+          "part": "jn-appbar__end",
+          "role": "The caller's tools (children / default slot), at the end of the line."
+        }
+      ],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "description": "Name of the site or app; names the home link."
+        },
+        {
+          "name": "home",
+          "type": "string",
+          "default": "\"/\"",
+          "description": "Where the title links to."
+        },
+        {
+          "name": "logo",
+          "type": "node | snippet | HTML",
+          "description": "Optional decorative logo (Vue: #logo slot, Svelte: logo snippet, Jinja: Markup)."
+        },
+        {
+          "name": "items",
+          "type": "{ href, label, current? }[]",
+          "default": "[]",
+          "description": "Main destinations; current marks the page you are on."
+        },
+        {
+          "name": "navLabel",
+          "type": "string",
+          "default": "\"Main\"",
+          "description": "Names the navigation."
+        },
+        {
+          "name": "skipTo",
+          "type": "string | null",
+          "default": "\"main\"",
+          "description": "Id of the main content for the skip link; null for none."
+        },
+        {
+          "name": "skipLabel",
+          "type": "string",
+          "default": "\"Skip to content\"",
+          "description": "Text of the skip link."
+        },
+        {
+          "name": "children / default slot",
+          "type": "content",
+          "description": "Tools at the end, such as a ThemeSwitch."
+        }
+      ],
+      "states": [
+        "hover",
+        "focus-visible",
+        "current"
+      ],
+      "a11y": [
+        "One <header> (banner) and one named <nav>, so landmarks lead to both.",
+        "The skip link comes first and jumps to the main content.",
+        "The current page is marked with aria-current=page and three visual signals besides color.",
+        "The logo is aria-hidden; the title text names the home link."
+      ],
+      "rules": [
+        {
+          "text": "Start the page with a skip link to the main content.",
+          "sources": [
+            "wcag-bypass-blocks",
+            "webaim-skipnav"
+          ]
+        },
+        {
+          "text": "The header is the banner landmark and the destinations sit in one named navigation landmark.",
+          "sources": [
+            "apg-landmarks"
+          ]
+        },
+        {
+          "text": "Mark the current page with aria-current and more than color: weight and underline.",
+          "sources": [
+            "wcag-use-of-color",
+            "wcag-name-role-value"
+          ]
+        },
+        {
+          "text": "Destinations are links, at least 44 px high, and wrap under the title in narrow windows instead of hiding behind a menu.",
+          "sources": [
+            "wcag-target-aaa",
+            "wcag-reflow"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "contains",
+          "target": "skip-link",
+          "note": "The skip link comes first in the header."
+        },
+        {
+          "type": "pairs-with",
+          "target": "theme-switch",
+          "note": "Usually at the end of the bar."
+        },
+        {
+          "type": "alternative-to",
+          "target": "nav-rail",
+          "note": "The rail for many destinations or app-like layouts, the bar for a few."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Three destinations",
+          "props": {
+            "title": "unsaid",
+            "items": [
+              {
+                "href": "/",
+                "label": "Queue",
+                "current": true
+              },
+              {
+                "href": "/library",
+                "label": "Library"
+              },
+              {
+                "href": "/settings",
+                "label": "Settings"
+              }
+            ]
+          },
+          "html": "<header class=\"jn-appbar\"><a class=\"jn-skip\" href=\"#main\">Skip to content</a><a class=\"jn-appbar__home\" href=\"/\"><span class=\"jn-appbar__title\">unsaid</span></a><nav class=\"jn-appbar__nav\" aria-label=\"Main\"><ul class=\"jn-appbar__list\"><li><a class=\"jn-appbar__item\" href=\"/\" aria-current=\"page\">Queue</a></li><li><a class=\"jn-appbar__item\" href=\"/library\">Library</a></li><li><a class=\"jn-appbar__item\" href=\"/settings\">Settings</a></li></ul></nav></header>"
+        },
+        {
+          "name": "Name only, no skip link",
+          "props": {
+            "title": "joinery",
+            "skipTo": null
+          },
+          "html": "<header class=\"jn-appbar\"><a class=\"jn-appbar__home\" href=\"/\"><span class=\"jn-appbar__title\">joinery</span></a></header>"
+        }
+      ],
+      "file": "registry/components/app-bar.json",
+      "tokens": [
+        "space-2",
+        "space-5",
+        "space-3",
+        "color-line",
+        "size-target",
+        "text-l",
+        "weight-heavy",
+        "space-1",
+        "color-quiet",
+        "radius-m",
+        "color-ink",
+        "color-soft",
+        "weight-bold",
+        "color-accent"
       ]
     },
     {
@@ -4586,6 +4785,463 @@
       ]
     },
     {
+      "id": "list-group",
+      "kind": "component",
+      "name": "ListGroup",
+      "status": "stable",
+      "summary": "A heading with the number of items, the rows under it, and a link to all of them when only some are shown.",
+      "whenToUse": "Long lists split by state or date (running, waiting, done), where each part needs a name and a count.",
+      "whenNotToUse": "A short list of one kind: the rows alone are enough.",
+      "css": [
+        "components/list-group.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-group",
+          "role": "<section> around heading, list and link."
+        },
+        {
+          "part": "jn-group__title",
+          "role": "Heading, level 2 to 4, with the count."
+        },
+        {
+          "part": "jn-group__count",
+          "role": "Number of items, quiet, in tabular figures."
+        },
+        {
+          "part": "jn-group__list",
+          "role": "<ul> of ListRows."
+        },
+        {
+          "part": "jn-group__more",
+          "role": "Link to the whole group, with the count: \"Show all 24\"."
+        }
+      ],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "description": "Name of the group."
+        },
+        {
+          "name": "count",
+          "type": "number",
+          "description": "Number of items in the whole group, not only the shown ones."
+        },
+        {
+          "name": "level",
+          "type": "2 | 3 | 4",
+          "default": "2",
+          "description": "Heading level, to fit the page outline."
+        },
+        {
+          "name": "moreHref",
+          "type": "string",
+          "description": "Where all items are; shows the link."
+        },
+        {
+          "name": "moreLabel",
+          "type": "string",
+          "default": "\"Show all\"",
+          "description": "Text of the link; the count is added."
+        },
+        {
+          "name": "children / default slot",
+          "type": "ListRow",
+          "description": "The rows."
+        }
+      ],
+      "states": [
+        "hover",
+        "focus-visible"
+      ],
+      "a11y": [
+        "A real heading, so heading navigation jumps between groups.",
+        "The count is part of the heading text.",
+        "The link says how many it leads to."
+      ],
+      "rules": [
+        {
+          "text": "Name each group with a heading that says what is in it.",
+          "sources": [
+            "wcag-headings-labels",
+            "wcag-info-relationships"
+          ]
+        },
+        {
+          "text": "Show counts in tabular figures, so they don't jump as they change.",
+          "sources": [
+            "lexikon-tabular-numbers",
+            "mdn-font-variant-numeric"
+          ]
+        },
+        {
+          "text": "When only part of a group is shown, say how many there are in the link to the rest.",
+          "sources": [
+            "wcag-headings-labels"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "contains",
+          "target": "list-row",
+          "note": "The rows of the group."
+        },
+        {
+          "type": "pairs-with",
+          "target": "list-summary",
+          "note": "The summary above all groups, the counts per group in the headings."
+        },
+        {
+          "type": "alternative-to",
+          "target": "load-more",
+          "note": "LoadMore extends the list in place, the link leads to a page with all of it."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Waiting, partly shown",
+          "props": {
+            "title": "Waiting",
+            "count": 24,
+            "moreHref": "/queue?state=waiting"
+          },
+          "child": {
+            "tag": "li",
+            "text": "Recipe video"
+          },
+          "html": "<section class=\"jn-group\"><h2 class=\"jn-group__title\">Waiting <span class=\"jn-group__count\">24</span></h2><ul class=\"jn-group__list\"><li>Recipe video</li></ul><a class=\"jn-group__more\" href=\"/queue?state=waiting\">Show all 24</a></section>"
+        }
+      ],
+      "file": "registry/components/list-group.json",
+      "tokens": [
+        "space-4",
+        "space-2",
+        "space-1",
+        "text-m",
+        "color-quiet",
+        "weight-regular",
+        "color-ink",
+        "size-target"
+      ]
+    },
+    {
+      "id": "list-row",
+      "kind": "component",
+      "name": "ListRow",
+      "status": "stable",
+      "summary": "One item of a queue-like list: its state as a word, the title, where it comes from, progress while it runs, an error and a hint, and its actions.",
+      "whenToUse": "Lists of jobs, uploads, imports or tasks that each have a state and a few actions.",
+      "whenNotToUse": "Items people browse by picture (use Card) or compare by many values (use a table).",
+      "css": [
+        "components/list-row.css"
+      ],
+      "parent": "ul",
+      "anatomy": [
+        {
+          "part": "jn-row",
+          "role": "<li>; a line below separates rows."
+        },
+        {
+          "part": "jn-row__state",
+          "role": "A StatusTag: the state as a word, never color alone."
+        },
+        {
+          "part": "jn-row__body",
+          "role": "Title, source, progress, error and hint, one under the other."
+        },
+        {
+          "part": "jn-row__title",
+          "role": "The item's name; a link with href."
+        },
+        {
+          "part": "jn-row__link",
+          "role": "Link to the item's page."
+        },
+        {
+          "part": "jn-row__source",
+          "role": "Where it comes from: a URL, a file, a channel."
+        },
+        {
+          "part": "jn-row__progress",
+          "role": "A ProgressLine named after the item, while it runs."
+        },
+        {
+          "part": "jn-row__error",
+          "role": "What went wrong, in the error color and in words."
+        },
+        {
+          "part": "jn-row__hint",
+          "role": "What to do next, or a quiet detail."
+        },
+        {
+          "part": "jn-row__actions",
+          "role": "The row's buttons (children / default slot); under the text in narrow windows."
+        }
+      ],
+      "props": [
+        {
+          "name": "state",
+          "type": "\"neutral\" | \"running\" | \"failed\" | \"ok\"",
+          "default": "\"neutral\"",
+          "description": "Look of the state word."
+        },
+        {
+          "name": "stateLabel",
+          "type": "string",
+          "description": "The state in words: \"Waiting\", \"Running\", \"Failed\", \"Done\"."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "description": "Name of the item."
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "description": "Makes the title a link."
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "description": "Where the item comes from."
+        },
+        {
+          "name": "progress",
+          "type": "number | null",
+          "description": "0 to 100; null while the amount is unknown; leave out for no bar."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "description": "What went wrong."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "description": "What to do next."
+        },
+        {
+          "name": "children / default slot",
+          "type": "content",
+          "description": "Actions, usually small Buttons."
+        }
+      ],
+      "states": [
+        "neutral",
+        "running",
+        "failed",
+        "ok"
+      ],
+      "a11y": [
+        "The state is a word, so it never depends on color.",
+        "The progress bar is named after the item, so several bars on a page can be told apart.",
+        "The error is plain text next to the item it belongs to, not only a red frame.",
+        "Rows are list items, so screen readers announce their number and position."
+      ],
+      "rules": [
+        {
+          "text": "Say the state in a word; color and the pulsing dot only add to it.",
+          "sources": [
+            "wcag-use-of-color"
+          ]
+        },
+        {
+          "text": "Put an error next to the item, in words that say what went wrong, with a hint what to do.",
+          "sources": [
+            "wcag-error-id"
+          ]
+        },
+        {
+          "text": "Name every progress bar after its item.",
+          "sources": [
+            "wcag-name-role-value"
+          ]
+        },
+        {
+          "text": "Keep rows in a list, so the structure is in the markup, not only in the layout.",
+          "sources": [
+            "wcag-info-relationships"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "contains",
+          "target": "status-tag",
+          "note": "Same classes as StatusTag for the state."
+        },
+        {
+          "type": "contains",
+          "target": "progress-line",
+          "note": "While the item runs."
+        },
+        {
+          "type": "pairs-with",
+          "target": "button",
+          "note": "Small Buttons as row actions."
+        },
+        {
+          "type": "alternative-to",
+          "target": "card",
+          "note": "Card when people pick by picture, ListRow when they watch states."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Running",
+          "props": {
+            "state": "running",
+            "stateLabel": "Running",
+            "title": "Interview, part 2",
+            "href": "/r/42",
+            "source": "tiktok.com/@codecaros",
+            "progress": 40
+          },
+          "html": "<li class=\"jn-row\"><span class=\"jn-status jn-status--running jn-row__state\">Running</span><div class=\"jn-row__body\"><p class=\"jn-row__title\"><a class=\"jn-row__link\" href=\"/r/42\">Interview, part 2</a></p><p class=\"jn-row__source\">tiktok.com/@codecaros</p><div class=\"jn-progress jn-row__progress\" role=\"progressbar\" aria-label=\"Interview, part 2: progress\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"40\"><span class=\"jn-progress__fill\"></span></div></div></li>"
+        },
+        {
+          "name": "Failed, with a hint",
+          "props": {
+            "state": "failed",
+            "stateLabel": "Failed",
+            "title": "Lecture 7",
+            "source": "lecture-7.mp4",
+            "error": "The file has no audio track.",
+            "hint": "Check the export settings, then retry."
+          },
+          "child": {
+            "tag": "button",
+            "text": "Retry"
+          },
+          "html": "<li class=\"jn-row\"><span class=\"jn-status jn-status--failed jn-row__state\">Failed</span><div class=\"jn-row__body\"><p class=\"jn-row__title\">Lecture 7</p><p class=\"jn-row__source\">lecture-7.mp4</p><p class=\"jn-row__error\">The file has no audio track.</p><p class=\"jn-row__hint\">Check the export settings, then retry.</p></div><div class=\"jn-row__actions\"><button type=\"button\">Retry</button></div></li>"
+        },
+        {
+          "name": "Waiting",
+          "props": {
+            "stateLabel": "Waiting",
+            "title": "Recipe video",
+            "source": "youtube.com"
+          },
+          "html": "<li class=\"jn-row\"><span class=\"jn-status jn-status--neutral jn-row__state\">Waiting</span><div class=\"jn-row__body\"><p class=\"jn-row__title\">Recipe video</p><p class=\"jn-row__source\">youtube.com</p></div></li>"
+        }
+      ],
+      "file": "registry/components/list-row.json",
+      "tokens": [
+        "space-1",
+        "space-3",
+        "color-line",
+        "weight-bold",
+        "color-quiet",
+        "text-s",
+        "color-error",
+        "space-2"
+      ]
+    },
+    {
+      "id": "list-summary",
+      "kind": "component",
+      "name": "ListSummary",
+      "status": "stable",
+      "summary": "One line of counts for a whole list, with an optional note such as the time left.",
+      "whenToUse": "Above a queue or list whose parts change, so the whole state is readable at a glance.",
+      "whenNotToUse": "For a single number (use StatTile) or for announcing changes (use StatusMessage).",
+      "css": [
+        "components/list-summary.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-summary",
+          "role": "<p>, one line that wraps."
+        },
+        {
+          "part": "jn-summary__item",
+          "role": "A count and its label."
+        },
+        {
+          "part": "jn-summary__count",
+          "role": "The number, bold, tabular figures."
+        },
+        {
+          "part": "jn-summary__note",
+          "role": "A last remark, e.g. the time left."
+        }
+      ],
+      "props": [
+        {
+          "name": "items",
+          "type": "{ count, label }[]",
+          "default": "[]",
+          "description": "Counts in reading order."
+        },
+        {
+          "name": "note",
+          "type": "string",
+          "description": "A remark at the end."
+        }
+      ],
+      "states": [],
+      "a11y": [
+        "Plain text, not a live region: a line that changes every second would interrupt. Announce finished items with StatusMessage instead.",
+        "The separators are CSS content with empty alternative text, so they are not read."
+      ],
+      "rules": [
+        {
+          "text": "Counts in tabular figures, so the line doesn't jump.",
+          "sources": [
+            "lexikon-tabular-numbers",
+            "mdn-font-variant-numeric"
+          ]
+        },
+        {
+          "text": "Do not make a line that changes constantly a live region; announce only results.",
+          "sources": [
+            "wcag-status-messages"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "pairs-with",
+          "target": "status-message",
+          "note": "The summary shows the state, the message announces a result."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Queue",
+          "props": {
+            "items": [
+              {
+                "count": 3,
+                "label": "running"
+              },
+              {
+                "count": 12,
+                "label": "waiting"
+              },
+              {
+                "count": 1,
+                "label": "failed"
+              }
+            ],
+            "note": "about 4 min left"
+          },
+          "html": "<p class=\"jn-summary\"><span class=\"jn-summary__item\"><span class=\"jn-summary__count\">3</span> running</span><span class=\"jn-summary__item\"><span class=\"jn-summary__count\">12</span> waiting</span><span class=\"jn-summary__item\"><span class=\"jn-summary__count\">1</span> failed</span><span class=\"jn-summary__note\">about 4 min left</span></p>"
+        }
+      ],
+      "file": "registry/components/list-summary.json",
+      "tokens": [
+        "space-1",
+        "space-2",
+        "color-quiet",
+        "text-s",
+        "color-ink",
+        "weight-bold"
+      ]
+    },
+    {
       "id": "load-more",
       "kind": "component",
       "name": "LoadMore",
@@ -5670,6 +6326,88 @@
       ]
     },
     {
+      "id": "skip-link",
+      "kind": "component",
+      "name": "SkipLink",
+      "status": "stable",
+      "summary": "The first link on a page: hidden until a keyboard reaches it, then it jumps past the header to the main content.",
+      "whenToUse": "Every page with a header or navigation before the main content. AppBar includes one.",
+      "whenNotToUse": "As a way to hide other content, or several of them in a row: one link to the main content is enough.",
+      "css": [
+        "components/skip-link.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-skip",
+          "role": "A link to the id of the main content; off-screen until focused, then shown at the top start corner."
+        }
+      ],
+      "props": [
+        {
+          "name": "target",
+          "type": "string",
+          "default": "\"main\"",
+          "description": "Id of the main content, without #. The target should take focus (tabindex=-1 on <main>)."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "\"Skip to content\"",
+          "description": "The visible text once focused."
+        }
+      ],
+      "states": [
+        "focus-visible"
+      ],
+      "a11y": [
+        "A real link, first in the tab order, so screen readers and keyboards reach it before anything else.",
+        "Visible when focused: a link that stays invisible on focus fails Focus Visible.",
+        "Off-screen by translation, not display:none, so it stays in the tab order."
+      ],
+      "rules": [
+        {
+          "text": "Put one link to the main content first on every page that repeats a header or navigation.",
+          "sources": [
+            "wcag-bypass-blocks",
+            "webaim-skipnav"
+          ]
+        },
+        {
+          "text": "Show it when it gets focus, above everything else, so sighted keyboard users see where Tab went.",
+          "sources": [
+            "webaim-skipnav",
+            "wcag-focus-visible",
+            "wcag-focus-not-obscured"
+          ]
+        },
+        {
+          "text": "The target is the main landmark, and it can take focus, so the next Tab continues inside the content.",
+          "sources": [
+            "webaim-skipnav",
+            "apg-landmarks"
+          ]
+        }
+      ],
+      "relations": [],
+      "examples": [
+        {
+          "name": "To the main content",
+          "props": {},
+          "html": "<a class=\"jn-skip\" href=\"#main\">Skip to content</a>"
+        }
+      ],
+      "file": "registry/components/skip-link.json",
+      "tokens": [
+        "space-2",
+        "space-3",
+        "weight-bold",
+        "color-paper",
+        "color-ink",
+        "radius-m",
+        "space-4"
+      ]
+    },
+    {
       "id": "stat-tile",
       "kind": "component",
       "name": "StatTile",
@@ -6289,6 +7027,261 @@
       "file": "registry/components/theme-switch.json",
       "tokens": [
         "space-2"
+      ]
+    },
+    {
+      "id": "timeline",
+      "kind": "component",
+      "name": "Timeline",
+      "status": "stable",
+      "summary": "Parallel lanes on one time axis, for example what a video says and what it only shows. Every event is a button that jumps to its start; overlapping events stack.",
+      "whenToUse": "Comparing a few tracks of timed events against each other: transcript and on-screen text, speakers, chapters next to markers.",
+      "whenNotToUse": "One track only, read from top to bottom (use a list of ListRows or a plain list with times); exact durations people compare as numbers (use a table).",
+      "css": [
+        "components/timeline.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-timeline",
+          "role": "<section> named by label; the lanes, then the axis."
+        },
+        {
+          "part": "jn-timeline__lane",
+          "role": "One lane: its name on the left, its track on the right."
+        },
+        {
+          "part": "jn-timeline__name",
+          "role": "The lane's name with its swatch; this is the legend."
+        },
+        {
+          "part": "jn-timeline__swatch",
+          "role": "Sample of the lane's blocks; --marker is filled with the marker color and has a dashed edge, so lanes differ in more than color."
+        },
+        {
+          "part": "jn-timeline__track",
+          "role": "<ul> named after the lane; as many rows high as events overlap."
+        },
+        {
+          "part": "jn-timeline__event",
+          "role": "<li> placed by its start (--jn-at), length (--jn-span) and row (--jn-row)."
+        },
+        {
+          "part": "jn-timeline__block",
+          "role": "The event's button: its time range for screen readers, then its text, cut with an ellipsis when it does not fit. --marker for the marker lane."
+        },
+        {
+          "part": "jn-timeline__axis",
+          "role": "Time labels under the tracks; hidden from screen readers, since every block says its own time."
+        },
+        {
+          "part": "jn-timeline__tick",
+          "role": "One time label, in tabular figures."
+        },
+        {
+          "part": "jn-sr",
+          "role": "The block's time range (\"0:12 to 0:15\"), read before its text."
+        }
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Name of the whole timeline, e.g. \"Said and shown\"."
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "description": "Length of the axis in seconds."
+        },
+        {
+          "name": "lanes",
+          "type": "{ label: string, tone?: \"plain\" | \"marker\", events: { start: number, end: number, text: string }[] }[]",
+          "description": "The lanes from top to bottom; times in seconds. Events may come in any order."
+        }
+      ],
+      "events": [
+        {
+          "name": "seek",
+          "description": "An event's button was activated; carries its start in seconds. React: onSeek, Vue: @seek, Svelte: onseek, vanilla: joinery:seek."
+        }
+      ],
+      "cssVars": [
+        {
+          "name": "row-height",
+          "description": "Height of one row of blocks; the minimum target size by default."
+        },
+        {
+          "name": "timeline-label",
+          "description": "Width of the lane name column."
+        },
+        {
+          "name": "at",
+          "description": "An event's or tick's start as a share of the duration (0 to 1), set from data-at."
+        },
+        {
+          "name": "span",
+          "description": "An event's length as a share of the duration, set from data-span."
+        },
+        {
+          "name": "row",
+          "description": "The row an event sits in (0 is the top), set from data-row."
+        },
+        {
+          "name": "rows",
+          "description": "Number of rows in a track, set from data-rows."
+        }
+      ],
+      "states": [],
+      "a11y": [
+        "Each lane is a list named after the lane, so screen readers announce it and how many events it holds.",
+        "Every block is a native button: Tab reaches it, Enter and Space activate it.",
+        "A block's name starts with its time range in words, so the position on screen is not the only way to know when it happens.",
+        "Lanes differ in fill and edge style, not only in color, and their names stand next to the swatches.",
+        "Short events still get a block of at least the minimum target size."
+      ],
+      "rules": [
+        {
+          "text": "Tell lanes apart by name and by a second cue (fill, edge), never by color alone.",
+          "sources": [
+            "wcag-use-of-color"
+          ]
+        },
+        {
+          "text": "Put the time into every block's name; the axis is only a visual aid.",
+          "sources": [
+            "wcag-info-relationships"
+          ]
+        },
+        {
+          "text": "Keep every block at least the minimum target size, also for very short events.",
+          "sources": [
+            "wcag-target-aa"
+          ]
+        },
+        {
+          "text": "Make every event reachable and usable with the keyboard.",
+          "sources": [
+            "wcag-keyboard"
+          ]
+        },
+        {
+          "text": "Set times in tabular figures, so labels on the axis do not jump in width.",
+          "sources": [
+            "lexikon-tabular-numbers",
+            "mdn-font-variant-numeric"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "pairs-with",
+          "target": "mark",
+          "note": "The marker lane uses the same highlighter color as Mark."
+        },
+        {
+          "type": "alternative-to",
+          "target": "list-row",
+          "note": "A list when the order matters more than how events overlap in time."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Said and shown",
+          "props": {
+            "label": "Said and shown",
+            "duration": 60,
+            "lanes": [
+              {
+                "label": "Said",
+                "events": [
+                  {
+                    "start": 0,
+                    "end": 12,
+                    "text": "Hello and welcome"
+                  },
+                  {
+                    "start": 12,
+                    "end": 30,
+                    "text": "Three tools for tables"
+                  },
+                  {
+                    "start": 30,
+                    "end": 55,
+                    "text": "How to start"
+                  }
+                ]
+              },
+              {
+                "label": "Shown",
+                "tone": "marker",
+                "events": [
+                  {
+                    "start": 5,
+                    "end": 15,
+                    "text": "Price list"
+                  },
+                  {
+                    "start": 10,
+                    "end": 20,
+                    "text": "Only today"
+                  },
+                  {
+                    "start": 41,
+                    "end": 42,
+                    "text": "Link in bio"
+                  }
+                ]
+              }
+            ]
+          },
+          "html": "<section class=\"jn-timeline\" aria-label=\"Said and shown\"><div class=\"jn-timeline__lane\"><p class=\"jn-timeline__name\"><span class=\"jn-timeline__swatch\" aria-hidden=\"true\"></span>Said</p><ul class=\"jn-timeline__track\" aria-label=\"Said\" data-rows=\"1\"><li class=\"jn-timeline__event\" data-at=\"0\" data-span=\"0.2\" data-row=\"0\"><button type=\"button\" class=\"jn-timeline__block\" data-start=\"0\"><span class=\"jn-sr\">0:00 to 0:12: </span>Hello and welcome</button></li><li class=\"jn-timeline__event\" data-at=\"0.2\" data-span=\"0.3\" data-row=\"0\"><button type=\"button\" class=\"jn-timeline__block\" data-start=\"12\"><span class=\"jn-sr\">0:12 to 0:30: </span>Three tools for tables</button></li><li class=\"jn-timeline__event\" data-at=\"0.5\" data-span=\"0.4167\" data-row=\"0\"><button type=\"button\" class=\"jn-timeline__block\" data-start=\"30\"><span class=\"jn-sr\">0:30 to 0:55: </span>How to start</button></li></ul></div><div class=\"jn-timeline__lane\"><p class=\"jn-timeline__name\"><span class=\"jn-timeline__swatch jn-timeline__swatch--marker\" aria-hidden=\"true\"></span>Shown</p><ul class=\"jn-timeline__track\" aria-label=\"Shown\" data-rows=\"2\"><li class=\"jn-timeline__event\" data-at=\"0.0833\" data-span=\"0.1667\" data-row=\"0\"><button type=\"button\" class=\"jn-timeline__block jn-timeline__block--marker\" data-start=\"5\"><span class=\"jn-sr\">0:05 to 0:15: </span>Price list</button></li><li class=\"jn-timeline__event\" data-at=\"0.1667\" data-span=\"0.1667\" data-row=\"1\"><button type=\"button\" class=\"jn-timeline__block jn-timeline__block--marker\" data-start=\"10\"><span class=\"jn-sr\">0:10 to 0:20: </span>Only today</button></li><li class=\"jn-timeline__event\" data-at=\"0.6833\" data-span=\"0.0167\" data-row=\"0\"><button type=\"button\" class=\"jn-timeline__block jn-timeline__block--marker\" data-start=\"41\"><span class=\"jn-sr\">0:41 to 0:42: </span>Link in bio</button></li></ul></div><div class=\"jn-timeline__axis\" aria-hidden=\"true\"><span class=\"jn-timeline__tick\" data-at=\"0\">0:00</span><span class=\"jn-timeline__tick\" data-at=\"0.1667\">0:10</span><span class=\"jn-timeline__tick\" data-at=\"0.3333\">0:20</span><span class=\"jn-timeline__tick\" data-at=\"0.5\">0:30</span><span class=\"jn-timeline__tick\" data-at=\"0.6667\">0:40</span><span class=\"jn-timeline__tick\" data-at=\"0.8333\">0:50</span><span class=\"jn-timeline__tick\" data-at=\"1\">1:00</span></div></section>"
+        },
+        {
+          "name": "One lane, an hour long",
+          "props": {
+            "label": "Chapters",
+            "duration": 3725,
+            "lanes": [
+              {
+                "label": "Chapters",
+                "events": [
+                  {
+                    "start": 0,
+                    "end": 600,
+                    "text": "Intro"
+                  },
+                  {
+                    "start": 600,
+                    "end": 2400,
+                    "text": "Formulas"
+                  },
+                  {
+                    "start": 2400,
+                    "end": 3725,
+                    "text": "Questions"
+                  }
+                ]
+              }
+            ]
+          },
+          "html": "<section class=\"jn-timeline\" aria-label=\"Chapters\"><div class=\"jn-timeline__lane\"><p class=\"jn-timeline__name\"><span class=\"jn-timeline__swatch\" aria-hidden=\"true\"></span>Chapters</p><ul class=\"jn-timeline__track\" aria-label=\"Chapters\" data-rows=\"1\"><li class=\"jn-timeline__event\" data-at=\"0\" data-span=\"0.1611\" data-row=\"0\"><button type=\"button\" class=\"jn-timeline__block\" data-start=\"0\"><span class=\"jn-sr\">0:00 to 10:00: </span>Intro</button></li><li class=\"jn-timeline__event\" data-at=\"0.1611\" data-span=\"0.4832\" data-row=\"0\"><button type=\"button\" class=\"jn-timeline__block\" data-start=\"600\"><span class=\"jn-sr\">10:00 to 40:00: </span>Formulas</button></li><li class=\"jn-timeline__event\" data-at=\"0.6443\" data-span=\"0.3557\" data-row=\"0\"><button type=\"button\" class=\"jn-timeline__block\" data-start=\"2400\"><span class=\"jn-sr\">40:00 to 1:02:05: </span>Questions</button></li></ul></div><div class=\"jn-timeline__axis\" aria-hidden=\"true\"><span class=\"jn-timeline__tick\" data-at=\"0\">0:00</span><span class=\"jn-timeline__tick\" data-at=\"0.1611\">10:00</span><span class=\"jn-timeline__tick\" data-at=\"0.3221\">20:00</span><span class=\"jn-timeline__tick\" data-at=\"0.4832\">30:00</span><span class=\"jn-timeline__tick\" data-at=\"0.6443\">40:00</span><span class=\"jn-timeline__tick\" data-at=\"0.8054\">50:00</span><span class=\"jn-timeline__tick\" data-at=\"0.9664\">1:00:00</span></div></section>"
+        }
+      ],
+      "file": "registry/components/timeline.json",
+      "tokens": [
+        "size-target-min",
+        "space-2",
+        "space-3",
+        "text-s",
+        "weight-bold",
+        "color-ink",
+        "color-soft",
+        "color-marker",
+        "color-line",
+        "space-1",
+        "radius-s",
+        "color-marker-text",
+        "color-quiet"
       ]
     },
     {
@@ -8032,6 +9025,132 @@
       "to": "active-filters",
       "type": "used-by",
       "note": "weight-bold, weight-regular, text-s, leading-tight",
+      "declared": false
+    },
+    {
+      "from": "app-bar",
+      "to": "skip-link",
+      "type": "contains",
+      "note": "The skip link comes first in the header.",
+      "declared": true
+    },
+    {
+      "from": "skip-link",
+      "to": "app-bar",
+      "type": "contained-in",
+      "note": "The skip link comes first in the header.",
+      "declared": false
+    },
+    {
+      "from": "app-bar",
+      "to": "theme-switch",
+      "type": "pairs-with",
+      "note": "Usually at the end of the bar.",
+      "declared": true
+    },
+    {
+      "from": "theme-switch",
+      "to": "app-bar",
+      "type": "pairs-with",
+      "note": "Usually at the end of the bar.",
+      "declared": false
+    },
+    {
+      "from": "app-bar",
+      "to": "nav-rail",
+      "type": "alternative-to",
+      "note": "The rail for many destinations or app-like layouts, the bar for a few.",
+      "declared": true
+    },
+    {
+      "from": "nav-rail",
+      "to": "app-bar",
+      "type": "alternative-to",
+      "note": "The rail for many destinations or app-like layouts, the bar for a few.",
+      "declared": false
+    },
+    {
+      "from": "app-bar",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "app-bar",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "app-bar",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-line, color-quiet, color-ink, color-soft, color-accent",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "app-bar",
+      "type": "used-by",
+      "note": "color-line, color-quiet, color-ink, color-soft, color-accent",
+      "declared": false
+    },
+    {
+      "from": "app-bar",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-m",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "app-bar",
+      "type": "used-by",
+      "note": "radius-m",
+      "declared": false
+    },
+    {
+      "from": "app-bar",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-target",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "app-bar",
+      "type": "used-by",
+      "note": "size-target",
+      "declared": false
+    },
+    {
+      "from": "app-bar",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-2, space-5, space-3, space-1",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "app-bar",
+      "type": "used-by",
+      "note": "space-2, space-5, space-3, space-1",
+      "declared": false
+    },
+    {
+      "from": "app-bar",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "text-l, weight-heavy, weight-bold",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "app-bar",
+      "type": "used-by",
+      "note": "text-l, weight-heavy, weight-bold",
       "declared": false
     },
     {
@@ -10275,6 +11394,300 @@
       "declared": false
     },
     {
+      "from": "list-group",
+      "to": "list-row",
+      "type": "contains",
+      "note": "The rows of the group.",
+      "declared": true
+    },
+    {
+      "from": "list-row",
+      "to": "list-group",
+      "type": "contained-in",
+      "note": "The rows of the group.",
+      "declared": false
+    },
+    {
+      "from": "list-group",
+      "to": "list-summary",
+      "type": "pairs-with",
+      "note": "The summary above all groups, the counts per group in the headings.",
+      "declared": true
+    },
+    {
+      "from": "list-summary",
+      "to": "list-group",
+      "type": "pairs-with",
+      "note": "The summary above all groups, the counts per group in the headings.",
+      "declared": false
+    },
+    {
+      "from": "list-group",
+      "to": "load-more",
+      "type": "alternative-to",
+      "note": "LoadMore extends the list in place, the link leads to a page with all of it.",
+      "declared": true
+    },
+    {
+      "from": "load-more",
+      "to": "list-group",
+      "type": "alternative-to",
+      "note": "LoadMore extends the list in place, the link leads to a page with all of it.",
+      "declared": false
+    },
+    {
+      "from": "list-group",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "list-group",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "list-group",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-quiet, color-ink",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "list-group",
+      "type": "used-by",
+      "note": "color-quiet, color-ink",
+      "declared": false
+    },
+    {
+      "from": "list-group",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-target",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "list-group",
+      "type": "used-by",
+      "note": "size-target",
+      "declared": false
+    },
+    {
+      "from": "list-group",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-4, space-2, space-1",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "list-group",
+      "type": "used-by",
+      "note": "space-4, space-2, space-1",
+      "declared": false
+    },
+    {
+      "from": "list-group",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "text-m, weight-regular",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "list-group",
+      "type": "used-by",
+      "note": "text-m, weight-regular",
+      "declared": false
+    },
+    {
+      "from": "list-row",
+      "to": "status-tag",
+      "type": "contains",
+      "note": "Same classes as StatusTag for the state.",
+      "declared": true
+    },
+    {
+      "from": "status-tag",
+      "to": "list-row",
+      "type": "contained-in",
+      "note": "Same classes as StatusTag for the state.",
+      "declared": false
+    },
+    {
+      "from": "list-row",
+      "to": "progress-line",
+      "type": "contains",
+      "note": "While the item runs.",
+      "declared": true
+    },
+    {
+      "from": "progress-line",
+      "to": "list-row",
+      "type": "contained-in",
+      "note": "While the item runs.",
+      "declared": false
+    },
+    {
+      "from": "list-row",
+      "to": "button",
+      "type": "pairs-with",
+      "note": "Small Buttons as row actions.",
+      "declared": true
+    },
+    {
+      "from": "button",
+      "to": "list-row",
+      "type": "pairs-with",
+      "note": "Small Buttons as row actions.",
+      "declared": false
+    },
+    {
+      "from": "list-row",
+      "to": "card",
+      "type": "alternative-to",
+      "note": "Card when people pick by picture, ListRow when they watch states.",
+      "declared": true
+    },
+    {
+      "from": "card",
+      "to": "list-row",
+      "type": "alternative-to",
+      "note": "Card when people pick by picture, ListRow when they watch states.",
+      "declared": false
+    },
+    {
+      "from": "list-row",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "list-row",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "list-row",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-line, color-quiet, color-error",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "list-row",
+      "type": "used-by",
+      "note": "color-line, color-quiet, color-error",
+      "declared": false
+    },
+    {
+      "from": "list-row",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-1, space-3, space-2",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "list-row",
+      "type": "used-by",
+      "note": "space-1, space-3, space-2",
+      "declared": false
+    },
+    {
+      "from": "list-row",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "weight-bold, text-s",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "list-row",
+      "type": "used-by",
+      "note": "weight-bold, text-s",
+      "declared": false
+    },
+    {
+      "from": "list-summary",
+      "to": "status-message",
+      "type": "pairs-with",
+      "note": "The summary shows the state, the message announces a result.",
+      "declared": true
+    },
+    {
+      "from": "status-message",
+      "to": "list-summary",
+      "type": "pairs-with",
+      "note": "The summary shows the state, the message announces a result.",
+      "declared": false
+    },
+    {
+      "from": "list-summary",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "list-summary",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "list-summary",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-quiet, color-ink",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "list-summary",
+      "type": "used-by",
+      "note": "color-quiet, color-ink",
+      "declared": false
+    },
+    {
+      "from": "list-summary",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-1, space-2",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "list-summary",
+      "type": "used-by",
+      "note": "space-1, space-2",
+      "declared": false
+    },
+    {
+      "from": "list-summary",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "text-s, weight-bold",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "list-summary",
+      "type": "used-by",
+      "note": "text-s, weight-bold",
+      "declared": false
+    },
+    {
       "from": "load-more",
       "to": "long-lists",
       "type": "implements",
@@ -11171,6 +12584,76 @@
       "declared": false
     },
     {
+      "from": "skip-link",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "skip-link",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "skip-link",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-paper, color-ink",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "skip-link",
+      "type": "used-by",
+      "note": "color-paper, color-ink",
+      "declared": false
+    },
+    {
+      "from": "skip-link",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-m",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "skip-link",
+      "type": "used-by",
+      "note": "radius-m",
+      "declared": false
+    },
+    {
+      "from": "skip-link",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-2, space-3, space-4",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "skip-link",
+      "type": "used-by",
+      "note": "space-2, space-3, space-4",
+      "declared": false
+    },
+    {
+      "from": "skip-link",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "weight-bold",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "skip-link",
+      "type": "used-by",
+      "note": "weight-bold",
+      "declared": false
+    },
+    {
       "from": "stat-tile",
       "to": "mark",
       "type": "pairs-with",
@@ -11574,6 +13057,118 @@
       "to": "theme-switch",
       "type": "used-by",
       "note": "space-2",
+      "declared": false
+    },
+    {
+      "from": "timeline",
+      "to": "mark",
+      "type": "pairs-with",
+      "note": "The marker lane uses the same highlighter color as Mark.",
+      "declared": true
+    },
+    {
+      "from": "mark",
+      "to": "timeline",
+      "type": "pairs-with",
+      "note": "The marker lane uses the same highlighter color as Mark.",
+      "declared": false
+    },
+    {
+      "from": "timeline",
+      "to": "list-row",
+      "type": "alternative-to",
+      "note": "A list when the order matters more than how events overlap in time.",
+      "declared": true
+    },
+    {
+      "from": "list-row",
+      "to": "timeline",
+      "type": "alternative-to",
+      "note": "A list when the order matters more than how events overlap in time.",
+      "declared": false
+    },
+    {
+      "from": "timeline",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "timeline",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "timeline",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-ink, color-soft, color-marker, color-line, color-marker-text, color-quiet",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "timeline",
+      "type": "used-by",
+      "note": "color-ink, color-soft, color-marker, color-line, color-marker-text, color-quiet",
+      "declared": false
+    },
+    {
+      "from": "timeline",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-s",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "timeline",
+      "type": "used-by",
+      "note": "radius-s",
+      "declared": false
+    },
+    {
+      "from": "timeline",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-target-min",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "timeline",
+      "type": "used-by",
+      "note": "size-target-min",
+      "declared": false
+    },
+    {
+      "from": "timeline",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-2, space-3, space-1",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "timeline",
+      "type": "used-by",
+      "note": "space-2, space-3, space-1",
+      "declared": false
+    },
+    {
+      "from": "timeline",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "text-s, weight-bold",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "timeline",
+      "type": "used-by",
+      "note": "text-s, weight-bold",
       "declared": false
     },
     {
@@ -14158,6 +15753,26 @@
       "kind": "docs",
       "title": "Android Developers: Chip (Jetpack Compose)",
       "url": "https://developer.android.com/develop/ui/compose/components/chip"
+    },
+    "wcag-bypass-blocks": {
+      "kind": "standard",
+      "title": "WCAG 2.2 SC 2.4.1 Bypass Blocks",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html"
+    },
+    "apg-landmarks": {
+      "kind": "docs",
+      "title": "WAI-ARIA APG: Landmark Regions",
+      "url": "https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/"
+    },
+    "webaim-skipnav": {
+      "kind": "docs",
+      "title": "WebAIM: \"Skip Navigation\" Links",
+      "url": "https://webaim.org/techniques/skipnav/"
+    },
+    "wcag-headings-labels": {
+      "kind": "standard",
+      "title": "WCAG 2.2 SC 2.4.6 Headings and Labels",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html"
     }
   }
 }

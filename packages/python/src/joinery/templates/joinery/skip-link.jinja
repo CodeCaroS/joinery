@@ -1,0 +1,4 @@
+{#- Skip link: the first focusable element of the page; jumps to the element with id target. -#}
+{%- macro SkipLink(target="main", label="Skip to content", class_=none) -%}
+<a{{ jn_attrs(kwargs, {"class": jn_cx("jn-skip", class_), "href": "#" ~ target}) }}>{{ label }}</a>
+{%- endmacro %}

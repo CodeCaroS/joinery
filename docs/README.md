@@ -13,7 +13,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [Accessibility](elements/accessibility.md) | WCAG 2.2 AA is the floor. Each criterion that can be tested is tested on every example in React, Vue and Svelte; the rest is written down as a rule here. |
 | [Anti-patterns](elements/anti-patterns.md) | What joinery deliberately does not do, after the list of 20 AI design slop indicators. Each indicator is marked never or limited, with the reason; the ones that can be seen in CSS are checked automatically like a lint rule. |
 | [Base](elements/base.md) | The few page-wide rules every component relies on: font, background, box sizing, focus ring, screen-reader-only text. Scoped to .jn-root so joinery can live inside an existing page. |
-| [Color](elements/color.md) | Two themes, plain and blue, each with a light and a dark side. The page stays white or neutral dark; color is spent on meaning, not decoration. |
+| [Color](elements/color.md) | Five built-in themes (plain, blue, contrast, csv, pencil) and your own, each with a light and a dark side. The page stays white or neutral dark; color is spent on meaning, not decoration. |
 | [Elevation and surfaces](elements/elevation.md) | Two levels: paper for the page, raised for what floats above it (Dialog, BottomSheet, CommandMenu). In light mode a shadow lifts the raised surface; in dark mode it is lighter instead. Edges are semi-transparent, nested corners concentric, and scroll areas fade only where there is more. |
 | [Focus](elements/focus.md) | A 3px ink outline on :focus-visible, everywhere, never removed. |
 | [Icons](elements/icons.md) | Stroke icons sized in em, with a stroke width matched to the text next to them. An icon names nothing on its own: the label stays. |
@@ -31,6 +31,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | Element | Summary |
 |---|---|
 | [ActiveFilters](elements/active-filters.md) | What narrows the list right now: one input chip per filter with its own remove button, and "Clear filters". |
+| [AppBar](elements/app-bar.md) | The page header: a skip link, the name linking home, the main navigation with the current page marked, and room for tools such as the ThemeSwitch. |
 | [Badge](elements/badge.md) | A count or a dot inside another element, e.g. unread messages on a navigation item. The number is capped on screen; the full count is read as part of the element's name. |
 | [BottomBar](elements/bottom-bar.md) | Three to five top-level destinations in a bar at the bottom of compact windows, each with a visible label. |
 | [BottomSheet](elements/bottom-sheet.md) | A modal Dialog anchored to the bottom edge, for short tasks on phones. Slides up, can be swiped down, always has a close button. |
@@ -50,6 +51,9 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [FilterBar](elements/filter-bar.md) | Search, filters and sort above a list, with one politely announced line for the result count. Optionally sticky. |
 | [FilterChips](elements/filter-chips.md) | Toggle buttons that narrow a list, one per option, with an optional count. Square-cornered, and a pressed chip carries a check mark. |
 | [HoldButton](elements/hold-button.md) | A danger button that only fires after being held. The fill shows how long is left; letting go early cancels. |
+| [ListGroup](elements/list-group.md) | A heading with the number of items, the rows under it, and a link to all of them when only some are shown. |
+| [ListRow](elements/list-row.md) | One item of a queue-like list: its state as a word, the title, where it comes from, progress while it runs, an error and a hint, and its actions. |
+| [ListSummary](elements/list-summary.md) | One line of counts for a whole list, with an optional note such as the time left. |
 | [LoadMore](elements/load-more.md) | How many items are shown, and a button for the next batch. Works with or without a known total. |
 | [Mark](elements/mark.md) | The highlighter. Marks the one thing on a screen a reader must not miss. |
 | [NavRail](elements/nav-rail.md) | A narrow vertical column of three to seven top-level destinations, each with a visible label. |
@@ -59,11 +63,13 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [SegmentedControl](elements/segmented-control.md) | Two to five mutually exclusive options, all visible, one pressed. |
 | [Select](elements/select.md) | A native <select> with a visible label, hint and error, in the TextField frame. |
 | [Skeleton](elements/skeleton.md) | Static grey blocks in the shape of the content to come, for the first load of a page or list whose layout is known. |
+| [SkipLink](elements/skip-link.md) | The first link on a page: hidden until a keyboard reaches it, then it jumps past the header to the main content. |
 | [StatTile](elements/stat-tile.md) | One number with its label and a comparison, without a box around it. Only the outlier is flagged. |
 | [StatusMessage](elements/status-message.md) | A line next to what it is about, announced when its text changes: a result, or an error that needs action. |
 | [StatusTag](elements/status-tag.md) | A short state word in a thin frame: queued, running, failed, done. |
 | [TextField](elements/text-field.md) | A labelled input or textarea with an optional hint and error below. |
 | [ThemeSwitch](elements/theme-switch.md) | Light, dark or the system's setting, and the theme: applied to the page at once and remembered. |
+| [Timeline](elements/timeline.md) | Parallel lanes on one time axis, for example what a video says and what it only shows. Every event is a button that jumps to its start; overlapping events stack. |
 | [Toast](elements/toast.md) | A short confirmation that needs no answer ("Copied", "Saved"): the UndoToast's box without Undo. |
 | [ToggleSwitch](elements/toggle-switch.md) | An on/off switch for a setting that applies at once. The label says what is on. |
 | [Tooltip](elements/tooltip.md) | A short label above its trigger, with the shortcut if there is one. The first waits, the following ones come at once. |
@@ -300,3 +306,7 @@ Kinds: **standard** and **docs** are primary sources; **lexikon** entries are ch
 | roselli-block-links | docs | [Adrian Roselli: Block Links, Cards, Clickable Regions, Rows, Etc.](https://adrianroselli.com/2020/02/block-links-cards-clickable-regions-etc.html) |
 | lexikon-chips | lexikon | [Lexikon entry Chips, after Android Developers](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Chips.md) |
 | android-chip | docs | [Android Developers: Chip (Jetpack Compose)](https://developer.android.com/develop/ui/compose/components/chip) |
+| wcag-bypass-blocks | standard | [WCAG 2.2 SC 2.4.1 Bypass Blocks](https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html) |
+| apg-landmarks | docs | [WAI-ARIA APG: Landmark Regions](https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/) |
+| webaim-skipnav | docs | [WebAIM: "Skip Navigation" Links](https://webaim.org/techniques/skipnav/) |
+| wcag-headings-labels | standard | [WCAG 2.2 SC 2.4.6 Headings and Labels](https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html) |

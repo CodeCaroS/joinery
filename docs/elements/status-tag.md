@@ -59,6 +59,7 @@ Source files: [react](../../packages/react/src/StatusTag.jsx), [vue](../../packa
 - is constrained by [Anti-patterns](anti-patterns.md): The only tag in joinery: for a changing state, in normal case.
 - is an alternative to [Badge](badge.md): StatusTag names a state that changes; Badge counts things.
 - is used inside [FileUpload](file-upload.md): The file's state as a word.
+- is used inside [ListRow](list-row.md): Same classes as StatusTag for the state.
 - pairs with [ProgressLine](progress-line.md): The tag names the state of one item; the line shows progress of the whole set.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-quiet`, `--jn-color-accent`, `--jn-color-ink`, `--jn-color-error`, `--jn-color-ok`

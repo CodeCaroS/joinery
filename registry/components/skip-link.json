@@ -1,0 +1,72 @@
+{
+  "id": "skip-link",
+  "kind": "component",
+  "name": "SkipLink",
+  "status": "stable",
+  "summary": "The first link on a page: hidden until a keyboard reaches it, then it jumps past the header to the main content.",
+  "whenToUse": "Every page with a header or navigation before the main content. AppBar includes one.",
+  "whenNotToUse": "As a way to hide other content, or several of them in a row: one link to the main content is enough.",
+  "css": [
+    "components/skip-link.css"
+  ],
+  "anatomy": [
+    {
+      "part": "jn-skip",
+      "role": "A link to the id of the main content; off-screen until focused, then shown at the top start corner."
+    }
+  ],
+  "props": [
+    {
+      "name": "target",
+      "type": "string",
+      "default": "\"main\"",
+      "description": "Id of the main content, without #. The target should take focus (tabindex=-1 on <main>)."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Skip to content\"",
+      "description": "The visible text once focused."
+    }
+  ],
+  "states": [
+    "focus-visible"
+  ],
+  "a11y": [
+    "A real link, first in the tab order, so screen readers and keyboards reach it before anything else.",
+    "Visible when focused: a link that stays invisible on focus fails Focus Visible.",
+    "Off-screen by translation, not display:none, so it stays in the tab order."
+  ],
+  "rules": [
+    {
+      "text": "Put one link to the main content first on every page that repeats a header or navigation.",
+      "sources": [
+        "wcag-bypass-blocks",
+        "webaim-skipnav"
+      ]
+    },
+    {
+      "text": "Show it when it gets focus, above everything else, so sighted keyboard users see where Tab went.",
+      "sources": [
+        "webaim-skipnav",
+        "wcag-focus-visible",
+        "wcag-focus-not-obscured"
+      ]
+    },
+    {
+      "text": "The target is the main landmark, and it can take focus, so the next Tab continues inside the content.",
+      "sources": [
+        "webaim-skipnav",
+        "apg-landmarks"
+      ]
+    }
+  ],
+  "relations": [],
+  "examples": [
+    {
+      "name": "To the main content",
+      "props": {},
+      "html": "<a class=\"jn-skip\" href=\"#main\">Skip to content</a>"
+    }
+  ]
+}
