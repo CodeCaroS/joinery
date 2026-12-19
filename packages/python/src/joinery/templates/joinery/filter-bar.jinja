@@ -1,0 +1,8 @@
+{#- Filter bar: the caller's controls (search, Select, FilterChips, ActiveFilters) and one line with the
+    result count, announced politely. sticky keeps it at the top (joinery.js reports its height). -#}
+{%- macro FilterBar(label="Filters", result=none, sticky=false, class_=none) -%}
+<section{{ jn_attrs(kwargs, {"class": jn_cx("jn-filterbar", "jn-filterbar--sticky" if sticky else none, class_), "aria-label": label}) }}>
+<div class="jn-filterbar__controls">{{ caller() if caller else "" }}</div>
+<p class="jn-filterbar__result" role="status">{{ result if result is not none else "" }}</p>
+</section>
+{%- endmacro %}

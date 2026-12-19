@@ -999,5 +999,30 @@
     "kind": "docs",
     "title": "MDN: ARIA live regions",
     "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions"
+  },
+  "nng-cards": {
+    "kind": "docs",
+    "title": "Nielsen Norman Group: Cards, UI-component definition",
+    "url": "https://www.nngroup.com/articles/cards-component/"
+  },
+  "inclusive-cards": {
+    "kind": "docs",
+    "title": "Heydon Pickering, Inclusive Components: Cards (the title link stretched over the card)",
+    "url": "https://inclusive-components.design/cards/"
+  },
+  "roselli-block-links": {
+    "kind": "docs",
+    "title": "Adrian Roselli: Block Links, Cards, Clickable Regions, Rows, Etc.",
+    "url": "https://adrianroselli.com/2020/02/block-links-cards-clickable-regions-etc.html"
+  },
+  "lexikon-chips": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Chips, after Android Developers",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Chips.md"
+  },
+  "android-chip": {
+    "kind": "docs",
+    "title": "Android Developers: Chip (Jetpack Compose)",
+    "url": "https://developer.android.com/develop/ui/compose/components/chip"
   }
 }

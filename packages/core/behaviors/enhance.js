@@ -6,7 +6,7 @@
 // value in event.detail, e.g. joinery:confirm (HoldButton, ConfirmDialog), joinery:change (pressed option,
 // switch, checkbox, text, page, theme), joinery:close, joinery:cancel, joinery:run (command id),
 // joinery:add (File objects), joinery:retry / joinery:remove (file id), joinery:more, joinery:undo,
-// joinery:expire, joinery:decide (ids agreed to), joinery:copy (the value copied), joinery:click (a Button that is not disabled or busy).
+// joinery:expire, joinery:decide (ids agreed to), joinery:copy (the value copied), joinery:clear (ActiveFilters), joinery:click (a Button that is not disabled or busy).
 //
 // What the app can change: every enhanced element has element.joinery = { get(key), set(key, value),
 // destroy() }, for the state a framework would hold: "open" (Dialog, ConfirmDialog, BottomSheet,
@@ -20,6 +20,7 @@ import { readTheme, saveTheme, applyTheme, STORAGE_KEY } from "./theme-store.js"
 import { setVar } from "./css-var.js";
 import { syncPopover, onPopoverClose, isOpen } from "./popover.js";
 import { copyText, COPY_TEXTS, COPIED_MS } from "./copy.js";
+import { fill, folded, toggleValue, refocusAfterRemove, watchStickyHeight } from "./chips.js";
 
 const emit = (el, name, detail) => el.dispatchEvent(new CustomEvent(`joinery:${name}`, { bubbles: true, detail }));
 const num = (value, fallback) => (value === undefined || value === "" || Number.isNaN(Number(value)) ? fallback : Number(value));
@@ -166,6 +167,49 @@ const ENHANCERS = {
       if (ok) { timer = setTimeout(() => { status.textContent = ""; }, COPIED_MS); emit(el, "copy", button.dataset.value); }
     }, c);
   },
+
+  // FilterChips: each chip toggles; joinery:change gets the chosen values in the order of the options.
+  ".jn-chips": (el, c) => {
+    const chips = [...el.querySelectorAll(".jn-chip")];
+    const options = chips.map(b => ({ value: b.dataset.value }));
+    const chosen = () => chips.filter(b => b.getAttribute("aria-pressed") === "true").map(b => b.dataset.value);
+    const more = el.querySelector(".jn-chips__more");
+    const visible = el.dataset.visible === undefined ? -1 : Number(el.dataset.visible);
+    let expanded = false;
+    const refold = () => {
+      if (visible < 0) return;
+      const { hidden, count } = folded(options, chosen(), visible, expanded);
+      chips.forEach((b, i) => { b.parentElement.hidden = hidden[i]; });
+      if (more) {
+        more.setAttribute("aria-expanded", String(expanded));
+        more.querySelector(".jn-button__label").textContent = expanded ? more.dataset.less : fill(more.dataset.more, { n: count });
+        more.hidden = !expanded && count === 0;
+      }
+    };
+    on(el, "click", event => {
+      const chip = event.target.closest(".jn-chip");
+      if (chip) {
+        const values = toggleValue(options, chosen(), chip.dataset.value);
+        for (const b of chips) b.setAttribute("aria-pressed", String(values.includes(b.dataset.value)));
+        emit(el, "change", values);
+      } else if (more && event.target.closest(".jn-chips__more")) { expanded = !expanded; refold(); }
+    }, c);
+    return { get: key => (key === "value" ? chosen() : undefined) };
+  },
+
+  // ActiveFilters: the app removes the chip (or renders the page again); focus then moves on.
+  ".jn-active-filters": (el, c) => {
+    on(el, "click", event => {
+      const remove = event.target.closest(".jn-chip__remove");
+      if (remove) {
+        const index = [...el.querySelectorAll(".jn-chip__remove")].indexOf(remove);
+        emit(el, "remove", remove.dataset.id);
+        requestAnimationFrame(() => refocusAfterRemove(el, index));
+      } else if (event.target.closest(".jn-active-filters__clear")) emit(el, "clear");
+    }, c);
+  },
+
+  ".jn-filterbar--sticky": (el, c) => { c.push(watchStickyHeight(el)); },
 
   ".jn-command": (el, c) => {
     const input = el.querySelector(".jn-command__input");

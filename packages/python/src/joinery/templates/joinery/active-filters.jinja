@@ -1,0 +1,17 @@
+{#- Active filters: input chips with a remove button each, plus "Clear filters". items: [{id, label}].
+    joinery.js sends joinery:remove (id) and joinery:clear. Nothing without items. -#}
+{%- macro ActiveFilters(id, items=[], texts=none, class_=none) -%}
+{%- set t = {"active": "Active filters", "remove": "Remove {label}", "clear": "Clear filters"} -%}
+{%- if texts %}{% set t = dict(t, **texts) %}{% endif -%}
+{%- if items -%}
+<div{{ jn_attrs(kwargs, {"class": jn_cx("jn-active-filters", class_), "role": "group", "aria-labelledby": id ~ "-label"}) }}>
+<span class="jn-chips__label" id="{{ id }}-label">{{ t.active }}</span>
+<ul class="jn-chips__list">
+{%- for item in items -%}
+<li><span class="jn-chip jn-chip--input"><span class="jn-chip__label">{{ item.label }}</span><button{{ jn_attrs({"type": "button", "class": "jn-chip__remove", "aria-label": t.remove | replace("{label}", item.label), "data-id": item.id}) }}><span aria-hidden="true">✕</span></button></span></li>
+{%- endfor -%}
+</ul>
+<button type="button" class="jn-button jn-button--quiet jn-button--small jn-active-filters__clear"><span class="jn-button__label">{{ t["clear"] }}</span></button>
+</div>
+{%- endif -%}
+{%- endmacro %}

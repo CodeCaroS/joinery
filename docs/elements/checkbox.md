@@ -69,6 +69,7 @@ Source files: [react](../../packages/react/src/Checkbox.jsx), [vue](../../packag
 - is an alternative to [ToggleSwitch](toggle-switch.md): Checkbox for choices sent with a form, switch for settings that act at once.
 - pairs with [TextField](text-field.md): Same label, hint and error structure in a form.
 - is used inside [ConsentBanner](consent-banner.md)
+- is an alternative to [FilterChips](filter-chips.md): Checkboxes in a form; chips above a list that changes as you press.
 - is constrained by [Dark patterns](dark-patterns.md): Never checked in advance for consent or extras.
 - is constrained by [Forms](forms.md): Consent boxes start unchecked, one per purpose.
 - uses foundation [Base](base.md) via its base styles
