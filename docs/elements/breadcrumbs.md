@@ -64,6 +64,7 @@ Source files: [react](../../packages/react/src/Breadcrumbs.jsx), [vue](../../pac
 
 - is constrained by [Security](security.md): safeHref() on every ancestor.
 - pairs with [NavRail](nav-rail.md): The rail shows the top level, breadcrumbs the way down from it.
+- is an alternative to [Stepper](stepper.md): Breadcrumbs for a place in a hierarchy, Stepper for a place in a flow.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-ink`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`

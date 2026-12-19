@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.0
+
+Stepper (closes #59).
+
+- `Stepper`: where you are in a wizard. A count line in words ("Step 2 of 4: Payment"), then the steps as an ordered list; done steps get a check mark, say "(done)" and can link back, the current one has `aria-current="step"` and a filled mark, upcoming steps are never links. In compact windows only the marks and the current name stay; the count line says the rest. Rules after Nielsen Norman Group's wizard guidelines and the Lexikon entry.
+
 ## 0.23.0
 
 The rest of what unsaid needs (closes #67, #68, #71).

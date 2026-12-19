@@ -1044,5 +1044,20 @@
     "kind": "standard",
     "title": "WCAG 2.2 SC 2.4.6 Headings and Labels",
     "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html"
+  },
+  "lexikon-stepper": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Stepper, after Nielsen Norman Group",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Stepper.md"
+  },
+  "nng-wizards": {
+    "kind": "docs",
+    "title": "Nielsen Norman Group: Wizards, Definition and Design Recommendations",
+    "url": "https://www.nngroup.com/articles/wizards/"
+  },
+  "aria-current": {
+    "kind": "standard",
+    "title": "WAI-ARIA 1.2: aria-current (state) with the value step",
+    "url": "https://www.w3.org/TR/wai-aria-1.2/#aria-current"
   }
 }

@@ -1,0 +1,182 @@
+{
+  "id": "stepper",
+  "kind": "component",
+  "name": "Stepper",
+  "status": "stable",
+  "summary": "The steps of a wizard and where you are: a count line in words, then the steps in order, done ones checked, the current one marked.",
+  "whenToUse": "Rare or first-time flows with a fixed order where later steps depend on earlier ones: setup, checkout, configuration.",
+  "whenNotToUse": "Tasks people repeat often (offer one form or a shortcut), sections that can be filled in any order (use Disclosure), or a position in a hierarchy (use Breadcrumbs).",
+  "css": [
+    "components/stepper.css"
+  ],
+  "anatomy": [
+    {
+      "part": "jn-stepper",
+      "role": "Wrapper: the count line, then the list."
+    },
+    {
+      "part": "jn-stepper__count",
+      "role": "\"Step 2 of 4: Payment\", in words, so the position does not depend on reading the marks."
+    },
+    {
+      "part": "jn-stepper__list",
+      "role": "<ol> named by label; one item per step, in the fixed order."
+    },
+    {
+      "part": "jn-stepper__step",
+      "role": "<li>; --done, --current (aria-current=step) or --upcoming."
+    },
+    {
+      "part": "jn-stepper__mark",
+      "role": "The step number, or a check mark when done; filled for the current step. Hidden from screen readers."
+    },
+    {
+      "part": "jn-stepper__label",
+      "role": "The step's name; in compact windows only the current one stays visible."
+    },
+    {
+      "part": "jn-stepper__link",
+      "role": "Link back to a done step, mark and name together, so the mark stays a target in compact windows."
+    },
+    {
+      "part": "jn-sr",
+      "role": "\" (done)\" after the name of a done step."
+    }
+  ],
+  "props": [
+    {
+      "name": "steps",
+      "type": "{ label: string, href?: string }[]",
+      "description": "The steps in order. href makes a done step a link back."
+    },
+    {
+      "name": "current",
+      "type": "number",
+      "default": "0",
+      "description": "0-based index of the current step."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Steps\"",
+      "description": "Name of the list."
+    },
+    {
+      "name": "countText",
+      "type": "string",
+      "default": "\"Step {n} of {total}\"",
+      "description": "The count line; {n} and {total} are filled in, the current step's name follows."
+    },
+    {
+      "name": "doneLabel",
+      "type": "string",
+      "default": "\"done\"",
+      "description": "Read after the name of each done step."
+    }
+  ],
+  "states": [
+    "done",
+    "current",
+    "upcoming"
+  ],
+  "a11y": [
+    "An ordered list, so screen readers announce how many steps there are and the position of each.",
+    "The current step carries aria-current=step; done steps say \"done\" in words.",
+    "State is shown by check mark, filled mark and weight, not by color alone.",
+    "Only done steps link back; upcoming steps are not links, so the order cannot be skipped.",
+    "In compact windows the count line keeps the position readable while the names of other steps are hidden visually only."
+  ],
+  "rules": [
+    {
+      "text": "Show the steps and highlight the current one, in a fixed order.",
+      "sources": [
+        "nng-wizards",
+        "lexikon-stepper"
+      ]
+    },
+    {
+      "text": "Use a stepper for newcomers and rare flows, not for tasks people repeat.",
+      "sources": [
+        "nng-wizards",
+        "lexikon-stepper"
+      ]
+    },
+    {
+      "text": "Mark the current step with aria-current=step.",
+      "sources": [
+        "aria-current"
+      ]
+    },
+    {
+      "text": "Say a step's state in words and shape, not only in color.",
+      "sources": [
+        "wcag-use-of-color"
+      ]
+    },
+    {
+      "text": "Keep the steps in a list, so their order and number are in the markup.",
+      "sources": [
+        "wcag-info-relationships"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "breadcrumbs",
+      "note": "Breadcrumbs for a place in a hierarchy, Stepper for a place in a flow."
+    },
+    {
+      "type": "alternative-to",
+      "target": "disclosure",
+      "note": "Disclosure sections when the order is free."
+    },
+    {
+      "type": "pairs-with",
+      "target": "button",
+      "note": "Back and next buttons below the step, labelled with what happens (\"Continue to payment\")."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Second of four, first one links back",
+      "props": {
+        "current": 1,
+        "steps": [
+          {
+            "label": "Account",
+            "href": "#account"
+          },
+          {
+            "label": "Payment"
+          },
+          {
+            "label": "Address"
+          },
+          {
+            "label": "Review"
+          }
+        ]
+      },
+      "html": "<div class=\"jn-stepper\"><p class=\"jn-stepper__count\">Step 2 of 4: Payment</p><ol class=\"jn-stepper__list\" aria-label=\"Steps\"><li class=\"jn-stepper__step jn-stepper__step--done\"><a class=\"jn-stepper__link\" href=\"#account\"><span class=\"jn-stepper__mark\" aria-hidden=\"true\">✓</span><span class=\"jn-stepper__label\">Account<span class=\"jn-sr\"> (done)</span></span></a></li><li class=\"jn-stepper__step jn-stepper__step--current\" aria-current=\"step\"><span class=\"jn-stepper__mark\" aria-hidden=\"true\">2</span><span class=\"jn-stepper__label\">Payment</span></li><li class=\"jn-stepper__step jn-stepper__step--upcoming\"><span class=\"jn-stepper__mark\" aria-hidden=\"true\">3</span><span class=\"jn-stepper__label\">Address</span></li><li class=\"jn-stepper__step jn-stepper__step--upcoming\"><span class=\"jn-stepper__mark\" aria-hidden=\"true\">4</span><span class=\"jn-stepper__label\">Review</span></li></ol></div>"
+    },
+    {
+      "name": "Last step",
+      "props": {
+        "current": 2,
+        "steps": [
+          {
+            "label": "Upload"
+          },
+          {
+            "label": "Check"
+          },
+          {
+            "label": "Publish"
+          }
+        ]
+      },
+      "html": "<div class=\"jn-stepper\"><p class=\"jn-stepper__count\">Step 3 of 3: Publish</p><ol class=\"jn-stepper__list\" aria-label=\"Steps\"><li class=\"jn-stepper__step jn-stepper__step--done\"><span class=\"jn-stepper__mark\" aria-hidden=\"true\">✓</span><span class=\"jn-stepper__label\">Upload<span class=\"jn-sr\"> (done)</span></span></li><li class=\"jn-stepper__step jn-stepper__step--done\"><span class=\"jn-stepper__mark\" aria-hidden=\"true\">✓</span><span class=\"jn-stepper__label\">Check<span class=\"jn-sr\"> (done)</span></span></li><li class=\"jn-stepper__step jn-stepper__step--current\" aria-current=\"step\"><span class=\"jn-stepper__mark\" aria-hidden=\"true\">3</span><span class=\"jn-stepper__label\">Publish</span></li></ol></div>"
+    }
+  ]
+}
