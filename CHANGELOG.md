@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.13.0
+
+On npm: `@codecaros/joinery-core`, `@codecaros/joinery-react`, `@codecaros/joinery-vue` and `@codecaros/joinery-svelte` (before: `@joinery/*`, installed from a clone).
+
+- React and Vue ship `dist/`, compiled to plain JavaScript (`npm run build`), so an app needs no JSX or `.vue` tooling for joinery. Svelte ships its sources.
+- A Release workflow publishes all four packages from a GitHub release, with npm trusted publishing and provenance ([RELEASING.md](RELEASING.md)).
+- `npm run set-version -- x.y.z` sets one version everywhere.
+- `tests/packages.test.js`: versions, exports and tarball contents, and every example rendered from `dist/` matches the documented HTML.
+
 ## 0.12.0
 
 - ConsentBanner: Reject all and Accept all as equal buttons of the same width on the first layer, Choose for one unchecked box per purpose, a link to the privacy policy. It sits in the page, not over it. Reports the ids agreed to.

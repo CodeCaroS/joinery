@@ -1,7 +1,7 @@
 <script>
   // Breadcrumbs: the current page and its ancestors in the hierarchy, starting at home. items: [{ href, label }],
   // the last one is the current page: shown as text with aria-current, never as a link.
-  import { safeHref } from "@joinery/core/behaviors/url.js";
+  import { safeHref } from "@codecaros/joinery-core/behaviors/url.js";
   let { label = "Breadcrumb", items, class: className, ...rest } = $props();
 </script>
 

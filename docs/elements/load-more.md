@@ -18,10 +18,10 @@ When people need to jump to a page or compare across pages: use Pagination.
 
 | Framework | Import |
 |---|---|
-| React | `import { LoadMore } from "@joinery/react"` |
-| Vue | `import { LoadMore } from "@joinery/vue"` |
-| Svelte | `import { LoadMore } from "@joinery/svelte"` |
-| CSS | `@joinery/core/css/components/button.css`, `@joinery/core/css/components/load-more.css` (or all of `@joinery/core/joinery.css`) |
+| React | `import { LoadMore } from "@codecaros/joinery-react"` |
+| Vue | `import { LoadMore } from "@codecaros/joinery-vue"` |
+| Svelte | `import { LoadMore } from "@codecaros/joinery-svelte"` |
+| CSS | `@codecaros/joinery-core/css/components/button.css`, `@codecaros/joinery-core/css/components/load-more.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/LoadMore.jsx), [vue](../../packages/vue/src/LoadMore.vue), [svelte](../../packages/svelte/src/LoadMore.svelte), [components/button.css](../../packages/core/css/components/button.css), [components/load-more.css](../../packages/core/css/components/load-more.css).
 

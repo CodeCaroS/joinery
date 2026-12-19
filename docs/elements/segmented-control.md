@@ -18,10 +18,10 @@ More than five options (use a select), or choices inside a form that is submitte
 
 | Framework | Import |
 |---|---|
-| React | `import { SegmentedControl } from "@joinery/react"` |
-| Vue | `import { SegmentedControl } from "@joinery/vue"` |
-| Svelte | `import { SegmentedControl } from "@joinery/svelte"` |
-| CSS | `@joinery/core/css/components/segmented-control.css` (or all of `@joinery/core/joinery.css`) |
+| React | `import { SegmentedControl } from "@codecaros/joinery-react"` |
+| Vue | `import { SegmentedControl } from "@codecaros/joinery-vue"` |
+| Svelte | `import { SegmentedControl } from "@codecaros/joinery-svelte"` |
+| CSS | `@codecaros/joinery-core/css/components/segmented-control.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/SegmentedControl.jsx), [vue](../../packages/vue/src/SegmentedControl.vue), [svelte](../../packages/svelte/src/SegmentedControl.svelte), [components/segmented-control.css](../../packages/core/css/components/segmented-control.css).
 

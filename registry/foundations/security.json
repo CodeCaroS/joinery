@@ -49,12 +49,13 @@
       ]
     },
     {
-      "text": "Supply chain: npm ci from the committed lockfile, npm audit in CI, Dependabot for npm and GitHub Actions, actions pinned to full commit SHAs, the workflow token read-only. Packages are published with npm provenance (#6).",
+      "text": "Supply chain: npm ci from the committed lockfile, npm audit in CI, Dependabot for npm and GitHub Actions, actions pinned to full commit SHAs, the workflow token read-only. Packages are published only by the Release workflow, through npm trusted publishing (no stored npm token) and with a provenance statement.",
       "sources": [
         "lexikon-package-manager",
         "owasp-dependencies",
         "github-actions-hardening",
-        "npm-provenance"
+        "npm-provenance",
+        "npm-trusted-publishers"
       ]
     },
     {

@@ -3,8 +3,8 @@
 // keyboard focus. shortcut (written with Mod) is shown in the bubble and set as aria-keyshortcuts.
 // Never the only place for something the user needs: touch screens have no hover.
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
-import { createTooltip } from "@joinery/core/behaviors/tooltip.js";
-import { formatShortcut, ariaKeyShortcuts, isApple } from "@joinery/core/behaviors/shortcut.js";
+import { createTooltip } from "@codecaros/joinery-core/behaviors/tooltip.js";
+import { formatShortcut, ariaKeyShortcuts, isApple } from "@codecaros/joinery-core/behaviors/shortcut.js";
 const props = defineProps({ id: { type: String, required: true }, text: { type: String, required: true }, shortcut: String,
   apple: { type: Boolean, default: undefined }, delay: Number, skip: Number });
 const el = ref(null);

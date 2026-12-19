@@ -5,16 +5,17 @@ import { createSSRApp, h } from "vue";
 import { renderToString } from "vue/server-renderer";
 import { render as renderSvelte } from "svelte/server";
 import { createRawSnippet } from "svelte";
-import * as React from "@joinery/react";
-import * as Vue from "@joinery/vue";
-import * as Svelte from "@joinery/svelte";
+import * as React from "@codecaros/joinery-react";
+import * as Vue from "@codecaros/joinery-vue";
+import * as Svelte from "@codecaros/joinery-svelte";
 
 // An example's child is either text or one element, e.g. { "tag": "button", "text": "Copy" } for a Tooltip trigger.
 const attrs = child => (child.tag === "button" ? { type: "button" } : {});
 export const childHtml = child => `<${child.tag}${child.tag === "button" ? ' type="button"' : ""}>${escape(child.text)}</${child.tag}>`;
 const escape = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-export const renderers = {
+// The renderers for one set of packages: the sources by default, or the built ones (tests/packages.test.js).
+export const makeRenderers = ({ React, Vue, Svelte }) => ({
   react: async (el, ex) => renderToStaticMarkup(createElement(React[el.name], ex.props,
     ex.child ? createElement(ex.child.tag, attrs(ex.child), ex.child.text) : ex.text)),
   vue: async (el, ex) => {
@@ -30,4 +31,6 @@ export const renderers = {
     else if (ex.text) props.children = createRawSnippet(() => ({ render: () => escape(ex.text) }));
     return renderSvelte(Svelte[el.name], { props }).body;
   },
-};
+});
+
+export const renderers = makeRenderers({ React, Vue, Svelte });

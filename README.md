@@ -45,15 +45,15 @@ Every rule names its sources, and every source has a kind: **standard** (WCAG), 
 
 ## Use it
 
-Not on npm yet. Clone the repo next to your project and install the packages from the folder:
+Four packages on npm, all with the same version: [`@codecaros/joinery-core`](packages/core/) (tokens, CSS, behaviors) and one per framework. React and Vue ship plain JavaScript, so no JSX or `.vue` tooling is needed; Svelte ships its sources, as Svelte libraries do. Every release is published from GitHub Actions with a provenance statement ([RELEASING.md](RELEASING.md)).
 
 ```sh
-npm install ../joinery/packages/core ../joinery/packages/react   # or packages/vue, packages/svelte
+npm install @codecaros/joinery-react    # or @codecaros/joinery-vue, @codecaros/joinery-svelte
 ```
 
 ```js
-import "@joinery/core/joinery.css";
-import { Button, HoldButton } from "@joinery/react";
+import "@codecaros/joinery-core/joinery.css";
+import { Button, HoldButton } from "@codecaros/joinery-react";
 
 <Button onClick={save}>Save changes</Button>
 <HoldButton onConfirm={removeAll}>Delete all</HoldButton>
@@ -62,8 +62,8 @@ import { Button, HoldButton } from "@joinery/react";
 ```vue
 <script setup>
 import { ref } from "vue";
-import "@joinery/core/joinery.css";
-import { SegmentedControl } from "@joinery/vue";
+import "@codecaros/joinery-core/joinery.css";
+import { SegmentedControl } from "@codecaros/joinery-vue";
 const theme = ref("plain");
 </script>
 <template>
@@ -73,8 +73,8 @@ const theme = ref("plain");
 
 ```svelte
 <script>
-  import "@joinery/core/joinery.css";
-  import { TextField, Button } from "@joinery/svelte";
+  import "@codecaros/joinery-core/joinery.css";
+  import { TextField, Button } from "@codecaros/joinery-svelte";
   let links = $state("");
   let busy = $state(false);
 </script>

@@ -18,10 +18,10 @@ Waits under about a second: show the old content instead and replace it when the
 
 | Framework | Import |
 |---|---|
-| React | `import { ProgressLine } from "@joinery/react"` |
-| Vue | `import { ProgressLine } from "@joinery/vue"` |
-| Svelte | `import { ProgressLine } from "@joinery/svelte"` |
-| CSS | `@joinery/core/css/components/progress-line.css` (or all of `@joinery/core/joinery.css`) |
+| React | `import { ProgressLine } from "@codecaros/joinery-react"` |
+| Vue | `import { ProgressLine } from "@codecaros/joinery-vue"` |
+| Svelte | `import { ProgressLine } from "@codecaros/joinery-svelte"` |
+| CSS | `@codecaros/joinery-core/css/components/progress-line.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/ProgressLine.jsx), [vue](../../packages/vue/src/ProgressLine.vue), [svelte](../../packages/svelte/src/ProgressLine.svelte), [components/progress-line.css](../../packages/core/css/components/progress-line.css).
 

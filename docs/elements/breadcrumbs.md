@@ -18,10 +18,10 @@ Flat (one or two levels) or linear sites. Never as a history of visited pages.
 
 | Framework | Import |
 |---|---|
-| React | `import { Breadcrumbs } from "@joinery/react"` |
-| Vue | `import { Breadcrumbs } from "@joinery/vue"` |
-| Svelte | `import { Breadcrumbs } from "@joinery/svelte"` |
-| CSS | `@joinery/core/css/components/breadcrumbs.css` (or all of `@joinery/core/joinery.css`) |
+| React | `import { Breadcrumbs } from "@codecaros/joinery-react"` |
+| Vue | `import { Breadcrumbs } from "@codecaros/joinery-vue"` |
+| Svelte | `import { Breadcrumbs } from "@codecaros/joinery-svelte"` |
+| CSS | `@codecaros/joinery-core/css/components/breadcrumbs.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/Breadcrumbs.jsx), [vue](../../packages/vue/src/Breadcrumbs.vue), [svelte](../../packages/svelte/src/Breadcrumbs.svelte), [components/breadcrumbs.css](../../packages/core/css/components/breadcrumbs.css).
 

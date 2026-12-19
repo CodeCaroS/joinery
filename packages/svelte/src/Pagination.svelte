@@ -1,8 +1,8 @@
 <script>
   // Numbered pages. With href (a template like "?page={page}") pages are links; without it they are
   // buttons and onchange gets the page number. The current page has aria-current="page".
-  import { pageWindow, fill } from "@joinery/core/behaviors/pages.js";
-  import { safeHref } from "@joinery/core/behaviors/url.js";
+  import { pageWindow, fill } from "@codecaros/joinery-core/behaviors/pages.js";
+  import { safeHref } from "@codecaros/joinery-core/behaviors/url.js";
   const TEXTS = { label: "Pages", previous: "Previous", next: "Next", page: "Page {page}" };
   let { page = 1, count = 1, href, around = 1, texts, onchange, class: className, ...rest } = $props();
   const t = $derived({ ...TEXTS, ...texts });

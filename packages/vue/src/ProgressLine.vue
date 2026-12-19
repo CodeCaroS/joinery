@@ -2,7 +2,7 @@
 // Progress line. value 0 to 100; leave it out while the amount is unknown. The fill is set through the CSSOM,
 // not a style attribute, so a strict Content Security Policy needs no 'unsafe-inline' for it.
 import { computed, ref, watchEffect } from "vue";
-import { setVar } from "@joinery/core/behaviors/css-var.js";
+import { setVar } from "@codecaros/joinery-core/behaviors/css-var.js";
 const props = defineProps({ label: { type: String, required: true }, value: { type: Number, default: undefined } });
 const known = computed(() => typeof props.value === "number");
 const pct = computed(() => (known.value ? Math.min(100, Math.max(0, props.value)) : undefined));

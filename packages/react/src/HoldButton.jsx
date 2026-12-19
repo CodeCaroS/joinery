@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { createHold, HOLD_KEYS } from "@joinery/core/behaviors/hold.js";
-import { setVar } from "@joinery/core/behaviors/css-var.js";
+import { createHold, HOLD_KEYS } from "@codecaros/joinery-core/behaviors/hold.js";
+import { setVar } from "@codecaros/joinery-core/behaviors/css-var.js";
 import { cx } from "./cx.js";
 
 /** Hold-to-confirm for destructive actions. onConfirm runs once the button was held for `duration` ms. */

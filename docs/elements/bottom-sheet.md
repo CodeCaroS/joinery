@@ -18,10 +18,10 @@ Long or complex content, a replacement for a page (product details), or a sheet 
 
 | Framework | Import |
 |---|---|
-| React | `import { BottomSheet } from "@joinery/react"` |
-| Vue | `import { BottomSheet } from "@joinery/vue"` |
-| Svelte | `import { BottomSheet } from "@joinery/svelte"` |
-| CSS | `@joinery/core/css/components/dialog.css`, `@joinery/core/css/components/bottom-sheet.css` (or all of `@joinery/core/joinery.css`) |
+| React | `import { BottomSheet } from "@codecaros/joinery-react"` |
+| Vue | `import { BottomSheet } from "@codecaros/joinery-vue"` |
+| Svelte | `import { BottomSheet } from "@codecaros/joinery-svelte"` |
+| CSS | `@codecaros/joinery-core/css/components/dialog.css`, `@codecaros/joinery-core/css/components/bottom-sheet.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/BottomSheet.jsx), [vue](../../packages/vue/src/BottomSheet.vue), [svelte](../../packages/svelte/src/BottomSheet.svelte), [components/dialog.css](../../packages/core/css/components/dialog.css), [components/bottom-sheet.css](../../packages/core/css/components/bottom-sheet.css), [behavior](../../packages/core/behaviors/sheet.js).
 

@@ -18,10 +18,10 @@ Feeds whose items change between loads: offsets shift and show doubles; use Load
 
 | Framework | Import |
 |---|---|
-| React | `import { Pagination } from "@joinery/react"` |
-| Vue | `import { Pagination } from "@joinery/vue"` |
-| Svelte | `import { Pagination } from "@joinery/svelte"` |
-| CSS | `@joinery/core/css/components/pagination.css` (or all of `@joinery/core/joinery.css`) |
+| React | `import { Pagination } from "@codecaros/joinery-react"` |
+| Vue | `import { Pagination } from "@codecaros/joinery-vue"` |
+| Svelte | `import { Pagination } from "@codecaros/joinery-svelte"` |
+| CSS | `@codecaros/joinery-core/css/components/pagination.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/Pagination.jsx), [vue](../../packages/vue/src/Pagination.vue), [svelte](../../packages/svelte/src/Pagination.svelte), [components/pagination.css](../../packages/core/css/components/pagination.css), [behavior](../../packages/core/behaviors/pages.js).
 

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { safeHref } from "@joinery/core/behaviors/url.js";
+import { safeHref } from "@codecaros/joinery-core/behaviors/url.js";
 import { Button } from "./Button.jsx";
 import { Checkbox } from "./Checkbox.jsx";
 import { cx } from "./cx.js";

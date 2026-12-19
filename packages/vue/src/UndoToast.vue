@@ -3,7 +3,7 @@
 // The region is always rendered (a live region must exist before it speaks); the box shows while open.
 // undo when Undo is pressed, expire when the window ends. The timer stops while hovered or focused.
 import { ref, watch, onBeforeUnmount } from "vue";
-import { createCountdown, UNDO_DURATION } from "@joinery/core/behaviors/countdown.js";
+import { createCountdown, UNDO_DURATION } from "@codecaros/joinery-core/behaviors/countdown.js";
 
 const props = defineProps({
   open: { type: Boolean, default: false },

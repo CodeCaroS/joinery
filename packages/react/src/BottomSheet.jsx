@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { createSheetDrag } from "@joinery/core/behaviors/sheet.js";
+import { createSheetDrag } from "@codecaros/joinery-core/behaviors/sheet.js";
 import { cx } from "./cx.js";
 
 /**

@@ -1,7 +1,7 @@
 // Svelte mount: props live in a $state object, so the component's writes to bindable props
 // (value, open) and the test's changes both flow through it.
 import { createRawSnippet, mount, unmount, flushSync } from "svelte";
-import * as Svelte from "@joinery/svelte";
+import * as Svelte from "@codecaros/joinery-svelte";
 import { decisions, childHtml } from "./mount.js";
 
 export function mountSvelte(name, { props, text, child }, record, target) {

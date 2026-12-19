@@ -1,7 +1,7 @@
 <script>
   // Progress line. value 0 to 100; leave it out while the amount is unknown. The fill is set through the CSSOM,
   // not a style attribute, so a strict Content Security Policy needs no 'unsafe-inline' for it.
-  import { setVar } from "@joinery/core/behaviors/css-var.js";
+  import { setVar } from "@codecaros/joinery-core/behaviors/css-var.js";
   let { label, value, class: className, ...rest } = $props();
   const known = $derived(typeof value === "number");
   const pct = $derived(known ? Math.min(100, Math.max(0, value)) : undefined);

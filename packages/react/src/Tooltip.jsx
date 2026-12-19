@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
-import { createTooltip } from "@joinery/core/behaviors/tooltip.js";
-import { formatShortcut, ariaKeyShortcuts, isApple } from "@joinery/core/behaviors/shortcut.js";
+import { createTooltip } from "@codecaros/joinery-core/behaviors/tooltip.js";
+import { formatShortcut, ariaKeyShortcuts, isApple } from "@codecaros/joinery-core/behaviors/shortcut.js";
 import { cx } from "./cx.js";
 
 /**

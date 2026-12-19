@@ -18,10 +18,10 @@ Routine or easily undone actions: do them at once and offer Undo. Cancelling a t
 
 | Framework | Import |
 |---|---|
-| React | `import { ConfirmDialog } from "@joinery/react"` |
-| Vue | `import { ConfirmDialog } from "@joinery/vue"` |
-| Svelte | `import { ConfirmDialog } from "@joinery/svelte"` |
-| CSS | `@joinery/core/css/components/dialog.css`, `@joinery/core/css/components/confirm-dialog.css` (or all of `@joinery/core/joinery.css`) |
+| React | `import { ConfirmDialog } from "@codecaros/joinery-react"` |
+| Vue | `import { ConfirmDialog } from "@codecaros/joinery-vue"` |
+| Svelte | `import { ConfirmDialog } from "@codecaros/joinery-svelte"` |
+| CSS | `@codecaros/joinery-core/css/components/dialog.css`, `@codecaros/joinery-core/css/components/confirm-dialog.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/ConfirmDialog.jsx), [vue](../../packages/vue/src/ConfirmDialog.vue), [svelte](../../packages/svelte/src/ConfirmDialog.svelte), [components/dialog.css](../../packages/core/css/components/dialog.css), [components/confirm-dialog.css](../../packages/core/css/components/confirm-dialog.css).
 

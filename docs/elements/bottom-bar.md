@@ -18,10 +18,10 @@ Medium and expanded windows: NavRail. More than five destinations: keep the five
 
 | Framework | Import |
 |---|---|
-| React | `import { BottomBar } from "@joinery/react"` |
-| Vue | `import { BottomBar } from "@joinery/vue"` |
-| Svelte | `import { BottomBar } from "@joinery/svelte"` |
-| CSS | `@joinery/core/css/components/bottom-bar.css` (or all of `@joinery/core/joinery.css`) |
+| React | `import { BottomBar } from "@codecaros/joinery-react"` |
+| Vue | `import { BottomBar } from "@codecaros/joinery-vue"` |
+| Svelte | `import { BottomBar } from "@codecaros/joinery-svelte"` |
+| CSS | `@codecaros/joinery-core/css/components/bottom-bar.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/BottomBar.jsx), [vue](../../packages/vue/src/BottomBar.vue), [svelte](../../packages/svelte/src/BottomBar.svelte), [components/bottom-bar.css](../../packages/core/css/components/bottom-bar.css).
 

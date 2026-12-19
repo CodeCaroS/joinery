@@ -18,10 +18,10 @@ Anything that can be undone: do it at once and offer Undo. Frequent actions: hol
 
 | Framework | Import |
 |---|---|
-| React | `import { HoldButton } from "@joinery/react"` |
-| Vue | `import { HoldButton } from "@joinery/vue"` |
-| Svelte | `import { HoldButton } from "@joinery/svelte"` |
-| CSS | `@joinery/core/css/components/button.css`, `@joinery/core/css/components/hold-button.css` (or all of `@joinery/core/joinery.css`) |
+| React | `import { HoldButton } from "@codecaros/joinery-react"` |
+| Vue | `import { HoldButton } from "@codecaros/joinery-vue"` |
+| Svelte | `import { HoldButton } from "@codecaros/joinery-svelte"` |
+| CSS | `@codecaros/joinery-core/css/components/button.css`, `@codecaros/joinery-core/css/components/hold-button.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/HoldButton.jsx), [vue](../../packages/vue/src/HoldButton.vue), [svelte](../../packages/svelte/src/HoldButton.svelte), [components/button.css](../../packages/core/css/components/button.css), [components/hold-button.css](../../packages/core/css/components/hold-button.css), [behavior](../../packages/core/behaviors/hold.js).
 

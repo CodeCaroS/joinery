@@ -1,0 +1,42 @@
+name: Release
+# Publishes the four packages to npm when a GitHub release is published.
+# The release tag must be the version in package.json with a leading v, e.g. v0.12.0.
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    # Protection rules (who may approve a release) can be set on this environment in the repository settings.
+    environment: npm
+    permissions:
+      contents: read
+      # npm trusted publishing: the job proves to npm that it runs in this repository and workflow,
+      # so no long-lived npm token is needed, and npm attaches a provenance statement.
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          # Node 24 ships npm 11, which trusted publishing needs (11.5.1 or later).
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          cache: npm
+      - name: Tag matches the version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: test "$TAG" = "v$(node -p 'require("./package.json").version')"
+      - run: npm ci --ignore-scripts
+      - run: npm audit --audit-level=moderate
+      - run: npx playwright install --with-deps chromium
+      # The same checks as CI; also builds packages/react/dist and packages/vue/dist.
+      - run: npm run verify
+      - run: npm publish --workspaces --access public
+        env:
+          # Only for the very first publish, before trusted publishing is set up on npmjs.com
+          # (see RELEASING.md). Leave the secret unset afterwards.
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

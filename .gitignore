@@ -2,3 +2,7 @@ node_modules/
 .DS_Store
 .vitest-attachments/
 tests/**/__screenshots__/
+packages/react/dist/
+packages/vue/dist/
+packages/*/LICENSE
+.vitest/

@@ -1,11 +1,42 @@
 {
-  "name": "@joinery/svelte",
-  "version": "0.1.0",
+  "name": "@codecaros/joinery-svelte",
+  "version": "0.13.0",
   "description": "joinery components for Svelte 5.",
   "type": "module",
   "license": "MIT",
+  "keywords": [
+    "design-system",
+    "svelte",
+    "components",
+    "accessibility"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CodeCaroS/joinery.git",
+    "directory": "packages/svelte"
+  },
+  "author": "CodeCaroS",
+  "homepage": "https://github.com/CodeCaroS/joinery#readme",
+  "bugs": "https://github.com/CodeCaroS/joinery/issues",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "files": [
+    "src"
+  ],
   "svelte": "./src/index.js",
-  "exports": { ".": { "svelte": "./src/index.js", "default": "./src/index.js" } },
-  "dependencies": { "@joinery/core": "0.1.0" },
-  "peerDependencies": { "svelte": "^5" }
+  "exports": {
+    ".": {
+      "svelte": "./src/index.js",
+      "default": "./src/index.js"
+    }
+  },
+  "sideEffects": false,
+  "dependencies": {
+    "@codecaros/joinery-core": "0.13.0"
+  },
+  "peerDependencies": {
+    "svelte": "^5"
+  }
 }

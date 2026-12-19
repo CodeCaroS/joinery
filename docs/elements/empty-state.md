@@ -18,10 +18,10 @@ While content is still loading: show progress there instead, never "No items" be
 
 | Framework | Import |
 |---|---|
-| React | `import { EmptyState } from "@joinery/react"` |
-| Vue | `import { EmptyState } from "@joinery/vue"` |
-| Svelte | `import { EmptyState } from "@joinery/svelte"` |
-| CSS | `@joinery/core/css/components/empty-state.css` (or all of `@joinery/core/joinery.css`) |
+| React | `import { EmptyState } from "@codecaros/joinery-react"` |
+| Vue | `import { EmptyState } from "@codecaros/joinery-vue"` |
+| Svelte | `import { EmptyState } from "@codecaros/joinery-svelte"` |
+| CSS | `@codecaros/joinery-core/css/components/empty-state.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/EmptyState.jsx), [vue](../../packages/vue/src/EmptyState.vue), [svelte](../../packages/svelte/src/EmptyState.svelte), [components/empty-state.css](../../packages/core/css/components/empty-state.css).
 

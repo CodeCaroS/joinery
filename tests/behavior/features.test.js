@@ -1,7 +1,7 @@
 // Runs every registry/components/*.feature in React, Vue and Svelte, in a real browser.
 import { afterEach, describe, test } from "vitest";
 import { page } from "vitest/browser";
-import "@joinery/core/joinery.css";
+import "@codecaros/joinery-core/joinery.css";
 import { parseFeature, runScenario } from "../../scripts/gherkin-lib.mjs";
 import { steps } from "./steps.js";
 

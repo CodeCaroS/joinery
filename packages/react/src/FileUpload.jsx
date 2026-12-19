@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { formatBytes } from "@joinery/core/behaviors/upload.js";
+import { formatBytes } from "@codecaros/joinery-core/behaviors/upload.js";
 import { Button } from "./Button.jsx";
 import { ProgressLine } from "./ProgressLine.jsx";
 import { StatusTag } from "./StatusTag.jsx";
@@ -12,7 +12,7 @@ const TAG = { uploading: "running", processing: "running", done: "ok", failed: "
  * File upload: a drop zone that is also the file button, and one row per file.
  * files: [{ id, name, size?, state: "uploading" | "processing" | "done" | "failed", progress?, detail?, error? }].
  * onAdd gets the chosen or dropped File objects; sending them is the app's job (uploadFile() in
- * @joinery/core/behaviors/upload.js). onRetry and onRemove get a file id; removable shows a Remove button per file.
+ * @codecaros/joinery-core/behaviors/upload.js). onRetry and onRemove get a file id; removable shows a Remove button per file.
  * texts overrides the words.
  */
 export function FileUpload({ label, hint, accept, multiple = true, files = [], texts, removable = false, onAdd, onRetry, onRemove,

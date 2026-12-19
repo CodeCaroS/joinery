@@ -3,7 +3,7 @@
 // Choose shows one unchecked box per purpose. decide gets the ids agreed to ([] for Reject all). It sits in
 // the page, not over it, so the imprint and privacy policy stay reachable; nothing that tracks may load before.
 import { computed, ref } from "vue";
-import { safeHref } from "@joinery/core/behaviors/url.js";
+import { safeHref } from "@codecaros/joinery-core/behaviors/url.js";
 import Button from "./Button.vue";
 import Checkbox from "./Checkbox.vue";
 

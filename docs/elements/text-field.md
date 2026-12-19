@@ -18,10 +18,10 @@ Choosing from known values (segmented control, select, radios).
 
 | Framework | Import |
 |---|---|
-| React | `import { TextField } from "@joinery/react"` |
-| Vue | `import { TextField } from "@joinery/vue"` |
-| Svelte | `import { TextField } from "@joinery/svelte"` |
-| CSS | `@joinery/core/css/components/text-field.css` (or all of `@joinery/core/joinery.css`) |
+| React | `import { TextField } from "@codecaros/joinery-react"` |
+| Vue | `import { TextField } from "@codecaros/joinery-vue"` |
+| Svelte | `import { TextField } from "@codecaros/joinery-svelte"` |
+| CSS | `@codecaros/joinery-core/css/components/text-field.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/TextField.jsx), [vue](../../packages/vue/src/TextField.vue), [svelte](../../packages/svelte/src/TextField.svelte), [components/text-field.css](../../packages/core/css/components/text-field.css).
 

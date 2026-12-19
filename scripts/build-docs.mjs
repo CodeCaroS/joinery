@@ -34,10 +34,10 @@ for (const el of elements) {
 
   if (el.kind === "component") {
     L.push("## Import", "", "| Framework | Import |", "|---|---|");
-    L.push(`| React | \`import { ${el.name} } from "@joinery/react"\` |`);
-    L.push(`| Vue | \`import { ${el.name} } from "@joinery/vue"\` |`);
-    L.push(`| Svelte | \`import { ${el.name} } from "@joinery/svelte"\` |`);
-    L.push(`| CSS | ${el.css.map(f => `\`@joinery/core/css/${f}\``).join(", ")} (or all of \`@joinery/core/joinery.css\`) |`, "");
+    L.push(`| React | \`import { ${el.name} } from "@codecaros/joinery-react"\` |`);
+    L.push(`| Vue | \`import { ${el.name} } from "@codecaros/joinery-vue"\` |`);
+    L.push(`| Svelte | \`import { ${el.name} } from "@codecaros/joinery-svelte"\` |`);
+    L.push(`| CSS | ${el.css.map(f => `\`@codecaros/joinery-core/css/${f}\``).join(", ")} (or all of \`@codecaros/joinery-core/joinery.css\`) |`, "");
     L.push("Source files: " + Object.entries(FRAMEWORKS).map(([fw, { dir, ext }]) => `[${fw}](../../${dir}${el.name}${ext})`).join(", ")
       + ", " + el.css.map(f => `[${f}](../../${CSS_DIR}${f})`).join(", ") + (el.behavior ? `, [behavior](../../${el.behavior})` : "") + ".", "");
 

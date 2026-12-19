@@ -18,10 +18,10 @@ Settings that apply at once: ToggleSwitch. One of several options: SegmentedCont
 
 | Framework | Import |
 |---|---|
-| React | `import { Checkbox } from "@joinery/react"` |
-| Vue | `import { Checkbox } from "@joinery/vue"` |
-| Svelte | `import { Checkbox } from "@joinery/svelte"` |
-| CSS | `@joinery/core/css/components/checkbox.css` (or all of `@joinery/core/joinery.css`) |
+| React | `import { Checkbox } from "@codecaros/joinery-react"` |
+| Vue | `import { Checkbox } from "@codecaros/joinery-vue"` |
+| Svelte | `import { Checkbox } from "@codecaros/joinery-svelte"` |
+| CSS | `@codecaros/joinery-core/css/components/checkbox.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/Checkbox.jsx), [vue](../../packages/vue/src/Checkbox.vue), [svelte](../../packages/svelte/src/Checkbox.svelte), [components/checkbox.css](../../packages/core/css/components/checkbox.css).
 

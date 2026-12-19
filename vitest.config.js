@@ -4,6 +4,15 @@ import { svelte } from "@sveltejs/vite-plugin-svelte";
 import { playwright } from "@vitest/browser-playwright";
 
 const plugins = () => [vue(), svelte()];
+// Tests run against the sources. The published React and Vue packages point at dist/,
+// which tests/packages.test.js checks separately.
+const src = pkg => new URL(`./packages/${pkg}/src/index.js`, import.meta.url).pathname;
+const resolve = {
+  alias: [
+    { find: /^@codecaros\/joinery-react$/, replacement: src("react") },
+    { find: /^@codecaros\/joinery-vue$/, replacement: src("vue") },
+  ],
+};
 
 export default defineConfig({
   esbuild: { jsx: "automatic" },
@@ -12,12 +21,14 @@ export default defineConfig({
       {
         // Server rendering, tokens, registry: plain Node.
         plugins: plugins(),
+        resolve,
         esbuild: { jsx: "automatic" },
         test: { name: "node", include: ["tests/*.test.js"], environment: "node" },
       },
       {
         // Behavior: the Gherkin scenarios in registry/components/*.feature, in a real Chromium.
         plugins: plugins(),
+        resolve,
         esbuild: { jsx: "automatic" },
         optimizeDeps: { include: ["react", "react-dom/client", "react/jsx-dev-runtime", "vue", "svelte", "@cucumber/gherkin", "@cucumber/messages"] },
         test: {

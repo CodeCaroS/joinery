@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { createCountdown, UNDO_DURATION } from "@joinery/core/behaviors/countdown.js";
+import { createCountdown, UNDO_DURATION } from "@codecaros/joinery-core/behaviors/countdown.js";
 import { cx } from "./cx.js";
 
 /**
