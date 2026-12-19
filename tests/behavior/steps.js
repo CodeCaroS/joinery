@@ -109,6 +109,7 @@ export const steps = [
     await userEvent.unhover(w.mounted.target.querySelector(".jn-toast__box"));
   }],
   [/^I stop hovering$/, async w => { await userEvent.unhover(w.mounted.target.querySelector(".jn-tooltip")); }],
+  [/^I press Alt\+(\w+)$/, async (w, key) => { await userEvent.keyboard(`{Alt>}{${key}}{/Alt}`); }],
   [/^I press (\w+)$/, async (w, key) => { await userEvent.keyboard(`{${key}}`); }],
   [/^I press and keep holding (\w+)$/, async (w, key) => { w.key = KEYS[key]; w.keyTarget = document.activeElement; keyEvent(w.keyTarget, "keydown", w.key); }],
   [/^I let go of (\w+)$/, async (w, key) => { keyEvent(w.keyTarget, "keyup", KEYS[key]); }],
@@ -162,7 +163,7 @@ export const steps = [
     expect(w.mounted.target.querySelector("[role=combobox]").getAttribute("aria-activedescendant")).toBe(el(w, "option", name).id);
   }],
   [/^there are (\d+) options$/, async (w, n) => {
-    await expect.poll(() => w.mounted.target.querySelectorAll("[role=option]").length).toBe(Number(n));
+    await expect.poll(() => w.mounted.target.querySelectorAll("[role=option]:not([hidden])").length).toBe(Number(n));
   }],
   [/^the (\w+) "(.+)" is focused$/, async (w, role, name) => { await expect.element(byRole(w, role, name)).toHaveFocus(); }],
   [/^the (\w+) "(.+)" can be reached with Tab$/, async (w, role, name) => { expect(el(w, role, name).tabIndex).toBeGreaterThanOrEqual(0); }],
@@ -257,7 +258,10 @@ export const steps = [
     expect(w.mounted.target.querySelector(".jn-message__icon").getAttribute("aria-hidden")).toBe("true");
   }],
   [/^the combobox "(.+)" shows "(.+)"$/, async (w, name, label) => {
-    await expect.poll(() => { const s = el(w, "combobox", name); return s.options[s.selectedIndex]?.textContent; }).toBe(label);
+    await expect.poll(() => { const s = el(w, "combobox", name); return s.options ? s.options[s.selectedIndex]?.textContent : s.value; }).toBe(label);
+  }],
+  [/^the list of options is (open|closed)$/, async (w, state) => {
+    await expect.poll(() => el(w, "combobox", "").getAttribute("aria-expanded")).toBe(String(state === "open"));
   }],
   [/^the card has (\d+) links?$/, async (w, n) => { expect(w.mounted.target.querySelectorAll("a")).toHaveLength(Number(n)); }],
   [/^a click on the picture reaches the link "(.+)"$/, async (w, name) => {

@@ -36,6 +36,7 @@ flowchart LR
     card[Card]
     checkbox[Checkbox]
     code_block[CodeBlock]
+    combobox[Combobox]
     command_menu[CommandMenu]
     confirm_dialog[ConfirmDialog]
     consent_banner[ConsentBanner]
@@ -133,6 +134,9 @@ flowchart LR
   checkbox -- alternative-to --> toggle_switch
   checkbox -- pairs-with --> text_field
   code_block -- contains --> copy_button
+  combobox -- extends --> text_field
+  combobox -- alternative-to --> select
+  combobox -- alternative-to --> filter_chips
   command_menu -- extends --> dialog
   command_menu -- implements --> instant_feedback
   confirm_dialog -- extends --> dialog
@@ -292,6 +296,12 @@ flowchart LR
   code_block -.-> sizing
   code_block -.-> space
   code_block -.-> typography
+  combobox -.-> color
+  combobox -.-> motion
+  combobox -.-> radius
+  combobox -.-> sizing
+  combobox -.-> space
+  combobox -.-> typography
   command_menu -.-> color
   command_menu -.-> focus
   command_menu -.-> motion
@@ -542,6 +552,9 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [Checkbox](elements/checkbox.md) | alternative-to | [ToggleSwitch](elements/toggle-switch.md) | Checkbox for choices sent with a form, switch for settings that act at once. |
 | [Checkbox](elements/checkbox.md) | pairs-with | [TextField](elements/text-field.md) | Same label, hint and error structure in a form. |
 | [CodeBlock](elements/code-block.md) | contains | [CopyButton](elements/copy-button.md) | The copy action is a small CopyButton. |
+| [Combobox](elements/combobox.md) | extends | [TextField](elements/text-field.md) | The same frame, label, hint and error. |
+| [Combobox](elements/combobox.md) | alternative-to | [Select](elements/select.md) | Select for a few known options; Combobox when there are many or the app looks them up. |
+| [Combobox](elements/combobox.md) | alternative-to | [FilterChips](elements/filter-chips.md) | FilterChips show every option at once; Combobox searches many and shows the chosen ones as chips. |
 | [CommandMenu](elements/command-menu.md) | extends | [Dialog](elements/dialog.md) | Same native modal and backdrop; replaces title and footer with the search field, the list and a key hint. |
 | [CommandMenu](elements/command-menu.md) | implements | [Instant feedback](elements/instant-feedback.md) | The list filters on every keystroke. |
 | [ConfirmDialog](elements/confirm-dialog.md) | extends | [Dialog](elements/dialog.md) | Same element and classes; adds the two outcome buttons and the confirm and cancel events. |
@@ -665,6 +678,7 @@ Which component uses which foundation, and through how many tokens.
 | [Card](elements/card.md) |  |  | 4 |  | 2 |  |  |  |  | 2 |  |  | 4 | 4 |
 | [Checkbox](elements/checkbox.md) |  |  | 3 |  |  |  |  |  |  |  |  | 1 | 2 | 2 |
 | [CodeBlock](elements/code-block.md) |  |  | 9 |  | 1 |  |  |  | 4 | 1 |  | 3 | 3 | 5 |
+| [Combobox](elements/combobox.md) |  |  | 8 |  |  |  |  |  | 2 | 2 |  | 3 | 3 | 4 |
 | [CommandMenu](elements/command-menu.md) |  |  | 8 |  | 1 |  |  |  | 3 | 1 |  | 2 | 5 | 4 |
 | [ConfirmDialog](elements/confirm-dialog.md) |  |  | 4 |  |  |  |  |  | 3 | 1 |  |  | 5 | 2 |
 | [ConsentBanner](elements/consent-banner.md) |  |  | 2 |  |  |  |  |  |  | 1 |  |  | 3 | 2 |

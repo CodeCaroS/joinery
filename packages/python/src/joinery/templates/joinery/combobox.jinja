@@ -1,0 +1,45 @@
+{#- Combobox: a text field that filters a list of options as you type. options: [{value, label}]; value: the
+    chosen value, or with multiple=true a list shown as chips. filter=false leaves filtering to the app
+    (it loads options and sets loading). joinery.js filters, moves the active option, says the number of
+    results and sends joinery:change and joinery:search. texts: {results, one, none, loading, remove}. -#}
+{%- macro Combobox(id, label, options=[], value=none, multiple=false, filter=true, loading=false, hint=none, error=none,
+  placeholder=none, texts=none, class_=none) -%}
+{%- set t = {"results": "{count} results", "one": "1 result", "none": "No results", "loading": "Loading…", "remove": "Remove {label}", "removed": "{label} removed"} -%}
+{%- if texts %}{% set t = dict(t, **texts) %}{% endif -%}
+{%- set values = (value or []) if multiple else [] -%}
+{%- set labels = {} -%}
+{%- for o in options %}{% set _ = labels.update({o.value: o.label}) %}{% endfor -%}
+{%- set single = "" if multiple or not value else labels.get(value, value) -%}
+{%- set described = [id ~ "-hint" if hint else none, id ~ "-error" if error else none] | select | join(" ") -%}
+<div{{ jn_attrs(kwargs, {"class": jn_cx("jn-field", "jn-combobox", class_), "data-value": none if multiple else (value or ""),
+  "data-label": none if multiple or not value else single, "data-multiple": "" if multiple else none,
+  "data-filter": none if filter else "off", "data-text-results": t.results if texts else none, "data-text-one": t.one if texts else none,
+  "data-text-none": t.none if texts else none, "data-text-loading": t.loading if texts else none, "data-text-remove": t.remove if texts else none, "data-text-removed": t.removed if texts else none}) }}>
+<label class="jn-field__label" id="{{ id }}-label" for="{{ id }}">{{ label }}</label>
+{%- if multiple -%}
+<ul class="jn-combobox__chosen" aria-labelledby="{{ id }}-label">
+{%- for v in values -%}
+<li><button{{ jn_attrs({"type": "button", "class": "jn-combobox__chip", "data-value": v, "aria-label": jn_fill(t.remove, label=labels.get(v, v))}) }}>{{ labels.get(v, v) }}<span class="jn-combobox__x" aria-hidden="true"></span></button></li>
+{%- endfor -%}
+</ul>
+{%- endif -%}
+<div class="jn-combobox__box">
+<input{{ jn_attrs({"id": id, "class": "jn-field__control jn-combobox__input", "type": "text", "role": "combobox", "aria-expanded": "false",
+  "aria-controls": id ~ "-list", "aria-autocomplete": "list", "autocomplete": "off", "placeholder": placeholder, "value": single,
+  "aria-describedby": described or none, "aria-invalid": "true" if error else none}) }}>
+<div class="jn-combobox__popup" hidden>
+<ul{{ jn_attrs({"id": id ~ "-list", "class": "jn-combobox__list", "role": "listbox", "aria-labelledby": id ~ "-label",
+  "aria-multiselectable": "true" if multiple else none, "aria-busy": "true" if loading else none}) }}>
+{%- for o in options -%}
+<li{{ jn_attrs({"id": id ~ "-opt-" ~ loop.index0, "class": "jn-combobox__option", "role": "option", "data-value": o.value,
+  "aria-selected": "true" if multiple and o.value in values else "false"}) }}>{{ o.label }}</li>
+{%- endfor -%}
+</ul>
+<p class="jn-combobox__note" aria-hidden="true" hidden></p>
+</div>
+</div>
+<p class="jn-combobox__status jn-sr" role="status"></p>
+{%- if hint %}<p class="jn-field__hint" id="{{ id }}-hint">{{ hint }}</p>{% endif -%}
+{%- if error %}<p class="jn-field__error" id="{{ id }}-error">{{ error }}</p>{% endif -%}
+</div>
+{%- endmacro %}

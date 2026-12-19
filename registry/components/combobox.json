@@ -1,0 +1,274 @@
+{
+  "id": "combobox",
+  "kind": "component",
+  "name": "Combobox",
+  "status": "stable",
+  "model": "value",
+  "summary": "A text field that filters a list of options as you type (APG combobox with a listbox popup). One choice or several as chips, a status line with the number of results, and options the app loads itself.",
+  "whenToUse": "Choosing from many options people know by name (countries, people, tags), or from results the app looks up as they type.",
+  "whenNotToUse": "A few known options (Select, a native select, or SegmentedControl); free text (TextField); running commands (CommandMenu); actions on a thing (Menu).",
+  "css": [
+    "components/text-field.css",
+    "components/combobox.css"
+  ],
+  "behavior": "packages/core/behaviors/combobox.js",
+  "anatomy": [
+    {
+      "part": "jn-combobox",
+      "role": "The field (jn-field) with data-value, or data-multiple for several choices."
+    },
+    {
+      "part": "jn-combobox__chosen",
+      "role": "Several choices: the chosen values as a list named by the label."
+    },
+    {
+      "part": "jn-combobox__chip",
+      "role": "A chosen value; a button that removes it (\"Remove Design\")."
+    },
+    {
+      "part": "jn-combobox__x",
+      "role": "The chip's cross, hidden from screen readers."
+    },
+    {
+      "part": "jn-combobox__box",
+      "role": "Holds the field and its list, so the list sits right below the field."
+    },
+    {
+      "part": "jn-combobox__input",
+      "role": "<input role=combobox> with aria-expanded, aria-controls, aria-autocomplete=list and aria-activedescendant."
+    },
+    {
+      "part": "jn-combobox__popup",
+      "role": "The open list and its note; hidden while closed."
+    },
+    {
+      "part": "jn-combobox__list",
+      "role": "role=listbox named by the label; aria-multiselectable for several, aria-busy while loading."
+    },
+    {
+      "part": "jn-combobox__option",
+      "role": "role=option; data-active on the active one, aria-selected on the active one (one choice) or the chosen ones (several)."
+    },
+    {
+      "part": "jn-combobox__note",
+      "role": "\"No results\" or \"Loading…\" in the list, hidden from screen readers (the status says it)."
+    },
+    {
+      "part": "jn-combobox__status",
+      "role": "role=status, only for screen readers: the number of results, no results, or loading."
+    }
+  ],
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "description": "Required; the field's id. The list is {id}-list, options {id}-opt-{n}."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": "The visible label."
+    },
+    {
+      "name": "options",
+      "type": "array",
+      "description": "[{ value, label }]."
+    },
+    {
+      "name": "value",
+      "type": "string | string[]",
+      "description": "Controlled: the chosen value, or with multiple the chosen values; render what change reports. Vue: v-model, Svelte: bind:value."
+    },
+    {
+      "name": "multiple",
+      "type": "boolean",
+      "default": "false",
+      "description": "Several choices, shown as chips; the list stays open while picking."
+    },
+    {
+      "name": "filter",
+      "type": "boolean",
+      "default": "true",
+      "description": "false: the app filters (it hears search and sets options), e.g. results from a server."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "default": "false",
+      "description": "The app is loading options: the list says so and is aria-busy."
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "description": "Help below the field."
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "description": "Error below the field; sets aria-invalid."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "description": "An example, never instead of the label."
+    },
+    {
+      "name": "texts",
+      "type": "object",
+      "description": "{ results: \"{count} results\", one, none, loading, remove: \"Remove {label}\", removed: \"{label} removed\" }."
+    }
+  ],
+  "events": [
+    {
+      "name": "change",
+      "description": "A value was picked or removed; gets the new value (an array with multiple). React: onChange, Vue: update:modelValue, Svelte: onchange."
+    },
+    {
+      "name": "search",
+      "description": "The text changed; gets it. React: onSearch, Vue: @search, Svelte: onsearch, joinery.js: joinery:search."
+    }
+  ],
+  "states": [
+    "closed",
+    "open",
+    "option active",
+    "no results",
+    "loading",
+    "invalid"
+  ],
+  "a11y": [
+    "Focus stays in the field; the active option is aria-activedescendant, so screen readers read it while typing goes on.",
+    "ArrowDown/ArrowUp open the list and move, wrapping; Alt+ArrowDown only opens it; Enter picks; Escape closes, and clears the text when the list is already closed.",
+    "A status line (role=status) says how many results there are, that nothing matched, or that results are loading.",
+    "With several choices the chosen values are buttons named \"Remove …\"; Backspace in the empty field removes the last one, and the status line says what was removed.",
+    "Leaving the field closes the list; with one choice, the field shows the chosen label again, or, if it was emptied, the choice is cleared."
+  ],
+  "rules": [
+    {
+      "text": "An input with role=combobox, aria-expanded, aria-controls and aria-autocomplete=list; DOM focus stays on it and aria-activedescendant points at the active option.",
+      "sources": [
+        "apg-combobox",
+        "apg-combobox-autocomplete"
+      ]
+    },
+    {
+      "text": "Down Arrow opens the listbox and moves into it, Alt+Down only opens it, Enter accepts the active option, Escape closes the list or clears the field.",
+      "sources": [
+        "apg-combobox",
+        "apg-combobox-autocomplete"
+      ]
+    },
+    {
+      "text": "The number of results, \"no results\" and loading are status messages that reach screen readers without moving focus.",
+      "sources": [
+        "wcag-status-messages"
+      ]
+    },
+    {
+      "text": "For a few known options, keep the native select or visible choices; a combobox pays off with many options or typed search.",
+      "sources": [
+        "lexikon-dropdown"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "extends",
+      "target": "text-field",
+      "note": "The same frame, label, hint and error."
+    },
+    {
+      "type": "alternative-to",
+      "target": "select",
+      "note": "Select for a few known options; Combobox when there are many or the app looks them up."
+    },
+    {
+      "type": "alternative-to",
+      "target": "filter-chips",
+      "note": "FilterChips show every option at once; Combobox searches many and shows the chosen ones as chips."
+    }
+  ],
+  "examples": [
+    {
+      "name": "One choice",
+      "props": {
+        "id": "country",
+        "label": "Country",
+        "options": [
+          {
+            "value": "at",
+            "label": "Austria"
+          },
+          {
+            "value": "be",
+            "label": "Belgium"
+          },
+          {
+            "value": "dk",
+            "label": "Denmark"
+          },
+          {
+            "value": "fr",
+            "label": "France"
+          },
+          {
+            "value": "de",
+            "label": "Germany"
+          },
+          {
+            "value": "nl",
+            "label": "Netherlands"
+          },
+          {
+            "value": "ch",
+            "label": "Switzerland"
+          }
+        ],
+        "hint": "Type to search."
+      },
+      "html": "<div class=\"jn-field jn-combobox\" data-value=\"\"><label class=\"jn-field__label\" id=\"country-label\" for=\"country\">Country</label><div class=\"jn-combobox__box\"><input id=\"country\" class=\"jn-field__control jn-combobox__input\" type=\"text\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\"country-list\" aria-autocomplete=\"list\" autoComplete=\"off\" aria-describedby=\"country-hint\" value=\"\"/><div class=\"jn-combobox__popup\" hidden=\"\"><ul id=\"country-list\" class=\"jn-combobox__list\" role=\"listbox\" aria-labelledby=\"country-label\"><li id=\"country-opt-0\" class=\"jn-combobox__option\" role=\"option\" data-value=\"at\" aria-selected=\"false\">Austria</li><li id=\"country-opt-1\" class=\"jn-combobox__option\" role=\"option\" data-value=\"be\" aria-selected=\"false\">Belgium</li><li id=\"country-opt-2\" class=\"jn-combobox__option\" role=\"option\" data-value=\"dk\" aria-selected=\"false\">Denmark</li><li id=\"country-opt-3\" class=\"jn-combobox__option\" role=\"option\" data-value=\"fr\" aria-selected=\"false\">France</li><li id=\"country-opt-4\" class=\"jn-combobox__option\" role=\"option\" data-value=\"de\" aria-selected=\"false\">Germany</li><li id=\"country-opt-5\" class=\"jn-combobox__option\" role=\"option\" data-value=\"nl\" aria-selected=\"false\">Netherlands</li><li id=\"country-opt-6\" class=\"jn-combobox__option\" role=\"option\" data-value=\"ch\" aria-selected=\"false\">Switzerland</li></ul><p class=\"jn-combobox__note\" aria-hidden=\"true\" hidden=\"\"></p></div></div><p class=\"jn-combobox__status jn-sr\" role=\"status\"></p><p class=\"jn-field__hint\" id=\"country-hint\">Type to search.</p></div>"
+    },
+    {
+      "name": "Several choices as chips",
+      "props": {
+        "id": "topics",
+        "label": "Topics",
+        "multiple": true,
+        "options": [
+          {
+            "value": "design",
+            "label": "Design"
+          },
+          {
+            "value": "a11y",
+            "label": "Accessibility"
+          },
+          {
+            "value": "code",
+            "label": "Code"
+          },
+          {
+            "value": "motion",
+            "label": "Motion"
+          }
+        ],
+        "value": [
+          "design",
+          "a11y"
+        ]
+      },
+      "html": "<div class=\"jn-field jn-combobox\" data-multiple=\"\"><label class=\"jn-field__label\" id=\"topics-label\" for=\"topics\">Topics</label><ul class=\"jn-combobox__chosen\" aria-labelledby=\"topics-label\"><li><button type=\"button\" class=\"jn-combobox__chip\" data-value=\"design\" aria-label=\"Remove Design\">Design<span class=\"jn-combobox__x\" aria-hidden=\"true\"></span></button></li><li><button type=\"button\" class=\"jn-combobox__chip\" data-value=\"a11y\" aria-label=\"Remove Accessibility\">Accessibility<span class=\"jn-combobox__x\" aria-hidden=\"true\"></span></button></li></ul><div class=\"jn-combobox__box\"><input id=\"topics\" class=\"jn-field__control jn-combobox__input\" type=\"text\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\"topics-list\" aria-autocomplete=\"list\" autoComplete=\"off\" value=\"\"/><div class=\"jn-combobox__popup\" hidden=\"\"><ul id=\"topics-list\" class=\"jn-combobox__list\" role=\"listbox\" aria-labelledby=\"topics-label\" aria-multiselectable=\"true\"><li id=\"topics-opt-0\" class=\"jn-combobox__option\" role=\"option\" data-value=\"design\" aria-selected=\"true\">Design</li><li id=\"topics-opt-1\" class=\"jn-combobox__option\" role=\"option\" data-value=\"a11y\" aria-selected=\"true\">Accessibility</li><li id=\"topics-opt-2\" class=\"jn-combobox__option\" role=\"option\" data-value=\"code\" aria-selected=\"false\">Code</li><li id=\"topics-opt-3\" class=\"jn-combobox__option\" role=\"option\" data-value=\"motion\" aria-selected=\"false\">Motion</li></ul><p class=\"jn-combobox__note\" aria-hidden=\"true\" hidden=\"\"></p></div></div><p class=\"jn-combobox__status jn-sr\" role=\"status\"></p></div>"
+    },
+    {
+      "name": "Results the app loads",
+      "props": {
+        "id": "person",
+        "label": "Person",
+        "filter": false,
+        "loading": true,
+        "options": []
+      },
+      "html": "<div class=\"jn-field jn-combobox\" data-value=\"\" data-filter=\"off\"><label class=\"jn-field__label\" id=\"person-label\" for=\"person\">Person</label><div class=\"jn-combobox__box\"><input id=\"person\" class=\"jn-field__control jn-combobox__input\" type=\"text\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\"person-list\" aria-autocomplete=\"list\" autoComplete=\"off\" value=\"\"/><div class=\"jn-combobox__popup\" hidden=\"\"><ul id=\"person-list\" class=\"jn-combobox__list\" role=\"listbox\" aria-labelledby=\"person-label\" aria-busy=\"true\"></ul><p class=\"jn-combobox__note\" aria-hidden=\"true\" hidden=\"\"></p></div></div><p class=\"jn-combobox__status jn-sr\" role=\"status\"></p></div>"
+    }
+  ]
+}

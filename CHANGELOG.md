@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.30.0
+
+Combobox, and two Claude Code subagents (closes #114, #126).
+
+- `Combobox`: a text field that filters a list of options as you type, after the APG combobox with a listbox popup. Focus stays in the field, and the active option is `aria-activedescendant`. ArrowDown and ArrowUp open the list and move through it, wrapping. Alt+ArrowDown only opens the list, Enter picks an option, and Escape closes the list or, once closed, clears the text. Leaving the field shows the chosen label again.
+- A status line (`role="status"`) says how many results there are, that nothing matched, or that results are loading. The list also shows "No results" and "Loading…".
+- `multiple`: the chosen values are chips above the field, and each chip is a button that removes its value. Picking an option toggles it and leaves the list open. Backspace in an empty field removes the last value.
+- `filter={false}` with `search` and `loading` lets the app load options itself. In `enhance.js`, `el.joinery.set("options", […])` replaces them, and `joinery:search` reports the text.
+- `.claude/agents/critic.md`: an adversarial reviewer on Opus that checks a diff against GUIDELINES.md before a commit. `.claude/agents/explorer.md`: a file finder on Haiku. AGENTS.md and the definition of done in GUIDELINES.md now name the critic.
+
 ## 0.29.0
 
 Menu (closes #113).

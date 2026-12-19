@@ -10,6 +10,7 @@ export { default as NavRail } from "./NavRail.svelte";
 export { default as StatTile } from "./StatTile.svelte";
 export { default as Dialog } from "./Dialog.svelte";
 export { default as ConfirmDialog } from "./ConfirmDialog.svelte";
+export { default as Combobox } from "./Combobox.svelte";
 export { default as CommandMenu } from "./CommandMenu.svelte";
 export { default as FileUpload } from "./FileUpload.svelte";
 export { default as Tooltip } from "./Tooltip.svelte";
