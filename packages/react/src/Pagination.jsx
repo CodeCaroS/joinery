@@ -1,5 +1,5 @@
-import { pageWindow, fill } from "@joinery/core/behaviors/pages.js";
-import { safeHref } from "@joinery/core/behaviors/url.js";
+import { pageWindow, fill } from "@codecaros/joinery-core/behaviors/pages.js";
+import { safeHref } from "@codecaros/joinery-core/behaviors/url.js";
 import { cx } from "./cx.js";
 
 export const PAGINATION_TEXTS = { label: "Pages", previous: "Previous", next: "Next", page: "Page {page}" };

@@ -3,7 +3,7 @@
 // it (cursor pagination); set done once the last batch came. Emits "more" for the next batch;
 // loading keeps the button's width and blocks double clicks.
 import { computed } from "vue";
-import { fill } from "@joinery/core/behaviors/pages.js";
+import { fill } from "@codecaros/joinery-core/behaviors/pages.js";
 import Button from "./Button.vue";
 const TEXTS = { status: "Showing {shown} of {total}", statusOpen: "Showing {shown}", more: "Show {step} more", end: "All {total} shown" };
 const props = defineProps({ shown: { type: Number, default: 0 }, total: Number, step: { type: Number, default: 20 },

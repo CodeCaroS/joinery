@@ -2,9 +2,9 @@
 // File upload: a drop zone that is also the file button, and one row per file.
 // files: [{ id, name, size?, state: "uploading" | "processing" | "done" | "failed", progress?, detail?, error? }].
 // Emits "add" with the chosen or dropped File objects; sending them is the app's job (uploadFile() in
-// @joinery/core/behaviors/upload.js). "retry" and "remove" carry a file id. texts overrides the words.
+// @codecaros/joinery-core/behaviors/upload.js). "retry" and "remove" carry a file id. texts overrides the words.
 import { computed, ref } from "vue";
-import { formatBytes } from "@joinery/core/behaviors/upload.js";
+import { formatBytes } from "@codecaros/joinery-core/behaviors/upload.js";
 import Button from "./Button.vue";
 import ProgressLine from "./ProgressLine.vue";
 import StatusTag from "./StatusTag.vue";

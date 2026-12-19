@@ -18,10 +18,10 @@ A handful of actions: show them as buttons. As the only way to an action: every 
 
 | Framework | Import |
 |---|---|
-| React | `import { CommandMenu } from "@joinery/react"` |
-| Vue | `import { CommandMenu } from "@joinery/vue"` |
-| Svelte | `import { CommandMenu } from "@joinery/svelte"` |
-| CSS | `@joinery/core/css/components/dialog.css`, `@joinery/core/css/keyboard.css`, `@joinery/core/css/components/command-menu.css` (or all of `@joinery/core/joinery.css`) |
+| React | `import { CommandMenu } from "@codecaros/joinery-react"` |
+| Vue | `import { CommandMenu } from "@codecaros/joinery-vue"` |
+| Svelte | `import { CommandMenu } from "@codecaros/joinery-svelte"` |
+| CSS | `@codecaros/joinery-core/css/components/dialog.css`, `@codecaros/joinery-core/css/keyboard.css`, `@codecaros/joinery-core/css/components/command-menu.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/CommandMenu.jsx), [vue](../../packages/vue/src/CommandMenu.vue), [svelte](../../packages/svelte/src/CommandMenu.svelte), [components/dialog.css](../../packages/core/css/components/dialog.css), [keyboard.css](../../packages/core/css/keyboard.css), [components/command-menu.css](../../packages/core/css/components/command-menu.css), [behavior](../../packages/core/behaviors/commands.js).
 

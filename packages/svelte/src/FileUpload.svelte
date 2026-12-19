@@ -2,9 +2,9 @@
   // File upload: a drop zone that is also the file button, and one row per file.
   // files: [{ id, name, size?, state: "uploading" | "processing" | "done" | "failed", progress?, detail?, error? }].
   // onadd gets the chosen or dropped File objects; sending them is the app's job (uploadFile() in
-  // @joinery/core/behaviors/upload.js). onretry and onremove get a file id; removable shows a Remove button per file.
+  // @codecaros/joinery-core/behaviors/upload.js). onretry and onremove get a file id; removable shows a Remove button per file.
   // texts overrides the words.
-  import { formatBytes } from "@joinery/core/behaviors/upload.js";
+  import { formatBytes } from "@codecaros/joinery-core/behaviors/upload.js";
   import Button from "./Button.svelte";
   import ProgressLine from "./ProgressLine.svelte";
   import StatusTag from "./StatusTag.svelte";

@@ -18,10 +18,10 @@ For categories or tags that never change: plain text is enough.
 
 | Framework | Import |
 |---|---|
-| React | `import { StatusTag } from "@joinery/react"` |
-| Vue | `import { StatusTag } from "@joinery/vue"` |
-| Svelte | `import { StatusTag } from "@joinery/svelte"` |
-| CSS | `@joinery/core/css/components/status-tag.css` (or all of `@joinery/core/joinery.css`) |
+| React | `import { StatusTag } from "@codecaros/joinery-react"` |
+| Vue | `import { StatusTag } from "@codecaros/joinery-vue"` |
+| Svelte | `import { StatusTag } from "@codecaros/joinery-svelte"` |
+| CSS | `@codecaros/joinery-core/css/components/status-tag.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/StatusTag.jsx), [vue](../../packages/vue/src/StatusTag.vue), [svelte](../../packages/svelte/src/StatusTag.svelte), [components/status-tag.css](../../packages/core/css/components/status-tag.css).
 

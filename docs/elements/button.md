@@ -18,10 +18,10 @@ For going to another page: use a link. For a destructive action that can't be un
 
 | Framework | Import |
 |---|---|
-| React | `import { Button } from "@joinery/react"` |
-| Vue | `import { Button } from "@joinery/vue"` |
-| Svelte | `import { Button } from "@joinery/svelte"` |
-| CSS | `@joinery/core/css/components/button.css` (or all of `@joinery/core/joinery.css`) |
+| React | `import { Button } from "@codecaros/joinery-react"` |
+| Vue | `import { Button } from "@codecaros/joinery-vue"` |
+| Svelte | `import { Button } from "@codecaros/joinery-svelte"` |
+| CSS | `@codecaros/joinery-core/css/components/button.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/Button.jsx), [vue](../../packages/vue/src/Button.vue), [svelte](../../packages/svelte/src/Button.svelte), [components/button.css](../../packages/core/css/components/button.css).
 

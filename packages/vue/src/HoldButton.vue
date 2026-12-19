@@ -1,8 +1,8 @@
 <script setup>
 // Hold-to-confirm for destructive actions. Emits "confirm" once the button was held for `duration` ms.
 import { onBeforeUnmount, ref, watchEffect } from "vue";
-import { createHold, HOLD_KEYS } from "@joinery/core/behaviors/hold.js";
-import { setVar } from "@joinery/core/behaviors/css-var.js";
+import { createHold, HOLD_KEYS } from "@codecaros/joinery-core/behaviors/hold.js";
+import { setVar } from "@codecaros/joinery-core/behaviors/css-var.js";
 
 const props = defineProps({
   duration: { type: Number, default: 1200 },

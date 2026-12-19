@@ -18,10 +18,10 @@ Actions that cannot be undone: ConfirmDialog or HoldButton first (then an undo w
 
 | Framework | Import |
 |---|---|
-| React | `import { UndoToast } from "@joinery/react"` |
-| Vue | `import { UndoToast } from "@joinery/vue"` |
-| Svelte | `import { UndoToast } from "@joinery/svelte"` |
-| CSS | `@joinery/core/css/components/undo-toast.css` (or all of `@joinery/core/joinery.css`) |
+| React | `import { UndoToast } from "@codecaros/joinery-react"` |
+| Vue | `import { UndoToast } from "@codecaros/joinery-vue"` |
+| Svelte | `import { UndoToast } from "@codecaros/joinery-svelte"` |
+| CSS | `@codecaros/joinery-core/css/components/undo-toast.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/UndoToast.jsx), [vue](../../packages/vue/src/UndoToast.vue), [svelte](../../packages/svelte/src/UndoToast.svelte), [components/undo-toast.css](../../packages/core/css/components/undo-toast.css).
 

@@ -18,10 +18,10 @@ Emphasis in running text (use <strong>), decoration, or several things at once: 
 
 | Framework | Import |
 |---|---|
-| React | `import { Mark } from "@joinery/react"` |
-| Vue | `import { Mark } from "@joinery/vue"` |
-| Svelte | `import { Mark } from "@joinery/svelte"` |
-| CSS | `@joinery/core/css/components/mark.css` (or all of `@joinery/core/joinery.css`) |
+| React | `import { Mark } from "@codecaros/joinery-react"` |
+| Vue | `import { Mark } from "@codecaros/joinery-vue"` |
+| Svelte | `import { Mark } from "@codecaros/joinery-svelte"` |
+| CSS | `@codecaros/joinery-core/css/components/mark.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/Mark.jsx), [vue](../../packages/vue/src/Mark.vue), [svelte](../../packages/svelte/src/Mark.svelte), [components/mark.css](../../packages/core/css/components/mark.css).
 

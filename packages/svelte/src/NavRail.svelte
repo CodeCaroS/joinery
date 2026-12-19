@@ -1,7 +1,7 @@
 <script>
   // Navigation rail. items: [{ href, label, icon?, current? }]. Three to seven top-level destinations.
   // Every item keeps a visible label; icon is optional content above it.
-  import { safeHref } from "@joinery/core/behaviors/url.js";
+  import { safeHref } from "@codecaros/joinery-core/behaviors/url.js";
   let { label, items, class: className, ...rest } = $props();
 </script>
 

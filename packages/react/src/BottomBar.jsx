@@ -1,4 +1,4 @@
-import { safeHref } from "@joinery/core/behaviors/url.js";
+import { safeHref } from "@codecaros/joinery-core/behaviors/url.js";
 import { cx } from "./cx.js";
 
 /**

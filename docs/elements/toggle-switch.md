@@ -18,10 +18,10 @@ Choices sent later with a form: use a checkbox. More than two options: Segmented
 
 | Framework | Import |
 |---|---|
-| React | `import { ToggleSwitch } from "@joinery/react"` |
-| Vue | `import { ToggleSwitch } from "@joinery/vue"` |
-| Svelte | `import { ToggleSwitch } from "@joinery/svelte"` |
-| CSS | `@joinery/core/css/components/toggle-switch.css` (or all of `@joinery/core/joinery.css`) |
+| React | `import { ToggleSwitch } from "@codecaros/joinery-react"` |
+| Vue | `import { ToggleSwitch } from "@codecaros/joinery-vue"` |
+| Svelte | `import { ToggleSwitch } from "@codecaros/joinery-svelte"` |
+| CSS | `@codecaros/joinery-core/css/components/toggle-switch.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/ToggleSwitch.jsx), [vue](../../packages/vue/src/ToggleSwitch.vue), [svelte](../../packages/svelte/src/ToggleSwitch.svelte), [components/toggle-switch.css](../../packages/core/css/components/toggle-switch.css).
 

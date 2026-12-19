@@ -1,13 +1,37 @@
 {
-  "name": "@joinery/core",
-  "version": "0.1.0",
+  "name": "@codecaros/joinery-core",
+  "version": "0.13.0",
   "description": "joinery tokens, CSS and framework-free behaviors. The React, Vue and Svelte packages are thin layers over this.",
   "type": "module",
   "license": "MIT",
+  "keywords": [
+    "design-system",
+    "css",
+    "design-tokens",
+    "accessibility"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CodeCaroS/joinery.git",
+    "directory": "packages/core"
+  },
+  "author": "CodeCaroS",
+  "homepage": "https://github.com/CodeCaroS/joinery#readme",
+  "bugs": "https://github.com/CodeCaroS/joinery/issues",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "files": [
+    "css",
+    "behaviors"
+  ],
   "exports": {
     "./joinery.css": "./css/joinery.css",
     "./css/*": "./css/*",
     "./behaviors/*": "./behaviors/*"
   },
-  "sideEffects": ["**/*.css"]
+  "sideEffects": [
+    "**/*.css"
+  ]
 }

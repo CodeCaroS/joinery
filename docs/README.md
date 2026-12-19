@@ -242,6 +242,7 @@ Kinds: **standard** and **docs** are primary sources; **lexikon** entries are ch
 | owasp-dependencies | docs | [OWASP Cheat Sheet Series: Vulnerable Dependency Management](https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html) |
 | lexikon-secrets | lexikon | [Lexikon entry Secrets-Management](https://github.com/CodeCaroS/lexikon/blob/main/Sicherheit/Secrets-Management.md) |
 | github-actions-hardening | docs | [GitHub Docs: Security hardening for GitHub Actions (pin actions to a full commit SHA, least-privilege GITHUB_TOKEN)](https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions) |
+| npm-trusted-publishers | docs | [npm Docs: Trusted publishing for npm packages](https://docs.npmjs.com/trusted-publishers) |
 | npm-provenance | docs | [npm Docs: Generating provenance statements](https://docs.npmjs.com/generating-provenance-statements) |
 | whatwg-url-scheme | standard | [WHATWG URL Standard: the parser strips leading C0 controls and spaces and removes tabs and newlines](https://url.spec.whatwg.org/#concept-basic-url-parser) |
 | lexikon-dark-patterns | lexikon | [Lexikon entry Dark Patterns](https://github.com/CodeCaroS/lexikon/blob/main/Recht%20und%20Datenschutz/Dark%20Patterns.md) |

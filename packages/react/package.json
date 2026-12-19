@@ -1,10 +1,38 @@
 {
-  "name": "@joinery/react",
-  "version": "0.1.0",
+  "name": "@codecaros/joinery-react",
+  "version": "0.13.0",
   "description": "joinery components for React.",
   "type": "module",
   "license": "MIT",
-  "exports": { ".": "./src/index.js" },
-  "dependencies": { "@joinery/core": "0.1.0" },
-  "peerDependencies": { "react": ">=18" }
+  "keywords": [
+    "design-system",
+    "react",
+    "components",
+    "accessibility"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CodeCaroS/joinery.git",
+    "directory": "packages/react"
+  },
+  "author": "CodeCaroS",
+  "homepage": "https://github.com/CodeCaroS/joinery#readme",
+  "bugs": "https://github.com/CodeCaroS/joinery/issues",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "sideEffects": false,
+  "dependencies": {
+    "@codecaros/joinery-core": "0.13.0"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  }
 }

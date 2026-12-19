@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { filterCommands, moveActive } from "@joinery/core/behaviors/commands.js";
-import { formatShortcut, ariaKeyShortcuts, isApple } from "@joinery/core/behaviors/shortcut.js";
+import { filterCommands, moveActive } from "@codecaros/joinery-core/behaviors/commands.js";
+import { formatShortcut, ariaKeyShortcuts, isApple } from "@codecaros/joinery-core/behaviors/shortcut.js";
 import { cx } from "./cx.js";
 
 /**
  * Command menu: a modal search over commands ({ id, label, keywords?, shortcut? }). Type to filter,
  * ArrowUp/ArrowDown to move, Enter or a click to run, Escape to close. onRun gets the command id;
  * set open to false in onRun and onClose. Opening it with a shortcut (Mod+K) is the app's job:
- * use matchesShortcut() from @joinery/core/behaviors/shortcut.js.
+ * use matchesShortcut() from @codecaros/joinery-core/behaviors/shortcut.js.
  */
 export function CommandMenu({ id, open = false, commands = [], recent = [], label = "Commands",
   placeholder = "Type a command", emptyText = "No command found", runLabel = "Run", apple,

@@ -2,7 +2,7 @@
   // Load more: the count so far and a button for the next batch. Leave total out when the server doesn't know
   // it (cursor pagination); set done once the last batch came. onmore asks for the next batch;
   // loading keeps the button's width and blocks double clicks.
-  import { fill } from "@joinery/core/behaviors/pages.js";
+  import { fill } from "@codecaros/joinery-core/behaviors/pages.js";
   import Button from "./Button.svelte";
   const TEXTS = { status: "Showing {shown} of {total}", statusOpen: "Showing {shown}", more: "Show {step} more", end: "All {total} shown" };
   let { shown = 0, total, step = 20, loading = false, done = false, texts, onmore, class: className, ...rest } = $props();

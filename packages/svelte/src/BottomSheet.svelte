@@ -1,7 +1,7 @@
 <script>
   // Bottom sheet: a modal native <dialog> at the bottom edge for short, temporary tasks. open drives
   // showModal()/close(); onclose fires on the close button, Escape and a swipe down. One sheet at a time.
-  import { createSheetDrag } from "@joinery/core/behaviors/sheet.js";
+  import { createSheetDrag } from "@codecaros/joinery-core/behaviors/sheet.js";
   let { id, title, open = false, closeLabel = "Close", onclose, class: className, children, ...rest } = $props();
   let el = $state();
   let bar = $state();

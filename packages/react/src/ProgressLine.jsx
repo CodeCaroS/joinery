@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from "react";
-import { setVar } from "@joinery/core/behaviors/css-var.js";
+import { setVar } from "@codecaros/joinery-core/behaviors/css-var.js";
 import { cx } from "./cx.js";
 
 /**

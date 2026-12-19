@@ -4,8 +4,8 @@
 import { createElement, useState, act } from "react";
 import { createRoot } from "react-dom/client";
 import { createApp, h, reactive, nextTick } from "vue";
-import * as React from "@joinery/react";
-import * as Vue from "@joinery/vue";
+import * as React from "@codecaros/joinery-react";
+import * as Vue from "@codecaros/joinery-vue";
 import { mountSvelte } from "./mount-svelte.svelte.js";
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;

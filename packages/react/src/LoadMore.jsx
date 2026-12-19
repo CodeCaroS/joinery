@@ -1,4 +1,4 @@
-import { fill } from "@joinery/core/behaviors/pages.js";
+import { fill } from "@codecaros/joinery-core/behaviors/pages.js";
 import { Button } from "./Button.jsx";
 import { cx } from "./cx.js";
 

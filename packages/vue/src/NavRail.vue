@@ -1,7 +1,7 @@
 <script setup>
 // Navigation rail. items: [{ href, label, icon?, current? }]. Three to seven top-level destinations.
 // Every item keeps a visible label; icon is optional content above it.
-import { safeHref } from "@joinery/core/behaviors/url.js";
+import { safeHref } from "@codecaros/joinery-core/behaviors/url.js";
 defineProps({ label: { type: String, required: true }, items: { type: Array, required: true } });
 </script>
 

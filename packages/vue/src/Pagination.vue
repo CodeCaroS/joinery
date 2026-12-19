@@ -2,8 +2,8 @@
 // Numbered pages. With href (a template like "?page={page}") pages are links; without it they are
 // buttons and "change" carries the page number. The current page has aria-current="page".
 import { computed } from "vue";
-import { pageWindow, fill } from "@joinery/core/behaviors/pages.js";
-import { safeHref } from "@joinery/core/behaviors/url.js";
+import { pageWindow, fill } from "@codecaros/joinery-core/behaviors/pages.js";
+import { safeHref } from "@codecaros/joinery-core/behaviors/url.js";
 const TEXTS = { label: "Pages", previous: "Previous", next: "Next", page: "Page {page}" };
 const props = defineProps({ page: { type: Number, default: 1 }, count: { type: Number, default: 1 }, href: String,
   around: { type: Number, default: 1 }, texts: Object });

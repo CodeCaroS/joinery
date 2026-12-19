@@ -2,7 +2,7 @@
 // Bottom sheet: a modal native <dialog> at the bottom edge for short, temporary tasks. open drives
 // showModal()/close(); emits "close" on the close button, Escape and a swipe down. One sheet at a time.
 import { onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { createSheetDrag } from "@joinery/core/behaviors/sheet.js";
+import { createSheetDrag } from "@codecaros/joinery-core/behaviors/sheet.js";
 const props = defineProps({ id: { type: String, required: true }, title: { type: String, required: true }, open: Boolean,
   closeLabel: { type: String, default: "Close" } });
 const emit = defineEmits(["close"]);

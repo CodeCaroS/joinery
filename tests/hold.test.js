@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { createHold } from "@joinery/core/behaviors/hold.js";
+import { createHold } from "@codecaros/joinery-core/behaviors/hold.js";
 
 describe("createHold", () => {
   beforeEach(() => vi.useFakeTimers());

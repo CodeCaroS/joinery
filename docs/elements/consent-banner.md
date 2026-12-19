@@ -18,10 +18,10 @@ Strictly necessary storage (a session, the chosen theme) needs no banner. Best o
 
 | Framework | Import |
 |---|---|
-| React | `import { ConsentBanner } from "@joinery/react"` |
-| Vue | `import { ConsentBanner } from "@joinery/vue"` |
-| Svelte | `import { ConsentBanner } from "@joinery/svelte"` |
-| CSS | `@joinery/core/css/components/consent-banner.css` (or all of `@joinery/core/joinery.css`) |
+| React | `import { ConsentBanner } from "@codecaros/joinery-react"` |
+| Vue | `import { ConsentBanner } from "@codecaros/joinery-vue"` |
+| Svelte | `import { ConsentBanner } from "@codecaros/joinery-svelte"` |
+| CSS | `@codecaros/joinery-core/css/components/consent-banner.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/ConsentBanner.jsx), [vue](../../packages/vue/src/ConsentBanner.vue), [svelte](../../packages/svelte/src/ConsentBanner.svelte), [components/consent-banner.css](../../packages/core/css/components/consent-banner.css).
 

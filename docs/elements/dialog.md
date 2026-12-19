@@ -18,10 +18,10 @@ Confirming a rare destructive action (use Hold button), or showing a message tha
 
 | Framework | Import |
 |---|---|
-| React | `import { Dialog } from "@joinery/react"` |
-| Vue | `import { Dialog } from "@joinery/vue"` |
-| Svelte | `import { Dialog } from "@joinery/svelte"` |
-| CSS | `@joinery/core/css/components/dialog.css` (or all of `@joinery/core/joinery.css`) |
+| React | `import { Dialog } from "@codecaros/joinery-react"` |
+| Vue | `import { Dialog } from "@codecaros/joinery-vue"` |
+| Svelte | `import { Dialog } from "@codecaros/joinery-svelte"` |
+| CSS | `@codecaros/joinery-core/css/components/dialog.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/Dialog.jsx), [vue](../../packages/vue/src/Dialog.vue), [svelte](../../packages/svelte/src/Dialog.svelte), [components/dialog.css](../../packages/core/css/components/dialog.css).
 

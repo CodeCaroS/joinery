@@ -1,8 +1,8 @@
 <script>
   // Hold-to-confirm for destructive actions. onconfirm runs once the button was held for `duration` ms.
   import { onDestroy } from "svelte";
-  import { createHold, HOLD_KEYS } from "@joinery/core/behaviors/hold.js";
-  import { setVar } from "@joinery/core/behaviors/css-var.js";
+  import { createHold, HOLD_KEYS } from "@codecaros/joinery-core/behaviors/hold.js";
+  import { setVar } from "@codecaros/joinery-core/behaviors/css-var.js";
 
   let { duration = 1200, onconfirm, hint = "Press and hold to confirm.", class: className, children, ...rest } = $props();
   let state = $state("idle");

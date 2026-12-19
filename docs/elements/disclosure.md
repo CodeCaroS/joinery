@@ -18,10 +18,10 @@ Content everyone needs; hiding it only adds a click.
 
 | Framework | Import |
 |---|---|
-| React | `import { Disclosure } from "@joinery/react"` |
-| Vue | `import { Disclosure } from "@joinery/vue"` |
-| Svelte | `import { Disclosure } from "@joinery/svelte"` |
-| CSS | `@joinery/core/css/components/disclosure.css` (or all of `@joinery/core/joinery.css`) |
+| React | `import { Disclosure } from "@codecaros/joinery-react"` |
+| Vue | `import { Disclosure } from "@codecaros/joinery-vue"` |
+| Svelte | `import { Disclosure } from "@codecaros/joinery-svelte"` |
+| CSS | `@codecaros/joinery-core/css/components/disclosure.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/Disclosure.jsx), [vue](../../packages/vue/src/Disclosure.vue), [svelte](../../packages/svelte/src/Disclosure.svelte), [components/disclosure.css](../../packages/core/css/components/disclosure.css).
 

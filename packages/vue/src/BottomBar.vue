@@ -2,7 +2,7 @@
 // Bottom navigation bar for compact windows: three to five top-level destinations in the thumb zone.
 // items: [{ href, label, icon?, current? }]. Every item keeps a visible label. The large-window
 // counterpart is NavRail; show one or the other with .jn-compact-only and .jn-wide-only.
-import { safeHref } from "@joinery/core/behaviors/url.js";
+import { safeHref } from "@codecaros/joinery-core/behaviors/url.js";
 defineProps({ label: { type: String, required: true }, items: { type: Array, required: true } });
 </script>
 

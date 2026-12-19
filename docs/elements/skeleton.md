@@ -18,10 +18,10 @@ Under a second (show nothing), longer than ten seconds or with known progress (P
 
 | Framework | Import |
 |---|---|
-| React | `import { Skeleton } from "@joinery/react"` |
-| Vue | `import { Skeleton } from "@joinery/vue"` |
-| Svelte | `import { Skeleton } from "@joinery/svelte"` |
-| CSS | `@joinery/core/css/components/skeleton.css` (or all of `@joinery/core/joinery.css`) |
+| React | `import { Skeleton } from "@codecaros/joinery-react"` |
+| Vue | `import { Skeleton } from "@codecaros/joinery-vue"` |
+| Svelte | `import { Skeleton } from "@codecaros/joinery-svelte"` |
+| CSS | `@codecaros/joinery-core/css/components/skeleton.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/Skeleton.jsx), [vue](../../packages/vue/src/Skeleton.vue), [svelte](../../packages/svelte/src/Skeleton.svelte), [components/skeleton.css](../../packages/core/css/components/skeleton.css).
 

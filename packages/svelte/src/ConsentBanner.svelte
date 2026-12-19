@@ -2,7 +2,7 @@
   // Consent banner. Reject and Accept are the same kind of button, side by side: refusing is as easy as agreeing.
   // Choose shows one unchecked box per purpose. ondecide gets the ids agreed to ([] for Reject all). It sits in
   // the page, not over it, so the imprint and privacy policy stay reachable; nothing that tracks may load before.
-  import { safeHref } from "@joinery/core/behaviors/url.js";
+  import { safeHref } from "@codecaros/joinery-core/behaviors/url.js";
   import Button from "./Button.svelte";
   import Checkbox from "./Checkbox.svelte";
 
