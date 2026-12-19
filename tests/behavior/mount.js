@@ -21,6 +21,7 @@ export const decisions = (record, close) => ({
   onMore: () => record("more"),
   onUndo: () => { close(); record("undo"); },
   onExpire: () => { close(); record("expire"); },
+  onDecide: ids => record("decide", ids.join(", ")),
 });
 
 // An example's child is text or one element ({ tag, text }), e.g. the button a Tooltip describes.

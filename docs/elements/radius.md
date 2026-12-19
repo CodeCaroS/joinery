@@ -12,7 +12,7 @@ Small radii keep the look technical. round is only for dots and thin lines.
 
 ## Relations
 
-- used by [BottomBar](bottom-bar.md), [BottomSheet](bottom-sheet.md), [Button](button.md), [CommandMenu](command-menu.md), [ConfirmDialog](confirm-dialog.md), [Dialog](dialog.md), [FileUpload](file-upload.md), [HoldButton](hold-button.md), [LoadMore](load-more.md), [Mark](mark.md), [NavRail](nav-rail.md), [Pagination](pagination.md), [ProgressLine](progress-line.md), [SegmentedControl](segmented-control.md), [Skeleton](skeleton.md), [StatusTag](status-tag.md), [TextField](text-field.md), [ToggleSwitch](toggle-switch.md), [Tooltip](tooltip.md), [UndoToast](undo-toast.md)
+- used by [BottomBar](bottom-bar.md), [BottomSheet](bottom-sheet.md), [Button](button.md), [CommandMenu](command-menu.md), [ConfirmDialog](confirm-dialog.md), [ConsentBanner](consent-banner.md), [Dialog](dialog.md), [FileUpload](file-upload.md), [HoldButton](hold-button.md), [LoadMore](load-more.md), [Mark](mark.md), [NavRail](nav-rail.md), [Pagination](pagination.md), [ProgressLine](progress-line.md), [SegmentedControl](segmented-control.md), [Skeleton](skeleton.md), [StatusTag](status-tag.md), [TextField](text-field.md), [ToggleSwitch](toggle-switch.md), [Tooltip](tooltip.md), [UndoToast](undo-toast.md)
 
 ## Tokens
 

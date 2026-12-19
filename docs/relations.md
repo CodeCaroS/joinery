@@ -32,6 +32,7 @@ flowchart LR
     checkbox[Checkbox]
     command_menu[CommandMenu]
     confirm_dialog[ConfirmDialog]
+    consent_banner[ConsentBanner]
     dialog[Dialog]
     disclosure[Disclosure]
     empty_state[EmptyState]
@@ -52,6 +53,8 @@ flowchart LR
     undo_toast[UndoToast]
   end
   subgraph patterns
+    carousel{{Carousel}}
+    dark_patterns{{Dark patterns}}
     date_input{{Date input}}
     footer{{Footer}}
     forms{{Forms}}
@@ -103,6 +106,10 @@ flowchart LR
   confirm_dialog -- contains --> button
   confirm_dialog -- alternative-to --> hold_button
   confirm_dialog -- alternative-to --> undo
+  consent_banner -- implements --> dark_patterns
+  consent_banner -- contains --> checkbox
+  consent_banner -- contains --> button
+  consent_banner -- pairs-with --> footer
   dialog -- contains --> button
   empty_state -- contains --> button
   empty_state -- pairs-with --> long_lists
@@ -132,6 +139,10 @@ flowchart LR
   undo_toast -- implements --> undo
   undo_toast -- alternative-to --> confirm_dialog
   undo_toast -- pairs-with --> hold_button
+  carousel -- constrains --> motion
+  dark_patterns -- constrains --> button
+  dark_patterns -- constrains --> checkbox
+  dark_patterns -- constrains --> confirm_dialog
   date_input -- constrains --> text_field
   date_input -- pairs-with --> dialog
   footer -- pairs-with --> long_lists
@@ -194,6 +205,10 @@ flowchart LR
   confirm_dialog -.-> radius
   confirm_dialog -.-> space
   confirm_dialog -.-> typography
+  consent_banner -.-> color
+  consent_banner -.-> radius
+  consent_banner -.-> space
+  consent_banner -.-> typography
   dialog -.-> color
   dialog -.-> motion
   dialog -.-> radius
@@ -339,6 +354,10 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [ConfirmDialog](elements/confirm-dialog.md) | contains | [Button](elements/button.md) | A secondary Button for the safe outcome, a danger Button for the risky one. |
 | [ConfirmDialog](elements/confirm-dialog.md) | alternative-to | [HoldButton](elements/hold-button.md) | HoldButton when one rare destructive button needs friction without a dialog; ConfirmDialog when the consequence needs words. |
 | [ConfirmDialog](elements/confirm-dialog.md) | alternative-to | [Undo instead of asking](elements/undo.md) | Undo instead of asking for anything frequent or reversible; keep Undo after a confirmation too. |
+| [ConsentBanner](elements/consent-banner.md) | implements | [Dark patterns](elements/dark-patterns.md) | Equal choices, no pre-ticked boxes. |
+| [ConsentBanner](elements/consent-banner.md) | contains | [Checkbox](elements/checkbox.md) |  |
+| [ConsentBanner](elements/consent-banner.md) | contains | [Button](elements/button.md) |  |
+| [ConsentBanner](elements/consent-banner.md) | pairs-with | [Footer](elements/footer.md) | The footer link reopens the choice. |
 | [Dialog](elements/dialog.md) | contains | [Button](elements/button.md) | Actions in the footer are Buttons; at most one primary. |
 | [EmptyState](elements/empty-state.md) | contains | [Button](elements/button.md) | One primary Button at most. |
 | [EmptyState](elements/empty-state.md) | pairs-with | [Long lists](elements/long-lists.md) | What a list shows when it has no items or no matches. |
@@ -368,6 +387,10 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [UndoToast](elements/undo-toast.md) | implements | [Undo instead of asking](elements/undo.md) |  |
 | [UndoToast](elements/undo-toast.md) | alternative-to | [ConfirmDialog](elements/confirm-dialog.md) | Undo for reversible actions, asking for irreversible ones. |
 | [UndoToast](elements/undo-toast.md) | pairs-with | [HoldButton](elements/hold-button.md) | Hold first, then a short undo window. |
+| [Carousel](elements/carousel.md) | constrains | [Motion](elements/motion.md) | No movement without a pause control. |
+| [Dark patterns](elements/dark-patterns.md) | constrains | [Button](elements/button.md) | Equal choices look equal. |
+| [Dark patterns](elements/dark-patterns.md) | constrains | [Checkbox](elements/checkbox.md) | Never checked in advance for consent or extras. |
+| [Dark patterns](elements/dark-patterns.md) | constrains | [ConfirmDialog](elements/confirm-dialog.md) | Outcome labels name the action, not a guilt trip. |
 | [Date input](elements/date-input.md) | constrains | [TextField](elements/text-field.md) | type=date with min and max. |
 | [Date input](elements/date-input.md) | pairs-with | [Dialog](elements/dialog.md) | A custom calendar lives in a modal Dialog. |
 | [Footer](elements/footer.md) | pairs-with | [Long lists](elements/long-lists.md) | Infinite scroll needs a footer elsewhere; LoadMore keeps it reachable. |
@@ -406,6 +429,7 @@ Which component uses which foundation, and through how many tokens.
 | [Checkbox](elements/checkbox.md) |  | 3 |  |  |  |  |  |  |  |  | 1 | 2 | 2 |
 | [CommandMenu](elements/command-menu.md) |  | 8 |  | 1 |  |  |  | 3 | 1 |  | 2 | 5 | 4 |
 | [ConfirmDialog](elements/confirm-dialog.md) |  | 4 |  |  |  |  |  | 3 | 1 |  |  | 5 | 2 |
+| [ConsentBanner](elements/consent-banner.md) |  | 2 |  |  |  |  |  |  | 1 |  |  | 3 | 2 |
 | [Dialog](elements/dialog.md) |  | 4 |  |  |  |  |  | 3 | 1 |  |  | 5 | 2 |
 | [Disclosure](elements/disclosure.md) |  | 1 |  |  |  |  |  | 2 |  |  | 1 | 2 | 1 |
 | [EmptyState](elements/empty-state.md) |  | 1 |  |  |  |  |  |  |  |  |  | 3 | 3 |

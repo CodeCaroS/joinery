@@ -34,6 +34,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [Checkbox](elements/checkbox.md) | A native checkbox with its label beside it, for choices sent with a form and for consent. |
 | [CommandMenu](elements/command-menu.md) | A searchable list of commands in a modal: type to filter, arrows to move, Enter to run. Each entry shows its shortcut. |
 | [ConfirmDialog](elements/confirm-dialog.md) | A Dialog that asks before a rare, serious action: it names the consequence, and both buttons name an outcome. |
+| [ConsentBanner](elements/consent-banner.md) | Asks before anything that tracks or stores on the device runs. Reject all and Accept all are equal buttons side by side; Choose shows one unchecked box per purpose. |
 | [Dialog](elements/dialog.md) | A modal on native <dialog>. The page behind is blurred, not darkened. |
 | [Disclosure](elements/disclosure.md) | Native details and summary: a heading that opens the content below it. |
 | [EmptyState](elements/empty-state.md) | What stands in an empty place: what is missing, why, and one way to fill it. |
@@ -57,6 +58,8 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 
 | Element | Summary |
 |---|---|
+| [Carousel](elements/carousel.md) | Several items shown one after another in the same place. joinery offers no carousel: a static hero or a visible list does the job better. These rules are for when one is required anyway. |
+| [Dark patterns](elements/dark-patterns.md) | Interfaces that push people into decisions they would not have made otherwise. joinery never builds them; for online platforms in the EU, Art. 25 DSA forbids deceptive or manipulative design. |
 | [Date input](elements/date-input.md) | Dates go into a native date field first. joinery ships no calendar widget; a custom one is only worth building with the full keyboard model of the WAI-ARIA date picker dialog. |
 | [Footer](elements/footer.md) | The area at the bottom of every page: a second chance for people who did not find what they wanted above, and the place people scroll to on purpose for contact, legal and company details. |
 | [Forms](elements/forms.md) | How forms check input, show errors and ask for codes and consent, beyond the single field. |
@@ -241,3 +244,14 @@ Kinds: **standard** and **docs** are primary sources; **lexikon** entries are ch
 | github-actions-hardening | docs | [GitHub Docs: Security hardening for GitHub Actions (pin actions to a full commit SHA, least-privilege GITHUB_TOKEN)](https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions) |
 | npm-provenance | docs | [npm Docs: Generating provenance statements](https://docs.npmjs.com/generating-provenance-statements) |
 | whatwg-url-scheme | standard | [WHATWG URL Standard: the parser strips leading C0 controls and spaces and removes tabs and newlines](https://url.spec.whatwg.org/#concept-basic-url-parser) |
+| lexikon-dark-patterns | lexikon | [Lexikon entry Dark Patterns](https://github.com/CodeCaroS/lexikon/blob/main/Recht%20und%20Datenschutz/Dark%20Patterns.md) |
+| dsa-art25 | standard | [Digital Services Act, Regulation (EU) 2022/2065, Art. 25 Online interface design and organisation](https://eur-lex.europa.eu/eli/reg/2022/2065/oj) |
+| lexikon-cookie-banner | lexikon | [Lexikon entry Cookie-Banner und Tracking](https://github.com/CodeCaroS/lexikon/blob/main/Recht%20und%20Datenschutz/Cookie-Banner%20und%20Tracking.md) |
+| tdddg-25 | standard | [§ 25 TDDDG: consent for storing and reading information on end devices](https://www.gesetze-im-internet.de/ttdsg/__25.html) |
+| gdpr-art7 | standard | [GDPR Art. 7: conditions for consent (withdrawal as easy as giving)](https://eur-lex.europa.eu/eli/reg/2016/679/oj) |
+| eugh-planet49 | standard | [CJEU C-673/17 Planet49 (2019): pre-ticked boxes are no valid consent](https://curia.europa.eu/juris/liste.jsf?num=C-673/17) |
+| lexikon-accordion | lexikon | [Lexikon entry Akkordeon, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Akkordeon.md) |
+| nng-accordions | docs | [Nielsen Norman Group: Accordions on Desktop, When and How to Use (2023)](https://www.nngroup.com/articles/accordions-on-desktop/) |
+| lexikon-carousel | lexikon | [Lexikon entry Karussell, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Karussell.md) |
+| nng-carousels | docs | [Nielsen Norman Group: Carousel Usability (2013)](https://www.nngroup.com/articles/designing-effective-carousels/) |
+| wcag-pause-stop-hide | standard | [WCAG 2.2, 2.2.2 Pause, Stop, Hide (A)](https://www.w3.org/TR/WCAG22/#pause-stop-hide) |

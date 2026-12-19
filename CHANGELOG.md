@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.12.0
+
+- ConsentBanner: Reject all and Accept all as equal buttons of the same width on the first layer, Choose for one unchecked box per purpose, a link to the privacy policy. It sits in the page, not over it. Reports the ids agreed to.
+- Pattern Dark patterns: what joinery never builds (unequal choices, harder cancelling, false urgency, confirmshaming, pre-ticked boxes), with a check against confirmshaming labels.
+- Pattern Carousel: joinery offers none; the rules for when one is required (no auto-advance on phones, a pause, at most five slides, position shown).
+- Disclosure: accordion rules from the Lexikon (when to group, several open by default, never hide essentials).
+
 ## 0.11.0
 
 Security, after the OWASP Top 10:2025.

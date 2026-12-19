@@ -2381,6 +2381,181 @@
       ]
     },
     {
+      "id": "consent-banner",
+      "kind": "component",
+      "name": "ConsentBanner",
+      "status": "stable",
+      "summary": "Asks before anything that tracks or stores on the device runs. Reject all and Accept all are equal buttons side by side; Choose shows one unchecked box per purpose.",
+      "whenToUse": "Only when something not strictly necessary stores or reads information on the device: analytics, ads, embedded third-party players.",
+      "whenNotToUse": "Strictly necessary storage (a session, the chosen theme) needs no banner. Best of all: no tracking, no banner.",
+      "css": [
+        "components/consent-banner.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-consent",
+          "role": "<section> named by its title, in the page flow, on the raised surface."
+        },
+        {
+          "part": "jn-consent__title",
+          "role": "<h2>: what is asked."
+        },
+        {
+          "part": "jn-consent__text",
+          "role": "What happens with which data, and the link to the privacy policy."
+        },
+        {
+          "part": "jn-consent__link",
+          "role": "Link to the privacy policy, through safeHref()."
+        },
+        {
+          "part": "jn-consent__purposes",
+          "role": "After Choose: one Checkbox per purpose, all unchecked."
+        },
+        {
+          "part": "jn-consent__actions",
+          "role": "Reject all and Accept all, same variant and width; then Choose or Save choice."
+        }
+      ],
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Required; ties the title and the boxes together."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "description": "The question."
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "description": "What is stored, by whom, for what."
+        },
+        {
+          "name": "purposes",
+          "type": "{ id, label, hint? }[]",
+          "description": "One per purpose; without purposes there is no Choose."
+        },
+        {
+          "name": "privacyHref",
+          "type": "string",
+          "description": "Link to the privacy policy."
+        },
+        {
+          "name": "texts",
+          "type": "object",
+          "description": "Overrides the button words."
+        }
+      ],
+      "events": [
+        {
+          "name": "decide",
+          "description": "With the ids agreed to: [] for Reject all, every id for Accept all, the checked ones for Save choice. React: onDecide, Vue: decide, Svelte: ondecide. Store the choice with a date and offer a way back to it, as easy as this one."
+        }
+      ],
+      "states": [
+        "asking",
+        "choosing"
+      ],
+      "a11y": [
+        "A section named by its h2, in reading order: no focus trap, the page stays usable.",
+        "Purposes are real checkboxes with labels and hints."
+      ],
+      "rules": [
+        {
+          "text": "Storing or reading information on the device needs consent unless it is strictly necessary for a service the person asked for.",
+          "sources": [
+            "tdddg-25",
+            "lexikon-cookie-banner"
+          ]
+        },
+        {
+          "text": "Rejecting is as easy as accepting: Reject all sits next to Accept all, same variant, same width, on the first layer. A CNIL fine of 150 million euros against Google was for making refusal harder than consent.",
+          "sources": [
+            "lexikon-cookie-banner",
+            "lexikon-dark-patterns"
+          ]
+        },
+        {
+          "text": "No pre-ticked boxes: consent is an active act, one box per purpose.",
+          "sources": [
+            "eugh-planet49",
+            "lexikon-consent-forms"
+          ]
+        },
+        {
+          "text": "Nothing that tracks loads before the decision; withdrawing must be as easy as consenting, so the choice can be reopened from every page (a footer link).",
+          "sources": [
+            "lexikon-cookie-banner",
+            "gdpr-art7"
+          ]
+        },
+        {
+          "text": "The banner does not cover the imprint or the privacy policy: it sits in the page, not as a modal over it.",
+          "sources": [
+            "lexikon-cookie-banner"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "implements",
+          "target": "dark-patterns",
+          "note": "Equal choices, no pre-ticked boxes."
+        },
+        {
+          "type": "contains",
+          "target": "checkbox"
+        },
+        {
+          "type": "contains",
+          "target": "button"
+        },
+        {
+          "type": "pairs-with",
+          "target": "footer",
+          "note": "The footer link reopens the choice."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Two purposes",
+          "props": {
+            "id": "consent",
+            "title": "Cookies on joinery docs",
+            "text": "We count visits and can show embedded videos. Both are off until you agree.",
+            "purposes": [
+              {
+                "id": "stats",
+                "label": "Count visits to improve the docs",
+                "hint": "Anonymous page counts, kept for 13 months."
+              },
+              {
+                "id": "video",
+                "label": "Show embedded videos",
+                "hint": "Loads players from the video host, which sets its own cookies."
+              }
+            ],
+            "privacyHref": "/privacy"
+          },
+          "html": "<section class=\"jn-consent\" aria-labelledby=\"consent-title\"><h2 class=\"jn-consent__title\" id=\"consent-title\">Cookies on joinery docs</h2><p class=\"jn-consent__text\">We count visits and can show embedded videos. Both are off until you agree. <a class=\"jn-consent__link\" href=\"/privacy\">Privacy policy</a></p><div class=\"jn-consent__actions\"><button type=\"button\" class=\"jn-button jn-button--secondary\"><span class=\"jn-button__label\">Reject all</span></button><button type=\"button\" class=\"jn-button jn-button--secondary\"><span class=\"jn-button__label\">Accept all</span></button><button type=\"button\" class=\"jn-button jn-button--quiet\"><span class=\"jn-button__label\">Choose</span></button></div></section>"
+        }
+      ],
+      "file": "registry/components/consent-banner.json",
+      "tokens": [
+        "space-3",
+        "space-4",
+        "color-edge",
+        "radius-l",
+        "color-raised",
+        "text-l",
+        "leading-tight",
+        "space-2"
+      ]
+    },
+    {
       "id": "dialog",
       "kind": "component",
       "name": "Dialog",
@@ -2556,6 +2731,27 @@
           "sources": [
             "mdn-details",
             "lead-ania-kubow"
+          ]
+        },
+        {
+          "text": "Accordions suit long pages where people need only a few sections: FAQs, product details, long content on phones. Not when most people read nearly everything, for little content, or for deep hierarchies (use tabs or a local navigation).",
+          "sources": [
+            "lexikon-accordion",
+            "nng-accordions"
+          ]
+        },
+        {
+          "text": "The summary says exactly what the panel holds; it looks expandable (a caret or plus).",
+          "sources": [
+            "lexikon-accordion",
+            "nng-accordions"
+          ]
+        },
+        {
+          "text": "Allow several panels open at once by default; the exclusive name accordion is for steps where only one makes sense. Offer expand all and collapse all on long lists. Never hide something essential in a closed panel.",
+          "sources": [
+            "lexikon-accordion",
+            "nng-accordions"
           ]
         }
       ],
@@ -4740,6 +4936,115 @@
       ]
     },
     {
+      "id": "carousel",
+      "kind": "pattern",
+      "name": "Carousel",
+      "summary": "Several items shown one after another in the same place. joinery offers no carousel: a static hero or a visible list does the job better. These rules are for when one is required anyway.",
+      "rules": [
+        {
+          "text": "First try a single static image or a static carousel; many people scroll past large images, and someone who sees only one slide gets a wrong picture of the whole.",
+          "sources": [
+            "lexikon-carousel",
+            "nng-carousels"
+          ]
+        },
+        {
+          "text": "Never advance automatically on phones; elsewhere only with a pace tested for reading (about three words a second) and a visible pause, because moving content needs a way to stop it.",
+          "sources": [
+            "lexikon-carousel",
+            "nng-carousels",
+            "wcag-pause-stop-hide"
+          ]
+        },
+        {
+          "text": "At most five slides; show how many there are and which one is shown; controls inside the carousel, large enough to hit, with labels instead of dots alone.",
+          "sources": [
+            "lexikon-carousel",
+            "nng-carousels"
+          ]
+        },
+        {
+          "text": "A static carousel shows there is more, for example the next slide peeking in at the edge.",
+          "sources": [
+            "lexikon-carousel",
+            "nng-carousels"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "constrains",
+          "target": "motion",
+          "note": "No movement without a pause control."
+        }
+      ],
+      "file": "registry/patterns/carousel.json",
+      "tokens": []
+    },
+    {
+      "id": "dark-patterns",
+      "kind": "pattern",
+      "name": "Dark patterns",
+      "summary": "Interfaces that push people into decisions they would not have made otherwise. joinery never builds them; for online platforms in the EU, Art. 25 DSA forbids deceptive or manipulative design.",
+      "rules": [
+        {
+          "text": "Never favour one option visually when both are real choices (accept and reject, keep and cancel): same variant, same size, same layer.",
+          "sources": [
+            "lexikon-dark-patterns",
+            "dsa-art25"
+          ]
+        },
+        {
+          "text": "Cancelling is never harder than signing up; settings are never harder to change than to accept.",
+          "sources": [
+            "lexikon-dark-patterns"
+          ]
+        },
+        {
+          "text": "No false urgency (fake countdowns, \"only 2 left\" without basis), no confirmshaming (\"No thanks, I don't like saving money\"), no free trials that hide the paid end, no costs that appear only at the end of checkout.",
+          "sources": [
+            "lexikon-dark-patterns"
+          ]
+        },
+        {
+          "text": "No pre-ticked boxes for consent or extras; defaults that bind must be easy to change.",
+          "sources": [
+            "lexikon-dark-patterns",
+            "eugh-planet49"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "id": "confirmshaming",
+          "number": 1,
+          "text": "Confirmshaming in labels",
+          "status": "never",
+          "reason": "A refusal is named neutrally (\"Reject all\", \"Not now\"), never as a fault of the person.",
+          "html": ">\\s*No,? thanks?,? I\\b|>\\s*I (don't|do not) (want|like|care)"
+        }
+      ],
+      "relations": [
+        {
+          "type": "constrains",
+          "target": "button",
+          "note": "Equal choices look equal."
+        },
+        {
+          "type": "constrains",
+          "target": "checkbox",
+          "note": "Never checked in advance for consent or extras."
+        },
+        {
+          "type": "constrains",
+          "target": "confirm-dialog",
+          "note": "Outcome labels name the action, not a guilt trip."
+        }
+      ],
+      "file": "registry/patterns/dark-patterns.json",
+      "tokens": []
+    },
+    {
       "id": "date-input",
       "kind": "pattern",
       "name": "Date input",
@@ -6521,6 +6826,132 @@
       "declared": false
     },
     {
+      "from": "consent-banner",
+      "to": "dark-patterns",
+      "type": "implements",
+      "note": "Equal choices, no pre-ticked boxes.",
+      "declared": true
+    },
+    {
+      "from": "dark-patterns",
+      "to": "consent-banner",
+      "type": "implemented-by",
+      "note": "Equal choices, no pre-ticked boxes.",
+      "declared": false
+    },
+    {
+      "from": "consent-banner",
+      "to": "checkbox",
+      "type": "contains",
+      "note": "",
+      "declared": true
+    },
+    {
+      "from": "checkbox",
+      "to": "consent-banner",
+      "type": "contained-in",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "consent-banner",
+      "to": "button",
+      "type": "contains",
+      "note": "",
+      "declared": true
+    },
+    {
+      "from": "button",
+      "to": "consent-banner",
+      "type": "contained-in",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "consent-banner",
+      "to": "footer",
+      "type": "pairs-with",
+      "note": "The footer link reopens the choice.",
+      "declared": true
+    },
+    {
+      "from": "footer",
+      "to": "consent-banner",
+      "type": "pairs-with",
+      "note": "The footer link reopens the choice.",
+      "declared": false
+    },
+    {
+      "from": "consent-banner",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "consent-banner",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "consent-banner",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-edge, color-raised",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "consent-banner",
+      "type": "used-by",
+      "note": "color-edge, color-raised",
+      "declared": false
+    },
+    {
+      "from": "consent-banner",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-l",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "consent-banner",
+      "type": "used-by",
+      "note": "radius-l",
+      "declared": false
+    },
+    {
+      "from": "consent-banner",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-3, space-4, space-2",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "consent-banner",
+      "type": "used-by",
+      "note": "space-3, space-4, space-2",
+      "declared": false
+    },
+    {
+      "from": "consent-banner",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "text-l, leading-tight",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "consent-banner",
+      "type": "used-by",
+      "note": "text-l, leading-tight",
+      "declared": false
+    },
+    {
       "from": "dialog",
       "to": "button",
       "type": "contains",
@@ -8411,6 +8842,62 @@
       "declared": false
     },
     {
+      "from": "carousel",
+      "to": "motion",
+      "type": "constrains",
+      "note": "No movement without a pause control.",
+      "declared": true
+    },
+    {
+      "from": "motion",
+      "to": "carousel",
+      "type": "constrained-by",
+      "note": "No movement without a pause control.",
+      "declared": false
+    },
+    {
+      "from": "dark-patterns",
+      "to": "button",
+      "type": "constrains",
+      "note": "Equal choices look equal.",
+      "declared": true
+    },
+    {
+      "from": "button",
+      "to": "dark-patterns",
+      "type": "constrained-by",
+      "note": "Equal choices look equal.",
+      "declared": false
+    },
+    {
+      "from": "dark-patterns",
+      "to": "checkbox",
+      "type": "constrains",
+      "note": "Never checked in advance for consent or extras.",
+      "declared": true
+    },
+    {
+      "from": "checkbox",
+      "to": "dark-patterns",
+      "type": "constrained-by",
+      "note": "Never checked in advance for consent or extras.",
+      "declared": false
+    },
+    {
+      "from": "dark-patterns",
+      "to": "confirm-dialog",
+      "type": "constrains",
+      "note": "Outcome labels name the action, not a guilt trip.",
+      "declared": true
+    },
+    {
+      "from": "confirm-dialog",
+      "to": "dark-patterns",
+      "type": "constrained-by",
+      "note": "Outcome labels name the action, not a guilt trip.",
+      "declared": false
+    },
+    {
       "from": "date-input",
       "to": "text-field",
       "type": "constrains",
@@ -10031,6 +10518,61 @@
       "kind": "standard",
       "title": "WHATWG URL Standard: the parser strips leading C0 controls and spaces and removes tabs and newlines",
       "url": "https://url.spec.whatwg.org/#concept-basic-url-parser"
+    },
+    "lexikon-dark-patterns": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Dark Patterns",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/Recht%20und%20Datenschutz/Dark%20Patterns.md"
+    },
+    "dsa-art25": {
+      "kind": "standard",
+      "title": "Digital Services Act, Regulation (EU) 2022/2065, Art. 25 Online interface design and organisation",
+      "url": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj"
+    },
+    "lexikon-cookie-banner": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Cookie-Banner und Tracking",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/Recht%20und%20Datenschutz/Cookie-Banner%20und%20Tracking.md"
+    },
+    "tdddg-25": {
+      "kind": "standard",
+      "title": "§ 25 TDDDG: consent for storing and reading information on end devices",
+      "url": "https://www.gesetze-im-internet.de/ttdsg/__25.html"
+    },
+    "gdpr-art7": {
+      "kind": "standard",
+      "title": "GDPR Art. 7: conditions for consent (withdrawal as easy as giving)",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+    },
+    "eugh-planet49": {
+      "kind": "standard",
+      "title": "CJEU C-673/17 Planet49 (2019): pre-ticked boxes are no valid consent",
+      "url": "https://curia.europa.eu/juris/liste.jsf?num=C-673/17"
+    },
+    "lexikon-accordion": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Akkordeon, after Nielsen Norman Group",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Akkordeon.md"
+    },
+    "nng-accordions": {
+      "kind": "docs",
+      "title": "Nielsen Norman Group: Accordions on Desktop, When and How to Use (2023)",
+      "url": "https://www.nngroup.com/articles/accordions-on-desktop/"
+    },
+    "lexikon-carousel": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Karussell, after Nielsen Norman Group",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Karussell.md"
+    },
+    "nng-carousels": {
+      "kind": "docs",
+      "title": "Nielsen Norman Group: Carousel Usability (2013)",
+      "url": "https://www.nngroup.com/articles/designing-effective-carousels/"
+    },
+    "wcag-pause-stop-hide": {
+      "kind": "standard",
+      "title": "WCAG 2.2, 2.2.2 Pause, Stop, Hide (A)",
+      "url": "https://www.w3.org/TR/WCAG22/#pause-stop-hide"
     }
   }
 }
