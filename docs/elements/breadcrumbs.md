@@ -21,6 +21,7 @@ Flat (one or two levels) or linear sites. Never as a history of visited pages.
 | React | `import { Breadcrumbs } from "@codecaros/joinery-react"` |
 | Vue | `import { Breadcrumbs } from "@codecaros/joinery-vue"` |
 | Svelte | `import { Breadcrumbs } from "@codecaros/joinery-svelte"` |
+| Jinja (Python) | `{% from "joinery/breadcrumbs.jinja" import Breadcrumbs %}` |
 | CSS | `@codecaros/joinery-core/css/components/breadcrumbs.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/Breadcrumbs.jsx), [vue](../../packages/vue/src/Breadcrumbs.vue), [svelte](../../packages/svelte/src/Breadcrumbs.svelte), [components/breadcrumbs.css](../../packages/core/css/components/breadcrumbs.css).
@@ -114,7 +115,7 @@ Feature: Breadcrumbs
 
 ## Examples
 
-Every example is rendered by React, Vue and Svelte in `tests/parity.test.js` and must produce exactly this HTML.
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
 
 ### Three levels
 

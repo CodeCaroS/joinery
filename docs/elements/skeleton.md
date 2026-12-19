@@ -21,6 +21,7 @@ Under a second (show nothing), longer than ten seconds or with known progress (P
 | React | `import { Skeleton } from "@codecaros/joinery-react"` |
 | Vue | `import { Skeleton } from "@codecaros/joinery-vue"` |
 | Svelte | `import { Skeleton } from "@codecaros/joinery-svelte"` |
+| Jinja (Python) | `{% from "joinery/skeleton.jinja" import Skeleton %}` |
 | CSS | `@codecaros/joinery-core/css/components/skeleton.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/Skeleton.jsx), [vue](../../packages/vue/src/Skeleton.vue), [svelte](../../packages/svelte/src/Skeleton.svelte), [components/skeleton.css](../../packages/core/css/components/skeleton.css).
@@ -93,7 +94,7 @@ Feature: Skeleton
 
 ## Examples
 
-Every example is rendered by React, Vue and Svelte in `tests/parity.test.js` and must produce exactly this HTML.
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
 
 ### Card loading
 

@@ -21,6 +21,7 @@ When people need to jump to a page or compare across pages: use Pagination.
 | React | `import { LoadMore } from "@codecaros/joinery-react"` |
 | Vue | `import { LoadMore } from "@codecaros/joinery-vue"` |
 | Svelte | `import { LoadMore } from "@codecaros/joinery-svelte"` |
+| Jinja (Python) | `{% from "joinery/load-more.jinja" import LoadMore %}` |
 | CSS | `@codecaros/joinery-core/css/components/button.css`, `@codecaros/joinery-core/css/components/load-more.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/LoadMore.jsx), [vue](../../packages/vue/src/LoadMore.vue), [svelte](../../packages/svelte/src/LoadMore.svelte), [components/button.css](../../packages/core/css/components/button.css), [components/load-more.css](../../packages/core/css/components/load-more.css).
@@ -134,7 +135,7 @@ Feature: LoadMore
 
 ## Examples
 
-Every example is rendered by React, Vue and Svelte in `tests/parity.test.js` and must produce exactly this HTML.
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
 
 ### 20 of 134
 

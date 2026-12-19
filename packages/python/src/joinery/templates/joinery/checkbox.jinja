@@ -1,0 +1,11 @@
+{#- Checkbox with its label beside it. For consent: one box per purpose, never checked in advance. -#}
+{%- macro Checkbox(id, label, hint=none, error=none, checked=false, class_=none) -%}
+{%- set described = [id ~ "-hint" if hint, id ~ "-error" if error] | select | join(" ") -%}
+<div class="{{ jn_cx('jn-check', class_) }}">
+<input{{ jn_attrs(kwargs, {"type": "checkbox", "id": id, "class": "jn-check__input", "checked": checked,
+  "aria-describedby": described or none, "aria-invalid": "true" if error else none}) }}>
+<label class="jn-check__label" for="{{ id }}">{{ label }}</label>
+{%- if hint %}<p class="jn-check__hint" id="{{ id }}-hint">{{ hint }}</p>{% endif -%}
+{%- if error %}<p class="jn-check__error" id="{{ id }}-error">{{ error }}</p>{% endif -%}
+</div>
+{%- endmacro %}

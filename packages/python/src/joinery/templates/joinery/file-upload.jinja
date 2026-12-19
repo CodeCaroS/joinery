@@ -1,0 +1,36 @@
+{%- from "joinery/button.jinja" import Button -%}
+{%- from "joinery/progress-line.jinja" import ProgressLine -%}
+{%- from "joinery/status-tag.jinja" import StatusTag -%}
+{#- File upload: a drop zone that is also the file button, and one row per file.
+    files: [{id, name, size?, state: uploading | processing | done | failed, progress?, detail?, error?}]. -#}
+{%- macro FileUpload(label, hint=none, accept=none, multiple=true, files=[], texts=none, removable=false, class_=none) -%}
+{%- set t = {"uploading": "Uploading", "processing": "Processing", "done": "Uploaded", "failed": "Failed", "retry": "Retry", "remove": "Remove", "list": "Files"} -%}
+{%- if texts %}{% set t = dict(t, **texts) %}{% endif -%}
+{%- set tag = {"uploading": "running", "processing": "running", "done": "ok", "failed": "failed"} -%}
+<div{{ jn_attrs(kwargs, {"class": jn_cx("jn-upload", class_)}) }}>
+<label class="jn-upload__zone">
+<input{{ jn_attrs({"class": "jn-upload__input", "type": "file", "accept": accept, "multiple": multiple}) }}>
+<span class="jn-upload__label">{{ label }}</span>
+{%- if hint %} <span class="jn-upload__hint">{{ hint }}</span>{% endif -%}
+</label>
+{%- if files -%}
+<ul class="jn-upload__list" aria-label="{{ t.list }}">
+{%- for file in files -%}
+<li class="jn-upload__file" data-state="{{ file.state }}">
+<span class="jn-upload__name">{{ file.name }}</span>
+{%- call StatusTag(state=tag.get(file.state, "neutral")) %}{{ t.get(file.state, file.state) }}{% endcall -%}
+<span class="jn-upload__meta">{{ [jn_format_bytes(file.size), file.detail] | select | join(" · ") }}</span>
+{%- if file.state == "uploading" %}{{ ProgressLine(label=file.name, value=file.progress) }}{% endif -%}
+{%- if file.state == "failed" and file.error %}<p class="jn-upload__error">{{ file.error }}</p>{% endif -%}
+{%- if file.state == "failed" or removable -%}
+<div class="jn-upload__actions">
+{%- if file.state == "failed" %}{% call Button(variant="quiet", **{"aria-label": t.retry ~ " " ~ file.name}) %}{{ t.retry }}{% endcall %}{% endif -%}
+{%- if removable %}{% call Button(variant="quiet", **{"aria-label": t.remove ~ " " ~ file.name}) %}{{ t.remove }}{% endcall %}{% endif -%}
+</div>
+{%- endif -%}
+</li>
+{%- endfor -%}
+</ul>
+{%- endif -%}
+</div>
+{%- endmacro %}

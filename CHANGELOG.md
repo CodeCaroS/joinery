@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.15.0
+
+Python (#50, first part): `codecaros-joinery` on PyPI.
+
+- One Jinja macro per component in `packages/python/src/joinery/templates/joinery/<id>.jinja`, with the same props as the other frameworks. The parity test renders every registry example with them too, so Jinja, React, Vue and Svelte produce the same HTML.
+- `joinery.setup(env)` / `joinery.environment()` add the templates and Python ports of the helpers (safe_href, page_window, fill, format_bytes, shortcuts); `joinery.STATIC` holds the CSS and behaviors.
+- `check-registry` requires the Jinja macro for every component; CI installs Jinja2 for it. The Release workflow publishes to PyPI with trusted publishing.
+
 ## 0.14.0
 
 - ThemeSwitch: Light, Dark or System, and the theme (plain and blue by default), applied to the whole page in one frame and remembered in localStorage. Stored values are checked against the known ones on read. React, Vue and Svelte.

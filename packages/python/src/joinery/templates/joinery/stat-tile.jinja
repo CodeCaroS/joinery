@@ -1,0 +1,8 @@
+{#- Stat tile. compare is required on purpose: a number without a comparison changes no decision. -#}
+{%- macro StatTile(label, value, compare, flag=false, class_=none) -%}
+<div{{ jn_attrs(kwargs, {"class": jn_cx("jn-stat", "jn-stat--flag" if flag, class_)}) }}>
+<p class="jn-stat__label">{{ label }}</p>
+<p class="jn-stat__value">{{ value }}</p>
+<p class="jn-stat__compare">{{ compare }}</p>
+</div>
+{%- endmacro %}

@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "codecaros-joinery"
+version = "0.15.0"
+description = "joinery for Python web apps: Jinja macros that render the same HTML as the React, Vue and Svelte components, plus the CSS."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "CodeCaroS" }]
+requires-python = ">=3.10"
+dependencies = ["jinja2>=3.1,<4", "markupsafe>=2.1"]
+keywords = ["design-system", "jinja", "css", "accessibility", "fastapi", "flask", "django"]
+classifiers = [
+  "Framework :: Flask",
+  "Framework :: FastAPI",
+  "Framework :: Django",
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development :: User Interfaces",
+]
+
+[project.urls]
+Homepage = "https://github.com/CodeCaroS/joinery"
+Source = "https://github.com/CodeCaroS/joinery/tree/main/packages/python"
+Issues = "https://github.com/CodeCaroS/joinery/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/joinery"]
+# static/ is copied from packages/core by npm run build and is not committed.
+artifacts = ["src/joinery/static/**"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/joinery", "tests", "README.md", "LICENSE"]
+artifacts = ["src/joinery/static/**"]

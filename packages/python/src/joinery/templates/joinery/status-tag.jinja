@@ -1,0 +1,4 @@
+{#- Status tag. state: neutral | running | failed | ok. The text always names the state. -#}
+{%- macro StatusTag(state="neutral", class_=none) -%}
+<span{{ jn_attrs(kwargs, {"class": jn_cx("jn-status", "jn-status--" ~ state, class_)}) }}>{{ caller() if caller else "" }}</span>
+{%- endmacro %}

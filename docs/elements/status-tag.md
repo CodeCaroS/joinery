@@ -21,6 +21,7 @@ For categories or tags that never change: plain text is enough.
 | React | `import { StatusTag } from "@codecaros/joinery-react"` |
 | Vue | `import { StatusTag } from "@codecaros/joinery-vue"` |
 | Svelte | `import { StatusTag } from "@codecaros/joinery-svelte"` |
+| Jinja (Python) | `{% from "joinery/status-tag.jinja" import StatusTag %}` |
 | CSS | `@codecaros/joinery-core/css/components/status-tag.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/StatusTag.jsx), [vue](../../packages/vue/src/StatusTag.vue), [svelte](../../packages/svelte/src/StatusTag.svelte), [components/status-tag.css](../../packages/core/css/components/status-tag.css).
@@ -99,7 +100,7 @@ Feature: StatusTag
 
 ## Examples
 
-Every example is rendered by React, Vue and Svelte in `tests/parity.test.js` and must produce exactly this HTML.
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
 
 ### Running
 

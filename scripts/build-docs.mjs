@@ -37,6 +37,7 @@ for (const el of elements) {
     L.push(`| React | \`import { ${el.name} } from "@codecaros/joinery-react"\` |`);
     L.push(`| Vue | \`import { ${el.name} } from "@codecaros/joinery-vue"\` |`);
     L.push(`| Svelte | \`import { ${el.name} } from "@codecaros/joinery-svelte"\` |`);
+    L.push(`| Jinja (Python) | \`{% from "joinery/${el.id}.jinja" import ${el.name} %}\` |`);
     L.push(`| CSS | ${el.css.map(f => `\`@codecaros/joinery-core/css/${f}\``).join(", ")} (or all of \`@codecaros/joinery-core/joinery.css\`) |`, "");
     L.push("Source files: " + Object.entries(FRAMEWORKS).map(([fw, { dir, ext }]) => `[${fw}](../../${dir}${el.name}${ext})`).join(", ")
       + ", " + el.css.map(f => `[${f}](../../${CSS_DIR}${f})`).join(", ") + (el.behavior ? `, [behavior](../../${el.behavior})` : "") + ".", "");
@@ -84,7 +85,7 @@ for (const el of elements) {
   }
 
   if (el.examples?.length) {
-    L.push("## Examples", "", "Every example is rendered by React, Vue and Svelte in `tests/parity.test.js` and must produce exactly this HTML.", "");
+    L.push("## Examples", "", "Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.", "");
     for (const ex of el.examples) {
       L.push(`### ${ex.name}`, "", "```json", JSON.stringify({ props: ex.props, ...(ex.text ? { text: ex.text } : {}) }), "```", "", "```html", ex.html, "```", "");
     }
@@ -191,7 +192,7 @@ const gallery = `<!DOCTYPE html>
   <div class="jn-segmented" role="group" aria-label="Theme" data-set="theme"><button type="button" class="jn-segmented__option" aria-pressed="true" data-value="plain">plain</button><button type="button" class="jn-segmented__option" aria-pressed="false" data-value="blue">blue</button></div>
   <div class="jn-segmented" role="group" aria-label="Scheme" data-set="scheme"><button type="button" class="jn-segmented__option" aria-pressed="true" data-value="">system</button><button type="button" class="jn-segmented__option" aria-pressed="false" data-value="light">light</button><button type="button" class="jn-segmented__option" aria-pressed="false" data-value="dark">dark</button></div>
 </header>
-<p class="g-sum">Every example from the registry, as plain HTML with the shared CSS. React, Vue and Svelte render exactly this markup. <a href="relations.md">How the elements relate</a>.</p>
+<p class="g-sum">Every example from the registry, as plain HTML with the shared CSS. React, Vue, Svelte and the Jinja macros render exactly this markup. <a href="relations.md">How the elements relate</a>.</p>
 <div class="g-grid">
 ${cards}
 </div>

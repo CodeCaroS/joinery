@@ -1,7 +1,7 @@
 // Builds what goes to npm: plain JavaScript for React and Vue, so a project needs no JSX or .vue
 // tooling to use joinery. Svelte ships its .svelte sources, as Svelte libraries do; core ships as is.
 // Every file is compiled on its own (no bundling), so imports and tree shaking stay as in src.
-import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { transformWithOxc } from "vite";
 import { compileScript, parse } from "@vue/compiler-sfc";
@@ -34,6 +34,12 @@ await build("vue", async (code, file) => {
 });
 
 // Every package carries the license; npm adds LICENSE and README.md from the package folder.
-for (const pkg of ["core", "react", "vue", "svelte"]) copyFileSync(new URL("../LICENSE", import.meta.url), join(root, pkg, "LICENSE"));
+for (const pkg of ["core", "react", "vue", "svelte", "python"]) copyFileSync(new URL("../LICENSE", import.meta.url), join(root, pkg, "LICENSE"));
 
-console.log("Built packages/react/dist and packages/vue/dist.");
+// Python: the wheel carries the same CSS and behaviors as static files.
+const pyStatic = join(root, "python", "src", "joinery", "static");
+rmSync(pyStatic, { recursive: true, force: true });
+cpSync(join(root, "core", "css"), join(pyStatic, "css"), { recursive: true });
+cpSync(join(root, "core", "behaviors"), join(pyStatic, "behaviors"), { recursive: true });
+
+console.log("Built packages/react/dist, packages/vue/dist and packages/python/src/joinery/static.");

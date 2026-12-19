@@ -21,6 +21,7 @@ Content everyone needs; hiding it only adds a click.
 | React | `import { Disclosure } from "@codecaros/joinery-react"` |
 | Vue | `import { Disclosure } from "@codecaros/joinery-vue"` |
 | Svelte | `import { Disclosure } from "@codecaros/joinery-svelte"` |
+| Jinja (Python) | `{% from "joinery/disclosure.jinja" import Disclosure %}` |
 | CSS | `@codecaros/joinery-core/css/components/disclosure.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/Disclosure.jsx), [vue](../../packages/vue/src/Disclosure.vue), [svelte](../../packages/svelte/src/Disclosure.svelte), [components/disclosure.css](../../packages/core/css/components/disclosure.css).
@@ -108,7 +109,7 @@ Feature: Disclosure
 
 ## Examples
 
-Every example is rendered by React, Vue and Svelte in `tests/parity.test.js` and must produce exactly this HTML.
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
 
 ### Open
 

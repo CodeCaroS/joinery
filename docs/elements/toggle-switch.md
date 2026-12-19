@@ -21,6 +21,7 @@ Choices sent later with a form: use a checkbox. More than two options: Segmented
 | React | `import { ToggleSwitch } from "@codecaros/joinery-react"` |
 | Vue | `import { ToggleSwitch } from "@codecaros/joinery-vue"` |
 | Svelte | `import { ToggleSwitch } from "@codecaros/joinery-svelte"` |
+| Jinja (Python) | `{% from "joinery/toggle-switch.jinja" import ToggleSwitch %}` |
 | CSS | `@codecaros/joinery-core/css/components/toggle-switch.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/ToggleSwitch.jsx), [vue](../../packages/vue/src/ToggleSwitch.vue), [svelte](../../packages/svelte/src/ToggleSwitch.svelte), [components/toggle-switch.css](../../packages/core/css/components/toggle-switch.css).
@@ -136,7 +137,7 @@ Feature: ToggleSwitch
 
 ## Examples
 
-Every example is rendered by React, Vue and Svelte in `tests/parity.test.js` and must produce exactly this HTML.
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
 
 ### On
 

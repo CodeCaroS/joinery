@@ -21,6 +21,7 @@ Emphasis in running text (use <strong>), decoration, or several things at once: 
 | React | `import { Mark } from "@codecaros/joinery-react"` |
 | Vue | `import { Mark } from "@codecaros/joinery-vue"` |
 | Svelte | `import { Mark } from "@codecaros/joinery-svelte"` |
+| Jinja (Python) | `{% from "joinery/mark.jinja" import Mark %}` |
 | CSS | `@codecaros/joinery-core/css/components/mark.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/Mark.jsx), [vue](../../packages/vue/src/Mark.vue), [svelte](../../packages/svelte/src/Mark.svelte), [components/mark.css](../../packages/core/css/components/mark.css).
@@ -82,7 +83,7 @@ Feature: Mark
 
 ## Examples
 
-Every example is rendered by React, Vue and Svelte in `tests/parity.test.js` and must produce exactly this HTML.
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
 
 ### Finding
 

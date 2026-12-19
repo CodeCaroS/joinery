@@ -21,6 +21,7 @@ Per screen or per section. Color mode is a setting of the whole app, not of a vi
 | React | `import { ThemeSwitch } from "@codecaros/joinery-react"` |
 | Vue | `import { ThemeSwitch } from "@codecaros/joinery-vue"` |
 | Svelte | `import { ThemeSwitch } from "@codecaros/joinery-svelte"` |
+| Jinja (Python) | `{% from "joinery/theme-switch.jinja" import ThemeSwitch %}` |
 | CSS | `@codecaros/joinery-core/css/components/theme-switch.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/ThemeSwitch.jsx), [vue](../../packages/vue/src/ThemeSwitch.vue), [svelte](../../packages/svelte/src/ThemeSwitch.svelte), [components/theme-switch.css](../../packages/core/css/components/theme-switch.css).
@@ -146,7 +147,7 @@ Feature: ThemeSwitch
 
 ## Examples
 
-Every example is rendered by React, Vue and Svelte in `tests/parity.test.js` and must produce exactly this HTML.
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
 
 ### Mode and theme
 

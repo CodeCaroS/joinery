@@ -21,6 +21,7 @@ A single small file inside a long form, where a plain file field next to the oth
 | React | `import { FileUpload } from "@codecaros/joinery-react"` |
 | Vue | `import { FileUpload } from "@codecaros/joinery-vue"` |
 | Svelte | `import { FileUpload } from "@codecaros/joinery-svelte"` |
+| Jinja (Python) | `{% from "joinery/file-upload.jinja" import FileUpload %}` |
 | CSS | `@codecaros/joinery-core/css/components/progress-line.css`, `@codecaros/joinery-core/css/components/status-tag.css`, `@codecaros/joinery-core/css/components/button.css`, `@codecaros/joinery-core/css/components/file-upload.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/FileUpload.jsx), [vue](../../packages/vue/src/FileUpload.vue), [svelte](../../packages/svelte/src/FileUpload.svelte), [components/progress-line.css](../../packages/core/css/components/progress-line.css), [components/status-tag.css](../../packages/core/css/components/status-tag.css), [components/button.css](../../packages/core/css/components/button.css), [components/file-upload.css](../../packages/core/css/components/file-upload.css), [behavior](../../packages/core/behaviors/upload.js).
@@ -192,7 +193,7 @@ Feature: FileUpload
 
 ## Examples
 
-Every example is rendered by React, Vue and Svelte in `tests/parity.test.js` and must produce exactly this HTML.
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
 
 ### Empty
 

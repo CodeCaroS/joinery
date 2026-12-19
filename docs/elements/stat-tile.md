@@ -21,6 +21,7 @@ Numbers nobody acts on: leave the tile out.
 | React | `import { StatTile } from "@codecaros/joinery-react"` |
 | Vue | `import { StatTile } from "@codecaros/joinery-vue"` |
 | Svelte | `import { StatTile } from "@codecaros/joinery-svelte"` |
+| Jinja (Python) | `{% from "joinery/stat-tile.jinja" import StatTile %}` |
 | CSS | `@codecaros/joinery-core/css/components/stat-tile.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/StatTile.jsx), [vue](../../packages/vue/src/StatTile.vue), [svelte](../../packages/svelte/src/StatTile.svelte), [components/stat-tile.css](../../packages/core/css/components/stat-tile.css).
@@ -99,7 +100,7 @@ Feature: StatTile
 
 ## Examples
 
-Every example is rendered by React, Vue and Svelte in `tests/parity.test.js` and must produce exactly this HTML.
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
 
 ### Flagged
 

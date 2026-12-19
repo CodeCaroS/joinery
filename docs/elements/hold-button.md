@@ -21,6 +21,7 @@ Anything that can be undone: do it at once and offer Undo. Frequent actions: hol
 | React | `import { HoldButton } from "@codecaros/joinery-react"` |
 | Vue | `import { HoldButton } from "@codecaros/joinery-vue"` |
 | Svelte | `import { HoldButton } from "@codecaros/joinery-svelte"` |
+| Jinja (Python) | `{% from "joinery/hold-button.jinja" import HoldButton %}` |
 | CSS | `@codecaros/joinery-core/css/components/button.css`, `@codecaros/joinery-core/css/components/hold-button.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/HoldButton.jsx), [vue](../../packages/vue/src/HoldButton.vue), [svelte](../../packages/svelte/src/HoldButton.svelte), [components/button.css](../../packages/core/css/components/button.css), [components/hold-button.css](../../packages/core/css/components/hold-button.css), [behavior](../../packages/core/behaviors/hold.js).
@@ -165,7 +166,7 @@ Feature: HoldButton
 
 ## Examples
 
-Every example is rendered by React, Vue and Svelte in `tests/parity.test.js` and must produce exactly this HTML.
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
 
 ### Delete all
 

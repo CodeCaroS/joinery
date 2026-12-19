@@ -21,6 +21,7 @@ Actions that cannot be undone: ConfirmDialog or HoldButton first (then an undo w
 | React | `import { UndoToast } from "@codecaros/joinery-react"` |
 | Vue | `import { UndoToast } from "@codecaros/joinery-vue"` |
 | Svelte | `import { UndoToast } from "@codecaros/joinery-svelte"` |
+| Jinja (Python) | `{% from "joinery/undo-toast.jinja" import UndoToast %}` |
 | CSS | `@codecaros/joinery-core/css/components/undo-toast.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/UndoToast.jsx), [vue](../../packages/vue/src/UndoToast.vue), [svelte](../../packages/svelte/src/UndoToast.svelte), [components/undo-toast.css](../../packages/core/css/components/undo-toast.css).
@@ -146,7 +147,7 @@ Feature: UndoToast
 
 ## Examples
 
-Every example is rendered by React, Vue and Svelte in `tests/parity.test.js` and must produce exactly this HTML.
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
 
 ### Archived
 

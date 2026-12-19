@@ -1,0 +1,23 @@
+{#- Command menu: a modal search over commands [{id, label, keywords?, shortcut?}], recent ones first.
+    joinery.js filters, moves the active option and reports the command that runs. -#}
+{%- macro CommandMenu(id, commands=[], recent=[], open=false, label="Commands", placeholder="Type a command",
+  emptyText="No command found", runLabel="Run", apple=false, class_=none) -%}
+{%- set shown = jn_order_commands(commands, recent) -%}
+{%- set current = shown[0] if shown else none -%}
+<dialog{{ jn_attrs(kwargs, {"id": id, "class": jn_cx("jn-dialog", "jn-command", class_), "aria-label": label}) }}>
+<input{{ jn_attrs({"class": "jn-command__input", "type": "text", "role": "combobox", "aria-label": label, "aria-expanded": "true",
+  "aria-controls": id ~ "-list", "aria-autocomplete": "list", "aria-activedescendant": id ~ "-" ~ current.id if current else none,
+  "placeholder": placeholder, "autocomplete": "off", "value": ""}) }}>
+<ul class="jn-command__list" id="{{ id }}-list" role="listbox" aria-label="{{ label }}">
+{%- for command in shown -%}
+<li{{ jn_attrs({"class": "jn-command__option", "id": id ~ "-" ~ command.id, "role": "option", "aria-selected": "true" if loop.first else "false",
+  "aria-keyshortcuts": jn_aria_key_shortcuts(command.shortcut, apple) if command.shortcut else none}) }}>
+<span class="jn-command__label">{{ command.label }}</span>
+{%- if command.shortcut %}<kbd class="jn-kbd" aria-hidden="true">{{ jn_format_shortcut(command.shortcut, apple) }}</kbd>{% endif -%}
+</li>
+{%- endfor -%}
+</ul>
+{%- if not shown %}<p class="jn-command__empty" role="status">{{ emptyText }}</p>{% endif -%}
+<p class="jn-command__footer" aria-hidden="true"><span>{{ runLabel }}</span><kbd class="jn-kbd">{{ "↩" if apple else "Enter" }}</kbd></p>
+</dialog>
+{%- endmacro %}

@@ -21,6 +21,7 @@ Waits under about a second: show the old content instead and replace it when the
 | React | `import { ProgressLine } from "@codecaros/joinery-react"` |
 | Vue | `import { ProgressLine } from "@codecaros/joinery-vue"` |
 | Svelte | `import { ProgressLine } from "@codecaros/joinery-svelte"` |
+| Jinja (Python) | `{% from "joinery/progress-line.jinja" import ProgressLine %}` |
 | CSS | `@codecaros/joinery-core/css/components/progress-line.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/ProgressLine.jsx), [vue](../../packages/vue/src/ProgressLine.vue), [svelte](../../packages/svelte/src/ProgressLine.svelte), [components/progress-line.css](../../packages/core/css/components/progress-line.css).
@@ -118,7 +119,7 @@ Feature: ProgressLine
 
 ## Examples
 
-Every example is rendered by React, Vue and Svelte in `tests/parity.test.js` and must produce exactly this HTML.
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
 
 ### 40 percent
 

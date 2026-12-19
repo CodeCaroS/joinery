@@ -1,0 +1,9 @@
+{#- Empty state: title says what is missing, the body why and how to fill it, action holds at most one
+    primary button (HTML, e.g. from Button). -#}
+{%- macro EmptyState(title, action=none, class_=none) -%}
+<div{{ jn_attrs(kwargs, {"class": jn_cx("jn-empty", class_)}) }}>
+<p class="jn-empty__title">{{ title }}</p>
+{%- if caller %}<p class="jn-empty__text">{{ caller() }}</p>{% endif -%}
+{%- if action %}<div class="jn-empty__actions">{{ action }}</div>{% endif -%}
+</div>
+{%- endmacro %}
