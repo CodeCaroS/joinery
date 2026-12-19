@@ -1,0 +1,49 @@
+{
+  "id": "thumb-zone",
+  "kind": "pattern",
+  "name": "Thumb zone",
+  "summary": "On phones held in one hand, some areas are easy to reach and others need a stretch or a change of grip. The grip changes all the time, and touches are most accurate towards the middle of the screen.",
+  "rules": [
+    {
+      "text": "Frequent controls (navigation, the main action) go where the thumb reaches easily, typically a bottom bar instead of a hamburger menu at the top.",
+      "sources": [
+        "lexikon-thumb-zone"
+      ]
+    },
+    {
+      "text": "Not a rigid template: put main actions in the middle half to two thirds of the screen and make targets at the edges and corners larger.",
+      "sources": [
+        "lexikon-thumb-zone"
+      ]
+    },
+    {
+      "text": "Don't hide dangerous functions in a hard-to-reach corner because it feels safe; keep irreversible actions away from the routine controls.",
+      "sources": [
+        "lexikon-thumb-zone"
+      ]
+    },
+    {
+      "text": "A bottom bar holds at most five items.",
+      "sources": [
+        "lexikon-thumb-zone"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "constrains",
+      "target": "button",
+      "note": "On phones the primary Button of a screen sits low and central, not in a corner."
+    },
+    {
+      "type": "constrains",
+      "target": "hold-button",
+      "note": "Keep it apart from the routine controls, not tucked into a corner."
+    },
+    {
+      "type": "constrains",
+      "target": "nav-rail",
+      "note": "On phones the rail becomes a bottom bar of at most five items (planned component)."
+    }
+  ]
+}

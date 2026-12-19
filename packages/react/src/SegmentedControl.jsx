@@ -1,0 +1,21 @@
+import { cx } from "./cx.js";
+
+/**
+ * Segmented control. options: [{ value, label }]; value: the selected value; onChange(value).
+ * label names the group for screen readers.
+ */
+export function SegmentedControl({ label, options, value, onChange, className, ...rest }) {
+  return (
+    <div {...rest} className={cx("jn-segmented", className)} role="group" aria-label={label}>
+      {options.map(option => (
+        <button
+          key={option.value}
+          type="button"
+          className="jn-segmented__option"
+          aria-pressed={option.value === value ? "true" : "false"}
+          onClick={() => onChange?.(option.value)}
+        >{option.label}</button>
+      ))}
+    </div>
+  );
+}

@@ -1,0 +1,12 @@
+/* Dialog: native <dialog> opened with showModal(). The page behind is blurred, not darkened. */
+.jn-dialog {
+  width: min(32rem, calc(100vw - 2 * var(--jn-space-3)));
+  padding: var(--jn-space-4); border: 1px solid var(--jn-color-line); border-radius: var(--jn-radius-l);
+  background: var(--jn-color-paper); color: var(--jn-color-ink);
+  box-shadow: 0 var(--jn-space-3) var(--jn-space-6) color-mix(in srgb, var(--jn-color-ink) 18%, transparent);
+}
+.jn-dialog::backdrop { background: color-mix(in srgb, var(--jn-color-paper) 40%, transparent); backdrop-filter: blur(6px); }
+.jn-dialog__title { margin: 0 0 var(--jn-space-2); font-size: var(--jn-text-l); line-height: var(--jn-leading-tight); }
+.jn-dialog__body > :first-child { margin-top: 0; }
+.jn-dialog__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--jn-space-2); margin-top: var(--jn-space-5); }
+@media (prefers-reduced-transparency: reduce) { .jn-dialog::backdrop { backdrop-filter: none; background: var(--jn-color-paper); opacity: .85; } }

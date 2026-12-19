@@ -1,0 +1,36 @@
+{
+  "id": "sizing",
+  "kind": "foundation",
+  "name": "Sizing",
+  "summary": "Minimum target sizes and the height of thin progress lines.",
+  "tokenGroups": [
+    "size"
+  ],
+  "rules": [
+    {
+      "text": "Anything you tap is at least 44 by 44 px (size-target).",
+      "sources": [
+        "wcag-target-aaa",
+        "lead-button-rules"
+      ]
+    },
+    {
+      "text": "Only dense, secondary controls may go down to 24 px (size-target-min), and then they need spacing around them.",
+      "sources": [
+        "wcag-target-aa"
+      ]
+    },
+    {
+      "text": "Give spacing between adjacent targets to the targets themselves, so the pointer never falls into a gap.",
+      "sources": [
+        "lead-nav-gaps"
+      ]
+    },
+    {
+      "text": "Where a visible element must stay small, grow its hit area beyond its edges instead of moving it.",
+      "sources": [
+        "lexikon-hit-slop"
+      ]
+    }
+  ]
+}

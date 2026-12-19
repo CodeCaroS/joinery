@@ -1,0 +1,133 @@
+{
+  "id": "text-field",
+  "kind": "component",
+  "name": "TextField",
+  "status": "stable",
+  "summary": "A labelled input or textarea with an optional hint and error below.",
+  "whenToUse": "Any free text entry.",
+  "whenNotToUse": "Choosing from known values (segmented control, select, radios).",
+  "css": [
+    "components/text-field.css"
+  ],
+  "model": "value",
+  "anatomy": [
+    {
+      "part": "jn-field",
+      "role": "Wrapper, a one-column grid."
+    },
+    {
+      "part": "jn-field__label",
+      "role": "Visible <label>. Never replaced by a placeholder."
+    },
+    {
+      "part": "jn-field__control",
+      "role": "<input> or <textarea>. Other attributes go here."
+    },
+    {
+      "part": "jn-field__hint",
+      "role": "Help text, linked with aria-describedby."
+    },
+    {
+      "part": "jn-field__error",
+      "role": "Error text, linked with aria-describedby; the control gets aria-invalid."
+    }
+  ],
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "description": "Required. Ties label, hint and error to the control and is stable across server and client."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": "Visible label."
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "description": "Optional help below the control."
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "description": "Optional error. Says what to do, not only what is wrong."
+    },
+    {
+      "name": "multiline",
+      "type": "boolean",
+      "default": "false",
+      "description": "Renders a textarea."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "description": "React: value + onChange, Vue: v-model, Svelte: bind:value."
+    }
+  ],
+  "states": [
+    "hover",
+    "focus-visible",
+    "aria-invalid"
+  ],
+  "a11y": [
+    "Label is a real <label for>.",
+    "Hint and error are read with the control via aria-describedby.",
+    "Font size at least 16px."
+  ],
+  "rules": [
+    {
+      "text": "Every field has a visible label.",
+      "sources": [
+        "wcag-labels"
+      ]
+    },
+    {
+      "text": "Errors are named in text, next to the field.",
+      "sources": [
+        "wcag-error-id"
+      ]
+    },
+    {
+      "text": "Never below 16px, or iOS zooms in.",
+      "sources": [
+        "lead-ania-kubow"
+      ]
+    },
+    {
+      "text": "The control's border reaches 3:1 against the page, so the field can be found without its label.",
+      "sources": [
+        "wcag-non-text"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "pairs-with",
+      "target": "button",
+      "note": "The submit button sits below the last field, left aligned with it."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Textarea with hint",
+      "props": {
+        "id": "links",
+        "label": "Links",
+        "hint": "One per line, any text works.",
+        "multiline": true
+      },
+      "html": "<div class=\"jn-field\"><label class=\"jn-field__label\" for=\"links\">Links</label><textarea id=\"links\" class=\"jn-field__control\" aria-describedby=\"links-hint\"></textarea><p class=\"jn-field__hint\" id=\"links-hint\">One per line, any text works.</p></div>"
+    },
+    {
+      "name": "Input with error",
+      "props": {
+        "id": "email",
+        "label": "Email",
+        "type": "email",
+        "error": "Enter an address with an @."
+      },
+      "html": "<div class=\"jn-field\"><label class=\"jn-field__label\" for=\"email\">Email</label><input type=\"email\" id=\"email\" class=\"jn-field__control\" aria-describedby=\"email-error\" aria-invalid=\"true\"><p class=\"jn-field__error\" id=\"email-error\">Enter an address with an @.</p></div>"
+    }
+  ]
+}

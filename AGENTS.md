@@ -1,0 +1,22 @@
+# Instructions for coding agents
+
+joinery is a design system whose documentation is data. Read it before you build UI with it, and change the data, not the generated docs.
+
+## When you build UI with joinery
+
+1. Read `docs/graph.json`. It lists every foundation, component and pattern with its rules, props, tokens and relations, plus all sources.
+2. Pick components by `whenToUse` / `whenNotToUse`, and follow the edges: a pattern that `constrains` a component sets rules for where and how often it appears (for example: one primary button per screen).
+3. Use tokens (`var(--jn-…)`), never raw colors, sizes or durations.
+4. Don't restyle components with new CSS. If something is missing, propose a registry change.
+
+## When you change joinery
+
+1. Every change starts as an issue; the PR says `Closes #n`.
+2. New or changed element: edit `registry/<kind>s/<id>.json` first. Every rule needs a source from `registry/sources.json` (or an empty list, which the docs show as "own assessment"). Prefer primary sources; video leads are marked as unverified.
+3. A component needs CSS in `packages/core/css/components/`, an implementation in all three packages (`packages/react/src/<Name>.jsx`, `packages/vue/src/<Name>.vue`, `packages/svelte/src/<Name>.svelte`), an export in each `index.js`, and at least one example with its expected HTML.
+4. Declare a relation on one side only; the reverse and the foundation links are generated.
+5. Run `npm run verify`. It rebuilds tokens and docs, checks the registry against the code and runs the tests. Commit the regenerated `docs/` and `packages/core/css/tokens.css`.
+
+## Taste
+
+Black and white with one accent that means one thing. No tinted backgrounds (beige, cream, sage), no serif display faces, no gradients or glass for decoration. Small radii. When a design decision is open, don't take the first obvious answer.

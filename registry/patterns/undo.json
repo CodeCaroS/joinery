@@ -1,0 +1,22 @@
+{
+  "id": "undo",
+  "kind": "pattern",
+  "name": "Undo instead of asking",
+  "summary": "Do the action at once and offer to take it back, instead of asking first. Asking only works for actions that cannot be undone.",
+  "status": "planned",
+  "rules": [
+    {
+      "text": "For reversible actions, act at once and offer undo; it is the best solution from the user's point of view.",
+      "sources": [
+        "lexikon-hold-to-confirm"
+      ]
+    },
+    {
+      "text": "Hold-to-confirm and an undo window can be combined: hold first, then a short window to take it back.",
+      "sources": [
+        "lexikon-hold-to-confirm"
+      ]
+    }
+  ],
+  "relations": []
+}

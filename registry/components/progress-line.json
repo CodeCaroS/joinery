@@ -1,0 +1,74 @@
+{
+  "id": "progress-line",
+  "kind": "component",
+  "name": "ProgressLine",
+  "status": "stable",
+  "summary": "A thin bar for progress. With a value it fills; without one it runs.",
+  "whenToUse": "Loading and long jobs. Prefer it to a spinner: it takes less space and doesn't shift the layout.",
+  "whenNotToUse": "Waits under about a second: show the old content instead and replace it when the new one arrives.",
+  "css": [
+    "components/progress-line.css"
+  ],
+  "anatomy": [
+    {
+      "part": "jn-progress",
+      "role": "role=progressbar with aria-valuenow when known."
+    },
+    {
+      "part": "jn-progress__fill",
+      "role": "Width from --jn-progress."
+    }
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "description": "Accessible name, e.g. \"Queue\"."
+    },
+    {
+      "name": "value",
+      "type": "number 0 to 100",
+      "description": "Leave out while unknown."
+    }
+  ],
+  "states": [
+    "determinate",
+    "indeterminate"
+  ],
+  "a11y": [
+    "role=progressbar with min, max and now.",
+    "The running animation stops under reduced motion; the bar then shows a static half-tone."
+  ],
+  "rules": [
+    {
+      "text": "A thin line instead of a spinner.",
+      "sources": [
+        "lead-raycast"
+      ]
+    }
+  ],
+  "relations": [],
+  "examples": [
+    {
+      "name": "40 percent",
+      "props": {
+        "label": "Queue",
+        "value": 40
+      },
+      "html": "<div class=\"jn-progress\" role=\"progressbar\" aria-label=\"Queue\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"40\" style=\"--jn-progress:40%\"><span class=\"jn-progress__fill\"></span></div>"
+    },
+    {
+      "name": "Unknown",
+      "props": {
+        "label": "Loading"
+      },
+      "html": "<div class=\"jn-progress jn-progress--indeterminate\" role=\"progressbar\" aria-label=\"Loading\" aria-valuemin=\"0\" aria-valuemax=\"100\"><span class=\"jn-progress__fill\"></span></div>"
+    }
+  ],
+  "cssVars": [
+    {
+      "name": "progress",
+      "description": "Set by the component from value; the fill width in percent."
+    }
+  ]
+}

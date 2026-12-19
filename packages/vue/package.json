@@ -1,0 +1,10 @@
+{
+  "name": "@joinery/vue",
+  "version": "0.1.0",
+  "description": "joinery components for Vue.",
+  "type": "module",
+  "license": "MIT",
+  "exports": { ".": "./src/index.js" },
+  "dependencies": { "@joinery/core": "0.1.0" },
+  "peerDependencies": { "vue": "^3.4" }
+}

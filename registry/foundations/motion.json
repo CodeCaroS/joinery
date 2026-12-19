@@ -1,0 +1,9 @@
+{
+  "id": "motion", "kind": "foundation", "name": "Motion",
+  "summary": "Three durations and one easing. Decoration stops under prefers-reduced-motion; motion that carries information stays.",
+  "tokenGroups": ["motion"],
+  "rules": [
+    { "text": "Every animation has a prefers-reduced-motion branch. Decorative ones stop; informative ones (hold progress, loading) stay without easing tricks.", "sources": ["wcag-motion", "lead-ania-kubow"] },
+    { "text": "Prefer a thin running line to a spinner for loading.", "sources": ["lead-raycast"] }
+  ]
+}

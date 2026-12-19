@@ -1,0 +1,10 @@
+{
+  "name": "@joinery/react",
+  "version": "0.1.0",
+  "description": "joinery components for React.",
+  "type": "module",
+  "license": "MIT",
+  "exports": { ".": "./src/index.js" },
+  "dependencies": { "@joinery/core": "0.1.0" },
+  "peerDependencies": { "react": ">=18" }
+}

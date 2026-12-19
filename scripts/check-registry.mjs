@@ -1,0 +1,80 @@
+// Fails when the documentation and the code disagree. Run with `npm run check`.
+import { loadRegistry, FRAMEWORKS, exists, tokensUsedIn, CSS_DIR, read_ } from "./registry-lib.mjs";
+import { readdirSync } from "node:fs";
+
+const { tokens, tokenByName, relationTypes, sources, elements, byId } = loadRegistry();
+const errors = [], warnings = [];
+const err = (el, msg) => errors.push(`${el?._file ?? "registry"}: ${msg}`);
+
+const ids = new Set();
+for (const el of elements) {
+  if (el.id !== el._expectedId) err(el, `id "${el.id}" must match the file name "${el._expectedId}"`);
+  if (el.kind !== el._expectedKind) err(el, `kind "${el.kind}" must be "${el._expectedKind}" in this folder`);
+  if (ids.has(el.id)) err(el, `duplicate id "${el.id}"`);
+  ids.add(el.id);
+  for (const key of ["name", "summary"]) if (!el[key]) err(el, `missing ${key}`);
+
+  for (const rule of el.rules ?? []) {
+    if (!rule.text) err(el, "rule without text");
+    for (const s of rule.sources ?? []) if (!sources[s]) err(el, `unknown source "${s}" in rule "${rule.text}"`);
+  }
+
+  for (const r of el.relations ?? []) {
+    if (!relationTypes[r.type]) err(el, `unknown relation type "${r.type}"`);
+    if (!byId.has(r.target) && !elements.some(e => e.id === r.target)) err(el, `relation to unknown element "${r.target}"`);
+    if (r.target === el.id) err(el, "relation to itself");
+  }
+
+  for (const c of el._css) if (!c.exists) err(el, `CSS file ${CSS_DIR}${c.file} does not exist`);
+  for (const t of el._tokens) if (!tokenByName.has(t)) err(el, `uses unknown token --jn-${t}`);
+
+  if (el.kind === "component") {
+    for (const key of ["whenToUse", "whenNotToUse", "anatomy", "props", "a11y", "examples"]) {
+      if (!el[key] || (Array.isArray(el[key]) && !el[key].length)) err(el, `component needs ${key}`);
+    }
+    if (!el.css?.length) err(el, "component needs at least one CSS file");
+    for (const [fw, { dir, ext }] of Object.entries(FRAMEWORKS)) {
+      if (!exists(`${dir}${el.name}${ext}`)) err(el, `missing ${fw} implementation ${dir}${el.name}${ext}`);
+      const index = read_(`${dir}index.js`);
+      if (!index.includes(`${el.name}${ext}`)) err(el, `${dir}index.js does not export ${el.name}`);
+    }
+    // Every class in the CSS is documented in the anatomy, and every anatomy part exists in the CSS.
+    const css = el._css.filter(c => c.exists).map(c => read_(CSS_DIR + c.file)).join("\n");
+    const own = el.css.at(-1);
+    const ownCss = read_(CSS_DIR + own);
+    const classes = new Set([...ownCss.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/\.(jn-[a-z0-9_-]+)/g)].map(m => m[1]));
+    const parts = new Set(el.anatomy.map(a => a.part));
+    for (const c of classes) {
+      const base = c.replace(/--[a-z0-9-]+$/, "");
+      if (!parts.has(base)) err(el, `class .${c} in ${own} is not described in anatomy`);
+    }
+    for (const p of parts) if (!css.includes(`.${p}`) && p !== "jn-sr") err(el, `anatomy part ${p} has no CSS`);
+    for (const ex of el.examples ?? []) if (!ex.name || typeof ex.html !== "string") err(el, "example needs name and html");
+  }
+}
+
+// Each relation is declared on one side only: the reverse is generated.
+const declared = new Set();
+for (const el of elements) for (const r of el.relations ?? []) {
+  const inv = relationTypes[r.type]?.inverse;
+  if (declared.has(`${r.target}|${inv}|${el.id}`)) err(el, `relation ${r.type} -> ${r.target} is already declared from the other side`);
+  declared.add(`${el.id}|${r.type}|${r.target}`);
+}
+
+// Every CSS file belongs to an element, and every token is used somewhere.
+const cssFiles = ["base.css", ...readdirSync(new URL(`../${CSS_DIR}components/`, import.meta.url)).map(f => `components/${f}`)];
+for (const f of cssFiles) if (!elements.some(e => e.css?.includes(f))) err(null, `${CSS_DIR}${f} belongs to no registry element`);
+const usedAnywhere = new Set(cssFiles.flatMap(f => tokensUsedIn(read_(CSS_DIR + f))));
+for (const t of tokens) if (!usedAnywhere.has(t.name)) warnings.push(`token --jn-${t.name} is not used by any CSS`);
+for (const id of Object.keys(sources)) {
+  if (!elements.some(e => (e.rules ?? []).some(r => (r.sources ?? []).includes(id)))) warnings.push(`source "${id}" is cited by no rule`);
+}
+
+for (const w of warnings) console.warn(`warning: ${w}`);
+if (errors.length) {
+  for (const e of errors) console.error(`error: ${e}`);
+  console.error(`\n${errors.length} error(s).`);
+  process.exit(1);
+}
+const count = kind => elements.filter(e => e.kind === kind).length;
+console.log(`registry ok: ${count("foundation")} foundations, ${count("component")} components, ${count("pattern")} patterns, ${tokens.length} tokens, ${Object.keys(sources).length} sources.`);

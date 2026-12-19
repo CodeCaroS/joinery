@@ -1,0 +1,10 @@
+{
+  "id": "space", "kind": "foundation", "name": "Space",
+  "summary": "A six-step spacing scale. Distances inside a group are smaller than distances between groups.",
+  "tokenGroups": ["space"],
+  "rules": [
+    { "text": "Only values from the scale: 4, 8, 16, 24, 32, 48 px.", "sources": ["lead-spacing"] },
+    { "text": "Inside a group use a smaller step than between groups; about three steps per screen are enough.", "sources": ["lead-spacing"] },
+    { "text": "Line elements up on as few edges as possible; three alignment lines in a sidebar read calmer than six.", "sources": ["lead-alignment"] }
+  ]
+}

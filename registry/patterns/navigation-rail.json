@@ -1,0 +1,34 @@
+{
+  "id": "navigation-rail",
+  "kind": "pattern",
+  "name": "Navigation rail",
+  "summary": "Top-level navigation as a narrow column at the edge with three to seven destinations: the large-screen counterpart of the bottom bar on phones.",
+  "rules": [
+    {
+      "text": "Three to seven top-level destinations, reachable from everywhere in the app.",
+      "sources": [
+        "lexikon-navigation-rail",
+        "material-nav-rail"
+      ]
+    },
+    {
+      "text": "Pick the layout by window size: bottom bar (three to five items) on small screens, rail on large ones.",
+      "sources": [
+        "lexikon-navigation-rail"
+      ]
+    },
+    {
+      "text": "On the desktop keep navigation visible instead of behind a hamburger icon; hidden navigation is used far less.",
+      "sources": [
+        "lexikon-navigation-rail"
+      ]
+    },
+    {
+      "text": "Shrink a sidebar to a rail before hiding it; at most two levels.",
+      "sources": [
+        "lead-sidebar"
+      ]
+    }
+  ],
+  "relations": []
+}

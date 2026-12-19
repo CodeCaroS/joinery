@@ -1,0 +1,8 @@
+{
+  "id": "focus", "kind": "foundation", "name": "Focus",
+  "summary": "A 3px ink outline on :focus-visible, everywhere, never removed.",
+  "tokenGroups": ["focus"],
+  "rules": [
+    { "text": "Never remove the focus ring. Style it, don't hide it.", "sources": ["wcag-focus", "lead-button-rules"] }
+  ]
+}
