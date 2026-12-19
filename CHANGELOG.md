@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.25.0
+
+Range slider (closes #60).
+
+- `RangeSlider`: one thumb (a number) or two (`[low, high]`) on one track, built on native `<input type="range">`, so keys, touch and screen readers get the browser's own slider. The thumbs cannot pass each other, each is named ("Minimum", "Maximum") inside a fieldset and reads its value with the unit via `aria-valuetext` (`format: "{value} €"`), and the values are written out below. The fill is set through CSS variables, so a strict CSP is fine. Vanilla: `enhance.js` clamps, updates the words and fires `joinery:change`.
+
 ## 0.24.0
 
 Stepper (closes #59).

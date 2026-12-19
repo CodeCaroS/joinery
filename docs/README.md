@@ -60,6 +60,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [Pagination](elements/pagination.md) | Previous, numbered pages with gaps, next. Links when pages have URLs, buttons otherwise. |
 | [Popover](elements/popover.md) | A button and a non-modal layer on the native Popover API. The page stays usable; Escape or a click beside it closes it. |
 | [ProgressLine](elements/progress-line.md) | A thin bar for progress. With a value it fills; without one it runs. |
+| [RangeSlider](elements/range-slider.md) | Pick a rough value or a from-to range on one track: native range inputs, two thumbs that cannot pass each other, the values written out below. |
 | [SegmentedControl](elements/segmented-control.md) | Two to five mutually exclusive options, all visible, one pressed. |
 | [Select](elements/select.md) | A native <select> with a visible label, hint and error, in the TextField frame. |
 | [Skeleton](elements/skeleton.md) | Static grey blocks in the shape of the content to come, for the first load of a page or list whose layout is known. |
@@ -314,3 +315,7 @@ Kinds: **standard** and **docs** are primary sources; **lexikon** entries are ch
 | lexikon-stepper | lexikon | [Lexikon entry Stepper, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Stepper.md) |
 | nng-wizards | docs | [Nielsen Norman Group: Wizards, Definition and Design Recommendations](https://www.nngroup.com/articles/wizards/) |
 | aria-current | standard | [WAI-ARIA 1.2: aria-current (state) with the value step](https://www.w3.org/TR/wai-aria-1.2/#aria-current) |
+| lexikon-range-slider | lexikon | [Lexikon entry Range Slider, after the WAI-ARIA APG slider patterns](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Range%20Slider.md) |
+| apg-slider | standard | [WAI-ARIA Authoring Practices: Slider pattern](https://www.w3.org/WAI/ARIA/apg/patterns/slider/) |
+| apg-slider-multithumb | standard | [WAI-ARIA Authoring Practices: Slider (Multi-Thumb) pattern](https://www.w3.org/WAI/ARIA/apg/patterns/slider-multithumb/) |
+| mdn-input-range | docs | [MDN: <input type="range">](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/range) |

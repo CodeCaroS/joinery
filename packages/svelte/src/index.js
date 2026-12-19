@@ -22,6 +22,7 @@ export { default as Checkbox } from "./Checkbox.svelte";
 export { default as BottomBar } from "./BottomBar.svelte";
 export { default as Breadcrumbs } from "./Breadcrumbs.svelte";
 export { default as Stepper } from "./Stepper.svelte";
+export { default as RangeSlider } from "./RangeSlider.svelte";
 export { default as UndoToast } from "./UndoToast.svelte";
 export { default as Skeleton } from "./Skeleton.svelte";
 export { default as ConsentBanner } from "./ConsentBanner.svelte";

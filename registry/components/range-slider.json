@@ -1,0 +1,202 @@
+{
+  "id": "range-slider",
+  "kind": "component",
+  "name": "RangeSlider",
+  "status": "stable",
+  "model": "value",
+  "summary": "Pick a rough value or a from-to range on one track: native range inputs, two thumbs that cannot pass each other, the values written out below.",
+  "whenToUse": "Approximate values where quick setting matters more than the exact number: a price filter, a time window, a volume.",
+  "whenNotToUse": "Exact values (use number fields, or offer them next to the slider), or a handful of fixed choices (use SegmentedControl or FilterChips).",
+  "css": [
+    "components/range-slider.css"
+  ],
+  "anatomy": [
+    {
+      "part": "jn-range",
+      "role": "<fieldset>; data-format and data-to carry the words for enhance.js."
+    },
+    {
+      "part": "jn-range__legend",
+      "role": "Names the whole control."
+    },
+    {
+      "part": "jn-range__track",
+      "role": "The line and the fill between the thumbs (--jn-low, --jn-high)."
+    },
+    {
+      "part": "jn-range__input",
+      "role": "A native <input type=range> per thumb, named by lowLabel / highLabel (or the label for one thumb), with aria-valuetext from format."
+    },
+    {
+      "part": "jn-range__values",
+      "role": "The values in words (\"20 € to 80 €\"); hidden from screen readers, which hear each thumb's own value."
+    }
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "description": "Name of the control, shown as the legend."
+    },
+    {
+      "name": "value",
+      "type": "number | [number, number]",
+      "default": "0",
+      "description": "One thumb, or low and high. React: value + onChange; Vue: v-model; Svelte: bind:value."
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "default": "0",
+      "description": "Lowest value."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "default": "100",
+      "description": "Highest value."
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "default": "1",
+      "description": "Step for arrows and dragging."
+    },
+    {
+      "name": "lowLabel",
+      "type": "string",
+      "default": "\"Minimum\"",
+      "description": "Name of the low thumb."
+    },
+    {
+      "name": "highLabel",
+      "type": "string",
+      "default": "\"Maximum\"",
+      "description": "Name of the high thumb."
+    },
+    {
+      "name": "format",
+      "type": "string",
+      "default": "\"{value}\"",
+      "description": "How a value reads, e.g. \"{value} €\"; shown below and used as aria-valuetext."
+    },
+    {
+      "name": "toText",
+      "type": "string",
+      "default": "\"to\"",
+      "description": "Joins low and high in the values line."
+    }
+  ],
+  "events": [
+    {
+      "name": "change",
+      "description": "A thumb moved; carries the new value in the shape of value. React: onChange, Vue: update:modelValue, Svelte: onchange, vanilla: joinery:change."
+    }
+  ],
+  "cssVars": [
+    {
+      "name": "range-thumb",
+      "description": "Thumb size; the minimum target size by default."
+    },
+    {
+      "name": "low",
+      "description": "Low thumb's position as a fraction (0 to 1), set by script."
+    },
+    {
+      "name": "high",
+      "description": "High thumb's position as a fraction (0 to 1), set by script."
+    }
+  ],
+  "states": [],
+  "a11y": [
+    "Native range inputs: role slider, arrow keys, Home, End and Page Up/Down come from the browser, and so does support in touch screen readers.",
+    "Each thumb has its own name (\"Minimum\", \"Maximum\") inside a fieldset named by the legend.",
+    "aria-valuetext reads the value with its unit (\"20 €\").",
+    "Both thumbs stay in the tab order in the same order, wherever they are on the track.",
+    "The values are also written out in words, so nobody has to read them off the track.",
+    "Thumbs are at least the minimum target size; the focus ring sits on the focused thumb."
+  ],
+  "rules": [
+    {
+      "text": "Give each thumb role slider with its value, minimum, maximum and a name; use aria-valuetext when the number alone is unclear.",
+      "sources": [
+        "apg-slider",
+        "mdn-input-range"
+      ]
+    },
+    {
+      "text": "Two thumbs limit each other: the low one never passes the high one.",
+      "sources": [
+        "apg-slider-multithumb",
+        "lexikon-range-slider"
+      ]
+    },
+    {
+      "text": "Keep both thumbs in the tab order, in the same order wherever they are.",
+      "sources": [
+        "apg-slider-multithumb"
+      ]
+    },
+    {
+      "text": "Use a slider for approximate values; offer number fields where the exact value matters.",
+      "sources": [
+        "lexikon-range-slider"
+      ]
+    },
+    {
+      "text": "Every thumb works with the keyboard.",
+      "sources": [
+        "wcag-keyboard"
+      ]
+    },
+    {
+      "text": "Thumbs are at least 24 by 24 px.",
+      "sources": [
+        "wcag-target-aa"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "pairs-with",
+      "target": "text-field",
+      "note": "Number fields next to it for exact values."
+    },
+    {
+      "type": "alternative-to",
+      "target": "segmented-control",
+      "note": "SegmentedControl for a few fixed choices."
+    },
+    {
+      "type": "pairs-with",
+      "target": "filter-bar",
+      "note": "As a price or duration filter."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Price from to",
+      "props": {
+        "label": "Price",
+        "value": [
+          20,
+          80
+        ],
+        "min": 0,
+        "max": 200,
+        "step": 5,
+        "format": "{value} €"
+      },
+      "html": "<fieldset class=\"jn-range\" data-format=\"{value} €\" data-to=\"to\"><legend class=\"jn-range__legend\">Price</legend><div class=\"jn-range__track\"><input type=\"range\" class=\"jn-range__input\" aria-label=\"Minimum\" min=\"0\" max=\"200\" step=\"5\" aria-valuetext=\"20 €\" value=\"20\"/><input type=\"range\" class=\"jn-range__input\" aria-label=\"Maximum\" min=\"0\" max=\"200\" step=\"5\" aria-valuetext=\"80 €\" value=\"80\"/></div><p class=\"jn-range__values\" aria-hidden=\"true\">20 € to 80 €</p></fieldset>"
+    },
+    {
+      "name": "One thumb",
+      "props": {
+        "label": "Volume",
+        "value": 40,
+        "format": "{value} %"
+      },
+      "html": "<fieldset class=\"jn-range\" data-format=\"{value} %\" data-to=\"to\"><legend class=\"jn-range__legend\">Volume</legend><div class=\"jn-range__track\"><input type=\"range\" class=\"jn-range__input\" aria-label=\"Volume\" min=\"0\" max=\"100\" step=\"1\" aria-valuetext=\"40 %\" value=\"40\"/></div><p class=\"jn-range__values\" aria-hidden=\"true\">40 %</p></fieldset>"
+    }
+  ]
+}

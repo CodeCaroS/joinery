@@ -66,6 +66,7 @@ Source files: [react](../../packages/react/src/FilterBar.jsx), [vue](../../packa
 - contains [ActiveFilters](active-filters.md): What is active, with Clear filters.
 - contains [Select](select.md): Sort order.
 - contains [TextField](text-field.md): Search, with a visible label.
+- pairs with [RangeSlider](range-slider.md): As a price or duration filter.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-paper`, `--jn-color-quiet`
 - uses foundation [Space](space.md) via `--jn-space-3`, `--jn-space-2`, `--jn-space-4`
