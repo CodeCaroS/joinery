@@ -819,5 +819,60 @@
     "kind": "standard",
     "title": "WHATWG URL Standard: the parser strips leading C0 controls and spaces and removes tabs and newlines",
     "url": "https://url.spec.whatwg.org/#concept-basic-url-parser"
+  },
+  "lexikon-dark-patterns": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Dark Patterns",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/Recht%20und%20Datenschutz/Dark%20Patterns.md"
+  },
+  "dsa-art25": {
+    "kind": "standard",
+    "title": "Digital Services Act, Regulation (EU) 2022/2065, Art. 25 Online interface design and organisation",
+    "url": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj"
+  },
+  "lexikon-cookie-banner": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Cookie-Banner und Tracking",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/Recht%20und%20Datenschutz/Cookie-Banner%20und%20Tracking.md"
+  },
+  "tdddg-25": {
+    "kind": "standard",
+    "title": "§ 25 TDDDG: consent for storing and reading information on end devices",
+    "url": "https://www.gesetze-im-internet.de/ttdsg/__25.html"
+  },
+  "gdpr-art7": {
+    "kind": "standard",
+    "title": "GDPR Art. 7: conditions for consent (withdrawal as easy as giving)",
+    "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+  },
+  "eugh-planet49": {
+    "kind": "standard",
+    "title": "CJEU C-673/17 Planet49 (2019): pre-ticked boxes are no valid consent",
+    "url": "https://curia.europa.eu/juris/liste.jsf?num=C-673/17"
+  },
+  "lexikon-accordion": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Akkordeon, after Nielsen Norman Group",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Akkordeon.md"
+  },
+  "nng-accordions": {
+    "kind": "docs",
+    "title": "Nielsen Norman Group: Accordions on Desktop, When and How to Use (2023)",
+    "url": "https://www.nngroup.com/articles/accordions-on-desktop/"
+  },
+  "lexikon-carousel": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Karussell, after Nielsen Norman Group",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Karussell.md"
+  },
+  "nng-carousels": {
+    "kind": "docs",
+    "title": "Nielsen Norman Group: Carousel Usability (2013)",
+    "url": "https://www.nngroup.com/articles/designing-effective-carousels/"
+  },
+  "wcag-pause-stop-hide": {
+    "kind": "standard",
+    "title": "WCAG 2.2, 2.2.2 Pause, Stop, Hide (A)",
+    "url": "https://www.w3.org/TR/WCAG22/#pause-stop-hide"
   }
 }

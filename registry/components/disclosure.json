@@ -1,27 +1,93 @@
 {
-  "id": "disclosure", "kind": "component", "name": "Disclosure", "status": "stable",
+  "id": "disclosure",
+  "kind": "component",
+  "name": "Disclosure",
+  "status": "stable",
   "summary": "Native details and summary: a heading that opens the content below it.",
   "whenToUse": "Secondary content most people don't need first: settings, explanations, raw output.",
   "whenNotToUse": "Content everyone needs; hiding it only adds a click.",
-  "css": ["components/disclosure.css"],
+  "css": [
+    "components/disclosure.css"
+  ],
   "anatomy": [
-    { "part": "jn-disclosure", "role": "<details>. The name attribute groups them into an accordion where only one is open." },
-    { "part": "jn-disclosure__summary", "role": "<summary> with a chevron that turns." },
-    { "part": "jn-disclosure__body", "role": "The content." }
+    {
+      "part": "jn-disclosure",
+      "role": "<details>. The name attribute groups them into an accordion where only one is open."
+    },
+    {
+      "part": "jn-disclosure__summary",
+      "role": "<summary> with a chevron that turns."
+    },
+    {
+      "part": "jn-disclosure__body",
+      "role": "The content."
+    }
   ],
   "props": [
-    { "name": "summary", "type": "string", "description": "The always visible heading." },
-    { "name": "open", "type": "boolean", "default": "false", "description": "Starts open. Svelte: bind:open." },
-    { "name": "name", "type": "string", "description": "Same name on several = exclusive accordion." }
+    {
+      "name": "summary",
+      "type": "string",
+      "description": "The always visible heading."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": "false",
+      "description": "Starts open. Svelte: bind:open."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Same name on several = exclusive accordion."
+    }
   ],
-  "states": ["open", "closed"],
-  "a11y": ["Native element: keyboard and screen reader support come for free."],
+  "states": [
+    "open",
+    "closed"
+  ],
+  "a11y": [
+    "Native element: keyboard and screen reader support come for free."
+  ],
   "rules": [
-    { "text": "Use details with name for an exclusive accordion instead of JavaScript.", "sources": ["mdn-details", "lead-ania-kubow"] }
+    {
+      "text": "Use details with name for an exclusive accordion instead of JavaScript.",
+      "sources": [
+        "mdn-details",
+        "lead-ania-kubow"
+      ]
+    },
+    {
+      "text": "Accordions suit long pages where people need only a few sections: FAQs, product details, long content on phones. Not when most people read nearly everything, for little content, or for deep hierarchies (use tabs or a local navigation).",
+      "sources": [
+        "lexikon-accordion",
+        "nng-accordions"
+      ]
+    },
+    {
+      "text": "The summary says exactly what the panel holds; it looks expandable (a caret or plus).",
+      "sources": [
+        "lexikon-accordion",
+        "nng-accordions"
+      ]
+    },
+    {
+      "text": "Allow several panels open at once by default; the exclusive name accordion is for steps where only one makes sense. Offer expand all and collapse all on long lists. Never hide something essential in a closed panel.",
+      "sources": [
+        "lexikon-accordion",
+        "nng-accordions"
+      ]
+    }
   ],
   "relations": [],
   "examples": [
-    { "name": "Open", "props": { "summary": "What is read", "open": true }, "text": "Speech and on-screen text.",
-      "html": "<details class=\"jn-disclosure\" open><summary class=\"jn-disclosure__summary\">What is read</summary><div class=\"jn-disclosure__body\">Speech and on-screen text.</div></details>" }
+    {
+      "name": "Open",
+      "props": {
+        "summary": "What is read",
+        "open": true
+      },
+      "text": "Speech and on-screen text.",
+      "html": "<details class=\"jn-disclosure\" open><summary class=\"jn-disclosure__summary\">What is read</summary><div class=\"jn-disclosure__body\">Speech and on-screen text.</div></details>"
+    }
   ]
 }

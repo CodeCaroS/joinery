@@ -1,0 +1,164 @@
+{
+  "id": "consent-banner",
+  "kind": "component",
+  "name": "ConsentBanner",
+  "status": "stable",
+  "summary": "Asks before anything that tracks or stores on the device runs. Reject all and Accept all are equal buttons side by side; Choose shows one unchecked box per purpose.",
+  "whenToUse": "Only when something not strictly necessary stores or reads information on the device: analytics, ads, embedded third-party players.",
+  "whenNotToUse": "Strictly necessary storage (a session, the chosen theme) needs no banner. Best of all: no tracking, no banner.",
+  "css": [
+    "components/consent-banner.css"
+  ],
+  "anatomy": [
+    {
+      "part": "jn-consent",
+      "role": "<section> named by its title, in the page flow, on the raised surface."
+    },
+    {
+      "part": "jn-consent__title",
+      "role": "<h2>: what is asked."
+    },
+    {
+      "part": "jn-consent__text",
+      "role": "What happens with which data, and the link to the privacy policy."
+    },
+    {
+      "part": "jn-consent__link",
+      "role": "Link to the privacy policy, through safeHref()."
+    },
+    {
+      "part": "jn-consent__purposes",
+      "role": "After Choose: one Checkbox per purpose, all unchecked."
+    },
+    {
+      "part": "jn-consent__actions",
+      "role": "Reject all and Accept all, same variant and width; then Choose or Save choice."
+    }
+  ],
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "description": "Required; ties the title and the boxes together."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "description": "The question."
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "description": "What is stored, by whom, for what."
+    },
+    {
+      "name": "purposes",
+      "type": "{ id, label, hint? }[]",
+      "description": "One per purpose; without purposes there is no Choose."
+    },
+    {
+      "name": "privacyHref",
+      "type": "string",
+      "description": "Link to the privacy policy."
+    },
+    {
+      "name": "texts",
+      "type": "object",
+      "description": "Overrides the button words."
+    }
+  ],
+  "events": [
+    {
+      "name": "decide",
+      "description": "With the ids agreed to: [] for Reject all, every id for Accept all, the checked ones for Save choice. React: onDecide, Vue: decide, Svelte: ondecide. Store the choice with a date and offer a way back to it, as easy as this one."
+    }
+  ],
+  "states": [
+    "asking",
+    "choosing"
+  ],
+  "a11y": [
+    "A section named by its h2, in reading order: no focus trap, the page stays usable.",
+    "Purposes are real checkboxes with labels and hints."
+  ],
+  "rules": [
+    {
+      "text": "Storing or reading information on the device needs consent unless it is strictly necessary for a service the person asked for.",
+      "sources": [
+        "tdddg-25",
+        "lexikon-cookie-banner"
+      ]
+    },
+    {
+      "text": "Rejecting is as easy as accepting: Reject all sits next to Accept all, same variant, same width, on the first layer. A CNIL fine of 150 million euros against Google was for making refusal harder than consent.",
+      "sources": [
+        "lexikon-cookie-banner",
+        "lexikon-dark-patterns"
+      ]
+    },
+    {
+      "text": "No pre-ticked boxes: consent is an active act, one box per purpose.",
+      "sources": [
+        "eugh-planet49",
+        "lexikon-consent-forms"
+      ]
+    },
+    {
+      "text": "Nothing that tracks loads before the decision; withdrawing must be as easy as consenting, so the choice can be reopened from every page (a footer link).",
+      "sources": [
+        "lexikon-cookie-banner",
+        "gdpr-art7"
+      ]
+    },
+    {
+      "text": "The banner does not cover the imprint or the privacy policy: it sits in the page, not as a modal over it.",
+      "sources": [
+        "lexikon-cookie-banner"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "implements",
+      "target": "dark-patterns",
+      "note": "Equal choices, no pre-ticked boxes."
+    },
+    {
+      "type": "contains",
+      "target": "checkbox"
+    },
+    {
+      "type": "contains",
+      "target": "button"
+    },
+    {
+      "type": "pairs-with",
+      "target": "footer",
+      "note": "The footer link reopens the choice."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Two purposes",
+      "props": {
+        "id": "consent",
+        "title": "Cookies on joinery docs",
+        "text": "We count visits and can show embedded videos. Both are off until you agree.",
+        "purposes": [
+          {
+            "id": "stats",
+            "label": "Count visits to improve the docs",
+            "hint": "Anonymous page counts, kept for 13 months."
+          },
+          {
+            "id": "video",
+            "label": "Show embedded videos",
+            "hint": "Loads players from the video host, which sets its own cookies."
+          }
+        ],
+        "privacyHref": "/privacy"
+      },
+      "html": "<section class=\"jn-consent\" aria-labelledby=\"consent-title\"><h2 class=\"jn-consent__title\" id=\"consent-title\">Cookies on joinery docs</h2><p class=\"jn-consent__text\">We count visits and can show embedded videos. Both are off until you agree. <a class=\"jn-consent__link\" href=\"/privacy\">Privacy policy</a></p><div class=\"jn-consent__actions\"><button type=\"button\" class=\"jn-button jn-button--secondary\"><span class=\"jn-button__label\">Reject all</span></button><button type=\"button\" class=\"jn-button jn-button--secondary\"><span class=\"jn-button__label\">Accept all</span></button><button type=\"button\" class=\"jn-button jn-button--quiet\"><span class=\"jn-button__label\">Choose</span></button></div></section>"
+    }
+  ]
+}

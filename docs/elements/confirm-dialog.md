@@ -85,6 +85,7 @@ Source files: [react](../../packages/react/src/ConfirmDialog.jsx), [vue](../../p
 - is an alternative to [HoldButton](hold-button.md): HoldButton when one rare destructive button needs friction without a dialog; ConfirmDialog when the consequence needs words.
 - is an alternative to [Undo instead of asking](undo.md): Undo instead of asking for anything frequent or reversible; keep Undo after a confirmation too.
 - is an alternative to [UndoToast](undo-toast.md): Undo for reversible actions, asking for irreversible ones.
+- is constrained by [Dark patterns](dark-patterns.md): Outcome labels name the action, not a guilt trip.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-edge`, `--jn-color-raised`, `--jn-color-ink`, `--jn-color-paper`
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-enter`

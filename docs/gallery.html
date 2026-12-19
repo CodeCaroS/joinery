@@ -64,6 +64,11 @@
   <p class="g-sum">A Dialog that asks before a rare, serious action: it names the consequence, and both buttons name an outcome.</p>
   <figure><div class="g-demo"><dialog id="delete" class="jn-dialog jn-confirm" aria-labelledby="delete-title"><h2 class="jn-dialog__title" id="delete-title">Delete notes.txt?</h2><div class="jn-dialog__body">It is removed for good and cannot be restored.</div><div class="jn-dialog__actions"><button type="button" class="jn-button jn-button--secondary"><span class="jn-button__label">Keep file</span></button><button type="button" class="jn-button jn-button--danger"><span class="jn-button__label">Delete file</span></button></div></dialog></div><figcaption>Delete a file (closed, as rendered on the server)</figcaption></figure>
 </section>
+<section class="g-item" id="consent-banner">
+  <h2>ConsentBanner <a class="g-doc" href="elements/consent-banner.md">docs</a></h2>
+  <p class="g-sum">Asks before anything that tracks or stores on the device runs. Reject all and Accept all are equal buttons side by side; Choose shows one unchecked box per purpose.</p>
+  <figure><div class="g-demo"><section class="jn-consent" aria-labelledby="consent-title"><h2 class="jn-consent__title" id="consent-title">Cookies on joinery docs</h2><p class="jn-consent__text">We count visits and can show embedded videos. Both are off until you agree. <a class="jn-consent__link" href="/privacy">Privacy policy</a></p><div class="jn-consent__actions"><button type="button" class="jn-button jn-button--secondary"><span class="jn-button__label">Reject all</span></button><button type="button" class="jn-button jn-button--secondary"><span class="jn-button__label">Accept all</span></button><button type="button" class="jn-button jn-button--quiet"><span class="jn-button__label">Choose</span></button></div></section></div><figcaption>Two purposes</figcaption></figure>
+</section>
 <section class="g-item" id="dialog">
   <h2>Dialog <a class="g-doc" href="elements/dialog.md">docs</a></h2>
   <p class="g-sum">A modal on native &lt;dialog&gt;. The page behind is blurred, not darkened.</p>
