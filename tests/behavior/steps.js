@@ -66,7 +66,11 @@ export const steps = [
     await wait(40);
     at("pointerup", 100 + total);
   }],
-  [/^I hover the (\w+) "(.+)"$/, async (w, role, name) => { await byRole(w, role, name).hover(); }],
+  [/^I hover the (\w+) "(.+)"$/, async (w, role, name) => { await byRole(w, role, name).hover({ force: true }); }],
+  [/^the pointer is away from the toast$/, async w => {
+    // A toast that appears under a resting pointer counts as hovered; move the pointer off it.
+    await userEvent.unhover(w.mounted.target.querySelector(".jn-toast__box"));
+  }],
   [/^I stop hovering$/, async w => { await userEvent.unhover(w.mounted.target.querySelector(".jn-tooltip")); }],
   [/^I press (\w+)$/, async (w, key) => { await userEvent.keyboard(`{${key}}`); }],
   [/^I press and keep holding (\w+)$/, async (w, key) => { w.key = KEYS[key]; w.keyTarget = document.activeElement; keyEvent(w.keyTarget, "keydown", w.key); }],
@@ -103,6 +107,19 @@ export const steps = [
   [/^the (\w+) "(.+)" can be reached with Tab$/, async (w, role, name) => { expect(el(w, role, name).tabIndex).toBeGreaterThanOrEqual(0); }],
   [/^the (\w+) "(.+)" is at least (\d+) px high$/, async (w, role, name, px) => {
     expect(el(w, role, name).getBoundingClientRect().height).toBeGreaterThanOrEqual(Number(px));
+  }],
+  [/^the live region is in place and silent$/, async w => {
+    const region = w.mounted.target.querySelector("[role=status]");
+    expect(region).not.toBe(null);
+    expect(region.textContent.trim()).toBe("");
+  }],
+  [/^the skeleton is hidden from screen readers$/, async w => {
+    expect(w.mounted.target.querySelector(".jn-skeleton").getAttribute("aria-hidden")).toBe("true");
+  }],
+  [/^the skeleton has (\d+) lines( and an image block)?$/, async (w, n, media) => {
+    const s = w.mounted.target.querySelector(".jn-skeleton");
+    expect(s.querySelectorAll(".jn-skeleton__line")).toHaveLength(Number(n));
+    expect(s.querySelectorAll(".jn-skeleton__media")).toHaveLength(media ? 1 : 0);
   }],
   [/^the (\w+) "(.+)" keeps its width$/, async (w, role, name) => {
     expect(Math.round(el(w, role, name).getBoundingClientRect().width)).toBe(w.width);

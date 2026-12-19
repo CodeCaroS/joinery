@@ -145,6 +145,18 @@
         "inputmode": "numeric"
       },
       "html": "<div class=\"jn-field\"><label class=\"jn-field__label\" for=\"otp\">Code from the SMS</label><input autocomplete=\"one-time-code\" inputmode=\"numeric\" id=\"otp\" class=\"jn-field__control\"></div>"
+    },
+    {
+      "name": "Date with a range",
+      "props": {
+        "id": "publish",
+        "label": "Publish on",
+        "type": "date",
+        "min": "2026-12-19",
+        "max": "2027-12-31",
+        "hint": "Within the next year."
+      },
+      "html": "<div class=\"jn-field\"><label class=\"jn-field__label\" for=\"publish\">Publish on</label><input type=\"date\" min=\"2026-12-19\" max=\"2027-12-31\" id=\"publish\" class=\"jn-field__control\" aria-describedby=\"publish-hint\"/><p class=\"jn-field__hint\" id=\"publish-hint\">Within the next year.</p></div>"
     }
   ]
 }

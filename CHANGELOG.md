@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.0
+
+- UndoToast: the action has happened, the toast says what and offers Undo for six seconds, then the action stands. The window pauses while hovered, focused or the page is hidden (`behaviors/countdown.js`). A `role=status` region that exists before it speaks. Implements the Undo pattern, an alternative to ConfirmDialog for reversible actions.
+- Skeleton: static grey lines and an optional image block for a first load with a known layout, hidden from screen readers. Instant feedback gets rules for skeletons and BlurHash image placeholders.
+- Pattern Date input: native `type="date"` with `min` and `max` first (new TextField example); a custom calendar only with the full WAI-ARIA keyboard model.
+
 ## 0.9.0
 
 - BottomBar: three to five destinations at the bottom of compact windows, sticky, padded by the bottom safe area, with full-height touch targets and two signals on the current item. The small-window half of the navigation rail pattern.

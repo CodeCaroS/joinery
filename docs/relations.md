@@ -42,13 +42,16 @@ flowchart LR
     pagination[Pagination]
     progress_line[ProgressLine]
     segmented_control[SegmentedControl]
+    skeleton[Skeleton]
     stat_tile[StatTile]
     status_tag[StatusTag]
     text_field[TextField]
     toggle_switch[ToggleSwitch]
     tooltip[Tooltip]
+    undo_toast[UndoToast]
   end
   subgraph patterns
+    date_input{{Date input}}
     footer{{Footer}}
     forms{{Forms}}
     hamburger_menu{{Hamburger menu}}
@@ -108,6 +111,8 @@ flowchart LR
   nav_rail -- implements --> navigation_rail
   pagination -- implements --> long_lists
   pagination -- alternative-to --> load_more
+  skeleton -- alternative-to --> progress_line
+  skeleton -- implements --> instant_feedback
   stat_tile -- pairs-with --> mark
   status_tag -- pairs-with --> progress_line
   text_field -- pairs-with --> button
@@ -116,6 +121,11 @@ flowchart LR
   toggle_switch -- implements --> optimistic_updates
   tooltip -- pairs-with --> button
   tooltip -- pairs-with --> command_menu
+  undo_toast -- implements --> undo
+  undo_toast -- alternative-to --> confirm_dialog
+  undo_toast -- pairs-with --> hold_button
+  date_input -- constrains --> text_field
+  date_input -- pairs-with --> dialog
   footer -- pairs-with --> long_lists
   footer -- pairs-with --> load_more
   forms -- constrains --> text_field
@@ -230,6 +240,9 @@ flowchart LR
   segmented_control -.-> sizing
   segmented_control -.-> space
   segmented_control -.-> typography
+  skeleton -.-> color
+  skeleton -.-> radius
+  skeleton -.-> space
   stat_tile -.-> color
   stat_tile -.-> sizing
   stat_tile -.-> space
@@ -254,6 +267,13 @@ flowchart LR
   tooltip -.-> radius
   tooltip -.-> space
   tooltip -.-> typography
+  undo_toast -.-> color
+  undo_toast -.-> focus
+  undo_toast -.-> motion
+  undo_toast -.-> radius
+  undo_toast -.-> sizing
+  undo_toast -.-> space
+  undo_toast -.-> typography
 ```
 
 Solid arrows are declared relations, dotted ones are token use. Every component also uses [Base](elements/base.md).
@@ -320,6 +340,8 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [NavRail](elements/nav-rail.md) | implements | [Navigation rail](elements/navigation-rail.md) |  |
 | [Pagination](elements/pagination.md) | implements | [Long lists](elements/long-lists.md) | The numbered-pages way. |
 | [Pagination](elements/pagination.md) | alternative-to | [LoadMore](elements/load-more.md) | Pages to find and compare; LoadMore to keep reading. |
+| [Skeleton](elements/skeleton.md) | alternative-to | [ProgressLine](elements/progress-line.md) | Skeleton for the first load of a known layout, the line for work in progress. |
+| [Skeleton](elements/skeleton.md) | implements | [Instant feedback](elements/instant-feedback.md) |  |
 | [StatTile](elements/stat-tile.md) | pairs-with | [Mark](elements/mark.md) | A flagged tile uses the marker color as its bottom edge: the same meaning as Mark, so never flag a tile and mark text on the same screen for different reasons. |
 | [StatusTag](elements/status-tag.md) | pairs-with | [ProgressLine](elements/progress-line.md) | The tag names the state of one item; the line shows progress of the whole set. |
 | [TextField](elements/text-field.md) | pairs-with | [Button](elements/button.md) | The submit button sits below the last field, left aligned with it. |
@@ -328,6 +350,11 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [ToggleSwitch](elements/toggle-switch.md) | implements | [Optimistic updates](elements/optimistic-updates.md) | It acts at once; when the setting is saved on a server, flip first and flip back if saving fails. |
 | [Tooltip](elements/tooltip.md) | pairs-with | [Button](elements/button.md) | Mostly around a quiet or icon-only Button. |
 | [Tooltip](elements/tooltip.md) | pairs-with | [CommandMenu](elements/command-menu.md) | Both teach shortcuts: the tooltip where the action lives, the menu for all of them. |
+| [UndoToast](elements/undo-toast.md) | implements | [Undo instead of asking](elements/undo.md) |  |
+| [UndoToast](elements/undo-toast.md) | alternative-to | [ConfirmDialog](elements/confirm-dialog.md) | Undo for reversible actions, asking for irreversible ones. |
+| [UndoToast](elements/undo-toast.md) | pairs-with | [HoldButton](elements/hold-button.md) | Hold first, then a short undo window. |
+| [Date input](elements/date-input.md) | constrains | [TextField](elements/text-field.md) | type=date with min and max. |
+| [Date input](elements/date-input.md) | pairs-with | [Dialog](elements/dialog.md) | A custom calendar lives in a modal Dialog. |
 | [Footer](elements/footer.md) | pairs-with | [Long lists](elements/long-lists.md) | Infinite scroll needs a footer elsewhere; LoadMore keeps it reachable. |
 | [Footer](elements/footer.md) | pairs-with | [LoadMore](elements/load-more.md) |  |
 | [Forms](elements/forms.md) | constrains | [TextField](elements/text-field.md) | Errors after submit with text, aria-invalid and an optional shake; one-time codes with the right input attributes. |
@@ -375,8 +402,10 @@ Which component uses which foundation, and through how many tokens.
 | [Pagination](elements/pagination.md) |  | 3 |  |  |  |  |  |  | 1 | 2 | 2 | 1 |
 | [ProgressLine](elements/progress-line.md) |  | 2 |  |  |  |  |  | 2 | 1 | 1 |  |  |
 | [SegmentedControl](elements/segmented-control.md) |  | 4 |  |  |  |  |  | 3 | 1 | 1 | 2 | 2 |
+| [Skeleton](elements/skeleton.md) |  | 1 |  |  |  |  |  |  | 2 |  | 1 |  |
 | [StatTile](elements/stat-tile.md) |  | 2 |  |  |  |  |  |  |  | 1 | 2 | 4 |
 | [StatusTag](elements/status-tag.md) |  | 5 |  |  |  |  |  |  | 2 |  | 2 | 3 |
 | [TextField](elements/text-field.md) |  | 4 |  |  |  |  |  | 2 | 1 | 1 | 3 | 3 |
 | [ToggleSwitch](elements/toggle-switch.md) |  | 4 |  |  |  |  |  | 2 | 1 | 2 | 3 |  |
 | [Tooltip](elements/tooltip.md) |  | 3 |  |  |  |  |  | 3 | 1 |  | 2 | 3 |
+| [UndoToast](elements/undo-toast.md) |  | 2 |  | 1 |  |  |  | 3 | 2 | 1 | 5 | 1 |

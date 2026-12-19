@@ -69,6 +69,7 @@ Source files: [react](../../packages/react/src/TextField.jsx), [vue](../../packa
 - pairs with [Checkbox](checkbox.md): Same label, hint and error structure in a form.
 - pairs with [Button](button.md): The submit button sits below the last field, left aligned with it.
 - pairs with [ToggleSwitch](toggle-switch.md): In settings: switches act at once, text fields often need Save; keep the two groups apart.
+- is constrained by [Date input](date-input.md): type=date with min and max.
 - is constrained by [Forms](forms.md): Errors after submit with text, aria-invalid and an optional shake; one-time codes with the right input attributes.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-paper`, `--jn-color-ink`, `--jn-color-error`
@@ -171,6 +172,16 @@ Every example is rendered by React, Vue and Svelte in `tests/parity.test.js` and
 
 ```html
 <div class="jn-field"><label class="jn-field__label" for="otp">Code from the SMS</label><input autocomplete="one-time-code" inputmode="numeric" id="otp" class="jn-field__control"></div>
+```
+
+### Date with a range
+
+```json
+{"props":{"id":"publish","label":"Publish on","type":"date","min":"2026-12-19","max":"2027-12-31","hint":"Within the next year."}}
+```
+
+```html
+<div class="jn-field"><label class="jn-field__label" for="publish">Publish on</label><input type="date" min="2026-12-19" max="2027-12-31" id="publish" class="jn-field__control" aria-describedby="publish-hint"/><p class="jn-field__hint" id="publish-hint">Within the next year.</p></div>
 ```
 
 ## Sources

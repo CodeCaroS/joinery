@@ -44,16 +44,19 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [Pagination](elements/pagination.md) | Previous, numbered pages with gaps, next. Links when pages have URLs, buttons otherwise. |
 | [ProgressLine](elements/progress-line.md) | A thin bar for progress. With a value it fills; without one it runs. |
 | [SegmentedControl](elements/segmented-control.md) | Two to five mutually exclusive options, all visible, one pressed. |
+| [Skeleton](elements/skeleton.md) | Static grey blocks in the shape of the content to come, for the first load of a page or list whose layout is known. |
 | [StatTile](elements/stat-tile.md) | One number with its label and a comparison, without a box around it. Only the outlier is flagged. |
 | [StatusTag](elements/status-tag.md) | A short state word in a thin frame: queued, running, failed, done. |
 | [TextField](elements/text-field.md) | A labelled input or textarea with an optional hint and error below. |
 | [ToggleSwitch](elements/toggle-switch.md) | An on/off switch for a setting that applies at once. The label says what is on. |
 | [Tooltip](elements/tooltip.md) | A short label above its trigger, with the shortcut if there is one. The first waits, the following ones come at once. |
+| [UndoToast](elements/undo-toast.md) | A short message that an action has happened, with an Undo button for a few seconds. The action is already done; Undo takes it back. |
 
 ## Patterns
 
 | Element | Summary |
 |---|---|
+| [Date input](elements/date-input.md) | Dates go into a native date field first. joinery ships no calendar widget; a custom one is only worth building with the full keyboard model of the WAI-ARIA date picker dialog. |
 | [Footer](elements/footer.md) | The area at the bottom of every page: a second chance for people who did not find what they wanted above, and the place people scroll to on purpose for contact, legal and company details. |
 | [Forms](elements/forms.md) | How forms check input, show errors and ask for codes and consent, beyond the single field. |
 | [Hamburger menu](elements/hamburger-menu.md) | Main navigation hidden behind a three-line icon. It saves space and costs discoverability: hidden navigation is used far less than visible navigation. joinery has no hamburger component; it shows navigation instead. |
@@ -65,7 +68,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [One primary action](elements/one-primary-action.md) | Each screen has at most one primary button: the thing most people came to do. Everything else is secondary or quiet. |
 | [Optimistic updates](elements/optimistic-updates.md) | Show the expected result at once, before the server answers, and take it back if the request fails. |
 | [Thumb zone](elements/thumb-zone.md) | On phones held in one hand, some areas are easy to reach and others need a stretch or a change of grip. The grip changes all the time, and touches are most accurate towards the middle of the screen. |
-| [Undo instead of asking](elements/undo.md) (planned) | Do the action at once and offer to take it back, instead of asking first. Asking only works for actions that cannot be undone. |
+| [Undo instead of asking](elements/undo.md) | Do the action at once and offer to take it back, instead of asking first. Asking only works for actions that cannot be undone. |
 
 ## Sources
 
@@ -214,3 +217,13 @@ Kinds: **standard** and **docs** are primary sources; **lexikon** entries are ch
 | nng-mega-menu | docs | [Nielsen Norman Group: Mega Menus Work Well for Site Navigation (2017)](https://www.nngroup.com/articles/mega-menus-work-well/) |
 | lexikon-footer | lexikon | [Lexikon entry Footer, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Footer.md) |
 | nng-footers | docs | [Nielsen Norman Group: Footers 101, Design Patterns and When to Use Each (2019)](https://www.nngroup.com/articles/footers/) |
+| lexikon-undo-toasts | lexikon | [Lexikon entry Undo Toasts](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Undo%20Toasts.md) |
+| ala-never-warning | docs | [A List Apart (Aza Raskin): Never Use a Warning When You Mean Undo](https://alistapart.com/article/neveruseawarning) |
+| wcag-timing | standard | [WCAG 2.2, 2.2.1 Timing Adjustable (A)](https://www.w3.org/TR/WCAG22/#timing-adjustable) |
+| wcag-status-messages | standard | [WCAG 2.2, 4.1.3 Status Messages (AA)](https://www.w3.org/TR/WCAG22/#status-messages) |
+| lexikon-skeleton | lexikon | [Lexikon entry Skeleton Loaders, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Skeleton%20Loaders.md) |
+| lexikon-blurhash | lexikon | [Lexikon entry BlurHash](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/BlurHash.md) |
+| blurhash | docs | [woltapp/blurhash: compact image placeholders](https://github.com/woltapp/blurhash) |
+| lexikon-date-picker | lexikon | [Lexikon entry Date Picker, after MDN and WAI-ARIA APG](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Date%20Picker.md) |
+| mdn-input-date | docs | [MDN: <input type="date"> (value yyyy-mm-dd, min and max)](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/date) |
+| apg-datepicker | docs | [WAI-ARIA Authoring Practices: Date Picker Dialog example](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/) |
