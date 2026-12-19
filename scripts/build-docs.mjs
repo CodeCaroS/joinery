@@ -50,9 +50,9 @@ for (const el of elements) {
   }
 
   if (el.checks?.length) {
-    L.push("## Checklist", "", "**never**: joinery does not do this. **limited**: only where the reason says. **checked**: the registry check finds it in the CSS.", "",
-      "| # | Indicator | Status | Why | Checked |", "|---|---|---|---|---|",
-      ...el.checks.map(c => `| ${c.number} | ${c.text} | ${c.status} | ${c.reason}${c.allow ? ` Allowed in: ${c.allow.map(a => `\`${a.file}\` (${a.reason})`).join("; ")}.` : ""} | ${c.css ? "yes" : c.checkedIn ? `yes, in ${c.checkedIn}` : ""} |`), "");
+    L.push("## Checklist", "", "**never**: joinery does not do this. **limited**: only where the reason says. **Checked**: `npm run check` finds it automatically.", "",
+      "| # | Check | Status | Why | Checked |", "|---|---|---|---|---|",
+      ...el.checks.map(c => `| ${c.number} | ${c.text} | ${c.status} | ${c.reason}${c.allow ? ` Allowed in: ${c.allow.map(a => `\`${a.file}\` (${a.reason})`).join("; ")}.` : ""} | ${c.css || c.source || c.html ? `yes, in ${["css", "source", "html"].filter(k => c[k]).map(k => ({ css: "CSS", source: "framework code", html: "examples" })[k]).join(", ")}` : c.checkedIn ? `yes, in ${c.checkedIn}` : ""} |`), "");
   }
 
   if (el.rules?.length) L.push("## Rules", "", ...el.rules.map(r => `- ${r.text} (${src(r.sources)})`), "");
@@ -197,12 +197,13 @@ ${cards}
 </div>
 </main>
 <script>
+${read_("packages/core/behaviors/theme.js").replace(/^export /gm, "")}
   for (const group of document.querySelectorAll("[data-set]")) {
     group.addEventListener("click", event => {
       const button = event.target.closest("button"); if (!button) return;
       for (const b of group.querySelectorAll("button")) b.setAttribute("aria-pressed", String(b === button));
       const key = group.dataset.set, value = button.dataset.value;
-      if (value && value !== "plain") document.documentElement.dataset[key] = value; else delete document.documentElement.dataset[key];
+      setTheme(document.documentElement, { [key]: value });
     });
   }
 </script>

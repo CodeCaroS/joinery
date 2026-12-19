@@ -13,6 +13,7 @@ flowchart LR
     base[(Base)]
     color[(Color)]
     focus[(Focus)]
+    keyboard[(Keyboard and access)]
     motion[(Motion)]
     radius[(Radius)]
     sizing[(Sizing)]
@@ -45,6 +46,11 @@ flowchart LR
   anti_patterns -- constrains --> stat_tile
   anti_patterns -- constrains --> disclosure
   anti_patterns -- constrains --> dialog
+  keyboard -- constrains --> dialog
+  keyboard -- constrains --> segmented_control
+  keyboard -- constrains --> hold_button
+  keyboard -- constrains --> disclosure
+  keyboard -- constrains --> nav_rail
   dialog -- contains --> button
   hold_button -- extends --> button
   hold_button -- implements --> hold_to_confirm
@@ -70,6 +76,7 @@ flowchart LR
   button -.-> space
   button -.-> typography
   dialog -.-> color
+  dialog -.-> motion
   dialog -.-> radius
   dialog -.-> space
   dialog -.-> typography
@@ -96,6 +103,7 @@ flowchart LR
   progress_line -.-> radius
   progress_line -.-> sizing
   segmented_control -.-> color
+  segmented_control -.-> motion
   segmented_control -.-> radius
   segmented_control -.-> sizing
   segmented_control -.-> space
@@ -137,6 +145,11 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [Anti-patterns](elements/anti-patterns.md) | constrains | [StatTile](elements/stat-tile.md) | No box: tiles are set apart by space; the flag is a line under the tile. |
 | [Anti-patterns](elements/anti-patterns.md) | constrains | [Disclosure](elements/disclosure.md) | Its lines are the only separation between items, so they stay. |
 | [Anti-patterns](elements/anti-patterns.md) | constrains | [Dialog](elements/dialog.md) | Keeps its border: it is a layer above the page. |
+| [Keyboard and access](elements/keyboard.md) | constrains | [Dialog](elements/dialog.md) | Focus moves into the dialog on open and back to the opener on close; Escape closes. |
+| [Keyboard and access](elements/keyboard.md) | constrains | [SegmentedControl](elements/segmented-control.md) | Each option is a button in the tab order: Tab moves between them, Space and Enter choose. |
+| [Keyboard and access](elements/keyboard.md) | constrains | [HoldButton](elements/hold-button.md) | Holding Space or Enter does what holding the pointer does; letting go or losing focus cancels. |
+| [Keyboard and access](elements/keyboard.md) | constrains | [Disclosure](elements/disclosure.md) | The summary is focusable; Enter and Space open and close it. |
+| [Keyboard and access](elements/keyboard.md) | constrains | [NavRail](elements/nav-rail.md) | Plain links in reading order; the current one has aria-current="page". |
 | [Dialog](elements/dialog.md) | contains | [Button](elements/button.md) | Actions in the footer are Buttons; at most one primary. |
 | [HoldButton](elements/hold-button.md) | extends | [Button](elements/button.md) | Uses the danger variant of Button and adds the hold behavior. |
 | [HoldButton](elements/hold-button.md) | implements | [Hold to confirm](elements/hold-to-confirm.md) |  |
@@ -160,16 +173,16 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 
 Which component uses which foundation, and through how many tokens.
 
-| Component | Anti-patterns | Color | Focus | Motion | Radius | Sizing | Space | Typography |
-|---|---|---|---|---|---|---|---|---|
-| [Button](elements/button.md) |  | 4 |  | 3 | 1 | 2 | 2 | 2 |
-| [Dialog](elements/dialog.md) |  | 3 |  |  | 1 |  | 5 | 2 |
-| [Disclosure](elements/disclosure.md) |  | 1 |  | 2 |  | 1 | 2 | 1 |
-| [HoldButton](elements/hold-button.md) |  | 4 |  | 4 | 1 | 2 | 2 | 2 |
-| [Mark](elements/mark.md) |  | 3 |  |  | 1 |  |  |  |
-| [NavRail](elements/nav-rail.md) |  | 4 |  |  | 2 | 1 | 2 | 2 |
-| [ProgressLine](elements/progress-line.md) |  | 2 |  | 2 | 1 | 1 |  |  |
-| [SegmentedControl](elements/segmented-control.md) |  | 4 |  |  | 1 | 1 | 2 | 2 |
-| [StatTile](elements/stat-tile.md) |  | 2 |  |  |  | 1 | 2 | 4 |
-| [StatusTag](elements/status-tag.md) |  | 5 |  |  | 2 |  | 2 | 3 |
-| [TextField](elements/text-field.md) |  | 4 |  |  | 1 | 1 | 3 | 3 |
+| Component | Anti-patterns | Color | Focus | Keyboard and access | Motion | Radius | Sizing | Space | Typography |
+|---|---|---|---|---|---|---|---|---|---|
+| [Button](elements/button.md) |  | 4 |  |  | 4 | 1 | 2 | 2 | 2 |
+| [Dialog](elements/dialog.md) |  | 3 |  |  | 3 | 1 |  | 5 | 2 |
+| [Disclosure](elements/disclosure.md) |  | 1 |  |  | 2 |  | 1 | 2 | 1 |
+| [HoldButton](elements/hold-button.md) |  | 4 |  |  | 5 | 1 | 2 | 2 | 2 |
+| [Mark](elements/mark.md) |  | 3 |  |  |  | 1 |  |  |  |
+| [NavRail](elements/nav-rail.md) |  | 4 |  |  |  | 2 | 1 | 2 | 2 |
+| [ProgressLine](elements/progress-line.md) |  | 2 |  |  | 2 | 1 | 1 |  |  |
+| [SegmentedControl](elements/segmented-control.md) |  | 4 |  |  | 3 | 1 | 1 | 2 | 2 |
+| [StatTile](elements/stat-tile.md) |  | 2 |  |  |  |  | 1 | 2 | 4 |
+| [StatusTag](elements/status-tag.md) |  | 5 |  |  |  | 2 |  | 2 | 3 |
+| [TextField](elements/text-field.md) |  | 4 |  |  |  | 1 | 1 | 3 | 3 |

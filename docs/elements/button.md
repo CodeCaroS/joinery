@@ -75,7 +75,7 @@ Source files: [react](../../packages/react/src/Button.jsx), [vue](../../packages
 - is constrained by [Thumb zone](thumb-zone.md): On phones the primary Button of a screen sits low and central, not in a corner.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`, `--jn-color-error`
-- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`
+- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`, `--jn-motion-press`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-line`
 - uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`
@@ -99,6 +99,7 @@ Source files: [react](../../packages/react/src/Button.jsx), [vue](../../packages
 | `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97 |
 | `--jn-size-line` | `4px` |
 | `--jn-motion-slow` | `400ms` |
+| `--jn-motion-press` | `0.97` |
 
 ## Behavior
 

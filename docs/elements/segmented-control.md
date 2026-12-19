@@ -60,8 +60,10 @@ Source files: [react](../../packages/react/src/SegmentedControl.jsx), [vue](../.
 
 ## Relations
 
+- is constrained by [Keyboard and access](keyboard.md): Each option is a button in the tab order: Tab moves between them, Space and Enter choose.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-quiet`, `--jn-color-accent`, `--jn-color-on-accent`
+- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-press`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target-min`
 - uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-3`
@@ -78,9 +80,12 @@ Source files: [react](../../packages/react/src/SegmentedControl.jsx), [vue](../.
 | `--jn-space-3` | `16px` |
 | `--jn-text-s` | `14px` |
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2 |
+| `--jn-motion-fast` | `120ms` |
+| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
 | `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d |
 | `--jn-color-on-accent` | plain #ffffff / #121212, blue #ffffff / #ffffff |
 | `--jn-weight-bold` | `700` |
+| `--jn-motion-press` | `0.97` |
 
 ## Behavior
 
@@ -112,6 +117,14 @@ Feature: SegmentedControl
   Scenario: The keyboard works like a click
     When I focus the button "blue"
     And I press Enter
+    Then "change" is reported with "blue"
+
+  Scenario: Tab moves between the options and Space chooses
+    When I press Tab
+    Then the button "plain" is focused
+    When I press Tab
+    Then the button "blue" is focused
+    When I press Space
     Then "change" is reported with "blue"
 ```
 

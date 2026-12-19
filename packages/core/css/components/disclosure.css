@@ -14,3 +14,13 @@
 .jn-disclosure[open] > .jn-disclosure__summary::before { rotate: 45deg; }
 .jn-disclosure__body { padding: 0 0 var(--jn-space-3) calc(.5em + var(--jn-space-2)); }
 @media (prefers-reduced-motion: reduce) { .jn-disclosure__summary::before { transition: none; } }
+/* Smooth height: the content grows from 0 to auto where the browser can interpolate to auto; elsewhere it opens at once. */
+@supports (interpolate-size: allow-keywords) {
+  .jn-disclosure { interpolate-size: allow-keywords; }
+  .jn-disclosure::details-content {
+    block-size: 0; overflow: hidden;
+    transition: block-size var(--jn-motion-fast) var(--jn-motion-ease), content-visibility var(--jn-motion-fast) allow-discrete;
+  }
+  .jn-disclosure[open]::details-content { block-size: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .jn-disclosure::details-content { transition: none; } }

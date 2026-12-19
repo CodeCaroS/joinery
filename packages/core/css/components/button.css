@@ -8,7 +8,7 @@
   border: 2px solid var(--jn-color-ink); border-radius: var(--jn-radius-m);
   background: var(--jn-color-ink); color: var(--jn-color-paper);
   cursor: pointer; text-decoration: none; overflow: hidden;
-  transition: filter var(--jn-motion-fast) var(--jn-motion-ease);
+  transition: filter var(--jn-motion-fast) var(--jn-motion-ease), scale var(--jn-motion-fast) var(--jn-motion-ease);
   -webkit-tap-highlight-color: transparent;
 }
 .jn-button:hover { filter: brightness(1.15); }
@@ -31,6 +31,10 @@
 .jn-button[aria-busy="true"]::after {
   content: ""; position: absolute; left: 0; bottom: 0; height: var(--jn-size-line); width: 40%;
   background: currentColor; animation: jn-button-run var(--jn-motion-slow) linear infinite alternate;
+}
+/* Press feedback: a pressed button gets slightly smaller. Not for quiet (text-like) buttons, disabled or busy ones. */
+@media (prefers-reduced-motion: no-preference) {
+  .jn-button:active:not(.jn-button--quiet, [aria-disabled="true"], [aria-busy="true"]) { scale: var(--jn-motion-press); }
 }
 @keyframes jn-button-run { from { translate: 0; } to { translate: 150%; } }
 @media (prefers-reduced-motion: reduce) {

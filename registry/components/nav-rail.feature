@@ -16,3 +16,11 @@ Feature: NavRail
   Scenario: Only the current page is marked
     Then the link "Queue" is marked as the current page
     And no other link is marked as the current page
+
+  Scenario: Tab reaches the links in reading order
+    When I press Tab
+    Then the link "Queue" is focused
+    When I press Tab
+    Then the link "Found" is focused
+    When I press Tab
+    Then the link "Settings" is focused

@@ -60,6 +60,7 @@ Source files: [react](../../packages/react/src/NavRail.jsx), [vue](../../package
 
 ## Relations
 
+- is constrained by [Keyboard and access](keyboard.md): Plain links in reading order; the current one has aria-current="page".
 - implements [Navigation rail](navigation-rail.md)
 - is constrained by [Thumb zone](thumb-zone.md): On phones the rail becomes a bottom bar of at most five items (planned component).
 - uses foundation [Base](base.md) via its base styles
@@ -108,6 +109,14 @@ Feature: NavRail
   Scenario: Only the current page is marked
     Then the link "Queue" is marked as the current page
     And no other link is marked as the current page
+
+  Scenario: Tab reaches the links in reading order
+    When I press Tab
+    Then the link "Queue" is focused
+    When I press Tab
+    Then the link "Found" is focused
+    When I press Tab
+    Then the link "Settings" is focused
 ```
 
 ## Examples

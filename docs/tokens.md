@@ -12,7 +12,7 @@ One accent, and it means one thing. In the plain theme that is the yellow marker
 |---|---|---|---|---|
 | `--jn-color-paper` | `#ffffff` / `#121212` | `#ffffff` / `#121417` | [Base](elements/base.md), [Color](elements/color.md), [Button](elements/button.md), [Dialog](elements/dialog.md), [HoldButton](elements/hold-button.md), [TextField](elements/text-field.md) | Page background. Always white or neutral dark, never tinted. |
 | `--jn-color-ink` | `#111111` / `#ededed` | `#1d3557` / `#f1faee` | [Base](elements/base.md), [Color](elements/color.md), [Button](elements/button.md), [Dialog](elements/dialog.md), [HoldButton](elements/hold-button.md), [NavRail](elements/nav-rail.md), [TextField](elements/text-field.md) | Main text, primary buttons, focus ring. |
-| `--jn-color-quiet` | `#5c5c5c` / `#a8a8a8` | `#4f6b82` / `#a3b8c2` | [Base](elements/base.md), [Color](elements/color.md), [NavRail](elements/nav-rail.md), [SegmentedControl](elements/segmented-control.md), [StatTile](elements/stat-tile.md), [StatusTag](elements/status-tag.md), [TextField](elements/text-field.md) | Secondary text: hints, meta data, inactive tabs. Passes 4.5:1 on paper and soft. |
+| `--jn-color-quiet` | `#5c5c5c` / `#a8a8a8` | `#4f6b82` / `#a3b8c2` | [Base](elements/base.md), [Color](elements/color.md), [Keyboard and access](elements/keyboard.md), [NavRail](elements/nav-rail.md), [SegmentedControl](elements/segmented-control.md), [StatTile](elements/stat-tile.md), [StatusTag](elements/status-tag.md), [TextField](elements/text-field.md) | Secondary text: hints, meta data, inactive tabs. Passes 4.5:1 on paper and soft. |
 | `--jn-color-line` | `#dedede` / `#333333` | `#dce6ea` / `#2b343c` | [Color](elements/color.md), [Dialog](elements/dialog.md), [Disclosure](elements/disclosure.md), [SegmentedControl](elements/segmented-control.md), [StatusTag](elements/status-tag.md) | Borders and dividers. Decorative only, never the only signal of a state. |
 | `--jn-color-soft` | `#f4f4f4` / `#1c1c1c` | `#f6f9fa` / `#1a1f24` | [Color](elements/color.md), [Button](elements/button.md), [HoldButton](elements/hold-button.md), [NavRail](elements/nav-rail.md), [ProgressLine](elements/progress-line.md) | Recessed surfaces: input areas, tracks, panels. |
 | `--jn-color-marker` | `#ffe14d` / `#ffe14d` | `#a8dadc` / `#a8dadc` | [Color](elements/color.md), [Mark](elements/mark.md), [StatTile](elements/stat-tile.md) | The highlighter. The only accent of the plain theme. |
@@ -34,7 +34,7 @@ Spacing scale 4, 8, 16, 24, 32, 48. Smaller inside a group than between groups; 
 | `--jn-space-3` | `16px` | [Space](elements/space.md), [Button](elements/button.md), [Dialog](elements/dialog.md), [Disclosure](elements/disclosure.md), [HoldButton](elements/hold-button.md), [SegmentedControl](elements/segmented-control.md), [TextField](elements/text-field.md) |  |
 | `--jn-space-4` | `24px` | [Space](elements/space.md), [Dialog](elements/dialog.md) |  |
 | `--jn-space-5` | `32px` | [Space](elements/space.md), [Dialog](elements/dialog.md) |  |
-| `--jn-space-6` | `48px` | [Space](elements/space.md), [Dialog](elements/dialog.md) |  |
+| `--jn-space-6` | `48px` | [Motion](elements/motion.md), [Space](elements/space.md), [Dialog](elements/dialog.md) |  |
 
 ## radius
 
@@ -59,7 +59,7 @@ Type sizes. Inputs never go below m (16px): iOS zooms into smaller form fields.
 
 | Token | Value | Used by | Description |
 |---|---|---|---|
-| `--jn-text-s` | `14px` | [Typography](elements/typography.md), [NavRail](elements/nav-rail.md), [SegmentedControl](elements/segmented-control.md), [StatTile](elements/stat-tile.md), [StatusTag](elements/status-tag.md), [TextField](elements/text-field.md) |  |
+| `--jn-text-s` | `14px` | [Keyboard and access](elements/keyboard.md), [Typography](elements/typography.md), [NavRail](elements/nav-rail.md), [SegmentedControl](elements/segmented-control.md), [StatTile](elements/stat-tile.md), [StatusTag](elements/status-tag.md), [TextField](elements/text-field.md) |  |
 | `--jn-text-m` | `16px` | [Base](elements/base.md), [Typography](elements/typography.md), [TextField](elements/text-field.md) |  |
 | `--jn-text-l` | `22px` | [Typography](elements/typography.md), [Dialog](elements/dialog.md) |  |
 | `--jn-text-xl` | `30px` | [Typography](elements/typography.md), [StatTile](elements/stat-tile.md) |  |
@@ -69,7 +69,7 @@ Type sizes. Inputs never go below m (16px): iOS zooms into smaller form fields.
 | Token | Value | Used by | Description |
 |---|---|---|---|
 | `--jn-weight-regular` | `400` | [Typography](elements/typography.md), [Button](elements/button.md), [HoldButton](elements/hold-button.md) |  |
-| `--jn-weight-bold` | `700` | [Typography](elements/typography.md), [Button](elements/button.md), [Disclosure](elements/disclosure.md), [HoldButton](elements/hold-button.md), [NavRail](elements/nav-rail.md), [SegmentedControl](elements/segmented-control.md), [StatusTag](elements/status-tag.md), [TextField](elements/text-field.md) |  |
+| `--jn-weight-bold` | `700` | [Keyboard and access](elements/keyboard.md), [Typography](elements/typography.md), [Button](elements/button.md), [Disclosure](elements/disclosure.md), [HoldButton](elements/hold-button.md), [NavRail](elements/nav-rail.md), [SegmentedControl](elements/segmented-control.md), [StatusTag](elements/status-tag.md), [TextField](elements/text-field.md) |  |
 | `--jn-weight-heavy` | `800` | [Typography](elements/typography.md), [StatTile](elements/stat-tile.md) |  |
 
 ## leading
@@ -100,7 +100,9 @@ Durations. Anything that only decorates is switched off under prefers-reduced-mo
 
 | Token | Value | Used by | Description |
 |---|---|---|---|
-| `--jn-motion-fast` | `120ms` | [Motion](elements/motion.md), [Button](elements/button.md), [Disclosure](elements/disclosure.md), [HoldButton](elements/hold-button.md) |  |
+| `--jn-motion-fast` | `120ms` | [Button](elements/button.md), [Dialog](elements/dialog.md), [Disclosure](elements/disclosure.md), [HoldButton](elements/hold-button.md), [SegmentedControl](elements/segmented-control.md) |  |
 | `--jn-motion-slow` | `400ms` | [Motion](elements/motion.md), [Button](elements/button.md), [HoldButton](elements/hold-button.md), [ProgressLine](elements/progress-line.md) |  |
-| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` | [Motion](elements/motion.md), [Button](elements/button.md), [Disclosure](elements/disclosure.md), [HoldButton](elements/hold-button.md), [ProgressLine](elements/progress-line.md) |  |
-| `--jn-motion-hold` | `1200ms` | [Motion](elements/motion.md), [HoldButton](elements/hold-button.md) | Default time a hold-to-confirm button must be held. |
+| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` | [Motion](elements/motion.md), [Button](elements/button.md), [Dialog](elements/dialog.md), [Disclosure](elements/disclosure.md), [HoldButton](elements/hold-button.md), [ProgressLine](elements/progress-line.md), [SegmentedControl](elements/segmented-control.md) |  |
+| `--jn-motion-hold` | `1200ms` | [HoldButton](elements/hold-button.md) | Default time a hold-to-confirm button must be held. |
+| `--jn-motion-press` | `0.97` | [Button](elements/button.md), [HoldButton](elements/hold-button.md), [SegmentedControl](elements/segmented-control.md) | Scale of a pressed control (:active). Sources give 0.95 to 0.98. |
+| `--jn-motion-enter` | `0.97` | [Dialog](elements/dialog.md) | Scale an appearing surface (dialog, popover) starts from, with opacity 0. Never 0. |

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0
+
+- Motion foundation, after nine Lexikon entries: Button, HoldButton and SegmentedControl scale to 0.97 while pressed; Dialog appears from 0.97 with a fade (`@starting-style`) and fades out; ProgressLine fills with `translate` instead of `width`; Disclosure grows to height auto where `interpolate-size` works. New tokens `--jn-motion-press` and `--jn-motion-enter`.
+- New behaviors: `theme.js` (`setTheme()`, theme changes in one frame with transitions off) and `view.js` (`changeView()`, view transitions with forward and back slides from `css/motion.css`, instant without the API or under reduced motion). The gallery uses `setTheme()`.
+- New foundation Keyboard and access: keyboard-only use, reading order, alt texts, shortcut hints. `behaviors/shortcut.js` formats and matches shortcuts written with Mod (Command on Apple, Ctrl elsewhere); `.jn-kbd` shows them.
+- Checks now run over the framework code and the examples too, not only the CSS: layout transitions, scale from 0, keyframes for state changes, motion without a reduced-motion branch, click handlers on div or span, pointer events without key events, positive tabindex, images without alt, `outline: none`.
+- New keyboard scenarios: Tab order in NavRail and SegmentedControl.
+
 ## 0.3.0
 
 - New foundation Anti-patterns: the 20 AI design slop indicators from the Lexikon, each marked never or limited with a reason. Nine of them are checked in the CSS and one in the examples by `npm run check`, like a lint rule.

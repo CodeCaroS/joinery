@@ -56,6 +56,7 @@ Source files: [react](../../packages/react/src/Disclosure.jsx), [vue](../../pack
 ## Relations
 
 - is constrained by [Anti-patterns](anti-patterns.md): Its lines are the only separation between items, so they stay.
+- is constrained by [Keyboard and access](keyboard.md): The summary is focusable; Enter and Space open and close it.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-line`
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`

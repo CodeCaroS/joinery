@@ -64,13 +64,14 @@ Source files: [react](../../packages/react/src/HoldButton.jsx), [vue](../../pack
 
 ## Relations
 
+- is constrained by [Keyboard and access](keyboard.md): Holding Space or Enter does what holding the pointer does; letting go or losing focus cancels.
 - extends [Button](button.md): Uses the danger variant of Button and adds the hold behavior.
 - implements [Hold to confirm](hold-to-confirm.md)
 - is an alternative to [Dialog](dialog.md): A confirmation dialog interrupts everyone who triggers the action; holding only asks for a deliberate gesture. Use the dialog when the user must read something before deciding.
 - is constrained by [Thumb zone](thumb-zone.md): Keep it apart from the routine controls, not tucked into a corner.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`, `--jn-color-error`
-- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`, `--jn-motion-hold`
+- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`, `--jn-motion-press`, `--jn-motion-hold`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-line`
 - uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`
@@ -94,6 +95,7 @@ Source files: [react](../../packages/react/src/HoldButton.jsx), [vue](../../pack
 | `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97 |
 | `--jn-size-line` | `4px` |
 | `--jn-motion-slow` | `400ms` |
+| `--jn-motion-press` | `0.97` |
 | `--jn-motion-hold` | `1200ms` |
 
 Component variables (set by the component, not tokens):
