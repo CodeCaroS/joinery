@@ -1,7 +1,7 @@
 {
   "name": "joinery",
   "private": true,
-  "version": "0.14.0",
+  "version": "0.15.0",
   "description": "Design system: tokens, shared CSS, React/Vue/Svelte components and a documented map of how every element relates to the others.",
   "type": "module",
   "license": "MIT",
@@ -11,7 +11,8 @@
     "docs": "node scripts/build-docs.mjs",
     "packages": "node scripts/build-packages.mjs",
     "build": "npm run tokens && npm run check && npm run docs && npm run packages",
-    "test": "vitest run",
+    "test": "vitest run && npm run test:python",
+    "test:python": "python3 -m unittest discover -s packages/python/tests",
     "verify": "npm run build && npm test && git diff --exit-code -- packages/core/css/tokens.css docs",
     "set-version": "node scripts/set-version.mjs"
   },

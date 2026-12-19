@@ -49,6 +49,7 @@ Four packages on npm, all with the same version: [`@codecaros/joinery-core`](pac
 
 ```sh
 npm install @codecaros/joinery-react    # or @codecaros/joinery-vue, @codecaros/joinery-svelte
+pip install codecaros-joinery           # Jinja macros for FastAPI, Flask, Django (packages/python)
 ```
 
 ```js

@@ -1,0 +1,4 @@
+{#- The marker: highlights the one thing a reader must not miss. -#}
+{%- macro Mark(class_=none) -%}
+<mark{{ jn_attrs(kwargs, {"class": jn_cx("jn-mark", class_)}) }}>{{ caller() if caller else "" }}</mark>
+{%- endmacro %}

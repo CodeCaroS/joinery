@@ -36,6 +36,12 @@ describe.each(names)("@codecaros/joinery-%s", name => {
   });
 });
 
+test("the Python package has the same version", () => {
+  const pyproject = readFileSync(new URL("../packages/python/pyproject.toml", import.meta.url), "utf8");
+  expect(pyproject.match(/^version = "(.*)"$/m)[1]).toBe(root.version);
+  expect(pyproject).toMatch(/^name = "codecaros-joinery"$/m);
+});
+
 test("the tarballs hold only what ships", () => {
   const packs = JSON.parse(execFileSync("npm", ["pack", "--dry-run", "--json", "--workspaces", "--ignore-scripts"],
     { cwd: new URL("..", import.meta.url), encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }));

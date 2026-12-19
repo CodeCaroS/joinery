@@ -1,0 +1,7 @@
+{#- Disclosure on native details/summary. Several with the same name: only one stays open. -#}
+{%- macro Disclosure(summary, open=false, name=none, class_=none) -%}
+<details{{ jn_attrs(kwargs, {"class": jn_cx("jn-disclosure", class_), "open": open, "name": name}) }}>
+<summary class="jn-disclosure__summary">{{ summary }}</summary>
+<div class="jn-disclosure__body">{{ caller() if caller else "" }}</div>
+</details>
+{%- endmacro %}

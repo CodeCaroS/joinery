@@ -1,0 +1,12 @@
+{#- BottomBar. items: [{href, label, icon?, current?}]. Every item keeps a visible label; hrefs pass jn_safe_href. -#}
+{%- macro BottomBar(label, items, class_=none) -%}
+<nav{{ jn_attrs(kwargs, {"class": jn_cx("jn-bar", class_), "aria-label": label}) }}>
+<ul class="jn-bar__list">
+{%- for item in items -%}
+<li><a{{ jn_attrs({"class": "jn-bar__item", "href": jn_safe_href(item.href), "aria-current": "page" if item.current else none}) }}>
+{%- if item.icon %}<span class="jn-bar__icon" aria-hidden="true">{{ item.icon }}</span>{% endif -%}
+<span class="jn-bar__label">{{ item.label }}</span></a></li>
+{%- endfor -%}
+</ul>
+</nav>
+{%- endmacro %}

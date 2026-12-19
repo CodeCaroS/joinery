@@ -21,6 +21,7 @@ For going to another page: use a link. For a destructive action that can't be un
 | React | `import { Button } from "@codecaros/joinery-react"` |
 | Vue | `import { Button } from "@codecaros/joinery-vue"` |
 | Svelte | `import { Button } from "@codecaros/joinery-svelte"` |
+| Jinja (Python) | `{% from "joinery/button.jinja" import Button %}` |
 | CSS | `@codecaros/joinery-core/css/components/button.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/Button.jsx), [vue](../../packages/vue/src/Button.vue), [svelte](../../packages/svelte/src/Button.svelte), [components/button.css](../../packages/core/css/components/button.css).
@@ -162,7 +163,7 @@ Feature: Button
 
 ## Examples
 
-Every example is rendered by React, Vue and Svelte in `tests/parity.test.js` and must produce exactly this HTML.
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
 
 ### Primary
 

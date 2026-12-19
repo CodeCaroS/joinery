@@ -21,6 +21,7 @@ Long or complex content, a replacement for a page (product details), or a sheet 
 | React | `import { BottomSheet } from "@codecaros/joinery-react"` |
 | Vue | `import { BottomSheet } from "@codecaros/joinery-vue"` |
 | Svelte | `import { BottomSheet } from "@codecaros/joinery-svelte"` |
+| Jinja (Python) | `{% from "joinery/bottom-sheet.jinja" import BottomSheet %}` |
 | CSS | `@codecaros/joinery-core/css/components/dialog.css`, `@codecaros/joinery-core/css/components/bottom-sheet.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/BottomSheet.jsx), [vue](../../packages/vue/src/BottomSheet.vue), [svelte](../../packages/svelte/src/BottomSheet.svelte), [components/dialog.css](../../packages/core/css/components/dialog.css), [components/bottom-sheet.css](../../packages/core/css/components/bottom-sheet.css), [behavior](../../packages/core/behaviors/sheet.js).
@@ -163,7 +164,7 @@ Feature: BottomSheet
 
 ## Examples
 
-Every example is rendered by React, Vue and Svelte in `tests/parity.test.js` and must produce exactly this HTML.
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
 
 ### Closed (as rendered on the server)
 

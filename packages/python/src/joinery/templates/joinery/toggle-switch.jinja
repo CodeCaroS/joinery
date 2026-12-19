@@ -1,0 +1,8 @@
+{#- Toggle switch for a setting that applies at once. label says what is on ("Autoplay videos"). -#}
+{%- macro ToggleSwitch(label, checked=false, disabled=false, class_=none) -%}
+<button{{ jn_attrs(kwargs, {"type": "button", "role": "switch", "class": jn_cx("jn-switch", class_),
+  "aria-checked": "true" if checked else "false", "aria-disabled": "true" if disabled else none}) }}>
+<span class="jn-switch__label">{{ label }}</span>
+<span class="jn-switch__track" aria-hidden="true"><span class="jn-switch__thumb"></span></span>
+</button>
+{%- endmacro %}

@@ -21,6 +21,7 @@ Strictly necessary storage (a session, the chosen theme) needs no banner. Best o
 | React | `import { ConsentBanner } from "@codecaros/joinery-react"` |
 | Vue | `import { ConsentBanner } from "@codecaros/joinery-vue"` |
 | Svelte | `import { ConsentBanner } from "@codecaros/joinery-svelte"` |
+| Jinja (Python) | `{% from "joinery/consent-banner.jinja" import ConsentBanner %}` |
 | CSS | `@codecaros/joinery-core/css/components/consent-banner.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/ConsentBanner.jsx), [vue](../../packages/vue/src/ConsentBanner.vue), [svelte](../../packages/svelte/src/ConsentBanner.svelte), [components/consent-banner.css](../../packages/core/css/components/consent-banner.css).
@@ -134,7 +135,7 @@ Feature: ConsentBanner
 
 ## Examples
 
-Every example is rendered by React, Vue and Svelte in `tests/parity.test.js` and must produce exactly this HTML.
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
 
 ### Two purposes
 

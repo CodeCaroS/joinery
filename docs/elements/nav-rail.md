@@ -21,6 +21,7 @@ More than seven destinations or deep trees: use a full sidebar with at most two 
 | React | `import { NavRail } from "@codecaros/joinery-react"` |
 | Vue | `import { NavRail } from "@codecaros/joinery-vue"` |
 | Svelte | `import { NavRail } from "@codecaros/joinery-svelte"` |
+| Jinja (Python) | `{% from "joinery/nav-rail.jinja" import NavRail %}` |
 | CSS | `@codecaros/joinery-core/css/components/nav-rail.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/NavRail.jsx), [vue](../../packages/vue/src/NavRail.vue), [svelte](../../packages/svelte/src/NavRail.svelte), [components/nav-rail.css](../../packages/core/css/components/nav-rail.css).
@@ -139,7 +140,7 @@ Feature: NavRail
 
 ## Examples
 
-Every example is rendered by React, Vue and Svelte in `tests/parity.test.js` and must produce exactly this HTML.
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
 
 ### Three destinations
 

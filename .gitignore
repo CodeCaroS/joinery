@@ -6,3 +6,6 @@ packages/react/dist/
 packages/vue/dist/
 packages/*/LICENSE
 .vitest/
+packages/python/src/joinery/static/
+packages/python/dist/
+__pycache__/

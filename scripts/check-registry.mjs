@@ -34,6 +34,10 @@ for (const el of elements) {
       if (!el[key] || (Array.isArray(el[key]) && !el[key].length)) err(el, `component needs ${key}`);
     }
     if (!el.css?.length) err(el, "component needs at least one CSS file");
+    // Python: one Jinja template per component, named by id, defining a macro named like the component.
+    const jinja = `packages/python/src/joinery/templates/joinery/${el.id}.jinja`;
+    if (!exists(jinja)) err(el, `missing Jinja macro ${jinja}`);
+    else if (!new RegExp(`\\{%-?\\s*macro ${el.name}\\(`).test(read_(jinja))) err(el, `${jinja} does not define the macro ${el.name}`);
     for (const [fw, { dir, ext }] of Object.entries(FRAMEWORKS)) {
       if (!exists(`${dir}${el.name}${ext}`)) err(el, `missing ${fw} implementation ${dir}${el.name}${ext}`);
       const index = read_(`${dir}index.js`);

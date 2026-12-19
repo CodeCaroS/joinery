@@ -1,0 +1,7 @@
+{#- Skeleton: placeholder blocks in the shape of content loading for the first time. -#}
+{%- macro Skeleton(lines=3, media=false, class_=none) -%}
+<div{{ jn_attrs(kwargs, {"class": jn_cx("jn-skeleton", class_), "aria-hidden": "true"}) }}>
+{%- if media %}<span class="jn-skeleton__media"></span>{% endif -%}
+{%- for _ in range(lines) %}<span class="jn-skeleton__line"></span>{% endfor -%}
+</div>
+{%- endmacro %}

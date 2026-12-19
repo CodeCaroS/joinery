@@ -21,6 +21,7 @@ Routine or easily undone actions: do them at once and offer Undo. Cancelling a t
 | React | `import { ConfirmDialog } from "@codecaros/joinery-react"` |
 | Vue | `import { ConfirmDialog } from "@codecaros/joinery-vue"` |
 | Svelte | `import { ConfirmDialog } from "@codecaros/joinery-svelte"` |
+| Jinja (Python) | `{% from "joinery/confirm-dialog.jinja" import ConfirmDialog %}` |
 | CSS | `@codecaros/joinery-core/css/components/dialog.css`, `@codecaros/joinery-core/css/components/confirm-dialog.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/ConfirmDialog.jsx), [vue](../../packages/vue/src/ConfirmDialog.vue), [svelte](../../packages/svelte/src/ConfirmDialog.svelte), [components/dialog.css](../../packages/core/css/components/dialog.css), [components/confirm-dialog.css](../../packages/core/css/components/confirm-dialog.css).
@@ -157,7 +158,7 @@ Feature: ConfirmDialog
 
 ## Examples
 
-Every example is rendered by React, Vue and Svelte in `tests/parity.test.js` and must produce exactly this HTML.
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
 
 ### Delete a file (closed, as rendered on the server)
 

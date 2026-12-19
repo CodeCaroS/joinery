@@ -18,6 +18,11 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      # Python for the Jinja macros: the parity test renders every example with them too.
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: python -m pip install "jinja2>=3.1,<4"
       # Exactly the versions in package-lock.json, without install scripts of dependencies.
       - run: npm ci --ignore-scripts
       - run: npm audit --audit-level=moderate

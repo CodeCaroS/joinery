@@ -21,6 +21,7 @@ While content is still loading: show progress there instead, never "No items" be
 | React | `import { EmptyState } from "@codecaros/joinery-react"` |
 | Vue | `import { EmptyState } from "@codecaros/joinery-vue"` |
 | Svelte | `import { EmptyState } from "@codecaros/joinery-svelte"` |
+| Jinja (Python) | `{% from "joinery/empty-state.jinja" import EmptyState %}` |
 | CSS | `@codecaros/joinery-core/css/components/empty-state.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/EmptyState.jsx), [vue](../../packages/vue/src/EmptyState.vue), [svelte](../../packages/svelte/src/EmptyState.svelte), [components/empty-state.css](../../packages/core/css/components/empty-state.css).
@@ -97,7 +98,7 @@ Feature: EmptyState
 
 ## Examples
 
-Every example is rendered by React, Vue and Svelte in `tests/parity.test.js` and must produce exactly this HTML.
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
 
 ### Nothing yet
 

@@ -14,4 +14,7 @@ for (const path of ["package.json", ...["core", "react", "vue", "svelte"].map(p 
   if (pkg.dependencies?.["@codecaros/joinery-core"]) pkg.dependencies["@codecaros/joinery-core"] = version;
   writeFileSync(url, JSON.stringify(pkg, null, 2) + "\n");
 }
+// The Python package carries the same version.
+const pyproject = new URL("../packages/python/pyproject.toml", import.meta.url);
+writeFileSync(pyproject, readFileSync(pyproject, "utf8").replace(/^version = ".*"$/m, `version = "${version}"`));
 console.log(`Version ${version}. Run npm install to update package-lock.json, then add it to CHANGELOG.md.`);

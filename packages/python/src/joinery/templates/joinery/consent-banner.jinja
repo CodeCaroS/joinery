@@ -1,0 +1,22 @@
+{%- from "joinery/button.jinja" import Button -%}
+{%- from "joinery/checkbox.jinja" import Checkbox -%}
+{#- Consent banner: Reject all and Accept all side by side, the same kind of button. Choose shows one unchecked
+    box per purpose (choosing=true renders that step on the server). In the page, not over it. -#}
+{%- macro ConsentBanner(id, title, text, purposes=[], privacyHref=none, texts=none, choosing=false, class_=none) -%}
+{%- set t = {"reject": "Reject all", "accept": "Accept all", "choose": "Choose", "save": "Save choice", "privacy": "Privacy policy", "purposes": "Purposes"} -%}
+{%- if texts %}{% set t = dict(t, **texts) %}{% endif -%}
+<section{{ jn_attrs(kwargs, {"class": jn_cx("jn-consent", class_), "aria-labelledby": id ~ "-title"}) }}>
+<h2 class="jn-consent__title" id="{{ id }}-title">{{ title }}</h2>
+<p class="jn-consent__text">{{ text }}{% if privacyHref %} <a{{ jn_attrs({"class": "jn-consent__link", "href": jn_safe_href(privacyHref)}) }}>{{ t.privacy }}</a>{% endif %}</p>
+{%- if choosing -%}
+<ul class="jn-consent__purposes" aria-label="{{ t.purposes }}">
+{%- for p in purposes %}<li>{{ Checkbox(id=id ~ "-" ~ p.id, label=p.label, hint=p.hint) }}</li>{% endfor -%}
+</ul>
+{%- endif -%}
+<div class="jn-consent__actions">
+{%- call Button(variant="secondary") %}{{ t.reject }}{% endcall -%}
+{%- call Button(variant="secondary") %}{{ t.accept }}{% endcall -%}
+{%- if purposes %}{% call Button(variant="quiet") %}{{ t.save if choosing else t.choose }}{% endcall %}{% endif -%}
+</div>
+</section>
+{%- endmacro %}

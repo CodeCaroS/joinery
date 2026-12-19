@@ -1,0 +1,8 @@
+{#- Progress line. value 0 to 100; leave it out while the amount is unknown. No style attribute: the fill
+    comes from aria-valuenow (CSS attr()) or joinery.js, so a strict CSP needs no 'unsafe-inline'. -#}
+{%- macro ProgressLine(label, value=none, class_=none) -%}
+{%- set known = value is number and value is not boolean -%}
+<div{{ jn_attrs(kwargs, {"class": jn_cx("jn-progress", "jn-progress--indeterminate" if not known, class_),
+  "role": "progressbar", "aria-label": label, "aria-valuemin": "0", "aria-valuemax": "100",
+  "aria-valuenow": ([0, value, 100] | sort)[1] if known else none}) }}><span class="jn-progress__fill"></span></div>
+{%- endmacro %}

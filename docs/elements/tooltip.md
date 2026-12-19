@@ -21,6 +21,7 @@ Anything the user needs to finish the task: touch screens have no hover. Long te
 | React | `import { Tooltip } from "@codecaros/joinery-react"` |
 | Vue | `import { Tooltip } from "@codecaros/joinery-vue"` |
 | Svelte | `import { Tooltip } from "@codecaros/joinery-svelte"` |
+| Jinja (Python) | `{% from "joinery/tooltip.jinja" import Tooltip %}` |
 | CSS | `@codecaros/joinery-core/css/keyboard.css`, `@codecaros/joinery-core/css/components/tooltip.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/Tooltip.jsx), [vue](../../packages/vue/src/Tooltip.vue), [svelte](../../packages/svelte/src/Tooltip.svelte), [keyboard.css](../../packages/core/css/keyboard.css), [components/tooltip.css](../../packages/core/css/components/tooltip.css), [behavior](../../packages/core/behaviors/tooltip.js).
@@ -131,7 +132,7 @@ Feature: Tooltip
 
 ## Examples
 
-Every example is rendered by React, Vue and Svelte in `tests/parity.test.js` and must produce exactly this HTML.
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
 
 ### Around a button, with a shortcut
 

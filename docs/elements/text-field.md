@@ -21,6 +21,7 @@ Choosing from known values (segmented control, select, radios).
 | React | `import { TextField } from "@codecaros/joinery-react"` |
 | Vue | `import { TextField } from "@codecaros/joinery-vue"` |
 | Svelte | `import { TextField } from "@codecaros/joinery-svelte"` |
+| Jinja (Python) | `{% from "joinery/text-field.jinja" import TextField %}` |
 | CSS | `@codecaros/joinery-core/css/components/text-field.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/TextField.jsx), [vue](../../packages/vue/src/TextField.vue), [svelte](../../packages/svelte/src/TextField.svelte), [components/text-field.css](../../packages/core/css/components/text-field.css).
@@ -142,7 +143,7 @@ Feature: TextField
 
 ## Examples
 
-Every example is rendered by React, Vue and Svelte in `tests/parity.test.js` and must produce exactly this HTML.
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
 
 ### Textarea with hint
 

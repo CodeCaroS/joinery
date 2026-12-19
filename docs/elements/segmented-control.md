@@ -21,6 +21,7 @@ More than five options (use a select), or choices inside a form that is submitte
 | React | `import { SegmentedControl } from "@codecaros/joinery-react"` |
 | Vue | `import { SegmentedControl } from "@codecaros/joinery-vue"` |
 | Svelte | `import { SegmentedControl } from "@codecaros/joinery-svelte"` |
+| Jinja (Python) | `{% from "joinery/segmented-control.jinja" import SegmentedControl %}` |
 | CSS | `@codecaros/joinery-core/css/components/segmented-control.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/SegmentedControl.jsx), [vue](../../packages/vue/src/SegmentedControl.vue), [svelte](../../packages/svelte/src/SegmentedControl.svelte), [components/segmented-control.css](../../packages/core/css/components/segmented-control.css).
@@ -132,7 +133,7 @@ Feature: SegmentedControl
 
 ## Examples
 
-Every example is rendered by React, Vue and Svelte in `tests/parity.test.js` and must produce exactly this HTML.
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
 
 ### Theme switch
 

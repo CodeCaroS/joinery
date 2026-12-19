@@ -1,0 +1,9 @@
+{#- Undo toast: the action has already happened; this offers to take it back for a few seconds.
+    The live region is always rendered; the box only while open. -#}
+{%- macro UndoToast(message=none, open=false, undoLabel="Undo", duration=6000, class_=none) -%}
+<div{{ jn_attrs(kwargs, {"class": jn_cx("jn-toast", class_), "role": "status"}) }}>
+{%- if open -%}
+<div class="jn-toast__box"><p class="jn-toast__message">{{ message }}</p><button type="button" class="jn-toast__undo">{{ undoLabel }}</button></div>
+{%- endif -%}
+</div>
+{%- endmacro %}

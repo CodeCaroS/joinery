@@ -1,0 +1,9 @@
+{#- Segmented control. options: [{value, label}]; value is the pressed one. label names the group.
+    Each option carries data-value, so joinery.js can report the choice. -#}
+{%- macro SegmentedControl(label, options, value=none, class_=none) -%}
+<div{{ jn_attrs(kwargs, {"class": jn_cx("jn-segmented", class_), "role": "group", "aria-label": label}) }}>
+{%- for option in options -%}
+<button type="button" class="jn-segmented__option" aria-pressed="{{ 'true' if option.value == value else 'false' }}">{{ option.label }}</button>
+{%- endfor -%}
+</div>
+{%- endmacro %}
