@@ -82,6 +82,7 @@ Source files: [react](../../packages/react/src/FileUpload.jsx), [vue](../../pack
 
 ## Relations
 
+- pairs with [EmptyState](empty-state.md): An empty queue can lead straight to adding files.
 - contains [ProgressLine](progress-line.md): One per uploading file, named by the file name.
 - contains [StatusTag](status-tag.md): The file's state as a word.
 - contains [Button](button.md): Quiet buttons for Retry and Remove.
@@ -199,7 +200,7 @@ Every example is rendered by React, Vue and Svelte in `tests/parity.test.js` and
 ```
 
 ```html
-<div class="jn-upload"><label class="jn-upload__zone"><input class="jn-upload__input" type="file" accept="video/*" multiple=""><span class="jn-upload__label">Add videos</span><span class="jn-upload__hint">or drop them here</span></label></div>
+<div class="jn-upload"><label class="jn-upload__zone"><input class="jn-upload__input" type="file" accept="video/*" multiple=""><span class="jn-upload__label">Add videos</span> <span class="jn-upload__hint">or drop them here</span></label></div>
 ```
 
 ### Three files in different states
@@ -209,7 +210,7 @@ Every example is rendered by React, Vue and Svelte in `tests/parity.test.js` and
 ```
 
 ```html
-<div class="jn-upload"><label class="jn-upload__zone"><input class="jn-upload__input" type="file" multiple=""><span class="jn-upload__label">Add videos</span></label><ul class="jn-upload__list" aria-label="Files"><li class="jn-upload__file" data-state="uploading"><span class="jn-upload__name">clip.mp4</span><span class="jn-status jn-status--running">Uploading</span><span class="jn-upload__meta">12 MB · about 20 s left</span><div class="jn-progress" role="progressbar" aria-label="clip.mp4" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" style="--jn-progress:40%"><span class="jn-progress__fill"></span></div></li><li class="jn-upload__file" data-state="failed"><span class="jn-upload__name">intro.mov</span><span class="jn-status jn-status--failed">Failed</span><span class="jn-upload__meta">840 kB</span><p class="jn-upload__error">The connection dropped.</p><div class="jn-upload__actions"><button aria-label="Retry intro.mov" type="button" class="jn-button jn-button--quiet"><span class="jn-button__label">Retry</span></button></div></li><li class="jn-upload__file" data-state="done"><span class="jn-upload__name">talk.mp4</span><span class="jn-status jn-status--ok">Uploaded</span><span class="jn-upload__meta">3.0 GB</span></li></ul></div>
+<div class="jn-upload"><label class="jn-upload__zone"><input class="jn-upload__input" type="file" multiple=""><span class="jn-upload__label">Add videos</span> </label><ul class="jn-upload__list" aria-label="Files"><li class="jn-upload__file" data-state="uploading"><span class="jn-upload__name">clip.mp4</span><span class="jn-status jn-status--running">Uploading</span><span class="jn-upload__meta">12 MB · about 20 s left</span><div class="jn-progress" role="progressbar" aria-label="clip.mp4" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" style="--jn-progress:40%"><span class="jn-progress__fill"></span></div></li><li class="jn-upload__file" data-state="failed"><span class="jn-upload__name">intro.mov</span><span class="jn-status jn-status--failed">Failed</span><span class="jn-upload__meta">840 kB</span><p class="jn-upload__error">The connection dropped.</p><div class="jn-upload__actions"><button aria-label="Retry intro.mov" type="button" class="jn-button jn-button--quiet"><span class="jn-button__label">Retry</span></button></div></li><li class="jn-upload__file" data-state="done"><span class="jn-upload__name">talk.mp4</span><span class="jn-status jn-status--ok">Uploaded</span><span class="jn-upload__meta">3.0 GB</span></li></ul></div>
 ```
 
 ## Sources

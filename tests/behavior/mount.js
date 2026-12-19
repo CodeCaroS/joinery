@@ -18,9 +18,15 @@ export const decisions = (record, close) => ({
   onAdd: files => record("add", files.map(f => f.name).join(", ")),
   onRetry: id => record("retry", id),
   onRemove: id => record("remove", id),
+  onMore: () => record("more"),
 });
 
-function mountReact(name, { props, text }, record, target) {
+// An example's child is text or one element ({ tag, text }), e.g. the button a Tooltip describes.
+export const childHtml = child => `<${child.tag}${child.tag === "button" ? ' type="button"' : ""}>${child.text}</${child.tag}>`;
+const childAttrs = child => (child.tag === "button" ? { type: "button" } : {});
+const modelKey = state => ("checked" in state ? "checked" : "value");
+
+function mountReact(name, { props, text, child }, record, target) {
   let setOuter, current = props;
   function Harness() {
     const [state, setState] = useState(props);
@@ -31,10 +37,10 @@ function mountReact(name, { props, text }, record, target) {
       onClick: () => record("click"),
       onConfirm: () => { setState(s => ("open" in s ? { ...s, open: false } : s)); record("confirm"); },
       // React's TextField passes the input event; every other change passes the new value.
-      onChange: arg => { const value = arg?.target ? arg.target.value : arg; setState(s => ({ ...s, value })); record("change", value); },
+      onChange: arg => { const value = arg?.target ? arg.target.value : arg; setState(s => ({ ...s, [modelKey(s)]: value })); record("change", value); },
       onClose: () => { setState(s => ({ ...s, open: false })); record("close"); },
       ...decisions(record, () => setState(s => ({ ...s, open: false }))),
-    }, text);
+    }, child ? createElement(child.tag, childAttrs(child), child.text) : text);
   }
   const root = createRoot(target);
   act(() => root.render(createElement(Harness)));
@@ -45,21 +51,24 @@ function mountReact(name, { props, text }, record, target) {
   };
 }
 
-function mountVue(name, { props, text }, record, target) {
+function mountVue(name, { props, text, child }, record, target) {
   const state = reactive({ ...props });
   const app = createApp({
     render: () => {
       const p = { ...state };
       // Components with v-model take the value as modelValue.
-      if ("value" in p && Vue[name].props?.modelValue) { p.modelValue = p.value; delete p.value; }
+      const key = modelKey(p);
+      if (key in p && Vue[name].props?.modelValue) { p.modelValue = p[key]; delete p[key]; }
       return h(Vue[name], {
         ...p,
         onClick: () => record("click"),
         onConfirm: () => { if ("open" in state) state.open = false; record("confirm"); },
-        "onUpdate:modelValue": value => { state.value = value; record("change", value); },
+        "onUpdate:modelValue": value => { state[modelKey(state)] = value; record("change", value); },
         onClose: () => { state.open = false; record("close"); },
         ...decisions(record, () => { state.open = false; }),
-      }, text ? { default: () => text } : undefined);
+        // Components that emit a plain "change" (Pagination) rather than v-model.
+        ...([].concat(Vue[name].emits ?? []).includes("change") ? { onChange: value => record("change", value) } : {}),
+      }, child ? { default: () => h(child.tag, childAttrs(child), child.text) } : text ? { default: () => text } : undefined);
     },
   });
   app.mount(target);

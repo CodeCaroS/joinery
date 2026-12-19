@@ -1547,6 +1547,127 @@
       ]
     },
     {
+      "id": "empty-state",
+      "kind": "component",
+      "name": "EmptyState",
+      "status": "stable",
+      "summary": "What stands in an empty place: what is missing, why, and one way to fill it.",
+      "whenToUse": "A list, panel or screen with nothing in it yet, or no results for a search or filter.",
+      "whenNotToUse": "While content is still loading: show progress there instead, never \"No items\" before the answer is in.",
+      "css": [
+        "components/empty-state.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-empty",
+          "role": "Wrapper, left-aligned with the content it replaces."
+        },
+        {
+          "part": "jn-empty__title",
+          "role": "What is missing: \"No videos yet\", \"No results for clip\"."
+        },
+        {
+          "part": "jn-empty__text",
+          "role": "Why it is empty and how it fills, in one or two sentences."
+        },
+        {
+          "part": "jn-empty__actions",
+          "role": "At most one primary Button, optionally a quiet link to learn more."
+        }
+      ],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "description": "What is missing."
+        },
+        {
+          "name": "children / default slot",
+          "type": "content",
+          "description": "Why, and how it fills."
+        },
+        {
+          "name": "action",
+          "type": "content",
+          "description": "React: action prop, Vue: #action slot, Svelte: action snippet."
+        }
+      ],
+      "states": [
+        "empty",
+        "no results"
+      ],
+      "a11y": [
+        "Plain text, read in place. When it replaces a list after a filter, announce the count with a status message (LoadMore does) rather than moving focus."
+      ],
+      "rules": [
+        {
+          "text": "Say the system's status: an empty area without words makes people doubt the app works.",
+          "sources": [
+            "lexikon-empty-state",
+            "nng-empty-state"
+          ]
+        },
+        {
+          "text": "Teach in context: tell how the place gets filled (\"Star a video and it shows up here\").",
+          "sources": [
+            "lexikon-empty-state",
+            "nng-empty-state"
+          ]
+        },
+        {
+          "text": "Offer a direct way to the next task: one primary action, maybe a link to learn more.",
+          "sources": [
+            "lexikon-empty-state",
+            "nng-empty-state"
+          ]
+        },
+        {
+          "text": "Never show it while loading is still going on.",
+          "sources": [
+            "lexikon-empty-state",
+            "nng-empty-state"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "contains",
+          "target": "button",
+          "note": "One primary Button at most."
+        },
+        {
+          "type": "pairs-with",
+          "target": "long-lists",
+          "note": "What a list shows when it has no items or no matches."
+        },
+        {
+          "type": "pairs-with",
+          "target": "file-upload",
+          "note": "An empty queue can lead straight to adding files."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Nothing yet",
+          "props": {
+            "title": "No videos yet"
+          },
+          "text": "Add a TikTok link and the read text shows up here.",
+          "html": "<div class=\"jn-empty\"><p class=\"jn-empty__title\">No videos yet</p><p class=\"jn-empty__text\">Add a TikTok link and the read text shows up here.</p></div>"
+        }
+      ],
+      "file": "registry/components/empty-state.json",
+      "tokens": [
+        "space-2",
+        "space-5",
+        "text-l",
+        "weight-bold",
+        "leading-tight",
+        "color-quiet",
+        "space-3"
+      ]
+    },
+    {
       "id": "file-upload",
       "kind": "component",
       "name": "FileUpload",
@@ -1754,7 +1875,7 @@
             "hint": "or drop them here",
             "accept": "video/*"
           },
-          "html": "<div class=\"jn-upload\"><label class=\"jn-upload__zone\"><input class=\"jn-upload__input\" type=\"file\" accept=\"video/*\" multiple=\"\"><span class=\"jn-upload__label\">Add videos</span><span class=\"jn-upload__hint\">or drop them here</span></label></div>"
+          "html": "<div class=\"jn-upload\"><label class=\"jn-upload__zone\"><input class=\"jn-upload__input\" type=\"file\" accept=\"video/*\" multiple=\"\"><span class=\"jn-upload__label\">Add videos</span> <span class=\"jn-upload__hint\">or drop them here</span></label></div>"
         },
         {
           "name": "Three files in different states",
@@ -1784,7 +1905,7 @@
               }
             ]
           },
-          "html": "<div class=\"jn-upload\"><label class=\"jn-upload__zone\"><input class=\"jn-upload__input\" type=\"file\" multiple=\"\"><span class=\"jn-upload__label\">Add videos</span></label><ul class=\"jn-upload__list\" aria-label=\"Files\"><li class=\"jn-upload__file\" data-state=\"uploading\"><span class=\"jn-upload__name\">clip.mp4</span><span class=\"jn-status jn-status--running\">Uploading</span><span class=\"jn-upload__meta\">12 MB · about 20 s left</span><div class=\"jn-progress\" role=\"progressbar\" aria-label=\"clip.mp4\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"40\" style=\"--jn-progress:40%\"><span class=\"jn-progress__fill\"></span></div></li><li class=\"jn-upload__file\" data-state=\"failed\"><span class=\"jn-upload__name\">intro.mov</span><span class=\"jn-status jn-status--failed\">Failed</span><span class=\"jn-upload__meta\">840 kB</span><p class=\"jn-upload__error\">The connection dropped.</p><div class=\"jn-upload__actions\"><button aria-label=\"Retry intro.mov\" type=\"button\" class=\"jn-button jn-button--quiet\"><span class=\"jn-button__label\">Retry</span></button></div></li><li class=\"jn-upload__file\" data-state=\"done\"><span class=\"jn-upload__name\">talk.mp4</span><span class=\"jn-status jn-status--ok\">Uploaded</span><span class=\"jn-upload__meta\">3.0 GB</span></li></ul></div>"
+          "html": "<div class=\"jn-upload\"><label class=\"jn-upload__zone\"><input class=\"jn-upload__input\" type=\"file\" multiple=\"\"><span class=\"jn-upload__label\">Add videos</span> </label><ul class=\"jn-upload__list\" aria-label=\"Files\"><li class=\"jn-upload__file\" data-state=\"uploading\"><span class=\"jn-upload__name\">clip.mp4</span><span class=\"jn-status jn-status--running\">Uploading</span><span class=\"jn-upload__meta\">12 MB · about 20 s left</span><div class=\"jn-progress\" role=\"progressbar\" aria-label=\"clip.mp4\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"40\" style=\"--jn-progress:40%\"><span class=\"jn-progress__fill\"></span></div></li><li class=\"jn-upload__file\" data-state=\"failed\"><span class=\"jn-upload__name\">intro.mov</span><span class=\"jn-status jn-status--failed\">Failed</span><span class=\"jn-upload__meta\">840 kB</span><p class=\"jn-upload__error\">The connection dropped.</p><div class=\"jn-upload__actions\"><button aria-label=\"Retry intro.mov\" type=\"button\" class=\"jn-button jn-button--quiet\"><span class=\"jn-button__label\">Retry</span></button></div></li><li class=\"jn-upload__file\" data-state=\"done\"><span class=\"jn-upload__name\">talk.mp4</span><span class=\"jn-status jn-status--ok\">Uploaded</span><span class=\"jn-upload__meta\">3.0 GB</span></li></ul></div>"
         }
       ],
       "cssVars": [
@@ -1962,6 +2083,160 @@
         "motion-slow",
         "motion-press",
         "motion-hold"
+      ]
+    },
+    {
+      "id": "load-more",
+      "kind": "component",
+      "name": "LoadMore",
+      "status": "stable",
+      "summary": "How many items are shown, and a button for the next batch. Works with or without a known total.",
+      "whenToUse": "Lists people read on, where they decide when more comes; with cursor pagination when the data changes between loads.",
+      "whenNotToUse": "When people need to jump to a page or compare across pages: use Pagination.",
+      "css": [
+        "components/button.css",
+        "components/load-more.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-more",
+          "role": "Wrapper below the list."
+        },
+        {
+          "part": "jn-more__status",
+          "role": "role=status: \"Showing 20 of 134\", announced when the count changes."
+        },
+        {
+          "part": "jn-button__label",
+          "role": "The Button: \"Show 20 more\", loading while the batch comes."
+        }
+      ],
+      "props": [
+        {
+          "name": "shown",
+          "type": "number",
+          "default": "0",
+          "description": "Items shown so far."
+        },
+        {
+          "name": "total",
+          "type": "number",
+          "description": "All items, if the server knows (offset). Leave out for a cursor."
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "default": "20",
+          "description": "Batch size, named on the button."
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "default": "false",
+          "description": "The next batch is on its way."
+        },
+        {
+          "name": "done",
+          "type": "boolean",
+          "default": "false",
+          "description": "No more items (a cursor came back empty)."
+        },
+        {
+          "name": "texts",
+          "type": "object",
+          "description": "status, statusOpen, more, end, with {shown}, {total} and {step}."
+        }
+      ],
+      "events": [
+        {
+          "name": "more",
+          "description": "Asks for the next batch. React: onMore, Vue: @more, Svelte: onmore."
+        }
+      ],
+      "states": [
+        "more to load",
+        "loading",
+        "all shown"
+      ],
+      "a11y": [
+        "The count is a status message: screen readers hear \"Showing 40 of 134\" when the batch arrives, without losing their place.",
+        "The button keeps focus and width while loading (Button's loading state)."
+      ],
+      "rules": [
+        {
+          "text": "A load-more button is the middle way between pages and infinite scroll: the user decides when more comes.",
+          "sources": [
+            "lexikon-infinite-scroll"
+          ]
+        },
+        {
+          "text": "With changing data, load the next batch by cursor (after the last item seen), so nothing shows twice or goes missing.",
+          "sources": [
+            "lexikon-cursor-pagination",
+            "winand-no-offset"
+          ]
+        },
+        {
+          "text": "Say how many are shown and, if known, how many there are.",
+          "sources": []
+        }
+      ],
+      "relations": [
+        {
+          "type": "implements",
+          "target": "long-lists",
+          "note": "The load-more way; the feed variant adds role=feed and aria-busy on the list."
+        },
+        {
+          "type": "contains",
+          "target": "button",
+          "note": "A secondary Button with the loading state."
+        }
+      ],
+      "examples": [
+        {
+          "name": "20 of 134",
+          "props": {
+            "shown": 20,
+            "total": 134
+          },
+          "html": "<div class=\"jn-more\"><p class=\"jn-more__status\" role=\"status\">Showing 20 of 134</p><button type=\"button\" class=\"jn-button jn-button--secondary\"><span class=\"jn-button__label\">Show 20 more</span></button></div>"
+        },
+        {
+          "name": "All shown",
+          "props": {
+            "shown": 134,
+            "total": 134
+          },
+          "html": "<div class=\"jn-more\"><p class=\"jn-more__status\" role=\"status\">All 134 shown</p></div>"
+        },
+        {
+          "name": "Cursor, total unknown, loading",
+          "props": {
+            "shown": 40,
+            "loading": true
+          },
+          "html": "<div class=\"jn-more\"><p class=\"jn-more__status\" role=\"status\">Showing 40</p><button type=\"button\" class=\"jn-button jn-button--secondary\" aria-busy=\"true\"><span class=\"jn-button__label\">Show 20 more</span></button></div>"
+        }
+      ],
+      "file": "registry/components/load-more.json",
+      "tokens": [
+        "space-2",
+        "size-target",
+        "space-3",
+        "weight-bold",
+        "color-ink",
+        "radius-m",
+        "color-paper",
+        "motion-fast",
+        "motion-ease",
+        "color-soft",
+        "weight-regular",
+        "color-error",
+        "size-line",
+        "motion-slow",
+        "motion-press",
+        "color-quiet"
       ]
     },
     {
@@ -2151,6 +2426,146 @@
         "weight-bold",
         "radius-round",
         "color-accent"
+      ]
+    },
+    {
+      "id": "pagination",
+      "kind": "component",
+      "name": "Pagination",
+      "status": "stable",
+      "summary": "Previous, numbered pages with gaps, next. Links when pages have URLs, buttons otherwise.",
+      "whenToUse": "Lists people search or compare in, where jumping to a page or coming back to one matters (offset pagination).",
+      "whenNotToUse": "Feeds whose items change between loads: offsets shift and show doubles; use LoadMore with a cursor.",
+      "css": [
+        "components/pagination.css"
+      ],
+      "behavior": "packages/core/behaviors/pages.js",
+      "anatomy": [
+        {
+          "part": "jn-pagination",
+          "role": "<nav> named by texts.label (\"Pages\")."
+        },
+        {
+          "part": "jn-pagination__list",
+          "role": "<ul> of the steps."
+        },
+        {
+          "part": "jn-pagination__link",
+          "role": "A link (with href) or button; aria-current=\"page\" on the current one, aria-disabled where there is no previous or next."
+        },
+        {
+          "part": "jn-pagination__gap",
+          "role": "\"…\" where pages are left out; hidden from screen readers."
+        }
+      ],
+      "props": [
+        {
+          "name": "page",
+          "type": "number",
+          "default": "1",
+          "description": "The current page."
+        },
+        {
+          "name": "count",
+          "type": "number",
+          "default": "1",
+          "description": "Number of pages."
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "description": "URL template, e.g. \"?page={page}\". Without it the pages are buttons."
+        },
+        {
+          "name": "around",
+          "type": "number",
+          "default": "1",
+          "description": "Pages shown on each side of the current one."
+        },
+        {
+          "name": "texts",
+          "type": "object",
+          "description": "label, previous, next, page (\"Page {page}\")."
+        }
+      ],
+      "events": [
+        {
+          "name": "change",
+          "description": "Buttons only: the page number. React: onChange, Vue: @change, Svelte: onchange."
+        }
+      ],
+      "states": [
+        "first page",
+        "middle",
+        "last page"
+      ],
+      "a11y": [
+        "A named navigation landmark; the current page has aria-current=\"page\".",
+        "Each number is named \"Page n\", which contains its visible text.",
+        "Previous on the first page and Next on the last stay in place but are aria-disabled, so the layout doesn't jump."
+      ],
+      "rules": [
+        {
+          "text": "Numbered pages let people jump to a page and come back to it; a URL per page makes that bookmarkable.",
+          "sources": [
+            "lexikon-offset-pagination",
+            "lexikon-infinite-scroll"
+          ]
+        },
+        {
+          "text": "Show the first, the last and the pages around the current one, with a gap for the rest.",
+          "sources": []
+        },
+        {
+          "text": "Offsets shift when items are added in front, and large offsets get slow: for changing data use a cursor.",
+          "sources": [
+            "lexikon-cursor-pagination",
+            "winand-no-offset"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "implements",
+          "target": "long-lists",
+          "note": "The numbered-pages way."
+        },
+        {
+          "type": "alternative-to",
+          "target": "load-more",
+          "note": "Pages to find and compare; LoadMore to keep reading."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Page 5 of 10, as links",
+          "props": {
+            "page": 5,
+            "count": 10,
+            "href": "?page={page}"
+          },
+          "html": "<nav class=\"jn-pagination\" aria-label=\"Pages\"><ul class=\"jn-pagination__list\"><li><a class=\"jn-pagination__link\" rel=\"prev\" href=\"?page=4\">Previous</a></li><li><a class=\"jn-pagination__link\" aria-label=\"Page 1\" href=\"?page=1\">1</a></li><li><span class=\"jn-pagination__gap\" aria-hidden=\"true\">…</span></li><li><a class=\"jn-pagination__link\" aria-label=\"Page 4\" href=\"?page=4\">4</a></li><li><a class=\"jn-pagination__link\" aria-label=\"Page 5\" aria-current=\"page\" href=\"?page=5\">5</a></li><li><a class=\"jn-pagination__link\" aria-label=\"Page 6\" href=\"?page=6\">6</a></li><li><span class=\"jn-pagination__gap\" aria-hidden=\"true\">…</span></li><li><a class=\"jn-pagination__link\" aria-label=\"Page 10\" href=\"?page=10\">10</a></li><li><a class=\"jn-pagination__link\" rel=\"next\" href=\"?page=6\">Next</a></li></ul></nav>"
+        },
+        {
+          "name": "First of 3, as buttons",
+          "props": {
+            "page": 1,
+            "count": 3
+          },
+          "html": "<nav class=\"jn-pagination\" aria-label=\"Pages\"><ul class=\"jn-pagination__list\"><li><span class=\"jn-pagination__link\" role=\"link\" aria-disabled=\"true\">Previous</span></li><li><button class=\"jn-pagination__link\" aria-label=\"Page 1\" aria-current=\"page\" type=\"button\">1</button></li><li><button class=\"jn-pagination__link\" aria-label=\"Page 2\" type=\"button\">2</button></li><li><button class=\"jn-pagination__link\" aria-label=\"Page 3\" type=\"button\">3</button></li><li><button class=\"jn-pagination__link\" type=\"button\">Next</button></li></ul></nav>"
+        }
+      ],
+      "file": "registry/components/pagination.json",
+      "tokens": [
+        "space-1",
+        "size-target",
+        "space-2",
+        "radius-m",
+        "color-soft",
+        "weight-bold",
+        "size-line",
+        "color-accent",
+        "color-quiet"
       ]
     },
     {
@@ -2697,6 +3112,300 @@
         "color-ink",
         "color-error",
         "text-s"
+      ]
+    },
+    {
+      "id": "toggle-switch",
+      "kind": "component",
+      "name": "ToggleSwitch",
+      "status": "stable",
+      "summary": "An on/off switch for a setting that applies at once. The label says what is on.",
+      "whenToUse": "Settings with two opposite states that take effect immediately, without Save.",
+      "whenNotToUse": "Choices sent later with a form: use a checkbox. More than two options: SegmentedControl or radio buttons.",
+      "model": "checked",
+      "css": [
+        "components/toggle-switch.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-switch",
+          "role": "<button role=\"switch\"> with aria-checked; the whole row is the target."
+        },
+        {
+          "part": "jn-switch__label",
+          "role": "What is on: \"Autoplay videos\". Never a question."
+        },
+        {
+          "part": "jn-switch__track",
+          "role": "Decorative: outlined when off, filled with the accent when on."
+        },
+        {
+          "part": "jn-switch__thumb",
+          "role": "Decorative: left when off, right when on (mirrored in right-to-left)."
+        }
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "What is on."
+        },
+        {
+          "name": "checked",
+          "type": "boolean",
+          "default": "false",
+          "description": "React and Svelte: checked (bindable in Svelte). Vue: v-model."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "aria-disabled: stays focusable so the reason can be read."
+        }
+      ],
+      "events": [
+        {
+          "name": "change",
+          "description": "With the new boolean. React: onChange, Vue: update:modelValue, Svelte: onchange."
+        }
+      ],
+      "states": [
+        "off",
+        "on",
+        "disabled"
+      ],
+      "cssVars": [
+        {
+          "name": "switch-thumb",
+          "description": "Thumb size, derived from the small target size."
+        }
+      ],
+      "a11y": [
+        "role=switch with aria-checked, named by its visible label (APG switch pattern).",
+        "A native button: Tab reaches it, Space and Enter toggle it.",
+        "On and off differ by position and fill, not by color alone."
+      ],
+      "rules": [
+        {
+          "text": "A switch acts at once. If a change only applies after Save or Submit, it is a checkbox.",
+          "sources": [
+            "lexikon-toggle-switch",
+            "nng-toggle"
+          ]
+        },
+        {
+          "text": "The label says what happens when it is on; read it aloud with \"on\" or \"off\" after it to test. No questions.",
+          "sources": [
+            "lexikon-toggle-switch",
+            "nng-toggle"
+          ]
+        },
+        {
+          "text": "Keep switches apart from fields that need a Save button, and use them the same way everywhere.",
+          "sources": [
+            "lexikon-toggle-switch",
+            "nng-toggle"
+          ]
+        },
+        {
+          "text": "Use role=switch with aria-checked on a button.",
+          "sources": [
+            "apg-switch"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "alternative-to",
+          "target": "segmented-control",
+          "note": "SegmentedControl when both states need a name of their own (plain / blue); a switch for on and off."
+        },
+        {
+          "type": "pairs-with",
+          "target": "text-field",
+          "note": "In settings: switches act at once, text fields often need Save; keep the two groups apart."
+        }
+      ],
+      "examples": [
+        {
+          "name": "On",
+          "props": {
+            "label": "Autoplay videos",
+            "checked": true
+          },
+          "html": "<button type=\"button\" role=\"switch\" class=\"jn-switch\" aria-checked=\"true\"><span class=\"jn-switch__label\">Autoplay videos</span><span class=\"jn-switch__track\" aria-hidden=\"true\"><span class=\"jn-switch__thumb\"></span></span></button>"
+        },
+        {
+          "name": "Off and disabled",
+          "props": {
+            "label": "Sync over mobile data",
+            "disabled": true
+          },
+          "html": "<button type=\"button\" role=\"switch\" class=\"jn-switch\" aria-checked=\"false\" aria-disabled=\"true\"><span class=\"jn-switch__label\">Sync over mobile data</span><span class=\"jn-switch__track\" aria-hidden=\"true\"><span class=\"jn-switch__thumb\"></span></span></button>"
+        }
+      ],
+      "file": "registry/components/toggle-switch.json",
+      "tokens": [
+        "size-target-min",
+        "space-1",
+        "space-3",
+        "size-target",
+        "space-6",
+        "color-quiet",
+        "radius-round",
+        "color-paper",
+        "motion-fast",
+        "motion-ease",
+        "color-accent",
+        "color-on-accent"
+      ]
+    },
+    {
+      "id": "tooltip",
+      "kind": "component",
+      "name": "Tooltip",
+      "status": "stable",
+      "summary": "A short label above its trigger, with the shortcut if there is one. The first waits, the following ones come at once.",
+      "whenToUse": "Naming an icon-only button, or showing the shortcut of a toolbar action.",
+      "whenNotToUse": "Anything the user needs to finish the task: touch screens have no hover. Long text, links or buttons inside: use a Disclosure or a Dialog.",
+      "css": [
+        "keyboard.css",
+        "components/tooltip.css"
+      ],
+      "behavior": "packages/core/behaviors/tooltip.js",
+      "anatomy": [
+        {
+          "part": "jn-tooltip",
+          "role": "Wrapper around exactly one focusable trigger. data-open while shown, data-instant when it skipped the delay."
+        },
+        {
+          "part": "jn-tooltip__bubble",
+          "role": "role=tooltip; the trigger's aria-describedby points at it. Never focusable, never holds controls."
+        },
+        {
+          "part": "jn-kbd",
+          "role": "The shortcut, formatted per platform; the trigger gets aria-keyshortcuts."
+        }
+      ],
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Required; the bubble's id, set as the trigger's aria-describedby."
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "description": "The label. A few words."
+        },
+        {
+          "name": "shortcut",
+          "type": "string",
+          "description": "Optional, written with Mod, e.g. \"Mod+C\"."
+        },
+        {
+          "name": "apple",
+          "type": "boolean",
+          "description": "Format the shortcut for Apple platforms. Detected when left out."
+        },
+        {
+          "name": "delay",
+          "type": "number (ms)",
+          "default": "700",
+          "description": "Wait before the first tooltip on hover."
+        },
+        {
+          "name": "skip",
+          "type": "number (ms)",
+          "default": "300",
+          "description": "How long after one closes the next comes without delay and animation."
+        },
+        {
+          "name": "children / default slot",
+          "type": "content",
+          "description": "The trigger: one button or link."
+        }
+      ],
+      "states": [
+        "hidden",
+        "open",
+        "open instantly"
+      ],
+      "a11y": [
+        "The bubble describes the trigger (aria-describedby); an icon-only trigger still needs its own aria-label.",
+        "Keyboard focus shows it at once, Escape hides it without moving focus.",
+        "The shortcut is announced through aria-keyshortcuts, the visible key is aria-hidden."
+      ],
+      "rules": [
+        {
+          "text": "The first tooltip waits (700 ms); for 300 ms after one closes, the next opens without delay and without animation, so moving along a toolbar feels fast.",
+          "sources": [
+            "lexikon-tooltip-skip-delay",
+            "radix-tooltip"
+          ]
+        },
+        {
+          "text": "It enters from --jn-motion-enter with a fade, like every appearing surface.",
+          "sources": [
+            "lexikon-scale-from-097"
+          ]
+        },
+        {
+          "text": "Show the shortcut in the tooltip, also on keyboard focus, not only on hover.",
+          "sources": [
+            "lexikon-shortcut-hints",
+            "nng-accelerators"
+          ]
+        },
+        {
+          "text": "Never the only place for essential information: touch has no hover.",
+          "sources": [
+            "lexikon-shortcut-hints"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "pairs-with",
+          "target": "button",
+          "note": "Mostly around a quiet or icon-only Button."
+        },
+        {
+          "type": "pairs-with",
+          "target": "command-menu",
+          "note": "Both teach shortcuts: the tooltip where the action lives, the menu for all of them."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Around a button, with a shortcut",
+          "props": {
+            "id": "copy-tip",
+            "text": "Copy link",
+            "shortcut": "Mod+C",
+            "apple": false
+          },
+          "child": {
+            "tag": "button",
+            "text": "Copy"
+          },
+          "html": "<span class=\"jn-tooltip\"><button type=\"button\">Copy</button><span class=\"jn-tooltip__bubble\" id=\"copy-tip\" role=\"tooltip\" data-keyshortcuts=\"Control+C\">Copy link<kbd class=\"jn-kbd\" aria-hidden=\"true\">Ctrl+C</kbd></span></span>"
+        }
+      ],
+      "file": "registry/components/tooltip.json",
+      "tokens": [
+        "text-s",
+        "weight-bold",
+        "color-quiet",
+        "space-2",
+        "space-1",
+        "leading-tight",
+        "color-ink",
+        "color-paper",
+        "radius-s",
+        "motion-enter",
+        "motion-fast",
+        "motion-ease"
       ]
     },
     {
@@ -3669,6 +4378,104 @@
       "declared": false
     },
     {
+      "from": "empty-state",
+      "to": "button",
+      "type": "contains",
+      "note": "One primary Button at most.",
+      "declared": true
+    },
+    {
+      "from": "button",
+      "to": "empty-state",
+      "type": "contained-in",
+      "note": "One primary Button at most.",
+      "declared": false
+    },
+    {
+      "from": "empty-state",
+      "to": "long-lists",
+      "type": "pairs-with",
+      "note": "What a list shows when it has no items or no matches.",
+      "declared": true
+    },
+    {
+      "from": "long-lists",
+      "to": "empty-state",
+      "type": "pairs-with",
+      "note": "What a list shows when it has no items or no matches.",
+      "declared": false
+    },
+    {
+      "from": "empty-state",
+      "to": "file-upload",
+      "type": "pairs-with",
+      "note": "An empty queue can lead straight to adding files.",
+      "declared": true
+    },
+    {
+      "from": "file-upload",
+      "to": "empty-state",
+      "type": "pairs-with",
+      "note": "An empty queue can lead straight to adding files.",
+      "declared": false
+    },
+    {
+      "from": "empty-state",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "empty-state",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "empty-state",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-quiet",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "empty-state",
+      "type": "used-by",
+      "note": "color-quiet",
+      "declared": false
+    },
+    {
+      "from": "empty-state",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-2, space-5, space-3",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "empty-state",
+      "type": "used-by",
+      "note": "space-2, space-5, space-3",
+      "declared": false
+    },
+    {
+      "from": "empty-state",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "text-l, weight-bold, leading-tight",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "empty-state",
+      "type": "used-by",
+      "note": "text-l, weight-bold, leading-tight",
+      "declared": false
+    },
+    {
       "from": "file-upload",
       "to": "progress-line",
       "type": "contains",
@@ -3977,6 +4784,132 @@
       "declared": false
     },
     {
+      "from": "load-more",
+      "to": "long-lists",
+      "type": "implements",
+      "note": "The load-more way; the feed variant adds role=feed and aria-busy on the list.",
+      "declared": true
+    },
+    {
+      "from": "long-lists",
+      "to": "load-more",
+      "type": "implemented-by",
+      "note": "The load-more way; the feed variant adds role=feed and aria-busy on the list.",
+      "declared": false
+    },
+    {
+      "from": "load-more",
+      "to": "button",
+      "type": "contains",
+      "note": "A secondary Button with the loading state.",
+      "declared": true
+    },
+    {
+      "from": "button",
+      "to": "load-more",
+      "type": "contained-in",
+      "note": "A secondary Button with the loading state.",
+      "declared": false
+    },
+    {
+      "from": "load-more",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "load-more",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "load-more",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-ink, color-paper, color-soft, color-error, color-quiet",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "load-more",
+      "type": "used-by",
+      "note": "color-ink, color-paper, color-soft, color-error, color-quiet",
+      "declared": false
+    },
+    {
+      "from": "load-more",
+      "to": "motion",
+      "type": "uses-foundation",
+      "note": "motion-fast, motion-ease, motion-slow, motion-press",
+      "declared": false
+    },
+    {
+      "from": "motion",
+      "to": "load-more",
+      "type": "used-by",
+      "note": "motion-fast, motion-ease, motion-slow, motion-press",
+      "declared": false
+    },
+    {
+      "from": "load-more",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-m",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "load-more",
+      "type": "used-by",
+      "note": "radius-m",
+      "declared": false
+    },
+    {
+      "from": "load-more",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-target, size-line",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "load-more",
+      "type": "used-by",
+      "note": "size-target, size-line",
+      "declared": false
+    },
+    {
+      "from": "load-more",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-2, space-3",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "load-more",
+      "type": "used-by",
+      "note": "space-2, space-3",
+      "declared": false
+    },
+    {
+      "from": "load-more",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "weight-bold, weight-regular",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "load-more",
+      "type": "used-by",
+      "note": "weight-bold, weight-regular",
+      "declared": false
+    },
+    {
       "from": "mark",
       "to": "base",
       "type": "uses-foundation",
@@ -4114,6 +5047,118 @@
       "to": "nav-rail",
       "type": "used-by",
       "note": "text-s, weight-bold",
+      "declared": false
+    },
+    {
+      "from": "pagination",
+      "to": "long-lists",
+      "type": "implements",
+      "note": "The numbered-pages way.",
+      "declared": true
+    },
+    {
+      "from": "long-lists",
+      "to": "pagination",
+      "type": "implemented-by",
+      "note": "The numbered-pages way.",
+      "declared": false
+    },
+    {
+      "from": "pagination",
+      "to": "load-more",
+      "type": "alternative-to",
+      "note": "Pages to find and compare; LoadMore to keep reading.",
+      "declared": true
+    },
+    {
+      "from": "load-more",
+      "to": "pagination",
+      "type": "alternative-to",
+      "note": "Pages to find and compare; LoadMore to keep reading.",
+      "declared": false
+    },
+    {
+      "from": "pagination",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "pagination",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "pagination",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-soft, color-accent, color-quiet",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "pagination",
+      "type": "used-by",
+      "note": "color-soft, color-accent, color-quiet",
+      "declared": false
+    },
+    {
+      "from": "pagination",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-m",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "pagination",
+      "type": "used-by",
+      "note": "radius-m",
+      "declared": false
+    },
+    {
+      "from": "pagination",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-target, size-line",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "pagination",
+      "type": "used-by",
+      "note": "size-target, size-line",
+      "declared": false
+    },
+    {
+      "from": "pagination",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-1, space-2",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "pagination",
+      "type": "used-by",
+      "note": "space-1, space-2",
+      "declared": false
+    },
+    {
+      "from": "pagination",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "weight-bold",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "pagination",
+      "type": "used-by",
+      "note": "weight-bold",
       "declared": false
     },
     {
@@ -4548,6 +5593,230 @@
       "to": "text-field",
       "type": "used-by",
       "note": "weight-bold, text-m, text-s",
+      "declared": false
+    },
+    {
+      "from": "toggle-switch",
+      "to": "segmented-control",
+      "type": "alternative-to",
+      "note": "SegmentedControl when both states need a name of their own (plain / blue); a switch for on and off.",
+      "declared": true
+    },
+    {
+      "from": "segmented-control",
+      "to": "toggle-switch",
+      "type": "alternative-to",
+      "note": "SegmentedControl when both states need a name of their own (plain / blue); a switch for on and off.",
+      "declared": false
+    },
+    {
+      "from": "toggle-switch",
+      "to": "text-field",
+      "type": "pairs-with",
+      "note": "In settings: switches act at once, text fields often need Save; keep the two groups apart.",
+      "declared": true
+    },
+    {
+      "from": "text-field",
+      "to": "toggle-switch",
+      "type": "pairs-with",
+      "note": "In settings: switches act at once, text fields often need Save; keep the two groups apart.",
+      "declared": false
+    },
+    {
+      "from": "toggle-switch",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "toggle-switch",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "toggle-switch",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-quiet, color-paper, color-accent, color-on-accent",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "toggle-switch",
+      "type": "used-by",
+      "note": "color-quiet, color-paper, color-accent, color-on-accent",
+      "declared": false
+    },
+    {
+      "from": "toggle-switch",
+      "to": "motion",
+      "type": "uses-foundation",
+      "note": "motion-fast, motion-ease",
+      "declared": false
+    },
+    {
+      "from": "motion",
+      "to": "toggle-switch",
+      "type": "used-by",
+      "note": "motion-fast, motion-ease",
+      "declared": false
+    },
+    {
+      "from": "toggle-switch",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-round",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "toggle-switch",
+      "type": "used-by",
+      "note": "radius-round",
+      "declared": false
+    },
+    {
+      "from": "toggle-switch",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-target-min, size-target",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "toggle-switch",
+      "type": "used-by",
+      "note": "size-target-min, size-target",
+      "declared": false
+    },
+    {
+      "from": "toggle-switch",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-1, space-3, space-6",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "toggle-switch",
+      "type": "used-by",
+      "note": "space-1, space-3, space-6",
+      "declared": false
+    },
+    {
+      "from": "tooltip",
+      "to": "button",
+      "type": "pairs-with",
+      "note": "Mostly around a quiet or icon-only Button.",
+      "declared": true
+    },
+    {
+      "from": "button",
+      "to": "tooltip",
+      "type": "pairs-with",
+      "note": "Mostly around a quiet or icon-only Button.",
+      "declared": false
+    },
+    {
+      "from": "tooltip",
+      "to": "command-menu",
+      "type": "pairs-with",
+      "note": "Both teach shortcuts: the tooltip where the action lives, the menu for all of them.",
+      "declared": true
+    },
+    {
+      "from": "command-menu",
+      "to": "tooltip",
+      "type": "pairs-with",
+      "note": "Both teach shortcuts: the tooltip where the action lives, the menu for all of them.",
+      "declared": false
+    },
+    {
+      "from": "tooltip",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "tooltip",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "tooltip",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-quiet, color-ink, color-paper",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "tooltip",
+      "type": "used-by",
+      "note": "color-quiet, color-ink, color-paper",
+      "declared": false
+    },
+    {
+      "from": "tooltip",
+      "to": "motion",
+      "type": "uses-foundation",
+      "note": "motion-enter, motion-fast, motion-ease",
+      "declared": false
+    },
+    {
+      "from": "motion",
+      "to": "tooltip",
+      "type": "used-by",
+      "note": "motion-enter, motion-fast, motion-ease",
+      "declared": false
+    },
+    {
+      "from": "tooltip",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-s",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "tooltip",
+      "type": "used-by",
+      "note": "radius-s",
+      "declared": false
+    },
+    {
+      "from": "tooltip",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-2, space-1",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "tooltip",
+      "type": "used-by",
+      "note": "space-2, space-1",
+      "declared": false
+    },
+    {
+      "from": "tooltip",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "text-s, weight-bold, leading-tight",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "tooltip",
+      "type": "used-by",
+      "note": "text-s, weight-bold, leading-tight",
       "declared": false
     },
     {
@@ -5482,6 +6751,51 @@
       "kind": "docs",
       "title": "Nielsen Norman Group: Skeleton Screens 101 (progress bars for uploads and long waits)",
       "url": "https://www.nngroup.com/articles/skeleton-screens/"
+    },
+    "lexikon-tooltip-skip-delay": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Tooltip Skip Delay, after Radix UI",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Tooltip%20Skip%20Delay.md"
+    },
+    "radix-tooltip": {
+      "kind": "docs",
+      "title": "Radix UI: Tooltip (delayDuration 700 ms, skipDelayDuration 300 ms)",
+      "url": "https://www.radix-ui.com/primitives/docs/components/tooltip"
+    },
+    "lexikon-toggle-switch": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Toggle Switch, after Nielsen Norman Group",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Toggle%20Switch.md"
+    },
+    "nng-toggle": {
+      "kind": "docs",
+      "title": "Nielsen Norman Group: Toggle-Switch Guidelines",
+      "url": "https://www.nngroup.com/articles/toggle-switch-guidelines/"
+    },
+    "apg-switch": {
+      "kind": "docs",
+      "title": "WAI-ARIA Authoring Practices: Switch pattern (role=switch, aria-checked)",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/switch/"
+    },
+    "lexikon-empty-state": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Empty State, after Nielsen Norman Group",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Empty%20State.md"
+    },
+    "nng-empty-state": {
+      "kind": "docs",
+      "title": "Nielsen Norman Group: Designing Empty States in Complex Applications: 3 Guidelines",
+      "url": "https://www.nngroup.com/articles/empty-state-interface-design/"
+    },
+    "lexikon-cursor-pagination": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Cursor-Pagination (keyset pagination), after Markus Winand",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/API%20und%20Kommunikation/Cursor-Pagination.md"
+    },
+    "winand-no-offset": {
+      "kind": "docs",
+      "title": "Markus Winand: We need tool support for keyset pagination (use-the-index-luke.com/no-offset)",
+      "url": "https://use-the-index-luke.com/no-offset"
     }
   }
 }

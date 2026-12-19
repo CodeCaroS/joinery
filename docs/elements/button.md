@@ -68,9 +68,12 @@ Source files: [react](../../packages/react/src/Button.jsx), [vue](../../packages
 
 - is used inside [ConfirmDialog](confirm-dialog.md): A secondary Button for the safe outcome, a danger Button for the risky one.
 - is used inside [Dialog](dialog.md): Actions in the footer are Buttons; at most one primary.
+- is used inside [EmptyState](empty-state.md): One primary Button at most.
 - is used inside [FileUpload](file-upload.md): Quiet buttons for Retry and Remove.
 - is extended by [HoldButton](hold-button.md): Uses the danger variant of Button and adds the hold behavior.
+- is used inside [LoadMore](load-more.md): A secondary Button with the loading state.
 - pairs with [TextField](text-field.md): The submit button sits below the last field, left aligned with it.
+- pairs with [Tooltip](tooltip.md): Mostly around a quiet or icon-only Button.
 - is constrained by [Instant feedback](instant-feedback.md): Loading buttons keep their width and show the line.
 - is constrained by [Long lists](long-lists.md): Load more is a secondary Button that names the count: "Show 20 more".
 - is constrained by [One primary action](one-primary-action.md)

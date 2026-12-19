@@ -80,6 +80,7 @@ Source files: [react](../../packages/react/src/CommandMenu.jsx), [vue](../../pac
 
 - extends [Dialog](dialog.md): Same native modal and backdrop; replaces title and footer with the search field, the list and a key hint.
 - implements [Instant feedback](instant-feedback.md): The list filters on every keystroke.
+- pairs with [Tooltip](tooltip.md): Both teach shortcuts: the tooltip where the action lives, the menu for all of them.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-paper`, `--jn-color-ink`, `--jn-color-quiet`, `--jn-color-soft`, `--jn-color-accent`
 - uses foundation [Focus](focus.md) via `--jn-focus-width`

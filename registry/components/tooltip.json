@@ -1,0 +1,133 @@
+{
+  "id": "tooltip",
+  "kind": "component",
+  "name": "Tooltip",
+  "status": "stable",
+  "summary": "A short label above its trigger, with the shortcut if there is one. The first waits, the following ones come at once.",
+  "whenToUse": "Naming an icon-only button, or showing the shortcut of a toolbar action.",
+  "whenNotToUse": "Anything the user needs to finish the task: touch screens have no hover. Long text, links or buttons inside: use a Disclosure or a Dialog.",
+  "css": [
+    "keyboard.css",
+    "components/tooltip.css"
+  ],
+  "behavior": "packages/core/behaviors/tooltip.js",
+  "anatomy": [
+    {
+      "part": "jn-tooltip",
+      "role": "Wrapper around exactly one focusable trigger. data-open while shown, data-instant when it skipped the delay."
+    },
+    {
+      "part": "jn-tooltip__bubble",
+      "role": "role=tooltip; the trigger's aria-describedby points at it. Never focusable, never holds controls."
+    },
+    {
+      "part": "jn-kbd",
+      "role": "The shortcut, formatted per platform; the trigger gets aria-keyshortcuts."
+    }
+  ],
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "description": "Required; the bubble's id, set as the trigger's aria-describedby."
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "description": "The label. A few words."
+    },
+    {
+      "name": "shortcut",
+      "type": "string",
+      "description": "Optional, written with Mod, e.g. \"Mod+C\"."
+    },
+    {
+      "name": "apple",
+      "type": "boolean",
+      "description": "Format the shortcut for Apple platforms. Detected when left out."
+    },
+    {
+      "name": "delay",
+      "type": "number (ms)",
+      "default": "700",
+      "description": "Wait before the first tooltip on hover."
+    },
+    {
+      "name": "skip",
+      "type": "number (ms)",
+      "default": "300",
+      "description": "How long after one closes the next comes without delay and animation."
+    },
+    {
+      "name": "children / default slot",
+      "type": "content",
+      "description": "The trigger: one button or link."
+    }
+  ],
+  "states": [
+    "hidden",
+    "open",
+    "open instantly"
+  ],
+  "a11y": [
+    "The bubble describes the trigger (aria-describedby); an icon-only trigger still needs its own aria-label.",
+    "Keyboard focus shows it at once, Escape hides it without moving focus.",
+    "The shortcut is announced through aria-keyshortcuts, the visible key is aria-hidden."
+  ],
+  "rules": [
+    {
+      "text": "The first tooltip waits (700 ms); for 300 ms after one closes, the next opens without delay and without animation, so moving along a toolbar feels fast.",
+      "sources": [
+        "lexikon-tooltip-skip-delay",
+        "radix-tooltip"
+      ]
+    },
+    {
+      "text": "It enters from --jn-motion-enter with a fade, like every appearing surface.",
+      "sources": [
+        "lexikon-scale-from-097"
+      ]
+    },
+    {
+      "text": "Show the shortcut in the tooltip, also on keyboard focus, not only on hover.",
+      "sources": [
+        "lexikon-shortcut-hints",
+        "nng-accelerators"
+      ]
+    },
+    {
+      "text": "Never the only place for essential information: touch has no hover.",
+      "sources": [
+        "lexikon-shortcut-hints"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "pairs-with",
+      "target": "button",
+      "note": "Mostly around a quiet or icon-only Button."
+    },
+    {
+      "type": "pairs-with",
+      "target": "command-menu",
+      "note": "Both teach shortcuts: the tooltip where the action lives, the menu for all of them."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Around a button, with a shortcut",
+      "props": {
+        "id": "copy-tip",
+        "text": "Copy link",
+        "shortcut": "Mod+C",
+        "apple": false
+      },
+      "child": {
+        "tag": "button",
+        "text": "Copy"
+      },
+      "html": "<span class=\"jn-tooltip\"><button type=\"button\">Copy</button><span class=\"jn-tooltip__bubble\" id=\"copy-tip\" role=\"tooltip\" data-keyshortcuts=\"Control+C\">Copy link<kbd class=\"jn-kbd\" aria-hidden=\"true\">Ctrl+C</kbd></span></span>"
+    }
+  ]
+}

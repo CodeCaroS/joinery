@@ -26,15 +26,20 @@ flowchart LR
     confirm_dialog[ConfirmDialog]
     dialog[Dialog]
     disclosure[Disclosure]
+    empty_state[EmptyState]
     file_upload[FileUpload]
     hold_button[HoldButton]
+    load_more[LoadMore]
     mark[Mark]
     nav_rail[NavRail]
+    pagination[Pagination]
     progress_line[ProgressLine]
     segmented_control[SegmentedControl]
     stat_tile[StatTile]
     status_tag[StatusTag]
     text_field[TextField]
+    toggle_switch[ToggleSwitch]
+    tooltip[Tooltip]
   end
   subgraph patterns
     hold_to_confirm{{Hold to confirm}}
@@ -61,6 +66,9 @@ flowchart LR
   confirm_dialog -- alternative-to --> hold_button
   confirm_dialog -- alternative-to --> undo
   dialog -- contains --> button
+  empty_state -- contains --> button
+  empty_state -- pairs-with --> long_lists
+  empty_state -- pairs-with --> file_upload
   file_upload -- contains --> progress_line
   file_upload -- contains --> status_tag
   file_upload -- contains --> button
@@ -68,10 +76,18 @@ flowchart LR
   hold_button -- extends --> button
   hold_button -- implements --> hold_to_confirm
   hold_button -- alternative-to --> dialog
+  load_more -- implements --> long_lists
+  load_more -- contains --> button
   nav_rail -- implements --> navigation_rail
+  pagination -- implements --> long_lists
+  pagination -- alternative-to --> load_more
   stat_tile -- pairs-with --> mark
   status_tag -- pairs-with --> progress_line
   text_field -- pairs-with --> button
+  toggle_switch -- alternative-to --> segmented_control
+  toggle_switch -- pairs-with --> text_field
+  tooltip -- pairs-with --> button
+  tooltip -- pairs-with --> command_menu
   hold_to_confirm -- alternative-to --> undo
   instant_feedback -- constrains --> progress_line
   instant_feedback -- constrains --> button
@@ -110,6 +126,9 @@ flowchart LR
   disclosure -.-> sizing
   disclosure -.-> space
   disclosure -.-> typography
+  empty_state -.-> color
+  empty_state -.-> space
+  empty_state -.-> typography
   file_upload -.-> color
   file_upload -.-> focus
   file_upload -.-> motion
@@ -123,6 +142,12 @@ flowchart LR
   hold_button -.-> sizing
   hold_button -.-> space
   hold_button -.-> typography
+  load_more -.-> color
+  load_more -.-> motion
+  load_more -.-> radius
+  load_more -.-> sizing
+  load_more -.-> space
+  load_more -.-> typography
   mark -.-> color
   mark -.-> radius
   nav_rail -.-> color
@@ -130,6 +155,11 @@ flowchart LR
   nav_rail -.-> sizing
   nav_rail -.-> space
   nav_rail -.-> typography
+  pagination -.-> color
+  pagination -.-> radius
+  pagination -.-> sizing
+  pagination -.-> space
+  pagination -.-> typography
   progress_line -.-> color
   progress_line -.-> motion
   progress_line -.-> radius
@@ -153,6 +183,16 @@ flowchart LR
   text_field -.-> sizing
   text_field -.-> space
   text_field -.-> typography
+  toggle_switch -.-> color
+  toggle_switch -.-> motion
+  toggle_switch -.-> radius
+  toggle_switch -.-> sizing
+  toggle_switch -.-> space
+  tooltip -.-> color
+  tooltip -.-> motion
+  tooltip -.-> radius
+  tooltip -.-> space
+  tooltip -.-> typography
 ```
 
 Solid arrows are declared relations, dotted ones are token use. Every component also uses [Base](elements/base.md).
@@ -189,6 +229,9 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [ConfirmDialog](elements/confirm-dialog.md) | alternative-to | [HoldButton](elements/hold-button.md) | HoldButton when one rare destructive button needs friction without a dialog; ConfirmDialog when the consequence needs words. |
 | [ConfirmDialog](elements/confirm-dialog.md) | alternative-to | [Undo instead of asking](elements/undo.md) | Undo instead of asking for anything frequent or reversible; keep Undo after a confirmation too. |
 | [Dialog](elements/dialog.md) | contains | [Button](elements/button.md) | Actions in the footer are Buttons; at most one primary. |
+| [EmptyState](elements/empty-state.md) | contains | [Button](elements/button.md) | One primary Button at most. |
+| [EmptyState](elements/empty-state.md) | pairs-with | [Long lists](elements/long-lists.md) | What a list shows when it has no items or no matches. |
+| [EmptyState](elements/empty-state.md) | pairs-with | [FileUpload](elements/file-upload.md) | An empty queue can lead straight to adding files. |
 | [FileUpload](elements/file-upload.md) | contains | [ProgressLine](elements/progress-line.md) | One per uploading file, named by the file name. |
 | [FileUpload](elements/file-upload.md) | contains | [StatusTag](elements/status-tag.md) | The file's state as a word. |
 | [FileUpload](elements/file-upload.md) | contains | [Button](elements/button.md) | Quiet buttons for Retry and Remove. |
@@ -196,10 +239,18 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [HoldButton](elements/hold-button.md) | extends | [Button](elements/button.md) | Uses the danger variant of Button and adds the hold behavior. |
 | [HoldButton](elements/hold-button.md) | implements | [Hold to confirm](elements/hold-to-confirm.md) |  |
 | [HoldButton](elements/hold-button.md) | alternative-to | [Dialog](elements/dialog.md) | A confirmation dialog interrupts everyone who triggers the action; holding only asks for a deliberate gesture. Use the dialog when the user must read something before deciding. |
+| [LoadMore](elements/load-more.md) | implements | [Long lists](elements/long-lists.md) | The load-more way; the feed variant adds role=feed and aria-busy on the list. |
+| [LoadMore](elements/load-more.md) | contains | [Button](elements/button.md) | A secondary Button with the loading state. |
 | [NavRail](elements/nav-rail.md) | implements | [Navigation rail](elements/navigation-rail.md) |  |
+| [Pagination](elements/pagination.md) | implements | [Long lists](elements/long-lists.md) | The numbered-pages way. |
+| [Pagination](elements/pagination.md) | alternative-to | [LoadMore](elements/load-more.md) | Pages to find and compare; LoadMore to keep reading. |
 | [StatTile](elements/stat-tile.md) | pairs-with | [Mark](elements/mark.md) | A flagged tile uses the marker color as its bottom edge: the same meaning as Mark, so never flag a tile and mark text on the same screen for different reasons. |
 | [StatusTag](elements/status-tag.md) | pairs-with | [ProgressLine](elements/progress-line.md) | The tag names the state of one item; the line shows progress of the whole set. |
 | [TextField](elements/text-field.md) | pairs-with | [Button](elements/button.md) | The submit button sits below the last field, left aligned with it. |
+| [ToggleSwitch](elements/toggle-switch.md) | alternative-to | [SegmentedControl](elements/segmented-control.md) | SegmentedControl when both states need a name of their own (plain / blue); a switch for on and off. |
+| [ToggleSwitch](elements/toggle-switch.md) | pairs-with | [TextField](elements/text-field.md) | In settings: switches act at once, text fields often need Save; keep the two groups apart. |
+| [Tooltip](elements/tooltip.md) | pairs-with | [Button](elements/button.md) | Mostly around a quiet or icon-only Button. |
+| [Tooltip](elements/tooltip.md) | pairs-with | [CommandMenu](elements/command-menu.md) | Both teach shortcuts: the tooltip where the action lives, the menu for all of them. |
 | [Hold to confirm](elements/hold-to-confirm.md) | alternative-to | [Undo instead of asking](elements/undo.md) | If the action can be undone, skip both and offer Undo. |
 | [Instant feedback](elements/instant-feedback.md) | constrains | [ProgressLine](elements/progress-line.md) | The line is the loading signal; no spinners. |
 | [Instant feedback](elements/instant-feedback.md) | constrains | [Button](elements/button.md) | Loading buttons keep their width and show the line. |
@@ -222,12 +273,17 @@ Which component uses which foundation, and through how many tokens.
 | [ConfirmDialog](elements/confirm-dialog.md) |  | 3 |  |  | 3 | 1 |  | 5 | 2 |
 | [Dialog](elements/dialog.md) |  | 3 |  |  | 3 | 1 |  | 5 | 2 |
 | [Disclosure](elements/disclosure.md) |  | 1 |  |  | 2 |  | 1 | 2 | 1 |
+| [EmptyState](elements/empty-state.md) |  | 1 |  |  |  |  |  | 3 | 3 |
 | [FileUpload](elements/file-upload.md) |  | 8 | 2 |  | 4 | 4 | 2 | 5 | 4 |
 | [HoldButton](elements/hold-button.md) |  | 4 |  |  | 5 | 1 | 2 | 2 | 2 |
+| [LoadMore](elements/load-more.md) |  | 5 |  |  | 4 | 1 | 2 | 2 | 2 |
 | [Mark](elements/mark.md) |  | 3 |  |  |  | 1 |  |  |  |
 | [NavRail](elements/nav-rail.md) |  | 4 |  |  |  | 2 | 1 | 2 | 2 |
+| [Pagination](elements/pagination.md) |  | 3 |  |  |  | 1 | 2 | 2 | 1 |
 | [ProgressLine](elements/progress-line.md) |  | 2 |  |  | 2 | 1 | 1 |  |  |
 | [SegmentedControl](elements/segmented-control.md) |  | 4 |  |  | 3 | 1 | 1 | 2 | 2 |
 | [StatTile](elements/stat-tile.md) |  | 2 |  |  |  |  | 1 | 2 | 4 |
 | [StatusTag](elements/status-tag.md) |  | 5 |  |  |  | 2 |  | 2 | 3 |
 | [TextField](elements/text-field.md) |  | 4 |  |  |  | 1 | 1 | 3 | 3 |
+| [ToggleSwitch](elements/toggle-switch.md) |  | 4 |  |  | 2 | 1 | 2 | 3 |  |
+| [Tooltip](elements/tooltip.md) |  | 3 |  |  | 3 | 1 |  | 2 | 3 |

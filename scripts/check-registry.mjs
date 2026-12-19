@@ -110,6 +110,9 @@ for (const el of elements) for (const r of el.relations ?? []) {
 // Every CSS file belongs to an element, and every token is used somewhere.
 const cssFiles = cssAll;
 for (const f of cssFiles) if (!elements.some(e => e.css?.includes(f))) err(null, `${CSS_DIR}${f} belongs to no registry element`);
+// joinery.css imports every CSS file, so the all-in-one bundle never misses a component.
+const bundle = read_(CSS_DIR + "joinery.css");
+for (const f of cssFiles) if (!bundle.includes(`@import "./${f}";`)) err(null, `${CSS_DIR}joinery.css does not import ${f}`);
 const usedAnywhere = new Set(cssFiles.flatMap(f => tokensUsedIn(read_(CSS_DIR + f))));
 for (const t of tokens) if (!usedAnywhere.has(t.name)) warnings.push(`token --jn-${t.name} is not used by any CSS`);
 for (const id of Object.keys(sources)) {

@@ -379,5 +379,50 @@
     "kind": "docs",
     "title": "Nielsen Norman Group: Skeleton Screens 101 (progress bars for uploads and long waits)",
     "url": "https://www.nngroup.com/articles/skeleton-screens/"
+  },
+  "lexikon-tooltip-skip-delay": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Tooltip Skip Delay, after Radix UI",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Tooltip%20Skip%20Delay.md"
+  },
+  "radix-tooltip": {
+    "kind": "docs",
+    "title": "Radix UI: Tooltip (delayDuration 700 ms, skipDelayDuration 300 ms)",
+    "url": "https://www.radix-ui.com/primitives/docs/components/tooltip"
+  },
+  "lexikon-toggle-switch": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Toggle Switch, after Nielsen Norman Group",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Toggle%20Switch.md"
+  },
+  "nng-toggle": {
+    "kind": "docs",
+    "title": "Nielsen Norman Group: Toggle-Switch Guidelines",
+    "url": "https://www.nngroup.com/articles/toggle-switch-guidelines/"
+  },
+  "apg-switch": {
+    "kind": "docs",
+    "title": "WAI-ARIA Authoring Practices: Switch pattern (role=switch, aria-checked)",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/switch/"
+  },
+  "lexikon-empty-state": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Empty State, after Nielsen Norman Group",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Empty%20State.md"
+  },
+  "nng-empty-state": {
+    "kind": "docs",
+    "title": "Nielsen Norman Group: Designing Empty States in Complex Applications: 3 Guidelines",
+    "url": "https://www.nngroup.com/articles/empty-state-interface-design/"
+  },
+  "lexikon-cursor-pagination": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Cursor-Pagination (keyset pagination), after Markus Winand",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/API%20und%20Kommunikation/Cursor-Pagination.md"
+  },
+  "winand-no-offset": {
+    "kind": "docs",
+    "title": "Markus Winand: We need tool support for keyset pagination (use-the-index-luke.com/no-offset)",
+    "url": "https://use-the-index-luke.com/no-offset"
   }
 }

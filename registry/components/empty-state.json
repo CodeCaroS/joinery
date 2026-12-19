@@ -1,0 +1,111 @@
+{
+  "id": "empty-state",
+  "kind": "component",
+  "name": "EmptyState",
+  "status": "stable",
+  "summary": "What stands in an empty place: what is missing, why, and one way to fill it.",
+  "whenToUse": "A list, panel or screen with nothing in it yet, or no results for a search or filter.",
+  "whenNotToUse": "While content is still loading: show progress there instead, never \"No items\" before the answer is in.",
+  "css": [
+    "components/empty-state.css"
+  ],
+  "anatomy": [
+    {
+      "part": "jn-empty",
+      "role": "Wrapper, left-aligned with the content it replaces."
+    },
+    {
+      "part": "jn-empty__title",
+      "role": "What is missing: \"No videos yet\", \"No results for clip\"."
+    },
+    {
+      "part": "jn-empty__text",
+      "role": "Why it is empty and how it fills, in one or two sentences."
+    },
+    {
+      "part": "jn-empty__actions",
+      "role": "At most one primary Button, optionally a quiet link to learn more."
+    }
+  ],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "description": "What is missing."
+    },
+    {
+      "name": "children / default slot",
+      "type": "content",
+      "description": "Why, and how it fills."
+    },
+    {
+      "name": "action",
+      "type": "content",
+      "description": "React: action prop, Vue: #action slot, Svelte: action snippet."
+    }
+  ],
+  "states": [
+    "empty",
+    "no results"
+  ],
+  "a11y": [
+    "Plain text, read in place. When it replaces a list after a filter, announce the count with a status message (LoadMore does) rather than moving focus."
+  ],
+  "rules": [
+    {
+      "text": "Say the system's status: an empty area without words makes people doubt the app works.",
+      "sources": [
+        "lexikon-empty-state",
+        "nng-empty-state"
+      ]
+    },
+    {
+      "text": "Teach in context: tell how the place gets filled (\"Star a video and it shows up here\").",
+      "sources": [
+        "lexikon-empty-state",
+        "nng-empty-state"
+      ]
+    },
+    {
+      "text": "Offer a direct way to the next task: one primary action, maybe a link to learn more.",
+      "sources": [
+        "lexikon-empty-state",
+        "nng-empty-state"
+      ]
+    },
+    {
+      "text": "Never show it while loading is still going on.",
+      "sources": [
+        "lexikon-empty-state",
+        "nng-empty-state"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "contains",
+      "target": "button",
+      "note": "One primary Button at most."
+    },
+    {
+      "type": "pairs-with",
+      "target": "long-lists",
+      "note": "What a list shows when it has no items or no matches."
+    },
+    {
+      "type": "pairs-with",
+      "target": "file-upload",
+      "note": "An empty queue can lead straight to adding files."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Nothing yet",
+      "props": {
+        "title": "No videos yet"
+      },
+      "text": "Add a TikTok link and the read text shows up here.",
+      "html": "<div class=\"jn-empty\"><p class=\"jn-empty__title\">No videos yet</p><p class=\"jn-empty__text\">Add a TikTok link and the read text shows up here.</p></div>"
+    }
+  ]
+}

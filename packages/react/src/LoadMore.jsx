@@ -1,0 +1,22 @@
+import { fill } from "@joinery/core/behaviors/pages.js";
+import { Button } from "./Button.jsx";
+import { cx } from "./cx.js";
+
+export const LOAD_MORE_TEXTS = { status: "Showing {shown} of {total}", statusOpen: "Showing {shown}", more: "Show {step} more", end: "All {total} shown" };
+
+/**
+ * Load more: the count so far and a button for the next batch. Leave total out when the server doesn't know
+ * it (cursor pagination); set done once the last batch came. onMore asks for the next batch;
+ * loading keeps the button's width and blocks double clicks.
+ */
+export function LoadMore({ shown = 0, total, step = 20, loading = false, done = false, texts, onMore, className, ...rest }) {
+  const t = { ...LOAD_MORE_TEXTS, ...texts };
+  const finished = done || (typeof total === "number" && shown >= total);
+  const status = finished && typeof total === "number" ? t.end : typeof total === "number" ? t.status : t.statusOpen;
+  return (
+    <div {...rest} className={cx("jn-more", className)}>
+      <p className="jn-more__status" role="status">{fill(status, { shown, total, step })}</p>
+      {!finished && <Button variant="secondary" loading={loading} onClick={() => onMore?.()}>{fill(t.more, { step })}</Button>}
+    </div>
+  );
+}

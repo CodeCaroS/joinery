@@ -12,3 +12,8 @@ export { default as Dialog } from "./Dialog.vue";
 export { default as ConfirmDialog } from "./ConfirmDialog.vue";
 export { default as CommandMenu } from "./CommandMenu.vue";
 export { default as FileUpload } from "./FileUpload.vue";
+export { default as Tooltip } from "./Tooltip.vue";
+export { default as ToggleSwitch } from "./ToggleSwitch.vue";
+export { default as EmptyState } from "./EmptyState.vue";
+export { default as Pagination } from "./Pagination.vue";
+export { default as LoadMore } from "./LoadMore.vue";

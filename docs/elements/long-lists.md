@@ -17,6 +17,9 @@ Showing more items than fit: numbered pages, a load-more button or infinite scro
 
 ## Relations
 
+- pairs with [EmptyState](empty-state.md): What a list shows when it has no items or no matches.
+- is implemented by [LoadMore](load-more.md): The load-more way; the feed variant adds role=feed and aria-busy on the list.
+- is implemented by [Pagination](pagination.md): The numbered-pages way.
 - constrains [Button](button.md): Load more is a secondary Button that names the count: "Show 20 more".
 - constrains [ProgressLine](progress-line.md): While the next page loads, a line under the list, not a spinner.
 
