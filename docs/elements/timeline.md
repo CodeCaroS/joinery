@@ -152,6 +152,10 @@ Feature: Timeline
 
   Scenario: Short events stay large enough to hit
     Then the button "0:00 to 0:12: Hello" is at least 24 px high
+
+  Scenario: On a phone the time labels stay apart
+    Given the window is 320 px wide
+    Then no two time labels overlap
 ```
 
 ## Examples
