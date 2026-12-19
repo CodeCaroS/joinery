@@ -16,11 +16,11 @@ joinery is four npm packages under the `@codecaros` scope and one Python package
 
 1. Open an issue, then a PR that sets the version and adds it to `CHANGELOG.md`:
    ```sh
-   npm run set-version -- 0.14.0
+   npm run set-version -- <next-version>
    npm install
    ```
 2. Merge the PR once CI is green.
-3. On GitHub, publish a release with the tag `v0.14.0` on main. The [Release workflow](.github/workflows/release.yml) checks that the tag matches the version, runs everything CI runs, and runs `npm publish --workspaces`. A second job then builds the Python package and uploads it to PyPI.
+3. On GitHub, publish a release with the tag `v<next-version>` on main. The [Release workflow](.github/workflows/release.yml) checks that the tag matches the version, runs everything CI runs, and runs `npm publish --workspaces`. A second job then builds the Python package and uploads it to PyPI.
 
 Nobody publishes from a laptop. npm attaches a provenance statement to each version, which shows the commit and the workflow it was built from ([npm docs](https://docs.npmjs.com/generating-provenance-statements)).
 

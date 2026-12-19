@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.25.2
+
+Docs fixes from an outside review (closes #92).
+
+- The element list in the README is generated from the registry (between `<!-- elements:start/end -->`), so it can't go stale; it was still at 11 components.
+- `npm run verify` now also builds the docs site and runs its checks, as the README always claimed; CI runs it once.
+- README speaks of four integrations (React, Vue, Svelte, Jinja) throughout, the React example is a complete component, and the note on JSX/`.vue` tooling says what it means.
+- RELEASING.md uses `<next-version>` instead of an old version number; the Python README links the docs site; Button's accessibility line names the 24 px small size.
+
 ## 0.25.1
 
 Found while switching unsaid to joinery (closes #89).
