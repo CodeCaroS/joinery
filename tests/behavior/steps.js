@@ -5,7 +5,7 @@ import { page, userEvent } from "vitest/browser";
 import { mountComponent } from "./mount.js";
 
 const wait = ms => new Promise(r => setTimeout(r, ms));
-const byRole = (w, role, name) => page.elementLocator(w.mounted.target).getByRole(role, { name });
+const byRole = (w, role, name) => page.elementLocator(w.mounted.target).getByRole(role, { name, exact: false });
 const el = (w, role, name) => byRole(w, role, name).element();
 const pointer = (target, type) => target.dispatchEvent(new PointerEvent(type, { bubbles: type !== "pointerleave", pointerId: 1, isPrimary: true }));
 const keyEvent = (target, type, key) => target.dispatchEvent(new KeyboardEvent(type, { key, code: key === " " ? "Space" : key, bubbles: true, cancelable: true }));
