@@ -47,10 +47,20 @@ for (const page of [...pages, ...readdirSync(join(root, "compare")).slice(0, 1).
     for (const frame of tab.frames()) await frame.waitForLoadState("load").catch(() => {});
     // evaluate, not a script tag: the page's CSP rightly refuses inline scripts.
     for (const frame of tab.frames()) await frame.evaluate(axeSource).catch(() => {});
-    const violations = await tab.evaluate(async () => (await window.axe.run(document, {
-      runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] },
-      resultTypes: ["violations"], iframes: true,
-    })).violations.map(v => `${v.id}: ${v.nodes.slice(0, 3).map(n => n.target.join(" ")).join(" | ")}`));
+    // Each preview is its own document (a real page embeds one component, not ten), so axe runs per
+    // document: the docs page, then every preview frame on it.
+    const violations = [];
+    for (const frame of tab.frames()) {
+      const where = frame === tab.mainFrame() ? "" : ` [${frame.url().split("/").pop()}]`;
+      // In a preview, a card's h3 has no h2 above it: its level belongs to the page that uses it.
+      const rules = frame === tab.mainFrame() ? {} : { "heading-order": { enabled: false } };
+      const found = await frame.evaluate(async rules => (await window.axe.run(document, {
+        rules,
+        runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] },
+        resultTypes: ["violations"], iframes: false,
+      })).violations.map(v => `${v.id}: ${v.nodes.slice(0, 3).map(n => n.target.join(" ")).join(" | ")}`), rules).catch(e => [`axe failed: ${e.message}`]);
+      violations.push(...found.map(v => v + where));
+    }
     runs++;
     for (const v of violations) problems.push(`${page} ${theme}/${scheme}: ${v}`);
     if (theme === "plain" && scheme === "light") {

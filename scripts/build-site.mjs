@@ -17,7 +17,11 @@ for (const dir of ["", "examples/", "compare/", "assets/"]) mkdirSync(new URL(di
 cpSync(new URL("../packages/core/css/", import.meta.url), new URL("assets/joinery/css/", out), { recursive: true });
 cpSync(new URL("../packages/core/behaviors/", import.meta.url), new URL("assets/joinery/behaviors/", out), { recursive: true });
 cpSync(new URL("site/", import.meta.url), new URL("assets/", out), { recursive: true });
+cpSync(new URL("../brand/", import.meta.url), new URL("assets/brand/", out), { recursive: true, filter: f => !/\.(py|md)$/.test(f) && !f.endsWith("preview.png") && !f.endsWith("social.png") });
 
+// The logo inline, in the theme's ink: the letters follow every theme and scheme, the joint stays orange.
+const LOGO = read_("brand/joinery-logo.svg").trim().replace(/ role="img" aria-label="joinery"><title>joinery<\/title>/, ' aria-hidden="true" focusable="false">').replaceAll('fill="#14213D"', 'fill="currentColor"');
+const PLACEHOLDER = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 9"><rect width="16" height="9" fill="#9aa0a6"/><path d="M0 9l5-5 4 4 2-2 5 3z" fill="#6b7178"/></svg>');
 const KINDS = [["foundation", "Foundations"], ["component", "Components"], ["pattern", "Patterns"]];
 const KIND_LABEL = { foundation: "Foundation", component: "Component", pattern: "Pattern" };
 const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -48,6 +52,9 @@ const head = ({ title, depth = 0, extra = "" }) => {
 <meta name="referrer" content="no-referrer">
 <title>${esc(title)}</title>
 <script src="${up}assets/boot.js"></script>
+<link rel="icon" href="${up}assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${up}assets/brand/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="${up}assets/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="${up}assets/joinery/css/joinery.css">
 ${extra}`;
 };
@@ -63,7 +70,7 @@ ${scripts.map(s => `<script type="module" src="${up}assets/${s}"></script>`).joi
 <body class="jn-root">
 <a class="site-skip" href="#main">Skip to content</a>
 <header class="site-bar">
-  <a class="site-home" href="${up}index.html">join<mark class="jn-mark">ery</mark></a>
+  <a class="site-home" href="${up}index.html" aria-label="joinery, all elements">${LOGO}</a>
   <nav class="site-nav" aria-label="Site"><ul>${[["index.html", "Elements"], ["themes.html", "Themes"], ["https://github.com/CodeCaroS/joinery", "Code"]].map(([href, label]) => `<li><a href="${href.startsWith("http") ? href : up + href}"${title.startsWith(label) ? ' aria-current="page"' : ""}>${label}</a></li>`).join("")}</ul></nav>
   ${themeSwitch()}
 </header>
@@ -110,12 +117,19 @@ function gherkin(text) {
   const flushTable = () => {
     if (!table.length) return;
     const rows = table.map(r => r.replace(/^\||\|$/g, "").split("|").map(c => c.trim()));
-    H.push(`<table class="site-gtable"><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`);
+    const t = `<table class="site-gtable"><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+    H.push(list ? `<li class="site-step-note">${t}</li>` : t);
     table = [];
   };
   const close = () => { flushTable(); if (list) { H.push("</ol>"); list = false; } };
+  let doc = null; // lines of a """ doc string
   for (const raw of text.split("\n")) {
     const line = raw.trim();
+    if (line === '"""') {
+      if (doc) { const pre = `<pre class="site-doc"><code>${esc(doc.join("\n"))}</code></pre>`; H.push(list ? `<li class="site-step-note">${pre}</li>` : pre); doc = null; } else doc = [];
+      continue;
+    }
+    if (doc) { doc.push(line); continue; }
     if (!line || line.startsWith("#")) continue;
     if (line.startsWith("|")) { table.push(line); continue; }
     flushTable();
@@ -156,8 +170,8 @@ for (const el of elements) {
   }
   if (el.whenToUse || el.whenNotToUse) add("When to use", `${el.whenToUse ? `<p>${prose(el.whenToUse)}</p>` : ""}${el.whenNotToUse ? `<h3>When not to use</h3><p>${prose(el.whenNotToUse)}</p>` : ""}`);
   if (el.rules?.length) add("Rules", `<ol class="site-rules">${el.rules.map(r => `<li><p>${prose(r.text)}</p><p class="site-src">Source: ${srcLinks(r.sources)}</p></li>`).join("")}</ol>`);
-  if (el.checks?.length) add("Checklist", `<div class="site-scroll" tabindex="0" role="region" aria-label="Checklist"><table class="site-table"><thead><tr><th scope="col">#</th><th scope="col">Check</th><th scope="col">Status</th><th scope="col">Why</th></tr></thead><tbody>${el.checks.map(c => `<tr><td>${esc(c.number)}</td><td>${prose(c.text)}</td><td>${esc(c.status)}</td><td>${prose(c.reason)}</td></tr>`).join("")}</tbody></table></div>`);
-  if (el.props?.length) add("Props", `<div class="site-scroll" tabindex="0" role="region" aria-label="Props"><table class="site-table"><thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead><tbody>${el.props.map(p => `<tr><th scope="row"><code>${esc(p.name)}</code></th><td><code>${esc(p.type)}</code></td><td>${p.default ? `<code>${esc(p.default)}</code>` : ""}</td><td>${prose(p.description)}</td></tr>`).join("")}</tbody></table></div>${el.events?.length ? `<h3>Events</h3><dl class="site-dl">${el.events.map(e => `<dt><code>${esc(e.name)}</code></dt><dd>${prose(e.description)}</dd>`).join("")}</dl>` : ""}${el.states?.length ? `<h3>States</h3><p>${el.states.map(s => `<code>${esc(s)}</code>`).join(", ")}</p>` : ""}`);
+  if (el.checks?.length) add("Checklist", `<div class="site-scroll" tabindex="0" role="region" aria-label="Checklist table"><table class="site-table"><thead><tr><th scope="col">#</th><th scope="col">Check</th><th scope="col">Status</th><th scope="col">Why</th></tr></thead><tbody>${el.checks.map(c => `<tr><td>${esc(c.number)}</td><td>${prose(c.text)}</td><td>${esc(c.status)}</td><td>${prose(c.reason)}</td></tr>`).join("")}</tbody></table></div>`);
+  if (el.props?.length) add("Props", `<div class="site-scroll" tabindex="0" role="region" aria-label="Props table"><table class="site-table"><thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead><tbody>${el.props.map(p => `<tr><th scope="row"><code>${esc(p.name)}</code></th><td><code>${esc(p.type)}</code></td><td>${p.default ? `<code>${esc(p.default)}</code>` : ""}</td><td>${prose(p.description)}</td></tr>`).join("")}</tbody></table></div>${el.events?.length ? `<h3>Events</h3><dl class="site-dl">${el.events.map(e => `<dt><code>${esc(e.name)}</code></dt><dd>${prose(e.description)}</dd>`).join("")}</dl>` : ""}${el.states?.length ? `<h3>States</h3><p>${el.states.map(s => `<code>${esc(s)}</code>`).join(", ")}</p>` : ""}`);
   if (el.anatomy?.length) add("Anatomy", `<dl class="site-dl">${el.anatomy.map(a => `<dt><code>.${esc(a.part)}</code></dt><dd>${prose(a.role)}</dd>`).join("")}</dl>`);
   if (el.a11y?.length) add("Accessibility", `<ul>${el.a11y.map(a => `<li>${prose(a)}</li>`).join("")}</ul>`);
   const featurePath = `registry/components/${el.id}.feature`;
@@ -184,6 +198,8 @@ ${S.map(([id, h, html]) => `<section aria-labelledby="${id}"><h2 id="${id}">${es
   (el.examples ?? []).forEach((ex, i) => {
     let html = ex.html;
     if (/^<dialog /.test(html)) html = html.replace("<dialog ", "<dialog open "); // shown in place, as in the gallery
+    // Example pictures point at an app's own files; here they get a plain stand-in of the same shape.
+    html = html.replace(/(<img\b[^>]*?\ssrc=")(?!data:)[^"]*"/g, `$1${PLACEHOLDER}"`);
     writeFileSync(new URL(`examples/${el.id}-${i + 1}.html`, out), `${head({ title: `${el.name}: ${ex.name} · joinery preview`, depth: 1, extra: '<link rel="stylesheet" href="../assets/preview.css">' })}
 <script type="module" src="../assets/joinery/behaviors/auto.js"></script>
 <script type="module" src="../assets/preview.js"></script>

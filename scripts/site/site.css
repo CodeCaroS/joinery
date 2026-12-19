@@ -8,8 +8,8 @@ body { margin: 0; }
 
 .site-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--jn-space-2) var(--jn-space-4);
   padding: var(--jn-space-3); border-bottom: 2px solid var(--jn-color-ink); }
-.site-home { font-size: var(--jn-text-l); font-weight: var(--jn-weight-heavy); text-decoration: none; }
-.site-home .jn-mark { padding: 0 .04em; }
+.site-home { display: inline-flex; padding-block: var(--jn-space-1); color: var(--jn-color-ink); }
+.site-home svg { display: block; height: 2.25rem; width: auto; }
 .site-nav ul { display: flex; gap: var(--jn-space-3); list-style: none; margin: 0; padding: 0; }
 .site-nav a { display: inline-block; padding-block: var(--jn-space-2); }
 .site-nav a[aria-current="page"] { text-decoration-thickness: 3px; text-decoration-color: var(--jn-color-accent); }
@@ -94,3 +94,4 @@ section { scroll-margin-top: var(--jn-space-3); }
   .site-frame, pre, .site-maker__look { border-color: CanvasText; }
   .site-nav a[aria-current="page"] { text-decoration-color: LinkText; }
 }
+.site-steps .site-doc { margin: var(--jn-space-1) 0 var(--jn-space-2); padding: var(--jn-space-2); white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible; }

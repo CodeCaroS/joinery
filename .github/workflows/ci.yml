@@ -30,3 +30,5 @@ jobs:
       # Builds tokens and docs, checks the registry, runs all tests,
       # and fails if generated files were not committed.
       - run: npm run verify
+      # The docs site: every page and preview through axe-core, plus links, skip links and the CSP.
+      - run: npm run site && npm run test:site

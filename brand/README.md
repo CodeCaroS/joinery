@@ -22,7 +22,7 @@ The other letters are Archivo ExtraBold, turned into outlines so the logo needs 
 | `favicon.svg`, `favicon.ico` | Browser tab (the ICO holds 16, 32 and 48 px) |
 | `joinery-social.png` | GitHub social preview, 1280 × 640 (Settings → General → Social preview) |
 
-The app icon has its own 16-unit grid, so at 16 px every board is exactly 4 pixels wide and stays sharp.
+The app icon has its own 16-unit grid, so at 16 px every board is exactly 3 pixels wide, with 2 pixels between dot and stem, and stays sharp.
 
 ## Colors
 
@@ -39,7 +39,7 @@ The app icon has its own 16-unit grid, so at 16 px every board is exactly 4 pixe
 
 - Keep space around the logo at least as wide as the joint square.
 - Smallest size: 16 px tall for the logo, 16 px for the icon.
-- The joint stays orange in color versions and is never moved, rotated or used as a bullet.
+- The joint stays orange in color versions and is never moved, rotated or used as a bullet. One-color versions cut a thin gap around it, so the joint still reads without color.
 - No shadows, gradients or outlines; don't set "joinery" in another font next to the mark.
 
 `build.py` makes every SVG from the font, so a change happens there, not in the files.

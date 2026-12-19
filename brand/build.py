@@ -14,14 +14,15 @@ NAVY, ORANGE, GREY, WHITE, BLACK = "#14213D", "#FCA311", "#E5E5E5", "#FFFFFF", "
 S0, S1 = 62.28, 226.13          # stem of i / j (font units)
 XH, DOT0, DOT1, DESC = 527.09, 597.76, 724.09, -197.22
 W = S1 - S0                      # board width
-FOOT = 1.15 * W                  # foot board length, left of the joint
+FOOT = 1.5 * W                   # foot board length, left of the joint
+SEAM = 0.15 * W                  # gap around the joint in one-color versions, so it still reads
 
-def j_rects(dx):
+def j_rects(dx, seam=0):
     # (x, y, w, h, role) in SVG space (y down, baseline 0)
     return [
         (dx + S0, -DOT1, W, DOT1 - DOT0, "ink"),                 # dot
-        (dx + S0, -XH, W, XH - DESC - W, "ink"),                # stem board
-        (dx + S0 - FOOT, -DESC - W, FOOT, W, "ink"),             # foot board
+        (dx + S0, -XH, W, XH - DESC - W - seam, "ink"),         # stem board
+        (dx + S0 - FOOT, -DESC - W, FOOT - seam, W, "ink"),      # foot board
         (dx + S0, -DESC - W, W, W, "joint"),                     # the joint
     ]
 
@@ -41,12 +42,13 @@ def write(name, vb, body, title="joinery"):
 # Wordmark: custom j, then "oinery".
 JX = FOOT - S0 + 0              # shift so the foot starts at x=0
 jr = j_rects(JX)
-d, end = text_path("oinery", JX + hmtx["j"][0] + 16)
+d, end = text_path("oinery", JX + hmtx["j"][0] - 4)
 top, bottom = -DOT1, -DESC
 pad = 0
 def lockup(ink, joint, bg=None):
+    rects = jr if ink != joint else j_rects(JX, SEAM)
     body = (f'<rect x="-120" y="{top-120:.1f}" width="{end+240:.1f}" height="{bottom-top+240:.1f}" fill="{bg}"/>' if bg else "")
-    return body + rects_svg(jr, ink, joint) + f'<path fill="{ink}" d="{d}"/>'
+    return body + rects_svg(rects, ink, joint) + f'<path fill="{ink}" d="{d}"/>'
 vb_word = f"0 {top:.1f} {end:.1f} {bottom-top:.1f}"
 write("joinery-logo.svg", vb_word, lockup(NAVY, ORANGE))
 write("joinery-logo-dark.svg", vb_word, lockup(WHITE, ORANGE))
@@ -61,9 +63,9 @@ mr = j_rects(JX + ox)
 vb_mark = f"0 {top:.1f} {side:.1f} {side:.1f}"
 write("joinery-mark.svg", vb_mark, rects_svg(mr, NAVY, ORANGE))
 write("joinery-mark-dark.svg", vb_mark, rects_svg(mr, WHITE, ORANGE))
-# App icon and favicon: its own grid (16 units, one unit = one pixel at 16 px), so the boards stay 4 px wide.
+# App icon and favicon: its own grid (16 units, one unit = one pixel at 16 px), so the boards stay 3 px wide.
 def icon_rects(ink, joint):
-    R = [(8.5, 1.5, 4, 3, ink), (8.5, 5.5, 4, 5, ink), (3.5, 10.5, 5, 4, ink), (8.5, 10.5, 4, 4, joint)]
+    R = [(9, 2, 3, 3, ink), (9, 7, 3, 4, ink), (4, 11, 5, 3, ink), (9, 11, 3, 3, joint)]  # 3 px boards, 2 px above the stem
     return "".join(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{c}"/>' for x, y, w, h, c in R)
 write("joinery-icon.svg", "0 0 16 16", f'<rect width="16" height="16" fill="{NAVY}"/>' + icon_rects(WHITE, ORANGE))
 write("favicon.svg", "0 0 16 16", f'<rect width="16" height="16" fill="{NAVY}"/>' + icon_rects(WHITE, ORANGE))
