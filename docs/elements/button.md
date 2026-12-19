@@ -74,6 +74,7 @@ Source files: [react](../../packages/react/src/Button.jsx), [vue](../../packages
 - is used inside [FileUpload](file-upload.md): Quiet buttons for Retry and Remove.
 - is extended by [HoldButton](hold-button.md): Uses the danger variant of Button and adds the hold behavior.
 - is used inside [LoadMore](load-more.md): A secondary Button with the loading state.
+- is used inside [Popover](popover.md): The trigger is a Button with popovertarget.
 - pairs with [TextField](text-field.md): The submit button sits below the last field, left aligned with it.
 - pairs with [Tooltip](tooltip.md): Mostly around a quiet or icon-only Button.
 - is constrained by [Dark patterns](dark-patterns.md): Equal choices look equal.

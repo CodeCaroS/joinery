@@ -65,8 +65,10 @@ Source files: [react](../../packages/react/src/NavRail.jsx), [vue](../../package
 - is constrained by [Keyboard and access](keyboard.md): Plain links in reading order; the current one has aria-current="page".
 - is constrained by [Layout and viewport](layout.md): Rail from medium windows up.
 - is constrained by [Security](security.md): safeHref() on every destination.
+- pairs with [Badge](badge.md): A count on a destination, inside the item's label.
 - is an alternative to [BottomBar](bottom-bar.md): Same destinations; the window size decides.
 - pairs with [Breadcrumbs](breadcrumbs.md): The rail shows the top level, breadcrumbs the way down from it.
+- is an alternative to [Drawer](drawer.md): NavRail keeps three to seven destinations visible; Drawer holds many, hidden.
 - implements [Navigation rail](navigation-rail.md)
 - is an alternative to [Hamburger menu](hamburger-menu.md): Hidden instead of visible navigation; the rail wins on medium and expanded windows.
 - is constrained by [Thumb zone](thumb-zone.md): On phones the rail becomes a BottomBar of at most five items.

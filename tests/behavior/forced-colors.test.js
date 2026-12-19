@@ -46,6 +46,11 @@ for (const framework of ["react", "vue", "svelte"]) {
     expect(bg(mounted.target.querySelector(".jn-mark"))).not.toBe(page());
   });
 
+  test(`a badge's dot stays visible (${framework})`, async () => {
+    mounted = await mountComponent(framework, "Badge", { props: { dot: true, label: "new" } });
+    expect(bg(mounted.target.querySelector(".jn-badge"))).not.toBe(page());
+  });
+
   test(`a floating surface keeps an edge (${framework})`, async () => {
     mounted = await mountComponent(framework, "UndoToast", { props: { open: true, message: "Moved 3 videos" } });
     expect(getComputedStyle(mounted.target.querySelector(".jn-toast__box")).borderTopStyle).toBe("solid");

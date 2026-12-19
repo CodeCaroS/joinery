@@ -25,3 +25,6 @@ export { UndoToast } from "./UndoToast.jsx";
 export { Skeleton } from "./Skeleton.jsx";
 export { ConsentBanner, CONSENT_TEXTS } from "./ConsentBanner.jsx";
 export { ThemeSwitch, THEME_SWITCH_LABELS } from "./ThemeSwitch.jsx";
+export { Badge } from "./Badge.jsx";
+export { Drawer } from "./Drawer.jsx";
+export { Popover } from "./Popover.jsx";

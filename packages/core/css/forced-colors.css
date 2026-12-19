@@ -10,6 +10,8 @@
   .jn-hold__fill,
   .jn-rail__item[aria-current="page"]::before,
   .jn-bar__item[aria-current="page"]::before,
+  .jn-drawer__item[aria-current="page"]::before,
+  .jn-badge,
   .jn-status--running::before,
   .jn-button[aria-busy="true"]::after {
     forced-color-adjust: none; background: Highlight; color: HighlightText;
@@ -19,9 +21,10 @@
   .jn-switch[aria-checked="true"] .jn-switch__thumb { background: HighlightText; }
   /* The active command and the current rail item: an outline instead of the soft background. */
   .jn-command__option[aria-selected="true"],
-  .jn-rail__item[aria-current="page"] { outline: 2px solid Highlight; outline-offset: -2px; }
+  .jn-rail__item[aria-current="page"],
+  .jn-drawer__item[aria-current="page"] { outline: 2px solid Highlight; outline-offset: -2px; }
   /* Floating surfaces lose their fill; an edge keeps them apart from the page. */
-  .jn-tooltip__bubble, .jn-toast__box, .jn-dialog, .jn-consent { border: 1px solid CanvasText; }
+  .jn-tooltip__bubble, .jn-toast__box, .jn-dialog, .jn-consent, .jn-popover__panel { border: 1px solid CanvasText; }
   /* The marker keeps the system's own highlight pair. */
   .jn-mark { forced-color-adjust: none; background: Mark; color: MarkText; }
   /* Placeholders stay visible as placeholders. */

@@ -26,6 +26,7 @@ flowchart LR
     typography[(Typography)]
   end
   subgraph components
+    badge[Badge]
     bottom_bar[BottomBar]
     bottom_sheet[BottomSheet]
     breadcrumbs[Breadcrumbs]
@@ -36,6 +37,7 @@ flowchart LR
     consent_banner[ConsentBanner]
     dialog[Dialog]
     disclosure[Disclosure]
+    drawer[Drawer]
     empty_state[EmptyState]
     file_upload[FileUpload]
     hold_button[HoldButton]
@@ -43,6 +45,7 @@ flowchart LR
     mark[Mark]
     nav_rail[NavRail]
     pagination[Pagination]
+    popover[Popover]
     progress_line[ProgressLine]
     segmented_control[SegmentedControl]
     skeleton[Skeleton]
@@ -94,6 +97,8 @@ flowchart LR
   security -- constrains --> pagination
   security -- constrains --> progress_line
   security -- constrains --> hold_button
+  badge -- pairs-with --> nav_rail
+  badge -- alternative-to --> status_tag
   bottom_bar -- implements --> thumb_zone
   bottom_bar -- implements --> navigation_rail
   bottom_bar -- alternative-to --> nav_rail
@@ -113,6 +118,9 @@ flowchart LR
   consent_banner -- contains --> button
   consent_banner -- pairs-with --> footer
   dialog -- contains --> button
+  drawer -- extends --> dialog
+  drawer -- alternative-to --> nav_rail
+  drawer -- alternative-to --> bottom_sheet
   empty_state -- contains --> button
   empty_state -- pairs-with --> long_lists
   empty_state -- pairs-with --> file_upload
@@ -128,6 +136,9 @@ flowchart LR
   nav_rail -- implements --> navigation_rail
   pagination -- implements --> long_lists
   pagination -- alternative-to --> load_more
+  popover -- contains --> button
+  popover -- alternative-to --> dialog
+  popover -- alternative-to --> tooltip
   skeleton -- alternative-to --> progress_line
   skeleton -- implements --> instant_feedback
   stat_tile -- pairs-with --> mark
@@ -155,6 +166,7 @@ flowchart LR
   forms -- pairs-with --> button
   hamburger_menu -- alternative-to --> nav_rail
   hamburger_menu -- alternative-to --> bottom_bar
+  hamburger_menu -- constrains --> drawer
   hold_to_confirm -- alternative-to --> undo
   instant_feedback -- constrains --> progress_line
   instant_feedback -- constrains --> button
@@ -170,6 +182,10 @@ flowchart LR
   thumb_zone -- constrains --> button
   thumb_zone -- constrains --> hold_button
   thumb_zone -- constrains --> nav_rail
+  badge -.-> color
+  badge -.-> radius
+  badge -.-> space
+  badge -.-> typography
   bottom_bar -.-> color
   bottom_bar -.-> focus
   bottom_bar -.-> radius
@@ -222,6 +238,12 @@ flowchart LR
   disclosure -.-> sizing
   disclosure -.-> space
   disclosure -.-> typography
+  drawer -.-> color
+  drawer -.-> motion
+  drawer -.-> radius
+  drawer -.-> sizing
+  drawer -.-> space
+  drawer -.-> typography
   empty_state -.-> color
   empty_state -.-> space
   empty_state -.-> typography
@@ -256,6 +278,12 @@ flowchart LR
   pagination -.-> sizing
   pagination -.-> space
   pagination -.-> typography
+  popover -.-> color
+  popover -.-> motion
+  popover -.-> radius
+  popover -.-> sizing
+  popover -.-> space
+  popover -.-> typography
   progress_line -.-> color
   progress_line -.-> motion
   progress_line -.-> radius
@@ -344,6 +372,8 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [Security](elements/security.md) | constrains | [Pagination](elements/pagination.md) | safeHref() on the filled template. |
 | [Security](elements/security.md) | constrains | [ProgressLine](elements/progress-line.md) | Value through the CSSOM and attr(), no style attribute. |
 | [Security](elements/security.md) | constrains | [HoldButton](elements/hold-button.md) | Duration through the CSSOM. |
+| [Badge](elements/badge.md) | pairs-with | [NavRail](elements/nav-rail.md) | A count on a destination, inside the item's label. |
+| [Badge](elements/badge.md) | alternative-to | [StatusTag](elements/status-tag.md) | StatusTag names a state that changes; Badge counts things. |
 | [BottomBar](elements/bottom-bar.md) | implements | [Thumb zone](elements/thumb-zone.md) |  |
 | [BottomBar](elements/bottom-bar.md) | implements | [Navigation rail](elements/navigation-rail.md) | Its small-window half. |
 | [BottomBar](elements/bottom-bar.md) | alternative-to | [NavRail](elements/nav-rail.md) | Same destinations; the window size decides. |
@@ -363,6 +393,9 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [ConsentBanner](elements/consent-banner.md) | contains | [Button](elements/button.md) |  |
 | [ConsentBanner](elements/consent-banner.md) | pairs-with | [Footer](elements/footer.md) | The footer link reopens the choice. |
 | [Dialog](elements/dialog.md) | contains | [Button](elements/button.md) | Actions in the footer are Buttons; at most one primary. |
+| [Drawer](elements/drawer.md) | extends | [Dialog](elements/dialog.md) | Same native modal; slides in from the side instead of scaling in, adds a close button and a navigation list. |
+| [Drawer](elements/drawer.md) | alternative-to | [NavRail](elements/nav-rail.md) | NavRail keeps three to seven destinations visible; Drawer holds many, hidden. |
+| [Drawer](elements/drawer.md) | alternative-to | [BottomSheet](elements/bottom-sheet.md) | BottomSheet is for short tasks and actions; Drawer for navigation. |
 | [EmptyState](elements/empty-state.md) | contains | [Button](elements/button.md) | One primary Button at most. |
 | [EmptyState](elements/empty-state.md) | pairs-with | [Long lists](elements/long-lists.md) | What a list shows when it has no items or no matches. |
 | [EmptyState](elements/empty-state.md) | pairs-with | [FileUpload](elements/file-upload.md) | An empty queue can lead straight to adding files. |
@@ -378,6 +411,9 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [NavRail](elements/nav-rail.md) | implements | [Navigation rail](elements/navigation-rail.md) |  |
 | [Pagination](elements/pagination.md) | implements | [Long lists](elements/long-lists.md) | The numbered-pages way. |
 | [Pagination](elements/pagination.md) | alternative-to | [LoadMore](elements/load-more.md) | Pages to find and compare; LoadMore to keep reading. |
+| [Popover](elements/popover.md) | contains | [Button](elements/button.md) | The trigger is a Button with popovertarget. |
+| [Popover](elements/popover.md) | alternative-to | [Dialog](elements/dialog.md) | Dialog blocks the page for a decision; Popover leaves it usable. |
+| [Popover](elements/popover.md) | alternative-to | [Tooltip](elements/tooltip.md) | Tooltip describes on hover and focus; Popover opens on click and can hold controls. |
 | [Skeleton](elements/skeleton.md) | alternative-to | [ProgressLine](elements/progress-line.md) | Skeleton for the first load of a known layout, the line for work in progress. |
 | [Skeleton](elements/skeleton.md) | implements | [Instant feedback](elements/instant-feedback.md) |  |
 | [StatTile](elements/stat-tile.md) | pairs-with | [Mark](elements/mark.md) | A flagged tile uses the marker color as its bottom edge: the same meaning as Mark, so never flag a tile and mark text on the same screen for different reasons. |
@@ -405,6 +441,7 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [Forms](elements/forms.md) | pairs-with | [Button](elements/button.md) | One primary submit Button; it shows loading while the form is sent. |
 | [Hamburger menu](elements/hamburger-menu.md) | alternative-to | [NavRail](elements/nav-rail.md) | Hidden instead of visible navigation; the rail wins on medium and expanded windows. |
 | [Hamburger menu](elements/hamburger-menu.md) | alternative-to | [BottomBar](elements/bottom-bar.md) | The bar wins on phones with up to five destinations. |
+| [Hamburger menu](elements/hamburger-menu.md) | constrains | [Drawer](elements/drawer.md) | What sits in the drawer is hidden: the top two or three destinations stay visible outside it. |
 | [Hold to confirm](elements/hold-to-confirm.md) | alternative-to | [Undo instead of asking](elements/undo.md) | If the action can be undone, skip both and offer Undo. |
 | [Instant feedback](elements/instant-feedback.md) | constrains | [ProgressLine](elements/progress-line.md) | The line is the loading signal; no spinners. |
 | [Instant feedback](elements/instant-feedback.md) | constrains | [Button](elements/button.md) | Loading buttons keep their width and show the line. |
@@ -427,6 +464,7 @@ Which component uses which foundation, and through how many tokens.
 
 | Component | Accessibility | Anti-patterns | Color | Elevation and surfaces | Focus | Icons | Keyboard and access | Layout and viewport | Motion | Radius | Security | Sizing | Space | Typography |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| [Badge](elements/badge.md) |  |  | 2 |  |  |  |  |  |  | 2 |  |  | 1 | 2 |
 | [BottomBar](elements/bottom-bar.md) |  |  | 5 |  | 1 |  |  |  |  | 1 |  | 1 | 3 | 3 |
 | [BottomSheet](elements/bottom-sheet.md) |  |  | 6 |  |  |  |  |  | 4 | 3 |  | 1 | 6 | 2 |
 | [Breadcrumbs](elements/breadcrumbs.md) |  |  | 2 |  |  |  |  |  |  |  |  | 1 | 1 | 2 |
@@ -437,6 +475,7 @@ Which component uses which foundation, and through how many tokens.
 | [ConsentBanner](elements/consent-banner.md) |  |  | 2 |  |  |  |  |  |  | 1 |  |  | 3 | 2 |
 | [Dialog](elements/dialog.md) |  |  | 4 |  |  |  |  |  | 3 | 1 |  |  | 5 | 2 |
 | [Disclosure](elements/disclosure.md) |  |  | 1 |  |  |  |  |  | 2 |  |  | 1 | 2 | 1 |
+| [Drawer](elements/drawer.md) |  |  | 8 |  |  |  |  |  | 4 | 3 |  | 1 | 5 | 3 |
 | [EmptyState](elements/empty-state.md) |  |  | 1 |  |  |  |  |  |  |  |  |  | 3 | 3 |
 | [FileUpload](elements/file-upload.md) |  |  | 8 |  | 2 |  |  |  | 4 | 4 |  | 2 | 5 | 4 |
 | [HoldButton](elements/hold-button.md) |  |  | 4 |  |  |  |  |  | 5 | 1 |  | 2 | 2 | 2 |
@@ -444,6 +483,7 @@ Which component uses which foundation, and through how many tokens.
 | [Mark](elements/mark.md) |  |  | 3 |  |  |  |  |  |  | 1 |  |  |  |  |
 | [NavRail](elements/nav-rail.md) |  |  | 4 |  |  |  |  |  |  | 2 |  | 1 | 2 | 3 |
 | [Pagination](elements/pagination.md) |  |  | 3 |  |  |  |  |  |  | 1 |  | 2 | 2 | 1 |
+| [Popover](elements/popover.md) |  |  | 6 |  |  |  |  |  | 4 | 1 |  | 2 | 3 | 2 |
 | [ProgressLine](elements/progress-line.md) |  |  | 2 |  |  |  |  |  | 2 | 1 |  | 1 |  |  |
 | [SegmentedControl](elements/segmented-control.md) |  |  | 4 |  |  |  |  |  | 3 | 1 |  | 1 | 2 | 2 |
 | [Skeleton](elements/skeleton.md) |  |  | 1 |  |  |  |  |  |  | 2 |  |  | 1 |  |

@@ -12,7 +12,7 @@ What joinery deliberately does not do, after the list of 20 AI design slop indic
 
 | # | Check | Status | Why | Checked |
 |---|---|---|---|---|
-| 1 | Tags and pills | limited | Only StatusTag, and only for a state that changes. No decorative tags, no pill-shaped buttons or badges. |  |
+| 1 | Tags and pills | limited | Only StatusTag for a state that changes, and Badge as a square-cornered count or a dot. No decorative tags, no pill-shaped buttons or badges. |  |
 | 2 | Excessive italics | never | Emphasis comes from weight and the marker, not from slanted type. | yes, in CSS |
 | 3 | Instrument Serif (and serif display faces) | never | One sans family; hierarchy from size and weight. | yes, in CSS |
 | 4 | Negative letter spacing | never | Headings keep the font's own spacing. | yes, in CSS |

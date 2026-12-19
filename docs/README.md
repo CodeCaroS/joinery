@@ -28,6 +28,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 
 | Element | Summary |
 |---|---|
+| [Badge](elements/badge.md) | A count or a dot inside another element, e.g. unread messages on a navigation item. The number is capped on screen; the full count is read as part of the element's name. |
 | [BottomBar](elements/bottom-bar.md) | Three to five top-level destinations in a bar at the bottom of compact windows, each with a visible label. |
 | [BottomSheet](elements/bottom-sheet.md) | A modal Dialog anchored to the bottom edge, for short tasks on phones. Slides up, can be swiped down, always has a close button. |
 | [Breadcrumbs](elements/breadcrumbs.md) | The path from home to the current page in the hierarchy, as a line of links ending in the current page as text. |
@@ -38,6 +39,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [ConsentBanner](elements/consent-banner.md) | Asks before anything that tracks or stores on the device runs. Reject all and Accept all are equal buttons side by side; Choose shows one unchecked box per purpose. |
 | [Dialog](elements/dialog.md) | A modal on native <dialog>. The page behind is blurred, not darkened. |
 | [Disclosure](elements/disclosure.md) | Native details and summary: a heading that opens the content below it. |
+| [Drawer](elements/drawer.md) | A modal navigation drawer on <dialog>, sliding in from the inline start edge. A click beside it, Escape or its close button closes it. |
 | [EmptyState](elements/empty-state.md) | What stands in an empty place: what is missing, why, and one way to fill it. |
 | [FileUpload](elements/file-upload.md) | A drop zone that is also the file button, and one row per file with its own state, progress and error. |
 | [HoldButton](elements/hold-button.md) | A danger button that only fires after being held. The fill shows how long is left; letting go early cancels. |
@@ -45,6 +47,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [Mark](elements/mark.md) | The highlighter. Marks the one thing on a screen a reader must not miss. |
 | [NavRail](elements/nav-rail.md) | A narrow vertical column of three to seven top-level destinations, each with a visible label. |
 | [Pagination](elements/pagination.md) | Previous, numbered pages with gaps, next. Links when pages have URLs, buttons otherwise. |
+| [Popover](elements/popover.md) | A button and a non-modal layer on the native Popover API. The page stays usable; Escape or a click beside it closes it. |
 | [ProgressLine](elements/progress-line.md) | A thin bar for progress. With a value it fills; without one it runs. |
 | [SegmentedControl](elements/segmented-control.md) | Two to five mutually exclusive options, all visible, one pressed. |
 | [Skeleton](elements/skeleton.md) | Static grey blocks in the shape of the content to come, for the first load of a page or list whose layout is known. |
@@ -65,7 +68,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [Date input](elements/date-input.md) | Dates go into a native date field first. joinery ships no calendar widget; a custom one is only worth building with the full keyboard model of the WAI-ARIA date picker dialog. |
 | [Footer](elements/footer.md) | The area at the bottom of every page: a second chance for people who did not find what they wanted above, and the place people scroll to on purpose for contact, legal and company details. |
 | [Forms](elements/forms.md) | How forms check input, show errors and ask for codes and consent, beyond the single field. |
-| [Hamburger menu](elements/hamburger-menu.md) | Main navigation hidden behind a three-line icon. It saves space and costs discoverability: hidden navigation is used far less than visible navigation. joinery has no hamburger component; it shows navigation instead. |
+| [Hamburger menu](elements/hamburger-menu.md) | Main navigation hidden behind a three-line icon. It saves space and costs discoverability: hidden navigation is used far less than visible navigation. joinery has no hamburger button; it shows the top destinations and keeps only the rest in a Drawer. |
 | [Hold to confirm](elements/hold-to-confirm.md) | A consequential action fires only after the control has been held for one to two seconds, with visible progress; letting go early cancels. Less disruptive than a confirmation dialog, but it costs every user a wait every time. |
 | [Instant feedback](elements/instant-feedback.md) | The interface reacts at once: keep showing the last known content, replace it when the new one arrives, and show work with a thin line rather than a spinner. |
 | [Long lists](elements/long-lists.md) | Showing more items than fit: numbered pages, a load-more button or infinite scroll. Each fits a different job. |
@@ -270,3 +273,11 @@ Kinds: **standard** and **docs** are primary sources; **lexikon** entries are ch
 | lexikon-carousel | lexikon | [Lexikon entry Karussell, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Karussell.md) |
 | nng-carousels | docs | [Nielsen Norman Group: Carousel Usability (2013)](https://www.nngroup.com/articles/designing-effective-carousels/) |
 | wcag-pause-stop-hide | standard | [WCAG 2.2, 2.2.2 Pause, Stop, Hide (A)](https://www.w3.org/TR/WCAG22/#pause-stop-hide) |
+| lexikon-drawer | lexikon | [Lexikon entry Drawer, after Android Developers](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Drawer.md) |
+| android-navigation-drawer | docs | [Android Developers: Navigation drawer (Jetpack Compose)](https://developer.android.com/develop/ui/compose/components/drawer) |
+| mdn-closedby | docs | [MDN: <dialog> closedby attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog#closedby) |
+| lexikon-popover | lexikon | [Lexikon entry Popover, after MDN](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Popover.md) |
+| mdn-popover-api | docs | [MDN: Using the Popover API](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using) |
+| mdn-anchor-positioning | docs | [MDN: Using CSS anchor positioning](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_anchor_positioning/Using) |
+| lexikon-badges | lexikon | [Lexikon entry Badges, after Android Developers](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Badges.md) |
+| android-badges | docs | [Android Developers: Badges (Jetpack Compose)](https://developer.android.com/develop/ui/compose/components/badges) |

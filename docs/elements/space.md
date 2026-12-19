@@ -14,7 +14,7 @@ A six-step spacing scale. Distances inside a group are smaller than distances be
 
 ## Relations
 
-- used by [BottomBar](bottom-bar.md), [BottomSheet](bottom-sheet.md), [Breadcrumbs](breadcrumbs.md), [Button](button.md), [Checkbox](checkbox.md), [CommandMenu](command-menu.md), [ConfirmDialog](confirm-dialog.md), [ConsentBanner](consent-banner.md), [Dialog](dialog.md), [Disclosure](disclosure.md), [EmptyState](empty-state.md), [FileUpload](file-upload.md), [HoldButton](hold-button.md), [LoadMore](load-more.md), [NavRail](nav-rail.md), [Pagination](pagination.md), [SegmentedControl](segmented-control.md), [Skeleton](skeleton.md), [StatTile](stat-tile.md), [StatusTag](status-tag.md), [TextField](text-field.md), [ThemeSwitch](theme-switch.md), [ToggleSwitch](toggle-switch.md), [Tooltip](tooltip.md), [UndoToast](undo-toast.md)
+- used by [Badge](badge.md), [BottomBar](bottom-bar.md), [BottomSheet](bottom-sheet.md), [Breadcrumbs](breadcrumbs.md), [Button](button.md), [Checkbox](checkbox.md), [CommandMenu](command-menu.md), [ConfirmDialog](confirm-dialog.md), [ConsentBanner](consent-banner.md), [Dialog](dialog.md), [Disclosure](disclosure.md), [Drawer](drawer.md), [EmptyState](empty-state.md), [FileUpload](file-upload.md), [HoldButton](hold-button.md), [LoadMore](load-more.md), [NavRail](nav-rail.md), [Pagination](pagination.md), [Popover](popover.md), [SegmentedControl](segmented-control.md), [Skeleton](skeleton.md), [StatTile](stat-tile.md), [StatusTag](status-tag.md), [TextField](text-field.md), [ThemeSwitch](theme-switch.md), [ToggleSwitch](toggle-switch.md), [Tooltip](tooltip.md), [UndoToast](undo-toast.md)
 
 ## Tokens
 

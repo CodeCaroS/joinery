@@ -44,6 +44,11 @@ export default defineConfig({
             // Media features the tests switch on, e.g. Windows high contrast (forced-colors: active).
             commands: {
               emulateMedia: async (ctx, options) => { await ctx.page.emulateMedia(options); },
+              // A real mouse click at a point of the test's window (an iframe), e.g. on a dialog's backdrop.
+              clickAt: async (ctx, x, y) => {
+                const box = await (await ctx.frame()).frameElement().then(el => el.boundingBox());
+                await ctx.page.mouse.click(box.x + x, box.y + y);
+              },
             },
           },
         },

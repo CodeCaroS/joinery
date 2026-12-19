@@ -939,5 +939,45 @@
     "kind": "standard",
     "title": "WCAG 2.2, 2.2.2 Pause, Stop, Hide (A)",
     "url": "https://www.w3.org/TR/WCAG22/#pause-stop-hide"
+  },
+  "lexikon-drawer": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Drawer, after Android Developers",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Drawer.md"
+  },
+  "android-navigation-drawer": {
+    "kind": "docs",
+    "title": "Android Developers: Navigation drawer (Jetpack Compose)",
+    "url": "https://developer.android.com/develop/ui/compose/components/drawer"
+  },
+  "mdn-closedby": {
+    "kind": "docs",
+    "title": "MDN: <dialog> closedby attribute",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog#closedby"
+  },
+  "lexikon-popover": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Popover, after MDN",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Popover.md"
+  },
+  "mdn-popover-api": {
+    "kind": "docs",
+    "title": "MDN: Using the Popover API",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using"
+  },
+  "mdn-anchor-positioning": {
+    "kind": "docs",
+    "title": "MDN: Using CSS anchor positioning",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_anchor_positioning/Using"
+  },
+  "lexikon-badges": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Badges, after Android Developers",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Badges.md"
+  },
+  "android-badges": {
+    "kind": "docs",
+    "title": "Android Developers: Badges (Jetpack Compose)",
+    "url": "https://developer.android.com/develop/ui/compose/components/badges"
   }
 }

@@ -2,7 +2,7 @@
   "id": "hamburger-menu",
   "kind": "pattern",
   "name": "Hamburger menu",
-  "summary": "Main navigation hidden behind a three-line icon. It saves space and costs discoverability: hidden navigation is used far less than visible navigation. joinery has no hamburger component; it shows navigation instead.",
+  "summary": "Main navigation hidden behind a three-line icon. It saves space and costs discoverability: hidden navigation is used far less than visible navigation. joinery has no hamburger button; it shows the top destinations and keeps only the rest in a Drawer.",
   "rules": [
     {
       "text": "Not on the desktop: in NN/g's study 27 % used hidden navigation on the desktop against 48 % visible and 50 % combined, and tasks took at least 39 % longer. Keep the main items visible at the top or in a NavRail.",
@@ -38,6 +38,11 @@
       "type": "alternative-to",
       "target": "bottom-bar",
       "note": "The bar wins on phones with up to five destinations."
+    },
+    {
+      "type": "constrains",
+      "target": "drawer",
+      "note": "What sits in the drawer is hidden: the top two or three destinations stay visible outside it."
     }
   ]
 }

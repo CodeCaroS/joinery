@@ -72,7 +72,9 @@ Source files: [react](../../packages/react/src/Dialog.jsx), [vue](../../packages
 - is extended by [CommandMenu](command-menu.md): Same native modal and backdrop; replaces title and footer with the search field, the list and a key hint.
 - is extended by [ConfirmDialog](confirm-dialog.md): Same element and classes; adds the two outcome buttons and the confirm and cancel events.
 - contains [Button](button.md): Actions in the footer are Buttons; at most one primary.
+- is extended by [Drawer](drawer.md): Same native modal; slides in from the side instead of scaling in, adds a close button and a navigation list.
 - is an alternative to [HoldButton](hold-button.md): A confirmation dialog interrupts everyone who triggers the action; holding only asks for a deliberate gesture. Use the dialog when the user must read something before deciding.
+- is an alternative to [Popover](popover.md): Dialog blocks the page for a decision; Popover leaves it usable.
 - pairs with [Date input](date-input.md): A custom calendar lives in a modal Dialog.
 - is constrained by [One primary action](one-primary-action.md): A dialog is its own screen: one primary in its footer.
 - uses foundation [Base](base.md) via its base styles

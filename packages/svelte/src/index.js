@@ -25,3 +25,6 @@ export { default as UndoToast } from "./UndoToast.svelte";
 export { default as Skeleton } from "./Skeleton.svelte";
 export { default as ConsentBanner } from "./ConsentBanner.svelte";
 export { default as ThemeSwitch } from "./ThemeSwitch.svelte";
+export { default as Badge } from "./Badge.svelte";
+export { default as Drawer } from "./Drawer.svelte";
+export { default as Popover } from "./Popover.svelte";

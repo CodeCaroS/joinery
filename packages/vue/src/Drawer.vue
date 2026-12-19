@@ -1,0 +1,36 @@
+<script setup>
+// Drawer: a modal navigation drawer on native <dialog>, sliding in from the inline start edge.
+// items: [{ href, label, current? }]. open drives showModal()/close(); emits "close" on the close button,
+// Escape and a click beside it. The default slot goes below the list (account, settings).
+import { onMounted, ref, watch } from "vue";
+import { safeHref } from "@codecaros/joinery-core/behaviors/url.js";
+const props = defineProps({ id: { type: String, required: true }, title: { type: String, required: true },
+  items: { type: Array, required: true }, open: Boolean, closeLabel: { type: String, default: "Close" } });
+const emit = defineEmits(["close"]);
+const el = ref(null);
+function sync() {
+  const dialog = el.value;
+  if (!dialog) return;
+  if (props.open && !dialog.open) dialog.showModal();
+  if (!props.open && dialog.open) dialog.close();
+}
+onMounted(sync);
+watch(() => props.open, sync);
+</script>
+
+<template>
+  <dialog ref="el" :id="id" class="jn-dialog jn-drawer" :aria-labelledby="`${id}-title`" closedby="any" @close="emit('close')">
+    <div class="jn-drawer__bar">
+      <h2 class="jn-dialog__title" :id="`${id}-title`">{{ title }}</h2>
+      <button type="button" class="jn-drawer__close" :aria-label="closeLabel" @click="el?.close()"><span aria-hidden="true">✕</span></button>
+    </div>
+    <nav class="jn-drawer__nav" :aria-labelledby="`${id}-title`">
+      <ul class="jn-drawer__list">
+        <li v-for="item in items" :key="item.href">
+          <a class="jn-drawer__item" :href="safeHref(item.href)" :aria-current="item.current ? 'page' : undefined">{{ item.label }}</a>
+        </li>
+      </ul>
+    </nav>
+    <div v-if="$slots.default" class="jn-drawer__footer"><slot /></div>
+  </dialog>
+</template>

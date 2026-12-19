@@ -10,7 +10,7 @@
 //
 // What the app can change: every enhanced element has element.joinery = { get(key), set(key, value),
 // destroy() }, for the state a framework would hold: "open" (Dialog, ConfirmDialog, BottomSheet,
-// CommandMenu, UndoToast), "value" (ProgressLine), "loading" and "disabled" (Button).
+// CommandMenu, UndoToast, Drawer, Popover), "value" (ProgressLine), "loading" and "disabled" (Button).
 import { createHold, HOLD_KEYS } from "./hold.js";
 import { createTooltip } from "./tooltip.js";
 import { createSheetDrag } from "./sheet.js";
@@ -18,6 +18,7 @@ import { createCountdown, UNDO_DURATION } from "./countdown.js";
 import { filterCommands, moveActive } from "./commands.js";
 import { readTheme, saveTheme, applyTheme, STORAGE_KEY } from "./theme-store.js";
 import { setVar } from "./css-var.js";
+import { syncPopover, onPopoverClose, isOpen } from "./popover.js";
 
 const emit = (el, name, detail) => el.dispatchEvent(new CustomEvent(`joinery:${name}`, { bubbles: true, detail }));
 const num = (value, fallback) => (value === undefined || value === "" || Number.isNaN(Number(value)) ? fallback : Number(value));
@@ -117,7 +118,7 @@ const ENHANCERS = {
     c.push(() => tip.destroy());
   },
 
-  "dialog.jn-dialog:not(.jn-confirm):not(.jn-sheet):not(.jn-command)": (el, c) => modal(el, c),
+  "dialog.jn-dialog:not(.jn-confirm):not(.jn-sheet):not(.jn-command):not(.jn-drawer)": (el, c) => modal(el, c),
 
   ".jn-confirm": (el, c) => {
     let decided = false;
@@ -133,6 +134,22 @@ const ENHANCERS = {
     c.push(() => drag.destroy());
     on(el.querySelector(".jn-sheet__close"), "click", () => el.close(), c);
     return modal(el, c);
+  },
+
+  ".jn-drawer": (el, c) => {
+    on(el.querySelector(".jn-drawer__close"), "click", () => el.close(), c);
+    return modal(el, c);
+  },
+
+  // Popover: the browser opens and closes it; "open" lets the app do it too, joinery:close tells the app.
+  ".jn-popover": (el, c) => {
+    const trigger = el.querySelector(".jn-popover__trigger");
+    const panel = el.querySelector(".jn-popover__panel");
+    c.push(onPopoverClose(panel, () => emit(el, "close")));
+    return {
+      get: key => (key === "open" ? isOpen(panel) : undefined),
+      set: (key, value) => { if (key === "open") syncPopover(panel, trigger, value); },
+    };
   },
 
   ".jn-command": (el, c) => {

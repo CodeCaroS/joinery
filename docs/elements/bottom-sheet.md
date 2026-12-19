@@ -78,6 +78,7 @@ Source files: [react](../../packages/react/src/BottomSheet.jsx), [vue](../../pac
 - is constrained by [Layout and viewport](layout.md): dvh height, safe area, contained scrolling.
 - extends [Dialog](dialog.md): Same native modal; slides up from the bottom instead of scaling in, adds a drag bar and a close button.
 - implements [Thumb zone](thumb-zone.md): Its actions sit low on small screens; check the thumb zone rules before relying on that.
+- is an alternative to [Drawer](drawer.md): BottomSheet is for short tasks and actions; Drawer for navigation.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-edge`, `--jn-color-raised`, `--jn-color-ink`, `--jn-color-paper`, `--jn-color-line`, `--jn-color-soft`
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-enter`, `--jn-motion-slow`
