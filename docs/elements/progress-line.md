@@ -54,6 +54,7 @@ Source files: [react](../../packages/react/src/ProgressLine.jsx), [vue](../../pa
 
 ## Relations
 
+- is constrained by [Security](security.md): Value through the CSSOM and attr(), no style attribute.
 - is used inside [FileUpload](file-upload.md): One per uploading file, named by the file name.
 - is an alternative to [Skeleton](skeleton.md): Skeleton for the first load of a known layout, the line for work in progress.
 - pairs with [StatusTag](status-tag.md): The tag names the state of one item; the line shows progress of the whole set.
@@ -94,8 +95,10 @@ Feature: ProgressLine
       { "props": { "label": "Queue", "value": 40 } }
       """
     Then the progressbar "Queue" reports 40
+    And the progressbar "Queue" is filled to 40%
     When the app sets "value" to 75
     Then the progressbar "Queue" reports 75
+    And the progressbar "Queue" is filled to 75%
 
   Scenario: Values outside 0 to 100 are clamped
     Given the ProgressLine with:
@@ -110,6 +113,7 @@ Feature: ProgressLine
       { "props": { "label": "Loading" } }
       """
     Then the progressbar "Loading" reports no value
+    And the progressbar "Loading" has no fill value
 ```
 
 ## Examples
@@ -123,7 +127,7 @@ Every example is rendered by React, Vue and Svelte in `tests/parity.test.js` and
 ```
 
 ```html
-<div class="jn-progress" role="progressbar" aria-label="Queue" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" style="--jn-progress:40%"><span class="jn-progress__fill"></span></div>
+<div class="jn-progress" role="progressbar" aria-label="Queue" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"><span class="jn-progress__fill"></span></div>
 ```
 
 ### Unknown

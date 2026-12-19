@@ -61,6 +61,7 @@ Source files: [react](../../packages/react/src/Breadcrumbs.jsx), [vue](../../pac
 
 ## Relations
 
+- is constrained by [Security](security.md): safeHref() on every ancestor.
 - pairs with [NavRail](nav-rail.md): The rail shows the top level, breadcrumbs the way down from it.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-ink`

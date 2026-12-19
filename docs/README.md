@@ -18,6 +18,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [Layout and viewport](elements/layout.md) | One page for every width, switched at three window sizes. Heights use the small or dynamic viewport, edges keep the safe area free, and scroll areas inside overlays stop at their end. |
 | [Motion](elements/motion.md) | Short transitions on transform and opacity, one easing, and a reduced-motion branch in every file that moves. Decoration stops under prefers-reduced-motion; motion that carries information stays. |
 | [Radius](elements/radius.md) | Small radii keep the look technical. round is only for dots and thin lines. |
+| [Security](elements/security.md) | What a component library can do about the OWASP Top 10:2025: render data as text, let only navigating URLs into links, work under a strict Content Security Policy, help but never replace server checks for uploads, and keep its own supply chain pinned and audited. |
 | [Sizing](elements/sizing.md) | Minimum target sizes and the height of thin progress lines. |
 | [Space](elements/space.md) | A six-step spacing scale. Distances inside a group are smaller than distances between groups. |
 | [Typography](elements/typography.md) | The system sans at four sizes in rem and four weights. Hierarchy comes from weight and size, not from a second typeface. Text survives zoom and the reader's own spacing. |
@@ -227,3 +228,16 @@ Kinds: **standard** and **docs** are primary sources; **lexikon** entries are ch
 | lexikon-date-picker | lexikon | [Lexikon entry Date Picker, after MDN and WAI-ARIA APG](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Date%20Picker.md) |
 | mdn-input-date | docs | [MDN: <input type="date"> (value yyyy-mm-dd, min and max)](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/date) |
 | apg-datepicker | docs | [WAI-ARIA Authoring Practices: Date Picker Dialog example](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/) |
+| owasp-top10-2025 | standard | [OWASP Top 10:2025](https://top10.owasp.org/2025/) |
+| lexikon-xss | lexikon | [Lexikon entry XSS, after the OWASP cheat sheet](https://github.com/CodeCaroS/lexikon/blob/main/Sicherheit/XSS.md) |
+| owasp-xss | docs | [OWASP Cheat Sheet Series: Cross Site Scripting Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html) |
+| lexikon-csp | lexikon | [Lexikon entry Content Security Policy, after MDN](https://github.com/CodeCaroS/lexikon/blob/main/Sicherheit/Content%20Security%20Policy.md) |
+| mdn-csp | docs | [MDN: Content Security Policy (CSP), strict CSP, nonces and hashes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP) |
+| mdn-attr | docs | [MDN: attr() with type()](https://developer.mozilla.org/en-US/docs/Web/CSS/attr) |
+| lexikon-exposed-uploads | lexikon | [Lexikon entry Exposed Uploads, after the OWASP File Upload cheat sheet](https://github.com/CodeCaroS/lexikon/blob/main/Sicherheit/Exposed%20Uploads.md) |
+| lexikon-package-manager | lexikon | [Lexikon entry Package Manager](https://github.com/CodeCaroS/lexikon/blob/main/Sicherheit/Package%20Manager.md) |
+| owasp-dependencies | docs | [OWASP Cheat Sheet Series: Vulnerable Dependency Management](https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html) |
+| lexikon-secrets | lexikon | [Lexikon entry Secrets-Management](https://github.com/CodeCaroS/lexikon/blob/main/Sicherheit/Secrets-Management.md) |
+| github-actions-hardening | docs | [GitHub Docs: Security hardening for GitHub Actions (pin actions to a full commit SHA, least-privilege GITHUB_TOKEN)](https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions) |
+| npm-provenance | docs | [npm Docs: Generating provenance statements](https://docs.npmjs.com/generating-provenance-statements) |
+| whatwg-url-scheme | standard | [WHATWG URL Standard: the parser strips leading C0 controls and spaces and removes tabs and newlines](https://url.spec.whatwg.org/#concept-basic-url-parser) |

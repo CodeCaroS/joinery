@@ -10,6 +10,11 @@
   translate: calc(var(--jn-progress, 0%) - 100%) 0;
   transition: translate var(--jn-motion-slow) var(--jn-motion-ease);
 }
+/* Before script runs (server-rendered pages), browsers with typed attr() read the value from aria-valuenow,
+   so the fill needs no style attribute at all. */
+@supports (x: attr(x type(*))) {
+  .jn-progress[aria-valuenow] { --jn-progress: calc(attr(aria-valuenow type(<number>), 0) * 1%); }
+}
 .jn-progress--indeterminate .jn-progress__fill {
   width: 30%; translate: none; animation: jn-progress-run 1.2s var(--jn-motion-ease) infinite;
 }

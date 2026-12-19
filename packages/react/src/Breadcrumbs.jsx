@@ -1,3 +1,4 @@
+import { safeHref } from "@joinery/core/behaviors/url.js";
 import { cx } from "./cx.js";
 
 /**
@@ -13,7 +14,7 @@ export function Breadcrumbs({ label = "Breadcrumb", items, className, ...rest })
           <li key={item.href ?? item.label} className="jn-crumbs__item">
             {i === last
               ? <span className="jn-crumbs__current" aria-current="page">{item.label}</span>
-              : <a className="jn-crumbs__link" href={item.href}>{item.label}</a>}
+              : <a className="jn-crumbs__link" href={safeHref(item.href)}>{item.label}</a>}
           </li>
         ))}
       </ol>

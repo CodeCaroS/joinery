@@ -3,18 +3,24 @@ on:
   push:
     branches: [main]
   pull_request:
+# The token can only read: CI checks, it never writes to the repository.
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      # Actions are pinned to full commit SHAs (a tag can be moved); Dependabot keeps them current.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      # Exactly the versions in package-lock.json, without install scripts of dependencies.
+      - run: npm ci --ignore-scripts
+      - run: npm audit --audit-level=moderate
       - run: npx playwright install --with-deps chromium
       # Builds tokens and docs, checks the registry, runs all tests,
       # and fails if generated files were not committed.

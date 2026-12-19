@@ -62,6 +62,7 @@ Source files: [react](../../packages/react/src/BottomBar.jsx), [vue](../../packa
 ## Relations
 
 - is constrained by [Layout and viewport](layout.md): Compact windows only.
+- is constrained by [Security](security.md): safeHref() on every destination.
 - implements [Thumb zone](thumb-zone.md)
 - implements [Navigation rail](navigation-rail.md): Its small-window half.
 - is an alternative to [NavRail](nav-rail.md): Same destinations; the window size decides.

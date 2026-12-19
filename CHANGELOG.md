@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.11.0
+
+Security, after the OWASP Top 10:2025.
+
+- Links from data pass `safeHref()` (`behaviors/url.js`) in NavRail, BottomBar, Breadcrumbs and Pagination: relative URLs and http, https, mailto and tel stay, `javascript:`, `data:` and the rest lose their href. Before, Vue and Svelte rendered a `javascript:` href as given.
+- Strict CSP: ProgressLine and HoldButton no longer render `style` attributes; they set their custom properties through the CSSOM (`setVar()` in `behaviors/css-var.js`). ProgressLine also reads `aria-valuenow` with typed `attr()` where supported, for server-rendered pages before script runs.
+- `checkFiles()` in `behaviors/upload.js` sorts chosen and dropped files by `accept` and `maxSize` (drops bypass the input's accept); the server must check again.
+- New foundation Security with rules and four checks: no HTML sinks or code from strings, no style attributes, no unsafe URLs or inline handlers in examples, no raw hrefs from data.
+- Supply chain: CI installs with `npm ci --ignore-scripts`, runs `npm audit`, pins actions to commit SHAs and keeps the token read-only without persisted credentials. Dependabot for npm and actions. `SECURITY.md` with private reporting and recommended headers.
+- Test harness: a scenario's own Given replaces the Background's component; steps for the progress fill.
+
 ## 0.10.0
 
 - UndoToast: the action has happened, the toast says what and offers Undo for six seconds, then the action stands. The window pauses while hovered, focused or the page is hidden (`behaviors/countdown.js`). A `role=status` region that exists before it speaks. Implements the Undo pattern, an alternative to ConfirmDialog for reversible actions.

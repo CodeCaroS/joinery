@@ -66,6 +66,7 @@ Source files: [react](../../packages/react/src/Pagination.jsx), [vue](../../pack
 
 ## Relations
 
+- is constrained by [Security](security.md): safeHref() on the filled template.
 - implements [Long lists](long-lists.md): The numbered-pages way.
 - is an alternative to [LoadMore](load-more.md): Pages to find and compare; LoadMore to keep reading.
 - uses foundation [Base](base.md) via its base styles

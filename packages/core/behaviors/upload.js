@@ -47,3 +47,25 @@ export function catchStrayDrops(target = window) {
   target.addEventListener("drop", stop);
   return () => { target.removeEventListener("dragover", stop); target.removeEventListener("drop", stop); };
 }
+
+/**
+ * Sorts chosen or dropped files before sending them. accept is the input's accept string (".mp4,video/*");
+ * a dropped file bypasses the input, so it is checked here too. maxSize is in bytes.
+ * Returns { accepted, rejected: [{ file, reason: "type" | "size" | "empty" }] }. Show each rejected file
+ * as a failed row that says why. This is for the person, not for security: the server checks again
+ * (type by content, size, a new name of its own), because anything in the browser can be bypassed.
+ */
+export function checkFiles(files, { accept = "", maxSize = Infinity } = {}) {
+  const rules = accept.split(",").map(r => r.trim().toLowerCase()).filter(Boolean);
+  const typeOk = file => !rules.length || rules.some(rule => {
+    if (rule.startsWith(".")) return file.name.toLowerCase().endsWith(rule);
+    if (rule.endsWith("/*")) return (file.type || "").toLowerCase().startsWith(rule.slice(0, -1));
+    return (file.type || "").toLowerCase() === rule;
+  });
+  const accepted = [], rejected = [];
+  for (const file of files) {
+    const reason = !typeOk(file) ? "type" : file.size > maxSize ? "size" : file.size === 0 ? "empty" : null;
+    if (reason) rejected.push({ file, reason }); else accepted.push(file);
+  }
+  return { accepted, rejected };
+}
