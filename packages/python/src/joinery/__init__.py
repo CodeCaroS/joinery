@@ -40,6 +40,7 @@ GLOBALS = {
     "jn_aria_key_shortcuts": helpers.aria_key_shortcuts,
     "jn_order_commands": helpers.order_commands,
     "jn_layout_timeline": helpers.layout_timeline,
+    "jn_highlight_lines": helpers.highlight_lines,
     "jn_themes": THEMES,
 }
 

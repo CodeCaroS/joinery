@@ -5,8 +5,10 @@ the Jinja macros is the same HTML the React, Vue and Svelte components render.
 """
 from __future__ import annotations
 
+import json
 import math
 import re
+from pathlib import Path
 
 # behaviors/url.js
 SAFE_SCHEMES = ("http", "https", "mailto", "tel")
@@ -207,3 +209,90 @@ def layout_timeline(duration, lanes=()):
                                label=f"{format_time(e['start'])} to {format_time(e['end'])}"))
         out.append(dict(lane, events=events, rows=max(1, len(ends))))
     return {"ticks": timeline_ticks(duration), "lanes": out}
+
+
+# ---------- Syntax highlighting (CodeBlock) ----------
+# The same loop as packages/core/behaviors/highlight.js over the same rules (grammars.json, written by
+# npm run build from highlight-grammars.js), so Jinja renders the same HTML as React, Vue and Svelte.
+_GRAMMAR_DATA = json.loads((Path(__file__).parent / "grammars.json").read_text(encoding="utf-8"))
+_COMPILED = {}
+
+
+def _grammar(name):
+    if name not in _COMPILED:
+        g = _GRAMMAR_DATA["grammars"][name]
+        rules = g if isinstance(g, list) else g["rules"]
+        flags = re.ASCII | (re.IGNORECASE if isinstance(g, dict) and g.get("i") else 0)
+        _COMPILED[name] = [(re.compile(r["p"], flags), r.get("g"), r.get("t", "")) for r in rules]
+    return _COMPILED[name]
+
+
+def language_name(language):
+    """The grammar name for a language name or alias, or None."""
+    key = str(language or "").lower()
+    name = _GRAMMAR_DATA["aliases"].get(key, key)
+    return name if name in _GRAMMAR_DATA["grammars"] else None
+
+
+def _tokenize(code, name, out):
+    rules = _grammar(name)
+    pos, plain = 0, []
+
+    def flush():
+        if plain:
+            out.append({"t": "", "s": "".join(plain)})
+            plain.clear()
+
+    def push(t, s):
+        if not s:
+            return
+        if not t:
+            plain.append(s)
+            return
+        flush()
+        out.append({"t": t, "s": s})
+
+    while pos < len(code):
+        for regex, types, type_ in rules:
+            m = regex.match(code, pos)
+            if not m or m.end() == pos:
+                continue
+            if types:
+                for i, t in enumerate(types):
+                    part = m.group(i + 1)
+                    if not part:
+                        continue
+                    if t.startswith("@"):
+                        flush()
+                        _tokenize(part, t[1:], out)
+                    else:
+                        push(t, part)
+            else:
+                push(type_, m.group(0))
+            pos = m.end()
+            break
+        else:
+            plain.append(code[pos])
+            pos += 1
+    flush()
+    return out
+
+
+def highlight_lines(code, language=None):
+    """Lines of tokens, [[{"t": type or "", "s": text}]], as highlightLines in JavaScript."""
+    text = "" if code is None else str(code)
+    name = language_name(language)
+    tokens = _tokenize(text, name, []) if name else [{"t": "", "s": text}]
+    lines = [[]]
+    for tok in tokens:
+        for i, part in enumerate(tok["s"].split("\n")):
+            if i:
+                lines.append([])
+            if not part:
+                continue
+            line = lines[-1]
+            if line and line[-1]["t"] == tok["t"]:
+                line[-1]["s"] += part
+            else:
+                line.append({"t": tok["t"], "s": part})
+    return lines

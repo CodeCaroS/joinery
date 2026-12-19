@@ -36,6 +36,9 @@ Five built-in themes (plain, blue, contrast, csv, pencil) and your own, each wit
 | `--jn-color-on-accent` | plain #ffffff / #121212, blue #ffffff / #ffffff, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
 | `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
 | `--jn-color-ok` | plain #1e6b34 / #7fd69a, blue #2f6f5e / #a8dadc, contrast #206b38 / #7cd591, csv #206b38 / #7cd591, pencil #206b38 / #7cd591 |
+| `--jn-color-code-keyword` | plain #444da4 / #aab9ff, blue #444da4 / #aab9ff, contrast #353b91 / #bfcbff, csv #444da4 / #aab9ff, pencil #444da4 / #aab9ff |
+| `--jn-color-code-string` | plain #006a3a / #81d39f, blue #006a3a / #81d39f, contrast #00572f / #98e2b1, csv #006a3a / #81d39f, pencil #006a3a / #81d39f |
+| `--jn-color-code-literal` | plain #8b3f00 / #f7a97c, blue #8b3f00 / #f7a97c, contrast #733200 / #ffbd98, csv #8b3f00 / #f7a97c, pencil #8b3f00 / #f7a97c |
 
 ## Sources
 

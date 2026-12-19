@@ -643,7 +643,7 @@ Which component uses which foundation, and through how many tokens.
 | [Button](elements/button.md) |  |  | 4 |  |  |  |  |  | 4 | 1 |  | 3 | 3 | 3 |
 | [Card](elements/card.md) |  |  | 4 |  | 2 |  |  |  |  | 2 |  |  | 4 | 4 |
 | [Checkbox](elements/checkbox.md) |  |  | 3 |  |  |  |  |  |  |  |  | 1 | 2 | 2 |
-| [CodeBlock](elements/code-block.md) |  |  | 6 |  | 1 |  |  |  | 4 | 1 |  | 3 | 3 | 5 |
+| [CodeBlock](elements/code-block.md) |  |  | 9 |  | 1 |  |  |  | 4 | 1 |  | 3 | 3 | 5 |
 | [CommandMenu](elements/command-menu.md) |  |  | 8 |  | 1 |  |  |  | 3 | 1 |  | 2 | 5 | 4 |
 | [ConfirmDialog](elements/confirm-dialog.md) |  |  | 4 |  |  |  |  |  | 3 | 1 |  |  | 5 | 2 |
 | [ConsentBanner](elements/consent-banner.md) |  |  | 2 |  |  |  |  |  |  | 1 |  |  | 3 | 2 |
@@ -667,14 +667,14 @@ Which component uses which foundation, and through how many tokens.
 | [ProgressLine](elements/progress-line.md) |  |  | 2 |  |  |  |  |  | 2 | 1 |  | 1 |  |  |
 | [RangeSlider](elements/range-slider.md) |  |  | 5 |  | 2 |  |  |  |  | 1 |  | 2 | 1 | 2 |
 | [SegmentedControl](elements/segmented-control.md) |  |  | 5 |  |  |  |  |  | 3 | 1 |  | 1 | 2 | 2 |
-| [Select](elements/select.md) |  |  | 4 |  |  |  |  |  | 2 | 1 |  | 1 | 3 | 3 |
+| [Select](elements/select.md) |  |  | 4 |  |  |  |  |  | 2 | 2 |  | 1 | 3 | 3 |
 | [Skeleton](elements/skeleton.md) |  |  | 1 |  |  |  |  |  |  | 2 |  |  | 1 |  |
 | [SkipLink](elements/skip-link.md) |  |  | 2 |  |  |  |  |  |  | 1 |  |  | 3 | 1 |
 | [StatTile](elements/stat-tile.md) |  |  | 2 |  |  |  |  |  |  |  |  | 1 | 2 | 4 |
 | [StatusMessage](elements/status-message.md) |  |  | 2 |  |  |  |  |  |  | 1 |  |  | 1 | 3 |
 | [StatusTag](elements/status-tag.md) |  |  | 6 |  |  |  |  |  |  | 2 |  |  | 2 | 3 |
 | [Stepper](elements/stepper.md) |  |  | 3 |  |  |  |  |  |  | 1 |  | 1 | 2 | 2 |
-| [TextField](elements/text-field.md) |  |  | 4 |  |  |  |  |  | 2 | 1 |  | 1 | 3 | 3 |
+| [TextField](elements/text-field.md) |  |  | 4 |  |  |  |  |  | 2 | 2 |  | 1 | 3 | 3 |
 | [ThemeSwitch](elements/theme-switch.md) |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
 | [Timeline](elements/timeline.md) |  |  | 6 |  |  |  |  |  |  | 1 |  | 1 | 3 | 2 |
 | [Toast](elements/toast.md) |  |  | 2 |  | 1 |  |  |  | 3 | 2 |  | 1 | 5 | 1 |

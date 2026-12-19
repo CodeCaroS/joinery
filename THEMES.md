@@ -48,6 +48,10 @@ every theme again and stops on a color pair below its contrast, an unknown color
 that is not sans (serif and monospace faces are anti-patterns 3 and 17). The theme then appears in
 `tokens.css`, in the ThemeSwitch's default list, in the Jinja `jn_themes` global and in the docs.
 
+The three code colors (`code-keyword`, `code-string`, `code-literal`, for CodeBlock's highlighting) are
+optional in a theme file: the build derives the ones you leave out and moves them until they reach 4.5:1
+on soft and paper.
+
 ### In an app that installs joinery
 
 No build needed. Print the CSS once and add it after joinery's CSS:
@@ -71,6 +75,6 @@ document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
 settings page can't inject other CSS. A constructed stylesheet also works under a strict Content
 Security Policy without `'unsafe-inline'`.
 
-By hand, a theme is one block with all fourteen colors as `light-dark(light, dark)` pairs. Copy one from
+By hand, a theme is one block with all seventeen colors (fourteen plus the three code colors) as `light-dark(light, dark)` pairs. Copy one from
 `packages/core/css/tokens.css` and change the values; check them against the pairs in
 `packages/core/behaviors/create-theme.js` (`CONTRAST_PAIRS`).

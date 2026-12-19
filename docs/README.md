@@ -39,7 +39,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [Button](elements/button.md) | Starts an action. Four variants: primary, secondary, quiet and danger. |
 | [Card](elements/card.md) | One item of a collection with its picture, title, meta line and a few actions. The title is the link and covers the card; actions stay usable above it. |
 | [Checkbox](elements/checkbox.md) | A native checkbox with its label beside it, for choices sent with a form and for consent. |
-| [CodeBlock](elements/code-block.md) | Shown code with its name and a copy button in a bar on top, as one box: the code always gets the full width and scrolls inside it. |
+| [CodeBlock](elements/code-block.md) | Shown code with its name and a copy button in a bar on top, as one box: highlighted by language, line by line with optional line numbers, always the full width, scrolling inside the box. |
 | [CommandMenu](elements/command-menu.md) | A searchable list of commands in a modal: type to filter, arrows to move, Enter to run. Each entry shows its shortcut. |
 | [ConfirmDialog](elements/confirm-dialog.md) | A Dialog that asks before a rare, serious action: it names the consequence, and both buttons name an outcome. |
 | [ConsentBanner](elements/consent-banner.md) | Asks before anything that tracks or stores on the device runs. Reject all and Accept all are equal buttons side by side; Choose shows one unchecked box per purpose. |

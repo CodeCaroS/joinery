@@ -27,3 +27,19 @@
 /* The ring sits inside the box, so the box's edge never cuts it off. */
 .jn-code .jn-code__body:focus-visible { outline-offset: calc(-1 * var(--jn-focus-width)); }
 .jn-code--wrap .jn-code__body { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Lines: every line is a span, so line numbers can count them. The numbers are generated content with
+   empty alternative text: not selected, not copied and not read. */
+.jn-code--numbered .jn-code__body { counter-reset: jn-line; }
+.jn-code--numbered .jn-code__line::before {
+  counter-increment: jn-line; content: counter(jn-line) / "";
+  display: inline-block; min-width: 2ch; margin-inline-end: var(--jn-space-3);
+  text-align: end; color: var(--jn-color-quiet); user-select: none;
+}
+
+/* Highlighting: three code colors from the theme (each 4.5:1 on soft and paper) and quiet comments.
+   Color is a reading aid here, never the only carrier of meaning. */
+.jn-code__keyword, .jn-code__tag, .jn-code__meta { color: var(--jn-color-code-keyword); }
+.jn-code__string { color: var(--jn-color-code-string); }
+.jn-code__literal, .jn-code__attr, .jn-code__variable { color: var(--jn-color-code-literal); }
+.jn-code__comment { color: var(--jn-color-quiet); }

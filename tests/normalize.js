@@ -24,7 +24,7 @@ export function normalize(html) {
       list.sort();
       return `<${tag}${list.length ? " " + list.join(" ") : ""}>`;
     })
-    .replace(/>\s+</g, "><")
     .replace(/(<(?:[^>"]|"[^"]*")*>)|([^<]+)/g, (_, tag, text) => tag ?? escapeText(text))
+    .replace(/>\s+</g, "><")
     .trim();
 }

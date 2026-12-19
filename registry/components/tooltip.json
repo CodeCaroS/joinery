@@ -72,7 +72,8 @@
   "a11y": [
     "The bubble describes the trigger (aria-describedby); an icon-only trigger still needs its own aria-label.",
     "Keyboard focus shows it at once, Escape hides it without moving focus.",
-    "The shortcut is announced through aria-keyshortcuts, the visible key is aria-hidden."
+    "The shortcut is announced through aria-keyshortcuts, the visible key is aria-hidden.",
+    "On touch a long press (500 ms) shows it; the tap that ends the press does not activate the trigger, and the tooltip hides 1.5 s after the finger lifts."
   ],
   "rules": [
     {
@@ -96,7 +97,7 @@
       ]
     },
     {
-      "text": "Never the only place for essential information: touch has no hover.",
+      "text": "Never the only place for essential information: on touch it only appears on a long press, which few people try.",
       "sources": [
         "lexikon-shortcut-hints"
       ]

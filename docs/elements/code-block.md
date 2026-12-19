@@ -4,7 +4,7 @@
 
 Component · stable · id `code-block`
 
-Shown code with its name and a copy button in a bar on top, as one box: the code always gets the full width and scrolls inside it.
+Shown code with its name and a copy button in a bar on top, as one box: highlighted by language, line by line with optional line numbers, always the full width, scrolling inside the box.
 
 ## When to use
 
@@ -32,10 +32,20 @@ Source files: [react](../../packages/react/src/CodeBlock.jsx), [vue](../../packa
 |---|---|
 | `.jn-code` | The box: border, soft background, the bar on top and the code below. |
 | `.jn-code--wrap` | Long lines wrap instead of scrolling sideways (prose-like code, narrow places). |
+| `.jn-code--numbered` | Shows a number before every line (lineNumbers): generated content with empty alternative text, so it is neither selected, copied nor read. |
 | `.jn-code__bar` | One line at least 44 px high: the label at the start, the CopyButton at the end; wraps when narrow. |
 | `.jn-code__label` | The visible name of the code, e.g. the language. |
 | `.jn-copy` | The CopyButton at the end of the bar; its status shows before the button, so the button never moves. |
 | `.jn-code__body` | The <pre>, named by the label and focusable, so keyboards can scroll it. |
+| `.jn-code__line` | One line of code; lines are separated by real line breaks, so copying a selection keeps them. |
+| `.jn-code__comment` | Comments, in quiet. |
+| `.jn-code__keyword` | Keywords, in code-keyword. |
+| `.jn-code__tag` | Tag and component names, in code-keyword. |
+| `.jn-code__meta` | Delimiters: < and >, <?php, {{ }}, {% %}, decorators, doctype; in code-keyword. |
+| `.jn-code__string` | Strings and attribute values, in code-string. |
+| `.jn-code__literal` | Numbers, true/false/null, colors and lengths, in code-literal. |
+| `.jn-code__attr` | Attribute, property and key names, in code-literal. |
+| `.jn-code__variable` | Variables ($name, --custom-property), in code-literal. |
 
 ## Props
 
@@ -43,7 +53,8 @@ Source files: [react](../../packages/react/src/CodeBlock.jsx), [vue](../../packa
 |---|---|---|---|
 | code | `string` |  | The code, shown as text (never as HTML) and copied as it is. |
 | label | `string` |  | Visible name in the bar and the name of the code region, e.g. "HTML". |
-| language | `string` |  | Optional; set as class language-<x> on <code> for a highlighter. |
+| language | `string` |  | Highlights the code: html, vue, svelte, css, js, ts, jsx, tsx, json, php, python, bash, jinja, sql, yaml (and aliases like typescript, py, sh, yml). Also set as class language-<x> on <code>. Unknown or missing: plain text. |
+| lineNumbers | `boolean` | `false` | Numbers every line; the numbers are not copied. |
 | copyLabel | `string` | `"Copy " + label` | The copy button's label; it names what it copies, so several blocks on one page stay apart. |
 | texts | `{ copied, failed }` |  | Overrides the CopyButton's status texts. |
 | wrap | `boolean` | `false` | Wrap long lines instead of scrolling. |
@@ -61,18 +72,20 @@ Source files: [react](../../packages/react/src/CodeBlock.jsx), [vue](../../packa
 - The code region is named by its label and takes focus, so it can be scrolled with arrow keys.
 - The copy button says what it copies ("Copy HTML"); the status is shown and announced without changing the name.
 - The bar is at least 44 px high and the button sits at its end, so the target never shifts the code.
+- Highlighting only colors text (4.5:1 on soft and paper in every theme, 7:1 in contrast); the line numbers are hidden from screen readers and selection.
 
 ## Rules
 
 - A region that scrolls must be reachable by keyboard: the <pre> gets tabindex=0 and a name. ([wcag-keyboard](#source-wcag-keyboard), [axe-scrollable-region-focusable](#source-axe-scrollable-region-focusable))
 - Keep whitespace with <pre> and put the code in <code>; long lines scroll inside the box, so the page itself never scrolls sideways. ([mdn-pre](#source-mdn-pre), [wcag-reflow](#source-wcag-reflow))
 - Copying can be refused; then the status says how to copy by hand. ([mdn-clipboard-writetext](#source-mdn-clipboard-writetext))
+- Color in code is a reading aid: every color reaches 4.5:1 against the code background, and nothing depends on telling the colors apart. ([wcag-contrast](#source-wcag-contrast), [wcag-use-of-color](#source-wcag-use-of-color))
 
 ## Relations
 
 - contains [CopyButton](copy-button.md): The copy action is a small CopyButton.
 - uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`, `--jn-color-error`, `--jn-color-quiet`, `--jn-color-line`
+- uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`, `--jn-color-error`, `--jn-color-quiet`, `--jn-color-line`, `--jn-color-code-keyword`, `--jn-color-code-string`, `--jn-color-code-literal`
 - uses foundation [Focus](focus.md) via `--jn-focus-width`
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`, `--jn-motion-press`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`
@@ -107,6 +120,9 @@ Source files: [react](../../packages/react/src/CodeBlock.jsx), [vue](../../packa
 | `--jn-weight-heavy` | `800` |
 | `--jn-leading-body` | `1.55` |
 | `--jn-focus-width` | `3px` |
+| `--jn-color-code-keyword` | plain #444da4 / #aab9ff, blue #444da4 / #aab9ff, contrast #353b91 / #bfcbff, csv #444da4 / #aab9ff, pencil #444da4 / #aab9ff |
+| `--jn-color-code-string` | plain #006a3a / #81d39f, blue #006a3a / #81d39f, contrast #00572f / #98e2b1, csv #006a3a / #81d39f, pencil #006a3a / #81d39f |
+| `--jn-color-code-literal` | plain #8b3f00 / #f7a97c, blue #8b3f00 / #f7a97c, contrast #733200 / #ffbd98, csv #8b3f00 / #f7a97c, pencil #8b3f00 / #f7a97c |
 
 ## Behavior
 
@@ -162,6 +178,26 @@ Feature: CodeBlock
       """
     And the window is 320 px wide
     Then the code "HTML" wraps
+
+  Scenario: Code is highlighted and numbered line by line
+    Given the CodeBlock with:
+      """
+      { "props": { "label": "TypeScript", "language": "ts", "lineNumbers": true, "code": "// Two lines\nconst ready: boolean = 'yes' === 1;" } }
+      """
+    Then the code "TypeScript" has 2 lines
+    And "const" in the code "TypeScript" is marked as keyword
+    And "'yes'" in the code "TypeScript" is marked as string
+    And "// Two lines" in the code "TypeScript" is marked as comment
+    And the code "TypeScript" shows line numbers that are not part of its text
+
+  Scenario: Copying takes the code without line numbers
+    Given the CodeBlock with:
+      """
+      { "props": { "label": "PHP", "language": "php", "lineNumbers": true, "code": "<?php echo $name; ?>" } }
+      """
+    And the clipboard works
+    When I click the button "Copy PHP"
+    Then the clipboard holds "<?php echo $name; ?>"
 ```
 
 ## Examples
@@ -175,17 +211,53 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<div class="jn-code"><div class="jn-code__bar"><p class="jn-code__label">HTML</p><span class="jn-copy"><button type="button" class="jn-button jn-button--secondary jn-button--small jn-copy__button" data-value="&lt;p class=&quot;jn-hint&quot;&gt;Saved&lt;/p&gt;"><span class="jn-button__label">Copy HTML</span></button><span class="jn-copy__status" role="status"></span></span></div><pre class="jn-code__body" tabindex="0" aria-label="HTML"><code class="language-html">&lt;p class=&quot;jn-hint&quot;&gt;Saved&lt;/p&gt;</code></pre></div>
+<div class="jn-code"><div class="jn-code__bar"><p class="jn-code__label">HTML</p><span class="jn-copy"><button type="button" class="jn-button jn-button--secondary jn-button--small jn-copy__button" data-value="&lt;p class=&quot;jn-hint&quot;&gt;Saved&lt;/p&gt;"><span class="jn-button__label">Copy HTML</span></button><span class="jn-copy__status" role="status"></span></span></div><pre class="jn-code__body" tabindex="0" aria-label="HTML"><code class="language-html"><span class="jn-code__line"><span class="jn-code__meta">&lt;</span><span class="jn-code__tag">p</span> <span class="jn-code__attr">class</span>=<span class="jn-code__string">&quot;jn-hint&quot;</span><span class="jn-code__meta">&gt;</span>Saved<span class="jn-code__meta">&lt;/</span><span class="jn-code__tag">p</span><span class="jn-code__meta">&gt;</span></span></code></pre></div>
+```
+
+### TypeScript with line numbers
+
+```json
+{"props":{"label":"TypeScript","language":"ts","lineNumbers":true,"code":"import { createTheme } from \"@codecaros/joinery-core/behaviors/create-theme.js\";\n\n// One accent in, a whole theme out\nconst theme = createTheme({ name: \"harbor\", accent: \"#0b6e99\" });\nexport const ready: boolean = theme.colors.ink.length === 2;"}}
+```
+
+```html
+<div class="jn-code jn-code--numbered"><div class="jn-code__bar"><p class="jn-code__label">TypeScript</p><span class="jn-copy"><button type="button" class="jn-button jn-button--secondary jn-button--small jn-copy__button" data-value="import { createTheme } from &quot;@codecaros/joinery-core/behaviors/create-theme.js&quot;;
+
+// One accent in, a whole theme out
+const theme = createTheme({ name: &quot;harbor&quot;, accent: &quot;#0b6e99&quot; });
+export const ready: boolean = theme.colors.ink.length === 2;"><span class="jn-button__label">Copy TypeScript</span></button><span class="jn-copy__status" role="status"></span></span></div><pre class="jn-code__body" tabindex="0" aria-label="TypeScript"><code class="language-ts"><span class="jn-code__line"><span class="jn-code__keyword">import</span> { createTheme } <span class="jn-code__keyword">from</span> <span class="jn-code__string">&quot;@codecaros/joinery-core/behaviors/create-theme.js&quot;</span>;</span>
+<span class="jn-code__line"></span>
+<span class="jn-code__line"><span class="jn-code__comment">// One accent in, a whole theme out</span></span>
+<span class="jn-code__line"><span class="jn-code__keyword">const</span> theme = createTheme({ name: <span class="jn-code__string">&quot;harbor&quot;</span>, accent: <span class="jn-code__string">&quot;#0b6e99&quot;</span> });</span>
+<span class="jn-code__line"><span class="jn-code__keyword">export</span> <span class="jn-code__keyword">const</span> ready: <span class="jn-code__keyword">boolean</span> = theme.colors.ink.length === <span class="jn-code__literal">2</span>;</span></code></pre></div>
+```
+
+### PHP
+
+```json
+{"props":{"label":"PHP","language":"php","code":"<?php\n$items = ['csv' => 12, 'pdf' => 3];\nforeach ($items as $type => $count) {\n    echo \"{$type}: {$count}\\n\"; # one line each\n}"}}
+```
+
+```html
+<div class="jn-code"><div class="jn-code__bar"><p class="jn-code__label">PHP</p><span class="jn-copy"><button type="button" class="jn-button jn-button--secondary jn-button--small jn-copy__button" data-value="&lt;?php
+$items = [&#x27;csv&#x27; =&gt; 12, &#x27;pdf&#x27; =&gt; 3];
+foreach ($items as $type =&gt; $count) {
+    echo &quot;{$type}: {$count}\n&quot;; # one line each
+}"><span class="jn-button__label">Copy PHP</span></button><span class="jn-copy__status" role="status"></span></span></div><pre class="jn-code__body" tabindex="0" aria-label="PHP"><code class="language-php"><span class="jn-code__line"><span class="jn-code__meta">&lt;?php</span></span>
+<span class="jn-code__line"><span class="jn-code__variable">$items</span> = [<span class="jn-code__string">&#x27;csv&#x27;</span> =&gt; <span class="jn-code__literal">12</span>, <span class="jn-code__string">&#x27;pdf&#x27;</span> =&gt; <span class="jn-code__literal">3</span>];</span>
+<span class="jn-code__line"><span class="jn-code__keyword">foreach</span> (<span class="jn-code__variable">$items</span> <span class="jn-code__keyword">as</span> <span class="jn-code__variable">$type</span> =&gt; <span class="jn-code__variable">$count</span>) {</span>
+<span class="jn-code__line">    <span class="jn-code__keyword">echo</span> <span class="jn-code__string">&quot;{$type}: {$count}\n&quot;</span>; <span class="jn-code__comment"># one line each</span></span>
+<span class="jn-code__line">}</span></code></pre></div>
 ```
 
 ### Wrapping a long line
 
 ```json
-{"props":{"label":"Command","copyLabel":"Copy command","code":"npm run theme -- new harbor --accent '#0b6e99' && npm run build && npm run site","wrap":true}}
+{"props":{"label":"Command","copyLabel":"Copy command","code":"npm run theme -- new harbor --accent '#0b6e99' && npm run build && npm run site","wrap":true,"language":"bash"}}
 ```
 
 ```html
-<div class="jn-code jn-code--wrap"><div class="jn-code__bar"><p class="jn-code__label">Command</p><span class="jn-copy"><button type="button" class="jn-button jn-button--secondary jn-button--small jn-copy__button" data-value="npm run theme -- new harbor --accent &#x27;#0b6e99&#x27; &amp;&amp; npm run build &amp;&amp; npm run site"><span class="jn-button__label">Copy command</span></button><span class="jn-copy__status" role="status"></span></span></div><pre class="jn-code__body" tabindex="0" aria-label="Command"><code>npm run theme -- new harbor --accent &#x27;#0b6e99&#x27; &amp;&amp; npm run build &amp;&amp; npm run site</code></pre></div>
+<div class="jn-code jn-code--wrap"><div class="jn-code__bar"><p class="jn-code__label">Command</p><span class="jn-copy"><button type="button" class="jn-button jn-button--secondary jn-button--small jn-copy__button" data-value="npm run theme -- new harbor --accent &#x27;#0b6e99&#x27; &amp;&amp; npm run build &amp;&amp; npm run site"><span class="jn-button__label">Copy command</span></button><span class="jn-copy__status" role="status"></span></span></div><pre class="jn-code__body" tabindex="0" aria-label="Command"><code class="language-bash"><span class="jn-code__line">npm run theme -- new harbor <span class="jn-code__attr">--accent</span> <span class="jn-code__string">&#x27;#0b6e99&#x27;</span> &amp;&amp; npm run build &amp;&amp; npm run site</span></code></pre></div>
 ```
 
 ## Sources
@@ -195,3 +267,5 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 - <a id="source-mdn-pre"></a>**mdn-pre** (docs): [MDN: <pre> element, preformatted text and its accessibility](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/pre)
 - <a id="source-wcag-reflow"></a>**wcag-reflow** (standard): [WCAG 2.2, 1.4.10 Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html)
 - <a id="source-mdn-clipboard-writetext"></a>**mdn-clipboard-writetext** (docs): [MDN: Clipboard.writeText(), secure context and permissions](https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText)
+- <a id="source-wcag-contrast"></a>**wcag-contrast** (standard): [WCAG 2.2 SC 1.4.3 Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
+- <a id="source-wcag-use-of-color"></a>**wcag-use-of-color** (standard): [WCAG 2.2 SC 1.4.1 Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)

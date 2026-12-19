@@ -76,9 +76,8 @@ section { scroll-margin-top: var(--jn-space-3); }
 
 .site-themes { list-style: none; padding: 0; margin: 0; }
 .site-themes > li + li { margin-top: var(--jn-space-5); }
-.site-maker { display: flex; flex-wrap: wrap; gap: var(--jn-space-3); align-items: end; }
+.site-maker { display: flex; flex-wrap: wrap; gap: var(--jn-space-3); align-items: start; }
 .site-maker .jn-field { margin: 0; }
-.site-color { width: 6rem; padding: 2px; min-height: var(--jn-size-target); }
 .site-maker__preview { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--jn-space-3); margin-top: var(--jn-space-3); }
 .site-maker__look { display: flex; flex-direction: column; align-items: start; gap: var(--jn-space-3); padding: var(--jn-space-3);
   background: var(--jn-color-paper); color: var(--jn-color-ink); font-family: var(--jn-font-sans); border: 1px solid var(--jn-color-edge); }

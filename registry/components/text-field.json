@@ -73,7 +73,8 @@
   "a11y": [
     "Label is a real <label for>.",
     "Hint and error are read with the control via aria-describedby.",
-    "Font size at least 16px."
+    "Font size at least 16px.",
+    "type=\"color\" shows the native picker as a swatch exactly as high as a text field, so fields in a row line up."
   ],
   "rules": [
     {

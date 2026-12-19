@@ -1,13 +1,18 @@
 {%- from "joinery/copy-button.jinja" import CopyButton -%}
 {#- Code block: the code with its label and a copy button in a bar on top, as one box. The code is shown
-    as text and scrolls inside the box (wrap: wraps instead); joinery.js does the copying and sends
-    joinery:copy. copy_label defaults to "Copy " + label; texts overrides the copy status. -#}
-{%- macro CodeBlock(code, label, language=none, copyLabel=none, texts=none, wrap=false, class_=none) -%}
-<div{{ jn_attrs(kwargs, {"class": jn_cx("jn-code", "jn-code--wrap" if wrap else none, class_)}) }}>
+    as text, line by line, highlighted when language is known, and scrolls inside the box (wrap: wraps
+    instead); joinery.js does the copying and sends joinery:copy. lineNumbers shows numbers that are not
+    copied. copyLabel defaults to "Copy " + label; texts overrides the copy status. -#}
+{%- macro CodeBlock(code, label, language=none, lineNumbers=false, copyLabel=none, texts=none, wrap=false, class_=none) -%}
+<div{{ jn_attrs(kwargs, {"class": jn_cx("jn-code", "jn-code--wrap" if wrap else none, "jn-code--numbered" if lineNumbers else none, class_)}) }}>
 <div class="jn-code__bar">
 <p class="jn-code__label">{{ label }}</p>
 {% call CopyButton(code, texts=texts, size="small") %}{{ copyLabel or "Copy " ~ label }}{% endcall %}
 </div>
-<pre class="jn-code__body" tabindex="0" aria-label="{{ label }}"><code{% if language %} class="language-{{ language }}"{% endif %}>{{ code }}</code></pre>
+<pre class="jn-code__body" tabindex="0" aria-label="{{ label }}"><code{% if language %} class="language-{{ language }}"{% endif %}>
+{%- for line in jn_highlight_lines(code, language) %}{% if not loop.first %}{{ "\n" }}{% endif %}<span class="jn-code__line">
+{%- for t in line %}{% if t.t %}<span class="jn-code__{{ t.t }}">{{ t.s }}</span>{% else %}{{ t.s }}{% endif %}{% endfor -%}
+</span>{% endfor -%}
+</code></pre>
 </div>
 {%- endmacro %}

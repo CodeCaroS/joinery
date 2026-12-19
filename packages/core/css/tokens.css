@@ -58,6 +58,9 @@
   --jn-color-on-accent: light-dark(#ffffff, #121212);
   --jn-color-error: light-dark(#b3261e, #ff8a80);
   --jn-color-ok: light-dark(#1e6b34, #7fd69a);
+  --jn-color-code-keyword: light-dark(#444da4, #aab9ff);
+  --jn-color-code-string: light-dark(#006a3a, #81d39f);
+  --jn-color-code-literal: light-dark(#8b3f00, #f7a97c);
 }
 
 /* Theme "blue": Navy, powder blue and a red underline (coolors e63946 f1faee a8dadc 457b9d 1d3557) as accents on a white or neutral dark page. */
@@ -76,6 +79,9 @@
   --jn-color-on-accent: light-dark(#ffffff, #ffffff);
   --jn-color-error: light-dark(#c62834, #ff8f97);
   --jn-color-ok: light-dark(#2f6f5e, #a8dadc);
+  --jn-color-code-keyword: light-dark(#444da4, #aab9ff);
+  --jn-color-code-string: light-dark(#006a3a, #81d39f);
+  --jn-color-code-literal: light-dark(#8b3f00, #f7a97c);
 }
 
 /* Theme "contrast": For low vision: pure black and white, text at 7:1 or more, a marker with a black edge as second signal, and a typeface made for legibility (Atkinson Hyperlegible if installed, else Verdana). */
@@ -94,6 +100,9 @@
   --jn-color-on-accent: light-dark(#ffffff, #000000);
   --jn-color-error: light-dark(#a00000, #ff9c9c);
   --jn-color-ok: light-dark(#206b38, #7cd591);
+  --jn-color-code-keyword: light-dark(#353b91, #bfcbff);
+  --jn-color-code-string: light-dark(#00572f, #98e2b1);
+  --jn-color-code-literal: light-dark(#733200, #ffbd98);
   --jn-font-sans: "Atkinson Hyperlegible", Verdana, system-ui, sans-serif;
 }
 
@@ -113,6 +122,9 @@
   --jn-color-on-accent: light-dark(#ffffff, #000000);
   --jn-color-error: light-dark(#b32322, #ff958d);
   --jn-color-ok: light-dark(#206b38, #7cd591);
+  --jn-color-code-keyword: light-dark(#444da4, #aab9ff);
+  --jn-color-code-string: light-dark(#006a3a, #81d39f);
+  --jn-color-code-literal: light-dark(#8b3f00, #f7a97c);
   --jn-font-sans: Archivo, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
@@ -132,5 +144,8 @@
   --jn-color-on-accent: light-dark(#ffffff, #141518);
   --jn-color-error: light-dark(#b32322, #ff958d);
   --jn-color-ok: light-dark(#206b38, #7cd591);
+  --jn-color-code-keyword: light-dark(#444da4, #aab9ff);
+  --jn-color-code-string: light-dark(#006a3a, #81d39f);
+  --jn-color-code-literal: light-dark(#8b3f00, #f7a97c);
   --jn-font-sans: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
