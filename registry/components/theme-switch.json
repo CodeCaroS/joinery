@@ -19,7 +19,7 @@
     {
       "name": "themes",
       "type": "{ value, label }[]",
-      "description": "The themes, the first is the default. Default: plain and blue. With one theme the theme choice is not shown."
+      "description": "The themes, the first is the default. Default: every built-in theme (THEMES, generated from tokens/themes/). With one theme the theme choice is not shown."
     },
     {
       "name": "labels",
@@ -96,7 +96,7 @@
     {
       "name": "Mode and theme",
       "props": {},
-      "html": "<div class=\"jn-theme-switch\"><div class=\"jn-segmented\" role=\"group\" aria-label=\"Color mode\"><button type=\"button\" class=\"jn-segmented__option\" data-value=\"light\" aria-pressed=\"false\">Light</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"dark\" aria-pressed=\"false\">Dark</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"system\" aria-pressed=\"true\">System</button></div><div class=\"jn-segmented\" role=\"group\" aria-label=\"Theme\"><button type=\"button\" class=\"jn-segmented__option\" data-value=\"plain\" aria-pressed=\"true\">plain</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"blue\" aria-pressed=\"false\">blue</button></div></div>"
+      "html": "<div class=\"jn-theme-switch\"><div class=\"jn-segmented\" role=\"group\" aria-label=\"Color mode\"><button type=\"button\" class=\"jn-segmented__option\" data-value=\"light\" aria-pressed=\"false\">Light</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"dark\" aria-pressed=\"false\">Dark</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"system\" aria-pressed=\"true\">System</button></div><div class=\"jn-segmented\" role=\"group\" aria-label=\"Theme\"><button type=\"button\" class=\"jn-segmented__option\" data-value=\"plain\" aria-pressed=\"true\">plain</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"blue\" aria-pressed=\"false\">blue</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"contrast\" aria-pressed=\"false\">contrast</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"csv\" aria-pressed=\"false\">csv</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"pencil\" aria-pressed=\"false\">pencil</button></div></div>"
     },
     {
       "name": "One theme, mode only",

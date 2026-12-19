@@ -1,0 +1,22 @@
+[
+  {
+    "value": "plain",
+    "label": "plain"
+  },
+  {
+    "value": "blue",
+    "label": "blue"
+  },
+  {
+    "value": "contrast",
+    "label": "contrast"
+  },
+  {
+    "value": "csv",
+    "label": "csv"
+  },
+  {
+    "value": "pencil",
+    "label": "pencil"
+  }
+]

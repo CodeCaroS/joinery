@@ -6194,7 +6194,7 @@
         {
           "name": "themes",
           "type": "{ value, label }[]",
-          "description": "The themes, the first is the default. Default: plain and blue. With one theme the theme choice is not shown."
+          "description": "The themes, the first is the default. Default: every built-in theme (THEMES, generated from tokens/themes/). With one theme the theme choice is not shown."
         },
         {
           "name": "labels",
@@ -6271,7 +6271,7 @@
         {
           "name": "Mode and theme",
           "props": {},
-          "html": "<div class=\"jn-theme-switch\"><div class=\"jn-segmented\" role=\"group\" aria-label=\"Color mode\"><button type=\"button\" class=\"jn-segmented__option\" data-value=\"light\" aria-pressed=\"false\">Light</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"dark\" aria-pressed=\"false\">Dark</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"system\" aria-pressed=\"true\">System</button></div><div class=\"jn-segmented\" role=\"group\" aria-label=\"Theme\"><button type=\"button\" class=\"jn-segmented__option\" data-value=\"plain\" aria-pressed=\"true\">plain</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"blue\" aria-pressed=\"false\">blue</button></div></div>"
+          "html": "<div class=\"jn-theme-switch\"><div class=\"jn-segmented\" role=\"group\" aria-label=\"Color mode\"><button type=\"button\" class=\"jn-segmented__option\" data-value=\"light\" aria-pressed=\"false\">Light</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"dark\" aria-pressed=\"false\">Dark</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"system\" aria-pressed=\"true\">System</button></div><div class=\"jn-segmented\" role=\"group\" aria-label=\"Theme\"><button type=\"button\" class=\"jn-segmented__option\" data-value=\"plain\" aria-pressed=\"true\">plain</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"blue\" aria-pressed=\"false\">blue</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"contrast\" aria-pressed=\"false\">contrast</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"csv\" aria-pressed=\"false\">csv</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"pencil\" aria-pressed=\"false\">pencil</button></div></div>"
         },
         {
           "name": "One theme, mode only",
@@ -12515,6 +12515,18 @@
         "blue": [
           "#ffffff",
           "#121417"
+        ],
+        "contrast": [
+          "#ffffff",
+          "#000000"
+        ],
+        "csv": [
+          "#ffffff",
+          "#000000"
+        ],
+        "pencil": [
+          "#ffffff",
+          "#141518"
         ]
       }
     },
@@ -12531,6 +12543,18 @@
         "blue": [
           "#1d3557",
           "#f1faee"
+        ],
+        "contrast": [
+          "#000000",
+          "#ffffff"
+        ],
+        "csv": [
+          "#14213d",
+          "#e5e5e5"
+        ],
+        "pencil": [
+          "#24262b",
+          "#ecedf0"
         ]
       }
     },
@@ -12547,6 +12571,18 @@
         "blue": [
           "#4f6b82",
           "#a3b8c2"
+        ],
+        "contrast": [
+          "#333333",
+          "#d6d6d6"
+        ],
+        "csv": [
+          "#5c5c5c",
+          "#a8a8a8"
+        ],
+        "pencil": [
+          "#5d6169",
+          "#a9adb5"
         ]
       }
     },
@@ -12563,6 +12599,18 @@
         "blue": [
           "#dce6ea",
           "#2b343c"
+        ],
+        "contrast": [
+          "#767676",
+          "#8a8a8a"
+        ],
+        "csv": [
+          "#e5e5e5",
+          "#2b2b2b"
+        ],
+        "pencil": [
+          "#e1e2e5",
+          "#33363c"
         ]
       }
     },
@@ -12579,6 +12627,18 @@
         "blue": [
           "#1d35571f",
           "#f1faee1f"
+        ],
+        "contrast": [
+          "#0000001f",
+          "#ffffff1f"
+        ],
+        "csv": [
+          "#14213d1f",
+          "#e5e5e51f"
+        ],
+        "pencil": [
+          "#24262b1f",
+          "#ecedf01f"
         ]
       }
     },
@@ -12595,6 +12655,18 @@
         "blue": [
           "#f6f9fa",
           "#1a1f24"
+        ],
+        "contrast": [
+          "#f2f2f2",
+          "#141414"
+        ],
+        "csv": [
+          "#f2f2f2",
+          "#111111"
+        ],
+        "pencil": [
+          "#f5f5f6",
+          "#1c1d21"
         ]
       }
     },
@@ -12611,6 +12683,18 @@
         "blue": [
           "#ffffff",
           "#2e3033"
+        ],
+        "contrast": [
+          "#ffffff",
+          "#1f1f1f"
+        ],
+        "csv": [
+          "#ffffff",
+          "#1f1f1f"
+        ],
+        "pencil": [
+          "#ffffff",
+          "#2d2f34"
         ]
       }
     },
@@ -12627,6 +12711,18 @@
         "blue": [
           "#a8dadc",
           "#a8dadc"
+        ],
+        "contrast": [
+          "#00e5ff",
+          "#00e5ff"
+        ],
+        "csv": [
+          "#fca311",
+          "#fca311"
+        ],
+        "pencil": [
+          "#ffc9bd",
+          "#ffc9bd"
         ]
       }
     },
@@ -12643,6 +12739,18 @@
         "blue": [
           "#1d3557",
           "#1d3557"
+        ],
+        "contrast": [
+          "#000000",
+          "#000000"
+        ],
+        "csv": [
+          "#14213d",
+          "#000000"
+        ],
+        "pencil": [
+          "#24262b",
+          "#24262b"
         ]
       }
     },
@@ -12659,6 +12767,18 @@
         "blue": [
           "#e63946",
           "#e63946"
+        ],
+        "contrast": [
+          "#000000",
+          "#ffffff"
+        ],
+        "csv": [
+          "transparent",
+          "transparent"
+        ],
+        "pencil": [
+          "transparent",
+          "transparent"
         ]
       }
     },
@@ -12675,6 +12795,18 @@
         "blue": [
           "#457b9d",
           "#457b9d"
+        ],
+        "contrast": [
+          "#0033cc",
+          "#7aa2ff"
+        ],
+        "csv": [
+          "#a65f00",
+          "#fca311"
+        ],
+        "pencil": [
+          "#4a5160",
+          "#b9bfca"
         ]
       }
     },
@@ -12691,6 +12823,18 @@
         "blue": [
           "#ffffff",
           "#ffffff"
+        ],
+        "contrast": [
+          "#ffffff",
+          "#000000"
+        ],
+        "csv": [
+          "#ffffff",
+          "#000000"
+        ],
+        "pencil": [
+          "#ffffff",
+          "#141518"
         ]
       }
     },
@@ -12707,6 +12851,18 @@
         "blue": [
           "#c62834",
           "#ff8f97"
+        ],
+        "contrast": [
+          "#a00000",
+          "#ff9c9c"
+        ],
+        "csv": [
+          "#b32322",
+          "#ff958d"
+        ],
+        "pencil": [
+          "#b32322",
+          "#ff958d"
         ]
       }
     },
@@ -12723,6 +12879,18 @@
         "blue": [
           "#2f6f5e",
           "#a8dadc"
+        ],
+        "contrast": [
+          "#206b38",
+          "#7cd591"
+        ],
+        "csv": [
+          "#206b38",
+          "#7cd591"
+        ],
+        "pencil": [
+          "#206b38",
+          "#7cd591"
         ]
       }
     },

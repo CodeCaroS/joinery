@@ -78,17 +78,17 @@ Source files: [react](../../packages/react/src/SegmentedControl.jsx), [vue](../.
 
 | Token | Value |
 |---|---|
-| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c |
+| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2b2b2b, pencil #e1e2e5 / #33363c |
 | `--jn-radius-m` | `6px` |
 | `--jn-size-target-min` | `24px` |
 | `--jn-space-1` | `4px` |
 | `--jn-space-3` | `16px` |
 | `--jn-text-s` | `0.875rem` |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2 |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
 | `--jn-motion-fast` | `120ms` |
 | `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
-| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d |
-| `--jn-color-on-accent` | plain #ffffff / #121212, blue #ffffff / #ffffff |
+| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
+| `--jn-color-on-accent` | plain #ffffff / #121212, blue #ffffff / #ffffff, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
 | `--jn-weight-bold` | `700` |
 | `--jn-motion-press` | `0.97` |
 

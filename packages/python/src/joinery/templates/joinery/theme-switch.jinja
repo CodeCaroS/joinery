@@ -2,7 +2,7 @@
 {#- ThemeSwitch: Light, Dark or System, and the theme. joinery.js applies and remembers the pick; pass the
     stored choice as scheme and theme to render it pressed on the server. -#}
 {%- macro ThemeSwitch(themes=none, labels=none, storageKey="joinery-theme", scheme="system", theme=none, class_=none) -%}
-{%- set themes = themes or [{"value": "plain", "label": "plain"}, {"value": "blue", "label": "blue"}] -%}
+{%- set themes = themes or jn_themes -%}
 {%- set text = {"scheme": "Color mode", "light": "Light", "dark": "Dark", "system": "System", "theme": "Theme"} -%}
 {%- if labels %}{% set text = dict(text, **labels) %}{% endif -%}
 <div{{ jn_attrs(kwargs, {"class": jn_cx("jn-theme-switch", class_)}) }}>

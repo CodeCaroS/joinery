@@ -1,7 +1,7 @@
 {
   "name": "joinery",
   "private": true,
-  "version": "0.20.0",
+  "version": "0.21.0",
   "description": "Design system: tokens, shared CSS, React/Vue/Svelte components and a documented map of how every element relates to the others.",
   "type": "module",
   "license": "MIT",
@@ -13,8 +13,9 @@
     "build": "npm run tokens && npm run check && npm run docs && npm run packages",
     "test": "vitest run && npm run test:python",
     "test:python": "python3 -m unittest discover -s packages/python/tests",
-    "verify": "npm run build && npm test && git diff --exit-code -- packages/core/css/tokens.css docs",
-    "set-version": "node scripts/set-version.mjs"
+    "verify": "npm run build && npm test && git diff --exit-code -- packages/core/css/tokens.css packages/core/behaviors/themes.js packages/python/src/joinery/themes.json docs",
+    "set-version": "node scripts/set-version.mjs",
+    "theme": "node scripts/theme.mjs"
   },
   "devDependencies": {
     "@cucumber/gherkin": "^43.1.1",

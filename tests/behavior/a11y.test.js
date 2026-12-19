@@ -1,4 +1,4 @@
-// axe-core over every registry example, mounted in React, Vue and Svelte, in both themes and both
+// axe-core over every registry example, mounted in React, Vue, Svelte and Jinja, in every theme and both
 // color schemes: no WCAG 2.0, 2.1 or 2.2 A/AA violation may be found. Components with an open state
 // (Dialog, BottomSheet, CommandMenu, ...) are also checked open, since axe skips hidden content.
 import { afterEach, describe, expect, test } from "vitest";
@@ -7,9 +7,11 @@ import { page } from "vitest/browser";
 import "@codecaros/joinery-core/joinery.css";
 import { mountComponent } from "./mount.js";
 import { setTheme } from "@codecaros/joinery-core/behaviors/theme.js";
+import { THEMES } from "@codecaros/joinery-core/behaviors/themes.js";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa"];
-const LOOKS = [["plain", "light"], ["plain", "dark"], ["blue", "light"], ["blue", "dark"]];
+// Every built-in theme, light and dark.
+const LOOKS = THEMES.flatMap(({ value }) => [[value, "light"], [value, "dark"]]);
 const root = document.documentElement;
 // As in an app: the page itself carries the paper color and the text color (base.css).
 document.body.classList.add("jn-root");

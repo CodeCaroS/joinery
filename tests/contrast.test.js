@@ -1,37 +1,42 @@
-// Checks the contrast claims made in tokens.json and the color foundation, in both themes and both schemes.
+// Every theme in tokens/themes/ keeps the contrast promises of the color foundation, in light and dark,
+// and a theme made by createTheme from any accent keeps them too.
 import { describe, expect, test } from "vitest";
-import { loadTokens, flatten, THEMES } from "../scripts/tokens-lib.mjs";
+import { loadThemes } from "../scripts/tokens-lib.mjs";
+import { CONTRAST_PAIRS, contrast, createTheme, themeCss, hexToOklch, oklchToHex } from "../packages/core/behaviors/create-theme.js";
 
-const colors = Object.fromEntries(flatten(loadTokens()).filter(t => t.themes).map(t => [t.name.replace("color-", ""), t.themes]));
-const lum = hex => {
-  const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255)
-    .map(c => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-};
-export const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+export const ratio = contrast;
+const themes = loadThemes();
 
-// [foreground, background, minimum ratio, why]
-const PAIRS = [
-  ["ink", "paper", 4.5, "body text"],
-  ["ink", "soft", 4.5, "text on recessed surfaces"],
-  ["quiet", "paper", 4.5, "secondary text"],
-  ["quiet", "soft", 4.5, "secondary text on recessed surfaces"],
-  ["marker-text", "marker", 4.5, "text on the marker"],
-  ["on-accent", "accent", 4.5, "pressed segment, filled controls"],
-  ["paper", "ink", 4.5, "primary button label"],
-  ["error", "paper", 4.5, "error text and danger button"],
-  ["ink", "raised", 4.5, "text on dialogs and sheets"],
-  ["quiet", "raised", 4.5, "secondary text on dialogs and sheets"],
-  ["error", "raised", 4.5, "error text in dialogs"],
-  ["ok", "paper", 4.5, "success text"],
-  ["accent", "paper", 3, "running status, progress fill, rail marker (non-text)"],
-  ["quiet", "paper", 3, "text field border (non-text)"],
-];
-
-describe.each(THEMES)("theme %s", theme => {
+describe.each(themes.map(t => [t.name, t]))("theme %s", (_, theme) => {
   for (const [scheme, i] of [["light", 0], ["dark", 1]]) {
-    test.each(PAIRS)(`${scheme}: %s on %s >= %s (%s)`, (fg, bg, min) => {
-      expect(ratio(colors[fg][theme][i], colors[bg][theme][i])).toBeGreaterThanOrEqual(min);
+    test.each(CONTRAST_PAIRS)(`${scheme}: %s on %s >= %s (%s)`, (fg, bg, min) => {
+      if (theme.colors[fg][i] === "transparent") return;
+      expect(contrast(theme.colors[fg][i], theme.colors[bg][i])).toBeGreaterThanOrEqual(min);
     });
   }
+});
+
+describe("createTheme", () => {
+  test("OKLCH round trip keeps sRGB colors", () => {
+    for (const hex of ["#457b9d", "#e63946", "#fca311", "#111111", "#ffffff", "#00e5ff"]) expect(oklchToHex(hexToOklch(hex))).toBe(hex);
+  });
+  // Twelve hues at three chroma levels, as someone might pick them: every result passes every pair.
+  const accents = [];
+  for (let h = 0; h < 360; h += 30) for (const [l, c] of [[0.55, 0.2], [0.75, 0.15], [0.4, 0.05]]) accents.push(oklchToHex({ l, c, h }));
+  test.each(accents)("a theme from %s passes every contrast pair", accent => {
+    const theme = createTheme({ name: "custom", accent });
+    for (const i of [0, 1]) for (const [fg, bg, min] of CONTRAST_PAIRS) {
+      if (theme.colors[fg][i] === "transparent") continue;
+      expect(contrast(theme.colors[fg][i], theme.colors[bg][i]), `${fg} on ${bg}, ${i ? "dark" : "light"}`).toBeGreaterThanOrEqual(min);
+    }
+  });
+  test("themeCss writes a data-theme block and refuses anything that isn't a color or a plain font stack", () => {
+    const theme = createTheme({ name: "shop", accent: "#e63946", font: "Inter, system-ui" });
+    const css = themeCss(theme);
+    expect(css).toMatch(/^:root\[data-theme="shop"\] \{/);
+    expect(css).toContain("--jn-font-sans: Inter, system-ui;");
+    expect(() => themeCss({ ...theme, font: "x; } body { display: none" })).toThrow();
+    expect(() => themeCss({ ...theme, colors: { ...theme.colors, ink: ["red;}", "#000000"] } })).toThrow();
+    expect(() => createTheme({ name: "Bad Name", accent: "#000000" })).toThrow();
+  });
 });

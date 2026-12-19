@@ -8,7 +8,7 @@ A design system you can come back to: every element, every rule and every relati
 
 | Layer | Where | What |
 |---|---|---|
-| Tokens | [`tokens/tokens.json`](tokens/tokens.json) | Colors, spacing, type, sizes, motion. Two themes (plain, blue), each light and dark. Built into [`tokens.css`](packages/core/css/tokens.css). |
+| Tokens | [`tokens/tokens.json`](tokens/tokens.json) | Spacing, type, sizes, motion; the color meanings. Themes (colors and font, light and dark) in [`tokens/themes/`](tokens/themes/): plain, blue, contrast, csv, pencil, and your own ([THEMES.md](THEMES.md)). Built into [`tokens.css`](packages/core/css/tokens.css). |
 | CSS | [`packages/core/css/`](packages/core/css/) | One stylesheet per component. All three frameworks use the same classes, so the look lives in one place. |
 | Behaviors | [`packages/core/behaviors/`](packages/core/behaviors/) | Framework-free logic shared by the wrappers, e.g. the hold-to-confirm state machine, the instant theme switch, view transitions and keyboard shortcuts. |
 | Components | [`packages/react`](packages/react/src/), [`packages/vue`](packages/vue/src/), [`packages/svelte`](packages/svelte/src/) | Thin wrappers that render the same HTML. |
@@ -38,7 +38,7 @@ Every rule names its sources, and every source has a kind: **standard** (WCAG), 
 
 - **Registry check** ([`scripts/check-registry.mjs`](scripts/check-registry.mjs)): ids, kinds, relation targets and sources exist; every component has CSS, all three implementations, examples and a feature file; every CSS class is documented in the anatomy and every anatomy part has CSS; every token used exists; relations aren't declared twice; no CSS uses an anti-pattern (italics, all caps, negative letter spacing, gradients, serif or monospace faces, radii outside the tokens); motion stays on transform and opacity with a reduced-motion branch; the framework code has no click handlers on div or span, no pointer events without key events, no positive tabindex and no image without alt; example titles end without a period. Each check lives in the `checks` list of its foundation.
 - **Parity test** ([`tests/parity.test.js`](tests/parity.test.js)): every example is rendered on the server by React, Vue and Svelte and must match the documented HTML exactly.
-- **Contrast test** ([`tests/contrast.test.js`](tests/contrast.test.js)): text pairs reach 4.5:1 and component edges 3:1, in both themes and both schemes.
+- **Contrast test** ([`tests/contrast.test.js`](tests/contrast.test.js)): text pairs reach 4.5:1 and component edges 3:1, in every theme and both schemes, and for themes made from any accent.
 - **Behavior scenarios** ([`tests/behavior/`](tests/behavior/)): every Gherkin scenario runs in a real Chromium against the React, Vue and Svelte component, with real clicks, keys and the native dialog. Steps speak in roles and accessible names, so a scenario also checks what a screen reader gets.
 - **Accessibility** ([`tests/behavior/a11y.test.js`](tests/behavior/a11y.test.js), [`forced-colors.test.js`](tests/behavior/forced-colors.test.js)): axe-core (WCAG 2.2 AA) over every example in all three frameworks and four looks, reflow at 320 px and 200% text, focus not obscured, Windows high contrast.
 - **Unit test** ([`tests/hold.test.js`](tests/hold.test.js)): the hold-to-confirm state machine.
@@ -84,7 +84,7 @@ const theme = ref("plain");
 <Button loading={busy}>Add links</Button>
 ```
 
-Put `class="jn-root"` on `<body>`. Set `data-theme="blue"` on `<html>` for the blue theme, and `data-scheme="light"` or `"dark"` to override the system setting.
+Put `class="jn-root"` on `<body>`. Set `data-theme` on `<html>` for a theme other than plain (`blue`, `contrast`, `csv`, `pencil` or your own, see [THEMES.md](THEMES.md)), and `data-scheme="light"` or `"dark"` to override the system setting.
 
 ## Work on it
 

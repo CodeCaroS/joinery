@@ -85,11 +85,11 @@ Source files: [react](../../packages/react/src/Checkbox.jsx), [vue](../../packag
 | `--jn-space-1` | `4px` |
 | `--jn-space-2` | `8px` |
 | `--jn-size-target-min` | `24px` |
-| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d |
+| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
 | `--jn-text-s` | `0.875rem` |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2 |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
 | `--jn-weight-bold` | `700` |
-| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97 |
+| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
 
 ## Behavior
 

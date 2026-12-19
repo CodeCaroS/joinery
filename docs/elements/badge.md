@@ -78,8 +78,8 @@ Source files: [react](../../packages/react/src/Badge.jsx), [vue](../../packages/
 | `--jn-space-1` | `4px` |
 | `--jn-text-s` | `0.875rem` |
 | `--jn-weight-bold` | `700` |
-| `--jn-color-on-accent` | plain #ffffff / #121212, blue #ffffff / #ffffff |
-| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d |
+| `--jn-color-on-accent` | plain #ffffff / #121212, blue #ffffff / #ffffff, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
+| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
 | `--jn-radius-s` | `3px` |
 | `--jn-radius-round` | `999px` |
 

@@ -76,8 +76,8 @@ Source files: [react](../../packages/react/src/Breadcrumbs.jsx), [vue](../../pac
 |---|---|
 | `--jn-text-s` | `0.875rem` |
 | `--jn-space-2` | `8px` |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2 |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
 | `--jn-weight-bold` | `700` |
 | `--jn-size-target` | `44px` |
 

@@ -1,0 +1,64 @@
+{
+  "name": "csv",
+  "label": "csv",
+  "description": "The CSV & Co. brand: navy ink, amber marker, Archivo where it is installed. Dark amber #a65f00 carries small accents on white.",
+  "font": "Archivo, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "colors": {
+    "paper": [
+      "#ffffff",
+      "#000000"
+    ],
+    "ink": [
+      "#14213d",
+      "#e5e5e5"
+    ],
+    "quiet": [
+      "#5c5c5c",
+      "#a8a8a8"
+    ],
+    "line": [
+      "#e5e5e5",
+      "#2b2b2b"
+    ],
+    "edge": [
+      "#14213d1f",
+      "#e5e5e51f"
+    ],
+    "soft": [
+      "#f2f2f2",
+      "#111111"
+    ],
+    "raised": [
+      "#ffffff",
+      "#1f1f1f"
+    ],
+    "marker": [
+      "#fca311",
+      "#fca311"
+    ],
+    "marker-text": [
+      "#14213d",
+      "#000000"
+    ],
+    "marker-edge": [
+      "transparent",
+      "transparent"
+    ],
+    "accent": [
+      "#a65f00",
+      "#fca311"
+    ],
+    "on-accent": [
+      "#ffffff",
+      "#000000"
+    ],
+    "error": [
+      "#b32322",
+      "#ff958d"
+    ],
+    "ok": [
+      "#206b38",
+      "#7cd591"
+    ]
+  }
+}
