@@ -27,8 +27,6 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm audit --audit-level=moderate
       - run: npx playwright install --with-deps chromium
-      # Builds tokens and docs, checks the registry, runs all tests,
-      # and fails if generated files were not committed.
+      # Builds tokens and docs, checks the registry, runs all tests, builds the docs site and runs
+      # axe-core, link, skip-link and CSP checks on it, and fails if generated files were not committed.
       - run: npm run verify
-      # The docs site: every page and preview through axe-core, plus links, skip links and the CSP.
-      - run: npm run site && npm run test:site

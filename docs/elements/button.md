@@ -56,7 +56,7 @@ Source files: [react](../../packages/react/src/Button.jsx), [vue](../../packages
 
 - Uses aria-disabled instead of the disabled attribute: the button stays in the tab order and screen readers can reach the reason.
 - aria-busy tells assistive tech that the action is running; the label is still read.
-- Minimum size 44 by 44 px.
+- Minimum size 44 by 44 px by default; size small keeps 24 by 24 px with spacing (WCAG 2.5.8).
 
 ## Rules
 

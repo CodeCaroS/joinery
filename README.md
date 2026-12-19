@@ -2,7 +2,7 @@
 
 **Docs with live previews: [codecaros.github.io/joinery](https://codecaros.github.io/joinery/)**
 
-A design system you can come back to: every element, every rule and every relation between elements written down as data, with the same components for **React**, **Vue** and **Svelte**.
+A design system you can come back to: every element, every rule and every relation between elements written down as data, with the same components in four integrations: **React**, **Vue** and **Svelte** (the three JavaScript frameworks) and **Jinja** for Python. All four render the same HTML on one shared core of tokens, CSS and behaviors.
 
 ![Gallery of all joinery components, plain theme, light](docs/screenshots/gallery-plain-light.png)
 
@@ -11,18 +11,24 @@ A design system you can come back to: every element, every rule and every relati
 | Layer | Where | What |
 |---|---|---|
 | Tokens | [`tokens/tokens.json`](tokens/tokens.json) | Spacing, type, sizes, motion; the color meanings. Themes (colors and font, light and dark) in [`tokens/themes/`](tokens/themes/): plain, blue, contrast, csv, pencil, and your own ([THEMES.md](THEMES.md)). Built into [`tokens.css`](packages/core/css/tokens.css). |
-| CSS | [`packages/core/css/`](packages/core/css/) | One stylesheet per component. All three frameworks use the same classes, so the look lives in one place. |
+| CSS | [`packages/core/css/`](packages/core/css/) | One stylesheet per component. All four integrations use the same classes, so the look lives in one place. |
 | Behaviors | [`packages/core/behaviors/`](packages/core/behaviors/) | Framework-free logic shared by the wrappers, e.g. the hold-to-confirm state machine, the instant theme switch, view transitions and keyboard shortcuts. |
-| Components | [`packages/react`](packages/react/src/), [`packages/vue`](packages/vue/src/), [`packages/svelte`](packages/svelte/src/) | Thin wrappers that render the same HTML. |
+| Components | [`packages/react`](packages/react/src/), [`packages/vue`](packages/vue/src/), [`packages/svelte`](packages/svelte/src/), [`packages/python`](packages/python/) | Thin wrappers that render the same HTML; Jinja macros plus `behaviors/auto.js` for server-rendered pages. |
 | Registry | [`registry/`](registry/) | One JSON file per foundation, component and pattern: purpose, anatomy, props, accessibility, rules with sources, relations, examples. |
-| Behavior | [`registry/components/*.feature`](registry/components/) | What each component does, in Gherkin (Given/When/Then). The same scenarios run as tests in React, Vue and Svelte. |
+| Behavior | [`registry/components/*.feature`](registry/components/) | What each component does, in Gherkin (Given/When/Then). The same scenarios run as tests in React, Vue, Svelte and Jinja. |
 | Docs | [`docs/`](docs/README.md) | Generated from the registry: a page per element, the [relation map](docs/relations.md), [token tables](docs/tokens.md), [`graph.json`](docs/graph.json) for tools and agents, and a [gallery](docs/gallery.html). |
 
 ## The elements
 
-**Foundations:** Color, Space, Radius, Typography, Sizing, Focus, Motion, Base, Anti-patterns (what joinery deliberately doesn't do, checked in CSS).
-**Components:** Button, HoldButton, Mark, StatusTag, SegmentedControl, TextField, ProgressLine, Disclosure, NavRail, StatTile, Dialog.
-**Patterns:** Hold to confirm, Undo instead of asking, Thumb zone, Navigation rail, One primary action, Instant feedback, Long lists.
+<!-- elements:start -->
+**Foundations (15):** Accessibility, Anti-patterns, Base, Color, Elevation and surfaces, Focus, Icons, Keyboard and access, Layout and viewport, Motion, Radius, Security, Sizing, Space, Typography.
+
+**Components (46):** ActiveFilters, AppBar, Badge, BottomBar, BottomSheet, Breadcrumbs, Button, Card, Checkbox, CommandMenu, ConfirmDialog, ConsentBanner, CopyButton, Dialog, Disclosure, Drawer, EmptyState, FileUpload, FilterBar, FilterChips, HoldButton, ListGroup, ListRow, ListSummary, LoadMore, Mark, NavRail, Pagination, Popover, ProgressLine, RangeSlider, SegmentedControl, Select, Skeleton, SkipLink, StatTile, StatusMessage, StatusTag, Stepper, TextField, ThemeSwitch, Timeline, Toast, ToggleSwitch, Tooltip, UndoToast.
+
+**Patterns (15):** Carousel, Dark patterns, Date input, Footer, Forms, Hamburger menu, Hold to confirm, Instant feedback, Long lists, Mega menu, Navigation rail, One primary action, Optimistic updates, Thumb zone, Undo instead of asking.
+
+Each has a page with live previews on [the docs site](https://codecaros.github.io/joinery/).
+<!-- elements:end -->
 
 ## How relations work
 
@@ -36,19 +42,20 @@ Every rule names its sources, and every source has a kind: **standard** (WCAG), 
 
 ## How it stays true
 
-`npm run verify` runs everything CI runs:
+`npm run verify` runs everything CI runs, including the docs site check:
 
 - **Registry check** ([`scripts/check-registry.mjs`](scripts/check-registry.mjs)): ids, kinds, relation targets and sources exist; every component has CSS, all three implementations, examples and a feature file; every CSS class is documented in the anatomy and every anatomy part has CSS; every token used exists; relations aren't declared twice; no CSS uses an anti-pattern (italics, all caps, negative letter spacing, gradients, serif or monospace faces, radii outside the tokens); motion stays on transform and opacity with a reduced-motion branch; the framework code has no click handlers on div or span, no pointer events without key events, no positive tabindex and no image without alt; example titles end without a period. Each check lives in the `checks` list of its foundation.
-- **Parity test** ([`tests/parity.test.js`](tests/parity.test.js)): every example is rendered on the server by React, Vue and Svelte and must match the documented HTML exactly.
+- **Parity test** ([`tests/parity.test.js`](tests/parity.test.js)): every example is rendered on the server by React, Vue, Svelte and Jinja and must match the documented HTML exactly.
 - **Contrast test** ([`tests/contrast.test.js`](tests/contrast.test.js)): text pairs reach 4.5:1 and component edges 3:1, in every theme and both schemes, and for themes made from any accent.
-- **Behavior scenarios** ([`tests/behavior/`](tests/behavior/)): every Gherkin scenario runs in a real Chromium against the React, Vue and Svelte component, with real clicks, keys and the native dialog. Steps speak in roles and accessible names, so a scenario also checks what a screen reader gets.
-- **Accessibility** ([`tests/behavior/a11y.test.js`](tests/behavior/a11y.test.js), [`forced-colors.test.js`](tests/behavior/forced-colors.test.js)): axe-core (WCAG 2.2 AA) over every example in all three frameworks and four looks, reflow at 320 px and 200% text, focus not obscured, Windows high contrast.
+- **Behavior scenarios** ([`tests/behavior/`](tests/behavior/)): every Gherkin scenario runs in a real Chromium against the React, Vue, Svelte and Jinja component, with real clicks, keys and the native dialog. Steps speak in roles and accessible names, so a scenario also checks what a screen reader gets.
+- **Accessibility** ([`tests/behavior/a11y.test.js`](tests/behavior/a11y.test.js), [`forced-colors.test.js`](tests/behavior/forced-colors.test.js)): axe-core (WCAG 2.2 AA) over every example in all four integrations and four looks, reflow at 320 px and 200% text, focus not obscured, Windows high contrast.
 - **Unit test** ([`tests/hold.test.js`](tests/hold.test.js)): the hold-to-confirm state machine.
-- Generated files (`docs/`, `tokens.css`) must be committed.
+- **Docs site** ([`tests/site/check.mjs`](tests/site/check.mjs)): builds the site and runs axe-core on every page and preview, checks links and skip links, and fails on console errors (a CSP violation shows up there).
+- Generated files (`docs/`, `tokens.css`, the element list in this README) must be committed.
 
 ## Use it
 
-Four packages on npm, all with the same version: [`@codecaros/joinery-core`](packages/core/) (tokens, CSS, behaviors) and one per framework. React and Vue ship plain JavaScript, so no JSX or `.vue` tooling is needed; Svelte ships its sources, as Svelte libraries do. Every release is published from GitHub Actions with a provenance statement ([RELEASING.md](RELEASING.md)).
+Four packages on npm, all with the same version: [`@codecaros/joinery-core`](packages/core/) (tokens, CSS, behaviors) and one per framework. React and Vue ship compiled JavaScript, so the packages need no JSX or `.vue` build step of their own (your app still needs one if it is written in JSX or single-file components); Svelte ships its sources, as Svelte libraries do. Every release is published from GitHub Actions with a provenance statement ([RELEASING.md](RELEASING.md)).
 
 ```sh
 npm install @codecaros/joinery-react    # or @codecaros/joinery-vue, @codecaros/joinery-svelte
@@ -59,8 +66,14 @@ pip install codecaros-joinery           # Jinja macros for FastAPI, Flask, Djang
 import "@codecaros/joinery-core/joinery.css";
 import { Button, HoldButton } from "@codecaros/joinery-react";
 
-<Button onClick={save}>Save changes</Button>
-<HoldButton onConfirm={removeAll}>Delete all</HoldButton>
+export function Settings({ save, removeAll }) {
+  return (
+    <>
+      <Button onClick={save}>Save changes</Button>
+      <HoldButton onConfirm={removeAll}>Delete all</HoldButton>
+    </>
+  );
+}
 ```
 
 ```vue
@@ -93,7 +106,7 @@ Put `class="jn-root"` on `<body>`. Set `data-theme` on `<html>` for a theme othe
 ```sh
 npm install
 npx playwright install chromium   # once, for the behavior scenarios
-npm run verify      # tokens, registry check, docs, tests
+npm run verify      # tokens, registry check, docs, tests, docs site
 open docs/gallery.html
 ```
 
