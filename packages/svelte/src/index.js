@@ -24,3 +24,4 @@ export { default as Breadcrumbs } from "./Breadcrumbs.svelte";
 export { default as UndoToast } from "./UndoToast.svelte";
 export { default as Skeleton } from "./Skeleton.svelte";
 export { default as ConsentBanner } from "./ConsentBanner.svelte";
+export { default as ThemeSwitch } from "./ThemeSwitch.svelte";

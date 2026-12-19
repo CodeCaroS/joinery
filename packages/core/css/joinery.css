@@ -30,6 +30,7 @@
 @import "./components/stat-tile.css";
 @import "./components/status-tag.css";
 @import "./components/text-field.css";
+@import "./components/theme-switch.css";
 @import "./components/toggle-switch.css";
 @import "./components/tooltip.css";
 @import "./components/undo-toast.css";

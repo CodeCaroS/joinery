@@ -24,3 +24,4 @@ export { Breadcrumbs } from "./Breadcrumbs.jsx";
 export { UndoToast } from "./UndoToast.jsx";
 export { Skeleton } from "./Skeleton.jsx";
 export { ConsentBanner, CONSENT_TEXTS } from "./ConsentBanner.jsx";
+export { ThemeSwitch, THEME_SWITCH_LABELS } from "./ThemeSwitch.jsx";

@@ -61,6 +61,7 @@ Source files: [react](../../packages/react/src/SegmentedControl.jsx), [vue](../.
 ## Relations
 
 - is constrained by [Keyboard and access](keyboard.md): Each option is a button in the tab order: Tab moves between them, Space and Enter choose.
+- is used inside [ThemeSwitch](theme-switch.md): One for the color mode, one for the theme.
 - is an alternative to [ToggleSwitch](toggle-switch.md): SegmentedControl when both states need a name of their own (plain / blue); a switch for on and off.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-quiet`, `--jn-color-accent`, `--jn-color-on-accent`

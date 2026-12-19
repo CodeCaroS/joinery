@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.14.0
+
+- ThemeSwitch: Light, Dark or System, and the theme (plain and blue by default), applied to the whole page in one frame and remembered in localStorage. Stored values are checked against the known ones on read. React, Vue and Svelte.
+- `behaviors/theme-store.js` (readTheme, saveTheme, applyTheme) and `behaviors/theme-boot.js`, a blocking script for `<head>` that applies the stored choice before the first paint, CSP-friendly as an external file.
+
 ## 0.13.0
 
 On npm: `@codecaros/joinery-core`, `@codecaros/joinery-react`, `@codecaros/joinery-vue` and `@codecaros/joinery-svelte` (before: `@joinery/*`, installed from a clone).

@@ -4486,6 +4486,124 @@
       ]
     },
     {
+      "id": "theme-switch",
+      "kind": "component",
+      "name": "ThemeSwitch",
+      "status": "stable",
+      "summary": "Light, dark or the system's setting, and the theme: applied to the page at once and remembered.",
+      "whenToUse": "Once per product, in the settings or the footer, wherever someone looks for how the app looks.",
+      "whenNotToUse": "Per screen or per section. Color mode is a setting of the whole app, not of a view.",
+      "css": [
+        "components/theme-switch.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-theme-switch",
+          "role": "Holds a SegmentedControl named \"Color mode\" (Light, Dark, System) and one named \"Theme\" when there is more than one theme."
+        }
+      ],
+      "props": [
+        {
+          "name": "themes",
+          "type": "{ value, label }[]",
+          "description": "The themes, the first is the default. Default: plain and blue. With one theme the theme choice is not shown."
+        },
+        {
+          "name": "labels",
+          "type": "{ scheme, light, dark, system, theme }",
+          "description": "The visible words, for other languages. Defaults: Color mode, Light, Dark, System, Theme."
+        },
+        {
+          "name": "storageKey",
+          "type": "string",
+          "description": "The localStorage key. Default joinery-theme; theme-boot.js reads the same key (data-key on its script tag)."
+        }
+      ],
+      "events": [
+        {
+          "name": "change",
+          "description": "With { theme, scheme } after each pick. React: onChange, Vue: change, Svelte: onchange."
+        }
+      ],
+      "states": [
+        "data-scheme and data-theme on <html>",
+        "aria-pressed on the options"
+      ],
+      "a11y": [
+        "Two named groups of toggle buttons with aria-pressed, so a screen reader hears \"Color mode, Dark, pressed\".",
+        "System is a choice of its own and the default, so the operating system's setting is respected until someone overrides it."
+      ],
+      "rules": [
+        {
+          "text": "System is the default and follows prefers-color-scheme through color-scheme: light dark; Light and Dark set data-scheme on <html>, System removes it.",
+          "sources": [
+            "mdn-prefers-color-scheme",
+            "mdn-color-scheme"
+          ]
+        },
+        {
+          "text": "All colors change in the same frame (setTheme switches transitions off for it), so nothing fades at its own speed.",
+          "sources": [
+            "lexikon-instant-theme-switch"
+          ]
+        },
+        {
+          "text": "The stored choice is applied before the first paint by behaviors/theme-boot.js, a blocking script in <head>, so a dark page never flashes white. It is an external file, so a strict CSP needs no nonce for it.",
+          "sources": [
+            "mdn-csp"
+          ]
+        },
+        {
+          "text": "Stored values are checked against the known modes and themes on read; anything else is ignored, never written into the page.",
+          "sources": [
+            "owasp-xss"
+          ]
+        },
+        {
+          "text": "Blocked or full storage only means the choice isn't remembered; the switch keeps working.",
+          "sources": [
+            "mdn-local-storage"
+          ]
+        },
+        {
+          "text": "Both themes reach the contrast minimums in light and dark, so every combination the switch offers is readable.",
+          "sources": [
+            "wcag-contrast"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "contains",
+          "target": "segmented-control",
+          "note": "One for the color mode, one for the theme."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Mode and theme",
+          "props": {},
+          "html": "<div class=\"jn-theme-switch\"><div class=\"jn-segmented\" role=\"group\" aria-label=\"Color mode\"><button type=\"button\" class=\"jn-segmented__option\" aria-pressed=\"false\">Light</button><button type=\"button\" class=\"jn-segmented__option\" aria-pressed=\"false\">Dark</button><button type=\"button\" class=\"jn-segmented__option\" aria-pressed=\"true\">System</button></div><div class=\"jn-segmented\" role=\"group\" aria-label=\"Theme\"><button type=\"button\" class=\"jn-segmented__option\" aria-pressed=\"true\">plain</button><button type=\"button\" class=\"jn-segmented__option\" aria-pressed=\"false\">blue</button></div></div>"
+        },
+        {
+          "name": "One theme, mode only",
+          "props": {
+            "themes": [
+              {
+                "value": "plain",
+                "label": "plain"
+              }
+            ]
+          },
+          "html": "<div class=\"jn-theme-switch\"><div class=\"jn-segmented\" role=\"group\" aria-label=\"Color mode\"><button type=\"button\" class=\"jn-segmented__option\" aria-pressed=\"false\">Light</button><button type=\"button\" class=\"jn-segmented__option\" aria-pressed=\"false\">Dark</button><button type=\"button\" class=\"jn-segmented__option\" aria-pressed=\"true\">System</button></div></div>"
+        }
+      ],
+      "file": "registry/components/theme-switch.json",
+      "tokens": [
+        "space-2"
+      ]
+    },
+    {
       "id": "toggle-switch",
       "kind": "component",
       "name": "ToggleSwitch",
@@ -8451,6 +8569,48 @@
       "declared": false
     },
     {
+      "from": "theme-switch",
+      "to": "segmented-control",
+      "type": "contains",
+      "note": "One for the color mode, one for the theme.",
+      "declared": true
+    },
+    {
+      "from": "segmented-control",
+      "to": "theme-switch",
+      "type": "contained-in",
+      "note": "One for the color mode, one for the theme.",
+      "declared": false
+    },
+    {
+      "from": "theme-switch",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "theme-switch",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "theme-switch",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-2",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "theme-switch",
+      "type": "used-by",
+      "note": "space-2",
+      "declared": false
+    },
+    {
       "from": "toggle-switch",
       "to": "segmented-control",
       "type": "alternative-to",
@@ -9774,6 +9934,21 @@
       "kind": "docs",
       "title": "MDN: <details> element, including the name attribute",
       "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details"
+    },
+    "mdn-prefers-color-scheme": {
+      "kind": "docs",
+      "title": "MDN: prefers-color-scheme",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme"
+    },
+    "mdn-color-scheme": {
+      "kind": "docs",
+      "title": "MDN: color-scheme",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/color-scheme"
+    },
+    "mdn-local-storage": {
+      "kind": "docs",
+      "title": "MDN: Window.localStorage (exceptions)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage"
     },
     "mdn-light-dark": {
       "kind": "docs",

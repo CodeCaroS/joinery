@@ -75,6 +75,21 @@
     "title": "MDN: <details> element, including the name attribute",
     "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details"
   },
+  "mdn-prefers-color-scheme": {
+    "kind": "docs",
+    "title": "MDN: prefers-color-scheme",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme"
+  },
+  "mdn-color-scheme": {
+    "kind": "docs",
+    "title": "MDN: color-scheme",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/color-scheme"
+  },
+  "mdn-local-storage": {
+    "kind": "docs",
+    "title": "MDN: Window.localStorage (exceptions)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage"
+  },
   "mdn-light-dark": {
     "kind": "docs",
     "title": "MDN: light-dark() CSS function",
