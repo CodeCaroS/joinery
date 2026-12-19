@@ -12,7 +12,7 @@ Small radii keep the look technical. round is only for dots and thin lines.
 
 ## Relations
 
-- used by [Button](button.md), [Dialog](dialog.md), [HoldButton](hold-button.md), [Mark](mark.md), [NavRail](nav-rail.md), [ProgressLine](progress-line.md), [SegmentedControl](segmented-control.md), [StatTile](stat-tile.md), [StatusTag](status-tag.md), [TextField](text-field.md)
+- used by [Button](button.md), [Dialog](dialog.md), [HoldButton](hold-button.md), [Mark](mark.md), [NavRail](nav-rail.md), [ProgressLine](progress-line.md), [SegmentedControl](segmented-control.md), [StatusTag](status-tag.md), [TextField](text-field.md)
 
 ## Tokens
 

@@ -49,6 +49,12 @@ for (const el of elements) {
     L.push("## Accessibility", "", ...el.a11y.map(a => `- ${a}`), "");
   }
 
+  if (el.checks?.length) {
+    L.push("## Checklist", "", "**never**: joinery does not do this. **limited**: only where the reason says. **checked**: the registry check finds it in the CSS.", "",
+      "| # | Indicator | Status | Why | Checked |", "|---|---|---|---|---|",
+      ...el.checks.map(c => `| ${c.number} | ${c.text} | ${c.status} | ${c.reason}${c.allow ? ` Allowed in: ${c.allow.map(a => `\`${a.file}\` (${a.reason})`).join("; ")}.` : ""} | ${c.css ? "yes" : c.checkedIn ? `yes, in ${c.checkedIn}` : ""} |`), "");
+  }
+
   if (el.rules?.length) L.push("## Rules", "", ...el.rules.map(r => `- ${r.text} (${src(r.sources)})`), "");
 
   const mine = edges.filter(e => e.from === el.id && !["uses-foundation", "used-by"].includes(e.type));
@@ -168,7 +174,7 @@ const gallery = `<!DOCTYPE html>
   main { max-width: 980px; margin: 0 auto; padding: var(--jn-space-4) var(--jn-space-3) var(--jn-space-6); }
   header { display: flex; flex-wrap: wrap; gap: var(--jn-space-3); align-items: center; }
   header h1 .jn-mark { padding: 0 .04em; }
-  header h1 { margin: 0; font-size: var(--jn-text-xl); font-weight: var(--jn-weight-heavy); letter-spacing: -.03em; }
+  header h1 { margin: 0; font-size: var(--jn-text-xl); font-weight: var(--jn-weight-heavy); }
   header .jn-segmented:first-of-type { margin-left: auto; }
   .g-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--jn-space-3); margin-top: var(--jn-space-4); }
   .g-item { border-top: 2px solid var(--jn-color-ink); padding-top: var(--jn-space-2); }

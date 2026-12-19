@@ -1,0 +1,205 @@
+{
+  "id": "anti-patterns",
+  "kind": "foundation",
+  "name": "Anti-patterns",
+  "summary": "What joinery deliberately does not do, after the list of 20 AI design slop indicators. Each indicator is marked never or limited, with the reason; the ones that can be seen in CSS are checked automatically like a lint rule.",
+  "tokenGroups": [],
+  "rules": [
+    {
+      "text": "The 20 indicators are an opinion list without reasons; the reason for each decision here is our own.",
+      "sources": [
+        "lexikon-ai-slop"
+      ]
+    },
+    {
+      "text": "Turn a recurring correction into an automatic check instead of a written rule: an agent copies what it sees in the code.",
+      "sources": [
+        "lead-lint-rules"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "tags-and-pills",
+      "number": 1,
+      "text": "Tags and pills",
+      "status": "limited",
+      "reason": "Only StatusTag, and only for a state that changes. No decorative tags, no pill-shaped buttons or badges."
+    },
+    {
+      "id": "italics",
+      "number": 2,
+      "text": "Excessive italics",
+      "status": "never",
+      "reason": "Emphasis comes from weight and the marker, not from slanted type.",
+      "css": "font-style:\\s*italic"
+    },
+    {
+      "id": "instrument-serif",
+      "number": 3,
+      "text": "Instrument Serif (and serif display faces)",
+      "status": "never",
+      "reason": "One sans family; hierarchy from size and weight.",
+      "css": "(?<!sans-)serif|Instrument"
+    },
+    {
+      "id": "negative-kerning",
+      "number": 4,
+      "text": "Negative letter spacing",
+      "status": "never",
+      "reason": "Headings keep the font's own spacing.",
+      "css": "letter-spacing:\\s*-"
+    },
+    {
+      "id": "overly-detailed-ui",
+      "number": 5,
+      "text": "Overly detailed UI",
+      "status": "never",
+      "reason": "Every element must change a decision or carry a state; the registry's whenNotToUse says when to leave a component out."
+    },
+    {
+      "id": "too-many-dividers",
+      "number": 6,
+      "text": "Too many dividers",
+      "status": "limited",
+      "reason": "Lines only where they are the only separation (between Disclosure items, between list rows). Groups are separated by space from the scale, not by lines."
+    },
+    {
+      "id": "shades-and-opacity",
+      "number": 7,
+      "text": "Many color shades and opacity steps",
+      "status": "limited",
+      "reason": "Colors come only from tokens. color-mix is allowed in the places listed here, each mixing one token with transparent.",
+      "css": "color-mix\\(",
+      "allow": [
+        {
+          "file": "components/hold-button.css",
+          "reason": "the hold fill is a light error tint behind the label"
+        },
+        {
+          "file": "components/dialog.css",
+          "reason": "backdrop and shadow derive from paper and ink"
+        }
+      ]
+    },
+    {
+      "id": "bordered-containers",
+      "number": 8,
+      "text": "Containers with borders",
+      "status": "limited",
+      "reason": "Content sits on the page, not in boxes. Borders only where they mark a control's edge (fields, segmented control, buttons) or a layer above the page (Dialog)."
+    },
+    {
+      "id": "detailed-charts",
+      "number": 9,
+      "text": "Overly detailed charts",
+      "status": "never",
+      "reason": "Charts show the one comparison that matters (see StatTile); no decoration, gridlines only where values are read."
+    },
+    {
+      "id": "verbose-text",
+      "number": 10,
+      "text": "Verbose, redundant text",
+      "status": "never",
+      "reason": "Labels name the action; hints say one thing. Docs and examples follow the same rule."
+    },
+    {
+      "id": "code-breadcrumbs",
+      "number": 11,
+      "text": "Code breadcrumbs",
+      "status": "never",
+      "reason": "No file paths, slashes or code comments as decoration in the interface."
+    },
+    {
+      "id": "numbered-sections",
+      "number": 12,
+      "text": "Numbered sections",
+      "status": "limited",
+      "reason": "Numbers only for a real sequence the user follows (step 1, step 2), never as decoration of headings."
+    },
+    {
+      "id": "eyebrows",
+      "number": 13,
+      "text": "Eyebrows (small label above a title)",
+      "status": "never",
+      "reason": "A title stands alone; context goes into the title or below it."
+    },
+    {
+      "id": "dithering",
+      "number": 14,
+      "text": "Dithering",
+      "status": "never",
+      "reason": "No texture or noise on surfaces.",
+      "css": "url\\([^)]*noise|dither"
+    },
+    {
+      "id": "ascii-art",
+      "number": 15,
+      "text": "ASCII art",
+      "status": "never",
+      "reason": "No text-drawn graphics."
+    },
+    {
+      "id": "squircles",
+      "number": 16,
+      "text": "Squircles (heavily rounded corners)",
+      "status": "never",
+      "reason": "Radii only from the radius tokens (3, 6, 8 px); round is for dots and thin lines.",
+      "css": "corner-shape|border-radius:(?!\\s*(0[\\s;]|var\\(|inherit))"
+    },
+    {
+      "id": "monospace",
+      "number": 17,
+      "text": "Too many monospace fonts",
+      "status": "never",
+      "reason": "No monospace in the interface; code only where code is shown.",
+      "css": "monospace"
+    },
+    {
+      "id": "all-caps",
+      "number": 18,
+      "text": "ALL CAPS subtitles",
+      "status": "never",
+      "reason": "Words keep their case. StatusTag used to be uppercase and is now in normal case.",
+      "css": "text-transform:\\s*uppercase"
+    },
+    {
+      "id": "gradient-backgrounds",
+      "number": 19,
+      "text": "Gradient backgrounds",
+      "status": "never",
+      "reason": "Flat paper; the only colored areas are the marker and accents with meaning.",
+      "css": "(linear|radial|conic)-gradient"
+    },
+    {
+      "id": "periods-in-titles",
+      "number": 20,
+      "text": "Periods at the end of titles",
+      "status": "never",
+      "reason": "Titles, labels and summaries end without a period; the registry check tests every example's headings, labels and summaries.",
+      "checkedIn": "examples"
+    }
+  ],
+  "relations": [
+    {
+      "type": "constrains",
+      "target": "status-tag",
+      "note": "The only tag in joinery: for a changing state, in normal case."
+    },
+    {
+      "type": "constrains",
+      "target": "stat-tile",
+      "note": "No box: tiles are set apart by space; the flag is a line under the tile."
+    },
+    {
+      "type": "constrains",
+      "target": "disclosure",
+      "note": "Its lines are the only separation between items, so they stay."
+    },
+    {
+      "type": "constrains",
+      "target": "dialog",
+      "note": "Keeps its border: it is a layer above the page."
+    }
+  ]
+}

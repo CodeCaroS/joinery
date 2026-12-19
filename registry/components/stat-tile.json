@@ -1,32 +1,98 @@
 {
-  "id": "stat-tile", "kind": "component", "name": "StatTile", "status": "stable",
-  "summary": "One number with its label and a comparison. Only the outlier is flagged.",
+  "id": "stat-tile",
+  "kind": "component",
+  "name": "StatTile",
+  "status": "stable",
+  "summary": "One number with its label and a comparison, without a box around it. Only the outlier is flagged.",
   "whenToUse": "Dashboards and summaries, for numbers that change a decision.",
   "whenNotToUse": "Numbers nobody acts on: leave the tile out.",
-  "css": ["components/stat-tile.css"],
+  "css": [
+    "components/stat-tile.css"
+  ],
   "anatomy": [
-    { "part": "jn-stat", "role": "The tile." },
-    { "part": "jn-stat__label", "role": "What is counted." },
-    { "part": "jn-stat__value", "role": "The number, large, tabular figures." },
-    { "part": "jn-stat__compare", "role": "Compared with what: last week, the goal, the average." }
+    {
+      "part": "jn-stat",
+      "role": "The tile."
+    },
+    {
+      "part": "jn-stat__label",
+      "role": "What is counted."
+    },
+    {
+      "part": "jn-stat__value",
+      "role": "The number, large, tabular figures."
+    },
+    {
+      "part": "jn-stat__compare",
+      "role": "Compared with what: last week, the goal, the average."
+    }
   ],
   "props": [
-    { "name": "label", "type": "string", "description": "What is counted." },
-    { "name": "value", "type": "string | number", "description": "Formatted number." },
-    { "name": "compare", "type": "string", "description": "Required: the comparison." },
-    { "name": "flag", "type": "boolean", "default": "false", "description": "Marks the one tile that needs attention." }
+    {
+      "name": "label",
+      "type": "string",
+      "description": "What is counted."
+    },
+    {
+      "name": "value",
+      "type": "string | number",
+      "description": "Formatted number."
+    },
+    {
+      "name": "compare",
+      "type": "string",
+      "description": "Required: the comparison."
+    },
+    {
+      "name": "flag",
+      "type": "boolean",
+      "default": "false",
+      "description": "Marks the one tile that needs attention."
+    }
   ],
-  "states": ["flag"],
-  "a11y": ["Text order is label, value, comparison, which reads well linearly."],
+  "states": [
+    "flag"
+  ],
+  "a11y": [
+    "Text order is label, value, comparison, which reads well linearly."
+  ],
   "rules": [
-    { "text": "Every number with a comparison; drop tiles that change no decision.", "sources": ["lead-dashboard"] },
-    { "text": "Color only the outlier.", "sources": ["lead-dashboard"] }
+    {
+      "text": "Every number with a comparison; drop tiles that change no decision.",
+      "sources": [
+        "lead-dashboard"
+      ]
+    },
+    {
+      "text": "Color only the outlier.",
+      "sources": [
+        "lead-dashboard"
+      ]
+    },
+    {
+      "text": "No border or box around the tile.",
+      "sources": [
+        "lexikon-ai-slop"
+      ]
+    }
   ],
   "relations": [
-    { "type": "pairs-with", "target": "mark", "note": "A flagged tile uses the marker color as its bottom edge: the same meaning as Mark, so never flag a tile and mark text on the same screen for different reasons." }
+    {
+      "type": "pairs-with",
+      "target": "mark",
+      "note": "A flagged tile uses the marker color as its bottom edge: the same meaning as Mark, so never flag a tile and mark text on the same screen for different reasons."
+    }
   ],
   "examples": [
-    { "name": "Flagged", "props": { "label": "Failed jobs", "value": "12", "compare": "3 last week", "flag": true },
-      "html": "<div class=\"jn-stat jn-stat--flag\"><p class=\"jn-stat__label\">Failed jobs</p><p class=\"jn-stat__value\">12</p><p class=\"jn-stat__compare\">3 last week</p></div>" }
+    {
+      "name": "Flagged",
+      "props": {
+        "label": "Failed jobs",
+        "value": "12",
+        "compare": "3 last week",
+        "flag": true
+      },
+      "html": "<div class=\"jn-stat jn-stat--flag\"><p class=\"jn-stat__label\">Failed jobs</p><p class=\"jn-stat__value\">12</p><p class=\"jn-stat__compare\">3 last week</p></div>"
+    }
   ]
 }

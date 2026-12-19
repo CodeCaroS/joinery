@@ -4,7 +4,7 @@
 
 Component · stable · id `stat-tile`
 
-One number with its label and a comparison. Only the outlier is flagged.
+One number with its label and a comparison, without a box around it. Only the outlier is flagged.
 
 ## When to use
 
@@ -55,15 +55,16 @@ Source files: [react](../../packages/react/src/StatTile.jsx), [vue](../../packag
 
 - Every number with a comparison; drop tiles that change no decision. ([lead-dashboard](#source-lead-dashboard))
 - Color only the outlier. ([lead-dashboard](#source-lead-dashboard))
+- No border or box around the tile. ([lexikon-ai-slop](#source-lexikon-ai-slop))
 
 ## Relations
 
+- is constrained by [Anti-patterns](anti-patterns.md): No box: tiles are set apart by space; the flag is a line under the tile.
 - pairs with [Mark](mark.md): A flagged tile uses the marker color as its bottom edge: the same meaning as Mark, so never flag a tile and mark text on the same screen for different reasons.
 - uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-quiet`, `--jn-color-marker-text`, `--jn-color-marker`
-- uses foundation [Radius](radius.md) via `--jn-radius-l`
+- uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-marker`
 - uses foundation [Sizing](sizing.md) via `--jn-size-line`
-- uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-3`
+- uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-2`
 - uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-text-xl`, `--jn-weight-heavy`, `--jn-leading-tight`
 
 ## Tokens
@@ -71,15 +72,12 @@ Source files: [react](../../packages/react/src/StatTile.jsx), [vue](../../packag
 | Token | Value |
 |---|---|
 | `--jn-space-1` | `4px` |
-| `--jn-space-3` | `16px` |
-| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c |
-| `--jn-radius-l` | `8px` |
+| `--jn-space-2` | `8px` |
 | `--jn-text-s` | `14px` |
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2 |
 | `--jn-text-xl` | `30px` |
 | `--jn-weight-heavy` | `800` |
 | `--jn-leading-tight` | `1.1` |
-| `--jn-color-marker-text` | plain #111111 / #111111, blue #1d3557 / #1d3557 |
 | `--jn-size-line` | `4px` |
 | `--jn-color-marker` | plain #ffe14d / #ffe14d, blue #a8dadc / #a8dadc |
 
@@ -116,3 +114,4 @@ Every example is rendered by React, Vue and Svelte in `tests/parity.test.js` and
 ## Sources
 
 - <a id="source-lead-dashboard"></a>**lead-dashboard** (lead): [Video: dashboard rules (every number with a comparison, color only the outlier)](https://vm.tiktok.com/YGWnmT5Q6/)
+- <a id="source-lexikon-ai-slop"></a>**lexikon-ai-slop** (lexikon): [Lexikon entry KI-Design-Slop - 20 Erkennungsmerkmale (an opinion list from a screenshot, author unknown; it names the indicators without reasons)](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/KI-Design-Slop%20-%2020%20Erkennungsmerkmale.md)

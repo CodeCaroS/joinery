@@ -7,7 +7,7 @@
   main { max-width: 980px; margin: 0 auto; padding: var(--jn-space-4) var(--jn-space-3) var(--jn-space-6); }
   header { display: flex; flex-wrap: wrap; gap: var(--jn-space-3); align-items: center; }
   header h1 .jn-mark { padding: 0 .04em; }
-  header h1 { margin: 0; font-size: var(--jn-text-xl); font-weight: var(--jn-weight-heavy); letter-spacing: -.03em; }
+  header h1 { margin: 0; font-size: var(--jn-text-xl); font-weight: var(--jn-weight-heavy); }
   header .jn-segmented:first-of-type { margin-left: auto; }
   .g-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--jn-space-3); margin-top: var(--jn-space-4); }
   .g-item { border-top: 2px solid var(--jn-color-ink); padding-top: var(--jn-space-2); }
@@ -71,7 +71,7 @@
 </section>
 <section class="g-item" id="stat-tile">
   <h2>StatTile <a class="g-doc" href="elements/stat-tile.md">docs</a></h2>
-  <p class="g-sum">One number with its label and a comparison. Only the outlier is flagged.</p>
+  <p class="g-sum">One number with its label and a comparison, without a box around it. Only the outlier is flagged.</p>
   <figure><div class="g-demo"><div class="jn-stat jn-stat--flag"><p class="jn-stat__label">Failed jobs</p><p class="jn-stat__value">12</p><p class="jn-stat__compare">3 last week</p></div></div><figcaption>Flagged</figcaption></figure>
 </section>
 <section class="g-item" id="status-tag">

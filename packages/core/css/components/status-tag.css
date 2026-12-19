@@ -3,7 +3,6 @@
   display: inline-flex; align-items: center; gap: var(--jn-space-1);
   padding: 1px var(--jn-space-2);
   font-size: var(--jn-text-s); font-weight: var(--jn-weight-bold); line-height: var(--jn-leading-body);
-  letter-spacing: .04em; text-transform: uppercase;
   border: 1px solid var(--jn-color-line); border-radius: var(--jn-radius-s); color: var(--jn-color-quiet);
 }
 .jn-status--running { border-color: var(--jn-color-accent); color: var(--jn-color-accent); }

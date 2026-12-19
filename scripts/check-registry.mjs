@@ -65,6 +65,27 @@ for (const el of elements) {
   }
 }
 
+// Anti-patterns: every check with a css pattern is run over all CSS, like a lint rule.
+const cssAll = ["base.css", ...readdirSync(new URL(`../${CSS_DIR}components/`, import.meta.url)).map(f => `components/${f}`)];
+for (const el of elements) for (const c of el.checks ?? []) {
+  if (!["never", "limited"].includes(c.status)) err(el, `check ${c.id}: status must be never or limited`);
+  if (!c.reason) err(el, `check ${c.id}: missing reason`);
+  if (!c.css) continue;
+  const re = new RegExp(c.css, "i");
+  for (const f of cssAll) {
+    if ((c.allow ?? []).some(a => a.file === f)) continue;
+    const lines = read_(CSS_DIR + f).replace(/\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, " ")).split("\n");
+    lines.forEach((line, i) => { if (re.test(line)) err(el, `${CSS_DIR}${f}:${i + 1}: anti-pattern "${c.text}" (${c.reason})`); });
+  }
+  for (const a of c.allow ?? []) if (!cssAll.includes(a.file)) err(el, `check ${c.id}: allowed file ${a.file} does not exist`);
+}
+// Anti-pattern 20: titles, labels and summaries in the examples end without a period.
+for (const el of elements.filter(e => e.kind === "component")) for (const ex of el.examples ?? []) {
+  for (const m of ex.html.matchAll(/<(h[1-6]|label|summary)\b[^>]*>([^<]*)</g)) {
+    if (/\.\s*$/.test(m[2])) err(el, `example "${ex.name}": <${m[1]}> "${m[2]}" ends with a period`);
+  }
+}
+
 // Each relation is declared on one side only: the reverse is generated.
 const declared = new Set();
 for (const el of elements) for (const r of el.relations ?? []) {
