@@ -312,6 +312,12 @@ export const steps = [
     const code = w.mounted.target.querySelector(`pre[aria-label="${name}"]`);
     await expect.poll(() => code.scrollWidth > code.clientWidth).toBe(how === "scrolls");
   }],
+  [/^no two time labels overlap$/, async w => {
+    await expect.poll(() => {
+      const r = [...w.mounted.target.querySelectorAll(".jn-timeline__tick")].map(t => t.getBoundingClientRect()).filter(b => b.width);
+      return r.length > 1 && r.every((b, i) => !i || b.left >= r[i - 1].right);
+    }).toBe(true);
+  }],
   [/^there is a banner$/, async w => { expect(w.mounted.target.querySelector("header")).not.toBe(null); }],
   [/^no other link is marked as the current page$/, async w => {
     expect(w.mounted.target.querySelectorAll("[aria-current]")).toHaveLength(1);

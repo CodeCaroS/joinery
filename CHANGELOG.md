@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.26.1
+
+Timeline on phones (closes #103).
+
+- The timeline is a size container. Below 40rem it shows every second time label, so the labels no longer run into each other; each event still says its own time range. Below 30rem the lane name sits above its track, so the track gets the full width.
+- New scenario: at 320 px no two time labels overlap.
+
 ## 0.26.0
 
 CodeBlock and binding guidelines (closes #101, #97).
