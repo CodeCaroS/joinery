@@ -304,5 +304,80 @@
     "kind": "docs",
     "title": "Nielsen Norman Group: UI Accelerators (show shortcuts in tooltips and menus)",
     "url": "https://www.nngroup.com/articles/ui-accelerators/"
+  },
+  "lexikon-confirm-dialog": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Bestätigungsdialog (confirmation dialog), after Nielsen Norman Group and Microsoft",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Best%C3%A4tigungsdialog.md"
+  },
+  "lexikon-modal-dialog": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Modaler Dialog (modal dialog), after Nielsen Norman Group",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Modaler%20Dialog.md"
+  },
+  "nng-confirmation": {
+    "kind": "docs",
+    "title": "Nielsen Norman Group: Confirmation Dialogs Can Prevent User Errors (If Not Overused)",
+    "url": "https://www.nngroup.com/articles/confirmation-dialog/"
+  },
+  "ms-confirmations": {
+    "kind": "docs",
+    "title": "Microsoft: Confirmations (Windows desktop UX guidelines)",
+    "url": "https://learn.microsoft.com/en-us/windows/win32/uxguide/mess-confirm"
+  },
+  "nng-modal": {
+    "kind": "docs",
+    "title": "Nielsen Norman Group: Modal & Nonmodal Dialogs, when (and when not) to use them",
+    "url": "https://www.nngroup.com/articles/modal-nonmodal-dialog/"
+  },
+  "lexikon-command-menu": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Command Menu (command palette)",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Command%20Menu.md"
+  },
+  "apg-combobox": {
+    "kind": "docs",
+    "title": "WAI-ARIA Authoring Practices: Combobox pattern (listbox popup, aria-activedescendant)",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/"
+  },
+  "lexikon-file-upload": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Datei-Upload (file upload), after MDN, tus, OWASP and Nielsen Norman Group",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Datei-Upload.md"
+  },
+  "mdn-file-input": {
+    "kind": "docs",
+    "title": "MDN: <input type=\"file\"> (accept is a hint, check on the server)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/file"
+  },
+  "mdn-file-dnd": {
+    "kind": "docs",
+    "title": "MDN: File drag and drop (cancel dragover, catch drops on window)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API/File_drag_and_drop"
+  },
+  "mdn-xhr-upload": {
+    "kind": "docs",
+    "title": "MDN: XMLHttpRequest upload property (upload progress events)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/upload"
+  },
+  "mdn-revoke-object-url": {
+    "kind": "docs",
+    "title": "MDN: URL.revokeObjectURL()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/URL/revokeObjectURL_static"
+  },
+  "owasp-file-upload": {
+    "kind": "docs",
+    "title": "OWASP: File Upload Cheat Sheet",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+  },
+  "tus-protocol": {
+    "kind": "standard",
+    "title": "tus resumable upload protocol 1.0.0",
+    "url": "https://github.com/tus/tus-resumable-upload-protocol/blob/main/protocol.md"
+  },
+  "nng-skeleton": {
+    "kind": "docs",
+    "title": "Nielsen Norman Group: Skeleton Screens 101 (progress bars for uploads and long waits)",
+    "url": "https://www.nngroup.com/articles/skeleton-screens/"
   }
 }

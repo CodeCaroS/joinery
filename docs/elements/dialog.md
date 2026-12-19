@@ -66,6 +66,8 @@ Source files: [react](../../packages/react/src/Dialog.jsx), [vue](../../packages
 
 - is constrained by [Anti-patterns](anti-patterns.md): Keeps its border: it is a layer above the page.
 - is constrained by [Keyboard and access](keyboard.md): Focus moves into the dialog on open and back to the opener on close; Escape closes.
+- is extended by [CommandMenu](command-menu.md): Same native modal and backdrop; replaces title and footer with the search field, the list and a key hint.
+- is extended by [ConfirmDialog](confirm-dialog.md): Same element and classes; adds the two outcome buttons and the confirm and cancel events.
 - contains [Button](button.md): Actions in the footer are Buttons; at most one primary.
 - is an alternative to [HoldButton](hold-button.md): A confirmation dialog interrupts everyone who triggers the action; holding only asks for a deliberate gesture. Use the dialog when the user must read something before deciding.
 - is constrained by [One primary action](one-primary-action.md): A dialog is its own screen: one primary in its footer.

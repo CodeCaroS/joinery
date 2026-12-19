@@ -1,0 +1,60 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import { filterCommands, moveActive } from "@joinery/core/behaviors/commands.js";
+import { formatShortcut, ariaKeyShortcuts, isApple } from "@joinery/core/behaviors/shortcut.js";
+import { cx } from "./cx.js";
+
+/**
+ * Command menu: a modal search over commands ({ id, label, keywords?, shortcut? }). Type to filter,
+ * ArrowUp/ArrowDown to move, Enter or a click to run, Escape to close. onRun gets the command id;
+ * set open to false in onRun and onClose. Opening it with a shortcut (Mod+K) is the app's job:
+ * use matchesShortcut() from @joinery/core/behaviors/shortcut.js.
+ */
+export function CommandMenu({ id, open = false, commands = [], recent = [], label = "Commands",
+  placeholder = "Type a command", emptyText = "No command found", runLabel = "Run", apple,
+  onRun, onClose, className, ...rest }) {
+  const ref = useRef(null);
+  const [query, setQuery] = useState("");
+  const [active, setActive] = useState(0);
+  const mac = apple ?? isApple();
+  const shown = useMemo(() => filterCommands(commands, query, recent), [commands, query, recent]);
+  const current = shown[Math.min(active, shown.length - 1)];
+
+  useEffect(() => {
+    const dialog = ref.current;
+    if (!dialog) return;
+    if (open && !dialog.open) { setQuery(""); setActive(0); dialog.showModal(); }
+    if (!open && dialog.open) dialog.close();
+  }, [open]);
+  useEffect(() => { ref.current?.querySelector('[aria-selected="true"]')?.scrollIntoView?.({ block: "nearest" }); }, [active, query]);
+
+  const run = command => { if (command) onRun?.(command.id); };
+  const keydown = event => {
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      setActive(i => moveActive(Math.min(i, shown.length - 1), event.key === "ArrowDown" ? 1 : -1, shown.length));
+    } else if (event.key === "Enter") { event.preventDefault(); run(current); }
+  };
+
+  return (
+    <dialog {...rest} ref={ref} id={id} className={cx("jn-dialog", "jn-command", className)} aria-label={label}
+      onClose={() => onClose?.()}>
+      <input className="jn-command__input" type="text" role="combobox" aria-label={label} aria-expanded="true"
+        aria-controls={`${id}-list`} aria-autocomplete="list" aria-activedescendant={current ? `${id}-${current.id}` : undefined}
+        placeholder={placeholder} autoComplete="off" value={query}
+        onChange={event => { setQuery(event.target.value); setActive(0); }} onKeyDown={keydown} />
+      <ul className="jn-command__list" id={`${id}-list`} role="listbox" aria-label={label}>
+        {shown.map(command => (
+          <li key={command.id} className="jn-command__option" id={`${id}-${command.id}`} role="option"
+            aria-selected={command === current ? "true" : "false"}
+            aria-keyshortcuts={command.shortcut ? ariaKeyShortcuts(command.shortcut, { apple: mac }) : undefined}
+            onPointerMove={() => setActive(shown.indexOf(command))} onClick={() => run(command)}>
+            <span className="jn-command__label">{command.label}</span>
+            {command.shortcut && <kbd className="jn-kbd" aria-hidden="true">{formatShortcut(command.shortcut, { apple: mac })}</kbd>}
+          </li>
+        ))}
+      </ul>
+      {!shown.length && <p className="jn-command__empty" role="status">{emptyText}</p>}
+      <p className="jn-command__footer" aria-hidden="true"><span>{runLabel}</span><kbd className="jn-kbd">{mac ? "↩" : "Enter"}</kbd></p>
+    </dialog>
+  );
+}

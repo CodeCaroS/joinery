@@ -9,3 +9,6 @@ export { default as Disclosure } from "./Disclosure.vue";
 export { default as NavRail } from "./NavRail.vue";
 export { default as StatTile } from "./StatTile.vue";
 export { default as Dialog } from "./Dialog.vue";
+export { default as ConfirmDialog } from "./ConfirmDialog.vue";
+export { default as CommandMenu } from "./CommandMenu.vue";
+export { default as FileUpload } from "./FileUpload.vue";

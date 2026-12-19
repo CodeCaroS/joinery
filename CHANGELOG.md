@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0
+
+- ConfirmDialog: a Dialog that names the consequence, with outcome buttons ("Keep file" / "Delete file"); the safe one comes first and takes the focus. Reports confirm or cancel once (Escape cancels). OK and Cancel in an example fail the check.
+- CommandMenu: a combobox over a listbox in a modal. Fuzzy search with keywords, recent commands first, arrows, Enter or click to run, shortcut hints per entry (`aria-keyshortcuts` plus `.jn-kbd`), footer with the main key. Search in `behaviors/commands.js`.
+- FileUpload: a drop zone that is a label around a real file input, one row per file with a StatusTag, a ProgressLine while uploading, the error in words, Retry and Remove. `behaviors/upload.js`: `uploadFile()` (XMLHttpRequest with progress), `preview()` with revoke, `catchStrayDrops()`, `formatBytes()`.
+- Test harness: cancel, run, add, retry and remove events; parity ignores the case of attribute names.
+
 ## 0.4.0
 
 - Motion foundation, after nine Lexikon entries: Button, HoldButton and SegmentedControl scale to 0.97 while pressed; Dialog appears from 0.97 with a fade (`@starting-style`) and fades out; ProgressLine fills with `translate` instead of `width`; Disclosure grows to height auto where `interpolate-size` works. New tokens `--jn-motion-press` and `--jn-motion-enter`.

@@ -24,8 +24,11 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | Element | Summary |
 |---|---|
 | [Button](elements/button.md) | Starts an action. Four variants: primary, secondary, quiet and danger. |
+| [CommandMenu](elements/command-menu.md) | A searchable list of commands in a modal: type to filter, arrows to move, Enter to run. Each entry shows its shortcut. |
+| [ConfirmDialog](elements/confirm-dialog.md) | A Dialog that asks before a rare, serious action: it names the consequence, and both buttons name an outcome. |
 | [Dialog](elements/dialog.md) | A modal on native <dialog>. The page behind is blurred, not darkened. |
 | [Disclosure](elements/disclosure.md) | Native details and summary: a heading that opens the content below it. |
+| [FileUpload](elements/file-upload.md) | A drop zone that is also the file button, and one row per file with its own state, progress and error. |
 | [HoldButton](elements/hold-button.md) | A danger button that only fires after being held. The fill shows how long is left; letting go early cancels. |
 | [Mark](elements/mark.md) | The highlighter. Marks the one thing on a screen a reader must not miss. |
 | [NavRail](elements/nav-rail.md) | A narrow vertical column of three to seven top-level destinations, each with a visible label. |
@@ -114,3 +117,18 @@ Kinds: **standard** and **docs** are primary sources; **lexikon** entries are ch
 | lexikon-shortcut-hints | lexikon | [Lexikon entry Shortcut Hints, after Nielsen Norman Group and Primer](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Shortcut%20Hints.md) |
 | primer-keybinding-hint | docs | [Primer: Keybinding hint (Mod instead of Ctrl or Command, hide unavailable shortcuts)](https://primer.style/product/components/keybinding-hint) |
 | nng-accelerators | docs | [Nielsen Norman Group: UI Accelerators (show shortcuts in tooltips and menus)](https://www.nngroup.com/articles/ui-accelerators/) |
+| lexikon-confirm-dialog | lexikon | [Lexikon entry Bestätigungsdialog (confirmation dialog), after Nielsen Norman Group and Microsoft](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Best%C3%A4tigungsdialog.md) |
+| lexikon-modal-dialog | lexikon | [Lexikon entry Modaler Dialog (modal dialog), after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Modaler%20Dialog.md) |
+| nng-confirmation | docs | [Nielsen Norman Group: Confirmation Dialogs Can Prevent User Errors (If Not Overused)](https://www.nngroup.com/articles/confirmation-dialog/) |
+| ms-confirmations | docs | [Microsoft: Confirmations (Windows desktop UX guidelines)](https://learn.microsoft.com/en-us/windows/win32/uxguide/mess-confirm) |
+| nng-modal | docs | [Nielsen Norman Group: Modal & Nonmodal Dialogs, when (and when not) to use them](https://www.nngroup.com/articles/modal-nonmodal-dialog/) |
+| lexikon-command-menu | lexikon | [Lexikon entry Command Menu (command palette)](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Command%20Menu.md) |
+| apg-combobox | docs | [WAI-ARIA Authoring Practices: Combobox pattern (listbox popup, aria-activedescendant)](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/) |
+| lexikon-file-upload | lexikon | [Lexikon entry Datei-Upload (file upload), after MDN, tus, OWASP and Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Datei-Upload.md) |
+| mdn-file-input | docs | [MDN: <input type="file"> (accept is a hint, check on the server)](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/file) |
+| mdn-file-dnd | docs | [MDN: File drag and drop (cancel dragover, catch drops on window)](https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API/File_drag_and_drop) |
+| mdn-xhr-upload | docs | [MDN: XMLHttpRequest upload property (upload progress events)](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/upload) |
+| mdn-revoke-object-url | docs | [MDN: URL.revokeObjectURL()](https://developer.mozilla.org/en-US/docs/Web/API/URL/revokeObjectURL_static) |
+| owasp-file-upload | docs | [OWASP: File Upload Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html) |
+| tus-protocol | standard | [tus resumable upload protocol 1.0.0](https://github.com/tus/tus-resumable-upload-protocol/blob/main/protocol.md) |
+| nng-skeleton | docs | [Nielsen Norman Group: Skeleton Screens 101 (progress bars for uploads and long waits)](https://www.nngroup.com/articles/skeleton-screens/) |

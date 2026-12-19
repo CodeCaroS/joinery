@@ -33,6 +33,16 @@
   <figure><div class="g-demo"><button type="button" class="jn-button jn-button--secondary" aria-busy="true"><span class="jn-button__label">Export</span></button></div><figcaption>Secondary while loading</figcaption></figure>
   <figure><div class="g-demo"><button type="button" class="jn-button jn-button--primary" aria-disabled="true" aria-describedby="publish-why"><span class="jn-button__label">Publish</span></button></div><figcaption>Disabled with a reason</figcaption></figure>
 </section>
+<section class="g-item" id="command-menu">
+  <h2>CommandMenu <a class="g-doc" href="elements/command-menu.md">docs</a></h2>
+  <p class="g-sum">A searchable list of commands in a modal: type to filter, arrows to move, Enter to run. Each entry shows its shortcut.</p>
+  <figure><div class="g-demo"><dialog id="cmd" class="jn-dialog jn-command" aria-label="Commands"><input class="jn-command__input" type="text" role="combobox" aria-label="Commands" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list" aria-activedescendant="cmd-found" placeholder="Type a command" autocomplete="off" value=""><ul class="jn-command__list" id="cmd-list" role="listbox" aria-label="Commands"><li class="jn-command__option" id="cmd-found" role="option" aria-selected="true" aria-keyshortcuts="Control+2"><span class="jn-command__label">Show found text</span><kbd class="jn-kbd" aria-hidden="true">Ctrl+2</kbd></li><li class="jn-command__option" id="cmd-queue" role="option" aria-selected="false" aria-keyshortcuts="Control+1"><span class="jn-command__label">Open queue</span><kbd class="jn-kbd" aria-hidden="true">Ctrl+1</kbd></li><li class="jn-command__option" id="cmd-theme" role="option" aria-selected="false"><span class="jn-command__label">Switch theme</span></li></ul><p class="jn-command__footer" aria-hidden="true"><span>Run</span><kbd class="jn-kbd">Enter</kbd></p></dialog></div><figcaption>Three commands, one recent (closed, as rendered on the server)</figcaption></figure>
+</section>
+<section class="g-item" id="confirm-dialog">
+  <h2>ConfirmDialog <a class="g-doc" href="elements/confirm-dialog.md">docs</a></h2>
+  <p class="g-sum">A Dialog that asks before a rare, serious action: it names the consequence, and both buttons name an outcome.</p>
+  <figure><div class="g-demo"><dialog id="delete" class="jn-dialog jn-confirm" aria-labelledby="delete-title"><h2 class="jn-dialog__title" id="delete-title">Delete notes.txt?</h2><div class="jn-dialog__body">It is removed for good and cannot be restored.</div><div class="jn-dialog__actions"><button type="button" class="jn-button jn-button--secondary"><span class="jn-button__label">Keep file</span></button><button type="button" class="jn-button jn-button--danger"><span class="jn-button__label">Delete file</span></button></div></dialog></div><figcaption>Delete a file (closed, as rendered on the server)</figcaption></figure>
+</section>
 <section class="g-item" id="dialog">
   <h2>Dialog <a class="g-doc" href="elements/dialog.md">docs</a></h2>
   <p class="g-sum">A modal on native &lt;dialog&gt;. The page behind is blurred, not darkened.</p>
@@ -42,6 +52,12 @@
   <h2>Disclosure <a class="g-doc" href="elements/disclosure.md">docs</a></h2>
   <p class="g-sum">Native details and summary: a heading that opens the content below it.</p>
   <figure><div class="g-demo"><details class="jn-disclosure" open><summary class="jn-disclosure__summary">What is read</summary><div class="jn-disclosure__body">Speech and on-screen text.</div></details></div><figcaption>Open</figcaption></figure>
+</section>
+<section class="g-item" id="file-upload">
+  <h2>FileUpload <a class="g-doc" href="elements/file-upload.md">docs</a></h2>
+  <p class="g-sum">A drop zone that is also the file button, and one row per file with its own state, progress and error.</p>
+  <figure><div class="g-demo"><div class="jn-upload"><label class="jn-upload__zone"><input class="jn-upload__input" type="file" accept="video/*" multiple=""><span class="jn-upload__label">Add videos</span><span class="jn-upload__hint">or drop them here</span></label></div></div><figcaption>Empty</figcaption></figure>
+  <figure><div class="g-demo"><div class="jn-upload"><label class="jn-upload__zone"><input class="jn-upload__input" type="file" multiple=""><span class="jn-upload__label">Add videos</span></label><ul class="jn-upload__list" aria-label="Files"><li class="jn-upload__file" data-state="uploading"><span class="jn-upload__name">clip.mp4</span><span class="jn-status jn-status--running">Uploading</span><span class="jn-upload__meta">12 MB · about 20 s left</span><div class="jn-progress" role="progressbar" aria-label="clip.mp4" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" style="--jn-progress:40%"><span class="jn-progress__fill"></span></div></li><li class="jn-upload__file" data-state="failed"><span class="jn-upload__name">intro.mov</span><span class="jn-status jn-status--failed">Failed</span><span class="jn-upload__meta">840 kB</span><p class="jn-upload__error">The connection dropped.</p><div class="jn-upload__actions"><button aria-label="Retry intro.mov" type="button" class="jn-button jn-button--quiet"><span class="jn-button__label">Retry</span></button></div></li><li class="jn-upload__file" data-state="done"><span class="jn-upload__name">talk.mp4</span><span class="jn-status jn-status--ok">Uploaded</span><span class="jn-upload__meta">3.0 GB</span></li></ul></div></div><figcaption>Three files in different states</figcaption></figure>
 </section>
 <section class="g-item" id="hold-button">
   <h2>HoldButton <a class="g-doc" href="elements/hold-button.md">docs</a></h2>

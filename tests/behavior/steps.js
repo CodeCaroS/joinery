@@ -11,6 +11,7 @@ const pointer = (target, type) => target.dispatchEvent(new PointerEvent(type, { 
 const keyEvent = (target, type, key) => target.dispatchEvent(new KeyboardEvent(type, { key, code: key === " " ? "Space" : key, bubbles: true, cancelable: true }));
 const KEYS = { Space: " ", Enter: "Enter", Escape: "Escape" };
 const summary = (w, text) => [...w.mounted.target.querySelectorAll("summary")].find(s => s.textContent.trim() === text);
+const files = names => names.split(", ").map(name => new File(["x"], name));
 const reported = (w, type) => w.mounted.events.filter(e => e.type === type);
 
 export const steps = [
@@ -45,6 +46,15 @@ export const steps = [
     for (let left = Number(ms); left > 0; left -= 50) { await wait(Math.min(50, left)); keyEvent(t, "keydown", k); t.dispatchEvent(new KeyboardEvent("keydown", { key: k, repeat: true, bubbles: true })); }
     keyEvent(t, "keyup", k);
   }],
+  [/^I choose the files "(.+)" in "(.+)"$/, async (w, names, label) => {
+    await userEvent.upload(page.elementLocator(w.mounted.target).getByLabelText(label), files(names));
+  }],
+  [/^I drop the files "(.+)" on "(.+)"$/, async (w, names, text) => {
+    const zone = [...w.mounted.target.querySelectorAll("label")].find(l => l.textContent.trim().startsWith(text));
+    const data = new DataTransfer();
+    for (const f of files(names)) data.items.add(f);
+    for (const type of ["dragenter", "dragover", "drop"]) zone.dispatchEvent(new DragEvent(type, { bubbles: true, cancelable: true, dataTransfer: data }));
+  }],
   [/^I press (\w+)$/, async (w, key) => { await userEvent.keyboard(`{${key}}`); }],
   [/^I press and keep holding (\w+)$/, async (w, key) => { w.key = KEYS[key]; w.keyTarget = document.activeElement; keyEvent(w.keyTarget, "keydown", w.key); }],
   [/^I let go of (\w+)$/, async (w, key) => { keyEvent(w.keyTarget, "keyup", KEYS[key]); }],
@@ -61,6 +71,16 @@ export const steps = [
   }],
   [/^the (\w+) "(.+)" has no "([\w-]+)"$/, async (w, role, name, attr) => {
     await expect.poll(() => el(w, role, name).hasAttribute(attr)).toBe(false);
+  }],
+  [/^the file input "(.+)" is focused$/, async (w, label) => {
+    await expect.element(page.elementLocator(w.mounted.target).getByLabelText(label)).toHaveFocus();
+  }],
+  [/^the option "(.+)" is active$/, async (w, name) => {
+    await expect.poll(() => el(w, "option", name).getAttribute("aria-selected")).toBe("true");
+    expect(w.mounted.target.querySelector("[role=combobox]").getAttribute("aria-activedescendant")).toBe(el(w, "option", name).id);
+  }],
+  [/^there are (\d+) options$/, async (w, n) => {
+    await expect.poll(() => w.mounted.target.querySelectorAll("[role=option]").length).toBe(Number(n));
   }],
   [/^the (\w+) "(.+)" is focused$/, async (w, role, name) => { await expect.element(byRole(w, role, name)).toHaveFocus(); }],
   [/^the (\w+) "(.+)" can be reached with Tab$/, async (w, role, name) => { expect(el(w, role, name).tabIndex).toBeGreaterThanOrEqual(0); }],

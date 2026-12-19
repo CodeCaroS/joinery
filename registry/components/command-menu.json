@@ -1,0 +1,204 @@
+{
+  "id": "command-menu",
+  "kind": "component",
+  "name": "CommandMenu",
+  "status": "stable",
+  "summary": "A searchable list of commands in a modal: type to filter, arrows to move, Enter to run. Each entry shows its shortcut.",
+  "whenToUse": "Apps with many actions, some of them buried in menus, used by people who come back often.",
+  "whenNotToUse": "A handful of actions: show them as buttons. As the only way to an action: every command also lives somewhere visible.",
+  "css": [
+    "components/dialog.css",
+    "keyboard.css",
+    "components/command-menu.css"
+  ],
+  "behavior": "packages/core/behaviors/commands.js",
+  "anatomy": [
+    {
+      "part": "jn-dialog",
+      "role": "The native <dialog> (class jn-dialog jn-command), opened with showModal() near the top."
+    },
+    {
+      "part": "jn-command",
+      "role": "Named by label. No padding: the field and list run to the edges."
+    },
+    {
+      "part": "jn-command__input",
+      "role": "role=combobox; aria-activedescendant points at the active option while focus stays in the field."
+    },
+    {
+      "part": "jn-command__list",
+      "role": "role=listbox."
+    },
+    {
+      "part": "jn-command__option",
+      "role": "role=option; aria-selected marks the active one, aria-keyshortcuts carries its shortcut."
+    },
+    {
+      "part": "jn-command__label",
+      "role": "The command's name."
+    },
+    {
+      "part": "jn-kbd",
+      "role": "The shortcut, formatted for the platform; hidden from screen readers, which get aria-keyshortcuts."
+    },
+    {
+      "part": "jn-command__empty",
+      "role": "role=status, shown when nothing matches."
+    },
+    {
+      "part": "jn-command__footer",
+      "role": "Names the main action and its key: Run ↩."
+    }
+  ],
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "description": "Required; ids of the list and options are derived from it."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": "false",
+      "description": "Opens with showModal() and clears the search."
+    },
+    {
+      "name": "commands",
+      "type": "{ id, label, keywords?, shortcut? }[]",
+      "description": "shortcut is written with Mod, e.g. \"Mod+Shift+P\"."
+    },
+    {
+      "name": "recent",
+      "type": "string[]",
+      "default": "[]",
+      "description": "Command ids used last, most recent first; shown first while the search is empty."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Commands\"",
+      "description": "Accessible name of the dialog, field and list."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "\"Type a command\"",
+      "description": "Placeholder of the search field."
+    },
+    {
+      "name": "emptyText",
+      "type": "string",
+      "default": "\"No command found\"",
+      "description": "Shown when nothing matches."
+    },
+    {
+      "name": "runLabel",
+      "type": "string",
+      "default": "\"Run\"",
+      "description": "The main action named in the footer."
+    },
+    {
+      "name": "apple",
+      "type": "boolean",
+      "description": "Format shortcuts for Apple platforms (⌘). Detected when left out; set it when rendering on the server."
+    }
+  ],
+  "events": [
+    {
+      "name": "run",
+      "description": "With the command id, on Enter or a click. React: onRun, Vue: @run, Svelte: onrun. Close the menu and run it."
+    },
+    {
+      "name": "close",
+      "description": "On Escape or close(). Keep your open state in sync here."
+    }
+  ],
+  "states": [
+    "open",
+    "closed",
+    "no match"
+  ],
+  "a11y": [
+    "Combobox with a listbox popup: focus stays in the field, arrows move the active option via aria-activedescendant.",
+    "Each option carries aria-keyshortcuts; the visible key hint is aria-hidden, so it is not read twice.",
+    "\"No command found\" is a status message, announced without moving focus."
+  ],
+  "rules": [
+    {
+      "text": "Open with a shortcut (Mod+K or Mod+Shift+P), search incrementally or fuzzily, and show recent commands first.",
+      "sources": [
+        "lexikon-command-menu"
+      ]
+    },
+    {
+      "text": "Entries show their shortcut, so the menu teaches the faster way.",
+      "sources": [
+        "lexikon-command-menu",
+        "lexikon-shortcut-hints",
+        "nng-accelerators"
+      ]
+    },
+    {
+      "text": "The footer names the main action and its key; the page behind is blurred, not darkened.",
+      "sources": [
+        "lead-raycast"
+      ]
+    },
+    {
+      "text": "Use the combobox pattern: focus stays in the field and the active option is referenced with aria-activedescendant.",
+      "sources": [
+        "apg-combobox"
+      ]
+    },
+    {
+      "text": "Results update with every keystroke, without a search button.",
+      "sources": [
+        "lexikon-command-menu"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "extends",
+      "target": "dialog",
+      "note": "Same native modal and backdrop; replaces title and footer with the search field, the list and a key hint."
+    },
+    {
+      "type": "implements",
+      "target": "instant-feedback",
+      "note": "The list filters on every keystroke."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Three commands, one recent (closed, as rendered on the server)",
+      "props": {
+        "id": "cmd",
+        "apple": false,
+        "recent": [
+          "found"
+        ],
+        "commands": [
+          {
+            "id": "queue",
+            "label": "Open queue",
+            "shortcut": "Mod+1"
+          },
+          {
+            "id": "found",
+            "label": "Show found text",
+            "keywords": [
+              "results"
+            ],
+            "shortcut": "Mod+2"
+          },
+          {
+            "id": "theme",
+            "label": "Switch theme"
+          }
+        ]
+      },
+      "html": "<dialog id=\"cmd\" class=\"jn-dialog jn-command\" aria-label=\"Commands\"><input class=\"jn-command__input\" type=\"text\" role=\"combobox\" aria-label=\"Commands\" aria-expanded=\"true\" aria-controls=\"cmd-list\" aria-autocomplete=\"list\" aria-activedescendant=\"cmd-found\" placeholder=\"Type a command\" autocomplete=\"off\" value=\"\"><ul class=\"jn-command__list\" id=\"cmd-list\" role=\"listbox\" aria-label=\"Commands\"><li class=\"jn-command__option\" id=\"cmd-found\" role=\"option\" aria-selected=\"true\" aria-keyshortcuts=\"Control+2\"><span class=\"jn-command__label\">Show found text</span><kbd class=\"jn-kbd\" aria-hidden=\"true\">Ctrl+2</kbd></li><li class=\"jn-command__option\" id=\"cmd-queue\" role=\"option\" aria-selected=\"false\" aria-keyshortcuts=\"Control+1\"><span class=\"jn-command__label\">Open queue</span><kbd class=\"jn-kbd\" aria-hidden=\"true\">Ctrl+1</kbd></li><li class=\"jn-command__option\" id=\"cmd-theme\" role=\"option\" aria-selected=\"false\"><span class=\"jn-command__label\">Switch theme</span></li></ul><p class=\"jn-command__footer\" aria-hidden=\"true\"><span>Run</span><kbd class=\"jn-kbd\">Enter</kbd></p></dialog>"
+    }
+  ]
+}

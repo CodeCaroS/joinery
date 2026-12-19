@@ -65,6 +65,7 @@ Source files: [react](../../packages/react/src/HoldButton.jsx), [vue](../../pack
 ## Relations
 
 - is constrained by [Keyboard and access](keyboard.md): Holding Space or Enter does what holding the pointer does; letting go or losing focus cancels.
+- is an alternative to [ConfirmDialog](confirm-dialog.md): HoldButton when one rare destructive button needs friction without a dialog; ConfirmDialog when the consequence needs words.
 - extends [Button](button.md): Uses the danger variant of Button and adds the hold behavior.
 - implements [Hold to confirm](hold-to-confirm.md)
 - is an alternative to [Dialog](dialog.md): A confirmation dialog interrupts everyone who triggers the action; holding only asks for a deliberate gesture. Use the dialog when the user must read something before deciding.

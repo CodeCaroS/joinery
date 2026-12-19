@@ -15,7 +15,7 @@ Minimum target sizes and the height of thin progress lines.
 
 ## Relations
 
-- used by [Button](button.md), [Disclosure](disclosure.md), [HoldButton](hold-button.md), [NavRail](nav-rail.md), [ProgressLine](progress-line.md), [SegmentedControl](segmented-control.md), [StatTile](stat-tile.md), [TextField](text-field.md)
+- used by [Button](button.md), [CommandMenu](command-menu.md), [Disclosure](disclosure.md), [FileUpload](file-upload.md), [HoldButton](hold-button.md), [NavRail](nav-rail.md), [ProgressLine](progress-line.md), [SegmentedControl](segmented-control.md), [StatTile](stat-tile.md), [TextField](text-field.md)
 
 ## Tokens
 

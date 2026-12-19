@@ -22,8 +22,11 @@ flowchart LR
   end
   subgraph components
     button[Button]
+    command_menu[CommandMenu]
+    confirm_dialog[ConfirmDialog]
     dialog[Dialog]
     disclosure[Disclosure]
+    file_upload[FileUpload]
     hold_button[HoldButton]
     mark[Mark]
     nav_rail[NavRail]
@@ -51,7 +54,17 @@ flowchart LR
   keyboard -- constrains --> hold_button
   keyboard -- constrains --> disclosure
   keyboard -- constrains --> nav_rail
+  command_menu -- extends --> dialog
+  command_menu -- implements --> instant_feedback
+  confirm_dialog -- extends --> dialog
+  confirm_dialog -- contains --> button
+  confirm_dialog -- alternative-to --> hold_button
+  confirm_dialog -- alternative-to --> undo
   dialog -- contains --> button
+  file_upload -- contains --> progress_line
+  file_upload -- contains --> status_tag
+  file_upload -- contains --> button
+  file_upload -- implements --> instant_feedback
   hold_button -- extends --> button
   hold_button -- implements --> hold_to_confirm
   hold_button -- alternative-to --> dialog
@@ -75,6 +88,18 @@ flowchart LR
   button -.-> sizing
   button -.-> space
   button -.-> typography
+  command_menu -.-> color
+  command_menu -.-> focus
+  command_menu -.-> motion
+  command_menu -.-> radius
+  command_menu -.-> sizing
+  command_menu -.-> space
+  command_menu -.-> typography
+  confirm_dialog -.-> color
+  confirm_dialog -.-> motion
+  confirm_dialog -.-> radius
+  confirm_dialog -.-> space
+  confirm_dialog -.-> typography
   dialog -.-> color
   dialog -.-> motion
   dialog -.-> radius
@@ -85,6 +110,13 @@ flowchart LR
   disclosure -.-> sizing
   disclosure -.-> space
   disclosure -.-> typography
+  file_upload -.-> color
+  file_upload -.-> focus
+  file_upload -.-> motion
+  file_upload -.-> radius
+  file_upload -.-> sizing
+  file_upload -.-> space
+  file_upload -.-> typography
   hold_button -.-> color
   hold_button -.-> motion
   hold_button -.-> radius
@@ -150,7 +182,17 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [Keyboard and access](elements/keyboard.md) | constrains | [HoldButton](elements/hold-button.md) | Holding Space or Enter does what holding the pointer does; letting go or losing focus cancels. |
 | [Keyboard and access](elements/keyboard.md) | constrains | [Disclosure](elements/disclosure.md) | The summary is focusable; Enter and Space open and close it. |
 | [Keyboard and access](elements/keyboard.md) | constrains | [NavRail](elements/nav-rail.md) | Plain links in reading order; the current one has aria-current="page". |
+| [CommandMenu](elements/command-menu.md) | extends | [Dialog](elements/dialog.md) | Same native modal and backdrop; replaces title and footer with the search field, the list and a key hint. |
+| [CommandMenu](elements/command-menu.md) | implements | [Instant feedback](elements/instant-feedback.md) | The list filters on every keystroke. |
+| [ConfirmDialog](elements/confirm-dialog.md) | extends | [Dialog](elements/dialog.md) | Same element and classes; adds the two outcome buttons and the confirm and cancel events. |
+| [ConfirmDialog](elements/confirm-dialog.md) | contains | [Button](elements/button.md) | A secondary Button for the safe outcome, a danger Button for the risky one. |
+| [ConfirmDialog](elements/confirm-dialog.md) | alternative-to | [HoldButton](elements/hold-button.md) | HoldButton when one rare destructive button needs friction without a dialog; ConfirmDialog when the consequence needs words. |
+| [ConfirmDialog](elements/confirm-dialog.md) | alternative-to | [Undo instead of asking](elements/undo.md) | Undo instead of asking for anything frequent or reversible; keep Undo after a confirmation too. |
 | [Dialog](elements/dialog.md) | contains | [Button](elements/button.md) | Actions in the footer are Buttons; at most one primary. |
+| [FileUpload](elements/file-upload.md) | contains | [ProgressLine](elements/progress-line.md) | One per uploading file, named by the file name. |
+| [FileUpload](elements/file-upload.md) | contains | [StatusTag](elements/status-tag.md) | The file's state as a word. |
+| [FileUpload](elements/file-upload.md) | contains | [Button](elements/button.md) | Quiet buttons for Retry and Remove. |
+| [FileUpload](elements/file-upload.md) | implements | [Instant feedback](elements/instant-feedback.md) | Files appear in the list as soon as they are chosen, before the upload ends. |
 | [HoldButton](elements/hold-button.md) | extends | [Button](elements/button.md) | Uses the danger variant of Button and adds the hold behavior. |
 | [HoldButton](elements/hold-button.md) | implements | [Hold to confirm](elements/hold-to-confirm.md) |  |
 | [HoldButton](elements/hold-button.md) | alternative-to | [Dialog](elements/dialog.md) | A confirmation dialog interrupts everyone who triggers the action; holding only asks for a deliberate gesture. Use the dialog when the user must read something before deciding. |
@@ -176,8 +218,11 @@ Which component uses which foundation, and through how many tokens.
 | Component | Anti-patterns | Color | Focus | Keyboard and access | Motion | Radius | Sizing | Space | Typography |
 |---|---|---|---|---|---|---|---|---|---|
 | [Button](elements/button.md) |  | 4 |  |  | 4 | 1 | 2 | 2 | 2 |
+| [CommandMenu](elements/command-menu.md) |  | 6 | 1 |  | 3 | 2 | 2 | 5 | 4 |
+| [ConfirmDialog](elements/confirm-dialog.md) |  | 3 |  |  | 3 | 1 |  | 5 | 2 |
 | [Dialog](elements/dialog.md) |  | 3 |  |  | 3 | 1 |  | 5 | 2 |
 | [Disclosure](elements/disclosure.md) |  | 1 |  |  | 2 |  | 1 | 2 | 1 |
+| [FileUpload](elements/file-upload.md) |  | 8 | 2 |  | 4 | 4 | 2 | 5 | 4 |
 | [HoldButton](elements/hold-button.md) |  | 4 |  |  | 5 | 1 | 2 | 2 | 2 |
 | [Mark](elements/mark.md) |  | 3 |  |  |  | 1 |  |  |  |
 | [NavRail](elements/nav-rail.md) |  | 4 |  |  |  | 2 | 1 | 2 | 2 |

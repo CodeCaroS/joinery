@@ -13,6 +13,7 @@ Do the action at once and offer to take it back, instead of asking first. Asking
 
 ## Relations
 
+- is an alternative to [ConfirmDialog](confirm-dialog.md): Undo instead of asking for anything frequent or reversible; keep Undo after a confirmation too.
 - is an alternative to [Hold to confirm](hold-to-confirm.md): If the action can be undone, skip both and offer Undo.
 
 ## Sources

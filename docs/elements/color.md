@@ -16,7 +16,7 @@ Two themes, plain and blue, each with a light and a dark side. The page stays wh
 
 ## Relations
 
-- used by [Button](button.md), [Dialog](dialog.md), [Disclosure](disclosure.md), [HoldButton](hold-button.md), [Mark](mark.md), [NavRail](nav-rail.md), [ProgressLine](progress-line.md), [SegmentedControl](segmented-control.md), [StatTile](stat-tile.md), [StatusTag](status-tag.md), [TextField](text-field.md)
+- used by [Button](button.md), [CommandMenu](command-menu.md), [ConfirmDialog](confirm-dialog.md), [Dialog](dialog.md), [Disclosure](disclosure.md), [FileUpload](file-upload.md), [HoldButton](hold-button.md), [Mark](mark.md), [NavRail](nav-rail.md), [ProgressLine](progress-line.md), [SegmentedControl](segmented-control.md), [StatTile](stat-tile.md), [StatusTag](status-tag.md), [TextField](text-field.md)
 
 ## Tokens
 

@@ -33,7 +33,7 @@ Short transitions on transform and opacity, one easing, and a reduced-motion bra
 
 ## Relations
 
-- used by [Button](button.md), [Dialog](dialog.md), [Disclosure](disclosure.md), [HoldButton](hold-button.md), [ProgressLine](progress-line.md), [SegmentedControl](segmented-control.md)
+- used by [Button](button.md), [CommandMenu](command-menu.md), [ConfirmDialog](confirm-dialog.md), [Dialog](dialog.md), [Disclosure](disclosure.md), [FileUpload](file-upload.md), [HoldButton](hold-button.md), [ProgressLine](progress-line.md), [SegmentedControl](segmented-control.md)
 
 ## Tokens
 

@@ -9,3 +9,6 @@ export { Disclosure } from "./Disclosure.jsx";
 export { NavRail } from "./NavRail.jsx";
 export { StatTile } from "./StatTile.jsx";
 export { Dialog } from "./Dialog.jsx";
+export { ConfirmDialog } from "./ConfirmDialog.jsx";
+export { CommandMenu } from "./CommandMenu.jsx";
+export { FileUpload, UPLOAD_TEXTS } from "./FileUpload.jsx";

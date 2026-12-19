@@ -1,0 +1,178 @@
+{
+  "id": "confirm-dialog",
+  "kind": "component",
+  "name": "ConfirmDialog",
+  "status": "stable",
+  "summary": "A Dialog that asks before a rare, serious action: it names the consequence, and both buttons name an outcome.",
+  "whenToUse": "Before an action that cannot be undone or costs something (work lost, money spent), or whose consequence the user probably doesn't know. Rarely: a dialog that comes every time is clicked away unread.",
+  "whenNotToUse": "Routine or easily undone actions: do them at once and offer Undo. Cancelling a task. A rare destructive action on a single button can be a HoldButton instead.",
+  "css": [
+    "components/dialog.css",
+    "components/confirm-dialog.css"
+  ],
+  "anatomy": [
+    {
+      "part": "jn-dialog",
+      "role": "The native <dialog> from Dialog."
+    },
+    {
+      "part": "jn-confirm",
+      "role": "The Dialog (class jn-dialog jn-confirm), slightly narrower."
+    },
+    {
+      "part": "jn-dialog__title",
+      "role": "The question, naming the thing: \"Delete notes.txt?\"."
+    },
+    {
+      "part": "jn-dialog__body",
+      "role": "The consequence in plain words. Extra detail goes in a Disclosure, not in more text."
+    },
+    {
+      "part": "jn-dialog__actions",
+      "role": "The safe outcome first (secondary Button, focused on open), the risky one last (danger Button)."
+    }
+  ],
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "description": "Required; the title id is derived from it."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "description": "The question, with the concrete thing."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": "false",
+      "description": "Opens with showModal(), closes with close()."
+    },
+    {
+      "name": "confirmLabel",
+      "type": "string",
+      "description": "The risky outcome as a verb and an object: \"Delete file\". Add \"anyway\" when there is a reason not to."
+    },
+    {
+      "name": "cancelLabel",
+      "type": "string",
+      "description": "The safe outcome: \"Keep file\". Never \"Cancel\"."
+    },
+    {
+      "name": "children / default slot",
+      "type": "content",
+      "description": "The consequence."
+    }
+  ],
+  "events": [
+    {
+      "name": "confirm",
+      "description": "The risky button was chosen. React: onConfirm, Vue: @confirm, Svelte: onconfirm."
+    },
+    {
+      "name": "cancel",
+      "description": "The safe button, or Escape. React: onCancel, Vue: @cancel, Svelte: oncancel. Each choice reports once; set open to false on both."
+    }
+  ],
+  "states": [
+    "open",
+    "closed"
+  ],
+  "a11y": [
+    "Everything Dialog does: modal, labelled by its title, Escape closes.",
+    "showModal() focuses the first button, which is the safe one, so Enter never confirms by accident.",
+    "Both buttons are named by their outcome, so a screen reader user hears what happens, not \"OK\"."
+  ],
+  "rules": [
+    {
+      "text": "Ask only before actions with serious or unexpected consequences, and rarely: the more often a confirmation comes, the less it protects.",
+      "sources": [
+        "lexikon-confirm-dialog",
+        "nng-confirmation",
+        "ms-confirmations"
+      ]
+    },
+    {
+      "text": "Name the concrete consequence in plain words; never a bare \"Are you sure?\".",
+      "sources": [
+        "lexikon-confirm-dialog",
+        "nng-confirmation"
+      ]
+    },
+    {
+      "text": "Buttons describe the outcome (\"Delete file\" / \"Keep file\"), never OK and Cancel.",
+      "sources": [
+        "lexikon-confirm-dialog",
+        "nng-confirmation",
+        "ms-confirmations"
+      ]
+    },
+    {
+      "text": "No default on the risky answer: the safe one comes first and takes the focus.",
+      "sources": [
+        "lexikon-confirm-dialog",
+        "nng-confirmation"
+      ]
+    },
+    {
+      "text": "Offer Undo even after confirming: mistakes happen anyway.",
+      "sources": [
+        "lexikon-confirm-dialog",
+        "nng-confirmation"
+      ]
+    },
+    {
+      "text": "A modal is worth its interruption only for critical, irreversible errors or input the task cannot go on without; not for newsletters or in a checkout.",
+      "sources": [
+        "lexikon-modal-dialog",
+        "nng-modal"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "ok-cancel",
+      "number": 1,
+      "text": "OK or Cancel as a confirmation button",
+      "status": "never",
+      "reason": "The buttons name the outcome.",
+      "html": ">\\s*(OK|Okay|Cancel|Yes|No)\\s*</"
+    }
+  ],
+  "relations": [
+    {
+      "type": "extends",
+      "target": "dialog",
+      "note": "Same element and classes; adds the two outcome buttons and the confirm and cancel events."
+    },
+    {
+      "type": "contains",
+      "target": "button",
+      "note": "A secondary Button for the safe outcome, a danger Button for the risky one."
+    },
+    {
+      "type": "alternative-to",
+      "target": "hold-button",
+      "note": "HoldButton when one rare destructive button needs friction without a dialog; ConfirmDialog when the consequence needs words."
+    },
+    {
+      "type": "alternative-to",
+      "target": "undo",
+      "note": "Undo instead of asking for anything frequent or reversible; keep Undo after a confirmation too."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Delete a file (closed, as rendered on the server)",
+      "props": {
+        "id": "delete",
+        "title": "Delete notes.txt?",
+        "confirmLabel": "Delete file",
+        "cancelLabel": "Keep file"
+      },
+      "text": "It is removed for good and cannot be restored.",
+      "html": "<dialog id=\"delete\" class=\"jn-dialog jn-confirm\" aria-labelledby=\"delete-title\"><h2 class=\"jn-dialog__title\" id=\"delete-title\">Delete notes.txt?</h2><div class=\"jn-dialog__body\">It is removed for good and cannot be restored.</div><div class=\"jn-dialog__actions\"><button type=\"button\" class=\"jn-button jn-button--secondary\"><span class=\"jn-button__label\">Keep file</span></button><button type=\"button\" class=\"jn-button jn-button--danger\"><span class=\"jn-button__label\">Delete file</span></button></div></dialog>"
+    }
+  ]
+}
