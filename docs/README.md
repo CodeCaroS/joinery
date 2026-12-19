@@ -2,6 +2,8 @@
 
 # joinery docs
 
+Browse these docs with live previews at **[codecaros.github.io/joinery](https://codecaros.github.io/joinery/)**.
+
 Generated from the registry. Start with [relations](relations.md) for the map, or pick an element.
 
 ## Foundations

@@ -9,3 +9,4 @@ packages/*/LICENSE
 packages/python/src/joinery/static/
 packages/python/dist/
 __pycache__/
+site/

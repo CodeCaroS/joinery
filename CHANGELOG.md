@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.22.0
+
+Docs site and logo (closes #77, #78).
+
+- `npm run site` builds a static docs site into `site/`, published to GitHub Pages by `.github/workflows/pages.yml`: an index with search and a kind filter, one page per element (live previews, rules with sources, props, anatomy, the Gherkin behavior, relations, tokens), code for HTML, React, Vue, Svelte and Jinja behind one remembered switch, a theme comparison per example, and a themes page that makes a custom theme from one accent in the browser.
+- Each preview is its own page in a titled iframe, so dialogs, drawers and `enhance.js` behave as in a real page; previews follow the theme switch around them.
+- The site uses joinery itself (theme switch, segmented controls, fields, copy buttons, breadcrumbs), runs under a strict Content-Security-Policy, and `npm run test:site` (in CI) runs axe-core on every page and preview, checks links and skip links, and fails on console errors.
+- Logo in `brand/`: the j is built from two boards and the joint between them, the only orange piece; Archivo ExtraBold outlines, light/dark/one-color versions, app icon on its own 16-unit grid, favicons, social preview and `brand/README.md`.
+
 ## 0.21.0
 
 Themes: several built-in ones and your own in one command (closes #75; the OKLCH part of #25).

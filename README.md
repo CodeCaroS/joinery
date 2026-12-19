@@ -1,4 +1,6 @@
-# joinery
+<h1><picture><source media="(prefers-color-scheme: dark)" srcset="brand/joinery-logo-dark.svg"><img src="brand/joinery-logo.svg" alt="joinery" height="64"></picture></h1>
+
+**Docs with live previews: [codecaros.github.io/joinery](https://codecaros.github.io/joinery/)**
 
 A design system you can come back to: every element, every rule and every relation between elements written down as data, with the same components for **React**, **Vue** and **Svelte**.
 

@@ -149,7 +149,7 @@ for (const th of themes) {
 writeFileSync(new URL("themes.md", out), header + TH.join("\n"));
 
 // Index.
-const I = ["# joinery docs", "", "Generated from the registry. Start with [relations](relations.md) for the map, or pick an element.", ""];
+const I = ["# joinery docs", "", "Browse these docs with live previews at **[codecaros.github.io/joinery](https://codecaros.github.io/joinery/)**.", "", "Generated from the registry. Start with [relations](relations.md) for the map, or pick an element.", ""];
 for (const kind of ["foundation", "component", "pattern"]) {
   I.push(`## ${KIND_LABEL[kind]}s`, "", "| Element | Summary |", "|---|---|",
     ...elements.filter(e => e.kind === kind).map(e => `| ${link(e.id, "root")}${e.status === "planned" ? " (planned)" : ""} | ${e.summary} |`), "");
