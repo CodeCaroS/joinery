@@ -27,7 +27,7 @@
 
 /* Loading keeps the width: the label stays in place, invisible, and a line runs along the bottom. */
 .jn-button[aria-busy="true"] { cursor: progress; }
-.jn-button[aria-busy="true"] .jn-button__label { visibility: hidden; }
+.jn-button[aria-busy="true"] .jn-button__label { opacity: 0; } /* opacity, not visibility: the label stays the accessible name */
 .jn-button[aria-busy="true"]::after {
   content: ""; position: absolute; left: 0; bottom: 0; height: var(--jn-size-line); width: 40%;
   background: currentColor; animation: jn-button-run var(--jn-motion-slow) linear infinite alternate;

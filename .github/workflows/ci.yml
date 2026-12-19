@@ -15,6 +15,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npx playwright install --with-deps chromium
       # Builds tokens and docs, checks the registry, runs all tests,
       # and fails if generated files were not committed.
       - run: npm run verify

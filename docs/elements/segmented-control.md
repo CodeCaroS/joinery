@@ -82,6 +82,39 @@ Source files: [react](../../packages/react/src/SegmentedControl.jsx), [vue](../.
 | `--jn-color-on-accent` | plain #ffffff / #121212, blue #ffffff / #ffffff |
 | `--jn-weight-bold` | `700` |
 
+## Behavior
+
+Written in Gherkin in [segmented-control.feature](../../registry/components/segmented-control.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component.
+
+```gherkin
+Feature: SegmentedControl
+  A named group of toggle buttons. Exactly one is pressed; choosing another reports the new value
+  and moves the pressed state.
+
+  Background:
+    Given the SegmentedControl with:
+      """
+      { "props": { "label": "Theme", "value": "plain",
+                   "options": [ { "value": "plain", "label": "plain" }, { "value": "blue", "label": "blue" } ] } }
+      """
+
+  Scenario: The group is named and the current option is pressed
+    Then there is a group named "Theme"
+    And the button "plain" has "aria-pressed" set to "true"
+    And the button "blue" has "aria-pressed" set to "false"
+
+  Scenario: Choosing another option
+    When I click the button "blue"
+    Then "change" is reported with "blue"
+    And the button "blue" has "aria-pressed" set to "true"
+    And the button "plain" has "aria-pressed" set to "false"
+
+  Scenario: The keyboard works like a click
+    When I focus the button "blue"
+    And I press Enter
+    Then "change" is reported with "blue"
+```
+
 ## Examples
 
 Every example is rendered by React, Vue and Svelte in `tests/parity.test.js` and must produce exactly this HTML.

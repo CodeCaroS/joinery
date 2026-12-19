@@ -1,0 +1,26 @@
+Feature: SegmentedControl
+  A named group of toggle buttons. Exactly one is pressed; choosing another reports the new value
+  and moves the pressed state.
+
+  Background:
+    Given the SegmentedControl with:
+      """
+      { "props": { "label": "Theme", "value": "plain",
+                   "options": [ { "value": "plain", "label": "plain" }, { "value": "blue", "label": "blue" } ] } }
+      """
+
+  Scenario: The group is named and the current option is pressed
+    Then there is a group named "Theme"
+    And the button "plain" has "aria-pressed" set to "true"
+    And the button "blue" has "aria-pressed" set to "false"
+
+  Scenario: Choosing another option
+    When I click the button "blue"
+    Then "change" is reported with "blue"
+    And the button "blue" has "aria-pressed" set to "true"
+    And the button "plain" has "aria-pressed" set to "false"
+
+  Scenario: The keyboard works like a click
+    When I focus the button "blue"
+    And I press Enter
+    Then "change" is reported with "blue"

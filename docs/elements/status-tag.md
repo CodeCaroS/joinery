@@ -78,6 +78,22 @@ Source files: [react](../../packages/react/src/StatusTag.jsx), [vue](../../packa
 | `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97 |
 | `--jn-color-ok` | plain #1e6b34 / #7fd69a, blue #2f6f5e / #a8dadc |
 
+## Behavior
+
+Written in Gherkin in [status-tag.feature](../../registry/components/status-tag.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component.
+
+```gherkin
+Feature: StatusTag
+  The state is always named in words; color and the pulsing dot only repeat it.
+
+  Scenario: The state is readable as text
+    Given the StatusTag with:
+      """
+      { "props": { "state": "failed" }, "text": "failed" }
+      """
+    Then the text "failed" is shown
+```
+
 ## Examples
 
 Every example is rendered by React, Vue and Svelte in `tests/parity.test.js` and must produce exactly this HTML.

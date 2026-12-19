@@ -89,6 +89,41 @@ Source files: [react](../../packages/react/src/Dialog.jsx), [vue](../../packages
 | `--jn-leading-tight` | `1.1` |
 | `--jn-space-5` | `32px` |
 
+## Behavior
+
+Written in Gherkin in [dialog.feature](../../registry/components/dialog.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component.
+
+```gherkin
+Feature: Dialog
+  The app opens the dialog; it is modal while open. Escape closes it and tells the app,
+  so the app's open state never goes stale.
+
+  Background:
+    Given the Dialog with:
+      """
+      { "props": { "id": "confirm", "title": "Remove 3 items?", "open": false }, "text": "They are removed from the queue." }
+      """
+
+  Scenario: Closed until the app opens it
+    Then the dialog is closed
+    When the app sets "open" to true
+    Then the dialog is open
+    And the dialog is modal
+    And there is a dialog named "Remove 3 items?"
+
+  Scenario: Escape closes it and reports close
+    When the app sets "open" to true
+    And I press Escape
+    Then the dialog is closed
+    And "close" is reported 1 time
+    And the app's "open" is false
+
+  Scenario: The app closes it
+    When the app sets "open" to true
+    And the app sets "open" to false
+    Then the dialog is closed
+```
+
 ## Examples
 
 Every example is rendered by React, Vue and Svelte in `tests/parity.test.js` and must produce exactly this HTML.

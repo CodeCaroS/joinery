@@ -100,6 +100,56 @@ Source files: [react](../../packages/react/src/Button.jsx), [vue](../../packages
 | `--jn-size-line` | `4px` |
 | `--jn-motion-slow` | `400ms` |
 
+## Behavior
+
+Written in Gherkin in [button.feature](../../registry/components/button.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component.
+
+```gherkin
+Feature: Button
+  A button runs its action once per click. While it is loading or disabled it ignores clicks,
+  but stays in the tab order so its state and the reason can be read.
+
+  Scenario: A click runs the action
+    Given the Button with:
+      """
+      { "props": {}, "text": "Save changes" }
+      """
+    When I click the button "Save changes"
+    Then "click" is reported 1 time
+
+  Scenario: A loading button ignores clicks and keeps its width
+    Given the Button with:
+      """
+      { "props": {}, "text": "Export" }
+      """
+    And I note the width of the button "Export"
+    When the app sets "loading" to true
+    Then the button "Export" has "aria-busy" set to "true"
+    And the button "Export" keeps its width
+    When I double-click the button "Export"
+    Then "click" is not reported
+
+  Scenario: A disabled button ignores clicks but can still be focused
+    Given the Button with:
+      """
+      { "props": { "disabled": true }, "text": "Publish" }
+      """
+    When I click the button "Publish"
+    Then "click" is not reported
+    And the button "Publish" has "aria-disabled" set to "true"
+    And the button "Publish" can be reached with Tab
+
+  Scenario: Enabling the button again lets clicks through
+    Given the Button with:
+      """
+      { "props": { "disabled": true }, "text": "Publish" }
+      """
+    When the app sets "disabled" to false
+    And I click the button "Publish"
+    Then "click" is reported 1 time
+    And the button "Publish" has no "aria-disabled"
+```
+
 ## Examples
 
 Every example is rendered by React, Vue and Svelte in `tests/parity.test.js` and must produce exactly this HTML.
