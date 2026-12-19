@@ -1,4 +1,4 @@
 {#- Hold-to-confirm for destructive actions: the action runs only after the button was held for duration ms. -#}
 {%- macro HoldButton(duration=1200, hint="Press and hold to confirm.", class_=none) -%}
-<button{{ jn_attrs(kwargs, {"type": "button", "class": jn_cx("jn-button", "jn-button--danger", "jn-hold", class_), "data-state": "idle"}) }}><span class="jn-hold__fill" aria-hidden="true"></span><span class="jn-button__label">{{ caller() if caller else "" }}</span><span class="jn-sr">{{ hint }}</span></button>
+<button{{ jn_attrs(kwargs, {"type": "button", "class": jn_cx("jn-button", "jn-button--danger", "jn-hold", class_), "data-state": "idle", "data-duration": duration}) }}><span class="jn-hold__fill" aria-hidden="true"></span><span class="jn-button__label">{{ caller() if caller else "" }}</span><span class="jn-sr">{{ hint }}</span></button>
 {%- endmacro %}

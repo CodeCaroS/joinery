@@ -21,7 +21,7 @@ Numbers nobody acts on: leave the tile out.
 | React | `import { StatTile } from "@codecaros/joinery-react"` |
 | Vue | `import { StatTile } from "@codecaros/joinery-vue"` |
 | Svelte | `import { StatTile } from "@codecaros/joinery-svelte"` |
-| Jinja (Python) | `{% from "joinery/stat-tile.jinja" import StatTile %}` |
+| Jinja (Python) | `{% from "joinery/stat-tile.jinja" import StatTile %}`, behavior from `behaviors/auto.js` |
 | CSS | `@codecaros/joinery-core/css/components/stat-tile.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/StatTile.jsx), [vue](../../packages/vue/src/StatTile.vue), [svelte](../../packages/svelte/src/StatTile.svelte), [components/stat-tile.css](../../packages/core/css/components/stat-tile.css).
@@ -84,7 +84,7 @@ Source files: [react](../../packages/react/src/StatTile.jsx), [vue](../../packag
 
 ## Behavior
 
-Written in Gherkin in [stat-tile.feature](../../registry/components/stat-tile.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component.
+Written in Gherkin in [stat-tile.feature](../../registry/components/stat-tile.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component, and against the Jinja HTML wired by `behaviors/enhance.js`.
 
 ```gherkin
 Feature: StatTile

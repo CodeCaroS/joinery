@@ -16,7 +16,7 @@ export function Pagination({ page = 1, count = 1, href, around = 1, texts, onCha
     if (off) return <span {...common} role="link" aria-disabled="true">{content}</span>;
     return href
       ? <a {...common} href={safeHref(fill(href, { page: n }))}>{content}</a>
-      : <button {...common} type="button" onClick={() => onChange?.(n)}>{content}</button>;
+      : <button {...common} type="button" data-page={n} onClick={() => onChange?.(n)}>{content}</button>;
   };
   return (
     <nav {...rest} className={cx("jn-pagination", className)} aria-label={t.label}>

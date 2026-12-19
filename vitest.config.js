@@ -33,6 +33,8 @@ export default defineConfig({
         optimizeDeps: { include: ["react", "react-dom/client", "react/jsx-dev-runtime", "vue", "svelte", "@cucumber/gherkin", "@cucumber/messages"] },
         test: {
           name: "behavior",
+          // Renders every component the scenarios mount with the Jinja macros (Python), for the "jinja" runs.
+          globalSetup: ["tests/behavior/jinja-setup.js"],
           include: ["tests/behavior/*.test.js"],
           browser: {
             enabled: true,

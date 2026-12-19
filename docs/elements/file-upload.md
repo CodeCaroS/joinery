@@ -21,7 +21,7 @@ A single small file inside a long form, where a plain file field next to the oth
 | React | `import { FileUpload } from "@codecaros/joinery-react"` |
 | Vue | `import { FileUpload } from "@codecaros/joinery-vue"` |
 | Svelte | `import { FileUpload } from "@codecaros/joinery-svelte"` |
-| Jinja (Python) | `{% from "joinery/file-upload.jinja" import FileUpload %}` |
+| Jinja (Python) | `{% from "joinery/file-upload.jinja" import FileUpload %}`, behavior from `behaviors/auto.js` |
 | CSS | `@codecaros/joinery-core/css/components/progress-line.css`, `@codecaros/joinery-core/css/components/status-tag.css`, `@codecaros/joinery-core/css/components/button.css`, `@codecaros/joinery-core/css/components/file-upload.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/FileUpload.jsx), [vue](../../packages/vue/src/FileUpload.vue), [svelte](../../packages/svelte/src/FileUpload.svelte), [components/progress-line.css](../../packages/core/css/components/progress-line.css), [components/status-tag.css](../../packages/core/css/components/status-tag.css), [components/button.css](../../packages/core/css/components/button.css), [components/file-upload.css](../../packages/core/css/components/file-upload.css), [behavior](../../packages/core/behaviors/upload.js).
@@ -138,7 +138,7 @@ Component variables (set by the component, not tokens):
 
 ## Behavior
 
-Written in Gherkin in [file-upload.feature](../../registry/components/file-upload.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component.
+Written in Gherkin in [file-upload.feature](../../registry/components/file-upload.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component, and against the Jinja HTML wired by `behaviors/enhance.js`.
 
 ```gherkin
 Feature: FileUpload
@@ -212,7 +212,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<div class="jn-upload"><label class="jn-upload__zone"><input class="jn-upload__input" type="file" multiple=""/><span class="jn-upload__label">Add videos</span> </label><ul class="jn-upload__list" aria-label="Files"><li class="jn-upload__file" data-state="uploading"><span class="jn-upload__name">clip.mp4</span><span class="jn-status jn-status--running">Uploading</span><span class="jn-upload__meta">12 MB · about 20 s left</span><div class="jn-progress" role="progressbar" aria-label="clip.mp4" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"><span class="jn-progress__fill"></span></div></li><li class="jn-upload__file" data-state="failed"><span class="jn-upload__name">intro.mov</span><span class="jn-status jn-status--failed">Failed</span><span class="jn-upload__meta">840 kB</span><p class="jn-upload__error">The connection dropped.</p><div class="jn-upload__actions"><button aria-label="Retry intro.mov" type="button" class="jn-button jn-button--quiet"><span class="jn-button__label">Retry</span></button></div></li><li class="jn-upload__file" data-state="done"><span class="jn-upload__name">talk.mp4</span><span class="jn-status jn-status--ok">Uploaded</span><span class="jn-upload__meta">3.0 GB</span></li></ul></div>
+<div class="jn-upload"><label class="jn-upload__zone"><input class="jn-upload__input" type="file" multiple=""/><span class="jn-upload__label">Add videos</span> </label><ul class="jn-upload__list" aria-label="Files"><li class="jn-upload__file" data-state="uploading" data-id="a"><span class="jn-upload__name">clip.mp4</span><span class="jn-status jn-status--running">Uploading</span><span class="jn-upload__meta">12 MB · about 20 s left</span><div class="jn-progress" role="progressbar" aria-label="clip.mp4" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"><span class="jn-progress__fill"></span></div></li><li class="jn-upload__file" data-state="failed" data-id="b"><span class="jn-upload__name">intro.mov</span><span class="jn-status jn-status--failed">Failed</span><span class="jn-upload__meta">840 kB</span><p class="jn-upload__error">The connection dropped.</p><div class="jn-upload__actions"><button aria-label="Retry intro.mov" type="button" class="jn-button jn-button--quiet"><span class="jn-button__label">Retry</span></button></div></li><li class="jn-upload__file" data-state="done" data-id="c"><span class="jn-upload__name">talk.mp4</span><span class="jn-status jn-status--ok">Uploaded</span><span class="jn-upload__meta">3.0 GB</span></li></ul></div>
 ```
 
 ## Sources

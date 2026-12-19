@@ -21,7 +21,7 @@ afterEach(async () => {
 
 for (const feature of features) {
   describe(feature.name, () => {
-    for (const framework of ["react", "vue", "svelte"]) {
+    for (const framework of ["react", "vue", "svelte", "jinja"]) {
       describe(framework, () => {
         for (const scenario of feature.scenarios) {
           test(scenario.name, async () => {

@@ -45,7 +45,7 @@ export function CommandMenu({ id, open = false, commands = [], recent = [], labe
       <ul className="jn-command__list" id={`${id}-list`} role="listbox" aria-label={label}>
         {shown.map(command => (
           <li key={command.id} className="jn-command__option" id={`${id}-${command.id}`} role="option"
-            aria-selected={command === current ? "true" : "false"}
+            aria-selected={command === current ? "true" : "false"} data-id={command.id} data-keywords={command.keywords?.join(",")}
             aria-keyshortcuts={command.shortcut ? ariaKeyShortcuts(command.shortcut, { apple: mac }) : undefined}
             onPointerMove={() => setActive(shown.indexOf(command))} onClick={() => run(command)}>
             <span className="jn-command__label">{command.label}</span>

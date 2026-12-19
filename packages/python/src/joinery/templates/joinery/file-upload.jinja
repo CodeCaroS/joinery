@@ -16,7 +16,7 @@
 {%- if files -%}
 <ul class="jn-upload__list" aria-label="{{ t.list }}">
 {%- for file in files -%}
-<li class="jn-upload__file" data-state="{{ file.state }}">
+<li class="jn-upload__file" data-state="{{ file.state }}" data-id="{{ file.id }}">
 <span class="jn-upload__name">{{ file.name }}</span>
 {%- call StatusTag(state=tag.get(file.state, "neutral")) %}{{ t.get(file.state, file.state) }}{% endcall -%}
 <span class="jn-upload__meta">{{ [jn_format_bytes(file.size), file.detail] | select | join(" · ") }}</span>

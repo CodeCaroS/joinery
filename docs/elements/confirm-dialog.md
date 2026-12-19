@@ -21,7 +21,7 @@ Routine or easily undone actions: do them at once and offer Undo. Cancelling a t
 | React | `import { ConfirmDialog } from "@codecaros/joinery-react"` |
 | Vue | `import { ConfirmDialog } from "@codecaros/joinery-vue"` |
 | Svelte | `import { ConfirmDialog } from "@codecaros/joinery-svelte"` |
-| Jinja (Python) | `{% from "joinery/confirm-dialog.jinja" import ConfirmDialog %}` |
+| Jinja (Python) | `{% from "joinery/confirm-dialog.jinja" import ConfirmDialog %}`, behavior from `behaviors/auto.js` |
 | CSS | `@codecaros/joinery-core/css/components/dialog.css`, `@codecaros/joinery-core/css/components/confirm-dialog.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/ConfirmDialog.jsx), [vue](../../packages/vue/src/ConfirmDialog.vue), [svelte](../../packages/svelte/src/ConfirmDialog.svelte), [components/dialog.css](../../packages/core/css/components/dialog.css), [components/confirm-dialog.css](../../packages/core/css/components/confirm-dialog.css).
@@ -116,7 +116,7 @@ Source files: [react](../../packages/react/src/ConfirmDialog.jsx), [vue](../../p
 
 ## Behavior
 
-Written in Gherkin in [confirm-dialog.feature](../../registry/components/confirm-dialog.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component.
+Written in Gherkin in [confirm-dialog.feature](../../registry/components/confirm-dialog.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component, and against the Jinja HTML wired by `behaviors/enhance.js`.
 
 ```gherkin
 Feature: ConfirmDialog

@@ -21,7 +21,7 @@ Settings that apply at once: ToggleSwitch. One of several options: SegmentedCont
 | React | `import { Checkbox } from "@codecaros/joinery-react"` |
 | Vue | `import { Checkbox } from "@codecaros/joinery-vue"` |
 | Svelte | `import { Checkbox } from "@codecaros/joinery-svelte"` |
-| Jinja (Python) | `{% from "joinery/checkbox.jinja" import Checkbox %}` |
+| Jinja (Python) | `{% from "joinery/checkbox.jinja" import Checkbox %}`, behavior from `behaviors/auto.js` |
 | CSS | `@codecaros/joinery-core/css/components/checkbox.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/Checkbox.jsx), [vue](../../packages/vue/src/Checkbox.vue), [svelte](../../packages/svelte/src/Checkbox.svelte), [components/checkbox.css](../../packages/core/css/components/checkbox.css).
@@ -92,7 +92,7 @@ Source files: [react](../../packages/react/src/Checkbox.jsx), [vue](../../packag
 
 ## Behavior
 
-Written in Gherkin in [checkbox.feature](../../registry/components/checkbox.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component.
+Written in Gherkin in [checkbox.feature](../../registry/components/checkbox.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component, and against the Jinja HTML wired by `behaviors/enhance.js`.
 
 ```gherkin
 Feature: Checkbox

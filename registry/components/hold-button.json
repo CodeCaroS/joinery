@@ -107,7 +107,7 @@
         "duration": 1500
       },
       "text": "Delete all",
-      "html": "<button type=\"button\" class=\"jn-button jn-button--danger jn-hold\" data-state=\"idle\"><span class=\"jn-hold__fill\" aria-hidden=\"true\"></span><span class=\"jn-button__label\">Delete all</span><span class=\"jn-sr\">Press and hold to confirm.</span></button>"
+      "html": "<button type=\"button\" class=\"jn-button jn-button--danger jn-hold\" data-state=\"idle\" data-duration=\"1500\"><span class=\"jn-hold__fill\" aria-hidden=\"true\"></span><span class=\"jn-button__label\">Delete all</span><span class=\"jn-sr\">Press and hold to confirm.</span></button>"
     }
   ],
   "cssVars": [

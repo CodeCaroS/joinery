@@ -23,7 +23,7 @@ const all = () => props.purposes.map(p => p.id);
   <section class="jn-consent" :aria-labelledby="`${id}-title`">
     <h2 class="jn-consent__title" :id="`${id}-title`">{{ title }}</h2>
     <p class="jn-consent__text">{{ text }}<template v-if="privacyHref">{{ " " }}<a class="jn-consent__link" :href="safeHref(privacyHref)">{{ t.privacy }}</a></template></p>
-    <ul v-if="choosing" class="jn-consent__purposes" :aria-label="t.purposes">
+    <ul v-if="purposes.length" class="jn-consent__purposes" :aria-label="t.purposes" :hidden="!choosing">
       <li v-for="p in purposes" :key="p.id">
         <Checkbox :id="`${id}-${p.id}`" :label="p.label" :hint="p.hint" :model-value="chosen.includes(p.id)" @update:model-value="on => toggle(p.id, on)" />
       </li>

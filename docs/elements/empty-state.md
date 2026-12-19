@@ -21,7 +21,7 @@ While content is still loading: show progress there instead, never "No items" be
 | React | `import { EmptyState } from "@codecaros/joinery-react"` |
 | Vue | `import { EmptyState } from "@codecaros/joinery-vue"` |
 | Svelte | `import { EmptyState } from "@codecaros/joinery-svelte"` |
-| Jinja (Python) | `{% from "joinery/empty-state.jinja" import EmptyState %}` |
+| Jinja (Python) | `{% from "joinery/empty-state.jinja" import EmptyState %}`, behavior from `behaviors/auto.js` |
 | CSS | `@codecaros/joinery-core/css/components/empty-state.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/EmptyState.jsx), [vue](../../packages/vue/src/EmptyState.vue), [svelte](../../packages/svelte/src/EmptyState.svelte), [components/empty-state.css](../../packages/core/css/components/empty-state.css).
@@ -82,7 +82,7 @@ Source files: [react](../../packages/react/src/EmptyState.jsx), [vue](../../pack
 
 ## Behavior
 
-Written in Gherkin in [empty-state.feature](../../registry/components/empty-state.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component.
+Written in Gherkin in [empty-state.feature](../../registry/components/empty-state.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component, and against the Jinja HTML wired by `behaviors/enhance.js`.
 
 ```gherkin
 Feature: EmptyState

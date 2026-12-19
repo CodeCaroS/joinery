@@ -21,7 +21,7 @@ More than five options (use a select), or choices inside a form that is submitte
 | React | `import { SegmentedControl } from "@codecaros/joinery-react"` |
 | Vue | `import { SegmentedControl } from "@codecaros/joinery-vue"` |
 | Svelte | `import { SegmentedControl } from "@codecaros/joinery-svelte"` |
-| Jinja (Python) | `{% from "joinery/segmented-control.jinja" import SegmentedControl %}` |
+| Jinja (Python) | `{% from "joinery/segmented-control.jinja" import SegmentedControl %}`, behavior from `behaviors/auto.js` |
 | CSS | `@codecaros/joinery-core/css/components/segmented-control.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/SegmentedControl.jsx), [vue](../../packages/vue/src/SegmentedControl.vue), [svelte](../../packages/svelte/src/SegmentedControl.svelte), [components/segmented-control.css](../../packages/core/css/components/segmented-control.css).
@@ -92,7 +92,7 @@ Source files: [react](../../packages/react/src/SegmentedControl.jsx), [vue](../.
 
 ## Behavior
 
-Written in Gherkin in [segmented-control.feature](../../registry/components/segmented-control.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component.
+Written in Gherkin in [segmented-control.feature](../../registry/components/segmented-control.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component, and against the Jinja HTML wired by `behaviors/enhance.js`.
 
 ```gherkin
 Feature: SegmentedControl
@@ -142,7 +142,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<div class="jn-segmented" role="group" aria-label="Theme"><button type="button" class="jn-segmented__option" aria-pressed="true">plain</button><button type="button" class="jn-segmented__option" aria-pressed="false">blue</button></div>
+<div class="jn-segmented" role="group" aria-label="Theme"><button type="button" class="jn-segmented__option" data-value="plain" aria-pressed="true">plain</button><button type="button" class="jn-segmented__option" data-value="blue" aria-pressed="false">blue</button></div>
 ```
 
 ## Sources

@@ -35,7 +35,7 @@
   {#if files.length}
     <ul class="jn-upload__list" aria-label={t.list}>
       {#each files as file (file.id)}
-        <li class="jn-upload__file" data-state={file.state}>
+        <li class="jn-upload__file" data-state={file.state} data-id={file.id}>
           <span class="jn-upload__name">{file.name}</span>
           <StatusTag state={TAG[file.state] ?? "neutral"}>{t[file.state] ?? file.state}</StatusTag>
           <span class="jn-upload__meta">{meta(file)}</span>

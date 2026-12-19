@@ -10,5 +10,5 @@
   $effect(() => { const tip = createTooltip(el, { delay, skip }); return () => tip.destroy(); });
 </script>
 
-<span {...rest} bind:this={el} class={["jn-tooltip", className]}>{@render children?.()}<span class="jn-tooltip__bubble" {id} role="tooltip"
+<span {...rest} bind:this={el} class={["jn-tooltip", className]} data-delay={delay} data-skip={skip}>{@render children?.()}<span class="jn-tooltip__bubble" {id} role="tooltip"
   data-keyshortcuts={shortcut ? ariaKeyShortcuts(shortcut, { apple: mac }) : undefined}>{text}{#if shortcut}<kbd class="jn-kbd" aria-hidden="true">{formatShortcut(shortcut, { apple: mac })}</kbd>{/if}</span></span>

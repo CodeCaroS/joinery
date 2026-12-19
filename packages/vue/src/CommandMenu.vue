@@ -46,7 +46,7 @@ function keydown(event) {
       :placeholder="placeholder" autocomplete="off" :value="query" @input="input" @keydown="keydown" />
     <ul class="jn-command__list" :id="`${id}-list`" role="listbox" :aria-label="label">
       <li v-for="command in shown" :key="command.id" class="jn-command__option" :id="`${id}-${command.id}`" role="option"
-        :aria-selected="command === current ? 'true' : 'false'"
+        :aria-selected="command === current ? 'true' : 'false'" :data-id="command.id" :data-keywords="command.keywords?.join(',')"
         :aria-keyshortcuts="command.shortcut ? ariaKeyShortcuts(command.shortcut, { apple: mac }) : undefined"
         @pointermove="active = shown.indexOf(command)" @click="run(command)">
         <span class="jn-command__label">{{ command.label }}</span>

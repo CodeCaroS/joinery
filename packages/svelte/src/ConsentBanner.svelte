@@ -17,8 +17,8 @@
 <section {...rest} class={["jn-consent", className]} aria-labelledby="{id}-title">
   <h2 class="jn-consent__title" id="{id}-title">{title}</h2>
   <p class="jn-consent__text">{text}{#if privacyHref}{" "}<a class="jn-consent__link" href={safeHref(privacyHref)}>{t.privacy}</a>{/if}</p>
-  {#if choosing}
-    <ul class="jn-consent__purposes" aria-label={t.purposes}>
+  {#if purposes.length}
+    <ul class="jn-consent__purposes" aria-label={t.purposes} hidden={!choosing}>
       {#each purposes as p (p.id)}
         <li><Checkbox id="{id}-{p.id}" label={p.label} hint={p.hint} checked={chosen.includes(p.id)} onchange={on => toggle(p.id, on)} /></li>
       {/each}

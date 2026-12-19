@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.17.0
+
+Python, second part (closes #50): behavior for server-rendered pages.
+
+- `behaviors/enhance.js`: wires the documented HTML of every interactive component with the same core behaviors the frameworks use. Components report through bubbling `joinery:<event>` events; `element.joinery.get/set` covers the state a framework would hold (open, value, loading, disabled). `behaviors/auto.js` runs it on the page and on everything added later (htmx).
+- Every Gherkin scenario now also runs against the Jinja HTML + enhance.js (98 more runs), and axe-core checks the Jinja rendering too.
+- So that the HTML carries what the behavior needs, all four renderers now write `data-value` on SegmentedControl options, `data-duration` on HoldButton and UndoToast, `data-delay`/`data-skip` on Tooltip when given, `data-id` and `data-keywords` on command options, `data-id` on upload rows and `data-page` on page buttons. ConsentBanner renders its purpose list from the start, `hidden` until Choose.
+
 ## 0.16.0
 
 Accessibility, WCAG 2.2 AA (#52).

@@ -122,7 +122,7 @@
         "page": 1,
         "count": 3
       },
-      "html": "<nav class=\"jn-pagination\" aria-label=\"Pages\"><ul class=\"jn-pagination__list\"><li><span class=\"jn-pagination__link\" role=\"link\" aria-disabled=\"true\">Previous</span></li><li><button class=\"jn-pagination__link\" aria-label=\"Page 1\" aria-current=\"page\" type=\"button\">1</button></li><li><button class=\"jn-pagination__link\" aria-label=\"Page 2\" type=\"button\">2</button></li><li><button class=\"jn-pagination__link\" aria-label=\"Page 3\" type=\"button\">3</button></li><li><button class=\"jn-pagination__link\" type=\"button\">Next</button></li></ul></nav>"
+      "html": "<nav class=\"jn-pagination\" aria-label=\"Pages\"><ul class=\"jn-pagination__list\"><li><span class=\"jn-pagination__link\" role=\"link\" aria-disabled=\"true\">Previous</span></li><li><button class=\"jn-pagination__link\" aria-label=\"Page 1\" aria-current=\"page\" type=\"button\" data-page=\"1\">1</button></li><li><button class=\"jn-pagination__link\" aria-label=\"Page 2\" type=\"button\" data-page=\"2\">2</button></li><li><button class=\"jn-pagination__link\" aria-label=\"Page 3\" type=\"button\" data-page=\"3\">3</button></li><li><button class=\"jn-pagination__link\" type=\"button\" data-page=\"2\">Next</button></li></ul></nav>"
     }
   ]
 }

@@ -21,7 +21,7 @@ Emphasis in running text (use <strong>), decoration, or several things at once: 
 | React | `import { Mark } from "@codecaros/joinery-react"` |
 | Vue | `import { Mark } from "@codecaros/joinery-vue"` |
 | Svelte | `import { Mark } from "@codecaros/joinery-svelte"` |
-| Jinja (Python) | `{% from "joinery/mark.jinja" import Mark %}` |
+| Jinja (Python) | `{% from "joinery/mark.jinja" import Mark %}`, behavior from `behaviors/auto.js` |
 | CSS | `@codecaros/joinery-core/css/components/mark.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/Mark.jsx), [vue](../../packages/vue/src/Mark.vue), [svelte](../../packages/svelte/src/Mark.svelte), [components/mark.css](../../packages/core/css/components/mark.css).
@@ -66,7 +66,7 @@ Source files: [react](../../packages/react/src/Mark.jsx), [vue](../../packages/v
 
 ## Behavior
 
-Written in Gherkin in [mark.feature](../../registry/components/mark.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component.
+Written in Gherkin in [mark.feature](../../registry/components/mark.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component, and against the Jinja HTML wired by `behaviors/enhance.js`.
 
 ```gherkin
 Feature: Mark

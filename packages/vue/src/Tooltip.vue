@@ -15,6 +15,6 @@ onBeforeUnmount(() => tip?.destroy());
 </script>
 
 <template>
-  <span ref="el" class="jn-tooltip"><slot /><span class="jn-tooltip__bubble" :id="id" role="tooltip"
+  <span ref="el" class="jn-tooltip" :data-delay="delay" :data-skip="skip"><slot /><span class="jn-tooltip__bubble" :id="id" role="tooltip"
     :data-keyshortcuts="shortcut ? ariaKeyShortcuts(shortcut, { apple: mac }) : undefined">{{ text }}<kbd v-if="shortcut" class="jn-kbd" aria-hidden="true">{{ formatShortcut(shortcut, { apple: mac }) }}</kbd></span></span>
 </template>

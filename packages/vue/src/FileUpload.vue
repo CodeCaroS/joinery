@@ -38,7 +38,7 @@ const meta = file => [formatBytes(file.size), file.detail].filter(Boolean).join(
       <span v-if="hint" class="jn-upload__hint">{{ hint }}</span>
     </label>
     <ul v-if="files.length" class="jn-upload__list" :aria-label="t.list">
-      <li v-for="file in files" :key="file.id" class="jn-upload__file" :data-state="file.state">
+      <li v-for="file in files" :key="file.id" class="jn-upload__file" :data-state="file.state" :data-id="file.id">
         <span class="jn-upload__name">{{ file.name }}</span>
         <StatusTag :state="TAG[file.state] ?? 'neutral'">{{ t[file.state] ?? file.state }}</StatusTag>
         <span class="jn-upload__meta">{{ meta(file) }}</span>

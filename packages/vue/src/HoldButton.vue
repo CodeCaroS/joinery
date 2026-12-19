@@ -26,6 +26,7 @@ function keyup(event) { if (HOLD_KEYS.includes(event.key)) hold.cancel(); }
     type="button"
     class="jn-button jn-button--danger jn-hold"
     :data-state="state"
+    :data-duration="duration"
     @pointerdown="down"
     @pointerup="hold.cancel()"
     @pointercancel="hold.cancel()"

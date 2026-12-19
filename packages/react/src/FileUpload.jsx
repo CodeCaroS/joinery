@@ -34,7 +34,7 @@ export function FileUpload({ label, hint, accept, multiple = true, files = [], t
       {files.length > 0 && (
         <ul className="jn-upload__list" aria-label={t.list}>
           {files.map(file => (
-            <li key={file.id} className="jn-upload__file" data-state={file.state}>
+            <li key={file.id} className="jn-upload__file" data-state={file.state} data-id={file.id}>
               <span className="jn-upload__name">{file.name}</span>
               <StatusTag state={TAG[file.state] ?? "neutral"}>{t[file.state] ?? file.state}</StatusTag>
               <span className="jn-upload__meta">{[formatBytes(file.size), file.detail].filter(Boolean).join(" · ")}</span>

@@ -35,7 +35,7 @@
     {placeholder} autocomplete="off" value={query} oninput={event => { query = event.target.value; active = 0; }} onkeydown={keydown} />
   <ul class="jn-command__list" id="{id}-list" role="listbox" aria-label={label}>
     {#each shown as command (command.id)}
-      <li class="jn-command__option" id="{id}-{command.id}" role="option" aria-selected={command === current ? "true" : "false"}
+      <li class="jn-command__option" id="{id}-{command.id}" role="option" aria-selected={command === current ? "true" : "false"} data-id={command.id} data-keywords={command.keywords?.join(",")}
         aria-keyshortcuts={command.shortcut ? ariaKeyShortcuts(command.shortcut, { apple: mac }) : undefined}
         onpointermove={() => (active = shown.indexOf(command))} onclick={() => run(command)}>
         <span class="jn-command__label">{command.label}</span>

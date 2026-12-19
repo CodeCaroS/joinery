@@ -21,7 +21,7 @@ Anything that can be undone: do it at once and offer Undo. Frequent actions: hol
 | React | `import { HoldButton } from "@codecaros/joinery-react"` |
 | Vue | `import { HoldButton } from "@codecaros/joinery-vue"` |
 | Svelte | `import { HoldButton } from "@codecaros/joinery-svelte"` |
-| Jinja (Python) | `{% from "joinery/hold-button.jinja" import HoldButton %}` |
+| Jinja (Python) | `{% from "joinery/hold-button.jinja" import HoldButton %}`, behavior from `behaviors/auto.js` |
 | CSS | `@codecaros/joinery-core/css/components/button.css`, `@codecaros/joinery-core/css/components/hold-button.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/HoldButton.jsx), [vue](../../packages/vue/src/HoldButton.vue), [svelte](../../packages/svelte/src/HoldButton.svelte), [components/button.css](../../packages/core/css/components/button.css), [components/hold-button.css](../../packages/core/css/components/hold-button.css), [behavior](../../packages/core/behaviors/hold.js).
@@ -108,7 +108,7 @@ Component variables (set by the component, not tokens):
 
 ## Behavior
 
-Written in Gherkin in [hold-button.feature](../../registry/components/hold-button.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component.
+Written in Gherkin in [hold-button.feature](../../registry/components/hold-button.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component, and against the Jinja HTML wired by `behaviors/enhance.js`.
 
 ```gherkin
 Feature: HoldButton
@@ -175,7 +175,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<button type="button" class="jn-button jn-button--danger jn-hold" data-state="idle"><span class="jn-hold__fill" aria-hidden="true"></span><span class="jn-button__label">Delete all</span><span class="jn-sr">Press and hold to confirm.</span></button>
+<button type="button" class="jn-button jn-button--danger jn-hold" data-state="idle" data-duration="1500"><span class="jn-hold__fill" aria-hidden="true"></span><span class="jn-button__label">Delete all</span><span class="jn-sr">Press and hold to confirm.</span></button>
 ```
 
 ## Sources

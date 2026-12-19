@@ -21,7 +21,7 @@ Content everyone needs; hiding it only adds a click.
 | React | `import { Disclosure } from "@codecaros/joinery-react"` |
 | Vue | `import { Disclosure } from "@codecaros/joinery-vue"` |
 | Svelte | `import { Disclosure } from "@codecaros/joinery-svelte"` |
-| Jinja (Python) | `{% from "joinery/disclosure.jinja" import Disclosure %}` |
+| Jinja (Python) | `{% from "joinery/disclosure.jinja" import Disclosure %}`, behavior from `behaviors/auto.js` |
 | CSS | `@codecaros/joinery-core/css/components/disclosure.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/Disclosure.jsx), [vue](../../packages/vue/src/Disclosure.vue), [svelte](../../packages/svelte/src/Disclosure.svelte), [components/disclosure.css](../../packages/core/css/components/disclosure.css).
@@ -82,7 +82,7 @@ Source files: [react](../../packages/react/src/Disclosure.jsx), [vue](../../pack
 
 ## Behavior
 
-Written in Gherkin in [disclosure.feature](../../registry/components/disclosure.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component.
+Written in Gherkin in [disclosure.feature](../../registry/components/disclosure.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component, and against the Jinja HTML wired by `behaviors/enhance.js`.
 
 ```gherkin
 Feature: Disclosure

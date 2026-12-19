@@ -20,19 +20,19 @@ const url = n => safeHref(fill(props.href, { page: n }));
       <li>
         <span v-if="off(page - 1)" class="jn-pagination__link" role="link" aria-disabled="true">{{ t.previous }}</span>
         <a v-else-if="href" class="jn-pagination__link" rel="prev" :href="url(page - 1)">{{ t.previous }}</a>
-        <button v-else class="jn-pagination__link" type="button" @click="emit('change', page - 1)">{{ t.previous }}</button>
+        <button v-else class="jn-pagination__link" type="button" :data-page="page - 1" @click="emit('change', page - 1)">{{ t.previous }}</button>
       </li>
       <li v-for="item in items" :key="item.key">
         <span v-if="item.gap" class="jn-pagination__gap" aria-hidden="true">…</span>
         <a v-else-if="href" class="jn-pagination__link" :href="url(item.n)" :aria-label="fill(t.page, { page: item.n })"
           :aria-current="item.n === page ? 'page' : undefined">{{ item.n }}</a>
-        <button v-else class="jn-pagination__link" type="button" :aria-label="fill(t.page, { page: item.n })"
+        <button v-else class="jn-pagination__link" type="button" :data-page="item.n" :aria-label="fill(t.page, { page: item.n })"
           :aria-current="item.n === page ? 'page' : undefined" @click="emit('change', item.n)">{{ item.n }}</button>
       </li>
       <li>
         <span v-if="off(page + 1)" class="jn-pagination__link" role="link" aria-disabled="true">{{ t.next }}</span>
         <a v-else-if="href" class="jn-pagination__link" rel="next" :href="url(page + 1)">{{ t.next }}</a>
-        <button v-else class="jn-pagination__link" type="button" @click="emit('change', page + 1)">{{ t.next }}</button>
+        <button v-else class="jn-pagination__link" type="button" :data-page="page + 1" @click="emit('change', page + 1)">{{ t.next }}</button>
       </li>
     </ul>
   </nav>

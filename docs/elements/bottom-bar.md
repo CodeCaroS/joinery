@@ -21,7 +21,7 @@ Medium and expanded windows: NavRail. More than five destinations: keep the five
 | React | `import { BottomBar } from "@codecaros/joinery-react"` |
 | Vue | `import { BottomBar } from "@codecaros/joinery-vue"` |
 | Svelte | `import { BottomBar } from "@codecaros/joinery-svelte"` |
-| Jinja (Python) | `{% from "joinery/bottom-bar.jinja" import BottomBar %}` |
+| Jinja (Python) | `{% from "joinery/bottom-bar.jinja" import BottomBar %}`, behavior from `behaviors/auto.js` |
 | CSS | `@codecaros/joinery-core/css/components/bottom-bar.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/BottomBar.jsx), [vue](../../packages/vue/src/BottomBar.vue), [svelte](../../packages/svelte/src/BottomBar.svelte), [components/bottom-bar.css](../../packages/core/css/components/bottom-bar.css).
@@ -98,7 +98,7 @@ Source files: [react](../../packages/react/src/BottomBar.jsx), [vue](../../packa
 
 ## Behavior
 
-Written in Gherkin in [bottom-bar.feature](../../registry/components/bottom-bar.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component.
+Written in Gherkin in [bottom-bar.feature](../../registry/components/bottom-bar.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component, and against the Jinja HTML wired by `behaviors/enhance.js`.
 
 ```gherkin
 Feature: BottomBar

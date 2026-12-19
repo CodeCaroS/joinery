@@ -21,7 +21,7 @@ Per screen or per section. Color mode is a setting of the whole app, not of a vi
 | React | `import { ThemeSwitch } from "@codecaros/joinery-react"` |
 | Vue | `import { ThemeSwitch } from "@codecaros/joinery-vue"` |
 | Svelte | `import { ThemeSwitch } from "@codecaros/joinery-svelte"` |
-| Jinja (Python) | `{% from "joinery/theme-switch.jinja" import ThemeSwitch %}` |
+| Jinja (Python) | `{% from "joinery/theme-switch.jinja" import ThemeSwitch %}`, behavior from `behaviors/auto.js` |
 | CSS | `@codecaros/joinery-core/css/components/theme-switch.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/ThemeSwitch.jsx), [vue](../../packages/vue/src/ThemeSwitch.vue), [svelte](../../packages/svelte/src/ThemeSwitch.svelte), [components/theme-switch.css](../../packages/core/css/components/theme-switch.css).
@@ -76,7 +76,7 @@ Source files: [react](../../packages/react/src/ThemeSwitch.jsx), [vue](../../pac
 
 ## Behavior
 
-Written in Gherkin in [theme-switch.feature](../../registry/components/theme-switch.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component.
+Written in Gherkin in [theme-switch.feature](../../registry/components/theme-switch.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component, and against the Jinja HTML wired by `behaviors/enhance.js`.
 
 ```gherkin
 Feature: ThemeSwitch
@@ -156,7 +156,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<div class="jn-theme-switch"><div class="jn-segmented" role="group" aria-label="Color mode"><button type="button" class="jn-segmented__option" aria-pressed="false">Light</button><button type="button" class="jn-segmented__option" aria-pressed="false">Dark</button><button type="button" class="jn-segmented__option" aria-pressed="true">System</button></div><div class="jn-segmented" role="group" aria-label="Theme"><button type="button" class="jn-segmented__option" aria-pressed="true">plain</button><button type="button" class="jn-segmented__option" aria-pressed="false">blue</button></div></div>
+<div class="jn-theme-switch"><div class="jn-segmented" role="group" aria-label="Color mode"><button type="button" class="jn-segmented__option" data-value="light" aria-pressed="false">Light</button><button type="button" class="jn-segmented__option" data-value="dark" aria-pressed="false">Dark</button><button type="button" class="jn-segmented__option" data-value="system" aria-pressed="true">System</button></div><div class="jn-segmented" role="group" aria-label="Theme"><button type="button" class="jn-segmented__option" data-value="plain" aria-pressed="true">plain</button><button type="button" class="jn-segmented__option" data-value="blue" aria-pressed="false">blue</button></div></div>
 ```
 
 ### One theme, mode only
@@ -166,7 +166,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<div class="jn-theme-switch"><div class="jn-segmented" role="group" aria-label="Color mode"><button type="button" class="jn-segmented__option" aria-pressed="false">Light</button><button type="button" class="jn-segmented__option" aria-pressed="false">Dark</button><button type="button" class="jn-segmented__option" aria-pressed="true">System</button></div></div>
+<div class="jn-theme-switch"><div class="jn-segmented" role="group" aria-label="Color mode"><button type="button" class="jn-segmented__option" data-value="light" aria-pressed="false">Light</button><button type="button" class="jn-segmented__option" data-value="dark" aria-pressed="false">Dark</button><button type="button" class="jn-segmented__option" data-value="system" aria-pressed="true">System</button></div></div>
 ```
 
 ## Sources

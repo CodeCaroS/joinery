@@ -26,7 +26,7 @@ const describeViolation = v => `${v.id}: ${v.help}\n${v.nodes.map(n => `  ${n.ta
 for (const el of components) {
   describe(el.name, () => {
     for (const ex of variants(el)) {
-      for (const framework of ["react", "vue", "svelte"]) {
+      for (const framework of ["react", "vue", "svelte", "jinja"]) {
         test(`${ex.name} (${framework})`, async () => {
           mounted = await mountComponent(framework, el.name, ex);
           for (const [theme, scheme] of LOOKS) {
@@ -55,7 +55,7 @@ describe("Reflow", () => {
         for (const [width, fontSize] of [[320, null], [640, "200%"]]) {
           await page.viewport(width, 800);
           if (fontSize) root.style.setProperty("font-size", fontSize);
-          for (const framework of ["react", "vue", "svelte"]) {
+          for (const framework of ["react", "vue", "svelte", "jinja"]) {
             mounted = await mountComponent(framework, el.name, ex);
             expect(root.scrollWidth, `${framework} at ${width} px${fontSize ? `, text ${fontSize}` : ""}`).toBeLessThanOrEqual(width);
             mounted.destroy(); mounted = undefined;
@@ -69,12 +69,11 @@ describe("Reflow", () => {
 // Focus Not Obscured (WCAG 2.4.11): a control that gets focus is never entirely hidden under the bottom bar
 // or the undo toast. The list sits in the same container as the bar, as in an app.
 describe("Focus not obscured", () => {
-  const cases = [
-    ["BottomBar", { props: { label: "Main", items: [{ href: "/", label: "Queue", current: true }, { href: "/found", label: "Found" }, { href: "/settings", label: "Settings" }] } }, ".jn-bar"],
-    ["UndoToast", { props: { open: true, message: "Moved 3 videos to the archive" } }, ".jn-toast__box"],
-  ];
+  const example = name => components.find(c => c.name === name).examples[0];
+  const cases = [["BottomBar", example("BottomBar"), ".jn-bar"], ["UndoToast", example("UndoToast"), ".jn-toast__box"]];
+
   for (const [name, example, cover] of cases) {
-    for (const framework of ["react", "vue", "svelte"]) {
+    for (const framework of ["react", "vue", "svelte", "jinja"]) {
       test(`${name} (${framework})`, async () => {
         const list = document.createElement("div");
         list.append(...Array.from({ length: 40 }, (_, i) => Object.assign(document.createElement("button"), { type: "button", textContent: `Item ${i + 1}`, className: "jn-button jn-button--secondary" })));

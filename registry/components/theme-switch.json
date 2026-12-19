@@ -96,7 +96,7 @@
     {
       "name": "Mode and theme",
       "props": {},
-      "html": "<div class=\"jn-theme-switch\"><div class=\"jn-segmented\" role=\"group\" aria-label=\"Color mode\"><button type=\"button\" class=\"jn-segmented__option\" aria-pressed=\"false\">Light</button><button type=\"button\" class=\"jn-segmented__option\" aria-pressed=\"false\">Dark</button><button type=\"button\" class=\"jn-segmented__option\" aria-pressed=\"true\">System</button></div><div class=\"jn-segmented\" role=\"group\" aria-label=\"Theme\"><button type=\"button\" class=\"jn-segmented__option\" aria-pressed=\"true\">plain</button><button type=\"button\" class=\"jn-segmented__option\" aria-pressed=\"false\">blue</button></div></div>"
+      "html": "<div class=\"jn-theme-switch\"><div class=\"jn-segmented\" role=\"group\" aria-label=\"Color mode\"><button type=\"button\" class=\"jn-segmented__option\" data-value=\"light\" aria-pressed=\"false\">Light</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"dark\" aria-pressed=\"false\">Dark</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"system\" aria-pressed=\"true\">System</button></div><div class=\"jn-segmented\" role=\"group\" aria-label=\"Theme\"><button type=\"button\" class=\"jn-segmented__option\" data-value=\"plain\" aria-pressed=\"true\">plain</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"blue\" aria-pressed=\"false\">blue</button></div></div>"
     },
     {
       "name": "One theme, mode only",
@@ -108,7 +108,7 @@
           }
         ]
       },
-      "html": "<div class=\"jn-theme-switch\"><div class=\"jn-segmented\" role=\"group\" aria-label=\"Color mode\"><button type=\"button\" class=\"jn-segmented__option\" aria-pressed=\"false\">Light</button><button type=\"button\" class=\"jn-segmented__option\" aria-pressed=\"false\">Dark</button><button type=\"button\" class=\"jn-segmented__option\" aria-pressed=\"true\">System</button></div></div>"
+      "html": "<div class=\"jn-theme-switch\"><div class=\"jn-segmented\" role=\"group\" aria-label=\"Color mode\"><button type=\"button\" class=\"jn-segmented__option\" data-value=\"light\" aria-pressed=\"false\">Light</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"dark\" aria-pressed=\"false\">Dark</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"system\" aria-pressed=\"true\">System</button></div></div>"
     }
   ]
 }

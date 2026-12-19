@@ -21,7 +21,7 @@ Strictly necessary storage (a session, the chosen theme) needs no banner. Best o
 | React | `import { ConsentBanner } from "@codecaros/joinery-react"` |
 | Vue | `import { ConsentBanner } from "@codecaros/joinery-vue"` |
 | Svelte | `import { ConsentBanner } from "@codecaros/joinery-svelte"` |
-| Jinja (Python) | `{% from "joinery/consent-banner.jinja" import ConsentBanner %}` |
+| Jinja (Python) | `{% from "joinery/consent-banner.jinja" import ConsentBanner %}`, behavior from `behaviors/auto.js` |
 | CSS | `@codecaros/joinery-core/css/components/consent-banner.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/ConsentBanner.jsx), [vue](../../packages/vue/src/ConsentBanner.vue), [svelte](../../packages/svelte/src/ConsentBanner.svelte), [components/consent-banner.css](../../packages/core/css/components/consent-banner.css).
@@ -96,7 +96,7 @@ Source files: [react](../../packages/react/src/ConsentBanner.jsx), [vue](../../p
 
 ## Behavior
 
-Written in Gherkin in [consent-banner.feature](../../registry/components/consent-banner.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component.
+Written in Gherkin in [consent-banner.feature](../../registry/components/consent-banner.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component, and against the Jinja HTML wired by `behaviors/enhance.js`.
 
 ```gherkin
 Feature: ConsentBanner
@@ -144,7 +144,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<section class="jn-consent" aria-labelledby="consent-title"><h2 class="jn-consent__title" id="consent-title">Cookies on joinery docs</h2><p class="jn-consent__text">We count visits and can show embedded videos. Both are off until you agree. <a class="jn-consent__link" href="/privacy">Privacy policy</a></p><div class="jn-consent__actions"><button type="button" class="jn-button jn-button--secondary"><span class="jn-button__label">Reject all</span></button><button type="button" class="jn-button jn-button--secondary"><span class="jn-button__label">Accept all</span></button><button type="button" class="jn-button jn-button--quiet"><span class="jn-button__label">Choose</span></button></div></section>
+<section class="jn-consent" aria-labelledby="consent-title"><h2 class="jn-consent__title" id="consent-title">Cookies on joinery docs</h2><p class="jn-consent__text">We count visits and can show embedded videos. Both are off until you agree. <a class="jn-consent__link" href="/privacy">Privacy policy</a></p><ul class="jn-consent__purposes" aria-label="Purposes" hidden=""><li><div class="jn-check"><input type="checkbox" id="consent-stats" class="jn-check__input" aria-describedby="consent-stats-hint"/><label class="jn-check__label" for="consent-stats">Count visits to improve the docs</label><p class="jn-check__hint" id="consent-stats-hint">Anonymous page counts, kept for 13 months.</p></div></li><li><div class="jn-check"><input type="checkbox" id="consent-video" class="jn-check__input" aria-describedby="consent-video-hint"/><label class="jn-check__label" for="consent-video">Show embedded videos</label><p class="jn-check__hint" id="consent-video-hint">Loads players from the video host, which sets its own cookies.</p></div></li></ul><div class="jn-consent__actions"><button type="button" class="jn-button jn-button--secondary"><span class="jn-button__label">Reject all</span></button><button type="button" class="jn-button jn-button--secondary"><span class="jn-button__label">Accept all</span></button><button type="button" class="jn-button jn-button--quiet"><span class="jn-button__label">Choose</span></button></div></section>
 ```
 
 ## Sources

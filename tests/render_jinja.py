@@ -1,8 +1,10 @@
-"""Renders every registry example with the Jinja macros and prints {component: {example: html}} as JSON.
-Run by tests/parity.test.js, which compares the result with the documented HTML like the other frameworks."""
+"""Renders components with the Jinja macros (packages/python).
+
+With no arguments: every registry example, printed as {component: {example: html}} for tests/parity.test.js.
+With --stdin: a JSON list of {name, props, text?, child?} on stdin, printed as a list of html strings,
+for the behavior scenarios (tests/behavior/jinja-setup.js)."""
 import json
 import pathlib
-import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -13,19 +15,26 @@ from markupsafe import Markup, escape  # noqa: E402
 import joinery  # noqa: E402
 
 env = joinery.environment()
-out = {}
+elements = {}
 for path in sorted((ROOT / "registry" / "components").glob("*.json")):
     element = json.loads(path.read_text())
-    macro = getattr(env.get_template(f"joinery/{element['id']}.jinja").module, element["name"])
-    rendered = {}
-    for example in element["examples"]:
-        child, text = example.get("child"), example.get("text")
-        if child:
-            attrs = ' type="button"' if child["tag"] == "button" else ""
-            inner = Markup(f"<{child['tag']}{attrs}>{escape(child['text'])}</{child['tag']}>")
-        else:
-            inner = escape(text) if text else None
-        props = {("class_" if k == "class" else k): v for k, v in example.get("props", {}).items()}
-        rendered[example["name"]] = str(macro(**props, caller=(lambda inner=inner: inner) if inner is not None else None))
-    out[element["name"]] = rendered
-json.dump(out, sys.stdout, ensure_ascii=False)
+    elements[element["name"]] = element
+
+
+def render(name, example):
+    macro = getattr(env.get_template(f"joinery/{elements[name]['id']}.jinja").module, name)
+    child, text = example.get("child"), example.get("text")
+    if child:
+        attrs = ' type="button"' if child["tag"] == "button" else ""
+        inner = Markup(f"<{child['tag']}{attrs}>{escape(child['text'])}</{child['tag']}>")
+    else:
+        inner = escape(text) if text else None
+    props = {("class_" if k == "class" else k): v for k, v in (example.get("props") or {}).items()}
+    return str(macro(**props, caller=(lambda: inner) if inner is not None else None))
+
+
+if "--stdin" in sys.argv:
+    json.dump([render(item["name"], item) for item in json.load(sys.stdin)], sys.stdout, ensure_ascii=False)
+else:
+    json.dump({name: {ex["name"]: render(name, ex) for ex in el["examples"]} for name, el in elements.items()},
+              sys.stdout, ensure_ascii=False)

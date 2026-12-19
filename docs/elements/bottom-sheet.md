@@ -21,7 +21,7 @@ Long or complex content, a replacement for a page (product details), or a sheet 
 | React | `import { BottomSheet } from "@codecaros/joinery-react"` |
 | Vue | `import { BottomSheet } from "@codecaros/joinery-vue"` |
 | Svelte | `import { BottomSheet } from "@codecaros/joinery-svelte"` |
-| Jinja (Python) | `{% from "joinery/bottom-sheet.jinja" import BottomSheet %}` |
+| Jinja (Python) | `{% from "joinery/bottom-sheet.jinja" import BottomSheet %}`, behavior from `behaviors/auto.js` |
 | CSS | `@codecaros/joinery-core/css/components/dialog.css`, `@codecaros/joinery-core/css/components/bottom-sheet.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/BottomSheet.jsx), [vue](../../packages/vue/src/BottomSheet.vue), [svelte](../../packages/svelte/src/BottomSheet.svelte), [components/dialog.css](../../packages/core/css/components/dialog.css), [components/bottom-sheet.css](../../packages/core/css/components/bottom-sheet.css), [behavior](../../packages/core/behaviors/sheet.js).
@@ -115,7 +115,7 @@ Source files: [react](../../packages/react/src/BottomSheet.jsx), [vue](../../pac
 
 ## Behavior
 
-Written in Gherkin in [bottom-sheet.feature](../../registry/components/bottom-sheet.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component.
+Written in Gherkin in [bottom-sheet.feature](../../registry/components/bottom-sheet.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component, and against the Jinja HTML wired by `behaviors/enhance.js`.
 
 ```gherkin
 Feature: BottomSheet

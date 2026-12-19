@@ -16,7 +16,7 @@ export function Tooltip({ id, text, shortcut, apple, delay, skip, className, chi
     return () => tip.destroy();
   }, [delay, skip]);
   return (
-    <span {...rest} ref={ref} className={cx("jn-tooltip", className)}>
+    <span {...rest} ref={ref} className={cx("jn-tooltip", className)} data-delay={delay} data-skip={skip}>
       {children}
       <span className="jn-tooltip__bubble" id={id} role="tooltip"
         data-keyshortcuts={shortcut ? ariaKeyShortcuts(shortcut, { apple: mac }) : undefined}>

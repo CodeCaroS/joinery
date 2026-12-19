@@ -8,8 +8,8 @@
 <section{{ jn_attrs(kwargs, {"class": jn_cx("jn-consent", class_), "aria-labelledby": id ~ "-title"}) }}>
 <h2 class="jn-consent__title" id="{{ id }}-title">{{ title }}</h2>
 <p class="jn-consent__text">{{ text }}{% if privacyHref %} <a{{ jn_attrs({"class": "jn-consent__link", "href": jn_safe_href(privacyHref)}) }}>{{ t.privacy }}</a>{% endif %}</p>
-{%- if choosing -%}
-<ul class="jn-consent__purposes" aria-label="{{ t.purposes }}">
+{%- if purposes -%}
+<ul{{ jn_attrs({"class": "jn-consent__purposes", "aria-label": t.purposes, "hidden": not choosing}) }}>
 {%- for p in purposes %}<li>{{ Checkbox(id=id ~ "-" ~ p.id, label=p.label, hint=p.hint) }}</li>{% endfor -%}
 </ul>
 {%- endif -%}
