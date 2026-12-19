@@ -1,0 +1,23 @@
+<script setup>
+// Segmented control. options: [{ value, label }]; v-model holds the selected value.
+// label names the group for screen readers.
+defineProps({
+  label: { type: String, required: true },
+  options: { type: Array, required: true },
+  modelValue: { type: [String, Number], default: undefined },
+});
+const emit = defineEmits(["update:modelValue"]);
+</script>
+
+<template>
+  <div class="jn-segmented" role="group" :aria-label="label">
+    <button
+      v-for="option in options"
+      :key="option.value"
+      type="button"
+      class="jn-segmented__option"
+      :aria-pressed="option.value === modelValue ? 'true' : 'false'"
+      @click="emit('update:modelValue', option.value)"
+    >{{ option.label }}</button>
+  </div>
+</template>

@@ -1,0 +1,10 @@
+{
+  "id": "typography", "kind": "foundation", "name": "Typography",
+  "summary": "The system sans at four sizes and four weights. Hierarchy comes from weight and size, not from a second typeface.",
+  "tokenGroups": ["font", "text", "weight", "leading"],
+  "rules": [
+    { "text": "No serif display face. Headings are heavy system sans with slightly negative letter spacing.", "sources": ["unsaid-ui"] },
+    { "text": "Form controls never go below 16px, or iOS Safari zooms in on focus.", "sources": ["lead-ania-kubow"] },
+    { "text": "Numbers that are compared use tabular figures.", "sources": ["unsaid-ui"] }
+  ]
+}

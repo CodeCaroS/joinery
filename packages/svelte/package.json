@@ -1,0 +1,11 @@
+{
+  "name": "@joinery/svelte",
+  "version": "0.1.0",
+  "description": "joinery components for Svelte 5.",
+  "type": "module",
+  "license": "MIT",
+  "svelte": "./src/index.js",
+  "exports": { ".": { "svelte": "./src/index.js", "default": "./src/index.js" } },
+  "dependencies": { "@joinery/core": "0.1.0" },
+  "peerDependencies": { "svelte": "^5" }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "hold-to-confirm",
+  "kind": "pattern",
+  "name": "Hold to confirm",
+  "summary": "A consequential action fires only after the control has been held for one to two seconds, with visible progress; letting go early cancels. Less disruptive than a confirmation dialog, but it costs every user a wait every time.",
+  "rules": [
+    {
+      "text": "Hold for one to two seconds; show the progress; releasing early cancels.",
+      "sources": [
+        "lexikon-hold-to-confirm"
+      ]
+    },
+    {
+      "text": "For rare, consequential actions. Not for frequent ones: everyone pays the wait every time.",
+      "sources": [
+        "lexikon-hold-to-confirm"
+      ]
+    },
+    {
+      "text": "If the action can be undone, undo is better than any confirmation.",
+      "sources": [
+        "lexikon-hold-to-confirm"
+      ]
+    },
+    {
+      "text": "Users don't expect it on the web, so the label or hint must say to hold.",
+      "sources": [
+        "lexikon-hold-to-confirm"
+      ]
+    },
+    {
+      "text": "Holding Space or Enter must work too (own assessment, no source states it).",
+      "sources": []
+    }
+  ],
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "undo",
+      "note": "If the action can be undone, skip both and offer Undo."
+    }
+  ]
+}

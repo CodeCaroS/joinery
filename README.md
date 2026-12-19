@@ -1,0 +1,97 @@
+# joinery
+
+A design system you can come back to: every element, every rule and every relation between elements written down as data, with the same components for **React**, **Vue** and **Svelte**.
+
+![Gallery of all joinery components, plain theme, light](docs/screenshots/gallery-plain-light.png)
+
+## What is in it
+
+| Layer | Where | What |
+|---|---|---|
+| Tokens | [`tokens/tokens.json`](tokens/tokens.json) | Colors, spacing, type, sizes, motion. Two themes (plain, blue), each light and dark. Built into [`tokens.css`](packages/core/css/tokens.css). |
+| CSS | [`packages/core/css/`](packages/core/css/) | One stylesheet per component. All three frameworks use the same classes, so the look lives in one place. |
+| Behaviors | [`packages/core/behaviors/`](packages/core/behaviors/) | Framework-free logic shared by the wrappers, e.g. the hold-to-confirm state machine. |
+| Components | [`packages/react`](packages/react/src/), [`packages/vue`](packages/vue/src/), [`packages/svelte`](packages/svelte/src/) | Thin wrappers that render the same HTML. |
+| Registry | [`registry/`](registry/) | One JSON file per foundation, component and pattern: purpose, anatomy, props, accessibility, rules with sources, relations, examples. |
+| Docs | [`docs/`](docs/README.md) | Generated from the registry: a page per element, the [relation map](docs/relations.md), [token tables](docs/tokens.md), [`graph.json`](docs/graph.json) for tools and agents, and a [gallery](docs/gallery.html). |
+
+## The elements
+
+**Foundations:** Color, Space, Radius, Typography, Sizing, Focus, Motion, Base.
+**Components:** Button, HoldButton, Mark, StatusTag, SegmentedControl, TextField, ProgressLine, Disclosure, NavRail, StatTile, Dialog.
+**Patterns:** Hold to confirm, Undo instead of asking, Thumb zone, Navigation rail, One primary action, Instant feedback, Long lists.
+
+## How relations work
+
+Elements are linked by typed relations: *contains*, *extends*, *implements*, *alternative to*, *pairs with* and *constrains*. Each relation is declared once, on one side, with a note on when it matters. The docs add the reverse side. Links from components to foundations are not written by hand at all: they follow from the tokens a component's CSS actually uses, so they can't go stale.
+
+Example, from [docs/elements/hold-button.md](docs/elements/hold-button.md): HoldButton *extends* Button, *implements* the pattern Hold to confirm, *is an alternative to* Dialog, *is constrained by* Thumb zone, and uses the foundations Color, Motion, Radius, Sizing, Space and Typography through the tokens its CSS uses.
+
+## Where the rules come from
+
+Every rule names its sources, and every source has a kind: **standard** (WCAG), **docs** (WAI-ARIA practices, MDN, Material), **lexikon** (entries in CodeCaroS/lexikon, checked against primary sources), **product** (the shipped unsaid UI) or **lead** (a short video that pointed at an idea and was not verified). A rule without a source is shown as *own assessment*. The full list is at the end of [docs/README.md](docs/README.md).
+
+## How it stays true
+
+`npm run verify` runs everything CI runs:
+
+- **Registry check** ([`scripts/check-registry.mjs`](scripts/check-registry.mjs)): ids, kinds, relation targets and sources exist; every component has CSS, all three implementations and examples; every CSS class is documented in the anatomy and every anatomy part has CSS; every token used exists; relations aren't declared twice.
+- **Parity test** ([`tests/parity.test.js`](tests/parity.test.js)): every example is rendered on the server by React, Vue and Svelte and must match the documented HTML exactly.
+- **Contrast test** ([`tests/contrast.test.js`](tests/contrast.test.js)): text pairs reach 4.5:1 and component edges 3:1, in both themes and both schemes.
+- **Behavior test** ([`tests/hold.test.js`](tests/hold.test.js)): hold-to-confirm only fires after the full hold.
+- Generated files (`docs/`, `tokens.css`) must be committed.
+
+## Use it
+
+Not on npm yet. Clone the repo next to your project and install the packages from the folder:
+
+```sh
+npm install ../joinery/packages/core ../joinery/packages/react   # or packages/vue, packages/svelte
+```
+
+```js
+import "@joinery/core/joinery.css";
+import { Button, HoldButton } from "@joinery/react";
+
+<Button onClick={save}>Save changes</Button>
+<HoldButton onConfirm={removeAll}>Delete all</HoldButton>
+```
+
+```vue
+<script setup>
+import { ref } from "vue";
+import "@joinery/core/joinery.css";
+import { SegmentedControl } from "@joinery/vue";
+const theme = ref("plain");
+</script>
+<template>
+  <SegmentedControl label="Theme" v-model="theme" :options="[{ value: 'plain', label: 'plain' }, { value: 'blue', label: 'blue' }]" />
+</template>
+```
+
+```svelte
+<script>
+  import "@joinery/core/joinery.css";
+  import { TextField, Button } from "@joinery/svelte";
+  let links = $state("");
+  let busy = $state(false);
+</script>
+<TextField id="links" label="Links" hint="One per line." multiline bind:value={links} />
+<Button loading={busy}>Add links</Button>
+```
+
+Put `class="jn-root"` on `<body>`. Set `data-theme="blue"` on `<html>` for the blue theme, and `data-scheme="light"` or `"dark"` to override the system setting.
+
+## Work on it
+
+```sh
+npm install
+npm run verify      # tokens, registry check, docs, tests
+open docs/gallery.html
+```
+
+Changes go through issues and pull requests (`Closes #n`). [AGENTS.md](AGENTS.md) describes the steps for adding an element; they apply to people too.
+
+## License
+
+MIT

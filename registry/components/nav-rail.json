@@ -1,0 +1,114 @@
+{
+  "id": "nav-rail",
+  "kind": "component",
+  "name": "NavRail",
+  "status": "stable",
+  "summary": "A narrow vertical column of three to seven top-level destinations, each with a visible label.",
+  "whenToUse": "Apps with a handful of main sections on tablet and desktop widths.",
+  "whenNotToUse": "More than seven destinations or deep trees: use a full sidebar with at most two levels. Phones: use a bottom bar in the thumb zone.",
+  "css": [
+    "components/nav-rail.css"
+  ],
+  "anatomy": [
+    {
+      "part": "jn-rail",
+      "role": "<nav> with an aria-label."
+    },
+    {
+      "part": "jn-rail__list",
+      "role": "<ul> of destinations, no gaps between items."
+    },
+    {
+      "part": "jn-rail__item",
+      "role": "A link. aria-current=page marks where you are."
+    },
+    {
+      "part": "jn-rail__icon",
+      "role": "Optional icon above the label, hidden from screen readers."
+    },
+    {
+      "part": "jn-rail__label",
+      "role": "Always visible text."
+    }
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "description": "Names the navigation, e.g. \"Main\"."
+    },
+    {
+      "name": "items",
+      "type": "{ href, label, icon?, current? }[]",
+      "description": "Destinations."
+    }
+  ],
+  "states": [
+    "hover",
+    "focus-visible",
+    "aria-current"
+  ],
+  "a11y": [
+    "aria-current=page on the current item.",
+    "The current item has two signals: fill and a bar on the leading edge."
+  ],
+  "rules": [
+    {
+      "text": "Three to seven destinations, labels always visible.",
+      "sources": [
+        "lexikon-navigation-rail",
+        "material-nav-rail"
+      ]
+    },
+    {
+      "text": "Links navigate, buttons toggle: never a button that changes the page.",
+      "sources": [
+        "lead-sidebar"
+      ]
+    },
+    {
+      "text": "The current item has a second signal besides the fill.",
+      "sources": [
+        "lead-sidebar",
+        "wcag-use-of-color"
+      ]
+    },
+    {
+      "text": "No gaps between items, so hover never flickers.",
+      "sources": [
+        "lead-nav-gaps",
+        "lexikon-hit-slop"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "implements",
+      "target": "navigation-rail"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Three destinations",
+      "props": {
+        "label": "Main",
+        "items": [
+          {
+            "href": "/",
+            "label": "Queue",
+            "current": true
+          },
+          {
+            "href": "/found",
+            "label": "Found"
+          },
+          {
+            "href": "/settings",
+            "label": "Settings"
+          }
+        ]
+      },
+      "html": "<nav class=\"jn-rail\" aria-label=\"Main\"><ul class=\"jn-rail__list\"><li><a class=\"jn-rail__item\" href=\"/\" aria-current=\"page\"><span class=\"jn-rail__label\">Queue</span></a></li><li><a class=\"jn-rail__item\" href=\"/found\"><span class=\"jn-rail__label\">Found</span></a></li><li><a class=\"jn-rail__item\" href=\"/settings\"><span class=\"jn-rail__label\">Settings</span></a></li></ul></nav>"
+    }
+  ]
+}

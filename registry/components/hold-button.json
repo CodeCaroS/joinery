@@ -1,0 +1,119 @@
+{
+  "id": "hold-button",
+  "kind": "component",
+  "name": "HoldButton",
+  "status": "stable",
+  "summary": "A danger button that only fires after being held. The fill shows how long is left; letting go early cancels.",
+  "whenToUse": "Destructive actions that cannot be undone and happen rarely: delete all, reset, remove account.",
+  "whenNotToUse": "Anything that can be undone: do it at once and offer Undo. Frequent actions: holding every time is slow.",
+  "css": [
+    "components/button.css",
+    "components/hold-button.css"
+  ],
+  "behavior": "packages/core/behaviors/hold.js",
+  "anatomy": [
+    {
+      "part": "jn-hold",
+      "role": "The button. data-state is idle, holding or done."
+    },
+    {
+      "part": "jn-hold__fill",
+      "role": "Grows from left to right over the hold time. Decorative to screen readers."
+    },
+    {
+      "part": "jn-button__label",
+      "role": "The action."
+    },
+    {
+      "part": "jn-sr",
+      "role": "Hidden instruction: press and hold to confirm."
+    }
+  ],
+  "props": [
+    {
+      "name": "duration",
+      "type": "number (ms)",
+      "default": "1200",
+      "description": "How long to hold."
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "default": "\"Press and hold to confirm.\"",
+      "description": "Instruction read by screen readers."
+    },
+    {
+      "name": "children / default slot",
+      "type": "content",
+      "description": "The action, e.g. \"Delete all\"."
+    }
+  ],
+  "events": [
+    {
+      "name": "confirm",
+      "description": "Fires once, after the full hold. React: onConfirm, Vue: @confirm, Svelte: onconfirm."
+    }
+  ],
+  "states": [
+    "idle",
+    "holding",
+    "done"
+  ],
+  "a11y": [
+    "Works with Space and Enter held down; key auto-repeat is ignored.",
+    "Leaving the button, losing focus or a cancelled pointer all cancel the hold.",
+    "The fill stays under reduced motion because it carries information."
+  ],
+  "rules": [
+    {
+      "text": "Hold for one to two seconds (default 1.2 s), show progress, cancel on early release.",
+      "sources": [
+        "lexikon-hold-to-confirm"
+      ]
+    },
+    {
+      "text": "Only for rare actions that can't be undone.",
+      "sources": [
+        "lexikon-hold-to-confirm"
+      ]
+    },
+    {
+      "text": "Say that it must be held; people don't expect it on the web.",
+      "sources": [
+        "lexikon-hold-to-confirm"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "extends",
+      "target": "button",
+      "note": "Uses the danger variant of Button and adds the hold behavior."
+    },
+    {
+      "type": "implements",
+      "target": "hold-to-confirm"
+    },
+    {
+      "type": "alternative-to",
+      "target": "dialog",
+      "note": "A confirmation dialog interrupts everyone who triggers the action; holding only asks for a deliberate gesture. Use the dialog when the user must read something before deciding."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Delete all",
+      "props": {
+        "duration": 1500
+      },
+      "text": "Delete all",
+      "html": "<button type=\"button\" class=\"jn-button jn-button--danger jn-hold\" data-state=\"idle\" style=\"--jn-hold-duration:1500ms\"><span class=\"jn-hold__fill\" aria-hidden=\"true\"></span><span class=\"jn-button__label\">Delete all</span><span class=\"jn-sr\">Press and hold to confirm.</span></button>"
+    }
+  ],
+  "cssVars": [
+    {
+      "name": "hold-duration",
+      "description": "Set by the component from duration; the fill's transition time."
+    }
+  ]
+}

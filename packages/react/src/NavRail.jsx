@@ -1,0 +1,22 @@
+import { cx } from "./cx.js";
+
+/**
+ * Navigation rail. items: [{ href, label, icon?, current? }]. Three to seven top-level destinations.
+ * Every item keeps a visible label; icon is optional content above it.
+ */
+export function NavRail({ label, items, className, ...rest }) {
+  return (
+    <nav {...rest} className={cx("jn-rail", className)} aria-label={label}>
+      <ul className="jn-rail__list">
+        {items.map(item => (
+          <li key={item.href}>
+            <a className="jn-rail__item" href={item.href} aria-current={item.current ? "page" : undefined}>
+              {item.icon && <span className="jn-rail__icon" aria-hidden="true">{item.icon}</span>}
+              <span className="jn-rail__label">{item.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}

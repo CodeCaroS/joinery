@@ -1,0 +1,9 @@
+{
+  "$description": "The kinds of relation an element can declare. Declare each relation once, on one side; the docs and graph.json add the reverse side. Relations to foundations are not declared at all: they follow from the tokens a component's CSS uses.",
+  "contains":       { "inverse": "contained-in",   "label": "contains",        "inverseLabel": "is used inside",  "meaning": "renders the other element as part of its own markup" },
+  "extends":        { "inverse": "extended-by",    "label": "extends",         "inverseLabel": "is extended by",  "meaning": "is the other element plus more: same classes, same rules, extra behavior" },
+  "implements":     { "inverse": "implemented-by", "label": "implements",      "inverseLabel": "is implemented by", "meaning": "a component that puts a pattern into practice" },
+  "alternative-to": { "inverse": "alternative-to", "label": "is an alternative to", "inverseLabel": "is an alternative to", "meaning": "solves the same problem differently; the note says when to pick which" },
+  "pairs-with":     { "inverse": "pairs-with",     "label": "pairs with",      "inverseLabel": "pairs with",      "meaning": "often used together; the note says how" },
+  "constrains":     { "inverse": "constrained-by", "label": "constrains",      "inverseLabel": "is constrained by", "meaning": "a pattern that sets a rule for where or how often the other element appears" }
+}

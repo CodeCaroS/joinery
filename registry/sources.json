@@ -1,0 +1,173 @@
+{
+  "$description": "Where rules come from. kind tells how far to trust a source: standard and docs are primary; lexikon entries are checked against primary sources in CodeCaroS/lexikon; product is our own shipped work; lead is a short video that pointed at an idea but was not verified.",
+  "unsaid-ui": {
+    "kind": "product",
+    "title": "unsaid web UI, themes plain and blue (CodeCaroS/unsaid, src/unsaid/static/app.css)",
+    "url": "https://github.com/CodeCaroS/unsaid"
+  },
+  "impeccable": {
+    "kind": "docs",
+    "title": "impeccable design rules by Paul Bakaus, used for the unsaid UI",
+    "url": "https://github.com/pbakaus/impeccable"
+  },
+  "wcag-contrast": {
+    "kind": "standard",
+    "title": "WCAG 2.2 SC 1.4.3 Contrast (Minimum)",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+  },
+  "wcag-non-text": {
+    "kind": "standard",
+    "title": "WCAG 2.2 SC 1.4.11 Non-text Contrast",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html"
+  },
+  "wcag-use-of-color": {
+    "kind": "standard",
+    "title": "WCAG 2.2 SC 1.4.1 Use of Color",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html"
+  },
+  "wcag-target-aaa": {
+    "kind": "standard",
+    "title": "WCAG 2.2 SC 2.5.5 Target Size (Enhanced), 44 by 44 CSS px",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html"
+  },
+  "wcag-target-aa": {
+    "kind": "standard",
+    "title": "WCAG 2.2 SC 2.5.8 Target Size (Minimum), 24 by 24 CSS px",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html"
+  },
+  "wcag-focus": {
+    "kind": "standard",
+    "title": "WCAG 2.2 SC 2.4.7 Focus Visible",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html"
+  },
+  "wcag-motion": {
+    "kind": "standard",
+    "title": "WCAG 2.2 SC 2.3.3 Animation from Interactions",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html"
+  },
+  "wcag-labels": {
+    "kind": "standard",
+    "title": "WCAG 2.2 SC 3.3.2 Labels or Instructions",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html"
+  },
+  "wcag-error-id": {
+    "kind": "standard",
+    "title": "WCAG 2.2 SC 3.3.1 Error Identification",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html"
+  },
+  "apg-button": {
+    "kind": "docs",
+    "title": "WAI-ARIA Authoring Practices: Button pattern (toggle buttons with aria-pressed)",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
+  },
+  "apg-dialog": {
+    "kind": "docs",
+    "title": "WAI-ARIA Authoring Practices: Dialog (Modal) pattern",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/"
+  },
+  "mdn-dialog": {
+    "kind": "docs",
+    "title": "MDN: <dialog> element",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog"
+  },
+  "mdn-details": {
+    "kind": "docs",
+    "title": "MDN: <details> element, including the name attribute",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details"
+  },
+  "mdn-light-dark": {
+    "kind": "docs",
+    "title": "MDN: light-dark() CSS function",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark"
+  },
+  "mdn-aria-disabled": {
+    "kind": "docs",
+    "title": "MDN: aria-disabled",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-disabled"
+  },
+  "material-nav-rail": {
+    "kind": "docs",
+    "title": "Material Design 3: Navigation rail",
+    "url": "https://m3.material.io/components/navigation-rail/overview"
+  },
+  "lexikon-hold-to-confirm": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Hold-to-Confirm, after Baymard Institute",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Hold-to-Confirm.md"
+  },
+  "lexikon-thumb-zone": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Daumenzone (thumb zone), after Steven Hoober",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Daumenzone.md"
+  },
+  "lexikon-navigation-rail": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Navigation Rail (added in PR #36)",
+    "url": "https://github.com/CodeCaroS/lexikon/pull/36"
+  },
+  "lexikon-infinite-scroll": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Infinite Scroll, after Nielsen Norman Group and the WAI-ARIA feed pattern",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Infinite%20Scroll.md"
+  },
+  "lexikon-offset-pagination": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Offset-Pagination",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/API%20und%20Kommunikation/Offset-Pagination.md"
+  },
+  "lexikon-prefetching": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Prefetching",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/Web-Plattform/Prefetching.md"
+  },
+  "lexikon-hit-slop": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Hit Slop",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Hit%20Slop.md"
+  },
+  "lead-button-rules": {
+    "kind": "lead",
+    "title": "Video: six rules for buttons (44 px, label names the action, one primary, keep width while loading, keep focus ring, disabled with a reason)",
+    "url": "https://vm.tiktok.com/YG75TeHYp/"
+  },
+  "lead-raycast": {
+    "kind": "lead",
+    "title": "Video: why Raycast feels instant (stale results first, a thin line instead of a spinner, blur instead of darken)",
+    "url": "https://vm.tiktok.com/YG7nRhjbn/"
+  },
+  "lead-spacing": {
+    "kind": "lead",
+    "title": "Video: spacing from a scale (4, 8, 16, 24, 32, 48; smaller inside groups)",
+    "url": "https://vm.tiktok.com/YG75GMwSb"
+  },
+  "lead-dashboard": {
+    "kind": "lead",
+    "title": "Video: dashboard rules (every number with a comparison, color only the outlier)",
+    "url": "https://vm.tiktok.com/YGWnmT5Q6/"
+  },
+  "lead-nav-gaps": {
+    "kind": "lead",
+    "title": "Video: no gaps between nav links, give the space to the link",
+    "url": "https://vm.tiktok.com/YG75GMEQd/"
+  },
+  "lead-alignment": {
+    "kind": "lead",
+    "title": "Video: count alignment lines, aim for three",
+    "url": "https://vm.tiktok.com/YGW5KNE3C/"
+  },
+  "lead-sidebar": {
+    "kind": "lead",
+    "title": "Video: build a sidebar right (two levels, shrink to a rail first, second signal for the active item)",
+    "url": "https://vm.tiktok.com/YGWnxQN6p/"
+  },
+  "lead-ania-kubow": {
+    "kind": "lead",
+    "title": "Ania Kubow's CSS videos (@aniakubow): light-dark(), details name, dialog, accent-color, 16 px inputs on iOS, prefers-reduced-motion",
+    "url": "https://www.tiktok.com/@aniakubow"
+  },
+  "apg-feed": {
+    "kind": "docs",
+    "title": "WAI-ARIA Authoring Practices: Feed pattern",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/feed/"
+  }
+}

@@ -1,0 +1,35 @@
+<script setup>
+// Text field with a visible label. id is required: it ties label, hint and error to the control.
+// multiline renders a textarea. v-model holds the text. Other attributes go to the control.
+import { computed } from "vue";
+defineOptions({ inheritAttrs: false });
+const props = defineProps({
+  id: { type: String, required: true },
+  label: { type: String, required: true },
+  hint: String,
+  error: String,
+  multiline: Boolean,
+  modelValue: { type: String, default: undefined },
+});
+const emit = defineEmits(["update:modelValue"]);
+const described = computed(() =>
+  [props.hint && `${props.id}-hint`, props.error && `${props.id}-error`].filter(Boolean).join(" ") || undefined);
+</script>
+
+<template>
+  <div class="jn-field">
+    <label class="jn-field__label" :for="id">{{ label }}</label>
+    <component
+      :is="multiline ? 'textarea' : 'input'"
+      v-bind="$attrs"
+      :id="id"
+      class="jn-field__control"
+      :value="modelValue"
+      :aria-describedby="described"
+      :aria-invalid="error ? 'true' : undefined"
+      @input="emit('update:modelValue', $event.target.value)"
+    />
+    <p v-if="hint" class="jn-field__hint" :id="`${id}-hint`">{{ hint }}</p>
+    <p v-if="error" class="jn-field__error" :id="`${id}-error`">{{ error }}</p>
+  </div>
+</template>

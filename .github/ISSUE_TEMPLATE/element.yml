@@ -1,0 +1,21 @@
+name: New element
+description: Propose a component, pattern or foundation
+labels: ["element"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options: [component, pattern, foundation]
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What and why
+      description: What problem does it solve? Where did we learn it (Lexikon entry, standard, product, video lead)?
+    validations: { required: true }
+  - type: textarea
+    id: relations
+    attributes:
+      label: Relations
+      description: Which existing elements does it contain, extend, implement, pair with or replace?

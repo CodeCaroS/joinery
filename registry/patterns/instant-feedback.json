@@ -1,0 +1,38 @@
+{
+  "id": "instant-feedback",
+  "kind": "pattern",
+  "name": "Instant feedback",
+  "summary": "The interface reacts at once: keep showing the last known content, replace it when the new one arrives, and show work with a thin line rather than a spinner.",
+  "rules": [
+    {
+      "text": "Show old results immediately and replace them row by row.",
+      "sources": [
+        "lead-raycast"
+      ]
+    },
+    {
+      "text": "A thin line instead of a spinner.",
+      "sources": [
+        "lead-raycast"
+      ]
+    },
+    {
+      "text": "Load what is needed next before it is asked for, when the next step is easy to predict.",
+      "sources": [
+        "lexikon-prefetching"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "constrains",
+      "target": "progress-line",
+      "note": "The line is the loading signal; no spinners."
+    },
+    {
+      "type": "constrains",
+      "target": "button",
+      "note": "Loading buttons keep their width and show the line."
+    }
+  ]
+}

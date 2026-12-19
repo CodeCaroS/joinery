@@ -1,0 +1,16 @@
+{
+  "id": "base",
+  "kind": "foundation",
+  "name": "Base",
+  "summary": "The few page-wide rules every component relies on: font, background, box sizing, focus ring, screen-reader-only text. Scoped to .jn-root so joinery can live inside an existing page.",
+  "tokenGroups": [],
+  "css": [
+    "base.css"
+  ],
+  "rules": [
+    {
+      "text": "Put class=\"jn-root\" on <body> (or on the part of the page joinery owns).",
+      "sources": []
+    }
+  ]
+}

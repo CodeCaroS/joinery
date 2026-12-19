@@ -1,0 +1,33 @@
+{
+  "id": "dialog", "kind": "component", "name": "Dialog", "status": "stable",
+  "summary": "A modal on native <dialog>. The page behind is blurred, not darkened.",
+  "whenToUse": "When the user must read or decide something before going on.",
+  "whenNotToUse": "Confirming a rare destructive action (use Hold button), or showing a message that needs no answer (show it inline).",
+  "css": ["components/dialog.css"],
+  "anatomy": [
+    { "part": "jn-dialog", "role": "<dialog>, opened with showModal() so focus is trapped and Escape closes it." },
+    { "part": "jn-dialog__title", "role": "<h2>, referenced by aria-labelledby." },
+    { "part": "jn-dialog__body", "role": "Content." },
+    { "part": "jn-dialog__actions", "role": "Footer with buttons, primary action last." }
+  ],
+  "props": [
+    { "name": "id", "type": "string", "description": "Required; the title id is derived from it." },
+    { "name": "title", "type": "string", "description": "Dialog title." },
+    { "name": "open", "type": "boolean", "default": "false", "description": "Opens with showModal(), closes with close()." },
+    { "name": "actions", "type": "content", "description": "React: actions prop, Vue: #actions slot, Svelte: actions snippet." }
+  ],
+  "events": [{ "name": "close", "description": "On Escape or close(). Keep your open state in sync here." }],
+  "states": ["open", "closed"],
+  "a11y": ["showModal() makes the rest of the page inert and traps focus.", "Labelled by its title.", "Without backdrop blur under prefers-reduced-transparency."],
+  "rules": [
+    { "text": "Use the native element and showModal().", "sources": ["mdn-dialog", "apg-dialog", "lead-ania-kubow"] },
+    { "text": "Blur the background instead of darkening it.", "sources": ["lead-raycast"] }
+  ],
+  "relations": [
+    { "type": "contains", "target": "button", "note": "Actions in the footer are Buttons; at most one primary." }
+  ],
+  "examples": [
+    { "name": "Closed (as rendered on the server)", "props": { "id": "confirm", "title": "Remove 3 items?" }, "text": "They are removed from the queue.",
+      "html": "<dialog id=\"confirm\" class=\"jn-dialog\" aria-labelledby=\"confirm-title\"><h2 class=\"jn-dialog__title\" id=\"confirm-title\">Remove 3 items?</h2><div class=\"jn-dialog__body\">They are removed from the queue.</div></dialog>" }
+  ]
+}

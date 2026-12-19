@@ -1,0 +1,8 @@
+{
+  "id": "radius", "kind": "foundation", "name": "Radius",
+  "summary": "Small radii keep the look technical. round is only for dots and thin lines.",
+  "tokenGroups": ["radius"],
+  "rules": [
+    { "text": "Controls use m (6px), surfaces l (8px), marks and tags s (3px).", "sources": ["unsaid-ui"] }
+  ]
+}

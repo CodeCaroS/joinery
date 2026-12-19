@@ -1,0 +1,13 @@
+/* Segmented control: two to five mutually exclusive options, all visible at once. */
+.jn-segmented {
+  display: inline-flex; border: 1px solid var(--jn-color-line); border-radius: var(--jn-radius-m); overflow: hidden;
+}
+.jn-segmented__option {
+  min-height: var(--jn-size-target-min); padding: var(--jn-space-1) var(--jn-space-3);
+  font: inherit; font-size: var(--jn-text-s);
+  border: 0; border-radius: 0; background: transparent; color: var(--jn-color-quiet); cursor: pointer;
+}
+.jn-segmented__option + .jn-segmented__option { border-left: 1px solid var(--jn-color-line); }
+.jn-segmented__option[aria-pressed="true"] {
+  background: var(--jn-color-accent); color: var(--jn-color-on-accent); font-weight: var(--jn-weight-bold);
+}

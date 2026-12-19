@@ -1,0 +1,85 @@
+// Loads the registry (registry/**.json), the CSS and the tokens, and works out every relation,
+// including the reverse side and the relations to foundations that follow from token use.
+// Used by check-registry, build-docs and the tests, so they can never disagree.
+import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { loadTokens, flatten } from "./tokens-lib.mjs";
+
+const root = new URL("../", import.meta.url);
+const read = path => readFileSync(new URL(path, root), "utf8");
+export const CSS_DIR = "packages/core/css/";
+export const FRAMEWORKS = {
+  react: { dir: "packages/react/src/", ext: ".jsx" },
+  vue: { dir: "packages/vue/src/", ext: ".vue" },
+  svelte: { dir: "packages/svelte/src/", ext: ".svelte" },
+};
+export const KINDS = { foundations: "foundation", components: "component", patterns: "pattern" };
+// Which foundation a token group belongs to.
+export const GROUP_TO_FOUNDATION = {
+  color: "color", space: "space", radius: "radius", font: "typography", text: "typography", weight: "typography",
+  leading: "typography", size: "sizing", focus: "focus", motion: "motion",
+};
+
+export const exists = path => existsSync(new URL(path, root));
+
+/** var(--jn-xxx) names used in a CSS string, without the prefix, in order of first use. */
+export function tokensUsedIn(css) {
+  const seen = new Set();
+  for (const m of css.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/var\(\s*--jn-([a-z0-9-]+)/g)) seen.add(m[1]);
+  return [...seen];
+}
+
+export function loadRegistry() {
+  const tokens = flatten(loadTokens());
+  const tokenByName = new Map(tokens.map(t => [t.name, t]));
+  const relationTypes = JSON.parse(read("registry/relations.json"));
+  delete relationTypes.$description;
+  const sources = JSON.parse(read("registry/sources.json"));
+  delete sources.$description;
+
+  const elements = [];
+  for (const [folder, kind] of Object.entries(KINDS)) {
+    for (const file of readdirSync(new URL(`registry/${folder}/`, root)).filter(f => f.endsWith(".json")).sort()) {
+      const el = JSON.parse(read(`registry/${folder}/${file}`));
+      el._file = `registry/${folder}/${file}`;
+      el._expectedId = file.replace(/\.json$/, "");
+      el._expectedKind = kind;
+      elements.push(el);
+    }
+  }
+  const byId = new Map(elements.map(e => [e.id, e]));
+
+  // Tokens per element: components and base from their CSS, other foundations from their token groups.
+  for (const el of elements) {
+    el._css = (el.css ?? []).map(f => ({ file: f, exists: exists(CSS_DIR + f) }));
+    if (el.css) {
+      const used = new Set();
+      for (const f of el._css.filter(c => c.exists)) tokensUsedIn(read(CSS_DIR + f.file)).forEach(t => used.add(t));
+      el._vars = (el.cssVars ?? []).map(v => v.name);
+      el._tokens = [...used].filter(t => !el._vars.includes(t));
+    } else {
+      el._tokens = tokens.filter(t => (el.tokenGroups ?? []).includes(t.group)).map(t => t.name);
+    }
+  }
+
+  // Edges: declared ones, their inverse, and derived "uses foundation" edges.
+  const edges = [];
+  for (const el of elements) {
+    for (const r of el.relations ?? []) {
+      edges.push({ from: el.id, to: r.target, type: r.type, note: r.note ?? "", declared: true });
+      const inv = relationTypes[r.type]?.inverse;
+      if (inv) edges.push({ from: r.target, to: el.id, type: inv, note: r.note ?? "", declared: false });
+    }
+    if (el.kind === "component") {
+      const foundations = new Set(el._tokens.map(t => GROUP_TO_FOUNDATION[tokenByName.get(t)?.group]).filter(Boolean));
+      if (el.css) foundations.add("base");
+      for (const f of [...foundations].sort()) {
+        const via = el._tokens.filter(t => GROUP_TO_FOUNDATION[tokenByName.get(t)?.group] === f);
+        edges.push({ from: el.id, to: f, type: "uses-foundation", note: via.join(", "), declared: false });
+        edges.push({ from: f, to: el.id, type: "used-by", note: via.join(", "), declared: false });
+      }
+    }
+  }
+  return { tokens, tokenByName, relationTypes, sources, elements, byId, edges };
+}
+
+export const read_ = read;
