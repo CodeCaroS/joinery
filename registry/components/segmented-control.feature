@@ -24,3 +24,11 @@ Feature: SegmentedControl
     When I focus the button "blue"
     And I press Enter
     Then "change" is reported with "blue"
+
+  Scenario: Tab moves between the options and Space chooses
+    When I press Tab
+    Then the button "plain" is focused
+    When I press Tab
+    Then the button "blue" is focused
+    When I press Space
+    Then "change" is reported with "blue"

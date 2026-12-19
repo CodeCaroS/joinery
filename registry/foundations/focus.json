@@ -1,8 +1,28 @@
 {
-  "id": "focus", "kind": "foundation", "name": "Focus",
+  "id": "focus",
+  "kind": "foundation",
+  "name": "Focus",
   "summary": "A 3px ink outline on :focus-visible, everywhere, never removed.",
-  "tokenGroups": ["focus"],
+  "tokenGroups": [
+    "focus"
+  ],
   "rules": [
-    { "text": "Never remove the focus ring. Style it, don't hide it.", "sources": ["wcag-focus", "lead-button-rules"] }
+    {
+      "text": "Never remove the focus ring. Style it, don't hide it.",
+      "sources": [
+        "wcag-focus",
+        "lead-button-rules"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "outline-none",
+      "number": 1,
+      "text": "outline: none or 0",
+      "status": "never",
+      "reason": "The focus ring is styled, never removed.",
+      "css": "outline(-style|-width)?:\\s*(none|0)\\b"
+    }
   ]
 }

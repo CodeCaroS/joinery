@@ -310,6 +310,16 @@
           ]
         }
       ],
+      "checks": [
+        {
+          "id": "outline-none",
+          "number": 1,
+          "text": "outline: none or 0",
+          "status": "never",
+          "reason": "The focus ring is styled, never removed.",
+          "css": "outline(-style|-width)?:\\s*(none|0)\\b"
+        }
+      ],
       "file": "registry/foundations/focus.json",
       "tokens": [
         "focus-width",
@@ -317,12 +327,160 @@
       ]
     },
     {
+      "id": "keyboard",
+      "kind": "foundation",
+      "name": "Keyboard and access",
+      "summary": "Everything works without a mouse, in the order it is read, with a visible focus ring. Images say what they show. Shortcuts are shown where their action lives and are never the only way in.",
+      "tokenGroups": [],
+      "css": [
+        "keyboard.css"
+      ],
+      "rules": [
+        {
+          "text": "Every function works with the keyboard alone, without timing per keystroke. Only path-dependent input such as freehand drawing is exempt; dragging and resizing are not.",
+          "sources": [
+            "wcag-keyboard",
+            "lexikon-keyboard"
+          ]
+        },
+        {
+          "text": "Use the native element (button, a href, details, dialog, input) before building one: it brings focus, Enter and Space, and its role. A click handler on a div or span is not a button.",
+          "sources": [
+            "wcag-keyboard",
+            "apg-button"
+          ]
+        },
+        {
+          "text": "A component that listens for the pointer also listens for keys that do the same (HoldButton: pointer down or Space and Enter held).",
+          "sources": [
+            "wcag-keyboard",
+            "lexikon-hold-to-confirm"
+          ]
+        },
+        {
+          "text": "Focus follows the reading order: the DOM order is the visual order, and tabindex is only 0 or -1, never positive.",
+          "sources": [
+            "wcag-focus-order"
+          ]
+        },
+        {
+          "text": "Focus is never removed by script and the ring is never hidden (see Focus). A modal dialog takes focus while open and gives it back when it closes.",
+          "sources": [
+            "lexikon-keyboard",
+            "wcag-focus",
+            "apg-dialog"
+          ]
+        },
+        {
+          "text": "Every image that carries content has a text alternative saying what it shows; a decorative one has alt=\"\" and no title. Never the file name, never \"image\".",
+          "sources": [
+            "wcag-non-text-content",
+            "lexikon-alt-text"
+          ]
+        },
+        {
+          "text": "Shortcuts are shown where the action lives: next to the menu entry, in the tooltip (also on keyboard focus, not only on hover), with .jn-kbd. They are written with Mod, formatted per platform by formatShortcut(), and only shown while they work.",
+          "sources": [
+            "lexikon-shortcut-hints",
+            "nng-accelerators",
+            "primer-keybinding-hint"
+          ]
+        },
+        {
+          "text": "A shortcut is an extra, never the only way to an action, and is used sparingly. It must not clash with the browser, the system or assistive technology. A single-character shortcut never fires while typing in a field and can be switched off.",
+          "sources": [
+            "lexikon-shortcut-hints",
+            "wcag-character-shortcuts"
+          ]
+        },
+        {
+          "text": "Accessibility is planned from the start, not added at the end: WCAG 2.1 AA is the legal floor for public bodies in the EU, and in Germany the BFSG applies to many products since 28 June 2025. Not every criterion can be tested automatically, so the checks here are a floor, not proof.",
+          "sources": [
+            "lexikon-accessibility"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "id": "click-on-div",
+          "number": 1,
+          "text": "Click handler on a div or span",
+          "status": "never",
+          "reason": "It cannot be focused or pressed with a key; use a button.",
+          "source": "<(div|span)\\b[^>]*(onClick|onclick|@click)"
+        },
+        {
+          "id": "pointer-only",
+          "number": 2,
+          "text": "Pointer or mouse events without key events",
+          "status": "never",
+          "reason": "A file that handles pointer or mouse down also handles keydown.",
+          "source": "(pointerdown|mousedown)",
+          "unless": "keydown"
+        },
+        {
+          "id": "positive-tabindex",
+          "number": 3,
+          "text": "Positive tabindex",
+          "status": "never",
+          "reason": "It moves the element out of the reading order.",
+          "source": "tab[iI]ndex=[\"{]\\s*[1-9]",
+          "html": "tabindex=\"\\s*[1-9]"
+        },
+        {
+          "id": "img-without-alt",
+          "number": 4,
+          "text": "Image without alt",
+          "status": "never",
+          "reason": "Every img has alt: a description, or empty when it only decorates.",
+          "source": "<img\\b(?![^>]*\\balt)",
+          "html": "<img\\b(?![^>]*\\balt=)"
+        }
+      ],
+      "relations": [
+        {
+          "type": "constrains",
+          "target": "dialog",
+          "note": "Focus moves into the dialog on open and back to the opener on close; Escape closes."
+        },
+        {
+          "type": "constrains",
+          "target": "segmented-control",
+          "note": "Each option is a button in the tab order: Tab moves between them, Space and Enter choose."
+        },
+        {
+          "type": "constrains",
+          "target": "hold-button",
+          "note": "Holding Space or Enter does what holding the pointer does; letting go or losing focus cancels."
+        },
+        {
+          "type": "constrains",
+          "target": "disclosure",
+          "note": "The summary is focusable; Enter and Space open and close it."
+        },
+        {
+          "type": "constrains",
+          "target": "nav-rail",
+          "note": "Plain links in reading order; the current one has aria-current=\"page\"."
+        }
+      ],
+      "file": "registry/foundations/keyboard.json",
+      "tokens": [
+        "text-s",
+        "weight-bold",
+        "color-quiet"
+      ]
+    },
+    {
       "id": "motion",
       "kind": "foundation",
       "name": "Motion",
-      "summary": "Three durations and one easing. Decoration stops under prefers-reduced-motion; motion that carries information stays.",
+      "summary": "Short transitions on transform and opacity, one easing, and a reduced-motion branch in every file that moves. Decoration stops under prefers-reduced-motion; motion that carries information stays.",
       "tokenGroups": [
         "motion"
+      ],
+      "css": [
+        "motion.css"
       ],
       "rules": [
         {
@@ -337,14 +495,132 @@
           "sources": [
             "lead-raycast"
           ]
+        },
+        {
+          "text": "Animate transform (translate, scale, rotate) and opacity only. They stay on the compositor; left, top, width and height relayout every frame. ProgressLine fills by moving a full-width bar, not by growing its width.",
+          "sources": [
+            "lexikon-transform-not-left",
+            "webdev-animations"
+          ]
+        },
+        {
+          "text": "Press feedback: Button, HoldButton and SegmentedControl scale to --jn-motion-press (0.97) while pressed, inside prefers-reduced-motion: no-preference. Not for quiet (text-like), disabled or busy buttons.",
+          "sources": [
+            "lexikon-press-feedback",
+            "chrome-natural-interactions"
+          ]
+        },
+        {
+          "text": "Surfaces that appear (Dialog now, popovers and tooltips later) start at --jn-motion-enter (0.97) with opacity 0, never at scale 0. Top-layer elements use @starting-style and transition overlay and display with allow-discrete, so they also fade out. Under reduced motion they only fade.",
+          "sources": [
+            "lexikon-scale-from-097",
+            "chrome-top-layer"
+          ]
+        },
+        {
+          "text": "State changes use transitions, not keyframes: a transition interrupted halfway turns around from where it is (release a HoldButton early and the fill runs back). Keyframes are for loops only (loading).",
+          "sources": [
+            "lexikon-interruptible"
+          ]
+        },
+        {
+          "text": "Switching theme or scheme changes every color in the same frame: setTheme() from behaviors/theme.js turns transitions off for that frame.",
+          "sources": [
+            "lexikon-instant-theme-switch"
+          ]
+        },
+        {
+          "text": "Height is animated only where nothing else works: Disclosure grows to height auto with interpolate-size inside @supports, and opens at once in browsers without it.",
+          "sources": [
+            "lexikon-smooth-height",
+            "mdn-interpolate-size"
+          ]
+        },
+        {
+          "text": "Changing views goes through changeView() from behaviors/view.js: a view transition with feature detection, so the DOM changes at once without the API or under reduced motion. Each view-transition-name is unique on the page.",
+          "sources": [
+            "lexikon-view-transitions",
+            "mdn-view-transitions"
+          ]
+        },
+        {
+          "text": "Direction says where you went: forward slides the old view out to the left and the new one in from the right, back the opposite. A short distance with a fade, not a full-screen sweep.",
+          "sources": [
+            "lexikon-directional-slides",
+            "chrome-directional"
+          ]
+        },
+        {
+          "text": "When an icon swaps in place (copy to check), cross-fade opacity and scale with a slight blur instead of a hard cut. No component swaps icons yet; this rule is for the first one that does.",
+          "sources": [
+            "lexikon-blurred-icon-swaps"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "id": "layout-transition",
+          "number": 1,
+          "text": "Transitions on layout properties (left, top, width, height, margin, padding) or on all",
+          "status": "limited",
+          "reason": "Only transform and opacity animate.",
+          "css": "transition(-property)?:[^;]*\\b(all|left|top|right|bottom|width|height|(min-|max-)?(inline|block)-size|margin|padding)\\b",
+          "allow": [
+            {
+              "file": "components/disclosure.css",
+              "reason": "smooth height to auto, behind @supports"
+            }
+          ]
+        },
+        {
+          "id": "scale-from-zero",
+          "number": 2,
+          "text": "Appearing from scale 0",
+          "status": "never",
+          "reason": "Appearing surfaces start at --jn-motion-enter.",
+          "css": "(^|[^\\w-])scale(\\(\\s*0\\s*\\)|:\\s*0\\s*[;}])"
+        },
+        {
+          "id": "keyframes",
+          "number": 3,
+          "text": "Keyframe animations",
+          "status": "limited",
+          "reason": "Keyframes cannot turn around when interrupted, so state changes use transitions; keyframes are for loops and view transitions.",
+          "css": "@keyframes",
+          "allow": [
+            {
+              "file": "components/button.css",
+              "reason": "loading line, a loop"
+            },
+            {
+              "file": "components/progress-line.css",
+              "reason": "indeterminate line, a loop"
+            },
+            {
+              "file": "components/status-tag.css",
+              "reason": "running dot, a loop"
+            },
+            {
+              "file": "motion.css",
+              "reason": "directional slides for view transitions"
+            }
+          ]
+        },
+        {
+          "id": "reduced-motion",
+          "number": 4,
+          "text": "Motion without a reduced-motion branch",
+          "status": "never",
+          "reason": "A file that animates or transitions anything also has a prefers-reduced-motion rule.",
+          "css": "\\b(transition|animation)\\s*:",
+          "unless": "prefers-reduced-motion"
         }
       ],
       "file": "registry/foundations/motion.json",
       "tokens": [
-        "motion-fast",
         "motion-slow",
         "motion-ease",
-        "motion-hold"
+        "space-6"
       ]
     },
     {
@@ -640,7 +916,8 @@
         "weight-regular",
         "color-error",
         "size-line",
-        "motion-slow"
+        "motion-slow",
+        "motion-press"
       ]
     },
     {
@@ -753,6 +1030,9 @@
         "color-paper",
         "color-ink",
         "space-6",
+        "motion-fast",
+        "motion-ease",
+        "motion-enter",
         "space-2",
         "text-l",
         "leading-tight",
@@ -975,6 +1255,7 @@
         "color-error",
         "size-line",
         "motion-slow",
+        "motion-press",
         "motion-hold"
       ]
     },
@@ -1346,9 +1627,12 @@
         "space-3",
         "text-s",
         "color-quiet",
+        "motion-fast",
+        "motion-ease",
         "color-accent",
         "color-on-accent",
-        "weight-bold"
+        "weight-bold",
+        "motion-press"
       ]
     },
     {
@@ -2050,6 +2334,76 @@
       "declared": false
     },
     {
+      "from": "keyboard",
+      "to": "dialog",
+      "type": "constrains",
+      "note": "Focus moves into the dialog on open and back to the opener on close; Escape closes.",
+      "declared": true
+    },
+    {
+      "from": "dialog",
+      "to": "keyboard",
+      "type": "constrained-by",
+      "note": "Focus moves into the dialog on open and back to the opener on close; Escape closes.",
+      "declared": false
+    },
+    {
+      "from": "keyboard",
+      "to": "segmented-control",
+      "type": "constrains",
+      "note": "Each option is a button in the tab order: Tab moves between them, Space and Enter choose.",
+      "declared": true
+    },
+    {
+      "from": "segmented-control",
+      "to": "keyboard",
+      "type": "constrained-by",
+      "note": "Each option is a button in the tab order: Tab moves between them, Space and Enter choose.",
+      "declared": false
+    },
+    {
+      "from": "keyboard",
+      "to": "hold-button",
+      "type": "constrains",
+      "note": "Holding Space or Enter does what holding the pointer does; letting go or losing focus cancels.",
+      "declared": true
+    },
+    {
+      "from": "hold-button",
+      "to": "keyboard",
+      "type": "constrained-by",
+      "note": "Holding Space or Enter does what holding the pointer does; letting go or losing focus cancels.",
+      "declared": false
+    },
+    {
+      "from": "keyboard",
+      "to": "disclosure",
+      "type": "constrains",
+      "note": "The summary is focusable; Enter and Space open and close it.",
+      "declared": true
+    },
+    {
+      "from": "disclosure",
+      "to": "keyboard",
+      "type": "constrained-by",
+      "note": "The summary is focusable; Enter and Space open and close it.",
+      "declared": false
+    },
+    {
+      "from": "keyboard",
+      "to": "nav-rail",
+      "type": "constrains",
+      "note": "Plain links in reading order; the current one has aria-current=\"page\".",
+      "declared": true
+    },
+    {
+      "from": "nav-rail",
+      "to": "keyboard",
+      "type": "constrained-by",
+      "note": "Plain links in reading order; the current one has aria-current=\"page\".",
+      "declared": false
+    },
+    {
       "from": "button",
       "to": "base",
       "type": "uses-foundation",
@@ -2081,14 +2435,14 @@
       "from": "button",
       "to": "motion",
       "type": "uses-foundation",
-      "note": "motion-fast, motion-ease, motion-slow",
+      "note": "motion-fast, motion-ease, motion-slow, motion-press",
       "declared": false
     },
     {
       "from": "motion",
       "to": "button",
       "type": "used-by",
-      "note": "motion-fast, motion-ease, motion-slow",
+      "note": "motion-fast, motion-ease, motion-slow, motion-press",
       "declared": false
     },
     {
@@ -2187,6 +2541,20 @@
       "to": "dialog",
       "type": "used-by",
       "note": "color-line, color-paper, color-ink",
+      "declared": false
+    },
+    {
+      "from": "dialog",
+      "to": "motion",
+      "type": "uses-foundation",
+      "note": "motion-fast, motion-ease, motion-enter",
+      "declared": false
+    },
+    {
+      "from": "motion",
+      "to": "dialog",
+      "type": "used-by",
+      "note": "motion-fast, motion-ease, motion-enter",
       "declared": false
     },
     {
@@ -2389,14 +2757,14 @@
       "from": "hold-button",
       "to": "motion",
       "type": "uses-foundation",
-      "note": "motion-fast, motion-ease, motion-slow, motion-hold",
+      "note": "motion-fast, motion-ease, motion-slow, motion-press, motion-hold",
       "declared": false
     },
     {
       "from": "motion",
       "to": "hold-button",
       "type": "used-by",
-      "note": "motion-fast, motion-ease, motion-slow, motion-hold",
+      "note": "motion-fast, motion-ease, motion-slow, motion-press, motion-hold",
       "declared": false
     },
     {
@@ -2691,6 +3059,20 @@
       "to": "segmented-control",
       "type": "used-by",
       "note": "color-line, color-quiet, color-accent, color-on-accent",
+      "declared": false
+    },
+    {
+      "from": "segmented-control",
+      "to": "motion",
+      "type": "uses-foundation",
+      "note": "motion-fast, motion-ease, motion-press",
+      "declared": false
+    },
+    {
+      "from": "motion",
+      "to": "segmented-control",
+      "type": "used-by",
+      "note": "motion-fast, motion-ease, motion-press",
       "declared": false
     },
     {
@@ -3551,6 +3933,20 @@
       "var": "--jn-motion-hold",
       "description": "Default time a hold-to-confirm button must be held.",
       "value": "1200ms"
+    },
+    {
+      "name": "motion-press",
+      "group": "motion",
+      "var": "--jn-motion-press",
+      "description": "Scale of a pressed control (:active). Sources give 0.95 to 0.98.",
+      "value": "0.97"
+    },
+    {
+      "name": "motion-enter",
+      "group": "motion",
+      "var": "--jn-motion-enter",
+      "description": "Scale an appearing surface (dialog, popover) starts from, with opacity 0. Never 0.",
+      "value": "0.97"
     }
   ],
   "sources": {
@@ -3733,6 +4129,131 @@
       "kind": "lead",
       "title": "Video: Lauren Tan, \"All Code is Slop Except Mine\": encode agent corrections as lint rules, because agents copy what they see in the code",
       "url": "https://vm.tiktok.com/YGWae45Vf/"
+    },
+    "lexikon-press-feedback": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Press Feedback, after Emil Kowalski and Chrome for Developers",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Press%20Feedback.md"
+    },
+    "lexikon-scale-from-097": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Scale from 0.97, after Emil Kowalski and Chrome for Developers",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Scale%20from%200.97.md"
+    },
+    "lexikon-transform-not-left": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Transform statt left (transform instead of left), after web.dev",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Transform%20statt%20left.md"
+    },
+    "lexikon-interruptible": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Interruptible Animations",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Interruptible%20Animations.md"
+    },
+    "lexikon-instant-theme-switch": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Instant Theme Switch, after next-themes and Material UI",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Instant%20Theme%20Switch.md"
+    },
+    "lexikon-blurred-icon-swaps": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Blurred Icon Swaps",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Blurred%20Icon%20Swaps.md"
+    },
+    "lexikon-directional-slides": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Directional Slides, after Chrome for Developers",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Directional%20Slides.md"
+    },
+    "lexikon-view-transitions": {
+      "kind": "lexikon",
+      "title": "Lexikon entry View Transitions, after MDN",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/Web-Plattform/View%20Transitions.md"
+    },
+    "lexikon-smooth-height": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Smooth Height auto, after MDN",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Smooth%20Height%20auto.md"
+    },
+    "chrome-natural-interactions": {
+      "kind": "docs",
+      "title": "Chrome for Developers: Implement natural interactions (button:active scale, ~150 ms)",
+      "url": "https://developer.chrome.com/docs/modern-web-guidance/guides/user-experience/natural-interactions"
+    },
+    "chrome-top-layer": {
+      "kind": "docs",
+      "title": "Chrome for Developers: Animate to and from the top layer (@starting-style for dialogs)",
+      "url": "https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/animate-to-from-top-layer"
+    },
+    "chrome-directional": {
+      "kind": "docs",
+      "title": "Chrome for Developers: Directional navigation transitions (:active-view-transition-type, reduced motion)",
+      "url": "https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/directional-navigation-transitions"
+    },
+    "webdev-animations": {
+      "kind": "docs",
+      "title": "web.dev: Animations guide (transform and opacity stay on the compositor)",
+      "url": "https://web.dev/articles/animations-guide"
+    },
+    "mdn-interpolate-size": {
+      "kind": "docs",
+      "title": "MDN: interpolate-size (animate to height auto; limited availability)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/interpolate-size"
+    },
+    "mdn-view-transitions": {
+      "kind": "docs",
+      "title": "MDN: View Transition API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API"
+    },
+    "wcag-keyboard": {
+      "kind": "standard",
+      "title": "WCAG 2.2 SC 2.1.1 Keyboard",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html"
+    },
+    "wcag-focus-order": {
+      "kind": "standard",
+      "title": "WCAG 2.2 SC 2.4.3 Focus Order",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html"
+    },
+    "wcag-character-shortcuts": {
+      "kind": "standard",
+      "title": "WCAG 2.2 SC 2.1.4 Character Key Shortcuts",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/character-key-shortcuts.html"
+    },
+    "wcag-non-text-content": {
+      "kind": "standard",
+      "title": "WCAG 2.2 SC 1.1.1 Non-text Content",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html"
+    },
+    "lexikon-keyboard": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Tastaturbedienung (keyboard use), after WCAG 2.1.1",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Tastaturbedienung.md"
+    },
+    "lexikon-accessibility": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Barrierefreiheit (accessibility): WCAG, BITV, BFSG",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Barrierefreiheit.md"
+    },
+    "lexikon-alt-text": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Alt-Texte, after WCAG 1.1.1",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Alt-Texte.md"
+    },
+    "lexikon-shortcut-hints": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Shortcut Hints, after Nielsen Norman Group and Primer",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Shortcut%20Hints.md"
+    },
+    "primer-keybinding-hint": {
+      "kind": "docs",
+      "title": "Primer: Keybinding hint (Mod instead of Ctrl or Command, hide unavailable shortcuts)",
+      "url": "https://primer.style/product/components/keybinding-hint"
+    },
+    "nng-accelerators": {
+      "kind": "docs",
+      "title": "Nielsen Norman Group: UI Accelerators (show shortcuts in tooltips and menus)",
+      "url": "https://www.nngroup.com/articles/ui-accelerators/"
     }
   }
 }

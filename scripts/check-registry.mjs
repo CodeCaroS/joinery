@@ -65,19 +65,32 @@ for (const el of elements) {
   }
 }
 
-// Anti-patterns: every check with a css pattern is run over all CSS, like a lint rule.
-const cssAll = ["base.css", ...readdirSync(new URL(`../${CSS_DIR}components/`, import.meta.url)).map(f => `components/${f}`)];
+// Checks: every check with a pattern is run like a lint rule. css runs over all CSS, source over the
+// React, Vue and Svelte implementations, html over the component examples. With unless, a file that
+// also matches unless is fine (for "has X but no Y" checks).
+const listCss = dir => readdirSync(new URL(`../${CSS_DIR}${dir}`, import.meta.url)).filter(f => f.endsWith(".css")).map(f => dir + f);
+const cssAll = [...listCss("").filter(f => !["tokens.css", "joinery.css"].includes(f)), ...listCss("components/")];
+const sourceAll = Object.values(FRAMEWORKS).flatMap(({ dir, ext }) =>
+  readdirSync(new URL(`../${dir}`, import.meta.url)).filter(f => f.endsWith(ext)).map(f => dir + f));
+const blankComments = text => text.replace(/\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, " "));
+const targets = {
+  css: () => cssAll.map(f => ({ name: f, where: CSS_DIR + f, text: blankComments(read_(CSS_DIR + f)) })),
+  source: () => sourceAll.map(f => ({ name: f, where: f, text: read_(f) })),
+  html: () => elements.filter(e => e.kind === "component").flatMap(e => (e.examples ?? []).map(ex => ({ name: e.id, where: `${e._file} example "${ex.name}"`, text: ex.html }))),
+};
 for (const el of elements) for (const c of el.checks ?? []) {
   if (!["never", "limited"].includes(c.status)) err(el, `check ${c.id}: status must be never or limited`);
   if (!c.reason) err(el, `check ${c.id}: missing reason`);
-  if (!c.css) continue;
-  const re = new RegExp(c.css, "i");
-  for (const f of cssAll) {
-    if ((c.allow ?? []).some(a => a.file === f)) continue;
-    const lines = read_(CSS_DIR + f).replace(/\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, " ")).split("\n");
-    lines.forEach((line, i) => { if (re.test(line)) err(el, `${CSS_DIR}${f}:${i + 1}: anti-pattern "${c.text}" (${c.reason})`); });
+  for (const kind of Object.keys(targets)) {
+    if (!c[kind]) continue;
+    const re = new RegExp(c[kind], "i"), unless = c.unless && new RegExp(c.unless, "i");
+    for (const t of targets[kind]()) {
+      if ((c.allow ?? []).some(a => a.file === t.name)) continue;
+      if (unless?.test(t.text)) continue;
+      t.text.split("\n").forEach((line, i) => { if (re.test(line)) err(el, `${t.where}:${i + 1}: ${el.name} check "${c.text}" (${c.reason})`); });
+    }
   }
-  for (const a of c.allow ?? []) if (!cssAll.includes(a.file)) err(el, `check ${c.id}: allowed file ${a.file} does not exist`);
+  for (const a of c.allow ?? []) if (![...cssAll, ...sourceAll, ...elements.map(e => e.id)].includes(a.file)) err(el, `check ${c.id}: allowed file ${a.file} does not exist`);
 }
 // Anti-pattern 20: titles, labels and summaries in the examples end without a period.
 for (const el of elements.filter(e => e.kind === "component")) for (const ex of el.examples ?? []) {
@@ -95,7 +108,7 @@ for (const el of elements) for (const r of el.relations ?? []) {
 }
 
 // Every CSS file belongs to an element, and every token is used somewhere.
-const cssFiles = ["base.css", ...readdirSync(new URL(`../${CSS_DIR}components/`, import.meta.url)).map(f => `components/${f}`)];
+const cssFiles = cssAll;
 for (const f of cssFiles) if (!elements.some(e => e.css?.includes(f))) err(null, `${CSS_DIR}${f} belongs to no registry element`);
 const usedAnywhere = new Set(cssFiles.flatMap(f => tokensUsedIn(read_(CSS_DIR + f))));
 for (const t of tokens) if (!usedAnywhere.has(t.name)) warnings.push(`token --jn-${t.name} is not used by any CSS`);

@@ -12,7 +12,8 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [Base](elements/base.md) | The few page-wide rules every component relies on: font, background, box sizing, focus ring, screen-reader-only text. Scoped to .jn-root so joinery can live inside an existing page. |
 | [Color](elements/color.md) | Two themes, plain and blue, each with a light and a dark side. The page stays white or neutral dark; color is spent on meaning, not decoration. |
 | [Focus](elements/focus.md) | A 3px ink outline on :focus-visible, everywhere, never removed. |
-| [Motion](elements/motion.md) | Three durations and one easing. Decoration stops under prefers-reduced-motion; motion that carries information stays. |
+| [Keyboard and access](elements/keyboard.md) | Everything works without a mouse, in the order it is read, with a visible focus ring. Images say what they show. Shortcuts are shown where their action lives and are never the only way in. |
+| [Motion](elements/motion.md) | Short transitions on transform and opacity, one easing, and a reduced-motion branch in every file that moves. Decoration stops under prefers-reduced-motion; motion that carries information stays. |
 | [Radius](elements/radius.md) | Small radii keep the look technical. round is only for dots and thin lines. |
 | [Sizing](elements/sizing.md) | Minimum target sizes and the height of thin progress lines. |
 | [Space](elements/space.md) | A six-step spacing scale. Distances inside a group are smaller than distances between groups. |
@@ -88,3 +89,28 @@ Kinds: **standard** and **docs** are primary sources; **lexikon** entries are ch
 | apg-feed | docs | [WAI-ARIA Authoring Practices: Feed pattern](https://www.w3.org/WAI/ARIA/apg/patterns/feed/) |
 | lexikon-ai-slop | lexikon | [Lexikon entry KI-Design-Slop - 20 Erkennungsmerkmale (an opinion list from a screenshot, author unknown; it names the indicators without reasons)](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/KI-Design-Slop%20-%2020%20Erkennungsmerkmale.md) |
 | lead-lint-rules | lead | [Video: Lauren Tan, "All Code is Slop Except Mine": encode agent corrections as lint rules, because agents copy what they see in the code](https://vm.tiktok.com/YGWae45Vf/) |
+| lexikon-press-feedback | lexikon | [Lexikon entry Press Feedback, after Emil Kowalski and Chrome for Developers](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Press%20Feedback.md) |
+| lexikon-scale-from-097 | lexikon | [Lexikon entry Scale from 0.97, after Emil Kowalski and Chrome for Developers](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Scale%20from%200.97.md) |
+| lexikon-transform-not-left | lexikon | [Lexikon entry Transform statt left (transform instead of left), after web.dev](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Transform%20statt%20left.md) |
+| lexikon-interruptible | lexikon | [Lexikon entry Interruptible Animations](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Interruptible%20Animations.md) |
+| lexikon-instant-theme-switch | lexikon | [Lexikon entry Instant Theme Switch, after next-themes and Material UI](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Instant%20Theme%20Switch.md) |
+| lexikon-blurred-icon-swaps | lexikon | [Lexikon entry Blurred Icon Swaps](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Blurred%20Icon%20Swaps.md) |
+| lexikon-directional-slides | lexikon | [Lexikon entry Directional Slides, after Chrome for Developers](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Directional%20Slides.md) |
+| lexikon-view-transitions | lexikon | [Lexikon entry View Transitions, after MDN](https://github.com/CodeCaroS/lexikon/blob/main/Web-Plattform/View%20Transitions.md) |
+| lexikon-smooth-height | lexikon | [Lexikon entry Smooth Height auto, after MDN](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Smooth%20Height%20auto.md) |
+| chrome-natural-interactions | docs | [Chrome for Developers: Implement natural interactions (button:active scale, ~150 ms)](https://developer.chrome.com/docs/modern-web-guidance/guides/user-experience/natural-interactions) |
+| chrome-top-layer | docs | [Chrome for Developers: Animate to and from the top layer (@starting-style for dialogs)](https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/animate-to-from-top-layer) |
+| chrome-directional | docs | [Chrome for Developers: Directional navigation transitions (:active-view-transition-type, reduced motion)](https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/directional-navigation-transitions) |
+| webdev-animations | docs | [web.dev: Animations guide (transform and opacity stay on the compositor)](https://web.dev/articles/animations-guide) |
+| mdn-interpolate-size | docs | [MDN: interpolate-size (animate to height auto; limited availability)](https://developer.mozilla.org/en-US/docs/Web/CSS/interpolate-size) |
+| mdn-view-transitions | docs | [MDN: View Transition API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API) |
+| wcag-keyboard | standard | [WCAG 2.2 SC 2.1.1 Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html) |
+| wcag-focus-order | standard | [WCAG 2.2 SC 2.4.3 Focus Order](https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html) |
+| wcag-character-shortcuts | standard | [WCAG 2.2 SC 2.1.4 Character Key Shortcuts](https://www.w3.org/WAI/WCAG22/Understanding/character-key-shortcuts.html) |
+| wcag-non-text-content | standard | [WCAG 2.2 SC 1.1.1 Non-text Content](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html) |
+| lexikon-keyboard | lexikon | [Lexikon entry Tastaturbedienung (keyboard use), after WCAG 2.1.1](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Tastaturbedienung.md) |
+| lexikon-accessibility | lexikon | [Lexikon entry Barrierefreiheit (accessibility): WCAG, BITV, BFSG](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Barrierefreiheit.md) |
+| lexikon-alt-text | lexikon | [Lexikon entry Alt-Texte, after WCAG 1.1.1](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Alt-Texte.md) |
+| lexikon-shortcut-hints | lexikon | [Lexikon entry Shortcut Hints, after Nielsen Norman Group and Primer](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Shortcut%20Hints.md) |
+| primer-keybinding-hint | docs | [Primer: Keybinding hint (Mod instead of Ctrl or Command, hide unavailable shortcuts)](https://primer.style/product/components/keybinding-hint) |
+| nng-accelerators | docs | [Nielsen Norman Group: UI Accelerators (show shortcuts in tooltips and menus)](https://www.nngroup.com/articles/ui-accelerators/) |

@@ -6,6 +6,14 @@ Foundation · id `focus`
 
 A 3px ink outline on :focus-visible, everywhere, never removed.
 
+## Checklist
+
+**never**: joinery does not do this. **limited**: only where the reason says. **Checked**: `npm run check` finds it automatically.
+
+| # | Check | Status | Why | Checked |
+|---|---|---|---|---|
+| 1 | outline: none or 0 | never | The focus ring is styled, never removed. | yes, in CSS |
+
 ## Rules
 
 - Never remove the focus ring. Style it, don't hide it. ([wcag-focus](#source-wcag-focus), [lead-button-rules](#source-lead-button-rules))

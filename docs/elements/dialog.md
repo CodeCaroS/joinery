@@ -65,11 +65,13 @@ Source files: [react](../../packages/react/src/Dialog.jsx), [vue](../../packages
 ## Relations
 
 - is constrained by [Anti-patterns](anti-patterns.md): Keeps its border: it is a layer above the page.
+- is constrained by [Keyboard and access](keyboard.md): Focus moves into the dialog on open and back to the opener on close; Escape closes.
 - contains [Button](button.md): Actions in the footer are Buttons; at most one primary.
 - is an alternative to [HoldButton](hold-button.md): A confirmation dialog interrupts everyone who triggers the action; holding only asks for a deliberate gesture. Use the dialog when the user must read something before deciding.
 - is constrained by [One primary action](one-primary-action.md): A dialog is its own screen: one primary in its footer.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-paper`, `--jn-color-ink`
+- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-enter`
 - uses foundation [Radius](radius.md) via `--jn-radius-l`
 - uses foundation [Space](space.md) via `--jn-space-3`, `--jn-space-4`, `--jn-space-6`, `--jn-space-2`, `--jn-space-5`
 - uses foundation [Typography](typography.md) via `--jn-text-l`, `--jn-leading-tight`
@@ -85,6 +87,9 @@ Source files: [react](../../packages/react/src/Dialog.jsx), [vue](../../packages
 | `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417 |
 | `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee |
 | `--jn-space-6` | `48px` |
+| `--jn-motion-fast` | `120ms` |
+| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
+| `--jn-motion-enter` | `0.97` |
 | `--jn-space-2` | `8px` |
 | `--jn-text-l` | `22px` |
 | `--jn-leading-tight` | `1.1` |

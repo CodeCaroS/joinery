@@ -6,8 +6,13 @@
   min-height: var(--jn-size-target-min); padding: var(--jn-space-1) var(--jn-space-3);
   font: inherit; font-size: var(--jn-text-s);
   border: 0; border-radius: 0; background: transparent; color: var(--jn-color-quiet); cursor: pointer;
+  transition: scale var(--jn-motion-fast) var(--jn-motion-ease);
 }
 .jn-segmented__option + .jn-segmented__option { border-left: 1px solid var(--jn-color-line); }
 .jn-segmented__option[aria-pressed="true"] {
   background: var(--jn-color-accent); color: var(--jn-color-on-accent); font-weight: var(--jn-weight-bold);
 }
+@media (prefers-reduced-motion: no-preference) {
+  .jn-segmented__option:active:not([aria-pressed="true"]) { scale: var(--jn-motion-press); }
+}
+@media (prefers-reduced-motion: reduce) { .jn-segmented__option { transition: none; } }

@@ -8,29 +8,29 @@ What joinery deliberately does not do, after the list of 20 AI design slop indic
 
 ## Checklist
 
-**never**: joinery does not do this. **limited**: only where the reason says. **checked**: the registry check finds it in the CSS.
+**never**: joinery does not do this. **limited**: only where the reason says. **Checked**: `npm run check` finds it automatically.
 
-| # | Indicator | Status | Why | Checked |
+| # | Check | Status | Why | Checked |
 |---|---|---|---|---|
 | 1 | Tags and pills | limited | Only StatusTag, and only for a state that changes. No decorative tags, no pill-shaped buttons or badges. |  |
-| 2 | Excessive italics | never | Emphasis comes from weight and the marker, not from slanted type. | yes |
-| 3 | Instrument Serif (and serif display faces) | never | One sans family; hierarchy from size and weight. | yes |
-| 4 | Negative letter spacing | never | Headings keep the font's own spacing. | yes |
+| 2 | Excessive italics | never | Emphasis comes from weight and the marker, not from slanted type. | yes, in CSS |
+| 3 | Instrument Serif (and serif display faces) | never | One sans family; hierarchy from size and weight. | yes, in CSS |
+| 4 | Negative letter spacing | never | Headings keep the font's own spacing. | yes, in CSS |
 | 5 | Overly detailed UI | never | Every element must change a decision or carry a state; the registry's whenNotToUse says when to leave a component out. |  |
 | 6 | Too many dividers | limited | Lines only where they are the only separation (between Disclosure items, between list rows). Groups are separated by space from the scale, not by lines. |  |
-| 7 | Many color shades and opacity steps | limited | Colors come only from tokens. color-mix is allowed in the places listed here, each mixing one token with transparent. Allowed in: `components/hold-button.css` (the hold fill is a light error tint behind the label); `components/dialog.css` (backdrop and shadow derive from paper and ink). | yes |
+| 7 | Many color shades and opacity steps | limited | Colors come only from tokens. color-mix is allowed in the places listed here, each mixing one token with transparent. Allowed in: `components/hold-button.css` (the hold fill is a light error tint behind the label); `components/dialog.css` (backdrop and shadow derive from paper and ink). | yes, in CSS |
 | 8 | Containers with borders | limited | Content sits on the page, not in boxes. Borders only where they mark a control's edge (fields, segmented control, buttons) or a layer above the page (Dialog). |  |
 | 9 | Overly detailed charts | never | Charts show the one comparison that matters (see StatTile); no decoration, gridlines only where values are read. |  |
 | 10 | Verbose, redundant text | never | Labels name the action; hints say one thing. Docs and examples follow the same rule. |  |
 | 11 | Code breadcrumbs | never | No file paths, slashes or code comments as decoration in the interface. |  |
 | 12 | Numbered sections | limited | Numbers only for a real sequence the user follows (step 1, step 2), never as decoration of headings. |  |
 | 13 | Eyebrows (small label above a title) | never | A title stands alone; context goes into the title or below it. |  |
-| 14 | Dithering | never | No texture or noise on surfaces. | yes |
+| 14 | Dithering | never | No texture or noise on surfaces. | yes, in CSS |
 | 15 | ASCII art | never | No text-drawn graphics. |  |
-| 16 | Squircles (heavily rounded corners) | never | Radii only from the radius tokens (3, 6, 8 px); round is for dots and thin lines. | yes |
-| 17 | Too many monospace fonts | never | No monospace in the interface; code only where code is shown. | yes |
-| 18 | ALL CAPS subtitles | never | Words keep their case. StatusTag used to be uppercase and is now in normal case. | yes |
-| 19 | Gradient backgrounds | never | Flat paper; the only colored areas are the marker and accents with meaning. | yes |
+| 16 | Squircles (heavily rounded corners) | never | Radii only from the radius tokens (3, 6, 8 px); round is for dots and thin lines. | yes, in CSS |
+| 17 | Too many monospace fonts | never | No monospace in the interface; code only where code is shown. | yes, in CSS |
+| 18 | ALL CAPS subtitles | never | Words keep their case. StatusTag used to be uppercase and is now in normal case. | yes, in CSS |
+| 19 | Gradient backgrounds | never | Flat paper; the only colored areas are the marker and accents with meaning. | yes, in CSS |
 | 20 | Periods at the end of titles | never | Titles, labels and summaries end without a period; the registry check tests every example's headings, labels and summaries. | yes, in examples |
 
 ## Rules

@@ -179,5 +179,130 @@
     "kind": "lead",
     "title": "Video: Lauren Tan, \"All Code is Slop Except Mine\": encode agent corrections as lint rules, because agents copy what they see in the code",
     "url": "https://vm.tiktok.com/YGWae45Vf/"
+  },
+  "lexikon-press-feedback": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Press Feedback, after Emil Kowalski and Chrome for Developers",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Press%20Feedback.md"
+  },
+  "lexikon-scale-from-097": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Scale from 0.97, after Emil Kowalski and Chrome for Developers",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Scale%20from%200.97.md"
+  },
+  "lexikon-transform-not-left": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Transform statt left (transform instead of left), after web.dev",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Transform%20statt%20left.md"
+  },
+  "lexikon-interruptible": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Interruptible Animations",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Interruptible%20Animations.md"
+  },
+  "lexikon-instant-theme-switch": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Instant Theme Switch, after next-themes and Material UI",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Instant%20Theme%20Switch.md"
+  },
+  "lexikon-blurred-icon-swaps": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Blurred Icon Swaps",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Blurred%20Icon%20Swaps.md"
+  },
+  "lexikon-directional-slides": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Directional Slides, after Chrome for Developers",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Directional%20Slides.md"
+  },
+  "lexikon-view-transitions": {
+    "kind": "lexikon",
+    "title": "Lexikon entry View Transitions, after MDN",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/Web-Plattform/View%20Transitions.md"
+  },
+  "lexikon-smooth-height": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Smooth Height auto, after MDN",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Smooth%20Height%20auto.md"
+  },
+  "chrome-natural-interactions": {
+    "kind": "docs",
+    "title": "Chrome for Developers: Implement natural interactions (button:active scale, ~150 ms)",
+    "url": "https://developer.chrome.com/docs/modern-web-guidance/guides/user-experience/natural-interactions"
+  },
+  "chrome-top-layer": {
+    "kind": "docs",
+    "title": "Chrome for Developers: Animate to and from the top layer (@starting-style for dialogs)",
+    "url": "https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/animate-to-from-top-layer"
+  },
+  "chrome-directional": {
+    "kind": "docs",
+    "title": "Chrome for Developers: Directional navigation transitions (:active-view-transition-type, reduced motion)",
+    "url": "https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/directional-navigation-transitions"
+  },
+  "webdev-animations": {
+    "kind": "docs",
+    "title": "web.dev: Animations guide (transform and opacity stay on the compositor)",
+    "url": "https://web.dev/articles/animations-guide"
+  },
+  "mdn-interpolate-size": {
+    "kind": "docs",
+    "title": "MDN: interpolate-size (animate to height auto; limited availability)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/interpolate-size"
+  },
+  "mdn-view-transitions": {
+    "kind": "docs",
+    "title": "MDN: View Transition API",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API"
+  },
+  "wcag-keyboard": {
+    "kind": "standard",
+    "title": "WCAG 2.2 SC 2.1.1 Keyboard",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html"
+  },
+  "wcag-focus-order": {
+    "kind": "standard",
+    "title": "WCAG 2.2 SC 2.4.3 Focus Order",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html"
+  },
+  "wcag-character-shortcuts": {
+    "kind": "standard",
+    "title": "WCAG 2.2 SC 2.1.4 Character Key Shortcuts",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/character-key-shortcuts.html"
+  },
+  "wcag-non-text-content": {
+    "kind": "standard",
+    "title": "WCAG 2.2 SC 1.1.1 Non-text Content",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html"
+  },
+  "lexikon-keyboard": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Tastaturbedienung (keyboard use), after WCAG 2.1.1",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Tastaturbedienung.md"
+  },
+  "lexikon-accessibility": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Barrierefreiheit (accessibility): WCAG, BITV, BFSG",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Barrierefreiheit.md"
+  },
+  "lexikon-alt-text": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Alt-Texte, after WCAG 1.1.1",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Alt-Texte.md"
+  },
+  "lexikon-shortcut-hints": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Shortcut Hints, after Nielsen Norman Group and Primer",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Shortcut%20Hints.md"
+  },
+  "primer-keybinding-hint": {
+    "kind": "docs",
+    "title": "Primer: Keybinding hint (Mod instead of Ctrl or Command, hide unavailable shortcuts)",
+    "url": "https://primer.style/product/components/keybinding-hint"
+  },
+  "nng-accelerators": {
+    "kind": "docs",
+    "title": "Nielsen Norman Group: UI Accelerators (show shortcuts in tooltips and menus)",
+    "url": "https://www.nngroup.com/articles/ui-accelerators/"
   }
 }
