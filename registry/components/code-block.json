@@ -1,0 +1,142 @@
+{
+  "id": "code-block",
+  "kind": "component",
+  "name": "CodeBlock",
+  "status": "stable",
+  "summary": "Shown code with its name and a copy button in a bar on top, as one box: the code always gets the full width and scrolls inside it.",
+  "whenToUse": "Code people read or paste: snippets in docs, generated CSS, a command to run.",
+  "whenNotToUse": "A short value in running text (use <code>), or a single value to copy without reading it (use CopyButton).",
+  "css": [
+    "components/button.css",
+    "components/copy-button.css",
+    "components/code-block.css"
+  ],
+  "behavior": "packages/core/behaviors/copy.js",
+  "anatomy": [
+    {
+      "part": "jn-code",
+      "role": "The box: border, soft background, the bar on top and the code below."
+    },
+    {
+      "part": "jn-code--wrap",
+      "role": "Long lines wrap instead of scrolling sideways (prose-like code, narrow places)."
+    },
+    {
+      "part": "jn-code__bar",
+      "role": "One line at least 44 px high: the label at the start, the CopyButton at the end; wraps when narrow."
+    },
+    {
+      "part": "jn-code__label",
+      "role": "The visible name of the code, e.g. the language."
+    },
+    {
+      "part": "jn-copy",
+      "role": "The CopyButton at the end of the bar; its status shows before the button, so the button never moves."
+    },
+    {
+      "part": "jn-code__body",
+      "role": "The <pre>, named by the label and focusable, so keyboards can scroll it."
+    }
+  ],
+  "props": [
+    {
+      "name": "code",
+      "type": "string",
+      "description": "The code, shown as text (never as HTML) and copied as it is."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": "Visible name in the bar and the name of the code region, e.g. \"HTML\"."
+    },
+    {
+      "name": "language",
+      "type": "string",
+      "description": "Optional; set as class language-<x> on <code> for a highlighter."
+    },
+    {
+      "name": "copyLabel",
+      "type": "string",
+      "default": "\"Copy \" + label",
+      "description": "The copy button's label; it names what it copies, so several blocks on one page stay apart."
+    },
+    {
+      "name": "texts",
+      "type": "{ copied, failed }",
+      "description": "Overrides the CopyButton's status texts."
+    },
+    {
+      "name": "wrap",
+      "type": "boolean",
+      "default": "false",
+      "description": "Wrap long lines instead of scrolling."
+    }
+  ],
+  "events": [
+    {
+      "name": "copy",
+      "description": "After a successful copy, with the code. React: onCopy, Vue: @copy, Svelte: oncopy."
+    }
+  ],
+  "states": [
+    "idle",
+    "copied",
+    "failed",
+    "focus-visible"
+  ],
+  "a11y": [
+    "The code region is named by its label and takes focus, so it can be scrolled with arrow keys.",
+    "The copy button says what it copies (\"Copy HTML\"); the status is shown and announced without changing the name.",
+    "The bar is at least 44 px high and the button sits at its end, so the target never shifts the code."
+  ],
+  "rules": [
+    {
+      "text": "A region that scrolls must be reachable by keyboard: the <pre> gets tabindex=0 and a name.",
+      "sources": [
+        "wcag-keyboard",
+        "axe-scrollable-region-focusable"
+      ]
+    },
+    {
+      "text": "Keep whitespace with <pre> and put the code in <code>; long lines scroll inside the box, so the page itself never scrolls sideways.",
+      "sources": [
+        "mdn-pre",
+        "wcag-reflow"
+      ]
+    },
+    {
+      "text": "Copying can be refused; then the status says how to copy by hand.",
+      "sources": [
+        "mdn-clipboard-writetext"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "contains",
+      "target": "copy-button",
+      "note": "The copy action is a small CopyButton."
+    }
+  ],
+  "examples": [
+    {
+      "name": "HTML snippet",
+      "props": {
+        "label": "HTML",
+        "language": "html",
+        "code": "<p class=\"jn-hint\">Saved</p>"
+      },
+      "html": "<div class=\"jn-code\"><div class=\"jn-code__bar\"><p class=\"jn-code__label\">HTML</p><span class=\"jn-copy\"><button type=\"button\" class=\"jn-button jn-button--secondary jn-button--small jn-copy__button\" data-value=\"&lt;p class=&quot;jn-hint&quot;&gt;Saved&lt;/p&gt;\"><span class=\"jn-button__label\">Copy HTML</span></button><span class=\"jn-copy__status\" role=\"status\"></span></span></div><pre class=\"jn-code__body\" tabindex=\"0\" aria-label=\"HTML\"><code class=\"language-html\">&lt;p class=&quot;jn-hint&quot;&gt;Saved&lt;/p&gt;</code></pre></div>"
+    },
+    {
+      "name": "Wrapping a long line",
+      "props": {
+        "label": "Command",
+        "copyLabel": "Copy command",
+        "code": "npm run theme -- new harbor --accent '#0b6e99' && npm run build && npm run site",
+        "wrap": true
+      },
+      "html": "<div class=\"jn-code jn-code--wrap\"><div class=\"jn-code__bar\"><p class=\"jn-code__label\">Command</p><span class=\"jn-copy\"><button type=\"button\" class=\"jn-button jn-button--secondary jn-button--small jn-copy__button\" data-value=\"npm run theme -- new harbor --accent &#x27;#0b6e99&#x27; &amp;&amp; npm run build &amp;&amp; npm run site\"><span class=\"jn-button__label\">Copy command</span></button><span class=\"jn-copy__status\" role=\"status\"></span></span></div><pre class=\"jn-code__body\" tabindex=\"0\" aria-label=\"Command\"><code>npm run theme -- new harbor --accent &#x27;#0b6e99&#x27; &amp;&amp; npm run build &amp;&amp; npm run site</code></pre></div>"
+    }
+  ]
+}

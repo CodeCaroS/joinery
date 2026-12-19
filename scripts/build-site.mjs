@@ -12,6 +12,9 @@ const themes = loadThemes();
 const { elements, byId, edges, sources, relationTypes, tokenByName } = loadRegistry();
 const version = JSON.parse(read_("package.json")).version;
 const out = new URL("../site/", import.meta.url);
+// The CodeBlock component's markup (registry/components/code-block.json). The copy button reads the code
+// from the <pre> (data-copy-from, see site.js) instead of carrying it a second time in data-value.
+const codeBlock = (id, label, code) => `<div class="jn-code"><div class="jn-code__bar"><p class="jn-code__label">${esc(label)}</p><span class="jn-copy"><button type="button" class="jn-button jn-button--secondary jn-button--small jn-copy__button" data-copy-from="${id}"><span class="jn-button__label">Copy ${esc(label)}</span></button><span class="jn-copy__status" role="status"></span></span></div><pre class="jn-code__body" id="${id}" tabindex="0" aria-label="${esc(label)}"><code>${esc(code)}</code></pre></div>`;
 rmSync(out, { recursive: true, force: true });
 for (const dir of ["", "examples/", "compare/", "assets/"]) mkdirSync(new URL(dir, out), { recursive: true });
 cpSync(new URL("../packages/core/css/", import.meta.url), new URL("assets/joinery/css/", out), { recursive: true });
@@ -164,7 +167,7 @@ for (const el of elements) {
       return `<figure class="site-example" aria-labelledby="ex-${i}">
   <figcaption><h3 id="ex-${i}">${esc(ex.name)}</h3> <a href="examples/${el.id}-${i + 1}.html">Open alone</a> <a href="compare/${el.id}-${i + 1}.html">Compare themes</a></figcaption>
   <iframe class="site-frame" src="examples/${el.id}-${i + 1}.html" title="${esc(`${el.name} example: ${ex.name}`)}" loading="lazy"></iframe>
-  <div class="site-code" data-code>${FW.map(([k, label]) => `<div class="site-code__panel" data-fw="${k}"${k === "html" ? "" : " hidden"}><p class="site-code__label">${label}</p><span class="jn-copy"><button type="button" class="jn-button jn-button--secondary jn-button--small jn-copy__button" data-copy-from="code-${i}-${k}"><span class="jn-button__label">Copy ${label}</span></button><span class="jn-copy__status" role="status"></span></span><pre id="code-${i}-${k}" tabindex="0" aria-label="${label} code"><code>${esc(code[k])}</code></pre></div>`).join("")}</div>
+  <div class="site-code" data-code>${FW.map(([k, label]) => `<div class="site-code__panel" data-fw="${k}"${k === "html" ? "" : " hidden"}>${codeBlock(`code-${i}-${k}`, label, code[k])}</div>`).join("")}</div>
 </figure>`;
     }).join("\n")}`);
   }
@@ -260,8 +263,7 @@ writeFileSync(new URL("themes.html", out), shell({
 <p role="status" class="site-quiet" data-maker-status></p>
 <div class="site-maker__preview">${["light", "dark"].map(s => `<div class="site-maker__look" data-maker-look data-scheme="${s}"><p class="site-maker__label">${s}</p>${sample}</div>`).join("")}</div>
 <h3>CSS</h3>
-<span class="jn-copy"><button type="button" class="jn-button jn-button--secondary jn-button--small jn-copy__button" data-copy-from="maker-css"><span class="jn-button__label">Copy CSS</span></button><span class="jn-copy__status" role="status"></span></span>
-<pre id="maker-css" tabindex="0" aria-label="Theme CSS"><code></code></pre>
+${codeBlock("maker-css", "Theme CSS", "")}
 </section>`,
 }));
 

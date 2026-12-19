@@ -23,7 +23,7 @@ A design system you can come back to: every element, every rule and every relati
 <!-- elements:start -->
 **Foundations (15):** Accessibility, Anti-patterns, Base, Color, Elevation and surfaces, Focus, Icons, Keyboard and access, Layout and viewport, Motion, Radius, Security, Sizing, Space, Typography.
 
-**Components (46):** ActiveFilters, AppBar, Badge, BottomBar, BottomSheet, Breadcrumbs, Button, Card, Checkbox, CommandMenu, ConfirmDialog, ConsentBanner, CopyButton, Dialog, Disclosure, Drawer, EmptyState, FileUpload, FilterBar, FilterChips, HoldButton, ListGroup, ListRow, ListSummary, LoadMore, Mark, NavRail, Pagination, Popover, ProgressLine, RangeSlider, SegmentedControl, Select, Skeleton, SkipLink, StatTile, StatusMessage, StatusTag, Stepper, TextField, ThemeSwitch, Timeline, Toast, ToggleSwitch, Tooltip, UndoToast.
+**Components (47):** ActiveFilters, AppBar, Badge, BottomBar, BottomSheet, Breadcrumbs, Button, Card, Checkbox, CodeBlock, CommandMenu, ConfirmDialog, ConsentBanner, CopyButton, Dialog, Disclosure, Drawer, EmptyState, FileUpload, FilterBar, FilterChips, HoldButton, ListGroup, ListRow, ListSummary, LoadMore, Mark, NavRail, Pagination, Popover, ProgressLine, RangeSlider, SegmentedControl, Select, Skeleton, SkipLink, StatTile, StatusMessage, StatusTag, Stepper, TextField, ThemeSwitch, Timeline, Toast, ToggleSwitch, Tooltip, UndoToast.
 
 **Patterns (15):** Carousel, Dark patterns, Date input, Footer, Forms, Hamburger menu, Hold to confirm, Instant feedback, Long lists, Mega menu, Navigation rail, One primary action, Optimistic updates, Thumb zone, Undo instead of asking.
 
@@ -44,7 +44,7 @@ Every rule names its sources, and every source has a kind: **standard** (WCAG), 
 
 `npm run verify` runs everything CI runs, including the docs site check:
 
-- **Registry check** ([`scripts/check-registry.mjs`](scripts/check-registry.mjs)): ids, kinds, relation targets and sources exist; every component has CSS, all three implementations, examples and a feature file; every CSS class is documented in the anatomy and every anatomy part has CSS; every token used exists; relations aren't declared twice; no CSS uses an anti-pattern (italics, all caps, negative letter spacing, gradients, serif or monospace faces, radii outside the tokens); motion stays on transform and opacity with a reduced-motion branch; the framework code has no click handlers on div or span, no pointer events without key events, no positive tabindex and no image without alt; example titles end without a period. Each check lives in the `checks` list of its foundation.
+- **Registry check** ([`scripts/check-registry.mjs`](scripts/check-registry.mjs)): ids, kinds, relation targets and sources exist; every component has CSS, all three implementations, examples and a feature file; every CSS class is documented in the anatomy and every anatomy part has CSS; every token used exists; relations aren't declared twice; no CSS uses an anti-pattern (italics, all caps, negative letter spacing, gradients, serif faces, monospace outside CodeBlock, radii outside the tokens); motion stays on transform and opacity with a reduced-motion branch; the framework code has no click handlers on div or span, no pointer events without key events, no positive tabindex and no image without alt; example titles end without a period. Each check lives in the `checks` list of its foundation.
 - **Parity test** ([`tests/parity.test.js`](tests/parity.test.js)): every example is rendered on the server by React, Vue, Svelte and Jinja and must match the documented HTML exactly.
 - **Contrast test** ([`tests/contrast.test.js`](tests/contrast.test.js)): text pairs reach 4.5:1 and component edges 3:1, in every theme and both schemes, and for themes made from any accent.
 - **Behavior scenarios** ([`tests/behavior/`](tests/behavior/)): every Gherkin scenario runs in a real Chromium against the React, Vue, Svelte and Jinja component, with real clicks, keys and the native dialog. Steps speak in roles and accessible names, so a scenario also checks what a screen reader gets.
@@ -110,7 +110,7 @@ npm run verify      # tokens, registry check, docs, tests, docs site
 open docs/gallery.html
 ```
 
-Changes go through issues and pull requests (`Closes #n`). [AGENTS.md](AGENTS.md) describes the steps for adding an element; they apply to people too.
+Changes go through issues and pull requests (`Closes #n`). [GUIDELINES.md](GUIDELINES.md) sets the binding quality criteria (Must, Should, May) and how each one is checked; [AGENTS.md](AGENTS.md) describes the steps for adding an element. Both apply to people too.
 
 ## License
 

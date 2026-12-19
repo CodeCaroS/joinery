@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.26.0
+
+CodeBlock and binding guidelines (closes #101, #97).
+
+- `CodeBlock`: code with its name and a CopyButton in a bar on top, as one box. The code always gets the full width and scrolls inside the box (or wraps with `wrap`), the `<pre>` is named by the label and takes focus, the copy button says what it copies ("Copy HTML") and its status appears before it, so nothing moves. Monospace is allowed in this one file.
+- The docs site uses CodeBlock for every code panel and the theme maker's CSS. On a phone the copy button used to float beside the code, narrowing it and sitting higher than it.
+- `GUIDELINES.md`: Must, Should and May criteria for quality, API, design, tests and releases, and docs, each with how it is checked (CI, review, or the issue that adds the missing check), plus a definition of done. AGENTS.md and the README point to it.
+- The parity test treats different but equal escaping (`&#39;`, `&#x27;`, `'`) as the same HTML.
+
 ## 0.25.2
 
 Docs fixes from an outside review (closes #92).

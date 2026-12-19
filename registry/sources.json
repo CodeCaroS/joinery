@@ -1079,5 +1079,15 @@
     "kind": "docs",
     "title": "MDN: <input type=\"range\">",
     "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/range"
+  },
+  "mdn-pre": {
+    "kind": "docs",
+    "title": "MDN: <pre> element, preformatted text and its accessibility",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/pre"
+  },
+  "axe-scrollable-region-focusable": {
+    "kind": "docs",
+    "title": "axe rule: scrollable regions must be reachable by keyboard",
+    "url": "https://dequeuniversity.com/rules/axe/4.10/scrollable-region-focusable"
   }
 }

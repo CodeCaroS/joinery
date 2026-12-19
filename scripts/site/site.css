@@ -25,7 +25,7 @@ h3 { font-size: var(--jn-text-m); margin: var(--jn-space-4) 0 var(--jn-space-2);
 .site-meta, .site-quiet, .site-src { color: var(--jn-color-quiet); font-size: var(--jn-text-s); }
 .site-meta { margin: 0 0 var(--jn-space-2); }
 code, pre { font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace; font-size: .9em; }
-pre { overflow: auto; margin: var(--jn-space-2) 0 0; padding: var(--jn-space-3); background: var(--jn-color-soft); border: 1px solid var(--jn-color-line); white-space: pre; }
+pre:not(.jn-code__body) { overflow: auto; margin: var(--jn-space-2) 0 0; padding: var(--jn-space-3); background: var(--jn-color-soft); border: 1px solid var(--jn-color-line); white-space: pre; }
 section { scroll-margin-top: var(--jn-space-3); }
 
 .site-toc ul { display: flex; flex-wrap: wrap; gap: var(--jn-space-1) var(--jn-space-3); list-style: none; margin: 0; padding: 0; font-size: var(--jn-text-s); }
@@ -38,8 +38,6 @@ section { scroll-margin-top: var(--jn-space-3); }
 .site-example figcaption a { font-size: var(--jn-text-s); padding-block: var(--jn-space-1); }
 .site-frame { display: block; width: 100%; min-height: 8rem; margin-top: var(--jn-space-2); border: 1px solid var(--jn-color-edge); background: var(--jn-color-paper); }
 .site-code__panel { margin-top: var(--jn-space-2); }
-.site-code__panel > .jn-copy { float: right; margin-top: calc(-1 * var(--jn-space-1)); }
-.site-code__label { margin: 0; font-size: var(--jn-text-s); font-weight: var(--jn-weight-heavy); }
 
 .site-rules { padding-inline-start: var(--jn-space-4); }
 .site-rules li + li { margin-top: var(--jn-space-3); }
@@ -91,7 +89,7 @@ section { scroll-margin-top: var(--jn-space-3); }
 .site-foot { max-width: 52rem; margin: 0 auto; padding: var(--jn-space-4) var(--jn-space-3); border-top: 1px solid var(--jn-color-line); color: var(--jn-color-quiet); font-size: var(--jn-text-s); }
 
 @media (forced-colors: active) {
-  .site-frame, pre, .site-maker__look { border-color: CanvasText; }
+  .site-frame, pre:not(.jn-code__body), .site-maker__look { border-color: CanvasText; }
   .site-nav a[aria-current="page"] { text-decoration-color: LinkText; }
 }
 .site-steps .site-doc { margin: var(--jn-space-1) 0 var(--jn-space-2); padding: var(--jn-space-2); white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible; }
