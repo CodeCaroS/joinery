@@ -1,0 +1,93 @@
+{
+  "id": "list-summary",
+  "kind": "component",
+  "name": "ListSummary",
+  "status": "stable",
+  "summary": "One line of counts for a whole list, with an optional note such as the time left.",
+  "whenToUse": "Above a queue or list whose parts change, so the whole state is readable at a glance.",
+  "whenNotToUse": "For a single number (use StatTile) or for announcing changes (use StatusMessage).",
+  "css": [
+    "components/list-summary.css"
+  ],
+  "anatomy": [
+    {
+      "part": "jn-summary",
+      "role": "<p>, one line that wraps."
+    },
+    {
+      "part": "jn-summary__item",
+      "role": "A count and its label."
+    },
+    {
+      "part": "jn-summary__count",
+      "role": "The number, bold, tabular figures."
+    },
+    {
+      "part": "jn-summary__note",
+      "role": "A last remark, e.g. the time left."
+    }
+  ],
+  "props": [
+    {
+      "name": "items",
+      "type": "{ count, label }[]",
+      "default": "[]",
+      "description": "Counts in reading order."
+    },
+    {
+      "name": "note",
+      "type": "string",
+      "description": "A remark at the end."
+    }
+  ],
+  "states": [],
+  "a11y": [
+    "Plain text, not a live region: a line that changes every second would interrupt. Announce finished items with StatusMessage instead.",
+    "The separators are CSS content with empty alternative text, so they are not read."
+  ],
+  "rules": [
+    {
+      "text": "Counts in tabular figures, so the line doesn't jump.",
+      "sources": [
+        "lexikon-tabular-numbers",
+        "mdn-font-variant-numeric"
+      ]
+    },
+    {
+      "text": "Do not make a line that changes constantly a live region; announce only results.",
+      "sources": [
+        "wcag-status-messages"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "pairs-with",
+      "target": "status-message",
+      "note": "The summary shows the state, the message announces a result."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Queue",
+      "props": {
+        "items": [
+          {
+            "count": 3,
+            "label": "running"
+          },
+          {
+            "count": 12,
+            "label": "waiting"
+          },
+          {
+            "count": 1,
+            "label": "failed"
+          }
+        ],
+        "note": "about 4 min left"
+      },
+      "html": "<p class=\"jn-summary\"><span class=\"jn-summary__item\"><span class=\"jn-summary__count\">3</span> running</span><span class=\"jn-summary__item\"><span class=\"jn-summary__count\">12</span> waiting</span><span class=\"jn-summary__item\"><span class=\"jn-summary__count\">1</span> failed</span><span class=\"jn-summary__note\">about 4 min left</span></p>"
+    }
+  ]
+}

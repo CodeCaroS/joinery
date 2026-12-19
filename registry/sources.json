@@ -1024,5 +1024,25 @@
     "kind": "docs",
     "title": "Android Developers: Chip (Jetpack Compose)",
     "url": "https://developer.android.com/develop/ui/compose/components/chip"
+  },
+  "wcag-bypass-blocks": {
+    "kind": "standard",
+    "title": "WCAG 2.2 SC 2.4.1 Bypass Blocks",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html"
+  },
+  "apg-landmarks": {
+    "kind": "docs",
+    "title": "WAI-ARIA APG: Landmark Regions",
+    "url": "https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/"
+  },
+  "webaim-skipnav": {
+    "kind": "docs",
+    "title": "WebAIM: \"Skip Navigation\" Links",
+    "url": "https://webaim.org/techniques/skipnav/"
+  },
+  "wcag-headings-labels": {
+    "kind": "standard",
+    "title": "WCAG 2.2 SC 2.4.6 Headings and Labels",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html"
   }
 }

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.23.0
+
+The rest of what unsaid needs (closes #67, #68, #71).
+
+- `AppBar`: the page's banner with the app name, up to a few destinations (the current one marked as the page) and room for a ThemeSwitch; starts with a `SkipLink`.
+- `SkipLink`: "Skip to content", off screen until it gets focus, then the first thing on the page.
+- `ListRow`, `ListGroup`, `ListSummary`: queue-like lists. A row says its state in a word, names its progress bar after the item and keeps errors and hints next to it; a group has a heading with its count and can show only the first few; the summary line counts states, with separators that are not read. New optional registry field `parent` (`"ul"` for ListRow) for components that only live inside another element.
+- `Timeline`: parallel lanes on one time axis (said and shown). Every event is a button that says its time range and reports `seek` with its start; overlapping events stack, short ones keep the minimum target size, lanes differ in fill and edge, not only in color. Layout is shared by `behaviors/timeline.js` and the Python helpers, so all five renderers give the same HTML; `enhance.js` places the blocks and fires `joinery:seek`.
+- Color foundation summary names all five themes.
+
 ## 0.22.0
 
 Docs site and logo (closes #77, #78).

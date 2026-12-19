@@ -1,0 +1,131 @@
+{
+  "id": "list-group",
+  "kind": "component",
+  "name": "ListGroup",
+  "status": "stable",
+  "summary": "A heading with the number of items, the rows under it, and a link to all of them when only some are shown.",
+  "whenToUse": "Long lists split by state or date (running, waiting, done), where each part needs a name and a count.",
+  "whenNotToUse": "A short list of one kind: the rows alone are enough.",
+  "css": [
+    "components/list-group.css"
+  ],
+  "anatomy": [
+    {
+      "part": "jn-group",
+      "role": "<section> around heading, list and link."
+    },
+    {
+      "part": "jn-group__title",
+      "role": "Heading, level 2 to 4, with the count."
+    },
+    {
+      "part": "jn-group__count",
+      "role": "Number of items, quiet, in tabular figures."
+    },
+    {
+      "part": "jn-group__list",
+      "role": "<ul> of ListRows."
+    },
+    {
+      "part": "jn-group__more",
+      "role": "Link to the whole group, with the count: \"Show all 24\"."
+    }
+  ],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "description": "Name of the group."
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "description": "Number of items in the whole group, not only the shown ones."
+    },
+    {
+      "name": "level",
+      "type": "2 | 3 | 4",
+      "default": "2",
+      "description": "Heading level, to fit the page outline."
+    },
+    {
+      "name": "moreHref",
+      "type": "string",
+      "description": "Where all items are; shows the link."
+    },
+    {
+      "name": "moreLabel",
+      "type": "string",
+      "default": "\"Show all\"",
+      "description": "Text of the link; the count is added."
+    },
+    {
+      "name": "children / default slot",
+      "type": "ListRow",
+      "description": "The rows."
+    }
+  ],
+  "states": [
+    "hover",
+    "focus-visible"
+  ],
+  "a11y": [
+    "A real heading, so heading navigation jumps between groups.",
+    "The count is part of the heading text.",
+    "The link says how many it leads to."
+  ],
+  "rules": [
+    {
+      "text": "Name each group with a heading that says what is in it.",
+      "sources": [
+        "wcag-headings-labels",
+        "wcag-info-relationships"
+      ]
+    },
+    {
+      "text": "Show counts in tabular figures, so they don't jump as they change.",
+      "sources": [
+        "lexikon-tabular-numbers",
+        "mdn-font-variant-numeric"
+      ]
+    },
+    {
+      "text": "When only part of a group is shown, say how many there are in the link to the rest.",
+      "sources": [
+        "wcag-headings-labels"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "contains",
+      "target": "list-row",
+      "note": "The rows of the group."
+    },
+    {
+      "type": "pairs-with",
+      "target": "list-summary",
+      "note": "The summary above all groups, the counts per group in the headings."
+    },
+    {
+      "type": "alternative-to",
+      "target": "load-more",
+      "note": "LoadMore extends the list in place, the link leads to a page with all of it."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Waiting, partly shown",
+      "props": {
+        "title": "Waiting",
+        "count": 24,
+        "moreHref": "/queue?state=waiting"
+      },
+      "child": {
+        "tag": "li",
+        "text": "Recipe video"
+      },
+      "html": "<section class=\"jn-group\"><h2 class=\"jn-group__title\">Waiting <span class=\"jn-group__count\">24</span></h2><ul class=\"jn-group__list\"><li>Recipe video</li></ul><a class=\"jn-group__more\" href=\"/queue?state=waiting\">Show all 24</a></section>"
+    }
+  ]
+}

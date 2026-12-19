@@ -27,6 +27,7 @@ flowchart LR
   end
   subgraph components
     active_filters[ActiveFilters]
+    app_bar[AppBar]
     badge[Badge]
     bottom_bar[BottomBar]
     bottom_sheet[BottomSheet]
@@ -46,6 +47,9 @@ flowchart LR
     filter_bar[FilterBar]
     filter_chips[FilterChips]
     hold_button[HoldButton]
+    list_group[ListGroup]
+    list_row[ListRow]
+    list_summary[ListSummary]
     load_more[LoadMore]
     mark[Mark]
     nav_rail[NavRail]
@@ -55,11 +59,13 @@ flowchart LR
     segmented_control[SegmentedControl]
     select[Select]
     skeleton[Skeleton]
+    skip_link[SkipLink]
     stat_tile[StatTile]
     status_message[StatusMessage]
     status_tag[StatusTag]
     text_field[TextField]
     theme_switch[ThemeSwitch]
+    timeline[Timeline]
     toast[Toast]
     toggle_switch[ToggleSwitch]
     tooltip[Tooltip]
@@ -106,6 +112,9 @@ flowchart LR
   security -- constrains --> progress_line
   security -- constrains --> hold_button
   active_filters -- pairs-with --> filter_chips
+  app_bar -- contains --> skip_link
+  app_bar -- pairs-with --> theme_switch
+  app_bar -- alternative-to --> nav_rail
   badge -- pairs-with --> nav_rail
   badge -- alternative-to --> status_tag
   bottom_bar -- implements --> thumb_zone
@@ -149,6 +158,14 @@ flowchart LR
   hold_button -- extends --> button
   hold_button -- implements --> hold_to_confirm
   hold_button -- alternative-to --> dialog
+  list_group -- contains --> list_row
+  list_group -- pairs-with --> list_summary
+  list_group -- alternative-to --> load_more
+  list_row -- contains --> status_tag
+  list_row -- contains --> progress_line
+  list_row -- pairs-with --> button
+  list_row -- alternative-to --> card
+  list_summary -- pairs-with --> status_message
   load_more -- implements --> long_lists
   load_more -- contains --> button
   nav_rail -- implements --> navigation_rail
@@ -166,6 +183,8 @@ flowchart LR
   status_tag -- pairs-with --> progress_line
   text_field -- pairs-with --> button
   theme_switch -- contains --> segmented_control
+  timeline -- pairs-with --> mark
+  timeline -- alternative-to --> list_row
   toast -- alternative-to --> undo_toast
   toggle_switch -- alternative-to --> segmented_control
   toggle_switch -- pairs-with --> text_field
@@ -210,6 +229,11 @@ flowchart LR
   active_filters -.-> sizing
   active_filters -.-> space
   active_filters -.-> typography
+  app_bar -.-> color
+  app_bar -.-> radius
+  app_bar -.-> sizing
+  app_bar -.-> space
+  app_bar -.-> typography
   badge -.-> color
   badge -.-> radius
   badge -.-> space
@@ -308,6 +332,16 @@ flowchart LR
   hold_button -.-> sizing
   hold_button -.-> space
   hold_button -.-> typography
+  list_group -.-> color
+  list_group -.-> sizing
+  list_group -.-> space
+  list_group -.-> typography
+  list_row -.-> color
+  list_row -.-> space
+  list_row -.-> typography
+  list_summary -.-> color
+  list_summary -.-> space
+  list_summary -.-> typography
   load_more -.-> color
   load_more -.-> motion
   load_more -.-> radius
@@ -351,6 +385,10 @@ flowchart LR
   skeleton -.-> color
   skeleton -.-> radius
   skeleton -.-> space
+  skip_link -.-> color
+  skip_link -.-> radius
+  skip_link -.-> space
+  skip_link -.-> typography
   stat_tile -.-> color
   stat_tile -.-> sizing
   stat_tile -.-> space
@@ -370,6 +408,11 @@ flowchart LR
   text_field -.-> space
   text_field -.-> typography
   theme_switch -.-> space
+  timeline -.-> color
+  timeline -.-> radius
+  timeline -.-> sizing
+  timeline -.-> space
+  timeline -.-> typography
   toast -.-> color
   toast -.-> focus
   toast -.-> motion
@@ -438,6 +481,9 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [Security](elements/security.md) | constrains | [ProgressLine](elements/progress-line.md) | Value through the CSSOM and attr(), no style attribute. |
 | [Security](elements/security.md) | constrains | [HoldButton](elements/hold-button.md) | Duration through the CSSOM. |
 | [ActiveFilters](elements/active-filters.md) | pairs-with | [FilterChips](elements/filter-chips.md) | FilterChips set filters; ActiveFilters shows and removes them. |
+| [AppBar](elements/app-bar.md) | contains | [SkipLink](elements/skip-link.md) | The skip link comes first in the header. |
+| [AppBar](elements/app-bar.md) | pairs-with | [ThemeSwitch](elements/theme-switch.md) | Usually at the end of the bar. |
+| [AppBar](elements/app-bar.md) | alternative-to | [NavRail](elements/nav-rail.md) | The rail for many destinations or app-like layouts, the bar for a few. |
 | [Badge](elements/badge.md) | pairs-with | [NavRail](elements/nav-rail.md) | A count on a destination, inside the item's label. |
 | [Badge](elements/badge.md) | alternative-to | [StatusTag](elements/status-tag.md) | StatusTag names a state that changes; Badge counts things. |
 | [BottomBar](elements/bottom-bar.md) | implements | [Thumb zone](elements/thumb-zone.md) |  |
@@ -481,6 +527,14 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [HoldButton](elements/hold-button.md) | extends | [Button](elements/button.md) | Uses the danger variant of Button and adds the hold behavior. |
 | [HoldButton](elements/hold-button.md) | implements | [Hold to confirm](elements/hold-to-confirm.md) |  |
 | [HoldButton](elements/hold-button.md) | alternative-to | [Dialog](elements/dialog.md) | A confirmation dialog interrupts everyone who triggers the action; holding only asks for a deliberate gesture. Use the dialog when the user must read something before deciding. |
+| [ListGroup](elements/list-group.md) | contains | [ListRow](elements/list-row.md) | The rows of the group. |
+| [ListGroup](elements/list-group.md) | pairs-with | [ListSummary](elements/list-summary.md) | The summary above all groups, the counts per group in the headings. |
+| [ListGroup](elements/list-group.md) | alternative-to | [LoadMore](elements/load-more.md) | LoadMore extends the list in place, the link leads to a page with all of it. |
+| [ListRow](elements/list-row.md) | contains | [StatusTag](elements/status-tag.md) | Same classes as StatusTag for the state. |
+| [ListRow](elements/list-row.md) | contains | [ProgressLine](elements/progress-line.md) | While the item runs. |
+| [ListRow](elements/list-row.md) | pairs-with | [Button](elements/button.md) | Small Buttons as row actions. |
+| [ListRow](elements/list-row.md) | alternative-to | [Card](elements/card.md) | Card when people pick by picture, ListRow when they watch states. |
+| [ListSummary](elements/list-summary.md) | pairs-with | [StatusMessage](elements/status-message.md) | The summary shows the state, the message announces a result. |
 | [LoadMore](elements/load-more.md) | implements | [Long lists](elements/long-lists.md) | The load-more way; the feed variant adds role=feed and aria-busy on the list. |
 | [LoadMore](elements/load-more.md) | contains | [Button](elements/button.md) | A secondary Button with the loading state. |
 | [NavRail](elements/nav-rail.md) | implements | [Navigation rail](elements/navigation-rail.md) |  |
@@ -498,6 +552,8 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [StatusTag](elements/status-tag.md) | pairs-with | [ProgressLine](elements/progress-line.md) | The tag names the state of one item; the line shows progress of the whole set. |
 | [TextField](elements/text-field.md) | pairs-with | [Button](elements/button.md) | The submit button sits below the last field, left aligned with it. |
 | [ThemeSwitch](elements/theme-switch.md) | contains | [SegmentedControl](elements/segmented-control.md) | One for the color mode, one for the theme. |
+| [Timeline](elements/timeline.md) | pairs-with | [Mark](elements/mark.md) | The marker lane uses the same highlighter color as Mark. |
+| [Timeline](elements/timeline.md) | alternative-to | [ListRow](elements/list-row.md) | A list when the order matters more than how events overlap in time. |
 | [Toast](elements/toast.md) | alternative-to | [UndoToast](elements/undo-toast.md) | UndoToast when the action can be taken back; Toast when there is nothing to undo. |
 | [ToggleSwitch](elements/toggle-switch.md) | alternative-to | [SegmentedControl](elements/segmented-control.md) | SegmentedControl when both states need a name of their own (plain / blue); a switch for on and off. |
 | [ToggleSwitch](elements/toggle-switch.md) | pairs-with | [TextField](elements/text-field.md) | In settings: switches act at once, text fields often need Save; keep the two groups apart. |
@@ -544,6 +600,7 @@ Which component uses which foundation, and through how many tokens.
 | Component | Accessibility | Anti-patterns | Color | Elevation and surfaces | Focus | Icons | Keyboard and access | Layout and viewport | Motion | Radius | Security | Sizing | Space | Typography |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | [ActiveFilters](elements/active-filters.md) |  |  | 5 |  |  |  |  |  | 4 | 2 |  | 3 | 3 | 4 |
+| [AppBar](elements/app-bar.md) |  |  | 5 |  |  |  |  |  |  | 1 |  | 1 | 4 | 3 |
 | [Badge](elements/badge.md) |  |  | 2 |  |  |  |  |  |  | 2 |  |  | 1 | 2 |
 | [BottomBar](elements/bottom-bar.md) |  |  | 5 |  | 1 |  |  |  |  | 1 |  | 1 | 3 | 3 |
 | [BottomSheet](elements/bottom-sheet.md) |  |  | 6 |  |  |  |  |  | 4 | 3 |  | 1 | 6 | 2 |
@@ -563,6 +620,9 @@ Which component uses which foundation, and through how many tokens.
 | [FilterBar](elements/filter-bar.md) |  |  | 2 |  |  |  |  |  |  |  |  |  | 3 | 1 |
 | [FilterChips](elements/filter-chips.md) |  |  | 5 |  |  |  |  |  | 4 | 2 |  | 3 | 3 | 4 |
 | [HoldButton](elements/hold-button.md) |  |  | 4 |  |  |  |  |  | 5 | 1 |  | 3 | 3 | 3 |
+| [ListGroup](elements/list-group.md) |  |  | 2 |  |  |  |  |  |  |  |  | 1 | 3 | 2 |
+| [ListRow](elements/list-row.md) |  |  | 3 |  |  |  |  |  |  |  |  |  | 3 | 2 |
+| [ListSummary](elements/list-summary.md) |  |  | 2 |  |  |  |  |  |  |  |  |  | 2 | 2 |
 | [LoadMore](elements/load-more.md) |  |  | 5 |  |  |  |  |  | 4 | 1 |  | 3 | 3 | 3 |
 | [Mark](elements/mark.md) |  |  | 3 |  |  |  |  |  |  | 1 |  |  |  |  |
 | [NavRail](elements/nav-rail.md) |  |  | 4 |  |  |  |  |  |  | 2 |  | 1 | 2 | 3 |
@@ -572,11 +632,13 @@ Which component uses which foundation, and through how many tokens.
 | [SegmentedControl](elements/segmented-control.md) |  |  | 4 |  |  |  |  |  | 3 | 1 |  | 1 | 2 | 2 |
 | [Select](elements/select.md) |  |  | 4 |  |  |  |  |  | 2 | 1 |  | 1 | 3 | 3 |
 | [Skeleton](elements/skeleton.md) |  |  | 1 |  |  |  |  |  |  | 2 |  |  | 1 |  |
+| [SkipLink](elements/skip-link.md) |  |  | 2 |  |  |  |  |  |  | 1 |  |  | 3 | 1 |
 | [StatTile](elements/stat-tile.md) |  |  | 2 |  |  |  |  |  |  |  |  | 1 | 2 | 4 |
 | [StatusMessage](elements/status-message.md) |  |  | 2 |  |  |  |  |  |  | 1 |  |  | 1 | 3 |
 | [StatusTag](elements/status-tag.md) |  |  | 6 |  |  |  |  |  |  | 2 |  |  | 2 | 3 |
 | [TextField](elements/text-field.md) |  |  | 4 |  |  |  |  |  | 2 | 1 |  | 1 | 3 | 3 |
 | [ThemeSwitch](elements/theme-switch.md) |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
+| [Timeline](elements/timeline.md) |  |  | 6 |  |  |  |  |  |  | 1 |  | 1 | 3 | 2 |
 | [Toast](elements/toast.md) |  |  | 2 |  | 1 |  |  |  | 3 | 2 |  | 1 | 5 | 1 |
 | [ToggleSwitch](elements/toggle-switch.md) |  |  | 4 |  |  |  |  |  | 2 | 1 |  | 2 | 3 |  |
 | [Tooltip](elements/tooltip.md) |  |  | 3 |  |  |  |  |  | 3 | 1 |  |  | 2 | 3 |

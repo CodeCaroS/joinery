@@ -198,6 +198,7 @@ ${S.map(([id, h, html]) => `<section aria-labelledby="${id}"><h2 id="${id}">${es
   (el.examples ?? []).forEach((ex, i) => {
     let html = ex.html;
     if (/^<dialog /.test(html)) html = html.replace("<dialog ", "<dialog open "); // shown in place, as in the gallery
+    if (el.parent) html = `<${el.parent}>${html}</${el.parent}>`; // a ListRow is an <li>: show it in its list
     // Example pictures point at an app's own files; here they get a plain stand-in of the same shape.
     html = html.replace(/(<img\b[^>]*?\ssrc=")(?!data:)[^"]*"/g, `$1${PLACEHOLDER}"`);
     writeFileSync(new URL(`examples/${el.id}-${i + 1}.html`, out), `${head({ title: `${el.name}: ${ex.name} · joinery preview`, depth: 1, extra: '<link rel="stylesheet" href="../assets/preview.css">' })}

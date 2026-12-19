@@ -18,6 +18,7 @@ import { createCountdown, UNDO_DURATION } from "./countdown.js";
 import { filterCommands, moveActive } from "./commands.js";
 import { readTheme, saveTheme, applyTheme, STORAGE_KEY } from "./theme-store.js";
 import { setVar } from "./css-var.js";
+import { placeTimeline } from "./timeline.js";
 import { syncPopover, onPopoverClose, isOpen } from "./popover.js";
 import { copyText, COPY_TEXTS, COPIED_MS } from "./copy.js";
 import { fill, folded, toggleValue, refocusAfterRemove, watchStickyHeight } from "./chips.js";
@@ -152,6 +153,15 @@ const ENHANCERS = {
       get: key => (key === "open" ? isOpen(panel) : undefined),
       set: (key, value) => { if (key === "open") syncPopover(panel, trigger, value); },
     };
+  },
+
+  // Timeline: places the blocks from their data-* and fires joinery:seek with an event's start.
+  ".jn-timeline": (el, c) => {
+    placeTimeline(el);
+    on(el, "click", event => {
+      const block = event.target.closest(".jn-timeline__block");
+      if (block) emit(el, "seek", Number(block.dataset.start));
+    }, c);
   },
 
   // CopyButton: the value is in data-value; texts other than the defaults in data-copied / data-failed.

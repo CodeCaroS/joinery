@@ -80,6 +80,7 @@ Source files: [react](../../packages/react/src/Card.jsx), [vue](../../packages/v
 
 - contains [Button](button.md): Actions are small Buttons.
 - pairs with [FilterBar](filter-bar.md): A FilterBar above a jn-card-grid narrows the collection.
+- is an alternative to [ListRow](list-row.md): Card when people pick by picture, ListRow when they watch states.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-soft`, `--jn-color-quiet`, `--jn-color-paper`, `--jn-color-ink`
 - uses foundation [Focus](focus.md) via `--jn-focus-width`, `--jn-focus-offset`

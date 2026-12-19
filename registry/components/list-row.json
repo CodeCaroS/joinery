@@ -1,0 +1,202 @@
+{
+  "id": "list-row",
+  "kind": "component",
+  "name": "ListRow",
+  "status": "stable",
+  "summary": "One item of a queue-like list: its state as a word, the title, where it comes from, progress while it runs, an error and a hint, and its actions.",
+  "whenToUse": "Lists of jobs, uploads, imports or tasks that each have a state and a few actions.",
+  "whenNotToUse": "Items people browse by picture (use Card) or compare by many values (use a table).",
+  "css": [
+    "components/list-row.css"
+  ],
+  "parent": "ul",
+  "anatomy": [
+    {
+      "part": "jn-row",
+      "role": "<li>; a line below separates rows."
+    },
+    {
+      "part": "jn-row__state",
+      "role": "A StatusTag: the state as a word, never color alone."
+    },
+    {
+      "part": "jn-row__body",
+      "role": "Title, source, progress, error and hint, one under the other."
+    },
+    {
+      "part": "jn-row__title",
+      "role": "The item's name; a link with href."
+    },
+    {
+      "part": "jn-row__link",
+      "role": "Link to the item's page."
+    },
+    {
+      "part": "jn-row__source",
+      "role": "Where it comes from: a URL, a file, a channel."
+    },
+    {
+      "part": "jn-row__progress",
+      "role": "A ProgressLine named after the item, while it runs."
+    },
+    {
+      "part": "jn-row__error",
+      "role": "What went wrong, in the error color and in words."
+    },
+    {
+      "part": "jn-row__hint",
+      "role": "What to do next, or a quiet detail."
+    },
+    {
+      "part": "jn-row__actions",
+      "role": "The row's buttons (children / default slot); under the text in narrow windows."
+    }
+  ],
+  "props": [
+    {
+      "name": "state",
+      "type": "\"neutral\" | \"running\" | \"failed\" | \"ok\"",
+      "default": "\"neutral\"",
+      "description": "Look of the state word."
+    },
+    {
+      "name": "stateLabel",
+      "type": "string",
+      "description": "The state in words: \"Waiting\", \"Running\", \"Failed\", \"Done\"."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "description": "Name of the item."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "description": "Makes the title a link."
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "description": "Where the item comes from."
+    },
+    {
+      "name": "progress",
+      "type": "number | null",
+      "description": "0 to 100; null while the amount is unknown; leave out for no bar."
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "description": "What went wrong."
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "description": "What to do next."
+    },
+    {
+      "name": "children / default slot",
+      "type": "content",
+      "description": "Actions, usually small Buttons."
+    }
+  ],
+  "states": [
+    "neutral",
+    "running",
+    "failed",
+    "ok"
+  ],
+  "a11y": [
+    "The state is a word, so it never depends on color.",
+    "The progress bar is named after the item, so several bars on a page can be told apart.",
+    "The error is plain text next to the item it belongs to, not only a red frame.",
+    "Rows are list items, so screen readers announce their number and position."
+  ],
+  "rules": [
+    {
+      "text": "Say the state in a word; color and the pulsing dot only add to it.",
+      "sources": [
+        "wcag-use-of-color"
+      ]
+    },
+    {
+      "text": "Put an error next to the item, in words that say what went wrong, with a hint what to do.",
+      "sources": [
+        "wcag-error-id"
+      ]
+    },
+    {
+      "text": "Name every progress bar after its item.",
+      "sources": [
+        "wcag-name-role-value"
+      ]
+    },
+    {
+      "text": "Keep rows in a list, so the structure is in the markup, not only in the layout.",
+      "sources": [
+        "wcag-info-relationships"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "contains",
+      "target": "status-tag",
+      "note": "Same classes as StatusTag for the state."
+    },
+    {
+      "type": "contains",
+      "target": "progress-line",
+      "note": "While the item runs."
+    },
+    {
+      "type": "pairs-with",
+      "target": "button",
+      "note": "Small Buttons as row actions."
+    },
+    {
+      "type": "alternative-to",
+      "target": "card",
+      "note": "Card when people pick by picture, ListRow when they watch states."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Running",
+      "props": {
+        "state": "running",
+        "stateLabel": "Running",
+        "title": "Interview, part 2",
+        "href": "/r/42",
+        "source": "tiktok.com/@codecaros",
+        "progress": 40
+      },
+      "html": "<li class=\"jn-row\"><span class=\"jn-status jn-status--running jn-row__state\">Running</span><div class=\"jn-row__body\"><p class=\"jn-row__title\"><a class=\"jn-row__link\" href=\"/r/42\">Interview, part 2</a></p><p class=\"jn-row__source\">tiktok.com/@codecaros</p><div class=\"jn-progress jn-row__progress\" role=\"progressbar\" aria-label=\"Interview, part 2: progress\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"40\"><span class=\"jn-progress__fill\"></span></div></div></li>"
+    },
+    {
+      "name": "Failed, with a hint",
+      "props": {
+        "state": "failed",
+        "stateLabel": "Failed",
+        "title": "Lecture 7",
+        "source": "lecture-7.mp4",
+        "error": "The file has no audio track.",
+        "hint": "Check the export settings, then retry."
+      },
+      "child": {
+        "tag": "button",
+        "text": "Retry"
+      },
+      "html": "<li class=\"jn-row\"><span class=\"jn-status jn-status--failed jn-row__state\">Failed</span><div class=\"jn-row__body\"><p class=\"jn-row__title\">Lecture 7</p><p class=\"jn-row__source\">lecture-7.mp4</p><p class=\"jn-row__error\">The file has no audio track.</p><p class=\"jn-row__hint\">Check the export settings, then retry.</p></div><div class=\"jn-row__actions\"><button type=\"button\">Retry</button></div></li>"
+    },
+    {
+      "name": "Waiting",
+      "props": {
+        "stateLabel": "Waiting",
+        "title": "Recipe video",
+        "source": "youtube.com"
+      },
+      "html": "<li class=\"jn-row\"><span class=\"jn-status jn-status--neutral jn-row__state\">Waiting</span><div class=\"jn-row__body\"><p class=\"jn-row__title\">Recipe video</p><p class=\"jn-row__source\">youtube.com</p></div></li>"
+    }
+  ]
+}

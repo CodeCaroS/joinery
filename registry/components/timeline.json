@@ -1,0 +1,239 @@
+{
+  "id": "timeline",
+  "kind": "component",
+  "name": "Timeline",
+  "status": "stable",
+  "summary": "Parallel lanes on one time axis, for example what a video says and what it only shows. Every event is a button that jumps to its start; overlapping events stack.",
+  "whenToUse": "Comparing a few tracks of timed events against each other: transcript and on-screen text, speakers, chapters next to markers.",
+  "whenNotToUse": "One track only, read from top to bottom (use a list of ListRows or a plain list with times); exact durations people compare as numbers (use a table).",
+  "css": [
+    "components/timeline.css"
+  ],
+  "anatomy": [
+    {
+      "part": "jn-timeline",
+      "role": "<section> named by label; the lanes, then the axis."
+    },
+    {
+      "part": "jn-timeline__lane",
+      "role": "One lane: its name on the left, its track on the right."
+    },
+    {
+      "part": "jn-timeline__name",
+      "role": "The lane's name with its swatch; this is the legend."
+    },
+    {
+      "part": "jn-timeline__swatch",
+      "role": "Sample of the lane's blocks; --marker is filled with the marker color and has a dashed edge, so lanes differ in more than color."
+    },
+    {
+      "part": "jn-timeline__track",
+      "role": "<ul> named after the lane; as many rows high as events overlap."
+    },
+    {
+      "part": "jn-timeline__event",
+      "role": "<li> placed by its start (--jn-at), length (--jn-span) and row (--jn-row)."
+    },
+    {
+      "part": "jn-timeline__block",
+      "role": "The event's button: its time range for screen readers, then its text, cut with an ellipsis when it does not fit. --marker for the marker lane."
+    },
+    {
+      "part": "jn-timeline__axis",
+      "role": "Time labels under the tracks; hidden from screen readers, since every block says its own time."
+    },
+    {
+      "part": "jn-timeline__tick",
+      "role": "One time label, in tabular figures."
+    },
+    {
+      "part": "jn-sr",
+      "role": "The block's time range (\"0:12 to 0:15\"), read before its text."
+    }
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "description": "Name of the whole timeline, e.g. \"Said and shown\"."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "description": "Length of the axis in seconds."
+    },
+    {
+      "name": "lanes",
+      "type": "{ label: string, tone?: \"plain\" | \"marker\", events: { start: number, end: number, text: string }[] }[]",
+      "description": "The lanes from top to bottom; times in seconds. Events may come in any order."
+    }
+  ],
+  "events": [
+    {
+      "name": "seek",
+      "description": "An event's button was activated; carries its start in seconds. React: onSeek, Vue: @seek, Svelte: onseek, vanilla: joinery:seek."
+    }
+  ],
+  "cssVars": [
+    {
+      "name": "row-height",
+      "description": "Height of one row of blocks; the minimum target size by default."
+    },
+    {
+      "name": "timeline-label",
+      "description": "Width of the lane name column."
+    },
+    {
+      "name": "at",
+      "description": "An event's or tick's start as a share of the duration (0 to 1), set from data-at."
+    },
+    {
+      "name": "span",
+      "description": "An event's length as a share of the duration, set from data-span."
+    },
+    {
+      "name": "row",
+      "description": "The row an event sits in (0 is the top), set from data-row."
+    },
+    {
+      "name": "rows",
+      "description": "Number of rows in a track, set from data-rows."
+    }
+  ],
+  "states": [],
+  "a11y": [
+    "Each lane is a list named after the lane, so screen readers announce it and how many events it holds.",
+    "Every block is a native button: Tab reaches it, Enter and Space activate it.",
+    "A block's name starts with its time range in words, so the position on screen is not the only way to know when it happens.",
+    "Lanes differ in fill and edge style, not only in color, and their names stand next to the swatches.",
+    "Short events still get a block of at least the minimum target size."
+  ],
+  "rules": [
+    {
+      "text": "Tell lanes apart by name and by a second cue (fill, edge), never by color alone.",
+      "sources": [
+        "wcag-use-of-color"
+      ]
+    },
+    {
+      "text": "Put the time into every block's name; the axis is only a visual aid.",
+      "sources": [
+        "wcag-info-relationships"
+      ]
+    },
+    {
+      "text": "Keep every block at least the minimum target size, also for very short events.",
+      "sources": [
+        "wcag-target-aa"
+      ]
+    },
+    {
+      "text": "Make every event reachable and usable with the keyboard.",
+      "sources": [
+        "wcag-keyboard"
+      ]
+    },
+    {
+      "text": "Set times in tabular figures, so labels on the axis do not jump in width.",
+      "sources": [
+        "lexikon-tabular-numbers",
+        "mdn-font-variant-numeric"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "pairs-with",
+      "target": "mark",
+      "note": "The marker lane uses the same highlighter color as Mark."
+    },
+    {
+      "type": "alternative-to",
+      "target": "list-row",
+      "note": "A list when the order matters more than how events overlap in time."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Said and shown",
+      "props": {
+        "label": "Said and shown",
+        "duration": 60,
+        "lanes": [
+          {
+            "label": "Said",
+            "events": [
+              {
+                "start": 0,
+                "end": 12,
+                "text": "Hello and welcome"
+              },
+              {
+                "start": 12,
+                "end": 30,
+                "text": "Three tools for tables"
+              },
+              {
+                "start": 30,
+                "end": 55,
+                "text": "How to start"
+              }
+            ]
+          },
+          {
+            "label": "Shown",
+            "tone": "marker",
+            "events": [
+              {
+                "start": 5,
+                "end": 15,
+                "text": "Price list"
+              },
+              {
+                "start": 10,
+                "end": 20,
+                "text": "Only today"
+              },
+              {
+                "start": 41,
+                "end": 42,
+                "text": "Link in bio"
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<section class=\"jn-timeline\" aria-label=\"Said and shown\"><div class=\"jn-timeline__lane\"><p class=\"jn-timeline__name\"><span class=\"jn-timeline__swatch\" aria-hidden=\"true\"></span>Said</p><ul class=\"jn-timeline__track\" aria-label=\"Said\" data-rows=\"1\"><li class=\"jn-timeline__event\" data-at=\"0\" data-span=\"0.2\" data-row=\"0\"><button type=\"button\" class=\"jn-timeline__block\" data-start=\"0\"><span class=\"jn-sr\">0:00 to 0:12: </span>Hello and welcome</button></li><li class=\"jn-timeline__event\" data-at=\"0.2\" data-span=\"0.3\" data-row=\"0\"><button type=\"button\" class=\"jn-timeline__block\" data-start=\"12\"><span class=\"jn-sr\">0:12 to 0:30: </span>Three tools for tables</button></li><li class=\"jn-timeline__event\" data-at=\"0.5\" data-span=\"0.4167\" data-row=\"0\"><button type=\"button\" class=\"jn-timeline__block\" data-start=\"30\"><span class=\"jn-sr\">0:30 to 0:55: </span>How to start</button></li></ul></div><div class=\"jn-timeline__lane\"><p class=\"jn-timeline__name\"><span class=\"jn-timeline__swatch jn-timeline__swatch--marker\" aria-hidden=\"true\"></span>Shown</p><ul class=\"jn-timeline__track\" aria-label=\"Shown\" data-rows=\"2\"><li class=\"jn-timeline__event\" data-at=\"0.0833\" data-span=\"0.1667\" data-row=\"0\"><button type=\"button\" class=\"jn-timeline__block jn-timeline__block--marker\" data-start=\"5\"><span class=\"jn-sr\">0:05 to 0:15: </span>Price list</button></li><li class=\"jn-timeline__event\" data-at=\"0.1667\" data-span=\"0.1667\" data-row=\"1\"><button type=\"button\" class=\"jn-timeline__block jn-timeline__block--marker\" data-start=\"10\"><span class=\"jn-sr\">0:10 to 0:20: </span>Only today</button></li><li class=\"jn-timeline__event\" data-at=\"0.6833\" data-span=\"0.0167\" data-row=\"0\"><button type=\"button\" class=\"jn-timeline__block jn-timeline__block--marker\" data-start=\"41\"><span class=\"jn-sr\">0:41 to 0:42: </span>Link in bio</button></li></ul></div><div class=\"jn-timeline__axis\" aria-hidden=\"true\"><span class=\"jn-timeline__tick\" data-at=\"0\">0:00</span><span class=\"jn-timeline__tick\" data-at=\"0.1667\">0:10</span><span class=\"jn-timeline__tick\" data-at=\"0.3333\">0:20</span><span class=\"jn-timeline__tick\" data-at=\"0.5\">0:30</span><span class=\"jn-timeline__tick\" data-at=\"0.6667\">0:40</span><span class=\"jn-timeline__tick\" data-at=\"0.8333\">0:50</span><span class=\"jn-timeline__tick\" data-at=\"1\">1:00</span></div></section>"
+    },
+    {
+      "name": "One lane, an hour long",
+      "props": {
+        "label": "Chapters",
+        "duration": 3725,
+        "lanes": [
+          {
+            "label": "Chapters",
+            "events": [
+              {
+                "start": 0,
+                "end": 600,
+                "text": "Intro"
+              },
+              {
+                "start": 600,
+                "end": 2400,
+                "text": "Formulas"
+              },
+              {
+                "start": 2400,
+                "end": 3725,
+                "text": "Questions"
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<section class=\"jn-timeline\" aria-label=\"Chapters\"><div class=\"jn-timeline__lane\"><p class=\"jn-timeline__name\"><span class=\"jn-timeline__swatch\" aria-hidden=\"true\"></span>Chapters</p><ul class=\"jn-timeline__track\" aria-label=\"Chapters\" data-rows=\"1\"><li class=\"jn-timeline__event\" data-at=\"0\" data-span=\"0.1611\" data-row=\"0\"><button type=\"button\" class=\"jn-timeline__block\" data-start=\"0\"><span class=\"jn-sr\">0:00 to 10:00: </span>Intro</button></li><li class=\"jn-timeline__event\" data-at=\"0.1611\" data-span=\"0.4832\" data-row=\"0\"><button type=\"button\" class=\"jn-timeline__block\" data-start=\"600\"><span class=\"jn-sr\">10:00 to 40:00: </span>Formulas</button></li><li class=\"jn-timeline__event\" data-at=\"0.6443\" data-span=\"0.3557\" data-row=\"0\"><button type=\"button\" class=\"jn-timeline__block\" data-start=\"2400\"><span class=\"jn-sr\">40:00 to 1:02:05: </span>Questions</button></li></ul></div><div class=\"jn-timeline__axis\" aria-hidden=\"true\"><span class=\"jn-timeline__tick\" data-at=\"0\">0:00</span><span class=\"jn-timeline__tick\" data-at=\"0.1611\">10:00</span><span class=\"jn-timeline__tick\" data-at=\"0.3221\">20:00</span><span class=\"jn-timeline__tick\" data-at=\"0.4832\">30:00</span><span class=\"jn-timeline__tick\" data-at=\"0.6443\">40:00</span><span class=\"jn-timeline__tick\" data-at=\"0.8054\">50:00</span><span class=\"jn-timeline__tick\" data-at=\"0.9664\">1:00:00</span></div></section>"
+    }
+  ]
+}

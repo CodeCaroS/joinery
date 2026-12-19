@@ -1,0 +1,21 @@
+{#- Timeline lanes: lanes ([{label, tone: plain | marker, events: [{start, end, text}]}]) on one time axis of
+    duration seconds. Each event is a button; behaviors/auto.js places the blocks and fires joinery:seek
+    with the start. label names the whole timeline. -#}
+{%- macro Timeline(label, duration, lanes=[], class_=none) -%}
+{%- set layout = jn_layout_timeline(duration, lanes) -%}
+<section{{ jn_attrs(kwargs, {"class": jn_cx("jn-timeline", class_), "aria-label": label}) }}>
+{%- for lane in layout.lanes -%}
+<div class="jn-timeline__lane">
+<p class="jn-timeline__name"><span class="{{ jn_cx('jn-timeline__swatch', 'jn-timeline__swatch--marker' if lane.tone == 'marker') }}" aria-hidden="true"></span>{{ lane.label }}</p>
+<ul{{ jn_attrs({"class": "jn-timeline__track", "aria-label": lane.label, "data-rows": lane.rows}) }}>
+{%- for e in lane.events -%}
+<li{{ jn_attrs({"class": "jn-timeline__event", "data-at": e.at, "data-span": e.span, "data-row": e.row}) }}><button{{ jn_attrs({"type": "button", "class": jn_cx("jn-timeline__block", "jn-timeline__block--marker" if lane.tone == "marker"), "data-start": e.start}) }}><span class="jn-sr">{{ e.label }}: </span>{{ e.text }}</button></li>
+{%- endfor -%}
+</ul>
+</div>
+{%- endfor -%}
+<div class="jn-timeline__axis" aria-hidden="true">
+{%- for t in layout.ticks %}<span{{ jn_attrs({"class": "jn-timeline__tick", "data-at": t.at}) }}>{{ t.label }}</span>{% endfor -%}
+</div>
+</section>
+{%- endmacro %}

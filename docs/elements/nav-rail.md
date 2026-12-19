@@ -65,6 +65,7 @@ Source files: [react](../../packages/react/src/NavRail.jsx), [vue](../../package
 - is constrained by [Keyboard and access](keyboard.md): Plain links in reading order; the current one has aria-current="page".
 - is constrained by [Layout and viewport](layout.md): Rail from medium windows up.
 - is constrained by [Security](security.md): safeHref() on every destination.
+- is an alternative to [AppBar](app-bar.md): The rail for many destinations or app-like layouts, the bar for a few.
 - pairs with [Badge](badge.md): A count on a destination, inside the item's label.
 - is an alternative to [BottomBar](bottom-bar.md): Same destinations; the window size decides.
 - pairs with [Breadcrumbs](breadcrumbs.md): The rail shows the top level, breadcrumbs the way down from it.

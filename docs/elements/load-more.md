@@ -66,6 +66,7 @@ Source files: [react](../../packages/react/src/LoadMore.jsx), [vue](../../packag
 
 ## Relations
 
+- is an alternative to [ListGroup](list-group.md): LoadMore extends the list in place, the link leads to a page with all of it.
 - implements [Long lists](long-lists.md): The load-more way; the feed variant adds role=feed and aria-busy on the list.
 - contains [Button](button.md): A secondary Button with the loading state.
 - is an alternative to [Pagination](pagination.md): Pages to find and compare; LoadMore to keep reading.

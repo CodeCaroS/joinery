@@ -266,6 +266,24 @@ export const steps = [
     expect(current?.textContent.trim()).toBe(text);
     expect(current.closest("a")).toBe(null);
   }],
+  [/^the link "(.+)" leads to "(.+)"$/, async (w, name, href) => { expect(el(w, "link", name).getAttribute("href")).toBe(href); }],
+  [/^the first link is "(.+)"$/, async (w, name) => { expect(w.mounted.target.querySelector("a")?.textContent.trim()).toBe(name); }],
+  // On screen: the element's box overlaps the viewport. A skip link waits off screen until it is focused.
+  [/^the link "(.+)" is (on|off) screen$/, async (w, name, where) => {
+    await expect.poll(() => {
+      const r = el(w, "link", name).getBoundingClientRect();
+      return r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
+    }).toBe(where === "on");
+  }],
+  [/^the list "(.+)" has (\d+) items?$/, async (w, name, n) => { expect(el(w, "list", name).querySelectorAll(":scope > li")).toHaveLength(Number(n)); }],
+  // Placement on the time axis: compares the rendered boxes, so it checks the CSS variables set from data-*.
+  [/^the button "(.+)" sits (below|beside) the button "(.+)"$/, async (w, a, where, b) => {
+    await expect.poll(() => {
+      const ra = el(w, "button", a).getBoundingClientRect(), rb = el(w, "button", b).getBoundingClientRect();
+      return where === "below" ? ra.top >= rb.bottom - 1 : Math.abs(ra.top - rb.top) < 1 && ra.left >= rb.right - 1;
+    }).toBe(true);
+  }],
+  [/^there is a banner$/, async w => { expect(w.mounted.target.querySelector("header")).not.toBe(null); }],
   [/^no other link is marked as the current page$/, async w => {
     expect(w.mounted.target.querySelectorAll("[aria-current]")).toHaveLength(1);
   }],

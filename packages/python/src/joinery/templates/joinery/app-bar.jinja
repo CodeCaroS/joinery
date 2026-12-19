@@ -1,0 +1,20 @@
+{#- App bar: the page header with a skip link, the name linking home (logo: HTML, decorative), the main
+    navigation (items: [{href, label, current?}]) and the caller's tools at the end. skipTo: id of the
+    main content, none for no skip link. -#}
+{%- from "joinery/skip-link.jinja" import SkipLink -%}
+{%- macro AppBar(title, home="/", logo=none, items=[], navLabel="Main", skipTo="main", skipLabel="Skip to content", class_=none) -%}
+<header{{ jn_attrs(kwargs, {"class": jn_cx("jn-appbar", class_)}) }}>
+{%- if skipTo %}{{ SkipLink(target=skipTo, label=skipLabel) }}{% endif -%}
+<a{{ jn_attrs({"class": "jn-appbar__home", "href": jn_safe_href(home)}) }}>
+{%- if logo %}<span class="jn-appbar__logo" aria-hidden="true">{{ logo }}</span>{% endif -%}
+<span class="jn-appbar__title">{{ title }}</span></a>
+{%- if items -%}
+<nav class="jn-appbar__nav" aria-label="{{ navLabel }}"><ul class="jn-appbar__list">
+{%- for item in items -%}
+<li><a{{ jn_attrs({"class": "jn-appbar__item", "href": jn_safe_href(item.href), "aria-current": "page" if item.current else none}) }}>{{ item.label }}</a></li>
+{%- endfor -%}
+</ul></nav>
+{%- endif -%}
+{%- if caller %}<div class="jn-appbar__end">{{ caller() }}</div>{% endif -%}
+</header>
+{%- endmacro %}

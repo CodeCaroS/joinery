@@ -1,0 +1,16 @@
+{#- List row (an <li>): state word, title (a link with href), source line, progress, error, hint, actions (caller).
+    state: neutral | running | failed | ok. progress: 0 to 100, none while the amount is unknown, or left out. -#}
+{%- from "joinery/progress-line.jinja" import ProgressLine -%}
+{%- macro ListRow(stateLabel, title, state="neutral", href=none, source=none, progress=false, error=none, hint=none, class_=none) -%}
+<li{{ jn_attrs(kwargs, {"class": jn_cx("jn-row", class_)}) }}>
+<span class="jn-status jn-status--{{ state }} jn-row__state">{{ stateLabel }}</span>
+<div class="jn-row__body">
+<p class="jn-row__title">{% if href %}<a{{ jn_attrs({"class": "jn-row__link", "href": jn_safe_href(href)}) }}>{{ title }}</a>{% else %}{{ title }}{% endif %}</p>
+{%- if source %}<p class="jn-row__source">{{ source }}</p>{% endif -%}
+{%- if progress is not false %}{{ ProgressLine(label=title ~ ": progress", value=progress, class_="jn-row__progress") }}{% endif -%}
+{%- if error %}<p class="jn-row__error">{{ error }}</p>{% endif -%}
+{%- if hint %}<p class="jn-row__hint">{{ hint }}</p>{% endif -%}
+</div>
+{%- if caller %}<div class="jn-row__actions">{{ caller() }}</div>{% endif -%}
+</li>
+{%- endmacro %}

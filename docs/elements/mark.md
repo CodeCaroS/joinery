@@ -51,6 +51,7 @@ Source files: [react](../../packages/react/src/Mark.jsx), [vue](../../packages/v
 ## Relations
 
 - pairs with [StatTile](stat-tile.md): A flagged tile uses the marker color as its bottom edge: the same meaning as Mark, so never flag a tile and mark text on the same screen for different reasons.
+- pairs with [Timeline](timeline.md): The marker lane uses the same highlighter color as Mark.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-marker`, `--jn-color-marker-text`, `--jn-color-marker-edge`
 - uses foundation [Radius](radius.md) via `--jn-radius-s`

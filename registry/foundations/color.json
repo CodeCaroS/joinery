@@ -1,6 +1,6 @@
 {
   "id": "color", "kind": "foundation", "name": "Color",
-  "summary": "Two themes, plain and blue, each with a light and a dark side. The page stays white or neutral dark; color is spent on meaning, not decoration.",
+  "summary": "Five built-in themes (plain, blue, contrast, csv, pencil) and your own, each with a light and a dark side. The page stays white or neutral dark; color is spent on meaning, not decoration.",
   "tokenGroups": ["color"],
   "rules": [
     { "text": "One accent, and it means one thing. In plain it is the yellow marker; nothing else is yellow.", "sources": ["unsaid-ui", "impeccable"] },

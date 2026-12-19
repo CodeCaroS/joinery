@@ -1,0 +1,7 @@
+{#- List summary: counts for a whole list. items: [{count, label}]; note: e.g. "about 4 min left". -#}
+{%- macro ListSummary(items=[], note=none, class_=none) -%}
+<p{{ jn_attrs(kwargs, {"class": jn_cx("jn-summary", class_)}) }}>
+{%- for item in items %}<span class="jn-summary__item"><span class="jn-summary__count">{{ item.count }}</span> {{ item.label }}</span>{% endfor -%}
+{%- if note %}<span class="jn-summary__note">{{ note }}</span>{% endif -%}
+</p>
+{%- endmacro %}

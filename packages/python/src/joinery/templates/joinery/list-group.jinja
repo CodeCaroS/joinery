@@ -1,0 +1,10 @@
+{#- List group: heading (level 2 to 4) with the number of items, the rows (caller: ListRow), and with moreHref a
+    link to all of them when only some are shown. -#}
+{%- macro ListGroup(title, count=none, level=2, moreHref=none, moreLabel="Show all", class_=none) -%}
+{%- set h = "h" ~ ([2, level|int(2), 4] | sort)[1] -%}
+<section{{ jn_attrs(kwargs, {"class": jn_cx("jn-group", class_)}) }}>
+<{{ h }} class="jn-group__title">{{ title }} {% if count is not none %}<span class="jn-group__count">{{ count }}</span>{% endif %}</{{ h }}>
+<ul class="jn-group__list">{{ caller() if caller else "" }}</ul>
+{%- if moreHref %}<a{{ jn_attrs({"class": "jn-group__more", "href": jn_safe_href(moreHref)}) }}>{{ moreLabel ~ " " ~ count if count is not none else moreLabel }}</a>{% endif -%}
+</section>
+{%- endmacro %}

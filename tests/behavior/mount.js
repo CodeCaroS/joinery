@@ -27,6 +27,7 @@ export const decisions = (record, close) => ({
   onDecide: ids => record("decide", ids.join(", ")),
   onCopy: value => record("copy", value),
   onClear: () => record("clear"),
+  onSeek: start => record("seek", start),
 });
 
 // An example's child is text or one element ({ tag, text }), e.g. the button a Tooltip describes.
@@ -94,7 +95,7 @@ function mountVue(name, { props, text, child }, record, target) {
 
 // Jinja: the HTML comes from the macros (rendered in Node by jinja-setup.js), the behavior from
 // enhance() in @codecaros/joinery-core/behaviors/enhance.js, the events from "joinery:<name>".
-const EVENTS = ["click", "confirm", "change", "close", "cancel", "run", "add", "retry", "remove", "more", "undo", "expire", "decide", "copy", "clear"];
+const EVENTS = ["click", "confirm", "change", "close", "cancel", "run", "add", "retry", "remove", "more", "undo", "expire", "decide", "copy", "clear", "seek"];
 function mountJinja(name, example, record, target) {
   const html = inject("jinja")[jinjaKey(name, example)];
   if (html === undefined) throw new Error(`no Jinja rendering for ${name}; is it mounted by a "Given the ${name} with:" step?`);
@@ -126,8 +127,12 @@ function mountJinja(name, example, record, target) {
 
 export const FRAMEWORKS = { react: mountReact, vue: mountVue, svelte: mountSvelte, jinja: mountJinja };
 
+// Components that only make sense inside another element (a ListRow is an <li>) declare it as "parent".
+const PARENTS = Object.fromEntries(Object.values(import.meta.glob("../../registry/components/*.json", { import: "default", eager: true }))
+  .filter(el => el.parent).map(el => [el.name, el.parent]));
+
 export async function mountComponent(framework, name, example) {
-  const target = document.createElement("div");
+  const target = document.createElement(PARENTS[name] ?? "div");
   document.body.append(target);
   const events = [];
   const record = (type, value) => events.push({ type, value });

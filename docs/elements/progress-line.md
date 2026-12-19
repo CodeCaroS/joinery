@@ -57,6 +57,7 @@ Source files: [react](../../packages/react/src/ProgressLine.jsx), [vue](../../pa
 
 - is constrained by [Security](security.md): Value through the CSSOM and attr(), no style attribute.
 - is used inside [FileUpload](file-upload.md): One per uploading file, named by the file name.
+- is used inside [ListRow](list-row.md): While the item runs.
 - is an alternative to [Skeleton](skeleton.md): Skeleton for the first load of a known layout, the line for work in progress.
 - pairs with [StatusTag](status-tag.md): The tag names the state of one item; the line shows progress of the whole set.
 - is constrained by [Instant feedback](instant-feedback.md): The line is the loading signal; no spinners.
