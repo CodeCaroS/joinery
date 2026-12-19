@@ -1,0 +1,26 @@
+{#- Menu: a button that opens a list of actions, or with context=true a context menu on the call block.
+    items: {value, label, shortcut?, danger?, disabled?}, {separator: true} or {group, items}.
+    joinery.js adds the keyboard, the pointer position and the joinery:select event. -#}
+{%- macro _menu_entry(item, apple) -%}
+{%- if item.separator -%}<div class="jn-menu__separator" role="separator"></div>
+{%- else -%}<button{{ jn_attrs({"type": "button", "class": jn_cx("jn-menu__item", "jn-menu__item--danger" if item.danger else none), "role": "menuitem", "tabindex": "-1",
+  "data-value": item.value, "aria-disabled": "true" if item.disabled else none,
+  "aria-keyshortcuts": jn_aria_key_shortcuts(item.shortcut, apple) if item.shortcut else none}) }}><span class="jn-menu__label">{{ item.label }}</span>
+{%- if item.shortcut %}<kbd class="jn-kbd" aria-hidden="true">{{ jn_format_shortcut(item.shortcut, apple) }}</kbd>{% endif %}</button>
+{%- endif -%}
+{%- endmacro -%}
+{%- macro Menu(id, label, items=[], variant="secondary", context=false, apple=false, class_=none) -%}
+<div{{ jn_attrs(kwargs, {"class": jn_cx("jn-menu", "jn-menu--context" if context else none, class_)}) }}>
+{%- if context -%}<div class="jn-menu__area">{{ caller() if caller else "" }}</div>
+{%- else -%}<button type="button" class="jn-button jn-button--{{ variant }} jn-menu__button" popovertarget="{{ id }}" aria-haspopup="menu" aria-expanded="false" aria-controls="{{ id }}"><span class="jn-button__label">{{ label }}</span></button>
+{%- endif -%}
+<div id="{{ id }}" class="jn-menu__list" role="menu" aria-label="{{ label }}" popover="auto">
+{%- for item in items -%}
+{%- if item.group -%}<div class="jn-menu__group" role="group" aria-labelledby="{{ id }}-g{{ loop.index0 }}"><div class="jn-menu__heading" id="{{ id }}-g{{ loop.index0 }}" role="presentation">{{ item.group }}</div>
+{%- for child in item["items"] %}{{ _menu_entry(child, apple) }}{% endfor -%}
+</div>
+{%- else %}{{ _menu_entry(item, apple) }}{% endif -%}
+{%- endfor -%}
+</div>
+</div>
+{%- endmacro %}

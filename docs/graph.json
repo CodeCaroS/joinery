@@ -5714,6 +5714,295 @@
       ]
     },
     {
+      "id": "menu",
+      "kind": "component",
+      "name": "Menu",
+      "status": "stable",
+      "summary": "A button that opens a list of actions (APG menu button) with groups, separators, shortcuts and destructive items; the same list as a context menu on a right click or a long press.",
+      "whenToUse": "A few actions on one thing that don't need room on the screen all the time: rename, duplicate, delete, export.",
+      "whenNotToUse": "Picking a value that stays shown (Select), searching and running many commands (CommandMenu), site navigation (AppBar, NavRail), or the only way to reach an action (a context menu is hidden).",
+      "css": [
+        "components/button.css",
+        "components/menu.css"
+      ],
+      "behavior": "packages/core/behaviors/menu.js",
+      "anatomy": [
+        {
+          "part": "jn-menu",
+          "role": "Wrapper with display: contents; holds the button (or the area) and the list."
+        },
+        {
+          "part": "jn-menu--context",
+          "role": "Context menu: the list opens at the pointer in the area, there is no button."
+        },
+        {
+          "part": "jn-menu__button",
+          "role": "A Button with popovertarget, aria-haspopup=menu and aria-expanded."
+        },
+        {
+          "part": "jn-menu__area",
+          "role": "Context menu only: the content a right click or a long press opens the menu on."
+        },
+        {
+          "part": "jn-menu__list",
+          "role": "<div role=\"menu\" popover=\"auto\"> named by label; in the top layer while open."
+        },
+        {
+          "part": "jn-menu__item",
+          "role": "A button with role=menuitem and tabindex=-1; data-value is what select reports."
+        },
+        {
+          "part": "jn-menu__item--danger",
+          "role": "A destructive item, in the error color."
+        },
+        {
+          "part": "jn-menu__label",
+          "role": "The item's text; typeahead matches its first letter."
+        },
+        {
+          "part": "jn-kbd",
+          "role": "The item's shortcut, hidden from screen readers (aria-keyshortcuts says it)."
+        },
+        {
+          "part": "jn-menu__group",
+          "role": "role=group, named by its heading."
+        },
+        {
+          "part": "jn-menu__heading",
+          "role": "The group's small visible name."
+        },
+        {
+          "part": "jn-menu__separator",
+          "role": "role=separator: a thin line between items."
+        }
+      ],
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Required; the list's id, which the button points at."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "The button's text and the menu's accessible name."
+        },
+        {
+          "name": "items",
+          "type": "array",
+          "description": "{ value, label, shortcut?, danger?, disabled? }, { separator: true } or { group: \"Label\", items: [...] }. shortcut is written with Mod; a disabled item stays visible, greyed, and is skipped."
+        },
+        {
+          "name": "variant",
+          "type": "string",
+          "default": "\"secondary\"",
+          "description": "The button's variant."
+        },
+        {
+          "name": "context",
+          "type": "boolean",
+          "default": "false",
+          "description": "A context menu on the children instead of a button."
+        },
+        {
+          "name": "apple",
+          "type": "boolean",
+          "description": "Mac signs for shortcuts; in the browser it is detected, on the server say it."
+        },
+        {
+          "name": "children / default slot",
+          "type": "content",
+          "description": "Context menu only: the area it opens on."
+        }
+      ],
+      "events": [
+        {
+          "name": "select",
+          "description": "An item was picked; gets its value. React: onSelect, Vue: @select, Svelte: onselect, joinery.js: joinery:select."
+        }
+      ],
+      "states": [
+        "open",
+        "closed",
+        "item focused",
+        "item disabled"
+      ],
+      "a11y": [
+        "Enter, Space or ArrowDown on the button opens it with focus on the first item, ArrowUp on the last.",
+        "ArrowUp/ArrowDown move and wrap, Home/End jump, a letter moves to the next item that starts with it.",
+        "Escape closes it and focus goes back to the button (or to where it was, for a context menu); Tab closes it.",
+        "The button says aria-haspopup=menu and aria-expanded; a shortcut is aria-keyshortcuts on its item, the visible kbd is hidden from screen readers.",
+        "A context menu also opens with the keyboard's context-menu key or Shift+F10, at the area's corner."
+      ],
+      "rules": [
+        {
+          "text": "A button with aria-haspopup=menu opens a role=menu of menuitems; Enter, Space and ArrowDown focus the first item, ArrowUp the last, Escape gives focus back to the button.",
+          "sources": [
+            "apg-menu-button",
+            "apg-menu"
+          ]
+        },
+        {
+          "text": "Inside the menu, arrow keys wrap, Home and End jump, a printable character moves to the next item starting with it; groups use role=group and separators role=separator.",
+          "sources": [
+            "apg-menu"
+          ]
+        },
+        {
+          "text": "Show unavailable items greyed instead of removing them, so the list keeps its shape.",
+          "sources": [
+            "lexikon-dropdown"
+          ]
+        },
+        {
+          "text": "A context menu is hidden: every action in it must also be reachable another way.",
+          "sources": [
+            "nng-contextual-menus"
+          ]
+        },
+        {
+          "text": "Show the shortcut next to the item it triggers, written for the platform.",
+          "sources": [
+            "lexikon-shortcut-hints"
+          ]
+        },
+        {
+          "text": "Built on the native popover: light dismiss, the top layer and focus return come from the browser.",
+          "sources": [
+            "mdn-popover-api",
+            "lexikon-popover"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "contains",
+          "target": "button",
+          "note": "The trigger is a Button with popovertarget."
+        },
+        {
+          "type": "alternative-to",
+          "target": "select",
+          "note": "Select picks a value that stays shown; Menu runs an action and closes."
+        },
+        {
+          "type": "alternative-to",
+          "target": "command-menu",
+          "note": "CommandMenu searches many commands; Menu lists a few for one thing."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Actions for a file",
+          "props": {
+            "id": "file-actions",
+            "label": "Actions",
+            "apple": false,
+            "items": [
+              {
+                "value": "rename",
+                "label": "Rename",
+                "shortcut": "F2"
+              },
+              {
+                "value": "duplicate",
+                "label": "Duplicate",
+                "shortcut": "Mod+D"
+              },
+              {
+                "value": "share",
+                "label": "Share",
+                "disabled": true
+              },
+              {
+                "separator": true
+              },
+              {
+                "value": "delete",
+                "label": "Delete",
+                "danger": true
+              }
+            ]
+          },
+          "html": "<div class=\"jn-menu\"><button type=\"button\" class=\"jn-button jn-button--secondary jn-menu__button\" popoverTarget=\"file-actions\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"file-actions\"><span class=\"jn-button__label\">Actions</span></button><div id=\"file-actions\" class=\"jn-menu__list\" role=\"menu\" aria-label=\"Actions\" popover=\"auto\"><button type=\"button\" class=\"jn-menu__item\" role=\"menuitem\" tabindex=\"-1\" data-value=\"rename\" aria-keyshortcuts=\"F2\"><span class=\"jn-menu__label\">Rename</span><kbd class=\"jn-kbd\" aria-hidden=\"true\">F2</kbd></button><button type=\"button\" class=\"jn-menu__item\" role=\"menuitem\" tabindex=\"-1\" data-value=\"duplicate\" aria-keyshortcuts=\"Control+D\"><span class=\"jn-menu__label\">Duplicate</span><kbd class=\"jn-kbd\" aria-hidden=\"true\">Ctrl+D</kbd></button><button type=\"button\" class=\"jn-menu__item\" role=\"menuitem\" tabindex=\"-1\" data-value=\"share\" aria-disabled=\"true\"><span class=\"jn-menu__label\">Share</span></button><div class=\"jn-menu__separator\" role=\"separator\"></div><button type=\"button\" class=\"jn-menu__item jn-menu__item--danger\" role=\"menuitem\" tabindex=\"-1\" data-value=\"delete\"><span class=\"jn-menu__label\">Delete</span></button></div></div>"
+        },
+        {
+          "name": "Grouped, as a context menu",
+          "props": {
+            "id": "row-menu",
+            "label": "Row actions",
+            "context": true,
+            "apple": false,
+            "items": [
+              {
+                "group": "Edit",
+                "items": [
+                  {
+                    "value": "copy",
+                    "label": "Copy",
+                    "shortcut": "Mod+C"
+                  },
+                  {
+                    "value": "paste",
+                    "label": "Paste",
+                    "shortcut": "Mod+V"
+                  }
+                ]
+              },
+              {
+                "separator": true
+              },
+              {
+                "value": "remove",
+                "label": "Remove row",
+                "danger": true
+              }
+            ]
+          },
+          "text": "Right-click or long-press this row.",
+          "html": "<div class=\"jn-menu jn-menu--context\"><div class=\"jn-menu__area\">Right-click or long-press this row.</div><div id=\"row-menu\" class=\"jn-menu__list\" role=\"menu\" aria-label=\"Row actions\" popover=\"auto\"><div class=\"jn-menu__group\" role=\"group\" aria-labelledby=\"row-menu-g0\"><div class=\"jn-menu__heading\" id=\"row-menu-g0\" role=\"presentation\">Edit</div><button type=\"button\" class=\"jn-menu__item\" role=\"menuitem\" tabindex=\"-1\" data-value=\"copy\" aria-keyshortcuts=\"Control+C\"><span class=\"jn-menu__label\">Copy</span><kbd class=\"jn-kbd\" aria-hidden=\"true\">Ctrl+C</kbd></button><button type=\"button\" class=\"jn-menu__item\" role=\"menuitem\" tabindex=\"-1\" data-value=\"paste\" aria-keyshortcuts=\"Control+V\"><span class=\"jn-menu__label\">Paste</span><kbd class=\"jn-kbd\" aria-hidden=\"true\">Ctrl+V</kbd></button></div><div class=\"jn-menu__separator\" role=\"separator\"></div><button type=\"button\" class=\"jn-menu__item jn-menu__item--danger\" role=\"menuitem\" tabindex=\"-1\" data-value=\"remove\"><span class=\"jn-menu__label\">Remove row</span></button></div></div>"
+        }
+      ],
+      "cssVars": [
+        {
+          "name": "menu-x",
+          "description": "Context menu: the pointer's x in the window, set by the script, kept inside the window."
+        },
+        {
+          "name": "menu-y",
+          "description": "Context menu: the pointer's y in the window, set by the script."
+        }
+      ],
+      "file": "registry/components/menu.json",
+      "tokens": [
+        "space-2",
+        "size-target",
+        "space-3",
+        "weight-bold",
+        "color-ink",
+        "radius-m",
+        "color-paper",
+        "motion-fast",
+        "motion-ease",
+        "color-soft",
+        "weight-regular",
+        "color-error",
+        "size-target-min",
+        "space-1",
+        "text-s",
+        "size-line",
+        "motion-slow",
+        "motion-press",
+        "color-edge",
+        "color-raised",
+        "space-4",
+        "color-accent",
+        "focus-width",
+        "color-quiet",
+        "color-line"
+      ]
+    },
+    {
       "id": "nav-rail",
       "kind": "component",
       "name": "NavRail",
@@ -12901,6 +13190,160 @@
       "declared": false
     },
     {
+      "from": "menu",
+      "to": "button",
+      "type": "contains",
+      "note": "The trigger is a Button with popovertarget.",
+      "declared": true
+    },
+    {
+      "from": "button",
+      "to": "menu",
+      "type": "contained-in",
+      "note": "The trigger is a Button with popovertarget.",
+      "declared": false
+    },
+    {
+      "from": "menu",
+      "to": "select",
+      "type": "alternative-to",
+      "note": "Select picks a value that stays shown; Menu runs an action and closes.",
+      "declared": true
+    },
+    {
+      "from": "select",
+      "to": "menu",
+      "type": "alternative-to",
+      "note": "Select picks a value that stays shown; Menu runs an action and closes.",
+      "declared": false
+    },
+    {
+      "from": "menu",
+      "to": "command-menu",
+      "type": "alternative-to",
+      "note": "CommandMenu searches many commands; Menu lists a few for one thing.",
+      "declared": true
+    },
+    {
+      "from": "command-menu",
+      "to": "menu",
+      "type": "alternative-to",
+      "note": "CommandMenu searches many commands; Menu lists a few for one thing.",
+      "declared": false
+    },
+    {
+      "from": "menu",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "menu",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "menu",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-ink, color-paper, color-soft, color-error, color-edge, color-raised, color-accent, color-quiet, color-line",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "menu",
+      "type": "used-by",
+      "note": "color-ink, color-paper, color-soft, color-error, color-edge, color-raised, color-accent, color-quiet, color-line",
+      "declared": false
+    },
+    {
+      "from": "menu",
+      "to": "focus",
+      "type": "uses-foundation",
+      "note": "focus-width",
+      "declared": false
+    },
+    {
+      "from": "focus",
+      "to": "menu",
+      "type": "used-by",
+      "note": "focus-width",
+      "declared": false
+    },
+    {
+      "from": "menu",
+      "to": "motion",
+      "type": "uses-foundation",
+      "note": "motion-fast, motion-ease, motion-slow, motion-press",
+      "declared": false
+    },
+    {
+      "from": "motion",
+      "to": "menu",
+      "type": "used-by",
+      "note": "motion-fast, motion-ease, motion-slow, motion-press",
+      "declared": false
+    },
+    {
+      "from": "menu",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-m",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "menu",
+      "type": "used-by",
+      "note": "radius-m",
+      "declared": false
+    },
+    {
+      "from": "menu",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-target, size-target-min, size-line",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "menu",
+      "type": "used-by",
+      "note": "size-target, size-target-min, size-line",
+      "declared": false
+    },
+    {
+      "from": "menu",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-2, space-3, space-1, space-4",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "menu",
+      "type": "used-by",
+      "note": "space-2, space-3, space-1, space-4",
+      "declared": false
+    },
+    {
+      "from": "menu",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "weight-bold, weight-regular, text-s",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "menu",
+      "type": "used-by",
+      "note": "weight-bold, weight-regular, text-s",
+      "declared": false
+    },
+    {
       "from": "nav-rail",
       "to": "navigation-rail",
       "type": "implements",
@@ -17317,6 +17760,26 @@
       "kind": "standard",
       "title": "HTML Living Standard: The table element",
       "url": "https://html.spec.whatwg.org/multipage/tables.html#the-table-element"
+    },
+    "apg-menu-button": {
+      "kind": "standard",
+      "title": "WAI-ARIA Authoring Practices: Menu Button pattern",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/"
+    },
+    "apg-menu": {
+      "kind": "standard",
+      "title": "WAI-ARIA Authoring Practices: Menu and Menubar pattern (keyboard, typeahead, groups, separators)",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/menubar/"
+    },
+    "nng-contextual-menus": {
+      "kind": "docs",
+      "title": "Nielsen Norman Group: Contextual Menus, guidelines",
+      "url": "https://www.nngroup.com/articles/contextual-menus-guidelines/"
+    },
+    "lexikon-dropdown": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Dropdown, after Nielsen Norman Group",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Dropdown.md"
     }
   }
 }

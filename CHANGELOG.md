@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.29.0
+
+Menu (closes #113).
+
+- `Menu`: a button that opens a list of actions, after the APG menu button. Enter, Space or ArrowDown open it on the first item, ArrowUp on the last. Arrow keys wrap, Home/End jump, and a letter moves to the next item that starts with it. Enter, Space or a click picks an item (`select` with its value), closes the menu and gives focus back. Escape and Tab close it.
+- Items can carry a shortcut (shown as `kbd`, set as `aria-keyshortcuts`), be destructive (error color) or disabled (greyed and skipped, never removed). Groups have a small heading and `role="group"`; separators are `role="separator"`.
+- `context`: the same list as a context menu on its children. It opens at the pointer on a right click, a long press on touch, or the context-menu key, and stays inside the window.
+- Built on the native popover, with shared behavior in `behaviors/menu.js`. `enhance.js` wires server-rendered menus and fires `joinery:select`.
+
 ## 0.28.0
 
 Table (closes #112).

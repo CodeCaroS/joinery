@@ -1109,5 +1109,25 @@
     "kind": "standard",
     "title": "HTML Living Standard: The table element",
     "url": "https://html.spec.whatwg.org/multipage/tables.html#the-table-element"
+  },
+  "apg-menu-button": {
+    "kind": "standard",
+    "title": "WAI-ARIA Authoring Practices: Menu Button pattern",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/"
+  },
+  "apg-menu": {
+    "kind": "standard",
+    "title": "WAI-ARIA Authoring Practices: Menu and Menubar pattern (keyboard, typeahead, groups, separators)",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/menubar/"
+  },
+  "nng-contextual-menus": {
+    "kind": "docs",
+    "title": "Nielsen Norman Group: Contextual Menus, guidelines",
+    "url": "https://www.nngroup.com/articles/contextual-menus-guidelines/"
+  },
+  "lexikon-dropdown": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Dropdown, after Nielsen Norman Group",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Dropdown.md"
   }
 }

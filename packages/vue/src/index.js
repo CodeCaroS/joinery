@@ -29,6 +29,7 @@ export { default as ConsentBanner } from "./ConsentBanner.vue";
 export { default as ThemeSwitch } from "./ThemeSwitch.vue";
 export { default as Badge } from "./Badge.vue";
 export { default as Drawer } from "./Drawer.vue";
+export { default as Menu } from "./Menu.vue";
 export { default as Popover } from "./Popover.vue";
 export { default as Select } from "./Select.vue";
 export { default as Toast } from "./Toast.vue";

@@ -6,7 +6,7 @@
 // value in event.detail, e.g. joinery:confirm (HoldButton, ConfirmDialog), joinery:change (pressed option,
 // switch, checkbox, text, page, theme), joinery:close, joinery:cancel, joinery:run (command id),
 // joinery:add (File objects), joinery:retry / joinery:remove (file id), joinery:more, joinery:undo,
-// joinery:expire, joinery:decide (ids agreed to), joinery:change also for RangeSlider (number or [low, high]), joinery:copy (the value copied), joinery:clear (ActiveFilters), joinery:sort ({ key, direction }, Table), joinery:click (a Button that is not disabled or busy).
+// joinery:expire, joinery:decide (ids agreed to), joinery:change also for RangeSlider (number or [low, high]), joinery:copy (the value copied), joinery:clear (ActiveFilters), joinery:sort ({ key, direction }, Table), joinery:select (the item's value, Menu), joinery:click (a Button that is not disabled or busy).
 //
 // What the app can change: every enhanced element has element.joinery = { get(key), set(key, value),
 // destroy() }, for the state a framework would hold: "open" (Dialog, ConfirmDialog, BottomSheet,
@@ -21,6 +21,7 @@ import { setVar } from "./css-var.js";
 import { placeTimeline } from "./timeline.js";
 import { moveThumb, placeRange, rangeText } from "./range.js";
 import { syncPopover, onPopoverClose, isOpen } from "./popover.js";
+import { createMenu } from "./menu.js";
 import { copyText, COPY_TEXTS, COPIED_MS } from "./copy.js";
 import { fill, folded, toggleValue, refocusAfterRemove, watchStickyHeight } from "./chips.js";
 import { nextDirection, sortRows } from "./table.js";
@@ -194,6 +195,12 @@ const ENHANCERS = {
       get: key => (key === "open" ? isOpen(panel) : undefined),
       set: (key, value) => { if (key === "open") syncPopover(panel, trigger, value); },
     };
+  },
+
+  // Menu: keyboard, typeahead and the context-menu position; joinery:select with the item's data-value.
+  ".jn-menu": (el, c) => {
+    const menu = createMenu(el, { onSelect: value => emit(el, "select", value) });
+    c.push(() => menu.destroy());
   },
 
   // Timeline: places the blocks from their data-* and fires joinery:seek with an event's start.

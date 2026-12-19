@@ -53,6 +53,11 @@ export const steps = [
   [/^I click the label "(.+)"$/, async (w, text) => {
     await userEvent.click([...w.mounted.target.querySelectorAll("label")].find(l => l.textContent.trim() === text));
   }],
+  [/^I right-click the text "(.+)"$/, async (w, text) => {
+    const target = [...w.mounted.target.querySelectorAll("*")].find(e => e.children.length === 0 && e.textContent.trim() === text)
+      ?? w.mounted.target.querySelector(".jn-menu__area");
+    await userEvent.click(target, { button: "right" });
+  }],
   [/^I focus the summary "(.+)"$/, async (w, text) => { summary(w, text).focus(); }],
   [/^I click the (\w+) "(.+)"$/, async (w, role, name) => { await byRole(w, role, name).click({ force: true }); }],
   [/^I double-click the (\w+) "(.+)"$/, async (w, role, name) => { await byRole(w, role, name).dblClick({ force: true }); }],

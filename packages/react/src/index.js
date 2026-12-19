@@ -29,6 +29,7 @@ export { ConsentBanner, CONSENT_TEXTS } from "./ConsentBanner.jsx";
 export { ThemeSwitch, THEME_SWITCH_LABELS } from "./ThemeSwitch.jsx";
 export { Badge } from "./Badge.jsx";
 export { Drawer } from "./Drawer.jsx";
+export { Menu } from "./Menu.jsx";
 export { Popover } from "./Popover.jsx";
 export { Select } from "./Select.jsx";
 export { Toast } from "./Toast.jsx";

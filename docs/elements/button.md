@@ -79,6 +79,7 @@ Source files: [react](../../packages/react/src/Button.jsx), [vue](../../packages
 - is extended by [HoldButton](hold-button.md): Uses the danger variant of Button and adds the hold behavior.
 - pairs with [ListRow](list-row.md): Small Buttons as row actions.
 - is used inside [LoadMore](load-more.md): A secondary Button with the loading state.
+- is used inside [Menu](menu.md): The trigger is a Button with popovertarget.
 - is used inside [Popover](popover.md): The trigger is a Button with popovertarget.
 - pairs with [Stepper](stepper.md): Back and next buttons below the step, labelled with what happens ("Continue to payment").
 - pairs with [TextField](text-field.md): The submit button sits below the last field, left aligned with it.
