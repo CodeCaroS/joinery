@@ -65,6 +65,7 @@ Source files: [react](../../packages/react/src/Tooltip.jsx), [vue](../../package
 
 ## Relations
 
+- is an alternative to [Popover](popover.md): Tooltip describes on hover and focus; Popover opens on click and can hold controls.
 - pairs with [Button](button.md): Mostly around a quiet or icon-only Button.
 - pairs with [CommandMenu](command-menu.md): Both teach shortcuts: the tooltip where the action lives, the menu for all of them.
 - uses foundation [Base](base.md) via its base styles

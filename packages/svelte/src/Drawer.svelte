@@ -1,0 +1,28 @@
+<script>
+  // Drawer: a modal navigation drawer on native <dialog>, sliding in from the inline start edge.
+  // items: [{ href, label, current? }]. open drives showModal()/close(); onclose fires on the close button,
+  // Escape and a click beside it. children go below the list (account, settings).
+  import { safeHref } from "@codecaros/joinery-core/behaviors/url.js";
+  let { id, title, items, open = false, closeLabel = "Close", onclose, class: className, children, ...rest } = $props();
+  let el = $state();
+  $effect(() => {
+    if (!el) return;
+    if (open && !el.open) el.showModal();
+    if (!open && el.open) el.close();
+  });
+</script>
+
+<dialog {...rest} bind:this={el} {id} class={["jn-dialog", "jn-drawer", className]} aria-labelledby="{id}-title" closedby="any" onclose={() => onclose?.()}>
+  <div class="jn-drawer__bar">
+    <h2 class="jn-dialog__title" id="{id}-title">{title}</h2>
+    <button type="button" class="jn-drawer__close" aria-label={closeLabel} onclick={() => el?.close()}><span aria-hidden="true">✕</span></button>
+  </div>
+  <nav class="jn-drawer__nav" aria-labelledby="{id}-title">
+    <ul class="jn-drawer__list">
+      {#each items as item (item.href)}
+        <li><a class="jn-drawer__item" href={safeHref(item.href)} aria-current={item.current ? "page" : undefined}>{item.label}</a></li>
+      {/each}
+    </ul>
+  </nav>
+  {#if children}<div class="jn-drawer__footer">{@render children()}</div>{/if}
+</dialog>

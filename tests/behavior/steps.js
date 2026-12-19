@@ -1,7 +1,7 @@
 // The step vocabulary for all feature files. Steps talk about what a user sees and does
 // (roles and accessible names), never about framework internals, so one scenario fits React, Vue and Svelte.
 import { expect } from "vitest";
-import { page, userEvent } from "vitest/browser";
+import { commands, page, userEvent } from "vitest/browser";
 import { mountComponent } from "./mount.js";
 
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -33,6 +33,12 @@ export const steps = [
   [/^the app sets "(\w+)" to (.+)$/, async (w, key, json) => { await w.mounted.set(key, JSON.parse(json)); }],
 
   // When (specific steps first: the first matching definition wins)
+  [/^I click the button "(.+)" outside it$/, async (w, name) => { await userEvent.click(w.outside); }],
+  // A real click on the page beside the drawer (on its backdrop), near the window's end edge.
+  [/^I click beside the drawer$/, async w => {
+    const box = w.mounted.target.querySelector(".jn-drawer").getBoundingClientRect();
+    await commands.clickAt(Math.round((box.right + innerWidth) / 2), Math.round(innerHeight / 2));
+  }],
   [/^I click the summary "(.+)"$/, async (w, text) => { await userEvent.click(summary(w, text)); }],
   [/^I click the label "(.+)"$/, async (w, text) => {
     await userEvent.click([...w.mounted.target.querySelectorAll("label")].find(l => l.textContent.trim() === text));
@@ -184,7 +190,7 @@ export const steps = [
   [/^the dialog is (open|closed)$/, async (w, state) => {
     await expect.poll(() => w.mounted.target.querySelector("dialog").open).toBe(state === "open");
   }],
-  [/^the sheet has slid in$/, async w => {
+  [/^the (?:sheet|drawer) has slid in$/, async w => {
     const sheet = w.mounted.target.querySelector("dialog");
     await expect.poll(() => sheet.open).toBe(true);
     await Promise.all(sheet.getAnimations().map(a => a.finished));
@@ -195,6 +201,24 @@ export const steps = [
   [/^the button "(.+)" outside it is focused again$/, async (w, name) => {
     await expect.poll(() => document.activeElement === w.outside && w.outside.textContent === name).toBe(true);
   }],
+  [/^the popover is (open|closed)$/, async (w, state) => {
+    await expect.poll(() => w.mounted.target.querySelector("[popover]").matches(":popover-open")).toBe(state === "open");
+  }],
+  [/^the popover is not modal$/, async w => {
+    expect(w.mounted.target.querySelector("[popover]").matches(":modal")).toBe(false);
+    expect(document.querySelector(":modal")).toBe(null);
+  }],
+  [/^the badge shows "(.+)" and reads "(.+)"$/, async (w, shown, spoken) => {
+    const badge = w.mounted.target.querySelector(".jn-badge");
+    expect(badge.querySelector("[aria-hidden=true]").textContent).toBe(shown);
+    expect(badge.querySelector(".jn-sr").textContent).toBe(spoken);
+  }],
+  [/^the badge is a dot that reads "(.+)"$/, async (w, spoken) => {
+    const badge = w.mounted.target.querySelector(".jn-badge");
+    expect(badge.classList.contains("jn-badge--dot")).toBe(true);
+    expect(badge.textContent).toBe(spoken);
+  }],
+  [/^there is no badge$/, async w => { expect(w.mounted.target.querySelector(".jn-badge")).toBe(null); }],
   [/^the dialog is modal$/, async w => { expect(w.mounted.target.querySelector("dialog").matches(":modal")).toBe(true); }],
   [/^the disclosure "(.+)" is (open|closed)$/, async (w, text, state) => {
     const details = summary(w, text).parentElement;

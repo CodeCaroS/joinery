@@ -1,0 +1,130 @@
+{
+  "id": "popover",
+  "kind": "component",
+  "name": "Popover",
+  "status": "stable",
+  "summary": "A button and a non-modal layer on the native Popover API. The page stays usable; Escape or a click beside it closes it.",
+  "whenToUse": "Menus, a few options, hints and small forms, when the rest of the page should stay usable.",
+  "whenNotToUse": "A decision the user must make before going on (ConfirmDialog or Dialog), long content, or a hint on hover and focus (Tooltip).",
+  "css": [
+    "components/button.css",
+    "components/popover.css"
+  ],
+  "behavior": "packages/core/behaviors/popover.js",
+  "anatomy": [
+    {
+      "part": "jn-popover",
+      "role": "Wrapper with display: contents; holds the button and the panel."
+    },
+    {
+      "part": "jn-popover__trigger",
+      "role": "A Button with popovertarget: opens and closes the panel, gets focus back."
+    },
+    {
+      "part": "jn-popover__panel",
+      "role": "<div popover=\"auto\">, in the top layer while open. Has no role of its own: give its content one."
+    }
+  ],
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "description": "Required; the button points at it with popovertarget."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": "The button's text."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": "false",
+      "description": "Lets the app open and close it; the button and light dismiss work without it."
+    },
+    {
+      "name": "variant",
+      "type": "string",
+      "default": "\"secondary\"",
+      "description": "The button's variant."
+    },
+    {
+      "name": "children / default slot",
+      "type": "content",
+      "description": "The panel's content."
+    }
+  ],
+  "events": [
+    {
+      "name": "close",
+      "description": "Whenever it closes: Escape, a click beside it, the button, or the app. React: onClose, Vue: @close, Svelte: onclose."
+    }
+  ],
+  "states": [
+    "open",
+    "closed"
+  ],
+  "a11y": [
+    "The browser tells assistive technology that the button expands the panel, and gives focus back to it on Escape.",
+    "The panel comes right after the button in the DOM, so Tab goes into it.",
+    "Not modal: the rest of the page stays reachable.",
+    "Under reduced motion it fades without moving."
+  ],
+  "rules": [
+    {
+      "text": "Use the native popover attribute and a popovertarget button; auto popovers close on Escape and on a click beside them.",
+      "sources": [
+        "lexikon-popover",
+        "mdn-popover-api"
+      ]
+    },
+    {
+      "text": "popover gives no role: the content brings its own.",
+      "sources": [
+        "lexikon-popover",
+        "mdn-popover-api"
+      ]
+    },
+    {
+      "text": "Anchored to its button with CSS anchor positioning; the button is the implicit anchor.",
+      "sources": [
+        "mdn-popover-api",
+        "mdn-anchor-positioning"
+      ]
+    },
+    {
+      "text": "For menus and small forms where the page stays usable, never for a decision that must be made.",
+      "sources": [
+        "lexikon-popover"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "contains",
+      "target": "button",
+      "note": "The trigger is a Button with popovertarget."
+    },
+    {
+      "type": "alternative-to",
+      "target": "dialog",
+      "note": "Dialog blocks the page for a decision; Popover leaves it usable."
+    },
+    {
+      "type": "alternative-to",
+      "target": "tooltip",
+      "note": "Tooltip describes on hover and focus; Popover opens on click and can hold controls."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Closed (as rendered on the server)",
+      "props": {
+        "id": "filters",
+        "label": "Filters"
+      },
+      "text": "Show only finished videos.",
+      "html": "<div class=\"jn-popover\"><button type=\"button\" class=\"jn-button jn-button--secondary jn-popover__trigger\" popovertarget=\"filters\"><span class=\"jn-button__label\">Filters</span></button><div id=\"filters\" class=\"jn-popover__panel\" popover=\"auto\">Show only finished videos.</div></div>"
+    }
+  ]
+}

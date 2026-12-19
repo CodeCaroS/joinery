@@ -25,3 +25,6 @@ export { default as UndoToast } from "./UndoToast.vue";
 export { default as Skeleton } from "./Skeleton.vue";
 export { default as ConsentBanner } from "./ConsentBanner.vue";
 export { default as ThemeSwitch } from "./ThemeSwitch.vue";
+export { default as Badge } from "./Badge.vue";
+export { default as Drawer } from "./Drawer.vue";
+export { default as Popover } from "./Popover.vue";

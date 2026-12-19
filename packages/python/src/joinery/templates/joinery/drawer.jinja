@@ -1,0 +1,18 @@
+{#- Drawer: a modal navigation drawer on native <dialog>, sliding in from the inline start edge.
+    items: [{href, label, current?}]; hrefs pass jn_safe_href. The caller's content goes below the list. -#}
+{%- macro Drawer(id, title, items, open=false, closeLabel="Close", class_=none) -%}
+<dialog{{ jn_attrs(kwargs, {"id": id, "class": jn_cx("jn-dialog", "jn-drawer", class_), "aria-labelledby": id ~ "-title", "closedby": "any"}) }}>
+<div class="jn-drawer__bar">
+<h2 class="jn-dialog__title" id="{{ id }}-title">{{ title }}</h2>
+<button type="button" class="jn-drawer__close" aria-label="{{ closeLabel }}"><span aria-hidden="true">✕</span></button>
+</div>
+<nav class="jn-drawer__nav" aria-labelledby="{{ id }}-title">
+<ul class="jn-drawer__list">
+{%- for item in items -%}
+<li><a{{ jn_attrs({"class": "jn-drawer__item", "href": jn_safe_href(item.href), "aria-current": "page" if item.current else none}) }}>{{ item.label }}</a></li>
+{%- endfor -%}
+</ul>
+</nav>
+{%- if caller %}<div class="jn-drawer__footer">{{ caller() }}</div>{% endif -%}
+</dialog>
+{%- endmacro %}

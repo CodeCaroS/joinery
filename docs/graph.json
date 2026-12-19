@@ -112,7 +112,7 @@
           "number": 1,
           "text": "Tags and pills",
           "status": "limited",
-          "reason": "Only StatusTag, and only for a state that changes. No decorative tags, no pill-shaped buttons or badges."
+          "reason": "Only StatusTag for a state that changes, and Badge as a square-cornered count or a dot. No decorative tags, no pill-shaped buttons or badges."
         },
         {
           "id": "italics",
@@ -1288,6 +1288,152 @@
         "focus-width",
         "focus-offset",
         "color-quiet"
+      ]
+    },
+    {
+      "id": "badge",
+      "kind": "component",
+      "name": "Badge",
+      "status": "stable",
+      "summary": "A count or a dot inside another element, e.g. unread messages on a navigation item. The number is capped on screen; the full count is read as part of the element's name.",
+      "whenToUse": "Something needs attention, but not right now: new messages, updates, open tasks on a destination.",
+      "whenNotToUse": "Urgent errors that need an answer (show a message inline), status of a running job (StatusTag), or on many elements at once: people stop noticing.",
+      "css": [
+        "components/badge.css"
+      ],
+      "behavior": "packages/core/behaviors/badge.js",
+      "anatomy": [
+        {
+          "part": "jn-badge",
+          "role": "<span> inside the element it counts for. Holds the capped number, aria-hidden, and the spoken text."
+        },
+        {
+          "part": "jn-badge--dot",
+          "role": "Something new without a number: an 8 px dot."
+        },
+        {
+          "part": "jn-sr",
+          "role": "The full count and label (\"250 unread\"), read as part of the element's name."
+        }
+      ],
+      "props": [
+        {
+          "name": "count",
+          "type": "number",
+          "default": "0",
+          "description": "What is counted. At 0 nothing is rendered."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "default": "99",
+          "description": "Highest number shown; above it the badge shows \"99+\"."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "What the count means, read after it: \"unread\". For a dot, what is new: \"new\"."
+        },
+        {
+          "name": "dot",
+          "type": "boolean",
+          "default": "false",
+          "description": "With no count: show a dot instead of nothing."
+        }
+      ],
+      "states": [
+        "count",
+        "capped",
+        "dot",
+        "hidden at 0"
+      ],
+      "a11y": [
+        "The number on screen is aria-hidden; the hidden text gives the full count with its label, inside the element's own name (\"Inbox 250 unread\").",
+        "Color is not the only signal: the number or the label says it.",
+        "The dot keeps 3:1 against the paper (WCAG 1.4.11)."
+      ],
+      "rules": [
+        {
+          "text": "A badge is a dot or a short number on another element; with text it becomes a counter.",
+          "sources": [
+            "lexikon-badges",
+            "android-badges"
+          ]
+        },
+        {
+          "text": "Hidden at 0; the cap (99+) is joinery's own choice, the source sets none.",
+          "sources": [
+            "lexikon-badges",
+            "android-badges"
+          ]
+        },
+        {
+          "text": "The count belongs in the element's accessible name, not only on screen.",
+          "sources": [
+            "lexikon-badges",
+            "wcag-name-role-value"
+          ]
+        },
+        {
+          "text": "Not for urgent errors and not on many elements at once.",
+          "sources": [
+            "lexikon-badges"
+          ]
+        },
+        {
+          "text": "Not a pill: the smallest radius, or a round dot.",
+          "sources": [
+            "lexikon-ai-slop"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "pairs-with",
+          "target": "nav-rail",
+          "note": "A count on a destination, inside the item's label."
+        },
+        {
+          "type": "alternative-to",
+          "target": "status-tag",
+          "note": "StatusTag names a state that changes; Badge counts things."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Count",
+          "props": {
+            "count": 3,
+            "label": "unread"
+          },
+          "html": "<span class=\"jn-badge\"><span aria-hidden=\"true\">3</span><span class=\"jn-sr\">3 unread</span></span>"
+        },
+        {
+          "name": "Capped",
+          "props": {
+            "count": 250,
+            "label": "unread"
+          },
+          "html": "<span class=\"jn-badge\"><span aria-hidden=\"true\">99+</span><span class=\"jn-sr\">250 unread</span></span>"
+        },
+        {
+          "name": "Dot",
+          "props": {
+            "dot": true,
+            "label": "new"
+          },
+          "html": "<span class=\"jn-badge jn-badge--dot\"><span class=\"jn-sr\">new</span></span>"
+        }
+      ],
+      "file": "registry/components/badge.json",
+      "tokens": [
+        "space-1",
+        "text-s",
+        "weight-bold",
+        "color-on-accent",
+        "color-accent",
+        "radius-s",
+        "radius-round"
       ]
     },
     {
@@ -2865,6 +3011,211 @@
       ]
     },
     {
+      "id": "drawer",
+      "kind": "component",
+      "name": "Drawer",
+      "status": "stable",
+      "summary": "A modal navigation drawer on <dialog>, sliding in from the inline start edge. A click beside it, Escape or its close button closes it.",
+      "whenToUse": "Many destinations, or areas used rarely, that need not be visible all the time.",
+      "whenNotToUse": "The two or three most important destinations: they belong in a NavRail or BottomBar, visible. A drawer that stays open beside the content is a layout column with a NavRail, not this.",
+      "css": [
+        "components/dialog.css",
+        "components/drawer.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-dialog",
+          "role": "The native <dialog> (class jn-dialog jn-drawer), opened with showModal(), closedby=\"any\"."
+        },
+        {
+          "part": "jn-drawer",
+          "role": "Full height at the inline start edge, at most 20rem wide, leaving a touch target of page beside it; scrolls inside."
+        },
+        {
+          "part": "jn-drawer__bar",
+          "role": "Sticky top row with the title and the close button."
+        },
+        {
+          "part": "jn-dialog__title",
+          "role": "<h2>, names the dialog and the navigation."
+        },
+        {
+          "part": "jn-drawer__close",
+          "role": "A visible close button, named by closeLabel."
+        },
+        {
+          "part": "jn-drawer__nav",
+          "role": "<nav> labelled by the title."
+        },
+        {
+          "part": "jn-drawer__list",
+          "role": "<ul> of destinations."
+        },
+        {
+          "part": "jn-drawer__item",
+          "role": "<a> per destination; aria-current=\"page\" on the current one, with a fill and a bar."
+        },
+        {
+          "part": "jn-drawer__footer",
+          "role": "Optional content below the list, e.g. account and settings."
+        }
+      ],
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Required; the title id is derived from it."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "description": "Names the drawer and its navigation."
+        },
+        {
+          "name": "items",
+          "type": "{ href, label, current? }[]",
+          "description": "Destinations; hrefs pass safeHref."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "default": "false",
+          "description": "Opens with showModal(), closes with close()."
+        },
+        {
+          "name": "closeLabel",
+          "type": "string",
+          "default": "\"Close\"",
+          "description": "Accessible name of the close button."
+        },
+        {
+          "name": "children / default slot",
+          "type": "content",
+          "description": "Below the list, e.g. account and settings."
+        }
+      ],
+      "events": [
+        {
+          "name": "close",
+          "description": "On the close button, Escape or a click beside it. Keep your open state in sync here, and close it when the route changes. React: onClose, Vue: @close, Svelte: onclose."
+        }
+      ],
+      "states": [
+        "open",
+        "closed"
+      ],
+      "a11y": [
+        "A modal dialog: the page behind is inert, focus goes in, Escape closes it and focus returns to the menu button.",
+        "The navigation is labelled by the drawer's title; the current page is marked with aria-current.",
+        "Under reduced motion it fades instead of sliding; in right-to-left pages it comes from the right."
+      ],
+      "rules": [
+        {
+          "text": "Modal: lies over the content; standard: shares the screen with it. joinery's Drawer is the modal kind.",
+          "sources": [
+            "lexikon-drawer",
+            "android-navigation-drawer"
+          ]
+        },
+        {
+          "text": "A modal drawer behaves like a modal dialog: focus in, Escape closes, focus back to the button that opened it.",
+          "sources": [
+            "lexikon-drawer",
+            "lexikon-modal-dialog",
+            "apg-dialog"
+          ]
+        },
+        {
+          "text": "For many or rarely used destinations; what is in a drawer is hidden, so the top destinations stay visible.",
+          "sources": [
+            "lexikon-drawer",
+            "lexikon-hamburger",
+            "nng-hamburger"
+          ]
+        },
+        {
+          "text": "A click beside it closes it (closedby=\"any\"); where that is not supported, the close button and Escape still do.",
+          "sources": [
+            "mdn-closedby",
+            "mdn-dialog"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "extends",
+          "target": "dialog",
+          "note": "Same native modal; slides in from the side instead of scaling in, adds a close button and a navigation list."
+        },
+        {
+          "type": "alternative-to",
+          "target": "nav-rail",
+          "note": "NavRail keeps three to seven destinations visible; Drawer holds many, hidden."
+        },
+        {
+          "type": "alternative-to",
+          "target": "bottom-sheet",
+          "note": "BottomSheet is for short tasks and actions; Drawer for navigation."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Closed (as rendered on the server)",
+          "props": {
+            "id": "menu",
+            "title": "Menu",
+            "items": [
+              {
+                "href": "/queue",
+                "label": "Queue"
+              },
+              {
+                "href": "/library",
+                "label": "Library",
+                "current": true
+              },
+              {
+                "href": "/found",
+                "label": "Found"
+              },
+              {
+                "href": "/settings",
+                "label": "Settings"
+              }
+            ]
+          },
+          "html": "<dialog id=\"menu\" class=\"jn-dialog jn-drawer\" aria-labelledby=\"menu-title\" closedby=\"any\"><div class=\"jn-drawer__bar\"><h2 class=\"jn-dialog__title\" id=\"menu-title\">Menu</h2><button type=\"button\" class=\"jn-drawer__close\" aria-label=\"Close\"><span aria-hidden=\"true\">✕</span></button></div><nav class=\"jn-drawer__nav\" aria-labelledby=\"menu-title\"><ul class=\"jn-drawer__list\"><li><a class=\"jn-drawer__item\" href=\"/queue\">Queue</a></li><li><a class=\"jn-drawer__item\" href=\"/library\" aria-current=\"page\">Library</a></li><li><a class=\"jn-drawer__item\" href=\"/found\">Found</a></li><li><a class=\"jn-drawer__item\" href=\"/settings\">Settings</a></li></ul></nav></dialog>"
+        }
+      ],
+      "file": "registry/components/drawer.json",
+      "tokens": [
+        "space-3",
+        "space-4",
+        "color-edge",
+        "radius-l",
+        "color-raised",
+        "color-ink",
+        "space-6",
+        "motion-fast",
+        "motion-ease",
+        "motion-enter",
+        "color-paper",
+        "space-2",
+        "text-l",
+        "leading-tight",
+        "space-5",
+        "size-target",
+        "motion-slow",
+        "radius-m",
+        "color-soft",
+        "color-quiet",
+        "weight-bold",
+        "radius-round",
+        "color-accent",
+        "color-line"
+      ]
+    },
+    {
       "id": "empty-state",
       "kind": "component",
       "name": "EmptyState",
@@ -3886,6 +4237,157 @@
         "size-line",
         "color-accent",
         "color-quiet"
+      ]
+    },
+    {
+      "id": "popover",
+      "kind": "component",
+      "name": "Popover",
+      "status": "stable",
+      "summary": "A button and a non-modal layer on the native Popover API. The page stays usable; Escape or a click beside it closes it.",
+      "whenToUse": "Menus, a few options, hints and small forms, when the rest of the page should stay usable.",
+      "whenNotToUse": "A decision the user must make before going on (ConfirmDialog or Dialog), long content, or a hint on hover and focus (Tooltip).",
+      "css": [
+        "components/button.css",
+        "components/popover.css"
+      ],
+      "behavior": "packages/core/behaviors/popover.js",
+      "anatomy": [
+        {
+          "part": "jn-popover",
+          "role": "Wrapper with display: contents; holds the button and the panel."
+        },
+        {
+          "part": "jn-popover__trigger",
+          "role": "A Button with popovertarget: opens and closes the panel, gets focus back."
+        },
+        {
+          "part": "jn-popover__panel",
+          "role": "<div popover=\"auto\">, in the top layer while open. Has no role of its own: give its content one."
+        }
+      ],
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Required; the button points at it with popovertarget."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "The button's text."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "default": "false",
+          "description": "Lets the app open and close it; the button and light dismiss work without it."
+        },
+        {
+          "name": "variant",
+          "type": "string",
+          "default": "\"secondary\"",
+          "description": "The button's variant."
+        },
+        {
+          "name": "children / default slot",
+          "type": "content",
+          "description": "The panel's content."
+        }
+      ],
+      "events": [
+        {
+          "name": "close",
+          "description": "Whenever it closes: Escape, a click beside it, the button, or the app. React: onClose, Vue: @close, Svelte: onclose."
+        }
+      ],
+      "states": [
+        "open",
+        "closed"
+      ],
+      "a11y": [
+        "The browser tells assistive technology that the button expands the panel, and gives focus back to it on Escape.",
+        "The panel comes right after the button in the DOM, so Tab goes into it.",
+        "Not modal: the rest of the page stays reachable.",
+        "Under reduced motion it fades without moving."
+      ],
+      "rules": [
+        {
+          "text": "Use the native popover attribute and a popovertarget button; auto popovers close on Escape and on a click beside them.",
+          "sources": [
+            "lexikon-popover",
+            "mdn-popover-api"
+          ]
+        },
+        {
+          "text": "popover gives no role: the content brings its own.",
+          "sources": [
+            "lexikon-popover",
+            "mdn-popover-api"
+          ]
+        },
+        {
+          "text": "Anchored to its button with CSS anchor positioning; the button is the implicit anchor.",
+          "sources": [
+            "mdn-popover-api",
+            "mdn-anchor-positioning"
+          ]
+        },
+        {
+          "text": "For menus and small forms where the page stays usable, never for a decision that must be made.",
+          "sources": [
+            "lexikon-popover"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "contains",
+          "target": "button",
+          "note": "The trigger is a Button with popovertarget."
+        },
+        {
+          "type": "alternative-to",
+          "target": "dialog",
+          "note": "Dialog blocks the page for a decision; Popover leaves it usable."
+        },
+        {
+          "type": "alternative-to",
+          "target": "tooltip",
+          "note": "Tooltip describes on hover and focus; Popover opens on click and can hold controls."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Closed (as rendered on the server)",
+          "props": {
+            "id": "filters",
+            "label": "Filters"
+          },
+          "text": "Show only finished videos.",
+          "html": "<div class=\"jn-popover\"><button type=\"button\" class=\"jn-button jn-button--secondary jn-popover__trigger\" popovertarget=\"filters\"><span class=\"jn-button__label\">Filters</span></button><div id=\"filters\" class=\"jn-popover__panel\" popover=\"auto\">Show only finished videos.</div></div>"
+        }
+      ],
+      "file": "registry/components/popover.json",
+      "tokens": [
+        "space-2",
+        "size-target",
+        "space-3",
+        "weight-bold",
+        "color-ink",
+        "radius-m",
+        "color-paper",
+        "motion-fast",
+        "motion-ease",
+        "color-soft",
+        "weight-regular",
+        "color-error",
+        "size-line",
+        "motion-slow",
+        "motion-press",
+        "color-edge",
+        "color-raised",
+        "space-1"
       ]
     },
     {
@@ -5426,7 +5928,7 @@
       "id": "hamburger-menu",
       "kind": "pattern",
       "name": "Hamburger menu",
-      "summary": "Main navigation hidden behind a three-line icon. It saves space and costs discoverability: hidden navigation is used far less than visible navigation. joinery has no hamburger component; it shows navigation instead.",
+      "summary": "Main navigation hidden behind a three-line icon. It saves space and costs discoverability: hidden navigation is used far less than visible navigation. joinery has no hamburger button; it shows the top destinations and keeps only the rest in a Drawer.",
       "rules": [
         {
           "text": "Not on the desktop: in NN/g's study 27 % used hidden navigation on the desktop against 48 % visible and 50 % combined, and tasks took at least 39 % longer. Keep the main items visible at the top or in a NavRail.",
@@ -5462,6 +5964,11 @@
           "type": "alternative-to",
           "target": "bottom-bar",
           "note": "The bar wins on phones with up to five destinations."
+        },
+        {
+          "type": "constrains",
+          "target": "drawer",
+          "note": "What sits in the drawer is hidden: the top two or three destinations stay visible outside it."
         }
       ],
       "file": "registry/patterns/hamburger-menu.json",
@@ -6202,6 +6709,104 @@
       "to": "security",
       "type": "constrained-by",
       "note": "Duration through the CSSOM.",
+      "declared": false
+    },
+    {
+      "from": "badge",
+      "to": "nav-rail",
+      "type": "pairs-with",
+      "note": "A count on a destination, inside the item's label.",
+      "declared": true
+    },
+    {
+      "from": "nav-rail",
+      "to": "badge",
+      "type": "pairs-with",
+      "note": "A count on a destination, inside the item's label.",
+      "declared": false
+    },
+    {
+      "from": "badge",
+      "to": "status-tag",
+      "type": "alternative-to",
+      "note": "StatusTag names a state that changes; Badge counts things.",
+      "declared": true
+    },
+    {
+      "from": "status-tag",
+      "to": "badge",
+      "type": "alternative-to",
+      "note": "StatusTag names a state that changes; Badge counts things.",
+      "declared": false
+    },
+    {
+      "from": "badge",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "badge",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "badge",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-on-accent, color-accent",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "badge",
+      "type": "used-by",
+      "note": "color-on-accent, color-accent",
+      "declared": false
+    },
+    {
+      "from": "badge",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-s, radius-round",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "badge",
+      "type": "used-by",
+      "note": "radius-s, radius-round",
+      "declared": false
+    },
+    {
+      "from": "badge",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-1",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "badge",
+      "type": "used-by",
+      "note": "space-1",
+      "declared": false
+    },
+    {
+      "from": "badge",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "text-s, weight-bold",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "badge",
+      "type": "used-by",
+      "note": "text-s, weight-bold",
       "declared": false
     },
     {
@@ -7339,6 +7944,146 @@
       "declared": false
     },
     {
+      "from": "drawer",
+      "to": "dialog",
+      "type": "extends",
+      "note": "Same native modal; slides in from the side instead of scaling in, adds a close button and a navigation list.",
+      "declared": true
+    },
+    {
+      "from": "dialog",
+      "to": "drawer",
+      "type": "extended-by",
+      "note": "Same native modal; slides in from the side instead of scaling in, adds a close button and a navigation list.",
+      "declared": false
+    },
+    {
+      "from": "drawer",
+      "to": "nav-rail",
+      "type": "alternative-to",
+      "note": "NavRail keeps three to seven destinations visible; Drawer holds many, hidden.",
+      "declared": true
+    },
+    {
+      "from": "nav-rail",
+      "to": "drawer",
+      "type": "alternative-to",
+      "note": "NavRail keeps three to seven destinations visible; Drawer holds many, hidden.",
+      "declared": false
+    },
+    {
+      "from": "drawer",
+      "to": "bottom-sheet",
+      "type": "alternative-to",
+      "note": "BottomSheet is for short tasks and actions; Drawer for navigation.",
+      "declared": true
+    },
+    {
+      "from": "bottom-sheet",
+      "to": "drawer",
+      "type": "alternative-to",
+      "note": "BottomSheet is for short tasks and actions; Drawer for navigation.",
+      "declared": false
+    },
+    {
+      "from": "drawer",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "drawer",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "drawer",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-edge, color-raised, color-ink, color-paper, color-soft, color-quiet, color-accent, color-line",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "drawer",
+      "type": "used-by",
+      "note": "color-edge, color-raised, color-ink, color-paper, color-soft, color-quiet, color-accent, color-line",
+      "declared": false
+    },
+    {
+      "from": "drawer",
+      "to": "motion",
+      "type": "uses-foundation",
+      "note": "motion-fast, motion-ease, motion-enter, motion-slow",
+      "declared": false
+    },
+    {
+      "from": "motion",
+      "to": "drawer",
+      "type": "used-by",
+      "note": "motion-fast, motion-ease, motion-enter, motion-slow",
+      "declared": false
+    },
+    {
+      "from": "drawer",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-l, radius-m, radius-round",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "drawer",
+      "type": "used-by",
+      "note": "radius-l, radius-m, radius-round",
+      "declared": false
+    },
+    {
+      "from": "drawer",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-target",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "drawer",
+      "type": "used-by",
+      "note": "size-target",
+      "declared": false
+    },
+    {
+      "from": "drawer",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-3, space-4, space-6, space-2, space-5",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "drawer",
+      "type": "used-by",
+      "note": "space-3, space-4, space-6, space-2, space-5",
+      "declared": false
+    },
+    {
+      "from": "drawer",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "text-l, leading-tight, weight-bold",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "drawer",
+      "type": "used-by",
+      "note": "text-l, leading-tight, weight-bold",
+      "declared": false
+    },
+    {
       "from": "empty-state",
       "to": "button",
       "type": "contains",
@@ -8120,6 +8865,146 @@
       "to": "pagination",
       "type": "used-by",
       "note": "weight-bold",
+      "declared": false
+    },
+    {
+      "from": "popover",
+      "to": "button",
+      "type": "contains",
+      "note": "The trigger is a Button with popovertarget.",
+      "declared": true
+    },
+    {
+      "from": "button",
+      "to": "popover",
+      "type": "contained-in",
+      "note": "The trigger is a Button with popovertarget.",
+      "declared": false
+    },
+    {
+      "from": "popover",
+      "to": "dialog",
+      "type": "alternative-to",
+      "note": "Dialog blocks the page for a decision; Popover leaves it usable.",
+      "declared": true
+    },
+    {
+      "from": "dialog",
+      "to": "popover",
+      "type": "alternative-to",
+      "note": "Dialog blocks the page for a decision; Popover leaves it usable.",
+      "declared": false
+    },
+    {
+      "from": "popover",
+      "to": "tooltip",
+      "type": "alternative-to",
+      "note": "Tooltip describes on hover and focus; Popover opens on click and can hold controls.",
+      "declared": true
+    },
+    {
+      "from": "tooltip",
+      "to": "popover",
+      "type": "alternative-to",
+      "note": "Tooltip describes on hover and focus; Popover opens on click and can hold controls.",
+      "declared": false
+    },
+    {
+      "from": "popover",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "popover",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "popover",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-ink, color-paper, color-soft, color-error, color-edge, color-raised",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "popover",
+      "type": "used-by",
+      "note": "color-ink, color-paper, color-soft, color-error, color-edge, color-raised",
+      "declared": false
+    },
+    {
+      "from": "popover",
+      "to": "motion",
+      "type": "uses-foundation",
+      "note": "motion-fast, motion-ease, motion-slow, motion-press",
+      "declared": false
+    },
+    {
+      "from": "motion",
+      "to": "popover",
+      "type": "used-by",
+      "note": "motion-fast, motion-ease, motion-slow, motion-press",
+      "declared": false
+    },
+    {
+      "from": "popover",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-m",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "popover",
+      "type": "used-by",
+      "note": "radius-m",
+      "declared": false
+    },
+    {
+      "from": "popover",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-target, size-line",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "popover",
+      "type": "used-by",
+      "note": "size-target, size-line",
+      "declared": false
+    },
+    {
+      "from": "popover",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-2, space-3, space-1",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "popover",
+      "type": "used-by",
+      "note": "space-2, space-3, space-1",
+      "declared": false
+    },
+    {
+      "from": "popover",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "weight-bold, weight-regular",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "popover",
+      "type": "used-by",
+      "note": "weight-bold, weight-regular",
       "declared": false
     },
     {
@@ -9268,6 +10153,20 @@
       "to": "hamburger-menu",
       "type": "alternative-to",
       "note": "The bar wins on phones with up to five destinations.",
+      "declared": false
+    },
+    {
+      "from": "hamburger-menu",
+      "to": "drawer",
+      "type": "constrains",
+      "note": "What sits in the drawer is hidden: the top two or three destinations stay visible outside it.",
+      "declared": true
+    },
+    {
+      "from": "drawer",
+      "to": "hamburger-menu",
+      "type": "constrained-by",
+      "note": "What sits in the drawer is hidden: the top two or three destinations stay visible outside it.",
       "declared": false
     },
     {
@@ -10885,6 +11784,46 @@
       "kind": "standard",
       "title": "WCAG 2.2, 2.2.2 Pause, Stop, Hide (A)",
       "url": "https://www.w3.org/TR/WCAG22/#pause-stop-hide"
+    },
+    "lexikon-drawer": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Drawer, after Android Developers",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Drawer.md"
+    },
+    "android-navigation-drawer": {
+      "kind": "docs",
+      "title": "Android Developers: Navigation drawer (Jetpack Compose)",
+      "url": "https://developer.android.com/develop/ui/compose/components/drawer"
+    },
+    "mdn-closedby": {
+      "kind": "docs",
+      "title": "MDN: <dialog> closedby attribute",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog#closedby"
+    },
+    "lexikon-popover": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Popover, after MDN",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Popover.md"
+    },
+    "mdn-popover-api": {
+      "kind": "docs",
+      "title": "MDN: Using the Popover API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using"
+    },
+    "mdn-anchor-positioning": {
+      "kind": "docs",
+      "title": "MDN: Using CSS anchor positioning",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_anchor_positioning/Using"
+    },
+    "lexikon-badges": {
+      "kind": "lexikon",
+      "title": "Lexikon entry Badges, after Android Developers",
+      "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Badges.md"
+    },
+    "android-badges": {
+      "kind": "docs",
+      "title": "Android Developers: Badges (Jetpack Compose)",
+      "url": "https://developer.android.com/develop/ui/compose/components/badges"
     }
   }
 }

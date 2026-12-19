@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.18.0
+
+Drawer, Popover and Badge, from the Lexikon backlog (#31; closes #56, #57, #58).
+
+- `Drawer`: a modal navigation drawer on `<dialog>`, sliding in from the inline start edge (from the right in right-to-left pages). Close button, Escape and a click beside it (`closedby="any"`) close it; focus goes back to the menu button. The hamburger-menu pattern now constrains it: the top destinations stay visible.
+- `Popover`: a button and a layer on the native Popover API (`popover="auto"`, `popovertarget`). Light dismiss, top layer and focus return come from the browser; with CSS anchor positioning it opens below its button and flips. `open` lets the app open it, `close` reports every close. `behaviors/popover.js`.
+- `Badge`: a count or a dot inside another element. Capped on screen (`99+`, `max`), the full count and its label are read as part of the element's name; nothing at 0. Square-cornered, per anti-pattern 1. `behaviors/badge.js`.
+- All three in React, Vue, Svelte and Jinja (+ `enhance.js`), with Gherkin scenarios in all four, axe-core, reflow and forced-colors coverage.
+
 ## 0.17.0
 
 Python, second part (closes #50): behavior for server-rendered pages.

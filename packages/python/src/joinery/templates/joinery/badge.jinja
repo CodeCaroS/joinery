@@ -1,0 +1,9 @@
+{#- Badge: a count or a dot inside another element. The number shown is capped at max ("99+"); the full
+    count and label are read as part of the element's name. Nothing at 0, unless dot asks for a dot. -#}
+{%- macro Badge(count=0, max=99, label=none, dot=false, class_=none) -%}
+{%- if count and count > 0 -%}
+<span{{ jn_attrs(kwargs, {"class": jn_cx("jn-badge", class_)}) }}><span aria-hidden="true">{{ (max ~ "+") if count > max else count }}</span><span class="jn-sr">{{ (count ~ " " ~ label) if label else count }}</span></span>
+{%- elif dot -%}
+<span{{ jn_attrs(kwargs, {"class": jn_cx("jn-badge", "jn-badge--dot", class_)}) }}><span class="jn-sr">{{ label or "" }}</span></span>
+{%- endif -%}
+{%- endmacro %}

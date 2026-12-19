@@ -4,7 +4,7 @@
 
 Pattern · id `hamburger-menu`
 
-Main navigation hidden behind a three-line icon. It saves space and costs discoverability: hidden navigation is used far less than visible navigation. joinery has no hamburger component; it shows navigation instead.
+Main navigation hidden behind a three-line icon. It saves space and costs discoverability: hidden navigation is used far less than visible navigation. joinery has no hamburger button; it shows the top destinations and keeps only the rest in a Drawer.
 
 ## Rules
 
@@ -16,6 +16,7 @@ Main navigation hidden behind a three-line icon. It saves space and costs discov
 
 - is an alternative to [NavRail](nav-rail.md): Hidden instead of visible navigation; the rail wins on medium and expanded windows.
 - is an alternative to [BottomBar](bottom-bar.md): The bar wins on phones with up to five destinations.
+- constrains [Drawer](drawer.md): What sits in the drawer is hidden: the top two or three destinations stay visible outside it.
 - is an alternative to [Mega menu](mega-menu.md): Many options visible at once instead of hidden.
 
 ## Sources

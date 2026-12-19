@@ -1,0 +1,39 @@
+import { useEffect, useRef } from "react";
+import { safeHref } from "@codecaros/joinery-core/behaviors/url.js";
+import { cx } from "./cx.js";
+
+/**
+ * Drawer: a modal navigation drawer on native <dialog>, sliding in from the inline start edge.
+ * items: [{ href, label, current? }]. open drives showModal()/close(); onClose fires on the close button,
+ * Escape and a click beside it. children go below the list (account, settings). Close it on route changes.
+ */
+export function Drawer({ id, title, items, open = false, closeLabel = "Close", onClose, className, children, ...rest }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const dialog = ref.current;
+    if (!dialog) return;
+    if (open && !dialog.open) dialog.showModal();
+    if (!open && dialog.open) dialog.close();
+  }, [open]);
+  return (
+    <dialog {...rest} ref={ref} id={id} className={cx("jn-dialog", "jn-drawer", className)} aria-labelledby={`${id}-title`}
+      closedby="any" onClose={() => onClose?.()}>
+      <div className="jn-drawer__bar">
+        <h2 className="jn-dialog__title" id={`${id}-title`}>{title}</h2>
+        <button type="button" className="jn-drawer__close" aria-label={closeLabel} onClick={() => ref.current?.close()}>
+          <span aria-hidden="true">✕</span>
+        </button>
+      </div>
+      <nav className="jn-drawer__nav" aria-labelledby={`${id}-title`}>
+        <ul className="jn-drawer__list">
+          {items.map(item => (
+            <li key={item.href}>
+              <a className="jn-drawer__item" href={safeHref(item.href)} aria-current={item.current ? "page" : undefined}>{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      {children && <div className="jn-drawer__footer">{children}</div>}
+    </dialog>
+  );
+}

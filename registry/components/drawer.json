@@ -1,0 +1,178 @@
+{
+  "id": "drawer",
+  "kind": "component",
+  "name": "Drawer",
+  "status": "stable",
+  "summary": "A modal navigation drawer on <dialog>, sliding in from the inline start edge. A click beside it, Escape or its close button closes it.",
+  "whenToUse": "Many destinations, or areas used rarely, that need not be visible all the time.",
+  "whenNotToUse": "The two or three most important destinations: they belong in a NavRail or BottomBar, visible. A drawer that stays open beside the content is a layout column with a NavRail, not this.",
+  "css": [
+    "components/dialog.css",
+    "components/drawer.css"
+  ],
+  "anatomy": [
+    {
+      "part": "jn-dialog",
+      "role": "The native <dialog> (class jn-dialog jn-drawer), opened with showModal(), closedby=\"any\"."
+    },
+    {
+      "part": "jn-drawer",
+      "role": "Full height at the inline start edge, at most 20rem wide, leaving a touch target of page beside it; scrolls inside."
+    },
+    {
+      "part": "jn-drawer__bar",
+      "role": "Sticky top row with the title and the close button."
+    },
+    {
+      "part": "jn-dialog__title",
+      "role": "<h2>, names the dialog and the navigation."
+    },
+    {
+      "part": "jn-drawer__close",
+      "role": "A visible close button, named by closeLabel."
+    },
+    {
+      "part": "jn-drawer__nav",
+      "role": "<nav> labelled by the title."
+    },
+    {
+      "part": "jn-drawer__list",
+      "role": "<ul> of destinations."
+    },
+    {
+      "part": "jn-drawer__item",
+      "role": "<a> per destination; aria-current=\"page\" on the current one, with a fill and a bar."
+    },
+    {
+      "part": "jn-drawer__footer",
+      "role": "Optional content below the list, e.g. account and settings."
+    }
+  ],
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "description": "Required; the title id is derived from it."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "description": "Names the drawer and its navigation."
+    },
+    {
+      "name": "items",
+      "type": "{ href, label, current? }[]",
+      "description": "Destinations; hrefs pass safeHref."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": "false",
+      "description": "Opens with showModal(), closes with close()."
+    },
+    {
+      "name": "closeLabel",
+      "type": "string",
+      "default": "\"Close\"",
+      "description": "Accessible name of the close button."
+    },
+    {
+      "name": "children / default slot",
+      "type": "content",
+      "description": "Below the list, e.g. account and settings."
+    }
+  ],
+  "events": [
+    {
+      "name": "close",
+      "description": "On the close button, Escape or a click beside it. Keep your open state in sync here, and close it when the route changes. React: onClose, Vue: @close, Svelte: onclose."
+    }
+  ],
+  "states": [
+    "open",
+    "closed"
+  ],
+  "a11y": [
+    "A modal dialog: the page behind is inert, focus goes in, Escape closes it and focus returns to the menu button.",
+    "The navigation is labelled by the drawer's title; the current page is marked with aria-current.",
+    "Under reduced motion it fades instead of sliding; in right-to-left pages it comes from the right."
+  ],
+  "rules": [
+    {
+      "text": "Modal: lies over the content; standard: shares the screen with it. joinery's Drawer is the modal kind.",
+      "sources": [
+        "lexikon-drawer",
+        "android-navigation-drawer"
+      ]
+    },
+    {
+      "text": "A modal drawer behaves like a modal dialog: focus in, Escape closes, focus back to the button that opened it.",
+      "sources": [
+        "lexikon-drawer",
+        "lexikon-modal-dialog",
+        "apg-dialog"
+      ]
+    },
+    {
+      "text": "For many or rarely used destinations; what is in a drawer is hidden, so the top destinations stay visible.",
+      "sources": [
+        "lexikon-drawer",
+        "lexikon-hamburger",
+        "nng-hamburger"
+      ]
+    },
+    {
+      "text": "A click beside it closes it (closedby=\"any\"); where that is not supported, the close button and Escape still do.",
+      "sources": [
+        "mdn-closedby",
+        "mdn-dialog"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "extends",
+      "target": "dialog",
+      "note": "Same native modal; slides in from the side instead of scaling in, adds a close button and a navigation list."
+    },
+    {
+      "type": "alternative-to",
+      "target": "nav-rail",
+      "note": "NavRail keeps three to seven destinations visible; Drawer holds many, hidden."
+    },
+    {
+      "type": "alternative-to",
+      "target": "bottom-sheet",
+      "note": "BottomSheet is for short tasks and actions; Drawer for navigation."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Closed (as rendered on the server)",
+      "props": {
+        "id": "menu",
+        "title": "Menu",
+        "items": [
+          {
+            "href": "/queue",
+            "label": "Queue"
+          },
+          {
+            "href": "/library",
+            "label": "Library",
+            "current": true
+          },
+          {
+            "href": "/found",
+            "label": "Found"
+          },
+          {
+            "href": "/settings",
+            "label": "Settings"
+          }
+        ]
+      },
+      "html": "<dialog id=\"menu\" class=\"jn-dialog jn-drawer\" aria-labelledby=\"menu-title\" closedby=\"any\"><div class=\"jn-drawer__bar\"><h2 class=\"jn-dialog__title\" id=\"menu-title\">Menu</h2><button type=\"button\" class=\"jn-drawer__close\" aria-label=\"Close\"><span aria-hidden=\"true\">✕</span></button></div><nav class=\"jn-drawer__nav\" aria-labelledby=\"menu-title\"><ul class=\"jn-drawer__list\"><li><a class=\"jn-drawer__item\" href=\"/queue\">Queue</a></li><li><a class=\"jn-drawer__item\" href=\"/library\" aria-current=\"page\">Library</a></li><li><a class=\"jn-drawer__item\" href=\"/found\">Found</a></li><li><a class=\"jn-drawer__item\" href=\"/settings\">Settings</a></li></ul></nav></dialog>"
+    }
+  ]
+}
