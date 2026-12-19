@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.0
+
+- BottomSheet: a modal Dialog at the bottom edge that slides up, keeps a visible close button, scrolls inside without leaking into the page and keeps the safe area free. The bar drags it down (`behaviors/sheet.js`: closes past a quarter of its height or on a fast flick, rubber-bands when pulled up, springs back otherwise).
+- Checkbox: native box with a real label, hint and error; for choices sent with a form and for consent, which starts unchecked.
+- Patterns Optimistic updates (show the result at once, roll back with a visible error) and Forms (validate on leaving a field, errors next to the field, shake only as an extra, `autocomplete="one-time-code"` for codes). TextField gets a shake on error under no-preference (`behaviors/shake.js`) and an OTP example.
+- Test harness: a drag step for the sheet; "is reported N times" waits for events that come a task later.
+
 ## 0.6.0
 
 - Tooltip: describes its trigger, first one after 700 ms, the next within 300 ms at once and without animation; shows the shortcut and sets `aria-keyshortcuts`; anchored with CSS anchor positioning where available. `behaviors/tooltip.js`.

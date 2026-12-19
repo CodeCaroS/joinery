@@ -108,6 +108,11 @@
       "type": "pairs-with",
       "target": "text-field",
       "note": "In settings: switches act at once, text fields often need Save; keep the two groups apart."
+    },
+    {
+      "type": "implements",
+      "target": "optimistic-updates",
+      "note": "It acts at once; when the setting is saved on a server, flip first and flip back if saving fails."
     }
   ],
   "examples": [

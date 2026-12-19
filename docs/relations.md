@@ -21,7 +21,9 @@ flowchart LR
     typography[(Typography)]
   end
   subgraph components
+    bottom_sheet[BottomSheet]
     button[Button]
+    checkbox[Checkbox]
     command_menu[CommandMenu]
     confirm_dialog[ConfirmDialog]
     dialog[Dialog]
@@ -42,11 +44,13 @@ flowchart LR
     tooltip[Tooltip]
   end
   subgraph patterns
+    forms{{Forms}}
     hold_to_confirm{{Hold to confirm}}
     instant_feedback{{Instant feedback}}
     long_lists{{Long lists}}
     navigation_rail{{Navigation rail}}
     one_primary_action{{One primary action}}
+    optimistic_updates{{Optimistic updates}}
     thumb_zone{{Thumb zone}}
     undo{{Undo instead of asking}}
   end
@@ -59,6 +63,10 @@ flowchart LR
   keyboard -- constrains --> hold_button
   keyboard -- constrains --> disclosure
   keyboard -- constrains --> nav_rail
+  bottom_sheet -- extends --> dialog
+  bottom_sheet -- implements --> thumb_zone
+  checkbox -- alternative-to --> toggle_switch
+  checkbox -- pairs-with --> text_field
   command_menu -- extends --> dialog
   command_menu -- implements --> instant_feedback
   confirm_dialog -- extends --> dialog
@@ -86,8 +94,12 @@ flowchart LR
   text_field -- pairs-with --> button
   toggle_switch -- alternative-to --> segmented_control
   toggle_switch -- pairs-with --> text_field
+  toggle_switch -- implements --> optimistic_updates
   tooltip -- pairs-with --> button
   tooltip -- pairs-with --> command_menu
+  forms -- constrains --> text_field
+  forms -- constrains --> checkbox
+  forms -- pairs-with --> button
   hold_to_confirm -- alternative-to --> undo
   instant_feedback -- constrains --> progress_line
   instant_feedback -- constrains --> button
@@ -95,15 +107,28 @@ flowchart LR
   long_lists -- constrains --> progress_line
   one_primary_action -- constrains --> button
   one_primary_action -- constrains --> dialog
+  optimistic_updates -- constrains --> button
+  optimistic_updates -- pairs-with --> instant_feedback
+  optimistic_updates -- pairs-with --> undo
   thumb_zone -- constrains --> button
   thumb_zone -- constrains --> hold_button
   thumb_zone -- constrains --> nav_rail
+  bottom_sheet -.-> color
+  bottom_sheet -.-> motion
+  bottom_sheet -.-> radius
+  bottom_sheet -.-> sizing
+  bottom_sheet -.-> space
+  bottom_sheet -.-> typography
   button -.-> color
   button -.-> motion
   button -.-> radius
   button -.-> sizing
   button -.-> space
   button -.-> typography
+  checkbox -.-> color
+  checkbox -.-> sizing
+  checkbox -.-> space
+  checkbox -.-> typography
   command_menu -.-> color
   command_menu -.-> focus
   command_menu -.-> motion
@@ -179,6 +204,7 @@ flowchart LR
   status_tag -.-> space
   status_tag -.-> typography
   text_field -.-> color
+  text_field -.-> motion
   text_field -.-> radius
   text_field -.-> sizing
   text_field -.-> space
@@ -222,6 +248,10 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [Keyboard and access](elements/keyboard.md) | constrains | [HoldButton](elements/hold-button.md) | Holding Space or Enter does what holding the pointer does; letting go or losing focus cancels. |
 | [Keyboard and access](elements/keyboard.md) | constrains | [Disclosure](elements/disclosure.md) | The summary is focusable; Enter and Space open and close it. |
 | [Keyboard and access](elements/keyboard.md) | constrains | [NavRail](elements/nav-rail.md) | Plain links in reading order; the current one has aria-current="page". |
+| [BottomSheet](elements/bottom-sheet.md) | extends | [Dialog](elements/dialog.md) | Same native modal; slides up from the bottom instead of scaling in, adds a drag bar and a close button. |
+| [BottomSheet](elements/bottom-sheet.md) | implements | [Thumb zone](elements/thumb-zone.md) | Its actions sit low on small screens; check the thumb zone rules before relying on that. |
+| [Checkbox](elements/checkbox.md) | alternative-to | [ToggleSwitch](elements/toggle-switch.md) | Checkbox for choices sent with a form, switch for settings that act at once. |
+| [Checkbox](elements/checkbox.md) | pairs-with | [TextField](elements/text-field.md) | Same label, hint and error structure in a form. |
 | [CommandMenu](elements/command-menu.md) | extends | [Dialog](elements/dialog.md) | Same native modal and backdrop; replaces title and footer with the search field, the list and a key hint. |
 | [CommandMenu](elements/command-menu.md) | implements | [Instant feedback](elements/instant-feedback.md) | The list filters on every keystroke. |
 | [ConfirmDialog](elements/confirm-dialog.md) | extends | [Dialog](elements/dialog.md) | Same element and classes; adds the two outcome buttons and the confirm and cancel events. |
@@ -249,8 +279,12 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [TextField](elements/text-field.md) | pairs-with | [Button](elements/button.md) | The submit button sits below the last field, left aligned with it. |
 | [ToggleSwitch](elements/toggle-switch.md) | alternative-to | [SegmentedControl](elements/segmented-control.md) | SegmentedControl when both states need a name of their own (plain / blue); a switch for on and off. |
 | [ToggleSwitch](elements/toggle-switch.md) | pairs-with | [TextField](elements/text-field.md) | In settings: switches act at once, text fields often need Save; keep the two groups apart. |
+| [ToggleSwitch](elements/toggle-switch.md) | implements | [Optimistic updates](elements/optimistic-updates.md) | It acts at once; when the setting is saved on a server, flip first and flip back if saving fails. |
 | [Tooltip](elements/tooltip.md) | pairs-with | [Button](elements/button.md) | Mostly around a quiet or icon-only Button. |
 | [Tooltip](elements/tooltip.md) | pairs-with | [CommandMenu](elements/command-menu.md) | Both teach shortcuts: the tooltip where the action lives, the menu for all of them. |
+| [Forms](elements/forms.md) | constrains | [TextField](elements/text-field.md) | Errors after submit with text, aria-invalid and an optional shake; one-time codes with the right input attributes. |
+| [Forms](elements/forms.md) | constrains | [Checkbox](elements/checkbox.md) | Consent boxes start unchecked, one per purpose. |
+| [Forms](elements/forms.md) | pairs-with | [Button](elements/button.md) | One primary submit Button; it shows loading while the form is sent. |
 | [Hold to confirm](elements/hold-to-confirm.md) | alternative-to | [Undo instead of asking](elements/undo.md) | If the action can be undone, skip both and offer Undo. |
 | [Instant feedback](elements/instant-feedback.md) | constrains | [ProgressLine](elements/progress-line.md) | The line is the loading signal; no spinners. |
 | [Instant feedback](elements/instant-feedback.md) | constrains | [Button](elements/button.md) | Loading buttons keep their width and show the line. |
@@ -258,6 +292,9 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [Long lists](elements/long-lists.md) | constrains | [ProgressLine](elements/progress-line.md) | While the next page loads, a line under the list, not a spinner. |
 | [One primary action](elements/one-primary-action.md) | constrains | [Button](elements/button.md) |  |
 | [One primary action](elements/one-primary-action.md) | constrains | [Dialog](elements/dialog.md) | A dialog is its own screen: one primary in its footer. |
+| [Optimistic updates](elements/optimistic-updates.md) | constrains | [Button](elements/button.md) | No loading state for an action that is shown optimistically. |
+| [Optimistic updates](elements/optimistic-updates.md) | pairs-with | [Instant feedback](elements/instant-feedback.md) | Optimistic updates are instant feedback for actions that need a server. |
+| [Optimistic updates](elements/optimistic-updates.md) | pairs-with | [Undo instead of asking](elements/undo.md) | A failed optimistic change is rolled back; a successful one can still be undone. |
 | [Thumb zone](elements/thumb-zone.md) | constrains | [Button](elements/button.md) | On phones the primary Button of a screen sits low and central, not in a corner. |
 | [Thumb zone](elements/thumb-zone.md) | constrains | [HoldButton](elements/hold-button.md) | Keep it apart from the routine controls, not tucked into a corner. |
 | [Thumb zone](elements/thumb-zone.md) | constrains | [NavRail](elements/nav-rail.md) | On phones the rail becomes a bottom bar of at most five items (planned component). |
@@ -268,7 +305,9 @@ Which component uses which foundation, and through how many tokens.
 
 | Component | Anti-patterns | Color | Focus | Keyboard and access | Motion | Radius | Sizing | Space | Typography |
 |---|---|---|---|---|---|---|---|---|---|
+| [BottomSheet](elements/bottom-sheet.md) |  | 4 |  |  | 4 | 3 | 1 | 6 | 2 |
 | [Button](elements/button.md) |  | 4 |  |  | 4 | 1 | 2 | 2 | 2 |
+| [Checkbox](elements/checkbox.md) |  | 3 |  |  |  |  | 1 | 2 | 2 |
 | [CommandMenu](elements/command-menu.md) |  | 6 | 1 |  | 3 | 2 | 2 | 5 | 4 |
 | [ConfirmDialog](elements/confirm-dialog.md) |  | 3 |  |  | 3 | 1 |  | 5 | 2 |
 | [Dialog](elements/dialog.md) |  | 3 |  |  | 3 | 1 |  | 5 | 2 |
@@ -284,6 +323,6 @@ Which component uses which foundation, and through how many tokens.
 | [SegmentedControl](elements/segmented-control.md) |  | 4 |  |  | 3 | 1 | 1 | 2 | 2 |
 | [StatTile](elements/stat-tile.md) |  | 2 |  |  |  |  | 1 | 2 | 4 |
 | [StatusTag](elements/status-tag.md) |  | 5 |  |  |  | 2 |  | 2 | 3 |
-| [TextField](elements/text-field.md) |  | 4 |  |  |  | 1 | 1 | 3 | 3 |
+| [TextField](elements/text-field.md) |  | 4 |  |  | 2 | 1 | 1 | 3 | 3 |
 | [ToggleSwitch](elements/toggle-switch.md) |  | 4 |  |  | 2 | 1 | 2 | 3 |  |
 | [Tooltip](elements/tooltip.md) |  | 3 |  |  | 3 | 1 |  | 2 | 3 |

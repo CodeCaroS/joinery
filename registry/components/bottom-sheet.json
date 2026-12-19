@@ -1,0 +1,161 @@
+{
+  "id": "bottom-sheet",
+  "kind": "component",
+  "name": "BottomSheet",
+  "status": "stable",
+  "summary": "A modal Dialog anchored to the bottom edge, for short tasks on phones. Slides up, can be swiped down, always has a close button.",
+  "whenToUse": "Short, temporary context on small screens: a few options or details about the thing behind it, in reach of the thumb.",
+  "whenNotToUse": "Long or complex content, a replacement for a page (product details), or a sheet on top of a sheet. On wide screens a Dialog is usually clearer.",
+  "css": [
+    "components/dialog.css",
+    "components/bottom-sheet.css"
+  ],
+  "behavior": "packages/core/behaviors/sheet.js",
+  "anatomy": [
+    {
+      "part": "jn-dialog",
+      "role": "The native <dialog> (class jn-dialog jn-sheet), opened with showModal()."
+    },
+    {
+      "part": "jn-sheet",
+      "role": "Full width up to 40rem, at the bottom, at most 85% of the dynamic viewport height; scrolls inside with overscroll contained."
+    },
+    {
+      "part": "jn-sheet__bar",
+      "role": "Sticky top bar: the drag handle. data-dragging on the sheet while it is dragged."
+    },
+    {
+      "part": "jn-sheet__grabber",
+      "role": "The visible handle; decorative."
+    },
+    {
+      "part": "jn-dialog__title",
+      "role": "<h2>, names the sheet."
+    },
+    {
+      "part": "jn-sheet__close",
+      "role": "A visible close button, named by closeLabel."
+    },
+    {
+      "part": "jn-dialog__body",
+      "role": "Content."
+    }
+  ],
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "description": "Required; the title id is derived from it."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "description": "Sheet title."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": "false",
+      "description": "Opens with showModal(), closes with close()."
+    },
+    {
+      "name": "closeLabel",
+      "type": "string",
+      "default": "\"Close\"",
+      "description": "Accessible name of the close button."
+    },
+    {
+      "name": "children / default slot",
+      "type": "content",
+      "description": "Short content or a few actions."
+    }
+  ],
+  "events": [
+    {
+      "name": "close",
+      "description": "On the close button, Escape or a swipe down. Keep your open state in sync here. React: onClose, Vue: @close, Svelte: onclose."
+    }
+  ],
+  "states": [
+    "open",
+    "dragging",
+    "closed"
+  ],
+  "a11y": [
+    "A modal dialog: the page behind is inert, focus stays inside, Escape closes, labelled by its title.",
+    "Swiping is never the only way out: the close button is visible and named.",
+    "Under reduced motion it fades instead of sliding."
+  ],
+  "rules": [
+    {
+      "text": "For short, temporary context; not for long or complex content, not instead of a page, and never one sheet on another.",
+      "sources": [
+        "lexikon-bottom-sheet",
+        "nng-bottom-sheet"
+      ]
+    },
+    {
+      "text": "A visible close button at the top, not only the grabber; Escape and the back action close it too.",
+      "sources": [
+        "lexikon-bottom-sheet",
+        "nng-bottom-sheet"
+      ]
+    },
+    {
+      "text": "Swiping down dismisses it, as people expect from sheets; pulled far enough or flicked fast it closes, otherwise it springs back.",
+      "sources": [
+        "lexikon-swipe-sheets",
+        "apple-hig-sheets"
+      ]
+    },
+    {
+      "text": "Pulled up past its top it gives way less and less (rubber banding, coefficient 0.55).",
+      "sources": [
+        "lexikon-rubber-banding",
+        "kivy-damped-scroll"
+      ]
+    },
+    {
+      "text": "The spring back is a CSS transition: it does not carry the finger's speed the way a native velocity spring does.",
+      "sources": [
+        "lexikon-velocity-springs"
+      ]
+    },
+    {
+      "text": "The web has no predictive back preview; Android's back gesture is native-only.",
+      "sources": [
+        "lexikon-predictive-back"
+      ]
+    },
+    {
+      "text": "That a sheet at the bottom is easier to reach does not hold in general.",
+      "sources": [
+        "lexikon-bottom-sheet",
+        "nng-bottom-sheet"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "extends",
+      "target": "dialog",
+      "note": "Same native modal; slides up from the bottom instead of scaling in, adds a drag bar and a close button."
+    },
+    {
+      "type": "implements",
+      "target": "thumb-zone",
+      "note": "Its actions sit low on small screens; check the thumb zone rules before relying on that."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Closed (as rendered on the server)",
+      "props": {
+        "id": "share",
+        "title": "Share video"
+      },
+      "text": "Copy the link or send it to the queue.",
+      "html": "<dialog id=\"share\" class=\"jn-dialog jn-sheet\" aria-labelledby=\"share-title\"><div class=\"jn-sheet__bar\"><span class=\"jn-sheet__grabber\" aria-hidden=\"true\"></span><h2 class=\"jn-dialog__title\" id=\"share-title\">Share video</h2><button type=\"button\" class=\"jn-sheet__close\" aria-label=\"Close\"><span aria-hidden=\"true\">✕</span></button></div><div class=\"jn-dialog__body\">Copy the link or send it to the queue.</div></dialog>"
+    }
+  ]
+}

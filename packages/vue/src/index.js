@@ -17,3 +17,5 @@ export { default as ToggleSwitch } from "./ToggleSwitch.vue";
 export { default as EmptyState } from "./EmptyState.vue";
 export { default as Pagination } from "./Pagination.vue";
 export { default as LoadMore } from "./LoadMore.vue";
+export { default as BottomSheet } from "./BottomSheet.vue";
+export { default as Checkbox } from "./Checkbox.vue";

@@ -55,6 +55,16 @@ export const steps = [
     for (const f of files(names)) data.items.add(f);
     for (const type of ["dragenter", "dragover", "drop"]) zone.dispatchEvent(new DragEvent(type, { bubbles: true, cancelable: true, dataTransfer: data }));
   }],
+  [/^I drag the sheet down (\d+) px slowly$/, async (w, px) => {
+    // Twelve even moves, 40 ms apart, like a finger pulling the bar.
+    const bar = w.mounted.target.querySelector(".jn-sheet__bar");
+    const at = (type, y) => bar.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId: 1, isPrimary: true, clientY: y }));
+    at("pointerdown", 100);
+    const total = Number(px), step = Math.max(1, Math.ceil(total / 12));
+    for (let y = 0; y < total; y = Math.min(total, y + step)) { await wait(40); at("pointermove", 100 + Math.min(total, y + step)); }
+    await wait(40);
+    at("pointerup", 100 + total);
+  }],
   [/^I hover the (\w+) "(.+)"$/, async (w, role, name) => { await byRole(w, role, name).hover(); }],
   [/^I stop hovering$/, async w => { await userEvent.unhover(w.mounted.target.querySelector(".jn-tooltip")); }],
   [/^I press (\w+)$/, async (w, key) => { await userEvent.keyboard(`{${key}}`); }],
@@ -65,7 +75,10 @@ export const steps = [
   [/^I wait (\d+) ms$/, async (w, ms) => { await wait(Number(ms)); }],
 
   // Then
-  [/^"(\w+)" is reported (\d+) times?$/, async (w, type, n) => { expect(reported(w, type)).toHaveLength(Number(n)); }],
+  [/^"(\w+)" is reported (\d+) times?$/, async (w, type, n) => {
+    // Polled: a dialog's close event comes a task after close().
+    await expect.poll(() => reported(w, type).length).toBe(Number(n));
+  }],
   [/^"(\w+)" is not reported$/, async (w, type) => { expect(reported(w, type)).toHaveLength(0); }],
   [/^"(\w+)" is reported with (true|false|\d+)$/, async (w, type, json) => { expect(reported(w, type).at(-1)?.value).toBe(JSON.parse(json)); }],
   [/^"(\w+)" is reported with "(.*)"$/, async (w, type, value) => { expect(reported(w, type).at(-1)?.value).toBe(value); }],
@@ -118,6 +131,11 @@ export const steps = [
   }],
   [/^the dialog is (open|closed)$/, async (w, state) => {
     await expect.poll(() => w.mounted.target.querySelector("dialog").open).toBe(state === "open");
+  }],
+  [/^the sheet has slid in$/, async w => {
+    const sheet = w.mounted.target.querySelector("dialog");
+    await expect.poll(() => sheet.open).toBe(true);
+    await Promise.all(sheet.getAnimations().map(a => a.finished));
   }],
   [/^the dialog is modal$/, async w => { expect(w.mounted.target.querySelector("dialog").matches(":modal")).toBe(true); }],
   [/^the disclosure "(.+)" is (open|closed)$/, async (w, text, state) => {

@@ -1,0 +1,20 @@
+{
+  "id": "forms",
+  "kind": "pattern",
+  "name": "Forms",
+  "summary": "How forms check input, show errors and ask for codes and consent, beyond the single field.",
+  "rules": [
+    { "text": "Check in the browser for quick feedback, and always again on the server: the browser check can be bypassed.", "sources": ["lexikon-input-validation", "owasp-input-validation"] },
+    { "text": "Check against what is allowed (an allowlist), syntax and meaning (an end date after the start date), and reject invalid input with a clear message instead of repairing it.", "sources": ["lexikon-input-validation", "owasp-input-validation"] },
+    { "text": "Don't reject real input to look safe: blocking apostrophes rejects real names and still doesn't prevent injection.", "sources": ["lexikon-input-validation", "owasp-input-validation"] },
+    { "text": "After a failed submit, shake only the field in error, once, with shake() from behaviors/shake.js; it adds to the error text and aria-invalid and never replaces them. Not while typing. Under reduced motion the error border is the signal.", "sources": ["lexikon-shake-on-error"] },
+    { "text": "Login errors don't say whether the name or the password was wrong; throttle failed attempts per account and keep \"Forgot password\" open during a lockout.", "sources": ["lexikon-login-limit", "owasp-authentication"] },
+    { "text": "One-time codes: type=text, inputmode=numeric, autocomplete=one-time-code. SMS codes alone are not phishing-resistant.", "sources": ["lexikon-otp-autofill", "webdev-sms-otp"] },
+    { "text": "Consent is asked for each purpose separately and explicitly, before the data is used, and can be withdrawn.", "sources": ["lexikon-consent-forms", "uwg-7"] }
+  ],
+  "relations": [
+    { "type": "constrains", "target": "text-field", "note": "Errors after submit with text, aria-invalid and an optional shake; one-time codes with the right input attributes." },
+    { "type": "constrains", "target": "checkbox", "note": "Consent boxes start unchecked, one per purpose." },
+    { "type": "pairs-with", "target": "button", "note": "One primary submit Button; it shows loading while the form is sent." }
+  ]
+}

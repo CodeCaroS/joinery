@@ -4,7 +4,9 @@
 @import "./base.css";
 @import "./motion.css";
 @import "./keyboard.css";
+@import "./components/bottom-sheet.css";
 @import "./components/button.css";
+@import "./components/checkbox.css";
 @import "./components/command-menu.css";
 @import "./components/confirm-dialog.css";
 @import "./components/dialog.css";

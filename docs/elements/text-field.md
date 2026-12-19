@@ -62,13 +62,17 @@ Source files: [react](../../packages/react/src/TextField.jsx), [vue](../../packa
 - Errors are named in text, next to the field. ([wcag-error-id](#source-wcag-error-id))
 - Never below 16px, or iOS zooms in. ([lead-ania-kubow](#source-lead-ania-kubow))
 - The control's border reaches 3:1 against the page, so the field can be found without its label. ([wcag-non-text](#source-wcag-non-text))
+- For a one-time code use type=text with inputmode=numeric and autocomplete=one-time-code: the phone offers the code, and leading zeros survive. ([lexikon-otp-autofill](#source-lexikon-otp-autofill), [webdev-sms-otp](#source-webdev-sms-otp))
 
 ## Relations
 
+- pairs with [Checkbox](checkbox.md): Same label, hint and error structure in a form.
 - pairs with [Button](button.md): The submit button sits below the last field, left aligned with it.
 - pairs with [ToggleSwitch](toggle-switch.md): In settings: switches act at once, text fields often need Save; keep the two groups apart.
+- is constrained by [Forms](forms.md): Errors after submit with text, aria-invalid and an optional shake; one-time codes with the right input attributes.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-paper`, `--jn-color-ink`, `--jn-color-error`
+- uses foundation [Motion](motion.md) via `--jn-motion-slow`, `--jn-motion-ease`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`
 - uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-2`, `--jn-space-3`
@@ -90,6 +94,8 @@ Source files: [react](../../packages/react/src/TextField.jsx), [vue](../../packa
 | `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee |
 | `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97 |
 | `--jn-text-s` | `14px` |
+| `--jn-motion-slow` | `400ms` |
+| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
 
 ## Behavior
 
@@ -157,9 +163,21 @@ Every example is rendered by React, Vue and Svelte in `tests/parity.test.js` and
 <div class="jn-field"><label class="jn-field__label" for="email">Email</label><input type="email" id="email" class="jn-field__control" aria-describedby="email-error" aria-invalid="true"><p class="jn-field__error" id="email-error">Enter an address with an @.</p></div>
 ```
 
+### One-time code
+
+```json
+{"props":{"id":"otp","label":"Code from the SMS","autocomplete":"one-time-code","inputmode":"numeric"}}
+```
+
+```html
+<div class="jn-field"><label class="jn-field__label" for="otp">Code from the SMS</label><input autocomplete="one-time-code" inputmode="numeric" id="otp" class="jn-field__control"></div>
+```
+
 ## Sources
 
 - <a id="source-wcag-labels"></a>**wcag-labels** (standard): [WCAG 2.2 SC 3.3.2 Labels or Instructions](https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html)
 - <a id="source-wcag-error-id"></a>**wcag-error-id** (standard): [WCAG 2.2 SC 3.3.1 Error Identification](https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html)
 - <a id="source-lead-ania-kubow"></a>**lead-ania-kubow** (lead): [Ania Kubow's CSS videos (@aniakubow): light-dark(), details name, dialog, accent-color, 16 px inputs on iOS, prefers-reduced-motion](https://www.tiktok.com/@aniakubow)
 - <a id="source-wcag-non-text"></a>**wcag-non-text** (standard): [WCAG 2.2 SC 1.4.11 Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
+- <a id="source-lexikon-otp-autofill"></a>**lexikon-otp-autofill** (lexikon): [Lexikon entry One-Time-Code Autofill, after web.dev](https://github.com/CodeCaroS/lexikon/blob/main/Sicherheit/One-Time-Code%20Autofill.md)
+- <a id="source-webdev-sms-otp"></a>**webdev-sms-otp** (docs): [web.dev: SMS OTP form best practices](https://web.dev/articles/sms-otp-form)

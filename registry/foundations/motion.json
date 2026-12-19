@@ -3,20 +3,86 @@
   "kind": "foundation",
   "name": "Motion",
   "summary": "Short transitions on transform and opacity, one easing, and a reduced-motion branch in every file that moves. Decoration stops under prefers-reduced-motion; motion that carries information stays.",
-  "tokenGroups": ["motion"],
-  "css": ["motion.css"],
+  "tokenGroups": [
+    "motion"
+  ],
+  "css": [
+    "motion.css"
+  ],
   "rules": [
-    { "text": "Every animation has a prefers-reduced-motion branch. Decorative ones stop; informative ones (hold progress, loading) stay without easing tricks.", "sources": ["wcag-motion", "lead-ania-kubow"] },
-    { "text": "Prefer a thin running line to a spinner for loading.", "sources": ["lead-raycast"] },
-    { "text": "Animate transform (translate, scale, rotate) and opacity only. They stay on the compositor; left, top, width and height relayout every frame. ProgressLine fills by moving a full-width bar, not by growing its width.", "sources": ["lexikon-transform-not-left", "webdev-animations"] },
-    { "text": "Press feedback: Button, HoldButton and SegmentedControl scale to --jn-motion-press (0.97) while pressed, inside prefers-reduced-motion: no-preference. Not for quiet (text-like), disabled or busy buttons.", "sources": ["lexikon-press-feedback", "chrome-natural-interactions"] },
-    { "text": "Surfaces that appear (Dialog now, popovers and tooltips later) start at --jn-motion-enter (0.97) with opacity 0, never at scale 0. Top-layer elements use @starting-style and transition overlay and display with allow-discrete, so they also fade out. Under reduced motion they only fade.", "sources": ["lexikon-scale-from-097", "chrome-top-layer"] },
-    { "text": "State changes use transitions, not keyframes: a transition interrupted halfway turns around from where it is (release a HoldButton early and the fill runs back). Keyframes are for loops only (loading).", "sources": ["lexikon-interruptible"] },
-    { "text": "Switching theme or scheme changes every color in the same frame: setTheme() from behaviors/theme.js turns transitions off for that frame.", "sources": ["lexikon-instant-theme-switch"] },
-    { "text": "Height is animated only where nothing else works: Disclosure grows to height auto with interpolate-size inside @supports, and opens at once in browsers without it.", "sources": ["lexikon-smooth-height", "mdn-interpolate-size"] },
-    { "text": "Changing views goes through changeView() from behaviors/view.js: a view transition with feature detection, so the DOM changes at once without the API or under reduced motion. Each view-transition-name is unique on the page.", "sources": ["lexikon-view-transitions", "mdn-view-transitions"] },
-    { "text": "Direction says where you went: forward slides the old view out to the left and the new one in from the right, back the opposite. A short distance with a fade, not a full-screen sweep.", "sources": ["lexikon-directional-slides", "chrome-directional"] },
-    { "text": "When an icon swaps in place (copy to check), cross-fade opacity and scale with a slight blur instead of a hard cut. No component swaps icons yet; this rule is for the first one that does.", "sources": ["lexikon-blurred-icon-swaps"] }
+    {
+      "text": "Every animation has a prefers-reduced-motion branch. Decorative ones stop; informative ones (hold progress, loading) stay without easing tricks.",
+      "sources": [
+        "wcag-motion",
+        "lead-ania-kubow"
+      ]
+    },
+    {
+      "text": "Prefer a thin running line to a spinner for loading.",
+      "sources": [
+        "lead-raycast"
+      ]
+    },
+    {
+      "text": "Animate transform (translate, scale, rotate) and opacity only. They stay on the compositor; left, top, width and height relayout every frame. ProgressLine fills by moving a full-width bar, not by growing its width.",
+      "sources": [
+        "lexikon-transform-not-left",
+        "webdev-animations"
+      ]
+    },
+    {
+      "text": "Press feedback: Button, HoldButton and SegmentedControl scale to --jn-motion-press (0.97) while pressed, inside prefers-reduced-motion: no-preference. Not for quiet (text-like), disabled or busy buttons.",
+      "sources": [
+        "lexikon-press-feedback",
+        "chrome-natural-interactions"
+      ]
+    },
+    {
+      "text": "Surfaces that appear (Dialog now, popovers and tooltips later) start at --jn-motion-enter (0.97) with opacity 0, never at scale 0. Top-layer elements use @starting-style and transition overlay and display with allow-discrete, so they also fade out. Under reduced motion they only fade.",
+      "sources": [
+        "lexikon-scale-from-097",
+        "chrome-top-layer"
+      ]
+    },
+    {
+      "text": "State changes use transitions, not keyframes: a transition interrupted halfway turns around from where it is (release a HoldButton early and the fill runs back). Keyframes are for loops only (loading).",
+      "sources": [
+        "lexikon-interruptible"
+      ]
+    },
+    {
+      "text": "Switching theme or scheme changes every color in the same frame: setTheme() from behaviors/theme.js turns transitions off for that frame.",
+      "sources": [
+        "lexikon-instant-theme-switch"
+      ]
+    },
+    {
+      "text": "Height is animated only where nothing else works: Disclosure grows to height auto with interpolate-size inside @supports, and opens at once in browsers without it.",
+      "sources": [
+        "lexikon-smooth-height",
+        "mdn-interpolate-size"
+      ]
+    },
+    {
+      "text": "Changing views goes through changeView() from behaviors/view.js: a view transition with feature detection, so the DOM changes at once without the API or under reduced motion. Each view-transition-name is unique on the page.",
+      "sources": [
+        "lexikon-view-transitions",
+        "mdn-view-transitions"
+      ]
+    },
+    {
+      "text": "Direction says where you went: forward slides the old view out to the left and the new one in from the right, back the opposite. A short distance with a fade, not a full-screen sweep.",
+      "sources": [
+        "lexikon-directional-slides",
+        "chrome-directional"
+      ]
+    },
+    {
+      "text": "When an icon swaps in place (copy to check), cross-fade opacity and scale with a slight blur instead of a hard cut. No component swaps icons yet; this rule is for the first one that does.",
+      "sources": [
+        "lexikon-blurred-icon-swaps"
+      ]
+    }
   ],
   "checks": [
     {
@@ -26,7 +92,12 @@
       "status": "limited",
       "reason": "Only transform and opacity animate.",
       "css": "transition(-property)?:[^;]*\\b(all|left|top|right|bottom|width|height|(min-|max-)?(inline|block)-size|margin|padding)\\b",
-      "allow": [ { "file": "components/disclosure.css", "reason": "smooth height to auto, behind @supports" } ]
+      "allow": [
+        {
+          "file": "components/disclosure.css",
+          "reason": "smooth height to auto, behind @supports"
+        }
+      ]
     },
     {
       "id": "scale-from-zero",
@@ -44,10 +115,26 @@
       "reason": "Keyframes cannot turn around when interrupted, so state changes use transitions; keyframes are for loops and view transitions.",
       "css": "@keyframes",
       "allow": [
-        { "file": "components/button.css", "reason": "loading line, a loop" },
-        { "file": "components/progress-line.css", "reason": "indeterminate line, a loop" },
-        { "file": "components/status-tag.css", "reason": "running dot, a loop" },
-        { "file": "motion.css", "reason": "directional slides for view transitions" }
+        {
+          "file": "components/button.css",
+          "reason": "loading line, a loop"
+        },
+        {
+          "file": "components/progress-line.css",
+          "reason": "indeterminate line, a loop"
+        },
+        {
+          "file": "components/status-tag.css",
+          "reason": "running dot, a loop"
+        },
+        {
+          "file": "motion.css",
+          "reason": "directional slides for view transitions"
+        },
+        {
+          "file": "components/text-field.css",
+          "reason": "shake on error, plays once"
+        }
       ]
     },
     {

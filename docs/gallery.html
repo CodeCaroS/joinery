@@ -26,12 +26,23 @@
 </header>
 <p class="g-sum">Every example from the registry, as plain HTML with the shared CSS. React, Vue and Svelte render exactly this markup. <a href="relations.md">How the elements relate</a>.</p>
 <div class="g-grid">
+<section class="g-item" id="bottom-sheet">
+  <h2>BottomSheet <a class="g-doc" href="elements/bottom-sheet.md">docs</a></h2>
+  <p class="g-sum">A modal Dialog anchored to the bottom edge, for short tasks on phones. Slides up, can be swiped down, always has a close button.</p>
+  <figure><div class="g-demo"><dialog id="share" class="jn-dialog jn-sheet" aria-labelledby="share-title"><div class="jn-sheet__bar"><span class="jn-sheet__grabber" aria-hidden="true"></span><h2 class="jn-dialog__title" id="share-title">Share video</h2><button type="button" class="jn-sheet__close" aria-label="Close"><span aria-hidden="true">✕</span></button></div><div class="jn-dialog__body">Copy the link or send it to the queue.</div></dialog></div><figcaption>Closed (as rendered on the server)</figcaption></figure>
+</section>
 <section class="g-item" id="button">
   <h2>Button <a class="g-doc" href="elements/button.md">docs</a></h2>
   <p class="g-sum">Starts an action. Four variants: primary, secondary, quiet and danger.</p>
   <figure><div class="g-demo"><button type="button" class="jn-button jn-button--primary"><span class="jn-button__label">Save changes</span></button></div><figcaption>Primary</figcaption></figure>
   <figure><div class="g-demo"><button type="button" class="jn-button jn-button--secondary" aria-busy="true"><span class="jn-button__label">Export</span></button></div><figcaption>Secondary while loading</figcaption></figure>
   <figure><div class="g-demo"><button type="button" class="jn-button jn-button--primary" aria-disabled="true" aria-describedby="publish-why"><span class="jn-button__label">Publish</span></button></div><figcaption>Disabled with a reason</figcaption></figure>
+</section>
+<section class="g-item" id="checkbox">
+  <h2>Checkbox <a class="g-doc" href="elements/checkbox.md">docs</a></h2>
+  <p class="g-sum">A native checkbox with its label beside it, for choices sent with a form and for consent.</p>
+  <figure><div class="g-demo"><div class="jn-check"><input type="checkbox" id="news" class="jn-check__input" aria-describedby="news-hint"><label class="jn-check__label" for="news">Send me the monthly joinery newsletter by e-mail</label><p class="jn-check__hint" id="news-hint">You can unsubscribe in every issue.</p></div></div><figcaption>Consent, unchecked</figcaption></figure>
+  <figure><div class="g-demo"><div class="jn-check"><input type="checkbox" id="terms" class="jn-check__input" aria-describedby="terms-error" aria-invalid="true" checked=""><label class="jn-check__label" for="terms">I have read the terms</label><p class="jn-check__error" id="terms-error">Please confirm again after the update.</p></div></div><figcaption>Checked with an error</figcaption></figure>
 </section>
 <section class="g-item" id="command-menu">
   <h2>CommandMenu <a class="g-doc" href="elements/command-menu.md">docs</a></h2>
@@ -119,6 +130,7 @@
   <p class="g-sum">A labelled input or textarea with an optional hint and error below.</p>
   <figure><div class="g-demo"><div class="jn-field"><label class="jn-field__label" for="links">Links</label><textarea id="links" class="jn-field__control" aria-describedby="links-hint"></textarea><p class="jn-field__hint" id="links-hint">One per line, any text works.</p></div></div><figcaption>Textarea with hint</figcaption></figure>
   <figure><div class="g-demo"><div class="jn-field"><label class="jn-field__label" for="email">Email</label><input type="email" id="email" class="jn-field__control" aria-describedby="email-error" aria-invalid="true"><p class="jn-field__error" id="email-error">Enter an address with an @.</p></div></div><figcaption>Input with error</figcaption></figure>
+  <figure><div class="g-demo"><div class="jn-field"><label class="jn-field__label" for="otp">Code from the SMS</label><input autocomplete="one-time-code" inputmode="numeric" id="otp" class="jn-field__control"></div></div><figcaption>One-time code</figcaption></figure>
 </section>
 <section class="g-item" id="toggle-switch">
   <h2>ToggleSwitch <a class="g-doc" href="elements/toggle-switch.md">docs</a></h2>
