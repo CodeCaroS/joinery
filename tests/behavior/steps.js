@@ -300,6 +300,18 @@ export const steps = [
       return where === "below" ? ra.top >= rb.bottom - 1 : Math.abs(ra.top - rb.top) < 1 && ra.left >= rb.right - 1;
     }).toBe(true);
   }],
+  [/^the code "(.+)" fills its box and sits below the button "(.+)"$/, async (w, name, button) => {
+    const code = w.mounted.target.querySelector(`pre[aria-label="${name}"]`), box = code.closest(".jn-code");
+    expect(code.tabIndex).toBe(0);
+    await expect.poll(() => {
+      const rc = code.getBoundingClientRect(), rbox = box.getBoundingClientRect(), rb = el(w, "button", button).getBoundingClientRect();
+      return rc.width >= rbox.width - 2 && rc.top >= rb.bottom - 1;
+    }).toBe(true);
+  }],
+  [/^the code "(.+)" (scrolls|wraps)$/, async (w, name, how) => {
+    const code = w.mounted.target.querySelector(`pre[aria-label="${name}"]`);
+    await expect.poll(() => code.scrollWidth > code.clientWidth).toBe(how === "scrolls");
+  }],
   [/^there is a banner$/, async w => { expect(w.mounted.target.querySelector("header")).not.toBe(null); }],
   [/^no other link is marked as the current page$/, async w => {
     expect(w.mounted.target.querySelectorAll("[aria-current]")).toHaveLength(1);

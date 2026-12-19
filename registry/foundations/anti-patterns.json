@@ -157,7 +157,13 @@
       "text": "Too many monospace fonts",
       "status": "never",
       "reason": "No monospace in the interface; code only where code is shown.",
-      "css": "monospace"
+      "css": "monospace",
+      "allow": [
+        {
+          "file": "components/code-block.css",
+          "reason": "CodeBlock is where code is shown"
+        }
+      ]
     },
     {
       "id": "all-caps",

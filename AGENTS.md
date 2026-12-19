@@ -11,6 +11,8 @@ joinery is a design system whose documentation is data. Read it before you build
 
 ## When you change joinery
 
+[GUIDELINES.md](GUIDELINES.md) is binding: its Must rules decide whether a PR can be merged, and its definition of done is the checklist for every PR.
+
 1. Every change starts as an issue; the PR says `Closes #n`.
 2. New or changed element: edit `registry/<kind>s/<id>.json` first. Every rule needs a source from `registry/sources.json` (or an empty list, which the docs show as "own assessment"). Prefer primary sources; video leads are marked as unverified.
 3. Describe the behavior first, in Gherkin: `registry/components/<id>.feature`, with `Feature: <Name>`. Use the steps in `tests/behavior/steps.js` (they speak in roles and accessible names, never framework internals) and add a step there only when none fits. Every scenario runs in a real browser against all three frameworks.

@@ -1,0 +1,107 @@
+# Guidelines
+
+Binding quality criteria for joinery. This is not a big rulebook. It is a short list of what keeps components from drifting apart over time, from becoming hard to use with a keyboard or a screen reader, and from behaving differently in React, Vue, Svelte and Jinja.
+
+- **Must**: a PR that breaks it is not merged.
+- **Should**: the default; a PR that deviates says why.
+- **May**: allowed when it helps.
+
+Every rule says how it is checked. **CI** means `npm run verify` fails, **Review** means a person checks it in the PR, and an issue number means that the automatic check is still missing. The document never claims more than the checks enforce.
+
+The one rule above all others: **the four integrations are implementations of one component specification, not four products.** The specification is the registry entry (`registry/components/<id>.json`) and its behavior file (`<id>.feature`).
+
+## 1. Quality criteria for every new or changed component
+
+| | Rule | Checked by |
+|---|---|---|
+| Must | **Semantics.** Native HTML elements first (`button`, `a`, `dialog`, `input`, `fieldset`, lists). ARIA only adds what HTML can't say. No click handlers on `div`/`span`, no positive `tabindex`, `alt` on every image. | CI: [Keyboard and access](docs/elements/keyboard.md) checks in `check-registry` |
+| Must | **WCAG 2.2 AA** for every example, in every look (plain light and dark, blue, contrast) and on every docs page. | CI: axe-core in `tests/behavior/a11y.test.js` and `tests/site/check.mjs` |
+| Must | **Keyboard.** Everything that works with a pointer also works with keys, in the order the APG pattern for the component describes. Every interactive component has at least one keyboard scenario in its `.feature` file. | CI: the scenarios run in all four integrations. Review: that the keyboard scenario exists |
+| Must | **Focus.** A visible focus ring (never `outline: none`), a logical order, focus moved and returned correctly by dialogs, sheets and menus, and never hidden behind sticky bars. | CI: [Focus](docs/elements/focus.md) check, focus scenarios, the focus-not-obscured test in `a11y.test.js` |
+| Must | **Screen readers.** Name, role, state and errors make sense when read aloud. Scenarios use roles and accessible names only. | CI: Gherkin steps by role and name. Manual: a screen reader pass for new interactive components (#80) |
+| Must | **Reflow and zoom.** No sideways scrolling at 320 px wide (= 400 % zoom on a 1280 px screen) or with text at 200 %. | CI: reflow test in `a11y.test.js` |
+| Must | **Motion.** Transform and opacity only, and a `prefers-reduced-motion` branch in every file that moves. | CI: [Motion](docs/elements/motion.md) checks and `motion.test.js` |
+| Must | **Contrast.** Text 4.5:1, component edges, states and focus rings 3:1, in every theme and scheme, and in forced colors. | CI: `contrast.test.js`, `forced-colors.test.js` |
+| Must | **Errors in words.** An error says what is wrong and what to do, next to the field or item, and never by color alone. | Review; rule `wcag-use-of-color` in the registry |
+
+Automated accessibility tests find only part of the problems. A new interactive component also gets one manual keyboard run and one screen reader run before it is marked `stable` (#80).
+
+## 2. Architecture and API rules
+
+| | Rule | Checked by |
+|---|---|---|
+| Must | **One specification.** The same example renders the same HTML in all four integrations, and the same scenarios pass in all four. | CI: `parity.test.js`, `packages.test.js`, `features.test.js` |
+| Must | **Same names.** The same prop means the same thing everywhere, with the same name (Python: snake_case, and `class_` for `class`). Events have one name: React `onX`, Vue `@x`, Svelte `onx`, vanilla `joinery:x`. | CI: props via parity examples. Event names: #98 |
+| Must | **Native attributes pass through** to the element named in the registry (`autocomplete`, `required`, `min`, `disabled`, `aria-*`). | Review. Documented per component: #94 |
+| Must | **Defaults.** Every optional prop has a stated default, the same in all four integrations. | Review. Check: #98 |
+| Must | **State model.** Each component says whether its state is controlled by the app (value and change event, `v-model`, `bind:value`) or held by itself, and behaves the same way in every framework. | Review. Registry field: #98 |
+| Must | **CSS isolation.** Every selector starts with a `.jn-` class; no element, universal or `:root` selectors outside `base.css` and `tokens.css`. No global side effects. | Review. Check: #98 |
+| Must | **Strict CSP.** No `style=""` attributes and no inline scripts; variables are set through the CSSOM. | CI: `security.test.js`, the site check (a CSP violation is a console error) |
+| Should | **Few props.** A prop needs a real use case in the registry's examples. | Review |
+| Should | **Composition.** Components combine through children, slots and documented parts, not by reaching into each other's internals. | Review |
+| Should | **Extension points.** `className` / `class` / `class_` and extra attributes on the root. New looks come through tokens and themes, not overrides. | Review |
+| Must | **Compatibility.** An existing prop, event, default, behavior or visible result does not change without a CHANGELOG entry under "Breaking" and a migration note. See section 4. | Review. Visual changes: #100 |
+
+## 3. Design and theming rules
+
+| | Rule | Checked by |
+|---|---|---|
+| Must | **Tokens only.** No one-off colors, spacing, font sizes, radii or durations; everything is a `var(--jn-…)`. | CI for radii, colors in themes, motion. Font size, spacing and shadows: #87 |
+| Should | **Meaning before value.** Components use semantic tokens (`--jn-color-ink`, `--jn-color-error`), never palette steps. | Review. Token tiers: #25 |
+| Must | **Every theme.** A component works in all built-in themes and in a theme made from any accent. | CI: `contrast.test.js` and axe in four looks |
+| Must | **Light and dark** are checked as a whole (text, edges, states, focus), not only the background. | CI: as above |
+| Must | **States.** Hover, focus, active, disabled, loading and error look and behave the same way across components (same tokens, same cues besides color). | Review |
+| Must | **Forced colors** (Windows high contrast): every component stays usable. | CI: `forced-colors.test.js` |
+| Should | **Right-to-left**: logical properties (`inline-start`, `margin-inline`) instead of left/right. | Review. Check and RTL pass: #99 |
+| Must | **Taste.** The [Anti-patterns](docs/elements/anti-patterns.md) hold: no gradients, serif faces, monospace outside code (CodeBlock), italics, all caps, tinted backgrounds. | CI: anti-pattern checks |
+
+## 4. Testing and release rules
+
+| Area | What is expected | Where |
+|---|---|---|
+| Behavior | Props, defaults, events, state changes, written as scenarios | `registry/components/*.feature`, run by `tests/behavior/features.test.js` |
+| Logic | Shared state machines and helpers | `tests/*.test.js` (hold, commands, shortcut …) |
+| Parity | The same HTML from React, Vue, Svelte and Jinja, rendered on the server | `tests/parity.test.js` |
+| Accessibility | axe-core, reflow, focus, forced colors, plus the manual pass | `tests/behavior/a11y.test.js`, #80 |
+| Visual regression | No unintended visual changes | #100 |
+| Browsers | A stated browser baseline | #93 |
+| Build | Packages and docs build reproducibly from the lockfile | CI: `npm ci`, `npm run verify` |
+
+**Versions** ([Semantic Versioning](https://semver.org/)):
+
+- **Patch**: bug fixes without any change to the API or to intended behavior.
+- **Minor**: new components and backwards-compatible additions.
+- **Major**: breaking changes, including visible or behavioral changes that users rely on, even when no prop changed.
+- While joinery is **0.x**, a breaking change raises the minor version and is listed under **Breaking** in the CHANGELOG with a migration note. From 1.0 on, it raises the major version.
+- **Deprecation**: the registry entry gets `"status": "deprecated"` and names its replacement. The docs show this, and the API is kept for at least one more minor release (0.x) or one more major release (from 1.0), with migration steps in the CHANGELOG.
+- Every release matches its docs: the examples in the registry are the tests.
+
+## 5. Documentation rules
+
+| | Rule | Checked by |
+|---|---|---|
+| Must | **No promise without code.** Docs are generated from the registry, and every example in the docs is a test. Nothing else describes behavior. | CI: docs must be committed after `build-docs`; examples run in parity |
+| Must | **Every rule has a source** or is marked as own assessment. | CI: `check-registry` |
+| Should | **One page order** for every component: purpose, when to use, when not to use, example, import, props, events, states, accessibility, framework differences (only real ones), related components, then anatomy, tokens and sources. | #94 |
+| Should | **Plain words.** Short sentences, terms explained where first used, titles without a period. | CI for titles. Review for the rest |
+
+## Definition of done for a component
+
+A component is done when all of these are true:
+
+- [ ] Issue exists, and the PR says `Closes #n`.
+- [ ] Registry entry: summary, when to use and when not to use, anatomy, props with defaults, events, state model, accessibility notes, rules with sources, relations, at least one example.
+- [ ] Behavior file with scenarios, including at least one for the keyboard; all pass in React, Vue, Svelte and Jinja.
+- [ ] CSS uses only tokens and `.jn-` selectors, logical properties, a reduced-motion branch where it moves.
+- [ ] Four implementations plus the `enhance.js` behavior, exported, with the same HTML.
+- [ ] axe clean in all looks, reflow at 320 px and 200 % text, forced colors.
+- [ ] Manual keyboard and screen reader run for interactive components (#80).
+- [ ] CHANGELOG entry and version raised; `npm run verify` green.
+
+## Reference standards
+
+- [WCAG 2.2](https://www.w3.org/TR/WCAG22/): accessibility requirements, AA as the target.
+- [WAI-ARIA Authoring Practices Guide](https://www.w3.org/WAI/ARIA/apg/): interaction patterns and keyboard behavior.
+- [HTML Living Standard](https://html.spec.whatwg.org/): native elements and their behavior.
+- [CSS Custom Properties](https://www.w3.org/TR/css-variables-1/): the basis of tokens and themes.
+- [Semantic Versioning 2.0.0](https://semver.org/): version numbers and compatibility.

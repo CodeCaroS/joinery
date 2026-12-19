@@ -34,6 +34,7 @@ export { default as Select } from "./Select.svelte";
 export { default as Toast } from "./Toast.svelte";
 export { default as StatusMessage } from "./StatusMessage.svelte";
 export { default as CopyButton } from "./CopyButton.svelte";
+export { default as CodeBlock } from "./CodeBlock.svelte";
 export { default as Card } from "./Card.svelte";
 export { default as FilterChips } from "./FilterChips.svelte";
 export { default as ActiveFilters } from "./ActiveFilters.svelte";

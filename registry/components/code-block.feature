@@ -1,0 +1,49 @@
+Feature: CodeBlock
+  The code with its name and a copy button in a bar on top. The button copies the code as it is, says
+  so beside it, and never takes width from the code.
+
+  Scenario: The copy button names what it copies
+    Given the CodeBlock with:
+      """
+      { "props": { "label": "HTML", "code": "<p class='jn-hint'>Saved, and the long line goes on and on so that a phone has to scroll it sideways</p>" } }
+      """
+    Then there is a button named "Copy HTML"
+    And the button "Copy HTML" is at least 24 px high
+    And the text "<p class='jn-hint'>Saved" is shown
+
+  Scenario: It copies the code and says so
+    Given the CodeBlock with:
+      """
+      { "props": { "label": "HTML", "code": "<p class='jn-hint'>Saved, and the long line goes on and on so that a phone has to scroll it sideways</p>" } }
+      """
+    And the clipboard works
+    When I click the button "Copy HTML"
+    Then the clipboard holds "<p class='jn-hint'>Saved, and the long line goes on and on so that a phone has to scroll it sideways</p>"
+    And the status reads "Copied"
+    And "copy" is reported with "<p class='jn-hint'>Saved, and the long line goes on and on so that a phone has to scroll it sideways</p>"
+
+  Scenario: A refused copy says how to copy by hand
+    Given the CodeBlock with:
+      """
+      { "props": { "label": "HTML", "code": "<p class='jn-hint'>Saved, and the long line goes on and on so that a phone has to scroll it sideways</p>" } }
+      """
+    And the clipboard is blocked
+    When I click the button "Copy HTML"
+    Then the status reads "Could not copy. Select the text and press Ctrl+C."
+
+  Scenario: On a phone the code keeps the full width and scrolls
+    Given the CodeBlock with:
+      """
+      { "props": { "label": "HTML", "code": "<p class='jn-hint'>Saved, and the long line goes on and on so that a phone has to scroll it sideways</p>" } }
+      """
+    And the window is 320 px wide
+    Then the code "HTML" fills its box and sits below the button "Copy HTML"
+    And the code "HTML" scrolls
+
+  Scenario: Wrapping instead of scrolling
+    Given the CodeBlock with:
+      """
+      { "props": { "label": "HTML", "code": "<p class='jn-hint'>Saved, and the long line goes on and on so that a phone has to scroll it sideways</p>", "wrap": true } }
+      """
+    And the window is 320 px wide
+    Then the code "HTML" wraps
