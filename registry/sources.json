@@ -1059,5 +1059,25 @@
     "kind": "standard",
     "title": "WAI-ARIA 1.2: aria-current (state) with the value step",
     "url": "https://www.w3.org/TR/wai-aria-1.2/#aria-current"
+  },
+  "lexikon-range-slider": {
+    "kind": "lexikon",
+    "title": "Lexikon entry Range Slider, after the WAI-ARIA APG slider patterns",
+    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Range%20Slider.md"
+  },
+  "apg-slider": {
+    "kind": "standard",
+    "title": "WAI-ARIA Authoring Practices: Slider pattern",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/slider/"
+  },
+  "apg-slider-multithumb": {
+    "kind": "standard",
+    "title": "WAI-ARIA Authoring Practices: Slider (Multi-Thumb) pattern",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/slider-multithumb/"
+  },
+  "mdn-input-range": {
+    "kind": "docs",
+    "title": "MDN: <input type=\"range\">",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/range"
   }
 }

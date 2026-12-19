@@ -56,6 +56,7 @@ flowchart LR
     pagination[Pagination]
     popover[Popover]
     progress_line[ProgressLine]
+    range_slider[RangeSlider]
     segmented_control[SegmentedControl]
     select[Select]
     skeleton[Skeleton]
@@ -175,6 +176,9 @@ flowchart LR
   popover -- contains --> button
   popover -- alternative-to --> dialog
   popover -- alternative-to --> tooltip
+  range_slider -- pairs-with --> text_field
+  range_slider -- alternative-to --> segmented_control
+  range_slider -- pairs-with --> filter_bar
   select -- extends --> text_field
   select -- alternative-to --> segmented_control
   skeleton -- alternative-to --> progress_line
@@ -374,6 +378,12 @@ flowchart LR
   progress_line -.-> motion
   progress_line -.-> radius
   progress_line -.-> sizing
+  range_slider -.-> color
+  range_slider -.-> focus
+  range_slider -.-> radius
+  range_slider -.-> sizing
+  range_slider -.-> space
+  range_slider -.-> typography
   segmented_control -.-> color
   segmented_control -.-> motion
   segmented_control -.-> radius
@@ -552,6 +562,9 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [Popover](elements/popover.md) | contains | [Button](elements/button.md) | The trigger is a Button with popovertarget. |
 | [Popover](elements/popover.md) | alternative-to | [Dialog](elements/dialog.md) | Dialog blocks the page for a decision; Popover leaves it usable. |
 | [Popover](elements/popover.md) | alternative-to | [Tooltip](elements/tooltip.md) | Tooltip describes on hover and focus; Popover opens on click and can hold controls. |
+| [RangeSlider](elements/range-slider.md) | pairs-with | [TextField](elements/text-field.md) | Number fields next to it for exact values. |
+| [RangeSlider](elements/range-slider.md) | alternative-to | [SegmentedControl](elements/segmented-control.md) | SegmentedControl for a few fixed choices. |
+| [RangeSlider](elements/range-slider.md) | pairs-with | [FilterBar](elements/filter-bar.md) | As a price or duration filter. |
 | [Select](elements/select.md) | extends | [TextField](elements/text-field.md) | Same frame, label, hint and error; a native select instead of an input. |
 | [Select](elements/select.md) | alternative-to | [SegmentedControl](elements/segmented-control.md) | SegmentedControl keeps two to five options visible; Select folds more away. |
 | [Skeleton](elements/skeleton.md) | alternative-to | [ProgressLine](elements/progress-line.md) | Skeleton for the first load of a known layout, the line for work in progress. |
@@ -641,6 +654,7 @@ Which component uses which foundation, and through how many tokens.
 | [Pagination](elements/pagination.md) |  |  | 3 |  |  |  |  |  |  | 1 |  | 2 | 2 | 1 |
 | [Popover](elements/popover.md) |  |  | 6 |  |  |  |  |  | 4 | 1 |  | 3 | 3 | 3 |
 | [ProgressLine](elements/progress-line.md) |  |  | 2 |  |  |  |  |  | 2 | 1 |  | 1 |  |  |
+| [RangeSlider](elements/range-slider.md) |  |  | 5 |  | 2 |  |  |  |  | 1 |  | 2 | 1 | 2 |
 | [SegmentedControl](elements/segmented-control.md) |  |  | 4 |  |  |  |  |  | 3 | 1 |  | 1 | 2 | 2 |
 | [Select](elements/select.md) |  |  | 4 |  |  |  |  |  | 2 | 1 |  | 1 | 3 | 3 |
 | [Skeleton](elements/skeleton.md) |  |  | 1 |  |  |  |  |  |  | 2 |  |  | 1 |  |

@@ -192,6 +192,12 @@
   <figure><div class="g-demo"><div class="jn-progress" role="progressbar" aria-label="Queue" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"><span class="jn-progress__fill"></span></div></div><figcaption>40 percent</figcaption></figure>
   <figure><div class="g-demo"><div class="jn-progress jn-progress--indeterminate" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><span class="jn-progress__fill"></span></div></div><figcaption>Unknown</figcaption></figure>
 </section>
+<section class="g-item" id="range-slider">
+  <h2>RangeSlider <a class="g-doc" href="elements/range-slider.md">docs</a></h2>
+  <p class="g-sum">Pick a rough value or a from-to range on one track: native range inputs, two thumbs that cannot pass each other, the values written out below.</p>
+  <figure><div class="g-demo"><fieldset class="jn-range" data-format="{value} €" data-to="to"><legend class="jn-range__legend">Price</legend><div class="jn-range__track"><input type="range" class="jn-range__input" aria-label="Minimum" min="0" max="200" step="5" aria-valuetext="20 €" value="20"/><input type="range" class="jn-range__input" aria-label="Maximum" min="0" max="200" step="5" aria-valuetext="80 €" value="80"/></div><p class="jn-range__values" aria-hidden="true">20 € to 80 €</p></fieldset></div><figcaption>Price from to</figcaption></figure>
+  <figure><div class="g-demo"><fieldset class="jn-range" data-format="{value} %" data-to="to"><legend class="jn-range__legend">Volume</legend><div class="jn-range__track"><input type="range" class="jn-range__input" aria-label="Volume" min="0" max="100" step="1" aria-valuetext="40 %" value="40"/></div><p class="jn-range__values" aria-hidden="true">40 %</p></fieldset></div><figcaption>One thumb</figcaption></figure>
+</section>
 <section class="g-item" id="segmented-control">
   <h2>SegmentedControl <a class="g-doc" href="elements/segmented-control.md">docs</a></h2>
   <p class="g-sum">Two to five mutually exclusive options, all visible, one pressed.</p>
