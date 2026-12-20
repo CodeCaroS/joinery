@@ -3,6 +3,7 @@
   "kind": "component",
   "name": "Menu",
   "status": "stable",
+  "state": "own",
   "summary": "A button that opens a list of actions (APG menu button) with groups, separators, shortcuts and destructive items; the same list as a context menu on a right click or a long press.",
   "whenToUse": "A few actions on one thing that don't need room on the screen all the time: rename, duplicate, delete, export.",
   "whenNotToUse": "Picking a value that stays shown (Select), searching and running many commands (CommandMenu), site navigation (AppBar, NavRail), or the only way to reach an action (a context menu is hidden).",

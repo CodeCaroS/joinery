@@ -41,6 +41,10 @@ Source files: [react](../../packages/react/src/Skeleton.jsx), [vue](../../packag
 | lines | `number` | `3` | Number of text lines. |
 | media | `boolean` | `false` | A block for an image above the lines. |
 
+## State
+
+`none`: No state of its own: what it shows comes from its props.
+
 ## States
 
 `static`

@@ -3,6 +3,7 @@
   "kind": "component",
   "name": "ListGroup",
   "status": "stable",
+  "state": "none",
   "summary": "A heading with the number of items, the rows under it, and a link to all of them when only some are shown.",
   "whenToUse": "Long lists split by state or date (running, waiting, done), where each part needs a name and a count.",
   "whenNotToUse": "A short list of one kind: the rows alone are enough.",

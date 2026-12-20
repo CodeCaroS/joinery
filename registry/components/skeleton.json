@@ -3,6 +3,7 @@
   "kind": "component",
   "name": "Skeleton",
   "status": "stable",
+  "state": "none",
   "summary": "Static grey blocks in the shape of the content to come, for the first load of a page or list whose layout is known.",
   "whenToUse": "First load of a whole page or list with a known structure, expected to take about one to ten seconds.",
   "whenNotToUse": "Under a second (show nothing), longer than ten seconds or with known progress (ProgressLine with a value), uploads and downloads (FileUpload), and reloads: keep the old content and show the line instead.",

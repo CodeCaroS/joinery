@@ -49,6 +49,10 @@ Source files: [react](../../packages/react/src/LoadMore.jsx), [vue](../../packag
 
 - **more**: Asks for the next batch. React: onMore, Vue: @more, Svelte: onmore.
 
+## State
+
+`controlled`: Controlled: the app holds the value or open state and sets it from the events (v-model, bind:value).
+
 ## States
 
 `more to load`, `loading`, `all shown`

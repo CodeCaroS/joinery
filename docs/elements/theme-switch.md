@@ -38,11 +38,15 @@ Source files: [react](../../packages/react/src/ThemeSwitch.jsx), [vue](../../pac
 |---|---|---|---|
 | themes | `{ value, label }[]` |  | The themes, the first is the default. Default: every built-in theme (THEMES, generated from tokens/themes/). With one theme the theme choice is not shown. |
 | labels | `{ scheme, light, dark, system, theme }` |  | The visible words, for other languages. Defaults: Color mode, Light, Dark, System, Theme. |
-| storageKey | `string` |  | The localStorage key. Default joinery-theme; theme-boot.js reads the same key (data-key on its script tag). |
+| storageKey | `string` | `"joinery-theme"` | The localStorage key. Default joinery-theme; theme-boot.js reads the same key (data-key on its script tag). |
 
 ## Events
 
 - **change**: With { theme, scheme } after each pick. React: onChange, Vue: change, Svelte: onchange.
+
+## State
+
+`own`: Holds its own state (open, copied, chosen theme) and reports changes; the app needs to do nothing.
 
 ## States
 

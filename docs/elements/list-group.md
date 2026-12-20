@@ -47,6 +47,10 @@ Source files: [react](../../packages/react/src/ListGroup.jsx), [vue](../../packa
 | moreLabel | `string` | `"Show all"` | Text of the link; the count is added. |
 | children / default slot | `ListRow` |  | The rows. |
 
+## State
+
+`none`: No state of its own: what it shows comes from its props.
+
 ## States
 
 `hover`, `focus-visible`

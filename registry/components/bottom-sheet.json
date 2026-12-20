@@ -3,6 +3,7 @@
   "kind": "component",
   "name": "BottomSheet",
   "status": "stable",
+  "state": "controlled",
   "summary": "A modal Dialog anchored to the bottom edge, for short tasks on phones. Slides up, can be swiped down, always has a close button.",
   "whenToUse": "Short, temporary context on small screens: a few options or details about the thing behind it, in reach of the thumb.",
   "whenNotToUse": "Long or complex content, a replacement for a page (product details), or a sheet on top of a sheet. On wide screens a Dialog is usually clearer.",

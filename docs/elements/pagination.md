@@ -49,6 +49,10 @@ Source files: [react](../../packages/react/src/Pagination.jsx), [vue](../../pack
 
 - **change**: Buttons only: the page number. React: onChange, Vue: @change, Svelte: onchange.
 
+## State
+
+`controlled`: Controlled: the app holds the value or open state and sets it from the events (v-model, bind:value).
+
 ## States
 
 `first page`, `middle`, `last page`

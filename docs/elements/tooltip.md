@@ -46,6 +46,10 @@ Source files: [react](../../packages/react/src/Tooltip.jsx), [vue](../../package
 | skip | `number (ms)` | `300` | How long after one closes the next comes without delay and animation. |
 | children / default slot | `content` |  | The trigger: one button or link. |
 
+## State
+
+`own`: Holds its own state (open, copied, chosen theme) and reports changes; the app needs to do nothing.
+
 ## States
 
 `hidden`, `open`, `open instantly`

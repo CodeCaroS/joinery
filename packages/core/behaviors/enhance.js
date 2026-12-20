@@ -6,7 +6,7 @@
 // value in event.detail, e.g. joinery:confirm (HoldButton, ConfirmDialog), joinery:change (pressed option,
 // switch, checkbox, text, page, theme), joinery:close, joinery:cancel, joinery:run (command id),
 // joinery:add (File objects), joinery:retry / joinery:remove (file id), joinery:more, joinery:undo,
-// joinery:expire, joinery:decide (ids agreed to), joinery:change also for RangeSlider (number or [low, high]), joinery:copy (the value copied), joinery:clear (ActiveFilters), joinery:sort ({ key, direction }, Table), joinery:select (the item's value, Menu), joinery:search (the text typed in a Combobox), joinery:click (a Button that is not disabled or busy).
+// joinery:expire, joinery:decide (ids agreed to), joinery:change also for RangeSlider (number or [low, high]), joinery:copy (the value copied), joinery:clear (ActiveFilters), joinery:sort ({ key, direction }, Table), joinery:select (the item's value, Menu), joinery:search (the text typed in a Combobox), joinery:toggle (open or not, Disclosure), joinery:click (a Button that is not disabled or busy).
 //
 // What the app can change: every enhanced element has element.joinery = { get(key), set(key, value),
 // destroy() }, for the state a framework would hold: "open" (Dialog, ConfirmDialog, BottomSheet,
@@ -244,6 +244,9 @@ const ENHANCERS = {
       },
     };
   },
+
+  // Disclosure: the browser opens and closes it; joinery:toggle says the new state.
+  ".jn-disclosure": (el, c) => { on(el, "toggle", () => emit(el, "toggle", el.open), c); },
 
   // Menu: keyboard, typeahead and the context-menu position; joinery:select with the item's data-value.
   ".jn-menu": (el, c) => {

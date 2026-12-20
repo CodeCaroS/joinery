@@ -41,6 +41,10 @@ Source files: [react](../../packages/react/src/StatusMessage.jsx), [vue](../../p
 | tone | `"info" | "ok" | "error"` | `"info"` | error makes it an alert, read at once. |
 | children / default slot | `content` |  | The message; empty until there is one. |
 
+## State
+
+`none`: No state of its own: what it shows comes from its props.
+
 ## States
 
 `empty`, `info`, `ok`, `error`

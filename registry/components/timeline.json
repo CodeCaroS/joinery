@@ -3,6 +3,7 @@
   "kind": "component",
   "name": "Timeline",
   "status": "stable",
+  "state": "none",
   "summary": "Parallel lanes on one time axis, for example what a video says and what it only shows. Every event is a button that jumps to its start; overlapping events stack.",
   "whenToUse": "Comparing a few tracks of timed events against each other: transcript and on-screen text, speakers, chapters next to markers.",
   "whenNotToUse": "One track only, read from top to bottom (use a list of ListRows or a plain list with times); exact durations people compare as numbers (use a table).",

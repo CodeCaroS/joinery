@@ -38,6 +38,10 @@ Source files: [react](../../packages/react/src/Mark.jsx), [vue](../../packages/v
 |---|---|---|---|
 | children / default slot | `content` |  | The marked text. |
 
+## State
+
+`none`: No state of its own: what it shows comes from its props.
+
 ## Accessibility
 
 - <mark> is announced as highlighted by some screen readers; don't rely on that alone, the surrounding text should say why it is marked.

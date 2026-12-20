@@ -31,11 +31,11 @@ Automated accessibility tests find only part of the problems. A new interactive 
 | | Rule | Checked by |
 |---|---|---|
 | Must | **One specification.** The same example renders the same HTML in all four integrations, and the same scenarios pass in all four. | CI: `parity.test.js`, `packages.test.js`, `features.test.js` |
-| Must | **Same names.** The same prop means the same thing everywhere, with the same name (Python: snake_case, and `class_` for `class`). Events have one name: React `onX`, Vue `@x`, Svelte `onx`, vanilla `joinery:x`. | CI: props via parity examples. Event names: #98 |
+| Must | **Same names.** The same prop means the same thing everywhere, with the same name (Python: snake_case, and `class_` for `class`). Events have one name: React `onX`, Vue `@x`, Svelte `onx`, vanilla `joinery:x`. | CI: `tests/api.test.js` (prop names and events in all four integrations and the registry) |
 | Must | **Native attributes pass through** to the element named in the registry (`autocomplete`, `required`, `min`, `disabled`, `aria-*`). | Review. Documented per component: #94 |
-| Must | **Defaults.** Every optional prop has a stated default, the same in all four integrations. | Review. Check: #98 |
-| Must | **State model.** Each component says whether its state is controlled by the app (value and change event, `v-model`, `bind:value`) or held by itself, and behaves the same way in every framework. | Review. Registry field: #98 |
-| Must | **CSS isolation.** Every selector starts with a `.jn-` class; no element, universal or `:root` selectors outside `base.css` and `tokens.css`. No global side effects. | Review. Check: #98 |
+| Must | **Defaults.** Every optional prop has a stated default, the same in all four integrations. | CI: `tests/api.test.js` compares the defaults in the code with each other and with the registry |
+| Must | **State model.** Each component says whether its state is controlled by the app (value and change event, `v-model`, `bind:value`) or held by itself, and behaves the same way in every framework. | CI: registry field `state` (`none`, `own`, `controlled`, `both`), shown on every component page |
+| Must | **CSS isolation.** Every selector starts with a `.jn-` class; no element, universal or `:root` selectors in a component file (`css/components/`), only the foundation files (`base.css`, `tokens.css`, `motion.css` and the like) set page-wide rules; `:root:has(.jn-…)` and `:root[data-theme] .jn-…` only to react to a component or theme. No global side effects. | CI: `npm run check` (CSS isolation) |
 | Must | **Strict CSP.** No `style=""` attributes and no inline scripts; variables are set through the CSSOM. | CI: `security.test.js`, the site check (a CSP violation is a console error) |
 | Should | **Few props.** A prop needs a real use case in the registry's examples. | Review |
 | Should | **Composition.** Components combine through children, slots and documented parts, not by reaching into each other's internals. | Review |

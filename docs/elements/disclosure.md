@@ -42,6 +42,14 @@ Source files: [react](../../packages/react/src/Disclosure.jsx), [vue](../../pack
 | open | `boolean` | `false` | Starts open. Svelte: bind:open. |
 | name | `string` |  | Same name on several = exclusive accordion. |
 
+## Events
+
+- **toggle**: Opened or closed, by the user or the app; gets true when open. React: onToggle, Vue: @toggle, Svelte: ontoggle (or bind:open), joinery.js: joinery:toggle.
+
+## State
+
+`both`: Works on its own, and the app can also set the state through a prop and hear the changes.
+
 ## States
 
 `open`, `closed`
@@ -101,6 +109,7 @@ Feature: Disclosure
     Then the disclosure "What is read" is open
     When I click the summary "What is read"
     Then the disclosure "What is read" is closed
+    And "toggle" is reported with false
 
   Scenario: Enter on the summary opens it
     When I focus the summary "What is read"

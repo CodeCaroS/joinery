@@ -60,6 +60,10 @@ Source files: [react](../../packages/react/src/FileUpload.jsx), [vue](../../pack
 - **retry**: With a file id. React: onRetry, Vue: @retry, Svelte: onretry.
 - **remove**: With a file id. React: onRemove, Vue: @remove, Svelte: onremove.
 
+## State
+
+`controlled`: Controlled: the app holds the value or open state and sets it from the events (v-model, bind:value).
+
 ## States
 
 `empty`, `dragging`, `uploading`, `processing`, `done`, `failed`

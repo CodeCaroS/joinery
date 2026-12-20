@@ -52,6 +52,10 @@ Source files: [react](../../packages/react/src/BottomSheet.jsx), [vue](../../pac
 
 - **close**: On the close button, Escape or a swipe down. Keep your open state in sync here. React: onClose, Vue: @close, Svelte: onclose.
 
+## State
+
+`controlled`: Controlled: the app holds the value or open state and sets it from the events (v-model, bind:value).
+
 ## States
 
 `open`, `dragging`, `closed`

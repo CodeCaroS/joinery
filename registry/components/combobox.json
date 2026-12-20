@@ -3,6 +3,7 @@
   "kind": "component",
   "name": "Combobox",
   "status": "stable",
+  "state": "controlled",
   "model": "value",
   "summary": "A text field that filters a list of options as you type (APG combobox with a listbox popup). One choice or several as chips, a status line with the number of results, and options the app loads itself.",
   "whenToUse": "Choosing from many options people know by name (countries, people, tags), or from results the app looks up as they type.",

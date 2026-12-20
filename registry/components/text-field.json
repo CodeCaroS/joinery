@@ -3,6 +3,7 @@
   "kind": "component",
   "name": "TextField",
   "status": "stable",
+  "state": "controlled",
   "summary": "A labelled input or textarea with an optional hint and error below.",
   "whenToUse": "Any free text entry.",
   "whenNotToUse": "Choosing from known values (segmented control, select, radios).",

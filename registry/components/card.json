@@ -3,6 +3,7 @@
   "kind": "component",
   "name": "Card",
   "status": "stable",
+  "state": "none",
   "summary": "One item of a collection with its picture, title, meta line and a few actions. The title is the link and covers the card; actions stay usable above it.",
   "whenToUse": "Collections people scan by picture: videos, documents, products. Several in a jn-card-grid list.",
   "whenNotToUse": "Lists people read or compare line by line (ListRow or a table), a single item on its own page, or content that needs a box to stand out (it doesn't: space does that).",

@@ -49,6 +49,10 @@ Source files: [react](../../packages/react/src/UndoToast.jsx), [vue](../../packa
 - **undo**: Undo was pressed: restore the item and close. React: onUndo, Vue: undo, Svelte: onundo.
 - **expire**: The window ended: make the action final (empty the trash) and close. React: onExpire, Vue: expire, Svelte: onexpire.
 
+## State
+
+`controlled`: Controlled: the app holds the value or open state and sets it from the events (v-model, bind:value).
+
 ## States
 
 `closed`, `open`, `paused`

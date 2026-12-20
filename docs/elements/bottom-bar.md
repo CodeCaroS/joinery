@@ -43,6 +43,10 @@ Source files: [react](../../packages/react/src/BottomBar.jsx), [vue](../../packa
 | label | `string` |  | Names the navigation, e.g. "Main". |
 | items | `{ href, label, icon?, current? }[]` |  | Three to five destinations. |
 
+## State
+
+`none`: No state of its own: what it shows comes from its props.
+
 ## States
 
 `hover`, `focus-visible`, `aria-current`

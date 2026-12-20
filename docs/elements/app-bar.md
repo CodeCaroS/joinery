@@ -52,6 +52,10 @@ Source files: [react](../../packages/react/src/AppBar.jsx), [vue](../../packages
 | skipLabel | `string` | `"Skip to content"` | Text of the skip link. |
 | children / default slot | `content` |  | Tools at the end, such as a ThemeSwitch. |
 
+## State
+
+`none`: No state of its own: what it shows comes from its props.
+
 ## States
 
 `hover`, `focus-visible`, `current`

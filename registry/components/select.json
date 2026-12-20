@@ -3,6 +3,7 @@
   "kind": "component",
   "name": "Select",
   "status": "stable",
+  "state": "controlled",
   "summary": "A native <select> with a visible label, hint and error, in the TextField frame.",
   "whenToUse": "One choice out of a few known options: sort order, a single filter, a language.",
   "whenNotToUse": "Two or three options that should stay visible (SegmentedControl), many options people search in (a TextField with suggestions), or several choices at once (Checkbox list, filter chips).",

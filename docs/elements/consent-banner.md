@@ -52,6 +52,10 @@ Source files: [react](../../packages/react/src/ConsentBanner.jsx), [vue](../../p
 
 - **decide**: With the ids agreed to: [] for Reject all, every id for Accept all, the checked ones for Save choice. React: onDecide, Vue: decide, Svelte: ondecide. Store the choice with a date and offer a way back to it, as easy as this one.
 
+## State
+
+`own`: Holds its own state (open, copied, chosen theme) and reports changes; the app needs to do nothing.
+
 ## States
 
 `asking`, `choosing`

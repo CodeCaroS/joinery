@@ -5,7 +5,7 @@
 // iframe, so dialogs, drawers and enhance.js behave as in a real page), a theme comparison per
 // component, and a themes page that makes a custom theme in the browser.
 import { cpSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
-import { loadRegistry, exists, read_ } from "./registry-lib.mjs";
+import { loadRegistry, exists, read_, STATE_MEANING } from "./registry-lib.mjs";
 import { loadThemes } from "./tokens-lib.mjs";
 import { highlightLines } from "../packages/core/behaviors/highlight.js";
 
@@ -203,7 +203,7 @@ for (const el of elements) {
   if (el.whenToUse || el.whenNotToUse) add("When to use", `${el.whenToUse ? `<p>${prose(el.whenToUse)}</p>` : ""}${el.whenNotToUse ? `<h3>When not to use</h3><p>${prose(el.whenNotToUse)}</p>` : ""}`);
   if (el.rules?.length) add("Rules", `<ol class="site-rules">${el.rules.map(r => `<li><p>${prose(r.text)}</p><p class="site-src">Source: ${srcLinks(r.sources)}</p></li>`).join("")}</ol>`);
   if (el.checks?.length) add("Checklist", `<div class="site-scroll" tabindex="0" role="region" aria-label="Checklist table"><table class="site-table"><thead><tr><th scope="col">#</th><th scope="col">Check</th><th scope="col">Status</th><th scope="col">Why</th></tr></thead><tbody>${el.checks.map(c => `<tr><td>${esc(c.number)}</td><td>${prose(c.text)}</td><td>${esc(c.status)}</td><td>${prose(c.reason)}</td></tr>`).join("")}</tbody></table></div>`);
-  if (el.props?.length) add("Props", `<div class="site-scroll" tabindex="0" role="region" aria-label="Props table"><table class="site-table"><thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead><tbody>${el.props.map(p => `<tr><th scope="row"><code>${esc(p.name)}</code></th><td><code>${esc(p.type)}</code></td><td>${p.default ? `<code>${esc(p.default)}</code>` : ""}</td><td>${prose(p.description)}</td></tr>`).join("")}</tbody></table></div>${el.events?.length ? `<h3>Events</h3><dl class="site-dl">${el.events.map(e => `<dt><code>${esc(e.name)}</code></dt><dd>${prose(e.description)}</dd>`).join("")}</dl>` : ""}${el.states?.length ? `<h3>States</h3><p>${el.states.map(s => `<code>${esc(s)}</code>`).join(", ")}</p>` : ""}`);
+  if (el.props?.length) add("Props", `<div class="site-scroll" tabindex="0" role="region" aria-label="Props table"><table class="site-table"><thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead><tbody>${el.props.map(p => `<tr><th scope="row"><code>${esc(p.name)}</code></th><td><code>${esc(p.type)}</code></td><td>${p.default ? `<code>${esc(p.default)}</code>` : ""}</td><td>${prose(p.description)}</td></tr>`).join("")}</tbody></table></div>${el.events?.length ? `<h3>Events</h3><dl class="site-dl">${el.events.map(e => `<dt><code>${esc(e.name)}</code></dt><dd>${prose(e.description)}</dd>`).join("")}</dl>` : ""}${el.state ? `<h3>State</h3><p><code>${esc(el.state)}</code>: ${esc(STATE_MEANING[el.state])}</p>` : ""}${el.states?.length ? `<h3>States</h3><p>${el.states.map(s => `<code>${esc(s)}</code>`).join(", ")}</p>` : ""}`);
   if (el.anatomy?.length) add("Anatomy", `<dl class="site-dl">${el.anatomy.map(a => `<dt><code>.${esc(a.part)}</code></dt><dd>${prose(a.role)}</dd>`).join("")}</dl>`);
   if (el.a11y?.length) add("Accessibility", `<ul>${el.a11y.map(a => `<li>${prose(a)}</li>`).join("")}</ul>`);
   const featurePath = `registry/components/${el.id}.feature`;

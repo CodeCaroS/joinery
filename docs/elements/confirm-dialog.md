@@ -52,6 +52,10 @@ Source files: [react](../../packages/react/src/ConfirmDialog.jsx), [vue](../../p
 - **confirm**: The risky button was chosen. React: onConfirm, Vue: @confirm, Svelte: onconfirm.
 - **cancel**: The safe button, or Escape. React: onCancel, Vue: @cancel, Svelte: oncancel. Each choice reports once; set open to false on both.
 
+## State
+
+`controlled`: Controlled: the app holds the value or open state and sets it from the events (v-model, bind:value).
+
 ## States
 
 `open`, `closed`

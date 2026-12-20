@@ -39,6 +39,10 @@ Source files: [react](../../packages/react/src/SkipLink.jsx), [vue](../../packag
 | target | `string` | `"main"` | Id of the main content, without #. The target should take focus (tabindex=-1 on <main>). |
 | label | `string` | `"Skip to content"` | The visible text once focused. |
 
+## State
+
+`none`: No state of its own: what it shows comes from its props.
+
 ## States
 
 `focus-visible`

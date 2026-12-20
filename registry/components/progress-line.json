@@ -3,6 +3,7 @@
   "kind": "component",
   "name": "ProgressLine",
   "status": "stable",
+  "state": "none",
   "summary": "A thin bar for progress. With a value it fills; without one it runs.",
   "whenToUse": "Loading and long jobs. Prefer it to a spinner: it takes less space and doesn't shift the layout.",
   "whenNotToUse": "Waits under about a second: show the old content instead and replace it when the new one arrives.",

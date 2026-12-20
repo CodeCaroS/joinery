@@ -3,6 +3,7 @@
   "kind": "component",
   "name": "Popover",
   "status": "stable",
+  "state": "both",
   "summary": "A button and a non-modal layer on the native Popover API. The page stays usable; Escape or a click beside it closes it.",
   "whenToUse": "Menus, a few options, hints and small forms, when the rest of the page should stay usable.",
   "whenNotToUse": "A decision the user must make before going on (ConfirmDialog or Dialog), long content, or a hint on hover and focus (Tooltip).",

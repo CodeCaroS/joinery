@@ -3,6 +3,7 @@
   "kind": "component",
   "name": "UndoToast",
   "status": "stable",
+  "state": "controlled",
   "summary": "A short message that an action has happened, with an Undo button for a few seconds. The action is already done; Undo takes it back.",
   "whenToUse": "Frequent, reversible actions: archive, remove from a list, move, mark as read.",
   "whenNotToUse": "Actions that cannot be undone: ConfirmDialog or HoldButton first (then an undo window can still follow). Errors and messages that need reading: not a toast.",

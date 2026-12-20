@@ -3,6 +3,7 @@
   "kind": "component",
   "name": "StatusMessage",
   "status": "stable",
+  "state": "none",
   "summary": "A line next to what it is about, announced when its text changes: a result, or an error that needs action.",
   "whenToUse": "Results of an action on this page (\"Saved 3 videos\"), and errors that need action, next to their cause.",
   "whenNotToUse": "A field's own error (TextField error), a confirmation the user may miss without harm away from the action (Toast), or progress (ProgressLine).",

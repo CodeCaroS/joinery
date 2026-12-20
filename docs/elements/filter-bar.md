@@ -43,6 +43,10 @@ Source files: [react](../../packages/react/src/FilterBar.jsx), [vue](../../packa
 | sticky | `boolean` | `false` | Stays at the top while the list scrolls. |
 | children / default slot | `content` |  | The controls. |
 
+## State
+
+`none`: No state of its own: what it shows comes from its props.
+
 ## States
 
 `static`, `sticky`

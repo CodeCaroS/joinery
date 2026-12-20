@@ -3,6 +3,7 @@
   "kind": "component",
   "name": "HoldButton",
   "status": "stable",
+  "state": "own",
   "summary": "A danger button that only fires after being held. The fill shows how long is left; letting go early cancels.",
   "whenToUse": "Destructive actions that cannot be undone and happen rarely: delete all, reset, remove account.",
   "whenNotToUse": "Anything that can be undone: do it at once and offer Undo. Frequent actions: holding every time is slow.",

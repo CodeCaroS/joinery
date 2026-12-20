@@ -43,6 +43,10 @@ Source files: [react](../../packages/react/src/EmptyState.jsx), [vue](../../pack
 | children / default slot | `content` |  | Why, and how it fills. |
 | action | `content` |  | React: action prop, Vue: #action slot, Svelte: action snippet. |
 
+## State
+
+`none`: No state of its own: what it shows comes from its props.
+
 ## States
 
 `empty`, `no results`

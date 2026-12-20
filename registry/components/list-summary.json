@@ -3,6 +3,7 @@
   "kind": "component",
   "name": "ListSummary",
   "status": "stable",
+  "state": "none",
   "summary": "One line of counts for a whole list, with an optional note such as the time left.",
   "whenToUse": "Above a queue or list whose parts change, so the whole state is readable at a glance.",
   "whenNotToUse": "For a single number (use StatTile) or for announcing changes (use StatusMessage).",

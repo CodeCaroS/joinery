@@ -63,6 +63,10 @@ Source files: [react](../../packages/react/src/Combobox.jsx), [vue](../../packag
 - **change**: A value was picked or removed; gets the new value (an array with multiple). React: onChange, Vue: update:modelValue, Svelte: onchange.
 - **search**: The text changed; gets it. React: onSearch, Vue: @search, Svelte: onsearch, joinery.js: joinery:search.
 
+## State
+
+`controlled`: Controlled: the app holds the value or open state and sets it from the events (v-model, bind:value).
+
 ## States
 
 `closed`, `open`, `option active`, `no results`, `loading`, `invalid`

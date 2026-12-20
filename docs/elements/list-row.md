@@ -57,6 +57,10 @@ Sits inside a `<ul>` (the component renders the item, the page the list).
 | hint | `string` |  | What to do next. |
 | children / default slot | `content` |  | Actions, usually small Buttons. |
 
+## State
+
+`none`: No state of its own: what it shows comes from its props.
+
 ## States
 
 `neutral`, `running`, `failed`, `ok`

@@ -3,6 +3,7 @@
   "kind": "component",
   "name": "Table",
   "status": "stable",
+  "state": "own",
   "summary": "A real table for data people compare across rows: caption, header cells with scope, numbers right-aligned in tabular figures, optional sorting from the header, and a scrolling region on narrow screens.",
   "whenToUse": "Data with the same fields per row that people scan, compare or sort: files, orders, prices, results.",
   "whenNotToUse": "Layout, or items with one main line each (use ListRow); on a phone with more than about four columns, consider a list of cards instead.",

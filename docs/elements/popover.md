@@ -48,6 +48,10 @@ Source files: [react](../../packages/react/src/Popover.jsx), [vue](../../package
 
 - **close**: Whenever it closes: Escape, a click beside it, the button, or the app. React: onClose, Vue: @close, Svelte: onclose.
 
+## State
+
+`both`: Works on its own, and the app can also set the state through a prop and hear the changes.
+
 ## States
 
 `open`, `closed`

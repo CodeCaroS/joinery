@@ -53,6 +53,10 @@ Source files: [react](../../packages/react/src/Timeline.jsx), [vue](../../packag
 
 - **seek**: An event's button was activated; carries its start in seconds. React: onSeek, Vue: @seek, Svelte: onseek, vanilla: joinery:seek.
 
+## State
+
+`none`: No state of its own: what it shows comes from its props.
+
 ## Accessibility
 
 - Each lane is a list named after the lane, so screen readers announce it and how many events it holds.

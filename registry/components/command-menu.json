@@ -3,6 +3,7 @@
   "kind": "component",
   "name": "CommandMenu",
   "status": "stable",
+  "state": "controlled",
   "summary": "A searchable list of commands in a modal: type to filter, arrows to move, Enter to run. Each entry shows its shortcut.",
   "whenToUse": "Apps with many actions, some of them buried in menus, used by people who come back often.",
   "whenNotToUse": "A handful of actions: show them as buttons. As the only way to an action: every command also lives somewhere visible.",

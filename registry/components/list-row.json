@@ -3,6 +3,7 @@
   "kind": "component",
   "name": "ListRow",
   "status": "stable",
+  "state": "none",
   "summary": "One item of a queue-like list: its state as a word, the title, where it comes from, progress while it runs, an error and a hint, and its actions.",
   "whenToUse": "Lists of jobs, uploads, imports or tasks that each have a state and a few actions.",
   "whenNotToUse": "Items people browse by picture (use Card) or compare by many values (use a table).",

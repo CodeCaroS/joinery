@@ -47,6 +47,10 @@ Source files: [react](../../packages/react/src/TextField.jsx), [vue](../../packa
 | multiline | `boolean` | `false` | Renders a textarea. |
 | value | `string` |  | React: value + onChange, Vue: v-model, Svelte: bind:value. |
 
+## State
+
+`controlled`: Controlled: the app holds the value or open state and sets it from the events (v-model, bind:value).
+
 ## States
 
 `hover`, `focus-visible`, `aria-invalid`

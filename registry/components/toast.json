@@ -3,6 +3,7 @@
   "kind": "component",
   "name": "Toast",
   "status": "stable",
+  "state": "controlled",
   "summary": "A short confirmation that needs no answer (\"Copied\", \"Saved\"): the UndoToast's box without Undo.",
   "whenToUse": "Confirming an action whose result is not visible where the user is, when nothing can or needs to be undone.",
   "whenNotToUse": "Errors or anything the user must act on (StatusMessage next to the cause), anything that can be undone (UndoToast), or a result that is already visible on screen.",

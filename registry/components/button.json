@@ -3,6 +3,7 @@
   "kind": "component",
   "name": "Button",
   "status": "stable",
+  "state": "none",
   "summary": "Starts an action. Four variants: primary, secondary, quiet and danger.",
   "whenToUse": "For actions on the current page: save, add, export, open a dialog.",
   "whenNotToUse": "For going to another page: use a link. For a destructive action that can't be undone: use Hold button.",

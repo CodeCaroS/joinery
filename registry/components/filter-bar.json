@@ -3,6 +3,7 @@
   "kind": "component",
   "name": "FilterBar",
   "status": "stable",
+  "state": "none",
   "summary": "Search, filters and sort above a list, with one politely announced line for the result count. Optionally sticky.",
   "whenToUse": "A long collection people narrow down: a library, search results.",
   "whenNotToUse": "A short list (show it all) or a single search field (a TextField is enough).",

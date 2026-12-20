@@ -3,6 +3,7 @@
   "kind": "component",
   "name": "Stepper",
   "status": "stable",
+  "state": "none",
   "summary": "The steps of a wizard and where you are: a count line in words, then the steps in order, done ones checked, the current one marked.",
   "whenToUse": "Rare or first-time flows with a fixed order where later steps depend on earlier ones: setup, checkout, configuration.",
   "whenNotToUse": "Tasks people repeat often (offer one form or a shortcut), sections that can be filled in any order (use Disclosure), or a position in a hierarchy (use Breadcrumbs).",

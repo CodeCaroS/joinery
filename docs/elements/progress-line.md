@@ -40,6 +40,10 @@ Source files: [react](../../packages/react/src/ProgressLine.jsx), [vue](../../pa
 | label | `string` |  | Accessible name, e.g. "Queue". |
 | value | `number 0 to 100` |  | Leave out while unknown. |
 
+## State
+
+`none`: No state of its own: what it shows comes from its props.
+
 ## States
 
 `determinate`, `indeterminate`

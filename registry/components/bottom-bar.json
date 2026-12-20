@@ -3,6 +3,7 @@
   "kind": "component",
   "name": "BottomBar",
   "status": "stable",
+  "state": "none",
   "summary": "Three to five top-level destinations in a bar at the bottom of compact windows, each with a visible label.",
   "whenToUse": "Phones and other compact windows (under 600px) with three to five main sections.",
   "whenNotToUse": "Medium and expanded windows: NavRail. More than five destinations: keep the five most used and link the rest from a page, not a hamburger.",

@@ -1,5 +1,6 @@
 // Fails when the documentation and the code disagree. Run with `npm run check`.
-import { loadRegistry, FRAMEWORKS, exists, tokensUsedIn, CSS_DIR, read_ } from "./registry-lib.mjs";
+import { loadRegistry, FRAMEWORKS, exists, tokensUsedIn, CSS_DIR, read_, STATE_MEANING } from "./registry-lib.mjs";
+import { splitTop } from "./api-lib.mjs";
 import { readdirSync } from "node:fs";
 import { parseFeature } from "./gherkin-lib.mjs";
 
@@ -34,6 +35,8 @@ for (const el of elements) {
       if (!el[key] || (Array.isArray(el[key]) && !el[key].length)) err(el, `component needs ${key}`);
     }
     if (!el.css?.length) err(el, "component needs at least one CSS file");
+    if (!STATE_MEANING[el.state]) err(el, `state must be one of ${Object.keys(STATE_MEANING).join(", ")}`);
+    if (["controlled", "both"].includes(el.state) && !el.events?.length && !el.model) err(el, `a ${el.state} component needs an event or a model`);
     // Python: one Jinja template per component, named by id, defining a macro named like the component.
     const jinja = `packages/python/src/joinery/templates/joinery/${el.id}.jinja`;
     if (!exists(jinja)) err(el, `missing Jinja macro ${jinja}`);
@@ -65,6 +68,26 @@ for (const el of elements) {
         if (!feature.scenarios.length) err(el, `${featurePath}: no scenarios`);
         el._scenarios = feature.scenarios.length;
       } catch (e) { err(el, `${featurePath}: ${e.message.split("\n")[0]}`); }
+    }
+  }
+}
+
+// CSS isolation (GUIDELINES): every selector in a component file targets a .jn- class in its first
+// compound, or starts at :root and reaches a .jn- class (:root:has(.jn-…), :root[data-theme] .jn-…),
+// so joinery never styles an app's own elements.
+for (const file of readdirSync(new URL(`../${CSS_DIR}components/`, import.meta.url)).filter(f => f.endsWith(".css"))) {
+  const css = read_(`${CSS_DIR}components/${file}`).replace(/\/\*[\s\S]*?\*\//g, "");
+  for (const m of css.matchAll(/([^{};]+)\{/g)) {
+    const selector = m[1].trim();
+    if (selector.startsWith("@") || /^(from|to|[\d.]+%)(\s*,\s*(from|to|[\d.]+%))*$/.test(selector)) continue;
+    for (const part of splitTop(selector)) {
+      const first = part.split(/\s*[\s>+~]\s*(?![^(]*\))/)[0];
+      // The class must be the compound's own, not one inside :not(), :has(), :is() or :where() …
+      const own = first.replace(/:(not|has|is|where)\((?:[^()]|\([^()]*\))*\)/g, "");
+      // … except :where(.jn-x) as the whole start, and :root only to react to a component or a theme.
+      const ok = /^[a-z]*\.jn-/.test(own) || /^:where\(\.jn-/.test(first)
+        || /^:root:has\(\.jn-[^)]*\)$/.test(first) || (/^:root\[data-theme[^\]]*\]$/.test(first) && /\s\.jn-/.test(part));
+      if (!ok) errors.push(`${CSS_DIR}components/${file}: selector "${part}" does not start at a .jn- class (CSS isolation)`);
     }
   }
 }

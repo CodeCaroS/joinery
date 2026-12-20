@@ -1,23 +1,55 @@
 {
-  "id": "mark", "kind": "component", "name": "Mark", "status": "stable",
+  "id": "mark",
+  "kind": "component",
+  "name": "Mark",
+  "status": "stable",
+  "state": "none",
   "summary": "The highlighter. Marks the one thing on a screen a reader must not miss.",
   "whenToUse": "A finding, a match, the word that changed. In unsaid: text that was shown on screen but never said.",
   "whenNotToUse": "Emphasis in running text (use <strong>), decoration, or several things at once: if everything is marked, nothing is.",
-  "css": ["components/mark.css"],
-  "anatomy": [{ "part": "jn-mark", "role": "A <mark> element with the marker color. In blue it also gets a red left edge." }],
-  "props": [{ "name": "children / default slot", "type": "content", "description": "The marked text." }],
+  "css": [
+    "components/mark.css"
+  ],
+  "anatomy": [
+    {
+      "part": "jn-mark",
+      "role": "A <mark> element with the marker color. In blue it also gets a red left edge."
+    }
+  ],
+  "props": [
+    {
+      "name": "children / default slot",
+      "type": "content",
+      "description": "The marked text."
+    }
+  ],
   "states": [],
   "a11y": [
     "<mark> is announced as highlighted by some screen readers; don't rely on that alone, the surrounding text should say why it is marked.",
     "Marker text stays dark in dark mode because the marker stays bright."
   ],
   "rules": [
-    { "text": "The marker is the plain theme's only accent and means one thing per product.", "sources": ["unsaid-ui"] },
-    { "text": "In blue the powder blue alone is too weak behind text, so a red edge is the second signal.", "sources": ["unsaid-ui", "wcag-use-of-color"] }
+    {
+      "text": "The marker is the plain theme's only accent and means one thing per product.",
+      "sources": [
+        "unsaid-ui"
+      ]
+    },
+    {
+      "text": "In blue the powder blue alone is too weak behind text, so a red edge is the second signal.",
+      "sources": [
+        "unsaid-ui",
+        "wcag-use-of-color"
+      ]
+    }
   ],
   "relations": [],
   "examples": [
-    { "name": "Finding", "props": {}, "text": "only shown",
-      "html": "<mark class=\"jn-mark\">only shown</mark>" }
+    {
+      "name": "Finding",
+      "props": {},
+      "text": "only shown",
+      "html": "<mark class=\"jn-mark\">only shown</mark>"
+    }
   ]
 }

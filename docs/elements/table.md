@@ -56,6 +56,10 @@ Source files: [react](../../packages/react/src/Table.jsx), [vue](../../packages/
 
 - **sort**: After a header was pressed, with { key, direction }. React: onSort, Vue: @sort, Svelte: onsort.
 
+## State
+
+`own`: Holds its own state (open, copied, chosen theme) and reports changes; the app needs to do nothing.
+
 ## States
 
 `unsorted`, `ascending`, `descending`, `focus-visible`

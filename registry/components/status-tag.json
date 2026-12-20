@@ -3,6 +3,7 @@
   "kind": "component",
   "name": "StatusTag",
   "status": "stable",
+  "state": "none",
   "summary": "A short state word in a thin frame: queued, running, failed, done.",
   "whenToUse": "Next to an item whose state changes: a job, an upload, a build.",
   "whenNotToUse": "For categories or tags that never change: plain text is enough.",
