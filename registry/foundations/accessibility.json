@@ -76,7 +76,7 @@
     {
       "text": "Tools find only part of the problems. Before a release, one pass with a screen reader (VoiceOver or NVDA) through the gallery is still needed; what it finds becomes a scenario.",
       "sources": [
-        "lexikon-accessibility"
+        "wai-eval-tools"
       ]
     }
   ]

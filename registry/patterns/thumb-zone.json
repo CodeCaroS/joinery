@@ -7,25 +7,27 @@
     {
       "text": "Frequent controls (navigation, the main action) go where the thumb reaches easily, typically a bottom bar instead of a hamburger menu at the top.",
       "sources": [
-        "lexikon-thumb-zone"
+        "smashing-thumb-zone",
+        "smashing-one-hand"
       ]
     },
     {
       "text": "Not a rigid template: put main actions in the middle half to two thirds of the screen and make targets at the edges and corners larger.",
       "sources": [
-        "lexikon-thumb-zone"
+        "hoober-2017"
       ]
     },
     {
       "text": "Don't hide dangerous functions in a hard-to-reach corner because it feels safe; keep irreversible actions away from the routine controls.",
       "sources": [
-        "lexikon-thumb-zone"
+        "hoober-2013",
+        "hoober-2017"
       ]
     },
     {
       "text": "A bottom bar holds at most five items.",
       "sources": [
-        "lexikon-thumb-zone"
+        "smashing-one-hand"
       ]
     }
   ],

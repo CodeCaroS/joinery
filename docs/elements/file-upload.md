@@ -78,13 +78,13 @@ Source files: [react](../../packages/react/src/FileUpload.jsx), [vue](../../pack
 
 ## Rules
 
-- Progress per file with a progress bar, not a spinner; above about 10 seconds show the time left (detail). ([lexikon-file-upload](#source-lexikon-file-upload), [nng-skeleton](#source-nng-skeleton), [mdn-xhr-upload](#source-mdn-xhr-upload))
-- A failed file shows its error in words and a Retry that needs no new selection; the other files go on. ([lexikon-file-upload](#source-lexikon-file-upload))
-- Uploaded is not processed: keep the two states apart (Uploaded, Processing). ([lexikon-file-upload](#source-lexikon-file-upload))
-- The drop zone cancels dragover, or drop never fires; catchStrayDrops() stops the browser from opening a file dropped next to it. ([lexikon-file-upload](#source-lexikon-file-upload), [mdn-file-dnd](#source-mdn-file-dnd))
+- Progress per file with a progress bar, not a spinner; above about 10 seconds show the time left (detail). ([nng-skeleton](#source-nng-skeleton), [mdn-xhr-upload](#source-mdn-xhr-upload))
+- A failed file shows its error in words and a Retry that needs no new selection; the other files go on. ([nng-error-messages](#source-nng-error-messages), [tus-protocol](#source-tus-protocol))
+- Uploaded is not processed: keep the two states apart (Uploaded, Processing). ([owasp-file-upload](#source-owasp-file-upload))
+- The drop zone cancels dragover, or drop never fires; catchStrayDrops() stops the browser from opening a file dropped next to it. ([mdn-file-dnd](#source-mdn-file-dnd))
 - accept only filters the picker. The server checks every file: allowed extensions, file signature, size, its own file names, storage outside the web root. ([mdn-file-input](#source-mdn-file-input), [owasp-file-upload](#source-owasp-file-upload))
 - Local previews use object URLs that are revoked when the preview goes away (preview() returns revoke). ([mdn-revoke-object-url](#source-mdn-revoke-object-url))
-- For large files or unstable connections, resume interrupted uploads with tus (HEAD for the offset, PATCH from there). ([lexikon-file-upload](#source-lexikon-file-upload), [tus-protocol](#source-tus-protocol))
+- For large files or unstable connections, resume interrupted uploads with tus (HEAD for the offset, PATCH from there). ([tus-protocol](#source-tus-protocol))
 
 ## Relations
 
@@ -233,11 +233,11 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 
 ## Sources
 
-- <a id="source-lexikon-file-upload"></a>**lexikon-file-upload** (lexikon): [Lexikon entry Datei-Upload (file upload), after MDN, tus, OWASP and Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Datei-Upload.md)
 - <a id="source-nng-skeleton"></a>**nng-skeleton** (docs): [Nielsen Norman Group: Skeleton Screens 101 (progress bars for uploads and long waits)](https://www.nngroup.com/articles/skeleton-screens/)
 - <a id="source-mdn-xhr-upload"></a>**mdn-xhr-upload** (docs): [MDN: XMLHttpRequest upload property (upload progress events)](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/upload)
+- <a id="source-nng-error-messages"></a>**nng-error-messages** (docs): [Nielsen Norman Group: Error-Message Guidelines (2023)](https://www.nngroup.com/articles/error-message-guidelines/)
+- <a id="source-tus-protocol"></a>**tus-protocol** (standard): [tus resumable upload protocol 1.0.0](https://github.com/tus/tus-resumable-upload-protocol/blob/main/protocol.md)
+- <a id="source-owasp-file-upload"></a>**owasp-file-upload** (docs): [OWASP: File Upload Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html)
 - <a id="source-mdn-file-dnd"></a>**mdn-file-dnd** (docs): [MDN: File drag and drop (cancel dragover, catch drops on window)](https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API/File_drag_and_drop)
 - <a id="source-mdn-file-input"></a>**mdn-file-input** (docs): [MDN: <input type="file"> (accept is a hint, check on the server)](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/file)
-- <a id="source-owasp-file-upload"></a>**owasp-file-upload** (docs): [OWASP: File Upload Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html)
 - <a id="source-mdn-revoke-object-url"></a>**mdn-revoke-object-url** (docs): [MDN: URL.revokeObjectURL()](https://developer.mozilla.org/en-US/docs/Web/API/URL/revokeObjectURL_static)
-- <a id="source-tus-protocol"></a>**tus-protocol** (standard): [tus resumable upload protocol 1.0.0](https://github.com/tus/tus-resumable-upload-protocol/blob/main/protocol.md)

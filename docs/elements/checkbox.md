@@ -65,8 +65,8 @@ Source files: [react](../../packages/react/src/Checkbox.jsx), [vue](../../packag
 
 ## Rules
 
-- A checkbox applies when the form is sent; something that acts at once is a switch. ([lexikon-toggle-switch](#source-lexikon-toggle-switch), [nng-toggle](#source-nng-toggle))
-- Consent is given separately and explicitly, before the data is used, and can be withdrawn; advertising e-mails without it are unlawful in Germany. So consent boxes start unchecked: ticking is the explicit act (own reading). ([lexikon-consent-forms](#source-lexikon-consent-forms), [uwg-7](#source-uwg-7))
+- A checkbox applies when the form is sent; something that acts at once is a switch. ([nng-toggle](#source-nng-toggle))
+- Consent is given separately and explicitly, before the data is used, and can be withdrawn; advertising e-mails without it are unlawful in Germany. So consent boxes start unchecked: ticking is the explicit act (own reading). ([uwg-7](#source-uwg-7))
 
 ## Relations
 
@@ -156,7 +156,5 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 
 ## Sources
 
-- <a id="source-lexikon-toggle-switch"></a>**lexikon-toggle-switch** (lexikon): [Lexikon entry Toggle Switch, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Toggle%20Switch.md)
 - <a id="source-nng-toggle"></a>**nng-toggle** (docs): [Nielsen Norman Group: Toggle-Switch Guidelines](https://www.nngroup.com/articles/toggle-switch-guidelines/)
-- <a id="source-lexikon-consent-forms"></a>**lexikon-consent-forms** (lexikon): [Lexikon entry Einwilligung in Formularen (consent in forms), after UWG § 7 and GDPR Art. 17](https://github.com/CodeCaroS/lexikon/blob/main/Recht%20und%20Datenschutz/Einwilligung%20in%20Formularen.md)
 - <a id="source-uwg-7"></a>**uwg-7** (standard): [German Unfair Competition Act (UWG) § 7: unsolicited advertising](https://www.gesetze-im-internet.de/uwg_2004/__7.html)

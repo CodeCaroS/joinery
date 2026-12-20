@@ -45,6 +45,7 @@ flowchart LR
     disclosure[Disclosure]
     drawer[Drawer]
     empty_state[EmptyState]
+    error_summary[ErrorSummary]
     file_upload[FileUpload]
     filter_bar[FilterBar]
     filter_chips[FilterChips]
@@ -155,6 +156,8 @@ flowchart LR
   empty_state -- contains --> button
   empty_state -- pairs-with --> long_lists
   empty_state -- pairs-with --> file_upload
+  error_summary -- pairs-with --> text_field
+  error_summary -- alternative-to --> status_message
   file_upload -- contains --> progress_line
   file_upload -- contains --> status_tag
   file_upload -- contains --> button
@@ -224,6 +227,7 @@ flowchart LR
   footer -- pairs-with --> load_more
   forms -- constrains --> text_field
   forms -- constrains --> checkbox
+  forms -- constrains --> error_summary
   forms -- pairs-with --> button
   hamburger_menu -- alternative-to --> nav_rail
   hamburger_menu -- alternative-to --> bottom_bar
@@ -346,6 +350,10 @@ flowchart LR
   empty_state -.-> color
   empty_state -.-> space
   empty_state -.-> typography
+  error_summary -.-> color
+  error_summary -.-> radius
+  error_summary -.-> space
+  error_summary -.-> typography
   file_upload -.-> color
   file_upload -.-> focus
   file_upload -.-> motion
@@ -579,6 +587,8 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [EmptyState](elements/empty-state.md) | contains | [Button](elements/button.md) | One primary Button at most. |
 | [EmptyState](elements/empty-state.md) | pairs-with | [Long lists](elements/long-lists.md) | What a list shows when it has no items or no matches. |
 | [EmptyState](elements/empty-state.md) | pairs-with | [FileUpload](elements/file-upload.md) | An empty queue can lead straight to adding files. |
+| [ErrorSummary](elements/error-summary.md) | pairs-with | [TextField](elements/text-field.md) | Each link leads to a TextField whose error says the same words. |
+| [ErrorSummary](elements/error-summary.md) | alternative-to | [StatusMessage](elements/status-message.md) | ErrorSummary for answers that failed the check; StatusMessage for a failure that is not about the answers, next to its cause. |
 | [FileUpload](elements/file-upload.md) | contains | [ProgressLine](elements/progress-line.md) | One per uploading file, named by the file name. |
 | [FileUpload](elements/file-upload.md) | contains | [StatusTag](elements/status-tag.md) | The file's state as a word. |
 | [FileUpload](elements/file-upload.md) | contains | [Button](elements/button.md) | Quiet buttons for Retry and Remove. |
@@ -648,6 +658,7 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [Footer](elements/footer.md) | pairs-with | [LoadMore](elements/load-more.md) |  |
 | [Forms](elements/forms.md) | constrains | [TextField](elements/text-field.md) | Errors after submit with text, aria-invalid and an optional shake; one-time codes with the right input attributes. |
 | [Forms](elements/forms.md) | constrains | [Checkbox](elements/checkbox.md) | Consent boxes start unchecked, one per purpose. |
+| [Forms](elements/forms.md) | constrains | [ErrorSummary](elements/error-summary.md) | After every submit that finds an error; with the answers kept and "Error: " in the page title. |
 | [Forms](elements/forms.md) | pairs-with | [Button](elements/button.md) | One primary submit Button; it shows loading while the form is sent. |
 | [Hamburger menu](elements/hamburger-menu.md) | alternative-to | [NavRail](elements/nav-rail.md) | Hidden instead of visible navigation; the rail wins on medium and expanded windows. |
 | [Hamburger menu](elements/hamburger-menu.md) | alternative-to | [BottomBar](elements/bottom-bar.md) | The bar wins on phones with up to five destinations. |
@@ -693,6 +704,7 @@ Which component uses which foundation, and through how many tokens.
 | [Disclosure](elements/disclosure.md) |  |  | 1 |  |  |  |  |  | 2 |  |  | 2 | 2 | 1 |
 | [Drawer](elements/drawer.md) |  |  | 8 |  |  |  |  |  | 4 | 3 |  | 3 | 5 | 3 |
 | [EmptyState](elements/empty-state.md) |  |  | 1 |  |  |  |  |  |  |  |  |  | 3 | 3 |
+| [ErrorSummary](elements/error-summary.md) |  |  | 1 |  |  |  |  |  |  | 1 |  |  | 3 | 4 |
 | [FileUpload](elements/file-upload.md) |  |  | 8 |  | 2 |  |  |  | 5 | 4 |  | 5 | 5 | 4 |
 | [FilterBar](elements/filter-bar.md) |  |  | 2 |  |  |  |  |  |  |  |  |  | 3 | 1 |
 | [FilterChips](elements/filter-chips.md) |  |  | 5 |  |  |  |  |  | 4 | 2 |  | 4 | 3 | 4 |

@@ -128,15 +128,14 @@
     {
       "text": "Open with a shortcut (Mod+K or Mod+Shift+P), search incrementally or fuzzily, and show recent commands first.",
       "sources": [
-        "lexikon-command-menu"
+        "wikipedia-command-palette"
       ]
     },
     {
       "text": "Entries show their shortcut, so the menu teaches the faster way.",
       "sources": [
-        "lexikon-command-menu",
-        "lexikon-shortcut-hints",
-        "nng-accelerators"
+        "nng-accelerators",
+        "wikipedia-command-palette"
       ]
     },
     {
@@ -154,7 +153,7 @@
     {
       "text": "Results update with every keystroke, without a search button.",
       "sources": [
-        "lexikon-command-menu"
+        "wikipedia-command-palette"
       ]
     }
   ],

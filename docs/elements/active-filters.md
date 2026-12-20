@@ -64,7 +64,7 @@ Source files: [react](../../packages/react/src/ActiveFilters.jsx), [vue](../../p
 
 ## Rules
 
-- Input chips need a remove control that keyboard and screen-reader users can reach. ([lexikon-chips](#source-lexikon-chips), [wcag-keyboard](#source-wcag-keyboard))
+- Input chips need a remove control that keyboard and screen-reader users can reach. ([wcag-keyboard](#source-wcag-keyboard), [android-chip](#source-android-chip))
 - Removing an element must not throw focus to the page start. ([wcag-focus-order](#source-wcag-focus-order))
 
 ## Relations
@@ -178,6 +178,6 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 
 ## Sources
 
-- <a id="source-lexikon-chips"></a>**lexikon-chips** (lexikon): [Lexikon entry Chips, after Android Developers](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Chips.md)
 - <a id="source-wcag-keyboard"></a>**wcag-keyboard** (standard): [WCAG 2.2 SC 2.1.1 Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html)
+- <a id="source-android-chip"></a>**android-chip** (docs): [Android Developers: Chip (Jetpack Compose)](https://developer.android.com/develop/ui/compose/components/chip)
 - <a id="source-wcag-focus-order"></a>**wcag-focus-order** (standard): [WCAG 2.2 SC 2.4.3 Focus Order](https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html)

@@ -8,11 +8,11 @@ Showing more items than fit: numbered pages, a load-more button or infinite scro
 
 ## Rules
 
-- Infinite scroll for flat content that keeps coming and for browsing without a goal, such as feeds. ([lexikon-infinite-scroll](#source-lexikon-infinite-scroll))
-- Not for goal-directed tasks where people find or compare items: they lose their position, the end and the comparison. ([lexikon-infinite-scroll](#source-lexikon-infinite-scroll))
-- Numbered pages let people jump to a page directly; clicks don't hurt as long as each one is worth it. ([lexikon-infinite-scroll](#source-lexikon-infinite-scroll), [lexikon-offset-pagination](#source-lexikon-offset-pagination))
-- An infinite list is a role=feed with aria-busy while loading, reset to false afterwards. ([apg-feed](#source-apg-feed), [lexikon-infinite-scroll](#source-lexikon-infinite-scroll))
-- Load the next portion before the end is visible when the guess is cheap. ([lexikon-prefetching](#source-lexikon-prefetching))
+- Infinite scroll for flat content that keeps coming and for browsing without a goal, such as feeds. ([nng-infinite-scroll](#source-nng-infinite-scroll))
+- Not for goal-directed tasks where people find or compare items: they lose their position, the end and the comparison. ([nng-infinite-scroll](#source-nng-infinite-scroll))
+- Numbered pages let people jump to a page directly; clicks don't hurt as long as each one is worth it. ([nng-infinite-scroll](#source-nng-infinite-scroll), [winand-no-offset](#source-winand-no-offset))
+- An infinite list is a role=feed with aria-busy while loading, reset to false afterwards. ([apg-feed](#source-apg-feed))
+- Load the next portion before the end is visible when the guess is cheap. ([tanstack-prefetching](#source-tanstack-prefetching), [mdn-intersection-observer](#source-mdn-intersection-observer))
 - A load-more button is the middle way: the user decides when more comes (own assessment). (*no source: own assessment*)
 
 ## Relations
@@ -26,7 +26,8 @@ Showing more items than fit: numbered pages, a load-more button or infinite scro
 
 ## Sources
 
-- <a id="source-lexikon-infinite-scroll"></a>**lexikon-infinite-scroll** (lexikon): [Lexikon entry Infinite Scroll, after Nielsen Norman Group and the WAI-ARIA feed pattern](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Infinite%20Scroll.md)
-- <a id="source-lexikon-offset-pagination"></a>**lexikon-offset-pagination** (lexikon): [Lexikon entry Offset-Pagination](https://github.com/CodeCaroS/lexikon/blob/main/API%20und%20Kommunikation/Offset-Pagination.md)
+- <a id="source-nng-infinite-scroll"></a>**nng-infinite-scroll** (docs): [Nielsen Norman Group: Infinite Scrolling Is Not for Every Website (2014)](https://www.nngroup.com/articles/infinite-scrolling/)
+- <a id="source-winand-no-offset"></a>**winand-no-offset** (docs): [Markus Winand: We need tool support for keyset pagination (use-the-index-luke.com/no-offset)](https://use-the-index-luke.com/no-offset)
 - <a id="source-apg-feed"></a>**apg-feed** (docs): [WAI-ARIA Authoring Practices: Feed pattern](https://www.w3.org/WAI/ARIA/apg/patterns/feed/)
-- <a id="source-lexikon-prefetching"></a>**lexikon-prefetching** (lexikon): [Lexikon entry Prefetching](https://github.com/CodeCaroS/lexikon/blob/main/Web-Plattform/Prefetching.md)
+- <a id="source-tanstack-prefetching"></a>**tanstack-prefetching** (docs): [TanStack Query: Prefetching](https://tanstack.com/query/latest/docs/framework/react/guides/prefetching)
+- <a id="source-mdn-intersection-observer"></a>**mdn-intersection-observer** (docs): [MDN: Intersection Observer API (rootMargin, infinite scrolling)](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API)

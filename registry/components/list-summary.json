@@ -50,7 +50,6 @@
     {
       "text": "Counts in tabular figures, so the line doesn't jump.",
       "sources": [
-        "lexikon-tabular-numbers",
         "mdn-font-variant-numeric"
       ]
     },

@@ -69,9 +69,9 @@ Source files: [react](../../packages/react/src/FilterChips.jsx), [vue](../../pac
 
 ## Rules
 
-- Filter chips narrow content from a set of options; input chips stand for something the user entered. ([lexikon-chips](#source-lexikon-chips), [android-chip](#source-android-chip))
-- Filter chips are toggles: they need a pressed state for screen readers (aria-pressed). ([lexikon-chips](#source-lexikon-chips), [apg-button](#source-apg-button))
-- Not for main actions or status, and never pill-shaped. ([lexikon-chips](#source-lexikon-chips), [lexikon-ai-slop](#source-lexikon-ai-slop))
+- Filter chips narrow content from a set of options; input chips stand for something the user entered. ([android-chip](#source-android-chip))
+- Filter chips are toggles: they need a pressed state for screen readers (aria-pressed). ([apg-button](#source-apg-button), [android-chip](#source-android-chip))
+- Not for main actions or status, and never pill-shaped. ([android-chip](#source-android-chip), [ai-slop-list](#source-ai-slop-list))
 - State is not told by color alone: pressed chips are filled and carry a check mark. ([wcag-use-of-color](#source-wcag-use-of-color))
 
 ## Relations
@@ -194,8 +194,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 
 ## Sources
 
-- <a id="source-lexikon-chips"></a>**lexikon-chips** (lexikon): [Lexikon entry Chips, after Android Developers](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Chips.md)
 - <a id="source-android-chip"></a>**android-chip** (docs): [Android Developers: Chip (Jetpack Compose)](https://developer.android.com/develop/ui/compose/components/chip)
 - <a id="source-apg-button"></a>**apg-button** (docs): [WAI-ARIA Authoring Practices: Button pattern (toggle buttons with aria-pressed)](https://www.w3.org/WAI/ARIA/apg/patterns/button/)
-- <a id="source-lexikon-ai-slop"></a>**lexikon-ai-slop** (lexikon): [Lexikon entry KI-Design-Slop - 20 Erkennungsmerkmale (an opinion list from a screenshot, author unknown; it names the indicators without reasons)](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/KI-Design-Slop%20-%2020%20Erkennungsmerkmale.md)
+- <a id="source-ai-slop-list"></a>**ai-slop-list** (lead): "20 AI Design Slop Indicators (in under 30 seconds)": an opinion list shared as an image, author unknown, no reasons given
 - <a id="source-wcag-use-of-color"></a>**wcag-use-of-color** (standard): [WCAG 2.2 SC 1.4.1 Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)

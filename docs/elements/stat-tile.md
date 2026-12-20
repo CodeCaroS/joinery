@@ -61,7 +61,7 @@ Source files: [react](../../packages/react/src/StatTile.jsx), [vue](../../packag
 
 - Every number with a comparison; drop tiles that change no decision. ([lead-dashboard](#source-lead-dashboard))
 - Color only the outlier. ([lead-dashboard](#source-lead-dashboard))
-- No border or box around the tile. ([lexikon-ai-slop](#source-lexikon-ai-slop))
+- No border or box around the tile. ([ai-slop-list](#source-ai-slop-list))
 
 ## Relations
 
@@ -128,4 +128,4 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ## Sources
 
 - <a id="source-lead-dashboard"></a>**lead-dashboard** (lead): [Video: dashboard rules (every number with a comparison, color only the outlier)](https://vm.tiktok.com/YGWnmT5Q6/)
-- <a id="source-lexikon-ai-slop"></a>**lexikon-ai-slop** (lexikon): [Lexikon entry KI-Design-Slop - 20 Erkennungsmerkmale (an opinion list from a screenshot, author unknown; it names the indicators without reasons)](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/KI-Design-Slop%20-%2020%20Erkennungsmerkmale.md)
+- <a id="source-ai-slop-list"></a>**ai-slop-list** (lead): "20 AI Design Slop Indicators (in under 30 seconds)": an opinion list shared as an image, author unknown, no reasons given

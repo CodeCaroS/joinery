@@ -19,20 +19,18 @@
     {
       "text": "Load what is needed next before it is asked for, when the next step is easy to predict.",
       "sources": [
-        "lexikon-prefetching"
+        "tanstack-prefetching"
       ]
     },
     {
       "text": "A first load with a known layout may show a static Skeleton; reloads keep the old content.",
       "sources": [
-        "lexikon-skeleton",
         "nng-skeleton"
       ]
     },
     {
       "text": "Images reserve their space (width and height or aspect-ratio) and can show a small blurred placeholder decoded from a stored BlurHash string (20 to 30 characters, usually 4 x 3 components) until they arrive.",
       "sources": [
-        "lexikon-blurhash",
         "blurhash"
       ]
     }

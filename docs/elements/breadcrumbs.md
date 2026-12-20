@@ -58,10 +58,10 @@ Source files: [react](../../packages/react/src/Breadcrumbs.jsx), [vue](../../pac
 
 ## Rules
 
-- Show the place in the hierarchy, not the session history; one path even where a page has several parents, not personalised. ([lexikon-breadcrumbs](#source-lexikon-breadcrumbs), [nng-breadcrumbs](#source-nng-breadcrumbs))
-- Start with home and end with the current page, which is not a link: never a link that does nothing. ([lexikon-breadcrumbs](#source-lexikon-breadcrumbs), [nng-breadcrumbs](#source-nng-breadcrumbs))
-- Only real pages, no categories without a page. They complement the main and local navigation, never replace them. ([lexikon-breadcrumbs](#source-lexikon-breadcrumbs), [nng-breadcrumbs](#source-nng-breadcrumbs))
-- On phones one line, not wrapped, with targets large enough: in compact windows only the parent and the current page stay, and the link is 44px high. On the desktop the whole trail. ([lexikon-breadcrumbs](#source-lexikon-breadcrumbs), [nng-breadcrumbs](#source-nng-breadcrumbs), [wcag-target-aaa](#source-wcag-target-aaa))
+- Show the place in the hierarchy, not the session history; one path even where a page has several parents, not personalised. ([nng-breadcrumbs](#source-nng-breadcrumbs))
+- Start with home and end with the current page, which is not a link: never a link that does nothing. ([nng-breadcrumbs](#source-nng-breadcrumbs))
+- Only real pages, no categories without a page. They complement the main and local navigation, never replace them. ([nng-breadcrumbs](#source-nng-breadcrumbs))
+- On phones one line, not wrapped, with targets large enough: in compact windows only the parent and the current page stay, and the link is 44px high. On the desktop the whole trail. ([nng-breadcrumbs](#source-nng-breadcrumbs), [wcag-target-aaa](#source-wcag-target-aaa))
 - A nav named Breadcrumb with an ordered list, and aria-current=page on the current page. ([apg-breadcrumb](#source-apg-breadcrumb))
 
 ## Relations
@@ -140,7 +140,6 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 
 ## Sources
 
-- <a id="source-lexikon-breadcrumbs"></a>**lexikon-breadcrumbs** (lexikon): [Lexikon entry Breadcrumbs, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Breadcrumbs.md)
 - <a id="source-nng-breadcrumbs"></a>**nng-breadcrumbs** (docs): [Nielsen Norman Group: Breadcrumbs, 11 Design Guidelines for Desktop and Mobile (2018)](https://www.nngroup.com/articles/breadcrumbs/)
 - <a id="source-wcag-target-aaa"></a>**wcag-target-aaa** (standard): [WCAG 2.2 SC 2.5.5 Target Size (Enhanced), 44 by 44 CSS px](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html)
 - <a id="source-apg-breadcrumb"></a>**apg-breadcrumb** (docs): [WAI-ARIA Authoring Practices: Breadcrumb pattern](https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/)

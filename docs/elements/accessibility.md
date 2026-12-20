@@ -17,7 +17,7 @@ WCAG 2.2 AA is the floor. Each criterion that can be tested is tested on every e
 - The focus ring is the same everywhere and never removed (see Focus); keyboard paths are in the Gherkin scenarios (see Keyboard and access). ([wcag-focus-visible](#source-wcag-focus-visible), [wcag-keyboard](#source-wcag-keyboard))
 - Dragging is never the only way: the BottomSheet closes by button and Escape too, uploads have a file button besides the drop zone. ([wcag-dragging](#source-wcag-dragging))
 - Motion respects prefers-reduced-motion in every file that moves (see Motion), and the undo window pauses on hover and focus. ([wcag-motion](#source-wcag-motion), [wcag-timing](#source-wcag-timing))
-- Tools find only part of the problems. Before a release, one pass with a screen reader (VoiceOver or NVDA) through the gallery is still needed; what it finds becomes a scenario. ([lexikon-accessibility](#source-lexikon-accessibility))
+- Tools find only part of the problems. Before a release, one pass with a screen reader (VoiceOver or NVDA) through the gallery is still needed; what it finds becomes a scenario. ([wai-eval-tools](#source-wai-eval-tools))
 
 ## Sources
 
@@ -40,4 +40,4 @@ WCAG 2.2 AA is the floor. Each criterion that can be tested is tested on every e
 - <a id="source-wcag-dragging"></a>**wcag-dragging** (standard): [WCAG 2.2, 2.5.7 Dragging Movements](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html)
 - <a id="source-wcag-motion"></a>**wcag-motion** (standard): [WCAG 2.2 SC 2.3.3 Animation from Interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html)
 - <a id="source-wcag-timing"></a>**wcag-timing** (standard): [WCAG 2.2, 2.2.1 Timing Adjustable (A)](https://www.w3.org/TR/WCAG22/#timing-adjustable)
-- <a id="source-lexikon-accessibility"></a>**lexikon-accessibility** (lexikon): [Lexikon entry Barrierefreiheit (accessibility): WCAG, BITV, BFSG](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Barrierefreiheit.md)
+- <a id="source-wai-eval-tools"></a>**wai-eval-tools** (standard): [W3C WAI: Selecting Web Accessibility Evaluation Tools (tools cannot check every criterion)](https://www.w3.org/WAI/test-evaluate/tools/selecting/)

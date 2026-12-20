@@ -86,35 +86,35 @@
     {
       "text": "Storing or reading information on the device needs consent unless it is strictly necessary for a service the person asked for.",
       "sources": [
-        "tdddg-25",
-        "lexikon-cookie-banner"
+        "tdddg-25"
       ]
     },
     {
       "text": "Rejecting is as easy as accepting: Reject all sits next to Accept all, same variant, same width, on the first layer. A CNIL fine of 150 million euros against Google was for making refusal harder than consent.",
       "sources": [
-        "lexikon-cookie-banner",
-        "lexikon-dark-patterns"
+        "lfdi-bw-cookies",
+        "cnil-google-2022",
+        "dsa-art25"
       ]
     },
     {
       "text": "No pre-ticked boxes: consent is an active act, one box per purpose.",
       "sources": [
         "eugh-planet49",
-        "lexikon-consent-forms"
+        "uwg-7"
       ]
     },
     {
       "text": "Nothing that tracks loads before the decision; withdrawing must be as easy as consenting, so the choice can be reopened from every page (a footer link).",
       "sources": [
-        "lexikon-cookie-banner",
-        "gdpr-art7"
+        "gdpr-art7",
+        "dsk-webtracking"
       ]
     },
     {
       "text": "The banner does not cover the imprint or the privacy policy: it sits in the page, not as a modal over it.",
       "sources": [
-        "lexikon-cookie-banner"
+        "dsk-webtracking"
       ]
     }
   ],

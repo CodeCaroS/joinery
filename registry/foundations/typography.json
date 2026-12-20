@@ -25,35 +25,30 @@
     {
       "text": "Sizes are rem, so text follows the reader's font size setting, not only zoom; text can be enlarged to 200 % without losing content.",
       "sources": [
-        "lexikon-web-typography",
         "wcag-resize-text"
       ]
     },
     {
       "text": "Nothing breaks when readers set line height 1.5, paragraph spacing 2, letter spacing 0.12 and word spacing 0.16 times the font size: no fixed heights on boxes that hold text, min-height instead.",
       "sources": [
-        "lexikon-web-typography",
         "wcag-text-spacing"
       ]
     },
     {
       "text": "Running text in .jn-prose: about 65 characters per line (max-inline-size: 65ch), under the 80 of WCAG 1.4.8, unitless line height of 1.55.",
       "sources": [
-        "lexikon-web-typography",
         "wcag-visual-presentation"
       ]
     },
     {
       "text": "Headings use text-wrap: balance (Chromium balances up to 6 lines, Firefox up to 10), paragraphs text-wrap: pretty against a lone last word.",
       "sources": [
-        "lexikon-balanced-headlines",
         "mdn-text-wrap-style"
       ]
     },
     {
       "text": "Numbers that are compared or that count use tabular figures (font-variant-numeric: tabular-nums): StatTile, Pagination, LoadMore, .jn-kbd. Not in running text.",
       "sources": [
-        "lexikon-tabular-numbers",
         "mdn-font-variant-numeric",
         "unsaid-ui"
       ]

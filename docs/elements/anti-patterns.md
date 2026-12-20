@@ -35,7 +35,7 @@ What joinery deliberately does not do, after the list of 20 AI design slop indic
 
 ## Rules
 
-- The 20 indicators are an opinion list without reasons; the reason for each decision here is our own. ([lexikon-ai-slop](#source-lexikon-ai-slop))
+- The 20 indicators are an opinion list without reasons; the reason for each decision here is our own. ([ai-slop-list](#source-ai-slop-list))
 - Turn a recurring correction into an automatic check instead of a written rule: an agent copies what it sees in the code. ([lead-lint-rules](#source-lead-lint-rules))
 
 ## Relations
@@ -47,5 +47,5 @@ What joinery deliberately does not do, after the list of 20 AI design slop indic
 
 ## Sources
 
-- <a id="source-lexikon-ai-slop"></a>**lexikon-ai-slop** (lexikon): [Lexikon entry KI-Design-Slop - 20 Erkennungsmerkmale (an opinion list from a screenshot, author unknown; it names the indicators without reasons)](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/KI-Design-Slop%20-%2020%20Erkennungsmerkmale.md)
+- <a id="source-ai-slop-list"></a>**ai-slop-list** (lead): "20 AI Design Slop Indicators (in under 30 seconds)": an opinion list shared as an image, author unknown, no reasons given
 - <a id="source-lead-lint-rules"></a>**lead-lint-rules** (lead): [Video: Lauren Tan, "All Code is Slop Except Mine": encode agent corrections as lint rules, because agents copy what they see in the code](https://vm.tiktok.com/YGWae45Vf/)

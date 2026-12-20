@@ -69,19 +69,20 @@
     {
       "text": "Hold for one to two seconds (default 1.2 s), show progress, cancel on early release.",
       "sources": [
-        "lexikon-hold-to-confirm"
+        "baymard-accidental-taps",
+        "motion-hold-to-confirm"
       ]
     },
     {
       "text": "Only for rare actions that can't be undone.",
       "sources": [
-        "lexikon-hold-to-confirm"
+        "baymard-accidental-taps"
       ]
     },
     {
       "text": "Say that it must be held; people don't expect it on the web.",
       "sources": [
-        "lexikon-hold-to-confirm"
+        "baymard-accidental-taps"
       ]
     }
   ],

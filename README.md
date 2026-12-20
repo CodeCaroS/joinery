@@ -24,7 +24,7 @@ A design system you can come back to: every element, every rule and every relati
 <!-- elements:start -->
 **Foundations (15):** Accessibility, Anti-patterns, Base, Color, Elevation and surfaces, Focus, Icons, Keyboard and access, Layout and viewport, Motion, Radius, Security, Sizing, Space, Typography.
 
-**Components (50):** ActiveFilters, AppBar, Badge, BottomBar, BottomSheet, Breadcrumbs, Button, Card, Checkbox, CodeBlock, Combobox, CommandMenu, ConfirmDialog, ConsentBanner, CopyButton, Dialog, Disclosure, Drawer, EmptyState, FileUpload, FilterBar, FilterChips, HoldButton, ListGroup, ListRow, ListSummary, LoadMore, Mark, Menu, NavRail, Pagination, Popover, ProgressLine, RangeSlider, SegmentedControl, Select, Skeleton, SkipLink, StatTile, StatusMessage, StatusTag, Stepper, Table, TextField, ThemeSwitch, Timeline, Toast, ToggleSwitch, Tooltip, UndoToast.
+**Components (51):** ActiveFilters, AppBar, Badge, BottomBar, BottomSheet, Breadcrumbs, Button, Card, Checkbox, CodeBlock, Combobox, CommandMenu, ConfirmDialog, ConsentBanner, CopyButton, Dialog, Disclosure, Drawer, EmptyState, ErrorSummary, FileUpload, FilterBar, FilterChips, HoldButton, ListGroup, ListRow, ListSummary, LoadMore, Mark, Menu, NavRail, Pagination, Popover, ProgressLine, RangeSlider, SegmentedControl, Select, Skeleton, SkipLink, StatTile, StatusMessage, StatusTag, Stepper, Table, TextField, ThemeSwitch, Timeline, Toast, ToggleSwitch, Tooltip, UndoToast.
 
 **Patterns (15):** Carousel, Dark patterns, Date input, Footer, Forms, Hamburger menu, Hold to confirm, Instant feedback, Long lists, Mega menu, Navigation rail, One primary action, Optimistic updates, Thumb zone, Undo instead of asking.
 
@@ -39,7 +39,7 @@ Example, from [docs/elements/hold-button.md](docs/elements/hold-button.md): Hold
 
 ## Where the rules come from
 
-Every rule names its sources, and every source has a kind: **standard** (WCAG), **docs** (WAI-ARIA practices, MDN, Material), **lexikon** (entries in CodeCaroS/lexikon, checked against primary sources), **product** (the shipped unsaid UI) or **lead** (a short video that pointed at an idea and was not verified). A rule without a source is shown as *own assessment*. The full list is at the end of [docs/README.md](docs/README.md).
+Every rule names its sources, and every source has a kind: **standard** (WCAG), **docs** (WAI-ARIA practices, MDN, Material), **article** (a practitioner's article or a summary of other sources), **product** (the shipped unsaid UI) or **lead** (a short video or image that pointed at an idea and was not verified). A rule without a source is shown as *own assessment*. The full list is at the end of [docs/README.md](docs/README.md).
 
 ## How it stays true
 

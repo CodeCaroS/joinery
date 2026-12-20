@@ -57,10 +57,10 @@ Source files: [react](../../packages/react/src/EmptyState.jsx), [vue](../../pack
 
 ## Rules
 
-- Say the system's status: an empty area without words makes people doubt the app works. ([lexikon-empty-state](#source-lexikon-empty-state), [nng-empty-state](#source-nng-empty-state))
-- Teach in context: tell how the place gets filled ("Star a video and it shows up here"). ([lexikon-empty-state](#source-lexikon-empty-state), [nng-empty-state](#source-nng-empty-state))
-- Offer a direct way to the next task: one primary action, maybe a link to learn more. ([lexikon-empty-state](#source-lexikon-empty-state), [nng-empty-state](#source-nng-empty-state))
-- Never show it while loading is still going on. ([lexikon-empty-state](#source-lexikon-empty-state), [nng-empty-state](#source-nng-empty-state))
+- Say the system's status: an empty area without words makes people doubt the app works. ([nng-empty-state](#source-nng-empty-state))
+- Teach in context: tell how the place gets filled ("Star a video and it shows up here"). ([nng-empty-state](#source-nng-empty-state))
+- Offer a direct way to the next task: one primary action, maybe a link to learn more. ([nng-empty-state](#source-nng-empty-state))
+- Never show it while loading is still going on. ([nng-empty-state](#source-nng-empty-state))
 
 ## Relations
 
@@ -116,5 +116,4 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 
 ## Sources
 
-- <a id="source-lexikon-empty-state"></a>**lexikon-empty-state** (lexikon): [Lexikon entry Empty State, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Empty%20State.md)
 - <a id="source-nng-empty-state"></a>**nng-empty-state** (docs): [Nielsen Norman Group: Designing Empty States in Complex Applications: 3 Guidelines](https://www.nngroup.com/articles/empty-state-interface-design/)

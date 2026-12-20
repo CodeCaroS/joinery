@@ -8,9 +8,9 @@ Stroke icons sized in em, with a stroke width matched to the text next to them. 
 
 ## Rules
 
-- The stroke matches the weight of the text beside it: 1.5px next to regular text (--jn-icon-stroke), 2px next to bold text and on the current item (--jn-icon-stroke-bold). Heavier icons compete with the text. ([lexikon-icon-stroke](#source-lexikon-icon-stroke), [gitlab-icons-lighten](#source-gitlab-icons-lighten))
-- One stroke width across the set; vector-effect: non-scaling-stroke keeps it in px whatever the viewBox. ([lexikon-icon-stroke](#source-lexikon-icon-stroke))
-- Icons are sized in em (--jn-icon-size, 1.25em) so they grow with the text when it is zoomed or enlarged. ([lexikon-web-typography](#source-lexikon-web-typography), [wcag-resize-text](#source-wcag-resize-text))
+- The stroke matches the weight of the text beside it: 1.5px next to regular text (--jn-icon-stroke), 2px next to bold text and on the current item (--jn-icon-stroke-bold). Heavier icons compete with the text. ([gitlab-icons-lighten](#source-gitlab-icons-lighten))
+- One stroke width across the set; vector-effect: non-scaling-stroke keeps it in px whatever the viewBox. ([lucide-stroke](#source-lucide-stroke), [mdn-vector-effect](#source-mdn-vector-effect))
+- Icons are sized in em (--jn-icon-size, 1.25em) so they grow with the text when it is zoomed or enlarged. ([wcag-resize-text](#source-wcag-resize-text))
 - Icons next to a label are decorative: aria-hidden on the svg, the label names the action (NavRail keeps its labels). ([wcag-non-text-content](#source-wcag-non-text-content))
 
 ## Relations
@@ -27,8 +27,8 @@ Stroke icons sized in em, with a stroke width matched to the text next to them. 
 
 ## Sources
 
-- <a id="source-lexikon-icon-stroke"></a>**lexikon-icon-stroke** (lexikon): [Lexikon entry Icon-Strichstärke](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Icon-Strichst%C3%A4rke.md)
 - <a id="source-gitlab-icons-lighten"></a>**gitlab-icons-lighten** (docs): [GitLab Blog: Hey icons, lighten up (1.5px strokes next to 16px regular text)](https://about.gitlab.com/blog/hey-icons-lighten-up/)
-- <a id="source-lexikon-web-typography"></a>**lexikon-web-typography** (lexikon): [Lexikon entry Web-Typografie, after WCAG 2.2 and MDN](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Web-Typografie.md)
+- <a id="source-lucide-stroke"></a>**lucide-stroke** (docs): [Lucide: Stroke width (one width across the set)](https://lucide.dev/guide/react-native/basics/stroke-width)
+- <a id="source-mdn-vector-effect"></a>**mdn-vector-effect** (docs): [MDN: vector-effect (non-scaling-stroke)](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/vector-effect)
 - <a id="source-wcag-resize-text"></a>**wcag-resize-text** (standard): [WCAG 2.2, 1.4.4 Resize Text (AA)](https://www.w3.org/TR/WCAG22/#resize-text)
 - <a id="source-wcag-non-text-content"></a>**wcag-non-text-content** (standard): [WCAG 2.2 SC 1.1.1 Non-text Content](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html)

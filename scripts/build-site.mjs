@@ -68,7 +68,7 @@ const labelOf = type => {
 };
 const elLink = id => byId.has(id) ? `<a href="${id}.html">${esc(byId.get(id).name)}</a>` : `<code>${esc(id)}</code>`;
 const srcLinks = ids => (ids ?? []).length
-  ? (ids).map(id => sources[id] ? `<a href="${esc(sources[id].url)}" rel="noopener">${esc(sources[id].title)}</a>` : esc(id)).join("; ")
+  ? (ids).map(id => sources[id]?.url ? `<a href="${esc(sources[id].url)}" rel="noopener">${esc(sources[id].title)}</a>` : esc(sources[id]?.title ?? id)).join("; ")
   : "own assessment";
 
 // Content-Security-Policy as a meta tag: scripts and styles only from the site itself, no inline

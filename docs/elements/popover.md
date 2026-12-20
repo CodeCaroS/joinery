@@ -65,10 +65,10 @@ Source files: [react](../../packages/react/src/Popover.jsx), [vue](../../package
 
 ## Rules
 
-- Use the native popover attribute and a popovertarget button; auto popovers close on Escape and on a click beside them. ([lexikon-popover](#source-lexikon-popover), [mdn-popover-api](#source-mdn-popover-api))
-- popover gives no role: the content brings its own. ([lexikon-popover](#source-lexikon-popover), [mdn-popover-api](#source-mdn-popover-api))
+- Use the native popover attribute and a popovertarget button; auto popovers close on Escape and on a click beside them. ([mdn-popover-api](#source-mdn-popover-api))
+- popover gives no role: the content brings its own. ([mdn-popover-api](#source-mdn-popover-api))
 - Anchored to its button with CSS anchor positioning; the button is the implicit anchor. ([mdn-popover-api](#source-mdn-popover-api), [mdn-anchor-positioning](#source-mdn-anchor-positioning))
-- For menus and small forms where the page stays usable, never for a decision that must be made. ([lexikon-popover](#source-lexikon-popover))
+- For menus and small forms where the page stays usable, never for a decision that must be made. ([mdn-popover-api](#source-mdn-popover-api))
 
 ## Relations
 
@@ -180,6 +180,5 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 
 ## Sources
 
-- <a id="source-lexikon-popover"></a>**lexikon-popover** (lexikon): [Lexikon entry Popover, after MDN](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Popover.md)
 - <a id="source-mdn-popover-api"></a>**mdn-popover-api** (docs): [MDN: Using the Popover API](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using)
 - <a id="source-mdn-anchor-positioning"></a>**mdn-anchor-positioning** (docs): [MDN: Using CSS anchor positioning](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_anchor_positioning/Using)

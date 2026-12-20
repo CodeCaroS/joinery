@@ -74,7 +74,7 @@ Source files: [react](../../packages/react/src/Table.jsx), [vue](../../packages/
 
 - Use a real <table> with <caption>, <th scope=col> and <th scope=row>, so every cell is read with its headers. ([html-table](#source-html-table), [wai-tables-caption](#source-wai-tables-caption), [wai-tables-headers](#source-wai-tables-headers), [wcag-info-relationships](#source-wcag-info-relationships))
 - Sort with a button in the header cell and aria-sort on that cell; only one column is sorted at a time. ([apg-table-sortable](#source-apg-table-sortable))
-- Numbers are right-aligned in tabular figures, so place values line up. ([lexikon-tabular-numbers](#source-lexikon-tabular-numbers))
+- Numbers are right-aligned in tabular figures, so place values line up. ([mdn-font-variant-numeric](#source-mdn-font-variant-numeric))
 - A wide table scrolls inside its own focusable region, named by its caption; the page keeps its width. ([wcag-reflow](#source-wcag-reflow), [axe-scrollable-region-focusable](#source-axe-scrollable-region-focusable))
 
 ## Relations
@@ -180,6 +180,6 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 - <a id="source-wai-tables-headers"></a>**wai-tables-headers** (standard): [W3C WAI tutorial: Tables with two headers (scope col and row)](https://www.w3.org/WAI/tutorials/tables/two-headers/)
 - <a id="source-wcag-info-relationships"></a>**wcag-info-relationships** (standard): [WCAG 2.2, 1.3.1 Info and Relationships](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html)
 - <a id="source-apg-table-sortable"></a>**apg-table-sortable** (standard): [WAI-ARIA Authoring Practices: Sortable table example (aria-sort on the header, button inside)](https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/)
-- <a id="source-lexikon-tabular-numbers"></a>**lexikon-tabular-numbers** (lexikon): [Lexikon entry Tabular Numbers](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Tabular%20Numbers.md)
+- <a id="source-mdn-font-variant-numeric"></a>**mdn-font-variant-numeric** (docs): [MDN: font-variant-numeric](https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-numeric)
 - <a id="source-wcag-reflow"></a>**wcag-reflow** (standard): [WCAG 2.2, 1.4.10 Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html)
 - <a id="source-axe-scrollable-region-focusable"></a>**axe-scrollable-region-focusable** (docs): [axe rule: scrollable regions must be reachable by keyboard](https://dequeuniversity.com/rules/axe/4.10/scrollable-region-focusable)

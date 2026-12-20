@@ -59,28 +59,24 @@
     {
       "text": "Show the place in the hierarchy, not the session history; one path even where a page has several parents, not personalised.",
       "sources": [
-        "lexikon-breadcrumbs",
         "nng-breadcrumbs"
       ]
     },
     {
       "text": "Start with home and end with the current page, which is not a link: never a link that does nothing.",
       "sources": [
-        "lexikon-breadcrumbs",
         "nng-breadcrumbs"
       ]
     },
     {
       "text": "Only real pages, no categories without a page. They complement the main and local navigation, never replace them.",
       "sources": [
-        "lexikon-breadcrumbs",
         "nng-breadcrumbs"
       ]
     },
     {
       "text": "On phones one line, not wrapped, with targets large enough: in compact windows only the parent and the current page stay, and the link is 44px high. On the desktop the whole trail.",
       "sources": [
-        "lexikon-breadcrumbs",
         "nng-breadcrumbs",
         "wcag-target-aaa"
       ]

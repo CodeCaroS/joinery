@@ -86,27 +86,26 @@
     {
       "text": "The first tooltip waits (700 ms); for 300 ms after one closes, the next opens without delay and without animation, so moving along a toolbar feels fast.",
       "sources": [
-        "lexikon-tooltip-skip-delay",
         "radix-tooltip"
       ]
     },
     {
       "text": "It enters from --jn-motion-enter with a fade, like every appearing surface.",
       "sources": [
-        "lexikon-scale-from-097"
+        "kowalski-animation-tips",
+        "chrome-top-layer"
       ]
     },
     {
       "text": "Show the shortcut in the tooltip, also on keyboard focus, not only on hover.",
       "sources": [
-        "lexikon-shortcut-hints",
         "nng-accelerators"
       ]
     },
     {
       "text": "Never the only place for essential information: on touch it only appears on a long press, which few people try.",
       "sources": [
-        "lexikon-shortcut-hints"
+        "cognite-kbd"
       ]
     }
   ],

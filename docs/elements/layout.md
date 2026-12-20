@@ -16,13 +16,13 @@ One page for every width, switched at three window sizes. Heights use the small 
 
 ## Rules
 
-- One page adapts to the device with fluid sizes, flexible images and media queries; no separate mobile site. ([lexikon-responsive](#source-lexikon-responsive))
+- One page adapts to the device with fluid sizes, flexible images and media queries; no separate mobile site. ([marcotte-rwd](#source-marcotte-rwd))
 - Switch layout at window size classes, not device names: compact under 600px, medium under 840px, expanded from 840px (Android's dp, here CSS px). Media queries cannot read custom properties, so the numbers are written in the query: @media (width >= 600px), @media (width >= 840px). ([android-window-size-classes](#source-android-window-size-classes))
-- Navigation follows the window, not the device: bottom bar in compact windows, NavRail in medium and expanded ones. The same bottom bar on every size is wrong. ([lexikon-navigation-rail](#source-lexikon-navigation-rail), [android-layout-nav](#source-android-layout-nav))
+- Navigation follows the window, not the device: bottom bar in compact windows, NavRail in medium and expanded ones. The same bottom bar on every size is wrong. ([android-layout-nav](#source-android-layout-nav))
 - .jn-compact-only shows a part only under 600px, .jn-wide-only only from 600px: put BottomBar and NavRail on the page with the same destinations and one class each. ([android-layout-nav](#source-android-layout-nav))
-- No vh: on phones it equals lvh and pushes content under the address bar. Use svh for heights that must stay visible (command list, offsets) and dvh where a surface fills the screen exactly (BottomSheet's 85dvh); dvh can jump while scrolling. ([lexikon-dynamic-viewport](#source-lexikon-dynamic-viewport), [mdn-viewport-units](#source-mdn-viewport-units))
-- Anything fixed to an edge pads itself with env(safe-area-inset-*) so the notch and the home indicator never cover it: padding-bottom: calc(var(--jn-space-4) + env(safe-area-inset-bottom)). Names are case-sensitive. ([lexikon-safe-area](#source-lexikon-safe-area), [mdn-env](#source-mdn-env))
-- Scroll areas inside overlays (Dialog, BottomSheet, CommandMenu list) set overscroll-behavior: contain, so scrolling stops at their end instead of moving the page behind. Normal pages keep the platform's bounce. ([lexikon-overscroll](#source-lexikon-overscroll), [mdn-overscroll](#source-mdn-overscroll))
+- No vh: on phones it equals lvh and pushes content under the address bar. Use svh for heights that must stay visible (command list, offsets) and dvh where a surface fills the screen exactly (BottomSheet's 85dvh); dvh can jump while scrolling. ([mdn-viewport-units](#source-mdn-viewport-units))
+- Anything fixed to an edge pads itself with env(safe-area-inset-*) so the notch and the home indicator never cover it: padding-bottom: calc(var(--jn-space-4) + env(safe-area-inset-bottom)). Names are case-sensitive. ([mdn-env](#source-mdn-env))
+- Scroll areas inside overlays (Dialog, BottomSheet, CommandMenu list) set overscroll-behavior: contain, so scrolling stops at their end instead of moving the page behind. Normal pages keep the platform's bounce. ([mdn-overscroll](#source-mdn-overscroll))
 
 ## Relations
 
@@ -32,13 +32,9 @@ One page for every width, switched at three window sizes. Heights use the small 
 
 ## Sources
 
-- <a id="source-lexikon-responsive"></a>**lexikon-responsive** (lexikon): [Lexikon entry Responsive Webdesign](https://github.com/CodeCaroS/lexikon/blob/main/Web-Plattform/Responsive%20Webdesign.md)
+- <a id="source-marcotte-rwd"></a>**marcotte-rwd** (article): [Ethan Marcotte, A List Apart: Responsive Web Design (2010)](https://alistapart.com/article/responsive-web-design/)
 - <a id="source-android-window-size-classes"></a>**android-window-size-classes** (docs): [Android Developers: Use window size classes (compact under 600dp, medium under 840dp, expanded from 840dp)](https://developer.android.com/develop/adaptive-apps/guides/use-window-size-classes)
-- <a id="source-lexikon-navigation-rail"></a>**lexikon-navigation-rail** (lexikon): [Lexikon entry Navigation Rail, after Android Developers and Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Navigation%20Rail.md)
 - <a id="source-android-layout-nav"></a>**android-layout-nav** (docs): [Android Developers: Layouts and navigation patterns (adaptive navigation)](https://developer.android.com/design/ui/mobile/guides/layout-and-content/layout-and-nav-patterns)
-- <a id="source-lexikon-dynamic-viewport"></a>**lexikon-dynamic-viewport** (lexikon): [Lexikon entry Dynamic Viewport](https://github.com/CodeCaroS/lexikon/blob/main/Web-Plattform/Dynamic%20Viewport.md)
 - <a id="source-mdn-viewport-units"></a>**mdn-viewport-units** (docs): [MDN: <length>, viewport units svh, lvh, dvh](https://developer.mozilla.org/en-US/docs/Web/CSS/length)
-- <a id="source-lexikon-safe-area"></a>**lexikon-safe-area** (lexikon): [Lexikon entry Safe Area Insets](https://github.com/CodeCaroS/lexikon/blob/main/Web-Plattform/Safe%20Area%20Insets.md)
 - <a id="source-mdn-env"></a>**mdn-env** (docs): [MDN: env() and safe-area-inset-*](https://developer.mozilla.org/en-US/docs/Web/CSS/env)
-- <a id="source-lexikon-overscroll"></a>**lexikon-overscroll** (lexikon): [Lexikon entry overscroll-behavior](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/overscroll-behavior.md)
 - <a id="source-mdn-overscroll"></a>**mdn-overscroll** (docs): [MDN: overscroll-behavior](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overscroll-behavior)

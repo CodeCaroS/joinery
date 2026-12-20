@@ -84,7 +84,7 @@ Source files: [react](../../packages/react/src/Combobox.jsx), [vue](../../packag
 - An input with role=combobox, aria-expanded, aria-controls and aria-autocomplete=list; DOM focus stays on it and aria-activedescendant points at the active option. ([apg-combobox](#source-apg-combobox), [apg-combobox-autocomplete](#source-apg-combobox-autocomplete))
 - Down Arrow opens the listbox and moves into it, Alt+Down only opens it, Enter accepts the active option, Escape closes the list or clears the field. ([apg-combobox](#source-apg-combobox), [apg-combobox-autocomplete](#source-apg-combobox-autocomplete))
 - The number of results, "no results" and loading are status messages that reach screen readers without moving focus. ([wcag-status-messages](#source-wcag-status-messages))
-- For a few known options, keep the native select or visible choices; a combobox pays off with many options or typed search. ([lexikon-dropdown](#source-lexikon-dropdown))
+- For a few known options, keep the native select or visible choices; a combobox pays off with many options or typed search. ([nng-dropdowns](#source-nng-dropdowns), [nng-checkboxes](#source-nng-checkboxes))
 
 ## Relations
 
@@ -152,6 +152,21 @@ Feature: Combobox
     Then "change" is reported with "ch"
     And the combobox "Country" shows "Switzerland"
     And the list of options is closed
+
+  Scenario: Keys that belong to an input method pick and close nothing
+    Given the Combobox with:
+      """
+      { "props": { "id": "country", "label": "Country", "options": [ { "value": "at", "label": "Austria" }, { "value": "de", "label": "Germany" }, { "value": "ch", "label": "Switzerland" } ] } }
+      """
+    When I type "r" into the combobox "Country"
+    Then the option "Austria" is active
+    When I press Enter while an input method is composing
+    Then "change" is not reported
+    And the list of options is open
+    When I press Escape while an input method is composing
+    Then the list of options is open
+    When I press ArrowDown while an input method is composing
+    Then the option "Austria" is active
 
   Scenario: Arrows open the list and wrap; Escape closes it and keeps the choice
     Given the Combobox with:
@@ -288,4 +303,5 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 - <a id="source-apg-combobox"></a>**apg-combobox** (docs): [WAI-ARIA Authoring Practices: Combobox pattern (listbox popup, aria-activedescendant)](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/)
 - <a id="source-apg-combobox-autocomplete"></a>**apg-combobox-autocomplete** (standard): [WAI-ARIA Authoring Practices: Editable Combobox With List Autocomplete example](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-autocomplete-list/)
 - <a id="source-wcag-status-messages"></a>**wcag-status-messages** (standard): [WCAG 2.2, 4.1.3 Status Messages (AA)](https://www.w3.org/TR/WCAG22/#status-messages)
-- <a id="source-lexikon-dropdown"></a>**lexikon-dropdown** (lexikon): [Lexikon entry Dropdown, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Dropdown.md)
+- <a id="source-nng-dropdowns"></a>**nng-dropdowns** (docs): [Nielsen Norman Group: Dropdowns: Design Guidelines (2017)](https://www.nngroup.com/articles/drop-down-menus/)
+- <a id="source-nng-checkboxes"></a>**nng-checkboxes** (docs): [Nielsen Norman Group: Checkboxes: Design Guidelines (2024)](https://www.nngroup.com/articles/checkboxes-design-guidelines/)

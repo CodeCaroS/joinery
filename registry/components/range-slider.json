@@ -128,8 +128,7 @@
     {
       "text": "Two thumbs limit each other: the low one never passes the high one.",
       "sources": [
-        "apg-slider-multithumb",
-        "lexikon-range-slider"
+        "apg-slider-multithumb"
       ]
     },
     {
@@ -140,9 +139,7 @@
     },
     {
       "text": "Use a slider for approximate values; offer number fields where the exact value matters.",
-      "sources": [
-        "lexikon-range-slider"
-      ]
+      "sources": []
     },
     {
       "text": "Every thumb works with the keyboard.",

@@ -86,7 +86,6 @@
     {
       "text": "Show counts in tabular figures, so they don't jump as they change.",
       "sources": [
-        "lexikon-tabular-numbers",
         "mdn-font-variant-numeric"
       ]
     },

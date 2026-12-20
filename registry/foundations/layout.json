@@ -25,7 +25,7 @@
     {
       "text": "One page adapts to the device with fluid sizes, flexible images and media queries; no separate mobile site.",
       "sources": [
-        "lexikon-responsive"
+        "marcotte-rwd"
       ]
     },
     {
@@ -37,7 +37,6 @@
     {
       "text": "Navigation follows the window, not the device: bottom bar in compact windows, NavRail in medium and expanded ones. The same bottom bar on every size is wrong.",
       "sources": [
-        "lexikon-navigation-rail",
         "android-layout-nav"
       ]
     },
@@ -50,21 +49,18 @@
     {
       "text": "No vh: on phones it equals lvh and pushes content under the address bar. Use svh for heights that must stay visible (command list, offsets) and dvh where a surface fills the screen exactly (BottomSheet's 85dvh); dvh can jump while scrolling.",
       "sources": [
-        "lexikon-dynamic-viewport",
         "mdn-viewport-units"
       ]
     },
     {
       "text": "Anything fixed to an edge pads itself with env(safe-area-inset-*) so the notch and the home indicator never cover it: padding-bottom: calc(var(--jn-space-4) + env(safe-area-inset-bottom)). Names are case-sensitive.",
       "sources": [
-        "lexikon-safe-area",
         "mdn-env"
       ]
     },
     {
       "text": "Scroll areas inside overlays (Dialog, BottomSheet, CommandMenu list) set overscroll-behavior: contain, so scrolling stops at their end instead of moving the page behind. Normal pages keep the platform's bounce.",
       "sources": [
-        "lexikon-overscroll",
         "mdn-overscroll"
       ]
     }

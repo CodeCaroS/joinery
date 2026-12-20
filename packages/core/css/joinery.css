@@ -50,6 +50,7 @@
 @import "./components/skeleton.css";
 @import "./components/stat-tile.css";
 @import "./components/status-message.css";
+@import "./components/error-summary.css";
 @import "./components/status-tag.css";
 @import "./components/text-field.css";
 @import "./components/theme-switch.css";

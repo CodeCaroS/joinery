@@ -75,11 +75,11 @@ Source files: [react](../../packages/react/src/CommandMenu.jsx), [vue](../../pac
 
 ## Rules
 
-- Open with a shortcut (Mod+K or Mod+Shift+P), search incrementally or fuzzily, and show recent commands first. ([lexikon-command-menu](#source-lexikon-command-menu))
-- Entries show their shortcut, so the menu teaches the faster way. ([lexikon-command-menu](#source-lexikon-command-menu), [lexikon-shortcut-hints](#source-lexikon-shortcut-hints), [nng-accelerators](#source-nng-accelerators))
+- Open with a shortcut (Mod+K or Mod+Shift+P), search incrementally or fuzzily, and show recent commands first. ([wikipedia-command-palette](#source-wikipedia-command-palette))
+- Entries show their shortcut, so the menu teaches the faster way. ([nng-accelerators](#source-nng-accelerators), [wikipedia-command-palette](#source-wikipedia-command-palette))
 - The footer names the main action and its key; the page behind is blurred, not darkened. ([lead-raycast](#source-lead-raycast))
 - Use the combobox pattern: focus stays in the field and the active option is referenced with aria-activedescendant. ([apg-combobox](#source-apg-combobox))
-- Results update with every keystroke, without a search button. ([lexikon-command-menu](#source-lexikon-command-menu))
+- Results update with every keystroke, without a search button. ([wikipedia-command-palette](#source-wikipedia-command-palette))
 
 ## Relations
 
@@ -160,6 +160,14 @@ Feature: CommandMenu
     Then "run" is reported with "theme"
     And the dialog is closed
 
+  Scenario: Enter that confirms an input method's characters runs nothing
+    When the app sets "open" to true
+    And I type "theme" into the combobox "Commands"
+    And I press Enter while an input method is composing
+    Then "run" is not reported
+    And the dialog is open
+    And the option "Switch theme" is active
+
   Scenario: Keywords and fuzzy letters match too
     When the app sets "open" to true
     And I type "results" into the combobox "Commands"
@@ -225,8 +233,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 
 ## Sources
 
-- <a id="source-lexikon-command-menu"></a>**lexikon-command-menu** (lexikon): [Lexikon entry Command Menu (command palette)](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Command%20Menu.md)
-- <a id="source-lexikon-shortcut-hints"></a>**lexikon-shortcut-hints** (lexikon): [Lexikon entry Shortcut Hints, after Nielsen Norman Group and Primer](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Shortcut%20Hints.md)
+- <a id="source-wikipedia-command-palette"></a>**wikipedia-command-palette** (article): [Wikipedia: Command palette](https://en.wikipedia.org/wiki/Command_palette)
 - <a id="source-nng-accelerators"></a>**nng-accelerators** (docs): [Nielsen Norman Group: UI Accelerators (show shortcuts in tooltips and menus)](https://www.nngroup.com/articles/ui-accelerators/)
 - <a id="source-lead-raycast"></a>**lead-raycast** (lead): [Video: why Raycast feels instant (stale results first, a thin line instead of a spinner, blur instead of darken)](https://vm.tiktok.com/YG7nRhjbn/)
 - <a id="source-apg-combobox"></a>**apg-combobox** (docs): [WAI-ARIA Authoring Practices: Combobox pattern (listbox popup, aria-activedescendant)](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/)

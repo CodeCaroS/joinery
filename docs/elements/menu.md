@@ -79,10 +79,10 @@ Source files: [react](../../packages/react/src/Menu.jsx), [vue](../../packages/v
 
 - A button with aria-haspopup=menu opens a role=menu of menuitems; Enter, Space and ArrowDown focus the first item, ArrowUp the last, Escape gives focus back to the button. ([apg-menu-button](#source-apg-menu-button), [apg-menu](#source-apg-menu))
 - Inside the menu, arrow keys wrap, Home and End jump, a printable character moves to the next item starting with it; groups use role=group and separators role=separator. ([apg-menu](#source-apg-menu))
-- Show unavailable items greyed instead of removing them, so the list keeps its shape. ([lexikon-dropdown](#source-lexikon-dropdown))
+- Show unavailable items greyed instead of removing them, so the list keeps its shape. ([nng-dropdowns](#source-nng-dropdowns))
 - A context menu is hidden: every action in it must also be reachable another way. ([nng-contextual-menus](#source-nng-contextual-menus))
-- Show the shortcut next to the item it triggers, written for the platform. ([lexikon-shortcut-hints](#source-lexikon-shortcut-hints))
-- Built on the native popover: light dismiss, the top layer and focus return come from the browser. ([mdn-popover-api](#source-mdn-popover-api), [lexikon-popover](#source-lexikon-popover))
+- Show the shortcut next to the item it triggers, written for the platform. ([primer-keybinding-hint](#source-primer-keybinding-hint), [dynatrace-shortcuts](#source-dynatrace-shortcuts))
+- Built on the native popover: light dismiss, the top layer and focus return come from the browser. ([mdn-popover-api](#source-mdn-popover-api))
 
 ## Relations
 
@@ -258,8 +258,8 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 
 - <a id="source-apg-menu-button"></a>**apg-menu-button** (standard): [WAI-ARIA Authoring Practices: Menu Button pattern](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/)
 - <a id="source-apg-menu"></a>**apg-menu** (standard): [WAI-ARIA Authoring Practices: Menu and Menubar pattern (keyboard, typeahead, groups, separators)](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/)
-- <a id="source-lexikon-dropdown"></a>**lexikon-dropdown** (lexikon): [Lexikon entry Dropdown, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Dropdown.md)
+- <a id="source-nng-dropdowns"></a>**nng-dropdowns** (docs): [Nielsen Norman Group: Dropdowns: Design Guidelines (2017)](https://www.nngroup.com/articles/drop-down-menus/)
 - <a id="source-nng-contextual-menus"></a>**nng-contextual-menus** (docs): [Nielsen Norman Group: Contextual Menus, guidelines](https://www.nngroup.com/articles/contextual-menus-guidelines/)
-- <a id="source-lexikon-shortcut-hints"></a>**lexikon-shortcut-hints** (lexikon): [Lexikon entry Shortcut Hints, after Nielsen Norman Group and Primer](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Shortcut%20Hints.md)
+- <a id="source-primer-keybinding-hint"></a>**primer-keybinding-hint** (docs): [Primer: Keybinding hint (Mod instead of Ctrl or Command, hide unavailable shortcuts)](https://primer.style/product/components/keybinding-hint)
+- <a id="source-dynatrace-shortcuts"></a>**dynatrace-shortcuts** (docs): [Dynatrace Developer: Plan keyboard shortcuts (shortcuts right-aligned in menus, in focus tooltips)](https://developer.dynatrace.com/develop/keyboard-shortcuts/plan-keyboard-shortcuts/)
 - <a id="source-mdn-popover-api"></a>**mdn-popover-api** (docs): [MDN: Using the Popover API](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using)
-- <a id="source-lexikon-popover"></a>**lexikon-popover** (lexikon): [Lexikon entry Popover, after MDN](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Popover.md)

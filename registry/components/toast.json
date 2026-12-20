@@ -71,7 +71,7 @@
       "text": "What disappears on a timer holds nothing the user needs to act on.",
       "sources": [
         "wcag-timing",
-        "lexikon-undo-toasts"
+        "ala-never-warning"
       ]
     }
   ],

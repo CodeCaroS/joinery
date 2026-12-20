@@ -29,7 +29,8 @@
     {
       "text": "Where a visible element must stay small, grow its hit area beyond its edges instead of moving it.",
       "sources": [
-        "lexikon-hit-slop"
+        "rn-pressable",
+        "wcag-target-aa"
       ]
     }
   ]

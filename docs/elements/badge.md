@@ -59,11 +59,11 @@ Source files: [react](../../packages/react/src/Badge.jsx), [vue](../../packages/
 
 ## Rules
 
-- A badge is a dot or a short number on another element; with text it becomes a counter. ([lexikon-badges](#source-lexikon-badges), [android-badges](#source-android-badges))
-- Hidden at 0; the cap (99+) is joinery's own choice, the source sets none. ([lexikon-badges](#source-lexikon-badges), [android-badges](#source-android-badges))
-- The count belongs in the element's accessible name, not only on screen. ([lexikon-badges](#source-lexikon-badges), [wcag-name-role-value](#source-wcag-name-role-value))
-- Not for urgent errors and not on many elements at once. ([lexikon-badges](#source-lexikon-badges))
-- Not a pill: the smallest radius, or a round dot. ([lexikon-ai-slop](#source-lexikon-ai-slop))
+- A badge is a dot or a short number on another element; with text it becomes a counter. ([android-badges](#source-android-badges))
+- Hidden at 0; the cap (99+) is joinery's own choice, the source sets none. ([android-badges](#source-android-badges))
+- The count belongs in the element's accessible name, not only on screen. ([wcag-name-role-value](#source-wcag-name-role-value), [android-badges](#source-android-badges))
+- Not for urgent errors and not on many elements at once. ([android-badges](#source-android-badges))
+- Not a pill: the smallest radius, or a round dot. ([ai-slop-list](#source-ai-slop-list))
 
 ## Relations
 
@@ -170,7 +170,6 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 
 ## Sources
 
-- <a id="source-lexikon-badges"></a>**lexikon-badges** (lexikon): [Lexikon entry Badges, after Android Developers](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Badges.md)
 - <a id="source-android-badges"></a>**android-badges** (docs): [Android Developers: Badges (Jetpack Compose)](https://developer.android.com/develop/ui/compose/components/badges)
 - <a id="source-wcag-name-role-value"></a>**wcag-name-role-value** (standard): [WCAG 2.2, 4.1.2 Name, Role, Value](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html)
-- <a id="source-lexikon-ai-slop"></a>**lexikon-ai-slop** (lexikon): [Lexikon entry KI-Design-Slop - 20 Erkennungsmerkmale (an opinion list from a screenshot, author unknown; it names the indicators without reasons)](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/KI-Design-Slop%20-%2020%20Erkennungsmerkmale.md)
+- <a id="source-ai-slop-list"></a>**ai-slop-list** (lead): "20 AI Design Slop Indicators (in under 30 seconds)": an opinion list shared as an image, author unknown, no reasons given

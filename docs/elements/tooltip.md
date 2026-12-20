@@ -64,10 +64,10 @@ Source files: [react](../../packages/react/src/Tooltip.jsx), [vue](../../package
 ## Rules
 
 - The pointer can move from the trigger onto the tooltip without it going: leaving hides it only after 150 ms, and coming back cancels that. Escape hides it without moving the pointer. ([wcag-content-on-hover](#source-wcag-content-on-hover))
-- The first tooltip waits (700 ms); for 300 ms after one closes, the next opens without delay and without animation, so moving along a toolbar feels fast. ([lexikon-tooltip-skip-delay](#source-lexikon-tooltip-skip-delay), [radix-tooltip](#source-radix-tooltip))
-- It enters from --jn-motion-enter with a fade, like every appearing surface. ([lexikon-scale-from-097](#source-lexikon-scale-from-097))
-- Show the shortcut in the tooltip, also on keyboard focus, not only on hover. ([lexikon-shortcut-hints](#source-lexikon-shortcut-hints), [nng-accelerators](#source-nng-accelerators))
-- Never the only place for essential information: on touch it only appears on a long press, which few people try. ([lexikon-shortcut-hints](#source-lexikon-shortcut-hints))
+- The first tooltip waits (700 ms); for 300 ms after one closes, the next opens without delay and without animation, so moving along a toolbar feels fast. ([radix-tooltip](#source-radix-tooltip))
+- It enters from --jn-motion-enter with a fade, like every appearing surface. ([kowalski-animation-tips](#source-kowalski-animation-tips), [chrome-top-layer](#source-chrome-top-layer))
+- Show the shortcut in the tooltip, also on keyboard focus, not only on hover. ([nng-accelerators](#source-nng-accelerators))
+- Never the only place for essential information: on touch it only appears on a long press, which few people try. ([cognite-kbd](#source-cognite-kbd))
 
 ## Relations
 
@@ -172,8 +172,8 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ## Sources
 
 - <a id="source-wcag-content-on-hover"></a>**wcag-content-on-hover** (standard): [WCAG 2.2, 1.4.13 Content on Hover or Focus](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html)
-- <a id="source-lexikon-tooltip-skip-delay"></a>**lexikon-tooltip-skip-delay** (lexikon): [Lexikon entry Tooltip Skip Delay, after Radix UI](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Tooltip%20Skip%20Delay.md)
 - <a id="source-radix-tooltip"></a>**radix-tooltip** (docs): [Radix UI: Tooltip (delayDuration 700 ms, skipDelayDuration 300 ms)](https://www.radix-ui.com/primitives/docs/components/tooltip)
-- <a id="source-lexikon-scale-from-097"></a>**lexikon-scale-from-097** (lexikon): [Lexikon entry Scale from 0.97, after Emil Kowalski and Chrome for Developers](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Scale%20from%200.97.md)
-- <a id="source-lexikon-shortcut-hints"></a>**lexikon-shortcut-hints** (lexikon): [Lexikon entry Shortcut Hints, after Nielsen Norman Group and Primer](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Shortcut%20Hints.md)
+- <a id="source-kowalski-animation-tips"></a>**kowalski-animation-tips** (article): [Emil Kowalski: 7 practical animation tips (scale on press, never from scale 0)](https://emilkowal.ski/ui/7-practical-animation-tips)
+- <a id="source-chrome-top-layer"></a>**chrome-top-layer** (docs): [Chrome for Developers: Animate to and from the top layer (@starting-style for dialogs)](https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/animate-to-from-top-layer)
 - <a id="source-nng-accelerators"></a>**nng-accelerators** (docs): [Nielsen Norman Group: UI Accelerators (show shortcuts in tooltips and menus)](https://www.nngroup.com/articles/ui-accelerators/)
+- <a id="source-cognite-kbd"></a>**cognite-kbd** (docs): [Cognite Aura design system: Kbd (never the only way, no clashes)](https://docs.cognite.com/aura-design-system/primitives/kbd)

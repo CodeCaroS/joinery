@@ -7,25 +7,26 @@
     {
       "text": "Hold for one to two seconds; show the progress; releasing early cancels.",
       "sources": [
-        "lexikon-hold-to-confirm"
+        "baymard-accidental-taps",
+        "motion-hold-to-confirm"
       ]
     },
     {
       "text": "For rare, consequential actions. Not for frequent ones: everyone pays the wait every time.",
       "sources": [
-        "lexikon-hold-to-confirm"
+        "baymard-accidental-taps"
       ]
     },
     {
       "text": "If the action can be undone, undo is better than any confirmation.",
       "sources": [
-        "lexikon-hold-to-confirm"
+        "baymard-accidental-taps"
       ]
     },
     {
       "text": "Users don't expect it on the web, so the label or hint must say to hold.",
       "sources": [
-        "lexikon-hold-to-confirm"
+        "baymard-accidental-taps"
       ]
     },
     {

@@ -49,6 +49,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [Disclosure](elements/disclosure.md) | Native details and summary: a heading that opens the content below it. |
 | [Drawer](elements/drawer.md) | A modal navigation drawer on <dialog>, sliding in from the inline start edge. A click beside it, Escape or its close button closes it. |
 | [EmptyState](elements/empty-state.md) | What stands in an empty place: what is missing, why, and one way to fill it. |
+| [ErrorSummary](elements/error-summary.md) | After a failed submit, every problem of the form as a link to its field, at the top of the page. It takes focus when it appears. |
 | [FileUpload](elements/file-upload.md) | A drop zone that is also the file button, and one row per file with its own state, progress and error. |
 | [FilterBar](elements/filter-bar.md) | Search, filters and sort above a list, with one politely announced line for the result count. Optionally sticky. |
 | [FilterChips](elements/filter-chips.md) | Toggle buttons that narrow a list, one per option, with an optional count. Square-cornered, and a pressed chip carries a check mark. |
@@ -103,7 +104,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 
 ## Sources
 
-Kinds: **standard** and **docs** are primary sources; **lexikon** entries are checked against primary sources in CodeCaroS/lexikon; **product** is our own shipped work; **lead** is a short video that pointed at an idea and was not verified.
+Kinds: **standard** and **docs** are primary sources; **article** is a practitioner's article or a summary of other sources; **product** is our own shipped work; **lead** is a short video or image that pointed at an idea and was not verified.
 
 | Id | Kind | Source |
 |---|---|---|
@@ -138,13 +139,6 @@ Kinds: **standard** and **docs** are primary sources; **lexikon** entries are ch
 | mdn-light-dark | docs | [MDN: light-dark() CSS function](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark) |
 | mdn-aria-disabled | docs | [MDN: aria-disabled](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-disabled) |
 | material-nav-rail | docs | [Material Design 3: Navigation rail](https://m3.material.io/components/navigation-rail/overview) |
-| lexikon-hold-to-confirm | lexikon | [Lexikon entry Hold-to-Confirm, after Baymard Institute](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Hold-to-Confirm.md) |
-| lexikon-thumb-zone | lexikon | [Lexikon entry Daumenzone (thumb zone), after Steven Hoober](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Daumenzone.md) |
-| lexikon-navigation-rail | lexikon | [Lexikon entry Navigation Rail, after Android Developers and Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Navigation%20Rail.md) |
-| lexikon-infinite-scroll | lexikon | [Lexikon entry Infinite Scroll, after Nielsen Norman Group and the WAI-ARIA feed pattern](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Infinite%20Scroll.md) |
-| lexikon-offset-pagination | lexikon | [Lexikon entry Offset-Pagination](https://github.com/CodeCaroS/lexikon/blob/main/API%20und%20Kommunikation/Offset-Pagination.md) |
-| lexikon-prefetching | lexikon | [Lexikon entry Prefetching](https://github.com/CodeCaroS/lexikon/blob/main/Web-Plattform/Prefetching.md) |
-| lexikon-hit-slop | lexikon | [Lexikon entry Hit Slop](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Hit%20Slop.md) |
 | lead-button-rules | lead | [Video: six rules for buttons (44 px, label names the action, one primary, keep width while loading, keep focus ring, disabled with a reason)](https://vm.tiktok.com/YG75TeHYp/) |
 | lead-raycast | lead | [Video: why Raycast feels instant (stale results first, a thin line instead of a spinner, blur instead of darken)](https://vm.tiktok.com/YG7nRhjbn/) |
 | lead-spacing | lead | [Video: spacing from a scale (4, 8, 16, 24, 32, 48; smaller inside groups)](https://vm.tiktok.com/YG75GMwSb) |
@@ -154,17 +148,7 @@ Kinds: **standard** and **docs** are primary sources; **lexikon** entries are ch
 | lead-sidebar | lead | [Video: build a sidebar right (two levels, shrink to a rail first, second signal for the active item)](https://vm.tiktok.com/YGWnxQN6p/) |
 | lead-ania-kubow | lead | [Ania Kubow's CSS videos (@aniakubow): light-dark(), details name, dialog, accent-color, 16 px inputs on iOS, prefers-reduced-motion](https://www.tiktok.com/@aniakubow) |
 | apg-feed | docs | [WAI-ARIA Authoring Practices: Feed pattern](https://www.w3.org/WAI/ARIA/apg/patterns/feed/) |
-| lexikon-ai-slop | lexikon | [Lexikon entry KI-Design-Slop - 20 Erkennungsmerkmale (an opinion list from a screenshot, author unknown; it names the indicators without reasons)](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/KI-Design-Slop%20-%2020%20Erkennungsmerkmale.md) |
 | lead-lint-rules | lead | [Video: Lauren Tan, "All Code is Slop Except Mine": encode agent corrections as lint rules, because agents copy what they see in the code](https://vm.tiktok.com/YGWae45Vf/) |
-| lexikon-press-feedback | lexikon | [Lexikon entry Press Feedback, after Emil Kowalski and Chrome for Developers](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Press%20Feedback.md) |
-| lexikon-scale-from-097 | lexikon | [Lexikon entry Scale from 0.97, after Emil Kowalski and Chrome for Developers](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Scale%20from%200.97.md) |
-| lexikon-transform-not-left | lexikon | [Lexikon entry Transform statt left (transform instead of left), after web.dev](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Transform%20statt%20left.md) |
-| lexikon-interruptible | lexikon | [Lexikon entry Interruptible Animations](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Interruptible%20Animations.md) |
-| lexikon-instant-theme-switch | lexikon | [Lexikon entry Instant Theme Switch, after next-themes and Material UI](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Instant%20Theme%20Switch.md) |
-| lexikon-blurred-icon-swaps | lexikon | [Lexikon entry Blurred Icon Swaps](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Blurred%20Icon%20Swaps.md) |
-| lexikon-directional-slides | lexikon | [Lexikon entry Directional Slides, after Chrome for Developers](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Directional%20Slides.md) |
-| lexikon-view-transitions | lexikon | [Lexikon entry View Transitions, after MDN](https://github.com/CodeCaroS/lexikon/blob/main/Web-Plattform/View%20Transitions.md) |
-| lexikon-smooth-height | lexikon | [Lexikon entry Smooth Height auto, after MDN](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Smooth%20Height%20auto.md) |
 | chrome-natural-interactions | docs | [Chrome for Developers: Implement natural interactions (button:active scale, ~150 ms)](https://developer.chrome.com/docs/modern-web-guidance/guides/user-experience/natural-interactions) |
 | chrome-top-layer | docs | [Chrome for Developers: Animate to and from the top layer (@starting-style for dialogs)](https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/animate-to-from-top-layer) |
 | chrome-directional | docs | [Chrome for Developers: Directional navigation transitions (:active-view-transition-type, reduced motion)](https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/directional-navigation-transitions) |
@@ -175,20 +159,12 @@ Kinds: **standard** and **docs** are primary sources; **lexikon** entries are ch
 | wcag-focus-order | standard | [WCAG 2.2 SC 2.4.3 Focus Order](https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html) |
 | wcag-character-shortcuts | standard | [WCAG 2.2 SC 2.1.4 Character Key Shortcuts](https://www.w3.org/WAI/WCAG22/Understanding/character-key-shortcuts.html) |
 | wcag-non-text-content | standard | [WCAG 2.2 SC 1.1.1 Non-text Content](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html) |
-| lexikon-keyboard | lexikon | [Lexikon entry Tastaturbedienung (keyboard use), after WCAG 2.1.1](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Tastaturbedienung.md) |
-| lexikon-accessibility | lexikon | [Lexikon entry Barrierefreiheit (accessibility): WCAG, BITV, BFSG](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Barrierefreiheit.md) |
-| lexikon-alt-text | lexikon | [Lexikon entry Alt-Texte, after WCAG 1.1.1](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Alt-Texte.md) |
-| lexikon-shortcut-hints | lexikon | [Lexikon entry Shortcut Hints, after Nielsen Norman Group and Primer](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Shortcut%20Hints.md) |
 | primer-keybinding-hint | docs | [Primer: Keybinding hint (Mod instead of Ctrl or Command, hide unavailable shortcuts)](https://primer.style/product/components/keybinding-hint) |
 | nng-accelerators | docs | [Nielsen Norman Group: UI Accelerators (show shortcuts in tooltips and menus)](https://www.nngroup.com/articles/ui-accelerators/) |
-| lexikon-confirm-dialog | lexikon | [Lexikon entry Bestätigungsdialog (confirmation dialog), after Nielsen Norman Group and Microsoft](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Best%C3%A4tigungsdialog.md) |
-| lexikon-modal-dialog | lexikon | [Lexikon entry Modaler Dialog (modal dialog), after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Modaler%20Dialog.md) |
 | nng-confirmation | docs | [Nielsen Norman Group: Confirmation Dialogs Can Prevent User Errors (If Not Overused)](https://www.nngroup.com/articles/confirmation-dialog/) |
 | ms-confirmations | docs | [Microsoft: Confirmations (Windows desktop UX guidelines)](https://learn.microsoft.com/en-us/windows/win32/uxguide/mess-confirm) |
 | nng-modal | docs | [Nielsen Norman Group: Modal & Nonmodal Dialogs, when (and when not) to use them](https://www.nngroup.com/articles/modal-nonmodal-dialog/) |
-| lexikon-command-menu | lexikon | [Lexikon entry Command Menu (command palette)](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Command%20Menu.md) |
 | apg-combobox | docs | [WAI-ARIA Authoring Practices: Combobox pattern (listbox popup, aria-activedescendant)](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/) |
-| lexikon-file-upload | lexikon | [Lexikon entry Datei-Upload (file upload), after MDN, tus, OWASP and Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Datei-Upload.md) |
 | mdn-file-input | docs | [MDN: <input type="file"> (accept is a hint, check on the server)](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/file) |
 | mdn-file-dnd | docs | [MDN: File drag and drop (cancel dragover, catch drops on window)](https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API/File_drag_and_drop) |
 | mdn-xhr-upload | docs | [MDN: XMLHttpRequest upload property (upload progress events)](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/upload) |
@@ -196,113 +172,66 @@ Kinds: **standard** and **docs** are primary sources; **lexikon** entries are ch
 | owasp-file-upload | docs | [OWASP: File Upload Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html) |
 | tus-protocol | standard | [tus resumable upload protocol 1.0.0](https://github.com/tus/tus-resumable-upload-protocol/blob/main/protocol.md) |
 | nng-skeleton | docs | [Nielsen Norman Group: Skeleton Screens 101 (progress bars for uploads and long waits)](https://www.nngroup.com/articles/skeleton-screens/) |
-| lexikon-tooltip-skip-delay | lexikon | [Lexikon entry Tooltip Skip Delay, after Radix UI](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Tooltip%20Skip%20Delay.md) |
 | radix-tooltip | docs | [Radix UI: Tooltip (delayDuration 700 ms, skipDelayDuration 300 ms)](https://www.radix-ui.com/primitives/docs/components/tooltip) |
-| lexikon-toggle-switch | lexikon | [Lexikon entry Toggle Switch, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Toggle%20Switch.md) |
 | nng-toggle | docs | [Nielsen Norman Group: Toggle-Switch Guidelines](https://www.nngroup.com/articles/toggle-switch-guidelines/) |
 | apg-switch | docs | [WAI-ARIA Authoring Practices: Switch pattern (role=switch, aria-checked)](https://www.w3.org/WAI/ARIA/apg/patterns/switch/) |
-| lexikon-empty-state | lexikon | [Lexikon entry Empty State, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Empty%20State.md) |
 | nng-empty-state | docs | [Nielsen Norman Group: Designing Empty States in Complex Applications: 3 Guidelines](https://www.nngroup.com/articles/empty-state-interface-design/) |
-| lexikon-cursor-pagination | lexikon | [Lexikon entry Cursor-Pagination (keyset pagination), after Markus Winand](https://github.com/CodeCaroS/lexikon/blob/main/API%20und%20Kommunikation/Cursor-Pagination.md) |
 | winand-no-offset | docs | [Markus Winand: We need tool support for keyset pagination (use-the-index-luke.com/no-offset)](https://use-the-index-luke.com/no-offset) |
-| lexikon-bottom-sheet | lexikon | [Lexikon entry Bottom Sheet, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Bottom%20Sheet.md) |
 | nng-bottom-sheet | docs | [Nielsen Norman Group: Bottom Sheets, Definition and UX Guidelines](https://www.nngroup.com/articles/bottom-sheet/) |
-| lexikon-swipe-sheets | lexikon | [Lexikon entry Swipe-to-dismiss Sheets, after Apple HIG and Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Swipe-to-dismiss%20Sheets.md) |
 | apple-hig-sheets | docs | [Apple Human Interface Guidelines: Sheets (detents, grabber, swipe down to dismiss)](https://developer.apple.com/design/human-interface-guidelines/sheets) |
-| lexikon-rubber-banding | lexikon | [Lexikon entry Rubber Banding, after WebKit and Kivy](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Rubber%20Banding.md) |
 | kivy-damped-scroll | docs | [Kivy: Damped scroll effect (coefficient 0.55, critically damped spring)](https://kivy.org/doc/master/api-kivy.effects.dampedscroll.html) |
-| lexikon-velocity-springs | lexikon | [Lexikon entry Velocity Springs](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Velocity%20Springs.md) |
-| lexikon-predictive-back | lexikon | [Lexikon entry Predictive Back, after Android Developers](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Predictive%20Back.md) |
-| lexikon-optimistic-updates | lexikon | [Lexikon entry Optimistic Updates, after TanStack Query](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Optimistic%20Updates.md) |
 | tanstack-optimistic | docs | [TanStack Query: Optimistic Updates (via the UI or via the cache, rollback, refetch)](https://tanstack.com/query/latest/docs/framework/react/guides/optimistic-updates) |
-| lexikon-input-validation | lexikon | [Lexikon entry Eingabevalidierung (input validation), after OWASP](https://github.com/CodeCaroS/lexikon/blob/main/Sicherheit/Eingabevalidierung.md) |
 | owasp-input-validation | docs | [OWASP: Input Validation Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html) |
-| lexikon-shake-on-error | lexikon | [Lexikon entry Shake on Error](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Shake%20on%20Error.md) |
-| lexikon-login-limit | lexikon | [Lexikon entry Limit für Fehlversuche (failed attempts limit), after OWASP and NIST](https://github.com/CodeCaroS/lexikon/blob/main/Sicherheit/Limit%20f%C3%BCr%20Fehlversuche.md) |
 | owasp-authentication | docs | [OWASP: Authentication Cheat Sheet (account lockout, throttling, generic errors)](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html) |
-| lexikon-otp-autofill | lexikon | [Lexikon entry One-Time-Code Autofill, after web.dev](https://github.com/CodeCaroS/lexikon/blob/main/Sicherheit/One-Time-Code%20Autofill.md) |
 | webdev-sms-otp | docs | [web.dev: SMS OTP form best practices](https://web.dev/articles/sms-otp-form) |
-| lexikon-consent-forms | lexikon | [Lexikon entry Einwilligung in Formularen (consent in forms), after UWG § 7 and GDPR Art. 17](https://github.com/CodeCaroS/lexikon/blob/main/Recht%20und%20Datenschutz/Einwilligung%20in%20Formularen.md) |
 | uwg-7 | standard | [German Unfair Competition Act (UWG) § 7: unsolicited advertising](https://www.gesetze-im-internet.de/uwg_2004/__7.html) |
-| lexikon-dark-mode-depth | lexikon | [Lexikon entry Dark Mode Depth, after Material Design and Atlassian](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Dark%20Mode%20Depth.md) |
 | material-dark-theme | docs | [Material Design 2: Dark theme (elevation as lighter surfaces)](https://m2.material.io/design/color/dark-theme) |
 | atlassian-elevation | docs | [Atlassian Design: Elevation](https://atlassian.design/foundations/elevation) |
-| lexikon-alpha-borders | lexikon | [Lexikon entry Alpha Borders](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Alpha%20Borders.md) |
-| lexikon-concentric-radius | lexikon | [Lexikon entry Concentric Radius](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Concentric%20Radius.md) |
-| lexikon-masked-edges | lexikon | [Lexikon entry Masked Edges, after MDN](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Masked%20Edges.md) |
 | mdn-mask-image | docs | [MDN: mask-image](https://developer.mozilla.org/en-US/docs/Web/CSS/mask-image) |
 | mdn-scroll-timeline | docs | [MDN: CSS scroll-driven animations](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations) |
-| lexikon-responsive | lexikon | [Lexikon entry Responsive Webdesign](https://github.com/CodeCaroS/lexikon/blob/main/Web-Plattform/Responsive%20Webdesign.md) |
 | android-window-size-classes | docs | [Android Developers: Use window size classes (compact under 600dp, medium under 840dp, expanded from 840dp)](https://developer.android.com/develop/adaptive-apps/guides/use-window-size-classes) |
 | android-layout-nav | docs | [Android Developers: Layouts and navigation patterns (adaptive navigation)](https://developer.android.com/design/ui/mobile/guides/layout-and-content/layout-and-nav-patterns) |
-| lexikon-dynamic-viewport | lexikon | [Lexikon entry Dynamic Viewport](https://github.com/CodeCaroS/lexikon/blob/main/Web-Plattform/Dynamic%20Viewport.md) |
 | mdn-viewport-units | docs | [MDN: <length>, viewport units svh, lvh, dvh](https://developer.mozilla.org/en-US/docs/Web/CSS/length) |
-| lexikon-safe-area | lexikon | [Lexikon entry Safe Area Insets](https://github.com/CodeCaroS/lexikon/blob/main/Web-Plattform/Safe%20Area%20Insets.md) |
 | mdn-env | docs | [MDN: env() and safe-area-inset-*](https://developer.mozilla.org/en-US/docs/Web/CSS/env) |
-| lexikon-overscroll | lexikon | [Lexikon entry overscroll-behavior](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/overscroll-behavior.md) |
 | mdn-overscroll | docs | [MDN: overscroll-behavior](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overscroll-behavior) |
-| lexikon-web-typography | lexikon | [Lexikon entry Web-Typografie, after WCAG 2.2 and MDN](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Web-Typografie.md) |
 | wcag-resize-text | standard | [WCAG 2.2, 1.4.4 Resize Text (AA)](https://www.w3.org/TR/WCAG22/#resize-text) |
 | wcag-text-spacing | standard | [WCAG 2.2, 1.4.12 Text Spacing (AA)](https://www.w3.org/TR/WCAG22/#text-spacing) |
 | wcag-visual-presentation | standard | [WCAG 2.2, 1.4.8 Visual Presentation (AAA)](https://www.w3.org/TR/WCAG22/#visual-presentation) |
-| lexikon-balanced-headlines | lexikon | [Lexikon entry Balanced Headlines](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Balanced%20Headlines.md) |
 | mdn-text-wrap-style | docs | [MDN: text-wrap-style (balance, pretty)](https://developer.mozilla.org/en-US/docs/Web/CSS/text-wrap-style) |
-| lexikon-tabular-numbers | lexikon | [Lexikon entry Tabular Numbers](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Tabular%20Numbers.md) |
 | mdn-font-variant-numeric | docs | [MDN: font-variant-numeric](https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-numeric) |
-| lexikon-icon-stroke | lexikon | [Lexikon entry Icon-Strichstärke](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Icon-Strichst%C3%A4rke.md) |
 | gitlab-icons-lighten | docs | [GitLab Blog: Hey icons, lighten up (1.5px strokes next to 16px regular text)](https://about.gitlab.com/blog/hey-icons-lighten-up/) |
-| lexikon-breadcrumbs | lexikon | [Lexikon entry Breadcrumbs, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Breadcrumbs.md) |
 | nng-breadcrumbs | docs | [Nielsen Norman Group: Breadcrumbs, 11 Design Guidelines for Desktop and Mobile (2018)](https://www.nngroup.com/articles/breadcrumbs/) |
 | apg-breadcrumb | docs | [WAI-ARIA Authoring Practices: Breadcrumb pattern](https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/) |
-| lexikon-hamburger | lexikon | [Lexikon entry Hamburger-Menü, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Hamburger-Men%C3%BC.md) |
 | nng-hamburger | docs | [Nielsen Norman Group: Hamburger Menus and Hidden Navigation Hurt UX Metrics (2016)](https://www.nngroup.com/articles/hamburger-menus/) |
 | nng-mobile-nav | docs | [Nielsen Norman Group: How to Make Navigation (Even a Hamburger) Discoverable on Mobile (2016)](https://www.nngroup.com/articles/find-navigation-mobile-even-hamburger/) |
-| lexikon-mega-menu | lexikon | [Lexikon entry Mega-Menü, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Mega-Men%C3%BC.md) |
 | nng-mega-menu | docs | [Nielsen Norman Group: Mega Menus Work Well for Site Navigation (2017)](https://www.nngroup.com/articles/mega-menus-work-well/) |
-| lexikon-footer | lexikon | [Lexikon entry Footer, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Footer.md) |
 | nng-footers | docs | [Nielsen Norman Group: Footers 101, Design Patterns and When to Use Each (2019)](https://www.nngroup.com/articles/footers/) |
-| lexikon-undo-toasts | lexikon | [Lexikon entry Undo Toasts](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Undo%20Toasts.md) |
 | ala-never-warning | docs | [A List Apart (Aza Raskin): Never Use a Warning When You Mean Undo](https://alistapart.com/article/neveruseawarning) |
 | wcag-timing | standard | [WCAG 2.2, 2.2.1 Timing Adjustable (A)](https://www.w3.org/TR/WCAG22/#timing-adjustable) |
 | wcag-status-messages | standard | [WCAG 2.2, 4.1.3 Status Messages (AA)](https://www.w3.org/TR/WCAG22/#status-messages) |
-| lexikon-skeleton | lexikon | [Lexikon entry Skeleton Loaders, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Skeleton%20Loaders.md) |
-| lexikon-blurhash | lexikon | [Lexikon entry BlurHash](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/BlurHash.md) |
 | blurhash | docs | [woltapp/blurhash: compact image placeholders](https://github.com/woltapp/blurhash) |
-| lexikon-date-picker | lexikon | [Lexikon entry Date Picker, after MDN and WAI-ARIA APG](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Date%20Picker.md) |
 | mdn-input-date | docs | [MDN: <input type="date"> (value yyyy-mm-dd, min and max)](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/date) |
 | apg-datepicker | docs | [WAI-ARIA Authoring Practices: Date Picker Dialog example](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/) |
 | owasp-top10-2025 | standard | [OWASP Top 10:2025](https://top10.owasp.org/2025/) |
-| lexikon-xss | lexikon | [Lexikon entry XSS, after the OWASP cheat sheet](https://github.com/CodeCaroS/lexikon/blob/main/Sicherheit/XSS.md) |
 | owasp-xss | docs | [OWASP Cheat Sheet Series: Cross Site Scripting Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html) |
-| lexikon-csp | lexikon | [Lexikon entry Content Security Policy, after MDN](https://github.com/CodeCaroS/lexikon/blob/main/Sicherheit/Content%20Security%20Policy.md) |
 | mdn-csp | docs | [MDN: Content Security Policy (CSP), strict CSP, nonces and hashes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP) |
 | mdn-attr | docs | [MDN: attr() with type()](https://developer.mozilla.org/en-US/docs/Web/CSS/attr) |
-| lexikon-exposed-uploads | lexikon | [Lexikon entry Exposed Uploads, after the OWASP File Upload cheat sheet](https://github.com/CodeCaroS/lexikon/blob/main/Sicherheit/Exposed%20Uploads.md) |
-| lexikon-package-manager | lexikon | [Lexikon entry Package Manager](https://github.com/CodeCaroS/lexikon/blob/main/Sicherheit/Package%20Manager.md) |
 | owasp-dependencies | docs | [OWASP Cheat Sheet Series: Vulnerable Dependency Management](https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html) |
-| lexikon-secrets | lexikon | [Lexikon entry Secrets-Management](https://github.com/CodeCaroS/lexikon/blob/main/Sicherheit/Secrets-Management.md) |
 | github-actions-hardening | docs | [GitHub Docs: Security hardening for GitHub Actions (pin actions to a full commit SHA, least-privilege GITHUB_TOKEN)](https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions) |
 | npm-trusted-publishers | docs | [npm Docs: Trusted publishing for npm packages](https://docs.npmjs.com/trusted-publishers) |
 | npm-provenance | docs | [npm Docs: Generating provenance statements](https://docs.npmjs.com/generating-provenance-statements) |
 | whatwg-url-scheme | standard | [WHATWG URL Standard: the parser strips leading C0 controls and spaces and removes tabs and newlines](https://url.spec.whatwg.org/#concept-basic-url-parser) |
-| lexikon-dark-patterns | lexikon | [Lexikon entry Dark Patterns](https://github.com/CodeCaroS/lexikon/blob/main/Recht%20und%20Datenschutz/Dark%20Patterns.md) |
 | dsa-art25 | standard | [Digital Services Act, Regulation (EU) 2022/2065, Art. 25 Online interface design and organisation](https://eur-lex.europa.eu/eli/reg/2022/2065/oj) |
-| lexikon-cookie-banner | lexikon | [Lexikon entry Cookie-Banner und Tracking](https://github.com/CodeCaroS/lexikon/blob/main/Recht%20und%20Datenschutz/Cookie-Banner%20und%20Tracking.md) |
 | tdddg-25 | standard | [§ 25 TDDDG: consent for storing and reading information on end devices](https://www.gesetze-im-internet.de/ttdsg/__25.html) |
 | gdpr-art7 | standard | [GDPR Art. 7: conditions for consent (withdrawal as easy as giving)](https://eur-lex.europa.eu/eli/reg/2016/679/oj) |
 | eugh-planet49 | standard | [CJEU C-673/17 Planet49 (2019): pre-ticked boxes are no valid consent](https://curia.europa.eu/juris/liste.jsf?num=C-673/17) |
-| lexikon-accordion | lexikon | [Lexikon entry Akkordeon, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Akkordeon.md) |
 | nng-accordions | docs | [Nielsen Norman Group: Accordions on Desktop, When and How to Use (2023)](https://www.nngroup.com/articles/accordions-on-desktop/) |
-| lexikon-carousel | lexikon | [Lexikon entry Karussell, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Karussell.md) |
 | nng-carousels | docs | [Nielsen Norman Group: Carousel Usability (2013)](https://www.nngroup.com/articles/designing-effective-carousels/) |
 | wcag-pause-stop-hide | standard | [WCAG 2.2, 2.2.2 Pause, Stop, Hide (A)](https://www.w3.org/TR/WCAG22/#pause-stop-hide) |
-| lexikon-drawer | lexikon | [Lexikon entry Drawer, after Android Developers](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Drawer.md) |
 | android-navigation-drawer | docs | [Android Developers: Navigation drawer (Jetpack Compose)](https://developer.android.com/develop/ui/compose/components/drawer) |
 | mdn-closedby | docs | [MDN: <dialog> closedby attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog#closedby) |
-| lexikon-popover | lexikon | [Lexikon entry Popover, after MDN](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Popover.md) |
 | mdn-popover-api | docs | [MDN: Using the Popover API](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using) |
 | mdn-anchor-positioning | docs | [MDN: Using CSS anchor positioning](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_anchor_positioning/Using) |
-| lexikon-badges | lexikon | [Lexikon entry Badges, after Android Developers](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Badges.md) |
 | android-badges | docs | [Android Developers: Badges (Jetpack Compose)](https://developer.android.com/develop/ui/compose/components/badges) |
 | mdn-select | docs | [MDN: <select> element, accessibility and styling](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/select) |
 | mdn-clipboard-writetext | docs | [MDN: Clipboard.writeText(), secure context and permissions](https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText) |
@@ -311,16 +240,13 @@ Kinds: **standard** and **docs** are primary sources; **lexikon** entries are ch
 | nng-cards | docs | [Nielsen Norman Group: Cards, UI-component definition](https://www.nngroup.com/articles/cards-component/) |
 | inclusive-cards | docs | [Heydon Pickering, Inclusive Components: Cards (the title link stretched over the card)](https://inclusive-components.design/cards/) |
 | roselli-block-links | docs | [Adrian Roselli: Block Links, Cards, Clickable Regions, Rows, Etc.](https://adrianroselli.com/2020/02/block-links-cards-clickable-regions-etc.html) |
-| lexikon-chips | lexikon | [Lexikon entry Chips, after Android Developers](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Chips.md) |
 | android-chip | docs | [Android Developers: Chip (Jetpack Compose)](https://developer.android.com/develop/ui/compose/components/chip) |
 | wcag-bypass-blocks | standard | [WCAG 2.2 SC 2.4.1 Bypass Blocks](https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html) |
 | apg-landmarks | docs | [WAI-ARIA APG: Landmark Regions](https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/) |
 | webaim-skipnav | docs | [WebAIM: "Skip Navigation" Links](https://webaim.org/techniques/skipnav/) |
 | wcag-headings-labels | standard | [WCAG 2.2 SC 2.4.6 Headings and Labels](https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html) |
-| lexikon-stepper | lexikon | [Lexikon entry Stepper, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Stepper.md) |
 | nng-wizards | docs | [Nielsen Norman Group: Wizards, Definition and Design Recommendations](https://www.nngroup.com/articles/wizards/) |
 | aria-current | standard | [WAI-ARIA 1.2: aria-current (state) with the value step](https://www.w3.org/TR/wai-aria-1.2/#aria-current) |
-| lexikon-range-slider | lexikon | [Lexikon entry Range Slider, after the WAI-ARIA APG slider patterns](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Range%20Slider.md) |
 | apg-slider | standard | [WAI-ARIA Authoring Practices: Slider pattern](https://www.w3.org/WAI/ARIA/apg/patterns/slider/) |
 | apg-slider-multithumb | standard | [WAI-ARIA Authoring Practices: Slider (Multi-Thumb) pattern](https://www.w3.org/WAI/ARIA/apg/patterns/slider-multithumb/) |
 | mdn-input-range | docs | [MDN: <input type="range">](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/range) |
@@ -333,5 +259,55 @@ Kinds: **standard** and **docs** are primary sources; **lexikon** entries are ch
 | apg-menu-button | standard | [WAI-ARIA Authoring Practices: Menu Button pattern](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/) |
 | apg-menu | standard | [WAI-ARIA Authoring Practices: Menu and Menubar pattern (keyboard, typeahead, groups, separators)](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/) |
 | nng-contextual-menus | docs | [Nielsen Norman Group: Contextual Menus, guidelines](https://www.nngroup.com/articles/contextual-menus-guidelines/) |
-| lexikon-dropdown | lexikon | [Lexikon entry Dropdown, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Dropdown.md) |
 | apg-combobox-autocomplete | standard | [WAI-ARIA Authoring Practices: Editable Combobox With List Autocomplete example](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-autocomplete-list/) |
+| baymard-accidental-taps | docs | [Baymard Institute: 3 Strategies for Handling Accidental Taps on Touch Devices (2017)](https://baymard.com/research-articles/handling-accidental-taps-on-touch-devices) |
+| motion-hold-to-confirm | docs | [Motion: Hold to confirm (JavaScript example and tutorial)](https://motion.dev/tutorials/js-hold-to-confirm) |
+| hoober-2013 | docs | [Steven Hoober, UXmatters: How Do Users Really Hold Mobile Devices? (2013, field study of 1,333 people)](https://www.uxmatters.com/mt/archives/2013/02/how-do-users-really-hold-mobile-devices.php) |
+| hoober-2017 | docs | [Steven Hoober, UXmatters: Design for Fingers, Touch, and People, Part 3 (2017)](https://www.uxmatters.com/mt/archives/2017/07/design-for-fingers-touch-and-people-part-3.php) |
+| smashing-thumb-zone | article | [Samantha Ingram, Smashing Magazine: The Thumb Zone: Designing For Mobile Users (2016)](https://www.smashingmagazine.com/2016/09/the-thumb-zone-designing-for-mobile-users/) |
+| smashing-one-hand | article | [Maitrik Kataria, Smashing Magazine: How To Design Mobile Apps For One-Hand Usage (2020)](https://www.smashingmagazine.com/2020/02/design-mobile-apps-one-hand-usage/) |
+| android-nav-rail | docs | [Android Developers: Navigation rail (Jetpack Compose)](https://developer.android.com/develop/ui/compose/components/navigation-rail) |
+| nng-desktop-nav | docs | [Nielsen Norman Group: Beyond the Hamburger: How to Make Navigation Discoverable on Desktops (2016)](https://www.nngroup.com/articles/find-navigation-desktop-not-hamburger/) |
+| nng-infinite-scroll | docs | [Nielsen Norman Group: Infinite Scrolling Is Not for Every Website (2014)](https://www.nngroup.com/articles/infinite-scrolling/) |
+| mdn-intersection-observer | docs | [MDN: Intersection Observer API (rootMargin, infinite scrolling)](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API) |
+| tanstack-prefetching | docs | [TanStack Query: Prefetching](https://tanstack.com/query/latest/docs/framework/react/guides/prefetching) |
+| rn-pressable | docs | [React Native: Pressable (hitSlop, pressRetentionOffset)](https://reactnative.dev/docs/pressable) |
+| ai-slop-list | lead | "20 AI Design Slop Indicators (in under 30 seconds)": an opinion list shared as an image, author unknown, no reasons given |
+| kowalski-animation-tips | article | [Emil Kowalski: 7 practical animation tips (scale on press, never from scale 0)](https://emilkowal.ski/ui/7-practical-animation-tips) |
+| next-themes | docs | [next-themes README: disableTransitionOnChange](https://unpkg.com/next-themes@0.4.6/README.md) |
+| mui-css-vars | docs | [Material UI: CSS theme variables, configuration (disableTransitionOnChange)](https://mui.com/material-ui/customization/css-theme-variables/configuration/) |
+| krehel-animating-icons | article | [Jakub Krehel: Animating icons (opacity, scale and blur together)](https://jakub.kr/components/animating-icons) |
+| chrome-animated-blur | docs | [Chrome for Developers: Animating a blur](https://developer.chrome.com/blog/animated-blur/) |
+| nng-dropdowns | docs | [Nielsen Norman Group: Dropdowns: Design Guidelines (2017)](https://www.nngroup.com/articles/drop-down-menus/) |
+| nng-checkboxes | docs | [Nielsen Norman Group: Checkboxes: Design Guidelines (2024)](https://www.nngroup.com/articles/checkboxes-design-guidelines/) |
+| wikipedia-command-palette | article | [Wikipedia: Command palette](https://en.wikipedia.org/wiki/Command_palette) |
+| lfdi-bw-cookies | docs | [Data protection authority Baden-Württemberg: Zum Einsatz von Cookies und Cookie-Bannern (2019)](https://www.baden-wuerttemberg.datenschutz.de/wp-content/uploads/2019/10/Zum-Einsatz-von-Cookies-und-Cookie-Bannern.pdf) |
+| cnil-google-2022 | article | [TechCrunch: France spanks Google, Facebook over cookie consent dark patterns (CNIL fines, January 2022)](https://techcrunch.com/2022/01/06/cnil-facebook-google-cookie-consent-eprivacy-breaches/) |
+| dsk-webtracking | article | [Dr. Datenschutz: Aufsichtsbehörden: konkrete Vorgaben zu Webtracking (DSK guidance for telemedia, 2021)](https://www.dr-datenschutz.de/aufsichtsbehoerden-konkrete-vorgaben-zu-webtracking/) |
+| taylorwessing-dark-patterns | article | [Taylor Wessing: What is a dark pattern? (Art. 25 DSA, examples)](https://www.taylorwessing.com/de/insights-and-events/insights/2022/12/what-is-a-dark-pattern) |
+| nng-error-messages | docs | [Nielsen Norman Group: Error-Message Guidelines (2023)](https://www.nngroup.com/articles/error-message-guidelines/) |
+| primer-shortcuts | docs | [Primer: Keyboard shortcuts (accessibility pattern)](https://primer.style/accessibility/patterns/keyboard-shortcuts) |
+| dynatrace-shortcuts | docs | [Dynatrace Developer: Plan keyboard shortcuts (shortcuts right-aligned in menus, in focus tooltips)](https://developer.dynatrace.com/develop/keyboard-shortcuts/plan-keyboard-shortcuts/) |
+| cognite-kbd | docs | [Cognite Aura design system: Kbd (never the only way, no clashes)](https://docs.cognite.com/aura-design-system/primitives/kbd) |
+| undo-soft-delete | article | [137 Foundry, DEV Community: Confirmation dialogs, undo windows and soft delete patterns](https://dev.to/137foundry/how-to-choose-between-confirmation-dialogs-undo-windows-and-soft-delete-patterns-1opj) |
+| wai-eval-tools | standard | [W3C WAI: Selecting Web Accessibility Evaluation Tools (tools cannot check every criterion)](https://www.w3.org/WAI/test-evaluate/tools/selecting/) |
+| eu-2016-2102 | standard | [Directive (EU) 2016/2102 on the accessibility of public sector websites and apps](https://eur-lex.europa.eu/eli/dir/2016/2102/oj) |
+| bfsg | standard | [Barrierefreiheitsstärkungsgesetz (BFSG), Germany, applies from 28 June 2025](https://www.gesetze-im-internet.de/bfsg/) |
+| hobday-alpha-border | article | [Anthony Hobday: Semi-transparent border as element contrast helper](https://anthonyhobday.com/sideprojects/visualtechniques/techniques/borders/semi-transparent-border-as-element-contrast-helper) |
+| mdn-background-clip | docs | [MDN: background-clip](https://developer.mozilla.org/en-US/docs/Web/CSS/background-clip) |
+| cloudfour-nested-radius | article | [Cloud Four: The math behind nesting rounded corners](https://cloudfour.com/thinks/the-math-behind-nesting-rounded-corners/) |
+| krehel-concentric | article | [Jakub Krehel: Concentric border radius](https://jakub.kr/work/concentric-border-radius) |
+| lucide-stroke | docs | [Lucide: Stroke width (one width across the set)](https://lucide.dev/guide/react-native/basics/stroke-width) |
+| mdn-vector-effect | docs | [MDN: vector-effect (non-scaling-stroke)](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/vector-effect) |
+| mdn-nosniff | docs | [MDN: X-Content-Type-Options](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options) |
+| owasp-secrets | docs | [OWASP Cheat Sheet Series: Secrets Management](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html) |
+| marcotte-rwd | article | [Ethan Marcotte, A List Apart: Responsive Web Design (2010)](https://alistapart.com/article/responsive-web-design/) |
+| shake-motion-forms | article | [Skill-Wiki: Motion in forms (shake adds to the error text, only the field, not while typing; secondary)](https://skill-wiki.github.io/atom/frontend-design/pattern-motion-forms) |
+| shake-gallery | article | [Animation Gallery: Error shake feedback (once, with aria-invalid, a static alternative)](https://animation-gallery.pages.dev/animations/error-shake-feedback/) |
+| android-predictive-back | docs | [Android Developers: Predictive back gesture](https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture) |
+| w3c-uievents-composition | standard | [W3C UI Events: key events during composition (keydown carries isComposing, also for the key that ends it)](https://w3c.github.io/uievents/#events-composition-key-events) |
+| mdn-iscomposing | docs | [MDN: KeyboardEvent: isComposing property](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/isComposing) |
+| govuk-error-summary | docs | [GOV.UK Design System: Error summary (focus, heading, one link per error, placement, same text as the field)](https://design-system.service.gov.uk/components/error-summary/) |
+| govuk-validation | docs | [GOV.UK Design System: Recover from validation errors (when to validate, keep answers, "Error:" in the title, turn off HTML5 validation)](https://design-system.service.gov.uk/patterns/validation/) |
+| govuk-error-message | docs | [GOV.UK Design System: Error message (wording, words from the label, hidden "Error:" prefix)](https://design-system.service.gov.uk/components/error-message/) |
+| css-transitions-reversing | standard | [W3C CSS Transitions Level 1: Faster reversing of interrupted transitions](https://www.w3.org/TR/css-transitions-1/#reversing) |

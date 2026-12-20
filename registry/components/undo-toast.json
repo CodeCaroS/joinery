@@ -77,14 +77,13 @@
     {
       "text": "Where an action can be undone, do it at once and offer undo instead of a warning: confirmations get clicked away out of habit.",
       "sources": [
-        "lexikon-undo-toasts",
         "ala-never-warning"
       ]
     },
     {
       "text": "When the window ends the action becomes final; soft delete can keep the item in a trash for longer.",
       "sources": [
-        "lexikon-undo-toasts"
+        "undo-soft-delete"
       ]
     },
     {
@@ -102,7 +101,7 @@
     {
       "text": "Low in the middle of the screen, where the thumb reaches and away from the routine controls.",
       "sources": [
-        "lexikon-thumb-zone"
+        "hoober-2017"
       ]
     }
   ],

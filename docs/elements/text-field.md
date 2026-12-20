@@ -68,12 +68,13 @@ Source files: [react](../../packages/react/src/TextField.jsx), [vue](../../packa
 - Errors are named in text, next to the field. ([wcag-error-id](#source-wcag-error-id))
 - Never below 16px, or iOS zooms in. ([lead-ania-kubow](#source-lead-ania-kubow))
 - The control's border reaches 3:1 against the page, so the field can be found without its label. ([wcag-non-text](#source-wcag-non-text))
-- For a one-time code use type=text with inputmode=numeric and autocomplete=one-time-code: the phone offers the code, and leading zeros survive. ([lexikon-otp-autofill](#source-lexikon-otp-autofill), [webdev-sms-otp](#source-webdev-sms-otp))
+- For a one-time code use type=text with inputmode=numeric and autocomplete=one-time-code: the phone offers the code, and leading zeros survive. ([webdev-sms-otp](#source-webdev-sms-otp))
 
 ## Relations
 
 - pairs with [Checkbox](checkbox.md): Same label, hint and error structure in a form.
 - is extended by [Combobox](combobox.md): The same frame, label, hint and error.
+- pairs with [ErrorSummary](error-summary.md): Each link leads to a TextField whose error says the same words.
 - is used inside [FilterBar](filter-bar.md): Search, with a visible label.
 - pairs with [RangeSlider](range-slider.md): Number fields next to it for exact values.
 - is extended by [Select](select.md): Same frame, label, hint and error; a native select instead of an input.
@@ -201,5 +202,4 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 - <a id="source-wcag-error-id"></a>**wcag-error-id** (standard): [WCAG 2.2 SC 3.3.1 Error Identification](https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html)
 - <a id="source-lead-ania-kubow"></a>**lead-ania-kubow** (lead): [Ania Kubow's CSS videos (@aniakubow): light-dark(), details name, dialog, accent-color, 16 px inputs on iOS, prefers-reduced-motion](https://www.tiktok.com/@aniakubow)
 - <a id="source-wcag-non-text"></a>**wcag-non-text** (standard): [WCAG 2.2 SC 1.4.11 Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
-- <a id="source-lexikon-otp-autofill"></a>**lexikon-otp-autofill** (lexikon): [Lexikon entry One-Time-Code Autofill, after web.dev](https://github.com/CodeCaroS/lexikon/blob/main/Sicherheit/One-Time-Code%20Autofill.md)
 - <a id="source-webdev-sms-otp"></a>**webdev-sms-otp** (docs): [web.dev: SMS OTP form best practices](https://web.dev/articles/sms-otp-form)

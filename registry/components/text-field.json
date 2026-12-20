@@ -105,7 +105,6 @@
     {
       "text": "For a one-time code use type=text with inputmode=numeric and autocomplete=one-time-code: the phone offers the code, and leading zeros survive.",
       "sources": [
-        "lexikon-otp-autofill",
         "webdev-sms-otp"
       ]
     }

@@ -7,14 +7,12 @@
     {
       "text": "Not on the desktop: in NN/g's study 27 % used hidden navigation on the desktop against 48 % visible and 50 % combined, and tasks took at least 39 % longer. Keep the main items visible at the top or in a NavRail.",
       "sources": [
-        "lexikon-hamburger",
         "nng-hamburger"
       ]
     },
     {
       "text": "On phones show four or fewer main links (BottomBar); with more, show the most used and put the rest in a menu, combined navigation (86 % found it, 57 % with everything hidden).",
       "sources": [
-        "lexikon-hamburger",
         "nng-hamburger",
         "nng-mobile-nav"
       ]
@@ -22,9 +20,8 @@
     {
       "text": "If there must be a menu: at the top, apart from the logo, labelled \"Menu\" next to the icon, looking like a button, ideally next to a visible search field.",
       "sources": [
-        "lexikon-hamburger",
         "nng-mobile-nav",
-        "lexikon-navigation-rail"
+        "nng-desktop-nav"
       ]
     }
   ],

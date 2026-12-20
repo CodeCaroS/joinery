@@ -10,9 +10,9 @@ The interface reacts at once: keep showing the last known content, replace it wh
 
 - Show old results immediately and replace them row by row. ([lead-raycast](#source-lead-raycast))
 - A thin line instead of a spinner. ([lead-raycast](#source-lead-raycast))
-- Load what is needed next before it is asked for, when the next step is easy to predict. ([lexikon-prefetching](#source-lexikon-prefetching))
-- A first load with a known layout may show a static Skeleton; reloads keep the old content. ([lexikon-skeleton](#source-lexikon-skeleton), [nng-skeleton](#source-nng-skeleton))
-- Images reserve their space (width and height or aspect-ratio) and can show a small blurred placeholder decoded from a stored BlurHash string (20 to 30 characters, usually 4 x 3 components) until they arrive. ([lexikon-blurhash](#source-lexikon-blurhash), [blurhash](#source-blurhash))
+- Load what is needed next before it is asked for, when the next step is easy to predict. ([tanstack-prefetching](#source-tanstack-prefetching))
+- A first load with a known layout may show a static Skeleton; reloads keep the old content. ([nng-skeleton](#source-nng-skeleton))
+- Images reserve their space (width and height or aspect-ratio) and can show a small blurred placeholder decoded from a stored BlurHash string (20 to 30 characters, usually 4 x 3 components) until they arrive. ([blurhash](#source-blurhash))
 
 ## Relations
 
@@ -26,8 +26,6 @@ The interface reacts at once: keep showing the last known content, replace it wh
 ## Sources
 
 - <a id="source-lead-raycast"></a>**lead-raycast** (lead): [Video: why Raycast feels instant (stale results first, a thin line instead of a spinner, blur instead of darken)](https://vm.tiktok.com/YG7nRhjbn/)
-- <a id="source-lexikon-prefetching"></a>**lexikon-prefetching** (lexikon): [Lexikon entry Prefetching](https://github.com/CodeCaroS/lexikon/blob/main/Web-Plattform/Prefetching.md)
-- <a id="source-lexikon-skeleton"></a>**lexikon-skeleton** (lexikon): [Lexikon entry Skeleton Loaders, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Skeleton%20Loaders.md)
+- <a id="source-tanstack-prefetching"></a>**tanstack-prefetching** (docs): [TanStack Query: Prefetching](https://tanstack.com/query/latest/docs/framework/react/guides/prefetching)
 - <a id="source-nng-skeleton"></a>**nng-skeleton** (docs): [Nielsen Norman Group: Skeleton Screens 101 (progress bars for uploads and long waits)](https://www.nngroup.com/articles/skeleton-screens/)
-- <a id="source-lexikon-blurhash"></a>**lexikon-blurhash** (lexikon): [Lexikon entry BlurHash](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/BlurHash.md)
 - <a id="source-blurhash"></a>**blurhash** (docs): [woltapp/blurhash: compact image placeholders](https://github.com/woltapp/blurhash)

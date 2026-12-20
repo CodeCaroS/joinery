@@ -12,6 +12,7 @@
 // value is controlled: the app renders the chips (and the chosen value) from what onChange reports.
 // Emptying the field and leaving it clears a single choice (onChange gets "").
 import { fill } from "./chips.js";
+import { isComposing } from "./keys.js";
 
 export const COMBOBOX_TEXTS = { results: "{count} results", one: "1 result", none: "No results", loading: "Loading…", remove: "Remove {label}", removed: "{label} removed" };
 
@@ -135,6 +136,7 @@ export function createCombobox(root, { onChange = () => {}, onSearch = () => {} 
   });
   on(input, "click", () => { if (!open) show(); });
   on(input, "keydown", event => {
+    if (isComposing(event)) return;
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
       show();

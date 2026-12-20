@@ -70,9 +70,9 @@ Source files: [react](../../packages/react/src/RangeSlider.jsx), [vue](../../pac
 ## Rules
 
 - Give each thumb role slider with its value, minimum, maximum and a name; use aria-valuetext when the number alone is unclear. ([apg-slider](#source-apg-slider), [mdn-input-range](#source-mdn-input-range))
-- Two thumbs limit each other: the low one never passes the high one. ([apg-slider-multithumb](#source-apg-slider-multithumb), [lexikon-range-slider](#source-lexikon-range-slider))
+- Two thumbs limit each other: the low one never passes the high one. ([apg-slider-multithumb](#source-apg-slider-multithumb))
 - Keep both thumbs in the tab order, in the same order wherever they are. ([apg-slider-multithumb](#source-apg-slider-multithumb))
-- Use a slider for approximate values; offer number fields where the exact value matters. ([lexikon-range-slider](#source-lexikon-range-slider))
+- Use a slider for approximate values; offer number fields where the exact value matters. (*no source: own assessment*)
 - Every thumb works with the keyboard. ([wcag-keyboard](#source-wcag-keyboard))
 - Thumbs are at least 24 by 24 px. ([wcag-target-aa](#source-wcag-target-aa))
 
@@ -195,6 +195,5 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 - <a id="source-apg-slider"></a>**apg-slider** (standard): [WAI-ARIA Authoring Practices: Slider pattern](https://www.w3.org/WAI/ARIA/apg/patterns/slider/)
 - <a id="source-mdn-input-range"></a>**mdn-input-range** (docs): [MDN: <input type="range">](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/range)
 - <a id="source-apg-slider-multithumb"></a>**apg-slider-multithumb** (standard): [WAI-ARIA Authoring Practices: Slider (Multi-Thumb) pattern](https://www.w3.org/WAI/ARIA/apg/patterns/slider-multithumb/)
-- <a id="source-lexikon-range-slider"></a>**lexikon-range-slider** (lexikon): [Lexikon entry Range Slider, after the WAI-ARIA APG slider patterns](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Range%20Slider.md)
 - <a id="source-wcag-keyboard"></a>**wcag-keyboard** (standard): [WCAG 2.2 SC 2.1.1 Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html)
 - <a id="source-wcag-target-aa"></a>**wcag-target-aa** (standard): [WCAG 2.2 SC 2.5.8 Target Size (Minimum), 24 by 24 CSS px](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)

@@ -68,13 +68,13 @@ Source files: [react](../../packages/react/src/BottomSheet.jsx), [vue](../../pac
 
 ## Rules
 
-- For short, temporary context; not for long or complex content, not instead of a page, and never one sheet on another. ([lexikon-bottom-sheet](#source-lexikon-bottom-sheet), [nng-bottom-sheet](#source-nng-bottom-sheet))
-- A visible close button at the top, not only the grabber; Escape and the back action close it too. ([lexikon-bottom-sheet](#source-lexikon-bottom-sheet), [nng-bottom-sheet](#source-nng-bottom-sheet))
-- Swiping down dismisses it, as people expect from sheets; pulled far enough or flicked fast it closes, otherwise it springs back. ([lexikon-swipe-sheets](#source-lexikon-swipe-sheets), [apple-hig-sheets](#source-apple-hig-sheets))
-- Pulled up past its top it gives way less and less (rubber banding, coefficient 0.55). ([lexikon-rubber-banding](#source-lexikon-rubber-banding), [kivy-damped-scroll](#source-kivy-damped-scroll))
-- The spring back is a CSS transition: it does not carry the finger's speed the way a native velocity spring does. ([lexikon-velocity-springs](#source-lexikon-velocity-springs))
-- The web has no predictive back preview; Android's back gesture is native-only. ([lexikon-predictive-back](#source-lexikon-predictive-back))
-- That a sheet at the bottom is easier to reach does not hold in general. ([lexikon-bottom-sheet](#source-lexikon-bottom-sheet), [nng-bottom-sheet](#source-nng-bottom-sheet))
+- For short, temporary context; not for long or complex content, not instead of a page, and never one sheet on another. ([nng-bottom-sheet](#source-nng-bottom-sheet))
+- A visible close button at the top, not only the grabber; Escape and the back action close it too. ([nng-bottom-sheet](#source-nng-bottom-sheet))
+- Swiping down dismisses it, as people expect from sheets; pulled far enough or flicked fast it closes, otherwise it springs back. ([apple-hig-sheets](#source-apple-hig-sheets))
+- Pulled up past its top it gives way less and less (rubber banding, coefficient 0.55). ([kivy-damped-scroll](#source-kivy-damped-scroll))
+- The spring back is a CSS transition: it does not carry the finger's speed the way a native velocity spring does. ([chrome-natural-interactions](#source-chrome-natural-interactions))
+- The web has no predictive back preview; Android's back gesture is native-only. ([android-predictive-back](#source-android-predictive-back))
+- That a sheet at the bottom is easier to reach does not hold in general. ([nng-bottom-sheet](#source-nng-bottom-sheet))
 
 ## Relations
 
@@ -200,11 +200,8 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 
 ## Sources
 
-- <a id="source-lexikon-bottom-sheet"></a>**lexikon-bottom-sheet** (lexikon): [Lexikon entry Bottom Sheet, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Bottom%20Sheet.md)
 - <a id="source-nng-bottom-sheet"></a>**nng-bottom-sheet** (docs): [Nielsen Norman Group: Bottom Sheets, Definition and UX Guidelines](https://www.nngroup.com/articles/bottom-sheet/)
-- <a id="source-lexikon-swipe-sheets"></a>**lexikon-swipe-sheets** (lexikon): [Lexikon entry Swipe-to-dismiss Sheets, after Apple HIG and Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Swipe-to-dismiss%20Sheets.md)
 - <a id="source-apple-hig-sheets"></a>**apple-hig-sheets** (docs): [Apple Human Interface Guidelines: Sheets (detents, grabber, swipe down to dismiss)](https://developer.apple.com/design/human-interface-guidelines/sheets)
-- <a id="source-lexikon-rubber-banding"></a>**lexikon-rubber-banding** (lexikon): [Lexikon entry Rubber Banding, after WebKit and Kivy](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Rubber%20Banding.md)
 - <a id="source-kivy-damped-scroll"></a>**kivy-damped-scroll** (docs): [Kivy: Damped scroll effect (coefficient 0.55, critically damped spring)](https://kivy.org/doc/master/api-kivy.effects.dampedscroll.html)
-- <a id="source-lexikon-velocity-springs"></a>**lexikon-velocity-springs** (lexikon): [Lexikon entry Velocity Springs](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Velocity%20Springs.md)
-- <a id="source-lexikon-predictive-back"></a>**lexikon-predictive-back** (lexikon): [Lexikon entry Predictive Back, after Android Developers](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Predictive%20Back.md)
+- <a id="source-chrome-natural-interactions"></a>**chrome-natural-interactions** (docs): [Chrome for Developers: Implement natural interactions (button:active scale, ~150 ms)](https://developer.chrome.com/docs/modern-web-guidance/guides/user-experience/natural-interactions)
+- <a id="source-android-predictive-back"></a>**android-predictive-back** (docs): [Android Developers: Predictive back gesture](https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture)
