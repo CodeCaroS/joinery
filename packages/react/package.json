@@ -1,6 +1,6 @@
 {
   "name": "@codecaros/joinery-react",
-  "version": "0.32.1",
+  "version": "0.34.1",
   "description": "joinery components for React.",
   "type": "module",
   "license": "MIT",
@@ -30,7 +30,7 @@
   },
   "sideEffects": false,
   "dependencies": {
-    "@codecaros/joinery-core": "0.32.1"
+    "@codecaros/joinery-core": "0.34.1"
   },
   "peerDependencies": {
     "react": ">=18"

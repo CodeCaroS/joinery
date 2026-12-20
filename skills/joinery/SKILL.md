@@ -43,6 +43,7 @@ Every component, with when to use it and when not, is in `DESIGN.md` under Compo
 ## Rules that are easy to break
 
 - Every color, space, radius and duration is a `--jn-*` custom property. A hex value or a px size outside the tokens is a bug.
+- A tool that needs the values as data (Style Dictionary, Terrazzo, a Figma variables import) reads `design/<theme>/light.tokens.json` and `dark.tokens.json` (Design Tokens Format Module 2025.10) from the same package; each token names its custom property in `$extensions`.
 - The marker means attention and nothing else; themes other than plain add one accent for progress and pressed states. No gradients, no tinted page backgrounds, no serif display face, no ALL CAPS, no period at the end of a title.
 - Targets are at least 44 by 44 px. Inputs stay at 1rem or larger.
 - Never remove the focus ring. Every animation has a `prefers-reduced-motion` branch.

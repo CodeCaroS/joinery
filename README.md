@@ -10,7 +10,7 @@ A design system you can come back to: every element, every rule and every relati
 
 | Layer | Where | What |
 |---|---|---|
-| Tokens | [`tokens/tokens.json`](tokens/tokens.json) | Spacing, type, sizes, motion; the color meanings. Themes (colors and font, light and dark) in [`tokens/themes/`](tokens/themes/): plain, blue, contrast, csv, pencil, and your own ([THEMES.md](THEMES.md)). Built into [`tokens.css`](packages/core/css/tokens.css). |
+| Tokens | [`tokens/tokens.json`](tokens/tokens.json) | Spacing, type, sizes, motion; the color meanings. Themes (colors and font, light and dark) in [`tokens/themes/`](tokens/themes/): plain, blue, contrast, csv, pencil, and your own ([THEMES.md](THEMES.md)). Built into [`tokens.css`](packages/core/css/tokens.css), and exported per theme and scheme as Design Tokens Format Module 2025.10 files (`packages/core/design/<theme>/<scheme>.tokens.json`) for token tools. |
 | CSS | [`packages/core/css/`](packages/core/css/) | One stylesheet per component. All four integrations use the same classes, so the look lives in one place. |
 | Behaviors | [`packages/core/behaviors/`](packages/core/behaviors/) | Framework-free logic shared by the wrappers, e.g. the hold-to-confirm state machine, the instant theme switch, view transitions and keyboard shortcuts. |
 | Components | [`packages/react`](packages/react/src/), [`packages/vue`](packages/vue/src/), [`packages/svelte`](packages/svelte/src/), [`packages/python`](packages/python/) | Thin wrappers that render the same HTML; Jinja macros plus `behaviors/auto.js` for server-rendered pages. |

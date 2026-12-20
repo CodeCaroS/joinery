@@ -4,6 +4,7 @@ import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { loadRegistry, FRAMEWORKS, CSS_DIR, exists, read_, STATE_MEANING } from "./registry-lib.mjs";
 import { groupDescriptions, loadTokens, loadThemes } from "./tokens-lib.mjs";
 import { designMd } from "./design-md.mjs";
+import { dtcg } from "./dtcg.mjs";
 const themes = loadThemes();
 
 const reg = loadRegistry();
@@ -182,6 +183,10 @@ writeFileSync(new URL("README.md", out), header + I.join("\n"));
     const text = designMd(th, reg, loadTokens(), version);
     mkdirSync(new URL(`${th.name}/`, dir), { recursive: true });
     writeFileSync(new URL(`${th.name}/DESIGN.md`, dir), text);
+    // The same values as Design Tokens Format Module 2025.10 files, one per scheme, for token tools.
+    for (const scheme of ["light", "dark"]) {
+      writeFileSync(new URL(`${th.name}/${scheme}.tokens.json`, dir), JSON.stringify(dtcg(loadTokens(), th, scheme, version).file, null, 2) + "\n");
+    }
     if (th.name === "plain") writeFileSync(new URL("../DESIGN.md", import.meta.url), text);
   }
 }

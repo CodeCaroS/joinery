@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.32.1
+## 0.34.1
 
 Fixes from the critic's audit of tooling, checks and docs (closes #138).
 
@@ -14,6 +14,15 @@ Fixes from the critic's audit of tooling, checks and docs (closes #138).
 - `forced-colors.test.js` runs for Jinja too.
 - Registry: Accessibility says what axe really covers (four integrations, every theme); the HoldButton keyboard rule no longer cites a source that doesn't state it; `wcag-focus` merged into `wcag-focus-visible` (the id `wcag-focus` is gone from `graph.json`).
 - Docs: GUIDELINES names the checks that really enforce Strict CSP, Motion and Forced colors; AGENTS.md, README and START.md say four integrations, every theme and the Node versions CI really runs.
+
+## 0.34.0
+
+Typed design tokens (closes #123).
+
+- `tokens/tokens.json` gives every token a `$type` (on the group, or on the token in the mixed groups icon and motion), as the Design Tokens Format Module 2025.10 defines them: color, dimension, fontFamily, fontWeight, duration, cubicBezier, number.
+- `npm run docs` writes `packages/core/design/<theme>/light.tokens.json` and `dark.tokens.json`: one valid 2025.10 file per theme and scheme, with colors as sRGB objects (hex fallback, alpha where the theme has one), sizes and durations as value and unit, and the custom property each token becomes in `$extensions`. Style Dictionary, Terrazzo or a Figma variables import can read them. The Python wheel ships them next to DESIGN.md.
+- Left out and named in each file's description: `icon-size` (1.25em; the format allows only px and rem) and colors a theme sets to `transparent`.
+- `tests/dtcg.test.js` validates every file against the format's rules, checks that only those tokens are left out, and fails when a checked-in file is out of date.
 
 ## 0.32.0
 
