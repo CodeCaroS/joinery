@@ -64,7 +64,7 @@ Automated accessibility tests find only part of the problems. A new interactive 
 | Parity | The same HTML from React, Vue, Svelte and Jinja, rendered on the server | `tests/parity.test.js` |
 | Accessibility | axe-core, reflow, focus, forced colors, plus the manual pass | `tests/behavior/a11y.test.js`, #80 |
 | Visual regression | No unintended visual changes | #100 |
-| Browsers | A stated browser baseline | #93 |
+| Browsers | A stated browser baseline | [START.md](START.md#compatibility) |
 | Build | Packages and docs build reproducibly from the lockfile | CI: `npm ci`, `npm run verify` |
 
 **Versions** ([Semantic Versioning](https://semver.org/)):

@@ -102,7 +102,7 @@ ${scripts.map(s => `<script type="module" src="${up}assets/${s}"></script>`).joi
 <a class="site-skip" href="#main">Skip to content</a>
 <header class="site-bar">
   <a class="site-home" href="${up}index.html" aria-label="joinery, all elements">${LOGO}</a>
-  <nav class="site-nav" aria-label="Site"><ul>${[["index.html", "Elements"], ["themes.html", "Themes"], ["https://github.com/CodeCaroS/joinery", "Code"]].map(([href, label]) => `<li><a href="${href.startsWith("http") ? href : up + href}"${title.startsWith(label) ? ' aria-current="page"' : ""}>${label}</a></li>`).join("")}</ul></nav>
+  <nav class="site-nav" aria-label="Site"><ul>${[["start.html", "Start here"], ["index.html", "Elements"], ["themes.html", "Themes"], ["https://github.com/CodeCaroS/joinery", "Code"]].map(([href, label]) => `<li><a href="${href.startsWith("http") ? href : up + href}"${title.startsWith(label) ? ' aria-current="page"' : ""}>${label}</a></li>`).join("")}</ul></nav>
   ${themeSwitch()}
 </header>
 <main id="main" tabindex="-1">
@@ -295,6 +295,50 @@ writeFileSync(new URL("themes.html", out), shell({
 ${codeBlock("maker-css", "Theme CSS", "", "css")}
 </section>`,
 }));
+
+// ---------- Start here: START.md as a page ----------
+// A small Markdown reader for the shapes START.md uses: headings, paragraphs, lists, tables and code.
+const REPO = "https://github.com/CodeCaroS/joinery/blob/main/";
+const inline = text => esc(text)
+  .replace(/`([^`]+)`/g, "<code>$1</code>")
+  .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+  .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, label, href) => `<a href="${/^https?:/.test(href) ? href : REPO + href}">${label}</a>`);
+function markdown(text) {
+  const lines = text.split("\n"), out = [];
+  let codes = 0, section = "", lastPara = "";
+  for (let i = 0; i < lines.length;) {
+    const line = lines[i];
+    if (line.startsWith("```")) {
+      const lang = line.slice(3).trim(), body = [];
+      for (i++; i < lines.length && !lines[i].startsWith("```"); i++) body.push(lines[i]);
+      i++;
+      // Named after the file the paragraph before it introduces ("Replace `src/App.jsx`:"), else the terminal.
+      const file = lastPara.trim().endsWith(":") ? lastPara.match(/`([^`\s]+\.\w+)`/)?.[1] : null;
+      out.push(codeBlock(`start-code-${++codes}`, `${file ?? (lang === "sh" ? "Terminal" : lang)}${section ? ` · ${section}` : ""}`, body.join("\n"), lang));
+    } else if (/^#{1,3} /.test(line)) {
+      const level = line.match(/^#+/)[0].length, title = line.slice(level + 1);
+      const id = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      if (level === 2) section = title;
+      out.push(`<h${level}${level > 1 ? ` id="${id}"` : ""}>${inline(title)}</h${level}>`); i++;
+    } else if (line.startsWith("- ")) {
+      const items = [];
+      for (; i < lines.length && lines[i].startsWith("- "); i++) items.push(`<li>${inline(lines[i].slice(2))}</li>`);
+      out.push(`<ul>${items.join("")}</ul>`);
+    } else if (line.startsWith("|")) {
+      const rows = [];
+      for (; i < lines.length && lines[i].startsWith("|"); i++) rows.push(lines[i].slice(1, -1).split("|").map(c => c.trim()));
+      const [headRow, , ...body] = rows;
+      out.push(`<div class="site-scroll" tabindex="0" role="region" aria-label="${esc(headRow.filter(Boolean)[0] ?? "Table")} table"><table class="site-table"><thead><tr>${headRow.map(c => `<th scope="col">${inline(c)}</th>`).join("")}</tr></thead><tbody>${body.map(r => `<tr>${r.map((c, j) => j ? `<td>${inline(c)}</td>` : `<th scope="row">${inline(c)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`);
+    } else if (line.trim()) {
+      const para = [];
+      for (; i < lines.length && lines[i].trim() && !/^(#|- |\||```)/.test(lines[i]); i++) para.push(lines[i]);
+      lastPara = para.join(" ");
+      out.push(`<p>${inline(lastPara)}</p>`);
+    } else i++;
+  }
+  return out.join("\n");
+}
+writeFileSync(new URL("start.html", out), shell({ title: "Start here · joinery", main: markdown(read_("START.md")) }));
 
 writeFileSync(new URL(".nojekyll", out), "");
 console.log(`site: ${elements.length} element pages, ${elements.reduce((n, e) => n + (e.examples?.length ?? 0), 0)} previews, themes page -> site/`);
