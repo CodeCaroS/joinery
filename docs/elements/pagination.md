@@ -129,6 +129,15 @@ Feature: Pagination
       { "props": { "page": 1, "count": 3 } }
       """
     Then the link "Previous" has "aria-disabled" set to "true"
+
+  Scenario: Pages can be chosen with the keyboard
+    Given the Pagination with:
+      """
+      { "props": { "page": 1, "count": 3 } }
+      """
+    When I focus the button "Page 3"
+    And I press Enter
+    Then "change" is reported with 3
 ```
 
 ## Examples

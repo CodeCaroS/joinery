@@ -12,7 +12,7 @@
     countdown = createCountdown(box, duration, () => onexpire?.());
     return () => countdown?.stop();
   });
-  const undo = () => { countdown?.stop(); onundo?.(); };
+  const undo = () => { countdown?.returnFocus(); countdown?.stop(); onundo?.(); };
 </script>
 
 <div {...rest} class={["jn-toast", className]} role="status" data-duration={duration}>

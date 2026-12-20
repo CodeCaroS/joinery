@@ -1,7 +1,7 @@
 <script setup>
 // Text field with a visible label. id is required: it ties label, hint and error to the control.
 // multiline renders a textarea. v-model holds the text. Other attributes go to the control.
-import { computed } from "vue";
+import { computed, useAttrs } from "vue";
 defineOptions({ inheritAttrs: false });
 const props = defineProps({
   id: { type: String, required: true },
@@ -12,16 +12,19 @@ const props = defineProps({
   modelValue: { type: String, default: undefined },
 });
 const emit = defineEmits(["update:modelValue"]);
+// class goes on the field, as in React, Svelte and Jinja; every other attribute on the control.
+const attrs = useAttrs();
+const controlAttrs = computed(() => { const { class: _, ...rest } = attrs; return rest; });
 const described = computed(() =>
   [props.hint && `${props.id}-hint`, props.error && `${props.id}-error`].filter(Boolean).join(" ") || undefined);
 </script>
 
 <template>
-  <div class="jn-field">
+  <div :class="['jn-field', attrs.class]">
     <label class="jn-field__label" :for="id">{{ label }}</label>
     <component
       :is="multiline ? 'textarea' : 'input'"
-      v-bind="$attrs"
+      v-bind="controlAttrs"
       :id="id"
       class="jn-field__control"
       :value="modelValue"

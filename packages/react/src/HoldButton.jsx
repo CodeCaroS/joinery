@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { createHold, HOLD_KEYS } from "@codecaros/joinery-core/behaviors/hold.js";
+import { createHold, HOLD_KEYS, pointerOutside } from "@codecaros/joinery-core/behaviors/hold.js";
 import { setVar } from "@codecaros/joinery-core/behaviors/css-var.js";
 import { cx } from "./cx.js";
 
@@ -25,7 +25,8 @@ export function HoldButton({ duration = 1200, onConfirm, hint = "Press and hold 
       className={cx("jn-button", "jn-button--danger", "jn-hold", className)}
       data-state={state}
       data-duration={duration}
-      onPointerDown={event => { event.currentTarget.setPointerCapture?.(event.pointerId); h.start(); }}
+      onPointerDown={() => h.start()}
+      onPointerMove={event => { if (pointerOutside(event.currentTarget, event)) h.cancel(); }}
       onPointerUp={() => h.cancel()}
       onPointerCancel={() => h.cancel()}
       onPointerLeave={() => h.cancel()}

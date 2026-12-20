@@ -35,3 +35,21 @@ Feature: FilterChips
       """
     Then there is a button named "SQL"
     And there is a button named "Show 1 more"
+
+  Scenario: With the keyboard, un-pressing a chip past the fold keeps it and its focus until the next fold
+    Given the FilterChips with:
+      """
+      { "props": { "id": "tags", "label": "Tags", "value": ["sql"], "visible": 3, "options": [{ "value": "css", "label": "CSS" }, { "value": "git", "label": "Git" }, { "value": "ai", "label": "AI" }, { "value": "a11y", "label": "Accessibility" }, { "value": "sql", "label": "SQL" }] } }
+      """
+    When I focus the button "SQL"
+    And I press Enter
+    Then "change" is reported with []
+    And the button "SQL" is focused
+    And the button "SQL" has "aria-pressed" set to "false"
+    And there is a button named "Show 1 more"
+    When I press Tab
+    And I press Enter
+    Then the button "Show fewer" has "aria-expanded" set to "true"
+    When I press Enter
+    Then there is no button named "SQL"
+    And there is a button named "Show 2 more"

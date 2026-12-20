@@ -136,6 +136,12 @@ Feature: CopyButton
     When I click the button "Copy link"
     Then the status reads "Could not copy. Select the text and press Ctrl+C."
     And "copy" is not reported
+
+  Scenario: Enter copies too
+    Given the clipboard works
+    When I focus the button "Copy link"
+    And I press Enter
+    Then the clipboard holds "https://example.com/v/42"
 ```
 
 ## Examples

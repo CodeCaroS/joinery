@@ -42,7 +42,8 @@ Source files: [react](../../packages/react/src/StatTile.jsx), [vue](../../packag
 | label | `string` |  | What is counted. |
 | value | `string | number` |  | Formatted number. |
 | compare | `string` |  | Required: the comparison. |
-| flag | `boolean` | `false` | Marks the one tile that needs attention. |
+| flag | `boolean` | `false` | Marks the one tile that needs attention: a line for the eye and flagLabel for screen readers. |
+| flagLabel | `string` | `"Needs attention"` | What a flagged tile says to screen readers, after the comparison (WCAG 1.3.1: the flag is not only a line). |
 
 ## State
 
@@ -92,14 +93,22 @@ Written in Gherkin in [stat-tile.feature](../../registry/components/stat-tile.fe
 
 ```gherkin
 Feature: StatTile
-  Read in order, the tile says what is counted, the number, and what it is compared with.
+  Read in order, the tile says what is counted, the number, and what it is compared with. A flagged
+  tile also says so in words, not only with its line.
 
   Scenario: Label, value and comparison read in order
     Given the StatTile with:
       """
       { "props": { "label": "Failed jobs", "value": "12", "compare": "3 last week", "flag": true } }
       """
-    Then the text reads "Failed jobs 12 3 last week"
+    Then the text reads "Failed jobs 12 3 last week Needs attention"
+
+  Scenario: An unflagged tile says nothing more
+    Given the StatTile with:
+      """
+      { "props": { "label": "Jobs", "value": "140", "compare": "128 last week" } }
+      """
+    Then the text reads "Jobs 140 128 last week"
 ```
 
 ## Examples
@@ -113,7 +122,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<div class="jn-stat jn-stat--flag"><p class="jn-stat__label">Failed jobs</p><p class="jn-stat__value">12</p><p class="jn-stat__compare">3 last week</p></div>
+<div class="jn-stat jn-stat--flag"><p class="jn-stat__label">Failed jobs</p><p class="jn-stat__value">12</p><p class="jn-stat__compare">3 last week</p><p class="jn-sr">Needs attention</p></div>
 ```
 
 ## Sources

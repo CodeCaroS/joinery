@@ -17,7 +17,7 @@ export function CodeBlock({ code, label, language, lineNumbers = false, copyLabe
         <p className="jn-code__label">{label}</p>
         <CopyButton value={code} size="small" texts={texts} onCopy={onCopy}>{copyLabel ?? `Copy ${label}`}</CopyButton>
       </div>
-      <pre className="jn-code__body" tabIndex={0} aria-label={label}><code className={language ? `language-${language}` : undefined}>{lines.map((line, i) => [
+      <pre className="jn-code__body" tabIndex={0} role="region" aria-label={label}><code className={language ? `language-${language}` : undefined}>{lines.map((line, i) => [
         i ? "\n" : null,
         <span key={i} className="jn-code__line">{line.map((t, j) => (t.t ? <span key={j} className={`jn-code__${t.t}`}>{t.s}</span> : t.s))}</span>,
       ])}</code></pre>

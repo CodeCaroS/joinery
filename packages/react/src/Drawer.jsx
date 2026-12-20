@@ -16,7 +16,7 @@ export function Drawer({ id, title, items, open = false, closeLabel = "Close", o
     if (!open && dialog.open) dialog.close();
   }, [open]);
   return (
-    <dialog {...rest} ref={ref} id={id} className={cx("jn-dialog", "jn-drawer", className)} aria-labelledby={`${id}-title`}
+    <dialog {...rest} ref={ref} id={id} className={cx("jn-dialog", "jn-drawer", className)} aria-labelledby={`${id}-title`} data-open={open ? "" : undefined}
       closedby="any" onClose={() => onClose?.()}>
       <div className="jn-drawer__bar">
         <h2 className="jn-dialog__title" id={`${id}-title`}>{title}</h2>

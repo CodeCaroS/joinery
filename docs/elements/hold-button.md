@@ -58,7 +58,7 @@ Source files: [react](../../packages/react/src/HoldButton.jsx), [vue](../../pack
 ## Accessibility
 
 - Works with Space and Enter held down; key auto-repeat is ignored.
-- Leaving the button, losing focus or a cancelled pointer all cancel the hold.
+- Leaving the button (a finger sliding off too), losing focus or a cancelled pointer all cancel the hold. The pointer is never captured, so sliding away to abort works.
 - The fill stays under reduced motion because it carries information.
 
 ## Rules
@@ -150,6 +150,14 @@ Feature: HoldButton
     And the pointer leaves the button "Delete all Press and hold to confirm."
     And I wait 400 ms
     Then "confirm" is not reported
+
+  Scenario: Sliding a finger off the button cancels
+    When I press the pointer on the button "Delete all Press and hold to confirm."
+    And I wait 100 ms
+    And the finger slides off the button "Delete all Press and hold to confirm."
+    And I wait 400 ms
+    Then "confirm" is not reported
+    And the button "Delete all Press and hold to confirm." has "data-state" set to "idle"
 
   Scenario: Holding Space confirms, key repeat does not restart the hold
     When I focus the button "Delete all Press and hold to confirm."

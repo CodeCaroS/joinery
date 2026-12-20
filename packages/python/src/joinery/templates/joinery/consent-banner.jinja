@@ -5,7 +5,7 @@
 {%- macro ConsentBanner(id, title, text, purposes=[], privacyHref=none, texts=none, choosing=false, class_=none) -%}
 {%- set t = {"reject": "Reject all", "accept": "Accept all", "choose": "Choose", "save": "Save choice", "privacy": "Privacy policy", "purposes": "Purposes"} -%}
 {%- if texts %}{% set t = dict(t, **texts) %}{% endif -%}
-<section{{ jn_attrs(kwargs, {"class": jn_cx("jn-consent", class_), "aria-labelledby": id ~ "-title"}) }}>
+<section{{ jn_attrs(kwargs, {"class": jn_cx("jn-consent", class_), "aria-labelledby": id ~ "-title", "data-save-label": t.save if purposes else none}) }}>
 <h2 class="jn-consent__title" id="{{ id }}-title">{{ title }}</h2>
 <p class="jn-consent__text">{{ text }}{% if privacyHref %} <a{{ jn_attrs({"class": "jn-consent__link", "href": jn_safe_href(privacyHref)}) }}>{{ t.privacy }}</a>{% endif %}</p>
 {%- if purposes -%}

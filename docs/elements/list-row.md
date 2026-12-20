@@ -53,6 +53,7 @@ Sits inside a `<ul>` (the component renders the item, the page the list).
 | href | `string` |  | Makes the title a link. |
 | source | `string` |  | Where the item comes from. |
 | progress | `number | null` |  | 0 to 100; null while the amount is unknown; leave out for no bar. |
+| progressLabel | `string` | `"{title}: progress"` | The progress bar's name; {title} is the row's title. |
 | error | `string` |  | What went wrong. |
 | hint | `string` |  | What to do next. |
 | children / default slot | `content` |  | Actions, usually small Buttons. |

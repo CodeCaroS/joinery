@@ -141,6 +141,10 @@ Feature: Card
   Scenario: Without a picture it says so, and the duration is read with its label
     Then the text "No preview" is shown
     And the text "Duration 1:25" is shown
+
+  Scenario: The card's one link is reached with Tab
+    When I press Tab
+    Then the link "Why CSS has no parent selector" is focused
 ```
 
 ## Examples

@@ -18,3 +18,22 @@ export function pageWindow(page, count, around = 1) {
 
 /** Fills {name} placeholders: fill("Showing {shown} of {total}", { shown: 20, total: 134 }). */
 export const fill = (text, values) => text.replace(/\{(\w+)\}/g, (m, k) => (k in values ? String(values[k]) : m));
+
+// When the last batch came, the Show more button goes away, and with it the focus of whoever pressed it.
+// keepFocusIn(root, target) watches for that: if the focused element inside root disappears, focus goes
+// to target (the status line, made focusable from script) instead of the page's start. Returns a stop function.
+export function keepFocusIn(root, target) {
+  if (!root || typeof MutationObserver === "undefined") return () => {};
+  let inside = null;
+  const track = event => { inside = event.target; };
+  root.addEventListener("focusin", track);
+  const observer = new MutationObserver(() => {
+    if (!inside || inside.isConnected) return;
+    inside = null;
+    const active = root.ownerDocument.activeElement;
+    const to = target();
+    if (to && (!active || active === root.ownerDocument.body)) { to.tabIndex = -1; to.focus(); }
+  });
+  observer.observe(root, { childList: true, subtree: true });
+  return () => { observer.disconnect(); root.removeEventListener("focusin", track); };
+}

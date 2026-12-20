@@ -1349,6 +1349,11 @@
           "description": "The active filters."
         },
         {
+          "name": "emptyFocus",
+          "type": "string",
+          "description": "Id of the element that takes focus when no filter is left (the last one removed, or Clear), such as the search field or the results heading. Without it focus would fall to the page's start."
+        },
+        {
           "name": "texts",
           "type": "{ active, remove, clear }",
           "description": "\"Active filters\", \"Remove {label}\", \"Clear filters\" by default."
@@ -1370,7 +1375,7 @@
       ],
       "a11y": [
         "Every remove button names what it removes.",
-        "After a removal, focus moves to the next remove button, or to Clear, never to the page start."
+        "After a removal, focus moves to the next remove button, or to Clear, never to the page start. When no filter is left, focus goes to the element named by emptyFocus."
       ],
       "rules": [
         {
@@ -1865,9 +1870,7 @@
         },
         {
           "text": "Links navigate: never a button that changes the page.",
-          "sources": [
-            "lead-sidebar"
-          ]
+          "sources": []
         }
       ],
       "relations": [
@@ -2964,7 +2967,7 @@
             "language": "html",
             "code": "<p class=\"jn-hint\">Saved</p>"
           },
-          "html": "<div class=\"jn-code\"><div class=\"jn-code__bar\"><p class=\"jn-code__label\">HTML</p><span class=\"jn-copy\"><button type=\"button\" class=\"jn-button jn-button--secondary jn-button--small jn-copy__button\" data-value=\"&lt;p class=&quot;jn-hint&quot;&gt;Saved&lt;/p&gt;\"><span class=\"jn-button__label\">Copy HTML</span></button><span class=\"jn-copy__status\" role=\"status\"></span></span></div><pre class=\"jn-code__body\" tabindex=\"0\" aria-label=\"HTML\"><code class=\"language-html\"><span class=\"jn-code__line\"><span class=\"jn-code__meta\">&lt;</span><span class=\"jn-code__tag\">p</span> <span class=\"jn-code__attr\">class</span>=<span class=\"jn-code__string\">&quot;jn-hint&quot;</span><span class=\"jn-code__meta\">&gt;</span>Saved<span class=\"jn-code__meta\">&lt;/</span><span class=\"jn-code__tag\">p</span><span class=\"jn-code__meta\">&gt;</span></span></code></pre></div>"
+          "html": "<div class=\"jn-code\"><div class=\"jn-code__bar\"><p class=\"jn-code__label\">HTML</p><span class=\"jn-copy\"><button type=\"button\" class=\"jn-button jn-button--secondary jn-button--small jn-copy__button\" data-value=\"&lt;p class=&quot;jn-hint&quot;&gt;Saved&lt;/p&gt;\"><span class=\"jn-button__label\">Copy HTML</span></button><span class=\"jn-copy__status\" role=\"status\"></span></span></div><pre class=\"jn-code__body\" tabindex=\"0\" role=\"region\" aria-label=\"HTML\"><code class=\"language-html\"><span class=\"jn-code__line\"><span class=\"jn-code__meta\">&lt;</span><span class=\"jn-code__tag\">p</span> <span class=\"jn-code__attr\">class</span>=<span class=\"jn-code__string\">&quot;jn-hint&quot;</span><span class=\"jn-code__meta\">&gt;</span>Saved<span class=\"jn-code__meta\">&lt;/</span><span class=\"jn-code__tag\">p</span><span class=\"jn-code__meta\">&gt;</span></span></code></pre></div>"
         },
         {
           "name": "TypeScript with line numbers",
@@ -2974,7 +2977,7 @@
             "lineNumbers": true,
             "code": "import { createTheme } from \"@codecaros/joinery-core/behaviors/create-theme.js\";\n\n// One accent in, a whole theme out\nconst theme = createTheme({ name: \"harbor\", accent: \"#0b6e99\" });\nexport const ready: boolean = theme.colors.ink.length === 2;"
           },
-          "html": "<div class=\"jn-code jn-code--numbered\"><div class=\"jn-code__bar\"><p class=\"jn-code__label\">TypeScript</p><span class=\"jn-copy\"><button type=\"button\" class=\"jn-button jn-button--secondary jn-button--small jn-copy__button\" data-value=\"import { createTheme } from &quot;@codecaros/joinery-core/behaviors/create-theme.js&quot;;\n\n// One accent in, a whole theme out\nconst theme = createTheme({ name: &quot;harbor&quot;, accent: &quot;#0b6e99&quot; });\nexport const ready: boolean = theme.colors.ink.length === 2;\"><span class=\"jn-button__label\">Copy TypeScript</span></button><span class=\"jn-copy__status\" role=\"status\"></span></span></div><pre class=\"jn-code__body\" tabindex=\"0\" aria-label=\"TypeScript\"><code class=\"language-ts\"><span class=\"jn-code__line\"><span class=\"jn-code__keyword\">import</span> { createTheme } <span class=\"jn-code__keyword\">from</span> <span class=\"jn-code__string\">&quot;@codecaros/joinery-core/behaviors/create-theme.js&quot;</span>;</span>\n<span class=\"jn-code__line\"></span>\n<span class=\"jn-code__line\"><span class=\"jn-code__comment\">// One accent in, a whole theme out</span></span>\n<span class=\"jn-code__line\"><span class=\"jn-code__keyword\">const</span> theme = createTheme({ name: <span class=\"jn-code__string\">&quot;harbor&quot;</span>, accent: <span class=\"jn-code__string\">&quot;#0b6e99&quot;</span> });</span>\n<span class=\"jn-code__line\"><span class=\"jn-code__keyword\">export</span> <span class=\"jn-code__keyword\">const</span> ready: <span class=\"jn-code__keyword\">boolean</span> = theme.colors.ink.length === <span class=\"jn-code__literal\">2</span>;</span></code></pre></div>"
+          "html": "<div class=\"jn-code jn-code--numbered\"><div class=\"jn-code__bar\"><p class=\"jn-code__label\">TypeScript</p><span class=\"jn-copy\"><button type=\"button\" class=\"jn-button jn-button--secondary jn-button--small jn-copy__button\" data-value=\"import { createTheme } from &quot;@codecaros/joinery-core/behaviors/create-theme.js&quot;;\n\n// One accent in, a whole theme out\nconst theme = createTheme({ name: &quot;harbor&quot;, accent: &quot;#0b6e99&quot; });\nexport const ready: boolean = theme.colors.ink.length === 2;\"><span class=\"jn-button__label\">Copy TypeScript</span></button><span class=\"jn-copy__status\" role=\"status\"></span></span></div><pre class=\"jn-code__body\" tabindex=\"0\" role=\"region\" aria-label=\"TypeScript\"><code class=\"language-ts\"><span class=\"jn-code__line\"><span class=\"jn-code__keyword\">import</span> { createTheme } <span class=\"jn-code__keyword\">from</span> <span class=\"jn-code__string\">&quot;@codecaros/joinery-core/behaviors/create-theme.js&quot;</span>;</span>\n<span class=\"jn-code__line\"></span>\n<span class=\"jn-code__line\"><span class=\"jn-code__comment\">// One accent in, a whole theme out</span></span>\n<span class=\"jn-code__line\"><span class=\"jn-code__keyword\">const</span> theme = createTheme({ name: <span class=\"jn-code__string\">&quot;harbor&quot;</span>, accent: <span class=\"jn-code__string\">&quot;#0b6e99&quot;</span> });</span>\n<span class=\"jn-code__line\"><span class=\"jn-code__keyword\">export</span> <span class=\"jn-code__keyword\">const</span> ready: <span class=\"jn-code__keyword\">boolean</span> = theme.colors.ink.length === <span class=\"jn-code__literal\">2</span>;</span></code></pre></div>"
         },
         {
           "name": "PHP",
@@ -2983,7 +2986,7 @@
             "language": "php",
             "code": "<?php\n$items = ['csv' => 12, 'pdf' => 3];\nforeach ($items as $type => $count) {\n    echo \"{$type}: {$count}\\n\"; # one line each\n}"
           },
-          "html": "<div class=\"jn-code\"><div class=\"jn-code__bar\"><p class=\"jn-code__label\">PHP</p><span class=\"jn-copy\"><button type=\"button\" class=\"jn-button jn-button--secondary jn-button--small jn-copy__button\" data-value=\"&lt;?php\n$items = [&#x27;csv&#x27; =&gt; 12, &#x27;pdf&#x27; =&gt; 3];\nforeach ($items as $type =&gt; $count) {\n    echo &quot;{$type}: {$count}\\n&quot;; # one line each\n}\"><span class=\"jn-button__label\">Copy PHP</span></button><span class=\"jn-copy__status\" role=\"status\"></span></span></div><pre class=\"jn-code__body\" tabindex=\"0\" aria-label=\"PHP\"><code class=\"language-php\"><span class=\"jn-code__line\"><span class=\"jn-code__meta\">&lt;?php</span></span>\n<span class=\"jn-code__line\"><span class=\"jn-code__variable\">$items</span> = [<span class=\"jn-code__string\">&#x27;csv&#x27;</span> =&gt; <span class=\"jn-code__literal\">12</span>, <span class=\"jn-code__string\">&#x27;pdf&#x27;</span> =&gt; <span class=\"jn-code__literal\">3</span>];</span>\n<span class=\"jn-code__line\"><span class=\"jn-code__keyword\">foreach</span> (<span class=\"jn-code__variable\">$items</span> <span class=\"jn-code__keyword\">as</span> <span class=\"jn-code__variable\">$type</span> =&gt; <span class=\"jn-code__variable\">$count</span>) {</span>\n<span class=\"jn-code__line\">    <span class=\"jn-code__keyword\">echo</span> <span class=\"jn-code__string\">&quot;{$type}: {$count}\\n&quot;</span>; <span class=\"jn-code__comment\"># one line each</span></span>\n<span class=\"jn-code__line\">}</span></code></pre></div>"
+          "html": "<div class=\"jn-code\"><div class=\"jn-code__bar\"><p class=\"jn-code__label\">PHP</p><span class=\"jn-copy\"><button type=\"button\" class=\"jn-button jn-button--secondary jn-button--small jn-copy__button\" data-value=\"&lt;?php\n$items = [&#x27;csv&#x27; =&gt; 12, &#x27;pdf&#x27; =&gt; 3];\nforeach ($items as $type =&gt; $count) {\n    echo &quot;{$type}: {$count}\\n&quot;; # one line each\n}\"><span class=\"jn-button__label\">Copy PHP</span></button><span class=\"jn-copy__status\" role=\"status\"></span></span></div><pre class=\"jn-code__body\" tabindex=\"0\" role=\"region\" aria-label=\"PHP\"><code class=\"language-php\"><span class=\"jn-code__line\"><span class=\"jn-code__meta\">&lt;?php</span></span>\n<span class=\"jn-code__line\"><span class=\"jn-code__variable\">$items</span> = [<span class=\"jn-code__string\">&#x27;csv&#x27;</span> =&gt; <span class=\"jn-code__literal\">12</span>, <span class=\"jn-code__string\">&#x27;pdf&#x27;</span> =&gt; <span class=\"jn-code__literal\">3</span>];</span>\n<span class=\"jn-code__line\"><span class=\"jn-code__keyword\">foreach</span> (<span class=\"jn-code__variable\">$items</span> <span class=\"jn-code__keyword\">as</span> <span class=\"jn-code__variable\">$type</span> =&gt; <span class=\"jn-code__variable\">$count</span>) {</span>\n<span class=\"jn-code__line\">    <span class=\"jn-code__keyword\">echo</span> <span class=\"jn-code__string\">&quot;{$type}: {$count}\\n&quot;</span>; <span class=\"jn-code__comment\"># one line each</span></span>\n<span class=\"jn-code__line\">}</span></code></pre></div>"
         },
         {
           "name": "Wrapping a long line",
@@ -2994,7 +2997,7 @@
             "wrap": true,
             "language": "bash"
           },
-          "html": "<div class=\"jn-code jn-code--wrap\"><div class=\"jn-code__bar\"><p class=\"jn-code__label\">Command</p><span class=\"jn-copy\"><button type=\"button\" class=\"jn-button jn-button--secondary jn-button--small jn-copy__button\" data-value=\"npm run theme -- new harbor --accent &#x27;#0b6e99&#x27; &amp;&amp; npm run build &amp;&amp; npm run site\"><span class=\"jn-button__label\">Copy command</span></button><span class=\"jn-copy__status\" role=\"status\"></span></span></div><pre class=\"jn-code__body\" tabindex=\"0\" aria-label=\"Command\"><code class=\"language-bash\"><span class=\"jn-code__line\">npm run theme -- new harbor <span class=\"jn-code__attr\">--accent</span> <span class=\"jn-code__string\">&#x27;#0b6e99&#x27;</span> &amp;&amp; npm run build &amp;&amp; npm run site</span></code></pre></div>"
+          "html": "<div class=\"jn-code jn-code--wrap\"><div class=\"jn-code__bar\"><p class=\"jn-code__label\">Command</p><span class=\"jn-copy\"><button type=\"button\" class=\"jn-button jn-button--secondary jn-button--small jn-copy__button\" data-value=\"npm run theme -- new harbor --accent &#x27;#0b6e99&#x27; &amp;&amp; npm run build &amp;&amp; npm run site\"><span class=\"jn-button__label\">Copy command</span></button><span class=\"jn-copy__status\" role=\"status\"></span></span></div><pre class=\"jn-code__body\" tabindex=\"0\" role=\"region\" aria-label=\"Command\"><code class=\"language-bash\"><span class=\"jn-code__line\">npm run theme -- new harbor <span class=\"jn-code__attr\">--accent</span> <span class=\"jn-code__string\">&#x27;#0b6e99&#x27;</span> &amp;&amp; npm run build &amp;&amp; npm run site</span></code></pre></div>"
         }
       ],
       "file": "registry/components/code-block.json",
@@ -3529,7 +3532,7 @@
               }
             ]
           },
-          "html": "<dialog id=\"cmd\" class=\"jn-dialog jn-command\" aria-label=\"Commands\"><input class=\"jn-command__input\" type=\"text\" role=\"combobox\" aria-label=\"Commands\" aria-expanded=\"true\" aria-controls=\"cmd-list\" aria-autocomplete=\"list\" aria-activedescendant=\"cmd-found\" placeholder=\"Type a command\" autoComplete=\"off\" value=\"\"/><ul class=\"jn-command__list\" id=\"cmd-list\" role=\"listbox\" aria-label=\"Commands\"><li class=\"jn-command__option\" id=\"cmd-found\" role=\"option\" aria-selected=\"true\" data-id=\"found\" data-keywords=\"results\" aria-keyshortcuts=\"Control+2\"><span class=\"jn-command__label\">Show found text</span><kbd class=\"jn-kbd\" aria-hidden=\"true\">Ctrl+2</kbd></li><li class=\"jn-command__option\" id=\"cmd-queue\" role=\"option\" aria-selected=\"false\" data-id=\"queue\" aria-keyshortcuts=\"Control+1\"><span class=\"jn-command__label\">Open queue</span><kbd class=\"jn-kbd\" aria-hidden=\"true\">Ctrl+1</kbd></li><li class=\"jn-command__option\" id=\"cmd-theme\" role=\"option\" aria-selected=\"false\" data-id=\"theme\"><span class=\"jn-command__label\">Switch theme</span></li></ul><p class=\"jn-command__footer\" aria-hidden=\"true\"><span>Run</span><kbd class=\"jn-kbd\">Enter</kbd></p></dialog>"
+          "html": "<dialog id=\"cmd\" class=\"jn-dialog jn-command\" aria-label=\"Commands\"><input class=\"jn-command__input\" type=\"text\" role=\"combobox\" aria-label=\"Commands\" aria-expanded=\"true\" aria-controls=\"cmd-list\" aria-autocomplete=\"list\" aria-activedescendant=\"cmd-found\" placeholder=\"Type a command\" autoComplete=\"off\" value=\"\"/><ul class=\"jn-command__list\" id=\"cmd-list\" role=\"listbox\" aria-label=\"Commands\"><li class=\"jn-command__option\" id=\"cmd-found\" role=\"option\" aria-selected=\"true\" data-id=\"found\" data-keywords=\"results\" aria-keyshortcuts=\"Control+2\"><span class=\"jn-command__label\">Show found text</span><kbd class=\"jn-kbd\" aria-hidden=\"true\">Ctrl+2</kbd></li><li class=\"jn-command__option\" id=\"cmd-queue\" role=\"option\" aria-selected=\"false\" data-id=\"queue\" aria-keyshortcuts=\"Control+1\"><span class=\"jn-command__label\">Open queue</span><kbd class=\"jn-kbd\" aria-hidden=\"true\">Ctrl+1</kbd></li><li class=\"jn-command__option\" id=\"cmd-theme\" role=\"option\" aria-selected=\"false\" data-id=\"theme\"><span class=\"jn-command__label\">Switch theme</span></li></ul><p class=\"jn-command__empty\" role=\"status\" data-empty-text=\"No command found\"></p><p class=\"jn-command__footer\" aria-hidden=\"true\"><span>Run</span><kbd class=\"jn-kbd\">Enter</kbd></p></dialog>"
         }
       ],
       "file": "registry/components/command-menu.json",
@@ -3839,7 +3842,7 @@
       ],
       "a11y": [
         "A section named by its h2, in reading order: no focus trap, the page stays usable.",
-        "Purposes are real checkboxes with labels and hints."
+        "Purposes are real checkboxes with labels and hints. Choose takes focus to the first one, in every framework."
       ],
       "rules": [
         {
@@ -3918,7 +3921,7 @@
             ],
             "privacyHref": "/privacy"
           },
-          "html": "<section class=\"jn-consent\" aria-labelledby=\"consent-title\"><h2 class=\"jn-consent__title\" id=\"consent-title\">Cookies on joinery docs</h2><p class=\"jn-consent__text\">We count visits and can show embedded videos. Both are off until you agree. <a class=\"jn-consent__link\" href=\"/privacy\">Privacy policy</a></p><ul class=\"jn-consent__purposes\" aria-label=\"Purposes\" hidden=\"\"><li><div class=\"jn-check\"><input type=\"checkbox\" id=\"consent-stats\" class=\"jn-check__input\" aria-describedby=\"consent-stats-hint\"/><label class=\"jn-check__label\" for=\"consent-stats\">Count visits to improve the docs</label><p class=\"jn-check__hint\" id=\"consent-stats-hint\">Anonymous page counts, kept for 13 months.</p></div></li><li><div class=\"jn-check\"><input type=\"checkbox\" id=\"consent-video\" class=\"jn-check__input\" aria-describedby=\"consent-video-hint\"/><label class=\"jn-check__label\" for=\"consent-video\">Show embedded videos</label><p class=\"jn-check__hint\" id=\"consent-video-hint\">Loads players from the video host, which sets its own cookies.</p></div></li></ul><div class=\"jn-consent__actions\"><button type=\"button\" class=\"jn-button jn-button--secondary\"><span class=\"jn-button__label\">Reject all</span></button><button type=\"button\" class=\"jn-button jn-button--secondary\"><span class=\"jn-button__label\">Accept all</span></button><button type=\"button\" class=\"jn-button jn-button--quiet\"><span class=\"jn-button__label\">Choose</span></button></div></section>"
+          "html": "<section class=\"jn-consent\" aria-labelledby=\"consent-title\" data-save-label=\"Save choice\"><h2 class=\"jn-consent__title\" id=\"consent-title\">Cookies on joinery docs</h2><p class=\"jn-consent__text\">We count visits and can show embedded videos. Both are off until you agree. <a class=\"jn-consent__link\" href=\"/privacy\">Privacy policy</a></p><ul class=\"jn-consent__purposes\" aria-label=\"Purposes\" hidden=\"\"><li><div class=\"jn-check\"><input type=\"checkbox\" id=\"consent-stats\" class=\"jn-check__input\" aria-describedby=\"consent-stats-hint\"/><label class=\"jn-check__label\" for=\"consent-stats\">Count visits to improve the docs</label><p class=\"jn-check__hint\" id=\"consent-stats-hint\">Anonymous page counts, kept for 13 months.</p></div></li><li><div class=\"jn-check\"><input type=\"checkbox\" id=\"consent-video\" class=\"jn-check__input\" aria-describedby=\"consent-video-hint\"/><label class=\"jn-check__label\" for=\"consent-video\">Show embedded videos</label><p class=\"jn-check__hint\" id=\"consent-video-hint\">Loads players from the video host, which sets its own cookies.</p></div></li></ul><div class=\"jn-consent__actions\"><button type=\"button\" class=\"jn-button jn-button--secondary\"><span class=\"jn-button__label\">Reject all</span></button><button type=\"button\" class=\"jn-button jn-button--secondary\"><span class=\"jn-button__label\">Accept all</span></button><button type=\"button\" class=\"jn-button jn-button--quiet\"><span class=\"jn-button__label\">Choose</span></button></div></section>"
         }
       ],
       "file": "registry/components/consent-banner.json",
@@ -4109,7 +4112,7 @@
         {
           "name": "actions",
           "type": "content",
-          "description": "React: actions prop, Vue: #actions slot, Svelte: actions snippet."
+          "description": "React: actions prop, Vue: #actions slot, Svelte: actions snippet. Always give at least one button that closes the dialog: on touch there is no Escape key."
         }
       ],
       "events": [
@@ -4128,6 +4131,12 @@
         "Without backdrop blur under prefers-reduced-transparency."
       ],
       "rules": [
+        {
+          "text": "Every dialog has a visible button that closes it (Cancel, Close or the action itself). Escape alone leaves touch users without a way out.",
+          "sources": [
+            "apg-dialog"
+          ]
+        },
         {
           "text": "Use the native element and showModal().",
           "sources": [
@@ -4716,7 +4725,7 @@
         {
           "name": "texts",
           "type": "object",
-          "description": "Overrides the words: uploading, processing, done, failed, retry, remove, list."
+          "description": "Overrides the words: uploading, processing, done, failed, retry, remove, list, and the status line summary (\"{done} of {total} uploaded\") and failedSummary (\"{failed} failed\")."
         }
       ],
       "events": [
@@ -4745,7 +4754,8 @@
         "The drop zone is a label around a real file input, so the keyboard opens the same picker as a click; dropping is an extra, never the only way.",
         "Each file's progress is a ProgressLine named by the file name.",
         "State is a word in a StatusTag (Uploading, Processing, Uploaded, Failed), not a color.",
-        "Retry and Remove buttons carry the file name in their accessible name."
+        "Retry and Remove buttons carry the file name in their accessible name.",
+        "A status line (role=status), always rendered, says how many files are uploaded and how many failed, so the outcome is announced."
       ],
       "rules": [
         {
@@ -4765,8 +4775,7 @@
         {
           "text": "Uploaded is not processed: keep the two states apart (Uploaded, Processing).",
           "sources": [
-            "lexikon-file-upload",
-            "owasp-file-upload"
+            "lexikon-file-upload"
           ]
         },
         {
@@ -4827,7 +4836,7 @@
             "hint": "or drop them here",
             "accept": "video/*"
           },
-          "html": "<div class=\"jn-upload\"><label class=\"jn-upload__zone\"><input class=\"jn-upload__input\" type=\"file\" accept=\"video/*\" multiple=\"\"><span class=\"jn-upload__label\">Add videos</span> <span class=\"jn-upload__hint\">or drop them here</span></label></div>"
+          "html": "<div class=\"jn-upload\"><label class=\"jn-upload__zone\"><input class=\"jn-upload__input\" type=\"file\" accept=\"video/*\" multiple=\"\"/><span class=\"jn-upload__label\">Add videos</span> <span class=\"jn-upload__hint\">or drop them here</span></label><p class=\"jn-sr\" role=\"status\"></p></div>"
         },
         {
           "name": "Three files in different states",
@@ -4857,7 +4866,7 @@
               }
             ]
           },
-          "html": "<div class=\"jn-upload\"><label class=\"jn-upload__zone\"><input class=\"jn-upload__input\" type=\"file\" multiple=\"\"/><span class=\"jn-upload__label\">Add videos</span> </label><ul class=\"jn-upload__list\" aria-label=\"Files\"><li class=\"jn-upload__file\" data-state=\"uploading\" data-id=\"a\"><span class=\"jn-upload__name\">clip.mp4</span><span class=\"jn-status jn-status--running\">Uploading</span><span class=\"jn-upload__meta\">12 MB · about 20 s left</span><div class=\"jn-progress\" role=\"progressbar\" aria-label=\"clip.mp4\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"40\"><span class=\"jn-progress__fill\"></span></div></li><li class=\"jn-upload__file\" data-state=\"failed\" data-id=\"b\"><span class=\"jn-upload__name\">intro.mov</span><span class=\"jn-status jn-status--failed\">Failed</span><span class=\"jn-upload__meta\">840 kB</span><p class=\"jn-upload__error\">The connection dropped.</p><div class=\"jn-upload__actions\"><button aria-label=\"Retry intro.mov\" type=\"button\" class=\"jn-button jn-button--quiet\"><span class=\"jn-button__label\">Retry</span></button></div></li><li class=\"jn-upload__file\" data-state=\"done\" data-id=\"c\"><span class=\"jn-upload__name\">talk.mp4</span><span class=\"jn-status jn-status--ok\">Uploaded</span><span class=\"jn-upload__meta\">3.0 GB</span></li></ul></div>"
+          "html": "<div class=\"jn-upload\"><label class=\"jn-upload__zone\"><input class=\"jn-upload__input\" type=\"file\" multiple=\"\"/><span class=\"jn-upload__label\">Add videos</span> </label><ul class=\"jn-upload__list\" aria-label=\"Files\"><li class=\"jn-upload__file\" data-state=\"uploading\" data-id=\"a\"><span class=\"jn-upload__name\">clip.mp4</span><span class=\"jn-status jn-status--running\">Uploading</span><span class=\"jn-upload__meta\">12 MB · about 20 s left</span><div class=\"jn-progress\" role=\"progressbar\" aria-label=\"clip.mp4\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"40\"><span class=\"jn-progress__fill\"></span></div></li><li class=\"jn-upload__file\" data-state=\"failed\" data-id=\"b\"><span class=\"jn-upload__name\">intro.mov</span><span class=\"jn-status jn-status--failed\">Failed</span><span class=\"jn-upload__meta\">840 kB</span><p class=\"jn-upload__error\">The connection dropped.</p><div class=\"jn-upload__actions\"><button aria-label=\"Retry intro.mov\" type=\"button\" class=\"jn-button jn-button--quiet\"><span class=\"jn-button__label\">Retry</span></button></div></li><li class=\"jn-upload__file\" data-state=\"done\" data-id=\"c\"><span class=\"jn-upload__name\">talk.mp4</span><span class=\"jn-status jn-status--ok\">Uploaded</span><span class=\"jn-upload__meta\">3.0 GB</span></li></ul><p class=\"jn-sr\" role=\"status\">1 of 3 uploaded, 1 failed</p></div>"
         }
       ],
       "cssVars": [
@@ -5295,7 +5304,7 @@
       ],
       "a11y": [
         "Works with Space and Enter held down; key auto-repeat is ignored.",
-        "Leaving the button, losing focus or a cancelled pointer all cancel the hold.",
+        "Leaving the button (a finger sliding off too), losing focus or a cancelled pointer all cancel the hold. The pointer is never captured, so sliding away to abort works.",
         "The fill stays under reduced motion because it carries information."
       ],
       "rules": [
@@ -5468,7 +5477,7 @@
         {
           "text": "When only part of a group is shown, say how many there are in the link to the rest.",
           "sources": [
-            "wcag-headings-labels"
+            "wcag-link-purpose"
           ]
         }
       ],
@@ -5602,6 +5611,12 @@
           "name": "progress",
           "type": "number | null",
           "description": "0 to 100; null while the amount is unknown; leave out for no bar."
+        },
+        {
+          "name": "progressLabel",
+          "type": "string",
+          "default": "\"{title}: progress\"",
+          "description": "The progress bar's name; {title} is the row's title."
         },
         {
           "name": "error",
@@ -5909,7 +5924,7 @@
       ],
       "a11y": [
         "The count is a status message: screen readers hear \"Showing 40 of 134\" when the batch arrives, without losing their place.",
-        "The button keeps focus and width while loading (Button's loading state)."
+        "The button keeps focus and width while loading (Button's loading state). When the last batch takes the button away, focus goes to the status line, not to the page start."
       ],
       "rules": [
         {
@@ -6408,9 +6423,7 @@
         },
         {
           "text": "Links navigate, buttons toggle: never a button that changes the page.",
-          "sources": [
-            "lead-sidebar"
-          ]
+          "sources": []
         },
         {
           "text": "The current item has a second signal besides the fill.",
@@ -7571,7 +7584,13 @@
           "name": "flag",
           "type": "boolean",
           "default": "false",
-          "description": "Marks the one tile that needs attention."
+          "description": "Marks the one tile that needs attention: a line for the eye and flagLabel for screen readers."
+        },
+        {
+          "name": "flagLabel",
+          "type": "string",
+          "default": "\"Needs attention\"",
+          "description": "What a flagged tile says to screen readers, after the comparison (WCAG 1.3.1: the flag is not only a line)."
         }
       ],
       "states": [
@@ -7616,7 +7635,7 @@
             "compare": "3 last week",
             "flag": true
           },
-          "html": "<div class=\"jn-stat jn-stat--flag\"><p class=\"jn-stat__label\">Failed jobs</p><p class=\"jn-stat__value\">12</p><p class=\"jn-stat__compare\">3 last week</p></div>"
+          "html": "<div class=\"jn-stat jn-stat--flag\"><p class=\"jn-stat__label\">Failed jobs</p><p class=\"jn-stat__value\">12</p><p class=\"jn-stat__compare\">3 last week</p><p class=\"jn-sr\">Needs attention</p></div>"
         }
       ],
       "file": "registry/components/stat-tile.json",
@@ -8664,6 +8683,12 @@
           "name": "lanes",
           "type": "{ label: string, tone?: \"plain\" | \"marker\", events: { start: number, end: number, text: string }[] }[]",
           "description": "The lanes from top to bottom; times in seconds. Events may come in any order."
+        },
+        {
+          "name": "rangeLabel",
+          "type": "string",
+          "default": "\"{start} to {end}\"",
+          "description": "How each event's span is worded for screen readers; {start} and {end} are the times."
         }
       ],
       "events": [
@@ -9195,6 +9220,12 @@
       ],
       "rules": [
         {
+          "text": "The pointer can move from the trigger onto the tooltip without it going: leaving hides it only after 150 ms, and coming back cancels that. Escape hides it without moving the pointer.",
+          "sources": [
+            "wcag-content-on-hover"
+          ]
+        },
+        {
           "text": "The first tooltip waits (700 ms); for 300 ms after one closes, the next opens without delay and without animation, so moving along a toolbar feels fast.",
           "sources": [
             "lexikon-tooltip-skip-delay",
@@ -9338,7 +9369,7 @@
       "a11y": [
         "The live region (role=status) exists before it speaks, so the message is announced without moving focus.",
         "The timer pauses while the pointer is over the box or focus is inside it, and while the page is hidden.",
-        "Undo is a real button and reachable with Tab."
+        "Undo is a real button and reachable with Tab. Pressing it sends focus back to where it came from before the box goes, not to the page start."
       ],
       "rules": [
         {
@@ -17164,6 +17195,16 @@
       "kind": "docs",
       "title": "impeccable design rules by Paul Bakaus, used for the unsaid UI",
       "url": "https://github.com/pbakaus/impeccable"
+    },
+    "wcag-content-on-hover": {
+      "kind": "standard",
+      "title": "WCAG 2.2, 1.4.13 Content on Hover or Focus",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html"
+    },
+    "wcag-link-purpose": {
+      "kind": "standard",
+      "title": "WCAG 2.2, 2.4.4 Link Purpose (In Context)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html"
     },
     "wcag-contrast": {
       "kind": "standard",

@@ -43,6 +43,11 @@
       "description": "The active filters."
     },
     {
+      "name": "emptyFocus",
+      "type": "string",
+      "description": "Id of the element that takes focus when no filter is left (the last one removed, or Clear), such as the search field or the results heading. Without it focus would fall to the page's start."
+    },
+    {
       "name": "texts",
       "type": "{ active, remove, clear }",
       "description": "\"Active filters\", \"Remove {label}\", \"Clear filters\" by default."
@@ -64,7 +69,7 @@
   ],
   "a11y": [
     "Every remove button names what it removes.",
-    "After a removal, focus moves to the next remove button, or to Clear, never to the page start."
+    "After a removal, focus moves to the next remove button, or to Clear, never to the page start. When no filter is left, focus goes to the element named by emptyFocus."
   ],
   "rules": [
     {

@@ -14,5 +14,5 @@
     <p class="jn-code__label">{label}</p>
     <CopyButton value={code} size="small" {texts} {oncopy}>{copyLabel ?? `Copy ${label}`}</CopyButton>
   </div>
-  <pre class="jn-code__body" tabindex="0" aria-label={label}><code class={language ? `language-${language}` : undefined}>{#each lines as line, i}{#if i}{"\n"}{/if}<span class="jn-code__line">{#each line as t}{#if t.t}<span class={`jn-code__${t.t}`}>{t.s}</span>{:else}{t.s}{/if}{/each}</span>{/each}</code></pre>
+  <pre class="jn-code__body" tabindex="0" role="region" aria-label={label}><code class={language ? `language-${language}` : undefined}>{#each lines as line, i}{#if i}{"\n"}{/if}<span class="jn-code__line">{#each line as t}{#if t.t}<span class={`jn-code__${t.t}`}>{t.s}</span>{:else}{t.s}{/if}{/each}</span>{/each}</code></pre>
 </div>

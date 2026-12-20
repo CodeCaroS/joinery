@@ -20,7 +20,7 @@ export function BottomSheet({ id, title, open = false, closeLabel = "Close", onC
     return () => drag.destroy();
   }, []);
   return (
-    <dialog {...rest} ref={ref} id={id} className={cx("jn-dialog", "jn-sheet", className)} aria-labelledby={`${id}-title`}
+    <dialog {...rest} ref={ref} id={id} className={cx("jn-dialog", "jn-sheet", className)} aria-labelledby={`${id}-title`} data-open={open ? "" : undefined}
       onClose={() => onClose?.()}>
       <div className="jn-sheet__bar" ref={bar}>
         <span className="jn-sheet__grabber" aria-hidden="true"></span>

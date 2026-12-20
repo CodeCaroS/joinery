@@ -10,7 +10,8 @@ import { cx } from "./cx.js";
 export function FilterChips({ id, label, options, value = [], visible = Infinity, texts, onChange, className, ...rest }) {
   const t = { ...CHIP_TEXTS, ...texts };
   const [expanded, setExpanded] = useState(false);
-  const { hidden, count, foldable } = folded(options, value, visible, expanded);
+  const [keep, setKeep] = useState(null);
+  const { hidden, count, foldable } = folded(options, value, visible, expanded, keep);
   return (
     <div {...rest} className={cx("jn-chips", className)} role="group" aria-labelledby={`${id}-label`}
       data-visible={Number.isFinite(visible) ? visible : undefined}>
@@ -19,7 +20,7 @@ export function FilterChips({ id, label, options, value = [], visible = Infinity
         {options.map((o, i) => (
           <li key={o.value} hidden={hidden[i] || undefined}>
             <button type="button" className="jn-chip" aria-pressed={value.includes(o.value) ? "true" : "false"} data-value={o.value}
-              onClick={() => onChange?.(toggleValue(options, value, o.value))}>
+              onClick={() => { setKeep(o.value); onChange?.(toggleValue(options, value, o.value)); }}>
               <span className="jn-chip__label">{o.label}</span>
               {o.count !== undefined && <span className="jn-chip__count">{o.count}</span>}
             </button>
@@ -28,7 +29,7 @@ export function FilterChips({ id, label, options, value = [], visible = Infinity
       </ul>
       {foldable && (count > 0 || expanded) && (
         <button type="button" className="jn-button jn-button--quiet jn-button--small jn-chips__more" aria-expanded={expanded ? "true" : "false"}
-          aria-controls={`${id}-list`} data-more={t.more} data-less={t.less} onClick={() => setExpanded(!expanded)}>
+          aria-controls={`${id}-list`} data-more={t.more} data-less={t.less} onClick={() => { setKeep(null); setExpanded(!expanded); }}>
           <span className="jn-button__label">{expanded ? t.less : fill(t.more, { n: count })}</span>
         </button>
       )}

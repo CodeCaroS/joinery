@@ -14,7 +14,7 @@ export function Dialog({ id, title, open = false, onClose, actions, className, c
     if (!open && dialog.open) dialog.close();
   }, [open]);
   return (
-    <dialog {...rest} ref={ref} id={id} className={cx("jn-dialog", className)} aria-labelledby={`${id}-title`}
+    <dialog {...rest} ref={ref} id={id} className={cx("jn-dialog", className)} aria-labelledby={`${id}-title`} data-open={open ? "" : undefined}
       onClose={() => onClose?.()}>
       <h2 className="jn-dialog__title" id={`${id}-title`}>{title}</h2>
       <div className="jn-dialog__body">{children}</div>

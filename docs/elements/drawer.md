@@ -165,6 +165,13 @@ Feature: Drawer
     When I press Escape
     Then the dialog is closed
     And the button "Open menu" outside it is focused again
+
+  Scenario: Rendered open, it opens at once
+    Given the Drawer with:
+      """
+      { "props": { "id": "menu", "title": "Menu", "open": true, "items": [{ "href": "/queue", "label": "Queue" }] } }
+      """
+    Then the dialog is open
 ```
 
 ## Examples

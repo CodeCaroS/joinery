@@ -10,6 +10,16 @@
     "title": "impeccable design rules by Paul Bakaus, used for the unsaid UI",
     "url": "https://github.com/pbakaus/impeccable"
   },
+  "wcag-content-on-hover": {
+    "kind": "standard",
+    "title": "WCAG 2.2, 1.4.13 Content on Hover or Focus",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html"
+  },
+  "wcag-link-purpose": {
+    "kind": "standard",
+    "title": "WCAG 2.2, 2.4.4 Link Purpose (In Context)",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html"
+  },
   "wcag-contrast": {
     "kind": "standard",
     "title": "WCAG 2.2 SC 1.4.3 Contrast (Minimum)",

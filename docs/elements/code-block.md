@@ -202,6 +202,18 @@ Feature: CodeBlock
     And the clipboard works
     When I click the button "Copy PHP"
     Then the clipboard holds "<?php echo $name; ?>"
+
+  Scenario: The copy button works with the keyboard, and the code can be scrolled with it
+    Given the CodeBlock with:
+      """
+      { "props": { "label": "HTML", "code": "<p>Saved</p>" } }
+      """
+    And the clipboard works
+    When I focus the button "Copy HTML"
+    And I press Enter
+    Then the clipboard holds "<p>Saved</p>"
+    When I press Tab
+    Then the region "HTML" is focused
 ```
 
 ## Examples
@@ -215,7 +227,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<div class="jn-code"><div class="jn-code__bar"><p class="jn-code__label">HTML</p><span class="jn-copy"><button type="button" class="jn-button jn-button--secondary jn-button--small jn-copy__button" data-value="&lt;p class=&quot;jn-hint&quot;&gt;Saved&lt;/p&gt;"><span class="jn-button__label">Copy HTML</span></button><span class="jn-copy__status" role="status"></span></span></div><pre class="jn-code__body" tabindex="0" aria-label="HTML"><code class="language-html"><span class="jn-code__line"><span class="jn-code__meta">&lt;</span><span class="jn-code__tag">p</span> <span class="jn-code__attr">class</span>=<span class="jn-code__string">&quot;jn-hint&quot;</span><span class="jn-code__meta">&gt;</span>Saved<span class="jn-code__meta">&lt;/</span><span class="jn-code__tag">p</span><span class="jn-code__meta">&gt;</span></span></code></pre></div>
+<div class="jn-code"><div class="jn-code__bar"><p class="jn-code__label">HTML</p><span class="jn-copy"><button type="button" class="jn-button jn-button--secondary jn-button--small jn-copy__button" data-value="&lt;p class=&quot;jn-hint&quot;&gt;Saved&lt;/p&gt;"><span class="jn-button__label">Copy HTML</span></button><span class="jn-copy__status" role="status"></span></span></div><pre class="jn-code__body" tabindex="0" role="region" aria-label="HTML"><code class="language-html"><span class="jn-code__line"><span class="jn-code__meta">&lt;</span><span class="jn-code__tag">p</span> <span class="jn-code__attr">class</span>=<span class="jn-code__string">&quot;jn-hint&quot;</span><span class="jn-code__meta">&gt;</span>Saved<span class="jn-code__meta">&lt;/</span><span class="jn-code__tag">p</span><span class="jn-code__meta">&gt;</span></span></code></pre></div>
 ```
 
 ### TypeScript with line numbers
@@ -229,7 +241,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 
 // One accent in, a whole theme out
 const theme = createTheme({ name: &quot;harbor&quot;, accent: &quot;#0b6e99&quot; });
-export const ready: boolean = theme.colors.ink.length === 2;"><span class="jn-button__label">Copy TypeScript</span></button><span class="jn-copy__status" role="status"></span></span></div><pre class="jn-code__body" tabindex="0" aria-label="TypeScript"><code class="language-ts"><span class="jn-code__line"><span class="jn-code__keyword">import</span> { createTheme } <span class="jn-code__keyword">from</span> <span class="jn-code__string">&quot;@codecaros/joinery-core/behaviors/create-theme.js&quot;</span>;</span>
+export const ready: boolean = theme.colors.ink.length === 2;"><span class="jn-button__label">Copy TypeScript</span></button><span class="jn-copy__status" role="status"></span></span></div><pre class="jn-code__body" tabindex="0" role="region" aria-label="TypeScript"><code class="language-ts"><span class="jn-code__line"><span class="jn-code__keyword">import</span> { createTheme } <span class="jn-code__keyword">from</span> <span class="jn-code__string">&quot;@codecaros/joinery-core/behaviors/create-theme.js&quot;</span>;</span>
 <span class="jn-code__line"></span>
 <span class="jn-code__line"><span class="jn-code__comment">// One accent in, a whole theme out</span></span>
 <span class="jn-code__line"><span class="jn-code__keyword">const</span> theme = createTheme({ name: <span class="jn-code__string">&quot;harbor&quot;</span>, accent: <span class="jn-code__string">&quot;#0b6e99&quot;</span> });</span>
@@ -247,7 +259,7 @@ export const ready: boolean = theme.colors.ink.length === 2;"><span class="jn-bu
 $items = [&#x27;csv&#x27; =&gt; 12, &#x27;pdf&#x27; =&gt; 3];
 foreach ($items as $type =&gt; $count) {
     echo &quot;{$type}: {$count}\n&quot;; # one line each
-}"><span class="jn-button__label">Copy PHP</span></button><span class="jn-copy__status" role="status"></span></span></div><pre class="jn-code__body" tabindex="0" aria-label="PHP"><code class="language-php"><span class="jn-code__line"><span class="jn-code__meta">&lt;?php</span></span>
+}"><span class="jn-button__label">Copy PHP</span></button><span class="jn-copy__status" role="status"></span></span></div><pre class="jn-code__body" tabindex="0" role="region" aria-label="PHP"><code class="language-php"><span class="jn-code__line"><span class="jn-code__meta">&lt;?php</span></span>
 <span class="jn-code__line"><span class="jn-code__variable">$items</span> = [<span class="jn-code__string">&#x27;csv&#x27;</span> =&gt; <span class="jn-code__literal">12</span>, <span class="jn-code__string">&#x27;pdf&#x27;</span> =&gt; <span class="jn-code__literal">3</span>];</span>
 <span class="jn-code__line"><span class="jn-code__keyword">foreach</span> (<span class="jn-code__variable">$items</span> <span class="jn-code__keyword">as</span> <span class="jn-code__variable">$type</span> =&gt; <span class="jn-code__variable">$count</span>) {</span>
 <span class="jn-code__line">    <span class="jn-code__keyword">echo</span> <span class="jn-code__string">&quot;{$type}: {$count}\n&quot;</span>; <span class="jn-code__comment"># one line each</span></span>
@@ -261,7 +273,7 @@ foreach ($items as $type =&gt; $count) {
 ```
 
 ```html
-<div class="jn-code jn-code--wrap"><div class="jn-code__bar"><p class="jn-code__label">Command</p><span class="jn-copy"><button type="button" class="jn-button jn-button--secondary jn-button--small jn-copy__button" data-value="npm run theme -- new harbor --accent &#x27;#0b6e99&#x27; &amp;&amp; npm run build &amp;&amp; npm run site"><span class="jn-button__label">Copy command</span></button><span class="jn-copy__status" role="status"></span></span></div><pre class="jn-code__body" tabindex="0" aria-label="Command"><code class="language-bash"><span class="jn-code__line">npm run theme -- new harbor <span class="jn-code__attr">--accent</span> <span class="jn-code__string">&#x27;#0b6e99&#x27;</span> &amp;&amp; npm run build &amp;&amp; npm run site</span></code></pre></div>
+<div class="jn-code jn-code--wrap"><div class="jn-code__bar"><p class="jn-code__label">Command</p><span class="jn-copy"><button type="button" class="jn-button jn-button--secondary jn-button--small jn-copy__button" data-value="npm run theme -- new harbor --accent &#x27;#0b6e99&#x27; &amp;&amp; npm run build &amp;&amp; npm run site"><span class="jn-button__label">Copy command</span></button><span class="jn-copy__status" role="status"></span></span></div><pre class="jn-code__body" tabindex="0" role="region" aria-label="Command"><code class="language-bash"><span class="jn-code__line">npm run theme -- new harbor <span class="jn-code__attr">--accent</span> <span class="jn-code__string">&#x27;#0b6e99&#x27;</span> &amp;&amp; npm run build &amp;&amp; npm run site</span></code></pre></div>
 ```
 
 ## Sources

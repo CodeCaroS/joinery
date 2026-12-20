@@ -22,7 +22,7 @@
   $effect(() => { options; value; loading; ctl?.refresh(); });
 </script>
 
-<div {...rest} bind:this={el} class={["jn-field", "jn-combobox", className]} data-value={multiple ? undefined : (value ?? "")}
+<div bind:this={el} class={["jn-field", "jn-combobox", className]} data-value={multiple ? undefined : (value ?? "")}
   data-label={multiple || !value ? undefined : single} data-multiple={multiple ? "" : undefined}
   data-filter={filter ? undefined : "off"} data-text-results={texts ? t.results : undefined} data-text-one={texts ? t.one : undefined}
   data-text-none={texts ? t.none : undefined} data-text-loading={texts ? t.loading : undefined} data-text-remove={texts ? t.remove : undefined} data-text-removed={texts ? t.removed : undefined}>
@@ -33,7 +33,7 @@
     </ul>
   {/if}
   <div class="jn-combobox__box">
-  <input {id} class="jn-field__control jn-combobox__input" type="text" role="combobox" aria-expanded="false"
+  <input {...rest} {id} class="jn-field__control jn-combobox__input" type="text" role="combobox" aria-expanded="false"
     aria-controls="{id}-list" aria-autocomplete="list" autocomplete="off" {placeholder}
     value={single} aria-describedby={described} aria-invalid={error ? "true" : undefined}>
   <div class="jn-combobox__popup" hidden>

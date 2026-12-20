@@ -21,7 +21,7 @@ watch(() => props.open, sync);
 </script>
 
 <template>
-  <dialog ref="el" :id="id" class="jn-dialog jn-sheet" :aria-labelledby="`${id}-title`" @close="emit('close')">
+  <dialog ref="el" :id="id" class="jn-dialog jn-sheet" :aria-labelledby="`${id}-title`" :data-open="open ? '' : undefined" @close="emit('close')">
     <div ref="bar" class="jn-sheet__bar">
       <span class="jn-sheet__grabber" aria-hidden="true"></span>
       <h2 class="jn-dialog__title" :id="`${id}-title`">{{ title }}</h2>

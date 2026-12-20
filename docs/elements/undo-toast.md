@@ -61,7 +61,7 @@ Source files: [react](../../packages/react/src/UndoToast.jsx), [vue](../../packa
 
 - The live region (role=status) exists before it speaks, so the message is announced without moving focus.
 - The timer pauses while the pointer is over the box or focus is inside it, and while the page is hidden.
-- Undo is a real button and reachable with Tab.
+- Undo is a real button and reachable with Tab. Pressing it sends focus back to where it came from before the box goes, not to the page start.
 
 ## Rules
 
@@ -148,6 +148,15 @@ Feature: UndoToast
     And I hover the button "Undo"
     And I wait 450 ms
     Then "expire" is not reported
+
+  Scenario: With the keyboard, Undo works and gives focus back to where it came from
+    Given the focus is on a button "Archive" outside it
+    When the app sets "open" to true
+    And I press Tab
+    Then the button "Undo" is focused
+    When I press Enter
+    Then "undo" is reported 1 time
+    And the button "Archive" outside it is focused again
 ```
 
 ## Examples

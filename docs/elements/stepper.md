@@ -133,6 +133,10 @@ Feature: Stepper
     Given the window is 400 px wide
     Then the text "Step 2 of 4: Payment" is shown
     And the link "Account (done)" is at least 24 px high
+
+  Scenario: Tab reaches the link back, and only that
+    When I press Tab
+    Then the link "Account (done)" is focused
 ```
 
 ## Examples

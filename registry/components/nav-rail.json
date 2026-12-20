@@ -63,9 +63,7 @@
     },
     {
       "text": "Links navigate, buttons toggle: never a button that changes the page.",
-      "sources": [
-        "lead-sidebar"
-      ]
+      "sources": []
     },
     {
       "text": "The current item has a second signal besides the fill.",

@@ -63,6 +63,7 @@ Source files: [react](../../packages/react/src/Tooltip.jsx), [vue](../../package
 
 ## Rules
 
+- The pointer can move from the trigger onto the tooltip without it going: leaving hides it only after 150 ms, and coming back cancels that. Escape hides it without moving the pointer. ([wcag-content-on-hover](#source-wcag-content-on-hover))
 - The first tooltip waits (700 ms); for 300 ms after one closes, the next opens without delay and without animation, so moving along a toolbar feels fast. ([lexikon-tooltip-skip-delay](#source-lexikon-tooltip-skip-delay), [radix-tooltip](#source-radix-tooltip))
 - It enters from --jn-motion-enter with a fade, like every appearing surface. ([lexikon-scale-from-097](#source-lexikon-scale-from-097))
 - Show the shortcut in the tooltip, also on keyboard focus, not only on hover. ([lexikon-shortcut-hints](#source-lexikon-shortcut-hints), [nng-accelerators](#source-nng-accelerators))
@@ -128,6 +129,13 @@ Feature: Tooltip
     And I stop hovering
     Then the tooltip is hidden
 
+  Scenario: The pointer can move onto the tooltip without it going
+    When I hover the button "Copy"
+    And I wait 300 ms
+    And I hover the tooltip
+    And I wait 300 ms
+    Then the tooltip is shown
+
   Scenario: Keyboard focus shows it at once, Escape hides it
     When I press Tab
     Then the tooltip is shown
@@ -163,6 +171,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 
 ## Sources
 
+- <a id="source-wcag-content-on-hover"></a>**wcag-content-on-hover** (standard): [WCAG 2.2, 1.4.13 Content on Hover or Focus](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html)
 - <a id="source-lexikon-tooltip-skip-delay"></a>**lexikon-tooltip-skip-delay** (lexikon): [Lexikon entry Tooltip Skip Delay, after Radix UI](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Tooltip%20Skip%20Delay.md)
 - <a id="source-radix-tooltip"></a>**radix-tooltip** (docs): [Radix UI: Tooltip (delayDuration 700 ms, skipDelayDuration 300 ms)](https://www.radix-ui.com/primitives/docs/components/tooltip)
 - <a id="source-lexikon-scale-from-097"></a>**lexikon-scale-from-097** (lexikon): [Lexikon entry Scale from 0.97, after Emil Kowalski and Chrome for Developers](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Scale%20from%200.97.md)

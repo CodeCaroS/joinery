@@ -148,6 +148,14 @@ Feature: ThemeSwitch
       """
     Then there is a group named "Color mode"
     And there is no group named "Theme"
+
+  Scenario: A custom storage key is used
+    Given the ThemeSwitch with:
+      """
+      { "props": { "storageKey": "my-app-theme" } }
+      """
+    When I click the button "Dark"
+    Then "my-app-theme" is stored as {"theme": "plain", "scheme": "dark"}
 ```
 
 ## Examples

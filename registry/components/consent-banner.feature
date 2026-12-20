@@ -30,3 +30,11 @@ Feature: ConsentBanner
     When I click the label "Show embedded videos"
     And I click the button "Save choice"
     Then "decide" is reported with "video"
+
+  Scenario: With the keyboard, Choose moves focus to the first purpose
+    When I focus the button "Choose"
+    And I press Enter
+    Then the checkbox "Count visits" is focused
+    When I press Space
+    And I press Tab 4 times
+    Then the button "Save choice" is focused

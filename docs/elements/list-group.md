@@ -65,7 +65,7 @@ Source files: [react](../../packages/react/src/ListGroup.jsx), [vue](../../packa
 
 - Name each group with a heading that says what is in it. ([wcag-headings-labels](#source-wcag-headings-labels), [wcag-info-relationships](#source-wcag-info-relationships))
 - Show counts in tabular figures, so they don't jump as they change. ([lexikon-tabular-numbers](#source-lexikon-tabular-numbers), [mdn-font-variant-numeric](#source-mdn-font-variant-numeric))
-- When only part of a group is shown, say how many there are in the link to the rest. ([wcag-headings-labels](#source-wcag-headings-labels))
+- When only part of a group is shown, say how many there are in the link to the rest. ([wcag-link-purpose](#source-wcag-link-purpose))
 
 ## Relations
 
@@ -141,3 +141,4 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 - <a id="source-wcag-info-relationships"></a>**wcag-info-relationships** (standard): [WCAG 2.2, 1.3.1 Info and Relationships](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html)
 - <a id="source-lexikon-tabular-numbers"></a>**lexikon-tabular-numbers** (lexikon): [Lexikon entry Tabular Numbers](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Tabular%20Numbers.md)
 - <a id="source-mdn-font-variant-numeric"></a>**mdn-font-variant-numeric** (docs): [MDN: font-variant-numeric](https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-numeric)
+- <a id="source-wcag-link-purpose"></a>**wcag-link-purpose** (standard): [WCAG 2.2, 2.4.4 Link Purpose (In Context)](https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html)

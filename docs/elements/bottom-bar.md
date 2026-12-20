@@ -62,7 +62,7 @@ Source files: [react](../../packages/react/src/BottomBar.jsx), [vue](../../packa
 - Three to five destinations; navigation in the thumb zone instead of a hamburger menu at the top. ([lexikon-thumb-zone](#source-lexikon-thumb-zone), [lexikon-navigation-rail](#source-lexikon-navigation-rail))
 - Only in compact windows: from 600px the same destinations move to a NavRail. Render both and let .jn-compact-only and .jn-wide-only pick one. ([android-layout-nav](#source-android-layout-nav), [android-window-size-classes](#source-android-window-size-classes))
 - Pads itself with env(safe-area-inset-bottom) so the home indicator never covers it. ([lexikon-safe-area](#source-lexikon-safe-area), [mdn-env](#source-mdn-env))
-- Links navigate: never a button that changes the page. ([lead-sidebar](#source-lead-sidebar))
+- Links navigate: never a button that changes the page. (*no source: own assessment*)
 
 ## Relations
 
@@ -155,4 +155,3 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 - <a id="source-android-window-size-classes"></a>**android-window-size-classes** (docs): [Android Developers: Use window size classes (compact under 600dp, medium under 840dp, expanded from 840dp)](https://developer.android.com/develop/adaptive-apps/guides/use-window-size-classes)
 - <a id="source-lexikon-safe-area"></a>**lexikon-safe-area** (lexikon): [Lexikon entry Safe Area Insets](https://github.com/CodeCaroS/lexikon/blob/main/Web-Plattform/Safe%20Area%20Insets.md)
 - <a id="source-mdn-env"></a>**mdn-env** (docs): [MDN: env() and safe-area-inset-*](https://developer.mozilla.org/en-US/docs/Web/CSS/env)
-- <a id="source-lead-sidebar"></a>**lead-sidebar** (lead): [Video: build a sidebar right (two levels, shrink to a rail first, second signal for the active item)](https://vm.tiktok.com/YGWnxQN6p/)

@@ -78,6 +78,12 @@
   ],
   "rules": [
     {
+      "text": "The pointer can move from the trigger onto the tooltip without it going: leaving hides it only after 150 ms, and coming back cancels that. Escape hides it without moving the pointer.",
+      "sources": [
+        "wcag-content-on-hover"
+      ]
+    },
+    {
       "text": "The first tooltip waits (700 ms); for 300 ms after one closes, the next opens without delay and without animation, so moving along a toolbar feels fast.",
       "sources": [
         "lexikon-tooltip-skip-delay",

@@ -135,6 +135,11 @@ Feature: Select
       """
     Then the combobox "Language" is described by "Choose a language"
     And the combobox "Language" has "aria-invalid" set to "true"
+
+  Scenario: The keyboard changes the value
+    When I focus the combobox "Sort by"
+    And I press ArrowDown
+    Then "change" is reported with "old"
 ```
 
 ## Examples

@@ -17,7 +17,7 @@
 </li>
 {%- endfor -%}
 </ul>
-{%- if not shown %}<p class="jn-command__empty" role="status">{{ emptyText }}</p>{% endif -%}
+<p class="jn-command__empty" role="status" data-empty-text="{{ emptyText }}">{{ "" if shown else emptyText }}</p>
 <p class="jn-command__footer" aria-hidden="true"><span>{{ runLabel }}</span><kbd class="jn-kbd">{{ "↩" if apple else "Enter" }}</kbd></p>
 </dialog>
 {%- endmacro %}

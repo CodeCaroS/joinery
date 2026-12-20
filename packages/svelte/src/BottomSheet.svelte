@@ -13,7 +13,7 @@
   $effect(() => { const drag = createSheetDrag(el, bar, { onDismiss: () => el?.close() }); return () => drag.destroy(); });
 </script>
 
-<dialog {...rest} bind:this={el} {id} class={["jn-dialog", "jn-sheet", className]} aria-labelledby="{id}-title" onclose={() => onclose?.()}>
+<dialog {...rest} bind:this={el} {id} class={["jn-dialog", "jn-sheet", className]} aria-labelledby="{id}-title" data-open={open ? "" : undefined} onclose={() => onclose?.()}>
   <div bind:this={bar} class="jn-sheet__bar">
     <span class="jn-sheet__grabber" aria-hidden="true"></span>
     <h2 class="jn-dialog__title" id="{id}-title">{title}</h2>

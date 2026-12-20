@@ -5,7 +5,7 @@
 {%- set themes = themes or jn_themes -%}
 {%- set text = {"scheme": "Color mode", "light": "Light", "dark": "Dark", "system": "System", "theme": "Theme"} -%}
 {%- if labels %}{% set text = dict(text, **labels) %}{% endif -%}
-<div{{ jn_attrs(kwargs, {"class": jn_cx("jn-theme-switch", class_)}) }}>
+<div{{ jn_attrs(kwargs, {"class": jn_cx("jn-theme-switch", class_), "data-storage-key": storageKey if storageKey != "joinery-theme" else none}) }}>
 {{- SegmentedControl(label=text.scheme, value=scheme, options=[{"value": "light", "label": text.light}, {"value": "dark", "label": text.dark}, {"value": "system", "label": text.system}]) -}}
 {%- if themes | length > 1 %}{{ SegmentedControl(label=text.theme, options=themes, value=theme or themes[0].value) }}{% endif -%}
 </div>

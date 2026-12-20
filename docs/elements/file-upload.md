@@ -52,7 +52,7 @@ Source files: [react](../../packages/react/src/FileUpload.jsx), [vue](../../pack
 | multiple | `boolean` | `true` | Allow several files. |
 | files | `{ id, name, size?, state, progress?, detail?, error? }[]` |  | The files and their state, kept by the app. |
 | removable | `boolean` | `false` | Show a Remove button per file. |
-| texts | `object` |  | Overrides the words: uploading, processing, done, failed, retry, remove, list. |
+| texts | `object` |  | Overrides the words: uploading, processing, done, failed, retry, remove, list, and the status line summary ("{done} of {total} uploaded") and failedSummary ("{failed} failed"). |
 
 ## Events
 
@@ -74,12 +74,13 @@ Source files: [react](../../packages/react/src/FileUpload.jsx), [vue](../../pack
 - Each file's progress is a ProgressLine named by the file name.
 - State is a word in a StatusTag (Uploading, Processing, Uploaded, Failed), not a color.
 - Retry and Remove buttons carry the file name in their accessible name.
+- A status line (role=status), always rendered, says how many files are uploaded and how many failed, so the outcome is announced.
 
 ## Rules
 
 - Progress per file with a progress bar, not a spinner; above about 10 seconds show the time left (detail). ([lexikon-file-upload](#source-lexikon-file-upload), [nng-skeleton](#source-nng-skeleton), [mdn-xhr-upload](#source-mdn-xhr-upload))
 - A failed file shows its error in words and a Retry that needs no new selection; the other files go on. ([lexikon-file-upload](#source-lexikon-file-upload))
-- Uploaded is not processed: keep the two states apart (Uploaded, Processing). ([lexikon-file-upload](#source-lexikon-file-upload), [owasp-file-upload](#source-owasp-file-upload))
+- Uploaded is not processed: keep the two states apart (Uploaded, Processing). ([lexikon-file-upload](#source-lexikon-file-upload))
 - The drop zone cancels dragover, or drop never fires; catchStrayDrops() stops the browser from opening a file dropped next to it. ([lexikon-file-upload](#source-lexikon-file-upload), [mdn-file-dnd](#source-mdn-file-dnd))
 - accept only filters the picker. The server checks every file: allowed extensions, file signature, size, its own file names, storage outside the web root. ([mdn-file-input](#source-mdn-file-input), [owasp-file-upload](#source-owasp-file-upload))
 - Local previews use object URLs that are revoked when the preview goes away (preview() returns revoke). ([mdn-revoke-object-url](#source-mdn-revoke-object-url))
@@ -194,6 +195,13 @@ Feature: FileUpload
       """
     When I click the button "Remove talk.mp4"
     Then "remove" is reported with "c"
+
+  Scenario: A status line says how many finished and failed
+    Given the FileUpload with:
+      """
+      { "props": { "label": "Add videos", "files": [{ "id": "a", "name": "talk.mp4", "state": "done" }, { "id": "b", "name": "intro.mov", "state": "failed", "error": "Too large" }, { "id": "c", "name": "clip.mp4", "state": "uploading", "progress": 40 }] } }
+      """
+    Then the last status reads "1 of 3 uploaded, 1 failed"
 ```
 
 ## Examples
@@ -207,7 +215,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<div class="jn-upload"><label class="jn-upload__zone"><input class="jn-upload__input" type="file" accept="video/*" multiple=""><span class="jn-upload__label">Add videos</span> <span class="jn-upload__hint">or drop them here</span></label></div>
+<div class="jn-upload"><label class="jn-upload__zone"><input class="jn-upload__input" type="file" accept="video/*" multiple=""/><span class="jn-upload__label">Add videos</span> <span class="jn-upload__hint">or drop them here</span></label><p class="jn-sr" role="status"></p></div>
 ```
 
 ### Three files in different states
@@ -217,7 +225,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<div class="jn-upload"><label class="jn-upload__zone"><input class="jn-upload__input" type="file" multiple=""/><span class="jn-upload__label">Add videos</span> </label><ul class="jn-upload__list" aria-label="Files"><li class="jn-upload__file" data-state="uploading" data-id="a"><span class="jn-upload__name">clip.mp4</span><span class="jn-status jn-status--running">Uploading</span><span class="jn-upload__meta">12 MB · about 20 s left</span><div class="jn-progress" role="progressbar" aria-label="clip.mp4" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"><span class="jn-progress__fill"></span></div></li><li class="jn-upload__file" data-state="failed" data-id="b"><span class="jn-upload__name">intro.mov</span><span class="jn-status jn-status--failed">Failed</span><span class="jn-upload__meta">840 kB</span><p class="jn-upload__error">The connection dropped.</p><div class="jn-upload__actions"><button aria-label="Retry intro.mov" type="button" class="jn-button jn-button--quiet"><span class="jn-button__label">Retry</span></button></div></li><li class="jn-upload__file" data-state="done" data-id="c"><span class="jn-upload__name">talk.mp4</span><span class="jn-status jn-status--ok">Uploaded</span><span class="jn-upload__meta">3.0 GB</span></li></ul></div>
+<div class="jn-upload"><label class="jn-upload__zone"><input class="jn-upload__input" type="file" multiple=""/><span class="jn-upload__label">Add videos</span> </label><ul class="jn-upload__list" aria-label="Files"><li class="jn-upload__file" data-state="uploading" data-id="a"><span class="jn-upload__name">clip.mp4</span><span class="jn-status jn-status--running">Uploading</span><span class="jn-upload__meta">12 MB · about 20 s left</span><div class="jn-progress" role="progressbar" aria-label="clip.mp4" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"><span class="jn-progress__fill"></span></div></li><li class="jn-upload__file" data-state="failed" data-id="b"><span class="jn-upload__name">intro.mov</span><span class="jn-status jn-status--failed">Failed</span><span class="jn-upload__meta">840 kB</span><p class="jn-upload__error">The connection dropped.</p><div class="jn-upload__actions"><button aria-label="Retry intro.mov" type="button" class="jn-button jn-button--quiet"><span class="jn-button__label">Retry</span></button></div></li><li class="jn-upload__file" data-state="done" data-id="c"><span class="jn-upload__name">talk.mp4</span><span class="jn-status jn-status--ok">Uploaded</span><span class="jn-upload__meta">3.0 GB</span></li></ul><p class="jn-sr" role="status">1 of 3 uploaded, 1 failed</p></div>
 ```
 
 ## Sources
@@ -225,8 +233,8 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 - <a id="source-lexikon-file-upload"></a>**lexikon-file-upload** (lexikon): [Lexikon entry Datei-Upload (file upload), after MDN, tus, OWASP and Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Datei-Upload.md)
 - <a id="source-nng-skeleton"></a>**nng-skeleton** (docs): [Nielsen Norman Group: Skeleton Screens 101 (progress bars for uploads and long waits)](https://www.nngroup.com/articles/skeleton-screens/)
 - <a id="source-mdn-xhr-upload"></a>**mdn-xhr-upload** (docs): [MDN: XMLHttpRequest upload property (upload progress events)](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/upload)
-- <a id="source-owasp-file-upload"></a>**owasp-file-upload** (docs): [OWASP: File Upload Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html)
 - <a id="source-mdn-file-dnd"></a>**mdn-file-dnd** (docs): [MDN: File drag and drop (cancel dragover, catch drops on window)](https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API/File_drag_and_drop)
 - <a id="source-mdn-file-input"></a>**mdn-file-input** (docs): [MDN: <input type="file"> (accept is a hint, check on the server)](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/file)
+- <a id="source-owasp-file-upload"></a>**owasp-file-upload** (docs): [OWASP: File Upload Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html)
 - <a id="source-mdn-revoke-object-url"></a>**mdn-revoke-object-url** (docs): [MDN: URL.revokeObjectURL()](https://developer.mozilla.org/en-US/docs/Web/API/URL/revokeObjectURL_static)
 - <a id="source-tus-protocol"></a>**tus-protocol** (standard): [tus resumable upload protocol 1.0.0](https://github.com/tus/tus-resumable-upload-protocol/blob/main/protocol.md)

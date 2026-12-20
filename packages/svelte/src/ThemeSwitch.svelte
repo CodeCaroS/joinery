@@ -24,7 +24,7 @@
   }
 </script>
 
-<div {...rest} class={["jn-theme-switch", className]}>
+<div {...rest} class={["jn-theme-switch", className]} data-storage-key={storageKey !== STORAGE_KEY ? storageKey : undefined}>
   <SegmentedControl label={text.scheme} options={schemes} value={choice.scheme} onchange={scheme => pick({ scheme })} />
   {#if themes.length > 1}
     <SegmentedControl label={text.theme} options={themes} value={choice.theme} onchange={theme => pick({ theme })} />

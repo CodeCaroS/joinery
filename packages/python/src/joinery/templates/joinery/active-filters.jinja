@@ -1,10 +1,10 @@
 {#- Active filters: input chips with a remove button each, plus "Clear filters". items: [{id, label}].
-    joinery.js sends joinery:remove (id) and joinery:clear. Nothing without items. -#}
-{%- macro ActiveFilters(id, items=[], texts=none, class_=none) -%}
+    joinery.js sends joinery:remove (id) and joinery:clear. Nothing without items; then focus goes to the element with the id emptyFocus. -#}
+{%- macro ActiveFilters(id, items=[], texts=none, emptyFocus=none, class_=none) -%}
 {%- set t = {"active": "Active filters", "remove": "Remove {label}", "clear": "Clear filters"} -%}
 {%- if texts %}{% set t = dict(t, **texts) %}{% endif -%}
 {%- if items -%}
-<div{{ jn_attrs(kwargs, {"class": jn_cx("jn-active-filters", class_), "role": "group", "aria-labelledby": id ~ "-label"}) }}>
+<div{{ jn_attrs(kwargs, {"class": jn_cx("jn-active-filters", class_), "role": "group", "aria-labelledby": id ~ "-label", "data-empty-focus": emptyFocus}) }}>
 <span class="jn-chips__label" id="{{ id }}-label">{{ t.active }}</span>
 <ul class="jn-chips__list">
 {%- for item in items -%}

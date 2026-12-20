@@ -10,7 +10,7 @@
   $effect(() => { syncPopover(panel, trigger, open); });
 </script>
 
-<div {...rest} class={["jn-popover", className]}>
+<div {...rest} class={["jn-popover", className]} data-open={open ? "" : undefined}>
   <button bind:this={trigger} type="button" class={["jn-button", `jn-button--${variant}`, "jn-popover__trigger"]} popovertarget={id}>
     <span class="jn-button__label">{label}</span>
   </button>

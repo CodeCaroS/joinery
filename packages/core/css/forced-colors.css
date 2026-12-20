@@ -25,6 +25,7 @@
   .jn-switch[aria-checked="true"] .jn-switch__thumb { background: HighlightText; }
   /* The active command and the current rail item: an outline instead of the soft background. */
   .jn-command__option[aria-selected="true"],
+  .jn-combobox__option[data-active],
   .jn-rail__item[aria-current="page"],
   .jn-drawer__item[aria-current="page"] { outline: 2px solid Highlight; outline-offset: -2px; }
   /* Floating surfaces lose their fill; an edge keeps them apart from the page. */

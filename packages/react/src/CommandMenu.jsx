@@ -53,7 +53,8 @@ export function CommandMenu({ id, open = false, commands = [], recent = [], labe
           </li>
         ))}
       </ul>
-      {!shown.length && <p className="jn-command__empty" role="status">{emptyText}</p>}
+      {/* Always there and filled only when nothing matches, so the change is announced. */}
+      <p className="jn-command__empty" role="status" data-empty-text={emptyText}>{shown.length ? "" : emptyText}</p>
       <p className="jn-command__footer" aria-hidden="true"><span>{runLabel}</span><kbd className="jn-kbd">{mac ? "↩" : "Enter"}</kbd></p>
     </dialog>
   );

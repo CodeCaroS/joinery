@@ -16,7 +16,7 @@ watch(() => props.open, open => syncPopover(panel.value, trigger.value, open));
 </script>
 
 <template>
-  <div class="jn-popover">
+  <div class="jn-popover" :data-open="open ? '' : undefined">
     <button ref="trigger" type="button" :class="['jn-button', `jn-button--${variant}`, 'jn-popover__trigger']" :popovertarget="id">
       <span class="jn-button__label">{{ label }}</span>
     </button>

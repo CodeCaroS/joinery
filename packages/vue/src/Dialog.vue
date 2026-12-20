@@ -16,7 +16,7 @@ watch(() => props.open, sync);
 </script>
 
 <template>
-  <dialog ref="el" :id="id" class="jn-dialog" :aria-labelledby="`${id}-title`" @close="emit('close')">
+  <dialog ref="el" :id="id" class="jn-dialog" :aria-labelledby="`${id}-title`" :data-open="open ? '' : undefined" @close="emit('close')">
     <h2 class="jn-dialog__title" :id="`${id}-title`">{{ title }}</h2>
     <div class="jn-dialog__body"><slot /></div>
     <div v-if="$slots.actions" class="jn-dialog__actions"><slot name="actions" /></div>

@@ -2,6 +2,17 @@
 // checking them is the server's (allowlist, signature, size, own file names: see the OWASP cheat sheet).
 
 /** 12400000 -> "12.4 MB". Decimal units, like file managers on macOS and in most upload forms. */
+// The words for the status line under the files (a polite live region, always rendered): it changes as
+// files finish or fail, so screen readers hear the outcome (WCAG 4.1.3).
+export function uploadSummary(files = [], t = {}) {
+  if (!files.length) return "";
+  const count = state => files.filter(f => f.state === state).length;
+  const fill = (text, values) => text.replace(/\{(\w+)\}/g, (m, k) => (k in values ? String(values[k]) : m));
+  const failed = count("failed");
+  return [fill(t.summary ?? "{done} of {total} uploaded", { done: count("done"), total: files.length }),
+    failed ? fill(t.failedSummary ?? "{failed} failed", { failed }) : ""].filter(Boolean).join(", ");
+}
+
 export function formatBytes(bytes) {
   if (!Number.isFinite(bytes) || bytes < 0) return "";
   const units = ["B", "kB", "MB", "GB", "TB"];

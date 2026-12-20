@@ -24,6 +24,13 @@ Feature: Tooltip
     And I stop hovering
     Then the tooltip is hidden
 
+  Scenario: The pointer can move onto the tooltip without it going
+    When I hover the button "Copy"
+    And I wait 300 ms
+    And I hover the tooltip
+    And I wait 300 ms
+    Then the tooltip is shown
+
   Scenario: Keyboard focus shows it at once, Escape hides it
     When I press Tab
     Then the tooltip is shown

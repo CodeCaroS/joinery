@@ -109,6 +109,8 @@ Kinds: **standard** and **docs** are primary sources; **lexikon** entries are ch
 |---|---|---|
 | unsaid-ui | product | [unsaid web UI, themes plain and blue (CodeCaroS/unsaid, src/unsaid/static/app.css)](https://github.com/CodeCaroS/unsaid) |
 | impeccable | docs | [impeccable design rules by Paul Bakaus, used for the unsaid UI](https://github.com/pbakaus/impeccable) |
+| wcag-content-on-hover | standard | [WCAG 2.2, 1.4.13 Content on Hover or Focus](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html) |
+| wcag-link-purpose | standard | [WCAG 2.2, 2.4.4 Link Purpose (In Context)](https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html) |
 | wcag-contrast | standard | [WCAG 2.2 SC 1.4.3 Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) |
 | wcag-non-text | standard | [WCAG 2.2 SC 1.4.11 Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) |
 | wcag-use-of-color | standard | [WCAG 2.2 SC 1.4.1 Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) |

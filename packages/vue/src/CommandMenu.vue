@@ -53,7 +53,7 @@ function keydown(event) {
         <kbd v-if="command.shortcut" class="jn-kbd" aria-hidden="true">{{ formatShortcut(command.shortcut, { apple: mac }) }}</kbd>
       </li>
     </ul>
-    <p v-if="!shown.length" class="jn-command__empty" role="status">{{ emptyText }}</p>
+    <p class="jn-command__empty" role="status" :data-empty-text="emptyText">{{ shown.length ? "" : emptyText }}</p>
     <p class="jn-command__footer" aria-hidden="true"><span>{{ runLabel }}</span><kbd class="jn-kbd">{{ mac ? "↩" : "Enter" }}</kbd></p>
   </dialog>
 </template>

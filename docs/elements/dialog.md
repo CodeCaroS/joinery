@@ -42,7 +42,7 @@ Source files: [react](../../packages/react/src/Dialog.jsx), [vue](../../packages
 | id | `string` |  | Required; the title id is derived from it. |
 | title | `string` |  | Dialog title. |
 | open | `boolean` | `false` | Opens with showModal(), closes with close(). |
-| actions | `content` |  | React: actions prop, Vue: #actions slot, Svelte: actions snippet. |
+| actions | `content` |  | React: actions prop, Vue: #actions slot, Svelte: actions snippet. Always give at least one button that closes the dialog: on touch there is no Escape key. |
 
 ## Events
 
@@ -64,6 +64,7 @@ Source files: [react](../../packages/react/src/Dialog.jsx), [vue](../../packages
 
 ## Rules
 
+- Every dialog has a visible button that closes it (Cancel, Close or the action itself). Escape alone leaves touch users without a way out. ([apg-dialog](#source-apg-dialog))
 - Use the native element and showModal(). ([mdn-dialog](#source-mdn-dialog), [apg-dialog](#source-apg-dialog), [lead-ania-kubow](#source-lead-ania-kubow))
 - Blur the background instead of darkening it. ([lead-raycast](#source-lead-raycast))
 
@@ -148,6 +149,13 @@ Feature: Dialog
     Then the focus is inside the dialog
     When I press Escape
     Then the button "Open" outside it is focused again
+
+  Scenario: Rendered open, it opens at once
+    Given the Dialog with:
+      """
+      { "props": { "id": "confirm", "title": "Remove 3 items?", "open": true }, "text": "They are removed from the queue." }
+      """
+    Then the dialog is open
 ```
 
 ## Examples
@@ -166,7 +174,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 
 ## Sources
 
-- <a id="source-mdn-dialog"></a>**mdn-dialog** (docs): [MDN: <dialog> element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog)
 - <a id="source-apg-dialog"></a>**apg-dialog** (docs): [WAI-ARIA Authoring Practices: Dialog (Modal) pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)
+- <a id="source-mdn-dialog"></a>**mdn-dialog** (docs): [MDN: <dialog> element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog)
 - <a id="source-lead-ania-kubow"></a>**lead-ania-kubow** (lead): [Ania Kubow's CSS videos (@aniakubow): light-dark(), details name, dialog, accent-color, 16 px inputs on iOS, prefers-reduced-motion](https://www.tiktok.com/@aniakubow)
 - <a id="source-lead-raycast"></a>**lead-raycast** (lead): [Video: why Raycast feels instant (stale results first, a thin line instead of a spinner, blur instead of darken)](https://vm.tiktok.com/YG7nRhjbn/)

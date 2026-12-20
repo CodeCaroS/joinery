@@ -46,3 +46,10 @@ Feature: FileUpload
       """
     When I click the button "Remove talk.mp4"
     Then "remove" is reported with "c"
+
+  Scenario: A status line says how many finished and failed
+    Given the FileUpload with:
+      """
+      { "props": { "label": "Add videos", "files": [{ "id": "a", "name": "talk.mp4", "state": "done" }, { "id": "b", "name": "intro.mov", "state": "failed", "error": "Too large" }, { "id": "c", "name": "clip.mp4", "state": "uploading", "progress": 40 }] } }
+      """
+    Then the last status reads "1 of 3 uploaded, 1 failed"

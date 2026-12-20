@@ -1,6 +1,6 @@
 {#- Bottom sheet: a modal native <dialog> at the bottom edge for short, temporary tasks. -#}
 {%- macro BottomSheet(id, title, open=false, closeLabel="Close", class_=none) -%}
-<dialog{{ jn_attrs(kwargs, {"id": id, "class": jn_cx("jn-dialog", "jn-sheet", class_), "aria-labelledby": id ~ "-title"}) }}>
+<dialog{{ jn_attrs(kwargs, {"id": id, "class": jn_cx("jn-dialog", "jn-sheet", class_), "aria-labelledby": id ~ "-title", "data-open": "" if open else none}) }}>
 <div class="jn-sheet__bar">
 <span class="jn-sheet__grabber" aria-hidden="true"></span>
 <h2 class="jn-dialog__title" id="{{ id }}-title">{{ title }}</h2>

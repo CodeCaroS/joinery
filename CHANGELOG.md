@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.35.0
+
+Fixes from the critic's audit of the components: focus, announcements and parity (closes #139).
+
+- Focus never falls to the page start: UndoToast's Undo sends focus back where it came from; LoadMore's last batch moves focus to the status line; ActiveFilters has a new `emptyFocus` prop for when the last filter goes (also when a server page swaps it out); un-pressing a FilterChip past the fold keeps it until the next Show more / Show fewer (and Jinja now refolds like the others); ConsentBanner's Choose focuses the first purpose in every framework.
+- Announced: CopyButton's status stays in the accessibility tree while empty; CommandMenu's "No command found" status is always rendered and only its text changes; FileUpload has a status line ("2 of 3 uploaded, 1 failed", texts `summary` and `failedSummary`); a flagged StatTile says `flagLabel` ("Needs attention") to screen readers.
+- HoldButton no longer captures the pointer, and a finger sliding off cancels, so sliding away to abort works on touch.
+- Tooltip can be hovered (WCAG 1.4.13): leaving hides it after 150 ms, coming back or moving onto the bubble keeps it.
+- RangeSlider: when both thumbs meet at the top, the low one comes up so the pointer can move it.
+- Combobox's active option keeps an outline in forced colors; CodeBlock's scrollable code is a named region.
+- Jinja parity: `open=true` opens Dialog, BottomSheet, ConfirmDialog, Drawer and Popover at once (all four integrations render `data-open`); ThemeSwitch's `storageKey`, CommandMenu's `emptyText` and ConsentBanner's `texts.save` now reach the script; CopyButton and CodeBlock with partial `texts` no longer write an empty status.
+- Attributes: Combobox puts extra attributes on the input and the class on the field; Vue TextField, Select and Checkbox put `class` on the field like the others; React Checkbox without `onChange` toggles on its own like the others; Vue FilterBar follows later changes to `sticky`.
+- New text props instead of hard-coded English: ListRow `progressLabel` ("{title}: progress"), Timeline `rangeLabel` ("{start} to {end}").
+- ListSummary no longer starts with "·" when there are no items.
+- Every interactive component now has a keyboard scenario (Button, ActiveFilters, AppBar, Breadcrumbs, Card, CodeBlock, ConsentBanner, CopyButton, FilterChips, LoadMore, Pagination, Select, Stepper, UndoToast).
+- Registry: Dialog says to always give a closing button (APG); Tooltip cites WCAG 1.4.13; rules whose source didn't say them are own assessment now (links vs buttons in BottomBar and NavRail) or cite the right one (ListGroup: WCAG 2.4.4; FileUpload: no OWASP for a UI rule).
+
 ## 0.34.1
 
 Fixes from the critic's audit of tooling, checks and docs (closes #138).

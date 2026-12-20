@@ -26,4 +26,7 @@ export function placeRange(track) {
   const [a, b] = inputs.map(share);
   track.style.setProperty("--jn-low", String(inputs.length === 2 ? a : 0));
   track.style.setProperty("--jn-high", String(inputs.length === 2 ? b : a));
+  // Both inputs span the whole track and the later one lies on top. Once the low thumb is in the upper
+  // half (and at the top, where both thumbs meet), it must come up, or the pointer could never move it.
+  if (inputs.length === 2) track.toggleAttribute("data-low-on-top", a >= 0.5);
 }

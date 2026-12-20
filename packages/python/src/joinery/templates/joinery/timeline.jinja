@@ -1,8 +1,8 @@
 {#- Timeline lanes: lanes ([{label, tone: plain | marker, events: [{start, end, text}]}]) on one time axis of
     duration seconds. Each event is a button; behaviors/auto.js places the blocks and fires joinery:seek
-    with the start. label names the whole timeline. -#}
-{%- macro Timeline(label, duration, lanes=[], class_=none) -%}
-{%- set layout = jn_layout_timeline(duration, lanes) -%}
+    with the start. label names the whole timeline; rangeLabel words each event's span ("{start} to {end}"). -#}
+{%- macro Timeline(label, duration, lanes=[], rangeLabel="{start} to {end}", class_=none) -%}
+{%- set layout = jn_layout_timeline(duration, lanes, rangeLabel) -%}
 <section{{ jn_attrs(kwargs, {"class": jn_cx("jn-timeline", class_), "aria-label": label}) }}>
 {%- for lane in layout.lanes -%}
 <div class="jn-timeline__lane">

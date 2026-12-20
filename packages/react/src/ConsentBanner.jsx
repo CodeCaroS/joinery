@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { safeHref } from "@codecaros/joinery-core/behaviors/url.js";
 import { Button } from "./Button.jsx";
 import { Checkbox } from "./Checkbox.jsx";
@@ -15,9 +15,13 @@ export function ConsentBanner({ id, title, text, purposes = [], privacyHref, tex
   const t = { ...CONSENT_TEXTS, ...texts };
   const [choosing, setChoosing] = useState(false);
   const [chosen, setChosen] = useState([]);
+  const ref = useRef(null);
+  // Choose replaces itself with Save choice: focus goes to the first purpose, the same in every framework.
+  useEffect(() => { if (choosing) ref.current?.querySelector(".jn-check__input")?.focus(); }, [choosing]);
   const toggle = (pid, on) => setChosen(list => (on ? [...list, pid] : list.filter(x => x !== pid)));
   return (
-    <section {...rest} className={cx("jn-consent", className)} aria-labelledby={`${id}-title`}>
+    <section {...rest} ref={ref} className={cx("jn-consent", className)} aria-labelledby={`${id}-title`}
+      data-save-label={purposes.length ? t.save : undefined}>
       <h2 className="jn-consent__title" id={`${id}-title`}>{title}</h2>
       <p className="jn-consent__text">
         {text}

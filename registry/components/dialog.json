@@ -48,7 +48,7 @@
     {
       "name": "actions",
       "type": "content",
-      "description": "React: actions prop, Vue: #actions slot, Svelte: actions snippet."
+      "description": "React: actions prop, Vue: #actions slot, Svelte: actions snippet. Always give at least one button that closes the dialog: on touch there is no Escape key."
     }
   ],
   "events": [
@@ -67,6 +67,12 @@
     "Without backdrop blur under prefers-reduced-transparency."
   ],
   "rules": [
+    {
+      "text": "Every dialog has a visible button that closes it (Cancel, Close or the action itself). Escape alone leaves touch users without a way out.",
+      "sources": [
+        "apg-dialog"
+      ]
+    },
     {
       "text": "Use the native element and showModal().",
       "sources": [
