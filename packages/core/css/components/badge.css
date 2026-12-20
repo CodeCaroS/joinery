@@ -8,4 +8,4 @@
   color: var(--jn-color-on-accent); background: var(--jn-color-accent); border-radius: var(--jn-radius-s);
 }
 /* Something new without a number: a dot, 8 px, still 3:1 against the paper (WCAG 1.4.11). */
-.jn-badge--dot { min-width: 0; width: 8px; height: 8px; padding: 0; border-radius: var(--jn-radius-round); }
+.jn-badge--dot { min-width: 0; width: var(--jn-size-dot); height: var(--jn-size-dot); padding: 0; border-radius: var(--jn-radius-round); }

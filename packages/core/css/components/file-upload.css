@@ -18,7 +18,7 @@
   display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--jn-space-1) var(--jn-space-3);
   padding: var(--jn-space-2) 0; border-bottom: 1px solid var(--jn-color-line);
 }
-.jn-upload__name { font-weight: var(--jn-weight-bold); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jn-upload__name { font-weight: var(--jn-weight-bold); min-width: 0; overflow-wrap: anywhere; } /* long names wrap instead of being cut */
 .jn-upload__meta { font-size: var(--jn-text-s); color: var(--jn-color-quiet); }
 .jn-upload__file > [role="progressbar"] { grid-column: 1 / -1; }
 .jn-upload__error { grid-column: 1 / -1; margin: 0; font-size: var(--jn-text-s); color: var(--jn-color-error); }

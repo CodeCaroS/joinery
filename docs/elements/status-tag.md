@@ -67,7 +67,9 @@ Source files: [react](../../packages/react/src/StatusTag.jsx), [vue](../../packa
 - pairs with [ProgressLine](progress-line.md): The tag names the state of one item; the line shows progress of the whole set.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-quiet`, `--jn-color-accent`, `--jn-color-ink`, `--jn-color-error`, `--jn-color-ok`
+- uses foundation [Motion](motion.md) via `--jn-motion-loop`
 - uses foundation [Radius](radius.md) via `--jn-radius-s`, `--jn-radius-round`
+- uses foundation [Sizing](sizing.md) via `--jn-size-dot`
 - uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-2`
 - uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`, `--jn-leading-body`
 
@@ -85,7 +87,9 @@ Source files: [react](../../packages/react/src/StatusTag.jsx), [vue](../../packa
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
 | `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
 | `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-size-dot` | `8px` |
 | `--jn-radius-round` | `999px` |
+| `--jn-motion-loop` | `1200ms` |
 | `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
 | `--jn-color-ok` | plain #1e6b34 / #7fd69a, blue #2f6f5e / #a8dadc, contrast #206b38 / #7cd591, csv #206b38 / #7cd591, pencil #206b38 / #7cd591 |
 

@@ -68,7 +68,7 @@ Source files: [react](../../packages/react/src/ProgressLine.jsx), [vue](../../pa
 - is constrained by [Long lists](long-lists.md): While the next page loads, a line under the list, not a spinner.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-soft`, `--jn-color-accent`
-- uses foundation [Motion](motion.md) via `--jn-motion-slow`, `--jn-motion-ease`
+- uses foundation [Motion](motion.md) via `--jn-motion-slow`, `--jn-motion-ease`, `--jn-motion-loop`
 - uses foundation [Radius](radius.md) via `--jn-radius-round`
 - uses foundation [Sizing](sizing.md) via `--jn-size-line`
 
@@ -82,6 +82,7 @@ Source files: [react](../../packages/react/src/ProgressLine.jsx), [vue](../../pa
 | `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
 | `--jn-motion-slow` | `400ms` |
 | `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
+| `--jn-motion-loop` | `1200ms` |
 
 Component variables (set by the component, not tokens):
 

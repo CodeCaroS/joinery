@@ -80,7 +80,7 @@ Source files: [react](../../packages/react/src/NavRail.jsx), [vue](../../package
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-soft`, `--jn-color-accent`
 - uses foundation [Radius](radius.md) via `--jn-radius-l`, `--jn-radius-round`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target`
+- uses foundation [Sizing](sizing.md) via `--jn-size-rail`, `--jn-size-target`, `--jn-size-mark`
 - uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`
 - uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`, `--jn-text-m`
 
@@ -88,6 +88,7 @@ Source files: [react](../../packages/react/src/NavRail.jsx), [vue](../../package
 
 | Token | Value |
 |---|---|
+| `--jn-size-rail` | `88px` |
 | `--jn-space-2` | `8px` |
 | `--jn-space-1` | `4px` |
 | `--jn-size-target` | `44px` |
@@ -97,6 +98,7 @@ Source files: [react](../../packages/react/src/NavRail.jsx), [vue](../../package
 | `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
 | `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
 | `--jn-weight-bold` | `700` |
+| `--jn-size-mark` | `3px` |
 | `--jn-radius-round` | `999px` |
 | `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
 | `--jn-icon-size` | `1.25em` |

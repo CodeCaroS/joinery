@@ -66,13 +66,13 @@
       "name": "countText",
       "type": "string",
       "default": "\"Step {n} of {total}\"",
-      "description": "The count line; {n} and {total} are filled in, the current step's name follows."
+      "description": "The count line; {n} and {total} are filled in, the current step's name follows. Jinja's old name `count_text` still works and is deprecated."
     },
     {
       "name": "doneLabel",
       "type": "string",
       "default": "\"done\"",
-      "description": "Read after the name of each done step."
+      "description": "Read after the name of each done step. Jinja's old name `done_label` still works and is deprecated."
     }
   ],
   "states": [

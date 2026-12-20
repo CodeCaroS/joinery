@@ -3,7 +3,7 @@
 .jn-hold__fill {
   position: absolute; inset: 0; z-index: -1;
   background: color-mix(in srgb, var(--jn-color-error) 22%, transparent);
-  transform: scaleX(0); transform-origin: left;
+  transform: scaleX(0); transform-origin: left; /* right in right-to-left, below */
   transition: transform var(--jn-motion-fast) var(--jn-motion-ease);
 }
 .jn-hold[data-state="holding"] .jn-hold__fill {
@@ -11,6 +11,7 @@
   transition: transform var(--jn-hold-duration, var(--jn-motion-hold)) linear;
 }
 .jn-hold[data-state="done"] .jn-hold__fill { transform: scaleX(1); background: var(--jn-color-error); }
+.jn-hold__fill:dir(rtl) { transform-origin: right; }
 .jn-hold[data-state="done"] { color: var(--jn-color-paper); }
 /* The fill is information (how long is left), so it stays under reduced motion; only the easing goes. */
 @media (prefers-reduced-motion: reduce) {

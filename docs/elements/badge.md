@@ -72,6 +72,7 @@ Source files: [react](../../packages/react/src/Badge.jsx), [vue](../../packages/
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-on-accent`, `--jn-color-accent`
 - uses foundation [Radius](radius.md) via `--jn-radius-s`, `--jn-radius-round`
+- uses foundation [Sizing](sizing.md) via `--jn-size-dot`
 - uses foundation [Space](space.md) via `--jn-space-1`
 - uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`
 
@@ -85,6 +86,7 @@ Source files: [react](../../packages/react/src/Badge.jsx), [vue](../../packages/
 | `--jn-color-on-accent` | plain #ffffff / #121212, blue #ffffff / #ffffff, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
 | `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
 | `--jn-radius-s` | `3px` |
+| `--jn-size-dot` | `8px` |
 | `--jn-radius-round` | `999px` |
 
 ## Behavior

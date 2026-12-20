@@ -76,7 +76,7 @@ Source files: [react](../../packages/react/src/BottomBar.jsx), [vue](../../packa
 - uses foundation [Color](color.md) via `--jn-color-paper`, `--jn-color-line`, `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-accent`
 - uses foundation [Focus](focus.md) via `--jn-focus-width`
 - uses foundation [Radius](radius.md) via `--jn-radius-s`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-mark`
 - uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-2`, `--jn-space-3`
 - uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`, `--jn-text-m`
 
@@ -94,6 +94,7 @@ Source files: [react](../../packages/react/src/BottomBar.jsx), [vue](../../packa
 | `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
 | `--jn-weight-bold` | `700` |
 | `--jn-space-3` | `16px` |
+| `--jn-size-mark` | `3px` |
 | `--jn-radius-s` | `3px` |
 | `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
 | `--jn-focus-width` | `3px` |

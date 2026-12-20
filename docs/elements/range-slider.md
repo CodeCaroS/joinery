@@ -45,10 +45,10 @@ Source files: [react](../../packages/react/src/RangeSlider.jsx), [vue](../../pac
 | min | `number` | `0` | Lowest value. |
 | max | `number` | `100` | Highest value. |
 | step | `number` | `1` | Step for arrows and dragging. |
-| lowLabel | `string` | `"Minimum"` | Name of the low thumb. |
-| highLabel | `string` | `"Maximum"` | Name of the high thumb. |
+| lowLabel | `string` | `"Minimum"` | Name of the low thumb. Jinja's old name `low_label` still works and is deprecated. |
+| highLabel | `string` | `"Maximum"` | Name of the high thumb. Jinja's old name `high_label` still works and is deprecated. |
 | format | `string` | `"{value}"` | How a value reads, e.g. "{value} €"; shown below and used as aria-valuetext. |
-| toText | `string` | `"to"` | Joins low and high in the values line. |
+| toText | `string` | `"to"` | Joins low and high in the values line. Jinja's old name `to_text` still works and is deprecated. |
 
 ## Events
 

@@ -87,7 +87,7 @@ Source files: [react](../../packages/react/src/BottomSheet.jsx), [vue](../../pac
 - uses foundation [Color](color.md) via `--jn-color-edge`, `--jn-color-raised`, `--jn-color-ink`, `--jn-color-paper`, `--jn-color-line`, `--jn-color-soft`
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-enter`, `--jn-motion-slow`
 - uses foundation [Radius](radius.md) via `--jn-radius-l`, `--jn-radius-round`, `--jn-radius-m`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target`
+- uses foundation [Sizing](sizing.md) via `--jn-size-blur`, `--jn-size-target`
 - uses foundation [Space](space.md) via `--jn-space-3`, `--jn-space-4`, `--jn-space-6`, `--jn-space-2`, `--jn-space-5`, `--jn-space-1`
 - uses foundation [Typography](typography.md) via `--jn-text-l`, `--jn-leading-tight`
 
@@ -106,6 +106,7 @@ Source files: [react](../../packages/react/src/BottomSheet.jsx), [vue](../../pac
 | `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
 | `--jn-motion-enter` | `0.97` |
 | `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
+| `--jn-size-blur` | `6px` |
 | `--jn-space-2` | `8px` |
 | `--jn-text-l` | `1.375rem` |
 | `--jn-leading-tight` | `1.1` |

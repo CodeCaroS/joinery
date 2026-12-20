@@ -67,13 +67,13 @@
       "name": "lowLabel",
       "type": "string",
       "default": "\"Minimum\"",
-      "description": "Name of the low thumb."
+      "description": "Name of the low thumb. Jinja's old name `low_label` still works and is deprecated."
     },
     {
       "name": "highLabel",
       "type": "string",
       "default": "\"Maximum\"",
-      "description": "Name of the high thumb."
+      "description": "Name of the high thumb. Jinja's old name `high_label` still works and is deprecated."
     },
     {
       "name": "format",
@@ -85,7 +85,7 @@
       "name": "toText",
       "type": "string",
       "default": "\"to\"",
-      "description": "Joins low and high in the values line."
+      "description": "Joins low and high in the values line. Jinja's old name `to_text` still works and is deprecated."
     }
   ],
   "events": [

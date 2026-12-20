@@ -73,7 +73,7 @@ Source files: [react](../../packages/react/src/Disclosure.jsx), [vue](../../pack
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-line`
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-border`
 - uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`
 - uses foundation [Typography](typography.md) via `--jn-weight-bold`
 
@@ -85,6 +85,7 @@ Source files: [react](../../packages/react/src/Disclosure.jsx), [vue](../../pack
 | `--jn-space-2` | `8px` |
 | `--jn-size-target` | `44px` |
 | `--jn-weight-bold` | `700` |
+| `--jn-size-border` | `2px` |
 | `--jn-motion-fast` | `120ms` |
 | `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
 | `--jn-space-3` | `16px` |

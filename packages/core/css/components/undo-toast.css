@@ -6,7 +6,7 @@
 }
 .jn-toast__box {
   display: flex; align-items: center; gap: var(--jn-space-3); max-width: 32rem;
-  padding: var(--jn-space-1) var(--jn-space-1) var(--jn-space-1) var(--jn-space-4);
+  padding: var(--jn-space-1); padding-inline-start: var(--jn-space-4);
   border-radius: var(--jn-radius-l); background: var(--jn-color-ink); color: var(--jn-color-paper);
   box-shadow: 0 var(--jn-space-2) var(--jn-space-5) color-mix(in srgb, var(--jn-color-ink) 25%, transparent);
   pointer-events: auto;

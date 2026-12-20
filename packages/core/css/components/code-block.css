@@ -10,7 +10,7 @@
 .jn-code__bar {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--jn-space-2);
   min-height: var(--jn-size-target);
-  padding: var(--jn-space-1) var(--jn-space-2) var(--jn-space-1) var(--jn-space-3);
+  padding-block: var(--jn-space-1); padding-inline: var(--jn-space-3) var(--jn-space-2);
   border-bottom: 1px solid var(--jn-color-line);
   border-radius: max(0px, calc(var(--jn-radius-m) - 1px)) max(0px, calc(var(--jn-radius-m) - 1px)) 0 0;
   background: var(--jn-color-paper);

@@ -12,7 +12,7 @@ Short transitions on transform and opacity, one easing, and a reduced-motion bra
 
 | # | Check | Status | Why | Checked |
 |---|---|---|---|---|
-| 1 | Transitions on layout properties (left, top, width, height, margin, padding) or on all | limited | Only transform and opacity animate. Allowed in: `components/disclosure.css` (smooth height to auto, behind @supports). | yes, in CSS |
+| 1 | Transitions on layout properties (left, top, width, height, margin, padding), on filter or box-shadow, or on all | limited | Only transform and opacity animate. Allowed in: `components/disclosure.css` (smooth height to auto, behind @supports). | yes, in CSS |
 | 2 | Appearing from scale 0 | never | Appearing surfaces start at --jn-motion-enter. | yes, in CSS |
 | 3 | Keyframe animations | limited | Keyframes cannot turn around when interrupted, so state changes use transitions; keyframes are for loops and view transitions. Allowed in: `components/button.css` (loading line, a loop); `components/progress-line.css` (indeterminate line, a loop); `components/status-tag.css` (running dot, a loop); `motion.css` (directional slides for view transitions); `components/text-field.css` (shake on error, plays once); `surfaces.css` (masked edges, driven by scrolling, not by time). | yes, in CSS |
 | 4 | Motion without a reduced-motion branch | never | A file that animates or transitions anything also has a prefers-reduced-motion rule. Allowed in: `surfaces.css` (the mask follows the scroll position; nothing moves on its own). | yes, in CSS |
@@ -29,12 +29,12 @@ Short transitions on transform and opacity, one easing, and a reduced-motion bra
 - Height is animated only where nothing else works: Disclosure grows to height auto with interpolate-size inside @supports, and opens at once in browsers without it. ([lexikon-smooth-height](#source-lexikon-smooth-height), [mdn-interpolate-size](#source-mdn-interpolate-size))
 - Changing views goes through changeView() from behaviors/view.js: a view transition with feature detection, so the DOM changes at once without the API or under reduced motion. Each view-transition-name is unique on the page. ([lexikon-view-transitions](#source-lexikon-view-transitions), [mdn-view-transitions](#source-mdn-view-transitions))
 - Direction says where you went: forward slides the old view out to the left and the new one in from the right, back the opposite. A short distance with a fade, not a full-screen sweep. ([lexikon-directional-slides](#source-lexikon-directional-slides), [chrome-directional](#source-chrome-directional))
-- When an icon swaps in place (copy to check), cross-fade opacity and scale with a slight blur instead of a hard cut. No component swaps icons yet; this rule is for the first one that does. ([lexikon-blurred-icon-swaps](#source-lexikon-blurred-icon-swaps))
+- When an icon swaps in place (copy to check), cross-fade opacity and scale with a slight blur instead of a hard cut. No component swaps icons yet; this rule is for the first one that does. The blur is the one filter transition allowed: that file gets an allow entry in the transition check. ([lexikon-blurred-icon-swaps](#source-lexikon-blurred-icon-swaps))
 
 ## Relations
 
 - is constrained by [Carousel](carousel.md): No movement without a pause control.
-- used by [ActiveFilters](active-filters.md), [BottomSheet](bottom-sheet.md), [Button](button.md), [CodeBlock](code-block.md), [Combobox](combobox.md), [CommandMenu](command-menu.md), [ConfirmDialog](confirm-dialog.md), [CopyButton](copy-button.md), [Dialog](dialog.md), [Disclosure](disclosure.md), [Drawer](drawer.md), [FileUpload](file-upload.md), [FilterChips](filter-chips.md), [HoldButton](hold-button.md), [LoadMore](load-more.md), [Menu](menu.md), [Popover](popover.md), [ProgressLine](progress-line.md), [SegmentedControl](segmented-control.md), [Select](select.md), [TextField](text-field.md), [Toast](toast.md), [ToggleSwitch](toggle-switch.md), [Tooltip](tooltip.md), [UndoToast](undo-toast.md)
+- used by [ActiveFilters](active-filters.md), [BottomSheet](bottom-sheet.md), [Button](button.md), [CodeBlock](code-block.md), [Combobox](combobox.md), [CommandMenu](command-menu.md), [ConfirmDialog](confirm-dialog.md), [CopyButton](copy-button.md), [Dialog](dialog.md), [Disclosure](disclosure.md), [Drawer](drawer.md), [FileUpload](file-upload.md), [FilterChips](filter-chips.md), [HoldButton](hold-button.md), [LoadMore](load-more.md), [Menu](menu.md), [Popover](popover.md), [ProgressLine](progress-line.md), [SegmentedControl](segmented-control.md), [Select](select.md), [StatusTag](status-tag.md), [TextField](text-field.md), [Toast](toast.md), [ToggleSwitch](toggle-switch.md), [Tooltip](tooltip.md), [UndoToast](undo-toast.md)
 
 ## Tokens
 
