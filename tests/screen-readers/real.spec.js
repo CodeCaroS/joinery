@@ -39,12 +39,24 @@ for (const [id, n, words] of CASES) {
     await page.goto(`examples/${id}-${n}.html`, { waitUntil: "load" });
     await page.locator("main, body").first().waitFor();
     await screenReader.navigateToWebContent();
-    // A control counts as announced when one phrase holds its name and, for a control, its role.
-    const missing = phrases => names.filter(({ role, name }) => !phrases.some(p => p.includes(name.toLowerCase()) && (!role || SAYS[role].test(p))));
+    // If the reader landed outside the page (it says nothing, or the browser's own UI), put the focus on the
+    // page and try once more.
+    if (!(await screenReader.spokenPhraseLog()).some(p => p.trim())) {
+      await page.locator("body").click({ position: { x: 1, y: 1 } });
+      await screenReader.navigateToWebContent();
+    }
+    // A control counts as announced when one phrase holds its role and its name. In browse mode NVDA reads a
+    // field's visible label as the line before the field, so the name may also be the phrase just before it.
+    const missing = phrases => names.filter(({ role, name }) => {
+      const n = name.toLowerCase();
+      return !phrases.some((p, i) => role ? SAYS[role].test(p) && (p.includes(n) || phrases[i - 1]?.includes(n)) : p.includes(n));
+    });
     let phrases = [];
     for (let i = 0; i < STEPS && missing(phrases).length; i++) {
       await screenReader.next();
-      phrases = (await screenReader.spokenPhraseLog()).map(p => p.toLowerCase());
+      phrases = (await screenReader.spokenPhraseLog()).map(p => p.toLowerCase().trim()).filter(Boolean);
+      // Stuck on one element (a select in focus mode): moving on would only repeat it.
+      if (phrases.length > 3 && phrases.slice(-3).every(p => p === phrases.at(-1))) break;
     }
     const log = await screenReader.spokenPhraseLog();
     writeFileSync(new URL(`screen-reader-logs/${reader}-${id}-${n}.txt`, root), log.join("\n") + "\n");
