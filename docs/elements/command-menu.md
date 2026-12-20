@@ -59,6 +59,10 @@ Source files: [react](../../packages/react/src/CommandMenu.jsx), [vue](../../pac
 - **run**: With the command id, on Enter or a click. React: onRun, Vue: @run, Svelte: onrun. Close the menu and run it.
 - **close**: On Escape or close(). Keep your open state in sync here.
 
+## State
+
+`controlled`: Controlled: the app holds the value or open state and sets it from the events (v-model, bind:value).
+
 ## States
 
 `open`, `closed`, `no match`

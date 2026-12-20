@@ -3,6 +3,7 @@
   "kind": "component",
   "name": "RangeSlider",
   "status": "stable",
+  "state": "controlled",
   "model": "value",
   "summary": "Pick a rough value or a from-to range on one track: native range inputs, two thumbs that cannot pass each other, the values written out below.",
   "whenToUse": "Approximate values where quick setting matters more than the exact number: a price filter, a time window, a volume.",

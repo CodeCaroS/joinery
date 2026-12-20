@@ -1,7 +1,7 @@
 // Generates docs/ from the registry, the tokens and the CSS. Never edit docs/ by hand: change
 // registry/*.json, tokens/tokens.json or the CSS and run `npm run docs`.
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
-import { loadRegistry, FRAMEWORKS, CSS_DIR, exists, read_ } from "./registry-lib.mjs";
+import { loadRegistry, FRAMEWORKS, CSS_DIR, exists, read_, STATE_MEANING } from "./registry-lib.mjs";
 import { groupDescriptions, loadTokens, loadThemes } from "./tokens-lib.mjs";
 const themes = loadThemes();
 
@@ -48,6 +48,7 @@ for (const el of elements) {
     L.push("## Props", "", "| Name | Type | Default | Description |", "|---|---|---|---|",
       ...el.props.map(p => `| ${p.name} | \`${p.type}\` | ${p.default ? `\`${p.default}\`` : ""} | ${p.description} |`), "");
     if (el.events?.length) L.push("## Events", "", ...el.events.map(e => `- **${e.name}**: ${e.description}`), "");
+    if (el.state) L.push("## State", "", `\`${el.state}\`: ${STATE_MEANING[el.state]}`, "");
     if (el.states?.length) L.push("## States", "", el.states.map(s => `\`${s}\``).join(", "), "");
     L.push("## Accessibility", "", ...el.a11y.map(a => `- ${a}`), "");
   }

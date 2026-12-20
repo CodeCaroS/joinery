@@ -3,6 +3,7 @@
   "kind": "component",
   "name": "AppBar",
   "status": "stable",
+  "state": "none",
   "summary": "The page header: a skip link, the name linking home, the main navigation with the current page marked, and room for tools such as the ThemeSwitch.",
   "whenToUse": "At the top of every page of a site or web app with a few top-level destinations.",
   "whenNotToUse": "For more than about seven destinations (use a NavRail or a Drawer) or for actions on the current page (put those in the page).",

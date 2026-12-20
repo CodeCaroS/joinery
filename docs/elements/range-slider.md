@@ -54,6 +54,10 @@ Source files: [react](../../packages/react/src/RangeSlider.jsx), [vue](../../pac
 
 - **change**: A thumb moved; carries the new value in the shape of value. React: onChange, Vue: update:modelValue, Svelte: onchange, vanilla: joinery:change.
 
+## State
+
+`controlled`: Controlled: the app holds the value or open state and sets it from the events (v-model, bind:value).
+
 ## Accessibility
 
 - Native range inputs: role slider, arrow keys, Home, End and Page Up/Down come from the browser, and so does support in touch screen readers.

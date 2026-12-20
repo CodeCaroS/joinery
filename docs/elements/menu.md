@@ -59,6 +59,10 @@ Source files: [react](../../packages/react/src/Menu.jsx), [vue](../../packages/v
 
 - **select**: An item was picked; gets its value. React: onSelect, Vue: @select, Svelte: onselect, joinery.js: joinery:select.
 
+## State
+
+`own`: Holds its own state (open, copied, chosen theme) and reports changes; the app needs to do nothing.
+
 ## States
 
 `open`, `closed`, `item focused`, `item disabled`

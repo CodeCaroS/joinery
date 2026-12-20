@@ -49,6 +49,10 @@ Source files: [react](../../packages/react/src/Stepper.jsx), [vue](../../package
 | countText | `string` | `"Step {n} of {total}"` | The count line; {n} and {total} are filled in, the current step's name follows. |
 | doneLabel | `string` | `"done"` | Read after the name of each done step. |
 
+## State
+
+`none`: No state of its own: what it shows comes from its props.
+
 ## States
 
 `done`, `current`, `upcoming`

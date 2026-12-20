@@ -63,6 +63,10 @@ Source files: [react](../../packages/react/src/CodeBlock.jsx), [vue](../../packa
 
 - **copy**: After a successful copy, with the code. React: onCopy, Vue: @copy, Svelte: oncopy.
 
+## State
+
+`own`: Holds its own state (open, copied, chosen theme) and reports changes; the app needs to do nothing.
+
 ## States
 
 `idle`, `copied`, `failed`, `focus-visible`

@@ -3,6 +3,7 @@
   "kind": "component",
   "name": "SkipLink",
   "status": "stable",
+  "state": "none",
   "summary": "The first link on a page: hidden until a keyboard reaches it, then it jumps past the header to the main content.",
   "whenToUse": "Every page with a header or navigation before the main content. AppBar includes one.",
   "whenNotToUse": "As a way to hide other content, or several of them in a row: one link to the main content is enough.",

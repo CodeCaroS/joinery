@@ -3,6 +3,7 @@
   "kind": "component",
   "name": "ConsentBanner",
   "status": "stable",
+  "state": "own",
   "summary": "Asks before anything that tracks or stores on the device runs. Reject all and Accept all are equal buttons side by side; Choose shows one unchecked box per purpose.",
   "whenToUse": "Only when something not strictly necessary stores or reads information on the device: analytics, ads, embedded third-party players.",
   "whenNotToUse": "Strictly necessary storage (a session, the chosen theme) needs no banner. Best of all: no tracking, no banner.",

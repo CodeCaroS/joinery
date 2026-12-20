@@ -45,6 +45,10 @@ Source files: [react](../../packages/react/src/SegmentedControl.jsx), [vue](../.
 
 - **change**: With the new value. React: onChange, Vue: update:modelValue, Svelte: onchange.
 
+## State
+
+`controlled`: Controlled: the app holds the value or open state and sets it from the events (v-model, bind:value).
+
 ## States
 
 `aria-pressed`

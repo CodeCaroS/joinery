@@ -3,6 +3,7 @@
   "kind": "component",
   "name": "ToggleSwitch",
   "status": "stable",
+  "state": "controlled",
   "summary": "An on/off switch for a setting that applies at once. The label says what is on.",
   "whenToUse": "Settings with two opposite states that take effect immediately, without Save.",
   "whenNotToUse": "Choices sent later with a form: use a checkbox. More than two options: SegmentedControl or radio buttons.",

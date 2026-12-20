@@ -3,6 +3,7 @@
   "kind": "component",
   "name": "Pagination",
   "status": "stable",
+  "state": "controlled",
   "summary": "Previous, numbered pages with gaps, next. Links when pages have URLs, buttons otherwise.",
   "whenToUse": "Lists people search or compare in, where jumping to a page or coming back to one matters (offset pagination).",
   "whenNotToUse": "Feeds whose items change between loads: offsets shift and show doubles; use LoadMore with a cursor.",

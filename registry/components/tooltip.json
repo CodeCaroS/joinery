@@ -3,6 +3,7 @@
   "kind": "component",
   "name": "Tooltip",
   "status": "stable",
+  "state": "own",
   "summary": "A short label above its trigger, with the shortcut if there is one. The first waits, the following ones come at once.",
   "whenToUse": "Naming an icon-only button, or showing the shortcut of a toolbar action.",
   "whenNotToUse": "Anything the user needs to finish the task: touch screens have no hover. Long text, links or buttons inside: use a Disclosure or a Dialog.",

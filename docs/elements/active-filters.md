@@ -48,6 +48,10 @@ Source files: [react](../../packages/react/src/ActiveFilters.jsx), [vue](../../p
 - **remove**: The filter's id. React: onRemove, Vue: @remove, Svelte: onremove.
 - **clear**: Remove all. React: onClear, Vue: @clear, Svelte: onclear.
 
+## State
+
+`controlled`: Controlled: the app holds the value or open state and sets it from the events (v-model, bind:value).
+
 ## States
 
 `with filters`, `none (not rendered)`

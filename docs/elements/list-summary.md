@@ -42,6 +42,10 @@ Source files: [react](../../packages/react/src/ListSummary.jsx), [vue](../../pac
 | items | `{ count, label }[]` | `[]` | Counts in reading order. |
 | note | `string` |  | A remark at the end. |
 
+## State
+
+`none`: No state of its own: what it shows comes from its props.
+
 ## Accessibility
 
 - Plain text, not a live region: a line that changes every second would interrupt. Announce finished items with StatusMessage instead.

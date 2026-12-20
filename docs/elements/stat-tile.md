@@ -44,6 +44,10 @@ Source files: [react](../../packages/react/src/StatTile.jsx), [vue](../../packag
 | compare | `string` |  | Required: the comparison. |
 | flag | `boolean` | `false` | Marks the one tile that needs attention. |
 
+## State
+
+`none`: No state of its own: what it shows comes from its props.
+
 ## States
 
 `flag`

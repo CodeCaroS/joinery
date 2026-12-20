@@ -3,6 +3,7 @@
   "kind": "component",
   "name": "Drawer",
   "status": "stable",
+  "state": "controlled",
   "summary": "A modal navigation drawer on <dialog>, sliding in from the inline start edge. A click beside it, Escape or its close button closes it.",
   "whenToUse": "Many destinations, or areas used rarely, that need not be visible all the time.",
   "whenNotToUse": "The two or three most important destinations: they belong in a NavRail or BottomBar, visible. A drawer that stays open beside the content is a layout column with a NavRail, not this.",

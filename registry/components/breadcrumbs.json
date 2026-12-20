@@ -3,6 +3,7 @@
   "kind": "component",
   "name": "Breadcrumbs",
   "status": "stable",
+  "state": "none",
   "summary": "The path from home to the current page in the hierarchy, as a line of links ending in the current page as text.",
   "whenToUse": "Sites with three or more levels, under the main navigation.",
   "whenNotToUse": "Flat (one or two levels) or linear sites. Never as a history of visited pages.",

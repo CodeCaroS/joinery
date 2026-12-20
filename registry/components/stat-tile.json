@@ -3,6 +3,7 @@
   "kind": "component",
   "name": "StatTile",
   "status": "stable",
+  "state": "none",
   "summary": "One number with its label and a comparison, without a box around it. Only the outlier is flagged.",
   "whenToUse": "Dashboards and summaries, for numbers that change a decision.",
   "whenNotToUse": "Numbers nobody acts on: leave the tile out.",

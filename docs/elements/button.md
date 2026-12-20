@@ -48,6 +48,10 @@ Source files: [react](../../packages/react/src/Button.jsx), [vue](../../packages
 
 - **click**: Not fired while disabled or loading.
 
+## State
+
+`none`: No state of its own: what it shows comes from its props.
+
 ## States
 
 `hover`, `focus-visible`, `aria-disabled`, `aria-busy`

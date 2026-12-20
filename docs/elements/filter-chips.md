@@ -53,6 +53,10 @@ Source files: [react](../../packages/react/src/FilterChips.jsx), [vue](../../pac
 
 - **change**: The new array of values, in the order of the options.
 
+## State
+
+`controlled`: Controlled: the app holds the value or open state and sets it from the events (v-model, bind:value).
+
 ## States
 
 `off`, `on`, `folded`, `expanded`

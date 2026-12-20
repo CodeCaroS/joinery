@@ -46,6 +46,10 @@ Source files: [react](../../packages/react/src/Toast.jsx), [vue](../../packages/
 
 - **expire**: The time is up; set open to false. React: onExpire, Vue: @expire, Svelte: onexpire.
 
+## State
+
+`controlled`: Controlled: the app holds the value or open state and sets it from the events (v-model, bind:value).
+
 ## States
 
 `open`, `closed`

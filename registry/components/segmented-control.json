@@ -1,29 +1,89 @@
 {
-  "id": "segmented-control", "kind": "component", "name": "SegmentedControl", "status": "stable",
+  "id": "segmented-control",
+  "kind": "component",
+  "name": "SegmentedControl",
+  "status": "stable",
+  "state": "controlled",
   "summary": "Two to five mutually exclusive options, all visible, one pressed.",
   "whenToUse": "Switching a view or a setting that applies at once: theme, list or grid, day or week.",
   "whenNotToUse": "More than five options (use a select), or choices inside a form that is submitted later (use radio buttons).",
-  "css": ["components/segmented-control.css"],
+  "css": [
+    "components/segmented-control.css"
+  ],
   "model": "value",
   "anatomy": [
-    { "part": "jn-segmented", "role": "role=group with an aria-label naming the choice." },
-    { "part": "jn-segmented__option", "role": "A toggle button with aria-pressed." }
+    {
+      "part": "jn-segmented",
+      "role": "role=group with an aria-label naming the choice."
+    },
+    {
+      "part": "jn-segmented__option",
+      "role": "A toggle button with aria-pressed."
+    }
   ],
   "props": [
-    { "name": "label", "type": "string", "description": "Names the group for screen readers, e.g. \"Theme\"." },
-    { "name": "options", "type": "{ value, label }[]", "description": "The choices." },
-    { "name": "value", "type": "string | number", "description": "The pressed option. React: value + onChange, Vue: v-model, Svelte: bind:value." }
+    {
+      "name": "label",
+      "type": "string",
+      "description": "Names the group for screen readers, e.g. \"Theme\"."
+    },
+    {
+      "name": "options",
+      "type": "{ value, label }[]",
+      "description": "The choices."
+    },
+    {
+      "name": "value",
+      "type": "string | number",
+      "description": "The pressed option. React: value + onChange, Vue: v-model, Svelte: bind:value."
+    }
   ],
-  "events": [{ "name": "change", "description": "With the new value. React: onChange, Vue: update:modelValue, Svelte: onchange." }],
-  "states": ["aria-pressed"],
-  "a11y": ["Toggle buttons with aria-pressed, as in the APG button pattern.", "The pressed option is also bold, not only filled."],
+  "events": [
+    {
+      "name": "change",
+      "description": "With the new value. React: onChange, Vue: update:modelValue, Svelte: onchange."
+    }
+  ],
+  "states": [
+    "aria-pressed"
+  ],
+  "a11y": [
+    "Toggle buttons with aria-pressed, as in the APG button pattern.",
+    "The pressed option is also bold, not only filled."
+  ],
   "rules": [
-    { "text": "Toggle buttons expose their state with aria-pressed.", "sources": ["apg-button"] },
-    { "text": "The theme switch in unsaid is a segmented control with plain and blue.", "sources": ["unsaid-ui"] }
+    {
+      "text": "Toggle buttons expose their state with aria-pressed.",
+      "sources": [
+        "apg-button"
+      ]
+    },
+    {
+      "text": "The theme switch in unsaid is a segmented control with plain and blue.",
+      "sources": [
+        "unsaid-ui"
+      ]
+    }
   ],
   "relations": [],
   "examples": [
-    { "name": "Theme switch", "props": { "label": "Theme", "value": "plain", "options": [{ "value": "plain", "label": "plain" }, { "value": "blue", "label": "blue" }] },
-      "html": "<div class=\"jn-segmented\" role=\"group\" aria-label=\"Theme\"><button type=\"button\" class=\"jn-segmented__option\" data-value=\"plain\" aria-pressed=\"true\">plain</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"blue\" aria-pressed=\"false\">blue</button></div>" }
+    {
+      "name": "Theme switch",
+      "props": {
+        "label": "Theme",
+        "value": "plain",
+        "options": [
+          {
+            "value": "plain",
+            "label": "plain"
+          },
+          {
+            "value": "blue",
+            "label": "blue"
+          }
+        ]
+      },
+      "html": "<div class=\"jn-segmented\" role=\"group\" aria-label=\"Theme\"><button type=\"button\" class=\"jn-segmented__option\" data-value=\"plain\" aria-pressed=\"true\">plain</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"blue\" aria-pressed=\"false\">blue</button></div>"
+    }
   ]
 }

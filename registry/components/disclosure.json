@@ -3,6 +3,7 @@
   "kind": "component",
   "name": "Disclosure",
   "status": "stable",
+  "state": "both",
   "summary": "Native details and summary: a heading that opens the content below it.",
   "whenToUse": "Secondary content most people don't need first: settings, explanations, raw output.",
   "whenNotToUse": "Content everyone needs; hiding it only adds a click.",
@@ -39,6 +40,12 @@
       "name": "name",
       "type": "string",
       "description": "Same name on several = exclusive accordion."
+    }
+  ],
+  "events": [
+    {
+      "name": "toggle",
+      "description": "Opened or closed, by the user or the app; gets true when open. React: onToggle, Vue: @toggle, Svelte: ontoggle (or bind:open), joinery.js: joinery:toggle."
     }
   ],
   "states": [

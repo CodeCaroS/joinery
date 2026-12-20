@@ -55,6 +55,10 @@ Source files: [react](../../packages/react/src/Drawer.jsx), [vue](../../packages
 
 - **close**: On the close button, Escape or a click beside it. Keep your open state in sync here, and close it when the route changes. React: onClose, Vue: @close, Svelte: onclose.
 
+## State
+
+`controlled`: Controlled: the app holds the value or open state and sets it from the events (v-model, bind:value).
+
 ## States
 
 `open`, `closed`

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.31.0
+
+API checks (closes #98).
+
+- `tests/api.test.js` reads props, defaults and events from the React, Vue, Svelte and Jinja sources (`scripts/api-lib.mjs`). It fails when a prop exists in one framework only, when a default differs, when the registry states another default, or when an event is missing in one integration or in `enhance.js`. Meant differences are listed with their reason.
+- Every component now says who holds its state: the registry field `state` is `none`, `own`, `controlled` or `both`, and each component page explains it.
+- `npm run check` enforces CSS isolation: every selector in a component file starts at a `.jn-` class, or at `:root` only to react to a component or a theme.
+- ThemeSwitch: the registry now states the default `storageKey`.
+- Disclosure reports `toggle` (open or not) in all four integrations, so an app can follow it: React `onToggle`, Vue `@toggle`, Svelte `ontoggle` (or `bind:open`), `joinery:toggle`.
+
 ## 0.30.0
 
 Combobox, and two Claude Code subagents (closes #114, #126).

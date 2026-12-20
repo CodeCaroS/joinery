@@ -3,6 +3,7 @@
   "kind": "component",
   "name": "ThemeSwitch",
   "status": "stable",
+  "state": "own",
   "summary": "Light, dark or the system's setting, and the theme: applied to the page at once and remembered.",
   "whenToUse": "Once per product, in the settings or the footer, wherever someone looks for how the app looks.",
   "whenNotToUse": "Per screen or per section. Color mode is a setting of the whole app, not of a view.",
@@ -29,7 +30,8 @@
     {
       "name": "storageKey",
       "type": "string",
-      "description": "The localStorage key. Default joinery-theme; theme-boot.js reads the same key (data-key on its script tag)."
+      "description": "The localStorage key. Default joinery-theme; theme-boot.js reads the same key (data-key on its script tag).",
+      "default": "\"joinery-theme\""
     }
   ],
   "events": [

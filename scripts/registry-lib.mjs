@@ -83,3 +83,11 @@ export function loadRegistry() {
 }
 
 export const read_ = read;
+
+// Who holds a component's state (the registry field "state").
+export const STATE_MEANING = {
+  none: "No state of its own: what it shows comes from its props.",
+  own: "Holds its own state (open, copied, chosen theme) and reports changes; the app needs to do nothing.",
+  controlled: "Controlled: the app holds the value or open state and sets it from the events (v-model, bind:value).",
+  both: "Works on its own, and the app can also set the state through a prop and hear the changes.",
+};

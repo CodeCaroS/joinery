@@ -51,6 +51,10 @@ Source files: [react](../../packages/react/src/Select.jsx), [vue](../../packages
 
 - **change**: The new value. React: onChange(value), Vue: update:modelValue, Svelte: onchange(value).
 
+## State
+
+`controlled`: Controlled: the app holds the value or open state and sets it from the events (v-model, bind:value).
+
 ## States
 
 `default`, `invalid`

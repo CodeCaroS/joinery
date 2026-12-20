@@ -39,6 +39,10 @@ Source files: [react](../../packages/react/src/StatusTag.jsx), [vue](../../packa
 | state | `"neutral" | "running" | "failed" | "ok"` | `"neutral"` | Sets the color and, for running, the dot. |
 | children / default slot | `content` |  | The state word. Always present. |
 
+## State
+
+`none`: No state of its own: what it shows comes from its props.
+
 ## States
 
 `neutral`, `running`, `failed`, `ok`

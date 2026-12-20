@@ -48,6 +48,10 @@ Source files: [react](../../packages/react/src/CopyButton.jsx), [vue](../../pack
 
 - **copy**: After a successful copy, with the value. React: onCopy, Vue: @copy, Svelte: oncopy.
 
+## State
+
+`own`: Holds its own state (open, copied, chosen theme) and reports changes; the app needs to do nothing.
+
 ## States
 
 `idle`, `copied`, `failed`

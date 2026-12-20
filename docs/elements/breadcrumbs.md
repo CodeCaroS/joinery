@@ -43,6 +43,10 @@ Source files: [react](../../packages/react/src/Breadcrumbs.jsx), [vue](../../pac
 | label | `string` | `"Breadcrumb"` | Names the navigation. |
 | items | `{ href, label }[]` |  | From home to the current page; the last item is the current page and needs no href. |
 
+## State
+
+`none`: No state of its own: what it shows comes from its props.
+
 ## States
 
 `hover`, `focus-visible`, `compact`

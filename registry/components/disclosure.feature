@@ -13,6 +13,7 @@ Feature: Disclosure
     Then the disclosure "What is read" is open
     When I click the summary "What is read"
     Then the disclosure "What is read" is closed
+    And "toggle" is reported with false
 
   Scenario: Enter on the summary opens it
     When I focus the summary "What is read"

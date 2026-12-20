@@ -3,6 +3,7 @@
   "kind": "component",
   "name": "CodeBlock",
   "status": "stable",
+  "state": "own",
   "summary": "Shown code with its name and a copy button in a bar on top, as one box: highlighted by language, line by line with optional line numbers, always the full width, scrolling inside the box.",
   "whenToUse": "Code people read or paste: snippets in docs, generated CSS, a command to run.",
   "whenNotToUse": "A short value in running text (use <code>), or a single value to copy without reading it (use CopyButton).",

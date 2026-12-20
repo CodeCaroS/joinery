@@ -3,6 +3,7 @@
   "kind": "component",
   "name": "NavRail",
   "status": "stable",
+  "state": "none",
   "summary": "A narrow vertical column of three to seven top-level destinations, each with a visible label.",
   "whenToUse": "Apps with a handful of main sections on tablet and desktop widths.",
   "whenNotToUse": "More than seven destinations or deep trees: use a full sidebar with at most two levels. Phones: use a bottom bar in the thumb zone.",

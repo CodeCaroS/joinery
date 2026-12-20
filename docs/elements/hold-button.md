@@ -47,6 +47,10 @@ Source files: [react](../../packages/react/src/HoldButton.jsx), [vue](../../pack
 
 - **confirm**: Fires once, after the full hold. React: onConfirm, Vue: @confirm, Svelte: onconfirm.
 
+## State
+
+`own`: Holds its own state (open, copied, chosen theme) and reports changes; the app needs to do nothing.
+
 ## States
 
 `idle`, `holding`, `done`

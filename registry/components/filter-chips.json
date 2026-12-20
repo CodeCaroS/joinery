@@ -3,6 +3,7 @@
   "kind": "component",
   "name": "FilterChips",
   "status": "stable",
+  "state": "controlled",
   "summary": "Toggle buttons that narrow a list, one per option, with an optional count. Square-cornered, and a pressed chip carries a check mark.",
   "whenToUse": "Narrowing a collection by tags or categories, several at once, with the choice visible.",
   "whenNotToUse": "One choice out of a few (SegmentedControl or Select), main actions (Button), status (StatusTag) or decoration (anti-pattern 1).",

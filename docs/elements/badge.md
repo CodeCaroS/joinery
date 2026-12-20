@@ -43,6 +43,10 @@ Source files: [react](../../packages/react/src/Badge.jsx), [vue](../../packages/
 | label | `string` |  | What the count means, read after it: "unread". For a dot, what is new: "new". |
 | dot | `boolean` | `false` | With no count: show a dot instead of nothing. |
 
+## State
+
+`none`: No state of its own: what it shows comes from its props.
+
 ## States
 
 `count`, `capped`, `dot`, `hidden at 0`

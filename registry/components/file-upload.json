@@ -3,6 +3,7 @@
   "kind": "component",
   "name": "FileUpload",
   "status": "stable",
+  "state": "controlled",
   "summary": "A drop zone that is also the file button, and one row per file with its own state, progress and error.",
   "whenToUse": "Adding one or more files to a job: videos to a queue, attachments to a form.",
   "whenNotToUse": "A single small file inside a long form, where a plain file field next to the other fields is clearer.",

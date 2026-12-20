@@ -3,6 +3,7 @@
   "kind": "component",
   "name": "Badge",
   "status": "stable",
+  "state": "none",
   "summary": "A count or a dot inside another element, e.g. unread messages on a navigation item. The number is capped on screen; the full count is read as part of the element's name.",
   "whenToUse": "Something needs attention, but not right now: new messages, updates, open tasks on a destination.",
   "whenNotToUse": "Urgent errors that need an answer (show a message inline), status of a running job (StatusTag), or on many elements at once: people stop noticing.",
