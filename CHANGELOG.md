@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.34.0
+
+Typed design tokens (closes #123).
+
+- `tokens/tokens.json` gives every token a `$type` (on the group, or on the token in the mixed groups icon and motion), as the Design Tokens Format Module 2025.10 defines them: color, dimension, fontFamily, fontWeight, duration, cubicBezier, number.
+- `npm run docs` writes `packages/core/design/<theme>/light.tokens.json` and `dark.tokens.json`: one valid 2025.10 file per theme and scheme, with colors as sRGB objects (hex fallback, alpha where the theme has one), sizes and durations as value and unit, and the custom property each token becomes in `$extensions`. Style Dictionary, Terrazzo or a Figma variables import can read them. The Python wheel ships them next to DESIGN.md.
+- Left out and named in each file's description: `icon-size` (1.25em; the format allows only px and rem) and colors a theme sets to `transparent`.
+- `tests/dtcg.test.js` validates every file against the format's rules, checks that only those tokens are left out, and fails when a checked-in file is out of date.
+
 ## 0.32.0
 
 Agent-readable joinery (closes #122).
