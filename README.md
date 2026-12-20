@@ -16,6 +16,7 @@ A design system you can come back to: every element, every rule and every relati
 | Components | [`packages/react`](packages/react/src/), [`packages/vue`](packages/vue/src/), [`packages/svelte`](packages/svelte/src/), [`packages/python`](packages/python/) | Thin wrappers that render the same HTML; Jinja macros plus `behaviors/auto.js` for server-rendered pages. |
 | Registry | [`registry/`](registry/) | One JSON file per foundation, component and pattern: purpose, anatomy, props, accessibility, rules with sources, relations, examples. |
 | Behavior | [`registry/components/*.feature`](registry/components/) | What each component does, in Gherkin (Given/When/Then). The same scenarios run as tests in React, Vue, Svelte and Jinja. |
+| Agents | [`DESIGN.md`](DESIGN.md), [`skills/joinery/`](skills/joinery/SKILL.md) | Generated [DESIGN.md](https://github.com/google-labs-code/design.md) per theme (also in `@codecaros/joinery-core/design/<theme>/DESIGN.md`): copy it to your project root so design skills keep joinery's tokens instead of inventing a look. The `joinery` agent skill tells an agent which component fits which job. |
 | Docs | [`docs/`](docs/README.md) | Generated from the registry: a page per element, the [relation map](docs/relations.md), [token tables](docs/tokens.md), [`graph.json`](docs/graph.json) for tools and agents, and a [gallery](docs/gallery.html). |
 
 ## The elements

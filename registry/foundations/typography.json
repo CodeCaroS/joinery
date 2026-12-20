@@ -11,7 +11,7 @@
   ],
   "rules": [
     {
-      "text": "No serif display face. Headings are heavy system sans with slightly negative letter spacing.",
+      "text": "No serif display face. Headings are heavy system sans in the font's own letter spacing.",
       "sources": [
         "unsaid-ui"
       ]

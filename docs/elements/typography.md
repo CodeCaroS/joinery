@@ -8,7 +8,7 @@ The system sans at four sizes in rem and four weights. Hierarchy comes from weig
 
 ## Rules
 
-- No serif display face. Headings are heavy system sans with slightly negative letter spacing. ([unsaid-ui](#source-unsaid-ui))
+- No serif display face. Headings are heavy system sans in the font's own letter spacing. ([unsaid-ui](#source-unsaid-ui))
 - Form controls never go below 1rem (16px by default), or iOS Safari zooms in on focus. ([lead-ania-kubow](#source-lead-ania-kubow))
 - Sizes are rem, so text follows the reader's font size setting, not only zoom; text can be enlarged to 200 % without losing content. ([lexikon-web-typography](#source-lexikon-web-typography), [wcag-resize-text](#source-wcag-resize-text))
 - Nothing breaks when readers set line height 1.5, paragraph spacing 2, letter spacing 0.12 and word spacing 0.16 times the font size: no fixed heights on boxes that hold text, min-height instead. ([lexikon-web-typography](#source-lexikon-web-typography), [wcag-text-spacing](#source-wcag-text-spacing))

@@ -3,6 +3,7 @@
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { loadRegistry, FRAMEWORKS, CSS_DIR, exists, read_, STATE_MEANING } from "./registry-lib.mjs";
 import { groupDescriptions, loadTokens, loadThemes } from "./tokens-lib.mjs";
+import { designMd } from "./design-md.mjs";
 const themes = loadThemes();
 
 const reg = loadRegistry();
@@ -170,6 +171,19 @@ writeFileSync(new URL("README.md", out), header + I.join("\n"));
   const next = text.replace(/<!-- elements:start -->[\s\S]*?<!-- elements:end -->/,
     `<!-- elements:start -->\n${list}\n\nEach has a page with live previews on [the docs site](https://codecaros.github.io/joinery/).\n<!-- elements:end -->`);
   if (next !== text) writeFileSync(readme, next);
+}
+
+// DESIGN.md for agents and design skills: the plain theme at the root, every theme in the core package.
+{
+  const version = JSON.parse(read_("package.json")).version;
+  const dir = new URL("../packages/core/design/", import.meta.url);
+  rmSync(dir, { recursive: true, force: true });
+  for (const th of themes) {
+    const text = designMd(th, reg, loadTokens(), version);
+    mkdirSync(new URL(`${th.name}/`, dir), { recursive: true });
+    writeFileSync(new URL(`${th.name}/DESIGN.md`, dir), text);
+    if (th.name === "plain") writeFileSync(new URL("../DESIGN.md", import.meta.url), text);
+  }
 }
 
 // Machine-readable graph for agents and tools.
