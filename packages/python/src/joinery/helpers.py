@@ -328,3 +328,19 @@ def sort_rows(rows, column=None, direction=None):
 
 def find_column(columns, key):
     return next((c for c in columns if c.get("key") == key), None)
+
+
+def renamed(kwargs, old, value, default):
+    """A deprecated snake_case prop name: its value counts only when the new name was left at its default.
+    Warns once per call site (DeprecationWarning)."""
+    if old not in kwargs:
+        return value
+    import warnings
+    warnings.warn(f"joinery: the Jinja prop {old!r} is deprecated, use its camelCase name", DeprecationWarning, stacklevel=2)
+    return kwargs[old] if value == default else value
+
+
+def without(kwargs, *names):
+    """kwargs without the given names, as a new dict (kwargs itself is left alone)."""
+    return {k: v for k, v in kwargs.items() if k not in names}
+

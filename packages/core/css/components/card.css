@@ -15,7 +15,7 @@
 .jn-card__empty { position: absolute; inset: 0; display: grid; place-items: center; font-size: var(--jn-text-s); color: var(--jn-color-quiet); }
 .jn-card__duration {
   position: absolute; inset-block-end: var(--jn-space-1); inset-inline-end: var(--jn-space-1);
-  padding: 1px var(--jn-space-1); font-size: var(--jn-text-s); font-weight: var(--jn-weight-bold); font-variant-numeric: tabular-nums;
+  padding: calc(var(--jn-space-1) / 4) var(--jn-space-1); font-size: var(--jn-text-s); font-weight: var(--jn-weight-bold); font-variant-numeric: tabular-nums;
   color: var(--jn-color-paper); background: var(--jn-color-ink); border-radius: var(--jn-radius-s);
 }
 .jn-card__title { margin: 0; font-size: var(--jn-text-m); line-height: var(--jn-leading-tight); overflow-wrap: anywhere; }

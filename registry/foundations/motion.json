@@ -78,7 +78,7 @@
       ]
     },
     {
-      "text": "When an icon swaps in place (copy to check), cross-fade opacity and scale with a slight blur instead of a hard cut. No component swaps icons yet; this rule is for the first one that does.",
+      "text": "When an icon swaps in place (copy to check), cross-fade opacity and scale with a slight blur instead of a hard cut. No component swaps icons yet; this rule is for the first one that does. The blur is the one filter transition allowed: that file gets an allow entry in the transition check.",
       "sources": [
         "lexikon-blurred-icon-swaps"
       ]
@@ -88,10 +88,10 @@
     {
       "id": "layout-transition",
       "number": 1,
-      "text": "Transitions on layout properties (left, top, width, height, margin, padding) or on all",
+      "text": "Transitions on layout properties (left, top, width, height, margin, padding), on filter or box-shadow, or on all",
       "status": "limited",
       "reason": "Only transform and opacity animate.",
-      "css": "transition(-property)?:[^;]*\\b(all|left|top|right|bottom|width|height|(min-|max-)?(inline|block)-size|margin|padding)\\b",
+      "css": "transition(-property)?:[^;]*\\b(all|left|top|right|bottom|width|height|(min-|max-)?(inline|block)-size|margin|padding|(backdrop-)?filter|box-shadow)\\b",
       "allow": [
         {
           "file": "components/disclosure.css",

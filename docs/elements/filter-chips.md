@@ -85,7 +85,7 @@ Source files: [react](../../packages/react/src/FilterChips.jsx), [vue](../../pac
 - uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`, `--jn-color-error`, `--jn-color-quiet`
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`, `--jn-motion-press`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`, `--jn-radius-s`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-target-min`, `--jn-size-line`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-border`, `--jn-size-target-min`, `--jn-size-line`
 - uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-1`
 - uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-weight-regular`, `--jn-text-s`, `--jn-leading-tight`
 
@@ -97,6 +97,7 @@ Source files: [react](../../packages/react/src/FilterChips.jsx), [vue](../../pac
 | `--jn-size-target` | `44px` |
 | `--jn-space-3` | `16px` |
 | `--jn-weight-bold` | `700` |
+| `--jn-size-border` | `2px` |
 | `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
 | `--jn-radius-m` | `6px` |
 | `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |

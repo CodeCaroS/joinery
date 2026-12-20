@@ -37,3 +37,5 @@
 .jn-combobox__x::before { content: "×" / ""; font-weight: var(--jn-weight-bold); }
 .jn-combobox__input[aria-expanded="true"] { border-color: var(--jn-color-ink); }
 .jn-combobox__status { margin: 0; }
+/* Right to left: the edge sits on the right. */
+.jn-combobox__option[data-active]:dir(rtl) { box-shadow: inset calc(var(--jn-size-line) * -1) 0 var(--jn-color-accent); }

@@ -1,7 +1,7 @@
 ---
 version: "alpha"
 name: "joinery pencil"
-description: "joinery 0.35.0, theme pencil: Graphite on white and the salmon red of a carpenter's pencil mark, the mark on the workpiece that joinery is named after. Rounded system font where there is one."
+description: "joinery 0.36.0, theme pencil: Graphite on white and the salmon red of a carpenter's pencil mark, the mark on the workpiece that joinery is named after. Rounded system font where there is one."
 colors:
   primary: "#24262b"
   tertiary: "#ffc9bd"
@@ -230,7 +230,7 @@ Short transitions on transform and opacity, one easing, and a reduced-motion bra
 - Height is animated only where nothing else works: Disclosure grows to height auto with interpolate-size inside @supports, and opens at once in browsers without it.
 - Changing views goes through changeView() from behaviors/view.js: a view transition with feature detection, so the DOM changes at once without the API or under reduced motion. Each view-transition-name is unique on the page.
 - Direction says where you went: forward slides the old view out to the left and the new one in from the right, back the opposite. A short distance with a fade, not a full-screen sweep.
-- When an icon swaps in place (copy to check), cross-fade opacity and scale with a slight blur instead of a hard cut. No component swaps icons yet; this rule is for the first one that does.
+- When an icon swaps in place (copy to check), cross-fade opacity and scale with a slight blur instead of a hard cut. No component swaps icons yet; this rule is for the first one that does. The blur is the one filter transition allowed: that file gets an allow entry in the transition check.
 
 ## Voice & Content Strategy
 

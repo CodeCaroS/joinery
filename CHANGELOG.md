@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.36.0
+
+CSS side of the critic's audit (closes #140).
+
+### Breaking (visible)
+
+- CommandMenu and Menu labels and FileUpload file names wrap instead of being cut with "…", so long ones make their row taller. Migration: none needed; if a fixed-height layout depends on one line, shorten the texts.
+- StatusTag's live dot pulses at `--jn-motion-loop` (1.2 s, was 1.4 s).
+- A Timeline block widens to its whole label while hovered or focused and then sits above its neighbors.
+- Button's hover change is instant (no `filter` transition).
+
+### Changed
+
+- Motion: Button no longer transitions `filter` (only `scale` moves); the motion check now also catches transitions on `filter`, `backdrop-filter` and `box-shadow`.
+- ActiveFilters' remove button is a full 24 px high (WCAG 2.5.8), it was 22.
+- No more cut-off text that can't be read: CommandMenu and Menu labels and FileUpload names wrap; a short Timeline block widens to its whole label on hover and focus.
+- New tokens instead of one-off values: `--jn-size-border` (2px), `--jn-size-mark` (3px edge of the current item), `--jn-size-dot` (8px), `--jn-size-rail` (88px), `--jn-size-blur` (6px), `--jn-motion-loop` (1200ms). Used by Badge, BottomBar, Button, Card, Dialog, Disclosure, Drawer, Mark, NavRail, ProgressLine, StatusTag and Timeline. StatusTag's live dot now pulses at `--jn-motion-loop` (was 1.4s).
+- Right to left: Button's busy line, CodeBlock's bar, Combobox, CommandMenu and Menu active edges, Disclosure's chevron, HoldButton's fill, Mark's edge, NavRail, ProgressLine's fill, Timeline ticks and UndoToast use logical properties or a `:dir(rtl)` variant.
+- Jinja prop names are the registry's camelCase names everywhere, as the Python README said (GUIDELINES said snake_case). RangeSlider's `low_label`, `high_label`, `to_text` and Stepper's `count_text`, `done_label` become `lowLabel`, `highLabel`, `toText`, `countText`, `doneLabel`. The old names still work and are deprecated.
+
 ## 0.35.0
 
 Fixes from the critic's audit of the components: focus, announcements and parity (closes #139).

@@ -41,7 +41,7 @@
 .jn-drawer__item:hover { color: var(--jn-color-ink); background: var(--jn-color-soft); }
 .jn-drawer__item[aria-current="page"] { color: var(--jn-color-ink); font-weight: var(--jn-weight-bold); background: var(--jn-color-soft); }
 .jn-drawer__item[aria-current="page"]::before {
-  content: ""; position: absolute; inset-block: var(--jn-space-2); inset-inline-start: 0; width: 3px;
+  content: ""; position: absolute; inset-block: var(--jn-space-2); inset-inline-start: 0; inline-size: var(--jn-size-mark);
   border-radius: var(--jn-radius-round); background: var(--jn-color-accent);
 }
 .jn-drawer__footer { margin-top: var(--jn-space-4); padding-top: var(--jn-space-3); border-top: 1px solid var(--jn-color-line); }

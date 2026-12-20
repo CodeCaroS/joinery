@@ -890,7 +890,7 @@
           ]
         },
         {
-          "text": "When an icon swaps in place (copy to check), cross-fade opacity and scale with a slight blur instead of a hard cut. No component swaps icons yet; this rule is for the first one that does.",
+          "text": "When an icon swaps in place (copy to check), cross-fade opacity and scale with a slight blur instead of a hard cut. No component swaps icons yet; this rule is for the first one that does. The blur is the one filter transition allowed: that file gets an allow entry in the transition check.",
           "sources": [
             "lexikon-blurred-icon-swaps"
           ]
@@ -900,10 +900,10 @@
         {
           "id": "layout-transition",
           "number": 1,
-          "text": "Transitions on layout properties (left, top, width, height, margin, padding) or on all",
+          "text": "Transitions on layout properties (left, top, width, height, margin, padding), on filter or box-shadow, or on all",
           "status": "limited",
           "reason": "Only transform and opacity animate.",
-          "css": "transition(-property)?:[^;]*\\b(all|left|top|right|bottom|width|height|(min-|max-)?(inline|block)-size|margin|padding)\\b",
+          "css": "transition(-property)?:[^;]*\\b(all|left|top|right|bottom|width|height|(min-|max-)?(inline|block)-size|margin|padding|(backdrop-)?filter|box-shadow)\\b",
           "allow": [
             {
               "file": "components/disclosure.css",
@@ -1187,7 +1187,12 @@
       "tokens": [
         "size-target",
         "size-target-min",
-        "size-line"
+        "size-line",
+        "size-border",
+        "size-mark",
+        "size-dot",
+        "size-rail",
+        "size-blur"
       ]
     },
     {
@@ -1424,6 +1429,7 @@
         "size-target",
         "space-3",
         "weight-bold",
+        "size-border",
         "color-ink",
         "radius-m",
         "color-paper",
@@ -1787,6 +1793,7 @@
         "color-on-accent",
         "color-accent",
         "radius-s",
+        "size-dot",
         "radius-round"
       ]
     },
@@ -1929,6 +1936,7 @@
         "color-ink",
         "weight-bold",
         "space-3",
+        "size-mark",
         "radius-s",
         "color-accent",
         "focus-width",
@@ -2110,6 +2118,7 @@
         "motion-ease",
         "motion-enter",
         "color-paper",
+        "size-blur",
         "space-2",
         "text-l",
         "leading-tight",
@@ -2412,6 +2421,7 @@
         "size-target",
         "space-3",
         "weight-bold",
+        "size-border",
         "color-ink",
         "radius-m",
         "color-paper",
@@ -3006,6 +3016,7 @@
         "size-target",
         "space-3",
         "weight-bold",
+        "size-border",
         "color-ink",
         "radius-m",
         "color-paper",
@@ -3548,6 +3559,7 @@
         "motion-ease",
         "motion-enter",
         "color-paper",
+        "size-blur",
         "space-2",
         "text-l",
         "leading-tight",
@@ -3754,6 +3766,7 @@
         "motion-ease",
         "motion-enter",
         "color-paper",
+        "size-blur",
         "space-2",
         "text-l",
         "leading-tight",
@@ -4045,6 +4058,7 @@
         "size-target",
         "space-3",
         "weight-bold",
+        "size-border",
         "color-ink",
         "radius-m",
         "color-paper",
@@ -4183,6 +4197,7 @@
         "motion-ease",
         "motion-enter",
         "color-paper",
+        "size-blur",
         "space-2",
         "text-l",
         "leading-tight",
@@ -4294,6 +4309,7 @@
         "space-2",
         "size-target",
         "weight-bold",
+        "size-border",
         "motion-fast",
         "motion-ease",
         "space-3"
@@ -4490,6 +4506,7 @@
         "motion-ease",
         "motion-enter",
         "color-paper",
+        "size-blur",
         "space-2",
         "text-l",
         "leading-tight",
@@ -4500,6 +4517,7 @@
         "color-soft",
         "color-quiet",
         "weight-bold",
+        "size-mark",
         "radius-round",
         "color-accent",
         "color-line"
@@ -4883,6 +4901,7 @@
         "color-accent",
         "motion-slow",
         "motion-ease",
+        "motion-loop",
         "space-1",
         "space-2",
         "text-s",
@@ -4892,10 +4911,12 @@
         "radius-s",
         "color-quiet",
         "color-ink",
+        "size-dot",
         "color-error",
         "color-ok",
         "size-target",
         "space-3",
+        "size-border",
         "radius-m",
         "color-paper",
         "motion-fast",
@@ -5221,6 +5242,7 @@
         "size-target",
         "space-3",
         "weight-bold",
+        "size-border",
         "color-ink",
         "radius-m",
         "color-paper",
@@ -5365,6 +5387,7 @@
         "size-target",
         "space-3",
         "weight-bold",
+        "size-border",
         "color-ink",
         "radius-m",
         "color-paper",
@@ -5989,6 +6012,7 @@
         "size-target",
         "space-3",
         "weight-bold",
+        "size-border",
         "color-ink",
         "radius-m",
         "color-paper",
@@ -6065,6 +6089,7 @@
         "color-marker",
         "color-marker-text",
         "radius-s",
+        "size-mark",
         "color-marker-edge"
       ]
     },
@@ -6335,6 +6360,7 @@
         "size-target",
         "space-3",
         "weight-bold",
+        "size-border",
         "color-ink",
         "radius-m",
         "color-paper",
@@ -6472,6 +6498,7 @@
       ],
       "file": "registry/components/nav-rail.json",
       "tokens": [
+        "size-rail",
         "space-2",
         "space-1",
         "size-target",
@@ -6481,6 +6508,7 @@
         "color-ink",
         "color-soft",
         "weight-bold",
+        "size-mark",
         "radius-round",
         "color-accent",
         "icon-size",
@@ -6765,6 +6793,7 @@
         "size-target",
         "space-3",
         "weight-bold",
+        "size-border",
         "color-ink",
         "radius-m",
         "color-paper",
@@ -6864,7 +6893,8 @@
         "color-soft",
         "color-accent",
         "motion-slow",
-        "motion-ease"
+        "motion-ease",
+        "motion-loop"
       ]
     },
     {
@@ -6936,13 +6966,13 @@
           "name": "lowLabel",
           "type": "string",
           "default": "\"Minimum\"",
-          "description": "Name of the low thumb."
+          "description": "Name of the low thumb. Jinja's old name `low_label` still works and is deprecated."
         },
         {
           "name": "highLabel",
           "type": "string",
           "default": "\"Maximum\"",
-          "description": "Name of the high thumb."
+          "description": "Name of the high thumb. Jinja's old name `high_label` still works and is deprecated."
         },
         {
           "name": "format",
@@ -6954,7 +6984,7 @@
           "name": "toText",
           "type": "string",
           "default": "\"to\"",
-          "description": "Joins low and high in the values line."
+          "description": "Joins low and high in the values line. Jinja's old name `to_text` still works and is deprecated."
         }
       ],
       "events": [
@@ -7863,7 +7893,9 @@
         "color-quiet",
         "color-accent",
         "color-ink",
+        "size-dot",
         "radius-round",
+        "motion-loop",
         "color-error",
         "color-ok"
       ]
@@ -7936,13 +7968,13 @@
           "name": "countText",
           "type": "string",
           "default": "\"Step {n} of {total}\"",
-          "description": "The count line; {n} and {total} are filled in, the current step's name follows."
+          "description": "The count line; {n} and {total} are filled in, the current step's name follows. Jinja's old name `count_text` still works and is deprecated."
         },
         {
           "name": "doneLabel",
           "type": "string",
           "default": "\"done\"",
-          "description": "Read after the name of each done step."
+          "description": "Read after the name of each done step. Jinja's old name `done_label` still works and is deprecated."
         }
       ],
       "states": [
@@ -8873,6 +8905,7 @@
         "space-1",
         "radius-s",
         "color-marker-text",
+        "size-border",
         "color-quiet"
       ]
     },
@@ -10592,14 +10625,14 @@
       "from": "active-filters",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-target, size-target-min, size-line",
+      "note": "size-target, size-border, size-target-min, size-line",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "active-filters",
       "type": "used-by",
-      "note": "size-target, size-target-min, size-line",
+      "note": "size-target, size-border, size-target-min, size-line",
       "declared": false
     },
     {
@@ -10828,6 +10861,20 @@
     },
     {
       "from": "badge",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-dot",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "badge",
+      "type": "used-by",
+      "note": "size-dot",
+      "declared": false
+    },
+    {
+      "from": "badge",
       "to": "space",
       "type": "uses-foundation",
       "note": "space-1",
@@ -10956,14 +11003,14 @@
       "from": "bottom-bar",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-target",
+      "note": "size-target, size-mark",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "bottom-bar",
       "type": "used-by",
-      "note": "size-target",
+      "note": "size-target, size-mark",
       "declared": false
     },
     {
@@ -11082,14 +11129,14 @@
       "from": "bottom-sheet",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-target",
+      "note": "size-blur, size-target",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "bottom-sheet",
       "type": "used-by",
-      "note": "size-target",
+      "note": "size-blur, size-target",
       "declared": false
     },
     {
@@ -11264,14 +11311,14 @@
       "from": "button",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-target, size-target-min, size-line",
+      "note": "size-target, size-border, size-target-min, size-line",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "button",
       "type": "used-by",
-      "note": "size-target, size-target-min, size-line",
+      "note": "size-target, size-border, size-target-min, size-line",
       "declared": false
     },
     {
@@ -11600,14 +11647,14 @@
       "from": "code-block",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-target, size-target-min, size-line",
+      "note": "size-target, size-border, size-target-min, size-line",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "code-block",
       "type": "used-by",
-      "note": "size-target, size-target-min, size-line",
+      "note": "size-target, size-border, size-target-min, size-line",
       "declared": false
     },
     {
@@ -11880,14 +11927,14 @@
       "from": "command-menu",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-target, size-line",
+      "note": "size-blur, size-target, size-line",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "command-menu",
       "type": "used-by",
-      "note": "size-target, size-line",
+      "note": "size-blur, size-target, size-line",
       "declared": false
     },
     {
@@ -12028,6 +12075,20 @@
       "to": "confirm-dialog",
       "type": "used-by",
       "note": "radius-l",
+      "declared": false
+    },
+    {
+      "from": "confirm-dialog",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-blur",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "confirm-dialog",
+      "type": "used-by",
+      "note": "size-blur",
       "declared": false
     },
     {
@@ -12258,14 +12319,14 @@
       "from": "copy-button",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-target, size-target-min, size-line",
+      "note": "size-target, size-border, size-target-min, size-line",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "copy-button",
       "type": "used-by",
-      "note": "size-target, size-target-min, size-line",
+      "note": "size-target, size-border, size-target-min, size-line",
       "declared": false
     },
     {
@@ -12368,6 +12429,20 @@
     },
     {
       "from": "dialog",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-blur",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "dialog",
+      "type": "used-by",
+      "note": "size-blur",
+      "declared": false
+    },
+    {
+      "from": "dialog",
       "to": "space",
       "type": "uses-foundation",
       "note": "space-3, space-4, space-6, space-2, space-5",
@@ -12440,14 +12515,14 @@
       "from": "disclosure",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-target",
+      "note": "size-target, size-border",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "disclosure",
       "type": "used-by",
-      "note": "size-target",
+      "note": "size-target, size-border",
       "declared": false
     },
     {
@@ -12580,14 +12655,14 @@
       "from": "drawer",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-target",
+      "note": "size-blur, size-target, size-mark",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "drawer",
       "type": "used-by",
-      "note": "size-target",
+      "note": "size-blur, size-target, size-mark",
       "declared": false
     },
     {
@@ -12818,14 +12893,14 @@
       "from": "file-upload",
       "to": "motion",
       "type": "uses-foundation",
-      "note": "motion-slow, motion-ease, motion-fast, motion-press",
+      "note": "motion-slow, motion-ease, motion-loop, motion-fast, motion-press",
       "declared": false
     },
     {
       "from": "motion",
       "to": "file-upload",
       "type": "used-by",
-      "note": "motion-slow, motion-ease, motion-fast, motion-press",
+      "note": "motion-slow, motion-ease, motion-loop, motion-fast, motion-press",
       "declared": false
     },
     {
@@ -12846,14 +12921,14 @@
       "from": "file-upload",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-line, size-target, size-target-min",
+      "note": "size-line, size-dot, size-target, size-border, size-target-min",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "file-upload",
       "type": "used-by",
-      "note": "size-line, size-target, size-target-min",
+      "note": "size-line, size-dot, size-target, size-border, size-target-min",
       "declared": false
     },
     {
@@ -13084,14 +13159,14 @@
       "from": "filter-chips",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-target, size-target-min, size-line",
+      "note": "size-target, size-border, size-target-min, size-line",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "filter-chips",
       "type": "used-by",
-      "note": "size-target, size-target-min, size-line",
+      "note": "size-target, size-border, size-target-min, size-line",
       "declared": false
     },
     {
@@ -13224,14 +13299,14 @@
       "from": "hold-button",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-target, size-target-min, size-line",
+      "note": "size-target, size-border, size-target-min, size-line",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "hold-button",
       "type": "used-by",
-      "note": "size-target, size-target-min, size-line",
+      "note": "size-target, size-border, size-target-min, size-line",
       "declared": false
     },
     {
@@ -13644,14 +13719,14 @@
       "from": "load-more",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-target, size-target-min, size-line",
+      "note": "size-target, size-border, size-target-min, size-line",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "load-more",
       "type": "used-by",
-      "note": "size-target, size-target-min, size-line",
+      "note": "size-target, size-border, size-target-min, size-line",
       "declared": false
     },
     {
@@ -13722,6 +13797,20 @@
       "to": "mark",
       "type": "used-by",
       "note": "radius-s",
+      "declared": false
+    },
+    {
+      "from": "mark",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-mark",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "mark",
+      "type": "used-by",
+      "note": "size-mark",
       "declared": false
     },
     {
@@ -13840,14 +13929,14 @@
       "from": "menu",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-target, size-target-min, size-line",
+      "note": "size-target, size-border, size-target-min, size-line",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "menu",
       "type": "used-by",
-      "note": "size-target, size-target-min, size-line",
+      "note": "size-target, size-border, size-target-min, size-line",
       "declared": false
     },
     {
@@ -13938,14 +14027,14 @@
       "from": "nav-rail",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-target",
+      "note": "size-rail, size-target, size-mark",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "nav-rail",
       "type": "used-by",
-      "note": "size-target",
+      "note": "size-rail, size-target, size-mark",
       "declared": false
     },
     {
@@ -14190,14 +14279,14 @@
       "from": "popover",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-target, size-target-min, size-line",
+      "note": "size-target, size-border, size-target-min, size-line",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "popover",
       "type": "used-by",
-      "note": "size-target, size-target-min, size-line",
+      "note": "size-target, size-border, size-target-min, size-line",
       "declared": false
     },
     {
@@ -14260,14 +14349,14 @@
       "from": "progress-line",
       "to": "motion",
       "type": "uses-foundation",
-      "note": "motion-slow, motion-ease",
+      "note": "motion-slow, motion-ease, motion-loop",
       "declared": false
     },
     {
       "from": "motion",
       "to": "progress-line",
       "type": "used-by",
-      "note": "motion-slow, motion-ease",
+      "note": "motion-slow, motion-ease, motion-loop",
       "declared": false
     },
     {
@@ -15028,6 +15117,20 @@
     },
     {
       "from": "status-tag",
+      "to": "motion",
+      "type": "uses-foundation",
+      "note": "motion-loop",
+      "declared": false
+    },
+    {
+      "from": "motion",
+      "to": "status-tag",
+      "type": "used-by",
+      "note": "motion-loop",
+      "declared": false
+    },
+    {
+      "from": "status-tag",
       "to": "radius",
       "type": "uses-foundation",
       "note": "radius-s, radius-round",
@@ -15038,6 +15141,20 @@
       "to": "status-tag",
       "type": "used-by",
       "note": "radius-s, radius-round",
+      "declared": false
+    },
+    {
+      "from": "status-tag",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-dot",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "status-tag",
+      "type": "used-by",
+      "note": "size-dot",
       "declared": false
     },
     {
@@ -15506,14 +15623,14 @@
       "from": "timeline",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-target-min",
+      "note": "size-target-min, size-border",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "timeline",
       "type": "used-by",
-      "note": "size-target-min",
+      "note": "size-target-min, size-border",
       "declared": false
     },
     {
@@ -17129,6 +17246,41 @@
       "value": "4px"
     },
     {
+      "name": "size-border",
+      "group": "size",
+      "var": "--jn-size-border",
+      "description": "Strong border: the Button's outline and drawn shapes such as the disclosure chevron. Quiet borders stay 1px.",
+      "value": "2px"
+    },
+    {
+      "name": "size-mark",
+      "group": "size",
+      "var": "--jn-size-mark",
+      "description": "Width of a thin edge that marks the current item (nav rail, drawer, bottom bar) or a marker. Active options in lists use the thicker size-line.",
+      "value": "3px"
+    },
+    {
+      "name": "size-dot",
+      "group": "size",
+      "var": "--jn-size-dot",
+      "description": "A status dot (badge dot; the live dot of a status tag is three quarters of it).",
+      "value": "8px"
+    },
+    {
+      "name": "size-rail",
+      "group": "size",
+      "var": "--jn-size-rail",
+      "description": "Width of the navigation rail: room for an icon and a short label.",
+      "value": "88px"
+    },
+    {
+      "name": "size-blur",
+      "group": "size",
+      "var": "--jn-size-blur",
+      "description": "Radius of the blur behind a modal backdrop.",
+      "value": "6px"
+    },
+    {
       "name": "focus-width",
       "group": "focus",
       "var": "--jn-focus-width",
@@ -17183,6 +17335,13 @@
       "var": "--jn-motion-enter",
       "description": "Scale an appearing surface (dialog, popover) starts from, with opacity 0. Never 0.",
       "value": "0.97"
+    },
+    {
+      "name": "motion-loop",
+      "group": "motion",
+      "var": "--jn-motion-loop",
+      "description": "One round of a looping busy indicator (indeterminate progress, a live status dot). Stopped under prefers-reduced-motion, where the indicator stands still.",
+      "value": "1200ms"
     }
   ],
   "sources": {

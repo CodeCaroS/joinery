@@ -12,7 +12,7 @@
 }
 .jn-dialog:not([open]) { opacity: 0; scale: var(--jn-motion-enter); }
 @starting-style { .jn-dialog[open] { opacity: 0; scale: var(--jn-motion-enter); } }
-.jn-dialog::backdrop { background: color-mix(in srgb, var(--jn-color-paper) 40%, transparent); backdrop-filter: blur(6px);
+.jn-dialog::backdrop { background: color-mix(in srgb, var(--jn-color-paper) 40%, transparent); backdrop-filter: blur(var(--jn-size-blur));
   transition: opacity var(--jn-motion-fast) var(--jn-motion-ease), overlay var(--jn-motion-fast) allow-discrete, display var(--jn-motion-fast) allow-discrete;
 }
 .jn-dialog:not([open])::backdrop { opacity: 0; }

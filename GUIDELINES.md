@@ -31,7 +31,7 @@ Automated accessibility tests find only part of the problems. A new interactive 
 | | Rule | Checked by |
 |---|---|---|
 | Must | **One specification.** The same example renders the same HTML in all four integrations, and the same scenarios pass in all four. | CI: `parity.test.js`, `packages.test.js`, `features.test.js` |
-| Must | **Same names.** The same prop means the same thing everywhere, with the same name (Python: snake_case, and `class_` for `class`). Events have one name: React `onX`, Vue `@x`, Svelte `onx`, vanilla `joinery:x`. | CI: `tests/api.test.js` (prop names and events in all four integrations and the registry) |
+| Must | **Same names.** The same prop means the same thing everywhere, with the same name, in Jinja too (camelCase like `closeLabel`; only `class` is `class_`). Events have one name: React `onX`, Vue `@x`, Svelte `onx`, vanilla `joinery:x`. | CI: `tests/api.test.js` (prop names and events in all four integrations and the registry) |
 | Must | **Native attributes pass through** to the element named in the registry (`autocomplete`, `required`, `min`, `disabled`, `aria-*`). | Review. Documented per component: #94 |
 | Must | **Defaults.** Every optional prop has a stated default, the same in all four integrations. | CI: `tests/api.test.js` compares the defaults in the code with each other and with the registry |
 | Must | **State model.** Each component says whether its state is controlled by the app (value and change event, `v-model`, `bind:value`) or held by itself, and behaves the same way in every framework. | CI: registry field `state` (`none`, `own`, `controlled`, `both`), shown on every component page |

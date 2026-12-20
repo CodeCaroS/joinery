@@ -256,6 +256,7 @@ flowchart LR
   app_bar -.-> typography
   badge -.-> color
   badge -.-> radius
+  badge -.-> sizing
   badge -.-> space
   badge -.-> typography
   bottom_bar -.-> color
@@ -312,6 +313,7 @@ flowchart LR
   confirm_dialog -.-> color
   confirm_dialog -.-> motion
   confirm_dialog -.-> radius
+  confirm_dialog -.-> sizing
   confirm_dialog -.-> space
   confirm_dialog -.-> typography
   consent_banner -.-> color
@@ -327,6 +329,7 @@ flowchart LR
   dialog -.-> color
   dialog -.-> motion
   dialog -.-> radius
+  dialog -.-> sizing
   dialog -.-> space
   dialog -.-> typography
   disclosure -.-> color
@@ -383,6 +386,7 @@ flowchart LR
   load_more -.-> typography
   mark -.-> color
   mark -.-> radius
+  mark -.-> sizing
   menu -.-> color
   menu -.-> focus
   menu -.-> motion
@@ -444,7 +448,9 @@ flowchart LR
   status_message -.-> space
   status_message -.-> typography
   status_tag -.-> color
+  status_tag -.-> motion
   status_tag -.-> radius
+  status_tag -.-> sizing
   status_tag -.-> space
   status_tag -.-> typography
   stepper -.-> color
@@ -668,39 +674,39 @@ Which component uses which foundation, and through how many tokens.
 
 | Component | Accessibility | Anti-patterns | Color | Elevation and surfaces | Focus | Icons | Keyboard and access | Layout and viewport | Motion | Radius | Security | Sizing | Space | Typography |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| [ActiveFilters](elements/active-filters.md) |  |  | 5 |  |  |  |  |  | 4 | 2 |  | 3 | 3 | 4 |
+| [ActiveFilters](elements/active-filters.md) |  |  | 5 |  |  |  |  |  | 4 | 2 |  | 4 | 3 | 4 |
 | [AppBar](elements/app-bar.md) |  |  | 5 |  |  |  |  |  |  | 1 |  | 1 | 4 | 3 |
-| [Badge](elements/badge.md) |  |  | 2 |  |  |  |  |  |  | 2 |  |  | 1 | 2 |
-| [BottomBar](elements/bottom-bar.md) |  |  | 5 |  | 1 |  |  |  |  | 1 |  | 1 | 3 | 3 |
-| [BottomSheet](elements/bottom-sheet.md) |  |  | 6 |  |  |  |  |  | 4 | 3 |  | 1 | 6 | 2 |
+| [Badge](elements/badge.md) |  |  | 2 |  |  |  |  |  |  | 2 |  | 1 | 1 | 2 |
+| [BottomBar](elements/bottom-bar.md) |  |  | 5 |  | 1 |  |  |  |  | 1 |  | 2 | 3 | 3 |
+| [BottomSheet](elements/bottom-sheet.md) |  |  | 6 |  |  |  |  |  | 4 | 3 |  | 2 | 6 | 2 |
 | [Breadcrumbs](elements/breadcrumbs.md) |  |  | 2 |  |  |  |  |  |  |  |  | 1 | 1 | 2 |
-| [Button](elements/button.md) |  |  | 4 |  |  |  |  |  | 4 | 1 |  | 3 | 3 | 3 |
+| [Button](elements/button.md) |  |  | 4 |  |  |  |  |  | 4 | 1 |  | 4 | 3 | 3 |
 | [Card](elements/card.md) |  |  | 4 |  | 2 |  |  |  |  | 2 |  |  | 4 | 4 |
 | [Checkbox](elements/checkbox.md) |  |  | 3 |  |  |  |  |  |  |  |  | 1 | 2 | 2 |
-| [CodeBlock](elements/code-block.md) |  |  | 9 |  | 1 |  |  |  | 4 | 1 |  | 3 | 3 | 5 |
+| [CodeBlock](elements/code-block.md) |  |  | 9 |  | 1 |  |  |  | 4 | 1 |  | 4 | 3 | 5 |
 | [Combobox](elements/combobox.md) |  |  | 8 |  |  |  |  |  | 2 | 2 |  | 3 | 3 | 4 |
-| [CommandMenu](elements/command-menu.md) |  |  | 8 |  | 1 |  |  |  | 3 | 1 |  | 2 | 5 | 4 |
-| [ConfirmDialog](elements/confirm-dialog.md) |  |  | 4 |  |  |  |  |  | 3 | 1 |  |  | 5 | 2 |
+| [CommandMenu](elements/command-menu.md) |  |  | 8 |  | 1 |  |  |  | 3 | 1 |  | 3 | 5 | 4 |
+| [ConfirmDialog](elements/confirm-dialog.md) |  |  | 4 |  |  |  |  |  | 3 | 1 |  | 1 | 5 | 2 |
 | [ConsentBanner](elements/consent-banner.md) |  |  | 2 |  |  |  |  |  |  | 1 |  |  | 3 | 2 |
-| [CopyButton](elements/copy-button.md) |  |  | 5 |  |  |  |  |  | 4 | 1 |  | 3 | 3 | 3 |
-| [Dialog](elements/dialog.md) |  |  | 4 |  |  |  |  |  | 3 | 1 |  |  | 5 | 2 |
-| [Disclosure](elements/disclosure.md) |  |  | 1 |  |  |  |  |  | 2 |  |  | 1 | 2 | 1 |
-| [Drawer](elements/drawer.md) |  |  | 8 |  |  |  |  |  | 4 | 3 |  | 1 | 5 | 3 |
+| [CopyButton](elements/copy-button.md) |  |  | 5 |  |  |  |  |  | 4 | 1 |  | 4 | 3 | 3 |
+| [Dialog](elements/dialog.md) |  |  | 4 |  |  |  |  |  | 3 | 1 |  | 1 | 5 | 2 |
+| [Disclosure](elements/disclosure.md) |  |  | 1 |  |  |  |  |  | 2 |  |  | 2 | 2 | 1 |
+| [Drawer](elements/drawer.md) |  |  | 8 |  |  |  |  |  | 4 | 3 |  | 3 | 5 | 3 |
 | [EmptyState](elements/empty-state.md) |  |  | 1 |  |  |  |  |  |  |  |  |  | 3 | 3 |
-| [FileUpload](elements/file-upload.md) |  |  | 8 |  | 2 |  |  |  | 4 | 4 |  | 3 | 5 | 4 |
+| [FileUpload](elements/file-upload.md) |  |  | 8 |  | 2 |  |  |  | 5 | 4 |  | 5 | 5 | 4 |
 | [FilterBar](elements/filter-bar.md) |  |  | 2 |  |  |  |  |  |  |  |  |  | 3 | 1 |
-| [FilterChips](elements/filter-chips.md) |  |  | 5 |  |  |  |  |  | 4 | 2 |  | 3 | 3 | 4 |
-| [HoldButton](elements/hold-button.md) |  |  | 4 |  |  |  |  |  | 5 | 1 |  | 3 | 3 | 3 |
+| [FilterChips](elements/filter-chips.md) |  |  | 5 |  |  |  |  |  | 4 | 2 |  | 4 | 3 | 4 |
+| [HoldButton](elements/hold-button.md) |  |  | 4 |  |  |  |  |  | 5 | 1 |  | 4 | 3 | 3 |
 | [ListGroup](elements/list-group.md) |  |  | 2 |  |  |  |  |  |  |  |  | 1 | 3 | 2 |
 | [ListRow](elements/list-row.md) |  |  | 3 |  |  |  |  |  |  |  |  |  | 3 | 2 |
 | [ListSummary](elements/list-summary.md) |  |  | 2 |  |  |  |  |  |  |  |  |  | 2 | 2 |
-| [LoadMore](elements/load-more.md) |  |  | 5 |  |  |  |  |  | 4 | 1 |  | 3 | 3 | 3 |
-| [Mark](elements/mark.md) |  |  | 3 |  |  |  |  |  |  | 1 |  |  |  |  |
-| [Menu](elements/menu.md) |  |  | 9 |  | 1 |  |  |  | 4 | 1 |  | 3 | 4 | 3 |
-| [NavRail](elements/nav-rail.md) |  |  | 4 |  |  |  |  |  |  | 2 |  | 1 | 2 | 3 |
+| [LoadMore](elements/load-more.md) |  |  | 5 |  |  |  |  |  | 4 | 1 |  | 4 | 3 | 3 |
+| [Mark](elements/mark.md) |  |  | 3 |  |  |  |  |  |  | 1 |  | 1 |  |  |
+| [Menu](elements/menu.md) |  |  | 9 |  | 1 |  |  |  | 4 | 1 |  | 4 | 4 | 3 |
+| [NavRail](elements/nav-rail.md) |  |  | 4 |  |  |  |  |  |  | 2 |  | 3 | 2 | 3 |
 | [Pagination](elements/pagination.md) |  |  | 3 |  |  |  |  |  |  | 1 |  | 2 | 2 | 1 |
-| [Popover](elements/popover.md) |  |  | 6 |  |  |  |  |  | 4 | 1 |  | 3 | 3 | 3 |
-| [ProgressLine](elements/progress-line.md) |  |  | 2 |  |  |  |  |  | 2 | 1 |  | 1 |  |  |
+| [Popover](elements/popover.md) |  |  | 6 |  |  |  |  |  | 4 | 1 |  | 4 | 3 | 3 |
+| [ProgressLine](elements/progress-line.md) |  |  | 2 |  |  |  |  |  | 3 | 1 |  | 1 |  |  |
 | [RangeSlider](elements/range-slider.md) |  |  | 5 |  | 2 |  |  |  |  | 1 |  | 2 | 1 | 2 |
 | [SegmentedControl](elements/segmented-control.md) |  |  | 5 |  |  |  |  |  | 3 | 1 |  | 1 | 2 | 2 |
 | [Select](elements/select.md) |  |  | 4 |  |  |  |  |  | 2 | 2 |  | 1 | 3 | 3 |
@@ -708,12 +714,12 @@ Which component uses which foundation, and through how many tokens.
 | [SkipLink](elements/skip-link.md) |  |  | 2 |  |  |  |  |  |  | 1 |  |  | 3 | 1 |
 | [StatTile](elements/stat-tile.md) |  |  | 2 |  |  |  |  |  |  |  |  | 1 | 2 | 4 |
 | [StatusMessage](elements/status-message.md) |  |  | 2 |  |  |  |  |  |  | 1 |  |  | 1 | 3 |
-| [StatusTag](elements/status-tag.md) |  |  | 6 |  |  |  |  |  |  | 2 |  |  | 2 | 3 |
+| [StatusTag](elements/status-tag.md) |  |  | 6 |  |  |  |  |  | 1 | 2 |  | 1 | 2 | 3 |
 | [Stepper](elements/stepper.md) |  |  | 3 |  |  |  |  |  |  | 1 |  | 1 | 2 | 2 |
 | [Table](elements/table.md) |  |  | 4 |  |  |  |  |  |  |  |  | 1 | 3 | 3 |
 | [TextField](elements/text-field.md) |  |  | 4 |  |  |  |  |  | 2 | 2 |  | 1 | 3 | 3 |
 | [ThemeSwitch](elements/theme-switch.md) |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
-| [Timeline](elements/timeline.md) |  |  | 6 |  |  |  |  |  |  | 1 |  | 1 | 3 | 2 |
+| [Timeline](elements/timeline.md) |  |  | 6 |  |  |  |  |  |  | 1 |  | 2 | 3 | 2 |
 | [Toast](elements/toast.md) |  |  | 2 |  | 1 |  |  |  | 3 | 2 |  | 1 | 5 | 1 |
 | [ToggleSwitch](elements/toggle-switch.md) |  |  | 4 |  |  |  |  |  | 2 | 1 |  | 2 | 3 |  |
 | [Tooltip](elements/tooltip.md) |  |  | 3 |  |  |  |  |  | 3 | 1 |  |  | 2 | 3 |

@@ -15,7 +15,7 @@ Minimum target sizes and the height of thin progress lines.
 
 ## Relations
 
-- used by [ActiveFilters](active-filters.md), [AppBar](app-bar.md), [BottomBar](bottom-bar.md), [BottomSheet](bottom-sheet.md), [Breadcrumbs](breadcrumbs.md), [Button](button.md), [Checkbox](checkbox.md), [CodeBlock](code-block.md), [Combobox](combobox.md), [CommandMenu](command-menu.md), [CopyButton](copy-button.md), [Disclosure](disclosure.md), [Drawer](drawer.md), [FileUpload](file-upload.md), [FilterChips](filter-chips.md), [HoldButton](hold-button.md), [ListGroup](list-group.md), [LoadMore](load-more.md), [Menu](menu.md), [NavRail](nav-rail.md), [Pagination](pagination.md), [Popover](popover.md), [ProgressLine](progress-line.md), [RangeSlider](range-slider.md), [SegmentedControl](segmented-control.md), [Select](select.md), [StatTile](stat-tile.md), [Stepper](stepper.md), [Table](table.md), [TextField](text-field.md), [Timeline](timeline.md), [Toast](toast.md), [ToggleSwitch](toggle-switch.md), [UndoToast](undo-toast.md)
+- used by [ActiveFilters](active-filters.md), [AppBar](app-bar.md), [Badge](badge.md), [BottomBar](bottom-bar.md), [BottomSheet](bottom-sheet.md), [Breadcrumbs](breadcrumbs.md), [Button](button.md), [Checkbox](checkbox.md), [CodeBlock](code-block.md), [Combobox](combobox.md), [CommandMenu](command-menu.md), [ConfirmDialog](confirm-dialog.md), [CopyButton](copy-button.md), [Dialog](dialog.md), [Disclosure](disclosure.md), [Drawer](drawer.md), [FileUpload](file-upload.md), [FilterChips](filter-chips.md), [HoldButton](hold-button.md), [ListGroup](list-group.md), [LoadMore](load-more.md), [Mark](mark.md), [Menu](menu.md), [NavRail](nav-rail.md), [Pagination](pagination.md), [Popover](popover.md), [ProgressLine](progress-line.md), [RangeSlider](range-slider.md), [SegmentedControl](segmented-control.md), [Select](select.md), [StatTile](stat-tile.md), [StatusTag](status-tag.md), [Stepper](stepper.md), [Table](table.md), [TextField](text-field.md), [Timeline](timeline.md), [Toast](toast.md), [ToggleSwitch](toggle-switch.md), [UndoToast](undo-toast.md)
 
 ## Tokens
 
@@ -24,6 +24,11 @@ Minimum target sizes and the height of thin progress lines.
 | `--jn-size-target` | `44px` |
 | `--jn-size-target-min` | `24px` |
 | `--jn-size-line` | `4px` |
+| `--jn-size-border` | `2px` |
+| `--jn-size-mark` | `3px` |
+| `--jn-size-dot` | `8px` |
+| `--jn-size-rail` | `88px` |
+| `--jn-size-blur` | `6px` |
 
 ## Sources
 

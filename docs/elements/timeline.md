@@ -81,7 +81,7 @@ Source files: [react](../../packages/react/src/Timeline.jsx), [vue](../../packag
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-soft`, `--jn-color-marker`, `--jn-color-line`, `--jn-color-marker-text`, `--jn-color-quiet`
 - uses foundation [Radius](radius.md) via `--jn-radius-s`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target-min`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target-min`, `--jn-size-border`
 - uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-1`
 - uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`
 
@@ -101,6 +101,7 @@ Source files: [react](../../packages/react/src/Timeline.jsx), [vue](../../packag
 | `--jn-space-1` | `4px` |
 | `--jn-radius-s` | `3px` |
 | `--jn-color-marker-text` | plain #111111 / #111111, blue #1d3557 / #1d3557, contrast #000000 / #000000, csv #14213d / #000000, pencil #24262b / #24262b |
+| `--jn-size-border` | `2px` |
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
 
 Component variables (set by the component, not tokens):

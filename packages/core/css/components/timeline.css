@@ -21,11 +21,17 @@
   color: var(--jn-color-ink); background: var(--jn-color-soft); border: 1px solid var(--jn-color-ink); border-radius: var(--jn-radius-s); cursor: pointer;
 }
 .jn-timeline__block--marker { color: var(--jn-color-marker-text); background: var(--jn-color-marker); border-style: dashed; }
-@media (hover: hover) { .jn-timeline__block:hover { border-width: 2px; } }
+@media (hover: hover) { .jn-timeline__block:hover { border-width: var(--jn-size-border); } }
+/* A short block cuts its label; pointing at it or focusing it widens it to the whole label, above its neighbors. */
+/* Only ever wider (never narrower than its own span), and never past the end of the track. */
+.jn-timeline__event:has(> .jn-timeline__block:is(:hover, :focus-visible)) { z-index: 1; width: fit-content; min-width: max(var(--jn-size-target-min), calc(var(--jn-span, 0) * 100%)); }
 .jn-timeline__axis { position: relative; height: 1.5rem; margin-inline-start: calc(var(--jn-timeline-label) + var(--jn-space-3)); font-size: var(--jn-text-s); color: var(--jn-color-quiet); font-variant-numeric: tabular-nums; }
 .jn-timeline__tick { position: absolute; inset-inline-start: calc(var(--jn-at, 0) * 100%); translate: -50% 0; white-space: nowrap; }
 .jn-timeline__tick:first-child { translate: 0 0; }
 .jn-timeline__tick:last-child:not(:first-child) { translate: -100% 0; }
+.jn-timeline__tick:dir(rtl) { translate: 50% 0; }
+.jn-timeline__tick:first-child:dir(rtl) { translate: 0 0; }
+.jn-timeline__tick:last-child:not(:first-child):dir(rtl) { translate: 100% 0; }
 
 /* Narrow: the axis keeps every second tick (0:00, 0:20, 0:40, 1:00), so the labels never run into each
    other; every event still says its own time range. Narrower still, the lane name moves above its track,
