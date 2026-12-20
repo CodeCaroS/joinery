@@ -240,7 +240,7 @@ Copy `app.css` from the React quickstart to `static/app.css`, run `.venv/bin/uvi
 
 ## Compatibility
 
-| | Supported | Tested in CI |
+| Tool | Supported | Tested in CI |
 |---|---|---|
 | React | 18 and newer (peer dependency `>=18`) | 19 |
 | Vue | 3.4 and newer (`^3.4`) | 3.5 |
