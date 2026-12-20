@@ -33,7 +33,7 @@ jobs:
       - run: npm run tokens && npm run docs && npm run site
       # Grants the permissions screen reader automation needs (on macOS the TCC database, which works on
       # GitHub's runners), then downloads the NVDA or VoiceOver assets that this Guidepup version needs.
-      - run: npx --no-install guidepup setup --ci ${{ runner.os == 'macOS' && '--macos-record' || '' }}
+      - run: npx --no-install guidepup setup --ci
         shell: bash
       - run: npx --no-install guidepup install
         shell: bash
@@ -48,5 +48,4 @@ jobs:
           path: |
             screen-reader-logs/
             screen-reader-report/
-            recordings/
           retention-days: 14
