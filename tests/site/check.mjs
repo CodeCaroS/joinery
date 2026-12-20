@@ -31,13 +31,30 @@ const problems = [];
 let runs = 0;
 const seenLinks = new Set();
 
-for (const page of [...pages, ...readdirSync(join(root, "compare")).slice(0, 1).map(f => `compare/${f}`)]) {
-  const looks = full.has(page) ? themes.flatMap(t => [[t, "light"], [t, "dark"]]) : [["plain", "light"], ["plain", "dark"]];
+// Every page: the full pages in every theme, the others in plain light and dark, the compare pages
+// (each already shows its example in every theme) once.
+const compare = readdirSync(join(root, "compare")).filter(f => f.endsWith(".html")).map(f => `compare/${f}`);
+for (const page of [...pages, ...compare]) {
+  const looks = full.has(page) ? themes.flatMap(t => [[t, "light"], [t, "dark"]])
+    : page.startsWith("compare/") ? [["plain", "light"]] : [["plain", "light"], ["plain", "dark"]];
   for (const [theme, scheme] of looks) {
     const context = await browser.newContext({ colorScheme: scheme });
     await context.addInitScript(([t, s]) => { try { localStorage.setItem("joinery-theme", JSON.stringify({ theme: t, scheme: s })); } catch {} }, [theme, scheme]);
     const tab = await context.newPage();
-    tab.on("console", m => { if (m.type() === "error") problems.push(`${page} ${theme}/${scheme}: console: ${m.text()}`); });
+    // CSP violations are recorded in every frame by an event listener (an init script runs in each
+    // frame before the page). axe itself sets inline styles while it measures; those come from code
+    // run by evaluate (no source file), so only violations with a source file count. The console's
+    // CSP messages don't say who caused them, so they are left to the listener.
+    await context.addInitScript(() => {
+      window.__cspViolations = [];
+      document.addEventListener("securitypolicyviolation", e => {
+        if (e.sourceFile) window.__cspViolations.push(`${e.violatedDirective} at ${e.sourceFile.split("/").pop()}:${e.lineNumber} ${e.sample}`);
+      });
+    });
+    tab.on("console", m => {
+      if (m.type() !== "error" || /Content Security Policy/.test(m.text())) return;
+      problems.push(`${page} ${theme}/${scheme}: console: ${m.text()}`);
+    });
     tab.on("pageerror", e => problems.push(`${page} ${theme}/${scheme}: ${e.message}`));
     await tab.goto(base + page, { waitUntil: "load" });
     for (const frame of tab.frames()) await frame.waitForLoadState("load").catch(() => {});
@@ -60,6 +77,9 @@ for (const page of [...pages, ...readdirSync(join(root, "compare")).slice(0, 1).
         resultTypes: ["violations"], iframes: false,
       })).violations.map(v => `${v.id}: ${v.nodes.slice(0, 3).map(n => n.target.join(" ")).join(" | ")}`), rules).catch(e => [`axe failed: ${e.message}`]);
       violations.push(...found.map(v => v + where));
+    }
+    for (const frame of tab.frames()) {
+      for (const v of await frame.evaluate(() => window.__cspViolations ?? []).catch(() => [])) problems.push(`${page} ${theme}/${scheme}: CSP: ${v}`);
     }
     runs++;
     for (const v of violations) problems.push(`${page} ${theme}/${scheme}: ${v}`);

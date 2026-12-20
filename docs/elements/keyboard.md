@@ -13,7 +13,7 @@ Everything works without a mouse, in the order it is read, with a visible focus 
 | # | Check | Status | Why | Checked |
 |---|---|---|---|---|
 | 1 | Click handler on a div or span | never | It cannot be focused or pressed with a key; use a button. | yes, in framework code |
-| 2 | Pointer or mouse events without key events | never | A file that handles pointer or mouse down also handles keydown. | yes, in framework code |
+| 2 | Pointer or mouse events without key events | never | A file that handles pointer or mouse down also handles keydown. Allowed in: `packages/core/behaviors/sheet.js` (drag to dismiss is an extra; the sheet's close button and Escape do the same). | yes, in framework code |
 | 3 | Positive tabindex | never | It moves the element out of the reading order. | yes, in framework code, examples |
 | 4 | Image without alt | never | Every img has alt: a description, or empty when it only decorates. | yes, in framework code, examples |
 
@@ -21,9 +21,9 @@ Everything works without a mouse, in the order it is read, with a visible focus 
 
 - Every function works with the keyboard alone, without timing per keystroke. Only path-dependent input such as freehand drawing is exempt; dragging and resizing are not. ([wcag-keyboard](#source-wcag-keyboard), [lexikon-keyboard](#source-lexikon-keyboard))
 - Use the native element (button, a href, details, dialog, input) before building one: it brings focus, Enter and Space, and its role. A click handler on a div or span is not a button. ([wcag-keyboard](#source-wcag-keyboard), [apg-button](#source-apg-button))
-- A component that listens for the pointer also listens for keys that do the same (HoldButton: pointer down or Space and Enter held). ([wcag-keyboard](#source-wcag-keyboard), [lexikon-hold-to-confirm](#source-lexikon-hold-to-confirm))
+- A component that listens for the pointer also listens for keys that do the same (HoldButton: pointer down or Space and Enter held). ([wcag-keyboard](#source-wcag-keyboard))
 - Focus follows the reading order: the DOM order is the visual order, and tabindex is only 0 or -1, never positive. ([wcag-focus-order](#source-wcag-focus-order))
-- Focus is never removed by script and the ring is never hidden (see Focus). A modal dialog takes focus while open and gives it back when it closes. ([lexikon-keyboard](#source-lexikon-keyboard), [wcag-focus](#source-wcag-focus), [apg-dialog](#source-apg-dialog))
+- Focus is never removed by script and the ring is never hidden (see Focus). A modal dialog takes focus while open and gives it back when it closes. ([lexikon-keyboard](#source-lexikon-keyboard), [wcag-focus-visible](#source-wcag-focus-visible), [apg-dialog](#source-apg-dialog))
 - Every image that carries content has a text alternative saying what it shows; a decorative one has alt="" and no title. Never the file name, never "image". ([wcag-non-text-content](#source-wcag-non-text-content), [lexikon-alt-text](#source-lexikon-alt-text))
 - Shortcuts are shown where the action lives: next to the menu entry, in the tooltip (also on keyboard focus, not only on hover), with .jn-kbd. They are written with Mod, formatted per platform by formatShortcut(), and only shown while they work. ([lexikon-shortcut-hints](#source-lexikon-shortcut-hints), [nng-accelerators](#source-nng-accelerators), [primer-keybinding-hint](#source-primer-keybinding-hint))
 - A shortcut is an extra, never the only way to an action, and is used sparingly. It must not clash with the browser, the system or assistive technology. A single-character shortcut never fires while typing in a field and can be switched off. ([lexikon-shortcut-hints](#source-lexikon-shortcut-hints), [wcag-character-shortcuts](#source-wcag-character-shortcuts))
@@ -50,9 +50,8 @@ Everything works without a mouse, in the order it is read, with a visible focus 
 - <a id="source-wcag-keyboard"></a>**wcag-keyboard** (standard): [WCAG 2.2 SC 2.1.1 Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html)
 - <a id="source-lexikon-keyboard"></a>**lexikon-keyboard** (lexikon): [Lexikon entry Tastaturbedienung (keyboard use), after WCAG 2.1.1](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Tastaturbedienung.md)
 - <a id="source-apg-button"></a>**apg-button** (docs): [WAI-ARIA Authoring Practices: Button pattern (toggle buttons with aria-pressed)](https://www.w3.org/WAI/ARIA/apg/patterns/button/)
-- <a id="source-lexikon-hold-to-confirm"></a>**lexikon-hold-to-confirm** (lexikon): [Lexikon entry Hold-to-Confirm, after Baymard Institute](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Hold-to-Confirm.md)
 - <a id="source-wcag-focus-order"></a>**wcag-focus-order** (standard): [WCAG 2.2 SC 2.4.3 Focus Order](https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html)
-- <a id="source-wcag-focus"></a>**wcag-focus** (standard): [WCAG 2.2 SC 2.4.7 Focus Visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html)
+- <a id="source-wcag-focus-visible"></a>**wcag-focus-visible** (standard): [WCAG 2.2, 2.4.7 Focus Visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html)
 - <a id="source-apg-dialog"></a>**apg-dialog** (docs): [WAI-ARIA Authoring Practices: Dialog (Modal) pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)
 - <a id="source-wcag-non-text-content"></a>**wcag-non-text-content** (standard): [WCAG 2.2 SC 1.1.1 Non-text Content](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html)
 - <a id="source-lexikon-alt-text"></a>**lexikon-alt-text** (lexikon): [Lexikon entry Alt-Texte, after WCAG 1.1.1](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Alt-Texte.md)

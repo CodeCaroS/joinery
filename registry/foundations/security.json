@@ -78,7 +78,7 @@
       "text": "HTML sinks and code from strings",
       "status": "never",
       "reason": "Data is rendered as text; a sink turns it into markup or code (XSS).",
-      "source": "innerHTML|outerHTML|insertAdjacentHTML|document\\.write|dangerouslySetInnerHTML|v-html|\\{@html|\\beval\\(|new Function\\(|set(Timeout|Interval)\\(\\s*[\"'`]"
+      "source": "innerHTML|outerHTML|insertAdjacentHTML|document\\.write|dangerouslySetInnerHTML|v-html|\\{@html|\\beval\\(|new Function\\(|set(Timeout|Interval)\\(\\s*[\"'`]|\\|\\s*safe\\b|Markup\\(|autoescape\\s+false"
     },
     {
       "id": "style-attributes",

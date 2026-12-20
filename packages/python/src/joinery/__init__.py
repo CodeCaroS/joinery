@@ -15,6 +15,7 @@ Serve joinery.STATIC under a URL of your choice, e.g. /static/joinery/: it holds
 from __future__ import annotations
 
 import json
+import warnings
 from pathlib import Path
 
 from jinja2 import ChoiceLoader, Environment, PackageLoader, select_autoescape
@@ -57,6 +58,22 @@ def setup(env: Environment) -> Environment:
     """Adds the joinery templates and helpers to an existing environment (FastAPI, Flask, Django-Jinja)."""
     env.loader = ChoiceLoader([env.loader, loader()]) if env.loader else loader()
     env.globals.update(GLOBALS)
+    # The macros render user text, so their props are always escaped, whatever the host app decided
+    # for its own templates (Flask only escapes .html/.xml, a bare Environment() escapes nothing).
+    # What a non-escaping template passes in through {% call %} is that template's own output, so the
+    # templates that call joinery must escape too: warn when this environment clearly doesn't.
+    host = env.autoescape
+    if not (host("page.html") if callable(host) else host):
+        warnings.warn("joinery.setup(): this environment does not autoescape, so text in {% call %} blocks and "
+                      "your own templates is not escaped. Use joinery.environment() or "
+                      "autoescape=select_autoescape(default=True).", stacklevel=2)
+    if not getattr(host, "_joinery", False):
+        def autoescape(name):
+            if name is not None and name.startswith("joinery/"):
+                return True
+            return host(name) if callable(host) else bool(host)
+        autoescape._joinery = True
+        env.autoescape = autoescape
     return env
 
 

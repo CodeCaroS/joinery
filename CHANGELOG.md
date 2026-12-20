@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.34.1
+
+Fixes from the critic's audit of tooling, checks and docs (closes #138).
+
+- Security: `joinery.setup(env)` now always escapes the props of the `joinery/` macros, whatever the host app's autoescape setting. Before, a bare `Environment()` or a Flask app rendering a non-.html template put user text from props into the page raw (XSS). Content passed in a `{% call %}` block is the calling template's own output, so that template must escape too: `setup()` now warns when the environment escapes nothing, and the Python README says what to set for Flask. `packages/python/tests/test_setup.py` covers it. If you keep a persistent Jinja bytecode cache, clear it once.
+- Breaking for a template that doesn't escape: an HTML prop built there (a dialog's `actions`) is now escaped; wrap it in `Markup(...)`, or let the template escape.
+- Release: the publish job installs PyYAML, which `npm run verify` needs; every release would have failed before `npm publish`. CI and release install the Python tools from hashed requirement files in `.github/python/` (the wheel is built without isolation, so its backend, hatchling, is hashed too), and Dependabot keeps them current.
+- The docs site's CSP no longer allows inline styles (`style-src 'self'`). Swatches get their color through the CSSOM, the theme maker uses a constructed stylesheet. The site check now opens every compare page and records CSP violations in every frame, so a style attribute anywhere on the site fails CI (axe's own measuring styles don't count).
+- The docs site deploys only after CI passed on main, and only the commit that is still the tip of main.
+- `check-registry`: the source checks (HTML sinks, style attributes, unsafe links, div handlers, tabindex, alt) also scan the Jinja macros and the behaviors, and `|safe` and `Markup(` count as HTML sinks. Only comments that start a line are skipped, so a "/*" in a string can't hide code. The export and anatomy checks match whole names, not substrings; an anatomy part only for scripts says `"hook": true`. A rule without a `sources` key fails.
+- Gherkin: steps match accessible names whole ("Save" no longer passes for "Save draft"), while "there is no X named" still fails on any name that contains the text; the FilterChips and HoldButton scenarios now name their buttons in full. `Rule:` blocks and `Scenario Outline` fail loudly instead of not running.
+- `forced-colors.test.js` runs for Jinja too.
+- Registry: Accessibility says what axe really covers (four integrations, every theme); the HoldButton keyboard rule no longer cites a source that doesn't state it; `wcag-focus` merged into `wcag-focus-visible` (the id `wcag-focus` is gone from `graph.json`).
+- Docs: GUIDELINES names the checks that really enforce Strict CSP, Motion and Forced colors; AGENTS.md, README and START.md say four integrations, every theme and the Node versions CI really runs.
+
 ## 0.34.0
 
 Typed design tokens (closes #123).

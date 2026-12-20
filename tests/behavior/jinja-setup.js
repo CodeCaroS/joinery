@@ -5,6 +5,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { parseFeature } from "../../scripts/gherkin-lib.mjs";
 import { renderJinjaList } from "../render-jinja.js";
 
+import { CASES } from "./forced-colors-cases.js";
 import { jinjaKey } from "./jinja-key.js";
 
 export default function setup({ provide }) {
@@ -29,6 +30,8 @@ export default function setup({ provide }) {
       if (opens) add(el.name, { ...ex, props: { ...ex.props, open: true } });
     }
   }
+  // The states forced-colors.test.js checks.
+  for (const [name, example] of Object.values(CASES)) add(name, example);
   const html = renderJinjaList([...items.values()]);
   provide("jinja", Object.fromEntries([...items.keys()].map((key, i) => [key, html[i]])));
 }

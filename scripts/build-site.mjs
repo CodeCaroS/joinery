@@ -71,9 +71,9 @@ const srcLinks = ids => (ids ?? []).length
   ? (ids).map(id => sources[id] ? `<a href="${esc(sources[id].url)}" rel="noopener">${esc(sources[id].title)}</a>` : esc(id)).join("; ")
   : "own assessment";
 
-// Content-Security-Policy as a meta tag: scripts and styles only from the site itself. Examples
-// carry no inline script; style attributes in examples (progress widths) need 'unsafe-inline' for styles.
-const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'";
+// Content-Security-Policy as a meta tag: scripts and styles only from the site itself, no inline
+// script and no style attribute (swatches get their color through the CSSOM, see site.js).
+const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'";
 const head = ({ title, depth = 0, extra = "" }) => {
   const up = "../".repeat(depth);
   return `<!DOCTYPE html>
@@ -182,7 +182,7 @@ function gherkin(text) {
 // ---------- One page per element ----------
 const colorSwatch = n => {
   const t = tokenByName.get(n);
-  return t?.group === "color" ? `<span class="site-swatch" style="background: var(--jn-${n})" aria-hidden="true"></span>` : "";
+  return t?.group === "color" ? `<span class="site-swatch" data-swatch="var(--jn-${n})" aria-hidden="true"></span>` : "";
 };
 const searchText = el => [el.name, el.id, el.summary, ...(el.anatomy ?? []).map(a => a.part), ...(el._tokens ?? []), ...(el.props ?? []).map(p => p.name)].join(" ").toLowerCase();
 
@@ -281,7 +281,7 @@ writeFileSync(new URL("themes.html", out), shell({
 <p class="site-lead">A theme is colors and a font, nothing else. Every built-in theme passes the same contrast checks in light and dark; one that fails does not build.</p>
 <section aria-labelledby="built-in"><h2 id="built-in">Built in</h2>
 <ul class="site-themes">${themes.map(t => `<li><h3>${esc(t.label ?? t.name)}</h3><p>${prose(t.description)}</p><p class="site-quiet">Font: ${t.font ? `<code>${esc(t.font)}</code>` : "system sans"}</p>
-<table class="site-table site-table--swatch"><caption class="jn-sr">${esc(t.name)} colors</caption><thead><tr><th scope="col">Color</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead><tbody>${swatchNames.map(k => `<tr><th scope="row">${k}</th>${t.colors[k].map(v => `<td><span class="site-swatch" style="background:${esc(v)}" aria-hidden="true"></span><code>${esc(v)}</code></td>`).join("")}</tr>`).join("")}</tbody></table></li>`).join("")}</ul>
+<table class="site-table site-table--swatch"><caption class="jn-sr">${esc(t.name)} colors</caption><thead><tr><th scope="col">Color</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead><tbody>${swatchNames.map(k => `<tr><th scope="row">${k}</th>${t.colors[k].map(v => `<td><span class="site-swatch" data-swatch="${esc(v)}" aria-hidden="true"></span><code>${esc(v)}</code></td>`).join("")}</tr>`).join("")}</tbody></table></li>`).join("")}</ul>
 </section>
 <section aria-labelledby="custom"><h2 id="custom">Make your own</h2>
 <p>Pick one accent color. joinery derives the rest in OKLCH and checks every pair against WCAG AA. The same function runs in <code>npm run theme -- new &lt;name&gt; --accent &lt;color&gt;</code>.</p>

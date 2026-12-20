@@ -8,6 +8,9 @@ const fillCopy = () => {
   }
 };
 fillCopy();
+
+// Color swatches: set through the CSSOM, which the CSP allows (a style attribute it doesn't).
+for (const swatch of document.querySelectorAll("[data-swatch]")) swatch.style.setProperty("background", swatch.dataset.swatch);
 document.addEventListener("joinery:theme-css", fillCopy);
 
 // One framework switch per page, remembered for the whole site.

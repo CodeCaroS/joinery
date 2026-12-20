@@ -27,6 +27,8 @@ app.mount("/static/joinery", StaticFiles(directory=joinery.STATIC), name="joiner
 
 Props are named as in the other frameworks (`closeLabel`, `privacyHref`); `class_` adds a class, and any other keyword becomes an attribute (`type="date"`, `**{"aria-describedby": "why"}`). Text is escaped by Jinja's autoescaping, links from data pass the same scheme check as in JavaScript.
 
+`joinery.setup(env)` always escapes the joinery macros' props, whatever `env.autoescape` says. Your own templates that call them must escape too, because what they pass in a `{% call %}` block is their own output: `joinery.environment()` does that, FastAPI's `Jinja2Templates` and Flask (for `.html` files) do it already. With Flask and `.jinja` file names set `app.jinja_env.autoescape = True`. `setup()` warns when the environment escapes nothing. In a template that doesn't escape, an HTML prop (a dialog's `actions`, built with another macro) needs `Markup(...)`.
+
 Behavior comes from one module script, the same code the React, Vue and Svelte components use:
 
 ```html

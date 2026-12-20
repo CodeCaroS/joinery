@@ -1,7 +1,7 @@
 ---
 version: "alpha"
 name: "joinery blue"
-description: "joinery 0.34.0, theme blue: Navy, powder blue and a red underline (coolors e63946 f1faee a8dadc 457b9d 1d3557) as accents on a white or neutral dark page."
+description: "joinery 0.34.1, theme blue: Navy, powder blue and a red underline (coolors e63946 f1faee a8dadc 457b9d 1d3557) as accents on a white or neutral dark page."
 colors:
   primary: "#1d3557"
   tertiary: "#a8dadc"

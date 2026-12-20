@@ -3,6 +3,7 @@
 import { afterAll, afterEach, beforeAll, expect, test } from "vitest";
 import { commands } from "vitest/browser";
 import "@codecaros/joinery-core/joinery.css";
+import { CASES } from "./forced-colors-cases.js";
 import { mountComponent } from "./mount.js";
 
 let mounted;
@@ -19,40 +20,41 @@ test("forced colors are on", () => {
   expect(matchMedia("(forced-colors: active)").matches).toBe(true);
 });
 
-for (const framework of ["react", "vue", "svelte"]) {
+const mount = (framework, key) => mountComponent(framework, ...CASES[key]);
+
+for (const framework of ["react", "vue", "svelte", "jinja"]) {
   test(`the pressed option stays pressed (${framework})`, async () => {
-    mounted = await mountComponent(framework, "SegmentedControl",
-      { props: { label: "Theme", value: "plain", options: [{ value: "plain", label: "plain" }, { value: "blue", label: "blue" }] } });
+    mounted = await mount(framework, "pressed");
     const [on, off] = mounted.target.querySelectorAll(".jn-segmented__option");
     expect(bg(on)).not.toBe(bg(off));
   });
 
   test(`an on switch looks different from an off one (${framework})`, async () => {
-    mounted = await mountComponent(framework, "ToggleSwitch", { props: { label: "Autoplay videos", checked: true } });
+    mounted = await mount(framework, "switchOn");
     const onTrack = bg(mounted.target.querySelector(".jn-switch__track"));
     mounted.destroy();
-    mounted = await mountComponent(framework, "ToggleSwitch", { props: { label: "Autoplay videos", checked: false } });
+    mounted = await mount(framework, "switchOff");
     expect(onTrack).not.toBe(bg(mounted.target.querySelector(".jn-switch__track")));
   });
 
   test(`the progress fill shows against its track (${framework})`, async () => {
-    mounted = await mountComponent(framework, "ProgressLine", { props: { label: "Upload", value: 40 } });
+    mounted = await mount(framework, "progress");
     const track = mounted.target.querySelector(".jn-progress");
     expect(bg(track.querySelector(".jn-progress__fill"))).not.toBe(bg(track));
   });
 
   test(`the marker stays marked (${framework})`, async () => {
-    mounted = await mountComponent(framework, "Mark", { text: "only shown" });
+    mounted = await mount(framework, "mark");
     expect(bg(mounted.target.querySelector(".jn-mark"))).not.toBe(page());
   });
 
   test(`a badge's dot stays visible (${framework})`, async () => {
-    mounted = await mountComponent(framework, "Badge", { props: { dot: true, label: "new" } });
+    mounted = await mount(framework, "badge");
     expect(bg(mounted.target.querySelector(".jn-badge"))).not.toBe(page());
   });
 
   test(`a floating surface keeps an edge (${framework})`, async () => {
-    mounted = await mountComponent(framework, "UndoToast", { props: { open: true, message: "Moved 3 videos" } });
+    mounted = await mount(framework, "toast");
     expect(getComputedStyle(mounted.target.querySelector(".jn-toast__box")).borderTopStyle).toBe("solid");
   });
 }

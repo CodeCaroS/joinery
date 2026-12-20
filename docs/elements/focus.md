@@ -16,7 +16,7 @@ A 3px ink outline on :focus-visible, everywhere, never removed.
 
 ## Rules
 
-- Never remove the focus ring. Style it, don't hide it. ([wcag-focus](#source-wcag-focus), [lead-button-rules](#source-lead-button-rules))
+- Never remove the focus ring. Style it, don't hide it. ([wcag-focus-visible](#source-wcag-focus-visible), [lead-button-rules](#source-lead-button-rules))
 
 ## Relations
 
@@ -31,5 +31,5 @@ A 3px ink outline on :focus-visible, everywhere, never removed.
 
 ## Sources
 
-- <a id="source-wcag-focus"></a>**wcag-focus** (standard): [WCAG 2.2 SC 2.4.7 Focus Visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html)
+- <a id="source-wcag-focus-visible"></a>**wcag-focus-visible** (standard): [WCAG 2.2, 2.4.7 Focus Visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html)
 - <a id="source-lead-button-rules"></a>**lead-button-rules** (lead): [Video: six rules for buttons (44 px, label names the action, one primary, keep width while loading, keep focus ring, disabled with a reason)](https://vm.tiktok.com/YG75TeHYp/)

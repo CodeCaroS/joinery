@@ -10,7 +10,7 @@
     {
       "text": "Never remove the focus ring. Style it, don't hide it.",
       "sources": [
-        "wcag-focus",
+        "wcag-focus-visible",
         "lead-button-rules"
       ]
     }

@@ -13,6 +13,7 @@
   "anatomy": [
     {
       "part": "jn-crumbs",
+      "hook": true,
       "role": "<nav> named \"Breadcrumb\"."
     },
     {

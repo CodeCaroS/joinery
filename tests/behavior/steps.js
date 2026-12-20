@@ -1,11 +1,16 @@
 // The step vocabulary for all feature files. Steps talk about what a user sees and does
-// (roles and accessible names), never about framework internals, so one scenario fits React, Vue and Svelte.
+// (roles and accessible names), never about framework internals, so one scenario fits React, Vue, Svelte and Jinja.
 import { expect } from "vitest";
 import { commands, page, userEvent } from "vitest/browser";
 import { mountComponent } from "./mount.js";
 
 const wait = ms => new Promise(r => setTimeout(r, ms));
-const byRole = (w, role, name) => page.elementLocator(w.mounted.target).getByRole(role, { name, exact: false });
+// Names match whole, so "Save" never passes for "Save draft". Playwright's name computation doesn't know
+// CSS alternative text (content: "✓" / ""), which browsers and axe leave out of the name; it reads it
+// as the text ✓" / ", so that prefix is allowed and nothing else.
+const escapeRe = text => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const wholeName = name => new RegExp(`^(?:\\S+" / " )?${escapeRe(name)}$`);
+const byRole = (w, role, name) => page.elementLocator(w.mounted.target).getByRole(role, { name: wholeName(name) });
 const el = (w, role, name) => byRole(w, role, name).element();
 const pointer = (target, type) => target.dispatchEvent(new PointerEvent(type, { bubbles: type !== "pointerleave", pointerId: 1, isPrimary: true }));
 const keyEvent = (target, type, key) => target.dispatchEvent(new KeyboardEvent(type, { key, code: key === " " ? "Space" : key, bubbles: true, cancelable: true }));
@@ -214,7 +219,10 @@ export const steps = [
   [/^the tooltip is (shown|hidden)$/, async (w, state) => {
     await expect.poll(() => w.mounted.target.querySelector(".jn-tooltip").hasAttribute("data-open")).toBe(state === "shown");
   }],
-  [/^there is no (\w+) named "(.+)"$/, async (w, role, name) => { await expect.element(byRole(w, role, name)).not.toBeInTheDocument(); }],
+  // "No X named …" is strict the other way: no name may even contain the text.
+  [/^there is no (\w+) named "(.+)"$/, async (w, role, name) => {
+    await expect.element(page.elementLocator(w.mounted.target).getByRole(role, { name, exact: false })).not.toBeInTheDocument();
+  }],
   [/^the (\w+) "(.+)" is described by "(.+)"$/, async (w, role, name, text) => {
     await expect.element(byRole(w, role, name)).toHaveAccessibleDescription(text);
   }],
@@ -261,7 +269,7 @@ export const steps = [
     await expect.poll(() => { const s = el(w, "combobox", name); return s.options ? s.options[s.selectedIndex]?.textContent : s.value; }).toBe(label);
   }],
   [/^the list of options is (open|closed)$/, async (w, state) => {
-    await expect.poll(() => el(w, "combobox", "").getAttribute("aria-expanded")).toBe(String(state === "open"));
+    await expect.poll(() => w.mounted.target.querySelector("[role=combobox]").getAttribute("aria-expanded")).toBe(String(state === "open"));
   }],
   [/^the card has (\d+) links?$/, async (w, n) => { expect(w.mounted.target.querySelectorAll("a")).toHaveLength(Number(n)); }],
   [/^a click on the picture reaches the link "(.+)"$/, async (w, name) => {
