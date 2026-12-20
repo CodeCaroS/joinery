@@ -15,12 +15,12 @@ The one rule above all others: **the four integrations are implementations of on
 | | Rule | Checked by |
 |---|---|---|
 | Must | **Semantics.** Native HTML elements first (`button`, `a`, `dialog`, `input`, `fieldset`, lists). ARIA only adds what HTML can't say. No click handlers on `div`/`span`, no positive `tabindex`, `alt` on every image. | CI: [Keyboard and access](docs/elements/keyboard.md) checks in `check-registry` |
-| Must | **WCAG 2.2 AA** for every example, in every look (plain light and dark, blue, contrast) and on every docs page. | CI: axe-core in `tests/behavior/a11y.test.js` and `tests/site/check.mjs` |
+| Must | **WCAG 2.2 AA** for every example, in every built-in theme (light and dark) and on every docs page. | CI: axe-core in `tests/behavior/a11y.test.js` and `tests/site/check.mjs` |
 | Must | **Keyboard.** Everything that works with a pointer also works with keys, in the order the APG pattern for the component describes. Every interactive component has at least one keyboard scenario in its `.feature` file. | CI: the scenarios run in all four integrations. Review: that the keyboard scenario exists |
 | Must | **Focus.** A visible focus ring (never `outline: none`), a logical order, focus moved and returned correctly by dialogs, sheets and menus, and never hidden behind sticky bars. | CI: [Focus](docs/elements/focus.md) check, focus scenarios, the focus-not-obscured test in `a11y.test.js` |
 | Must | **Screen readers.** Name, role, state and errors make sense when read aloud. Scenarios use roles and accessible names only. | CI: Gherkin steps by role and name. Manual: a screen reader pass for new interactive components (#80) |
 | Must | **Reflow and zoom.** No sideways scrolling at 320 px wide (= 400 % zoom on a 1280 px screen) or with text at 200 %. | CI: reflow test in `a11y.test.js` |
-| Must | **Motion.** Transform and opacity only, and a `prefers-reduced-motion` branch in every file that moves. | CI: [Motion](docs/elements/motion.md) checks and `motion.test.js` |
+| Must | **Motion.** Transform and opacity only, and a `prefers-reduced-motion` branch in every file that moves. | CI: [Motion](docs/elements/motion.md) checks in `check-registry` (`motion.test.js` covers the instant theme switch) |
 | Must | **Contrast.** Text 4.5:1, component edges, states and focus rings 3:1, in every theme and scheme, and in forced colors. | CI: `contrast.test.js`, `forced-colors.test.js` |
 | Must | **Errors in words.** An error says what is wrong and what to do, next to the field or item, and never by color alone. | Review; rule `wcag-use-of-color` in the registry |
 
@@ -36,7 +36,7 @@ Automated accessibility tests find only part of the problems. A new interactive 
 | Must | **Defaults.** Every optional prop has a stated default, the same in all four integrations. | CI: `tests/api.test.js` compares the defaults in the code with each other and with the registry |
 | Must | **State model.** Each component says whether its state is controlled by the app (value and change event, `v-model`, `bind:value`) or held by itself, and behaves the same way in every framework. | CI: registry field `state` (`none`, `own`, `controlled`, `both`), shown on every component page |
 | Must | **CSS isolation.** Every selector starts with a `.jn-` class; no element, universal or `:root` selectors in a component file (`css/components/`), only the foundation files (`base.css`, `tokens.css`, `motion.css` and the like) set page-wide rules; `:root:has(.jn-…)` and `:root[data-theme] .jn-…` only to react to a component or theme. No global side effects. | CI: `npm run check` (CSS isolation) |
-| Must | **Strict CSP.** No `style=""` attributes and no inline scripts; variables are set through the CSSOM. | CI: `security.test.js`, the site check (a CSP violation is a console error) |
+| Must | **Strict CSP.** No `style=""` attributes and no inline scripts; variables are set through the CSSOM. | CI: [Security](docs/elements/security.md) checks in `check-registry`, the site check (its CSP has no `'unsafe-inline'`, so a style attribute is a console error) |
 | Should | **Few props.** A prop needs a real use case in the registry's examples. | Review |
 | Should | **Composition.** Components combine through children, slots and documented parts, not by reaching into each other's internals. | Review |
 | Should | **Extension points.** `className` / `class` / `class_` and extra attributes on the root. New looks come through tokens and themes, not overrides. | Review |
@@ -48,10 +48,10 @@ Automated accessibility tests find only part of the problems. A new interactive 
 |---|---|---|
 | Must | **Tokens only.** No one-off colors, spacing, font sizes, radii or durations; everything is a `var(--jn-…)`. | CI for radii, colors in themes, motion. Font size, spacing and shadows: #87 |
 | Should | **Meaning before value.** Components use semantic tokens (`--jn-color-ink`, `--jn-color-error`), never palette steps. | Review. Token tiers: #25 |
-| Must | **Every theme.** A component works in all built-in themes and in a theme made from any accent. | CI: `contrast.test.js` and axe in four looks |
+| Must | **Every theme.** A component works in all built-in themes and in a theme made from any accent. | CI: `contrast.test.js` and axe in every built-in theme |
 | Must | **Light and dark** are checked as a whole (text, edges, states, focus), not only the background. | CI: as above |
 | Must | **States.** Hover, focus, active, disabled, loading and error look and behave the same way across components (same tokens, same cues besides color). | Review |
-| Must | **Forced colors** (Windows high contrast): every component stays usable. | CI: `forced-colors.test.js` |
+| Must | **Forced colors** (Windows high contrast): every state shown with a fill stays visible. | CI: `forced-colors.test.js` (the states it lists, in all four integrations) |
 | Should | **Right-to-left**: logical properties (`inline-start`, `margin-inline`) instead of left/right. | Review. Check and RTL pass: #99 |
 | Must | **Taste.** The [Anti-patterns](docs/elements/anti-patterns.md) hold: no gradients, serif faces, monospace outside code (CodeBlock), italics, all caps, tinted backgrounds. | CI: anti-pattern checks |
 

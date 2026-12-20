@@ -80,11 +80,6 @@
     "title": "WCAG 2.2 SC 2.5.8 Target Size (Minimum), 24 by 24 CSS px",
     "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html"
   },
-  "wcag-focus": {
-    "kind": "standard",
-    "title": "WCAG 2.2 SC 2.4.7 Focus Visible",
-    "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html"
-  },
   "wcag-motion": {
     "kind": "standard",
     "title": "WCAG 2.2 SC 2.3.3 Animation from Interactions",

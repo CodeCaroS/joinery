@@ -7,6 +7,10 @@ export function parseFeature(source, uri) {
   const doc = parser.parse(source);
   const feature = doc.feature;
   if (!feature) throw new Error(`${uri}: no Feature`);
+  // Only plain Feature > Scenario files are supported: anything else would silently not run.
+  if (feature.children.some(c => c.rule)) throw new Error(`${uri}: Rule blocks are not supported`);
+  const outline = feature.children.find(c => c.scenario && (c.scenario.examples?.length || /Outline|Template/.test(c.scenario.keyword)));
+  if (outline) throw new Error(`${uri}: Scenario Outline "${outline.scenario.name}" is not supported; write one Scenario per case`);
   const background = feature.children.find(c => c.background)?.background?.steps ?? [];
   const scenarios = feature.children.filter(c => c.scenario).map(c => c.scenario);
   return {

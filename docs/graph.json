@@ -5,14 +5,14 @@
       "id": "accessibility",
       "kind": "foundation",
       "name": "Accessibility",
-      "summary": "WCAG 2.2 AA is the floor. Each criterion that can be tested is tested on every example in React, Vue and Svelte; the rest is written down as a rule here.",
+      "summary": "WCAG 2.2 AA is the floor. Each criterion that can be tested is tested on every example in React, Vue, Svelte and Jinja; the rest is written down as a rule here.",
       "tokenGroups": [],
       "css": [
         "forced-colors.css"
       ],
       "rules": [
         {
-          "text": "axe-core checks every registry example in React, Vue and Svelte, closed and open, in plain and blue, light and dark, against all WCAG 2.0, 2.1 and 2.2 A and AA rules (tests/behavior/a11y.test.js). One violation fails CI. That covers contrast in the real rendering, names, roles and states, labels, list and landmark structure and target size, among others.",
+          "text": "axe-core checks every registry example in React, Vue, Svelte and Jinja, closed and open, in every built-in theme, light and dark, against all WCAG 2.0, 2.1 and 2.2 A and AA rules (tests/behavior/a11y.test.js). One violation fails CI. That covers contrast in the real rendering, names, roles and states, labels, list and landmark structure and target size, among others.",
           "sources": [
             "axe-core-rules",
             "wcag-contrast",
@@ -482,7 +482,7 @@
         {
           "text": "Never remove the focus ring. Style it, don't hide it.",
           "sources": [
-            "wcag-focus",
+            "wcag-focus-visible",
             "lead-button-rules"
           ]
         }
@@ -583,8 +583,7 @@
         {
           "text": "A component that listens for the pointer also listens for keys that do the same (HoldButton: pointer down or Space and Enter held).",
           "sources": [
-            "wcag-keyboard",
-            "lexikon-hold-to-confirm"
+            "wcag-keyboard"
           ]
         },
         {
@@ -597,7 +596,7 @@
           "text": "Focus is never removed by script and the ring is never hidden (see Focus). A modal dialog takes focus while open and gives it back when it closes.",
           "sources": [
             "lexikon-keyboard",
-            "wcag-focus",
+            "wcag-focus-visible",
             "apg-dialog"
           ]
         },
@@ -646,7 +645,13 @@
           "status": "never",
           "reason": "A file that handles pointer or mouse down also handles keydown.",
           "source": "(pointerdown|mousedown)",
-          "unless": "keydown"
+          "unless": "keydown",
+          "allow": [
+            {
+              "file": "packages/core/behaviors/sheet.js",
+              "reason": "drag to dismiss is an extra; the sheet's close button and Escape do the same"
+            }
+          ]
         },
         {
           "id": "positive-tabindex",
@@ -1075,7 +1080,7 @@
           "text": "HTML sinks and code from strings",
           "status": "never",
           "reason": "Data is rendered as text; a sink turns it into markup or code (XSS).",
-          "source": "innerHTML|outerHTML|insertAdjacentHTML|document\\.write|dangerouslySetInnerHTML|v-html|\\{@html|\\beval\\(|new Function\\(|set(Timeout|Interval)\\(\\s*[\"'`]"
+          "source": "innerHTML|outerHTML|insertAdjacentHTML|document\\.write|dangerouslySetInnerHTML|v-html|\\{@html|\\beval\\(|new Function\\(|set(Timeout|Interval)\\(\\s*[\"'`]|\\|\\s*safe\\b|Markup\\(|autoescape\\s+false"
         },
         {
           "id": "style-attributes",
@@ -2130,6 +2135,7 @@
       "anatomy": [
         {
           "part": "jn-crumbs",
+          "hook": true,
           "role": "<nav> named \"Breadcrumb\"."
         },
         {
@@ -3039,6 +3045,7 @@
       "anatomy": [
         {
           "part": "jn-combobox",
+          "hook": true,
           "role": "The field (jn-field) with data-value, or data-multiple for several choices."
         },
         {
@@ -6483,6 +6490,7 @@
       "anatomy": [
         {
           "part": "jn-pagination",
+          "hook": true,
           "role": "<nav> named by texts.label (\"Pages\")."
         },
         {
@@ -17226,11 +17234,6 @@
       "kind": "standard",
       "title": "WCAG 2.2 SC 2.5.8 Target Size (Minimum), 24 by 24 CSS px",
       "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html"
-    },
-    "wcag-focus": {
-      "kind": "standard",
-      "title": "WCAG 2.2 SC 2.4.7 Focus Visible",
-      "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html"
     },
     "wcag-motion": {
       "kind": "standard",

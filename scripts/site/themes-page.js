@@ -7,13 +7,14 @@ if (form) {
   const hex = form.querySelector("#accent-hex");
   const status = document.querySelector("[data-maker-status]");
   const out = document.querySelector("#maker-css code");
-  const style = document.createElement("style");
-  document.head.append(style);
+  // A constructed sheet, not a <style> element: the CSP has no 'unsafe-inline'.
+  const sheet = new CSSStyleSheet();
+  document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
   const render = accent => {
     if (!/^#[0-9a-f]{6}$/i.test(accent)) { status.textContent = "Enter six hex digits, like #2f6f4f."; return; }
     const theme = createTheme({ name: "custom", accent });
     const failures = [0, 1].flatMap(i => contrastFailures(Object.fromEntries(Object.entries(theme.colors).map(([k, v]) => [k, v[i]]))));
-    style.textContent = themeCss(theme, { selector: ".site-maker__look" });
+    sheet.replaceSync(themeCss(theme, { selector: ".site-maker__look" }));
     out.textContent = themeCss(theme);
     status.textContent = failures.length
       ? `This accent fails ${failures.length} contrast checks: ${failures.map(f => `${f.fg} on ${f.bg} (${f.ratio}:1, needs ${f.min}:1)`).join("; ")}.`

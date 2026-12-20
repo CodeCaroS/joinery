@@ -16,6 +16,7 @@
   "anatomy": [
     {
       "part": "jn-combobox",
+      "hook": true,
       "role": "The field (jn-field) with data-value, or data-multiple for several choices."
     },
     {

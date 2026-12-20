@@ -1,5 +1,5 @@
 // Every example in the registry renders to exactly the documented HTML in React, Vue, Svelte and Jinja.
-// This is what keeps the three packages one design system instead of three.
+// This is what keeps the four integrations one design system instead of four.
 import { describe, expect, test } from "vitest";
 import { loadRegistry } from "../scripts/registry-lib.mjs";
 import { normalize } from "./normalize.js";

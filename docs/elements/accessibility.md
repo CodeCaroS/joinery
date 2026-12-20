@@ -4,11 +4,11 @@
 
 Foundation · id `accessibility`
 
-WCAG 2.2 AA is the floor. Each criterion that can be tested is tested on every example in React, Vue and Svelte; the rest is written down as a rule here.
+WCAG 2.2 AA is the floor. Each criterion that can be tested is tested on every example in React, Vue, Svelte and Jinja; the rest is written down as a rule here.
 
 ## Rules
 
-- axe-core checks every registry example in React, Vue and Svelte, closed and open, in plain and blue, light and dark, against all WCAG 2.0, 2.1 and 2.2 A and AA rules (tests/behavior/a11y.test.js). One violation fails CI. That covers contrast in the real rendering, names, roles and states, labels, list and landmark structure and target size, among others. ([axe-core-rules](#source-axe-core-rules), [wcag-contrast](#source-wcag-contrast), [wcag-name-role-value](#source-wcag-name-role-value), [wcag-info-relationships](#source-wcag-info-relationships), [wcag-target-aa](#source-wcag-target-aa))
+- axe-core checks every registry example in React, Vue, Svelte and Jinja, closed and open, in every built-in theme, light and dark, against all WCAG 2.0, 2.1 and 2.2 A and AA rules (tests/behavior/a11y.test.js). One violation fails CI. That covers contrast in the real rendering, names, roles and states, labels, list and landmark structure and target size, among others. ([axe-core-rules](#source-axe-core-rules), [wcag-contrast](#source-wcag-contrast), [wcag-name-role-value](#source-wcag-name-role-value), [wcag-info-relationships](#source-wcag-info-relationships), [wcag-target-aa](#source-wcag-target-aa))
 - Text is checked at rest: after a dialog's entrance and the theme switch, never mid-fade. axe found that blue's accent reaches only 4.0:1 as text in dark; the running StatusTag now keeps its word in ink and uses the accent for the frame and dot. ([wcag-contrast](#source-wcag-contrast), [wcag-non-text](#source-wcag-non-text))
 - Reflow: every example fits a 320 px window without scrolling sideways, and a 640 px window with the root font at 200%. ([wcag-reflow](#source-wcag-reflow), [wcag-resize-text](#source-wcag-resize-text))
 - Forced colors (Windows high contrast): every state shown with a fill (pressed option, on switch, progress and hold fill, current rail item, marker, running dot) gets a system color pair, and floating surfaces get an edge. tests/behavior/forced-colors.test.js emulates forced colors and checks that the states stay apart. ([mdn-forced-colors](#source-mdn-forced-colors), [mdn-forced-color-adjust](#source-mdn-forced-color-adjust), [wcag-use-of-color](#source-wcag-use-of-color))

@@ -10,7 +10,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 
 | Element | Summary |
 |---|---|
-| [Accessibility](elements/accessibility.md) | WCAG 2.2 AA is the floor. Each criterion that can be tested is tested on every example in React, Vue and Svelte; the rest is written down as a rule here. |
+| [Accessibility](elements/accessibility.md) | WCAG 2.2 AA is the floor. Each criterion that can be tested is tested on every example in React, Vue, Svelte and Jinja; the rest is written down as a rule here. |
 | [Anti-patterns](elements/anti-patterns.md) | What joinery deliberately does not do, after the list of 20 AI design slop indicators. Each indicator is marked never or limited, with the reason; the ones that can be seen in CSS are checked automatically like a lint rule. |
 | [Base](elements/base.md) | The few page-wide rules every component relies on: font, background, box sizing, focus ring, screen-reader-only text. Scoped to .jn-root so joinery can live inside an existing page. |
 | [Color](elements/color.md) | Five built-in themes (plain, blue, contrast, csv, pencil) and your own, each with a light and a dark side. The page stays white or neutral dark; color is spent on meaning, not decoration. |
@@ -123,7 +123,6 @@ Kinds: **standard** and **docs** are primary sources; **lexikon** entries are ch
 | mdn-forced-colors | docs | [MDN: forced-colors](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors) |
 | mdn-forced-color-adjust | docs | [MDN: forced-color-adjust](https://developer.mozilla.org/en-US/docs/Web/CSS/forced-color-adjust) |
 | wcag-target-aa | standard | [WCAG 2.2 SC 2.5.8 Target Size (Minimum), 24 by 24 CSS px](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) |
-| wcag-focus | standard | [WCAG 2.2 SC 2.4.7 Focus Visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html) |
 | wcag-motion | standard | [WCAG 2.2 SC 2.3.3 Animation from Interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html) |
 | wcag-labels | standard | [WCAG 2.2 SC 3.3.2 Labels or Instructions](https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html) |
 | wcag-error-id | standard | [WCAG 2.2 SC 3.3.1 Error Identification](https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html) |

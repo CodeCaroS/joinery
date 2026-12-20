@@ -165,7 +165,7 @@ Add the same `src/app.css` as in the React quickstart, put `class="jn-root"` on 
 
 ## Python and Jinja (FastAPI)
 
-Needs Python 3.10 or newer and Jinja 3.1 or newer. The same macros work in Flask and Django with Jinja templates. After `npm run build` in the joinery folder:
+Needs Python 3.10 or newer and Jinja 3.1 or newer. The same macros work in Flask and Django with Jinja templates, as long as the templates that call them autoescape (Flask does for `.html` files; see the [Python README](packages/python/README.md)). After `npm run build` in the joinery folder:
 
 ```sh
 mkdir profile && cd profile
@@ -245,7 +245,7 @@ Copy `app.css` from the React quickstart to `static/app.css`, run `.venv/bin/uvi
 | React | 18 and newer (peer dependency `>=18`) | 19 |
 | Vue | 3.4 and newer (`^3.4`) | 3.5 |
 | Svelte | 5 (`^5`) | 5 |
-| Node (tooling) | 22 and newer | 22 and 24 |
+| Node (tooling) | 22 and newer | 22 (CI), 24 (release) |
 | Python | 3.10 and newer | 3.13 |
 | Jinja | 3.1 and newer, below 4 | 3.1 |
 

@@ -1,4 +1,4 @@
-// Mounts a joinery component in a real DOM in one of the three frameworks, with the same props,
+// Mounts a joinery component in a real DOM in React, Vue, Svelte or Jinja, with the same props,
 // and reports its events under one name each: click, confirm, change, close.
 // Like an app would, the harness keeps controlled state: change updates value, close sets open to false.
 import { createElement, useState, act } from "react";
