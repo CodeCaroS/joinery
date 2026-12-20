@@ -48,6 +48,8 @@ for (const [id, n, words] of CASES) {
     }
     const log = await screenReader.spokenPhraseLog();
     writeFileSync(new URL(`screen-reader-logs/${reader}-${id}-${n}.txt`, root), log.join("\n") + "\n");
+    // Also in the job log, since artifacts are not always at hand.
+    console.log(`${reader} ${id}-${n}: ${log.join(" | ")}`);
     expect(missing(phrases).map(c => `${c.role ?? "text"}: ${c.name}`), `not announced by ${reader}`).toEqual([]);
   });
 }
