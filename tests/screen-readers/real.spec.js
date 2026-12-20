@@ -22,7 +22,8 @@ const STEPS = 40;
 const registry = id => JSON.parse(readFileSync(new URL(`registry/components/${id}.json`, root), "utf8"));
 /** The names of the controls in one example, from the virtual screen reader's transcript. */
 function expectedNames(id, exampleName) {
-  const md = readFileSync(new URL(`docs/screen-reader/${id}.md`, root), "utf8");
+  // Windows checkouts may have CRLF line ends.
+  const md = readFileSync(new URL(`docs/screen-reader/${id}.md`, root), "utf8").replace(/\r\n/g, "\n");
   const section = md.split(/^## /m).find(s => s.startsWith(`${exampleName}\n`)) ?? "";
   const found = section.split("\n").map(l => CONTROL.exec(l.slice(3))).filter(Boolean).map(m => ({ role: m[1], name: m[2] }));
   return [...new Map(found.map(c => [`${c.role} ${c.name}`, c])).values()];
