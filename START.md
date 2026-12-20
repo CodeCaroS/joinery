@@ -1,0 +1,265 @@
+# Start here
+
+From an empty folder to a running joinery page, for each integration, then what joinery needs from your stack and how its versions work. Every quickstart below was run as written; each one builds a small profile form with a text field, a Save button, a hold-to-confirm button and a status line.
+
+## Before the first release
+
+joinery is not on npm or PyPI yet: the first release waits for the one-time setup in [RELEASING.md](RELEASING.md). Until then, build the packages from the repository and install the files:
+
+```sh
+git clone https://github.com/CodeCaroS/joinery.git
+cd joinery
+npm ci
+npm run build
+npm pack -w packages/core -w packages/react -w packages/vue -w packages/svelte --pack-destination ../joinery-packages
+```
+
+This writes one `.tgz` file per package to `../joinery-packages`. Install core together with your framework's package, as the quickstarts show. After the first release, `npm install @codecaros/joinery-react` (or `-vue`, `-svelte`) and `pip install codecaros-joinery` replace this step.
+
+## React
+
+Needs Node 22 or newer and React 18 or newer.
+
+```sh
+npm create vite@latest profile -- --template react
+cd profile
+npm install ../joinery-packages/codecaros-joinery-core-*.tgz ../joinery-packages/codecaros-joinery-react-*.tgz
+```
+
+Replace `src/App.jsx`:
+
+```jsx
+import { useState } from "react";
+import "@codecaros/joinery-core/joinery.css";
+import "./app.css";
+import { Button, HoldButton, StatusMessage, TextField } from "@codecaros/joinery-react";
+
+export default function App() {
+  const [name, setName] = useState("");
+  const [saved, setSaved] = useState("");
+  return (
+    <main>
+      <h1>Profile</h1>
+      <TextField id="name" label="Name" hint="As it should appear on invoices."
+        value={name} onChange={event => setName(event.target.value)} />
+      <div className="actions">
+        <Button onClick={() => setSaved(`Saved: ${name || "no name"}`)}>Save</Button>
+        <HoldButton onConfirm={() => { setName(""); setSaved("Profile cleared"); }}>Clear profile</HoldButton>
+      </div>
+      {saved && <StatusMessage tone="ok">{saved}</StatusMessage>}
+    </main>
+  );
+}
+```
+
+Replace `src/main.jsx` (the template's own CSS files are no longer needed):
+
+```jsx
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import App from "./App.jsx";
+
+createRoot(document.getElementById("root")).render(<StrictMode><App /></StrictMode>);
+```
+
+Add `src/app.css` for the page layout, with joinery's spacing tokens:
+
+```css
+main { display: grid; gap: var(--jn-space-3); max-width: 32rem; margin: 0 auto; padding: var(--jn-space-4); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--jn-space-2); }
+```
+
+In `index.html`, give the body joinery's root class: `<body class="jn-root">`. Then run `npm run dev` and open the address it prints. Type a name and press Save: "Saved: …" appears under the buttons. Hold Clear profile until the bar fills to empty the field.
+
+## Vue
+
+Needs Node 22 or newer and Vue 3.4 or newer.
+
+```sh
+npm create vite@latest profile -- --template vue
+cd profile
+npm install ../joinery-packages/codecaros-joinery-core-*.tgz ../joinery-packages/codecaros-joinery-vue-*.tgz
+```
+
+Replace `src/App.vue`:
+
+```vue
+<script setup>
+import { ref } from "vue";
+import "@codecaros/joinery-core/joinery.css";
+import "./app.css";
+import { Button, HoldButton, StatusMessage, TextField } from "@codecaros/joinery-vue";
+
+const name = ref("");
+const saved = ref("");
+function clear() { name.value = ""; saved.value = "Profile cleared"; }
+</script>
+
+<template>
+  <main>
+    <h1>Profile</h1>
+    <TextField id="name" label="Name" hint="As it should appear on invoices." v-model="name" />
+    <div class="actions">
+      <Button @click="saved = `Saved: ${name || 'no name'}`">Save</Button>
+      <HoldButton @confirm="clear">Clear profile</HoldButton>
+    </div>
+    <StatusMessage v-if="saved" tone="ok">{{ saved }}</StatusMessage>
+  </main>
+</template>
+```
+
+Replace `src/main.js`, and delete `src/style.css` and `src/components/`:
+
+```js
+import { createApp } from "vue";
+import App from "./App.vue";
+
+createApp(App).mount("#app");
+```
+
+Add the same `src/app.css` as in the React quickstart, put `class="jn-root"` on the body in `index.html`, and run `npm run dev`.
+
+## Svelte
+
+Needs Node 22 or newer and Svelte 5.
+
+```sh
+npm create vite@latest profile -- --template svelte
+cd profile
+npm install ../joinery-packages/codecaros-joinery-core-*.tgz ../joinery-packages/codecaros-joinery-svelte-*.tgz
+```
+
+Replace `src/App.svelte`:
+
+```svelte
+<script>
+  import "@codecaros/joinery-core/joinery.css";
+  import "./app.css";
+  import { Button, HoldButton, StatusMessage, TextField } from "@codecaros/joinery-svelte";
+
+  let name = $state("");
+  let saved = $state("");
+</script>
+
+<main>
+  <h1>Profile</h1>
+  <TextField id="name" label="Name" hint="As it should appear on invoices." bind:value={name} />
+  <div class="actions">
+    <Button onclick={() => (saved = `Saved: ${name || "no name"}`)}>Save</Button>
+    <HoldButton onconfirm={() => { name = ""; saved = "Profile cleared"; }}>Clear profile</HoldButton>
+  </div>
+  {#if saved}<StatusMessage tone="ok">{saved}</StatusMessage>{/if}
+</main>
+```
+
+Replace `src/main.js`, and delete `src/lib/`:
+
+```js
+import { mount } from "svelte";
+import App from "./App.svelte";
+
+mount(App, { target: document.getElementById("app") });
+```
+
+Add the same `src/app.css` as in the React quickstart, put `class="jn-root"` on the body in `index.html`, and run `npm run dev`.
+
+## Python and Jinja (FastAPI)
+
+Needs Python 3.10 or newer and Jinja 3.1 or newer. The same macros work in Flask and Django with Jinja templates. After `npm run build` in the joinery folder:
+
+```sh
+mkdir profile && cd profile
+python3 -m venv .venv
+.venv/bin/pip install fastapi uvicorn ../joinery/packages/python
+mkdir templates static
+```
+
+`app.py`:
+
+```python
+import joinery
+from fastapi import FastAPI, Request
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
+
+app = FastAPI()
+templates = Jinja2Templates(directory="templates")
+joinery.setup(templates.env)
+app.mount("/static/joinery", StaticFiles(directory=joinery.STATIC), name="joinery")
+app.mount("/static", StaticFiles(directory="static"), name="static")
+
+
+@app.get("/")
+def profile(request: Request):
+    return templates.TemplateResponse(request, "profile.html")
+```
+
+`templates/profile.html`:
+
+```jinja
+{% from "joinery/text-field.jinja" import TextField %}
+{% from "joinery/button.jinja" import Button %}
+{% from "joinery/hold-button.jinja" import HoldButton %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile</title>
+  <link rel="stylesheet" href="/static/joinery/css/joinery.css">
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/joinery/behaviors/theme-boot.js"></script>
+  <script type="module" src="/static/joinery/behaviors/auto.js"></script>
+  <script type="module">
+    // Components report what happens as joinery:<event> events.
+    const status = document.querySelector("#saved");
+    document.addEventListener("joinery:click", () => {
+      status.textContent = `Saved: ${document.querySelector("#name").value || "no name"}`;
+    });
+    document.addEventListener("joinery:confirm", () => {
+      document.querySelector("#name").value = "";
+      status.textContent = "Profile cleared";
+    });
+  </script>
+</head>
+<body class="jn-root">
+  <main>
+    <h1>Profile</h1>
+    {{ TextField(id="name", label="Name", hint="As it should appear on invoices.") }}
+    <div class="actions">
+      {% call Button() %}Save{% endcall %}
+      {% call HoldButton() %}Clear profile{% endcall %}
+    </div>
+    <p id="saved" role="status"></p>
+  </main>
+</body>
+</html>
+```
+
+Copy `app.css` from the React quickstart to `static/app.css`, run `.venv/bin/uvicorn app:app`, and open http://127.0.0.1:8000. `auto.js` wires every component on the page; the inline module script listens to the `joinery:<event>` events. Under a strict Content Security Policy, move that script to a file.
+
+## Compatibility
+
+| | Supported | Tested in CI |
+|---|---|---|
+| React | 18 and newer (peer dependency `>=18`) | 19 |
+| Vue | 3.4 and newer (`^3.4`) | 3.5 |
+| Svelte | 5 (`^5`) | 5 |
+| Node (tooling) | 22 and newer | 22 and 24 |
+| Python | 3.10 and newer | 3.13 |
+| Jinja | 3.1 and newer, below 4 | 3.1 |
+
+**Browsers.** joinery targets current Chrome, Edge, Firefox and Safari (Baseline 2024). It relies on `<dialog>`, the Popover API, `:has()`, `light-dark()`, container queries and `:focus-visible`. Two features are enhancements and degrade gracefully: CSS anchor positioning (without it, a popover or menu opens centered by the browser) and `@starting-style` (without it, layers appear without the fade).
+
+**Server rendering.** Every component renders complete HTML on the server: the parity test renders each registry example with React, Vue and Svelte on the server and with Jinja, and requires the same HTML. Behavior attaches after hydration (in an effect) or, without a framework, through `auto.js`.
+
+**Content Security Policy.** joinery sets no inline `style` attributes; components set their custom properties from script through the CSSOM, which `style-src 'self'` allows. Load `theme-boot.js` as a file, not inline.
+
+## Versions
+
+joinery follows [Semantic Versioning](https://semver.org/), and all packages share one version. While joinery is 0.x:
+
+- a **patch** (0.31.1) fixes bugs without changing the API or intended behavior;
+- a **minor** (0.32.0) adds components or backwards-compatible features, and is also where breaking changes land: they are listed under **Breaking** in [CHANGELOG.md](CHANGELOG.md) with a migration note.
+
+From 1.0 on, breaking changes raise the major version. Deprecated components keep working for at least one more minor release. The full rules are in [GUIDELINES.md](GUIDELINES.md#4-testing-and-release-rules).

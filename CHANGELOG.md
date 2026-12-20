@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.31.1
+
+Start here (closes #93).
+
+- `START.md`, also on the docs site as "Start here" (first in the navigation), goes from an empty folder to a running page with React, Vue, Svelte 5 and FastAPI with Jinja. Each quickstart was run in a fresh Vite or FastAPI project. Until the first release on npm and PyPI, it shows how to install the packages from the repository.
+- Compatibility: the supported and CI-tested versions of the frameworks, Node, Python and Jinja; the browser baseline, with the two features that are only enhancements; server rendering and a strict Content Security Policy.
+- Versions: what patch and minor mean while joinery is 0.x, and where breaking changes are listed.
+- `tests/start.test.js` checks that START.md imports only components and templates that exist, and that it states the peer versions the packages declare.
+- The README points to START.md instead of examples that used undefined functions.
+
 ## 0.31.0
 
 API checks (closes #98).

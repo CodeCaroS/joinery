@@ -1,6 +1,6 @@
 <h1><picture><source media="(prefers-color-scheme: dark)" srcset="brand/joinery-logo-dark.svg"><img src="brand/joinery-logo.svg" alt="joinery" height="64"></picture></h1>
 
-**Docs with live previews: [codecaros.github.io/joinery](https://codecaros.github.io/joinery/)**
+**[Start here](START.md): from an empty folder to a running page · Docs with live previews: [codecaros.github.io/joinery](https://codecaros.github.io/joinery/)**
 
 A design system you can come back to: every element, every rule and every relation between elements written down as data, with the same components in four integrations: **React**, **Vue** and **Svelte** (the three JavaScript frameworks) and **Jinja** for Python. All four render the same HTML on one shared core of tokens, CSS and behaviors.
 
@@ -55,49 +55,9 @@ Every rule names its sources, and every source has a kind: **standard** (WCAG), 
 
 ## Use it
 
-Four packages on npm, all with the same version: [`@codecaros/joinery-core`](packages/core/) (tokens, CSS, behaviors) and one per framework. React and Vue ship compiled JavaScript, so the packages need no JSX or `.vue` build step of their own (your app still needs one if it is written in JSX or single-file components); Svelte ships its sources, as Svelte libraries do. Every release is published from GitHub Actions with a provenance statement ([RELEASING.md](RELEASING.md)).
+**[START.md](START.md)** (also on the [docs site](https://codecaros.github.io/joinery/start.html)) takes you from an empty folder to a running page for React, Vue, Svelte and Python/Jinja. It also lists the supported versions and browsers, and explains how joinery's versions work.
 
-```sh
-npm install @codecaros/joinery-react    # or @codecaros/joinery-vue, @codecaros/joinery-svelte
-pip install codecaros-joinery           # Jinja macros for FastAPI, Flask, Django (packages/python)
-```
-
-```js
-import "@codecaros/joinery-core/joinery.css";
-import { Button, HoldButton } from "@codecaros/joinery-react";
-
-export function Settings({ save, removeAll }) {
-  return (
-    <>
-      <Button onClick={save}>Save changes</Button>
-      <HoldButton onConfirm={removeAll}>Delete all</HoldButton>
-    </>
-  );
-}
-```
-
-```vue
-<script setup>
-import { ref } from "vue";
-import "@codecaros/joinery-core/joinery.css";
-import { SegmentedControl } from "@codecaros/joinery-vue";
-const theme = ref("plain");
-</script>
-<template>
-  <SegmentedControl label="Theme" v-model="theme" :options="[{ value: 'plain', label: 'plain' }, { value: 'blue', label: 'blue' }]" />
-</template>
-```
-
-```svelte
-<script>
-  import "@codecaros/joinery-core/joinery.css";
-  import { TextField, Button } from "@codecaros/joinery-svelte";
-  let links = $state("");
-  let busy = $state(false);
-</script>
-<TextField id="links" label="Links" hint="One per line." multiline bind:value={links} />
-<Button loading={busy}>Add links</Button>
-```
+Four packages on npm, all with the same version: [`@codecaros/joinery-core`](packages/core/) (tokens, CSS, behaviors) and one per framework, plus `codecaros-joinery` on PyPI. React and Vue ship compiled JavaScript, so the packages themselves need no JSX or `.vue` build step (your app still needs one if it is written in JSX or single-file components). Svelte ships its sources, as Svelte libraries do. Every release is published from GitHub Actions with a provenance statement ([RELEASING.md](RELEASING.md)). The first release is still pending, so START.md shows how to install from the repository until then.
 
 Put `class="jn-root"` on `<body>`. Set `data-theme` on `<html>` for a theme other than plain (`blue`, `contrast`, `csv`, `pencil` or your own, see [THEMES.md](THEMES.md)), and `data-scheme="light"` or `"dark"` to override the system setting.
 
