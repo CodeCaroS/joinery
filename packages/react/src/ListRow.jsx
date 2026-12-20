@@ -14,7 +14,7 @@ export function ListRow({ state = "neutral", stateLabel, title, href, source, pr
       <div className="jn-row__body">
         <p className="jn-row__title">{href ? <a className="jn-row__link" href={safeHref(href)}>{title}</a> : title}</p>
         {source && <p className="jn-row__source">{source}</p>}
-        {bar && <ProgressLine className="jn-row__progress" label={progressLabel.replace("{title}", title)} value={typeof progress === "number" ? progress : undefined} />}
+        {bar && <ProgressLine className="jn-row__progress" label={progressLabel.split("{title}").join(title)} value={typeof progress === "number" ? progress : undefined} />}
         {error && <p className="jn-row__error">{error}</p>}
         {hint && <p className="jn-row__hint">{hint}</p>}
       </div>

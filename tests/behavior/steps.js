@@ -59,9 +59,9 @@ export const steps = [
   // out and writes the new status.
   [/^the app shows the last batch$/, async w => {
     if (w.framework !== "jinja") { await w.mounted.set("shown", w.mounted.get("total") ?? w.example[1].props.total); return; }
-    const root = w.mounted.target.querySelector(".jn-more");
-    root.querySelector(".jn-button").remove();
-    root.querySelector(".jn-more__status").textContent = `All ${w.example[1].props.total} shown`;
+    // A server page swaps the whole part (htmx outerHTML), as the Jinja docs suggest.
+    w.mounted.target.querySelector(".jn-more").outerHTML =
+      `<div class="jn-more"><p class="jn-more__status" role="status">All ${w.example[1].props.total} shown</p></div>`;
   }],
   [/^the status "(.+)" is focused$/, async (w, text) => {
     await expect.poll(() => document.activeElement?.getAttribute("role") === "status" && document.activeElement.textContent === text).toBe(true);

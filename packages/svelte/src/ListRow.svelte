@@ -12,7 +12,7 @@
   <div class="jn-row__body">
     <p class="jn-row__title">{#if href}<a class="jn-row__link" href={safeHref(href)}>{title}</a>{:else}{title}{/if}</p>
     {#if source}<p class="jn-row__source">{source}</p>{/if}
-    {#if bar}<ProgressLine class="jn-row__progress" label={progressLabel.replace("{title}", title)} value={typeof progress === "number" ? progress : undefined} />{/if}
+    {#if bar}<ProgressLine class="jn-row__progress" label={progressLabel.split("{title}").join(title)} value={typeof progress === "number" ? progress : undefined} />{/if}
     {#if error}<p class="jn-row__error">{error}</p>{/if}
     {#if hint}<p class="jn-row__hint">{hint}</p>{/if}
   </div>

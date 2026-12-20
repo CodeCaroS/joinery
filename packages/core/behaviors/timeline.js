@@ -43,7 +43,7 @@ export function layoutTimeline({ duration, lanes = [], rangeLabel = "{start} to 
           const reach = at + Math.max(span, MIN_SHARE);
           let row = ends.findIndex(end => end <= at);
           if (row === -1) { row = ends.length; ends.push(reach); } else ends[row] = reach;
-          return { ...e, at: round(at), span: round(span), row, label: rangeLabel.replace("{start}", formatTime(e.start)).replace("{end}", formatTime(e.end)) };
+          return { ...e, at: round(at), span: round(span), row, label: rangeLabel.replace(/\{(start|end)\}/g, (m, k) => formatTime(e[k])) };
         });
       return { ...lane, events, rows: Math.max(1, ends.length) };
     }),

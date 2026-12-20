@@ -13,7 +13,7 @@ export const LOAD_MORE_TEXTS = { status: "Showing {shown} of {total}", statusOpe
 export function LoadMore({ shown = 0, total, step = 20, loading = false, done = false, texts, onMore, className, ...rest }) {
   const t = { ...LOAD_MORE_TEXTS, ...texts };
   const root = useRef(null);
-  useEffect(() => keepFocusIn(root.current, () => root.current?.querySelector(".jn-more__status")), []);
+  useEffect(() => keepFocusIn(root.current, where => where.querySelector(".jn-more__status")), []);
   const finished = done || (typeof total === "number" && shown >= total);
   const status = finished && typeof total === "number" ? t.end : typeof total === "number" ? t.status : t.statusOpen;
   return (

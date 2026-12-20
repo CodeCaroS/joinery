@@ -4,6 +4,15 @@
 
 Fixes from the critic's audit of the components: focus, announcements and parity (closes #139).
 
+### Breaking
+
+- Combobox: extra attributes (`name`, `data-*`, `aria-*`, `title`, `hidden`) now land on the input instead of the field `div`, in all four integrations; `class` stays on the field. Migration: selectors or scripts that read such attributes from `.jn-combobox` read them from `.jn-combobox__input` now; to hide the whole field, wrap it or put `hidden` on a parent.
+- Vue TextField, Select and Checkbox put `class` on the field wrapper like React, Svelte and Jinja (before: on the control). Migration: styles aimed at `.my-class` as the input become `.my-class .jn-field__control` (or `.jn-check__input`).
+- React Checkbox without `onChange` is uncontrolled: `checked` is its start value and later changes to it are ignored, like the others. Migration: pass `onChange` to control it.
+- Tooltip's bubble takes the pointer while open (WCAG 1.4.13), so it can cover what is right under it for 150 ms after leaving. Migration: none needed; where it covers a control, move the trigger or shorten the text.
+
+### Fixed
+
 - Focus never falls to the page start: UndoToast's Undo sends focus back where it came from; LoadMore's last batch moves focus to the status line; ActiveFilters has a new `emptyFocus` prop for when the last filter goes (also when a server page swaps it out); un-pressing a FilterChip past the fold keeps it until the next Show more / Show fewer (and Jinja now refolds like the others); ConsentBanner's Choose focuses the first purpose in every framework.
 - Announced: CopyButton's status stays in the accessibility tree while empty; CommandMenu's "No command found" status is always rendered and only its text changes; FileUpload has a status line ("2 of 3 uploaded, 1 failed", texts `summary` and `failedSummary`); a flagged StatTile says `flagLabel` ("Needs attention") to screen readers.
 - HoldButton no longer captures the pointer, and a finger sliding off cancels, so sliding away to abort works on touch.
@@ -14,6 +23,9 @@ Fixes from the critic's audit of the components: focus, announcements and parity
 - Attributes: Combobox puts extra attributes on the input and the class on the field; Vue TextField, Select and Checkbox put `class` on the field like the others; React Checkbox without `onChange` toggles on its own like the others; Vue FilterBar follows later changes to `sticky`.
 - New text props instead of hard-coded English: ListRow `progressLabel` ("{title}: progress"), Timeline `rangeLabel` ("{start} to {end}").
 - ListSummary no longer starts with "·" when there are no items.
+- `progressLabel` and `rangeLabel` fill every placeholder and keep `$` in titles as typed (JS replacement patterns matched Jinja's output only by luck).
+- CommandMenu rendered with `open` opens at once in Jinja too (`data-open`).
+- After a server swap (htmx `outerHTML`), LoadMore's focus finds the new status line, and ActiveFilters sends focus to the new group's first remove button when filters are left, `emptyFocus` only when none are, and nothing when focus wasn't in the group.
 - Every interactive component now has a keyboard scenario (Button, ActiveFilters, AppBar, Breadcrumbs, Card, CodeBlock, ConsentBanner, CopyButton, FilterChips, LoadMore, Pagination, Select, Stepper, UndoToast).
 - Registry: Dialog says to always give a closing button (APG); Tooltip cites WCAG 1.4.13; rules whose source didn't say them are own assessment now (links vs buttons in BottomBar and NavRail) or cite the right one (ListGroup: WCAG 2.4.4; FileUpload: no OWASP for a UI rule).
 

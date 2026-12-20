@@ -40,7 +40,7 @@ function keydown(event) {
 </script>
 
 <template>
-  <dialog ref="el" :id="id" class="jn-dialog jn-command" :aria-label="label" @close="emit('close')">
+  <dialog ref="el" :id="id" class="jn-dialog jn-command" :aria-label="label" :data-open="open ? '' : undefined" @close="emit('close')">
     <input class="jn-command__input" type="text" role="combobox" :aria-label="label" aria-expanded="true"
       :aria-controls="`${id}-list`" aria-autocomplete="list" :aria-activedescendant="current ? `${id}-${current.id}` : undefined"
       :placeholder="placeholder" autocomplete="off" :value="query" @input="input" @keydown="keydown" />

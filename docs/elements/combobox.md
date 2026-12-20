@@ -35,7 +35,7 @@ Source files: [react](../../packages/react/src/Combobox.jsx), [vue](../../packag
 | `.jn-combobox__chip` | A chosen value; a button that removes it ("Remove Design"). |
 | `.jn-combobox__x` | The chip's cross, hidden from screen readers. |
 | `.jn-combobox__box` | Holds the field and its list, so the list sits right below the field. |
-| `.jn-combobox__input` | <input role=combobox> with aria-expanded, aria-controls, aria-autocomplete=list and aria-activedescendant. |
+| `.jn-combobox__input` | <input role=combobox> with aria-expanded, aria-controls, aria-autocomplete=list and aria-activedescendant. Extra attributes (name, data-*, aria-*) go here; class goes on the field. |
 | `.jn-combobox__popup` | The open list and its note; hidden while closed. |
 | `.jn-combobox__list` | role=listbox named by the label; aria-multiselectable for several, aria-busy while loading. |
 | `.jn-combobox__option` | role=option; data-active on the active one, aria-selected on the active one (one choice) or the chosen ones (several). |

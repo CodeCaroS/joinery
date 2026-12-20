@@ -36,7 +36,7 @@ export function CommandMenu({ id, open = false, commands = [], recent = [], labe
   };
 
   return (
-    <dialog {...rest} ref={ref} id={id} className={cx("jn-dialog", "jn-command", className)} aria-label={label}
+    <dialog {...rest} ref={ref} id={id} className={cx("jn-dialog", "jn-command", className)} aria-label={label} data-open={open ? "" : undefined}
       onClose={() => onClose?.()}>
       <input className="jn-command__input" type="text" role="combobox" aria-label={label} aria-expanded="true"
         aria-controls={`${id}-list`} aria-autocomplete="list" aria-activedescendant={current ? `${id}-${current.id}` : undefined}

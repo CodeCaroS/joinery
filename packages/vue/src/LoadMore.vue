@@ -12,7 +12,7 @@ const emit = defineEmits(["more"]);
 const t = computed(() => ({ ...TEXTS, ...props.texts }));
 const root = ref(null);
 let stop = () => {};
-onMounted(() => { stop = keepFocusIn(root.value, () => root.value?.querySelector(".jn-more__status")); });
+onMounted(() => { stop = keepFocusIn(root.value, where => where.querySelector(".jn-more__status")); });
 onBeforeUnmount(() => stop());
 const known = computed(() => typeof props.total === "number");
 const finished = computed(() => props.done || (known.value && props.shown >= props.total));

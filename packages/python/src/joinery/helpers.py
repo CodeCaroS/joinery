@@ -206,7 +206,7 @@ def layout_timeline(duration, lanes=(), range_label="{start} to {end}"):
             else:
                 ends[row] = reach
             events.append(dict(e, at=_round4(at), span=_round4(span), row=row,
-                               label=range_label.replace("{start}", format_time(e["start"])).replace("{end}", format_time(e["end"]))))
+                               label=re.sub(r"\{(start|end)\}", lambda m: format_time(e[m.group(1)]), range_label)))
         out.append(dict(lane, events=events, rows=max(1, len(ends))))
     return {"ticks": timeline_ticks(duration), "lanes": out}
 

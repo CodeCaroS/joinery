@@ -45,7 +45,7 @@
     {
       "name": "emptyFocus",
       "type": "string",
-      "description": "Id of the element that takes focus when no filter is left (the last one removed, or Clear), such as the search field or the results heading. Without it focus would fall to the page's start."
+      "description": "Id of the element that takes focus when no filter is left (the last one removed, or Clear), such as the search field or the results heading (a heading needs tabindex=\"-1\" to take focus). Without it focus would fall to the page's start."
     },
     {
       "name": "texts",

@@ -29,7 +29,7 @@
   }
 </script>
 
-<dialog {...rest} bind:this={el} {id} class={["jn-dialog", "jn-command", className]} aria-label={label} onclose={() => onclose?.()}>
+<dialog {...rest} bind:this={el} {id} class={["jn-dialog", "jn-command", className]} aria-label={label} data-open={open ? "" : undefined} onclose={() => onclose?.()}>
   <input class="jn-command__input" type="text" role="combobox" aria-label={label} aria-expanded="true"
     aria-controls="{id}-list" aria-autocomplete="list" aria-activedescendant={current ? `${id}-${current.id}` : undefined}
     {placeholder} autocomplete="off" value={query} oninput={event => { query = event.target.value; active = 0; }} onkeydown={keydown} />

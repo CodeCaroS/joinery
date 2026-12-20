@@ -199,6 +199,13 @@ Feature: CommandMenu
     Then the focus is inside the dialog
     When I press Escape
     Then the button "Open" outside it is focused again
+
+  Scenario: Rendered open, it opens at once
+    Given the CommandMenu with:
+      """
+      { "props": { "id": "cmd2", "open": true, "apple": false, "commands": [ { "id": "theme", "label": "Switch theme" } ] } }
+      """
+    Then the dialog is open
 ```
 
 ## Examples

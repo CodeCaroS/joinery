@@ -324,10 +324,19 @@ const ENHANCERS = {
         requestAnimationFrame(() => refocusAfterRemove(el, index));
       } else if (event.target.closest(".jn-active-filters__clear")) emit(el, "clear");
     }, c);
-    // A server page (htmx, fetch) takes the group away when no filter is left: then focus goes to
-    // emptyFocus instead of the page's start.
+    // A server page (htmx, fetch) swaps the group out after a remove. Only if focus was in it and fell to
+    // the page's start: a new group with filters gets focus on its first remove button, none left sends it to emptyFocus.
     if (el.dataset.emptyFocus && typeof MutationObserver !== "undefined") {
-      const observer = new MutationObserver(() => { if (!el.isConnected) { observer.disconnect(); focusWhenEmpty(el.dataset.emptyFocus); } });
+      let inside = false;
+      on(el.ownerDocument, "focusin", event => { inside = el.contains(event.target); }, c);
+      const observer = new MutationObserver(() => {
+        if (el.isConnected) return;
+        observer.disconnect();
+        const active = document.activeElement;
+        if (!inside || (active && active !== document.body)) return;
+        const next = document.querySelector(`.jn-active-filters[data-empty-focus="${CSS.escape(el.dataset.emptyFocus)}"] .jn-chip__remove`);
+        next ? next.focus() : focusWhenEmpty(el.dataset.emptyFocus);
+      });
       observer.observe(el.ownerDocument.body, { childList: true, subtree: true });
       c.push(() => observer.disconnect());
     }
@@ -354,7 +363,7 @@ const ENHANCERS = {
       current ? input.setAttribute("aria-activedescendant", current.el.id) : input.removeAttribute("aria-activedescendant");
       current?.el.scrollIntoView?.({ block: "nearest" });
       // The status is always there; its text changes, so it is announced.
-      empty.textContent = shown.length ? "" : empty.dataset.emptyText;
+      if (empty) empty.textContent = shown.length ? "" : empty.dataset.emptyText;
     };
     const run = command => { if (command) { emit(el, "run", command.id); el.close(); } };
     on(input, "input", () => { shown = filterCommands(commands, input.value); active = 0; render(); }, c);
@@ -438,7 +447,7 @@ const ENHANCERS = {
       const button = event.target.closest(".jn-button");
       if (button && button.getAttribute("aria-busy") !== "true") emit(el, "more");
     }, c);
-    c.push(keepFocusIn(el, () => el.querySelector(".jn-more__status")));
+    c.push(keepFocusIn(el, where => where.querySelector(".jn-more__status")));
   },
 
   ".jn-consent": (el, c) => {

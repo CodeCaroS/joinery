@@ -10,7 +10,7 @@
   const known = $derived(typeof total === "number");
   const finished = $derived(done || (known && shown >= total));
   let root;
-  $effect(() => keepFocusIn(root, () => root?.querySelector(".jn-more__status")));
+  $effect(() => keepFocusIn(root, where => where.querySelector(".jn-more__status")));
   const status = $derived(fill(finished && known ? t.end : known ? t.status : t.statusOpen, { shown, total, step }));
 </script>
 

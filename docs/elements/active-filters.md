@@ -41,7 +41,7 @@ Source files: [react](../../packages/react/src/ActiveFilters.jsx), [vue](../../p
 |---|---|---|---|
 | id | `string` |  | Required; the label id is derived from it. |
 | items | `{ id, label }[]` |  | The active filters. |
-| emptyFocus | `string` |  | Id of the element that takes focus when no filter is left (the last one removed, or Clear), such as the search field or the results heading. Without it focus would fall to the page's start. |
+| emptyFocus | `string` |  | Id of the element that takes focus when no filter is left (the last one removed, or Clear), such as the search field or the results heading (a heading needs tabindex="-1" to take focus). Without it focus would fall to the page's start. |
 | texts | `{ active, remove, clear }` |  | "Active filters", "Remove {label}", "Clear filters" by default. |
 
 ## Events

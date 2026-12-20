@@ -1,7 +1,6 @@
 // File upload helpers. The component shows files and their state; sending them is the app's job, and
 // checking them is the server's (allowlist, signature, size, own file names: see the OWASP cheat sheet).
 
-/** 12400000 -> "12.4 MB". Decimal units, like file managers on macOS and in most upload forms. */
 // The words for the status line under the files (a polite live region, always rendered): it changes as
 // files finish or fail, so screen readers hear the outcome (WCAG 4.1.3).
 export function uploadSummary(files = [], t = {}) {
@@ -13,6 +12,7 @@ export function uploadSummary(files = [], t = {}) {
     failed ? fill(t.failedSummary ?? "{failed} failed", { failed }) : ""].filter(Boolean).join(", ");
 }
 
+/** 12400000 -> "12.4 MB". Decimal units, like file managers on macOS and in most upload forms. */
 export function formatBytes(bytes) {
   if (!Number.isFinite(bytes) || bytes < 0) return "";
   const units = ["B", "kB", "MB", "GB", "TB"];

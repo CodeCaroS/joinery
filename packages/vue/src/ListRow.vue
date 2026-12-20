@@ -16,7 +16,7 @@ const bar = computed(() => props.progress !== false && props.progress !== undefi
     <div class="jn-row__body">
       <p class="jn-row__title"><a v-if="href" class="jn-row__link" :href="safeHref(href)">{{ title }}</a><template v-else>{{ title }}</template></p>
       <p v-if="source" class="jn-row__source">{{ source }}</p>
-      <ProgressLine v-if="bar" class="jn-row__progress" :label="progressLabel.replace('{title}', title)" :value="typeof progress === 'number' ? progress : undefined" />
+      <ProgressLine v-if="bar" class="jn-row__progress" :label="progressLabel.split('{title}').join(title)" :value="typeof progress === 'number' ? progress : undefined" />
       <p v-if="error" class="jn-row__error">{{ error }}</p>
       <p v-if="hint" class="jn-row__hint">{{ hint }}</p>
     </div>

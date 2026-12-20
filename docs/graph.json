@@ -1351,7 +1351,7 @@
         {
           "name": "emptyFocus",
           "type": "string",
-          "description": "Id of the element that takes focus when no filter is left (the last one removed, or Clear), such as the search field or the results heading. Without it focus would fall to the page's start."
+          "description": "Id of the element that takes focus when no filter is left (the last one removed, or Clear), such as the search field or the results heading (a heading needs tabindex=\"-1\" to take focus). Without it focus would fall to the page's start."
         },
         {
           "name": "texts",
@@ -3069,7 +3069,7 @@
         },
         {
           "part": "jn-combobox__input",
-          "role": "<input role=combobox> with aria-expanded, aria-controls, aria-autocomplete=list and aria-activedescendant."
+          "role": "<input role=combobox> with aria-expanded, aria-controls, aria-autocomplete=list and aria-activedescendant. Extra attributes (name, data-*, aria-*) go here; class goes on the field."
         },
         {
           "part": "jn-combobox__popup",
@@ -5924,7 +5924,7 @@
       ],
       "a11y": [
         "The count is a status message: screen readers hear \"Showing 40 of 134\" when the batch arrives, without losing their place.",
-        "The button keeps focus and width while loading (Button's loading state). When the last batch takes the button away, focus goes to the status line, not to the page start."
+        "The button keeps focus and width while loading (Button's loading state). When the last batch takes the button away, focus goes to the status line, not to the page start. Some screen readers then read the line twice (as focus and as a status), which is the smaller harm than losing the place."
       ],
       "rules": [
         {

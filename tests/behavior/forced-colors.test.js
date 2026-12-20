@@ -53,6 +53,14 @@ for (const framework of ["react", "vue", "svelte", "jinja"]) {
     expect(bg(mounted.target.querySelector(".jn-badge"))).not.toBe(page());
   });
 
+  test(`the active combobox option keeps an outline (${framework})`, async () => {
+    mounted = await mount(framework, "combobox");
+    const [active, other] = mounted.target.querySelectorAll(".jn-combobox__option");
+    active.setAttribute("data-active", "");
+    expect(getComputedStyle(active).outlineStyle).not.toBe("none");
+    expect(getComputedStyle(other).outlineStyle).toBe("none");
+  });
+
   test(`a floating surface keeps an edge (${framework})`, async () => {
     mounted = await mount(framework, "toast");
     expect(getComputedStyle(mounted.target.querySelector(".jn-toast__box")).borderTopStyle).toBe("solid");
