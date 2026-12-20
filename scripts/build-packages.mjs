@@ -41,5 +41,6 @@ const pyStatic = join(root, "python", "src", "joinery", "static");
 rmSync(pyStatic, { recursive: true, force: true });
 cpSync(join(root, "core", "css"), join(pyStatic, "css"), { recursive: true });
 cpSync(join(root, "core", "behaviors"), join(pyStatic, "behaviors"), { recursive: true });
+cpSync(join(root, "core", "design"), join(pyStatic, "design"), { recursive: true });
 
 console.log("Built packages/react/dist, packages/vue/dist and packages/python/src/joinery/static.");
