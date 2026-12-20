@@ -63,6 +63,8 @@ Source files: [react](../../packages/react/src/Pagination.jsx), [vue](../../pack
 - Each number is named "Page n", which contains its visible text.
 - Previous on the first page and Next on the last stay in place but are aria-disabled, so the layout doesn't jump.
 
+What a screen reader announces for each example: [screen-reader/pagination.md](../screen-reader/pagination.md).
+
 ## Rules
 
 - Numbered pages let people jump to a page and come back to it; a URL per page makes that bookmarkable. ([lexikon-offset-pagination](#source-lexikon-offset-pagination), [lexikon-infinite-scroll](#source-lexikon-infinite-scroll))

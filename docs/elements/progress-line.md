@@ -53,6 +53,8 @@ Source files: [react](../../packages/react/src/ProgressLine.jsx), [vue](../../pa
 - role=progressbar with min, max and now.
 - The running animation stops under reduced motion; the bar then shows a static half-tone.
 
+What a screen reader announces for each example: [screen-reader/progress-line.md](../screen-reader/progress-line.md).
+
 ## Rules
 
 - A thin line instead of a spinner. ([lead-raycast](#source-lead-raycast))

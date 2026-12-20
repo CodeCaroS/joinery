@@ -61,6 +61,8 @@ Source files: [react](../../packages/react/src/ListGroup.jsx), [vue](../../packa
 - The count is part of the heading text.
 - The link says how many it leads to.
 
+What a screen reader announces for each example: [screen-reader/list-group.md](../screen-reader/list-group.md).
+
 ## Rules
 
 - Name each group with a heading that says what is in it. ([wcag-headings-labels](#source-wcag-headings-labels), [wcag-info-relationships](#source-wcag-info-relationships))

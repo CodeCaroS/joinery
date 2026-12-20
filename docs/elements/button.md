@@ -62,6 +62,8 @@ Source files: [react](../../packages/react/src/Button.jsx), [vue](../../packages
 - aria-busy tells assistive tech that the action is running; the label is still read.
 - Minimum size 44 by 44 px by default; size small keeps 24 by 24 px with spacing (WCAG 2.5.8).
 
+What a screen reader announces for each example: [screen-reader/button.md](../screen-reader/button.md).
+
 ## Rules
 
 - The label names the action and its object. ([lead-button-rules](#source-lead-button-rules))

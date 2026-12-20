@@ -1,0 +1,41 @@
+<!-- Written by tests/behavior/screen-reader.test.js. Do not edit; update with npx vitest run -u. -->
+
+# TextField: what a screen reader announces
+
+Read from start to end with Guidepup's virtual screen reader, in React, Vue, Svelte and Jinja (all four are equal). A simulation of the W3C name and role rules, not a real screen reader.
+
+## Textarea with hint
+
+1. document
+1. Links
+1. textbox, Links, One per line, any text works.
+1. paragraph
+1. One per line, any text works.
+1. end of paragraph
+1. end of document
+
+## Input with error
+
+1. document
+1. Email
+1. textbox, Email, Enter an address with an @., invalid
+1. paragraph
+1. Enter an address with an @.
+1. end of paragraph
+1. end of document
+
+## One-time code
+
+1. document
+1. Code from the SMS
+1. textbox, Code from the SMS
+1. end of document
+
+## Date with a range
+
+1. document
+1. Publish on Publish on, Within the next year.
+1. paragraph
+1. Within the next year.
+1. end of paragraph
+1. end of document

@@ -64,6 +64,8 @@ Source files: [react](../../packages/react/src/Select.jsx), [vue](../../packages
 - The native control: arrow keys, type-ahead and the platform's touch picker work everywhere.
 - A visible label, never a first option standing in for one.
 
+What a screen reader announces for each example: [screen-reader/select.md](../screen-reader/select.md).
+
 ## Rules
 
 - Every control has a visible label; a select's first option is not a label. ([wcag-labels](#source-wcag-labels), [mdn-select](#source-mdn-select))

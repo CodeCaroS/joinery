@@ -39,6 +39,12 @@ function controller(el, { get = () => undefined, set = () => {} } = {}, cleanups
 // A native <dialog>: "open" drives showModal()/close(); the close event (Escape, close()) tells the app.
 function modal(dialog, cleanups, onClose = () => emit(dialog, "close")) {
   on(dialog, "close", onClose, cleanups);
+  // A server cannot open a modal: the Jinja macros mark open=true with data-open, and it opens here.
+  // It opens once: the attribute is removed, so a later enhance() does not reopen a dialog the user closed.
+  if (dialog.hasAttribute("data-open")) {
+    dialog.removeAttribute("data-open");
+    if (dialog.isConnected && !dialog.open) dialog.showModal();
+  }
   return {
     get: key => (key === "open" ? dialog.open : undefined),
     set: (key, value) => {
@@ -192,6 +198,7 @@ const ENHANCERS = {
     const trigger = el.querySelector(".jn-popover__trigger");
     const panel = el.querySelector(".jn-popover__panel");
     c.push(onPopoverClose(panel, () => emit(el, "close")));
+    if (panel.hasAttribute("data-open")) { panel.removeAttribute("data-open"); if (panel.isConnected) syncPopover(panel, trigger, true); }
     return {
       get: key => (key === "open" ? isOpen(panel) : undefined),
       set: (key, value) => { if (key === "open") syncPopover(panel, trigger, value); },

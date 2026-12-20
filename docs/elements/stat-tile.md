@@ -56,6 +56,8 @@ Source files: [react](../../packages/react/src/StatTile.jsx), [vue](../../packag
 
 - Text order is label, value, comparison, which reads well linearly.
 
+What a screen reader announces for each example: [screen-reader/stat-tile.md](../screen-reader/stat-tile.md).
+
 ## Rules
 
 - Every number with a comparison; drop tiles that change no decision. ([lead-dashboard](#source-lead-dashboard))

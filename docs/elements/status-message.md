@@ -55,6 +55,8 @@ Source files: [react](../../packages/react/src/StatusMessage.jsx), [vue](../../p
 - The region exists before the message arrives, so it is announced.
 - Tone is shown by a symbol and the words, never by color alone.
 
+What a screen reader announces for each example: [screen-reader/status-message.md](../screen-reader/status-message.md).
+
 ## Rules
 
 - Status messages are announced without moving focus. ([wcag-status-messages](#source-wcag-status-messages), [mdn-live-regions](#source-mdn-live-regions))

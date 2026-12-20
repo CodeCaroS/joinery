@@ -75,6 +75,8 @@ Source files: [react](../../packages/react/src/FileUpload.jsx), [vue](../../pack
 - State is a word in a StatusTag (Uploading, Processing, Uploaded, Failed), not a color.
 - Retry and Remove buttons carry the file name in their accessible name.
 
+What a screen reader announces for each example: [screen-reader/file-upload.md](../screen-reader/file-upload.md).
+
 ## Rules
 
 - Progress per file with a progress bar, not a spinner; above about 10 seconds show the time left (detail). ([lexikon-file-upload](#source-lexikon-file-upload), [nng-skeleton](#source-nng-skeleton), [mdn-xhr-upload](#source-mdn-xhr-upload))

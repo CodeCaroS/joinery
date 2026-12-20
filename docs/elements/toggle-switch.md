@@ -61,6 +61,8 @@ Source files: [react](../../packages/react/src/ToggleSwitch.jsx), [vue](../../pa
 - A native button: Tab reaches it, Space and Enter toggle it.
 - On and off differ by position and fill, not by color alone.
 
+What a screen reader announces for each example: [screen-reader/toggle-switch.md](../screen-reader/toggle-switch.md).
+
 ## Rules
 
 - A switch acts at once. If a change only applies after Save or Submit, it is a checkbox. ([lexikon-toggle-switch](#source-lexikon-toggle-switch), [nng-toggle](#source-nng-toggle))

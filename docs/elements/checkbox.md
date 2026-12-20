@@ -63,6 +63,8 @@ Source files: [react](../../packages/react/src/Checkbox.jsx), [vue](../../packag
 - A native checkbox with a real label: the label is part of the target, Space toggles it.
 - Hint and error are its description; aria-invalid marks an error.
 
+What a screen reader announces for each example: [screen-reader/checkbox.md](../screen-reader/checkbox.md).
+
 ## Rules
 
 - A checkbox applies when the form is sent; something that acts at once is a switch. ([lexikon-toggle-switch](#source-lexikon-toggle-switch), [nng-toggle](#source-nng-toggle))

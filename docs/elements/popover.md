@@ -63,6 +63,8 @@ Source files: [react](../../packages/react/src/Popover.jsx), [vue](../../package
 - Not modal: the rest of the page stays reachable.
 - Under reduced motion it fades without moving.
 
+What a screen reader announces for each example: [screen-reader/popover.md](../screen-reader/popover.md).
+
 ## Rules
 
 - Use the native popover attribute and a popovertarget button; auto popovers close on Escape and on a click beside them. ([lexikon-popover](#source-lexikon-popover), [mdn-popover-api](#source-mdn-popover-api))

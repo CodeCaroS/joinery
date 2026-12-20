@@ -57,6 +57,8 @@ Source files: [react](../../packages/react/src/Badge.jsx), [vue](../../packages/
 - Color is not the only signal: the number or the label says it.
 - The dot keeps 3:1 against the paper (WCAG 1.4.11).
 
+What a screen reader announces for each example: [screen-reader/badge.md](../screen-reader/badge.md).
+
 ## Rules
 
 - A badge is a dot or a short number on another element; with text it becomes a counter. ([lexikon-badges](#source-lexikon-badges), [android-badges](#source-android-badges))

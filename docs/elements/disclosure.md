@@ -58,6 +58,8 @@ Source files: [react](../../packages/react/src/Disclosure.jsx), [vue](../../pack
 
 - Native element: keyboard and screen reader support come for free.
 
+What a screen reader announces for each example: [screen-reader/disclosure.md](../screen-reader/disclosure.md).
+
 ## Rules
 
 - Use details with name for an exclusive accordion instead of JavaScript. ([mdn-details](#source-mdn-details), [lead-ania-kubow](#source-lead-ania-kubow))

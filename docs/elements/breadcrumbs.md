@@ -56,6 +56,8 @@ Source files: [react](../../packages/react/src/Breadcrumbs.jsx), [vue](../../pac
 - An ordered list inside a named nav; the current page has aria-current=page.
 - Separators are CSS content with empty alternative text, so they are not read.
 
+What a screen reader announces for each example: [screen-reader/breadcrumbs.md](../screen-reader/breadcrumbs.md).
+
 ## Rules
 
 - Show the place in the hierarchy, not the session history; one path even where a page has several parents, not personalised. ([lexikon-breadcrumbs](#source-lexikon-breadcrumbs), [nng-breadcrumbs](#source-nng-breadcrumbs))

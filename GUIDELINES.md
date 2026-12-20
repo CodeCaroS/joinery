@@ -16,6 +16,7 @@ The one rule above all others: **the four integrations are implementations of on
 |---|---|---|
 | Must | **Semantics.** Native HTML elements first (`button`, `a`, `dialog`, `input`, `fieldset`, lists). ARIA only adds what HTML can't say. No click handlers on `div`/`span`, no positive `tabindex`, `alt` on every image. | CI: [Keyboard and access](docs/elements/keyboard.md) checks in `check-registry` |
 | Must | **WCAG 2.2 AA** for every example, in every look (plain light and dark, blue, contrast) and on every docs page. | CI: axe-core in `tests/behavior/a11y.test.js` and `tests/site/check.mjs` |
+| Must | **Same announcement everywhere.** A screen reader announces every example the same in React, Vue, Svelte and Jinja, and names every control. A deliberate change to what is announced updates `docs/screen-reader/<id>.md` in the same PR. | CI: virtual screen reader in `tests/behavior/screen-reader.test.js`; NVDA and VoiceOver in `screen-readers.yml` (reporting, not blocking yet) |
 | Must | **Keyboard.** Everything that works with a pointer also works with keys, in the order the APG pattern for the component describes. Every interactive component has at least one keyboard scenario in its `.feature` file. | CI: the scenarios run in all four integrations. Review: that the keyboard scenario exists |
 | Must | **Focus.** A visible focus ring (never `outline: none`), a logical order, focus moved and returned correctly by dialogs, sheets and menus, and never hidden behind sticky bars. | CI: [Focus](docs/elements/focus.md) check, focus scenarios, the focus-not-obscured test in `a11y.test.js` |
 | Must | **Screen readers.** Name, role, state and errors make sense when read aloud. Scenarios use roles and accessible names only. | CI: Gherkin steps by role and name. Manual: a screen reader pass for new interactive components (#80) |
@@ -62,7 +63,7 @@ Automated accessibility tests find only part of the problems. A new interactive 
 | Behavior | Props, defaults, events, state changes, written as scenarios | `registry/components/*.feature`, run by `tests/behavior/features.test.js` |
 | Logic | Shared state machines and helpers | `tests/*.test.js` (hold, commands, shortcut …) |
 | Parity | The same HTML from React, Vue, Svelte and Jinja, rendered on the server | `tests/parity.test.js` |
-| Accessibility | axe-core, reflow, focus, forced colors, plus the manual pass | `tests/behavior/a11y.test.js`, #80 |
+| Accessibility | axe-core, reflow, focus, forced colors, screen readers (virtual on every example, NVDA and VoiceOver on key examples), plus spot checks by a person | `tests/behavior/a11y.test.js`, `tests/behavior/screen-reader.test.js`, `tests/screen-readers/`, #80 |
 | Visual regression | No unintended visual changes | #100 |
 | Browsers | A stated browser baseline | [START.md](START.md#compatibility) |
 | Build | Packages and docs build reproducibly from the lockfile | CI: `npm ci`, `npm run verify` |
@@ -95,6 +96,7 @@ A component is done when all of these are true:
 - [ ] CSS uses only tokens and `.jn-` selectors, logical properties, a reduced-motion branch where it moves.
 - [ ] Four implementations plus the `enhance.js` behavior, exported, with the same HTML.
 - [ ] axe clean in all looks, reflow at 320 px and 200 % text, forced colors.
+- [ ] Screen reader transcript (`docs/screen-reader/<id>.md`) read and, if it changed, updated on purpose.
 - [ ] Manual keyboard and screen reader run for interactive components (#80).
 - [ ] CHANGELOG entry and version raised; `npm run verify` green.
 - [ ] The `critic` subagent (`.claude/agents/critic.md`) reviewed the diff; its findings are fixed or answered in the PR.

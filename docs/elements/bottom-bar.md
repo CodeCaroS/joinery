@@ -57,6 +57,8 @@ Source files: [react](../../packages/react/src/BottomBar.jsx), [vue](../../packa
 - The current item has two signals: bold text and a line on its top edge.
 - Labels stay visible; icons are aria-hidden.
 
+What a screen reader announces for each example: [screen-reader/bottom-bar.md](../screen-reader/bottom-bar.md).
+
 ## Rules
 
 - Three to five destinations; navigation in the thumb zone instead of a hamburger menu at the top. ([lexikon-thumb-zone](#source-lexikon-thumb-zone), [lexikon-navigation-rail](#source-lexikon-navigation-rail))

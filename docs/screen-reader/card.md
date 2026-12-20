@@ -1,0 +1,33 @@
+<!-- Written by tests/behavior/screen-reader.test.js. Do not edit; update with npx vitest run -u. -->
+
+# Card: what a screen reader announces
+
+Read from start to end with Guidepup's virtual screen reader, in React, Vue, Svelte and Jinja (all four are equal). A simulation of the W3C name and role rules, not a real screen reader.
+
+## Video with picture
+
+1. document
+1. article, Why CSS has no parent selector
+1. Duration 1:25
+1. heading, Why CSS has no parent selector, level 3
+1. link, Why CSS has no parent selector
+1. end of heading, Why CSS has no parent selector, level 3
+1. paragraph
+1. @aniakubow · 3 days ago
+1. end of paragraph
+1. end of article, Why CSS has no parent selector
+1. end of document
+
+## No preview, portrait
+
+1. document
+1. article, Five shortcuts for faster Git
+1. No preview
+1. heading, Five shortcuts for faster Git, level 3
+1. link, Five shortcuts for faster Git
+1. end of heading, Five shortcuts for faster Git, level 3
+1. paragraph
+1. @thehypekevin
+1. end of paragraph
+1. end of article, Five shortcuts for faster Git
+1. end of document

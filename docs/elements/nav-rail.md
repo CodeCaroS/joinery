@@ -56,6 +56,8 @@ Source files: [react](../../packages/react/src/NavRail.jsx), [vue](../../package
 - aria-current=page on the current item.
 - The current item has two signals: fill and a bar on the leading edge.
 
+What a screen reader announces for each example: [screen-reader/nav-rail.md](../screen-reader/nav-rail.md).
+
 ## Rules
 
 - Three to seven destinations, labels always visible. ([lexikon-navigation-rail](#source-lexikon-navigation-rail), [material-nav-rail](#source-material-nav-rail))

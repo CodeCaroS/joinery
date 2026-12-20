@@ -70,6 +70,8 @@ Source files: [react](../../packages/react/src/Table.jsx), [vue](../../packages/
 - A sortable header holds a button and the cell carries aria-sort; the arrow is decoration.
 - The region takes focus only to scroll with the keyboard on narrow screens; the page never scrolls sideways.
 
+What a screen reader announces for each example: [screen-reader/table.md](../screen-reader/table.md).
+
 ## Rules
 
 - Use a real <table> with <caption>, <th scope=col> and <th scope=row>, so every cell is read with its headers. ([html-table](#source-html-table), [wai-tables-caption](#source-wai-tables-caption), [wai-tables-headers](#source-wai-tables-headers), [wcag-info-relationships](#source-wcag-info-relationships))

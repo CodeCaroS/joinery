@@ -61,6 +61,8 @@ Source files: [react](../../packages/react/src/HoldButton.jsx), [vue](../../pack
 - Leaving the button, losing focus or a cancelled pointer all cancel the hold.
 - The fill stays under reduced motion because it carries information.
 
+What a screen reader announces for each example: [screen-reader/hold-button.md](../screen-reader/hold-button.md).
+
 ## Rules
 
 - Hold for one to two seconds (default 1.2 s), show progress, cancel on early release. ([lexikon-hold-to-confirm](#source-lexikon-hold-to-confirm))

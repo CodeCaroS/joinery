@@ -62,6 +62,8 @@ Source files: [react](../../packages/react/src/LoadMore.jsx), [vue](../../packag
 - The count is a status message: screen readers hear "Showing 40 of 134" when the batch arrives, without losing their place.
 - The button keeps focus and width while loading (Button's loading state).
 
+What a screen reader announces for each example: [screen-reader/load-more.md](../screen-reader/load-more.md).
+
 ## Rules
 
 - A load-more button is the middle way between pages and infinite scroll: the user decides when more comes. ([lexikon-infinite-scroll](#source-lexikon-infinite-scroll))

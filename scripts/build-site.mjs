@@ -206,6 +206,15 @@ for (const el of elements) {
   if (el.props?.length) add("Props", `<div class="site-scroll" tabindex="0" role="region" aria-label="Props table"><table class="site-table"><thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead><tbody>${el.props.map(p => `<tr><th scope="row"><code>${esc(p.name)}</code></th><td><code>${esc(p.type)}</code></td><td>${p.default ? `<code>${esc(p.default)}</code>` : ""}</td><td>${prose(p.description)}</td></tr>`).join("")}</tbody></table></div>${el.events?.length ? `<h3>Events</h3><dl class="site-dl">${el.events.map(e => `<dt><code>${esc(e.name)}</code></dt><dd>${prose(e.description)}</dd>`).join("")}</dl>` : ""}${el.state ? `<h3>State</h3><p><code>${esc(el.state)}</code>: ${esc(STATE_MEANING[el.state])}</p>` : ""}${el.states?.length ? `<h3>States</h3><p>${el.states.map(s => `<code>${esc(s)}</code>`).join(", ")}</p>` : ""}`);
   if (el.anatomy?.length) add("Anatomy", `<dl class="site-dl">${el.anatomy.map(a => `<dt><code>.${esc(a.part)}</code></dt><dd>${prose(a.role)}</dd>`).join("")}</dl>`);
   if (el.a11y?.length) add("Accessibility", `<ul>${el.a11y.map(a => `<li>${prose(a)}</li>`).join("")}</ul>`);
+  // What a screen reader announces, from tests/behavior/screen-reader.test.js.
+  const spokenPath = `docs/screen-reader/${el.id}.md`;
+  if (exists(spokenPath)) {
+    const parts = read_(spokenPath).split(/^## /m).slice(1).map(part => {
+      const [title, ...lines] = part.split("\n");
+      return `<h3>${esc(title)}</h3><ol class="site-spoken">${lines.filter(l => l.startsWith("1. ")).map(l => `<li>${esc(l.slice(3))}</li>`).join("")}</ol>`;
+    });
+    add("Screen reader", `<p>What a screen reader announces when it reads each example from start to end: Guidepup's virtual screen reader, the same in React, Vue, Svelte and Jinja. A simulation of the W3C name and role rules; NVDA and VoiceOver run separately in CI.</p>${parts.join("")}`);
+  }
   const featurePath = `registry/components/${el.id}.feature`;
   if (el.kind === "component" && exists(featurePath)) add("Behavior", `<p>Every scenario runs in a real browser against React, Vue, Svelte and the Jinja HTML. <a href="https://github.com/CodeCaroS/joinery/blob/main/${featurePath}">Source: ${el.id}.feature</a></p>${gherkin(read_(featurePath))}`);
   const rel = edges.filter(e => e.from === el.id && e.type !== "uses-foundation" && e.type !== "used-by");

@@ -1,7 +1,7 @@
 {#- Modal dialog on native <dialog>; joinery.js opens it with showModal(). id ties the title to it.
     actions: the footer as HTML, primary action last. -#}
 {%- macro Dialog(id, title, open=false, actions=none, class_=none) -%}
-<dialog{{ jn_attrs(kwargs, {"id": id, "class": jn_cx("jn-dialog", class_), "aria-labelledby": id ~ "-title"}) }}>
+<dialog{{ jn_attrs(kwargs, {"id": id, "class": jn_cx("jn-dialog", class_), "aria-labelledby": id ~ "-title", "data-open": open}) }}>
 <h2 class="jn-dialog__title" id="{{ id }}-title">{{ title }}</h2>
 <div class="jn-dialog__body">{{ caller() if caller else "" }}</div>
 {%- if actions %}<div class="jn-dialog__actions">{{ actions }}</div>{% endif -%}

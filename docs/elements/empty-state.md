@@ -55,6 +55,8 @@ Source files: [react](../../packages/react/src/EmptyState.jsx), [vue](../../pack
 
 - Plain text, read in place. When it replaces a list after a filter, announce the count with a status message (LoadMore does) rather than moving focus.
 
+What a screen reader announces for each example: [screen-reader/empty-state.md](../screen-reader/empty-state.md).
+
 ## Rules
 
 - Say the system's status: an empty area without words makes people doubt the app works. ([lexikon-empty-state](#source-lexikon-empty-state), [nng-empty-state](#source-nng-empty-state))

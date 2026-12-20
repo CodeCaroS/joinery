@@ -62,6 +62,8 @@ Source files: [react](../../packages/react/src/TextField.jsx), [vue](../../packa
 - Font size at least 16px.
 - type="color" shows the native picker as a swatch exactly as high as a text field, so fields in a row line up.
 
+What a screen reader announces for each example: [screen-reader/text-field.md](../screen-reader/text-field.md).
+
 ## Rules
 
 - Every field has a visible label. ([wcag-labels](#source-wcag-labels))

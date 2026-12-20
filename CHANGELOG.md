@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.33.0
+
+Screen reader tests (closes #133).
+
+- Guidepup's virtual screen reader reads every registry example, open and closed, in React, Vue, Svelte and Jinja (`tests/behavior/screen-reader.test.js`). The test fails when the four announce something different or when a control has no name. What it heard is committed per component in `docs/screen-reader/<id>.md` and shown on each component's docs page under "Screen reader".
+- Real screen readers: a new workflow runs NVDA with Chromium on Windows and VoiceOver with WebKit on macOS over twelve key examples of the docs site (`tests/screen-readers/`). Every control the virtual screen reader names must be announced; the spoken logs are uploaded. It reports and does not block pull requests yet.
+- Fixed: in Jinja, `open=true` on Dialog, ConfirmDialog, BottomSheet, Drawer, CommandMenu and Popover did nothing. The macros now mark it with `data-open`, and `enhance.js` opens it, as the framework components do. Found by the new test.
+
 ## 0.32.0
 
 Agent-readable joinery (closes #122).

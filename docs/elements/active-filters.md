@@ -61,6 +61,8 @@ Source files: [react](../../packages/react/src/ActiveFilters.jsx), [vue](../../p
 - Every remove button names what it removes.
 - After a removal, focus moves to the next remove button, or to Clear, never to the page start.
 
+What a screen reader announces for each example: [screen-reader/active-filters.md](../screen-reader/active-filters.md).
+
 ## Rules
 
 - Input chips need a remove control that keyboard and screen-reader users can reach. ([lexikon-chips](#source-lexikon-chips), [wcag-keyboard](#source-wcag-keyboard))

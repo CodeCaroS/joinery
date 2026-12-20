@@ -57,6 +57,8 @@ Source files: [react](../../packages/react/src/ThemeSwitch.jsx), [vue](../../pac
 - Two named groups of toggle buttons with aria-pressed, so a screen reader hears "Color mode, Dark, pressed".
 - System is a choice of its own and the default, so the operating system's setting is respected until someone overrides it.
 
+What a screen reader announces for each example: [screen-reader/theme-switch.md](../screen-reader/theme-switch.md).
+
 ## Rules
 
 - System is the default and follows prefers-color-scheme through color-scheme: light dark; Light and Dark set data-scheme on <html>, System removes it. ([mdn-prefers-color-scheme](#source-mdn-prefers-color-scheme), [mdn-color-scheme](#source-mdn-color-scheme))

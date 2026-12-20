@@ -72,6 +72,8 @@ Sits inside a `<ul>` (the component renders the item, the page the list).
 - The error is plain text next to the item it belongs to, not only a red frame.
 - Rows are list items, so screen readers announce their number and position.
 
+What a screen reader announces for each example: [screen-reader/list-row.md](../screen-reader/list-row.md).
+
 ## Rules
 
 - Say the state in a word; color and the pulsing dot only add to it. ([wcag-use-of-color](#source-wcag-use-of-color))

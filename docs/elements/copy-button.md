@@ -61,6 +61,8 @@ Source files: [react](../../packages/react/src/CopyButton.jsx), [vue](../../pack
 - The confirmation is shown and announced, without changing the button's name.
 - A refused copy is explained, and the message stays until the next try.
 
+What a screen reader announces for each example: [screen-reader/copy-button.md](../screen-reader/copy-button.md).
+
 ## Rules
 
 - writeText needs a secure context and may be refused; handle the failure. ([mdn-clipboard-writetext](#source-mdn-clipboard-writetext))

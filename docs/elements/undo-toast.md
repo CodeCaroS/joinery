@@ -63,6 +63,8 @@ Source files: [react](../../packages/react/src/UndoToast.jsx), [vue](../../packa
 - The timer pauses while the pointer is over the box or focus is inside it, and while the page is hidden.
 - Undo is a real button and reachable with Tab.
 
+What a screen reader announces for each example: [screen-reader/undo-toast.md](../screen-reader/undo-toast.md).
+
 ## Rules
 
 - Where an action can be undone, do it at once and offer undo instead of a warning: confirmations get clicked away out of habit. ([lexikon-undo-toasts](#source-lexikon-undo-toasts), [ala-never-warning](#source-ala-never-warning))

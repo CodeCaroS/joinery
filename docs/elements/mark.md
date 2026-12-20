@@ -47,6 +47,8 @@ Source files: [react](../../packages/react/src/Mark.jsx), [vue](../../packages/v
 - <mark> is announced as highlighted by some screen readers; don't rely on that alone, the surrounding text should say why it is marked.
 - Marker text stays dark in dark mode because the marker stays bright.
 
+What a screen reader announces for each example: [screen-reader/mark.md](../screen-reader/mark.md).
+
 ## Rules
 
 - The marker is the plain theme's only accent and means one thing per product. ([unsaid-ui](#source-unsaid-ui))

@@ -62,6 +62,8 @@ Source files: [react](../../packages/react/src/Dialog.jsx), [vue](../../packages
 - Labelled by its title.
 - Without backdrop blur under prefers-reduced-transparency.
 
+What a screen reader announces for each example: [screen-reader/dialog.md](../screen-reader/dialog.md).
+
 ## Rules
 
 - Use the native element and showModal(). ([mdn-dialog](#source-mdn-dialog), [apg-dialog](#source-apg-dialog), [lead-ania-kubow](#source-lead-ania-kubow))

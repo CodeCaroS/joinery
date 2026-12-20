@@ -52,6 +52,8 @@ Source files: [react](../../packages/react/src/StatusTag.jsx), [vue](../../packa
 - The word carries the state; color and dot only repeat it.
 - The pulse stops under reduced motion.
 
+What a screen reader announces for each example: [screen-reader/status-tag.md](../screen-reader/status-tag.md).
+
 ## Rules
 
 - Color is never the only signal. ([wcag-use-of-color](#source-wcag-use-of-color))

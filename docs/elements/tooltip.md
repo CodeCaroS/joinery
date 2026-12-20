@@ -61,6 +61,8 @@ Source files: [react](../../packages/react/src/Tooltip.jsx), [vue](../../package
 - The shortcut is announced through aria-keyshortcuts, the visible key is aria-hidden.
 - On touch a long press (500 ms) shows it; the tap that ends the press does not activate the trigger, and the tooltip hides 1.5 s after the finger lifts.
 
+What a screen reader announces for each example: [screen-reader/tooltip.md](../screen-reader/tooltip.md).
+
 ## Rules
 
 - The first tooltip waits (700 ms); for 300 ms after one closes, the next opens without delay and without animation, so moving along a toolbar feels fast. ([lexikon-tooltip-skip-delay](#source-lexikon-tooltip-skip-delay), [radix-tooltip](#source-radix-tooltip))

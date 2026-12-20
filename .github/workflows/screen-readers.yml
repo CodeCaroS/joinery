@@ -1,0 +1,50 @@
+name: Screen readers
+# Real screen readers (#133): NVDA on Windows and VoiceOver on macOS read the key examples of the docs site,
+# driven by Guidepup. Screen reader automation is slow and can be flaky, so this workflow reports and does
+# not block pull requests yet; the virtual screen reader in CI ("verify") covers every example.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths: ["packages/**", "registry/**", "tests/screen-readers/**", "docs/screen-reader/**", ".github/workflows/screen-readers.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  screen-reader:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      # The docs site holds one page per example; the tests read them.
+      - run: npm run tokens && npm run docs && npm run site
+      # Grants the permissions screen reader automation needs (on macOS the TCC database, which works on
+      # GitHub's runners), then downloads the NVDA or VoiceOver assets that this Guidepup version needs.
+      - run: npx --no-install guidepup setup --ci
+        shell: bash
+      - run: npx --no-install guidepup install
+        shell: bash
+      - run: npx playwright install ${{ runner.os == 'macOS' && 'webkit' || 'chromium' }}
+        shell: bash
+      - run: npx playwright test -c tests/screen-readers/playwright.config.js
+        shell: bash
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: screen-reader-${{ runner.os }}
+          path: |
+            screen-reader-logs/
+            screen-reader-report/
+          retention-days: 14

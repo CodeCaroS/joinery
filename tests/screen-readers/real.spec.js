@@ -1,0 +1,52 @@
+// Every named control that the virtual screen reader announces (docs/screen-reader/<id>.md) must also be
+// announced by the real one: NVDA on Windows, VoiceOver on macOS. The spoken log of each example is saved
+// to screen-reader-logs/ and uploaded by the workflow, so a person can read what was said.
+import { screenReaderTest as test } from "@guidepup/playwright";
+import { expect } from "@playwright/test";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+
+const root = new URL("../../", import.meta.url);
+const reader = process.platform === "darwin" ? "voiceover" : "nvda";
+// The components people meet most, one example each: actions, fields, choices, layers, messages.
+const CASES = [["button", 1], ["text-field", 2], ["checkbox", 1], ["toggle-switch", 1], ["select", 1], ["combobox", 1],
+  ["segmented-control", 1], ["menu", 1], ["popover", 1], ["pagination", 1],
+  // No named control in the transcript: the words to hear instead.
+  ["disclosure", 1, ["What is read"]], ["status-message", 1, ["Saved 3 videos"]]];
+const CONTROL = /^(button|link|textbox|checkbox|switch|combobox|radio|slider), ([^,]+)/;
+// How each screen reader words a role: the name must be heard in a phrase that also says the role, so a
+// label read as plain text, or the window title, does not count.
+const SAYS = { button: /button/, link: /link/, textbox: /edit|text|field/, checkbox: /check ?box/, switch: /switch|toggle/,
+  combobox: /combo ?box|pop-?up|list ?box|collapsed|expanded/, radio: /radio/, slider: /slider/ };
+const STEPS = 40;
+
+const registry = id => JSON.parse(readFileSync(new URL(`registry/components/${id}.json`, root), "utf8"));
+/** The names of the controls in one example, from the virtual screen reader's transcript. */
+function expectedNames(id, exampleName) {
+  const md = readFileSync(new URL(`docs/screen-reader/${id}.md`, root), "utf8");
+  const section = md.split(/^## /m).find(s => s.startsWith(`${exampleName}\n`)) ?? "";
+  const found = section.split("\n").map(l => CONTROL.exec(l.slice(3))).filter(Boolean).map(m => ({ role: m[1], name: m[2] }));
+  return [...new Map(found.map(c => [`${c.role} ${c.name}`, c])).values()];
+}
+
+mkdirSync(new URL("screen-reader-logs/", root), { recursive: true });
+
+for (const [id, n, words] of CASES) {
+  const example = registry(id).examples[n - 1];
+  test(`${id}: ${example.name}`, async ({ page, screenReader }) => {
+    const names = words ? words.map(name => ({ name })) : expectedNames(id, example.name);
+    expect(names.length, "the transcript names at least one control").toBeGreaterThan(0);
+    await page.goto(`examples/${id}-${n}.html`, { waitUntil: "load" });
+    await page.locator("main, body").first().waitFor();
+    await screenReader.navigateToWebContent();
+    // A control counts as announced when one phrase holds its name and, for a control, its role.
+    const missing = phrases => names.filter(({ role, name }) => !phrases.some(p => p.includes(name.toLowerCase()) && (!role || SAYS[role].test(p))));
+    let phrases = [];
+    for (let i = 0; i < STEPS && missing(phrases).length; i++) {
+      await screenReader.next();
+      phrases = (await screenReader.spokenPhraseLog()).map(p => p.toLowerCase());
+    }
+    const log = await screenReader.spokenPhraseLog();
+    writeFileSync(new URL(`screen-reader-logs/${reader}-${id}-${n}.txt`, root), log.join("\n") + "\n");
+    expect(missing(phrases).map(c => `${c.role ?? "text"}: ${c.name}`), `not announced by ${reader}`).toEqual([]);
+  });
+}

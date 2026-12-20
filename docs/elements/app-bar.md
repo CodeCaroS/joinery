@@ -67,6 +67,8 @@ Source files: [react](../../packages/react/src/AppBar.jsx), [vue](../../packages
 - The current page is marked with aria-current=page and three visual signals besides color.
 - The logo is aria-hidden; the title text names the home link.
 
+What a screen reader announces for each example: [screen-reader/app-bar.md](../screen-reader/app-bar.md).
+
 ## Rules
 
 - Start the page with a skip link to the main content. ([wcag-bypass-blocks](#source-wcag-bypass-blocks), [webaim-skipnav](#source-webaim-skipnav))

@@ -52,6 +52,7 @@ for (const el of elements) {
     if (el.state) L.push("## State", "", `\`${el.state}\`: ${STATE_MEANING[el.state]}`, "");
     if (el.states?.length) L.push("## States", "", el.states.map(s => `\`${s}\``).join(", "), "");
     L.push("## Accessibility", "", ...el.a11y.map(a => `- ${a}`), "");
+    if (exists(`docs/screen-reader/${el.id}.md`)) L.push(`What a screen reader announces for each example: [screen-reader/${el.id}.md](../screen-reader/${el.id}.md).`, "");
   }
 
   if (el.checks?.length) {

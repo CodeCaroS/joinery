@@ -51,6 +51,8 @@ Source files: [react](../../packages/react/src/ListSummary.jsx), [vue](../../pac
 - Plain text, not a live region: a line that changes every second would interrupt. Announce finished items with StatusMessage instead.
 - The separators are CSS content with empty alternative text, so they are not read.
 
+What a screen reader announces for each example: [screen-reader/list-summary.md](../screen-reader/list-summary.md).
+
 ## Rules
 
 - Counts in tabular figures, so the line doesn't jump. ([lexikon-tabular-numbers](#source-lexikon-tabular-numbers), [mdn-font-variant-numeric](#source-mdn-font-variant-numeric))
