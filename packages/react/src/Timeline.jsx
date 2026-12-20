@@ -4,11 +4,12 @@ import { cx } from "./cx.js";
 
 /**
  * Timeline lanes: lanes ([{ label, tone: "plain" | "marker", events: [{ start, end, text }] }]) on one time axis of
- * duration seconds. Each event is a button; onSeek(start) when one is activated. label names the whole timeline.
+ * duration seconds. Each event is a button; onSeek(start) when one is activated. label names the whole timeline;
+ * rangeLabel words each event's span ("{start} to {end}").
  */
-export function Timeline({ label, duration, lanes = [], onSeek, className, ...rest }) {
+export function Timeline({ label, duration, lanes = [], rangeLabel = "{start} to {end}", onSeek, className, ...rest }) {
   const ref = useRef(null);
-  const layout = layoutTimeline({ duration, lanes });
+  const layout = layoutTimeline({ duration, lanes, rangeLabel });
   useLayoutEffect(() => placeTimeline(ref.current));
   return (
     <section {...rest} ref={ref} className={cx("jn-timeline", className)} aria-label={label}>

@@ -62,7 +62,7 @@
   ],
   "a11y": [
     "Works with Space and Enter held down; key auto-repeat is ignored.",
-    "Leaving the button, losing focus or a cancelled pointer all cancel the hold.",
+    "Leaving the button (a finger sliding off too), losing focus or a cancelled pointer all cancel the hold. The pointer is never captured, so sliding away to abort works.",
     "The fill stays under reduced motion because it carries information."
   ],
   "rules": [

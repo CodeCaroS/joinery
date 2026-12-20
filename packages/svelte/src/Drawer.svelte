@@ -12,7 +12,7 @@
   });
 </script>
 
-<dialog {...rest} bind:this={el} {id} class={["jn-dialog", "jn-drawer", className]} aria-labelledby="{id}-title" closedby="any" onclose={() => onclose?.()}>
+<dialog {...rest} bind:this={el} {id} class={["jn-dialog", "jn-drawer", className]} aria-labelledby="{id}-title" data-open={open ? "" : undefined} closedby="any" onclose={() => onclose?.()}>
   <div class="jn-drawer__bar">
     <h2 class="jn-dialog__title" id="{id}-title">{title}</h2>
     <button type="button" class="jn-drawer__close" aria-label={closeLabel} onclick={() => el?.close()}><span aria-hidden="true">✕</span></button>

@@ -19,7 +19,7 @@ watch(() => props.open, sync);
 </script>
 
 <template>
-  <dialog ref="el" :id="id" class="jn-dialog jn-drawer" :aria-labelledby="`${id}-title`" closedby="any" @close="emit('close')">
+  <dialog ref="el" :id="id" class="jn-dialog jn-drawer" :aria-labelledby="`${id}-title`" :data-open="open ? '' : undefined" closedby="any" @close="emit('close')">
     <div class="jn-drawer__bar">
       <h2 class="jn-dialog__title" :id="`${id}-title`">{{ title }}</h2>
       <button type="button" class="jn-drawer__close" :aria-label="closeLabel" @click="el?.close()"><span aria-hidden="true">✕</span></button>

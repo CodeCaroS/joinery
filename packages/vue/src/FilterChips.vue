@@ -10,7 +10,8 @@ const props = defineProps({ id: { type: String, required: true }, label: { type:
 const emit = defineEmits(["update:modelValue"]);
 const t = computed(() => ({ ...CHIP_TEXTS, ...props.texts }));
 const expanded = ref(false);
-const fold = computed(() => folded(props.options, props.modelValue, props.visible, expanded.value));
+const keep = ref(null);
+const fold = computed(() => folded(props.options, props.modelValue, props.visible, expanded.value, keep.value));
 </script>
 
 <template>
@@ -19,7 +20,7 @@ const fold = computed(() => folded(props.options, props.modelValue, props.visibl
     <ul class="jn-chips__list" :id="`${id}-list`">
       <li v-for="(o, i) in options" :key="o.value" :hidden="fold.hidden[i] || undefined">
         <button type="button" class="jn-chip" :aria-pressed="modelValue.includes(o.value) ? 'true' : 'false'" :data-value="o.value"
-          @click="emit('update:modelValue', toggleValue(options, modelValue, o.value))">
+          @click="keep = o.value; emit('update:modelValue', toggleValue(options, modelValue, o.value))">
           <span class="jn-chip__label">{{ o.label }}</span>
           <span v-if="o.count !== undefined" class="jn-chip__count">{{ o.count }}</span>
         </button>
@@ -27,6 +28,6 @@ const fold = computed(() => folded(props.options, props.modelValue, props.visibl
     </ul>
     <button v-if="fold.foldable && (fold.count > 0 || expanded)" type="button" class="jn-button jn-button--quiet jn-button--small jn-chips__more"
       :aria-expanded="expanded ? 'true' : 'false'" :aria-controls="`${id}-list`" :data-more="t.more" :data-less="t.less"
-      @click="expanded = !expanded"><span class="jn-button__label">{{ expanded ? t.less : fill(t.more, { n: fold.count }) }}</span></button>
+      @click="keep = null; expanded = !expanded"><span class="jn-button__label">{{ expanded ? t.less : fill(t.more, { n: fold.count }) }}</span></button>
   </div>
 </template>

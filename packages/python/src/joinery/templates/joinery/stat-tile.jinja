@@ -1,8 +1,10 @@
-{#- Stat tile. compare is required on purpose: a number without a comparison changes no decision. -#}
-{%- macro StatTile(label, value, compare, flag=false, class_=none) -%}
+{#- Stat tile. compare is required on purpose: a number without a comparison changes no decision.
+    flag marks the outlier: a line for the eye, flagLabel in words for screen readers. -#}
+{%- macro StatTile(label, value, compare, flag=false, flagLabel="Needs attention", class_=none) -%}
 <div{{ jn_attrs(kwargs, {"class": jn_cx("jn-stat", "jn-stat--flag" if flag, class_)}) }}>
 <p class="jn-stat__label">{{ label }}</p>
 <p class="jn-stat__value">{{ value }}</p>
 <p class="jn-stat__compare">{{ compare }}</p>
+{%- if flag %}<p class="jn-sr">{{ flagLabel }}</p>{% endif %}
 </div>
 {%- endmacro %}

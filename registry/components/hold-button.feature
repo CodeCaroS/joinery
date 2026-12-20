@@ -31,6 +31,14 @@ Feature: HoldButton
     And I wait 400 ms
     Then "confirm" is not reported
 
+  Scenario: Sliding a finger off the button cancels
+    When I press the pointer on the button "Delete all Press and hold to confirm."
+    And I wait 100 ms
+    And the finger slides off the button "Delete all Press and hold to confirm."
+    And I wait 400 ms
+    Then "confirm" is not reported
+    And the button "Delete all Press and hold to confirm." has "data-state" set to "idle"
+
   Scenario: Holding Space confirms, key repeat does not restart the hold
     When I focus the button "Delete all Press and hold to confirm."
     And I hold the key Space for 450 ms

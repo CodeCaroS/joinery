@@ -14,7 +14,7 @@
   transition: opacity var(--jn-motion-fast) var(--jn-motion-ease), scale var(--jn-motion-fast) var(--jn-motion-ease),
     visibility var(--jn-motion-fast) allow-discrete;
 }
-.jn-tooltip[data-open] > .jn-tooltip__bubble { opacity: 1; scale: 1; visibility: visible; }
+.jn-tooltip[data-open] > .jn-tooltip__bubble { opacity: 1; scale: 1; visibility: visible; pointer-events: auto; } /* hoverable, WCAG 1.4.13 */
 .jn-tooltip[data-instant] > .jn-tooltip__bubble { transition: none; }
 .jn-tooltip__bubble .jn-kbd { color: inherit; opacity: .75; }
 @supports (position-anchor: --jn-tooltip) {

@@ -4,11 +4,11 @@
 // Emits "add" with the chosen or dropped File objects; sending them is the app's job (uploadFile() in
 // @codecaros/joinery-core/behaviors/upload.js). "retry" and "remove" carry a file id. texts overrides the words.
 import { computed, ref } from "vue";
-import { formatBytes } from "@codecaros/joinery-core/behaviors/upload.js";
+import { formatBytes, uploadSummary } from "@codecaros/joinery-core/behaviors/upload.js";
 import Button from "./Button.vue";
 import ProgressLine from "./ProgressLine.vue";
 import StatusTag from "./StatusTag.vue";
-const TEXTS = { uploading: "Uploading", processing: "Processing", done: "Uploaded", failed: "Failed", retry: "Retry", remove: "Remove", list: "Files" };
+const TEXTS = { uploading: "Uploading", processing: "Processing", done: "Uploaded", failed: "Failed", retry: "Retry", remove: "Remove", list: "Files", summary: "{done} of {total} uploaded", failedSummary: "{failed} failed" };
 const TAG = { uploading: "running", processing: "running", done: "ok", failed: "failed" };
 const props = defineProps({
   label: { type: String, required: true }, hint: String, accept: String,
@@ -50,5 +50,6 @@ const meta = file => [formatBytes(file.size), file.detail].filter(Boolean).join(
         </div>
       </li>
     </ul>
+    <p class="jn-sr" role="status">{{ uploadSummary(files, t) }}</p>
   </div>
 </template>

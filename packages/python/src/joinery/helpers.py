@@ -186,7 +186,7 @@ def timeline_ticks(duration):
     return out
 
 
-def layout_timeline(duration, lanes=()):
+def layout_timeline(duration, lanes=(), range_label="{start} to {end}"):
     d = max(float(duration or 0), 1e-9)
     clamp = lambda v: min(1.0, max(0.0, v))  # noqa: E731
     out = []
@@ -206,7 +206,7 @@ def layout_timeline(duration, lanes=()):
             else:
                 ends[row] = reach
             events.append(dict(e, at=_round4(at), span=_round4(span), row=row,
-                               label=f"{format_time(e['start'])} to {format_time(e['end'])}"))
+                               label=re.sub(r"\{(start|end)\}", lambda m: format_time(e[m.group(1)]), range_label)))
         out.append(dict(lane, events=events, rows=max(1, len(ends))))
     return {"ticks": timeline_ticks(duration), "lanes": out}
 

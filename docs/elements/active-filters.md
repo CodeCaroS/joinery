@@ -41,6 +41,7 @@ Source files: [react](../../packages/react/src/ActiveFilters.jsx), [vue](../../p
 |---|---|---|---|
 | id | `string` |  | Required; the label id is derived from it. |
 | items | `{ id, label }[]` |  | The active filters. |
+| emptyFocus | `string` |  | Id of the element that takes focus when no filter is left (the last one removed, or Clear), such as the search field or the results heading (a heading needs tabindex="-1" to take focus). Without it focus would fall to the page's start. |
 | texts | `{ active, remove, clear }` |  | "Active filters", "Remove {label}", "Clear filters" by default. |
 
 ## Events
@@ -59,7 +60,7 @@ Source files: [react](../../packages/react/src/ActiveFilters.jsx), [vue](../../p
 ## Accessibility
 
 - Every remove button names what it removes.
-- After a removal, focus moves to the next remove button, or to Clear, never to the page start.
+- After a removal, focus moves to the next remove button, or to Clear, never to the page start. When no filter is left, focus goes to the element named by emptyFocus.
 
 ## Rules
 
@@ -138,6 +139,26 @@ Feature: ActiveFilters
       { "props": { "id": "active", "items": [] } }
       """
     Then there is no group named "Active filters"
+
+  Scenario: Every button works with the keyboard
+    When I focus the button "Remove CSS"
+    And I press Enter
+    Then "remove" is reported with "css"
+    When I press Tab
+    And I press Space
+    Then "remove" is reported with "unread"
+
+  Scenario: When no filter is left, focus goes to emptyFocus, not the page start
+    Given there is a heading "12 results" with the id "results" outside it
+    And the ActiveFilters with:
+      """
+      { "props": { "id": "active", "emptyFocus": "results", "items": [{ "id": "css", "label": "CSS" }] } }
+      """
+    When I focus the button "Clear filters"
+    And I press Enter
+    Then "clear" is reported 1 time
+    When the app removes every filter
+    Then the heading "12 results" outside it is focused
 ```
 
 ## Examples

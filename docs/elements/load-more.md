@@ -60,7 +60,7 @@ Source files: [react](../../packages/react/src/LoadMore.jsx), [vue](../../packag
 ## Accessibility
 
 - The count is a status message: screen readers hear "Showing 40 of 134" when the batch arrives, without losing their place.
-- The button keeps focus and width while loading (Button's loading state).
+- The button keeps focus and width while loading (Button's loading state). When the last batch takes the button away, focus goes to the status line, not to the page start. Some screen readers then read the line twice (as focus and as a status), which is the smaller harm than losing the place.
 
 ## Rules
 
@@ -139,6 +139,17 @@ Feature: LoadMore
       """
     When I click the button "Show 20 more"
     Then "more" is not reported
+
+  Scenario: With the keyboard, the last batch keeps focus on the status, not the page start
+    Given the LoadMore with:
+      """
+      { "props": { "shown": 120, "total": 134 } }
+      """
+    When I focus the button "Show 20 more"
+    And I press Enter
+    Then "more" is reported 1 time
+    When the app shows the last batch
+    Then the status "All 134 shown" is focused
 ```
 
 ## Examples

@@ -9,7 +9,7 @@
 <p class="jn-code__label">{{ label }}</p>
 {% call CopyButton(code, texts=texts, size="small") %}{{ copyLabel or "Copy " ~ label }}{% endcall %}
 </div>
-<pre class="jn-code__body" tabindex="0" aria-label="{{ label }}"><code{% if language %} class="language-{{ language }}"{% endif %}>
+<pre class="jn-code__body" tabindex="0" role="region" aria-label="{{ label }}"><code{% if language %} class="language-{{ language }}"{% endif %}>
 {%- for line in jn_highlight_lines(code, language) %}{% if not loop.first %}{{ "\n" }}{% endif %}<span class="jn-code__line">
 {%- for t in line %}{% if t.t %}<span class="jn-code__{{ t.t }}">{{ t.s }}</span>{% else %}{{ t.s }}{% endif %}{% endfor -%}
 </span>{% endfor -%}

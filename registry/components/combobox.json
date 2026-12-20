@@ -37,7 +37,7 @@
     },
     {
       "part": "jn-combobox__input",
-      "role": "<input role=combobox> with aria-expanded, aria-controls, aria-autocomplete=list and aria-activedescendant."
+      "role": "<input role=combobox> with aria-expanded, aria-controls, aria-autocomplete=list and aria-activedescendant. Extra attributes (name, data-*, aria-*) go here; class goes on the field."
     },
     {
       "part": "jn-combobox__popup",

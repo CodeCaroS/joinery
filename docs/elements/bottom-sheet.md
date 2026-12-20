@@ -174,6 +174,13 @@ Feature: BottomSheet
     Then the focus is inside the dialog
     When I press Escape
     Then the button "Open" outside it is focused again
+
+  Scenario: Rendered open, it opens at once
+    Given the BottomSheet with:
+      """
+      { "props": { "id": "share", "title": "Share video", "open": true }, "text": "Copy link, send by e-mail." }
+      """
+    Then the dialog is open
 ```
 
 ## Examples

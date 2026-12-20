@@ -29,7 +29,7 @@
   }
 </script>
 
-<dialog {...rest} bind:this={el} {id} class={["jn-dialog", "jn-command", className]} aria-label={label} onclose={() => onclose?.()}>
+<dialog {...rest} bind:this={el} {id} class={["jn-dialog", "jn-command", className]} aria-label={label} data-open={open ? "" : undefined} onclose={() => onclose?.()}>
   <input class="jn-command__input" type="text" role="combobox" aria-label={label} aria-expanded="true"
     aria-controls="{id}-list" aria-autocomplete="list" aria-activedescendant={current ? `${id}-${current.id}` : undefined}
     {placeholder} autocomplete="off" value={query} oninput={event => { query = event.target.value; active = 0; }} onkeydown={keydown} />
@@ -43,6 +43,6 @@
       </li>
     {/each}
   </ul>
-  {#if !shown.length}<p class="jn-command__empty" role="status">{emptyText}</p>{/if}
+  <p class="jn-command__empty" role="status" data-empty-text={emptyText}>{shown.length ? "" : emptyText}</p>
   <p class="jn-command__footer" aria-hidden="true"><span>{runLabel}</span><kbd class="jn-kbd">{mac ? "↩" : "Enter"}</kbd></p>
 </dialog>

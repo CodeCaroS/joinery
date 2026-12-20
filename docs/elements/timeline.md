@@ -48,6 +48,7 @@ Source files: [react](../../packages/react/src/Timeline.jsx), [vue](../../packag
 | label | `string` |  | Name of the whole timeline, e.g. "Said and shown". |
 | duration | `number` |  | Length of the axis in seconds. |
 | lanes | `{ label: string, tone?: "plain" | "marker", events: { start: number, end: number, text: string }[] }[]` |  | The lanes from top to bottom; times in seconds. Events may come in any order. |
+| rangeLabel | `string` | `"{start} to {end}"` | How each event's span is worded for screen readers; {start} and {end} are the times. |
 
 ## Events
 

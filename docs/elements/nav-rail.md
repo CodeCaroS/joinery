@@ -59,7 +59,7 @@ Source files: [react](../../packages/react/src/NavRail.jsx), [vue](../../package
 ## Rules
 
 - Three to seven destinations, labels always visible. ([lexikon-navigation-rail](#source-lexikon-navigation-rail), [material-nav-rail](#source-material-nav-rail))
-- Links navigate, buttons toggle: never a button that changes the page. ([lead-sidebar](#source-lead-sidebar))
+- Links navigate, buttons toggle: never a button that changes the page. (*no source: own assessment*)
 - The current item has a second signal besides the fill. ([lead-sidebar](#source-lead-sidebar), [wcag-use-of-color](#source-wcag-use-of-color))
 - No gaps between items, so hover never flickers. ([lead-nav-gaps](#source-lead-nav-gaps), [lexikon-hit-slop](#source-lexikon-hit-slop))
 

@@ -42,6 +42,36 @@ export const steps = [
   }],
   [/^the window is (\d+) px wide$/, async (w, px) => { await page.viewport(Number(px), 896); w.resized = true; }],
   [/^the app sets "(\w+)" to (.+)$/, async (w, key, json) => { await w.mounted.set(key, JSON.parse(json)); }],
+  // The app answers by showing no filters: a framework re-renders with items [], a server page comes
+  // back without the component.
+  [/^the app removes every filter$/, async w => {
+    if (w.framework === "jinja") w.mounted.target.replaceChildren(); else await w.mounted.set("items", []);
+  }],
+  // Where both thumbs meet at the end of the track, the one a pointer hits there.
+  [/^a press at the end of the track reaches the slider "(.+)"$/, async (w, name) => {
+    const track = w.mounted.target.querySelector(".jn-range__track").getBoundingClientRect();
+    await expect.poll(() => document.elementFromPoint(track.right - 4, track.top + track.height / 2)).toBe(el(w, "slider", name));
+  }],
+  [/^the heading "(.+)" outside it is focused$/, async (w, text) => {
+    await expect.poll(() => document.activeElement?.tagName === "H2" && document.activeElement.textContent === text).toBe(true);
+  }],
+  // The last batch came: a framework re-renders with every item shown, a server page swaps the button
+  // out and writes the new status.
+  [/^the app shows the last batch$/, async w => {
+    if (w.framework !== "jinja") { await w.mounted.set("shown", w.mounted.get("total") ?? w.example[1].props.total); return; }
+    // A server page swaps the whole part (htmx outerHTML), as the Jinja docs suggest.
+    w.mounted.target.querySelector(".jn-more").outerHTML =
+      `<div class="jn-more"><p class="jn-more__status" role="status">All ${w.example[1].props.total} shown</p></div>`;
+  }],
+  [/^the status "(.+)" is focused$/, async (w, text) => {
+    await expect.poll(() => document.activeElement?.getAttribute("role") === "status" && document.activeElement.textContent === text).toBe(true);
+  }],
+  // Something outside the component that can take focus, such as the heading of the results.
+  [/^there is a heading "(.+)" with the id "(.+)" outside it$/, async (w, text, id) => {
+    const heading = Object.assign(document.createElement("h2"), { id, tabIndex: -1, textContent: text });
+    w.mounted.target.before(heading);
+    w.cleanup = [...(w.cleanup ?? []), () => heading.remove()];
+  }],
 
   // When (specific steps first: the first matching definition wins)
   [/^I click the button "(.+)" outside it$/, async (w, name) => { await userEvent.click(w.outside); }],
@@ -72,6 +102,11 @@ export const steps = [
     const touch = type => t.dispatchEvent(new PointerEvent(type, { bubbles: type !== "pointerleave", pointerId: 2, isPrimary: true, pointerType: "touch", clientX: r.x + 5, clientY: r.y + 5 }));
     touch("pointerdown"); await wait(Number(ms)); touch("pointerup"); touch("pointerleave");
     t.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+  }],
+  // A finger that slides off: touch stays with the element it started on, so only pointermove says it left.
+  [/^the finger slides off the (\w+) "(.+)"$/, async (w, role, name) => {
+    const t = el(w, role, name), r = t.getBoundingClientRect();
+    t.dispatchEvent(new PointerEvent("pointermove", { bubbles: true, pointerId: 2, isPrimary: true, pointerType: "touch", clientX: r.right + 40, clientY: r.y + 5 }));
   }],
   [/^I release the pointer$/, async w => { pointer(w.held, "pointerup"); }],
   [/^the pointer leaves the (\w+) "(.+)"$/, async (w, role, name) => {
@@ -113,6 +148,7 @@ export const steps = [
     // A toast that appears under a resting pointer counts as hovered; move the pointer off it.
     await userEvent.unhover(w.mounted.target.querySelector(".jn-toast__box"));
   }],
+  [/^I hover the tooltip$/, async w => { await page.elementLocator(w.mounted.target.querySelector(".jn-tooltip__bubble")).hover(); }],
   [/^I stop hovering$/, async w => { await userEvent.unhover(w.mounted.target.querySelector(".jn-tooltip")); }],
   [/^I press Alt\+(\w+)$/, async (w, key) => { await userEvent.keyboard(`{Alt>}{${key}}{/Alt}`); }],
   [/^I press (\w+)$/, async (w, key) => { await userEvent.keyboard(`{${key}}`); }],
@@ -259,6 +295,9 @@ export const steps = [
   }],
   [/^there is no badge$/, async w => { expect(w.mounted.target.querySelector(".jn-badge")).toBe(null); }],
   [/^the clipboard holds "(.*)"$/, async (w, text) => { await expect.poll(() => w.clipboard).toBe(text); }],
+  [/^the last status reads "(.*)"$/, async (w, text) => {
+    await expect.poll(() => [...w.mounted.target.querySelectorAll("[role=status]")].at(-1)?.textContent.trim()).toBe(text);
+  }],
   [/^the (status|alert) reads "(.*)"$/, async (w, role, text) => {
     await expect.poll(() => w.mounted.target.querySelector(`[role=${role}]`)?.textContent.trim()).toBe(text);
   }],

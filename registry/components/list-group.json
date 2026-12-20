@@ -93,7 +93,7 @@
     {
       "text": "When only part of a group is shown, say how many there are in the link to the rest.",
       "sources": [
-        "wcag-headings-labels"
+        "wcag-link-purpose"
       ]
     }
   ],

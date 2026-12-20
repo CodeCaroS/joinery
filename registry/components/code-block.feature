@@ -67,3 +67,15 @@ Feature: CodeBlock
     And the clipboard works
     When I click the button "Copy PHP"
     Then the clipboard holds "<?php echo $name; ?>"
+
+  Scenario: The copy button works with the keyboard, and the code can be scrolled with it
+    Given the CodeBlock with:
+      """
+      { "props": { "label": "HTML", "code": "<p>Saved</p>" } }
+      """
+    And the clipboard works
+    When I focus the button "Copy HTML"
+    And I press Enter
+    Then the clipboard holds "<p>Saved</p>"
+    When I press Tab
+    Then the region "HTML" is focused

@@ -18,6 +18,6 @@ const lines = computed(() => highlightLines(props.code, props.language));
       <p class="jn-code__label">{{ label }}</p>
       <CopyButton :value="code" size="small" :texts="texts" @copy="emit('copy', $event)">{{ copyLabel ?? `Copy ${label}` }}</CopyButton>
     </div>
-    <pre class="jn-code__body" tabindex="0" :aria-label="label"><code v-bind="language ? { class: `language-${language}` } : {}"><template v-for="(line, i) in lines" :key="i">{{ i ? "\n" : "" }}<span class="jn-code__line"><template v-for="(t, j) in line" :key="j"><span v-if="t.t" :class="`jn-code__${t.t}`">{{ t.s }}</span><template v-else>{{ t.s }}</template></template></span></template></code></pre>
+    <pre class="jn-code__body" tabindex="0" role="region" :aria-label="label"><code v-bind="language ? { class: `language-${language}` } : {}"><template v-for="(line, i) in lines" :key="i">{{ i ? "\n" : "" }}<span class="jn-code__line"><template v-for="(t, j) in line" :key="j"><span v-if="t.t" :class="`jn-code__${t.t}`">{{ t.s }}</span><template v-else>{{ t.s }}</template></template></span></template></code></pre>
   </div>
 </template>

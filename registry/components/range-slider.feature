@@ -37,3 +37,10 @@ Feature: RangeSlider
 
   Scenario: The thumbs are large enough to hit
     Then the slider "Minimum" is at least 24 px high
+
+  Scenario: When both thumbs meet at the top, the pointer can still move the low one
+    Given the RangeSlider with:
+      """
+      { "props": { "label": "Price", "value": [200, 200], "min": 0, "max": 200, "step": 5, "format": "{value} €" } }
+      """
+    Then a press at the end of the track reaches the slider "Minimum"

@@ -10,11 +10,14 @@
   const t = $derived({ reject: "Reject all", accept: "Accept all", choose: "Choose", save: "Save choice", privacy: "Privacy policy", purposes: "Purposes", ...texts });
   let choosing = $state(false);
   let chosen = $state([]);
+  let root;
+  // Choose replaces itself with Save choice: focus goes to the first purpose, the same in every framework.
+  $effect(() => { if (choosing) root?.querySelector(".jn-check__input")?.focus(); });
   const toggle = (pid, on) => { chosen = on ? [...chosen, pid] : chosen.filter(x => x !== pid); };
   const all = () => purposes.map(p => p.id);
 </script>
 
-<section {...rest} class={["jn-consent", className]} aria-labelledby="{id}-title">
+<section {...rest} bind:this={root} class={["jn-consent", className]} aria-labelledby="{id}-title" data-save-label={purposes.length ? t.save : undefined}>
   <h2 class="jn-consent__title" id="{id}-title">{title}</h2>
   <p class="jn-consent__text">{text}{#if privacyHref}{" "}<a class="jn-consent__link" href={safeHref(privacyHref)}>{t.privacy}</a>{/if}</p>
   {#if purposes.length}

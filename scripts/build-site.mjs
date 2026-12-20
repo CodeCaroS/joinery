@@ -18,7 +18,7 @@ const out = new URL("../site/", import.meta.url);
 // carrying it a second time in data-value.
 const codeLines = (code, language) => highlightLines(code, language)
   .map(line => `<span class="jn-code__line">${line.map(t => (t.t ? `<span class="jn-code__${t.t}">${esc(t.s)}</span>` : esc(t.s))).join("")}</span>`).join("\n");
-const codeBlock = (id, label, code, language) => `<div class="jn-code"><div class="jn-code__bar"><p class="jn-code__label">${esc(label)}</p><span class="jn-copy"><button type="button" class="jn-button jn-button--secondary jn-button--small jn-copy__button" data-copy-from="${id}"><span class="jn-button__label">Copy ${esc(label)}</span></button><span class="jn-copy__status" role="status"></span></span></div><pre class="jn-code__body" id="${id}" tabindex="0" aria-label="${esc(label)}"><code${language ? ` class="language-${language}"` : ""}>${codeLines(code, language)}</code></pre></div>`;
+const codeBlock = (id, label, code, language, name = label) => `<div class="jn-code"><div class="jn-code__bar"><p class="jn-code__label">${esc(label)}</p><span class="jn-copy"><button type="button" class="jn-button jn-button--secondary jn-button--small jn-copy__button" data-copy-from="${id}"><span class="jn-button__label">Copy ${esc(name)}</span></button><span class="jn-copy__status" role="status"></span></span></div><pre class="jn-code__body" id="${id}" tabindex="0" role="region" aria-label="${esc(name)}"><code${language ? ` class="language-${language}"` : ""}>${codeLines(code, language)}</code></pre></div>`;
 
 // Example HTML over several lines: block elements start a new, indented line; inline content (text,
 // buttons, links, spans, inputs) stays where it is, so the whitespace added never changes the layout.
@@ -196,7 +196,7 @@ for (const el of elements) {
       return `<figure class="site-example" aria-labelledby="ex-${i}">
   <figcaption><h3 id="ex-${i}">${esc(ex.name)}</h3> <a href="examples/${el.id}-${i + 1}.html">Open alone</a> <a href="compare/${el.id}-${i + 1}.html">Compare themes</a></figcaption>
   <iframe class="site-frame" src="examples/${el.id}-${i + 1}.html" title="${esc(`${el.name} example: ${ex.name}`)}" loading="lazy"></iframe>
-  <div class="site-code" data-code>${FW.map(([k, label]) => `<div class="site-code__panel" data-fw="${k}"${k === "html" ? "" : " hidden"}>${codeBlock(`code-${i}-${k}`, label, code[k], FW_LANGUAGE[k])}</div>`).join("")}</div>
+  <div class="site-code" data-code>${FW.map(([k, label]) => `<div class="site-code__panel" data-fw="${k}"${k === "html" ? "" : " hidden"}>${codeBlock(`code-${i}-${k}`, label, code[k], FW_LANGUAGE[k], `${ex.name} ${label}`)}</div>`).join("")}</div>
 </figure>`;
     }).join("\n")}`);
   }

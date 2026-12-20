@@ -23,6 +23,7 @@
 }
 .jn-command__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .jn-command__empty { margin: 0; padding: var(--jn-space-4); color: var(--jn-color-quiet); }
+.jn-command__empty:empty { padding: 0; }
 .jn-command__footer {
   display: flex; justify-content: flex-end; align-items: center; gap: var(--jn-space-2);
   margin: 0; padding: var(--jn-space-2) var(--jn-space-4);

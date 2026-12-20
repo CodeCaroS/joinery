@@ -23,3 +23,9 @@ Feature: Breadcrumbs
     And there is a link named "Components"
     And the link "Components" is at least 44 px high
     And the text "Breadcrumbs" is marked as the current page
+
+  Scenario: Tab reaches the ancestors, not the current page
+    Given the window is 1024 px wide
+    When I focus the link "Home"
+    And I press Tab
+    Then the link "Components" is focused

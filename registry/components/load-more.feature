@@ -25,3 +25,14 @@ Feature: LoadMore
       """
     When I click the button "Show 20 more"
     Then "more" is not reported
+
+  Scenario: With the keyboard, the last batch keeps focus on the status, not the page start
+    Given the LoadMore with:
+      """
+      { "props": { "shown": 120, "total": 134 } }
+      """
+    When I focus the button "Show 20 more"
+    And I press Enter
+    Then "more" is reported 1 time
+    When the app shows the last batch
+    Then the status "All 134 shown" is focused

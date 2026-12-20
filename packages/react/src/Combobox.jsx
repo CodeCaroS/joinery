@@ -28,7 +28,7 @@ export function Combobox({ id, label, options = [], value, multiple = false, fil
   }, []);
   useEffect(() => { ctl.current?.refresh(); });
   return (
-    <div {...rest} ref={ref} className={cx("jn-field", "jn-combobox", className)}
+    <div ref={ref} className={cx("jn-field", "jn-combobox", className)}
       data-value={multiple ? undefined : (value ?? "")} data-label={multiple || !value ? undefined : labelOf(value)}
       data-multiple={multiple ? "" : undefined} data-filter={filter ? undefined : "off"} {...(texts ? { "data-text-results": t.results, "data-text-one": t.one, "data-text-none": t.none, "data-text-loading": t.loading, "data-text-remove": t.remove, "data-text-removed": t.removed } : {})}>
       <label className="jn-field__label" id={`${id}-label`} htmlFor={id}>{label}</label>
@@ -41,7 +41,7 @@ export function Combobox({ id, label, options = [], value, multiple = false, fil
         </ul>
       )}
       <div className="jn-combobox__box">
-      <input id={id} className="jn-field__control jn-combobox__input" type="text" role="combobox" aria-expanded="false"
+      <input {...rest} id={id} className="jn-field__control jn-combobox__input" type="text" role="combobox" aria-expanded="false"
         aria-controls={`${id}-list`} aria-autocomplete="list" autoComplete="off" placeholder={placeholder}
         defaultValue={multiple || !value ? "" : labelOf(value)} aria-describedby={described} aria-invalid={error ? "true" : undefined} />
       <div className="jn-combobox__popup" hidden>

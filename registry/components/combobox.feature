@@ -106,3 +106,11 @@ Feature: Combobox
     And focus moves away
     Then "change" is reported with ""
     And the list of options is closed
+
+  Scenario: Extra attributes go to the input, the class to the field
+    Given the Combobox with:
+      """
+      { "props": { "id": "country", "label": "Country", "class": "wide", "name": "country", "aria-required": "true", "options": [ { "value": "at", "label": "Austria" } ] } }
+      """
+    Then the combobox "Country" has "aria-required" set to "true"
+    And the combobox "Country" has "name" set to "country"

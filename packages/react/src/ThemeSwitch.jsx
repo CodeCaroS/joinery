@@ -28,7 +28,7 @@ export function ThemeSwitch({ themes = DEFAULT_THEMES, labels, storageKey = STOR
   };
   const schemes = ["light", "dark", "system"].map(value => ({ value, label: text[value] }));
   return (
-    <div {...rest} className={cx("jn-theme-switch", className)}>
+    <div {...rest} className={cx("jn-theme-switch", className)} data-storage-key={storageKey !== STORAGE_KEY ? storageKey : undefined}>
       <SegmentedControl label={text.scheme} options={schemes} value={choice.scheme} onChange={scheme => pick({ scheme })} />
       {themes.length > 1 && (
         <SegmentedControl label={text.theme} options={themes} value={choice.theme} onChange={theme => pick({ theme })} />

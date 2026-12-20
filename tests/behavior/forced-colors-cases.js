@@ -6,5 +6,6 @@ export const CASES = {
   progress: ["ProgressLine", { props: { label: "Upload", value: 40 } }],
   mark: ["Mark", { text: "only shown" }],
   badge: ["Badge", { props: { dot: true, label: "new" } }],
+  combobox: ["Combobox", { props: { id: "fc-country", label: "Country", options: [{ value: "at", label: "Austria" }, { value: "be", label: "Belgium" }] } }],
   toast: ["UndoToast", { props: { open: true, message: "Moved 3 videos" } }],
 };
