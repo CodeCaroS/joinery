@@ -98,7 +98,7 @@ for (const el of elements) {
 
   const cited = [...new Set((el.rules ?? []).flatMap(r => r.sources ?? []))];
   if (cited.length) {
-    L.push("## Sources", "", ...cited.map(id => `- <a id="source-${id}"></a>**${id}** (${sources[id].kind}): [${sources[id].title}](${sources[id].url})`), "");
+    L.push("## Sources", "", ...cited.map(id => `- <a id="source-${id}"></a>**${id}** (${sources[id].kind}): ${sources[id].url ? `[${sources[id].title}](${sources[id].url})` : sources[id].title}`), "");
   }
   writeFileSync(new URL(`elements/${el.id}.md`, out), header + L.join("\n"));
 }
@@ -158,8 +158,8 @@ for (const kind of ["foundation", "component", "pattern"]) {
   I.push(`## ${KIND_LABEL[kind]}s`, "", "| Element | Summary |", "|---|---|",
     ...elements.filter(e => e.kind === kind).map(e => `| ${link(e.id, "root")}${e.status === "planned" ? " (planned)" : ""} | ${e.summary} |`), "");
 }
-I.push("## Sources", "", "Kinds: **standard** and **docs** are primary sources; **lexikon** entries are checked against primary sources in CodeCaroS/lexikon; **product** is our own shipped work; **lead** is a short video that pointed at an idea and was not verified.", "",
-  "| Id | Kind | Source |", "|---|---|---|", ...Object.entries(sources).map(([id, s]) => `| ${id} | ${s.kind} | [${s.title}](${s.url}) |`), "");
+I.push("## Sources", "", "Kinds: **standard** and **docs** are primary sources; **article** is a practitioner's article or a summary of other sources; **product** is our own shipped work; **lead** is a short video or image that pointed at an idea and was not verified.", "",
+  "| Id | Kind | Source |", "|---|---|---|", ...Object.entries(sources).map(([id, s]) => `| ${id} | ${s.kind} | ${s.url ? `[${s.title}](${s.url})` : s.title} |`), "");
 writeFileSync(new URL("README.md", out), header + I.join("\n"));
 
 // The element list in the root README, between its markers, so it cannot drift from the registry.

@@ -1,0 +1,13 @@
+/* Error summary: after a failed submit, the problems of the whole form as a list of links at the top of
+   main, above the h1. It sits on the page like every other block: no box. The error color, the symbol
+   and the heading say what it is; each link names the problem in the same words as the field's message. */
+.jn-error-summary { margin-block-end: var(--jn-space-5); color: var(--jn-color-error); }
+.jn-error-summary__body { display: grid; gap: var(--jn-space-2); }
+.jn-error-summary__title { display: flex; align-items: center; gap: var(--jn-space-2); margin: 0; font-size: var(--jn-text-l); font-weight: var(--jn-weight-heavy); }
+.jn-error-summary__icon {
+  flex: none; display: inline-grid; place-items: center; width: 1.25em; height: 1.25em;
+  font-size: var(--jn-text-s); line-height: 1; border: 1.5px solid currentColor; border-radius: var(--jn-radius-s);
+}
+.jn-error-summary__list { display: grid; gap: var(--jn-space-1); margin: 0; padding-inline-start: 0; list-style: none; }
+.jn-error-summary__link { color: inherit; font-weight: var(--jn-weight-bold); text-decoration: underline; text-underline-offset: 0.2em; overflow-wrap: anywhere; }
+.jn-error-summary__link:hover { text-decoration-thickness: 2px; }

@@ -8,10 +8,10 @@ Several items shown one after another in the same place. joinery offers no carou
 
 ## Rules
 
-- First try a single static image or a static carousel; many people scroll past large images, and someone who sees only one slide gets a wrong picture of the whole. ([lexikon-carousel](#source-lexikon-carousel), [nng-carousels](#source-nng-carousels))
-- Never advance automatically on phones; elsewhere only with a pace tested for reading (about three words a second) and a visible pause, because moving content needs a way to stop it. ([lexikon-carousel](#source-lexikon-carousel), [nng-carousels](#source-nng-carousels), [wcag-pause-stop-hide](#source-wcag-pause-stop-hide))
-- At most five slides; show how many there are and which one is shown; controls inside the carousel, large enough to hit, with labels instead of dots alone. ([lexikon-carousel](#source-lexikon-carousel), [nng-carousels](#source-nng-carousels))
-- A static carousel shows there is more, for example the next slide peeking in at the edge. ([lexikon-carousel](#source-lexikon-carousel), [nng-carousels](#source-nng-carousels))
+- First try a single static image or a static carousel; many people scroll past large images, and someone who sees only one slide gets a wrong picture of the whole. ([nng-carousels](#source-nng-carousels))
+- Never advance automatically on phones; elsewhere only with a pace tested for reading (about three words a second) and a visible pause, because moving content needs a way to stop it. ([nng-carousels](#source-nng-carousels), [wcag-pause-stop-hide](#source-wcag-pause-stop-hide))
+- At most five slides; show how many there are and which one is shown; controls inside the carousel, large enough to hit, with labels instead of dots alone. ([nng-carousels](#source-nng-carousels))
+- A static carousel shows there is more, for example the next slide peeking in at the edge. ([nng-carousels](#source-nng-carousels))
 
 ## Relations
 
@@ -19,6 +19,5 @@ Several items shown one after another in the same place. joinery offers no carou
 
 ## Sources
 
-- <a id="source-lexikon-carousel"></a>**lexikon-carousel** (lexikon): [Lexikon entry Karussell, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Karussell.md)
 - <a id="source-nng-carousels"></a>**nng-carousels** (docs): [Nielsen Norman Group: Carousel Usability (2013)](https://www.nngroup.com/articles/designing-effective-carousels/)
 - <a id="source-wcag-pause-stop-hide"></a>**wcag-pause-stop-hide** (standard): [WCAG 2.2, 2.2.2 Pause, Stop, Hide (A)](https://www.w3.org/TR/WCAG22/#pause-stop-hide)

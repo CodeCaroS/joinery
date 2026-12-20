@@ -58,10 +58,10 @@ Source files: [react](../../packages/react/src/NavRail.jsx), [vue](../../package
 
 ## Rules
 
-- Three to seven destinations, labels always visible. ([lexikon-navigation-rail](#source-lexikon-navigation-rail), [material-nav-rail](#source-material-nav-rail))
+- Three to seven destinations, labels always visible. ([material-nav-rail](#source-material-nav-rail), [android-nav-rail](#source-android-nav-rail))
 - Links navigate, buttons toggle: never a button that changes the page. (*no source: own assessment*)
 - The current item has a second signal besides the fill. ([lead-sidebar](#source-lead-sidebar), [wcag-use-of-color](#source-wcag-use-of-color))
-- No gaps between items, so hover never flickers. ([lead-nav-gaps](#source-lead-nav-gaps), [lexikon-hit-slop](#source-lexikon-hit-slop))
+- No gaps between items, so hover never flickers. ([lead-nav-gaps](#source-lead-nav-gaps))
 
 ## Relations
 
@@ -163,9 +163,8 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 
 ## Sources
 
-- <a id="source-lexikon-navigation-rail"></a>**lexikon-navigation-rail** (lexikon): [Lexikon entry Navigation Rail, after Android Developers and Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Navigation%20Rail.md)
 - <a id="source-material-nav-rail"></a>**material-nav-rail** (docs): [Material Design 3: Navigation rail](https://m3.material.io/components/navigation-rail/overview)
+- <a id="source-android-nav-rail"></a>**android-nav-rail** (docs): [Android Developers: Navigation rail (Jetpack Compose)](https://developer.android.com/develop/ui/compose/components/navigation-rail)
 - <a id="source-lead-sidebar"></a>**lead-sidebar** (lead): [Video: build a sidebar right (two levels, shrink to a rail first, second signal for the active item)](https://vm.tiktok.com/YGWnxQN6p/)
 - <a id="source-wcag-use-of-color"></a>**wcag-use-of-color** (standard): [WCAG 2.2 SC 1.4.1 Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)
 - <a id="source-lead-nav-gaps"></a>**lead-nav-gaps** (lead): [Video: no gaps between nav links, give the space to the link](https://vm.tiktok.com/YG75GMEQd/)
-- <a id="source-lexikon-hit-slop"></a>**lexikon-hit-slop** (lexikon): [Lexikon entry Hit Slop](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Hit%20Slop.md)

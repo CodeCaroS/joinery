@@ -75,8 +75,8 @@
     {
       "text": "Input chips need a remove control that keyboard and screen-reader users can reach.",
       "sources": [
-        "lexikon-chips",
-        "wcag-keyboard"
+        "wcag-keyboard",
+        "android-chip"
       ]
     },
     {

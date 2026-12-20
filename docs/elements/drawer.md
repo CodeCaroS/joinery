@@ -71,9 +71,9 @@ Source files: [react](../../packages/react/src/Drawer.jsx), [vue](../../packages
 
 ## Rules
 
-- Modal: lies over the content; standard: shares the screen with it. joinery's Drawer is the modal kind. ([lexikon-drawer](#source-lexikon-drawer), [android-navigation-drawer](#source-android-navigation-drawer))
-- A modal drawer behaves like a modal dialog: focus in, Escape closes, focus back to the button that opened it. ([lexikon-drawer](#source-lexikon-drawer), [lexikon-modal-dialog](#source-lexikon-modal-dialog), [apg-dialog](#source-apg-dialog))
-- For many or rarely used destinations; what is in a drawer is hidden, so the top destinations stay visible. ([lexikon-drawer](#source-lexikon-drawer), [lexikon-hamburger](#source-lexikon-hamburger), [nng-hamburger](#source-nng-hamburger))
+- Modal: lies over the content; standard: shares the screen with it. joinery's Drawer is the modal kind. ([android-navigation-drawer](#source-android-navigation-drawer))
+- A modal drawer behaves like a modal dialog: focus in, Escape closes, focus back to the button that opened it. ([apg-dialog](#source-apg-dialog), [android-navigation-drawer](#source-android-navigation-drawer), [nng-modal](#source-nng-modal))
+- For many or rarely used destinations; what is in a drawer is hidden, so the top destinations stay visible. ([nng-hamburger](#source-nng-hamburger), [android-navigation-drawer](#source-android-navigation-drawer))
 - A click beside it closes it (closedby="any"); where that is not supported, the close button and Escape still do. ([mdn-closedby](#source-mdn-closedby), [mdn-dialog](#source-mdn-dialog))
 
 ## Relations
@@ -192,11 +192,9 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 
 ## Sources
 
-- <a id="source-lexikon-drawer"></a>**lexikon-drawer** (lexikon): [Lexikon entry Drawer, after Android Developers](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Drawer.md)
 - <a id="source-android-navigation-drawer"></a>**android-navigation-drawer** (docs): [Android Developers: Navigation drawer (Jetpack Compose)](https://developer.android.com/develop/ui/compose/components/drawer)
-- <a id="source-lexikon-modal-dialog"></a>**lexikon-modal-dialog** (lexikon): [Lexikon entry Modaler Dialog (modal dialog), after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Modaler%20Dialog.md)
 - <a id="source-apg-dialog"></a>**apg-dialog** (docs): [WAI-ARIA Authoring Practices: Dialog (Modal) pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)
-- <a id="source-lexikon-hamburger"></a>**lexikon-hamburger** (lexikon): [Lexikon entry Hamburger-Menü, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Hamburger-Men%C3%BC.md)
+- <a id="source-nng-modal"></a>**nng-modal** (docs): [Nielsen Norman Group: Modal & Nonmodal Dialogs, when (and when not) to use them](https://www.nngroup.com/articles/modal-nonmodal-dialog/)
 - <a id="source-nng-hamburger"></a>**nng-hamburger** (docs): [Nielsen Norman Group: Hamburger Menus and Hidden Navigation Hurt UX Metrics (2016)](https://www.nngroup.com/articles/hamburger-menus/)
 - <a id="source-mdn-closedby"></a>**mdn-closedby** (docs): [MDN: <dialog> closedby attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog#closedby)
 - <a id="source-mdn-dialog"></a>**mdn-dialog** (docs): [MDN: <dialog> element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog)

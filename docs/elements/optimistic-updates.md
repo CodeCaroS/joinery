@@ -8,11 +8,11 @@ Show the expected result at once, before the server answers, and take it back if
 
 ## Rules
 
-- Use it where people would otherwise feel the wait, such as adding an item to a list. ([lexikon-optimistic-updates](#source-lexikon-optimistic-updates), [tanstack-optimistic](#source-tanstack-optimistic))
-- If one place shows the change, render it from the pending request (for example a half-transparent new row); on failure keep the input for a Retry, no rollback needed. ([lexikon-optimistic-updates](#source-lexikon-optimistic-updates), [tanstack-optimistic](#source-tanstack-optimistic))
-- If several places show it, change the cache: save the old state first, restore it on error, and always refetch when the request settles. ([lexikon-optimistic-updates](#source-lexikon-optimistic-updates), [tanstack-optimistic](#source-tanstack-optimistic))
-- The shown state can briefly differ from the server, and a rollback is not always right; refetching is often the safer end. ([lexikon-optimistic-updates](#source-lexikon-optimistic-updates), [tanstack-optimistic](#source-tanstack-optimistic))
-- An optimistic action shows no loading state on its button: the result is already there. ([lexikon-optimistic-updates](#source-lexikon-optimistic-updates))
+- Use it where people would otherwise feel the wait, such as adding an item to a list. ([tanstack-optimistic](#source-tanstack-optimistic))
+- If one place shows the change, render it from the pending request (for example a half-transparent new row); on failure keep the input for a Retry, no rollback needed. ([tanstack-optimistic](#source-tanstack-optimistic))
+- If several places show it, change the cache: save the old state first, restore it on error, and always refetch when the request settles. ([tanstack-optimistic](#source-tanstack-optimistic))
+- The shown state can briefly differ from the server, and a rollback is not always right; refetching is often the safer end. ([tanstack-optimistic](#source-tanstack-optimistic))
+- An optimistic action shows no loading state on its button: the result is already there. ([tanstack-optimistic](#source-tanstack-optimistic))
 
 ## Relations
 
@@ -23,5 +23,4 @@ Show the expected result at once, before the server answers, and take it back if
 
 ## Sources
 
-- <a id="source-lexikon-optimistic-updates"></a>**lexikon-optimistic-updates** (lexikon): [Lexikon entry Optimistic Updates, after TanStack Query](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Optimistic%20Updates.md)
 - <a id="source-tanstack-optimistic"></a>**tanstack-optimistic** (docs): [TanStack Query: Optimistic Updates (via the UI or via the cache, rollback, refetch)](https://tanstack.com/query/latest/docs/framework/react/guides/optimistic-updates)

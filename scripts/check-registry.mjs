@@ -8,6 +8,14 @@ const { tokens, tokenByName, relationTypes, sources, elements, byId } = loadRegi
 const errors = [], warnings = [];
 const err = (el, msg) => errors.push(`${el?._file ?? "registry"}: ${msg}`);
 
+// Sources: a known kind, a title, and an https URL unless it is a lead without one (an image).
+const SOURCE_KINDS = ["standard", "docs", "article", "product", "lead"];
+for (const [id, src] of Object.entries(sources)) {
+  if (!SOURCE_KINDS.includes(src.kind)) err(null, `source "${id}": kind "${src.kind}" must be one of ${SOURCE_KINDS.join(", ")}`);
+  if (!src.title) err(null, `source "${id}" needs a title`);
+  if (src.url ? !/^https:\/\//.test(src.url) : src.kind !== "lead") err(null, `source "${id}" needs an https URL (only a lead may have none)`);
+}
+
 const ids = new Set();
 for (const el of elements) {
   if (el.id !== el._expectedId) err(el, `id "${el.id}" must match the file name "${el._expectedId}"`);

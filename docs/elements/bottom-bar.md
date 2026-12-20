@@ -59,9 +59,9 @@ Source files: [react](../../packages/react/src/BottomBar.jsx), [vue](../../packa
 
 ## Rules
 
-- Three to five destinations; navigation in the thumb zone instead of a hamburger menu at the top. ([lexikon-thumb-zone](#source-lexikon-thumb-zone), [lexikon-navigation-rail](#source-lexikon-navigation-rail))
+- Three to five destinations; navigation in the thumb zone instead of a hamburger menu at the top. ([smashing-one-hand](#source-smashing-one-hand), [android-layout-nav](#source-android-layout-nav))
 - Only in compact windows: from 600px the same destinations move to a NavRail. Render both and let .jn-compact-only and .jn-wide-only pick one. ([android-layout-nav](#source-android-layout-nav), [android-window-size-classes](#source-android-window-size-classes))
-- Pads itself with env(safe-area-inset-bottom) so the home indicator never covers it. ([lexikon-safe-area](#source-lexikon-safe-area), [mdn-env](#source-mdn-env))
+- Pads itself with env(safe-area-inset-bottom) so the home indicator never covers it. ([mdn-env](#source-mdn-env))
 - Links navigate: never a button that changes the page. (*no source: own assessment*)
 
 ## Relations
@@ -150,9 +150,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 
 ## Sources
 
-- <a id="source-lexikon-thumb-zone"></a>**lexikon-thumb-zone** (lexikon): [Lexikon entry Daumenzone (thumb zone), after Steven Hoober](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Daumenzone.md)
-- <a id="source-lexikon-navigation-rail"></a>**lexikon-navigation-rail** (lexikon): [Lexikon entry Navigation Rail, after Android Developers and Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Navigation%20Rail.md)
+- <a id="source-smashing-one-hand"></a>**smashing-one-hand** (article): [Maitrik Kataria, Smashing Magazine: How To Design Mobile Apps For One-Hand Usage (2020)](https://www.smashingmagazine.com/2020/02/design-mobile-apps-one-hand-usage/)
 - <a id="source-android-layout-nav"></a>**android-layout-nav** (docs): [Android Developers: Layouts and navigation patterns (adaptive navigation)](https://developer.android.com/design/ui/mobile/guides/layout-and-content/layout-and-nav-patterns)
 - <a id="source-android-window-size-classes"></a>**android-window-size-classes** (docs): [Android Developers: Use window size classes (compact under 600dp, medium under 840dp, expanded from 840dp)](https://developer.android.com/develop/adaptive-apps/guides/use-window-size-classes)
-- <a id="source-lexikon-safe-area"></a>**lexikon-safe-area** (lexikon): [Lexikon entry Safe Area Insets](https://github.com/CodeCaroS/lexikon/blob/main/Web-Plattform/Safe%20Area%20Insets.md)
 - <a id="source-mdn-env"></a>**mdn-env** (docs): [MDN: env() and safe-area-inset-*](https://developer.mozilla.org/en-US/docs/Web/CSS/env)

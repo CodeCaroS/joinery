@@ -151,6 +151,12 @@ foreach ($items as $type =&gt; $count) {
   <p class="g-sum">What stands in an empty place: what is missing, why, and one way to fill it.</p>
   <figure><div class="g-demo"><div class="jn-empty"><p class="jn-empty__title">No videos yet</p><p class="jn-empty__text">Add a TikTok link and the read text shows up here.</p></div></div><figcaption>Nothing yet</figcaption></figure>
 </section>
+<section class="g-item" id="error-summary">
+  <h2>ErrorSummary <a class="g-doc" href="elements/error-summary.md">docs</a></h2>
+  <p class="g-sum">After a failed submit, every problem of the form as a link to its field, at the top of the page. It takes focus when it appears.</p>
+  <figure><div class="g-demo"><div id="signup-errors" class="jn-error-summary" role="group" aria-labelledby="signup-errors-title" tabindex="-1"><div class="jn-error-summary__body" role="alert"><h2 class="jn-error-summary__title" id="signup-errors-title"><span class="jn-error-summary__icon" aria-hidden="true">!</span>There is a problem</h2><ul class="jn-error-summary__list"><li><a class="jn-error-summary__link" href="#email">Enter an email address in the correct format, like name@example.com</a></li><li><a class="jn-error-summary__link" href="#birth-day">Date of birth must include a month</a></li></ul></div></div></div><figcaption>Two errors</figcaption></figure>
+  <figure><div class="g-demo"><div id="code-errors" class="jn-error-summary" role="group" aria-labelledby="code-errors-title" tabindex="-1"><div class="jn-error-summary__body" role="alert"><h2 class="jn-error-summary__title" id="code-errors-title"><span class="jn-error-summary__icon" aria-hidden="true">!</span>There is a problem</h2><ul class="jn-error-summary__list"><li><a class="jn-error-summary__link" href="#code">Enter the 6-digit code from the text message</a></li></ul></div></div></div><figcaption>One error</figcaption></figure>
+</section>
 <section class="g-item" id="file-upload">
   <h2>FileUpload <a class="g-doc" href="elements/file-upload.md">docs</a></h2>
   <p class="g-sum">A drop zone that is also the file button, and one row per file with its own state, progress and error.</p>

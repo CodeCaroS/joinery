@@ -80,14 +80,12 @@
     {
       "text": "A checkbox applies when the form is sent; something that acts at once is a switch.",
       "sources": [
-        "lexikon-toggle-switch",
         "nng-toggle"
       ]
     },
     {
       "text": "Consent is given separately and explicitly, before the data is used, and can be withdrawn; advertising e-mails without it are unlawful in Germany. So consent boxes start unchecked: ticking is the explicit act (own reading).",
       "sources": [
-        "lexikon-consent-forms",
         "uwg-7"
       ]
     }

@@ -60,7 +60,7 @@ Source files: [react](../../packages/react/src/ThemeSwitch.jsx), [vue](../../pac
 ## Rules
 
 - System is the default and follows prefers-color-scheme through color-scheme: light dark; Light and Dark set data-scheme on <html>, System removes it. ([mdn-prefers-color-scheme](#source-mdn-prefers-color-scheme), [mdn-color-scheme](#source-mdn-color-scheme))
-- All colors change in the same frame (setTheme switches transitions off for it), so nothing fades at its own speed. ([lexikon-instant-theme-switch](#source-lexikon-instant-theme-switch))
+- All colors change in the same frame (setTheme switches transitions off for it), so nothing fades at its own speed. ([next-themes](#source-next-themes), [mui-css-vars](#source-mui-css-vars))
 - The stored choice is applied before the first paint by behaviors/theme-boot.js, a blocking script in <head>, so a dark page never flashes white. It is an external file, so a strict CSP needs no nonce for it. ([mdn-csp](#source-mdn-csp))
 - Stored values are checked against the known modes and themes on read; anything else is ignored, never written into the page. ([owasp-xss](#source-owasp-xss))
 - Blocked or full storage only means the choice isn't remembered; the switch keeps working. ([mdn-local-storage](#source-mdn-local-storage))
@@ -186,7 +186,8 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 
 - <a id="source-mdn-prefers-color-scheme"></a>**mdn-prefers-color-scheme** (docs): [MDN: prefers-color-scheme](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme)
 - <a id="source-mdn-color-scheme"></a>**mdn-color-scheme** (docs): [MDN: color-scheme](https://developer.mozilla.org/en-US/docs/Web/CSS/color-scheme)
-- <a id="source-lexikon-instant-theme-switch"></a>**lexikon-instant-theme-switch** (lexikon): [Lexikon entry Instant Theme Switch, after next-themes and Material UI](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Instant%20Theme%20Switch.md)
+- <a id="source-next-themes"></a>**next-themes** (docs): [next-themes README: disableTransitionOnChange](https://unpkg.com/next-themes@0.4.6/README.md)
+- <a id="source-mui-css-vars"></a>**mui-css-vars** (docs): [Material UI: CSS theme variables, configuration (disableTransitionOnChange)](https://mui.com/material-ui/customization/css-theme-variables/configuration/)
 - <a id="source-mdn-csp"></a>**mdn-csp** (docs): [MDN: Content Security Policy (CSP), strict CSP, nonces and hashes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP)
 - <a id="source-owasp-xss"></a>**owasp-xss** (docs): [OWASP Cheat Sheet Series: Cross Site Scripting Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html)
 - <a id="source-mdn-local-storage"></a>**mdn-local-storage** (docs): [MDN: Window.localStorage (exceptions)](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage)

@@ -11,7 +11,7 @@ Minimum target sizes and the height of thin progress lines.
 - Anything you tap is at least 44 by 44 px (size-target). ([wcag-target-aaa](#source-wcag-target-aaa), [lead-button-rules](#source-lead-button-rules))
 - Only dense, secondary controls may go down to 24 px (size-target-min), and then they need spacing around them. ([wcag-target-aa](#source-wcag-target-aa))
 - Give spacing between adjacent targets to the targets themselves, so the pointer never falls into a gap. ([lead-nav-gaps](#source-lead-nav-gaps))
-- Where a visible element must stay small, grow its hit area beyond its edges instead of moving it. ([lexikon-hit-slop](#source-lexikon-hit-slop))
+- Where a visible element must stay small, grow its hit area beyond its edges instead of moving it. ([rn-pressable](#source-rn-pressable), [wcag-target-aa](#source-wcag-target-aa))
 
 ## Relations
 
@@ -36,4 +36,4 @@ Minimum target sizes and the height of thin progress lines.
 - <a id="source-lead-button-rules"></a>**lead-button-rules** (lead): [Video: six rules for buttons (44 px, label names the action, one primary, keep width while loading, keep focus ring, disabled with a reason)](https://vm.tiktok.com/YG75TeHYp/)
 - <a id="source-wcag-target-aa"></a>**wcag-target-aa** (standard): [WCAG 2.2 SC 2.5.8 Target Size (Minimum), 24 by 24 CSS px](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)
 - <a id="source-lead-nav-gaps"></a>**lead-nav-gaps** (lead): [Video: no gaps between nav links, give the space to the link](https://vm.tiktok.com/YG75GMEQd/)
-- <a id="source-lexikon-hit-slop"></a>**lexikon-hit-slop** (lexikon): [Lexikon entry Hit Slop](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Hit%20Slop.md)
+- <a id="source-rn-pressable"></a>**rn-pressable** (docs): [React Native: Pressable (hitSlop, pressRetentionOffset)](https://reactnative.dev/docs/pressable)

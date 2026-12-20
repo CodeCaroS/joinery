@@ -35,6 +35,7 @@ export { default as Popover } from "./Popover.vue";
 export { default as Select } from "./Select.vue";
 export { default as Toast } from "./Toast.vue";
 export { default as StatusMessage } from "./StatusMessage.vue";
+export { default as ErrorSummary } from "./ErrorSummary.vue";
 export { default as CopyButton } from "./CopyButton.vue";
 export { default as CodeBlock } from "./CodeBlock.vue";
 export { default as Table } from "./Table.vue";

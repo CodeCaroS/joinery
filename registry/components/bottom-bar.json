@@ -58,8 +58,8 @@
     {
       "text": "Three to five destinations; navigation in the thumb zone instead of a hamburger menu at the top.",
       "sources": [
-        "lexikon-thumb-zone",
-        "lexikon-navigation-rail"
+        "smashing-one-hand",
+        "android-layout-nav"
       ]
     },
     {
@@ -72,7 +72,6 @@
     {
       "text": "Pads itself with env(safe-area-inset-bottom) so the home indicator never covers it.",
       "sources": [
-        "lexikon-safe-area",
         "mdn-env"
       ]
     },

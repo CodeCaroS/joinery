@@ -7,20 +7,20 @@
     {
       "text": "Three to seven top-level destinations, reachable from everywhere in the app.",
       "sources": [
-        "lexikon-navigation-rail",
-        "material-nav-rail"
+        "material-nav-rail",
+        "android-nav-rail"
       ]
     },
     {
       "text": "Pick the layout by window size: bottom bar (three to five items) on small screens, rail on large ones.",
       "sources": [
-        "lexikon-navigation-rail"
+        "android-layout-nav"
       ]
     },
     {
       "text": "On the desktop keep navigation visible instead of behind a hamburger icon; hidden navigation is used far less.",
       "sources": [
-        "lexikon-navigation-rail"
+        "nng-desktop-nav"
       ]
     },
     {

@@ -56,10 +56,10 @@ Source files: [react](../../packages/react/src/Skeleton.jsx), [vue](../../packag
 
 ## Rules
 
-- Under one second show nothing; up to about ten seconds a skeleton for a whole page; longer, a progress indicator with a value; uploads, downloads and conversions always a progress bar. ([lexikon-skeleton](#source-lexikon-skeleton), [nng-skeleton](#source-nng-skeleton))
-- Mirror the real structure (lines, image block); a frame alone (header and footer only) is not a skeleton. ([lexikon-skeleton](#source-lexikon-skeleton), [nng-skeleton](#source-nng-skeleton))
-- Static, not shimmering: animation can distract and cause accessibility problems. ([lexikon-skeleton](#source-lexikon-skeleton), [nng-skeleton](#source-nng-skeleton))
-- Only for the first load: on reload keep the last content and show the line (Instant feedback). A skeleton does not replace making it faster. ([lexikon-skeleton](#source-lexikon-skeleton), [lead-raycast](#source-lead-raycast))
+- Under one second show nothing; up to about ten seconds a skeleton for a whole page; longer, a progress indicator with a value; uploads, downloads and conversions always a progress bar. ([nng-skeleton](#source-nng-skeleton))
+- Mirror the real structure (lines, image block); a frame alone (header and footer only) is not a skeleton. ([nng-skeleton](#source-nng-skeleton))
+- Static, not shimmering: animation can distract and cause accessibility problems. ([nng-skeleton](#source-nng-skeleton))
+- Only for the first load: on reload keep the last content and show the line (Instant feedback). A skeleton does not replace making it faster. ([lead-raycast](#source-lead-raycast), [nng-skeleton](#source-nng-skeleton))
 
 ## Relations
 
@@ -112,6 +112,5 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 
 ## Sources
 
-- <a id="source-lexikon-skeleton"></a>**lexikon-skeleton** (lexikon): [Lexikon entry Skeleton Loaders, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Skeleton%20Loaders.md)
 - <a id="source-nng-skeleton"></a>**nng-skeleton** (docs): [Nielsen Norman Group: Skeleton Screens 101 (progress bars for uploads and long waits)](https://www.nngroup.com/articles/skeleton-screens/)
 - <a id="source-lead-raycast"></a>**lead-raycast** (lead): [Video: why Raycast feels instant (stale results first, a thin line instead of a spinner, blur instead of darken)](https://vm.tiktok.com/YG7nRhjbn/)

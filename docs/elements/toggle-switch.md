@@ -63,9 +63,9 @@ Source files: [react](../../packages/react/src/ToggleSwitch.jsx), [vue](../../pa
 
 ## Rules
 
-- A switch acts at once. If a change only applies after Save or Submit, it is a checkbox. ([lexikon-toggle-switch](#source-lexikon-toggle-switch), [nng-toggle](#source-nng-toggle))
-- The label says what happens when it is on; read it aloud with "on" or "off" after it to test. No questions. ([lexikon-toggle-switch](#source-lexikon-toggle-switch), [nng-toggle](#source-nng-toggle))
-- Keep switches apart from fields that need a Save button, and use them the same way everywhere. ([lexikon-toggle-switch](#source-lexikon-toggle-switch), [nng-toggle](#source-nng-toggle))
+- A switch acts at once. If a change only applies after Save or Submit, it is a checkbox. ([nng-toggle](#source-nng-toggle))
+- The label says what happens when it is on; read it aloud with "on" or "off" after it to test. No questions. ([nng-toggle](#source-nng-toggle))
+- Keep switches apart from fields that need a Save button, and use them the same way everywhere. ([nng-toggle](#source-nng-toggle))
 - Use role=switch with aria-checked on a button. ([apg-switch](#source-apg-switch))
 
 ## Relations
@@ -165,6 +165,5 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 
 ## Sources
 
-- <a id="source-lexikon-toggle-switch"></a>**lexikon-toggle-switch** (lexikon): [Lexikon entry Toggle Switch, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Toggle%20Switch.md)
 - <a id="source-nng-toggle"></a>**nng-toggle** (docs): [Nielsen Norman Group: Toggle-Switch Guidelines](https://www.nngroup.com/articles/toggle-switch-guidelines/)
 - <a id="source-apg-switch"></a>**apg-switch** (docs): [WAI-ARIA Authoring Practices: Switch pattern (role=switch, aria-checked)](https://www.w3.org/WAI/ARIA/apg/patterns/switch/)

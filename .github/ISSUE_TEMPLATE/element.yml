@@ -12,7 +12,7 @@ body:
     id: what
     attributes:
       label: What and why
-      description: What problem does it solve? Where did we learn it (Lexikon entry, standard, product, video lead)?
+      description: What problem does it solve? Where did we learn it (standard, official docs, study, article, product, video lead)?
     validations: { required: true }
   - type: textarea
     id: relations

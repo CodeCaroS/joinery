@@ -35,6 +35,7 @@ export { Popover } from "./Popover.jsx";
 export { Select } from "./Select.jsx";
 export { Toast } from "./Toast.jsx";
 export { StatusMessage } from "./StatusMessage.jsx";
+export { ErrorSummary } from "./ErrorSummary.jsx";
 export { CopyButton, COPY_TEXTS } from "./CopyButton.jsx";
 export { CodeBlock } from "./CodeBlock.jsx";
 export { Table } from "./Table.jsx";

@@ -67,11 +67,11 @@ Source files: [react](../../packages/react/src/ConsentBanner.jsx), [vue](../../p
 
 ## Rules
 
-- Storing or reading information on the device needs consent unless it is strictly necessary for a service the person asked for. ([tdddg-25](#source-tdddg-25), [lexikon-cookie-banner](#source-lexikon-cookie-banner))
-- Rejecting is as easy as accepting: Reject all sits next to Accept all, same variant, same width, on the first layer. A CNIL fine of 150 million euros against Google was for making refusal harder than consent. ([lexikon-cookie-banner](#source-lexikon-cookie-banner), [lexikon-dark-patterns](#source-lexikon-dark-patterns))
-- No pre-ticked boxes: consent is an active act, one box per purpose. ([eugh-planet49](#source-eugh-planet49), [lexikon-consent-forms](#source-lexikon-consent-forms))
-- Nothing that tracks loads before the decision; withdrawing must be as easy as consenting, so the choice can be reopened from every page (a footer link). ([lexikon-cookie-banner](#source-lexikon-cookie-banner), [gdpr-art7](#source-gdpr-art7))
-- The banner does not cover the imprint or the privacy policy: it sits in the page, not as a modal over it. ([lexikon-cookie-banner](#source-lexikon-cookie-banner))
+- Storing or reading information on the device needs consent unless it is strictly necessary for a service the person asked for. ([tdddg-25](#source-tdddg-25))
+- Rejecting is as easy as accepting: Reject all sits next to Accept all, same variant, same width, on the first layer. A CNIL fine of 150 million euros against Google was for making refusal harder than consent. ([lfdi-bw-cookies](#source-lfdi-bw-cookies), [cnil-google-2022](#source-cnil-google-2022), [dsa-art25](#source-dsa-art25))
+- No pre-ticked boxes: consent is an active act, one box per purpose. ([eugh-planet49](#source-eugh-planet49), [uwg-7](#source-uwg-7))
+- Nothing that tracks loads before the decision; withdrawing must be as easy as consenting, so the choice can be reopened from every page (a footer link). ([gdpr-art7](#source-gdpr-art7), [dsk-webtracking](#source-dsk-webtracking))
+- The banner does not cover the imprint or the privacy policy: it sits in the page, not as a modal over it. ([dsk-webtracking](#source-dsk-webtracking))
 
 ## Relations
 
@@ -162,8 +162,10 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ## Sources
 
 - <a id="source-tdddg-25"></a>**tdddg-25** (standard): [§ 25 TDDDG: consent for storing and reading information on end devices](https://www.gesetze-im-internet.de/ttdsg/__25.html)
-- <a id="source-lexikon-cookie-banner"></a>**lexikon-cookie-banner** (lexikon): [Lexikon entry Cookie-Banner und Tracking](https://github.com/CodeCaroS/lexikon/blob/main/Recht%20und%20Datenschutz/Cookie-Banner%20und%20Tracking.md)
-- <a id="source-lexikon-dark-patterns"></a>**lexikon-dark-patterns** (lexikon): [Lexikon entry Dark Patterns](https://github.com/CodeCaroS/lexikon/blob/main/Recht%20und%20Datenschutz/Dark%20Patterns.md)
+- <a id="source-lfdi-bw-cookies"></a>**lfdi-bw-cookies** (docs): [Data protection authority Baden-Württemberg: Zum Einsatz von Cookies und Cookie-Bannern (2019)](https://www.baden-wuerttemberg.datenschutz.de/wp-content/uploads/2019/10/Zum-Einsatz-von-Cookies-und-Cookie-Bannern.pdf)
+- <a id="source-cnil-google-2022"></a>**cnil-google-2022** (article): [TechCrunch: France spanks Google, Facebook over cookie consent dark patterns (CNIL fines, January 2022)](https://techcrunch.com/2022/01/06/cnil-facebook-google-cookie-consent-eprivacy-breaches/)
+- <a id="source-dsa-art25"></a>**dsa-art25** (standard): [Digital Services Act, Regulation (EU) 2022/2065, Art. 25 Online interface design and organisation](https://eur-lex.europa.eu/eli/reg/2022/2065/oj)
 - <a id="source-eugh-planet49"></a>**eugh-planet49** (standard): [CJEU C-673/17 Planet49 (2019): pre-ticked boxes are no valid consent](https://curia.europa.eu/juris/liste.jsf?num=C-673/17)
-- <a id="source-lexikon-consent-forms"></a>**lexikon-consent-forms** (lexikon): [Lexikon entry Einwilligung in Formularen (consent in forms), after UWG § 7 and GDPR Art. 17](https://github.com/CodeCaroS/lexikon/blob/main/Recht%20und%20Datenschutz/Einwilligung%20in%20Formularen.md)
+- <a id="source-uwg-7"></a>**uwg-7** (standard): [German Unfair Competition Act (UWG) § 7: unsolicited advertising](https://www.gesetze-im-internet.de/uwg_2004/__7.html)
 - <a id="source-gdpr-art7"></a>**gdpr-art7** (standard): [GDPR Art. 7: conditions for consent (withdrawal as easy as giving)](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
+- <a id="source-dsk-webtracking"></a>**dsk-webtracking** (article): [Dr. Datenschutz: Aufsichtsbehörden: konkrete Vorgaben zu Webtracking (DSK guidance for telemedia, 2021)](https://www.dr-datenschutz.de/aufsichtsbehoerden-konkrete-vorgaben-zu-webtracking/)

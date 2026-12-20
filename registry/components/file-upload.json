@@ -132,7 +132,6 @@
     {
       "text": "Progress per file with a progress bar, not a spinner; above about 10 seconds show the time left (detail).",
       "sources": [
-        "lexikon-file-upload",
         "nng-skeleton",
         "mdn-xhr-upload"
       ]
@@ -140,19 +139,19 @@
     {
       "text": "A failed file shows its error in words and a Retry that needs no new selection; the other files go on.",
       "sources": [
-        "lexikon-file-upload"
+        "nng-error-messages",
+        "tus-protocol"
       ]
     },
     {
       "text": "Uploaded is not processed: keep the two states apart (Uploaded, Processing).",
       "sources": [
-        "lexikon-file-upload"
+        "owasp-file-upload"
       ]
     },
     {
       "text": "The drop zone cancels dragover, or drop never fires; catchStrayDrops() stops the browser from opening a file dropped next to it.",
       "sources": [
-        "lexikon-file-upload",
         "mdn-file-dnd"
       ]
     },
@@ -172,7 +171,6 @@
     {
       "text": "For large files or unstable connections, resume interrupted uploads with tus (HEAD for the offset, PATCH from there).",
       "sources": [
-        "lexikon-file-upload",
         "tus-protocol"
       ]
     }

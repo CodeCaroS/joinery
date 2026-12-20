@@ -63,9 +63,9 @@ Source files: [react](../../packages/react/src/HoldButton.jsx), [vue](../../pack
 
 ## Rules
 
-- Hold for one to two seconds (default 1.2 s), show progress, cancel on early release. ([lexikon-hold-to-confirm](#source-lexikon-hold-to-confirm))
-- Only for rare actions that can't be undone. ([lexikon-hold-to-confirm](#source-lexikon-hold-to-confirm))
-- Say that it must be held; people don't expect it on the web. ([lexikon-hold-to-confirm](#source-lexikon-hold-to-confirm))
+- Hold for one to two seconds (default 1.2 s), show progress, cancel on early release. ([baymard-accidental-taps](#source-baymard-accidental-taps), [motion-hold-to-confirm](#source-motion-hold-to-confirm))
+- Only for rare actions that can't be undone. ([baymard-accidental-taps](#source-baymard-accidental-taps))
+- Say that it must be held; people don't expect it on the web. ([baymard-accidental-taps](#source-baymard-accidental-taps))
 
 ## Relations
 
@@ -196,4 +196,5 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 
 ## Sources
 
-- <a id="source-lexikon-hold-to-confirm"></a>**lexikon-hold-to-confirm** (lexikon): [Lexikon entry Hold-to-Confirm, after Baymard Institute](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Hold-to-Confirm.md)
+- <a id="source-baymard-accidental-taps"></a>**baymard-accidental-taps** (docs): [Baymard Institute: 3 Strategies for Handling Accidental Taps on Touch Devices (2017)](https://baymard.com/research-articles/handling-accidental-taps-on-touch-devices)
+- <a id="source-motion-hold-to-confirm"></a>**motion-hold-to-confirm** (docs): [Motion: Hold to confirm (JavaScript example and tutorial)](https://motion.dev/tutorials/js-hold-to-confirm)

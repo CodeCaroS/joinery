@@ -98,22 +98,21 @@
     {
       "text": "Filter chips narrow content from a set of options; input chips stand for something the user entered.",
       "sources": [
-        "lexikon-chips",
         "android-chip"
       ]
     },
     {
       "text": "Filter chips are toggles: they need a pressed state for screen readers (aria-pressed).",
       "sources": [
-        "lexikon-chips",
-        "apg-button"
+        "apg-button",
+        "android-chip"
       ]
     },
     {
       "text": "Not for main actions or status, and never pill-shaped.",
       "sources": [
-        "lexikon-chips",
-        "lexikon-ai-slop"
+        "android-chip",
+        "ai-slop-list"
       ]
     },
     {

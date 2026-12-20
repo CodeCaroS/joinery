@@ -137,7 +137,7 @@
     {
       "text": "Show unavailable items greyed instead of removing them, so the list keeps its shape.",
       "sources": [
-        "lexikon-dropdown"
+        "nng-dropdowns"
       ]
     },
     {
@@ -149,14 +149,14 @@
     {
       "text": "Show the shortcut next to the item it triggers, written for the platform.",
       "sources": [
-        "lexikon-shortcut-hints"
+        "primer-keybinding-hint",
+        "dynatrace-shortcuts"
       ]
     },
     {
       "text": "Built on the native popover: light dismiss, the top layer and focus return come from the browser.",
       "sources": [
-        "mdn-popover-api",
-        "lexikon-popover"
+        "mdn-popover-api"
       ]
     }
   ],

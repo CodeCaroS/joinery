@@ -67,8 +67,8 @@ Source files: [react](../../packages/react/src/Stepper.jsx), [vue](../../package
 
 ## Rules
 
-- Show the steps and highlight the current one, in a fixed order. ([nng-wizards](#source-nng-wizards), [lexikon-stepper](#source-lexikon-stepper))
-- Use a stepper for newcomers and rare flows, not for tasks people repeat. ([nng-wizards](#source-nng-wizards), [lexikon-stepper](#source-lexikon-stepper))
+- Show the steps and highlight the current one, in a fixed order. ([nng-wizards](#source-nng-wizards))
+- Use a stepper for newcomers and rare flows, not for tasks people repeat. ([nng-wizards](#source-nng-wizards))
 - Mark the current step with aria-current=step. ([aria-current](#source-aria-current))
 - Say a step's state in words and shape, not only in color. ([wcag-use-of-color](#source-wcag-use-of-color))
 - Keep the steps in a list, so their order and number are in the markup. ([wcag-info-relationships](#source-wcag-info-relationships))
@@ -166,7 +166,6 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ## Sources
 
 - <a id="source-nng-wizards"></a>**nng-wizards** (docs): [Nielsen Norman Group: Wizards, Definition and Design Recommendations](https://www.nngroup.com/articles/wizards/)
-- <a id="source-lexikon-stepper"></a>**lexikon-stepper** (lexikon): [Lexikon entry Stepper, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Stepper.md)
 - <a id="source-aria-current"></a>**aria-current** (standard): [WAI-ARIA 1.2: aria-current (state) with the value step](https://www.w3.org/TR/wai-aria-1.2/#aria-current)
 - <a id="source-wcag-use-of-color"></a>**wcag-use-of-color** (standard): [WCAG 2.2 SC 1.4.1 Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)
 - <a id="source-wcag-info-relationships"></a>**wcag-info-relationships** (standard): [WCAG 2.2, 1.3.1 Info and Relationships](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html)

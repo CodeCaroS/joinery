@@ -6,15 +6,16 @@
   "tokenGroups": [],
   "css": ["keyboard.css"],
   "rules": [
-    { "text": "Every function works with the keyboard alone, without timing per keystroke. Only path-dependent input such as freehand drawing is exempt; dragging and resizing are not.", "sources": ["wcag-keyboard", "lexikon-keyboard"] },
+    { "text": "Every function works with the keyboard alone, without timing per keystroke. Only path-dependent input such as freehand drawing is exempt; dragging and resizing are not.", "sources": ["wcag-keyboard"] },
     { "text": "Use the native element (button, a href, details, dialog, input) before building one: it brings focus, Enter and Space, and its role. A click handler on a div or span is not a button.", "sources": ["wcag-keyboard", "apg-button"] },
     { "text": "A component that listens for the pointer also listens for keys that do the same (HoldButton: pointer down or Space and Enter held).", "sources": ["wcag-keyboard"] },
     { "text": "Focus follows the reading order: the DOM order is the visual order, and tabindex is only 0 or -1, never positive.", "sources": ["wcag-focus-order"] },
-    { "text": "Focus is never removed by script and the ring is never hidden (see Focus). A modal dialog takes focus while open and gives it back when it closes.", "sources": ["lexikon-keyboard", "wcag-focus-visible", "apg-dialog"] },
-    { "text": "Every image that carries content has a text alternative saying what it shows; a decorative one has alt=\"\" and no title. Never the file name, never \"image\".", "sources": ["wcag-non-text-content", "lexikon-alt-text"] },
-    { "text": "Shortcuts are shown where the action lives: next to the menu entry, in the tooltip (also on keyboard focus, not only on hover), with .jn-kbd. They are written with Mod, formatted per platform by formatShortcut(), and only shown while they work.", "sources": ["lexikon-shortcut-hints", "nng-accelerators", "primer-keybinding-hint"] },
-    { "text": "A shortcut is an extra, never the only way to an action, and is used sparingly. It must not clash with the browser, the system or assistive technology. A single-character shortcut never fires while typing in a field and can be switched off.", "sources": ["lexikon-shortcut-hints", "wcag-character-shortcuts"] },
-    { "text": "Accessibility is planned from the start, not added at the end: WCAG 2.1 AA is the legal floor for public bodies in the EU, and in Germany the BFSG applies to many products since 28 June 2025. Not every criterion can be tested automatically, so the checks here are a floor, not proof.", "sources": ["lexikon-accessibility"] }
+    { "text": "Focus is never removed by script and the ring is never hidden (see Focus). A modal dialog takes focus while open and gives it back when it closes.", "sources": ["wcag-focus-visible", "apg-dialog", "wcag-keyboard"] },
+    { "text": "Every image that carries content has a text alternative saying what it shows; a decorative one has alt=\"\" and no title. Never the file name, never \"image\".", "sources": ["wcag-non-text-content"] },
+    { "text": "Shortcuts are shown where the action lives: next to the menu entry, in the tooltip (also on keyboard focus, not only on hover), with .jn-kbd. They are written with Mod, formatted per platform by formatShortcut(), and only shown while they work.", "sources": ["nng-accelerators", "primer-keybinding-hint"] },
+    { "text": "A shortcut is an extra, never the only way to an action, and is used sparingly. It must not clash with the browser, the system or assistive technology. A single-character shortcut never fires while typing in a field and can be switched off.", "sources": ["wcag-character-shortcuts", "cognite-kbd", "primer-shortcuts"] },
+    { "text": "Key handlers on a text field ignore keys while an input method composes (event.isComposing, or keyCode 229 in older browsers): with Pinyin or kana, Enter confirms the characters and Escape or the arrows pick candidates, so a handler that picks, runs or closes on them would act on a half-typed word. isComposing() from behaviors/keys.js does the test.", "sources": ["w3c-uievents-composition", "mdn-iscomposing"] },
+    { "text": "Accessibility is planned from the start, not added at the end: WCAG 2.1 AA is the legal floor for public bodies in the EU, and in Germany the BFSG applies to many products since 28 June 2025. Not every criterion can be tested automatically, so the checks here are a floor, not proof.", "sources": ["eu-2016-2102", "bfsg", "wai-eval-tools"] }
   ],
   "checks": [
     {
@@ -57,6 +58,15 @@
       "reason": "Every img has alt: a description, or empty when it only decorates.",
       "source": "<img\\b(?![^>]*\\balt)",
       "html": "<img\\b(?![^>]*\\balt=)"
+    },
+    {
+      "id": "enter-while-composing",
+      "number": 5,
+      "text": "Enter handler that ignores input method composition",
+      "status": "never",
+      "reason": "A file that acts on Enter in a keydown also tests isComposing, so the Enter that confirms Pinyin or kana characters does not submit, pick or run.",
+      "source": "(key === |case )[\"']Enter[\"']",
+      "unless": "isComposing"
     }
   ],
   "relations": [

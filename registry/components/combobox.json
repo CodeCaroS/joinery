@@ -169,7 +169,8 @@
     {
       "text": "For a few known options, keep the native select or visible choices; a combobox pays off with many options or typed search.",
       "sources": [
-        "lexikon-dropdown"
+        "nng-dropdowns",
+        "nng-checkboxes"
       ]
     }
   ],

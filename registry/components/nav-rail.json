@@ -57,8 +57,8 @@
     {
       "text": "Three to seven destinations, labels always visible.",
       "sources": [
-        "lexikon-navigation-rail",
-        "material-nav-rail"
+        "material-nav-rail",
+        "android-nav-rail"
       ]
     },
     {
@@ -75,8 +75,7 @@
     {
       "text": "No gaps between items, so hover never flickers.",
       "sources": [
-        "lead-nav-gaps",
-        "lexikon-hit-slop"
+        "lead-nav-gaps"
       ]
     }
   ],

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { filterCommands, moveActive } from "@codecaros/joinery-core/behaviors/commands.js";
+import { isComposing } from "@codecaros/joinery-core/behaviors/keys.js";
 import { formatShortcut, ariaKeyShortcuts, isApple } from "@codecaros/joinery-core/behaviors/shortcut.js";
 import { cx } from "./cx.js";
 
@@ -29,6 +30,7 @@ export function CommandMenu({ id, open = false, commands = [], recent = [], labe
 
   const run = command => { if (command) onRun?.(command.id); };
   const keydown = event => {
+    if (isComposing(event)) return;
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
       setActive(i => moveActive(Math.min(i, shown.length - 1), event.key === "ArrowDown" ? 1 : -1, shown.length));

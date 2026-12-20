@@ -56,7 +56,7 @@ Source files: [react](../../packages/react/src/StatusTag.jsx), [vue](../../packa
 
 - Color is never the only signal. ([wcag-use-of-color](#source-wcag-use-of-color))
 - Hide the tag for the normal end state (done) when the list shows results anyway. ([unsaid-ui](#source-unsaid-ui))
-- Normal case: the state word is not set in capitals. ([lexikon-ai-slop](#source-lexikon-ai-slop))
+- Normal case: the state word is not set in capitals. ([ai-slop-list](#source-ai-slop-list))
 
 ## Relations
 
@@ -137,4 +137,4 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 
 - <a id="source-wcag-use-of-color"></a>**wcag-use-of-color** (standard): [WCAG 2.2 SC 1.4.1 Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)
 - <a id="source-unsaid-ui"></a>**unsaid-ui** (product): [unsaid web UI, themes plain and blue (CodeCaroS/unsaid, src/unsaid/static/app.css)](https://github.com/CodeCaroS/unsaid)
-- <a id="source-lexikon-ai-slop"></a>**lexikon-ai-slop** (lexikon): [Lexikon entry KI-Design-Slop - 20 Erkennungsmerkmale (an opinion list from a screenshot, author unknown; it names the indicators without reasons)](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/KI-Design-Slop%20-%2020%20Erkennungsmerkmale.md)
+- <a id="source-ai-slop-list"></a>**ai-slop-list** (lead): "20 AI Design Slop Indicators (in under 30 seconds)": an opinion list shared as an image, author unknown, no reasons given

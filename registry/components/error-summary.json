@@ -1,0 +1,145 @@
+{
+  "id": "error-summary",
+  "kind": "component",
+  "name": "ErrorSummary",
+  "status": "stable",
+  "state": "none",
+  "summary": "After a failed submit, every problem of the form as a link to its field, at the top of the page. It takes focus when it appears.",
+  "whenToUse": "A form was submitted and the check found at least one error, also a single one. Show it together with the message at each field.",
+  "whenNotToUse": "Errors while typing (don't show them yet), a failure that is not about the answers, such as a lost connection (StatusMessage), or a field's own message (TextField error).",
+  "css": [
+    "components/error-summary.css"
+  ],
+  "anatomy": [
+    {
+      "part": "jn-error-summary",
+      "role": "role=group named by its heading, tabindex=-1 so it can take focus. Rendered only when there are errors, first in main, above the h1."
+    },
+    {
+      "part": "jn-error-summary__body",
+      "role": "role=alert inside the focusable group, as GOV.UK does: the content is announced when it appears."
+    },
+    {
+      "part": "jn-error-summary__title",
+      "role": "h2 \"There is a problem\", after the symbol."
+    },
+    {
+      "part": "jn-error-summary__icon",
+      "role": "The ! symbol, aria-hidden; the heading says it in words."
+    },
+    {
+      "part": "jn-error-summary__list",
+      "role": "One item per error, in the order of the fields on the page."
+    },
+    {
+      "part": "jn-error-summary__link",
+      "role": "Links to the field's id, in the same words as the message at the field. A click focuses the field and scrolls its label or legend into view."
+    }
+  ],
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "description": "Required. Names the summary by its heading and is stable across server and client."
+    },
+    {
+      "name": "errors",
+      "type": "{ field, text }[]",
+      "default": "[]",
+      "description": "field is the id of the input to focus (required): for a date of three fields the first wrong one, for radios and checkboxes the first option. text is the field's own message, word for word. Empty renders nothing."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "\"There is a problem\"",
+      "description": "The heading."
+    },
+    {
+      "name": "attempt",
+      "type": "number",
+      "default": "0",
+      "description": "Count of failed submits. When it changes while the summary is shown, focus moves to it again."
+    }
+  ],
+  "states": [
+    "hidden",
+    "shown"
+  ],
+  "a11y": [
+    "It takes focus when it appears and whenever attempt changes, so keyboard and screen reader users start at the problems. The alert inside announces it as well; whether a screen reader then reads it twice belongs to the manual pass (#80).",
+    "Each link moves focus into its field and scrolls the question into view: the group's legend when legend and field fit in half the window, otherwise the field's label.",
+    "The app starts the page title with \"Error: \" while the summary is shown; the component does not touch the title.",
+    "Errors are shown by the symbol, the heading and the words, never by the color alone."
+  ],
+  "rules": [
+    {
+      "text": "Show it after every submit that finds an error, also for one error, and always together with the message at the field.",
+      "sources": [
+        "govuk-error-summary"
+      ]
+    },
+    {
+      "text": "Put it first in main, below breadcrumbs or a back link and above the h1, and move focus to it.",
+      "sources": [
+        "govuk-error-summary"
+      ]
+    },
+    {
+      "text": "One link per error, to the field to fix: for a date of day, month and year the first wrong field, for radios and checkboxes the first option. The link text is the field's message, word for word.",
+      "sources": [
+        "govuk-error-summary"
+      ]
+    },
+    {
+      "text": "While it is shown, the page title starts with \"Error: \". The app sets the title; the component does not.",
+      "sources": [
+        "govuk-error-summary",
+        "govuk-validation"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "pairs-with",
+      "target": "text-field",
+      "note": "Each link leads to a TextField whose error says the same words."
+    },
+    {
+      "type": "alternative-to",
+      "target": "status-message",
+      "note": "ErrorSummary for answers that failed the check; StatusMessage for a failure that is not about the answers, next to its cause."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Two errors",
+      "props": {
+        "id": "signup-errors",
+        "errors": [
+          {
+            "field": "email",
+            "text": "Enter an email address in the correct format, like name@example.com"
+          },
+          {
+            "field": "birth-day",
+            "text": "Date of birth must include a month"
+          }
+        ]
+      },
+      "html": "<div id=\"signup-errors\" class=\"jn-error-summary\" role=\"group\" aria-labelledby=\"signup-errors-title\" tabindex=\"-1\"><div class=\"jn-error-summary__body\" role=\"alert\"><h2 class=\"jn-error-summary__title\" id=\"signup-errors-title\"><span class=\"jn-error-summary__icon\" aria-hidden=\"true\">!</span>There is a problem</h2><ul class=\"jn-error-summary__list\"><li><a class=\"jn-error-summary__link\" href=\"#email\">Enter an email address in the correct format, like name@example.com</a></li><li><a class=\"jn-error-summary__link\" href=\"#birth-day\">Date of birth must include a month</a></li></ul></div></div>"
+    },
+    {
+      "name": "One error",
+      "props": {
+        "id": "code-errors",
+        "errors": [
+          {
+            "field": "code",
+            "text": "Enter the 6-digit code from the text message"
+          }
+        ]
+      },
+      "html": "<div id=\"code-errors\" class=\"jn-error-summary\" role=\"group\" aria-labelledby=\"code-errors-title\" tabindex=\"-1\"><div class=\"jn-error-summary__body\" role=\"alert\"><h2 class=\"jn-error-summary__title\" id=\"code-errors-title\"><span class=\"jn-error-summary__icon\" aria-hidden=\"true\">!</span>There is a problem</h2><ul class=\"jn-error-summary__list\"><li><a class=\"jn-error-summary__link\" href=\"#code\">Enter the 6-digit code from the text message</a></li></ul></div></div>"
+    }
+  ]
+}

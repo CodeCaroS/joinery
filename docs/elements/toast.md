@@ -63,7 +63,7 @@ Source files: [react](../../packages/react/src/Toast.jsx), [vue](../../packages/
 ## Rules
 
 - A status message is announced without moving focus. ([wcag-status-messages](#source-wcag-status-messages), [mdn-live-regions](#source-mdn-live-regions))
-- What disappears on a timer holds nothing the user needs to act on. ([wcag-timing](#source-wcag-timing), [lexikon-undo-toasts](#source-lexikon-undo-toasts))
+- What disappears on a timer holds nothing the user needs to act on. ([wcag-timing](#source-wcag-timing), [ala-never-warning](#source-ala-never-warning))
 
 ## Relations
 
@@ -152,4 +152,4 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 - <a id="source-wcag-status-messages"></a>**wcag-status-messages** (standard): [WCAG 2.2, 4.1.3 Status Messages (AA)](https://www.w3.org/TR/WCAG22/#status-messages)
 - <a id="source-mdn-live-regions"></a>**mdn-live-regions** (docs): [MDN: ARIA live regions](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions)
 - <a id="source-wcag-timing"></a>**wcag-timing** (standard): [WCAG 2.2, 2.2.1 Timing Adjustable (A)](https://www.w3.org/TR/WCAG22/#timing-adjustable)
-- <a id="source-lexikon-undo-toasts"></a>**lexikon-undo-toasts** (lexikon): [Lexikon entry Undo Toasts](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Undo%20Toasts.md)
+- <a id="source-ala-never-warning"></a>**ala-never-warning** (docs): [A List Apart (Aza Raskin): Never Use a Warning When You Mean Undo](https://alistapart.com/article/neveruseawarning)

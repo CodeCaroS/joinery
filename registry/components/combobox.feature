@@ -20,6 +20,21 @@ Feature: Combobox
     And the combobox "Country" shows "Switzerland"
     And the list of options is closed
 
+  Scenario: Keys that belong to an input method pick and close nothing
+    Given the Combobox with:
+      """
+      { "props": { "id": "country", "label": "Country", "options": [ { "value": "at", "label": "Austria" }, { "value": "de", "label": "Germany" }, { "value": "ch", "label": "Switzerland" } ] } }
+      """
+    When I type "r" into the combobox "Country"
+    Then the option "Austria" is active
+    When I press Enter while an input method is composing
+    Then "change" is not reported
+    And the list of options is open
+    When I press Escape while an input method is composing
+    Then the list of options is open
+    When I press ArrowDown while an input method is composing
+    Then the option "Austria" is active
+
   Scenario: Arrows open the list and wrap; Escape closes it and keeps the choice
     Given the Combobox with:
       """

@@ -7,28 +7,24 @@
     {
       "text": "Group options into related groups with short, descriptive labels; the most important group top left; every option once.",
       "sources": [
-        "lexikon-mega-menu",
         "nng-mega-menu"
       ]
     },
     {
       "text": "Hover timing: open after the pointer rests 0.5 s, appear within 0.1 s, close 0.5 s after the pointer left item and panel; keep it open while the pointer moves diagonally towards the panel.",
       "sources": [
-        "lexikon-mega-menu",
         "nng-mega-menu"
       ]
     },
     {
       "text": "No form widgets inside; search stays visible outside the menu.",
       "sources": [
-        "lexikon-mega-menu",
         "nng-mega-menu"
       ]
     },
     {
       "text": "Every top item is also a link to a plain page listing all its options, so the menu is never the only way in (keyboard, screen readers, touch).",
       "sources": [
-        "lexikon-mega-menu",
         "nng-mega-menu",
         "wcag-keyboard"
       ]

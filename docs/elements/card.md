@@ -78,7 +78,7 @@ Source files: [react](../../packages/react/src/Card.jsx), [vue](../../packages/v
 
 - A card groups the information about one item; in a collection, cards are scanned by picture and title. ([nng-cards](#source-nng-cards))
 - Make the title the link and stretch its click area over the card, instead of wrapping the card in a link. ([inclusive-cards](#source-inclusive-cards), [roselli-block-links](#source-roselli-block-links))
-- No border or box: the card sits on the page. ([lexikon-ai-slop](#source-lexikon-ai-slop))
+- No border or box: the card sits on the page. ([ai-slop-list](#source-ai-slop-list))
 
 ## Relations
 
@@ -176,4 +176,4 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 - <a id="source-nng-cards"></a>**nng-cards** (docs): [Nielsen Norman Group: Cards, UI-component definition](https://www.nngroup.com/articles/cards-component/)
 - <a id="source-inclusive-cards"></a>**inclusive-cards** (docs): [Heydon Pickering, Inclusive Components: Cards (the title link stretched over the card)](https://inclusive-components.design/cards/)
 - <a id="source-roselli-block-links"></a>**roselli-block-links** (docs): [Adrian Roselli: Block Links, Cards, Clickable Regions, Rows, Etc.](https://adrianroselli.com/2020/02/block-links-cards-clickable-regions-etc.html)
-- <a id="source-lexikon-ai-slop"></a>**lexikon-ai-slop** (lexikon): [Lexikon entry KI-Design-Slop - 20 Erkennungsmerkmale (an opinion list from a screenshot, author unknown; it names the indicators without reasons)](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/KI-Design-Slop%20-%2020%20Erkennungsmerkmale.md)
+- <a id="source-ai-slop-list"></a>**ai-slop-list** (lead): "20 AI Design Slop Indicators (in under 30 seconds)": an opinion list shared as an image, author unknown, no reasons given

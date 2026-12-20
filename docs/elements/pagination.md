@@ -65,9 +65,9 @@ Source files: [react](../../packages/react/src/Pagination.jsx), [vue](../../pack
 
 ## Rules
 
-- Numbered pages let people jump to a page and come back to it; a URL per page makes that bookmarkable. ([lexikon-offset-pagination](#source-lexikon-offset-pagination), [lexikon-infinite-scroll](#source-lexikon-infinite-scroll))
+- Numbered pages let people jump to a page and come back to it; a URL per page makes that bookmarkable. ([winand-no-offset](#source-winand-no-offset), [nng-infinite-scroll](#source-nng-infinite-scroll))
 - Show the first, the last and the pages around the current one, with a gap for the rest. (*no source: own assessment*)
-- Offsets shift when items are added in front, and large offsets get slow: for changing data use a cursor. ([lexikon-cursor-pagination](#source-lexikon-cursor-pagination), [winand-no-offset](#source-winand-no-offset))
+- Offsets shift when items are added in front, and large offsets get slow: for changing data use a cursor. ([winand-no-offset](#source-winand-no-offset))
 
 ## Relations
 
@@ -166,7 +166,5 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 
 ## Sources
 
-- <a id="source-lexikon-offset-pagination"></a>**lexikon-offset-pagination** (lexikon): [Lexikon entry Offset-Pagination](https://github.com/CodeCaroS/lexikon/blob/main/API%20und%20Kommunikation/Offset-Pagination.md)
-- <a id="source-lexikon-infinite-scroll"></a>**lexikon-infinite-scroll** (lexikon): [Lexikon entry Infinite Scroll, after Nielsen Norman Group and the WAI-ARIA feed pattern](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Infinite%20Scroll.md)
-- <a id="source-lexikon-cursor-pagination"></a>**lexikon-cursor-pagination** (lexikon): [Lexikon entry Cursor-Pagination (keyset pagination), after Markus Winand](https://github.com/CodeCaroS/lexikon/blob/main/API%20und%20Kommunikation/Cursor-Pagination.md)
 - <a id="source-winand-no-offset"></a>**winand-no-offset** (docs): [Markus Winand: We need tool support for keyset pagination (use-the-index-luke.com/no-offset)](https://use-the-index-luke.com/no-offset)
+- <a id="source-nng-infinite-scroll"></a>**nng-infinite-scroll** (docs): [Nielsen Norman Group: Infinite Scrolling Is Not for Every Website (2014)](https://www.nngroup.com/articles/infinite-scrolling/)

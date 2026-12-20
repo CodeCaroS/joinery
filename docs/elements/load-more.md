@@ -64,8 +64,8 @@ Source files: [react](../../packages/react/src/LoadMore.jsx), [vue](../../packag
 
 ## Rules
 
-- A load-more button is the middle way between pages and infinite scroll: the user decides when more comes. ([lexikon-infinite-scroll](#source-lexikon-infinite-scroll))
-- With changing data, load the next batch by cursor (after the last item seen), so nothing shows twice or goes missing. ([lexikon-cursor-pagination](#source-lexikon-cursor-pagination), [winand-no-offset](#source-winand-no-offset))
+- A load-more button is the middle way between pages and infinite scroll: the user decides when more comes. (*no source: own assessment*)
+- With changing data, load the next batch by cursor (after the last item seen), so nothing shows twice or goes missing. ([winand-no-offset](#source-winand-no-offset))
 - Say how many are shown and, if known, how many there are. (*no source: own assessment*)
 
 ## Relations
@@ -189,6 +189,4 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 
 ## Sources
 
-- <a id="source-lexikon-infinite-scroll"></a>**lexikon-infinite-scroll** (lexikon): [Lexikon entry Infinite Scroll, after Nielsen Norman Group and the WAI-ARIA feed pattern](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Infinite%20Scroll.md)
-- <a id="source-lexikon-cursor-pagination"></a>**lexikon-cursor-pagination** (lexikon): [Lexikon entry Cursor-Pagination (keyset pagination), after Markus Winand](https://github.com/CodeCaroS/lexikon/blob/main/API%20und%20Kommunikation/Cursor-Pagination.md)
 - <a id="source-winand-no-offset"></a>**winand-no-offset** (docs): [Markus Winand: We need tool support for keyset pagination (use-the-index-luke.com/no-offset)](https://use-the-index-luke.com/no-offset)

@@ -5,6 +5,7 @@
 // use matchesShortcut() from @codecaros/joinery-core/behaviors/shortcut.js.
 import { computed, nextTick, onMounted, ref, watch } from "vue";
 import { filterCommands, moveActive } from "@codecaros/joinery-core/behaviors/commands.js";
+import { isComposing } from "@codecaros/joinery-core/behaviors/keys.js";
 import { formatShortcut, ariaKeyShortcuts, isApple } from "@codecaros/joinery-core/behaviors/shortcut.js";
 const props = defineProps({
   id: { type: String, required: true }, open: Boolean,
@@ -32,6 +33,7 @@ watch([active, query], () => nextTick(() => el.value?.querySelector('[aria-selec
 function run(command) { if (command) emit("run", command.id); }
 function input(event) { query.value = event.target.value; active.value = 0; }
 function keydown(event) {
+  if (isComposing(event)) return;
   if (event.key === "ArrowDown" || event.key === "ArrowUp") {
     event.preventDefault();
     active.value = moveActive(Math.min(active.value, shown.value.length - 1), event.key === "ArrowDown" ? 1 : -1, shown.value.length);

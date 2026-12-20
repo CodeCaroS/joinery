@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.37.0
+
+Primary sources everywhere, Enter that belongs to an input method, and an error summary for forms (closes #145, #146, #147).
+
+### Added
+
+- `ErrorSummary`: after a failed submit, every problem of the form as a link to its field, first in `main` above the `h1`. It takes focus when it appears (also for one error), a link focuses its field and scrolls the label (or a short group's legend) into view; `attempt` moves focus back on every further failed submit. React, Vue, Svelte and Jinja; the vanilla behavior is `behaviors/error-summary.js` and `enhance.js`.
+- Forms pattern: check on submit, not on blur or while typing; keep every answer; `novalidate` when the page shows its own messages; how an error message is worded; ignore spaces and dashes in numbers. After GOV.UK's validation pattern and NN/g's error-message guidelines.
+- `behaviors/keys.js` with `isComposing()`, and a Keyboard and access check (number 5): a file that acts on Enter in a keydown must also test `isComposing`.
+- Source kind `article` for a practitioner's article or a summary of other sources. A `lead` may have no URL; docs and site show its title without a link.
+
+### Fixed
+
+- Combobox and CommandMenu (all frameworks and Jinja) ignore Enter, the arrows and Escape while an input method composes, so confirming Pinyin or kana characters no longer picks an option or runs a command.
+
+### Changed
+
+- Every rule that had a source cites the primary sources directly (WCAG, WAI-ARIA, MDN, NN/g, GOV.UK, OWASP, Android, Apple, laws and rulings). 76 intermediate sources are gone, 46 direct ones are new; two rules that rested only on our own reading (LoadMore as the middle way, sliders for approximate values) now say so as own assessment. The check rejects unknown source kinds and sources without an https URL.
+
 ## 0.36.0
 
 CSS side of the critic's audit (closes #140).
@@ -184,7 +203,7 @@ Range slider (closes #60).
 
 Stepper (closes #59).
 
-- `Stepper`: where you are in a wizard. A count line in words ("Step 2 of 4: Payment"), then the steps as an ordered list; done steps get a check mark, say "(done)" and can link back, the current one has `aria-current="step"` and a filled mark, upcoming steps are never links. In compact windows only the marks and the current name stay; the count line says the rest. Rules after Nielsen Norman Group's wizard guidelines and the Lexikon entry.
+- `Stepper`: where you are in a wizard. A count line in words ("Step 2 of 4: Payment"), then the steps as an ordered list; done steps get a check mark, say "(done)" and can link back, the current one has `aria-current="step"` and a filled mark, upcoming steps are never links. In compact windows only the marks and the current name stay; the count line says the rest. Rules after Nielsen Norman Group's wizard guidelines.
 
 ## 0.23.0
 
@@ -237,7 +256,7 @@ First building blocks so that unsaid can be built from joinery (closes #64, #66,
 
 ## 0.18.0
 
-Drawer, Popover and Badge, from the Lexikon backlog (#31; closes #56, #57, #58).
+Drawer, Popover and Badge, from the component backlog (#31; closes #56, #57, #58).
 
 - `Drawer`: a modal navigation drawer on `<dialog>`, sliding in from the inline start edge (from the right in right-to-left pages). Close button, Escape and a click beside it (`closedby="any"`) close it; focus goes back to the menu button. The hamburger-menu pattern now constrains it: the top destinations stay visible.
 - `Popover`: a button and a layer on the native Popover API (`popover="auto"`, `popovertarget`). Light dismiss, top layer and focus return come from the browser; with CSS anchor positioning it opens below its button and flips. `open` lets the app open it, `close` reports every close. `behaviors/popover.js`.
@@ -291,7 +310,7 @@ On npm: `@codecaros/joinery-core`, `@codecaros/joinery-react`, `@codecaros/joine
 - ConsentBanner: Reject all and Accept all as equal buttons of the same width on the first layer, Choose for one unchecked box per purpose, a link to the privacy policy. It sits in the page, not over it. Reports the ids agreed to.
 - Pattern Dark patterns: what joinery never builds (unequal choices, harder cancelling, false urgency, confirmshaming, pre-ticked boxes), with a check against confirmshaming labels.
 - Pattern Carousel: joinery offers none; the rules for when one is required (no auto-advance on phones, a pause, at most five slides, position shown).
-- Disclosure: accordion rules from the Lexikon (when to group, several open by default, never hide essentials).
+- Disclosure: accordion rules after Nielsen Norman Group (when to group, several open by default, never hide essentials).
 
 ## 0.11.0
 
@@ -315,14 +334,14 @@ Security, after the OWASP Top 10:2025.
 - BottomBar: three to five destinations at the bottom of compact windows, sticky, padded by the bottom safe area, with full-height touch targets and two signals on the current item. The small-window half of the navigation rail pattern.
 - Breadcrumbs: the path from home to the current page, which is text with `aria-current`, never a link. Separators come from CSS with empty alternative text. In compact windows only the parent and the current page stay, and the link is a full touch target.
 - `layout.css`: `.jn-compact-only` and `.jn-wide-only` to show BottomBar or NavRail by window size.
-- Patterns Hamburger menu, Mega menu and Footer, after the Nielsen Norman Group studies in the Lexikon.
+- Patterns Hamburger menu, Mega menu and Footer, after the Nielsen Norman Group studies.
 - Test harness: steps to set the window width and to measure target height; the current page as text.
 
 ## 0.8.0
 
 - Foundation Elevation and surfaces: new tokens `--jn-color-raised` (lighter than paper in dark mode, after Material's elevation overlay) and `--jn-color-edge` (semi-transparent border). Dialog, BottomSheet and CommandMenu sit on the raised surface with an alpha edge. CommandMenu's options get concentric corners. `.jn-scroll-fade` (in `surfaces.css`) fades a scroll area only on the side with more to scroll, via a scroll-driven mask; the CommandMenu list uses it.
 - Foundation Layout and viewport: window sizes compact, medium and expanded (600px, 840px), bottom bar versus NavRail, svh and dvh instead of vh (new check), safe-area insets, `overscroll-behavior: contain` in Dialog and the CommandMenu list.
-- Typography: type sizes are rem now, so they follow the reader's font size; headings `text-wrap: balance`, paragraphs `pretty`; `.jn-prose` keeps running text to 65 characters; rules for zoom and text spacing (WCAG 1.4.4, 1.4.12, 1.4.8); tabular figures cite the Lexikon.
+- Typography: type sizes are rem now, so they follow the reader's font size; headings `text-wrap: balance`, paragraphs `pretty`; `.jn-prose` keeps running text to 65 characters; rules for zoom and text spacing (WCAG 1.4.4, 1.4.12, 1.4.8); tabular figures cite MDN.
 - Foundation Icons: `.jn-icon` (in `icons.css`), size in em, stroke 1.5px next to regular text and 2px next to bold text and on the current NavRail item. New tokens `--jn-icon-size`, `--jn-icon-stroke`, `--jn-icon-stroke-bold`.
 - Checks: concentric radii derived from tokens pass the squircle check; gradients in masks are not gradient backgrounds.
 
@@ -351,7 +370,7 @@ Security, after the OWASP Top 10:2025.
 
 ## 0.4.0
 
-- Motion foundation, after nine Lexikon entries: Button, HoldButton and SegmentedControl scale to 0.97 while pressed; Dialog appears from 0.97 with a fade (`@starting-style`) and fades out; ProgressLine fills with `translate` instead of `width`; Disclosure grows to height auto where `interpolate-size` works. New tokens `--jn-motion-press` and `--jn-motion-enter`.
+- Motion foundation, after web.dev, Chrome for Developers, MDN and practitioners' notes: Button, HoldButton and SegmentedControl scale to 0.97 while pressed; Dialog appears from 0.97 with a fade (`@starting-style`) and fades out; ProgressLine fills with `translate` instead of `width`; Disclosure grows to height auto where `interpolate-size` works. New tokens `--jn-motion-press` and `--jn-motion-enter`.
 - New behaviors: `theme.js` (`setTheme()`, theme changes in one frame with transitions off) and `view.js` (`changeView()`, view transitions with forward and back slides from `css/motion.css`, instant without the API or under reduced motion). The gallery uses `setTheme()`.
 - New foundation Keyboard and access: keyboard-only use, reading order, alt texts, shortcut hints. `behaviors/shortcut.js` formats and matches shortcuts written with Mod (Command on Apple, Ctrl elsewhere); `.jn-kbd` shows them.
 - Checks now run over the framework code and the examples too, not only the CSS: layout transitions, scale from 0, keyframes for state changes, motion without a reduced-motion branch, click handlers on div or span, pointer events without key events, positive tabindex, images without alt, `outline: none`.
@@ -359,7 +378,7 @@ Security, after the OWASP Top 10:2025.
 
 ## 0.3.0
 
-- New foundation Anti-patterns: the 20 AI design slop indicators from the Lexikon, each marked never or limited with a reason. Nine of them are checked in the CSS and one in the examples by `npm run check`, like a lint rule.
+- New foundation Anti-patterns: the 20 AI design slop indicators (an opinion list), each marked never or limited with a reason. Nine of them are checked in the CSS and one in the examples by `npm run check`, like a lint rule.
 - StatusTag is in normal case instead of capitals; StatTile has no box and no negative letter spacing.
 
 ## 0.2.0

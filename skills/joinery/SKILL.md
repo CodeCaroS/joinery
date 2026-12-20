@@ -23,6 +23,7 @@ joinery has already made the visual decisions. Your job is to pick the right com
 | Something that can be undone | do it, then **UndoToast** | asking first |
 | Report a result or an error that needs action | **StatusMessage** next to its cause; **Toast** only when the result is not visible where the user is | an alert dialog |
 | Enter text | **TextField** | a bare `<input>` |
+| A form came back with errors | **ErrorSummary** at the top of main, plus each TextField's error | an alert dialog, or errors only at the fields |
 | Switch a view or setting, two to five options | **SegmentedControl** | a Select |
 | Pick one of more than five | **Select**; **Combobox** when people type to find | a custom dropdown |
 | An on/off setting that applies at once | **ToggleSwitch** | a Checkbox |

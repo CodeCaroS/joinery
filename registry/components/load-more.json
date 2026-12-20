@@ -79,14 +79,11 @@
   "rules": [
     {
       "text": "A load-more button is the middle way between pages and infinite scroll: the user decides when more comes.",
-      "sources": [
-        "lexikon-infinite-scroll"
-      ]
+      "sources": []
     },
     {
       "text": "With changing data, load the next batch by cursor (after the last item seen), so nothing shows twice or goes missing.",
       "sources": [
-        "lexikon-cursor-pagination",
         "winand-no-offset"
       ]
     },

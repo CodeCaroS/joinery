@@ -61,9 +61,9 @@ Source files: [react](../../packages/react/src/Disclosure.jsx), [vue](../../pack
 ## Rules
 
 - Use details with name for an exclusive accordion instead of JavaScript. ([mdn-details](#source-mdn-details), [lead-ania-kubow](#source-lead-ania-kubow))
-- Accordions suit long pages where people need only a few sections: FAQs, product details, long content on phones. Not when most people read nearly everything, for little content, or for deep hierarchies (use tabs or a local navigation). ([lexikon-accordion](#source-lexikon-accordion), [nng-accordions](#source-nng-accordions))
-- The summary says exactly what the panel holds; it looks expandable (a caret or plus). ([lexikon-accordion](#source-lexikon-accordion), [nng-accordions](#source-nng-accordions))
-- Allow several panels open at once by default; the exclusive name accordion is for steps where only one makes sense. Offer expand all and collapse all on long lists. Never hide something essential in a closed panel. ([lexikon-accordion](#source-lexikon-accordion), [nng-accordions](#source-nng-accordions))
+- Accordions suit long pages where people need only a few sections: FAQs, product details, long content on phones. Not when most people read nearly everything, for little content, or for deep hierarchies (use tabs or a local navigation). ([nng-accordions](#source-nng-accordions))
+- The summary says exactly what the panel holds; it looks expandable (a caret or plus). ([nng-accordions](#source-nng-accordions))
+- Allow several panels open at once by default; the exclusive name accordion is for steps where only one makes sense. Offer expand all and collapse all on long lists. Never hide something essential in a closed panel. ([nng-accordions](#source-nng-accordions))
 
 ## Relations
 
@@ -136,5 +136,4 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 
 - <a id="source-mdn-details"></a>**mdn-details** (docs): [MDN: <details> element, including the name attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details)
 - <a id="source-lead-ania-kubow"></a>**lead-ania-kubow** (lead): [Ania Kubow's CSS videos (@aniakubow): light-dark(), details name, dialog, accent-color, 16 px inputs on iOS, prefers-reduced-motion](https://www.tiktok.com/@aniakubow)
-- <a id="source-lexikon-accordion"></a>**lexikon-accordion** (lexikon): [Lexikon entry Akkordeon, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Akkordeon.md)
 - <a id="source-nng-accordions"></a>**nng-accordions** (docs): [Nielsen Norman Group: Accordions on Desktop, When and How to Use (2023)](https://www.nngroup.com/articles/accordions-on-desktop/)

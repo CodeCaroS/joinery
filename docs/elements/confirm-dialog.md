@@ -76,12 +76,12 @@ Source files: [react](../../packages/react/src/ConfirmDialog.jsx), [vue](../../p
 
 ## Rules
 
-- Ask only before actions with serious or unexpected consequences, and rarely: the more often a confirmation comes, the less it protects. ([lexikon-confirm-dialog](#source-lexikon-confirm-dialog), [nng-confirmation](#source-nng-confirmation), [ms-confirmations](#source-ms-confirmations))
-- Name the concrete consequence in plain words; never a bare "Are you sure?". ([lexikon-confirm-dialog](#source-lexikon-confirm-dialog), [nng-confirmation](#source-nng-confirmation))
-- Buttons describe the outcome ("Delete file" / "Keep file"), never OK and Cancel. ([lexikon-confirm-dialog](#source-lexikon-confirm-dialog), [nng-confirmation](#source-nng-confirmation), [ms-confirmations](#source-ms-confirmations))
-- No default on the risky answer: the safe one comes first and takes the focus. ([lexikon-confirm-dialog](#source-lexikon-confirm-dialog), [nng-confirmation](#source-nng-confirmation))
-- Offer Undo even after confirming: mistakes happen anyway. ([lexikon-confirm-dialog](#source-lexikon-confirm-dialog), [nng-confirmation](#source-nng-confirmation))
-- A modal is worth its interruption only for critical, irreversible errors or input the task cannot go on without; not for newsletters or in a checkout. ([lexikon-modal-dialog](#source-lexikon-modal-dialog), [nng-modal](#source-nng-modal))
+- Ask only before actions with serious or unexpected consequences, and rarely: the more often a confirmation comes, the less it protects. ([nng-confirmation](#source-nng-confirmation), [ms-confirmations](#source-ms-confirmations))
+- Name the concrete consequence in plain words; never a bare "Are you sure?". ([nng-confirmation](#source-nng-confirmation))
+- Buttons describe the outcome ("Delete file" / "Keep file"), never OK and Cancel. ([nng-confirmation](#source-nng-confirmation), [ms-confirmations](#source-ms-confirmations))
+- No default on the risky answer: the safe one comes first and takes the focus. ([nng-confirmation](#source-nng-confirmation))
+- Offer Undo even after confirming: mistakes happen anyway. ([nng-confirmation](#source-nng-confirmation))
+- A modal is worth its interruption only for critical, irreversible errors or input the task cannot go on without; not for newsletters or in a checkout. ([nng-modal](#source-nng-modal))
 
 ## Relations
 
@@ -187,8 +187,6 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 
 ## Sources
 
-- <a id="source-lexikon-confirm-dialog"></a>**lexikon-confirm-dialog** (lexikon): [Lexikon entry Bestätigungsdialog (confirmation dialog), after Nielsen Norman Group and Microsoft](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Best%C3%A4tigungsdialog.md)
 - <a id="source-nng-confirmation"></a>**nng-confirmation** (docs): [Nielsen Norman Group: Confirmation Dialogs Can Prevent User Errors (If Not Overused)](https://www.nngroup.com/articles/confirmation-dialog/)
 - <a id="source-ms-confirmations"></a>**ms-confirmations** (docs): [Microsoft: Confirmations (Windows desktop UX guidelines)](https://learn.microsoft.com/en-us/windows/win32/uxguide/mess-confirm)
-- <a id="source-lexikon-modal-dialog"></a>**lexikon-modal-dialog** (lexikon): [Lexikon entry Modaler Dialog (modal dialog), after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Modaler%20Dialog.md)
 - <a id="source-nng-modal"></a>**nng-modal** (docs): [Nielsen Norman Group: Modal & Nonmodal Dialogs, when (and when not) to use them](https://www.nngroup.com/articles/modal-nonmodal-dialog/)

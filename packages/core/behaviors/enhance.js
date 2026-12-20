@@ -16,6 +16,7 @@ import { createTooltip } from "./tooltip.js";
 import { createSheetDrag } from "./sheet.js";
 import { createCountdown, UNDO_DURATION } from "./countdown.js";
 import { filterCommands, moveActive } from "./commands.js";
+import { isComposing } from "./keys.js";
 import { readTheme, saveTheme, applyTheme, STORAGE_KEY } from "./theme-store.js";
 import { setVar } from "./css-var.js";
 import { placeTimeline } from "./timeline.js";
@@ -27,6 +28,7 @@ import { copyText, COPY_TEXTS, COPIED_MS } from "./copy.js";
 import { fill, focusWhenEmpty, folded, toggleValue, refocusAfterRemove, watchStickyHeight } from "./chips.js";
 import { nextDirection, sortRows } from "./table.js";
 import { keepFocusIn } from "./pages.js";
+import { createErrorSummary } from "./error-summary.js";
 
 const emit = (el, name, detail) => el.dispatchEvent(new CustomEvent(`joinery:${name}`, { bubbles: true, detail }));
 const num = (value, fallback) => (value === undefined || value === "" || Number.isNaN(Number(value)) ? fallback : Number(value));
@@ -368,6 +370,7 @@ const ENHANCERS = {
     const run = command => { if (command) { emit(el, "run", command.id); el.close(); } };
     on(input, "input", () => { shown = filterCommands(commands, input.value); active = 0; render(); }, c);
     on(input, "keydown", event => {
+      if (isComposing(event)) return;
       if (event.key === "ArrowDown" || event.key === "ArrowUp") {
         event.preventDefault();
         active = moveActive(Math.min(active, shown.length - 1), event.key === "ArrowDown" ? 1 : -1, shown.length);
@@ -440,6 +443,14 @@ const ENHANCERS = {
       const button = event.target.closest("button.jn-pagination__link");
       if (button) emit(el, "change", Number(button.dataset.page));
     }, c);
+  },
+
+  // Error summary: rendered by the server after a failed submit; it takes focus and its links focus their fields.
+  ".jn-error-summary": (el, c) => {
+    const summary = createErrorSummary(el);
+    c.push(() => summary.destroy());
+    // Shown again after another failed submit without a page load: set("attempt", n) moves focus back.
+    return { set: key => { if (key === "attempt") el.focus(); } };
   },
 
   ".jn-more": (el, c) => {

@@ -34,6 +34,13 @@ export const steps = [
     w.outside.focus();
     w.cleanup = [...(w.cleanup ?? []), () => w.outside.remove()];
   }],
+  // A form field elsewhere on the page, as the field an ErrorSummary link leads to.
+  [/^the page has a text field "(.+)" with the id "(.+)" outside it$/, async (w, label, id) => {
+    const field = document.createElement("p");
+    field.append(Object.assign(document.createElement("label"), { htmlFor: id, textContent: label }), Object.assign(document.createElement("input"), { type: "text", id }));
+    w.mounted.target.after(field);
+    w.cleanup = [...(w.cleanup ?? []), () => field.remove()];
+  }],
   // The clipboard, replaced for the scenario: headless browsers may refuse the real one.
   [/^the clipboard (works|is blocked)$/, async (w, state) => {
     const writeText = async text => { if (state !== "works") throw new DOMException("Denied", "NotAllowedError"); w.clipboard = text; };
@@ -150,6 +157,13 @@ export const steps = [
   }],
   [/^I hover the tooltip$/, async w => { await page.elementLocator(w.mounted.target.querySelector(".jn-tooltip__bubble")).hover(); }],
   [/^I stop hovering$/, async w => { await userEvent.unhover(w.mounted.target.querySelector(".jn-tooltip")); }],
+  // An input method editor (Pinyin, kana) confirms a candidate with a key while composing: the key event carries isComposing.
+  [/^I press (\w+) while an input method is composing$/, async (w, key) => {
+    const target = document.activeElement;
+    target.dispatchEvent(new CompositionEvent("compositionstart", { bubbles: true, data: "" }));
+    target.dispatchEvent(new KeyboardEvent("keydown", { key, code: key, isComposing: true, bubbles: true, cancelable: true }));
+    target.dispatchEvent(new CompositionEvent("compositionend", { bubbles: true, data: "" }));
+  }],
   [/^I press Alt\+(\w+)$/, async (w, key) => { await userEvent.keyboard(`{Alt>}{${key}}{/Alt}`); }],
   [/^I press (\w+)$/, async (w, key) => { await userEvent.keyboard(`{${key}}`); }],
   [/^I press and keep holding (\w+)$/, async (w, key) => { w.key = KEYS[key]; w.keyTarget = document.activeElement; keyEvent(w.keyTarget, "keydown", w.key); }],
@@ -205,6 +219,9 @@ export const steps = [
   }],
   [/^there are (\d+) options$/, async (w, n) => {
     await expect.poll(() => w.mounted.target.querySelectorAll("[role=option]:not([hidden])").length).toBe(Number(n));
+  }],
+  [/^the text field "(.+)" outside it is focused$/, async (w, label) => {
+    await expect.element(page.getByRole("textbox", { name: label, exact: true })).toHaveFocus();
   }],
   [/^the (\w+) "(.+)" is focused$/, async (w, role, name) => { await expect.element(byRole(w, role, name)).toHaveFocus(); }],
   [/^the (\w+) "(.+)" can be reached with Tab$/, async (w, role, name) => { expect(el(w, role, name).tabIndex).toBeGreaterThanOrEqual(0); }],

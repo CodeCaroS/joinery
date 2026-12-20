@@ -7,14 +7,12 @@
     {
       "text": "First try a single static image or a static carousel; many people scroll past large images, and someone who sees only one slide gets a wrong picture of the whole.",
       "sources": [
-        "lexikon-carousel",
         "nng-carousels"
       ]
     },
     {
       "text": "Never advance automatically on phones; elsewhere only with a pace tested for reading (about three words a second) and a visible pause, because moving content needs a way to stop it.",
       "sources": [
-        "lexikon-carousel",
         "nng-carousels",
         "wcag-pause-stop-hide"
       ]
@@ -22,14 +20,12 @@
     {
       "text": "At most five slides; show how many there are and which one is shown; controls inside the carousel, large enough to hit, with labels instead of dots alone.",
       "sources": [
-        "lexikon-carousel",
         "nng-carousels"
       ]
     },
     {
       "text": "A static carousel shows there is more, for example the next slide peeking in at the edge.",
       "sources": [
-        "lexikon-carousel",
         "nng-carousels"
       ]
     }

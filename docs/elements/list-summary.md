@@ -53,7 +53,7 @@ Source files: [react](../../packages/react/src/ListSummary.jsx), [vue](../../pac
 
 ## Rules
 
-- Counts in tabular figures, so the line doesn't jump. ([lexikon-tabular-numbers](#source-lexikon-tabular-numbers), [mdn-font-variant-numeric](#source-mdn-font-variant-numeric))
+- Counts in tabular figures, so the line doesn't jump. ([mdn-font-variant-numeric](#source-mdn-font-variant-numeric))
 - Do not make a line that changes constantly a live region; announce only results. ([wcag-status-messages](#source-wcag-status-messages))
 
 ## Relations
@@ -110,6 +110,5 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 
 ## Sources
 
-- <a id="source-lexikon-tabular-numbers"></a>**lexikon-tabular-numbers** (lexikon): [Lexikon entry Tabular Numbers](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Tabular%20Numbers.md)
 - <a id="source-mdn-font-variant-numeric"></a>**mdn-font-variant-numeric** (docs): [MDN: font-variant-numeric](https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-numeric)
 - <a id="source-wcag-status-messages"></a>**wcag-status-messages** (standard): [WCAG 2.2, 4.1.3 Status Messages (AA)](https://www.w3.org/TR/WCAG22/#status-messages)

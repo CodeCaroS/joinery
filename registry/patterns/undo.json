@@ -7,19 +7,18 @@
     {
       "text": "For reversible actions, act at once and offer undo; it is the best solution from the user's point of view.",
       "sources": [
-        "lexikon-hold-to-confirm"
+        "baymard-accidental-taps"
       ]
     },
     {
       "text": "Hold-to-confirm and an undo window can be combined: hold first, then a short window to take it back.",
       "sources": [
-        "lexikon-hold-to-confirm"
+        "baymard-accidental-taps"
       ]
     },
     {
       "text": "UndoToast is the component: the action happens, the toast says what happened and offers Undo for a few seconds.",
       "sources": [
-        "lexikon-undo-toasts",
         "ala-never-warning"
       ]
     }

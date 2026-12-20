@@ -91,15 +91,13 @@
     {
       "text": "Show the steps and highlight the current one, in a fixed order.",
       "sources": [
-        "nng-wizards",
-        "lexikon-stepper"
+        "nng-wizards"
       ]
     },
     {
       "text": "Use a stepper for newcomers and rare flows, not for tasks people repeat.",
       "sources": [
-        "nng-wizards",
-        "lexikon-stepper"
+        "nng-wizards"
       ]
     },
     {

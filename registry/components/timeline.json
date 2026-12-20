@@ -143,7 +143,6 @@
     {
       "text": "Set times in tabular figures, so labels on the axis do not jump in width.",
       "sources": [
-        "lexikon-tabular-numbers",
         "mdn-font-variant-numeric"
       ]
     }

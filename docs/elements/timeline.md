@@ -72,7 +72,7 @@ Source files: [react](../../packages/react/src/Timeline.jsx), [vue](../../packag
 - Put the time into every block's name; the axis is only a visual aid. ([wcag-info-relationships](#source-wcag-info-relationships))
 - Keep every block at least the minimum target size, also for very short events. ([wcag-target-aa](#source-wcag-target-aa))
 - Make every event reachable and usable with the keyboard. ([wcag-keyboard](#source-wcag-keyboard))
-- Set times in tabular figures, so labels on the axis do not jump in width. ([lexikon-tabular-numbers](#source-lexikon-tabular-numbers), [mdn-font-variant-numeric](#source-mdn-font-variant-numeric))
+- Set times in tabular figures, so labels on the axis do not jump in width. ([mdn-font-variant-numeric](#source-mdn-font-variant-numeric))
 
 ## Relations
 
@@ -194,5 +194,4 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 - <a id="source-wcag-info-relationships"></a>**wcag-info-relationships** (standard): [WCAG 2.2, 1.3.1 Info and Relationships](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html)
 - <a id="source-wcag-target-aa"></a>**wcag-target-aa** (standard): [WCAG 2.2 SC 2.5.8 Target Size (Minimum), 24 by 24 CSS px](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)
 - <a id="source-wcag-keyboard"></a>**wcag-keyboard** (standard): [WCAG 2.2 SC 2.1.1 Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html)
-- <a id="source-lexikon-tabular-numbers"></a>**lexikon-tabular-numbers** (lexikon): [Lexikon entry Tabular Numbers](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Tabular%20Numbers.md)
 - <a id="source-mdn-font-variant-numeric"></a>**mdn-font-variant-numeric** (docs): [MDN: font-variant-numeric](https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-numeric)

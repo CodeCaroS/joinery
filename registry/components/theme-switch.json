@@ -59,7 +59,8 @@
     {
       "text": "All colors change in the same frame (setTheme switches transitions off for it), so nothing fades at its own speed.",
       "sources": [
-        "lexikon-instant-theme-switch"
+        "next-themes",
+        "mui-css-vars"
       ]
     },
     {

@@ -65,11 +65,11 @@ Source files: [react](../../packages/react/src/UndoToast.jsx), [vue](../../packa
 
 ## Rules
 
-- Where an action can be undone, do it at once and offer undo instead of a warning: confirmations get clicked away out of habit. ([lexikon-undo-toasts](#source-lexikon-undo-toasts), [ala-never-warning](#source-ala-never-warning))
-- When the window ends the action becomes final; soft delete can keep the item in a trash for longer. ([lexikon-undo-toasts](#source-lexikon-undo-toasts))
+- Where an action can be undone, do it at once and offer undo instead of a warning: confirmations get clicked away out of habit. ([ala-never-warning](#source-ala-never-warning))
+- When the window ends the action becomes final; soft delete can keep the item in a trash for longer. ([undo-soft-delete](#source-undo-soft-delete))
 - The window stops while the user hovers or focuses the toast, so it never disappears while being read or reached (own reading of WCAG 2.2.1). ([wcag-timing](#source-wcag-timing))
 - The message is a status message: announced by a live region, without taking focus. ([wcag-status-messages](#source-wcag-status-messages))
-- Low in the middle of the screen, where the thumb reaches and away from the routine controls. ([lexikon-thumb-zone](#source-lexikon-thumb-zone))
+- Low in the middle of the screen, where the thumb reaches and away from the routine controls. ([hoober-2017](#source-hoober-2017))
 
 ## Relations
 
@@ -175,8 +175,8 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 
 ## Sources
 
-- <a id="source-lexikon-undo-toasts"></a>**lexikon-undo-toasts** (lexikon): [Lexikon entry Undo Toasts](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Undo%20Toasts.md)
 - <a id="source-ala-never-warning"></a>**ala-never-warning** (docs): [A List Apart (Aza Raskin): Never Use a Warning When You Mean Undo](https://alistapart.com/article/neveruseawarning)
+- <a id="source-undo-soft-delete"></a>**undo-soft-delete** (article): [137 Foundry, DEV Community: Confirmation dialogs, undo windows and soft delete patterns](https://dev.to/137foundry/how-to-choose-between-confirmation-dialogs-undo-windows-and-soft-delete-patterns-1opj)
 - <a id="source-wcag-timing"></a>**wcag-timing** (standard): [WCAG 2.2, 2.2.1 Timing Adjustable (A)](https://www.w3.org/TR/WCAG22/#timing-adjustable)
 - <a id="source-wcag-status-messages"></a>**wcag-status-messages** (standard): [WCAG 2.2, 4.1.3 Status Messages (AA)](https://www.w3.org/TR/WCAG22/#status-messages)
-- <a id="source-lexikon-thumb-zone"></a>**lexikon-thumb-zone** (lexikon): [Lexikon entry Daumenzone (thumb zone), after Steven Hoober](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Daumenzone.md)
+- <a id="source-hoober-2017"></a>**hoober-2017** (docs): [Steven Hoober, UXmatters: Design for Fingers, Touch, and People, Part 3 (2017)](https://www.uxmatters.com/mt/archives/2017/07/design-for-fingers-touch-and-people-part-3.php)

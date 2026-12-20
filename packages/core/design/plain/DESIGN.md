@@ -1,7 +1,7 @@
 ---
 version: "alpha"
 name: "joinery"
-description: "joinery 0.36.0, theme plain: Black and white with one yellow highlighter: the marker is the only accent."
+description: "joinery 0.37.0, theme plain: Black and white with one yellow highlighter: the marker is the only accent."
 colors:
   primary: "#111111"
   tertiary: "#ffe14d"
@@ -269,6 +269,7 @@ Use these instead of writing your own. Each has the same props in React, Vue, Sv
 - **Disclosure**: Native details and summary: a heading that opens the content below it. Use: Secondary content most people don't need first: settings, explanations, raw output. Not: Content everyone needs; hiding it only adds a click.
 - **Drawer**: A modal navigation drawer on <dialog>, sliding in from the inline start edge. A click beside it, Escape or its close button closes it. Use: Many destinations, or areas used rarely, that need not be visible all the time. Not: The two or three most important destinations: they belong in a NavRail or BottomBar, visible. A drawer that stays open beside the content is a layout column with a NavRail, not this.
 - **EmptyState**: What stands in an empty place: what is missing, why, and one way to fill it. Use: A list, panel or screen with nothing in it yet, or no results for a search or filter. Not: While content is still loading: show progress there instead, never "No items" before the answer is in.
+- **ErrorSummary**: After a failed submit, every problem of the form as a link to its field, at the top of the page. It takes focus when it appears. Use: A form was submitted and the check found at least one error, also a single one. Show it together with the message at each field. Not: Errors while typing (don't show them yet), a failure that is not about the answers, such as a lost connection (StatusMessage), or a field's own message (TextField error).
 - **FileUpload**: A drop zone that is also the file button, and one row per file with its own state, progress and error. Use: Adding one or more files to a job: videos to a queue, attachments to a form. Not: A single small file inside a long form, where a plain file field next to the other fields is clearer.
 - **FilterBar**: Search, filters and sort above a list, with one politely announced line for the result count. Optionally sticky. Use: A long collection people narrow down: a library, search results. Not: A short list (show it all) or a single search field (a TextField is enough).
 - **FilterChips**: Toggle buttons that narrow a list, one per option, with an optional count. Square-cornered, and a pressed chip carries a check mark. Use: Narrowing a collection by tags or categories, several at once, with the choice visible. Not: One choice out of a few (SegmentedControl or Select), main actions (Button), status (StatusTag) or decoration (anti-pattern 1).
