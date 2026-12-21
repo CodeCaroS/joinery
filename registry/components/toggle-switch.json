@@ -127,6 +127,7 @@
   "examples": [
     {
       "name": "On",
+      "shows": "A switch for Autoplay videos that is on, with the label saying what is on; changing it applies at once.",
       "props": {
         "label": "Autoplay videos",
         "checked": true
@@ -135,6 +136,7 @@
     },
     {
       "name": "Off and disabled",
+      "shows": "A switch that is off and disabled, so it cannot be changed; it is still read with its label and state.",
       "props": {
         "label": "Sync over mobile data",
         "disabled": true

@@ -150,6 +150,7 @@
   "examples": [
     {
       "name": "Second of four, first one links back",
+      "shows": "Step 2 of 4, Payment, in words above the list; the finished first step is checked and links back, and the current one is marked.",
       "props": {
         "current": 1,
         "steps": [
@@ -172,6 +173,7 @@
     },
     {
       "name": "Last step",
+      "shows": "The last step of three: the first two are checked and the count line reads Step 3 of 3, Publish.",
       "props": {
         "current": 2,
         "steps": [

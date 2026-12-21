@@ -1,0 +1,16 @@
+{#- ToggleGroup: a toolbar of toggle buttons that are each on or off. label names the toolbar. items:
+    [{value, label}], with {separator: true} between groups. value is the list of pressed values. joinery.js
+    presses the buttons, moves the one Tab stop with the arrow keys and reports "change" with the new list. -#}
+{%- macro ToggleGroup(label, items, value=none, class_=none) -%}
+{%- set pressed = value or [] -%}
+{%- set first = (items | rejectattr("separator") | first) -%}
+<div{{ jn_attrs(kwargs, {"class": jn_cx("jn-toggle-group", class_), "role": "toolbar", "aria-label": label}) }}>
+{%- for item in items -%}
+{%- if item.separator -%}
+<div class="jn-separator jn-separator--vertical" role="separator" aria-orientation="vertical"></div>
+{%- else -%}
+<button type="button" class="jn-toggle-group__item" data-value="{{ item.value }}" aria-pressed="{{ 'true' if item.value in pressed else 'false' }}" tabindex="{{ 0 if first and item.value == first.value else -1 }}">{{ item.label }}</button>
+{%- endif -%}
+{%- endfor -%}
+</div>
+{%- endmacro %}

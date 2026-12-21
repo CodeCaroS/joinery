@@ -80,6 +80,7 @@
   "examples": [
     {
       "name": "Theme switch",
+      "shows": "A theme choice as a row of connected buttons, with plain pressed; exactly one option is on at a time.",
       "props": {
         "label": "Theme",
         "value": "plain",

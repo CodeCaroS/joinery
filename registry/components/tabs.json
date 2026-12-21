@@ -145,6 +145,7 @@
   "examples": [
     {
       "name": "Account settings",
+      "shows": "Account settings as tabs: the first panel, Profile, is visible and the others wait in place; arrow keys move focus and select.",
       "props": {
         "id": "account",
         "label": "Account",
@@ -170,6 +171,7 @@
     },
     {
       "name": "Manual activation, second tab selected",
+      "shows": "Tabs with manual activation and the second tab selected: arrow keys move focus only, and Enter or Space opens the panel.",
       "props": {
         "id": "code",
         "label": "Example code",

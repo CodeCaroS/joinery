@@ -188,6 +188,7 @@
   "examples": [
     {
       "name": "Video with picture",
+      "shows": "A video card with a picture, its duration, a title and a meta line; the title link makes the whole card one target.",
       "props": {
         "id": "v42",
         "title": "Why CSS has no parent selector",
@@ -202,6 +203,7 @@
     },
     {
       "name": "No preview, portrait",
+      "shows": "A portrait card for a video with no preview: a No preview placeholder fills the picture area, so the card keeps its shape.",
       "props": {
         "id": "v43",
         "title": "Five shortcuts for faster Git",

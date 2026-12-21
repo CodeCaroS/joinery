@@ -91,6 +91,7 @@
   "examples": [
     {
       "name": "Running, named only",
+      "shows": "A running glyph with no visible text; its shape alone signals the state, and the name Running is only read out.",
       "props": {
         "state": "running"
       },
@@ -98,6 +99,7 @@
     },
     {
       "name": "Done with a label",
+      "shows": "A done glyph with the visible label Transcribed beside it, so the state shows as a shape and as a word.",
       "props": {
         "state": "ok",
         "label": "Transcribed"
@@ -106,6 +108,7 @@
     },
     {
       "name": "Failed in German",
+      "shows": "A failed glyph whose spoken name is set to German, so the screen reader says Fehlgeschlagen instead of the English default.",
       "props": {
         "state": "failed",
         "names": {

@@ -1,0 +1,99 @@
+{
+  "id": "separator",
+  "kind": "component",
+  "name": "Separator",
+  "status": "stable",
+  "state": "none",
+  "summary": "A thin line between groups: decorative by default, a real separator when it divides groups that belong together, as in a toolbar or menu.",
+  "whenToUse": "Grouping controls in a row (a toolbar: text styles | alignment), or setting apart a group in a menu or a long settings panel where space alone is not enough.",
+  "whenNotToUse": "Between every item of a list or every card (space and alignment group them already; lines everywhere are noise), or between sections of running text (use <hr>, the thematic break).",
+  "css": [
+    "components/separator.css"
+  ],
+  "anatomy": [
+    {
+      "part": "jn-separator",
+      "role": "<div> with role=none (decorative) or role=separator. A 1px line in the line color, horizontal across its container."
+    },
+    {
+      "part": "jn-separator--vertical",
+      "role": "Upright, as tall as its row, between controls; a real separator then carries aria-orientation=vertical."
+    }
+  ],
+  "attributes": "jn-separator",
+  "props": [
+    {
+      "name": "decorative",
+      "type": "boolean",
+      "default": "true",
+      "description": "Only for the eye: role=none, so screen readers do not announce it. false: role=separator, announced between the groups."
+    },
+    {
+      "name": "vertical",
+      "type": "boolean",
+      "default": "false",
+      "description": "Upright, for a row of controls."
+    }
+  ],
+  "states": [
+    "decorative",
+    "separator",
+    "vertical"
+  ],
+  "a11y": [
+    "Decorative lines are role=none: a line announced between every group adds noise without meaning.",
+    "A real separator is role=separator (with aria-orientation=vertical when upright). It is not focusable: only a separator that can be moved, as in split panels, takes focus.",
+    "The line does not carry meaning on its own: groups also have names or headings where they need them (WCAG 1.3.1).",
+    "In forced colors the line is drawn in CanvasText."
+  ],
+  "rules": [
+    {
+      "text": "role=separator divides sections or groups; a static separator is not focusable.",
+      "sources": [
+        "aria-separator"
+      ]
+    },
+    {
+      "text": "A line that only decorates is kept out of the accessibility tree with role=none.",
+      "sources": [
+        "aria-none"
+      ]
+    },
+    {
+      "text": "Between sections of text, <hr> is the thematic break and needs no component.",
+      "sources": [
+        "mdn-hr"
+      ]
+    },
+    {
+      "text": "Space groups first; a line is for when space alone does not show where one group ends.",
+      "sources": [
+        "nng-proximity"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "pairs-with",
+      "target": "menu",
+      "note": "Menu draws its own group separators; this is for groups outside a menu."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Between two groups",
+      "shows": "A thin decorative line between two groups, ignored by screen readers.",
+      "props": {},
+      "html": "<div class=\"jn-separator\" role=\"none\"></div>"
+    },
+    {
+      "name": "Upright, between controls",
+      "shows": "An upright line between controls that is a real separator, announced as vertical because it divides groups that belong together.",
+      "props": {
+        "decorative": false,
+        "vertical": true
+      },
+      "html": "<div class=\"jn-separator jn-separator--vertical\" role=\"separator\" aria-orientation=\"vertical\"></div>"
+    }
+  ]
+}

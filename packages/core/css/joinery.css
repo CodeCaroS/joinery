@@ -23,6 +23,8 @@
 @import "./components/stepper.css";
 @import "./components/range-slider.css";
 @import "./components/button.css";
+@import "./components/bar-chart.css";
+@import "./components/chart.css";
 @import "./components/checkbox.css";
 @import "./components/radio-group.css";
 @import "./components/card.css";
@@ -42,6 +44,7 @@
 @import "./components/hold-button.css";
 @import "./components/list-group.css";
 @import "./components/list-row.css";
+@import "./components/line-chart.css";
 @import "./components/list-summary.css";
 @import "./components/load-more.css";
 @import "./components/mark.css";
@@ -57,7 +60,9 @@
 @import "./components/segmented-control.css";
 @import "./components/select.css";
 @import "./components/skip-link.css";
+@import "./components/separator.css";
 @import "./components/skeleton.css";
+@import "./components/sparkline.css";
 @import "./components/stat-tile.css";
 @import "./components/status-message.css";
 @import "./components/error-summary.css";
@@ -67,6 +72,7 @@
 @import "./components/theme-switch.css";
 @import "./components/timeline.css";
 @import "./components/toast.css";
+@import "./components/toggle-group.css";
 @import "./components/toggle-switch.css";
 @import "./components/tooltip.css";
 @import "./components/undo-toast.css";

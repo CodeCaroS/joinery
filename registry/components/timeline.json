@@ -173,6 +173,7 @@
   "examples": [
     {
       "name": "Said and shown",
+      "shows": "Two lanes, Said and Shown, on one 60-second axis; each event is a button that jumps to its start and overlapping events stack.",
       "props": {
         "label": "Said and shown",
         "duration": 60,
@@ -224,6 +225,7 @@
     },
     {
       "name": "One lane, an hour long",
+      "shows": "A single Chapters lane across an hour-long video, with the axis labelled in hours and minutes.",
       "props": {
         "label": "Chapters",
         "duration": 3725,

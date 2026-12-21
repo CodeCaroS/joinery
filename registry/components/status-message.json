@@ -80,6 +80,7 @@
   "examples": [
     {
       "name": "Result",
+      "shows": "A result line with a check mark, Saved 3 videos, announced politely as a status when its text changes.",
       "props": {
         "tone": "ok"
       },
@@ -88,6 +89,7 @@
     },
     {
       "name": "Error",
+      "shows": "An error line with an exclamation mark that is announced at once as an alert, because it needs action.",
       "props": {
         "tone": "error"
       },
@@ -96,6 +98,7 @@
     },
     {
       "name": "Empty, waiting",
+      "shows": "An empty message with no text yet; the live region exists from the start so the later text is announced when it appears.",
       "props": {
         "tone": "info"
       },

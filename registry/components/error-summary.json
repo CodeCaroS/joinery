@@ -124,6 +124,7 @@
   "examples": [
     {
       "name": "Two errors",
+      "shows": "Two form problems at the top of the page, each a link that jumps to its field; the box takes focus when it appears.",
       "props": {
         "id": "signup-errors",
         "errors": [
@@ -141,6 +142,7 @@
     },
     {
       "name": "One error",
+      "shows": "A single error for a code field, listed with the same link-to-field pattern as a longer summary.",
       "props": {
         "id": "code-errors",
         "errors": [

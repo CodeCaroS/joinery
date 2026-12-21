@@ -121,6 +121,7 @@
   "examples": [
     {
       "name": "Page 5 of 10, as links",
+      "shows": "Page 5 of 10 as links with real URLs, showing Previous, the first and last pages, numbers around the current one and gaps between.",
       "props": {
         "page": 5,
         "count": 10,
@@ -130,6 +131,7 @@
     },
     {
       "name": "First of 3, as buttons",
+      "shows": "Page 1 of 3 as buttons for pages without URLs; Previous is disabled and the current page is marked.",
       "props": {
         "page": 1,
         "count": 3

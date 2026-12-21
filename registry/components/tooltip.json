@@ -135,6 +135,7 @@
   "examples": [
     {
       "name": "Around a button, with a shortcut",
+      "shows": "A short label, Copy link, above a Copy button with its shortcut shown; it appears on hover or focus and the first one waits.",
       "props": {
         "id": "copy-tip",
         "text": "Copy link",

@@ -167,6 +167,7 @@
   "examples": [
     {
       "name": "Delivery, one preselected",
+      "shows": "A Delivery question with native radio buttons and Standard preselected; only one can be chosen.",
       "props": {
         "id": "delivery",
         "label": "Delivery",
@@ -190,6 +191,7 @@
     },
     {
       "name": "Question with a hint and an error",
+      "shows": "A radio question with a hint and an error, both linked to the group so they are read after the legend.",
       "props": {
         "id": "contact",
         "label": "How should we contact you?",

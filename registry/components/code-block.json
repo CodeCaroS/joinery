@@ -187,6 +187,7 @@
   "examples": [
     {
       "name": "HTML snippet",
+      "shows": "A short HTML snippet in one box, with its name and a Copy button in the bar on top and the code highlighted by language.",
       "props": {
         "label": "HTML",
         "language": "html",
@@ -196,6 +197,7 @@
     },
     {
       "name": "TypeScript with line numbers",
+      "shows": "TypeScript code with line numbers down the left, so a reader can point to a line.",
       "props": {
         "label": "TypeScript",
         "language": "ts",
@@ -206,6 +208,7 @@
     },
     {
       "name": "PHP",
+      "shows": "A PHP snippet, showing that highlighting follows the language setting rather than the HTML example.",
       "props": {
         "label": "PHP",
         "language": "php",
@@ -215,6 +218,7 @@
     },
     {
       "name": "Wrapping a long line",
+      "shows": "A long shell command that wraps onto several lines instead of scrolling sideways, with a custom Copy command button label.",
       "props": {
         "label": "Command",
         "copyLabel": "Copy command",

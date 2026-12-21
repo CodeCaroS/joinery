@@ -77,6 +77,7 @@
   "examples": [
     {
       "name": "To the main content",
+      "shows": "The first link on a page, Skip to content; it stays hidden until a keyboard focuses it, then jumps past the header to the main content.",
       "props": {},
       "html": "<a class=\"jn-skip\" href=\"#main\">Skip to content</a>"
     }

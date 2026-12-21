@@ -129,6 +129,7 @@
   "examples": [
     {
       "name": "Closed (as rendered on the server)",
+      "shows": "A Filters button for a non-modal layer, shown closed as the server renders it; Escape or a click beside the open layer closes it.",
       "props": {
         "id": "filters",
         "label": "Filters"

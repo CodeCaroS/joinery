@@ -97,6 +97,7 @@
   "examples": [
     {
       "name": "Open",
+      "shows": "A summary line that opens a block of content below it; this one starts open, showing what is read from a video.",
       "props": {
         "summary": "What is read",
         "open": true

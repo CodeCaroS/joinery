@@ -127,6 +127,7 @@
   "examples": [
     {
       "name": "Waiting, partly shown",
+      "shows": "A Waiting group with its count of 24 beside the heading, one row shown, and a link to all of them because the list is only partly shown.",
       "props": {
         "title": "Waiting",
         "count": 24,

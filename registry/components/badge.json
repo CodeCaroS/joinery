@@ -110,6 +110,7 @@
   "examples": [
     {
       "name": "Count",
+      "shows": "A small round count of 3 inside another element; screen readers hear 3 unread rather than the bare number.",
       "props": {
         "count": 3,
         "label": "unread"
@@ -118,6 +119,7 @@
     },
     {
       "name": "Capped",
+      "shows": "A count of 250 reads 99+ on screen, while the full 250 unread is read out.",
       "props": {
         "count": 250,
         "label": "unread"
@@ -126,6 +128,7 @@
     },
     {
       "name": "Dot",
+      "shows": "A dot without a number for something new; look for the plain dot, with the word new available only to screen readers.",
       "props": {
         "dot": true,
         "label": "new"

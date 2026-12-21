@@ -87,6 +87,7 @@
   "examples": [
     {
       "name": "Beside a label",
+      "shows": "The copy icon next to a text label: decorative, hidden from screen readers, and sized and stroked like the text beside it.",
       "props": {
         "name": "copy"
       },
@@ -94,6 +95,7 @@
     },
     {
       "name": "Standing alone, named",
+      "shows": "The search icon standing alone, so it carries the name Search for assistive technology.",
       "props": {
         "name": "search",
         "label": "Search"
@@ -102,6 +104,7 @@
     },
     {
       "name": "Optically centered",
+      "shows": "The play icon with optical centering, which nudges the triangle so it looks centered in its box.",
       "props": {
         "name": "play",
         "label": "Play",

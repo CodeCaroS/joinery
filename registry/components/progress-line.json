@@ -53,6 +53,7 @@
   "examples": [
     {
       "name": "40 percent",
+      "shows": "A thin bar for the queue filled to 40 percent, with the value available to assistive technology.",
       "props": {
         "label": "Queue",
         "value": 40
@@ -61,6 +62,7 @@
     },
     {
       "name": "Unknown",
+      "shows": "A bar with no value that runs back and forth, for when the time left is unknown.",
       "props": {
         "label": "Loading"
       },

@@ -193,6 +193,7 @@ Feature: CommandMenu
 - is constrained by [Elevation and surfaces](elevation.md): Concentric option corners, masked list edges.
 - extends [Dialog](dialog.md): Same native modal and backdrop; replaces title and footer with the search field, the list and a key hint.
 - implements [Instant feedback](instant-feedback.md): The list filters on every keystroke.
+- pairs with [Kbd](kbd.md): "Press Ctrl+K" in an empty state points to the command menu.
 - is an alternative to [Menu](menu.md): CommandMenu searches many commands; Menu lists a few for one thing.
 - pairs with [Tooltip](tooltip.md): Both teach shortcuts: the tooltip where the action lives, the menu for all of them.
 - uses foundation [Base](base.md) via its base styles

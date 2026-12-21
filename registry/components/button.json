@@ -128,12 +128,14 @@
   "examples": [
     {
       "name": "Primary",
+      "shows": "The primary button, the single strongest action on a screen, with a text label.",
       "props": {},
       "text": "Save changes",
       "html": "<button type=\"button\" class=\"jn-button jn-button--primary\"><span class=\"jn-button__label\">Save changes</span></button>"
     },
     {
       "name": "Secondary while loading",
+      "shows": "A secondary button while loading: it stays the same size and is marked busy, so the layout does not jump.",
       "props": {
         "variant": "secondary",
         "loading": true
@@ -143,6 +145,7 @@
     },
     {
       "name": "Disabled with a reason",
+      "shows": "A disabled Publish button that stays focusable and points to a reason text, so keyboard users can find out why it is off.",
       "props": {
         "disabled": true,
         "aria-describedby": "publish-why"
@@ -152,6 +155,7 @@
     },
     {
       "name": "Small, in a dense row",
+      "shows": "A small secondary Retry button for use inside a dense row, where a full-size button would crowd the content.",
       "props": {
         "variant": "secondary",
         "size": "small"

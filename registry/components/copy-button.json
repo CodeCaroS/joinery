@@ -105,6 +105,7 @@
   "examples": [
     {
       "name": "Copy a link",
+      "shows": "A Copy link button that puts the URL on the clipboard and says so in a status text next to it, which is also announced.",
       "props": {
         "value": "https://example.com/v/42"
       },

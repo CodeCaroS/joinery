@@ -185,6 +185,7 @@
   "examples": [
     {
       "name": "Price from to",
+      "shows": "A price range with two thumbs that cannot pass each other, and the chosen values written below in euros.",
       "props": {
         "label": "Price",
         "value": [
@@ -200,6 +201,7 @@
     },
     {
       "name": "One thumb",
+      "shows": "A single-thumb Volume slider set to 40 with the value shown as a percent.",
       "props": {
         "label": "Volume",
         "value": 40,

@@ -134,6 +134,7 @@
   "examples": [
     {
       "name": "Sort order",
+      "shows": "A native Sort by menu with Newest first selected, label above it, in the same frame as a text field.",
       "props": {
         "id": "sort",
         "label": "Sort by",
@@ -157,6 +158,7 @@
     },
     {
       "name": "Short select for a month",
+      "shows": "A short Month select that uses the small width, because a month name needs little room.",
       "props": {
         "id": "month",
         "label": "Month",

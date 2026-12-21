@@ -94,6 +94,7 @@
   "examples": [
     {
       "name": "Flagged",
+      "shows": "One number, 12 failed jobs, with its comparison to 3 last week and a flag marking it as the outlier that needs attention.",
       "props": {
         "label": "Failed jobs",
         "value": "12",

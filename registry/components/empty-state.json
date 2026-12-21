@@ -99,6 +99,7 @@
   "examples": [
     {
       "name": "Nothing yet",
+      "shows": "An empty list that says what is missing and why, with the title No videos yet and one line telling the reader how to fill it.",
       "props": {
         "title": "No videos yet"
       },

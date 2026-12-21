@@ -109,6 +109,7 @@
   "examples": [
     {
       "name": "Closed (as rendered on the server)",
+      "shows": "A modal dialog asking Remove 3 items?, shown closed; when opened, the page behind is blurred rather than darkened.",
       "props": {
         "id": "confirm",
         "title": "Remove 3 items?"

@@ -135,6 +135,7 @@
   "examples": [
     {
       "name": "Archived",
+      "shows": "A message that three videos were moved to the archive, with an Undo button visible for six seconds; the action is already done.",
       "props": {
         "open": true,
         "message": "Moved 3 videos to the archive"

@@ -1,0 +1,92 @@
+{
+  "id": "sparkline",
+  "kind": "component",
+  "name": "Sparkline",
+  "status": "stable",
+  "state": "none",
+  "summary": "A word-sized line beside a number that shows the trend and nothing else; its label says the trend in words.",
+  "whenToUse": "Next to a figure that changes over time: in a StatTile, a table cell, a list row.",
+  "whenNotToUse": "When the values themselves matter (LineChart with its table), or when there is no number beside it to anchor it.",
+  "css": [
+    "components/sparkline.css"
+  ],
+  "anatomy": [
+    {
+      "part": "jn-sparkline",
+      "role": "<span> that flows in text."
+    },
+    {
+      "part": "jn-sparkline__svg",
+      "role": "The line, aria-hidden, 4em wide and as high as a line of text."
+    },
+    {
+      "part": "jn-sparkline__line",
+      "role": "<polyline> in the accent, 2px whatever the size."
+    },
+    {
+      "part": "jn-sr",
+      "role": "The trend in words, read instead of the picture."
+    }
+  ],
+  "attributes": "jn-sparkline",
+  "props": [
+    {
+      "name": "values",
+      "type": "number[]",
+      "description": "The numbers in time order."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": "The trend in words: \"Rising from 12 to 26 over six weeks\"."
+    }
+  ],
+  "states": [
+    "rising",
+    "falling",
+    "flat"
+  ],
+  "a11y": [
+    "The line is aria-hidden; the hidden label gives the trend in words, so nothing depends on seeing the shape (WCAG 1.1.1).",
+    "In forced colors the line is drawn in CanvasText."
+  ],
+  "rules": [
+    {
+      "text": "A sparkline is word-sized and sits in the flow of text and numbers, without axes.",
+      "sources": [
+        "tufte-sparklines"
+      ]
+    },
+    {
+      "text": "Its meaning is also given as text.",
+      "sources": [
+        "wcag-non-text-content"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "pairs-with",
+      "target": "stat-tile",
+      "note": "The trend beside the figure."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Rising",
+      "shows": "A word-sized line of six values that rises, with a label that says the trend in words rather than leaving it to the picture.",
+      "props": {
+        "values": [
+          12,
+          15,
+          14,
+          19,
+          23,
+          26
+        ],
+        "label": "Rising from 12 to 26 over six weeks"
+      },
+      "html": "<span class=\"jn-sparkline\"><svg class=\"jn-sparkline__svg\" viewBox=\"0 0 100 24\" preserveAspectRatio=\"none\" aria-hidden=\"true\" focusable=\"false\"><polyline class=\"jn-sparkline__line\" points=\"0,24 20,18.8571 40,20.5714 60,12 80,5.1429 100,0\"></polyline></svg><span class=\"jn-sr\">Rising from 12 to 26 over six weeks</span></span>"
+    }
+  ]
+}

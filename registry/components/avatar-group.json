@@ -78,6 +78,7 @@
   "examples": [
     {
       "name": "Five editors, three shown",
+      "shows": "Five editors reduced to three avatars followed by +2; the group is named Editors and each person is still listed by name for screen readers.",
       "props": {
         "label": "Editors",
         "people": [

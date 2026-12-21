@@ -19,6 +19,9 @@ if (fwSwitch) {
   const showFw = fw => {
     for (const o of fwSwitch.querySelectorAll(".jn-segmented__option")) o.setAttribute("aria-pressed", String(o.dataset.value === fw));
     for (const p of document.querySelectorAll(".site-code__panel")) p.hidden = p.dataset.fw !== fw;
+    // The code sits behind "Show code": its summary names the framework shown, so a switch is visible while closed.
+    const label = fwSwitch.querySelector(`[data-value="${CSS.escape(fw)}"]`)?.textContent ?? fw;
+    for (const n of document.querySelectorAll("[data-fw-name]")) n.textContent = `(${label})`;
   };
   let saved = "html";
   try { saved = localStorage.getItem(fwKey) ?? "html"; } catch { /* not remembered */ }

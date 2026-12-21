@@ -137,6 +137,7 @@ Feature: SegmentedControl
 - is an alternative to [Select](select.md): SegmentedControl keeps two to five options visible; Select folds more away.
 - is an alternative to [Tabs](tabs.md): Tabs switch panels of content; SegmentedControl switches a view or setting of the same content.
 - is used inside [ThemeSwitch](theme-switch.md): One for the color mode, one for the theme.
+- is an alternative to [ToggleGroup](toggle-group.md): SegmentedControl is one choice of several; ToggleGroup buttons are each on or off.
 - is an alternative to [ToggleSwitch](toggle-switch.md): SegmentedControl when both states need a name of their own (plain / blue); a switch for on and off.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-paper`, `--jn-color-quiet`, `--jn-color-accent`, `--jn-color-on-accent`, `--jn-color-soft`

@@ -10,6 +10,7 @@
   .jn-field__group:has(> :disabled) > .jn-field__affix { color: GrayText; border-color: GrayText; }
   /* Pressed, checked, filled: Highlight on, Canvas off. forced-color-adjust: none keeps these exact pairs. */
   .jn-segmented__option[aria-pressed="true"],
+  .jn-toggle-group__item[aria-pressed="true"],
   .jn-chip[aria-pressed="true"],
   .jn-switch[aria-checked="true"] .jn-switch__track,
   .jn-progress__fill,

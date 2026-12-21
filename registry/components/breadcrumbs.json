@@ -109,6 +109,7 @@
   "examples": [
     {
       "name": "Three levels",
+      "shows": "A three-level path from Home through Components to the current page; the first two are links, the last one is plain text.",
       "props": {
         "items": [
           {

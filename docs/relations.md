@@ -34,6 +34,7 @@ flowchart LR
     avatar_group[AvatarGroup]
     avatar[Avatar]
     badge[Badge]
+    bar_chart[BarChart]
     bottom_bar[BottomBar]
     bottom_sheet[BottomSheet]
     breadcrumbs[Breadcrumbs]
@@ -57,6 +58,8 @@ flowchart LR
     filter_chips[FilterChips]
     hold_button[HoldButton]
     icon[Icon]
+    kbd[Kbd]
+    line_chart[LineChart]
     list_group[ListGroup]
     list_row[ListRow]
     list_summary[ListSummary]
@@ -73,8 +76,10 @@ flowchart LR
     range_slider[RangeSlider]
     segmented_control[SegmentedControl]
     select[Select]
+    separator[Separator]
     skeleton[Skeleton]
     skip_link[SkipLink]
+    sparkline[Sparkline]
     stat_tile[StatTile]
     status_message[StatusMessage]
     status_tag[StatusTag]
@@ -86,6 +91,7 @@ flowchart LR
     timeline[Timeline]
     toast_stack[ToastStack]
     toast[Toast]
+    toggle_group[ToggleGroup]
     toggle_switch[ToggleSwitch]
     tooltip[Tooltip]
     undo_toast[UndoToast]
@@ -144,6 +150,9 @@ flowchart LR
   avatar -- pairs-with --> list_row
   badge -- pairs-with --> nav_rail
   badge -- alternative-to --> status_tag
+  bar_chart -- alternative-to --> line_chart
+  bar_chart -- alternative-to --> table
+  bar_chart -- pairs-with --> stat_tile
   bottom_bar -- implements --> thumb_zone
   bottom_bar -- implements --> navigation_rail
   bottom_bar -- alternative-to --> nav_rail
@@ -197,6 +206,9 @@ flowchart LR
   hold_button -- alternative-to --> dialog
   icon -- pairs-with --> button
   icon -- pairs-with --> nav_rail
+  kbd -- pairs-with --> tooltip
+  kbd -- pairs-with --> command_menu
+  line_chart -- pairs-with --> sparkline
   list_group -- contains --> list_row
   list_group -- pairs-with --> list_summary
   list_group -- alternative-to --> load_more
@@ -227,8 +239,10 @@ flowchart LR
   range_slider -- pairs-with --> filter_bar
   select -- extends --> text_field
   select -- alternative-to --> segmented_control
+  separator -- pairs-with --> menu
   skeleton -- alternative-to --> progress_line
   skeleton -- implements --> instant_feedback
+  sparkline -- pairs-with --> stat_tile
   stat_tile -- pairs-with --> mark
   status_message -- alternative-to --> toast
   status_tag -- pairs-with --> progress_line
@@ -247,6 +261,9 @@ flowchart LR
   toast_stack -- alternative-to --> toast
   toast_stack -- alternative-to --> status_message
   toast -- alternative-to --> undo_toast
+  toggle_group -- alternative-to --> segmented_control
+  toggle_group -- contains --> separator
+  toggle_group -- alternative-to --> toggle_switch
   toggle_switch -- alternative-to --> segmented_control
   toggle_switch -- pairs-with --> text_field
   toggle_switch -- implements --> optimistic_updates
@@ -323,6 +340,9 @@ flowchart LR
   badge -.-> sizing
   badge -.-> space
   badge -.-> typography
+  bar_chart -.-> color
+  bar_chart -.-> space
+  bar_chart -.-> typography
   bottom_bar -.-> color
   bottom_bar -.-> focus
   bottom_bar -.-> radius
@@ -442,6 +462,12 @@ flowchart LR
   hold_button -.-> sizing
   hold_button -.-> space
   hold_button -.-> typography
+  kbd -.-> color
+  kbd -.-> typography
+  line_chart -.-> color
+  line_chart -.-> sizing
+  line_chart -.-> space
+  line_chart -.-> typography
   list_group -.-> color
   list_group -.-> sizing
   list_group -.-> space
@@ -522,6 +548,8 @@ flowchart LR
   select -.-> sizing
   select -.-> space
   select -.-> typography
+  separator -.-> color
+  separator -.-> space
   skeleton -.-> color
   skeleton -.-> radius
   skeleton -.-> space
@@ -529,6 +557,7 @@ flowchart LR
   skip_link -.-> radius
   skip_link -.-> space
   skip_link -.-> typography
+  sparkline -.-> color
   stat_tile -.-> color
   stat_tile -.-> sizing
   stat_tile -.-> space
@@ -583,6 +612,12 @@ flowchart LR
   toast -.-> sizing
   toast -.-> space
   toast -.-> typography
+  toggle_group -.-> color
+  toggle_group -.-> motion
+  toggle_group -.-> radius
+  toggle_group -.-> sizing
+  toggle_group -.-> space
+  toggle_group -.-> typography
   toggle_switch -.-> color
   toggle_switch -.-> motion
   toggle_switch -.-> radius
@@ -659,6 +694,9 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [Avatar](elements/avatar.md) | pairs-with | [ListRow](elements/list-row.md) | An avatar at the start of a row names who it is about. |
 | [Badge](elements/badge.md) | pairs-with | [NavRail](elements/nav-rail.md) | A count on a destination, inside the item's label. |
 | [Badge](elements/badge.md) | alternative-to | [StatusTag](elements/status-tag.md) | StatusTag names a state that changes; Badge counts things. |
+| [BarChart](elements/bar-chart.md) | alternative-to | [LineChart](elements/line-chart.md) | LineChart shows change over time; BarChart compares categories. |
+| [BarChart](elements/bar-chart.md) | alternative-to | [Table](elements/table.md) | Many categories, or values people look up exactly: a sortable Table. |
+| [BarChart](elements/bar-chart.md) | pairs-with | [StatTile](elements/stat-tile.md) | A StatTile states the total; the chart shows how it splits. |
 | [BottomBar](elements/bottom-bar.md) | implements | [Thumb zone](elements/thumb-zone.md) |  |
 | [BottomBar](elements/bottom-bar.md) | implements | [Navigation rail](elements/navigation-rail.md) | Its small-window half. |
 | [BottomBar](elements/bottom-bar.md) | alternative-to | [NavRail](elements/nav-rail.md) | Same destinations; the window size decides. |
@@ -712,6 +750,9 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [HoldButton](elements/hold-button.md) | alternative-to | [Dialog](elements/dialog.md) | A confirmation dialog interrupts everyone who triggers the action; holding only asks for a deliberate gesture. Use the dialog when the user must read something before deciding. |
 | [Icon](elements/icon.md) | pairs-with | [Button](elements/button.md) | An icon beside the label, or alone in an icon-only button that carries the name. |
 | [Icon](elements/icon.md) | pairs-with | [NavRail](elements/nav-rail.md) | Destination icons, bold on the current item. |
+| [Kbd](elements/kbd.md) | pairs-with | [Tooltip](elements/tooltip.md) | Tooltip shows the same signs next to its trigger. |
+| [Kbd](elements/kbd.md) | pairs-with | [CommandMenu](elements/command-menu.md) | "Press Ctrl+K" in an empty state points to the command menu. |
+| [LineChart](elements/line-chart.md) | pairs-with | [Sparkline](elements/sparkline.md) | The same line without axes, word-sized, beside a number. |
 | [ListGroup](elements/list-group.md) | contains | [ListRow](elements/list-row.md) | The rows of the group. |
 | [ListGroup](elements/list-group.md) | pairs-with | [ListSummary](elements/list-summary.md) | The summary above all groups, the counts per group in the headings. |
 | [ListGroup](elements/list-group.md) | alternative-to | [LoadMore](elements/load-more.md) | LoadMore extends the list in place, the link leads to a page with all of it. |
@@ -742,8 +783,10 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [RangeSlider](elements/range-slider.md) | pairs-with | [FilterBar](elements/filter-bar.md) | As a price or duration filter. |
 | [Select](elements/select.md) | extends | [TextField](elements/text-field.md) | Same frame, label, hint and error; a native select instead of an input. |
 | [Select](elements/select.md) | alternative-to | [SegmentedControl](elements/segmented-control.md) | SegmentedControl keeps two to five options visible; Select folds more away. |
+| [Separator](elements/separator.md) | pairs-with | [Menu](elements/menu.md) | Menu draws its own group separators; this is for groups outside a menu. |
 | [Skeleton](elements/skeleton.md) | alternative-to | [ProgressLine](elements/progress-line.md) | Skeleton for the first load of a known layout, the line for work in progress. |
 | [Skeleton](elements/skeleton.md) | implements | [Instant feedback](elements/instant-feedback.md) |  |
+| [Sparkline](elements/sparkline.md) | pairs-with | [StatTile](elements/stat-tile.md) | The trend beside the figure. |
 | [StatTile](elements/stat-tile.md) | pairs-with | [Mark](elements/mark.md) | A flagged tile uses the marker color as its bottom edge: the same meaning as Mark, so never flag a tile and mark text on the same screen for different reasons. |
 | [StatusMessage](elements/status-message.md) | alternative-to | [Toast](elements/toast.md) | StatusMessage stays next to its cause; Toast is a passing note. |
 | [StatusTag](elements/status-tag.md) | pairs-with | [ProgressLine](elements/progress-line.md) | The tag names the state of one item; the line shows progress of the whole set. |
@@ -762,6 +805,9 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [ToastStack](elements/toast-stack.md) | alternative-to | [Toast](elements/toast.md) | Toast for a single confirmation. |
 | [ToastStack](elements/toast-stack.md) | alternative-to | [StatusMessage](elements/status-message.md) | StatusMessage for errors and anything that must stay. |
 | [Toast](elements/toast.md) | alternative-to | [UndoToast](elements/undo-toast.md) | UndoToast when the action can be taken back; Toast when there is nothing to undo. |
+| [ToggleGroup](elements/toggle-group.md) | alternative-to | [SegmentedControl](elements/segmented-control.md) | SegmentedControl is one choice of several; ToggleGroup buttons are each on or off. |
+| [ToggleGroup](elements/toggle-group.md) | contains | [Separator](elements/separator.md) | Upright separators between groups of buttons. |
+| [ToggleGroup](elements/toggle-group.md) | alternative-to | [ToggleSwitch](elements/toggle-switch.md) | A single setting outside a toolbar is a ToggleSwitch. |
 | [ToggleSwitch](elements/toggle-switch.md) | alternative-to | [SegmentedControl](elements/segmented-control.md) | SegmentedControl when both states need a name of their own (plain / blue); a switch for on and off. |
 | [ToggleSwitch](elements/toggle-switch.md) | pairs-with | [TextField](elements/text-field.md) | In settings: switches act at once, text fields often need Save; keep the two groups apart. |
 | [ToggleSwitch](elements/toggle-switch.md) | implements | [Optimistic updates](elements/optimistic-updates.md) | It acts at once; when the setting is saved on a server, flip first and flip back if saving fails. |
@@ -822,6 +868,7 @@ Which component uses which foundation, and through how many tokens.
 | [AvatarGroup](elements/avatar-group.md) |  |  | 5 |  |  |  |  |  |  |  | 2 |  | 2 | 1 |  | 4 |
 | [Avatar](elements/avatar.md) |  |  | 2 |  |  |  |  |  |  |  | 2 |  | 2 |  |  | 4 |
 | [Badge](elements/badge.md) |  |  | 2 |  |  |  |  |  |  |  | 2 |  | 1 | 1 |  | 2 |
+| [BarChart](elements/bar-chart.md) |  |  | 2 |  |  |  |  |  |  |  |  |  |  | 3 |  | 2 |
 | [BottomBar](elements/bottom-bar.md) |  |  | 6 |  |  | 1 |  |  |  |  | 1 |  | 2 | 3 |  | 4 |
 | [BottomSheet](elements/bottom-sheet.md) |  |  | 6 |  |  |  |  |  |  | 4 | 3 |  | 2 | 6 |  | 2 |
 | [Breadcrumbs](elements/breadcrumbs.md) |  |  | 2 |  |  |  |  |  |  |  |  |  | 2 | 1 |  | 2 |
@@ -845,6 +892,8 @@ Which component uses which foundation, and through how many tokens.
 | [FilterChips](elements/filter-chips.md) |  |  | 5 |  |  |  |  |  |  | 4 | 2 |  | 5 | 3 |  | 4 |
 | [HoldButton](elements/hold-button.md) |  |  | 4 |  |  |  |  |  |  | 5 | 1 |  | 5 | 3 |  | 3 |
 | [Icon](elements/icon.md) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| [Kbd](elements/kbd.md) |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  | 2 |
+| [LineChart](elements/line-chart.md) |  |  | 3 |  |  |  |  |  |  |  |  |  | 1 | 3 |  | 2 |
 | [ListGroup](elements/list-group.md) |  |  | 2 |  |  |  |  |  |  |  |  |  | 1 | 3 |  | 2 |
 | [ListRow](elements/list-row.md) |  |  | 3 |  |  |  |  |  |  |  |  |  |  | 3 |  | 2 |
 | [ListSummary](elements/list-summary.md) |  |  | 2 |  |  |  |  |  |  |  |  |  |  | 2 |  | 2 |
@@ -861,8 +910,10 @@ Which component uses which foundation, and through how many tokens.
 | [RangeSlider](elements/range-slider.md) |  |  | 5 |  |  | 2 |  |  |  |  | 1 |  | 2 | 1 |  | 2 |
 | [SegmentedControl](elements/segmented-control.md) |  |  | 6 |  |  |  |  |  |  | 3 | 1 |  | 1 | 2 |  | 2 |
 | [Select](elements/select.md) |  |  | 5 |  |  |  |  |  |  | 2 | 2 |  | 1 | 4 |  | 4 |
+| [Separator](elements/separator.md) |  |  | 1 |  |  |  |  |  |  |  |  |  |  | 2 |  |  |
 | [Skeleton](elements/skeleton.md) |  |  | 1 |  |  |  |  |  |  |  | 2 |  |  | 1 |  |  |
 | [SkipLink](elements/skip-link.md) |  |  | 2 |  |  |  |  |  |  |  | 1 |  |  | 3 |  | 1 |
+| [Sparkline](elements/sparkline.md) |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | [StatTile](elements/stat-tile.md) |  |  | 2 |  |  |  |  |  |  |  |  |  | 1 | 2 |  | 4 |
 | [StatusMessage](elements/status-message.md) |  |  | 2 |  |  |  |  |  |  |  | 1 |  |  | 1 |  | 3 |
 | [StatusTag](elements/status-tag.md) |  |  | 6 |  |  |  |  |  |  | 1 | 2 |  | 1 | 2 |  | 3 |
@@ -874,6 +925,7 @@ Which component uses which foundation, and through how many tokens.
 | [Timeline](elements/timeline.md) |  |  | 7 |  |  |  |  |  |  |  | 1 |  | 2 | 3 |  | 2 |
 | [ToastStack](elements/toast-stack.md) |  |  | 2 |  |  | 1 |  |  |  | 3 | 2 |  | 1 | 4 |  | 1 |
 | [Toast](elements/toast.md) |  |  | 2 |  |  | 1 |  |  |  | 3 | 2 |  | 1 | 4 |  | 1 |
+| [ToggleGroup](elements/toggle-group.md) |  |  | 6 |  |  |  |  |  |  | 3 | 1 |  | 2 | 2 |  | 1 |
 | [ToggleSwitch](elements/toggle-switch.md) |  |  | 4 |  |  |  |  |  |  | 2 | 1 |  | 2 | 3 |  |  |
 | [Tooltip](elements/tooltip.md) |  |  | 3 |  |  |  |  |  |  | 3 | 1 |  |  | 2 |  | 3 |
 | [UndoToast](elements/undo-toast.md) |  |  | 2 |  |  | 1 |  |  |  | 3 | 2 |  | 1 | 3 |  | 1 |

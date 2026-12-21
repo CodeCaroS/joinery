@@ -171,6 +171,7 @@
   "examples": [
     {
       "name": "Delete a file (closed, as rendered on the server)",
+      "shows": "A confirmation that names the consequence in its title, with two buttons that say the outcome, Delete file and Keep file; shown closed.",
       "props": {
         "id": "delete",
         "title": "Delete notes.txt?",

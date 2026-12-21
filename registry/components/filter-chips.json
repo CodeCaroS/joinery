@@ -148,6 +148,7 @@
   "examples": [
     {
       "name": "Tags with counts, folded",
+      "shows": "Tag toggle chips with counts, folded to three visible; the pressed CSS chip carries a check mark and the rest sit behind a show more control.",
       "props": {
         "id": "tags",
         "label": "Tags",

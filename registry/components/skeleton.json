@@ -87,6 +87,7 @@
   "examples": [
     {
       "name": "Card loading",
+      "shows": "Grey blocks in the shape of a card, a picture and two text lines, shown while a list loads; they are hidden from screen readers.",
       "props": {
         "lines": 2,
         "media": true

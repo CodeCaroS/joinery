@@ -50,7 +50,7 @@ Automated accessibility tests find only part of the problems. A new interactive 
 | | Rule | Checked by |
 |---|---|---|
 | Must | **Tokens only.** No one-off colors, spacing, font sizes, shadows, radii or durations; everything is a `var(--jn-…)`. 1 or 2px optical nudges carry a comment (Review). | CI: radii, colors in themes, motion, and the [Typography](docs/elements/typography.md), [Space](docs/elements/space.md) and [Elevation](docs/elements/elevation.md) checks for font sizes, spacing and shadows |
-| Should | **Meaning before value.** Components use semantic tokens (`--jn-color-ink`, `--jn-color-error`), never palette steps. | Review. Token tiers: #25 |
+| Should | **Meaning before value.** Components use semantic tokens (`--jn-color-ink`, `--jn-color-error`), never palette steps. | Review. Token tiers: written in [Color](docs/elements/color.md); neutrals as an OKLCH lightness scale: `lightness.test.js` |
 | Must | **Every theme.** A component works in all built-in themes and in a theme made from any accent. | CI: `contrast.test.js` and axe in every built-in theme |
 | Must | **Light and dark** are checked as a whole (text, edges, states, focus), not only the background. | CI: as above |
 | Must | **States.** Hover, focus, active, disabled, loading and error look and behave the same way across components (same tokens, same cues besides color). | Review |

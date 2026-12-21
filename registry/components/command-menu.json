@@ -183,6 +183,7 @@
   "examples": [
     {
       "name": "Three commands, one recent (closed, as rendered on the server)",
+      "shows": "A command palette with three commands, one listed as recent and each showing its shortcut; it is shown closed and opens as a modal.",
       "props": {
         "id": "cmd",
         "apple": false,

@@ -38,6 +38,12 @@ section { scroll-margin-top: var(--jn-space-3); }
 .site-example figcaption a { font-size: var(--jn-text-s); padding-block: var(--jn-space-1); }
 .site-frame { display: block; width: 100%; min-height: 8rem; margin-top: var(--jn-space-2); border: 1px solid var(--jn-color-edge); background: var(--jn-color-paper); }
 .site-code__panel { margin-top: var(--jn-space-2); }
+/* What an example shows, under its heading; the code waits behind "Show code" so the page reads as previews. */
+.site-shows { flex-basis: 100%; margin: 0; color: var(--jn-color-quiet); max-width: 65ch; }
+.site-frame--phone { max-width: 390px; }
+.site-code-toggle { margin-top: var(--jn-space-2); }
+.site-code-toggle > summary { inline-size: fit-content; line-height: var(--jn-size-target); cursor: pointer; }
+.site-code-toggle .jn-code__body { max-block-size: 24rem; }
 
 .site-rules { padding-inline-start: var(--jn-space-4); }
 .site-rules li + li { margin-top: var(--jn-space-3); }

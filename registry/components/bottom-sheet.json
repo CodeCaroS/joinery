@@ -157,6 +157,7 @@
   "examples": [
     {
       "name": "Closed (as rendered on the server)",
+      "shows": "A sheet that slides up from the bottom edge with a grabber and a close button; it is shown closed as the server renders it, and opens from a trigger.",
       "props": {
         "id": "share",
         "title": "Share video"

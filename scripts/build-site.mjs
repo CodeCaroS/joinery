@@ -197,9 +197,9 @@ for (const el of elements) {
       // A pattern's example is plain HTML made of components: there is no framework call to show.
       const fws = el.kind === "component" ? FW : FW.slice(0, 1);
       return `<figure class="site-example" aria-labelledby="ex-${i}">
-  <figcaption><h3 id="ex-${i}">${esc(ex.name)}</h3> <a href="examples/${el.id}-${i + 1}.html">Open alone</a> <a href="compare/${el.id}-${i + 1}.html">Compare themes</a></figcaption>
-  <iframe class="site-frame" src="examples/${el.id}-${i + 1}.html" title="${esc(`${el.name} example: ${ex.name}`)}" loading="lazy"></iframe>
-  <div class="site-code" data-code>${fws.map(([k, label]) => `<div class="site-code__panel" data-fw="${k}"${k === "html" ? "" : " hidden"}>${codeBlock(`code-${i}-${k}`, label, code[k], FW_LANGUAGE[k], `${ex.name} ${label}`)}</div>`).join("")}</div>
+  <figcaption><h3 id="ex-${i}">${esc(ex.name)}</h3> <a href="examples/${el.id}-${i + 1}.html">Open alone</a> <a href="compare/${el.id}-${i + 1}.html">Compare themes</a>${ex.shows ? `<p class="site-shows">${prose(ex.shows)}</p>` : ""}</figcaption>
+  <iframe class="site-frame${ex.viewport === "phone" ? " site-frame--phone" : ""}" src="examples/${el.id}-${i + 1}.html" title="${esc(`${el.name} example: ${ex.name}`)}" loading="lazy"></iframe>
+  <details class="site-code-toggle"><summary>Show code <span class="site-quiet" data-fw-name>(HTML)</span><span class="jn-sr"> for ${esc(ex.name)}</span></summary><div class="site-code" data-code>${fws.map(([k, label]) => `<div class="site-code__panel" data-fw="${k}"${k === "html" ? "" : " hidden"}>${codeBlock(`code-${i}-${k}`, label, code[k], FW_LANGUAGE[k], `${ex.name} ${label}`)}</div>`).join("")}</div></details>
 </figure>`;
     }).join("\n")}`);
   }

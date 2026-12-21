@@ -1,0 +1,163 @@
+{
+  "id": "bar-chart",
+  "kind": "component",
+  "name": "BarChart",
+  "status": "stable",
+  "state": "none",
+  "summary": "Horizontal bars from zero, with the label and the value written beside each bar, so the chart reads as a list without the picture.",
+  "whenToUse": "Comparing amounts between a few categories: videos per folder, time per project. Long labels fit, since the bars run sideways.",
+  "whenNotToUse": "Change over time (LineChart), parts of a whole with two or three parts (say it in a sentence), or more than about 12 bars (a Table with sorting).",
+  "css": [
+    "components/chart.css",
+    "components/bar-chart.css"
+  ],
+  "anatomy": [
+    {
+      "part": "jn-chart",
+      "role": "<figure> around the chart; its <figcaption> is the title."
+    },
+    {
+      "part": "jn-chart__title",
+      "role": "<figcaption>: what is measured, with its unit (\"Videos per folder\")."
+    },
+    {
+      "part": "jn-chart__summary",
+      "role": "What to take away, in one sentence. Optional here, as every value is written out."
+    },
+    {
+      "part": "jn-chart__bars",
+      "role": "<ul role=list>: one row per bar; labels, bars and values line up in three columns."
+    },
+    {
+      "part": "jn-chart__row",
+      "role": "<li>: label, bar and value of one category."
+    },
+    {
+      "part": "jn-chart__label",
+      "role": "The category, written beside its bar (no legend)."
+    },
+    {
+      "part": "jn-chart__bar",
+      "role": "An SVG bar, aria-hidden: its width is the value as a share of max, from zero."
+    },
+    {
+      "part": "jn-chart__value",
+      "role": "The value as text, with the unit."
+    }
+  ],
+  "attributes": "jn-chart",
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "description": "What is measured, with the unit if there is one."
+    },
+    {
+      "name": "summary",
+      "type": "string",
+      "description": "The one thing to take away."
+    },
+    {
+      "name": "data",
+      "type": "{ label, value }[]",
+      "description": "The bars in the order to show; sort them when ranking is the point. Values are shown as given, so format them first; negative values draw as empty bars."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "description": "The value of a full bar. The largest value when left out; set it to compare several charts on one scale."
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "description": "Written after every value: \"videos\"."
+    }
+  ],
+  "states": [
+    "with summary",
+    "on a common scale (max)"
+  ],
+  "a11y": [
+    "Every value is text beside its bar, so the chart is a list of \"label value\" pairs for screen readers and nothing is lost when the picture is hidden (aria-hidden SVG).",
+    "No legend and no meaning in color: one series, labels and values written out (WCAG 1.4.1).",
+    "role=list keeps the list in Safari, which drops it from lists without bullets.",
+    "In forced colors the bars are drawn in CanvasText."
+  ],
+  "rules": [
+    {
+      "text": "Bars start at zero; a cut axis makes small differences look large.",
+      "sources": [
+        "ons-axes",
+        "gss-charts"
+      ]
+    },
+    {
+      "text": "Horizontal bars fit long category labels, written beside the bars instead of in a legend.",
+      "sources": [
+        "gss-charts",
+        "gss-charts-checklist"
+      ]
+    },
+    {
+      "text": "A chart has a title that says what is measured, and its information is available as text.",
+      "sources": [
+        "gss-charts-checklist",
+        "wai-complex-images"
+      ]
+    },
+    {
+      "text": "Not color alone: one series, labeled directly.",
+      "sources": [
+        "wcag-use-of-color",
+        "gss-charts-checklist"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "line-chart",
+      "note": "LineChart shows change over time; BarChart compares categories."
+    },
+    {
+      "type": "alternative-to",
+      "target": "table",
+      "note": "Many categories, or values people look up exactly: a sortable Table."
+    },
+    {
+      "type": "pairs-with",
+      "target": "stat-tile",
+      "note": "A StatTile states the total; the chart shows how it splits."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Videos per folder",
+      "shows": "Horizontal bars from zero with each folder name and value written beside its bar, so the chart reads as a list even without the picture.",
+      "props": {
+        "title": "Videos per folder",
+        "summary": "Recipes holds almost half of all saved videos.",
+        "unit": "videos",
+        "data": [
+          {
+            "label": "Recipes",
+            "value": 120
+          },
+          {
+            "label": "Woodworking",
+            "value": 64
+          },
+          {
+            "label": "Travel",
+            "value": 38
+          },
+          {
+            "label": "Unsorted",
+            "value": 30
+          }
+        ]
+      },
+      "html": "<figure class=\"jn-chart\"><figcaption class=\"jn-chart__title\">Videos per folder</figcaption><p class=\"jn-chart__summary\">Recipes holds almost half of all saved videos.</p><ul class=\"jn-chart__bars\" role=\"list\"><li class=\"jn-chart__row\"><span class=\"jn-chart__label\">Recipes</span><svg class=\"jn-chart__bar\" viewBox=\"0 0 100 1\" preserveAspectRatio=\"none\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"100\" height=\"1\"></rect></svg><span class=\"jn-chart__value\">120 videos</span></li><li class=\"jn-chart__row\"><span class=\"jn-chart__label\">Woodworking</span><svg class=\"jn-chart__bar\" viewBox=\"0 0 100 1\" preserveAspectRatio=\"none\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"53.3333\" height=\"1\"></rect></svg><span class=\"jn-chart__value\">64 videos</span></li><li class=\"jn-chart__row\"><span class=\"jn-chart__label\">Travel</span><svg class=\"jn-chart__bar\" viewBox=\"0 0 100 1\" preserveAspectRatio=\"none\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"31.6667\" height=\"1\"></rect></svg><span class=\"jn-chart__value\">38 videos</span></li><li class=\"jn-chart__row\"><span class=\"jn-chart__label\">Unsorted</span><svg class=\"jn-chart__bar\" viewBox=\"0 0 100 1\" preserveAspectRatio=\"none\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"25\" height=\"1\"></rect></svg><span class=\"jn-chart__value\">30 videos</span></li></ul></figure>"
+    }
+  ]
+}

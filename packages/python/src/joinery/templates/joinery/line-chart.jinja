@@ -1,0 +1,15 @@
+{#- LineChart: one line over time, with the lowest and highest value and the first and last label written
+    at its edges. summary is required and says what the line shows, since the picture is hidden from screen
+    readers. points: [{label, value}] in order; the values are also in a table behind "Show data". -#}
+{%- macro LineChart(title, summary, points, min=none, max=none, unit=none, labelHeader="When", valueHeader="Value", dataLabel="Show data", class_=none) -%}
+{%- if points -%}
+{%- set values = points | map(attribute="value") | list -%}
+{%- set range = jn_line_range(values, min, max) -%}
+{%- macro show(v) %}{{ (jn_num(v) ~ " " ~ unit) if unit else jn_num(v) }}{% endmacro -%}
+<figure{{ jn_attrs(kwargs, {"class": jn_cx("jn-chart", "jn-chart--line", class_)}) }}><figcaption class="jn-chart__title">{{ title }}</figcaption><p class="jn-chart__summary">{{ summary }}</p>
+<div class="jn-chart__plot" aria-hidden="true"><span class="jn-chart__top">{{ show(range.max) }}</span><svg class="jn-chart__svg" viewBox="0 0 100 40" preserveAspectRatio="none" focusable="false"><polyline class="jn-chart__line" points="{{ jn_line_points(values, 100, 40, min, max) }}"></polyline></svg><span class="jn-chart__bottom">{{ show(range.min) }}</span><span class="jn-chart__start">{{ points[0].label if points else "" }}</span><span class="jn-chart__end">{{ points[-1].label if points else "" }}</span></div>
+<details class="jn-chart__data"><summary>{{ dataLabel }}</summary><table class="jn-chart__table"><thead><tr><th scope="col">{{ labelHeader }}</th><th scope="col">{{ valueHeader }}</th></tr></thead><tbody>
+{%- for p in points %}<tr><th scope="row">{{ p.label }}</th><td>{{ show(p.value) }}</td></tr>{% endfor -%}
+</tbody></table></details></figure>
+{%- endif -%}
+{%- endmacro %}

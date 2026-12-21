@@ -152,6 +152,7 @@
   "examples": [
     {
       "name": "Two purposes",
+      "shows": "A cookie notice with Reject all and Accept all as equal buttons side by side; Choose reveals one unchecked box per purpose.",
       "props": {
         "id": "consent",
         "title": "Cookies on joinery docs",
