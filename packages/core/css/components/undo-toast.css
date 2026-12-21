@@ -8,7 +8,7 @@
   display: flex; align-items: center; gap: var(--jn-space-3); max-width: 32rem;
   padding: var(--jn-space-1); padding-inline-start: var(--jn-space-4);
   border-radius: var(--jn-radius-l); background: var(--jn-color-ink); color: var(--jn-color-paper);
-  box-shadow: 0 var(--jn-space-2) var(--jn-space-5) color-mix(in srgb, var(--jn-color-ink) 25%, transparent);
+  box-shadow: var(--jn-shadow-raised);
   pointer-events: auto;
   transition: opacity var(--jn-motion-fast) var(--jn-motion-ease), translate var(--jn-motion-slow) var(--jn-motion-ease);
 }

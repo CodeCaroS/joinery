@@ -713,6 +713,45 @@
       }
     }
   },
+  "shadow": {
+    "$description": "The one shadow joinery has: it lifts raised surfaces (Dialog, UndoToast) off the page in light mode. In dark mode raised surfaces are lighter instead, and the shadow stays as an extra. A second strength needs a reason in the Elevation foundation; check-registry allows at most two.",
+    "raised": {
+      "$type": "shadow",
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "hex": "#000000",
+          "alpha": 0.1804
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 16,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 48,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$extensions": {
+        "io.github.codecaros.joinery": {
+          "css": "var(--jn-shadow-raised)"
+        }
+      }
+    }
+  },
   "motion": {
     "$description": "Durations. Anything that only decorates is switched off under prefers-reduced-motion; anything that carries information (hold progress, loading) stays but without easing tricks.",
     "fast": {

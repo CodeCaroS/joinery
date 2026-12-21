@@ -7,7 +7,7 @@
 .jn-chips__list { display: flex; flex-wrap: wrap; gap: var(--jn-space-2); margin: 0; padding: 0; list-style: none; }
 .jn-chip {
   display: inline-flex; align-items: center; gap: var(--jn-space-1);
-  min-height: var(--jn-size-target-min); padding: 2px var(--jn-space-2);
+  min-height: var(--jn-size-target-min); padding: 2px var(--jn-space-2); /* 2px nudge: a wrapped label keeps air above and below */
   font: inherit; font-size: var(--jn-text-s); line-height: var(--jn-leading-tight);
   color: var(--jn-color-ink); background: var(--jn-color-paper);
   border: 1px solid var(--jn-color-quiet); border-radius: var(--jn-radius-s); cursor: pointer;

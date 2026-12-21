@@ -696,13 +696,13 @@ Which component uses which foundation, and through how many tokens.
 | [Checkbox](elements/checkbox.md) |  |  | 3 |  |  |  |  |  |  |  |  | 1 | 2 | 2 |
 | [CodeBlock](elements/code-block.md) |  |  | 9 |  | 1 |  |  |  | 4 | 1 |  | 4 | 3 | 5 |
 | [Combobox](elements/combobox.md) |  |  | 8 |  |  |  |  |  | 2 | 2 |  | 3 | 3 | 4 |
-| [CommandMenu](elements/command-menu.md) |  |  | 8 |  | 1 |  |  |  | 3 | 1 |  | 3 | 5 | 4 |
-| [ConfirmDialog](elements/confirm-dialog.md) |  |  | 4 |  |  |  |  |  | 3 | 1 |  | 1 | 5 | 2 |
+| [CommandMenu](elements/command-menu.md) |  |  | 8 |  | 1 |  |  |  | 3 | 1 |  | 3 | 4 | 4 |
+| [ConfirmDialog](elements/confirm-dialog.md) |  |  | 4 |  |  |  |  |  | 3 | 1 |  | 1 | 4 | 2 |
 | [ConsentBanner](elements/consent-banner.md) |  |  | 2 |  |  |  |  |  |  | 1 |  |  | 3 | 2 |
 | [CopyButton](elements/copy-button.md) |  |  | 5 |  |  |  |  |  | 4 | 1 |  | 4 | 3 | 3 |
-| [Dialog](elements/dialog.md) |  |  | 4 |  |  |  |  |  | 3 | 1 |  | 1 | 5 | 2 |
+| [Dialog](elements/dialog.md) |  |  | 4 |  |  |  |  |  | 3 | 1 |  | 1 | 4 | 2 |
 | [Disclosure](elements/disclosure.md) |  |  | 1 |  |  |  |  |  | 2 |  |  | 2 | 2 | 1 |
-| [Drawer](elements/drawer.md) |  |  | 8 |  |  |  |  |  | 4 | 3 |  | 3 | 5 | 3 |
+| [Drawer](elements/drawer.md) |  |  | 8 |  |  |  |  |  | 4 | 3 |  | 3 | 4 | 3 |
 | [EmptyState](elements/empty-state.md) |  |  | 1 |  |  |  |  |  |  |  |  |  | 3 | 3 |
 | [ErrorSummary](elements/error-summary.md) |  |  | 1 |  |  |  |  |  |  | 1 |  |  | 3 | 4 |
 | [FileUpload](elements/file-upload.md) |  |  | 8 |  | 2 |  |  |  | 5 | 4 |  | 5 | 5 | 4 |
@@ -732,7 +732,7 @@ Which component uses which foundation, and through how many tokens.
 | [TextField](elements/text-field.md) |  |  | 4 |  |  |  |  |  | 2 | 2 |  | 1 | 3 | 3 |
 | [ThemeSwitch](elements/theme-switch.md) |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
 | [Timeline](elements/timeline.md) |  |  | 6 |  |  |  |  |  |  | 1 |  | 2 | 3 | 2 |
-| [Toast](elements/toast.md) |  |  | 2 |  | 1 |  |  |  | 3 | 2 |  | 1 | 5 | 1 |
+| [Toast](elements/toast.md) |  |  | 2 |  | 1 |  |  |  | 3 | 2 |  | 1 | 4 | 1 |
 | [ToggleSwitch](elements/toggle-switch.md) |  |  | 4 |  |  |  |  |  | 2 | 1 |  | 2 | 3 |  |
 | [Tooltip](elements/tooltip.md) |  |  | 3 |  |  |  |  |  | 3 | 1 |  |  | 2 | 3 |
-| [UndoToast](elements/undo-toast.md) |  |  | 2 |  | 1 |  |  |  | 3 | 2 |  | 1 | 5 | 1 |
+| [UndoToast](elements/undo-toast.md) |  |  | 2 |  | 1 |  |  |  | 3 | 2 |  | 1 | 3 | 1 |

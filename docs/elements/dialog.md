@@ -87,7 +87,7 @@ Source files: [react](../../packages/react/src/Dialog.jsx), [vue](../../packages
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-enter`
 - uses foundation [Radius](radius.md) via `--jn-radius-l`
 - uses foundation [Sizing](sizing.md) via `--jn-size-blur`
-- uses foundation [Space](space.md) via `--jn-space-3`, `--jn-space-4`, `--jn-space-6`, `--jn-space-2`, `--jn-space-5`
+- uses foundation [Space](space.md) via `--jn-space-3`, `--jn-space-4`, `--jn-space-2`, `--jn-space-5`
 - uses foundation [Typography](typography.md) via `--jn-text-l`, `--jn-leading-tight`
 
 ## Tokens
@@ -100,7 +100,7 @@ Source files: [react](../../packages/react/src/Dialog.jsx), [vue](../../packages
 | `--jn-radius-l` | `8px` |
 | `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2e3033, contrast #ffffff / #1f1f1f, csv #ffffff / #1f1f1f, pencil #ffffff / #2d2f34 |
 | `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
-| `--jn-space-6` | `48px` |
+| `--jn-shadow-raised` | `0 16px 48px 0 #0000002e` |
 | `--jn-motion-fast` | `120ms` |
 | `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
 | `--jn-motion-enter` | `0.97` |

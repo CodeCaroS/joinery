@@ -3,7 +3,9 @@
   "kind": "foundation",
   "name": "Elevation and surfaces",
   "summary": "Two levels: paper for the page, raised for what floats above it (Dialog, BottomSheet, CommandMenu). In light mode a shadow lifts the raised surface; in dark mode it is lighter instead. Edges are semi-transparent, nested corners concentric, and scroll areas fade only where there is more.",
-  "tokenGroups": [],
+  "tokenGroups": [
+    "shadow"
+  ],
   "css": [
     "surfaces.css"
   ],
@@ -17,6 +19,12 @@
     },
     {
       "text": "Two levels are enough for now: paper and raised (--jn-color-raised). soft is recessed, not raised. A new level needs a component that sits on a raised surface and must stand out from it.",
+      "sources": [
+        "atlassian-elevation"
+      ]
+    },
+    {
+      "text": "One shadow token, --jn-shadow-raised, for every raised surface that casts one. It is never stacked or made heavier for emphasis, and there are at most two shadow strengths.",
       "sources": [
         "atlassian-elevation"
       ]
@@ -68,6 +76,16 @@
     {
       "name": "fade-end",
       "description": "Length of the fade at the bottom; 0 when scrolled to the end."
+    }
+  ],
+  "checks": [
+    {
+      "id": "raw-shadow",
+      "number": 1,
+      "text": "Shadows that are not the elevation token",
+      "status": "never",
+      "reason": "box-shadow is var(--jn-shadow-*), none, or an inset line that marks the current item. Heavy or stacked shadows make a surface look cheap.",
+      "css": "box-shadow\\s*:(?!\\s*(none\\b|var\\(--jn-shadow-[a-z]+\\)\\s*([;}!]|$)|inset\\s))"
     }
   ]
 }

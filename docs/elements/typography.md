@@ -6,6 +6,17 @@ Foundation · id `typography`
 
 The system sans at four sizes in rem and four weights. Hierarchy comes from weight and size, not from a second typeface. Text survives zoom and the reader's own spacing.
 
+Font sizes the CSS uses: **4** (`--jn-text-s`, `--jn-text-m`, `--jn-text-l`, `--jn-text-xl`), the scale has 4. Counted from every `font-size` and `font` in the CSS by build-docs; the Typography checks keep the count from growing past the scale.
+
+## Checklist
+
+**never**: joinery does not do this. **limited**: only where the reason says. **Checked**: `npm run check` finds it automatically.
+
+| # | Check | Status | Why | Checked |
+|---|---|---|---|---|
+| 1 | Font sizes outside the type scale | never | font-size is a --jn-text-* token, inherit or 1em. Fields use max(var(--jn-text-m), 1em) so they never drop below 16px. | yes, in CSS |
+| 2 | A raw size in the font shorthand | never | The font shorthand takes inherit or a --jn-text-* token, like font-size. | yes, in CSS |
+
 ## Rules
 
 - No serif display face. Headings are heavy system sans in the font's own letter spacing. ([unsaid-ui](#source-unsaid-ui))

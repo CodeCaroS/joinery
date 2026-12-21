@@ -5,7 +5,7 @@
 // Used by build-docs (packages/core/design/<theme>/<scheme>.tokens.json) and tests/dtcg.test.js.
 
 export const SPEC = "https://www.designtokens.org/TR/2025.10/format/";
-export const TYPES = ["color", "dimension", "fontFamily", "fontWeight", "duration", "cubicBezier", "number"];
+export const TYPES = ["color", "dimension", "fontFamily", "fontWeight", "duration", "cubicBezier", "number", "shadow"];
 
 const num = s => {
   const n = Number(s);
@@ -53,6 +53,14 @@ export function convert(type, raw) {
       return n;
     }
     case "number": return num(s);
+    case "shadow": {
+      // "offsetX offsetY blur spread #color", one layer, lengths in px.
+      const parts = s.split(/\s+/);
+      if (parts.length !== 5) throw new Error(`shadow needs offsetX offsetY blur spread color: ${s}`);
+      const [offsetX, offsetY, blur, spread] = parts.slice(0, 4).map(p => convert("dimension", p === "0" ? "0px" : p));
+      if (blur.value < 0) throw new Error(`shadow blur cannot be negative: ${s}`);
+      return { color: color(parts[4]), offsetX, offsetY, blur, spread };
+    }
     default: throw new Error(`unknown $type: ${type}`);
   }
 }
@@ -120,6 +128,9 @@ export function problems(file) {
           fontFamily: () => typeof val === "string" || (Array.isArray(val) && val.length > 0 && val.every(f => typeof f === "string")),
           fontWeight: () => typeof val === "number" && val >= 1 && val <= 1000,
           number: () => typeof val === "number",
+          shadow: () => val && typeof val === "object" && typeof val.color?.colorSpace === "string"
+            && ["offsetX", "offsetY", "blur", "spread"].every(k => typeof val[k]?.value === "number" && ["px", "rem"].includes(val[k].unit))
+            && val.blur.value >= 0,
         }[type]();
         if (!ok) errs.push(`${path}${k}: $value does not fit $type ${type}`);
       } else walk(v, `${path}${k}.`, v.$type ?? inherited);

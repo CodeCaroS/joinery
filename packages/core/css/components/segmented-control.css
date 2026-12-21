@@ -2,7 +2,7 @@
    (five themes on a 320 px phone) the options wrap and stretch to fill each row (WCAG 1.4.10); the 1px gaps
    over the line-colored ground are the separators, across and down. */
 .jn-segmented {
-  display: inline-flex; flex-wrap: wrap; gap: 1px; max-width: 100%;
+  display: inline-flex; flex-wrap: wrap; gap: 1px; max-width: 100%; /* 1px: the separators */
   border: 1px solid var(--jn-color-line); border-radius: var(--jn-radius-m); overflow: hidden; background: var(--jn-color-line);
 }
 .jn-segmented__option {

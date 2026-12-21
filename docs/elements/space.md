@@ -6,6 +6,14 @@ Foundation · id `space`
 
 A six-step spacing scale. Distances inside a group are smaller than distances between groups.
 
+## Checklist
+
+**never**: joinery does not do this. **limited**: only where the reason says. **Checked**: `npm run check` finds it automatically.
+
+| # | Check | Status | Why | Checked |
+|---|---|---|---|---|
+| 1 | Spacing outside the scale | never | gap, margin, padding and inset take --jn-space-* tokens (or calc() of them), 0 or auto. Raw lengths of 1 or 2px are allowed as optical nudges and border compensation, each with a comment that says why. Allowed in: `components/mark.css` (the marker hugs the glyphs, so its padding is in em of the marked text); `components/disclosure.css` (the label starts after the chevron, which is .5em wide). | yes, in CSS |
+
 ## Rules
 
 - Only values from the scale: 4, 8, 16, 24, 32, 48 px. ([lead-spacing](#source-lead-spacing))

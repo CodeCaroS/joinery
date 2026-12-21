@@ -148,6 +148,10 @@ for (const el of elements.filter(e => e.kind === "component")) for (const ex of 
   }
 }
 
+// Elevation: at most two shadow strengths (Space, Typography and Elevation checks keep the CSS on the tokens).
+const shadows = tokens.filter(t => t.group === "shadow");
+if (shadows.length > 2) err(byId.get("elevation"), `${shadows.length} shadow tokens (${shadows.map(t => t.var).join(", ")}); at most two strengths`);
+
 // Each relation is declared on one side only: the reverse is generated.
 const declared = new Set();
 for (const el of elements) for (const r of el.relations ?? []) {

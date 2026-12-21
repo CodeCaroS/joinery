@@ -83,7 +83,7 @@ Source files: [react](../../packages/react/src/UndoToast.jsx), [vue](../../packa
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`
 - uses foundation [Radius](radius.md) via `--jn-radius-l`, `--jn-radius-m`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`
-- uses foundation [Space](space.md) via `--jn-space-4`, `--jn-space-3`, `--jn-space-1`, `--jn-space-2`, `--jn-space-5`
+- uses foundation [Space](space.md) via `--jn-space-4`, `--jn-space-3`, `--jn-space-1`
 - uses foundation [Typography](typography.md) via `--jn-weight-bold`
 
 ## Tokens
@@ -96,8 +96,7 @@ Source files: [react](../../packages/react/src/UndoToast.jsx), [vue](../../packa
 | `--jn-radius-l` | `8px` |
 | `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
 | `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
-| `--jn-space-2` | `8px` |
-| `--jn-space-5` | `32px` |
+| `--jn-shadow-raised` | `0 16px 48px 0 #0000002e` |
 | `--jn-motion-fast` | `120ms` |
 | `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
 | `--jn-motion-slow` | `400ms` |

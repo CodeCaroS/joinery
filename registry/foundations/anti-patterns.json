@@ -78,7 +78,7 @@
         },
         {
           "file": "components/dialog.css",
-          "reason": "backdrop and shadow derive from paper and ink"
+          "reason": "the backdrop derives from paper"
         },
         {
           "file": "components/undo-toast.css",

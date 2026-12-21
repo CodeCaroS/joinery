@@ -166,7 +166,7 @@
             },
             {
               "file": "components/dialog.css",
-              "reason": "backdrop and shadow derive from paper and ink"
+              "reason": "the backdrop derives from paper"
             },
             {
               "file": "components/undo-toast.css",
@@ -398,7 +398,9 @@
       "kind": "foundation",
       "name": "Elevation and surfaces",
       "summary": "Two levels: paper for the page, raised for what floats above it (Dialog, BottomSheet, CommandMenu). In light mode a shadow lifts the raised surface; in dark mode it is lighter instead. Edges are semi-transparent, nested corners concentric, and scroll areas fade only where there is more.",
-      "tokenGroups": [],
+      "tokenGroups": [
+        "shadow"
+      ],
       "css": [
         "surfaces.css"
       ],
@@ -412,6 +414,12 @@
         },
         {
           "text": "Two levels are enough for now: paper and raised (--jn-color-raised). soft is recessed, not raised. A new level needs a component that sits on a raised surface and must stand out from it.",
+          "sources": [
+            "atlassian-elevation"
+          ]
+        },
+        {
+          "text": "One shadow token, --jn-shadow-raised, for every raised surface that casts one. It is never stacked or made heavier for emphasis, and there are at most two shadow strengths.",
           "sources": [
             "atlassian-elevation"
           ]
@@ -463,6 +471,16 @@
         {
           "name": "fade-end",
           "description": "Length of the fade at the bottom; 0 when scrolled to the end."
+        }
+      ],
+      "checks": [
+        {
+          "id": "raw-shadow",
+          "number": 1,
+          "text": "Shadows that are not the elevation token",
+          "status": "never",
+          "reason": "box-shadow is var(--jn-shadow-*), none, or an inset line that marks the current item. Heavy or stacked shadows make a surface look cheap.",
+          "css": "box-shadow\\s*:(?!\\s*(none\\b|var\\(--jn-shadow-[a-z]+\\)\\s*([;}!]|$)|inset\\s))"
         }
       ],
       "file": "registry/foundations/elevation.json",
@@ -1229,6 +1247,26 @@
           ]
         }
       ],
+      "checks": [
+        {
+          "id": "raw-spacing",
+          "number": 1,
+          "text": "Spacing outside the scale",
+          "status": "never",
+          "reason": "gap, margin, padding and inset take --jn-space-* tokens (or calc() of them), 0 or auto. Raw lengths of 1 or 2px are allowed as optical nudges and border compensation, each with a comment that says why.",
+          "css": "(^|[;{\\s])(gap|row-gap|column-gap|margin|padding|inset)(-[a-z-]+)?\\s*:[^;}]*(?<![\\w.#-])-?(?!(0|1|2)px\\b)\\d*\\.?\\d+(px|rem|em|ch)\\b",
+          "allow": [
+            {
+              "file": "components/mark.css",
+              "reason": "the marker hugs the glyphs, so its padding is in em of the marked text"
+            },
+            {
+              "file": "components/disclosure.css",
+              "reason": "the label starts after the chevron, which is .5em wide"
+            }
+          ]
+        }
+      ],
       "file": "registry/foundations/space.json",
       "tokens": [
         "space-1",
@@ -1297,6 +1335,24 @@
       ],
       "css": [
         "base.css"
+      ],
+      "checks": [
+        {
+          "id": "font-size-token",
+          "number": 1,
+          "text": "Font sizes outside the type scale",
+          "status": "never",
+          "reason": "font-size is a --jn-text-* token, inherit or 1em. Fields use max(var(--jn-text-m), 1em) so they never drop below 16px.",
+          "css": "font-size\\s*:(?!\\s*(var\\(--jn-text-[a-z0-9]+\\)\\s*([;}!]|$)|inherit\\b|1em\\b|max\\(var\\(--jn-text-[a-z0-9]+\\),\\s*1em\\)))"
+        },
+        {
+          "id": "font-shorthand-size",
+          "number": 2,
+          "text": "A raw size in the font shorthand",
+          "status": "never",
+          "reason": "The font shorthand takes inherit or a --jn-text-* token, like font-size.",
+          "css": "(^|[;{\\s])font\\s*:[^;}]*(?<![\\w.#-])\\d*\\.?\\d+(px|rem|em|pt)\\b"
+        }
       ],
       "file": "registry/foundations/typography.json",
       "tokens": [
@@ -2106,7 +2162,7 @@
         "radius-l",
         "color-raised",
         "color-ink",
-        "space-6",
+        "shadow-raised",
         "motion-fast",
         "motion-ease",
         "motion-enter",
@@ -2117,6 +2173,7 @@
         "leading-tight",
         "space-5",
         "motion-slow",
+        "space-6",
         "space-1",
         "radius-round",
         "color-line",
@@ -3541,7 +3598,7 @@
         "radius-l",
         "color-raised",
         "color-ink",
-        "space-6",
+        "shadow-raised",
         "motion-fast",
         "motion-ease",
         "motion-enter",
@@ -3742,7 +3799,7 @@
         "radius-l",
         "color-raised",
         "color-ink",
-        "space-6",
+        "shadow-raised",
         "motion-fast",
         "motion-ease",
         "motion-enter",
@@ -4173,7 +4230,7 @@
         "radius-l",
         "color-raised",
         "color-ink",
-        "space-6",
+        "shadow-raised",
         "motion-fast",
         "motion-ease",
         "motion-enter",
@@ -4477,7 +4534,7 @@
         "radius-l",
         "color-raised",
         "color-ink",
-        "space-6",
+        "shadow-raised",
         "motion-fast",
         "motion-ease",
         "motion-enter",
@@ -9119,15 +9176,15 @@
         "radius-l",
         "color-ink",
         "color-paper",
-        "space-2",
-        "space-5",
+        "shadow-raised",
         "motion-fast",
         "motion-ease",
         "motion-slow",
         "size-target",
         "weight-bold",
         "radius-m",
-        "focus-width"
+        "focus-width",
+        "space-2"
       ]
     },
     {
@@ -9575,8 +9632,7 @@
         "radius-l",
         "color-ink",
         "color-paper",
-        "space-2",
-        "space-5",
+        "shadow-raised",
         "motion-fast",
         "motion-ease",
         "motion-slow",
@@ -11265,14 +11321,14 @@
       "from": "bottom-sheet",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-3, space-4, space-6, space-2, space-5, space-1",
+      "note": "space-3, space-4, space-2, space-5, space-6, space-1",
       "declared": false
     },
     {
       "from": "space",
       "to": "bottom-sheet",
       "type": "used-by",
-      "note": "space-3, space-4, space-6, space-2, space-5, space-1",
+      "note": "space-3, space-4, space-2, space-5, space-6, space-1",
       "declared": false
     },
     {
@@ -12063,14 +12119,14 @@
       "from": "command-menu",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-3, space-4, space-6, space-2, space-5",
+      "note": "space-3, space-4, space-2, space-5",
       "declared": false
     },
     {
       "from": "space",
       "to": "command-menu",
       "type": "used-by",
-      "note": "space-3, space-4, space-6, space-2, space-5",
+      "note": "space-3, space-4, space-2, space-5",
       "declared": false
     },
     {
@@ -12217,14 +12273,14 @@
       "from": "confirm-dialog",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-3, space-4, space-6, space-2, space-5",
+      "note": "space-3, space-4, space-2, space-5",
       "declared": false
     },
     {
       "from": "space",
       "to": "confirm-dialog",
       "type": "used-by",
-      "note": "space-3, space-4, space-6, space-2, space-5",
+      "note": "space-3, space-4, space-2, space-5",
       "declared": false
     },
     {
@@ -12567,14 +12623,14 @@
       "from": "dialog",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-3, space-4, space-6, space-2, space-5",
+      "note": "space-3, space-4, space-2, space-5",
       "declared": false
     },
     {
       "from": "space",
       "to": "dialog",
       "type": "used-by",
-      "note": "space-3, space-4, space-6, space-2, space-5",
+      "note": "space-3, space-4, space-2, space-5",
       "declared": false
     },
     {
@@ -12791,14 +12847,14 @@
       "from": "drawer",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-3, space-4, space-6, space-2, space-5",
+      "note": "space-3, space-4, space-2, space-5",
       "declared": false
     },
     {
       "from": "space",
       "to": "drawer",
       "type": "used-by",
-      "note": "space-3, space-4, space-6, space-2, space-5",
+      "note": "space-3, space-4, space-2, space-5",
       "declared": false
     },
     {
@@ -15983,14 +16039,14 @@
       "from": "toast",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-4, space-3, space-1, space-2, space-5",
+      "note": "space-4, space-3, space-1, space-2",
       "declared": false
     },
     {
       "from": "space",
       "to": "toast",
       "type": "used-by",
-      "note": "space-4, space-3, space-1, space-2, space-5",
+      "note": "space-4, space-3, space-1, space-2",
       "declared": false
     },
     {
@@ -16375,14 +16431,14 @@
       "from": "undo-toast",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-4, space-3, space-1, space-2, space-5",
+      "note": "space-4, space-3, space-1",
       "declared": false
     },
     {
       "from": "space",
       "to": "undo-toast",
       "type": "used-by",
-      "note": "space-4, space-3, space-1, space-2, space-5",
+      "note": "space-4, space-3, space-1",
       "declared": false
     },
     {
@@ -17527,6 +17583,13 @@
       "var": "--jn-focus-offset",
       "description": "",
       "value": "2px"
+    },
+    {
+      "name": "shadow-raised",
+      "group": "shadow",
+      "var": "--jn-shadow-raised",
+      "description": "",
+      "value": "0 16px 48px 0 #0000002e"
     },
     {
       "name": "motion-fast",
