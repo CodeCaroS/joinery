@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.43.0
+
+States, phones, copy, edge cases and visual regression (closes #81, #82, #100, #124, #125).
+
+Breaking, and how to move:
+
+- Hover styles only apply on devices that can hover (`@media (hover: hover)`). On touch screens a tapped item no longer stays highlighted; if you relied on hover there, use the pressed (`:active`) or selected state.
+- Hovered controls now have a pressed state: the soft surface for items and secondary or danger buttons, darker for primary buttons, a thicker underline for links, quiet buttons, breadcrumbs and cards. On desktop, pressed items mostly look like hovered ones. They also set `touch-action: manipulation`, which turns off double-tap zoom on them.
+- A timeline block now widens to its whole label on any focus, also after a click or tap, not only on keyboard focus.
+- Contributors: every interactive component in the registry needs the `interaction` field, and the copy check runs over the registry and the hand-written docs; `npm run check` fails without them.
+
+- States: a new foundation. Every interactive component names its eight states (default, hover, focus, active, disabled, loading, error, success) in the registry field `interaction`, shown on its page; `npm run check` fails when one is missing, when `:hover` sits outside the hover media query, when a hovered control has no `:active` rule, or when a pressed control keeps the browser's tap flash.
+- Phones: a test keeps every input, select and textarea at 16px or more; TextField rules and examples for email (type=email, autocomplete=email), numbers that are not amounts (inputmode=numeric) and `enterkeyhint`; the carousel pattern snaps one slide at a time (`scroll-snap-stop: always`).
+- Edge cases as scenarios: a busy submit button sends its form once (double click, Enter twice), names keep apostrophes, accents and other scripts, email keeps capitals, checkFiles accepts typeless HEIC photos for `image/*` by their ending; rules for time zones (date input) and a failed request after an optimistic update.
+- Copy: a new foundation with checks for filler words, stock lines, template residue and button labels that name no action, over the registry and the hand-written docs.
+- Visual regression: CI job `visual` photographs every example of the base branch and the pull request in every theme, light and dark, and fails on a change unless the pull request has the label `visual change`.
+
 ## 0.42.0
 
 Fixes from the critic's whole-repo review (closes #165, #166, #167, #168, #169, #170).
