@@ -34,6 +34,9 @@
 
 /* Loading keeps the width: the label stays in place, invisible, and a line runs along the bottom. */
 .jn-button[aria-busy="true"] { cursor: progress; }
+/* The label holds the children: an icon and its text sit in one row with the button's gap, also in a narrow
+   button (#163). */
+.jn-button__label { display: inline-flex; align-items: center; gap: inherit; }
 .jn-button[aria-busy="true"] .jn-button__label { opacity: 0; } /* opacity, not visibility: the label stays the accessible name */
 .jn-button[aria-busy="true"]::after {
   content: ""; position: absolute; inset-inline-start: 0; inset-block-end: 0; height: var(--jn-size-line); width: 40%;

@@ -82,3 +82,17 @@ test("a primitive inside a wider gap keeps its own default gap", () => {
   document.body.append(box);
   expect(getComputedStyle(inner).columnGap).toBe(space(2));
 });
+
+// #163: an icon and text inside a button stay in one row, gap included, even when the button is narrow.
+test("a button keeps its icon beside its text", () => {
+  box = document.createElement("div");
+  box.style.inlineSize = "120px";
+  box.innerHTML = '<button class="jn-button jn-button--primary"><span class="jn-button__label"><svg width="16" height="16" aria-hidden="true"></svg>Add a step</span></button>';
+  document.body.append(box);
+  const icon = box.querySelector("svg").getBoundingClientRect();
+  const label = box.querySelector(".jn-button__label");
+  expect(getComputedStyle(label).display).toMatch(/flex$/); // a flex item: inline-flex is computed as flex
+  expect(getComputedStyle(label).columnGap).toBe(space(2));
+  expect(icon.top).toBeGreaterThanOrEqual(label.getBoundingClientRect().top);
+  expect(icon.bottom).toBeLessThanOrEqual(label.getBoundingClientRect().bottom);
+});
