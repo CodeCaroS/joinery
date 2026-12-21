@@ -25,6 +25,7 @@
       "role": "The full count and label (\"250 unread\"), read as part of the element's name."
     }
   ],
+  "attributes": "jn-badge",
   "props": [
     {
       "name": "count",
@@ -65,34 +66,32 @@
     {
       "text": "A badge is a dot or a short number on another element; with text it becomes a counter.",
       "sources": [
-        "lexikon-badges",
         "android-badges"
       ]
     },
     {
       "text": "Hidden at 0; the cap (99+) is joinery's own choice, the source sets none.",
       "sources": [
-        "lexikon-badges",
         "android-badges"
       ]
     },
     {
       "text": "The count belongs in the element's accessible name, not only on screen.",
       "sources": [
-        "lexikon-badges",
-        "wcag-name-role-value"
+        "wcag-name-role-value",
+        "android-badges"
       ]
     },
     {
       "text": "Not for urgent errors and not on many elements at once.",
       "sources": [
-        "lexikon-badges"
+        "android-badges"
       ]
     },
     {
       "text": "Not a pill: the smallest radius, or a round dot.",
       "sources": [
-        "lexikon-ai-slop"
+        "ai-slop-list"
       ]
     }
   ],

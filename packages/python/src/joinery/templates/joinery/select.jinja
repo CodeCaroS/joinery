@@ -1,8 +1,8 @@
 {#- Select: a native <select> with a visible label, hint and error. options: [{value, label}]; value is
     the chosen one. Other attributes (name, required ...) go to the control. -#}
-{%- macro Select(id, label, options, value=none, hint=none, error=none, class_=none) -%}
+{%- macro Select(id, label, options, value=none, hint=none, error=none, width="full", class_=none) -%}
 {%- set described = [id ~ "-hint" if hint, id ~ "-error" if error] | select | join(" ") -%}
-<div class="{{ jn_cx('jn-field', class_) }}">
+<div class="{{ jn_cx('jn-field', 'jn-field--' ~ width if width != 'full', class_) }}">
 <label class="jn-field__label" for="{{ id }}">{{ label }}</label>
 <select{{ jn_attrs(kwargs, {"id": id, "class": "jn-field__control jn-select", "aria-describedby": described or none, "aria-invalid": "true" if error else none}) }}>
 {%- for o in options -%}

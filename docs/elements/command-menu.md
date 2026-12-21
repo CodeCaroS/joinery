@@ -2,7 +2,7 @@
 
 # CommandMenu
 
-Component · stable · id `command-menu`
+Component · [stable](../README.md#status) · id `command-menu`
 
 A searchable list of commands in a modal: type to filter, arrows to move, Enter to run. Each entry shows its shortcut.
 
@@ -13,6 +13,20 @@ Apps with many actions, some of them buried in menus, used by people who come ba
 ## When not to use
 
 A handful of actions: show them as buttons. As the only way to an action: every command also lives somewhere visible.
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Three commands, one recent (closed, as rendered on the server)
+
+```json
+{"props":{"id":"cmd","apple":false,"recent":["found"],"commands":[{"id":"queue","label":"Open queue","shortcut":"Mod+1"},{"id":"found","label":"Show found text","keywords":["results"],"shortcut":"Mod+2"},{"id":"theme","label":"Switch theme"}]}}
+```
+
+```html
+<dialog id="cmd" class="jn-dialog jn-command" aria-label="Commands"><input class="jn-command__input" type="text" role="combobox" aria-label="Commands" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list" aria-activedescendant="cmd-found" placeholder="Type a command" autoComplete="off" value=""/><ul class="jn-command__list" id="cmd-list" role="listbox" aria-label="Commands"><li class="jn-command__option" id="cmd-found" role="option" aria-selected="true" data-id="found" data-keywords="results" aria-keyshortcuts="Control+2"><span class="jn-command__label">Show found text</span><kbd class="jn-kbd" aria-hidden="true">Ctrl+2</kbd></li><li class="jn-command__option" id="cmd-queue" role="option" aria-selected="false" data-id="queue" aria-keyshortcuts="Control+1"><span class="jn-command__label">Open queue</span><kbd class="jn-kbd" aria-hidden="true">Ctrl+1</kbd></li><li class="jn-command__option" id="cmd-theme" role="option" aria-selected="false" data-id="theme"><span class="jn-command__label">Switch theme</span></li></ul><p class="jn-command__empty" role="status" data-empty-text="No command found"></p><p class="jn-command__footer" aria-hidden="true"><span>Run</span><kbd class="jn-kbd">Enter</kbd></p></dialog>
+```
 
 ## Import
 
@@ -25,20 +39,6 @@ A handful of actions: show them as buttons. As the only way to an action: every 
 | CSS | `@codecaros/joinery-core/css/components/dialog.css`, `@codecaros/joinery-core/css/keyboard.css`, `@codecaros/joinery-core/css/components/command-menu.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/CommandMenu.jsx), [vue](../../packages/vue/src/CommandMenu.vue), [svelte](../../packages/svelte/src/CommandMenu.svelte), [components/dialog.css](../../packages/core/css/components/dialog.css), [keyboard.css](../../packages/core/css/keyboard.css), [components/command-menu.css](../../packages/core/css/components/command-menu.css), [behavior](../../packages/core/behaviors/commands.js).
-
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-dialog` | The native <dialog> (class jn-dialog jn-command), opened with showModal() near the top. |
-| `.jn-command` | Named by label. No padding: the field and list run to the edges. |
-| `.jn-command__input` | role=combobox; aria-activedescendant points at the active option while focus stays in the field. |
-| `.jn-command__list` | role=listbox. |
-| `.jn-command__option` | role=option; aria-selected marks the active one, aria-keyshortcuts carries its shortcut. |
-| `.jn-command__label` | The command's name. |
-| `.jn-kbd` | The shortcut, formatted for the platform; hidden from screen readers, which get aria-keyshortcuts. |
-| `.jn-command__empty` | role=status, shown when nothing matches. |
-| `.jn-command__footer` | Names the main action and its key: Run ↩. |
 
 ## Props
 
@@ -53,6 +53,8 @@ Source files: [react](../../packages/react/src/CommandMenu.jsx), [vue](../../pac
 | emptyText | `string` | `"No command found"` | Shown when nothing matches. |
 | runLabel | `string` | `"Run"` | The main action named in the footer. |
 | apple | `boolean` |  | Format shortcuts for Apple platforms (⌘). Detected when left out; set it when rendering on the server. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-dialog`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
@@ -77,56 +79,11 @@ What a screen reader announces for each example: [screen-reader/command-menu.md]
 
 ## Rules
 
-- Open with a shortcut (Mod+K or Mod+Shift+P), search incrementally or fuzzily, and show recent commands first. ([lexikon-command-menu](#source-lexikon-command-menu))
-- Entries show their shortcut, so the menu teaches the faster way. ([lexikon-command-menu](#source-lexikon-command-menu), [lexikon-shortcut-hints](#source-lexikon-shortcut-hints), [nng-accelerators](#source-nng-accelerators))
+- Open with a shortcut (Mod+K or Mod+Shift+P), search incrementally or fuzzily, and show recent commands first. ([wikipedia-command-palette](#source-wikipedia-command-palette))
+- Entries show their shortcut, so the menu teaches the faster way. ([nng-accelerators](#source-nng-accelerators), [wikipedia-command-palette](#source-wikipedia-command-palette))
 - The footer names the main action and its key; the page behind is blurred, not darkened. ([lead-raycast](#source-lead-raycast))
 - Use the combobox pattern: focus stays in the field and the active option is referenced with aria-activedescendant. ([apg-combobox](#source-apg-combobox))
-- Results update with every keystroke, without a search button. ([lexikon-command-menu](#source-lexikon-command-menu))
-
-## Relations
-
-- is constrained by [Elevation and surfaces](elevation.md): Concentric option corners, masked list edges.
-- extends [Dialog](dialog.md): Same native modal and backdrop; replaces title and footer with the search field, the list and a key hint.
-- implements [Instant feedback](instant-feedback.md): The list filters on every keystroke.
-- is an alternative to [Menu](menu.md): CommandMenu searches many commands; Menu lists a few for one thing.
-- pairs with [Tooltip](tooltip.md): Both teach shortcuts: the tooltip where the action lives, the menu for all of them.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-edge`, `--jn-color-raised`, `--jn-color-ink`, `--jn-color-paper`, `--jn-color-quiet`, `--jn-color-line`, `--jn-color-soft`, `--jn-color-accent`
-- uses foundation [Focus](focus.md) via `--jn-focus-width`
-- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-enter`
-- uses foundation [Radius](radius.md) via `--jn-radius-l`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-line`
-- uses foundation [Space](space.md) via `--jn-space-3`, `--jn-space-4`, `--jn-space-6`, `--jn-space-2`, `--jn-space-5`
-- uses foundation [Typography](typography.md) via `--jn-text-l`, `--jn-leading-tight`, `--jn-text-s`, `--jn-weight-bold`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-space-3` | `16px` |
-| `--jn-space-4` | `24px` |
-| `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, pencil #24262b1f / #ecedf01f |
-| `--jn-radius-l` | `8px` |
-| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2e3033, contrast #ffffff / #1f1f1f, csv #ffffff / #1f1f1f, pencil #ffffff / #2d2f34 |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
-| `--jn-space-6` | `48px` |
-| `--jn-motion-fast` | `120ms` |
-| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
-| `--jn-motion-enter` | `0.97` |
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
-| `--jn-space-2` | `8px` |
-| `--jn-text-l` | `1.375rem` |
-| `--jn-leading-tight` | `1.1` |
-| `--jn-space-5` | `32px` |
-| `--jn-text-s` | `0.875rem` |
-| `--jn-weight-bold` | `700` |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
-| `--jn-size-target` | `44px` |
-| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2b2b2b, pencil #e1e2e5 / #33363c |
-| `--jn-focus-width` | `3px` |
-| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
-| `--jn-size-line` | `4px` |
-| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
+- Results update with every keystroke, without a search button. ([wikipedia-command-palette](#source-wikipedia-command-palette))
 
 ## Behavior
 
@@ -160,6 +117,14 @@ Feature: CommandMenu
     When I press Enter
     Then "run" is reported with "theme"
     And the dialog is closed
+
+  Scenario: Enter that confirms an input method's characters runs nothing
+    When the app sets "open" to true
+    And I type "theme" into the combobox "Commands"
+    And I press Enter while an input method is composing
+    Then "run" is not reported
+    And the dialog is open
+    And the option "Switch theme" is active
 
   Scenario: Keywords and fuzzy letters match too
     When the app sets "open" to true
@@ -201,26 +166,78 @@ Feature: CommandMenu
     Then the focus is inside the dialog
     When I press Escape
     Then the button "Open" outside it is focused again
+
+  Scenario: Rendered open, it opens at once
+    Given the CommandMenu with:
+      """
+      { "props": { "id": "cmd2", "open": true, "apple": false, "commands": [ { "id": "theme", "label": "Switch theme" } ] } }
+      """
+    Then the dialog is open
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- is constrained by [Elevation and surfaces](elevation.md): Concentric option corners, masked list edges.
+- extends [Dialog](dialog.md): Same native modal and backdrop; replaces title and footer with the search field, the list and a key hint.
+- implements [Instant feedback](instant-feedback.md): The list filters on every keystroke.
+- is an alternative to [Menu](menu.md): CommandMenu searches many commands; Menu lists a few for one thing.
+- pairs with [Tooltip](tooltip.md): Both teach shortcuts: the tooltip where the action lives, the menu for all of them.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-edge`, `--jn-color-raised`, `--jn-color-ink`, `--jn-color-paper`, `--jn-color-quiet`, `--jn-color-line`, `--jn-color-soft`, `--jn-color-accent`
+- uses foundation [Focus](focus.md) via `--jn-focus-width`
+- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-enter`
+- uses foundation [Radius](radius.md) via `--jn-radius-l`
+- uses foundation [Sizing](sizing.md) via `--jn-size-blur`, `--jn-size-target`, `--jn-size-line`
+- uses foundation [Space](space.md) via `--jn-space-3`, `--jn-space-4`, `--jn-space-2`, `--jn-space-5`
+- uses foundation [Typography](typography.md) via `--jn-text-l`, `--jn-leading-tight`, `--jn-text-s`, `--jn-weight-bold`
 
-### Three commands, one recent (closed, as rendered on the server)
+## Anatomy
 
-```json
-{"props":{"id":"cmd","apple":false,"recent":["found"],"commands":[{"id":"queue","label":"Open queue","shortcut":"Mod+1"},{"id":"found","label":"Show found text","keywords":["results"],"shortcut":"Mod+2"},{"id":"theme","label":"Switch theme"}]}}
-```
+| Part | Role |
+|---|---|
+| `.jn-dialog` | The native <dialog> (class jn-dialog jn-command), opened with showModal() near the top. |
+| `.jn-command` | Named by label. No padding: the field and list run to the edges. |
+| `.jn-command__input` | role=combobox; aria-activedescendant points at the active option while focus stays in the field. |
+| `.jn-command__list` | role=listbox. |
+| `.jn-command__option` | role=option; aria-selected marks the active one, aria-keyshortcuts carries its shortcut. |
+| `.jn-command__label` | The command's name. |
+| `.jn-kbd` | The shortcut, formatted for the platform; hidden from screen readers, which get aria-keyshortcuts. |
+| `.jn-command__empty` | role=status, shown when nothing matches. |
+| `.jn-command__footer` | Names the main action and its key: Run ↩. |
 
-```html
-<dialog id="cmd" class="jn-dialog jn-command" aria-label="Commands"><input class="jn-command__input" type="text" role="combobox" aria-label="Commands" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list" aria-activedescendant="cmd-found" placeholder="Type a command" autoComplete="off" value=""/><ul class="jn-command__list" id="cmd-list" role="listbox" aria-label="Commands"><li class="jn-command__option" id="cmd-found" role="option" aria-selected="true" data-id="found" data-keywords="results" aria-keyshortcuts="Control+2"><span class="jn-command__label">Show found text</span><kbd class="jn-kbd" aria-hidden="true">Ctrl+2</kbd></li><li class="jn-command__option" id="cmd-queue" role="option" aria-selected="false" data-id="queue" aria-keyshortcuts="Control+1"><span class="jn-command__label">Open queue</span><kbd class="jn-kbd" aria-hidden="true">Ctrl+1</kbd></li><li class="jn-command__option" id="cmd-theme" role="option" aria-selected="false" data-id="theme"><span class="jn-command__label">Switch theme</span></li></ul><p class="jn-command__footer" aria-hidden="true"><span>Run</span><kbd class="jn-kbd">Enter</kbd></p></dialog>
-```
+## Tokens
+
+| Token | Value |
+|---|---|
+| `--jn-space-3` | `16px` |
+| `--jn-space-4` | `24px` |
+| `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, pencil #24262b1f / #ecedf01f |
+| `--jn-radius-l` | `8px` |
+| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2e3033, contrast #ffffff / #1f1f1f, csv #ffffff / #1f1f1f, pencil #ffffff / #2d2f34 |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-shadow-raised` | `0 16px 48px 0 #0000002e` |
+| `--jn-motion-fast` | `120ms` |
+| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
+| `--jn-motion-enter` | `0.97` |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
+| `--jn-size-blur` | `6px` |
+| `--jn-space-2` | `8px` |
+| `--jn-text-l` | `1.375rem` |
+| `--jn-leading-tight` | `1.1` |
+| `--jn-space-5` | `32px` |
+| `--jn-text-s` | `0.875rem` |
+| `--jn-weight-bold` | `700` |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
+| `--jn-size-target` | `44px` |
+| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2b2b2b, pencil #e1e2e5 / #33363c |
+| `--jn-focus-width` | `3px` |
+| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
+| `--jn-size-line` | `4px` |
+| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
 
 ## Sources
 
-- <a id="source-lexikon-command-menu"></a>**lexikon-command-menu** (lexikon): [Lexikon entry Command Menu (command palette)](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Command%20Menu.md)
-- <a id="source-lexikon-shortcut-hints"></a>**lexikon-shortcut-hints** (lexikon): [Lexikon entry Shortcut Hints, after Nielsen Norman Group and Primer](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Shortcut%20Hints.md)
+- <a id="source-wikipedia-command-palette"></a>**wikipedia-command-palette** (article): [Wikipedia: Command palette](https://en.wikipedia.org/wiki/Command_palette)
 - <a id="source-nng-accelerators"></a>**nng-accelerators** (docs): [Nielsen Norman Group: UI Accelerators (show shortcuts in tooltips and menus)](https://www.nngroup.com/articles/ui-accelerators/)
 - <a id="source-lead-raycast"></a>**lead-raycast** (lead): [Video: why Raycast feels instant (stale results first, a thin line instead of a spinner, blur instead of darken)](https://vm.tiktok.com/YG7nRhjbn/)
 - <a id="source-apg-combobox"></a>**apg-combobox** (docs): [WAI-ARIA Authoring Practices: Combobox pattern (listbox popup, aria-activedescendant)](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/)

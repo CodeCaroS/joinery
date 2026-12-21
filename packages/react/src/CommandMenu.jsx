@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { filterCommands, moveActive } from "@codecaros/joinery-core/behaviors/commands.js";
+import { isComposing } from "@codecaros/joinery-core/behaviors/keys.js";
 import { formatShortcut, ariaKeyShortcuts, isApple } from "@codecaros/joinery-core/behaviors/shortcut.js";
 import { cx } from "./cx.js";
 
@@ -29,6 +30,7 @@ export function CommandMenu({ id, open = false, commands = [], recent = [], labe
 
   const run = command => { if (command) onRun?.(command.id); };
   const keydown = event => {
+    if (isComposing(event)) return;
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
       setActive(i => moveActive(Math.min(i, shown.length - 1), event.key === "ArrowDown" ? 1 : -1, shown.length));
@@ -36,7 +38,7 @@ export function CommandMenu({ id, open = false, commands = [], recent = [], labe
   };
 
   return (
-    <dialog {...rest} ref={ref} id={id} className={cx("jn-dialog", "jn-command", className)} aria-label={label}
+    <dialog {...rest} ref={ref} id={id} className={cx("jn-dialog", "jn-command", className)} aria-label={label} data-open={open ? "" : undefined}
       onClose={() => onClose?.()}>
       <input className="jn-command__input" type="text" role="combobox" aria-label={label} aria-expanded="true"
         aria-controls={`${id}-list`} aria-autocomplete="list" aria-activedescendant={current ? `${id}-${current.id}` : undefined}
@@ -53,7 +55,8 @@ export function CommandMenu({ id, open = false, commands = [], recent = [], labe
           </li>
         ))}
       </ul>
-      {!shown.length && <p className="jn-command__empty" role="status">{emptyText}</p>}
+      {/* Always there and filled only when nothing matches, so the change is announced. */}
+      <p className="jn-command__empty" role="status" data-empty-text={emptyText}>{shown.length ? "" : emptyText}</p>
       <p className="jn-command__footer" aria-hidden="true"><span>{runLabel}</span><kbd className="jn-kbd">{mac ? "↩" : "Enter"}</kbd></p>
     </dialog>
   );

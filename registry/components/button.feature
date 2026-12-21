@@ -48,3 +48,20 @@ Feature: Button
       { "props": { "variant": "secondary", "size": "small" }, "text": "Retry" }
       """
     Then the button "Retry" is at least 24 px high
+
+  Scenario: Enter and Space press it, a disabled one ignores both
+    Given the Button with:
+      """
+      { "props": {}, "text": "Save changes" }
+      """
+    When I focus the button "Save changes"
+    And I press Enter
+    And I press Space
+    Then "click" is reported 2 times
+    Given the Button with:
+      """
+      { "props": { "disabled": true }, "text": "Publish" }
+      """
+    When I focus the button "Publish"
+    And I press Enter
+    Then "click" is not reported

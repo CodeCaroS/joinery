@@ -20,7 +20,7 @@ watch([() => props.open, () => props.duration, box], () => {
   if (props.open && box.value) countdown = createCountdown(box.value, props.duration, () => emit("expire"));
 }, { flush: "post" });
 onBeforeUnmount(stop);
-const undo = () => { stop(); emit("undo"); };
+const undo = () => { countdown?.returnFocus(); stop(); emit("undo"); };
 </script>
 
 <template>

@@ -2,7 +2,7 @@
 
 # HoldButton
 
-Component · stable · id `hold-button`
+Component · [stable](../README.md#status) · id `hold-button`
 
 A danger button that only fires after being held. The fill shows how long is left; letting go early cancels.
 
@@ -13,6 +13,20 @@ Destructive actions that cannot be undone and happen rarely: delete all, reset, 
 ## When not to use
 
 Anything that can be undone: do it at once and offer Undo. Frequent actions: holding every time is slow.
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Delete all
+
+```json
+{"props":{"duration":1500},"text":"Delete all"}
+```
+
+```html
+<button type="button" class="jn-button jn-button--danger jn-hold" data-state="idle" data-duration="1500"><span class="jn-hold__fill" aria-hidden="true"></span><span class="jn-button__label">Delete all</span><span class="jn-sr">Press and hold to confirm.</span></button>
+```
 
 ## Import
 
@@ -26,15 +40,6 @@ Anything that can be undone: do it at once and offer Undo. Frequent actions: hol
 
 Source files: [react](../../packages/react/src/HoldButton.jsx), [vue](../../packages/vue/src/HoldButton.vue), [svelte](../../packages/svelte/src/HoldButton.svelte), [components/button.css](../../packages/core/css/components/button.css), [components/hold-button.css](../../packages/core/css/components/hold-button.css), [behavior](../../packages/core/behaviors/hold.js).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-hold` | The button. data-state is idle, holding or done. |
-| `.jn-hold__fill` | Grows from left to right over the hold time. Decorative to screen readers. |
-| `.jn-button__label` | The action. |
-| `.jn-sr` | Hidden instruction: press and hold to confirm. |
-
 ## Props
 
 | Name | Type | Default | Description |
@@ -42,6 +47,8 @@ Source files: [react](../../packages/react/src/HoldButton.jsx), [vue](../../pack
 | duration | `number (ms)` | `1200` | How long to hold. |
 | hint | `string` | `"Press and hold to confirm."` | Instruction read by screen readers. |
 | children / default slot | `content` |  | The action, e.g. "Delete all". |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-hold`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
@@ -58,16 +65,82 @@ Source files: [react](../../packages/react/src/HoldButton.jsx), [vue](../../pack
 ## Accessibility
 
 - Works with Space and Enter held down; key auto-repeat is ignored.
-- Leaving the button, losing focus or a cancelled pointer all cancel the hold.
+- Leaving the button (a finger sliding off too), losing focus or a cancelled pointer all cancel the hold. The pointer is never captured, so sliding away to abort works.
 - The fill stays under reduced motion because it carries information.
 
 What a screen reader announces for each example: [screen-reader/hold-button.md](../screen-reader/hold-button.md).
 
 ## Rules
 
-- Hold for one to two seconds (default 1.2 s), show progress, cancel on early release. ([lexikon-hold-to-confirm](#source-lexikon-hold-to-confirm))
-- Only for rare actions that can't be undone. ([lexikon-hold-to-confirm](#source-lexikon-hold-to-confirm))
-- Say that it must be held; people don't expect it on the web. ([lexikon-hold-to-confirm](#source-lexikon-hold-to-confirm))
+- Hold for one to two seconds (default 1.2 s), show progress, cancel on early release. ([baymard-accidental-taps](#source-baymard-accidental-taps), [motion-hold-to-confirm](#source-motion-hold-to-confirm))
+- Only for rare actions that can't be undone. ([baymard-accidental-taps](#source-baymard-accidental-taps))
+- Say that it must be held; people don't expect it on the web. ([baymard-accidental-taps](#source-baymard-accidental-taps))
+
+## Behavior
+
+Written in Gherkin in [hold-button.feature](../../registry/components/hold-button.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component, and against the Jinja HTML wired by `behaviors/enhance.js`.
+
+```gherkin
+Feature: HoldButton
+  The action runs only after the button was held for the whole duration, with the pointer or with
+  Space or Enter. Letting go early, moving off the button or losing focus cancels without a trace.
+
+  Background:
+    Given the HoldButton with:
+      """
+      { "props": { "duration": 300 }, "text": "Delete all" }
+      """
+
+  Scenario: The button says that it must be held
+    Then there is a button named "Delete all Press and hold to confirm."
+
+  Scenario: A short press does nothing
+    When I press the pointer on the button "Delete all Press and hold to confirm."
+    And I wait 100 ms
+    And I release the pointer
+    And I wait 400 ms
+    Then "confirm" is not reported
+    And the button "Delete all Press and hold to confirm." has "data-state" set to "idle"
+
+  Scenario: Holding for the whole duration confirms once
+    When I hold the button "Delete all Press and hold to confirm." for 450 ms
+    Then "confirm" is reported 1 time
+    And the button "Delete all Press and hold to confirm." has "data-state" set to "done"
+
+  Scenario: Moving off the button cancels
+    When I press the pointer on the button "Delete all Press and hold to confirm."
+    And I wait 100 ms
+    And the pointer leaves the button "Delete all Press and hold to confirm."
+    And I wait 400 ms
+    Then "confirm" is not reported
+
+  Scenario: Sliding a finger off the button cancels
+    When I press the pointer on the button "Delete all Press and hold to confirm."
+    And I wait 100 ms
+    And the finger slides off the button "Delete all Press and hold to confirm."
+    And I wait 400 ms
+    Then "confirm" is not reported
+    And the button "Delete all Press and hold to confirm." has "data-state" set to "idle"
+
+  Scenario: Holding Space confirms, key repeat does not restart the hold
+    When I focus the button "Delete all Press and hold to confirm."
+    And I hold the key Space for 450 ms
+    Then "confirm" is reported 1 time
+
+  Scenario: Holding Enter confirms
+    When I focus the button "Delete all Press and hold to confirm."
+    And I hold the key Enter for 450 ms
+    Then "confirm" is reported 1 time
+
+  Scenario: Losing focus while holding cancels
+    When I focus the button "Delete all Press and hold to confirm."
+    And I press and keep holding Space
+    And I wait 100 ms
+    And focus moves away
+    And I wait 400 ms
+    Then "confirm" is not reported
+    And the button "Delete all Press and hold to confirm." has "data-state" set to "idle"
+```
 
 ## Relations
 
@@ -83,9 +156,18 @@ What a screen reader announces for each example: [screen-reader/hold-button.md](
 - uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`, `--jn-color-error`
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`, `--jn-motion-press`, `--jn-motion-hold`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-target-min`, `--jn-size-line`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-border`, `--jn-size-target-min`, `--jn-size-line`
 - uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-1`
 - uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-weight-regular`, `--jn-text-s`
+
+## Anatomy
+
+| Part | Role |
+|---|---|
+| `.jn-hold` | The button. data-state is idle, holding or done. |
+| `.jn-hold__fill` | Grows from left to right over the hold time. Decorative to screen readers. |
+| `.jn-button__label` | The action. |
+| `.jn-sr` | Hidden instruction: press and hold to confirm. |
 
 ## Tokens
 
@@ -95,6 +177,7 @@ What a screen reader announces for each example: [screen-reader/hold-button.md](
 | `--jn-size-target` | `44px` |
 | `--jn-space-3` | `16px` |
 | `--jn-weight-bold` | `700` |
+| `--jn-size-border` | `2px` |
 | `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
 | `--jn-radius-m` | `6px` |
 | `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
@@ -115,78 +198,7 @@ Component variables (set by the component, not tokens):
 
 - `--jn-hold-duration`: Set by the component from duration; the fill's transition time.
 
-## Behavior
-
-Written in Gherkin in [hold-button.feature](../../registry/components/hold-button.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component, and against the Jinja HTML wired by `behaviors/enhance.js`.
-
-```gherkin
-Feature: HoldButton
-  The action runs only after the button was held for the whole duration, with the pointer or with
-  Space or Enter. Letting go early, moving off the button or losing focus cancels without a trace.
-
-  Background:
-    Given the HoldButton with:
-      """
-      { "props": { "duration": 300 }, "text": "Delete all" }
-      """
-
-  Scenario: The button says that it must be held
-    Then there is a button named "Press and hold to confirm"
-
-  Scenario: A short press does nothing
-    When I press the pointer on the button "Delete all"
-    And I wait 100 ms
-    And I release the pointer
-    And I wait 400 ms
-    Then "confirm" is not reported
-    And the button "Delete all" has "data-state" set to "idle"
-
-  Scenario: Holding for the whole duration confirms once
-    When I hold the button "Delete all" for 450 ms
-    Then "confirm" is reported 1 time
-    And the button "Delete all" has "data-state" set to "done"
-
-  Scenario: Moving off the button cancels
-    When I press the pointer on the button "Delete all"
-    And I wait 100 ms
-    And the pointer leaves the button "Delete all"
-    And I wait 400 ms
-    Then "confirm" is not reported
-
-  Scenario: Holding Space confirms, key repeat does not restart the hold
-    When I focus the button "Delete all"
-    And I hold the key Space for 450 ms
-    Then "confirm" is reported 1 time
-
-  Scenario: Holding Enter confirms
-    When I focus the button "Delete all"
-    And I hold the key Enter for 450 ms
-    Then "confirm" is reported 1 time
-
-  Scenario: Losing focus while holding cancels
-    When I focus the button "Delete all"
-    And I press and keep holding Space
-    And I wait 100 ms
-    And focus moves away
-    And I wait 400 ms
-    Then "confirm" is not reported
-    And the button "Delete all" has "data-state" set to "idle"
-```
-
-## Examples
-
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
-
-### Delete all
-
-```json
-{"props":{"duration":1500},"text":"Delete all"}
-```
-
-```html
-<button type="button" class="jn-button jn-button--danger jn-hold" data-state="idle" data-duration="1500"><span class="jn-hold__fill" aria-hidden="true"></span><span class="jn-button__label">Delete all</span><span class="jn-sr">Press and hold to confirm.</span></button>
-```
-
 ## Sources
 
-- <a id="source-lexikon-hold-to-confirm"></a>**lexikon-hold-to-confirm** (lexikon): [Lexikon entry Hold-to-Confirm, after Baymard Institute](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Hold-to-Confirm.md)
+- <a id="source-baymard-accidental-taps"></a>**baymard-accidental-taps** (docs): [Baymard Institute: 3 Strategies for Handling Accidental Taps on Touch Devices (2017)](https://baymard.com/research-articles/handling-accidental-taps-on-touch-devices)
+- <a id="source-motion-hold-to-confirm"></a>**motion-hold-to-confirm** (docs): [Motion: Hold to confirm (JavaScript example and tutorial)](https://motion.dev/tutorials/js-hold-to-confirm)

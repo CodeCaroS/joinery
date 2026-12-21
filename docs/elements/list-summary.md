@@ -2,7 +2,7 @@
 
 # ListSummary
 
-Component · stable · id `list-summary`
+Component · [stable](../README.md#status) · id `list-summary`
 
 One line of counts for a whole list, with an optional note such as the time left.
 
@@ -13,6 +13,20 @@ Above a queue or list whose parts change, so the whole state is readable at a gl
 ## When not to use
 
 For a single number (use StatTile) or for announcing changes (use StatusMessage).
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Queue
+
+```json
+{"props":{"items":[{"count":3,"label":"running"},{"count":12,"label":"waiting"},{"count":1,"label":"failed"}],"note":"about 4 min left"}}
+```
+
+```html
+<p class="jn-summary"><span class="jn-summary__item"><span class="jn-summary__count">3</span> running</span><span class="jn-summary__item"><span class="jn-summary__count">12</span> waiting</span><span class="jn-summary__item"><span class="jn-summary__count">1</span> failed</span><span class="jn-summary__note">about 4 min left</span></p>
+```
 
 ## Import
 
@@ -26,21 +40,14 @@ For a single number (use StatTile) or for announcing changes (use StatusMessage)
 
 Source files: [react](../../packages/react/src/ListSummary.jsx), [vue](../../packages/vue/src/ListSummary.vue), [svelte](../../packages/svelte/src/ListSummary.svelte), [components/list-summary.css](../../packages/core/css/components/list-summary.css).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-summary` | <p>, one line that wraps. |
-| `.jn-summary__item` | A count and its label. |
-| `.jn-summary__count` | The number, bold, tabular figures. |
-| `.jn-summary__note` | A last remark, e.g. the time left. |
-
 ## Props
 
 | Name | Type | Default | Description |
 |---|---|---|---|
 | items | `{ count, label }[]` | `[]` | Counts in reading order. |
 | note | `string` |  | A remark at the end. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-summary`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## State
 
@@ -55,28 +62,8 @@ What a screen reader announces for each example: [screen-reader/list-summary.md]
 
 ## Rules
 
-- Counts in tabular figures, so the line doesn't jump. ([lexikon-tabular-numbers](#source-lexikon-tabular-numbers), [mdn-font-variant-numeric](#source-mdn-font-variant-numeric))
+- Counts in tabular figures, so the line doesn't jump. ([mdn-font-variant-numeric](#source-mdn-font-variant-numeric))
 - Do not make a line that changes constantly a live region; announce only results. ([wcag-status-messages](#source-wcag-status-messages))
-
-## Relations
-
-- pairs with [ListGroup](list-group.md): The summary above all groups, the counts per group in the headings.
-- pairs with [StatusMessage](status-message.md): The summary shows the state, the message announces a result.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-ink`
-- uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-2`
-- uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-space-1` | `4px` |
-| `--jn-space-2` | `8px` |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
-| `--jn-text-s` | `0.875rem` |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
-| `--jn-weight-bold` | `700` |
 
 ## Behavior
 
@@ -96,22 +83,36 @@ Feature: ListSummary
     And the text "about 4 min left" is shown
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- pairs with [ListGroup](list-group.md): The summary above all groups, the counts per group in the headings.
+- pairs with [StatusMessage](status-message.md): The summary shows the state, the message announces a result.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-ink`
+- uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-2`
+- uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`
 
-### Queue
+## Anatomy
 
-```json
-{"props":{"items":[{"count":3,"label":"running"},{"count":12,"label":"waiting"},{"count":1,"label":"failed"}],"note":"about 4 min left"}}
-```
+| Part | Role |
+|---|---|
+| `.jn-summary` | <p>, one line that wraps. |
+| `.jn-summary__item` | A count and its label. |
+| `.jn-summary__count` | The number, bold, tabular figures. |
+| `.jn-summary__note` | A last remark, e.g. the time left. |
 
-```html
-<p class="jn-summary"><span class="jn-summary__item"><span class="jn-summary__count">3</span> running</span><span class="jn-summary__item"><span class="jn-summary__count">12</span> waiting</span><span class="jn-summary__item"><span class="jn-summary__count">1</span> failed</span><span class="jn-summary__note">about 4 min left</span></p>
-```
+## Tokens
+
+| Token | Value |
+|---|---|
+| `--jn-space-1` | `4px` |
+| `--jn-space-2` | `8px` |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
+| `--jn-text-s` | `0.875rem` |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-weight-bold` | `700` |
 
 ## Sources
 
-- <a id="source-lexikon-tabular-numbers"></a>**lexikon-tabular-numbers** (lexikon): [Lexikon entry Tabular Numbers](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Tabular%20Numbers.md)
 - <a id="source-mdn-font-variant-numeric"></a>**mdn-font-variant-numeric** (docs): [MDN: font-variant-numeric](https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-numeric)
 - <a id="source-wcag-status-messages"></a>**wcag-status-messages** (standard): [WCAG 2.2, 4.1.3 Status Messages (AA)](https://www.w3.org/TR/WCAG22/#status-messages)

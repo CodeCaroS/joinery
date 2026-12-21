@@ -8,9 +8,9 @@ Do the action at once and offer to take it back, instead of asking first. Asking
 
 ## Rules
 
-- For reversible actions, act at once and offer undo; it is the best solution from the user's point of view. ([lexikon-hold-to-confirm](#source-lexikon-hold-to-confirm))
-- Hold-to-confirm and an undo window can be combined: hold first, then a short window to take it back. ([lexikon-hold-to-confirm](#source-lexikon-hold-to-confirm))
-- UndoToast is the component: the action happens, the toast says what happened and offers Undo for a few seconds. ([lexikon-undo-toasts](#source-lexikon-undo-toasts), [ala-never-warning](#source-ala-never-warning))
+- For reversible actions, act at once and offer undo; it is the best solution from the user's point of view. ([baymard-accidental-taps](#source-baymard-accidental-taps))
+- Hold-to-confirm and an undo window can be combined: hold first, then a short window to take it back. ([baymard-accidental-taps](#source-baymard-accidental-taps))
+- UndoToast is the component: the action happens, the toast says what happened and offers Undo for a few seconds. ([ala-never-warning](#source-ala-never-warning))
 
 ## Relations
 
@@ -21,6 +21,5 @@ Do the action at once and offer to take it back, instead of asking first. Asking
 
 ## Sources
 
-- <a id="source-lexikon-hold-to-confirm"></a>**lexikon-hold-to-confirm** (lexikon): [Lexikon entry Hold-to-Confirm, after Baymard Institute](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Hold-to-Confirm.md)
-- <a id="source-lexikon-undo-toasts"></a>**lexikon-undo-toasts** (lexikon): [Lexikon entry Undo Toasts](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Undo%20Toasts.md)
+- <a id="source-baymard-accidental-taps"></a>**baymard-accidental-taps** (docs): [Baymard Institute: 3 Strategies for Handling Accidental Taps on Touch Devices (2017)](https://baymard.com/research-articles/handling-accidental-taps-on-touch-devices)
 - <a id="source-ala-never-warning"></a>**ala-never-warning** (docs): [A List Apart (Aza Raskin): Never Use a Warning When You Mean Undo](https://alistapart.com/article/neveruseawarning)

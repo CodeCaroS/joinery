@@ -3,10 +3,13 @@
 // options: [{ value, label }]. v-model: the chosen value, or with multiple an array shown as chips.
 // Emits "search" with the text, for an app that loads options itself (:filter="false", loading while
 // it does). A status line says how many results there are. For a few known options, Select stays better.
-import { computed, onBeforeUnmount, onMounted, onUpdated, ref } from "vue";
+import { computed, onBeforeUnmount, onMounted, onUpdated, ref, useAttrs } from "vue";
 import { createCombobox, COMBOBOX_TEXTS } from "@codecaros/joinery-core/behaviors/combobox.js";
 import { fill } from "@codecaros/joinery-core/behaviors/chips.js";
 defineOptions({ inheritAttrs: false });
+// class goes on the field; every other attribute (required, name, autocomplete, aria-*) on the input.
+const attrs = useAttrs();
+const inputAttrs = computed(() => { const { class: _, ...rest } = attrs; return rest; });
 const props = defineProps({ id: { type: String, required: true }, label: { type: String, required: true },
   options: { type: Array, default: () => [] }, modelValue: { type: [String, Array], default: undefined }, multiple: Boolean,
   filter: { type: Boolean, default: true }, loading: Boolean, hint: String, error: String, placeholder: String, texts: Object });
@@ -24,7 +27,7 @@ onBeforeUnmount(() => ctl?.destroy());
 </script>
 
 <template>
-  <div v-bind="$attrs" ref="el" class="jn-field jn-combobox" :data-value="multiple ? undefined : (modelValue ?? '')"
+  <div ref="el" :class="['jn-field', 'jn-combobox', attrs.class]" :data-value="multiple ? undefined : (modelValue ?? '')"
     :data-label="multiple || !modelValue ? undefined : single" :data-multiple="multiple ? '' : undefined"
     :data-filter="filter ? undefined : 'off'" :data-text-results="texts ? t.results : undefined" :data-text-one="texts ? t.one : undefined"
     :data-text-none="texts ? t.none : undefined" :data-text-loading="texts ? t.loading : undefined" :data-text-remove="texts ? t.remove : undefined" :data-text-removed="texts ? t.removed : undefined">
@@ -33,7 +36,7 @@ onBeforeUnmount(() => ctl?.destroy());
       <li v-for="v in values" :key="v"><button type="button" class="jn-combobox__chip" :data-value="v" :aria-label="fill(t.remove, { label: labelOf(v) })">{{ labelOf(v) }}<span class="jn-combobox__x" aria-hidden="true"></span></button></li>
     </ul>
     <div class="jn-combobox__box">
-    <input :id="id" class="jn-field__control jn-combobox__input" type="text" role="combobox" aria-expanded="false"
+    <input v-bind="inputAttrs" :id="id" class="jn-field__control jn-combobox__input" type="text" role="combobox" aria-expanded="false"
       :aria-controls="`${id}-list`" aria-autocomplete="list" autocomplete="off" :placeholder="placeholder"
       :value.attr="single" :aria-describedby="described" :aria-invalid="error ? 'true' : undefined">
     <div class="jn-combobox__popup" hidden>

@@ -26,6 +26,14 @@ Feature: CommandMenu
     Then "run" is reported with "theme"
     And the dialog is closed
 
+  Scenario: Enter that confirms an input method's characters runs nothing
+    When the app sets "open" to true
+    And I type "theme" into the combobox "Commands"
+    And I press Enter while an input method is composing
+    Then "run" is not reported
+    And the dialog is open
+    And the option "Switch theme" is active
+
   Scenario: Keywords and fuzzy letters match too
     When the app sets "open" to true
     And I type "results" into the combobox "Commands"
@@ -66,3 +74,10 @@ Feature: CommandMenu
     Then the focus is inside the dialog
     When I press Escape
     Then the button "Open" outside it is focused again
+
+  Scenario: Rendered open, it opens at once
+    Given the CommandMenu with:
+      """
+      { "props": { "id": "cmd2", "open": true, "apple": false, "commands": [ { "id": "theme", "label": "Switch theme" } ] } }
+      """
+    Then the dialog is open

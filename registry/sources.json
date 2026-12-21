@@ -1,5 +1,5 @@
 {
-  "$description": "Where rules come from. kind tells how far to trust a source: standard and docs are primary; lexikon entries are checked against primary sources in CodeCaroS/lexikon; product is our own shipped work; lead is a short video that pointed at an idea but was not verified.",
+  "$description": "Where rules come from. kind tells how far to trust a source: standard (laws, W3C) and docs (official documentation, design systems, research groups) are primary; article is a practitioner's article or a summary of other sources; product is our own shipped work; lead is a short video or image that pointed at an idea but was not verified.",
   "unsaid-ui": {
     "kind": "product",
     "title": "unsaid web UI, themes plain and blue (CodeCaroS/unsaid, src/unsaid/static/app.css)",
@@ -9,6 +9,16 @@
     "kind": "docs",
     "title": "impeccable design rules by Paul Bakaus, used for the unsaid UI",
     "url": "https://github.com/pbakaus/impeccable"
+  },
+  "wcag-content-on-hover": {
+    "kind": "standard",
+    "title": "WCAG 2.2, 1.4.13 Content on Hover or Focus",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html"
+  },
+  "wcag-link-purpose": {
+    "kind": "standard",
+    "title": "WCAG 2.2, 2.4.4 Link Purpose (In Context)",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html"
   },
   "wcag-contrast": {
     "kind": "standard",
@@ -80,11 +90,6 @@
     "title": "WCAG 2.2 SC 2.5.8 Target Size (Minimum), 24 by 24 CSS px",
     "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html"
   },
-  "wcag-focus": {
-    "kind": "standard",
-    "title": "WCAG 2.2 SC 2.4.7 Focus Visible",
-    "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html"
-  },
   "wcag-motion": {
     "kind": "standard",
     "title": "WCAG 2.2 SC 2.3.3 Animation from Interactions",
@@ -150,41 +155,6 @@
     "title": "Material Design 3: Navigation rail",
     "url": "https://m3.material.io/components/navigation-rail/overview"
   },
-  "lexikon-hold-to-confirm": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Hold-to-Confirm, after Baymard Institute",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Hold-to-Confirm.md"
-  },
-  "lexikon-thumb-zone": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Daumenzone (thumb zone), after Steven Hoober",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Daumenzone.md"
-  },
-  "lexikon-navigation-rail": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Navigation Rail, after Android Developers and Nielsen Norman Group",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Navigation%20Rail.md"
-  },
-  "lexikon-infinite-scroll": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Infinite Scroll, after Nielsen Norman Group and the WAI-ARIA feed pattern",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Infinite%20Scroll.md"
-  },
-  "lexikon-offset-pagination": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Offset-Pagination",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/API%20und%20Kommunikation/Offset-Pagination.md"
-  },
-  "lexikon-prefetching": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Prefetching",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/Web-Plattform/Prefetching.md"
-  },
-  "lexikon-hit-slop": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Hit Slop",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Hit%20Slop.md"
-  },
   "lead-button-rules": {
     "kind": "lead",
     "title": "Video: six rules for buttons (44 px, label names the action, one primary, keep width while loading, keep focus ring, disabled with a reason)",
@@ -230,60 +200,10 @@
     "title": "WAI-ARIA Authoring Practices: Feed pattern",
     "url": "https://www.w3.org/WAI/ARIA/apg/patterns/feed/"
   },
-  "lexikon-ai-slop": {
-    "kind": "lexikon",
-    "title": "Lexikon entry KI-Design-Slop - 20 Erkennungsmerkmale (an opinion list from a screenshot, author unknown; it names the indicators without reasons)",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/KI-Design-Slop%20-%2020%20Erkennungsmerkmale.md"
-  },
   "lead-lint-rules": {
     "kind": "lead",
     "title": "Video: Lauren Tan, \"All Code is Slop Except Mine\": encode agent corrections as lint rules, because agents copy what they see in the code",
     "url": "https://vm.tiktok.com/YGWae45Vf/"
-  },
-  "lexikon-press-feedback": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Press Feedback, after Emil Kowalski and Chrome for Developers",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Press%20Feedback.md"
-  },
-  "lexikon-scale-from-097": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Scale from 0.97, after Emil Kowalski and Chrome for Developers",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Scale%20from%200.97.md"
-  },
-  "lexikon-transform-not-left": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Transform statt left (transform instead of left), after web.dev",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Transform%20statt%20left.md"
-  },
-  "lexikon-interruptible": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Interruptible Animations",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Interruptible%20Animations.md"
-  },
-  "lexikon-instant-theme-switch": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Instant Theme Switch, after next-themes and Material UI",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Instant%20Theme%20Switch.md"
-  },
-  "lexikon-blurred-icon-swaps": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Blurred Icon Swaps",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Blurred%20Icon%20Swaps.md"
-  },
-  "lexikon-directional-slides": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Directional Slides, after Chrome for Developers",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Directional%20Slides.md"
-  },
-  "lexikon-view-transitions": {
-    "kind": "lexikon",
-    "title": "Lexikon entry View Transitions, after MDN",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/Web-Plattform/View%20Transitions.md"
-  },
-  "lexikon-smooth-height": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Smooth Height auto, after MDN",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Smooth%20Height%20auto.md"
   },
   "chrome-natural-interactions": {
     "kind": "docs",
@@ -335,26 +255,6 @@
     "title": "WCAG 2.2 SC 1.1.1 Non-text Content",
     "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html"
   },
-  "lexikon-keyboard": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Tastaturbedienung (keyboard use), after WCAG 2.1.1",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Tastaturbedienung.md"
-  },
-  "lexikon-accessibility": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Barrierefreiheit (accessibility): WCAG, BITV, BFSG",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Barrierefreiheit.md"
-  },
-  "lexikon-alt-text": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Alt-Texte, after WCAG 1.1.1",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Alt-Texte.md"
-  },
-  "lexikon-shortcut-hints": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Shortcut Hints, after Nielsen Norman Group and Primer",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Shortcut%20Hints.md"
-  },
   "primer-keybinding-hint": {
     "kind": "docs",
     "title": "Primer: Keybinding hint (Mod instead of Ctrl or Command, hide unavailable shortcuts)",
@@ -364,16 +264,6 @@
     "kind": "docs",
     "title": "Nielsen Norman Group: UI Accelerators (show shortcuts in tooltips and menus)",
     "url": "https://www.nngroup.com/articles/ui-accelerators/"
-  },
-  "lexikon-confirm-dialog": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Bestätigungsdialog (confirmation dialog), after Nielsen Norman Group and Microsoft",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Best%C3%A4tigungsdialog.md"
-  },
-  "lexikon-modal-dialog": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Modaler Dialog (modal dialog), after Nielsen Norman Group",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Modaler%20Dialog.md"
   },
   "nng-confirmation": {
     "kind": "docs",
@@ -390,20 +280,10 @@
     "title": "Nielsen Norman Group: Modal & Nonmodal Dialogs, when (and when not) to use them",
     "url": "https://www.nngroup.com/articles/modal-nonmodal-dialog/"
   },
-  "lexikon-command-menu": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Command Menu (command palette)",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Command%20Menu.md"
-  },
   "apg-combobox": {
     "kind": "docs",
     "title": "WAI-ARIA Authoring Practices: Combobox pattern (listbox popup, aria-activedescendant)",
     "url": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/"
-  },
-  "lexikon-file-upload": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Datei-Upload (file upload), after MDN, tus, OWASP and Nielsen Norman Group",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Datei-Upload.md"
   },
   "mdn-file-input": {
     "kind": "docs",
@@ -440,20 +320,10 @@
     "title": "Nielsen Norman Group: Skeleton Screens 101 (progress bars for uploads and long waits)",
     "url": "https://www.nngroup.com/articles/skeleton-screens/"
   },
-  "lexikon-tooltip-skip-delay": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Tooltip Skip Delay, after Radix UI",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Tooltip%20Skip%20Delay.md"
-  },
   "radix-tooltip": {
     "kind": "docs",
     "title": "Radix UI: Tooltip (delayDuration 700 ms, skipDelayDuration 300 ms)",
     "url": "https://www.radix-ui.com/primitives/docs/components/tooltip"
-  },
-  "lexikon-toggle-switch": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Toggle Switch, after Nielsen Norman Group",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Toggle%20Switch.md"
   },
   "nng-toggle": {
     "kind": "docs",
@@ -465,125 +335,55 @@
     "title": "WAI-ARIA Authoring Practices: Switch pattern (role=switch, aria-checked)",
     "url": "https://www.w3.org/WAI/ARIA/apg/patterns/switch/"
   },
-  "lexikon-empty-state": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Empty State, after Nielsen Norman Group",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Empty%20State.md"
-  },
   "nng-empty-state": {
     "kind": "docs",
     "title": "Nielsen Norman Group: Designing Empty States in Complex Applications: 3 Guidelines",
     "url": "https://www.nngroup.com/articles/empty-state-interface-design/"
-  },
-  "lexikon-cursor-pagination": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Cursor-Pagination (keyset pagination), after Markus Winand",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/API%20und%20Kommunikation/Cursor-Pagination.md"
   },
   "winand-no-offset": {
     "kind": "docs",
     "title": "Markus Winand: We need tool support for keyset pagination (use-the-index-luke.com/no-offset)",
     "url": "https://use-the-index-luke.com/no-offset"
   },
-  "lexikon-bottom-sheet": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Bottom Sheet, after Nielsen Norman Group",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Bottom%20Sheet.md"
-  },
   "nng-bottom-sheet": {
     "kind": "docs",
     "title": "Nielsen Norman Group: Bottom Sheets, Definition and UX Guidelines",
     "url": "https://www.nngroup.com/articles/bottom-sheet/"
-  },
-  "lexikon-swipe-sheets": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Swipe-to-dismiss Sheets, after Apple HIG and Nielsen Norman Group",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Swipe-to-dismiss%20Sheets.md"
   },
   "apple-hig-sheets": {
     "kind": "docs",
     "title": "Apple Human Interface Guidelines: Sheets (detents, grabber, swipe down to dismiss)",
     "url": "https://developer.apple.com/design/human-interface-guidelines/sheets"
   },
-  "lexikon-rubber-banding": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Rubber Banding, after WebKit and Kivy",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Rubber%20Banding.md"
-  },
   "kivy-damped-scroll": {
     "kind": "docs",
     "title": "Kivy: Damped scroll effect (coefficient 0.55, critically damped spring)",
     "url": "https://kivy.org/doc/master/api-kivy.effects.dampedscroll.html"
-  },
-  "lexikon-velocity-springs": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Velocity Springs",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Velocity%20Springs.md"
-  },
-  "lexikon-predictive-back": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Predictive Back, after Android Developers",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Predictive%20Back.md"
-  },
-  "lexikon-optimistic-updates": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Optimistic Updates, after TanStack Query",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Optimistic%20Updates.md"
   },
   "tanstack-optimistic": {
     "kind": "docs",
     "title": "TanStack Query: Optimistic Updates (via the UI or via the cache, rollback, refetch)",
     "url": "https://tanstack.com/query/latest/docs/framework/react/guides/optimistic-updates"
   },
-  "lexikon-input-validation": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Eingabevalidierung (input validation), after OWASP",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/Sicherheit/Eingabevalidierung.md"
-  },
   "owasp-input-validation": {
     "kind": "docs",
     "title": "OWASP: Input Validation Cheat Sheet",
     "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
-  },
-  "lexikon-shake-on-error": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Shake on Error",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Shake%20on%20Error.md"
-  },
-  "lexikon-login-limit": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Limit für Fehlversuche (failed attempts limit), after OWASP and NIST",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/Sicherheit/Limit%20f%C3%BCr%20Fehlversuche.md"
   },
   "owasp-authentication": {
     "kind": "docs",
     "title": "OWASP: Authentication Cheat Sheet (account lockout, throttling, generic errors)",
     "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
   },
-  "lexikon-otp-autofill": {
-    "kind": "lexikon",
-    "title": "Lexikon entry One-Time-Code Autofill, after web.dev",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/Sicherheit/One-Time-Code%20Autofill.md"
-  },
   "webdev-sms-otp": {
     "kind": "docs",
     "title": "web.dev: SMS OTP form best practices",
     "url": "https://web.dev/articles/sms-otp-form"
   },
-  "lexikon-consent-forms": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Einwilligung in Formularen (consent in forms), after UWG § 7 and GDPR Art. 17",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/Recht%20und%20Datenschutz/Einwilligung%20in%20Formularen.md"
-  },
   "uwg-7": {
     "kind": "standard",
     "title": "German Unfair Competition Act (UWG) § 7: unsolicited advertising",
     "url": "https://www.gesetze-im-internet.de/uwg_2004/__7.html"
-  },
-  "lexikon-dark-mode-depth": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Dark Mode Depth, after Material Design and Atlassian",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Dark%20Mode%20Depth.md"
   },
   "material-dark-theme": {
     "kind": "docs",
@@ -595,21 +395,6 @@
     "title": "Atlassian Design: Elevation",
     "url": "https://atlassian.design/foundations/elevation"
   },
-  "lexikon-alpha-borders": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Alpha Borders",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Alpha%20Borders.md"
-  },
-  "lexikon-concentric-radius": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Concentric Radius",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Concentric%20Radius.md"
-  },
-  "lexikon-masked-edges": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Masked Edges, after MDN",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Masked%20Edges.md"
-  },
   "mdn-mask-image": {
     "kind": "docs",
     "title": "MDN: mask-image",
@@ -619,11 +404,6 @@
     "kind": "docs",
     "title": "MDN: CSS scroll-driven animations",
     "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations"
-  },
-  "lexikon-responsive": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Responsive Webdesign",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/Web-Plattform/Responsive%20Webdesign.md"
   },
   "android-window-size-classes": {
     "kind": "docs",
@@ -635,40 +415,20 @@
     "title": "Android Developers: Layouts and navigation patterns (adaptive navigation)",
     "url": "https://developer.android.com/design/ui/mobile/guides/layout-and-content/layout-and-nav-patterns"
   },
-  "lexikon-dynamic-viewport": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Dynamic Viewport",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/Web-Plattform/Dynamic%20Viewport.md"
-  },
   "mdn-viewport-units": {
     "kind": "docs",
     "title": "MDN: <length>, viewport units svh, lvh, dvh",
     "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/length"
-  },
-  "lexikon-safe-area": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Safe Area Insets",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/Web-Plattform/Safe%20Area%20Insets.md"
   },
   "mdn-env": {
     "kind": "docs",
     "title": "MDN: env() and safe-area-inset-*",
     "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/env"
   },
-  "lexikon-overscroll": {
-    "kind": "lexikon",
-    "title": "Lexikon entry overscroll-behavior",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/overscroll-behavior.md"
-  },
   "mdn-overscroll": {
     "kind": "docs",
     "title": "MDN: overscroll-behavior",
     "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overscroll-behavior"
-  },
-  "lexikon-web-typography": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Web-Typografie, after WCAG 2.2 and MDN",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Web-Typografie.md"
   },
   "wcag-resize-text": {
     "kind": "standard",
@@ -685,40 +445,20 @@
     "title": "WCAG 2.2, 1.4.8 Visual Presentation (AAA)",
     "url": "https://www.w3.org/TR/WCAG22/#visual-presentation"
   },
-  "lexikon-balanced-headlines": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Balanced Headlines",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Balanced%20Headlines.md"
-  },
   "mdn-text-wrap-style": {
     "kind": "docs",
     "title": "MDN: text-wrap-style (balance, pretty)",
     "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/text-wrap-style"
-  },
-  "lexikon-tabular-numbers": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Tabular Numbers",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Tabular%20Numbers.md"
   },
   "mdn-font-variant-numeric": {
     "kind": "docs",
     "title": "MDN: font-variant-numeric",
     "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-numeric"
   },
-  "lexikon-icon-stroke": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Icon-Strichstärke",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Icon-Strichst%C3%A4rke.md"
-  },
   "gitlab-icons-lighten": {
     "kind": "docs",
     "title": "GitLab Blog: Hey icons, lighten up (1.5px strokes next to 16px regular text)",
     "url": "https://about.gitlab.com/blog/hey-icons-lighten-up/"
-  },
-  "lexikon-breadcrumbs": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Breadcrumbs, after Nielsen Norman Group",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Breadcrumbs.md"
   },
   "nng-breadcrumbs": {
     "kind": "docs",
@@ -730,11 +470,6 @@
     "title": "WAI-ARIA Authoring Practices: Breadcrumb pattern",
     "url": "https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/"
   },
-  "lexikon-hamburger": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Hamburger-Menü, after Nielsen Norman Group",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Hamburger-Men%C3%BC.md"
-  },
   "nng-hamburger": {
     "kind": "docs",
     "title": "Nielsen Norman Group: Hamburger Menus and Hidden Navigation Hurt UX Metrics (2016)",
@@ -745,30 +480,15 @@
     "title": "Nielsen Norman Group: How to Make Navigation (Even a Hamburger) Discoverable on Mobile (2016)",
     "url": "https://www.nngroup.com/articles/find-navigation-mobile-even-hamburger/"
   },
-  "lexikon-mega-menu": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Mega-Menü, after Nielsen Norman Group",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Mega-Men%C3%BC.md"
-  },
   "nng-mega-menu": {
     "kind": "docs",
     "title": "Nielsen Norman Group: Mega Menus Work Well for Site Navigation (2017)",
     "url": "https://www.nngroup.com/articles/mega-menus-work-well/"
   },
-  "lexikon-footer": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Footer, after Nielsen Norman Group",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Footer.md"
-  },
   "nng-footers": {
     "kind": "docs",
     "title": "Nielsen Norman Group: Footers 101, Design Patterns and When to Use Each (2019)",
     "url": "https://www.nngroup.com/articles/footers/"
-  },
-  "lexikon-undo-toasts": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Undo Toasts",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Undo%20Toasts.md"
   },
   "ala-never-warning": {
     "kind": "docs",
@@ -785,25 +505,10 @@
     "title": "WCAG 2.2, 4.1.3 Status Messages (AA)",
     "url": "https://www.w3.org/TR/WCAG22/#status-messages"
   },
-  "lexikon-skeleton": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Skeleton Loaders, after Nielsen Norman Group",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Skeleton%20Loaders.md"
-  },
-  "lexikon-blurhash": {
-    "kind": "lexikon",
-    "title": "Lexikon entry BlurHash",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/BlurHash.md"
-  },
   "blurhash": {
     "kind": "docs",
     "title": "woltapp/blurhash: compact image placeholders",
     "url": "https://github.com/woltapp/blurhash"
-  },
-  "lexikon-date-picker": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Date Picker, after MDN and WAI-ARIA APG",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Date%20Picker.md"
   },
   "mdn-input-date": {
     "kind": "docs",
@@ -820,20 +525,10 @@
     "title": "OWASP Top 10:2025",
     "url": "https://top10.owasp.org/2025/"
   },
-  "lexikon-xss": {
-    "kind": "lexikon",
-    "title": "Lexikon entry XSS, after the OWASP cheat sheet",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/Sicherheit/XSS.md"
-  },
   "owasp-xss": {
     "kind": "docs",
     "title": "OWASP Cheat Sheet Series: Cross Site Scripting Prevention",
     "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"
-  },
-  "lexikon-csp": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Content Security Policy, after MDN",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/Sicherheit/Content%20Security%20Policy.md"
   },
   "mdn-csp": {
     "kind": "docs",
@@ -845,25 +540,10 @@
     "title": "MDN: attr() with type()",
     "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/attr"
   },
-  "lexikon-exposed-uploads": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Exposed Uploads, after the OWASP File Upload cheat sheet",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/Sicherheit/Exposed%20Uploads.md"
-  },
-  "lexikon-package-manager": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Package Manager",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/Sicherheit/Package%20Manager.md"
-  },
   "owasp-dependencies": {
     "kind": "docs",
     "title": "OWASP Cheat Sheet Series: Vulnerable Dependency Management",
     "url": "https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html"
-  },
-  "lexikon-secrets": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Secrets-Management",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/Sicherheit/Secrets-Management.md"
   },
   "github-actions-hardening": {
     "kind": "docs",
@@ -885,20 +565,10 @@
     "title": "WHATWG URL Standard: the parser strips leading C0 controls and spaces and removes tabs and newlines",
     "url": "https://url.spec.whatwg.org/#concept-basic-url-parser"
   },
-  "lexikon-dark-patterns": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Dark Patterns",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/Recht%20und%20Datenschutz/Dark%20Patterns.md"
-  },
   "dsa-art25": {
     "kind": "standard",
     "title": "Digital Services Act, Regulation (EU) 2022/2065, Art. 25 Online interface design and organisation",
     "url": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj"
-  },
-  "lexikon-cookie-banner": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Cookie-Banner und Tracking",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/Recht%20und%20Datenschutz/Cookie-Banner%20und%20Tracking.md"
   },
   "tdddg-25": {
     "kind": "standard",
@@ -915,20 +585,10 @@
     "title": "CJEU C-673/17 Planet49 (2019): pre-ticked boxes are no valid consent",
     "url": "https://curia.europa.eu/juris/liste.jsf?num=C-673/17"
   },
-  "lexikon-accordion": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Akkordeon, after Nielsen Norman Group",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Akkordeon.md"
-  },
   "nng-accordions": {
     "kind": "docs",
     "title": "Nielsen Norman Group: Accordions on Desktop, When and How to Use (2023)",
     "url": "https://www.nngroup.com/articles/accordions-on-desktop/"
-  },
-  "lexikon-carousel": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Karussell, after Nielsen Norman Group",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Karussell.md"
   },
   "nng-carousels": {
     "kind": "docs",
@@ -940,11 +600,6 @@
     "title": "WCAG 2.2, 2.2.2 Pause, Stop, Hide (A)",
     "url": "https://www.w3.org/TR/WCAG22/#pause-stop-hide"
   },
-  "lexikon-drawer": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Drawer, after Android Developers",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Drawer.md"
-  },
   "android-navigation-drawer": {
     "kind": "docs",
     "title": "Android Developers: Navigation drawer (Jetpack Compose)",
@@ -955,11 +610,6 @@
     "title": "MDN: <dialog> closedby attribute",
     "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog#closedby"
   },
-  "lexikon-popover": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Popover, after MDN",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Popover.md"
-  },
   "mdn-popover-api": {
     "kind": "docs",
     "title": "MDN: Using the Popover API",
@@ -969,11 +619,6 @@
     "kind": "docs",
     "title": "MDN: Using CSS anchor positioning",
     "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_anchor_positioning/Using"
-  },
-  "lexikon-badges": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Badges, after Android Developers",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Badges.md"
   },
   "android-badges": {
     "kind": "docs",
@@ -1015,11 +660,6 @@
     "title": "Adrian Roselli: Block Links, Cards, Clickable Regions, Rows, Etc.",
     "url": "https://adrianroselli.com/2020/02/block-links-cards-clickable-regions-etc.html"
   },
-  "lexikon-chips": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Chips, after Android Developers",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Chips.md"
-  },
   "android-chip": {
     "kind": "docs",
     "title": "Android Developers: Chip (Jetpack Compose)",
@@ -1045,11 +685,6 @@
     "title": "WCAG 2.2 SC 2.4.6 Headings and Labels",
     "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html"
   },
-  "lexikon-stepper": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Stepper, after Nielsen Norman Group",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Stepper.md"
-  },
   "nng-wizards": {
     "kind": "docs",
     "title": "Nielsen Norman Group: Wizards, Definition and Design Recommendations",
@@ -1059,11 +694,6 @@
     "kind": "standard",
     "title": "WAI-ARIA 1.2: aria-current (state) with the value step",
     "url": "https://www.w3.org/TR/wai-aria-1.2/#aria-current"
-  },
-  "lexikon-range-slider": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Range Slider, after the WAI-ARIA APG slider patterns",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Range%20Slider.md"
   },
   "apg-slider": {
     "kind": "standard",
@@ -1125,14 +755,293 @@
     "title": "Nielsen Norman Group: Contextual Menus, guidelines",
     "url": "https://www.nngroup.com/articles/contextual-menus-guidelines/"
   },
-  "lexikon-dropdown": {
-    "kind": "lexikon",
-    "title": "Lexikon entry Dropdown, after Nielsen Norman Group",
-    "url": "https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Dropdown.md"
-  },
   "apg-combobox-autocomplete": {
     "kind": "standard",
     "title": "WAI-ARIA Authoring Practices: Editable Combobox With List Autocomplete example",
     "url": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-autocomplete-list/"
+  },
+  "baymard-accidental-taps": {
+    "kind": "docs",
+    "title": "Baymard Institute: 3 Strategies for Handling Accidental Taps on Touch Devices (2017)",
+    "url": "https://baymard.com/research-articles/handling-accidental-taps-on-touch-devices"
+  },
+  "motion-hold-to-confirm": {
+    "kind": "docs",
+    "title": "Motion: Hold to confirm (JavaScript example and tutorial)",
+    "url": "https://motion.dev/tutorials/js-hold-to-confirm"
+  },
+  "hoober-2013": {
+    "kind": "docs",
+    "title": "Steven Hoober, UXmatters: How Do Users Really Hold Mobile Devices? (2013, field study of 1,333 people)",
+    "url": "https://www.uxmatters.com/mt/archives/2013/02/how-do-users-really-hold-mobile-devices.php"
+  },
+  "hoober-2017": {
+    "kind": "docs",
+    "title": "Steven Hoober, UXmatters: Design for Fingers, Touch, and People, Part 3 (2017)",
+    "url": "https://www.uxmatters.com/mt/archives/2017/07/design-for-fingers-touch-and-people-part-3.php"
+  },
+  "smashing-thumb-zone": {
+    "kind": "article",
+    "title": "Samantha Ingram, Smashing Magazine: The Thumb Zone: Designing For Mobile Users (2016)",
+    "url": "https://www.smashingmagazine.com/2016/09/the-thumb-zone-designing-for-mobile-users/"
+  },
+  "smashing-one-hand": {
+    "kind": "article",
+    "title": "Maitrik Kataria, Smashing Magazine: How To Design Mobile Apps For One-Hand Usage (2020)",
+    "url": "https://www.smashingmagazine.com/2020/02/design-mobile-apps-one-hand-usage/"
+  },
+  "android-nav-rail": {
+    "kind": "docs",
+    "title": "Android Developers: Navigation rail (Jetpack Compose)",
+    "url": "https://developer.android.com/develop/ui/compose/components/navigation-rail"
+  },
+  "nng-desktop-nav": {
+    "kind": "docs",
+    "title": "Nielsen Norman Group: Beyond the Hamburger: How to Make Navigation Discoverable on Desktops (2016)",
+    "url": "https://www.nngroup.com/articles/find-navigation-desktop-not-hamburger/"
+  },
+  "nng-infinite-scroll": {
+    "kind": "docs",
+    "title": "Nielsen Norman Group: Infinite Scrolling Is Not for Every Website (2014)",
+    "url": "https://www.nngroup.com/articles/infinite-scrolling/"
+  },
+  "mdn-intersection-observer": {
+    "kind": "docs",
+    "title": "MDN: Intersection Observer API (rootMargin, infinite scrolling)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API"
+  },
+  "tanstack-prefetching": {
+    "kind": "docs",
+    "title": "TanStack Query: Prefetching",
+    "url": "https://tanstack.com/query/latest/docs/framework/react/guides/prefetching"
+  },
+  "rn-pressable": {
+    "kind": "docs",
+    "title": "React Native: Pressable (hitSlop, pressRetentionOffset)",
+    "url": "https://reactnative.dev/docs/pressable"
+  },
+  "ai-slop-list": {
+    "kind": "lead",
+    "title": "\"20 AI Design Slop Indicators (in under 30 seconds)\": an opinion list shared as an image, author unknown, no reasons given"
+  },
+  "kowalski-animation-tips": {
+    "kind": "article",
+    "title": "Emil Kowalski: 7 practical animation tips (scale on press, never from scale 0)",
+    "url": "https://emilkowal.ski/ui/7-practical-animation-tips"
+  },
+  "next-themes": {
+    "kind": "docs",
+    "title": "next-themes README: disableTransitionOnChange",
+    "url": "https://unpkg.com/next-themes@0.4.6/README.md"
+  },
+  "mui-css-vars": {
+    "kind": "docs",
+    "title": "Material UI: CSS theme variables, configuration (disableTransitionOnChange)",
+    "url": "https://mui.com/material-ui/customization/css-theme-variables/configuration/"
+  },
+  "krehel-animating-icons": {
+    "kind": "article",
+    "title": "Jakub Krehel: Animating icons (opacity, scale and blur together)",
+    "url": "https://jakub.kr/components/animating-icons"
+  },
+  "chrome-animated-blur": {
+    "kind": "docs",
+    "title": "Chrome for Developers: Animating a blur",
+    "url": "https://developer.chrome.com/blog/animated-blur/"
+  },
+  "nng-dropdowns": {
+    "kind": "docs",
+    "title": "Nielsen Norman Group: Dropdowns: Design Guidelines (2017)",
+    "url": "https://www.nngroup.com/articles/drop-down-menus/"
+  },
+  "nng-checkboxes": {
+    "kind": "docs",
+    "title": "Nielsen Norman Group: Checkboxes: Design Guidelines (2024)",
+    "url": "https://www.nngroup.com/articles/checkboxes-design-guidelines/"
+  },
+  "wikipedia-command-palette": {
+    "kind": "article",
+    "title": "Wikipedia: Command palette",
+    "url": "https://en.wikipedia.org/wiki/Command_palette"
+  },
+  "lfdi-bw-cookies": {
+    "kind": "docs",
+    "title": "Data protection authority Baden-Württemberg: Zum Einsatz von Cookies und Cookie-Bannern (2019)",
+    "url": "https://www.baden-wuerttemberg.datenschutz.de/wp-content/uploads/2019/10/Zum-Einsatz-von-Cookies-und-Cookie-Bannern.pdf"
+  },
+  "cnil-google-2022": {
+    "kind": "article",
+    "title": "TechCrunch: France spanks Google, Facebook over cookie consent dark patterns (CNIL fines, January 2022)",
+    "url": "https://techcrunch.com/2022/01/06/cnil-facebook-google-cookie-consent-eprivacy-breaches/"
+  },
+  "dsk-webtracking": {
+    "kind": "article",
+    "title": "Dr. Datenschutz: Aufsichtsbehörden: konkrete Vorgaben zu Webtracking (DSK guidance for telemedia, 2021)",
+    "url": "https://www.dr-datenschutz.de/aufsichtsbehoerden-konkrete-vorgaben-zu-webtracking/"
+  },
+  "taylorwessing-dark-patterns": {
+    "kind": "article",
+    "title": "Taylor Wessing: What is a dark pattern? (Art. 25 DSA, examples)",
+    "url": "https://www.taylorwessing.com/de/insights-and-events/insights/2022/12/what-is-a-dark-pattern"
+  },
+  "nng-error-messages": {
+    "kind": "docs",
+    "title": "Nielsen Norman Group: Error-Message Guidelines (2023)",
+    "url": "https://www.nngroup.com/articles/error-message-guidelines/"
+  },
+  "primer-shortcuts": {
+    "kind": "docs",
+    "title": "Primer: Keyboard shortcuts (accessibility pattern)",
+    "url": "https://primer.style/accessibility/patterns/keyboard-shortcuts"
+  },
+  "dynatrace-shortcuts": {
+    "kind": "docs",
+    "title": "Dynatrace Developer: Plan keyboard shortcuts (shortcuts right-aligned in menus, in focus tooltips)",
+    "url": "https://developer.dynatrace.com/develop/keyboard-shortcuts/plan-keyboard-shortcuts/"
+  },
+  "cognite-kbd": {
+    "kind": "docs",
+    "title": "Cognite Aura design system: Kbd (never the only way, no clashes)",
+    "url": "https://docs.cognite.com/aura-design-system/primitives/kbd"
+  },
+  "undo-soft-delete": {
+    "kind": "article",
+    "title": "137 Foundry, DEV Community: Confirmation dialogs, undo windows and soft delete patterns",
+    "url": "https://dev.to/137foundry/how-to-choose-between-confirmation-dialogs-undo-windows-and-soft-delete-patterns-1opj"
+  },
+  "wai-eval-tools": {
+    "kind": "standard",
+    "title": "W3C WAI: Selecting Web Accessibility Evaluation Tools (tools cannot check every criterion)",
+    "url": "https://www.w3.org/WAI/test-evaluate/tools/selecting/"
+  },
+  "eu-2016-2102": {
+    "kind": "standard",
+    "title": "Directive (EU) 2016/2102 on the accessibility of public sector websites and apps",
+    "url": "https://eur-lex.europa.eu/eli/dir/2016/2102/oj"
+  },
+  "bfsg": {
+    "kind": "standard",
+    "title": "Barrierefreiheitsstärkungsgesetz (BFSG), Germany, applies from 28 June 2025",
+    "url": "https://www.gesetze-im-internet.de/bfsg/"
+  },
+  "hobday-alpha-border": {
+    "kind": "article",
+    "title": "Anthony Hobday: Semi-transparent border as element contrast helper",
+    "url": "https://anthonyhobday.com/sideprojects/visualtechniques/techniques/borders/semi-transparent-border-as-element-contrast-helper"
+  },
+  "mdn-background-clip": {
+    "kind": "docs",
+    "title": "MDN: background-clip",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/background-clip"
+  },
+  "cloudfour-nested-radius": {
+    "kind": "article",
+    "title": "Cloud Four: The math behind nesting rounded corners",
+    "url": "https://cloudfour.com/thinks/the-math-behind-nesting-rounded-corners/"
+  },
+  "krehel-concentric": {
+    "kind": "article",
+    "title": "Jakub Krehel: Concentric border radius",
+    "url": "https://jakub.kr/work/concentric-border-radius"
+  },
+  "lucide-stroke": {
+    "kind": "docs",
+    "title": "Lucide: Stroke width (one width across the set)",
+    "url": "https://lucide.dev/guide/react-native/basics/stroke-width"
+  },
+  "mdn-vector-effect": {
+    "kind": "docs",
+    "title": "MDN: vector-effect (non-scaling-stroke)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/vector-effect"
+  },
+  "mdn-nosniff": {
+    "kind": "docs",
+    "title": "MDN: X-Content-Type-Options",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options"
+  },
+  "owasp-secrets": {
+    "kind": "docs",
+    "title": "OWASP Cheat Sheet Series: Secrets Management",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+  },
+  "marcotte-rwd": {
+    "kind": "article",
+    "title": "Ethan Marcotte, A List Apart: Responsive Web Design (2010)",
+    "url": "https://alistapart.com/article/responsive-web-design/"
+  },
+  "shake-motion-forms": {
+    "kind": "article",
+    "title": "Skill-Wiki: Motion in forms (shake adds to the error text, only the field, not while typing; secondary)",
+    "url": "https://skill-wiki.github.io/atom/frontend-design/pattern-motion-forms"
+  },
+  "shake-gallery": {
+    "kind": "article",
+    "title": "Animation Gallery: Error shake feedback (once, with aria-invalid, a static alternative)",
+    "url": "https://animation-gallery.pages.dev/animations/error-shake-feedback/"
+  },
+  "android-predictive-back": {
+    "kind": "docs",
+    "title": "Android Developers: Predictive back gesture",
+    "url": "https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture"
+  },
+  "w3c-uievents-composition": {
+    "kind": "standard",
+    "title": "W3C UI Events: key events during composition (keydown carries isComposing, also for the key that ends it)",
+    "url": "https://w3c.github.io/uievents/#events-composition-key-events"
+  },
+  "mdn-iscomposing": {
+    "kind": "docs",
+    "title": "MDN: KeyboardEvent: isComposing property",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/isComposing"
+  },
+  "govuk-error-summary": {
+    "kind": "docs",
+    "title": "GOV.UK Design System: Error summary (focus, heading, one link per error, placement, same text as the field)",
+    "url": "https://design-system.service.gov.uk/components/error-summary/"
+  },
+  "govuk-validation": {
+    "kind": "docs",
+    "title": "GOV.UK Design System: Recover from validation errors (when to validate, keep answers, \"Error:\" in the title, turn off HTML5 validation)",
+    "url": "https://design-system.service.gov.uk/patterns/validation/"
+  },
+  "govuk-error-message": {
+    "kind": "docs",
+    "title": "GOV.UK Design System: Error message (wording, words from the label, hidden \"Error:\" prefix)",
+    "url": "https://design-system.service.gov.uk/components/error-message/"
+  },
+  "css-transitions-reversing": {
+    "kind": "standard",
+    "title": "W3C CSS Transitions Level 1: Faster reversing of interrupted transitions",
+    "url": "https://www.w3.org/TR/css-transitions-1/#reversing"
+  },
+  "govuk-text-input": {
+    "kind": "docs",
+    "title": "GOV.UK Design System: Text input (appropriately-sized inputs, fixed widths in characters)",
+    "url": "https://design-system.service.gov.uk/components/text-input/"
+  },
+  "baymard-field-width": {
+    "kind": "article",
+    "title": "Baymard Institute: Form field usability, matching user expectations (field width as a hint to the expected input)",
+    "url": "https://baymard.com/blog/form-field-usability-matching-user-expectations"
+  },
+  "apg-radio": {
+    "kind": "standard",
+    "title": "WAI-ARIA Authoring Practices: Radio Group pattern (Tab to the checked radio, arrow keys move and select)",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/radio/"
+  },
+  "govuk-radios": {
+    "kind": "docs",
+    "title": "GOV.UK Design System: Radios (legend as the question, hint and error under the legend, vertical by default)",
+    "url": "https://design-system.service.gov.uk/components/radios/"
+  },
+  "apg-tabs": {
+    "kind": "standard",
+    "title": "WAI-ARIA Authoring Practices: Tabs pattern (tablist, tab, tabpanel, roving tabindex, automatic or manual activation)",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/"
+  },
+  "nng-tabs": {
+    "kind": "docs",
+    "title": "Nielsen Norman Group: Tabs, Used Right (switching views of related content, not for steps or navigation)",
+    "url": "https://www.nngroup.com/articles/tabs-used-right/"
   }
 }

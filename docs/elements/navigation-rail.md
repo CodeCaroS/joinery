@@ -8,9 +8,9 @@ Top-level navigation as a narrow column at the edge with three to seven destinat
 
 ## Rules
 
-- Three to seven top-level destinations, reachable from everywhere in the app. ([lexikon-navigation-rail](#source-lexikon-navigation-rail), [material-nav-rail](#source-material-nav-rail))
-- Pick the layout by window size: bottom bar (three to five items) on small screens, rail on large ones. ([lexikon-navigation-rail](#source-lexikon-navigation-rail))
-- On the desktop keep navigation visible instead of behind a hamburger icon; hidden navigation is used far less. ([lexikon-navigation-rail](#source-lexikon-navigation-rail))
+- Three to seven top-level destinations, reachable from everywhere in the app. ([material-nav-rail](#source-material-nav-rail), [android-nav-rail](#source-android-nav-rail))
+- Pick the layout by window size: bottom bar (three to five items) on small screens, rail on large ones. ([android-layout-nav](#source-android-layout-nav))
+- On the desktop keep navigation visible instead of behind a hamburger icon; hidden navigation is used far less. ([nng-desktop-nav](#source-nng-desktop-nav))
 - Shrink a sidebar to a rail before hiding it; at most two levels. ([lead-sidebar](#source-lead-sidebar))
 
 ## Relations
@@ -20,6 +20,8 @@ Top-level navigation as a narrow column at the edge with three to seven destinat
 
 ## Sources
 
-- <a id="source-lexikon-navigation-rail"></a>**lexikon-navigation-rail** (lexikon): [Lexikon entry Navigation Rail, after Android Developers and Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Navigation%20Rail.md)
 - <a id="source-material-nav-rail"></a>**material-nav-rail** (docs): [Material Design 3: Navigation rail](https://m3.material.io/components/navigation-rail/overview)
+- <a id="source-android-nav-rail"></a>**android-nav-rail** (docs): [Android Developers: Navigation rail (Jetpack Compose)](https://developer.android.com/develop/ui/compose/components/navigation-rail)
+- <a id="source-android-layout-nav"></a>**android-layout-nav** (docs): [Android Developers: Layouts and navigation patterns (adaptive navigation)](https://developer.android.com/design/ui/mobile/guides/layout-and-content/layout-and-nav-patterns)
+- <a id="source-nng-desktop-nav"></a>**nng-desktop-nav** (docs): [Nielsen Norman Group: Beyond the Hamburger: How to Make Navigation Discoverable on Desktops (2016)](https://www.nngroup.com/articles/find-navigation-desktop-not-hamburger/)
 - <a id="source-lead-sidebar"></a>**lead-sidebar** (lead): [Video: build a sidebar right (two levels, shrink to a rail first, second signal for the active item)](https://vm.tiktok.com/YGWnxQN6p/)

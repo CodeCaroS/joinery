@@ -31,7 +31,7 @@ function pick(part) {
 </script>
 
 <template>
-  <div class="jn-theme-switch">
+  <div class="jn-theme-switch" :data-storage-key="storageKey !== STORAGE_KEY ? storageKey : undefined">
     <SegmentedControl :label="text.scheme" :options="schemes" :model-value="choice.scheme" @update:model-value="scheme => pick({ scheme })" />
     <SegmentedControl v-if="themes.length > 1" :label="text.theme" :options="themes" :model-value="choice.theme" @update:model-value="theme => pick({ theme })" />
   </div>

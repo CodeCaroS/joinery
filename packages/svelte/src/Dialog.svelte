@@ -10,7 +10,7 @@
   });
 </script>
 
-<dialog {...rest} bind:this={el} {id} class={["jn-dialog", className]} aria-labelledby="{id}-title"
+<dialog {...rest} bind:this={el} {id} class={["jn-dialog", className]} aria-labelledby="{id}-title" data-open={open ? "" : undefined}
   onclose={() => onclose?.()}>
   <h2 class="jn-dialog__title" id="{id}-title">{title}</h2>
   <div class="jn-dialog__body">{@render children?.()}</div>

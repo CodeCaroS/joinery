@@ -1,8 +1,8 @@
 {#- Popover: a button and a non-modal layer on the native Popover API; the browser opens, closes and
-    returns focus without any script. joinery.js adds "open" for the app and the joinery:close event; open=true opens it once joinery.js runs. -#}
+    returns focus without any script. joinery.js adds "open" for the app and the joinery:close event. -#}
 {%- macro Popover(id, label, open=false, variant="secondary", class_=none) -%}
-<div{{ jn_attrs(kwargs, {"class": jn_cx("jn-popover", class_)}) }}>
+<div{{ jn_attrs(kwargs, {"class": jn_cx("jn-popover", class_), "data-open": "" if open else none}) }}>
 <button type="button" class="jn-button jn-button--{{ variant }} jn-popover__trigger" popovertarget="{{ id }}"><span class="jn-button__label">{{ label }}</span></button>
-<div{{ jn_attrs({"id": id, "class": "jn-popover__panel", "popover": "auto", "data-open": open}) }}>{{ caller() if caller else "" }}</div>
+<div id="{{ id }}" class="jn-popover__panel" popover="auto">{{ caller() if caller else "" }}</div>
 </div>
 {%- endmacro %}

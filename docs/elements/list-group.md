@@ -2,7 +2,7 @@
 
 # ListGroup
 
-Component · stable · id `list-group`
+Component · [stable](../README.md#status) · id `list-group`
 
 A heading with the number of items, the rows under it, and a link to all of them when only some are shown.
 
@@ -13,6 +13,20 @@ Long lists split by state or date (running, waiting, done), where each part need
 ## When not to use
 
 A short list of one kind: the rows alone are enough.
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Waiting, partly shown
+
+```json
+{"props":{"title":"Waiting","count":24,"moreHref":"/queue?state=waiting"}}
+```
+
+```html
+<section class="jn-group"><h2 class="jn-group__title">Waiting <span class="jn-group__count">24</span></h2><ul class="jn-group__list"><li>Recipe video</li></ul><a class="jn-group__more" href="/queue?state=waiting">Show all 24</a></section>
+```
 
 ## Import
 
@@ -26,16 +40,6 @@ A short list of one kind: the rows alone are enough.
 
 Source files: [react](../../packages/react/src/ListGroup.jsx), [vue](../../packages/vue/src/ListGroup.vue), [svelte](../../packages/svelte/src/ListGroup.svelte), [components/list-group.css](../../packages/core/css/components/list-group.css).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-group` | <section> around heading, list and link. |
-| `.jn-group__title` | Heading, level 2 to 4, with the count. |
-| `.jn-group__count` | Number of items, quiet, in tabular figures. |
-| `.jn-group__list` | <ul> of ListRows. |
-| `.jn-group__more` | Link to the whole group, with the count: "Show all 24". |
-
 ## Props
 
 | Name | Type | Default | Description |
@@ -46,6 +50,8 @@ Source files: [react](../../packages/react/src/ListGroup.jsx), [vue](../../packa
 | moreHref | `string` |  | Where all items are; shows the link. |
 | moreLabel | `string` | `"Show all"` | Text of the link; the count is added. |
 | children / default slot | `ListRow` |  | The rows. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-group`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## State
 
@@ -66,32 +72,8 @@ What a screen reader announces for each example: [screen-reader/list-group.md](.
 ## Rules
 
 - Name each group with a heading that says what is in it. ([wcag-headings-labels](#source-wcag-headings-labels), [wcag-info-relationships](#source-wcag-info-relationships))
-- Show counts in tabular figures, so they don't jump as they change. ([lexikon-tabular-numbers](#source-lexikon-tabular-numbers), [mdn-font-variant-numeric](#source-mdn-font-variant-numeric))
-- When only part of a group is shown, say how many there are in the link to the rest. ([wcag-headings-labels](#source-wcag-headings-labels))
-
-## Relations
-
-- contains [ListRow](list-row.md): The rows of the group.
-- pairs with [ListSummary](list-summary.md): The summary above all groups, the counts per group in the headings.
-- is an alternative to [LoadMore](load-more.md): LoadMore extends the list in place, the link leads to a page with all of it.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-ink`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target`
-- uses foundation [Space](space.md) via `--jn-space-4`, `--jn-space-2`, `--jn-space-1`
-- uses foundation [Typography](typography.md) via `--jn-text-m`, `--jn-weight-regular`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-space-4` | `24px` |
-| `--jn-space-2` | `8px` |
-| `--jn-space-1` | `4px` |
-| `--jn-text-m` | `1rem` |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
-| `--jn-weight-regular` | `400` |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
-| `--jn-size-target` | `44px` |
+- Show counts in tabular figures, so they don't jump as they change. ([mdn-font-variant-numeric](#source-mdn-font-variant-numeric))
+- When only part of a group is shown, say how many there are in the link to the rest. ([wcag-link-purpose](#source-wcag-link-purpose))
 
 ## Behavior
 
@@ -123,23 +105,43 @@ Feature: ListGroup
     And there is no link named "Show all"
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- contains [ListRow](list-row.md): The rows of the group.
+- pairs with [ListSummary](list-summary.md): The summary above all groups, the counts per group in the headings.
+- is an alternative to [LoadMore](load-more.md): LoadMore extends the list in place, the link leads to a page with all of it.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-ink`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target`
+- uses foundation [Space](space.md) via `--jn-space-4`, `--jn-space-2`, `--jn-space-1`
+- uses foundation [Typography](typography.md) via `--jn-text-m`, `--jn-weight-regular`
 
-### Waiting, partly shown
+## Anatomy
 
-```json
-{"props":{"title":"Waiting","count":24,"moreHref":"/queue?state=waiting"}}
-```
+| Part | Role |
+|---|---|
+| `.jn-group` | <section> around heading, list and link. |
+| `.jn-group__title` | Heading, level 2 to 4, with the count. |
+| `.jn-group__count` | Number of items, quiet, in tabular figures. |
+| `.jn-group__list` | <ul> of ListRows. |
+| `.jn-group__more` | Link to the whole group, with the count: "Show all 24". |
 
-```html
-<section class="jn-group"><h2 class="jn-group__title">Waiting <span class="jn-group__count">24</span></h2><ul class="jn-group__list"><li>Recipe video</li></ul><a class="jn-group__more" href="/queue?state=waiting">Show all 24</a></section>
-```
+## Tokens
+
+| Token | Value |
+|---|---|
+| `--jn-space-4` | `24px` |
+| `--jn-space-2` | `8px` |
+| `--jn-space-1` | `4px` |
+| `--jn-text-m` | `1rem` |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
+| `--jn-weight-regular` | `400` |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-size-target` | `44px` |
 
 ## Sources
 
 - <a id="source-wcag-headings-labels"></a>**wcag-headings-labels** (standard): [WCAG 2.2 SC 2.4.6 Headings and Labels](https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html)
 - <a id="source-wcag-info-relationships"></a>**wcag-info-relationships** (standard): [WCAG 2.2, 1.3.1 Info and Relationships](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html)
-- <a id="source-lexikon-tabular-numbers"></a>**lexikon-tabular-numbers** (lexikon): [Lexikon entry Tabular Numbers](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Tabular%20Numbers.md)
 - <a id="source-mdn-font-variant-numeric"></a>**mdn-font-variant-numeric** (docs): [MDN: font-variant-numeric](https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-numeric)
+- <a id="source-wcag-link-purpose"></a>**wcag-link-purpose** (standard): [WCAG 2.2, 2.4.4 Link Purpose (In Context)](https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html)

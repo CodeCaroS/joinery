@@ -2,7 +2,7 @@
 
 # BottomBar
 
-Component · stable · id `bottom-bar`
+Component · [stable](../README.md#status) · id `bottom-bar`
 
 Three to five top-level destinations in a bar at the bottom of compact windows, each with a visible label.
 
@@ -13,6 +13,20 @@ Phones and other compact windows (under 600px) with three to five main sections.
 ## When not to use
 
 Medium and expanded windows: NavRail. More than five destinations: keep the five most used and link the rest from a page, not a hamburger.
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Four destinations
+
+```json
+{"props":{"label":"Main","items":[{"href":"/","label":"Queue","current":true},{"href":"/found","label":"Found"},{"href":"/search","label":"Search"},{"href":"/settings","label":"Settings"}]}}
+```
+
+```html
+<nav class="jn-bar" aria-label="Main"><ul class="jn-bar__list"><li><a class="jn-bar__item" href="/" aria-current="page"><span class="jn-bar__label">Queue</span></a></li><li><a class="jn-bar__item" href="/found"><span class="jn-bar__label">Found</span></a></li><li><a class="jn-bar__item" href="/search"><span class="jn-bar__label">Search</span></a></li><li><a class="jn-bar__item" href="/settings"><span class="jn-bar__label">Settings</span></a></li></ul></nav>
+```
 
 ## Import
 
@@ -26,22 +40,14 @@ Medium and expanded windows: NavRail. More than five destinations: keep the five
 
 Source files: [react](../../packages/react/src/BottomBar.jsx), [vue](../../packages/vue/src/BottomBar.vue), [svelte](../../packages/svelte/src/BottomBar.svelte), [components/bottom-bar.css](../../packages/core/css/components/bottom-bar.css).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-bar` | <nav> with an aria-label, sticky at the bottom, padded by the bottom safe area. |
-| `.jn-bar__list` | <ul>, one equal column per destination, no gaps. |
-| `.jn-bar__item` | A link at least 44px high. aria-current=page marks where you are. |
-| `.jn-bar__icon` | Optional icon above the label, hidden from screen readers. |
-| `.jn-bar__label` | Always visible text. |
-
 ## Props
 
 | Name | Type | Default | Description |
 |---|---|---|---|
 | label | `string` |  | Names the navigation, e.g. "Main". |
 | items | `{ href, label, icon?, current? }[]` |  | Three to five destinations. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-bar`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## State
 
@@ -61,46 +67,10 @@ What a screen reader announces for each example: [screen-reader/bottom-bar.md](.
 
 ## Rules
 
-- Three to five destinations; navigation in the thumb zone instead of a hamburger menu at the top. ([lexikon-thumb-zone](#source-lexikon-thumb-zone), [lexikon-navigation-rail](#source-lexikon-navigation-rail))
+- Three to five destinations; navigation in the thumb zone instead of a hamburger menu at the top. ([smashing-one-hand](#source-smashing-one-hand), [android-layout-nav](#source-android-layout-nav))
 - Only in compact windows: from 600px the same destinations move to a NavRail. Render both and let .jn-compact-only and .jn-wide-only pick one. ([android-layout-nav](#source-android-layout-nav), [android-window-size-classes](#source-android-window-size-classes))
-- Pads itself with env(safe-area-inset-bottom) so the home indicator never covers it. ([lexikon-safe-area](#source-lexikon-safe-area), [mdn-env](#source-mdn-env))
-- Links navigate: never a button that changes the page. ([lead-sidebar](#source-lead-sidebar))
-
-## Relations
-
-- is constrained by [Layout and viewport](layout.md): Compact windows only.
-- is constrained by [Security](security.md): safeHref() on every destination.
-- implements [Thumb zone](thumb-zone.md)
-- implements [Navigation rail](navigation-rail.md): Its small-window half.
-- is an alternative to [NavRail](nav-rail.md): Same destinations; the window size decides.
-- is an alternative to [Hamburger menu](hamburger-menu.md): The bar wins on phones with up to five destinations.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-paper`, `--jn-color-line`, `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-accent`
-- uses foundation [Focus](focus.md) via `--jn-focus-width`
-- uses foundation [Radius](radius.md) via `--jn-radius-s`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target`
-- uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-2`, `--jn-space-3`
-- uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`, `--jn-text-m`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
-| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2b2b2b, pencil #e1e2e5 / #33363c |
-| `--jn-space-1` | `4px` |
-| `--jn-size-target` | `44px` |
-| `--jn-space-2` | `8px` |
-| `--jn-text-s` | `0.875rem` |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
-| `--jn-weight-bold` | `700` |
-| `--jn-space-3` | `16px` |
-| `--jn-radius-s` | `3px` |
-| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
-| `--jn-focus-width` | `3px` |
-| `--jn-icon-size` | `1.25em` |
-| `--jn-text-m` | `1rem` |
+- Pads itself with env(safe-area-inset-bottom) so the home indicator never covers it. ([mdn-env](#source-mdn-env))
+- Links navigate: never a button that changes the page. (*no source: own assessment*)
 
 ## Behavior
 
@@ -135,26 +105,56 @@ Feature: BottomBar
     Then the link "Found" is focused
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- is constrained by [Layout and viewport](layout.md): Compact windows only.
+- is constrained by [Security](security.md): safeHref() on every destination.
+- implements [Thumb zone](thumb-zone.md)
+- implements [Navigation rail](navigation-rail.md): Its small-window half.
+- is an alternative to [NavRail](nav-rail.md): Same destinations; the window size decides.
+- is an alternative to [Hamburger menu](hamburger-menu.md): The bar wins on phones with up to five destinations.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-paper`, `--jn-color-line`, `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-accent`
+- uses foundation [Focus](focus.md) via `--jn-focus-width`
+- uses foundation [Radius](radius.md) via `--jn-radius-s`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-mark`
+- uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-2`, `--jn-space-3`
+- uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`, `--jn-text-m`
 
-### Four destinations
+## Anatomy
 
-```json
-{"props":{"label":"Main","items":[{"href":"/","label":"Queue","current":true},{"href":"/found","label":"Found"},{"href":"/search","label":"Search"},{"href":"/settings","label":"Settings"}]}}
-```
+| Part | Role |
+|---|---|
+| `.jn-bar` | <nav> with an aria-label, sticky at the bottom, padded by the bottom safe area. |
+| `.jn-bar__list` | <ul>, one equal column per destination, no gaps. |
+| `.jn-bar__item` | A link at least 44px high. aria-current=page marks where you are. |
+| `.jn-bar__icon` | Optional icon above the label, hidden from screen readers. |
+| `.jn-bar__label` | Always visible text. |
 
-```html
-<nav class="jn-bar" aria-label="Main"><ul class="jn-bar__list"><li><a class="jn-bar__item" href="/" aria-current="page"><span class="jn-bar__label">Queue</span></a></li><li><a class="jn-bar__item" href="/found"><span class="jn-bar__label">Found</span></a></li><li><a class="jn-bar__item" href="/search"><span class="jn-bar__label">Search</span></a></li><li><a class="jn-bar__item" href="/settings"><span class="jn-bar__label">Settings</span></a></li></ul></nav>
-```
+## Tokens
+
+| Token | Value |
+|---|---|
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
+| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2b2b2b, pencil #e1e2e5 / #33363c |
+| `--jn-space-1` | `4px` |
+| `--jn-size-target` | `44px` |
+| `--jn-space-2` | `8px` |
+| `--jn-text-s` | `0.875rem` |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-weight-bold` | `700` |
+| `--jn-space-3` | `16px` |
+| `--jn-size-mark` | `3px` |
+| `--jn-radius-s` | `3px` |
+| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
+| `--jn-focus-width` | `3px` |
+| `--jn-icon-size` | `1.25em` |
+| `--jn-text-m` | `1rem` |
 
 ## Sources
 
-- <a id="source-lexikon-thumb-zone"></a>**lexikon-thumb-zone** (lexikon): [Lexikon entry Daumenzone (thumb zone), after Steven Hoober](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Daumenzone.md)
-- <a id="source-lexikon-navigation-rail"></a>**lexikon-navigation-rail** (lexikon): [Lexikon entry Navigation Rail, after Android Developers and Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Navigation%20Rail.md)
+- <a id="source-smashing-one-hand"></a>**smashing-one-hand** (article): [Maitrik Kataria, Smashing Magazine: How To Design Mobile Apps For One-Hand Usage (2020)](https://www.smashingmagazine.com/2020/02/design-mobile-apps-one-hand-usage/)
 - <a id="source-android-layout-nav"></a>**android-layout-nav** (docs): [Android Developers: Layouts and navigation patterns (adaptive navigation)](https://developer.android.com/design/ui/mobile/guides/layout-and-content/layout-and-nav-patterns)
 - <a id="source-android-window-size-classes"></a>**android-window-size-classes** (docs): [Android Developers: Use window size classes (compact under 600dp, medium under 840dp, expanded from 840dp)](https://developer.android.com/develop/adaptive-apps/guides/use-window-size-classes)
-- <a id="source-lexikon-safe-area"></a>**lexikon-safe-area** (lexikon): [Lexikon entry Safe Area Insets](https://github.com/CodeCaroS/lexikon/blob/main/Web-Plattform/Safe%20Area%20Insets.md)
 - <a id="source-mdn-env"></a>**mdn-env** (docs): [MDN: env() and safe-area-inset-*](https://developer.mozilla.org/en-US/docs/Web/CSS/env)
-- <a id="source-lead-sidebar"></a>**lead-sidebar** (lead): [Video: build a sidebar right (two levels, shrink to a rail first, second signal for the active item)](https://vm.tiktok.com/YGWnxQN6p/)

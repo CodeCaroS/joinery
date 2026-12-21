@@ -2,7 +2,7 @@
 
 # FilterBar
 
-Component · stable · id `filter-bar`
+Component · [stable](../README.md#status) · id `filter-bar`
 
 Search, filters and sort above a list, with one politely announced line for the result count. Optionally sticky.
 
@@ -13,6 +13,20 @@ A long collection people narrow down: a library, search results.
 ## When not to use
 
 A short list (show it all) or a single search field (a TextField is enough).
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### With a result line
+
+```json
+{"props":{"result":"24 of 130 videos"}}
+```
+
+```html
+<section class="jn-filterbar" aria-label="Filters"><div class="jn-filterbar__controls"></div><p class="jn-filterbar__result" role="status">24 of 130 videos</p></section>
+```
 
 ## Import
 
@@ -26,14 +40,6 @@ A short list (show it all) or a single search field (a TextField is enough).
 
 Source files: [react](../../packages/react/src/FilterBar.jsx), [vue](../../packages/vue/src/FilterBar.vue), [svelte](../../packages/svelte/src/FilterBar.svelte), [components/filter-bar.css](../../packages/core/css/components/filter-bar.css), [behavior](../../packages/core/behaviors/chips.js).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-filterbar` | <section> named by label; --sticky keeps it at the top and sets --jn-filterbar-height on the page. |
-| `.jn-filterbar__controls` | The controls: TextField (type=search, visible label), Select, FilterChips, ActiveFilters. |
-| `.jn-filterbar__result` | role=status: "24 of 130 videos", announced when it changes. |
-
 ## Props
 
 | Name | Type | Default | Description |
@@ -42,6 +48,8 @@ Source files: [react](../../packages/react/src/FilterBar.jsx), [vue](../../packa
 | result | `string` |  | The result count line. |
 | sticky | `boolean` | `false` | Stays at the top while the list scrolls. |
 | children / default slot | `content` |  | The controls. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-filterbar`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## State
 
@@ -64,34 +72,6 @@ What a screen reader announces for each example: [screen-reader/filter-bar.md](.
 - The new result count is announced without moving focus. ([wcag-status-messages](#source-wcag-status-messages))
 - A sticky bar must not hide the focused element. ([wcag-focus-not-obscured](#source-wcag-focus-not-obscured))
 - Every control has a visible label, a search field too. ([wcag-labels](#source-wcag-labels))
-
-## Relations
-
-- pairs with [Card](card.md): A FilterBar above a jn-card-grid narrows the collection.
-- contains [FilterChips](filter-chips.md): Tags and categories.
-- contains [ActiveFilters](active-filters.md): What is active, with Clear filters.
-- contains [Select](select.md): Sort order.
-- contains [TextField](text-field.md): Search, with a visible label.
-- pairs with [RangeSlider](range-slider.md): As a price or duration filter.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-paper`, `--jn-color-quiet`
-- uses foundation [Space](space.md) via `--jn-space-3`, `--jn-space-2`, `--jn-space-4`
-- uses foundation [Typography](typography.md) via `--jn-text-s`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-space-3` | `16px` |
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
-| `--jn-space-2` | `8px` |
-| `--jn-space-4` | `24px` |
-| `--jn-text-s` | `0.875rem` |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
-
-Component variables (set by the component, not tokens):
-
-- `--jn-filterbar-height`: Set on the page by a sticky FilterBar: its measured height, used for scroll-padding.
 
 ## Behavior
 
@@ -118,19 +98,41 @@ Feature: FilterBar
     Then the page knows the filter bar's height
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- pairs with [Card](card.md): A FilterBar above a jn-card-grid narrows the collection.
+- contains [FilterChips](filter-chips.md): Tags and categories.
+- contains [ActiveFilters](active-filters.md): What is active, with Clear filters.
+- contains [Select](select.md): Sort order.
+- contains [TextField](text-field.md): Search, with a visible label.
+- pairs with [RangeSlider](range-slider.md): As a price or duration filter.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-paper`, `--jn-color-quiet`
+- uses foundation [Space](space.md) via `--jn-space-3`, `--jn-space-2`, `--jn-space-4`
+- uses foundation [Typography](typography.md) via `--jn-text-s`
 
-### With a result line
+## Anatomy
 
-```json
-{"props":{"result":"24 of 130 videos"}}
-```
+| Part | Role |
+|---|---|
+| `.jn-filterbar` | <section> named by label; --sticky keeps it at the top and sets --jn-filterbar-height on the page. |
+| `.jn-filterbar__controls` | The controls: TextField (type=search, visible label), Select, FilterChips, ActiveFilters. |
+| `.jn-filterbar__result` | role=status: "24 of 130 videos", announced when it changes. |
 
-```html
-<section class="jn-filterbar" aria-label="Filters"><div class="jn-filterbar__controls"></div><p class="jn-filterbar__result" role="status">24 of 130 videos</p></section>
-```
+## Tokens
+
+| Token | Value |
+|---|---|
+| `--jn-space-3` | `16px` |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
+| `--jn-space-2` | `8px` |
+| `--jn-space-4` | `24px` |
+| `--jn-text-s` | `0.875rem` |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
+
+Component variables (set by the component, not tokens):
+
+- `--jn-filterbar-height`: Set on the page by a sticky FilterBar: its measured height, used for scroll-padding.
 
 ## Sources
 

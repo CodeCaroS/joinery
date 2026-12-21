@@ -1,5 +1,5 @@
 // Fails when the documentation and the code disagree. Run with `npm run check`.
-import { loadRegistry, FRAMEWORKS, exists, tokensUsedIn, CSS_DIR, read_, STATE_MEANING } from "./registry-lib.mjs";
+import { loadRegistry, FRAMEWORKS, exists, tokensUsedIn, CSS_DIR, read_, STATE_MEANING, STATUS_MEANING } from "./registry-lib.mjs";
 import { splitTop } from "./api-lib.mjs";
 import { readdirSync } from "node:fs";
 import { parseFeature } from "./gherkin-lib.mjs";
@@ -7,6 +7,14 @@ import { parseFeature } from "./gherkin-lib.mjs";
 const { tokens, tokenByName, relationTypes, sources, elements, byId } = loadRegistry();
 const errors = [], warnings = [];
 const err = (el, msg) => errors.push(`${el?._file ?? "registry"}: ${msg}`);
+
+// Sources: a known kind, a title, and an https URL unless it is a lead without one (an image).
+const SOURCE_KINDS = ["standard", "docs", "article", "product", "lead"];
+for (const [id, src] of Object.entries(sources)) {
+  if (!SOURCE_KINDS.includes(src.kind)) err(null, `source "${id}": kind "${src.kind}" must be one of ${SOURCE_KINDS.join(", ")}`);
+  if (!src.title) err(null, `source "${id}" needs a title`);
+  if (src.url ? !/^https:\/\//.test(src.url) : src.kind !== "lead") err(null, `source "${id}" needs an https URL (only a lead may have none)`);
+}
 
 const ids = new Set();
 for (const el of elements) {
@@ -18,6 +26,7 @@ for (const el of elements) {
 
   for (const rule of el.rules ?? []) {
     if (!rule.text) err(el, "rule without text");
+    if (!Array.isArray(rule.sources)) err(el, `rule "${rule.text}" needs sources (or [] for own assessment)`);
     for (const s of rule.sources ?? []) if (!sources[s]) err(el, `unknown source "${s}" in rule "${rule.text}"`);
   }
 
@@ -35,6 +44,9 @@ for (const el of elements) {
       if (!el[key] || (Array.isArray(el[key]) && !el[key].length)) err(el, `component needs ${key}`);
     }
     if (!el.css?.length) err(el, "component needs at least one CSS file");
+    if (!STATUS_MEANING[el.status]) err(el, `status must be one of ${Object.keys(STATUS_MEANING).join(", ")}`);
+    // Where other attributes go (React ...rest, Vue $attrs, Svelte ...rest, Jinja keyword arguments); tests/parity.test.js checks it.
+    if (!el.anatomy?.some(p => p.part === el.attributes)) err(el, `attributes must name the anatomy part that receives other attributes, got "${el.attributes}"`);
     if (!STATE_MEANING[el.state]) err(el, `state must be one of ${Object.keys(STATE_MEANING).join(", ")}`);
     if (["controlled", "both"].includes(el.state) && !el.events?.length && !el.model) err(el, `a ${el.state} component needs an event or a model`);
     // Python: one Jinja template per component, named by id, defining a macro named like the component.
@@ -44,7 +56,7 @@ for (const el of elements) {
     for (const [fw, { dir, ext }] of Object.entries(FRAMEWORKS)) {
       if (!exists(`${dir}${el.name}${ext}`)) err(el, `missing ${fw} implementation ${dir}${el.name}${ext}`);
       const index = read_(`${dir}index.js`);
-      if (!index.includes(`${el.name}${ext}`)) err(el, `${dir}index.js does not export ${el.name}`);
+      if (!new RegExp(`["']\\./${el.name}\\${ext}["']`).test(index)) err(el, `${dir}index.js does not export ${el.name}`);
     }
     // Every class in the CSS is documented in the anatomy, and every anatomy part exists in the CSS.
     const css = el._css.filter(c => c.exists).map(c => read_(CSS_DIR + c.file)).join("\n");
@@ -56,9 +68,11 @@ for (const el of elements) {
       const base = c.replace(/--[a-z0-9-]+$/, "");
       if (!parts.has(base)) err(el, `class .${c} in ${own} is not described in anatomy`);
     }
-    for (const p of parts) if (!css.includes(`.${p}`) && p !== "jn-sr") err(el, `anatomy part ${p} has no CSS`);
+    // A part marked "hook" is a class for scripts and tests that needs no rule of its own.
+    const hooks = new Set(el.anatomy.filter(a => a.hook).map(a => a.part));
+    for (const p of parts) if (!new RegExp(`\\.${p}(?![\\w-])`).test(css) && p !== "jn-sr" && !hooks.has(p)) err(el, `anatomy part ${p} has no CSS`);
     for (const ex of el.examples ?? []) if (!ex.name || typeof ex.html !== "string") err(el, "example needs name and html");
-    // Behavior is described in Gherkin next to the registry entry and run in all three frameworks.
+    // Behavior is described in Gherkin next to the registry entry and run in React, Vue, Svelte and Jinja.
     const featurePath = `registry/components/${el.id}.feature`;
     if (!exists(featurePath)) err(el, `missing behavior spec ${featurePath}`);
     else {
@@ -93,16 +107,27 @@ for (const file of readdirSync(new URL(`../${CSS_DIR}components/`, import.meta.u
 }
 
 // Checks: every check with a pattern is run like a lint rule. css runs over all CSS, source over the
-// React, Vue and Svelte implementations, html over the component examples. With unless, a file that
+// React, Vue and Svelte implementations, the Jinja macros and the behaviors, html over the component examples. With unless, a file that
 // also matches unless is fine (for "has X but no Y" checks).
 const listCss = dir => readdirSync(new URL(`../${CSS_DIR}${dir}`, import.meta.url)).filter(f => f.endsWith(".css")).map(f => dir + f);
 const cssAll = [...listCss("").filter(f => !["tokens.css", "joinery.css"].includes(f)), ...listCss("components/")];
-const sourceAll = Object.values(FRAMEWORKS).flatMap(({ dir, ext }) =>
-  readdirSync(new URL(`../${dir}`, import.meta.url)).filter(f => f.endsWith(ext)).map(f => dir + f));
+const listDir = (dir, ext) => readdirSync(new URL(`../${dir}`, import.meta.url)).filter(f => f.endsWith(ext)).map(f => dir + f);
+// The three framework packages, the Jinja macros and the framework-free behaviors they all share.
+const sourceAll = [...Object.values(FRAMEWORKS).flatMap(({ dir, ext }) => listDir(dir, ext)),
+  ...listDir("packages/python/src/joinery/templates/joinery/", ".jinja"), ...listDir("packages/core/behaviors/", ".js")];
 const blankComments = text => text.replace(/\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, " "));
+// Comments may name what the code avoids (innerHTML, style=""): blank comments that start a line
+// (// …, /* … */, and {# … #} in Jinja), keeping line numbers. Only at the start of a line, so a "/*"
+// inside a string can't hide the code after it.
+const blank = m => m.replace(/[^\n]/g, " ");
+const blankSourceComments = (text, file) => {
+  let out = text.replace(/^[ \t]*\/\*[\s\S]*?\*\//gm, blank).replace(/^[ \t]*\/\/.*$/gm, blank);
+  if (file.endsWith(".jinja")) out = out.replace(/\{#[\s\S]*?#\}/g, blank);
+  return out;
+};
 const targets = {
   css: () => cssAll.map(f => ({ name: f, where: CSS_DIR + f, text: blankComments(read_(CSS_DIR + f)) })),
-  source: () => sourceAll.map(f => ({ name: f, where: f, text: read_(f) })),
+  source: () => sourceAll.map(f => ({ name: f, where: f, text: blankSourceComments(read_(f), f) })),
   html: () => elements.filter(e => e.kind === "component").flatMap(e => (e.examples ?? []).map(ex => ({ name: e.id, where: `${e._file} example "${ex.name}"`, text: ex.html }))),
 };
 for (const el of elements) for (const c of el.checks ?? []) {
@@ -125,6 +150,10 @@ for (const el of elements.filter(e => e.kind === "component")) for (const ex of 
     if (/\.\s*$/.test(m[2])) err(el, `example "${ex.name}": <${m[1]}> "${m[2]}" ends with a period`);
   }
 }
+
+// Elevation: at most two shadow strengths (Space, Typography and Elevation checks keep the CSS on the tokens).
+const shadows = tokens.filter(t => t.group === "shadow");
+if (shadows.length > 2) err(byId.get("elevation"), `${shadows.length} shadow tokens (${shadows.map(t => t.var).join(", ")}); at most two strengths`);
 
 // Each relation is declared on one side only: the reverse is generated.
 const declared = new Set();

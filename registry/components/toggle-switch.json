@@ -29,6 +29,7 @@
       "role": "Decorative: left when off, right when on (mirrored in right-to-left)."
     }
   ],
+  "attributes": "jn-switch",
   "props": [
     {
       "name": "label",
@@ -74,21 +75,18 @@
     {
       "text": "A switch acts at once. If a change only applies after Save or Submit, it is a checkbox.",
       "sources": [
-        "lexikon-toggle-switch",
         "nng-toggle"
       ]
     },
     {
       "text": "The label says what happens when it is on; read it aloud with \"on\" or \"off\" after it to test. No questions.",
       "sources": [
-        "lexikon-toggle-switch",
         "nng-toggle"
       ]
     },
     {
       "text": "Keep switches apart from fields that need a Save button, and use them the same way everywhere.",
       "sources": [
-        "lexikon-toggle-switch",
         "nng-toggle"
       ]
     },

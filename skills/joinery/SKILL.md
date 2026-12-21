@@ -23,10 +23,14 @@ joinery has already made the visual decisions. Your job is to pick the right com
 | Something that can be undone | do it, then **UndoToast** | asking first |
 | Report a result or an error that needs action | **StatusMessage** next to its cause; **Toast** only when the result is not visible where the user is | an alert dialog |
 | Enter text | **TextField** | a bare `<input>` |
+| A form came back with errors | **ErrorSummary** at the top of main, plus each TextField's error | an alert dialog, or errors only at the fields |
 | Switch a view or setting, two to five options | **SegmentedControl** | a Select |
 | Pick one of more than five | **Select**; **Combobox** when people type to find | a custom dropdown |
 | An on/off setting that applies at once | **ToggleSwitch** | a Checkbox |
 | A yes/no choice sent with a form, or consent | **Checkbox** | a ToggleSwitch |
+| One answer out of two to five, sent with a form | **RadioGroup** | a Select (hides the options) or a SegmentedControl |
+| Short input such as a postcode, CVC or date | **TextField** with `width` `"xs"` or `"s"` | a full-width field |
+| Several views of related content on one page | **Tabs** | tabs for steps (Stepper) or for navigation (links) |
 | Data compared across rows | **Table** | a grid of Cards |
 | A queue or a feed of items | **ListGroup** with **ListRow**, **ListSummary** above | a Table |
 | A collection with pictures | **Card** | |
@@ -43,6 +47,7 @@ Every component, with when to use it and when not, is in `DESIGN.md` under Compo
 ## Rules that are easy to break
 
 - Every color, space, radius and duration is a `--jn-*` custom property. A hex value or a px size outside the tokens is a bug.
+- A tool that needs the values as data (Style Dictionary, Terrazzo, a Figma variables import) reads `design/<theme>/light.tokens.json` and `dark.tokens.json` (Design Tokens Format Module 2025.10) from the same package; each token names its custom property in `$extensions`.
 - The marker means attention and nothing else; themes other than plain add one accent for progress and pressed states. No gradients, no tinted page backgrounds, no serif display face, no ALL CAPS, no period at the end of a title.
 - Targets are at least 44 by 44 px. Inputs stay at 1rem or larger.
 - Never remove the focus ring. Every animation has a `prefers-reduced-motion` branch.

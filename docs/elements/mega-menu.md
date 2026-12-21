@@ -8,10 +8,10 @@ A large, two-dimensional dropdown that shows many grouped options at once, for s
 
 ## Rules
 
-- Group options into related groups with short, descriptive labels; the most important group top left; every option once. ([lexikon-mega-menu](#source-lexikon-mega-menu), [nng-mega-menu](#source-nng-mega-menu))
-- Hover timing: open after the pointer rests 0.5 s, appear within 0.1 s, close 0.5 s after the pointer left item and panel; keep it open while the pointer moves diagonally towards the panel. ([lexikon-mega-menu](#source-lexikon-mega-menu), [nng-mega-menu](#source-nng-mega-menu))
-- No form widgets inside; search stays visible outside the menu. ([lexikon-mega-menu](#source-lexikon-mega-menu), [nng-mega-menu](#source-nng-mega-menu))
-- Every top item is also a link to a plain page listing all its options, so the menu is never the only way in (keyboard, screen readers, touch). ([lexikon-mega-menu](#source-lexikon-mega-menu), [nng-mega-menu](#source-nng-mega-menu), [wcag-keyboard](#source-wcag-keyboard))
+- Group options into related groups with short, descriptive labels; the most important group top left; every option once. ([nng-mega-menu](#source-nng-mega-menu))
+- Hover timing: open after the pointer rests 0.5 s, appear within 0.1 s, close 0.5 s after the pointer left item and panel; keep it open while the pointer moves diagonally towards the panel. ([nng-mega-menu](#source-nng-mega-menu))
+- No form widgets inside; search stays visible outside the menu. ([nng-mega-menu](#source-nng-mega-menu))
+- Every top item is also a link to a plain page listing all its options, so the menu is never the only way in (keyboard, screen readers, touch). ([nng-mega-menu](#source-nng-mega-menu), [wcag-keyboard](#source-wcag-keyboard))
 
 ## Relations
 
@@ -20,6 +20,5 @@ A large, two-dimensional dropdown that shows many grouped options at once, for s
 
 ## Sources
 
-- <a id="source-lexikon-mega-menu"></a>**lexikon-mega-menu** (lexikon): [Lexikon entry Mega-Menü, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Mega-Men%C3%BC.md)
 - <a id="source-nng-mega-menu"></a>**nng-mega-menu** (docs): [Nielsen Norman Group: Mega Menus Work Well for Site Navigation (2017)](https://www.nngroup.com/articles/mega-menus-work-well/)
 - <a id="source-wcag-keyboard"></a>**wcag-keyboard** (standard): [WCAG 2.2 SC 2.1.1 Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html)

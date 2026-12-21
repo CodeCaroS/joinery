@@ -2,7 +2,7 @@
 
 # ListRow
 
-Component · stable · id `list-row`
+Component · [stable](../README.md#status) · id `list-row`
 
 One item of a queue-like list: its state as a word, the title, where it comes from, progress while it runs, an error and a hint, and its actions.
 
@@ -13,6 +13,40 @@ Lists of jobs, uploads, imports or tasks that each have a state and a few action
 ## When not to use
 
 Items people browse by picture (use Card) or compare by many values (use a table).
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Running
+
+```json
+{"props":{"state":"running","stateLabel":"Running","title":"Interview, part 2","href":"/r/42","source":"tiktok.com/@codecaros","progress":40}}
+```
+
+```html
+<li class="jn-row"><span class="jn-status jn-status--running jn-row__state">Running</span><div class="jn-row__body"><p class="jn-row__title"><a class="jn-row__link" href="/r/42">Interview, part 2</a></p><p class="jn-row__source">tiktok.com/@codecaros</p><div class="jn-progress jn-row__progress" role="progressbar" aria-label="Interview, part 2: progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"><span class="jn-progress__fill"></span></div></div></li>
+```
+
+### Failed, with a hint
+
+```json
+{"props":{"state":"failed","stateLabel":"Failed","title":"Lecture 7","source":"lecture-7.mp4","error":"The file has no audio track.","hint":"Check the export settings, then retry."}}
+```
+
+```html
+<li class="jn-row"><span class="jn-status jn-status--failed jn-row__state">Failed</span><div class="jn-row__body"><p class="jn-row__title">Lecture 7</p><p class="jn-row__source">lecture-7.mp4</p><p class="jn-row__error">The file has no audio track.</p><p class="jn-row__hint">Check the export settings, then retry.</p></div><div class="jn-row__actions"><button type="button">Retry</button></div></li>
+```
+
+### Waiting
+
+```json
+{"props":{"stateLabel":"Waiting","title":"Recipe video","source":"youtube.com"}}
+```
+
+```html
+<li class="jn-row"><span class="jn-status jn-status--neutral jn-row__state">Waiting</span><div class="jn-row__body"><p class="jn-row__title">Recipe video</p><p class="jn-row__source">youtube.com</p></div></li>
+```
 
 ## Import
 
@@ -28,21 +62,6 @@ Source files: [react](../../packages/react/src/ListRow.jsx), [vue](../../package
 
 Sits inside a `<ul>` (the component renders the item, the page the list).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-row` | <li>; a line below separates rows. |
-| `.jn-row__state` | A StatusTag: the state as a word, never color alone. |
-| `.jn-row__body` | Title, source, progress, error and hint, one under the other. |
-| `.jn-row__title` | The item's name; a link with href. |
-| `.jn-row__link` | Link to the item's page. |
-| `.jn-row__source` | Where it comes from: a URL, a file, a channel. |
-| `.jn-row__progress` | A ProgressLine named after the item, while it runs. |
-| `.jn-row__error` | What went wrong, in the error color and in words. |
-| `.jn-row__hint` | What to do next, or a quiet detail. |
-| `.jn-row__actions` | The row's buttons (children / default slot); under the text in narrow windows. |
-
 ## Props
 
 | Name | Type | Default | Description |
@@ -53,9 +72,12 @@ Sits inside a `<ul>` (the component renders the item, the page the list).
 | href | `string` |  | Makes the title a link. |
 | source | `string` |  | Where the item comes from. |
 | progress | `number | null` |  | 0 to 100; null while the amount is unknown; leave out for no bar. |
+| progressLabel | `string` | `"{title}: progress"` | The progress bar's name; {title} is the row's title. |
 | error | `string` |  | What went wrong. |
 | hint | `string` |  | What to do next. |
 | children / default slot | `content` |  | Actions, usually small Buttons. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-row`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## State
 
@@ -80,33 +102,6 @@ What a screen reader announces for each example: [screen-reader/list-row.md](../
 - Put an error next to the item, in words that say what went wrong, with a hint what to do. ([wcag-error-id](#source-wcag-error-id))
 - Name every progress bar after its item. ([wcag-name-role-value](#source-wcag-name-role-value))
 - Keep rows in a list, so the structure is in the markup, not only in the layout. ([wcag-info-relationships](#source-wcag-info-relationships))
-
-## Relations
-
-- is used inside [ListGroup](list-group.md): The rows of the group.
-- contains [StatusTag](status-tag.md): Same classes as StatusTag for the state.
-- contains [ProgressLine](progress-line.md): While the item runs.
-- pairs with [Button](button.md): Small Buttons as row actions.
-- is an alternative to [Card](card.md): Card when people pick by picture, ListRow when they watch states.
-- is an alternative to [Table](table.md): ListRow for items with one main line; Table when fields are compared across rows.
-- is an alternative to [Timeline](timeline.md): A list when the order matters more than how events overlap in time.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-quiet`, `--jn-color-error`
-- uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-3`, `--jn-space-2`
-- uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-text-s`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-space-1` | `4px` |
-| `--jn-space-3` | `16px` |
-| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2b2b2b, pencil #e1e2e5 / #33363c |
-| `--jn-weight-bold` | `700` |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
-| `--jn-text-s` | `0.875rem` |
-| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
-| `--jn-space-2` | `8px` |
 
 ## Behavior
 
@@ -151,39 +146,47 @@ Feature: ListRow
     Then there is no progressbar named "Recipe video: progress"
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- is used inside [ListGroup](list-group.md): The rows of the group.
+- contains [StatusTag](status-tag.md): Same classes as StatusTag for the state.
+- contains [ProgressLine](progress-line.md): While the item runs.
+- pairs with [Button](button.md): Small Buttons as row actions.
+- is an alternative to [Card](card.md): Card when people pick by picture, ListRow when they watch states.
+- is an alternative to [Table](table.md): ListRow for items with one main line; Table when fields are compared across rows.
+- is an alternative to [Timeline](timeline.md): A list when the order matters more than how events overlap in time.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-quiet`, `--jn-color-error`
+- uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-3`, `--jn-space-2`
+- uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-text-s`
 
-### Running
+## Anatomy
 
-```json
-{"props":{"state":"running","stateLabel":"Running","title":"Interview, part 2","href":"/r/42","source":"tiktok.com/@codecaros","progress":40}}
-```
+| Part | Role |
+|---|---|
+| `.jn-row` | <li>; a line below separates rows. |
+| `.jn-row__state` | A StatusTag: the state as a word, never color alone. |
+| `.jn-row__body` | Title, source, progress, error and hint, one under the other. |
+| `.jn-row__title` | The item's name; a link with href. |
+| `.jn-row__link` | Link to the item's page. |
+| `.jn-row__source` | Where it comes from: a URL, a file, a channel. |
+| `.jn-row__progress` | A ProgressLine named after the item, while it runs. |
+| `.jn-row__error` | What went wrong, in the error color and in words. |
+| `.jn-row__hint` | What to do next, or a quiet detail. |
+| `.jn-row__actions` | The row's buttons (children / default slot); under the text in narrow windows. |
 
-```html
-<li class="jn-row"><span class="jn-status jn-status--running jn-row__state">Running</span><div class="jn-row__body"><p class="jn-row__title"><a class="jn-row__link" href="/r/42">Interview, part 2</a></p><p class="jn-row__source">tiktok.com/@codecaros</p><div class="jn-progress jn-row__progress" role="progressbar" aria-label="Interview, part 2: progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"><span class="jn-progress__fill"></span></div></div></li>
-```
+## Tokens
 
-### Failed, with a hint
-
-```json
-{"props":{"state":"failed","stateLabel":"Failed","title":"Lecture 7","source":"lecture-7.mp4","error":"The file has no audio track.","hint":"Check the export settings, then retry."}}
-```
-
-```html
-<li class="jn-row"><span class="jn-status jn-status--failed jn-row__state">Failed</span><div class="jn-row__body"><p class="jn-row__title">Lecture 7</p><p class="jn-row__source">lecture-7.mp4</p><p class="jn-row__error">The file has no audio track.</p><p class="jn-row__hint">Check the export settings, then retry.</p></div><div class="jn-row__actions"><button type="button">Retry</button></div></li>
-```
-
-### Waiting
-
-```json
-{"props":{"stateLabel":"Waiting","title":"Recipe video","source":"youtube.com"}}
-```
-
-```html
-<li class="jn-row"><span class="jn-status jn-status--neutral jn-row__state">Waiting</span><div class="jn-row__body"><p class="jn-row__title">Recipe video</p><p class="jn-row__source">youtube.com</p></div></li>
-```
+| Token | Value |
+|---|---|
+| `--jn-space-1` | `4px` |
+| `--jn-space-3` | `16px` |
+| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2b2b2b, pencil #e1e2e5 / #33363c |
+| `--jn-weight-bold` | `700` |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
+| `--jn-text-s` | `0.875rem` |
+| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
+| `--jn-space-2` | `8px` |
 
 ## Sources
 

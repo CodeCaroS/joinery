@@ -3,9 +3,10 @@
 // duration seconds. Each event is a button; emits seek(start) when one is activated. label names the whole timeline.
 import { computed, onMounted, onUpdated, ref } from "vue";
 import { layoutTimeline, placeTimeline } from "@codecaros/joinery-core/behaviors/timeline.js";
-const props = defineProps({ label: { type: String, required: true }, duration: { type: Number, required: true }, lanes: { type: Array, default: () => [] } });
+const props = defineProps({ label: { type: String, required: true }, duration: { type: Number, required: true }, lanes: { type: Array, default: () => [] },
+  rangeLabel: { type: String, default: "{start} to {end}" } });
 const emit = defineEmits(["seek"]);
-const layout = computed(() => layoutTimeline({ duration: props.duration, lanes: props.lanes }));
+const layout = computed(() => layoutTimeline({ duration: props.duration, lanes: props.lanes, rangeLabel: props.rangeLabel }));
 const el = ref(null);
 onMounted(() => placeTimeline(el.value));
 onUpdated(() => placeTimeline(el.value));

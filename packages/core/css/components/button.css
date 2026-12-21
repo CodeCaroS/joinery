@@ -5,10 +5,10 @@
   min-height: var(--jn-size-target); min-width: var(--jn-size-target);
   padding: var(--jn-space-2) var(--jn-space-3);
   font: inherit; font-weight: var(--jn-weight-bold);
-  border: 2px solid var(--jn-color-ink); border-radius: var(--jn-radius-m);
+  border: var(--jn-size-border) solid var(--jn-color-ink); border-radius: var(--jn-radius-m);
   background: var(--jn-color-ink); color: var(--jn-color-paper);
   cursor: pointer; text-decoration: none; overflow: hidden;
-  transition: filter var(--jn-motion-fast) var(--jn-motion-ease), scale var(--jn-motion-fast) var(--jn-motion-ease);
+  transition: scale var(--jn-motion-fast) var(--jn-motion-ease);
   -webkit-tap-highlight-color: transparent;
 }
 .jn-button:hover { filter: brightness(1.15); }
@@ -26,7 +26,7 @@
    other targets, so space small buttons apart. Never the main action of a screen. */
 .jn-button--small {
   min-height: var(--jn-size-target-min); min-width: var(--jn-size-target-min);
-  padding: 2px var(--jn-space-2); gap: var(--jn-space-1); font-size: var(--jn-text-s);
+  padding: calc(var(--jn-space-1) / 2) var(--jn-space-2); gap: var(--jn-space-1); font-size: var(--jn-text-s);
 }
 
 /* Disabled stays focusable (aria-disabled), so its reason can be read and announced. */
@@ -36,7 +36,7 @@
 .jn-button[aria-busy="true"] { cursor: progress; }
 .jn-button[aria-busy="true"] .jn-button__label { opacity: 0; } /* opacity, not visibility: the label stays the accessible name */
 .jn-button[aria-busy="true"]::after {
-  content: ""; position: absolute; left: 0; bottom: 0; height: var(--jn-size-line); width: 40%;
+  content: ""; position: absolute; inset-inline-start: 0; inset-block-end: 0; height: var(--jn-size-line); width: 40%;
   background: currentColor; animation: jn-button-run var(--jn-motion-slow) linear infinite alternate;
 }
 /* Press feedback: a pressed button gets slightly smaller. Not for quiet (text-like) buttons, disabled or busy ones. */
@@ -44,7 +44,9 @@
   .jn-button:active:not(.jn-button--quiet, [aria-disabled="true"], [aria-busy="true"]) { scale: var(--jn-motion-press); }
 }
 @keyframes jn-button-run { from { translate: 0; } to { translate: 150%; } }
+@keyframes jn-button-run-rtl { from { translate: 0; } to { translate: -150%; } }
+.jn-button[aria-busy="true"]:dir(rtl)::after { animation-name: jn-button-run-rtl; }
 @media (prefers-reduced-motion: reduce) {
   .jn-button { transition: none; }
-  .jn-button[aria-busy="true"]::after { animation: none; width: 100%; opacity: .5; }
+  .jn-button[aria-busy="true"]::after, .jn-button[aria-busy="true"]:dir(rtl)::after { animation: none; width: 100%; opacity: .5; }
 }

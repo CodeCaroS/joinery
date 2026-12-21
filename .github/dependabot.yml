@@ -1,4 +1,4 @@
-# Weekly updates for npm packages and the GitHub Actions used in CI (they are pinned to commit SHAs).
+# Weekly updates for npm packages, the Python tools in CI and the GitHub Actions used in CI (they are pinned to commit SHAs).
 version: 2
 updates:
   - package-ecosystem: npm
@@ -8,6 +8,10 @@ updates:
     groups:
       dev-dependencies:
         dependency-type: development
+  - package-ecosystem: pip
+    directory: /.github/python
+    schedule:
+      interval: weekly
   - package-ecosystem: github-actions
     directory: /
     schedule:

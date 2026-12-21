@@ -2,7 +2,7 @@
 
 # SegmentedControl
 
-Component · stable · id `segmented-control`
+Component · [stable](../README.md#status) · id `segmented-control`
 
 Two to five mutually exclusive options, all visible, one pressed.
 
@@ -13,6 +13,20 @@ Switching a view or a setting that applies at once: theme, list or grid, day or 
 ## When not to use
 
 More than five options (use a select), or choices inside a form that is submitted later (use radio buttons).
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Theme switch
+
+```json
+{"props":{"label":"Theme","value":"plain","options":[{"value":"plain","label":"plain"},{"value":"blue","label":"blue"}]}}
+```
+
+```html
+<div class="jn-segmented" role="group" aria-label="Theme"><button type="button" class="jn-segmented__option" data-value="plain" aria-pressed="true">plain</button><button type="button" class="jn-segmented__option" data-value="blue" aria-pressed="false">blue</button></div>
+```
 
 ## Import
 
@@ -26,13 +40,6 @@ More than five options (use a select), or choices inside a form that is submitte
 
 Source files: [react](../../packages/react/src/SegmentedControl.jsx), [vue](../../packages/vue/src/SegmentedControl.vue), [svelte](../../packages/svelte/src/SegmentedControl.svelte), [components/segmented-control.css](../../packages/core/css/components/segmented-control.css).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-segmented` | role=group with an aria-label naming the choice. |
-| `.jn-segmented__option` | A toggle button with aria-pressed. |
-
 ## Props
 
 | Name | Type | Default | Description |
@@ -40,6 +47,8 @@ Source files: [react](../../packages/react/src/SegmentedControl.jsx), [vue](../.
 | label | `string` |  | Names the group for screen readers, e.g. "Theme". |
 | options | `{ value, label }[]` |  | The choices. |
 | value | `string | number` |  | The pressed option. React: value + onChange, Vue: v-model, Svelte: bind:value. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-segmented`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
@@ -64,41 +73,6 @@ What a screen reader announces for each example: [screen-reader/segmented-contro
 
 - Toggle buttons expose their state with aria-pressed. ([apg-button](#source-apg-button))
 - The theme switch in unsaid is a segmented control with plain and blue. ([unsaid-ui](#source-unsaid-ui))
-
-## Relations
-
-- is constrained by [Keyboard and access](keyboard.md): Each option is a button in the tab order: Tab moves between them, Space and Enter choose.
-- is an alternative to [FilterChips](filter-chips.md): SegmentedControl for one choice of a few; FilterChips for several at once.
-- is an alternative to [RangeSlider](range-slider.md): SegmentedControl for a few fixed choices.
-- is an alternative to [Select](select.md): SegmentedControl keeps two to five options visible; Select folds more away.
-- is used inside [ThemeSwitch](theme-switch.md): One for the color mode, one for the theme.
-- is an alternative to [ToggleSwitch](toggle-switch.md): SegmentedControl when both states need a name of their own (plain / blue); a switch for on and off.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-paper`, `--jn-color-quiet`, `--jn-color-accent`, `--jn-color-on-accent`
-- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-press`
-- uses foundation [Radius](radius.md) via `--jn-radius-m`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target-min`
-- uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-3`
-- uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2b2b2b, pencil #e1e2e5 / #33363c |
-| `--jn-radius-m` | `6px` |
-| `--jn-size-target-min` | `24px` |
-| `--jn-space-1` | `4px` |
-| `--jn-space-3` | `16px` |
-| `--jn-text-s` | `0.875rem` |
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
-| `--jn-motion-fast` | `120ms` |
-| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
-| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
-| `--jn-color-on-accent` | plain #ffffff / #121212, blue #ffffff / #ffffff, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
-| `--jn-weight-bold` | `700` |
-| `--jn-motion-press` | `0.97` |
 
 ## Behavior
 
@@ -141,19 +115,49 @@ Feature: SegmentedControl
     Then "change" is reported with "blue"
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- is constrained by [Keyboard and access](keyboard.md): Each option is a button in the tab order: Tab moves between them, Space and Enter choose.
+- is an alternative to [FilterChips](filter-chips.md): SegmentedControl for one choice of a few; FilterChips for several at once.
+- is an alternative to [RadioGroup](radio-group.md): Radios in a form that is sent later, SegmentedControl for a view or setting that applies at once.
+- is an alternative to [RangeSlider](range-slider.md): SegmentedControl for a few fixed choices.
+- is an alternative to [Select](select.md): SegmentedControl keeps two to five options visible; Select folds more away.
+- is an alternative to [Tabs](tabs.md): Tabs switch panels of content; SegmentedControl switches a view or setting of the same content.
+- is used inside [ThemeSwitch](theme-switch.md): One for the color mode, one for the theme.
+- is an alternative to [ToggleSwitch](toggle-switch.md): SegmentedControl when both states need a name of their own (plain / blue); a switch for on and off.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-paper`, `--jn-color-quiet`, `--jn-color-accent`, `--jn-color-on-accent`
+- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-press`
+- uses foundation [Radius](radius.md) via `--jn-radius-m`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target-min`
+- uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-3`
+- uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`
 
-### Theme switch
+## Anatomy
 
-```json
-{"props":{"label":"Theme","value":"plain","options":[{"value":"plain","label":"plain"},{"value":"blue","label":"blue"}]}}
-```
+| Part | Role |
+|---|---|
+| `.jn-segmented` | role=group with an aria-label naming the choice. |
+| `.jn-segmented__option` | A toggle button with aria-pressed. |
 
-```html
-<div class="jn-segmented" role="group" aria-label="Theme"><button type="button" class="jn-segmented__option" data-value="plain" aria-pressed="true">plain</button><button type="button" class="jn-segmented__option" data-value="blue" aria-pressed="false">blue</button></div>
-```
+## Tokens
+
+| Token | Value |
+|---|---|
+| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2b2b2b, pencil #e1e2e5 / #33363c |
+| `--jn-radius-m` | `6px` |
+| `--jn-size-target-min` | `24px` |
+| `--jn-space-1` | `4px` |
+| `--jn-space-3` | `16px` |
+| `--jn-text-s` | `0.875rem` |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
+| `--jn-motion-fast` | `120ms` |
+| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
+| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
+| `--jn-color-on-accent` | plain #ffffff / #121212, blue #ffffff / #ffffff, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
+| `--jn-weight-bold` | `700` |
+| `--jn-motion-press` | `0.97` |
 
 ## Sources
 

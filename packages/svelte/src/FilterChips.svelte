@@ -6,8 +6,9 @@
   let { id, label, options, value = $bindable([]), visible = Infinity, texts, onchange, class: className, ...rest } = $props();
   const t = $derived({ ...CHIP_TEXTS, ...texts });
   let expanded = $state(false);
-  const fold = $derived(folded(options, value, visible, expanded));
-  function toggle(v) { value = toggleValue(options, value, v); onchange?.(value); }
+  let keep = $state(null);
+  const fold = $derived(folded(options, value, visible, expanded, keep));
+  function toggle(v) { keep = v; value = toggleValue(options, value, v); onchange?.(value); }
 </script>
 
 <div {...rest} class={["jn-chips", className]} role="group" aria-labelledby="{id}-label"
@@ -25,6 +26,6 @@
   </ul>
   {#if fold.foldable && (fold.count > 0 || expanded)}
     <button type="button" class="jn-button jn-button--quiet jn-button--small jn-chips__more" aria-expanded={expanded ? "true" : "false"}
-      aria-controls="{id}-list" data-more={t.more} data-less={t.less} onclick={() => (expanded = !expanded)}><span class="jn-button__label">{expanded ? t.less : fill(t.more, { n: fold.count })}</span></button>
+      aria-controls="{id}-list" data-more={t.more} data-less={t.less} onclick={() => { keep = null; expanded = !expanded; }}><span class="jn-button__label">{expanded ? t.less : fill(t.more, { n: fold.count })}</span></button>
   {/if}
 </div>

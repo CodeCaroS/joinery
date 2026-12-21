@@ -4,11 +4,11 @@
   // onadd gets the chosen or dropped File objects; sending them is the app's job (uploadFile() in
   // @codecaros/joinery-core/behaviors/upload.js). onretry and onremove get a file id; removable shows a Remove button per file.
   // texts overrides the words.
-  import { formatBytes } from "@codecaros/joinery-core/behaviors/upload.js";
+  import { formatBytes, uploadSummary } from "@codecaros/joinery-core/behaviors/upload.js";
   import Button from "./Button.svelte";
   import ProgressLine from "./ProgressLine.svelte";
   import StatusTag from "./StatusTag.svelte";
-  const TEXTS = { uploading: "Uploading", processing: "Processing", done: "Uploaded", failed: "Failed", retry: "Retry", remove: "Remove", list: "Files" };
+  const TEXTS = { uploading: "Uploading", processing: "Processing", done: "Uploaded", failed: "Failed", retry: "Retry", remove: "Remove", list: "Files", summary: "{done} of {total} uploaded", failedSummary: "{failed} failed" };
   const TAG = { uploading: "running", processing: "running", done: "ok", failed: "failed" };
   let { label, hint, accept, multiple = true, files = [], texts, removable = false, onadd, onretry, onremove,
         class: className, ...rest } = $props();
@@ -51,4 +51,5 @@
       {/each}
     </ul>
   {/if}
+  <p class="jn-sr" role="status">{uploadSummary(files, t)}</p>
 </div>

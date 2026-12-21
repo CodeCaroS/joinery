@@ -10,22 +10,22 @@ Feature: FilterChips
 
   Scenario: Chosen chips are pressed
     Then there is a group named "Tags"
-    And the button "CSS" has "aria-pressed" set to "true"
-    And the button "Git" has "aria-pressed" set to "false"
+    And the button "CSS 12" has "aria-pressed" set to "true"
+    And the button "Git 7" has "aria-pressed" set to "false"
     And there is a button named "CSS 12"
 
   Scenario: Pressing chips reports the values in the options' order
-    When I click the button "AI"
+    When I click the button "AI 31"
     Then "change" is reported with ["css", "ai"]
-    When I click the button "CSS"
+    When I click the button "CSS 12"
     Then "change" is reported with ["ai"]
-    And the button "AI" has "aria-pressed" set to "true"
+    And the button "AI 31" has "aria-pressed" set to "true"
 
   Scenario: The rest folds behind Show more
-    Then there is no button named "SQL"
+    Then there is no button named "SQL 2"
     And the button "Show 2 more" has "aria-expanded" set to "false"
     When I click the button "Show 2 more"
-    Then there is a button named "SQL"
+    Then there is a button named "SQL 2"
     And the button "Show fewer" has "aria-expanded" set to "true"
 
   Scenario: A chosen chip never folds away
@@ -35,3 +35,21 @@ Feature: FilterChips
       """
     Then there is a button named "SQL"
     And there is a button named "Show 1 more"
+
+  Scenario: With the keyboard, un-pressing a chip past the fold keeps it and its focus until the next fold
+    Given the FilterChips with:
+      """
+      { "props": { "id": "tags", "label": "Tags", "value": ["sql"], "visible": 3, "options": [{ "value": "css", "label": "CSS" }, { "value": "git", "label": "Git" }, { "value": "ai", "label": "AI" }, { "value": "a11y", "label": "Accessibility" }, { "value": "sql", "label": "SQL" }] } }
+      """
+    When I focus the button "SQL"
+    And I press Enter
+    Then "change" is reported with []
+    And the button "SQL" is focused
+    And the button "SQL" has "aria-pressed" set to "false"
+    And there is a button named "Show 1 more"
+    When I press Tab
+    And I press Enter
+    Then the button "Show fewer" has "aria-expanded" set to "true"
+    When I press Enter
+    Then there is no button named "SQL"
+    And there is a button named "Show 2 more"

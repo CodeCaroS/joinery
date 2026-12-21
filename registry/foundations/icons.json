@@ -13,20 +13,19 @@
     {
       "text": "The stroke matches the weight of the text beside it: 1.5px next to regular text (--jn-icon-stroke), 2px next to bold text and on the current item (--jn-icon-stroke-bold). Heavier icons compete with the text.",
       "sources": [
-        "lexikon-icon-stroke",
         "gitlab-icons-lighten"
       ]
     },
     {
       "text": "One stroke width across the set; vector-effect: non-scaling-stroke keeps it in px whatever the viewBox.",
       "sources": [
-        "lexikon-icon-stroke"
+        "lucide-stroke",
+        "mdn-vector-effect"
       ]
     },
     {
       "text": "Icons are sized in em (--jn-icon-size, 1.25em) so they grow with the text when it is zoomed or enlarged.",
       "sources": [
-        "lexikon-web-typography",
         "wcag-resize-text"
       ]
     },

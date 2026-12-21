@@ -4,7 +4,7 @@
 .jn-chip.jn-chip--input { cursor: default; padding-inline-end: 0; }
 .jn-chip.jn-chip--input:hover { background: var(--jn-color-paper); }
 .jn-chip__remove {
-  display: inline-grid; place-items: center; min-width: var(--jn-size-target-min); min-height: calc(var(--jn-size-target-min) - 2px);
+  display: inline-grid; place-items: center; min-width: var(--jn-size-target-min); min-height: var(--jn-size-target-min); margin-block: -1px; /* a full 24 px target (WCAG 2.5.8) that keeps the chip's height */
   padding: 0; font: inherit; line-height: 1; color: inherit; background: transparent;
   border: 0; border-radius: var(--jn-radius-s); cursor: pointer;
 }

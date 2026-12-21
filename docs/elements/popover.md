@@ -2,7 +2,7 @@
 
 # Popover
 
-Component · stable · id `popover`
+Component · [stable](../README.md#status) · id `popover`
 
 A button and a non-modal layer on the native Popover API. The page stays usable; Escape or a click beside it closes it.
 
@@ -13,6 +13,20 @@ Menus, a few options, hints and small forms, when the rest of the page should st
 ## When not to use
 
 A decision the user must make before going on (ConfirmDialog or Dialog), long content, or a hint on hover and focus (Tooltip).
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Closed (as rendered on the server)
+
+```json
+{"props":{"id":"filters","label":"Filters"},"text":"Show only finished videos."}
+```
+
+```html
+<div class="jn-popover"><button type="button" class="jn-button jn-button--secondary jn-popover__trigger" popovertarget="filters"><span class="jn-button__label">Filters</span></button><div id="filters" class="jn-popover__panel" popover="auto">Show only finished videos.</div></div>
+```
 
 ## Import
 
@@ -26,14 +40,6 @@ A decision the user must make before going on (ConfirmDialog or Dialog), long co
 
 Source files: [react](../../packages/react/src/Popover.jsx), [vue](../../packages/vue/src/Popover.vue), [svelte](../../packages/svelte/src/Popover.svelte), [components/button.css](../../packages/core/css/components/button.css), [components/popover.css](../../packages/core/css/components/popover.css), [behavior](../../packages/core/behaviors/popover.js).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-popover` | Wrapper with display: contents; holds the button and the panel. |
-| `.jn-popover__trigger` | A Button with popovertarget: opens and closes the panel, gets focus back. |
-| `.jn-popover__panel` | <div popover="auto">, in the top layer while open. Has no role of its own: give its content one. |
-
 ## Props
 
 | Name | Type | Default | Description |
@@ -43,6 +49,8 @@ Source files: [react](../../packages/react/src/Popover.jsx), [vue](../../package
 | open | `boolean` | `false` | Lets the app open and close it; the button and light dismiss work without it. |
 | variant | `string` | `"secondary"` | The button's variant. |
 | children / default slot | `content` |  | The panel's content. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-popover`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
@@ -67,48 +75,10 @@ What a screen reader announces for each example: [screen-reader/popover.md](../s
 
 ## Rules
 
-- Use the native popover attribute and a popovertarget button; auto popovers close on Escape and on a click beside them. ([lexikon-popover](#source-lexikon-popover), [mdn-popover-api](#source-mdn-popover-api))
-- popover gives no role: the content brings its own. ([lexikon-popover](#source-lexikon-popover), [mdn-popover-api](#source-mdn-popover-api))
+- Use the native popover attribute and a popovertarget button; auto popovers close on Escape and on a click beside them. ([mdn-popover-api](#source-mdn-popover-api))
+- popover gives no role: the content brings its own. ([mdn-popover-api](#source-mdn-popover-api))
 - Anchored to its button with CSS anchor positioning; the button is the implicit anchor. ([mdn-popover-api](#source-mdn-popover-api), [mdn-anchor-positioning](#source-mdn-anchor-positioning))
-- For menus and small forms where the page stays usable, never for a decision that must be made. ([lexikon-popover](#source-lexikon-popover))
-
-## Relations
-
-- contains [Button](button.md): The trigger is a Button with popovertarget.
-- is an alternative to [Dialog](dialog.md): Dialog blocks the page for a decision; Popover leaves it usable.
-- is an alternative to [Tooltip](tooltip.md): Tooltip describes on hover and focus; Popover opens on click and can hold controls.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`, `--jn-color-error`, `--jn-color-edge`, `--jn-color-raised`
-- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`, `--jn-motion-press`
-- uses foundation [Radius](radius.md) via `--jn-radius-m`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-target-min`, `--jn-size-line`
-- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-1`
-- uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-weight-regular`, `--jn-text-s`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-space-2` | `8px` |
-| `--jn-size-target` | `44px` |
-| `--jn-space-3` | `16px` |
-| `--jn-weight-bold` | `700` |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
-| `--jn-radius-m` | `6px` |
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
-| `--jn-motion-fast` | `120ms` |
-| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
-| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
-| `--jn-weight-regular` | `400` |
-| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
-| `--jn-size-target-min` | `24px` |
-| `--jn-space-1` | `4px` |
-| `--jn-text-s` | `0.875rem` |
-| `--jn-size-line` | `4px` |
-| `--jn-motion-slow` | `400ms` |
-| `--jn-motion-press` | `0.97` |
-| `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, pencil #24262b1f / #ecedf01f |
-| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2e3033, contrast #ffffff / #1f1f1f, csv #ffffff / #1f1f1f, pencil #ffffff / #2d2f34 |
+- For menus and small forms where the page stays usable, never for a decision that must be made. ([mdn-popover-api](#source-mdn-popover-api))
 
 ## Behavior
 
@@ -156,24 +126,63 @@ Feature: Popover
     When the app sets "open" to false
     Then the popover is closed
     And the app's "open" is false
+
+  Scenario: Rendered open, it opens at once
+    Given the Popover with:
+      """
+      { "props": { "id": "filters", "label": "Filters", "open": true }, "text": "Show only finished videos." }
+      """
+    Then the popover is open
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- contains [Button](button.md): The trigger is a Button with popovertarget.
+- is an alternative to [Dialog](dialog.md): Dialog blocks the page for a decision; Popover leaves it usable.
+- is an alternative to [Tooltip](tooltip.md): Tooltip describes on hover and focus; Popover opens on click and can hold controls.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`, `--jn-color-error`, `--jn-color-edge`, `--jn-color-raised`
+- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`, `--jn-motion-press`
+- uses foundation [Radius](radius.md) via `--jn-radius-m`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-border`, `--jn-size-target-min`, `--jn-size-line`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-1`
+- uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-weight-regular`, `--jn-text-s`
 
-### Closed (as rendered on the server)
+## Anatomy
 
-```json
-{"props":{"id":"filters","label":"Filters"},"text":"Show only finished videos."}
-```
+| Part | Role |
+|---|---|
+| `.jn-popover` | Wrapper with display: contents; holds the button and the panel. |
+| `.jn-popover__trigger` | A Button with popovertarget: opens and closes the panel, gets focus back. |
+| `.jn-popover__panel` | <div popover="auto">, in the top layer while open. Has no role of its own: give its content one. |
 
-```html
-<div class="jn-popover"><button type="button" class="jn-button jn-button--secondary jn-popover__trigger" popovertarget="filters"><span class="jn-button__label">Filters</span></button><div id="filters" class="jn-popover__panel" popover="auto">Show only finished videos.</div></div>
-```
+## Tokens
+
+| Token | Value |
+|---|---|
+| `--jn-space-2` | `8px` |
+| `--jn-size-target` | `44px` |
+| `--jn-space-3` | `16px` |
+| `--jn-weight-bold` | `700` |
+| `--jn-size-border` | `2px` |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-radius-m` | `6px` |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
+| `--jn-motion-fast` | `120ms` |
+| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
+| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
+| `--jn-weight-regular` | `400` |
+| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
+| `--jn-size-target-min` | `24px` |
+| `--jn-space-1` | `4px` |
+| `--jn-text-s` | `0.875rem` |
+| `--jn-size-line` | `4px` |
+| `--jn-motion-slow` | `400ms` |
+| `--jn-motion-press` | `0.97` |
+| `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, pencil #24262b1f / #ecedf01f |
+| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2e3033, contrast #ffffff / #1f1f1f, csv #ffffff / #1f1f1f, pencil #ffffff / #2d2f34 |
 
 ## Sources
 
-- <a id="source-lexikon-popover"></a>**lexikon-popover** (lexikon): [Lexikon entry Popover, after MDN](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Popover.md)
 - <a id="source-mdn-popover-api"></a>**mdn-popover-api** (docs): [MDN: Using the Popover API](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using)
 - <a id="source-mdn-anchor-positioning"></a>**mdn-anchor-positioning** (docs): [MDN: Using CSS anchor positioning](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_anchor_positioning/Using)

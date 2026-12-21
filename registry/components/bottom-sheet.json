@@ -42,6 +42,7 @@
       "role": "Content."
     }
   ],
+  "attributes": "jn-dialog",
   "props": [
     {
       "name": "id",
@@ -91,47 +92,42 @@
     {
       "text": "For short, temporary context; not for long or complex content, not instead of a page, and never one sheet on another.",
       "sources": [
-        "lexikon-bottom-sheet",
         "nng-bottom-sheet"
       ]
     },
     {
       "text": "A visible close button at the top, not only the grabber; Escape and the back action close it too.",
       "sources": [
-        "lexikon-bottom-sheet",
         "nng-bottom-sheet"
       ]
     },
     {
       "text": "Swiping down dismisses it, as people expect from sheets; pulled far enough or flicked fast it closes, otherwise it springs back.",
       "sources": [
-        "lexikon-swipe-sheets",
         "apple-hig-sheets"
       ]
     },
     {
       "text": "Pulled up past its top it gives way less and less (rubber banding, coefficient 0.55).",
       "sources": [
-        "lexikon-rubber-banding",
         "kivy-damped-scroll"
       ]
     },
     {
       "text": "The spring back is a CSS transition: it does not carry the finger's speed the way a native velocity spring does.",
       "sources": [
-        "lexikon-velocity-springs"
+        "chrome-natural-interactions"
       ]
     },
     {
       "text": "The web has no predictive back preview; Android's back gesture is native-only.",
       "sources": [
-        "lexikon-predictive-back"
+        "android-predictive-back"
       ]
     },
     {
       "text": "That a sheet at the bottom is easier to reach does not hold in general.",
       "sources": [
-        "lexikon-bottom-sheet",
         "nng-bottom-sheet"
       ]
     }

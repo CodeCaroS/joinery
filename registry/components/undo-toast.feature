@@ -35,3 +35,12 @@ Feature: UndoToast
     And I hover the button "Undo"
     And I wait 450 ms
     Then "expire" is not reported
+
+  Scenario: With the keyboard, Undo works and gives focus back to where it came from
+    Given the focus is on a button "Archive" outside it
+    When the app sets "open" to true
+    And I press Tab
+    Then the button "Undo" is focused
+    When I press Enter
+    Then "undo" is reported 1 time
+    And the button "Archive" outside it is focused again

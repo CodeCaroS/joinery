@@ -2,7 +2,7 @@
 
 # Table
 
-Component · stable · id `table`
+Component · [stable](../README.md#status) · id `table`
 
 A real table for data people compare across rows: caption, header cells with scope, numbers right-aligned in tabular figures, optional sorting from the header, and a scrolling region on narrow screens.
 
@@ -13,6 +13,30 @@ Data with the same fields per row that people scan, compare or sort: files, orde
 ## When not to use
 
 Layout, or items with one main line each (use ListRow); on a phone with more than about four columns, consider a list of cards instead.
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Files, sorted by size
+
+```json
+{"props":{"id":"files","caption":"Files","columns":[{"key":"name","label":"Name","sortable":true},{"key":"type","label":"Type"},{"key":"size","label":"Size (KB)","numeric":true,"sortable":true},{"key":"date","label":"Changed","sortable":true}],"rows":[{"name":"invoice-march.csv","type":"CSV","size":12.4,"date":"2026-03-02"},{"name":"Price list.pdf","type":"PDF","size":348,"date":"2026-01-15"},{"name":"stock.xlsx","type":"Excel","size":96,"date":"2026-02-20"}],"sort":{"key":"size","direction":"descending"}}}
+```
+
+```html
+<div class="jn-table" role="region" aria-labelledby="files-caption" tabindex="0"><table class="jn-table__table" id="files"><caption class="jn-table__caption" id="files-caption">Files</caption><thead><tr><th scope="col" class="jn-table__head"><button type="button" class="jn-table__sort" data-key="name">Name<span class="jn-table__arrow" aria-hidden="true"></span></button></th><th scope="col" class="jn-table__head">Type</th><th scope="col" class="jn-table__head jn-table__head--numeric" aria-sort="descending"><button type="button" class="jn-table__sort" data-key="size">Size (KB)<span class="jn-table__arrow" aria-hidden="true"></span></button></th><th scope="col" class="jn-table__head"><button type="button" class="jn-table__sort" data-key="date">Changed<span class="jn-table__arrow" aria-hidden="true"></span></button></th></tr></thead><tbody><tr><th scope="row" class="jn-table__cell jn-table__cell--row">Price list.pdf</th><td class="jn-table__cell">PDF</td><td class="jn-table__cell jn-table__cell--numeric">348</td><td class="jn-table__cell">2026-01-15</td></tr><tr><th scope="row" class="jn-table__cell jn-table__cell--row">stock.xlsx</th><td class="jn-table__cell">Excel</td><td class="jn-table__cell jn-table__cell--numeric">96</td><td class="jn-table__cell">2026-02-20</td></tr><tr><th scope="row" class="jn-table__cell jn-table__cell--row">invoice-march.csv</th><td class="jn-table__cell">CSV</td><td class="jn-table__cell jn-table__cell--numeric">12.4</td><td class="jn-table__cell">2026-03-02</td></tr></tbody></table></div>
+```
+
+### Without sorting
+
+```json
+{"props":{"id":"prices","caption":"Prices per month","columns":[{"key":"plan","label":"Plan"},{"key":"price","label":"Price (€)","numeric":true},{"key":"seats","label":"Seats","numeric":true}],"rows":[{"plan":"Solo","price":4,"seats":1},{"plan":"Team","price":19,"seats":10}]}}
+```
+
+```html
+<div class="jn-table" role="region" aria-labelledby="prices-caption" tabindex="0"><table class="jn-table__table" id="prices"><caption class="jn-table__caption" id="prices-caption">Prices per month</caption><thead><tr><th scope="col" class="jn-table__head">Plan</th><th scope="col" class="jn-table__head jn-table__head--numeric">Price (€)</th><th scope="col" class="jn-table__head jn-table__head--numeric">Seats</th></tr></thead><tbody><tr><th scope="row" class="jn-table__cell jn-table__cell--row">Solo</th><td class="jn-table__cell jn-table__cell--numeric">4</td><td class="jn-table__cell jn-table__cell--numeric">1</td></tr><tr><th scope="row" class="jn-table__cell jn-table__cell--row">Team</th><td class="jn-table__cell jn-table__cell--numeric">19</td><td class="jn-table__cell jn-table__cell--numeric">10</td></tr></tbody></table></div>
+```
 
 ## Import
 
@@ -26,21 +50,6 @@ Layout, or items with one main line each (use ListRow); on a phone with more tha
 
 Source files: [react](../../packages/react/src/Table.jsx), [vue](../../packages/vue/src/Table.vue), [svelte](../../packages/svelte/src/Table.svelte), [components/table.css](../../packages/core/css/components/table.css), [behavior](../../packages/core/behaviors/table.js).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-table` | Wrapper: a region named by the caption that takes focus and scrolls sideways when the table is wider than the screen. |
-| `.jn-table__table` | The <table>. |
-| `.jn-table__caption` | The <caption>: the table's visible name. |
-| `.jn-table__head` | Column header <th scope=col>; aria-sort on the sorted one. |
-| `.jn-table__head--numeric` | Header of a numeric column, aligned to the end like its numbers. |
-| `.jn-table__sort` | Button inside a sortable header; its name is the column label. |
-| `.jn-table__arrow` | Direction arrow (↕ ↑ ↓) as generated content, hidden from screen readers; aria-sort says the same. |
-| `.jn-table__cell` | A data cell <td>. |
-| `.jn-table__cell--row` | The cell that heads its row: <th scope=row> (the first column or rowHeader). |
-| `.jn-table__cell--numeric` | A number, right-aligned in tabular figures, so digits line up. |
-
 ## Props
 
 | Name | Type | Default | Description |
@@ -51,6 +60,8 @@ Source files: [react](../../packages/react/src/Table.jsx), [vue](../../packages/
 | rows | `object[]` |  | One object per row, keyed by column key. Values are shown as text. |
 | rowHeader | `string` | `first column` | Key of the column whose cell heads each row. |
 | sort | `{ key, direction }` |  | Sort to start with; direction "ascending" or "descending". Rows are rendered in that order, also on the server. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-table`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
@@ -76,33 +87,8 @@ What a screen reader announces for each example: [screen-reader/table.md](../scr
 
 - Use a real <table> with <caption>, <th scope=col> and <th scope=row>, so every cell is read with its headers. ([html-table](#source-html-table), [wai-tables-caption](#source-wai-tables-caption), [wai-tables-headers](#source-wai-tables-headers), [wcag-info-relationships](#source-wcag-info-relationships))
 - Sort with a button in the header cell and aria-sort on that cell; only one column is sorted at a time. ([apg-table-sortable](#source-apg-table-sortable))
-- Numbers are right-aligned in tabular figures, so place values line up. ([lexikon-tabular-numbers](#source-lexikon-tabular-numbers))
+- Numbers are right-aligned in tabular figures, so place values line up. ([mdn-font-variant-numeric](#source-mdn-font-variant-numeric))
 - A wide table scrolls inside its own focusable region, named by its caption; the page keeps its width. ([wcag-reflow](#source-wcag-reflow), [axe-scrollable-region-focusable](#source-axe-scrollable-region-focusable))
-
-## Relations
-
-- is an alternative to [ListRow](list-row.md): ListRow for items with one main line; Table when fields are compared across rows.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-soft`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target-min`
-- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-1`
-- uses foundation [Typography](typography.md) via `--jn-weight-heavy`, `--jn-text-s`, `--jn-weight-bold`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-space-2` | `8px` |
-| `--jn-weight-heavy` | `800` |
-| `--jn-space-3` | `16px` |
-| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2b2b2b, pencil #e1e2e5 / #33363c |
-| `--jn-text-s` | `0.875rem` |
-| `--jn-weight-bold` | `700` |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
-| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
-| `--jn-space-1` | `4px` |
-| `--jn-size-target-min` | `24px` |
 
 ## Behavior
 
@@ -151,29 +137,45 @@ Feature: Table
     Then the region "Files" can be reached with Tab
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- is an alternative to [ListRow](list-row.md): ListRow for items with one main line; Table when fields are compared across rows.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-soft`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target-min`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-1`
+- uses foundation [Typography](typography.md) via `--jn-weight-heavy`, `--jn-text-s`, `--jn-weight-bold`
 
-### Files, sorted by size
+## Anatomy
 
-```json
-{"props":{"id":"files","caption":"Files","columns":[{"key":"name","label":"Name","sortable":true},{"key":"type","label":"Type"},{"key":"size","label":"Size (KB)","numeric":true,"sortable":true},{"key":"date","label":"Changed","sortable":true}],"rows":[{"name":"invoice-march.csv","type":"CSV","size":12.4,"date":"2026-03-02"},{"name":"Price list.pdf","type":"PDF","size":348,"date":"2026-01-15"},{"name":"stock.xlsx","type":"Excel","size":96,"date":"2026-02-20"}],"sort":{"key":"size","direction":"descending"}}}
-```
+| Part | Role |
+|---|---|
+| `.jn-table` | Wrapper: a region named by the caption that takes focus and scrolls sideways when the table is wider than the screen. |
+| `.jn-table__table` | The <table>. |
+| `.jn-table__caption` | The <caption>: the table's visible name. |
+| `.jn-table__head` | Column header <th scope=col>; aria-sort on the sorted one. |
+| `.jn-table__head--numeric` | Header of a numeric column, aligned to the end like its numbers. |
+| `.jn-table__sort` | Button inside a sortable header; its name is the column label. |
+| `.jn-table__arrow` | Direction arrow (↕ ↑ ↓) as generated content, hidden from screen readers; aria-sort says the same. |
+| `.jn-table__cell` | A data cell <td>. |
+| `.jn-table__cell--row` | The cell that heads its row: <th scope=row> (the first column or rowHeader). |
+| `.jn-table__cell--numeric` | A number, right-aligned in tabular figures, so digits line up. |
 
-```html
-<div class="jn-table" role="region" aria-labelledby="files-caption" tabindex="0"><table class="jn-table__table" id="files"><caption class="jn-table__caption" id="files-caption">Files</caption><thead><tr><th scope="col" class="jn-table__head"><button type="button" class="jn-table__sort" data-key="name">Name<span class="jn-table__arrow" aria-hidden="true"></span></button></th><th scope="col" class="jn-table__head">Type</th><th scope="col" class="jn-table__head jn-table__head--numeric" aria-sort="descending"><button type="button" class="jn-table__sort" data-key="size">Size (KB)<span class="jn-table__arrow" aria-hidden="true"></span></button></th><th scope="col" class="jn-table__head"><button type="button" class="jn-table__sort" data-key="date">Changed<span class="jn-table__arrow" aria-hidden="true"></span></button></th></tr></thead><tbody><tr><th scope="row" class="jn-table__cell jn-table__cell--row">Price list.pdf</th><td class="jn-table__cell">PDF</td><td class="jn-table__cell jn-table__cell--numeric">348</td><td class="jn-table__cell">2026-01-15</td></tr><tr><th scope="row" class="jn-table__cell jn-table__cell--row">stock.xlsx</th><td class="jn-table__cell">Excel</td><td class="jn-table__cell jn-table__cell--numeric">96</td><td class="jn-table__cell">2026-02-20</td></tr><tr><th scope="row" class="jn-table__cell jn-table__cell--row">invoice-march.csv</th><td class="jn-table__cell">CSV</td><td class="jn-table__cell jn-table__cell--numeric">12.4</td><td class="jn-table__cell">2026-03-02</td></tr></tbody></table></div>
-```
+## Tokens
 
-### Without sorting
-
-```json
-{"props":{"id":"prices","caption":"Prices per month","columns":[{"key":"plan","label":"Plan"},{"key":"price","label":"Price (€)","numeric":true},{"key":"seats","label":"Seats","numeric":true}],"rows":[{"plan":"Solo","price":4,"seats":1},{"plan":"Team","price":19,"seats":10}]}}
-```
-
-```html
-<div class="jn-table" role="region" aria-labelledby="prices-caption" tabindex="0"><table class="jn-table__table" id="prices"><caption class="jn-table__caption" id="prices-caption">Prices per month</caption><thead><tr><th scope="col" class="jn-table__head">Plan</th><th scope="col" class="jn-table__head jn-table__head--numeric">Price (€)</th><th scope="col" class="jn-table__head jn-table__head--numeric">Seats</th></tr></thead><tbody><tr><th scope="row" class="jn-table__cell jn-table__cell--row">Solo</th><td class="jn-table__cell jn-table__cell--numeric">4</td><td class="jn-table__cell jn-table__cell--numeric">1</td></tr><tr><th scope="row" class="jn-table__cell jn-table__cell--row">Team</th><td class="jn-table__cell jn-table__cell--numeric">19</td><td class="jn-table__cell jn-table__cell--numeric">10</td></tr></tbody></table></div>
-```
+| Token | Value |
+|---|---|
+| `--jn-space-2` | `8px` |
+| `--jn-weight-heavy` | `800` |
+| `--jn-space-3` | `16px` |
+| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2b2b2b, pencil #e1e2e5 / #33363c |
+| `--jn-text-s` | `0.875rem` |
+| `--jn-weight-bold` | `700` |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
+| `--jn-space-1` | `4px` |
+| `--jn-size-target-min` | `24px` |
 
 ## Sources
 
@@ -182,6 +184,6 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 - <a id="source-wai-tables-headers"></a>**wai-tables-headers** (standard): [W3C WAI tutorial: Tables with two headers (scope col and row)](https://www.w3.org/WAI/tutorials/tables/two-headers/)
 - <a id="source-wcag-info-relationships"></a>**wcag-info-relationships** (standard): [WCAG 2.2, 1.3.1 Info and Relationships](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html)
 - <a id="source-apg-table-sortable"></a>**apg-table-sortable** (standard): [WAI-ARIA Authoring Practices: Sortable table example (aria-sort on the header, button inside)](https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/)
-- <a id="source-lexikon-tabular-numbers"></a>**lexikon-tabular-numbers** (lexikon): [Lexikon entry Tabular Numbers](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Tabular%20Numbers.md)
+- <a id="source-mdn-font-variant-numeric"></a>**mdn-font-variant-numeric** (docs): [MDN: font-variant-numeric](https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-numeric)
 - <a id="source-wcag-reflow"></a>**wcag-reflow** (standard): [WCAG 2.2, 1.4.10 Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html)
 - <a id="source-axe-scrollable-region-focusable"></a>**axe-scrollable-region-focusable** (docs): [axe rule: scrollable regions must be reachable by keyboard](https://dequeuniversity.com/rules/axe/4.10/scrollable-region-focusable)

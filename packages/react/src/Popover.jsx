@@ -15,7 +15,7 @@ export function Popover({ id, label, open = false, variant = "secondary", onClos
   useEffect(() => onPopoverClose(panel.current, () => close.current?.()), []);
   useEffect(() => { syncPopover(panel.current, trigger.current, open); }, [open]);
   return (
-    <div {...rest} className={cx("jn-popover", className)}>
+    <div {...rest} className={cx("jn-popover", className)} data-open={open ? "" : undefined}>
       <button type="button" ref={trigger} className={cx("jn-button", `jn-button--${variant}`, "jn-popover__trigger")} popoverTarget={id}>
         <span className="jn-button__label">{label}</span>
       </button>

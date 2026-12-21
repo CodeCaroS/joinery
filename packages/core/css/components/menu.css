@@ -38,8 +38,8 @@
 .jn-menu__item:focus-visible { outline-offset: calc(var(--jn-focus-width) * -1); }
 .jn-menu__item--danger { color: var(--jn-color-error); }
 .jn-menu__item[aria-disabled="true"] { color: var(--jn-color-quiet); cursor: not-allowed; background: none; box-shadow: none; }
-.jn-menu__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.jn-menu__item .jn-kbd { color: var(--jn-color-quiet); }
+.jn-menu__label { min-width: 0; overflow-wrap: anywhere; } /* wraps: a cut label could not be read */
+.jn-menu__item .jn-kbd { flex: none; color: var(--jn-color-quiet); }
 .jn-menu__heading {
   padding: var(--jn-space-2) var(--jn-space-3) var(--jn-space-1);
   font-size: var(--jn-text-s); font-weight: var(--jn-weight-bold); color: var(--jn-color-quiet);
@@ -49,3 +49,5 @@
 @media (prefers-reduced-motion: reduce) {
   .jn-menu__list { transition-duration: 0s; }
 }
+/* Right to left: the edge sits on the right. */
+.jn-menu__item:not([aria-disabled="true"]):hover:dir(rtl), .jn-menu__item:not([aria-disabled="true"]):focus:dir(rtl) { box-shadow: inset calc(var(--jn-size-line) * -1) 0 var(--jn-color-accent); }

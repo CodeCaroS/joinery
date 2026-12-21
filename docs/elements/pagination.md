@@ -2,7 +2,7 @@
 
 # Pagination
 
-Component · stable · id `pagination`
+Component · [stable](../README.md#status) · id `pagination`
 
 Previous, numbered pages with gaps, next. Links when pages have URLs, buttons otherwise.
 
@@ -13,6 +13,30 @@ Lists people search or compare in, where jumping to a page or coming back to one
 ## When not to use
 
 Feeds whose items change between loads: offsets shift and show doubles; use LoadMore with a cursor.
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Page 5 of 10, as links
+
+```json
+{"props":{"page":5,"count":10,"href":"?page={page}"}}
+```
+
+```html
+<nav class="jn-pagination" aria-label="Pages"><ul class="jn-pagination__list"><li><a class="jn-pagination__link" rel="prev" href="?page=4">Previous</a></li><li><a class="jn-pagination__link" aria-label="Page 1" href="?page=1">1</a></li><li><span class="jn-pagination__gap" aria-hidden="true">…</span></li><li><a class="jn-pagination__link" aria-label="Page 4" href="?page=4">4</a></li><li><a class="jn-pagination__link" aria-label="Page 5" aria-current="page" href="?page=5">5</a></li><li><a class="jn-pagination__link" aria-label="Page 6" href="?page=6">6</a></li><li><span class="jn-pagination__gap" aria-hidden="true">…</span></li><li><a class="jn-pagination__link" aria-label="Page 10" href="?page=10">10</a></li><li><a class="jn-pagination__link" rel="next" href="?page=6">Next</a></li></ul></nav>
+```
+
+### First of 3, as buttons
+
+```json
+{"props":{"page":1,"count":3}}
+```
+
+```html
+<nav class="jn-pagination" aria-label="Pages"><ul class="jn-pagination__list"><li><span class="jn-pagination__link" role="link" aria-disabled="true">Previous</span></li><li><button class="jn-pagination__link" aria-label="Page 1" aria-current="page" type="button" data-page="1">1</button></li><li><button class="jn-pagination__link" aria-label="Page 2" type="button" data-page="2">2</button></li><li><button class="jn-pagination__link" aria-label="Page 3" type="button" data-page="3">3</button></li><li><button class="jn-pagination__link" type="button" data-page="2">Next</button></li></ul></nav>
+```
 
 ## Import
 
@@ -26,15 +50,6 @@ Feeds whose items change between loads: offsets shift and show doubles; use Load
 
 Source files: [react](../../packages/react/src/Pagination.jsx), [vue](../../packages/vue/src/Pagination.vue), [svelte](../../packages/svelte/src/Pagination.svelte), [components/pagination.css](../../packages/core/css/components/pagination.css), [behavior](../../packages/core/behaviors/pages.js).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-pagination` | <nav> named by texts.label ("Pages"). |
-| `.jn-pagination__list` | <ul> of the steps. |
-| `.jn-pagination__link` | A link (with href) or button; aria-current="page" on the current one, aria-disabled where there is no previous or next. |
-| `.jn-pagination__gap` | "…" where pages are left out; hidden from screen readers. |
-
 ## Props
 
 | Name | Type | Default | Description |
@@ -44,6 +59,8 @@ Source files: [react](../../packages/react/src/Pagination.jsx), [vue](../../pack
 | href | `string` |  | URL template, e.g. "?page={page}". Without it the pages are buttons. |
 | around | `number` | `1` | Pages shown on each side of the current one. |
 | texts | `object` |  | label, previous, next, page ("Page {page}"). |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-pagination`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
@@ -67,35 +84,9 @@ What a screen reader announces for each example: [screen-reader/pagination.md](.
 
 ## Rules
 
-- Numbered pages let people jump to a page and come back to it; a URL per page makes that bookmarkable. ([lexikon-offset-pagination](#source-lexikon-offset-pagination), [lexikon-infinite-scroll](#source-lexikon-infinite-scroll))
+- Numbered pages let people jump to a page and come back to it; a URL per page makes that bookmarkable. ([winand-no-offset](#source-winand-no-offset), [nng-infinite-scroll](#source-nng-infinite-scroll))
 - Show the first, the last and the pages around the current one, with a gap for the rest. (*no source: own assessment*)
-- Offsets shift when items are added in front, and large offsets get slow: for changing data use a cursor. ([lexikon-cursor-pagination](#source-lexikon-cursor-pagination), [winand-no-offset](#source-winand-no-offset))
-
-## Relations
-
-- is constrained by [Security](security.md): safeHref() on the filled template.
-- implements [Long lists](long-lists.md): The numbered-pages way.
-- is an alternative to [LoadMore](load-more.md): Pages to find and compare; LoadMore to keep reading.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-soft`, `--jn-color-accent`, `--jn-color-quiet`
-- uses foundation [Radius](radius.md) via `--jn-radius-m`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-line`
-- uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-2`
-- uses foundation [Typography](typography.md) via `--jn-weight-bold`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-space-1` | `4px` |
-| `--jn-size-target` | `44px` |
-| `--jn-space-2` | `8px` |
-| `--jn-radius-m` | `6px` |
-| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
-| `--jn-weight-bold` | `700` |
-| `--jn-size-line` | `4px` |
-| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
+- Offsets shift when items are added in front, and large offsets get slow: for changing data use a cursor. ([winand-no-offset](#source-winand-no-offset))
 
 ## Behavior
 
@@ -131,35 +122,53 @@ Feature: Pagination
       { "props": { "page": 1, "count": 3 } }
       """
     Then the link "Previous" has "aria-disabled" set to "true"
+
+  Scenario: Pages can be chosen with the keyboard
+    Given the Pagination with:
+      """
+      { "props": { "page": 1, "count": 3 } }
+      """
+    When I focus the button "Page 3"
+    And I press Enter
+    Then "change" is reported with 3
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- is constrained by [Security](security.md): safeHref() on the filled template.
+- implements [Long lists](long-lists.md): The numbered-pages way.
+- is an alternative to [LoadMore](load-more.md): Pages to find and compare; LoadMore to keep reading.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-soft`, `--jn-color-accent`, `--jn-color-quiet`
+- uses foundation [Radius](radius.md) via `--jn-radius-m`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-line`
+- uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-2`
+- uses foundation [Typography](typography.md) via `--jn-weight-bold`
 
-### Page 5 of 10, as links
+## Anatomy
 
-```json
-{"props":{"page":5,"count":10,"href":"?page={page}"}}
-```
+| Part | Role |
+|---|---|
+| `.jn-pagination` | <nav> named by texts.label ("Pages"). |
+| `.jn-pagination__list` | <ul> of the steps. |
+| `.jn-pagination__link` | A link (with href) or button; aria-current="page" on the current one, aria-disabled where there is no previous or next. |
+| `.jn-pagination__gap` | "…" where pages are left out; hidden from screen readers. |
 
-```html
-<nav class="jn-pagination" aria-label="Pages"><ul class="jn-pagination__list"><li><a class="jn-pagination__link" rel="prev" href="?page=4">Previous</a></li><li><a class="jn-pagination__link" aria-label="Page 1" href="?page=1">1</a></li><li><span class="jn-pagination__gap" aria-hidden="true">…</span></li><li><a class="jn-pagination__link" aria-label="Page 4" href="?page=4">4</a></li><li><a class="jn-pagination__link" aria-label="Page 5" aria-current="page" href="?page=5">5</a></li><li><a class="jn-pagination__link" aria-label="Page 6" href="?page=6">6</a></li><li><span class="jn-pagination__gap" aria-hidden="true">…</span></li><li><a class="jn-pagination__link" aria-label="Page 10" href="?page=10">10</a></li><li><a class="jn-pagination__link" rel="next" href="?page=6">Next</a></li></ul></nav>
-```
+## Tokens
 
-### First of 3, as buttons
-
-```json
-{"props":{"page":1,"count":3}}
-```
-
-```html
-<nav class="jn-pagination" aria-label="Pages"><ul class="jn-pagination__list"><li><span class="jn-pagination__link" role="link" aria-disabled="true">Previous</span></li><li><button class="jn-pagination__link" aria-label="Page 1" aria-current="page" type="button" data-page="1">1</button></li><li><button class="jn-pagination__link" aria-label="Page 2" type="button" data-page="2">2</button></li><li><button class="jn-pagination__link" aria-label="Page 3" type="button" data-page="3">3</button></li><li><button class="jn-pagination__link" type="button" data-page="2">Next</button></li></ul></nav>
-```
+| Token | Value |
+|---|---|
+| `--jn-space-1` | `4px` |
+| `--jn-size-target` | `44px` |
+| `--jn-space-2` | `8px` |
+| `--jn-radius-m` | `6px` |
+| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
+| `--jn-weight-bold` | `700` |
+| `--jn-size-line` | `4px` |
+| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
 
 ## Sources
 
-- <a id="source-lexikon-offset-pagination"></a>**lexikon-offset-pagination** (lexikon): [Lexikon entry Offset-Pagination](https://github.com/CodeCaroS/lexikon/blob/main/API%20und%20Kommunikation/Offset-Pagination.md)
-- <a id="source-lexikon-infinite-scroll"></a>**lexikon-infinite-scroll** (lexikon): [Lexikon entry Infinite Scroll, after Nielsen Norman Group and the WAI-ARIA feed pattern](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Infinite%20Scroll.md)
-- <a id="source-lexikon-cursor-pagination"></a>**lexikon-cursor-pagination** (lexikon): [Lexikon entry Cursor-Pagination (keyset pagination), after Markus Winand](https://github.com/CodeCaroS/lexikon/blob/main/API%20und%20Kommunikation/Cursor-Pagination.md)
 - <a id="source-winand-no-offset"></a>**winand-no-offset** (docs): [Markus Winand: We need tool support for keyset pagination (use-the-index-luke.com/no-offset)](https://use-the-index-luke.com/no-offset)
+- <a id="source-nng-infinite-scroll"></a>**nng-infinite-scroll** (docs): [Nielsen Norman Group: Infinite Scrolling Is Not for Every Website (2014)](https://www.nngroup.com/articles/infinite-scrolling/)

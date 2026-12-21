@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { formatBytes } from "@codecaros/joinery-core/behaviors/upload.js";
+import { formatBytes, uploadSummary } from "@codecaros/joinery-core/behaviors/upload.js";
 import { Button } from "./Button.jsx";
 import { ProgressLine } from "./ProgressLine.jsx";
 import { StatusTag } from "./StatusTag.jsx";
 import { cx } from "./cx.js";
 
-export const UPLOAD_TEXTS = { uploading: "Uploading", processing: "Processing", done: "Uploaded", failed: "Failed", retry: "Retry", remove: "Remove", list: "Files" };
+export const UPLOAD_TEXTS = { uploading: "Uploading", processing: "Processing", done: "Uploaded", failed: "Failed", retry: "Retry", remove: "Remove", list: "Files", summary: "{done} of {total} uploaded", failedSummary: "{failed} failed" };
 const TAG = { uploading: "running", processing: "running", done: "ok", failed: "failed" };
 
 /**
@@ -50,6 +50,7 @@ export function FileUpload({ label, hint, accept, multiple = true, files = [], t
           ))}
         </ul>
       )}
+      <p className="jn-sr" role="status">{uploadSummary(files, t)}</p>
     </div>
   );
 }

@@ -2,7 +2,7 @@
 
 # Dialog
 
-Component · stable · id `dialog`
+Component · [stable](../README.md#status) · id `dialog`
 
 A modal on native <dialog>. The page behind is blurred, not darkened.
 
@@ -13,6 +13,20 @@ When the user must read or decide something before going on.
 ## When not to use
 
 Confirming a rare destructive action (use Hold button), or showing a message that needs no answer (show it inline).
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Closed (as rendered on the server)
+
+```json
+{"props":{"id":"confirm","title":"Remove 3 items?"},"text":"They are removed from the queue."}
+```
+
+```html
+<dialog id="confirm" class="jn-dialog" aria-labelledby="confirm-title"><h2 class="jn-dialog__title" id="confirm-title">Remove 3 items?</h2><div class="jn-dialog__body">They are removed from the queue.</div></dialog>
+```
 
 ## Import
 
@@ -26,15 +40,6 @@ Confirming a rare destructive action (use Hold button), or showing a message tha
 
 Source files: [react](../../packages/react/src/Dialog.jsx), [vue](../../packages/vue/src/Dialog.vue), [svelte](../../packages/svelte/src/Dialog.svelte), [components/dialog.css](../../packages/core/css/components/dialog.css).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-dialog` | <dialog>, opened with showModal() so focus is trapped and Escape closes it. |
-| `.jn-dialog__title` | <h2>, referenced by aria-labelledby. |
-| `.jn-dialog__body` | Content. |
-| `.jn-dialog__actions` | Footer with buttons, primary action last. |
-
 ## Props
 
 | Name | Type | Default | Description |
@@ -42,7 +47,9 @@ Source files: [react](../../packages/react/src/Dialog.jsx), [vue](../../packages
 | id | `string` |  | Required; the title id is derived from it. |
 | title | `string` |  | Dialog title. |
 | open | `boolean` | `false` | Opens with showModal(), closes with close(). |
-| actions | `content` |  | React: actions prop, Vue: #actions slot, Svelte: actions snippet. |
+| actions | `content` |  | React: actions prop, Vue: #actions slot, Svelte: actions snippet. Always give at least one button that closes the dialog: on touch there is no Escape key. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-dialog`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
@@ -66,49 +73,9 @@ What a screen reader announces for each example: [screen-reader/dialog.md](../sc
 
 ## Rules
 
+- Every dialog has a visible button that closes it (Cancel, Close or the action itself). Escape alone leaves touch users without a way out. ([apg-dialog](#source-apg-dialog))
 - Use the native element and showModal(). ([mdn-dialog](#source-mdn-dialog), [apg-dialog](#source-apg-dialog), [lead-ania-kubow](#source-lead-ania-kubow))
 - Blur the background instead of darkening it. ([lead-raycast](#source-lead-raycast))
-
-## Relations
-
-- is constrained by [Anti-patterns](anti-patterns.md): Keeps its border: it is a layer above the page.
-- is constrained by [Elevation and surfaces](elevation.md): Raised surface, alpha edge.
-- is constrained by [Keyboard and access](keyboard.md): Focus moves into the dialog on open and back to the opener on close; Escape closes.
-- is extended by [BottomSheet](bottom-sheet.md): Same native modal; slides up from the bottom instead of scaling in, adds a drag bar and a close button.
-- is extended by [CommandMenu](command-menu.md): Same native modal and backdrop; replaces title and footer with the search field, the list and a key hint.
-- is extended by [ConfirmDialog](confirm-dialog.md): Same element and classes; adds the two outcome buttons and the confirm and cancel events.
-- contains [Button](button.md): Actions in the footer are Buttons; at most one primary.
-- is extended by [Drawer](drawer.md): Same native modal; slides in from the side instead of scaling in, adds a close button and a navigation list.
-- is an alternative to [HoldButton](hold-button.md): A confirmation dialog interrupts everyone who triggers the action; holding only asks for a deliberate gesture. Use the dialog when the user must read something before deciding.
-- is an alternative to [Popover](popover.md): Dialog blocks the page for a decision; Popover leaves it usable.
-- pairs with [Date input](date-input.md): A custom calendar lives in a modal Dialog.
-- is constrained by [One primary action](one-primary-action.md): A dialog is its own screen: one primary in its footer.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-edge`, `--jn-color-raised`, `--jn-color-ink`, `--jn-color-paper`
-- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-enter`
-- uses foundation [Radius](radius.md) via `--jn-radius-l`
-- uses foundation [Space](space.md) via `--jn-space-3`, `--jn-space-4`, `--jn-space-6`, `--jn-space-2`, `--jn-space-5`
-- uses foundation [Typography](typography.md) via `--jn-text-l`, `--jn-leading-tight`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-space-3` | `16px` |
-| `--jn-space-4` | `24px` |
-| `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, pencil #24262b1f / #ecedf01f |
-| `--jn-radius-l` | `8px` |
-| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2e3033, contrast #ffffff / #1f1f1f, csv #ffffff / #1f1f1f, pencil #ffffff / #2d2f34 |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
-| `--jn-space-6` | `48px` |
-| `--jn-motion-fast` | `120ms` |
-| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
-| `--jn-motion-enter` | `0.97` |
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
-| `--jn-space-2` | `8px` |
-| `--jn-text-l` | `1.375rem` |
-| `--jn-leading-tight` | `1.1` |
-| `--jn-space-5` | `32px` |
 
 ## Behavior
 
@@ -150,25 +117,70 @@ Feature: Dialog
     Then the focus is inside the dialog
     When I press Escape
     Then the button "Open" outside it is focused again
+
+  Scenario: Rendered open, it opens at once
+    Given the Dialog with:
+      """
+      { "props": { "id": "confirm", "title": "Remove 3 items?", "open": true }, "text": "They are removed from the queue." }
+      """
+    Then the dialog is open
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- is constrained by [Anti-patterns](anti-patterns.md): Keeps its border: it is a layer above the page.
+- is constrained by [Elevation and surfaces](elevation.md): Raised surface, alpha edge.
+- is constrained by [Keyboard and access](keyboard.md): Focus moves into the dialog on open and back to the opener on close; Escape closes.
+- is extended by [BottomSheet](bottom-sheet.md): Same native modal; slides up from the bottom instead of scaling in, adds a drag bar and a close button.
+- is extended by [CommandMenu](command-menu.md): Same native modal and backdrop; replaces title and footer with the search field, the list and a key hint.
+- is extended by [ConfirmDialog](confirm-dialog.md): Same element and classes; adds the two outcome buttons and the confirm and cancel events.
+- contains [Button](button.md): Actions in the footer are Buttons; at most one primary.
+- is extended by [Drawer](drawer.md): Same native modal; slides in from the side instead of scaling in, adds a close button and a navigation list.
+- is an alternative to [HoldButton](hold-button.md): A confirmation dialog interrupts everyone who triggers the action; holding only asks for a deliberate gesture. Use the dialog when the user must read something before deciding.
+- is an alternative to [Popover](popover.md): Dialog blocks the page for a decision; Popover leaves it usable.
+- pairs with [Date input](date-input.md): A custom calendar lives in a modal Dialog.
+- is constrained by [One primary action](one-primary-action.md): A dialog is its own screen: one primary in its footer.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-edge`, `--jn-color-raised`, `--jn-color-ink`, `--jn-color-paper`
+- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-enter`
+- uses foundation [Radius](radius.md) via `--jn-radius-l`
+- uses foundation [Sizing](sizing.md) via `--jn-size-blur`
+- uses foundation [Space](space.md) via `--jn-space-3`, `--jn-space-4`, `--jn-space-2`, `--jn-space-5`
+- uses foundation [Typography](typography.md) via `--jn-text-l`, `--jn-leading-tight`
 
-### Closed (as rendered on the server)
+## Anatomy
 
-```json
-{"props":{"id":"confirm","title":"Remove 3 items?"},"text":"They are removed from the queue."}
-```
+| Part | Role |
+|---|---|
+| `.jn-dialog` | <dialog>, opened with showModal() so focus is trapped and Escape closes it. |
+| `.jn-dialog__title` | <h2>, referenced by aria-labelledby. |
+| `.jn-dialog__body` | Content. |
+| `.jn-dialog__actions` | Footer with buttons, primary action last. |
 
-```html
-<dialog id="confirm" class="jn-dialog" aria-labelledby="confirm-title"><h2 class="jn-dialog__title" id="confirm-title">Remove 3 items?</h2><div class="jn-dialog__body">They are removed from the queue.</div></dialog>
-```
+## Tokens
+
+| Token | Value |
+|---|---|
+| `--jn-space-3` | `16px` |
+| `--jn-space-4` | `24px` |
+| `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, pencil #24262b1f / #ecedf01f |
+| `--jn-radius-l` | `8px` |
+| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2e3033, contrast #ffffff / #1f1f1f, csv #ffffff / #1f1f1f, pencil #ffffff / #2d2f34 |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-shadow-raised` | `0 16px 48px 0 #0000002e` |
+| `--jn-motion-fast` | `120ms` |
+| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
+| `--jn-motion-enter` | `0.97` |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
+| `--jn-size-blur` | `6px` |
+| `--jn-space-2` | `8px` |
+| `--jn-text-l` | `1.375rem` |
+| `--jn-leading-tight` | `1.1` |
+| `--jn-space-5` | `32px` |
 
 ## Sources
 
-- <a id="source-mdn-dialog"></a>**mdn-dialog** (docs): [MDN: <dialog> element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog)
 - <a id="source-apg-dialog"></a>**apg-dialog** (docs): [WAI-ARIA Authoring Practices: Dialog (Modal) pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)
+- <a id="source-mdn-dialog"></a>**mdn-dialog** (docs): [MDN: <dialog> element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog)
 - <a id="source-lead-ania-kubow"></a>**lead-ania-kubow** (lead): [Ania Kubow's CSS videos (@aniakubow): light-dark(), details name, dialog, accent-color, 16 px inputs on iOS, prefers-reduced-motion](https://www.tiktok.com/@aniakubow)
 - <a id="source-lead-raycast"></a>**lead-raycast** (lead): [Video: why Raycast feels instant (stale results first, a thin line instead of a spinner, blur instead of darken)](https://vm.tiktok.com/YG7nRhjbn/)

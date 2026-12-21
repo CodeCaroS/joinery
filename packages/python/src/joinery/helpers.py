@@ -186,7 +186,7 @@ def timeline_ticks(duration):
     return out
 
 
-def layout_timeline(duration, lanes=()):
+def layout_timeline(duration, lanes=(), range_label="{start} to {end}"):
     d = max(float(duration or 0), 1e-9)
     clamp = lambda v: min(1.0, max(0.0, v))  # noqa: E731
     out = []
@@ -206,7 +206,7 @@ def layout_timeline(duration, lanes=()):
             else:
                 ends[row] = reach
             events.append(dict(e, at=_round4(at), span=_round4(span), row=row,
-                               label=f"{format_time(e['start'])} to {format_time(e['end'])}"))
+                               label=re.sub(r"\{(start|end)\}", lambda m: format_time(e[m.group(1)]), range_label)))
         out.append(dict(lane, events=events, rows=max(1, len(ends))))
     return {"ticks": timeline_ticks(duration), "lanes": out}
 
@@ -328,3 +328,19 @@ def sort_rows(rows, column=None, direction=None):
 
 def find_column(columns, key):
     return next((c for c in columns if c.get("key") == key), None)
+
+
+def renamed(kwargs, old, value, default):
+    """A deprecated snake_case prop name: its value counts only when the new name was left at its default.
+    Warns once per call site (DeprecationWarning)."""
+    if old not in kwargs:
+        return value
+    import warnings
+    warnings.warn(f"joinery: the Jinja prop {old!r} is deprecated, use its camelCase name", DeprecationWarning, stacklevel=2)
+    return kwargs[old] if value == default else value
+
+
+def without(kwargs, *names):
+    """kwargs without the given names, as a new dict (kwargs itself is left alone)."""
+    return {k: v for k, v in kwargs.items() if k not in names}
+

@@ -33,6 +33,7 @@
       "role": "The safe outcome first (secondary Button, focused on open), the risky one last (danger Button)."
     }
   ],
+  "attributes": "jn-dialog",
   "props": [
     {
       "name": "id",
@@ -89,7 +90,6 @@
     {
       "text": "Ask only before actions with serious or unexpected consequences, and rarely: the more often a confirmation comes, the less it protects.",
       "sources": [
-        "lexikon-confirm-dialog",
         "nng-confirmation",
         "ms-confirmations"
       ]
@@ -97,14 +97,12 @@
     {
       "text": "Name the concrete consequence in plain words; never a bare \"Are you sure?\".",
       "sources": [
-        "lexikon-confirm-dialog",
         "nng-confirmation"
       ]
     },
     {
       "text": "Buttons describe the outcome (\"Delete file\" / \"Keep file\"), never OK and Cancel.",
       "sources": [
-        "lexikon-confirm-dialog",
         "nng-confirmation",
         "ms-confirmations"
       ]
@@ -112,21 +110,18 @@
     {
       "text": "No default on the risky answer: the safe one comes first and takes the focus.",
       "sources": [
-        "lexikon-confirm-dialog",
         "nng-confirmation"
       ]
     },
     {
       "text": "Offer Undo even after confirming: mistakes happen anyway.",
       "sources": [
-        "lexikon-confirm-dialog",
         "nng-confirmation"
       ]
     },
     {
       "text": "A modal is worth its interruption only for critical, irreversible errors or input the task cannot go on without; not for newsletters or in a checkout.",
       "sources": [
-        "lexikon-modal-dialog",
         "nng-modal"
       ]
     }

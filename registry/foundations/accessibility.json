@@ -2,14 +2,14 @@
   "id": "accessibility",
   "kind": "foundation",
   "name": "Accessibility",
-  "summary": "WCAG 2.2 AA is the floor. Each criterion that can be tested is tested on every example in React, Vue and Svelte; the rest is written down as a rule here.",
+  "summary": "WCAG 2.2 AA is the floor. Each criterion that can be tested is tested on every example in React, Vue, Svelte and Jinja; the rest is written down as a rule here.",
   "tokenGroups": [],
   "css": [
     "forced-colors.css"
   ],
   "rules": [
     {
-      "text": "axe-core checks every registry example in React, Vue and Svelte, closed and open, in plain and blue, light and dark, against all WCAG 2.0, 2.1 and 2.2 A and AA rules (tests/behavior/a11y.test.js). One violation fails CI. That covers contrast in the real rendering, names, roles and states, labels, list and landmark structure and target size, among others.",
+      "text": "axe-core checks every registry example in React, Vue, Svelte and Jinja, closed and open, in every built-in theme, light and dark, against all WCAG 2.0, 2.1 and 2.2 A and AA rules (tests/behavior/a11y.test.js). One violation fails CI. That covers contrast in the real rendering, names, roles and states, labels, list and landmark structure and target size, among others.",
       "sources": [
         "axe-core-rules",
         "wcag-contrast",
@@ -76,7 +76,7 @@
     {
       "text": "Tools find only part of the problems. Before a release, one pass with a screen reader (VoiceOver or NVDA) through the gallery is still needed; what it finds becomes a scenario.",
       "sources": [
-        "lexikon-accessibility"
+        "wai-eval-tools"
       ]
     }
   ]

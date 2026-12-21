@@ -4,7 +4,7 @@
 {#- File upload: a drop zone that is also the file button, and one row per file.
     files: [{id, name, size?, state: uploading | processing | done | failed, progress?, detail?, error?}]. -#}
 {%- macro FileUpload(label, hint=none, accept=none, multiple=true, files=[], texts=none, removable=false, class_=none) -%}
-{%- set t = {"uploading": "Uploading", "processing": "Processing", "done": "Uploaded", "failed": "Failed", "retry": "Retry", "remove": "Remove", "list": "Files"} -%}
+{%- set t = {"uploading": "Uploading", "processing": "Processing", "done": "Uploaded", "failed": "Failed", "retry": "Retry", "remove": "Remove", "list": "Files", "summary": "{done} of {total} uploaded", "failedSummary": "{failed} failed"} -%}
 {%- if texts %}{% set t = dict(t, **texts) %}{% endif -%}
 {%- set tag = {"uploading": "running", "processing": "running", "done": "ok", "failed": "failed"} -%}
 <div{{ jn_attrs(kwargs, {"class": jn_cx("jn-upload", class_)}) }}>
@@ -32,5 +32,8 @@
 {%- endfor -%}
 </ul>
 {%- endif -%}
+{%- set failed = files | selectattr("state", "equalto", "failed") | list | length -%}
+{%- set summary = t.summary | replace("{done}", files | selectattr("state", "equalto", "done") | list | length) | replace("{total}", files | length) -%}
+<p class="jn-sr" role="status">{% if files %}{{ summary }}{% if failed %}, {{ t.failedSummary | replace("{failed}", failed) }}{% endif %}{% endif %}</p>
 </div>
 {%- endmacro %}

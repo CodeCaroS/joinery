@@ -8,10 +8,10 @@ A consequential action fires only after the control has been held for one to two
 
 ## Rules
 
-- Hold for one to two seconds; show the progress; releasing early cancels. ([lexikon-hold-to-confirm](#source-lexikon-hold-to-confirm))
-- For rare, consequential actions. Not for frequent ones: everyone pays the wait every time. ([lexikon-hold-to-confirm](#source-lexikon-hold-to-confirm))
-- If the action can be undone, undo is better than any confirmation. ([lexikon-hold-to-confirm](#source-lexikon-hold-to-confirm))
-- Users don't expect it on the web, so the label or hint must say to hold. ([lexikon-hold-to-confirm](#source-lexikon-hold-to-confirm))
+- Hold for one to two seconds; show the progress; releasing early cancels. ([baymard-accidental-taps](#source-baymard-accidental-taps), [motion-hold-to-confirm](#source-motion-hold-to-confirm))
+- For rare, consequential actions. Not for frequent ones: everyone pays the wait every time. ([baymard-accidental-taps](#source-baymard-accidental-taps))
+- If the action can be undone, undo is better than any confirmation. ([baymard-accidental-taps](#source-baymard-accidental-taps))
+- Users don't expect it on the web, so the label or hint must say to hold. ([baymard-accidental-taps](#source-baymard-accidental-taps))
 - Holding Space or Enter must work too (own assessment, no source states it). (*no source: own assessment*)
 
 ## Relations
@@ -21,4 +21,5 @@ A consequential action fires only after the control has been held for one to two
 
 ## Sources
 
-- <a id="source-lexikon-hold-to-confirm"></a>**lexikon-hold-to-confirm** (lexikon): [Lexikon entry Hold-to-Confirm, after Baymard Institute](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Hold-to-Confirm.md)
+- <a id="source-baymard-accidental-taps"></a>**baymard-accidental-taps** (docs): [Baymard Institute: 3 Strategies for Handling Accidental Taps on Touch Devices (2017)](https://baymard.com/research-articles/handling-accidental-taps-on-touch-devices)
+- <a id="source-motion-hold-to-confirm"></a>**motion-hold-to-confirm** (docs): [Motion: Hold to confirm (JavaScript example and tutorial)](https://motion.dev/tutorials/js-hold-to-confirm)

@@ -2,7 +2,7 @@
 
 # Stepper
 
-Component · stable · id `stepper`
+Component · [stable](../README.md#status) · id `stepper`
 
 The steps of a wizard and where you are: a count line in words, then the steps in order, done ones checked, the current one marked.
 
@@ -13,6 +13,30 @@ Rare or first-time flows with a fixed order where later steps depend on earlier 
 ## When not to use
 
 Tasks people repeat often (offer one form or a shortcut), sections that can be filled in any order (use Disclosure), or a position in a hierarchy (use Breadcrumbs).
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Second of four, first one links back
+
+```json
+{"props":{"current":1,"steps":[{"label":"Account","href":"#account"},{"label":"Payment"},{"label":"Address"},{"label":"Review"}]}}
+```
+
+```html
+<div class="jn-stepper"><p class="jn-stepper__count">Step 2 of 4: Payment</p><ol class="jn-stepper__list" aria-label="Steps"><li class="jn-stepper__step jn-stepper__step--done"><a class="jn-stepper__link" href="#account"><span class="jn-stepper__mark" aria-hidden="true">✓</span><span class="jn-stepper__label">Account<span class="jn-sr"> (done)</span></span></a></li><li class="jn-stepper__step jn-stepper__step--current" aria-current="step"><span class="jn-stepper__mark" aria-hidden="true">2</span><span class="jn-stepper__label">Payment</span></li><li class="jn-stepper__step jn-stepper__step--upcoming"><span class="jn-stepper__mark" aria-hidden="true">3</span><span class="jn-stepper__label">Address</span></li><li class="jn-stepper__step jn-stepper__step--upcoming"><span class="jn-stepper__mark" aria-hidden="true">4</span><span class="jn-stepper__label">Review</span></li></ol></div>
+```
+
+### Last step
+
+```json
+{"props":{"current":2,"steps":[{"label":"Upload"},{"label":"Check"},{"label":"Publish"}]}}
+```
+
+```html
+<div class="jn-stepper"><p class="jn-stepper__count">Step 3 of 3: Publish</p><ol class="jn-stepper__list" aria-label="Steps"><li class="jn-stepper__step jn-stepper__step--done"><span class="jn-stepper__mark" aria-hidden="true">✓</span><span class="jn-stepper__label">Upload<span class="jn-sr"> (done)</span></span></li><li class="jn-stepper__step jn-stepper__step--done"><span class="jn-stepper__mark" aria-hidden="true">✓</span><span class="jn-stepper__label">Check<span class="jn-sr"> (done)</span></span></li><li class="jn-stepper__step jn-stepper__step--current" aria-current="step"><span class="jn-stepper__mark" aria-hidden="true">3</span><span class="jn-stepper__label">Publish</span></li></ol></div>
+```
 
 ## Import
 
@@ -26,19 +50,6 @@ Tasks people repeat often (offer one form or a shortcut), sections that can be f
 
 Source files: [react](../../packages/react/src/Stepper.jsx), [vue](../../packages/vue/src/Stepper.vue), [svelte](../../packages/svelte/src/Stepper.svelte), [components/stepper.css](../../packages/core/css/components/stepper.css).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-stepper` | Wrapper: the count line, then the list. |
-| `.jn-stepper__count` | "Step 2 of 4: Payment", in words, so the position does not depend on reading the marks. |
-| `.jn-stepper__list` | <ol> named by label; one item per step, in the fixed order. |
-| `.jn-stepper__step` | <li>; --done, --current (aria-current=step) or --upcoming. |
-| `.jn-stepper__mark` | The step number, or a check mark when done; filled for the current step. Hidden from screen readers. |
-| `.jn-stepper__label` | The step's name; in compact windows only the current one stays visible. |
-| `.jn-stepper__link` | Link back to a done step, mark and name together, so the mark stays a target in compact windows. |
-| `.jn-sr` | " (done)" after the name of a done step. |
-
 ## Props
 
 | Name | Type | Default | Description |
@@ -46,8 +57,10 @@ Source files: [react](../../packages/react/src/Stepper.jsx), [vue](../../package
 | steps | `{ label: string, href?: string }[]` |  | The steps in order. href makes a done step a link back. |
 | current | `number` | `0` | 0-based index of the current step. |
 | label | `string` | `"Steps"` | Name of the list. |
-| countText | `string` | `"Step {n} of {total}"` | The count line; {n} and {total} are filled in, the current step's name follows. |
-| doneLabel | `string` | `"done"` | Read after the name of each done step. |
+| countText | `string` | `"Step {n} of {total}"` | The count line; {n} and {total} are filled in, the current step's name follows. Jinja's old name `count_text` still works and is deprecated. |
+| doneLabel | `string` | `"done"` | Read after the name of each done step. Jinja's old name `done_label` still works and is deprecated. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-stepper`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## State
 
@@ -69,37 +82,11 @@ What a screen reader announces for each example: [screen-reader/stepper.md](../s
 
 ## Rules
 
-- Show the steps and highlight the current one, in a fixed order. ([nng-wizards](#source-nng-wizards), [lexikon-stepper](#source-lexikon-stepper))
-- Use a stepper for newcomers and rare flows, not for tasks people repeat. ([nng-wizards](#source-nng-wizards), [lexikon-stepper](#source-lexikon-stepper))
+- Show the steps and highlight the current one, in a fixed order. ([nng-wizards](#source-nng-wizards))
+- Use a stepper for newcomers and rare flows, not for tasks people repeat. ([nng-wizards](#source-nng-wizards))
 - Mark the current step with aria-current=step. ([aria-current](#source-aria-current))
 - Say a step's state in words and shape, not only in color. ([wcag-use-of-color](#source-wcag-use-of-color))
 - Keep the steps in a list, so their order and number are in the markup. ([wcag-info-relationships](#source-wcag-info-relationships))
-
-## Relations
-
-- is an alternative to [Breadcrumbs](breadcrumbs.md): Breadcrumbs for a place in a hierarchy, Stepper for a place in a flow.
-- is an alternative to [Disclosure](disclosure.md): Disclosure sections when the order is free.
-- pairs with [Button](button.md): Back and next buttons below the step, labelled with what happens ("Continue to payment").
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-paper`
-- uses foundation [Radius](radius.md) via `--jn-radius-round`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target-min`
-- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-4`
-- uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-space-2` | `8px` |
-| `--jn-text-s` | `0.875rem` |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
-| `--jn-space-4` | `24px` |
-| `--jn-size-target-min` | `24px` |
-| `--jn-radius-round` | `999px` |
-| `--jn-weight-bold` | `700` |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
 
 ## Behavior
 
@@ -135,36 +122,55 @@ Feature: Stepper
     Given the window is 400 px wide
     Then the text "Step 2 of 4: Payment" is shown
     And the link "Account (done)" is at least 24 px high
+
+  Scenario: Tab reaches the link back, and only that
+    When I press Tab
+    Then the link "Account (done)" is focused
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- is an alternative to [Breadcrumbs](breadcrumbs.md): Breadcrumbs for a place in a hierarchy, Stepper for a place in a flow.
+- is an alternative to [Disclosure](disclosure.md): Disclosure sections when the order is free.
+- pairs with [Button](button.md): Back and next buttons below the step, labelled with what happens ("Continue to payment").
+- is an alternative to [Tabs](tabs.md): Stepper for steps in an order, Tabs for views in no order.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-paper`
+- uses foundation [Radius](radius.md) via `--jn-radius-round`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target-min`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-4`
+- uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`
 
-### Second of four, first one links back
+## Anatomy
 
-```json
-{"props":{"current":1,"steps":[{"label":"Account","href":"#account"},{"label":"Payment"},{"label":"Address"},{"label":"Review"}]}}
-```
+| Part | Role |
+|---|---|
+| `.jn-stepper` | Wrapper: the count line, then the list. |
+| `.jn-stepper__count` | "Step 2 of 4: Payment", in words, so the position does not depend on reading the marks. |
+| `.jn-stepper__list` | <ol> named by label; one item per step, in the fixed order. |
+| `.jn-stepper__step` | <li>; --done, --current (aria-current=step) or --upcoming. |
+| `.jn-stepper__mark` | The step number, or a check mark when done; filled for the current step. Hidden from screen readers. |
+| `.jn-stepper__label` | The step's name; in compact windows only the current one stays visible. |
+| `.jn-stepper__link` | Link back to a done step, mark and name together, so the mark stays a target in compact windows. |
+| `.jn-sr` | " (done)" after the name of a done step. |
 
-```html
-<div class="jn-stepper"><p class="jn-stepper__count">Step 2 of 4: Payment</p><ol class="jn-stepper__list" aria-label="Steps"><li class="jn-stepper__step jn-stepper__step--done"><a class="jn-stepper__link" href="#account"><span class="jn-stepper__mark" aria-hidden="true">✓</span><span class="jn-stepper__label">Account<span class="jn-sr"> (done)</span></span></a></li><li class="jn-stepper__step jn-stepper__step--current" aria-current="step"><span class="jn-stepper__mark" aria-hidden="true">2</span><span class="jn-stepper__label">Payment</span></li><li class="jn-stepper__step jn-stepper__step--upcoming"><span class="jn-stepper__mark" aria-hidden="true">3</span><span class="jn-stepper__label">Address</span></li><li class="jn-stepper__step jn-stepper__step--upcoming"><span class="jn-stepper__mark" aria-hidden="true">4</span><span class="jn-stepper__label">Review</span></li></ol></div>
-```
+## Tokens
 
-### Last step
-
-```json
-{"props":{"current":2,"steps":[{"label":"Upload"},{"label":"Check"},{"label":"Publish"}]}}
-```
-
-```html
-<div class="jn-stepper"><p class="jn-stepper__count">Step 3 of 3: Publish</p><ol class="jn-stepper__list" aria-label="Steps"><li class="jn-stepper__step jn-stepper__step--done"><span class="jn-stepper__mark" aria-hidden="true">✓</span><span class="jn-stepper__label">Upload<span class="jn-sr"> (done)</span></span></li><li class="jn-stepper__step jn-stepper__step--done"><span class="jn-stepper__mark" aria-hidden="true">✓</span><span class="jn-stepper__label">Check<span class="jn-sr"> (done)</span></span></li><li class="jn-stepper__step jn-stepper__step--current" aria-current="step"><span class="jn-stepper__mark" aria-hidden="true">3</span><span class="jn-stepper__label">Publish</span></li></ol></div>
-```
+| Token | Value |
+|---|---|
+| `--jn-space-2` | `8px` |
+| `--jn-text-s` | `0.875rem` |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
+| `--jn-space-4` | `24px` |
+| `--jn-size-target-min` | `24px` |
+| `--jn-radius-round` | `999px` |
+| `--jn-weight-bold` | `700` |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
 
 ## Sources
 
 - <a id="source-nng-wizards"></a>**nng-wizards** (docs): [Nielsen Norman Group: Wizards, Definition and Design Recommendations](https://www.nngroup.com/articles/wizards/)
-- <a id="source-lexikon-stepper"></a>**lexikon-stepper** (lexikon): [Lexikon entry Stepper, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Stepper.md)
 - <a id="source-aria-current"></a>**aria-current** (standard): [WAI-ARIA 1.2: aria-current (state) with the value step](https://www.w3.org/TR/wai-aria-1.2/#aria-current)
 - <a id="source-wcag-use-of-color"></a>**wcag-use-of-color** (standard): [WCAG 2.2 SC 1.4.1 Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)
 - <a id="source-wcag-info-relationships"></a>**wcag-info-relationships** (standard): [WCAG 2.2, 1.3.1 Info and Relationships](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html)

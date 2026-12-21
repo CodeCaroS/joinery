@@ -39,3 +39,17 @@ Read from start to end with Guidepup's virtual screen reader, in React, Vue, Sve
 1. Within the next year.
 1. end of paragraph
 1. end of document
+
+## Short field for a code
+
+1. document
+1. Security code
+1. textbox, Security code
+1. end of document
+
+## Medium field for a city
+
+1. document
+1. City
+1. textbox, City
+1. end of document

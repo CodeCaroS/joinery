@@ -33,3 +33,10 @@ Feature: Dialog
     Then the focus is inside the dialog
     When I press Escape
     Then the button "Open" outside it is focused again
+
+  Scenario: Rendered open, it opens at once
+    Given the Dialog with:
+      """
+      { "props": { "id": "confirm", "title": "Remove 3 items?", "open": true }, "text": "They are removed from the queue." }
+      """
+    Then the dialog is open

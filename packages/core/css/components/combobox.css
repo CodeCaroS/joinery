@@ -29,7 +29,7 @@
 .jn-combobox__chosen:empty { display: none; }
 .jn-combobox__chip {
   display: inline-flex; align-items: center; gap: var(--jn-space-1);
-  min-height: var(--jn-size-target-min); padding: 2px var(--jn-space-2);
+  min-height: var(--jn-size-target-min); padding: 2px var(--jn-space-2); /* 2px nudge: a wrapped label keeps air above and below */
   font: inherit; font-size: var(--jn-text-s); line-height: var(--jn-leading-tight);
   color: var(--jn-color-paper); background: var(--jn-color-ink);
   border: 1px solid var(--jn-color-ink); border-radius: var(--jn-radius-s); cursor: pointer;
@@ -37,3 +37,5 @@
 .jn-combobox__x::before { content: "×" / ""; font-weight: var(--jn-weight-bold); }
 .jn-combobox__input[aria-expanded="true"] { border-color: var(--jn-color-ink); }
 .jn-combobox__status { margin: 0; }
+/* Right to left: the edge sits on the right. */
+.jn-combobox__option[data-active]:dir(rtl) { box-shadow: inset calc(var(--jn-size-line) * -1) 0 var(--jn-color-accent); }

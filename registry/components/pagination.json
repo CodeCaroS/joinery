@@ -14,6 +14,7 @@
   "anatomy": [
     {
       "part": "jn-pagination",
+      "hook": true,
       "role": "<nav> named by texts.label (\"Pages\")."
     },
     {
@@ -29,6 +30,7 @@
       "role": "\"…\" where pages are left out; hidden from screen readers."
     }
   ],
+  "attributes": "jn-pagination",
   "props": [
     {
       "name": "page",
@@ -79,8 +81,8 @@
     {
       "text": "Numbered pages let people jump to a page and come back to it; a URL per page makes that bookmarkable.",
       "sources": [
-        "lexikon-offset-pagination",
-        "lexikon-infinite-scroll"
+        "winand-no-offset",
+        "nng-infinite-scroll"
       ]
     },
     {
@@ -90,7 +92,6 @@
     {
       "text": "Offsets shift when items are added in front, and large offsets get slow: for changing data use a cursor.",
       "sources": [
-        "lexikon-cursor-pagination",
         "winand-no-offset"
       ]
     }

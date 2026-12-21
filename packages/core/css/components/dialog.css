@@ -5,14 +5,14 @@
   padding: var(--jn-space-4); border: 1px solid var(--jn-color-edge); border-radius: var(--jn-radius-l);
   background: var(--jn-color-raised); background-clip: padding-box; color: var(--jn-color-ink);
   overscroll-behavior: contain;
-  box-shadow: 0 var(--jn-space-3) var(--jn-space-6) color-mix(in srgb, var(--jn-color-ink) 18%, transparent);
+  box-shadow: var(--jn-shadow-raised);
   /* Appears from just below full size, never from 0. overlay and display keep it in the top layer while it fades out. */
   transition: opacity var(--jn-motion-fast) var(--jn-motion-ease), scale var(--jn-motion-fast) var(--jn-motion-ease),
     overlay var(--jn-motion-fast) allow-discrete, display var(--jn-motion-fast) allow-discrete;
 }
 .jn-dialog:not([open]) { opacity: 0; scale: var(--jn-motion-enter); }
 @starting-style { .jn-dialog[open] { opacity: 0; scale: var(--jn-motion-enter); } }
-.jn-dialog::backdrop { background: color-mix(in srgb, var(--jn-color-paper) 40%, transparent); backdrop-filter: blur(6px);
+.jn-dialog::backdrop { background: color-mix(in srgb, var(--jn-color-paper) 40%, transparent); backdrop-filter: blur(var(--jn-size-blur));
   transition: opacity var(--jn-motion-fast) var(--jn-motion-ease), overlay var(--jn-motion-fast) allow-discrete, display var(--jn-motion-fast) allow-discrete;
 }
 .jn-dialog:not([open])::backdrop { opacity: 0; }

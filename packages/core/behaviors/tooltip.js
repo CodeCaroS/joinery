@@ -4,11 +4,14 @@
 // animation (data-instant) for `skip` ms, so moving along a toolbar is fast. Keyboard focus shows it at once,
 // Escape hides it. Touch has no hover: a long press (TOOLTIP_LONG_PRESS ms, without moving) shows it, the
 // tap that ends that press does not activate the trigger, and it hides TOOLTIP_TOUCH_HIDE ms after the
-// finger lifts or at the next touch elsewhere. Never put essential information here.
+// finger lifts or at the next touch elsewhere. The pointer may move onto the bubble without it going
+// (WCAG 1.4.13 Hoverable): leaving hides it only after TOOLTIP_LEAVE ms, and coming back cancels that.
+// Never put essential information here.
 export const TOOLTIP_DELAY = 700;
 export const TOOLTIP_SKIP = 300;
 export const TOOLTIP_LONG_PRESS = 500;
 export const TOOLTIP_TOUCH_HIDE = 1500;
+export const TOOLTIP_LEAVE = 150;
 let open = null;
 let lastHidden = -Infinity;
 
@@ -41,6 +44,7 @@ export function createTooltip(root, { delay = TOOLTIP_DELAY, skip = TOOLTIP_SKIP
   };
   const hover = event => {
     if (event.pointerType === "touch") return;
+    if (root.hasAttribute("data-open")) { clearTimeout(timer); return; } // back from the gap or the bubble
     if (open || performance.now() - lastHidden < skip) api.show(true);
     else { clearTimeout(timer); timer = setTimeout(() => api.show(false), delay); }
   };
@@ -72,7 +76,11 @@ export function createTooltip(root, { delay = TOOLTIP_DELAY, skip = TOOLTIP_SKIP
     ["contextmenu", noMenu, root],
     ["pointerdown", elsewhere, root.ownerDocument],
     ["pointerenter", hover, root],
-    ["pointerleave", event => { if (event.pointerType !== "touch") api.hide(); }, root],
+    ["pointerleave", event => {
+      if (event.pointerType === "touch") return;
+      clearTimeout(timer);
+      if (root.hasAttribute("data-open")) timer = setTimeout(() => api.hide(), TOOLTIP_LEAVE); else api.hide();
+    }, root],
     ["focusin", () => { if (trigger.matches(":focus-visible")) api.show(open !== null); }, root],
     ["focusout", () => api.hide(), root],
     ["keydown", event => { if (event.key === "Escape" && root.hasAttribute("data-open")) api.hide(); }, root.ownerDocument],

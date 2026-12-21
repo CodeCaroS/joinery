@@ -4,11 +4,11 @@
 
 Foundation · id `accessibility`
 
-WCAG 2.2 AA is the floor. Each criterion that can be tested is tested on every example in React, Vue and Svelte; the rest is written down as a rule here.
+WCAG 2.2 AA is the floor. Each criterion that can be tested is tested on every example in React, Vue, Svelte and Jinja; the rest is written down as a rule here.
 
 ## Rules
 
-- axe-core checks every registry example in React, Vue and Svelte, closed and open, in plain and blue, light and dark, against all WCAG 2.0, 2.1 and 2.2 A and AA rules (tests/behavior/a11y.test.js). One violation fails CI. That covers contrast in the real rendering, names, roles and states, labels, list and landmark structure and target size, among others. ([axe-core-rules](#source-axe-core-rules), [wcag-contrast](#source-wcag-contrast), [wcag-name-role-value](#source-wcag-name-role-value), [wcag-info-relationships](#source-wcag-info-relationships), [wcag-target-aa](#source-wcag-target-aa))
+- axe-core checks every registry example in React, Vue, Svelte and Jinja, closed and open, in every built-in theme, light and dark, against all WCAG 2.0, 2.1 and 2.2 A and AA rules (tests/behavior/a11y.test.js). One violation fails CI. That covers contrast in the real rendering, names, roles and states, labels, list and landmark structure and target size, among others. ([axe-core-rules](#source-axe-core-rules), [wcag-contrast](#source-wcag-contrast), [wcag-name-role-value](#source-wcag-name-role-value), [wcag-info-relationships](#source-wcag-info-relationships), [wcag-target-aa](#source-wcag-target-aa))
 - Text is checked at rest: after a dialog's entrance and the theme switch, never mid-fade. axe found that blue's accent reaches only 4.0:1 as text in dark; the running StatusTag now keeps its word in ink and uses the accent for the frame and dot. ([wcag-contrast](#source-wcag-contrast), [wcag-non-text](#source-wcag-non-text))
 - Reflow: every example fits a 320 px window without scrolling sideways, and a 640 px window with the root font at 200%. ([wcag-reflow](#source-wcag-reflow), [wcag-resize-text](#source-wcag-resize-text))
 - Forced colors (Windows high contrast): every state shown with a fill (pressed option, on switch, progress and hold fill, current rail item, marker, running dot) gets a system color pair, and floating surfaces get an edge. tests/behavior/forced-colors.test.js emulates forced colors and checks that the states stay apart. ([mdn-forced-colors](#source-mdn-forced-colors), [mdn-forced-color-adjust](#source-mdn-forced-color-adjust), [wcag-use-of-color](#source-wcag-use-of-color))
@@ -17,7 +17,13 @@ WCAG 2.2 AA is the floor. Each criterion that can be tested is tested on every e
 - The focus ring is the same everywhere and never removed (see Focus); keyboard paths are in the Gherkin scenarios (see Keyboard and access). ([wcag-focus-visible](#source-wcag-focus-visible), [wcag-keyboard](#source-wcag-keyboard))
 - Dragging is never the only way: the BottomSheet closes by button and Escape too, uploads have a file button besides the drop zone. ([wcag-dragging](#source-wcag-dragging))
 - Motion respects prefers-reduced-motion in every file that moves (see Motion), and the undo window pauses on hover and focus. ([wcag-motion](#source-wcag-motion), [wcag-timing](#source-wcag-timing))
-- Tools find only part of the problems. Before a release, one pass with a screen reader (VoiceOver or NVDA) through the gallery is still needed; what it finds becomes a scenario. ([lexikon-accessibility](#source-lexikon-accessibility))
+- Tools find only part of the problems. Before a release, one pass with a screen reader (VoiceOver or NVDA) through the gallery is still needed; what it finds becomes a scenario. ([wai-eval-tools](#source-wai-eval-tools))
+
+## Tokens
+
+| Token | Value |
+|---|---|
+| `--jn-size-line` | `4px` |
 
 ## Sources
 
@@ -40,4 +46,4 @@ WCAG 2.2 AA is the floor. Each criterion that can be tested is tested on every e
 - <a id="source-wcag-dragging"></a>**wcag-dragging** (standard): [WCAG 2.2, 2.5.7 Dragging Movements](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html)
 - <a id="source-wcag-motion"></a>**wcag-motion** (standard): [WCAG 2.2 SC 2.3.3 Animation from Interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html)
 - <a id="source-wcag-timing"></a>**wcag-timing** (standard): [WCAG 2.2, 2.2.1 Timing Adjustable (A)](https://www.w3.org/TR/WCAG22/#timing-adjustable)
-- <a id="source-lexikon-accessibility"></a>**lexikon-accessibility** (lexikon): [Lexikon entry Barrierefreiheit (accessibility): WCAG, BITV, BFSG](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Barrierefreiheit.md)
+- <a id="source-wai-eval-tools"></a>**wai-eval-tools** (standard): [W3C WAI: Selecting Web Accessibility Evaluation Tools (tools cannot check every criterion)](https://www.w3.org/WAI/test-evaluate/tools/selecting/)

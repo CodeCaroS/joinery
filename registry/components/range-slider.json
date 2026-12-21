@@ -33,6 +33,7 @@
       "role": "The values in words (\"20 € to 80 €\"); hidden from screen readers, which hear each thumb's own value."
     }
   ],
+  "attributes": "jn-range",
   "props": [
     {
       "name": "label",
@@ -67,13 +68,13 @@
       "name": "lowLabel",
       "type": "string",
       "default": "\"Minimum\"",
-      "description": "Name of the low thumb."
+      "description": "Name of the low thumb. Jinja's old name `low_label` still works and is deprecated."
     },
     {
       "name": "highLabel",
       "type": "string",
       "default": "\"Maximum\"",
-      "description": "Name of the high thumb."
+      "description": "Name of the high thumb. Jinja's old name `high_label` still works and is deprecated."
     },
     {
       "name": "format",
@@ -85,7 +86,7 @@
       "name": "toText",
       "type": "string",
       "default": "\"to\"",
-      "description": "Joins low and high in the values line."
+      "description": "Joins low and high in the values line. Jinja's old name `to_text` still works and is deprecated."
     }
   ],
   "events": [
@@ -128,8 +129,7 @@
     {
       "text": "Two thumbs limit each other: the low one never passes the high one.",
       "sources": [
-        "apg-slider-multithumb",
-        "lexikon-range-slider"
+        "apg-slider-multithumb"
       ]
     },
     {
@@ -140,9 +140,7 @@
     },
     {
       "text": "Use a slider for approximate values; offer number fields where the exact value matters.",
-      "sources": [
-        "lexikon-range-slider"
-      ]
+      "sources": []
     },
     {
       "text": "Every thumb works with the keyboard.",

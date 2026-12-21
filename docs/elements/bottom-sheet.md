@@ -2,7 +2,7 @@
 
 # BottomSheet
 
-Component · stable · id `bottom-sheet`
+Component · [stable](../README.md#status) · id `bottom-sheet`
 
 A modal Dialog anchored to the bottom edge, for short tasks on phones. Slides up, can be swiped down, always has a close button.
 
@@ -13,6 +13,20 @@ Short, temporary context on small screens: a few options or details about the th
 ## When not to use
 
 Long or complex content, a replacement for a page (product details), or a sheet on top of a sheet. On wide screens a Dialog is usually clearer.
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Closed (as rendered on the server)
+
+```json
+{"props":{"id":"share","title":"Share video"},"text":"Copy the link or send it to the queue."}
+```
+
+```html
+<dialog id="share" class="jn-dialog jn-sheet" aria-labelledby="share-title"><div class="jn-sheet__bar"><span class="jn-sheet__grabber" aria-hidden="true"></span><h2 class="jn-dialog__title" id="share-title">Share video</h2><button type="button" class="jn-sheet__close" aria-label="Close"><span aria-hidden="true">✕</span></button></div><div class="jn-dialog__body">Copy the link or send it to the queue.</div></dialog>
+```
 
 ## Import
 
@@ -26,18 +40,6 @@ Long or complex content, a replacement for a page (product details), or a sheet 
 
 Source files: [react](../../packages/react/src/BottomSheet.jsx), [vue](../../packages/vue/src/BottomSheet.vue), [svelte](../../packages/svelte/src/BottomSheet.svelte), [components/dialog.css](../../packages/core/css/components/dialog.css), [components/bottom-sheet.css](../../packages/core/css/components/bottom-sheet.css), [behavior](../../packages/core/behaviors/sheet.js).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-dialog` | The native <dialog> (class jn-dialog jn-sheet), opened with showModal(). |
-| `.jn-sheet` | Full width up to 40rem, at the bottom, at most 85% of the dynamic viewport height; scrolls inside with overscroll contained. |
-| `.jn-sheet__bar` | Sticky top bar: the drag handle. data-dragging on the sheet while it is dragged. |
-| `.jn-sheet__grabber` | The visible handle; decorative. |
-| `.jn-dialog__title` | <h2>, names the sheet. |
-| `.jn-sheet__close` | A visible close button, named by closeLabel. |
-| `.jn-dialog__body` | Content. |
-
 ## Props
 
 | Name | Type | Default | Description |
@@ -47,6 +49,8 @@ Source files: [react](../../packages/react/src/BottomSheet.jsx), [vue](../../pac
 | open | `boolean` | `false` | Opens with showModal(), closes with close(). |
 | closeLabel | `string` | `"Close"` | Accessible name of the close button. |
 | children / default slot | `content` |  | Short content or a few actions. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-dialog`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
@@ -70,55 +74,13 @@ What a screen reader announces for each example: [screen-reader/bottom-sheet.md]
 
 ## Rules
 
-- For short, temporary context; not for long or complex content, not instead of a page, and never one sheet on another. ([lexikon-bottom-sheet](#source-lexikon-bottom-sheet), [nng-bottom-sheet](#source-nng-bottom-sheet))
-- A visible close button at the top, not only the grabber; Escape and the back action close it too. ([lexikon-bottom-sheet](#source-lexikon-bottom-sheet), [nng-bottom-sheet](#source-nng-bottom-sheet))
-- Swiping down dismisses it, as people expect from sheets; pulled far enough or flicked fast it closes, otherwise it springs back. ([lexikon-swipe-sheets](#source-lexikon-swipe-sheets), [apple-hig-sheets](#source-apple-hig-sheets))
-- Pulled up past its top it gives way less and less (rubber banding, coefficient 0.55). ([lexikon-rubber-banding](#source-lexikon-rubber-banding), [kivy-damped-scroll](#source-kivy-damped-scroll))
-- The spring back is a CSS transition: it does not carry the finger's speed the way a native velocity spring does. ([lexikon-velocity-springs](#source-lexikon-velocity-springs))
-- The web has no predictive back preview; Android's back gesture is native-only. ([lexikon-predictive-back](#source-lexikon-predictive-back))
-- That a sheet at the bottom is easier to reach does not hold in general. ([lexikon-bottom-sheet](#source-lexikon-bottom-sheet), [nng-bottom-sheet](#source-nng-bottom-sheet))
-
-## Relations
-
-- is constrained by [Elevation and surfaces](elevation.md): Raised surface, bar on the same surface.
-- is constrained by [Layout and viewport](layout.md): dvh height, safe area, contained scrolling.
-- extends [Dialog](dialog.md): Same native modal; slides up from the bottom instead of scaling in, adds a drag bar and a close button.
-- implements [Thumb zone](thumb-zone.md): Its actions sit low on small screens; check the thumb zone rules before relying on that.
-- is an alternative to [Drawer](drawer.md): BottomSheet is for short tasks and actions; Drawer for navigation.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-edge`, `--jn-color-raised`, `--jn-color-ink`, `--jn-color-paper`, `--jn-color-line`, `--jn-color-soft`
-- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-enter`, `--jn-motion-slow`
-- uses foundation [Radius](radius.md) via `--jn-radius-l`, `--jn-radius-round`, `--jn-radius-m`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target`
-- uses foundation [Space](space.md) via `--jn-space-3`, `--jn-space-4`, `--jn-space-6`, `--jn-space-2`, `--jn-space-5`, `--jn-space-1`
-- uses foundation [Typography](typography.md) via `--jn-text-l`, `--jn-leading-tight`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-space-3` | `16px` |
-| `--jn-space-4` | `24px` |
-| `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, pencil #24262b1f / #ecedf01f |
-| `--jn-radius-l` | `8px` |
-| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2e3033, contrast #ffffff / #1f1f1f, csv #ffffff / #1f1f1f, pencil #ffffff / #2d2f34 |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
-| `--jn-space-6` | `48px` |
-| `--jn-motion-fast` | `120ms` |
-| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
-| `--jn-motion-enter` | `0.97` |
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
-| `--jn-space-2` | `8px` |
-| `--jn-text-l` | `1.375rem` |
-| `--jn-leading-tight` | `1.1` |
-| `--jn-space-5` | `32px` |
-| `--jn-motion-slow` | `400ms` |
-| `--jn-space-1` | `4px` |
-| `--jn-radius-round` | `999px` |
-| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2b2b2b, pencil #e1e2e5 / #33363c |
-| `--jn-size-target` | `44px` |
-| `--jn-radius-m` | `6px` |
-| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
+- For short, temporary context; not for long or complex content, not instead of a page, and never one sheet on another. ([nng-bottom-sheet](#source-nng-bottom-sheet))
+- A visible close button at the top, not only the grabber; Escape and the back action close it too. ([nng-bottom-sheet](#source-nng-bottom-sheet))
+- Swiping down dismisses it, as people expect from sheets; pulled far enough or flicked fast it closes, otherwise it springs back. ([apple-hig-sheets](#source-apple-hig-sheets))
+- Pulled up past its top it gives way less and less (rubber banding, coefficient 0.55). ([kivy-damped-scroll](#source-kivy-damped-scroll))
+- The spring back is a CSS transition: it does not carry the finger's speed the way a native velocity spring does. ([chrome-natural-interactions](#source-chrome-natural-interactions))
+- The web has no predictive back preview; Android's back gesture is native-only. ([android-predictive-back](#source-android-predictive-back))
+- That a sheet at the bottom is easier to reach does not hold in general. ([nng-bottom-sheet](#source-nng-bottom-sheet))
 
 ## Behavior
 
@@ -176,29 +138,75 @@ Feature: BottomSheet
     Then the focus is inside the dialog
     When I press Escape
     Then the button "Open" outside it is focused again
+
+  Scenario: Rendered open, it opens at once
+    Given the BottomSheet with:
+      """
+      { "props": { "id": "share", "title": "Share video", "open": true }, "text": "Copy link, send by e-mail." }
+      """
+    Then the dialog is open
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- is constrained by [Elevation and surfaces](elevation.md): Raised surface, bar on the same surface.
+- is constrained by [Layout and viewport](layout.md): dvh height, safe area, contained scrolling.
+- extends [Dialog](dialog.md): Same native modal; slides up from the bottom instead of scaling in, adds a drag bar and a close button.
+- implements [Thumb zone](thumb-zone.md): Its actions sit low on small screens; check the thumb zone rules before relying on that.
+- is an alternative to [Drawer](drawer.md): BottomSheet is for short tasks and actions; Drawer for navigation.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-edge`, `--jn-color-raised`, `--jn-color-ink`, `--jn-color-paper`, `--jn-color-line`, `--jn-color-soft`
+- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-enter`, `--jn-motion-slow`
+- uses foundation [Radius](radius.md) via `--jn-radius-l`, `--jn-radius-round`, `--jn-radius-m`
+- uses foundation [Sizing](sizing.md) via `--jn-size-blur`, `--jn-size-target`
+- uses foundation [Space](space.md) via `--jn-space-3`, `--jn-space-4`, `--jn-space-2`, `--jn-space-5`, `--jn-space-6`, `--jn-space-1`
+- uses foundation [Typography](typography.md) via `--jn-text-l`, `--jn-leading-tight`
 
-### Closed (as rendered on the server)
+## Anatomy
 
-```json
-{"props":{"id":"share","title":"Share video"},"text":"Copy the link or send it to the queue."}
-```
+| Part | Role |
+|---|---|
+| `.jn-dialog` | The native <dialog> (class jn-dialog jn-sheet), opened with showModal(). |
+| `.jn-sheet` | Full width up to 40rem, at the bottom, at most 85% of the dynamic viewport height; scrolls inside with overscroll contained. |
+| `.jn-sheet__bar` | Sticky top bar: the drag handle. data-dragging on the sheet while it is dragged. |
+| `.jn-sheet__grabber` | The visible handle; decorative. |
+| `.jn-dialog__title` | <h2>, names the sheet. |
+| `.jn-sheet__close` | A visible close button, named by closeLabel. |
+| `.jn-dialog__body` | Content. |
 
-```html
-<dialog id="share" class="jn-dialog jn-sheet" aria-labelledby="share-title"><div class="jn-sheet__bar"><span class="jn-sheet__grabber" aria-hidden="true"></span><h2 class="jn-dialog__title" id="share-title">Share video</h2><button type="button" class="jn-sheet__close" aria-label="Close"><span aria-hidden="true">✕</span></button></div><div class="jn-dialog__body">Copy the link or send it to the queue.</div></dialog>
-```
+## Tokens
+
+| Token | Value |
+|---|---|
+| `--jn-space-3` | `16px` |
+| `--jn-space-4` | `24px` |
+| `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, pencil #24262b1f / #ecedf01f |
+| `--jn-radius-l` | `8px` |
+| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2e3033, contrast #ffffff / #1f1f1f, csv #ffffff / #1f1f1f, pencil #ffffff / #2d2f34 |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-shadow-raised` | `0 16px 48px 0 #0000002e` |
+| `--jn-motion-fast` | `120ms` |
+| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
+| `--jn-motion-enter` | `0.97` |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
+| `--jn-size-blur` | `6px` |
+| `--jn-space-2` | `8px` |
+| `--jn-text-l` | `1.375rem` |
+| `--jn-leading-tight` | `1.1` |
+| `--jn-space-5` | `32px` |
+| `--jn-motion-slow` | `400ms` |
+| `--jn-space-6` | `48px` |
+| `--jn-space-1` | `4px` |
+| `--jn-radius-round` | `999px` |
+| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2b2b2b, pencil #e1e2e5 / #33363c |
+| `--jn-size-target` | `44px` |
+| `--jn-radius-m` | `6px` |
+| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
 
 ## Sources
 
-- <a id="source-lexikon-bottom-sheet"></a>**lexikon-bottom-sheet** (lexikon): [Lexikon entry Bottom Sheet, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Bottom%20Sheet.md)
 - <a id="source-nng-bottom-sheet"></a>**nng-bottom-sheet** (docs): [Nielsen Norman Group: Bottom Sheets, Definition and UX Guidelines](https://www.nngroup.com/articles/bottom-sheet/)
-- <a id="source-lexikon-swipe-sheets"></a>**lexikon-swipe-sheets** (lexikon): [Lexikon entry Swipe-to-dismiss Sheets, after Apple HIG and Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Swipe-to-dismiss%20Sheets.md)
 - <a id="source-apple-hig-sheets"></a>**apple-hig-sheets** (docs): [Apple Human Interface Guidelines: Sheets (detents, grabber, swipe down to dismiss)](https://developer.apple.com/design/human-interface-guidelines/sheets)
-- <a id="source-lexikon-rubber-banding"></a>**lexikon-rubber-banding** (lexikon): [Lexikon entry Rubber Banding, after WebKit and Kivy](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Rubber%20Banding.md)
 - <a id="source-kivy-damped-scroll"></a>**kivy-damped-scroll** (docs): [Kivy: Damped scroll effect (coefficient 0.55, critically damped spring)](https://kivy.org/doc/master/api-kivy.effects.dampedscroll.html)
-- <a id="source-lexikon-velocity-springs"></a>**lexikon-velocity-springs** (lexikon): [Lexikon entry Velocity Springs](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Velocity%20Springs.md)
-- <a id="source-lexikon-predictive-back"></a>**lexikon-predictive-back** (lexikon): [Lexikon entry Predictive Back, after Android Developers](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Predictive%20Back.md)
+- <a id="source-chrome-natural-interactions"></a>**chrome-natural-interactions** (docs): [Chrome for Developers: Implement natural interactions (button:active scale, ~150 ms)](https://developer.chrome.com/docs/modern-web-guidance/guides/user-experience/natural-interactions)
+- <a id="source-android-predictive-back"></a>**android-predictive-back** (docs): [Android Developers: Predictive back gesture](https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture)

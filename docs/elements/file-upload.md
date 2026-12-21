@@ -2,7 +2,7 @@
 
 # FileUpload
 
-Component · stable · id `file-upload`
+Component · [stable](../README.md#status) · id `file-upload`
 
 A drop zone that is also the file button, and one row per file with its own state, progress and error.
 
@@ -13,6 +13,30 @@ Adding one or more files to a job: videos to a queue, attachments to a form.
 ## When not to use
 
 A single small file inside a long form, where a plain file field next to the other fields is clearer.
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Empty
+
+```json
+{"props":{"label":"Add videos","hint":"or drop them here","accept":"video/*"}}
+```
+
+```html
+<div class="jn-upload"><label class="jn-upload__zone"><input class="jn-upload__input" type="file" accept="video/*" multiple=""/><span class="jn-upload__label">Add videos</span> <span class="jn-upload__hint">or drop them here</span></label><p class="jn-sr" role="status"></p></div>
+```
+
+### Three files in different states
+
+```json
+{"props":{"label":"Add videos","files":[{"id":"a","name":"clip.mp4","size":12400000,"state":"uploading","progress":40,"detail":"about 20 s left"},{"id":"b","name":"intro.mov","size":840000,"state":"failed","error":"The connection dropped."},{"id":"c","name":"talk.mp4","size":3000000000,"state":"done"}]}}
+```
+
+```html
+<div class="jn-upload"><label class="jn-upload__zone"><input class="jn-upload__input" type="file" multiple=""/><span class="jn-upload__label">Add videos</span> </label><ul class="jn-upload__list" aria-label="Files"><li class="jn-upload__file" data-state="uploading" data-id="a"><span class="jn-upload__name">clip.mp4</span><span class="jn-status jn-status--running">Uploading</span><span class="jn-upload__meta">12 MB · about 20 s left</span><div class="jn-progress" role="progressbar" aria-label="clip.mp4" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"><span class="jn-progress__fill"></span></div></li><li class="jn-upload__file" data-state="failed" data-id="b"><span class="jn-upload__name">intro.mov</span><span class="jn-status jn-status--failed">Failed</span><span class="jn-upload__meta">840 kB</span><p class="jn-upload__error">The connection dropped.</p><div class="jn-upload__actions"><button aria-label="Retry intro.mov" type="button" class="jn-button jn-button--quiet"><span class="jn-button__label">Retry</span></button></div></li><li class="jn-upload__file" data-state="done" data-id="c"><span class="jn-upload__name">talk.mp4</span><span class="jn-status jn-status--ok">Uploaded</span><span class="jn-upload__meta">3.0 GB</span></li></ul><p class="jn-sr" role="status">1 of 3 uploaded, 1 failed</p></div>
+```
 
 ## Import
 
@@ -26,22 +50,6 @@ A single small file inside a long form, where a plain file field next to the oth
 
 Source files: [react](../../packages/react/src/FileUpload.jsx), [vue](../../packages/vue/src/FileUpload.vue), [svelte](../../packages/svelte/src/FileUpload.svelte), [components/progress-line.css](../../packages/core/css/components/progress-line.css), [components/status-tag.css](../../packages/core/css/components/status-tag.css), [components/button.css](../../packages/core/css/components/button.css), [components/file-upload.css](../../packages/core/css/components/file-upload.css), [behavior](../../packages/core/behaviors/upload.js).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-upload` | Wrapper. |
-| `.jn-upload__zone` | A <label> around the file input: click, Space or Enter opens the picker, a drop adds files. data-dragging while files are over it. |
-| `.jn-upload__input` | The native <input type="file">, visually hidden but focusable; the zone shows its focus ring. |
-| `.jn-upload__label` | What to do: "Add videos". Part of the input's accessible name. |
-| `.jn-upload__hint` | Optional: "or drop them here", accepted types, size limit. |
-| `.jn-upload__list` | List of files, named by texts.list. |
-| `.jn-upload__file` | One file. data-state is uploading, processing, done or failed. |
-| `.jn-upload__name` | File name. |
-| `.jn-upload__meta` | Size and an optional detail, e.g. a time estimate. |
-| `.jn-upload__error` | What went wrong, in words. |
-| `.jn-upload__actions` | Retry (failed files) and Remove (with removable), named with the file. |
-
 ## Props
 
 | Name | Type | Default | Description |
@@ -52,7 +60,9 @@ Source files: [react](../../packages/react/src/FileUpload.jsx), [vue](../../pack
 | multiple | `boolean` | `true` | Allow several files. |
 | files | `{ id, name, size?, state, progress?, detail?, error? }[]` |  | The files and their state, kept by the app. |
 | removable | `boolean` | `false` | Show a Remove button per file. |
-| texts | `object` |  | Overrides the words: uploading, processing, done, failed, retry, remove, list. |
+| texts | `object` |  | Overrides the words: uploading, processing, done, failed, retry, remove, list, and the status line summary ("{done} of {total} uploaded") and failedSummary ("{failed} failed"). |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-upload`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
@@ -74,74 +84,19 @@ Source files: [react](../../packages/react/src/FileUpload.jsx), [vue](../../pack
 - Each file's progress is a ProgressLine named by the file name.
 - State is a word in a StatusTag (Uploading, Processing, Uploaded, Failed), not a color.
 - Retry and Remove buttons carry the file name in their accessible name.
+- A status line (role=status), always rendered, says how many files are uploaded and how many failed, so the outcome is announced.
 
 What a screen reader announces for each example: [screen-reader/file-upload.md](../screen-reader/file-upload.md).
 
 ## Rules
 
-- Progress per file with a progress bar, not a spinner; above about 10 seconds show the time left (detail). ([lexikon-file-upload](#source-lexikon-file-upload), [nng-skeleton](#source-nng-skeleton), [mdn-xhr-upload](#source-mdn-xhr-upload))
-- A failed file shows its error in words and a Retry that needs no new selection; the other files go on. ([lexikon-file-upload](#source-lexikon-file-upload))
-- Uploaded is not processed: keep the two states apart (Uploaded, Processing). ([lexikon-file-upload](#source-lexikon-file-upload), [owasp-file-upload](#source-owasp-file-upload))
-- The drop zone cancels dragover, or drop never fires; catchStrayDrops() stops the browser from opening a file dropped next to it. ([lexikon-file-upload](#source-lexikon-file-upload), [mdn-file-dnd](#source-mdn-file-dnd))
+- Progress per file with a progress bar, not a spinner; above about 10 seconds show the time left (detail). ([nng-skeleton](#source-nng-skeleton), [mdn-xhr-upload](#source-mdn-xhr-upload))
+- A failed file shows its error in words and a Retry that needs no new selection; the other files go on. ([nng-error-messages](#source-nng-error-messages), [tus-protocol](#source-tus-protocol))
+- Uploaded is not processed: keep the two states apart (Uploaded, Processing). ([owasp-file-upload](#source-owasp-file-upload))
+- The drop zone cancels dragover, or drop never fires; catchStrayDrops() stops the browser from opening a file dropped next to it. ([mdn-file-dnd](#source-mdn-file-dnd))
 - accept only filters the picker. The server checks every file: allowed extensions, file signature, size, its own file names, storage outside the web root. ([mdn-file-input](#source-mdn-file-input), [owasp-file-upload](#source-owasp-file-upload))
 - Local previews use object URLs that are revoked when the preview goes away (preview() returns revoke). ([mdn-revoke-object-url](#source-mdn-revoke-object-url))
-- For large files or unstable connections, resume interrupted uploads with tus (HEAD for the offset, PATCH from there). ([lexikon-file-upload](#source-lexikon-file-upload), [tus-protocol](#source-tus-protocol))
-
-## Relations
-
-- is constrained by [Security](security.md): accept and checkFiles() help the person; the server decides.
-- pairs with [EmptyState](empty-state.md): An empty queue can lead straight to adding files.
-- contains [ProgressLine](progress-line.md): One per uploading file, named by the file name.
-- contains [StatusTag](status-tag.md): The file's state as a word.
-- contains [Button](button.md): Quiet buttons for Retry and Remove.
-- implements [Instant feedback](instant-feedback.md): Files appear in the list as soon as they are chosen, before the upload ends.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-soft`, `--jn-color-accent`, `--jn-color-line`, `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-error`, `--jn-color-ok`, `--jn-color-paper`
-- uses foundation [Focus](focus.md) via `--jn-focus-width`, `--jn-focus-offset`
-- uses foundation [Motion](motion.md) via `--jn-motion-slow`, `--jn-motion-ease`, `--jn-motion-fast`, `--jn-motion-press`
-- uses foundation [Radius](radius.md) via `--jn-radius-round`, `--jn-radius-s`, `--jn-radius-m`, `--jn-radius-l`
-- uses foundation [Sizing](sizing.md) via `--jn-size-line`, `--jn-size-target`, `--jn-size-target-min`
-- uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-2`, `--jn-space-3`, `--jn-space-5`, `--jn-space-4`
-- uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`, `--jn-leading-body`, `--jn-weight-regular`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-size-line` | `4px` |
-| `--jn-radius-round` | `999px` |
-| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
-| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
-| `--jn-motion-slow` | `400ms` |
-| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
-| `--jn-space-1` | `4px` |
-| `--jn-space-2` | `8px` |
-| `--jn-text-s` | `0.875rem` |
-| `--jn-weight-bold` | `700` |
-| `--jn-leading-body` | `1.55` |
-| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2b2b2b, pencil #e1e2e5 / #33363c |
-| `--jn-radius-s` | `3px` |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
-| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
-| `--jn-color-ok` | plain #1e6b34 / #7fd69a, blue #2f6f5e / #a8dadc, contrast #206b38 / #7cd591, csv #206b38 / #7cd591, pencil #206b38 / #7cd591 |
-| `--jn-size-target` | `44px` |
-| `--jn-space-3` | `16px` |
-| `--jn-radius-m` | `6px` |
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
-| `--jn-motion-fast` | `120ms` |
-| `--jn-weight-regular` | `400` |
-| `--jn-size-target-min` | `24px` |
-| `--jn-motion-press` | `0.97` |
-| `--jn-space-5` | `32px` |
-| `--jn-space-4` | `24px` |
-| `--jn-radius-l` | `8px` |
-| `--jn-focus-width` | `3px` |
-| `--jn-focus-offset` | `2px` |
-
-Component variables (set by the component, not tokens):
-
-- `--jn-progress`: Set by each contained ProgressLine.
+- For large files or unstable connections, resume interrupted uploads with tus (HEAD for the offset, PATCH from there). ([tus-protocol](#source-tus-protocol))
 
 ## Behavior
 
@@ -196,39 +151,97 @@ Feature: FileUpload
       """
     When I click the button "Remove talk.mp4"
     Then "remove" is reported with "c"
+
+  Scenario: A status line says how many finished and failed
+    Given the FileUpload with:
+      """
+      { "props": { "label": "Add videos", "files": [{ "id": "a", "name": "talk.mp4", "state": "done" }, { "id": "b", "name": "intro.mov", "state": "failed", "error": "Too large" }, { "id": "c", "name": "clip.mp4", "state": "uploading", "progress": 40 }] } }
+      """
+    Then the last status reads "1 of 3 uploaded, 1 failed"
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- is constrained by [Security](security.md): accept and checkFiles() help the person; the server decides.
+- pairs with [EmptyState](empty-state.md): An empty queue can lead straight to adding files.
+- contains [ProgressLine](progress-line.md): One per uploading file, named by the file name.
+- contains [StatusTag](status-tag.md): The file's state as a word.
+- contains [Button](button.md): Quiet buttons for Retry and Remove.
+- implements [Instant feedback](instant-feedback.md): Files appear in the list as soon as they are chosen, before the upload ends.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-soft`, `--jn-color-accent`, `--jn-color-line`, `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-error`, `--jn-color-ok`, `--jn-color-paper`
+- uses foundation [Focus](focus.md) via `--jn-focus-width`, `--jn-focus-offset`
+- uses foundation [Motion](motion.md) via `--jn-motion-slow`, `--jn-motion-ease`, `--jn-motion-loop`, `--jn-motion-fast`, `--jn-motion-press`
+- uses foundation [Radius](radius.md) via `--jn-radius-round`, `--jn-radius-s`, `--jn-radius-m`, `--jn-radius-l`
+- uses foundation [Sizing](sizing.md) via `--jn-size-line`, `--jn-size-dot`, `--jn-size-target`, `--jn-size-border`, `--jn-size-target-min`
+- uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-2`, `--jn-space-3`, `--jn-space-5`, `--jn-space-4`
+- uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`, `--jn-leading-body`, `--jn-weight-regular`
 
-### Empty
+## Anatomy
 
-```json
-{"props":{"label":"Add videos","hint":"or drop them here","accept":"video/*"}}
-```
+| Part | Role |
+|---|---|
+| `.jn-upload` | Wrapper. |
+| `.jn-upload__zone` | A <label> around the file input: click, Space or Enter opens the picker, a drop adds files. data-dragging while files are over it. |
+| `.jn-upload__input` | The native <input type="file">, visually hidden but focusable; the zone shows its focus ring. |
+| `.jn-upload__label` | What to do: "Add videos". Part of the input's accessible name. |
+| `.jn-upload__hint` | Optional: "or drop them here", accepted types, size limit. |
+| `.jn-upload__list` | List of files, named by texts.list. |
+| `.jn-upload__file` | One file. data-state is uploading, processing, done or failed. |
+| `.jn-upload__name` | File name. |
+| `.jn-upload__meta` | Size and an optional detail, e.g. a time estimate. |
+| `.jn-upload__error` | What went wrong, in words. |
+| `.jn-upload__actions` | Retry (failed files) and Remove (with removable), named with the file. |
 
-```html
-<div class="jn-upload"><label class="jn-upload__zone"><input class="jn-upload__input" type="file" accept="video/*" multiple=""><span class="jn-upload__label">Add videos</span> <span class="jn-upload__hint">or drop them here</span></label></div>
-```
+## Tokens
 
-### Three files in different states
+| Token | Value |
+|---|---|
+| `--jn-size-line` | `4px` |
+| `--jn-radius-round` | `999px` |
+| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
+| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
+| `--jn-motion-slow` | `400ms` |
+| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
+| `--jn-motion-loop` | `1200ms` |
+| `--jn-space-1` | `4px` |
+| `--jn-space-2` | `8px` |
+| `--jn-text-s` | `0.875rem` |
+| `--jn-weight-bold` | `700` |
+| `--jn-leading-body` | `1.55` |
+| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2b2b2b, pencil #e1e2e5 / #33363c |
+| `--jn-radius-s` | `3px` |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-size-dot` | `8px` |
+| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
+| `--jn-color-ok` | plain #1e6b34 / #7fd69a, blue #2f6f5e / #a8dadc, contrast #206b38 / #7cd591, csv #206b38 / #7cd591, pencil #206b38 / #7cd591 |
+| `--jn-size-target` | `44px` |
+| `--jn-space-3` | `16px` |
+| `--jn-size-border` | `2px` |
+| `--jn-radius-m` | `6px` |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
+| `--jn-motion-fast` | `120ms` |
+| `--jn-weight-regular` | `400` |
+| `--jn-size-target-min` | `24px` |
+| `--jn-motion-press` | `0.97` |
+| `--jn-space-5` | `32px` |
+| `--jn-space-4` | `24px` |
+| `--jn-radius-l` | `8px` |
+| `--jn-focus-width` | `3px` |
+| `--jn-focus-offset` | `2px` |
 
-```json
-{"props":{"label":"Add videos","files":[{"id":"a","name":"clip.mp4","size":12400000,"state":"uploading","progress":40,"detail":"about 20 s left"},{"id":"b","name":"intro.mov","size":840000,"state":"failed","error":"The connection dropped."},{"id":"c","name":"talk.mp4","size":3000000000,"state":"done"}]}}
-```
+Component variables (set by the component, not tokens):
 
-```html
-<div class="jn-upload"><label class="jn-upload__zone"><input class="jn-upload__input" type="file" multiple=""/><span class="jn-upload__label">Add videos</span> </label><ul class="jn-upload__list" aria-label="Files"><li class="jn-upload__file" data-state="uploading" data-id="a"><span class="jn-upload__name">clip.mp4</span><span class="jn-status jn-status--running">Uploading</span><span class="jn-upload__meta">12 MB · about 20 s left</span><div class="jn-progress" role="progressbar" aria-label="clip.mp4" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"><span class="jn-progress__fill"></span></div></li><li class="jn-upload__file" data-state="failed" data-id="b"><span class="jn-upload__name">intro.mov</span><span class="jn-status jn-status--failed">Failed</span><span class="jn-upload__meta">840 kB</span><p class="jn-upload__error">The connection dropped.</p><div class="jn-upload__actions"><button aria-label="Retry intro.mov" type="button" class="jn-button jn-button--quiet"><span class="jn-button__label">Retry</span></button></div></li><li class="jn-upload__file" data-state="done" data-id="c"><span class="jn-upload__name">talk.mp4</span><span class="jn-status jn-status--ok">Uploaded</span><span class="jn-upload__meta">3.0 GB</span></li></ul></div>
-```
+- `--jn-progress`: Set by each contained ProgressLine.
 
 ## Sources
 
-- <a id="source-lexikon-file-upload"></a>**lexikon-file-upload** (lexikon): [Lexikon entry Datei-Upload (file upload), after MDN, tus, OWASP and Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Datei-Upload.md)
 - <a id="source-nng-skeleton"></a>**nng-skeleton** (docs): [Nielsen Norman Group: Skeleton Screens 101 (progress bars for uploads and long waits)](https://www.nngroup.com/articles/skeleton-screens/)
 - <a id="source-mdn-xhr-upload"></a>**mdn-xhr-upload** (docs): [MDN: XMLHttpRequest upload property (upload progress events)](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/upload)
+- <a id="source-nng-error-messages"></a>**nng-error-messages** (docs): [Nielsen Norman Group: Error-Message Guidelines (2023)](https://www.nngroup.com/articles/error-message-guidelines/)
+- <a id="source-tus-protocol"></a>**tus-protocol** (standard): [tus resumable upload protocol 1.0.0](https://github.com/tus/tus-resumable-upload-protocol/blob/main/protocol.md)
 - <a id="source-owasp-file-upload"></a>**owasp-file-upload** (docs): [OWASP: File Upload Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html)
 - <a id="source-mdn-file-dnd"></a>**mdn-file-dnd** (docs): [MDN: File drag and drop (cancel dragover, catch drops on window)](https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API/File_drag_and_drop)
 - <a id="source-mdn-file-input"></a>**mdn-file-input** (docs): [MDN: <input type="file"> (accept is a hint, check on the server)](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/file)
 - <a id="source-mdn-revoke-object-url"></a>**mdn-revoke-object-url** (docs): [MDN: URL.revokeObjectURL()](https://developer.mozilla.org/en-US/docs/Web/API/URL/revokeObjectURL_static)
-- <a id="source-tus-protocol"></a>**tus-protocol** (standard): [tus resumable upload protocol 1.0.0](https://github.com/tus/tus-resumable-upload-protocol/blob/main/protocol.md)

@@ -6,6 +6,14 @@ Foundation · id `space`
 
 A six-step spacing scale. Distances inside a group are smaller than distances between groups.
 
+## Checklist
+
+**never**: joinery does not do this. **limited**: only where the reason says. **Checked**: `npm run check` finds it automatically.
+
+| # | Check | Status | Why | Checked |
+|---|---|---|---|---|
+| 1 | Spacing outside the scale | never | gap, margin, padding and inset take --jn-space-* tokens (or calc() of them), 0 or auto. Raw lengths of 1 or 2px are allowed as optical nudges and border compensation; a comment says why (Review). Allowed in: `components/mark.css` (the marker hugs the glyphs, so its padding is in em of the marked text); `components/disclosure.css` (the label starts after the chevron, which is .5em wide); `components/command-menu.css` (the palette sits 12svh from the top of the screen, a share of the viewport, not a distance between elements). | yes, in CSS |
+
 ## Rules
 
 - Only values from the scale: 4, 8, 16, 24, 32, 48 px. ([lead-spacing](#source-lead-spacing))
@@ -14,7 +22,7 @@ A six-step spacing scale. Distances inside a group are smaller than distances be
 
 ## Relations
 
-- used by [ActiveFilters](active-filters.md), [AppBar](app-bar.md), [Badge](badge.md), [BottomBar](bottom-bar.md), [BottomSheet](bottom-sheet.md), [Breadcrumbs](breadcrumbs.md), [Button](button.md), [Card](card.md), [Checkbox](checkbox.md), [CodeBlock](code-block.md), [Combobox](combobox.md), [CommandMenu](command-menu.md), [ConfirmDialog](confirm-dialog.md), [ConsentBanner](consent-banner.md), [CopyButton](copy-button.md), [Dialog](dialog.md), [Disclosure](disclosure.md), [Drawer](drawer.md), [EmptyState](empty-state.md), [FileUpload](file-upload.md), [FilterBar](filter-bar.md), [FilterChips](filter-chips.md), [HoldButton](hold-button.md), [ListGroup](list-group.md), [ListRow](list-row.md), [ListSummary](list-summary.md), [LoadMore](load-more.md), [Menu](menu.md), [NavRail](nav-rail.md), [Pagination](pagination.md), [Popover](popover.md), [RangeSlider](range-slider.md), [SegmentedControl](segmented-control.md), [Select](select.md), [Skeleton](skeleton.md), [SkipLink](skip-link.md), [StatTile](stat-tile.md), [StatusMessage](status-message.md), [StatusTag](status-tag.md), [Stepper](stepper.md), [Table](table.md), [TextField](text-field.md), [ThemeSwitch](theme-switch.md), [Timeline](timeline.md), [Toast](toast.md), [ToggleSwitch](toggle-switch.md), [Tooltip](tooltip.md), [UndoToast](undo-toast.md)
+- used by [ActiveFilters](active-filters.md), [AppBar](app-bar.md), [Badge](badge.md), [BottomBar](bottom-bar.md), [BottomSheet](bottom-sheet.md), [Breadcrumbs](breadcrumbs.md), [Button](button.md), [Card](card.md), [Checkbox](checkbox.md), [CodeBlock](code-block.md), [Combobox](combobox.md), [CommandMenu](command-menu.md), [ConfirmDialog](confirm-dialog.md), [ConsentBanner](consent-banner.md), [CopyButton](copy-button.md), [Dialog](dialog.md), [Disclosure](disclosure.md), [Drawer](drawer.md), [EmptyState](empty-state.md), [ErrorSummary](error-summary.md), [FileUpload](file-upload.md), [FilterBar](filter-bar.md), [FilterChips](filter-chips.md), [HoldButton](hold-button.md), [ListGroup](list-group.md), [ListRow](list-row.md), [ListSummary](list-summary.md), [LoadMore](load-more.md), [Menu](menu.md), [NavRail](nav-rail.md), [Pagination](pagination.md), [Popover](popover.md), [RadioGroup](radio-group.md), [RangeSlider](range-slider.md), [SegmentedControl](segmented-control.md), [Select](select.md), [Skeleton](skeleton.md), [SkipLink](skip-link.md), [StatTile](stat-tile.md), [StatusMessage](status-message.md), [StatusTag](status-tag.md), [Stepper](stepper.md), [Table](table.md), [Tabs](tabs.md), [TextField](text-field.md), [ThemeSwitch](theme-switch.md), [Timeline](timeline.md), [Toast](toast.md), [ToggleSwitch](toggle-switch.md), [Tooltip](tooltip.md), [UndoToast](undo-toast.md)
 
 ## Tokens
 

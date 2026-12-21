@@ -26,61 +26,58 @@
     {
       "text": "Animate transform (translate, scale, rotate) and opacity only. They stay on the compositor; left, top, width and height relayout every frame. ProgressLine fills by moving a full-width bar, not by growing its width.",
       "sources": [
-        "lexikon-transform-not-left",
         "webdev-animations"
       ]
     },
     {
       "text": "Press feedback: Button, HoldButton and SegmentedControl scale to --jn-motion-press (0.97) while pressed, inside prefers-reduced-motion: no-preference. Not for quiet (text-like), disabled or busy buttons.",
       "sources": [
-        "lexikon-press-feedback",
         "chrome-natural-interactions"
       ]
     },
     {
       "text": "Surfaces that appear (Dialog now, popovers and tooltips later) start at --jn-motion-enter (0.97) with opacity 0, never at scale 0. Top-layer elements use @starting-style and transition overlay and display with allow-discrete, so they also fade out. Under reduced motion they only fade.",
       "sources": [
-        "lexikon-scale-from-097",
-        "chrome-top-layer"
+        "chrome-top-layer",
+        "kowalski-animation-tips"
       ]
     },
     {
       "text": "State changes use transitions, not keyframes: a transition interrupted halfway turns around from where it is (release a HoldButton early and the fill runs back). Keyframes are for loops only (loading).",
       "sources": [
-        "lexikon-interruptible"
+        "css-transitions-reversing"
       ]
     },
     {
       "text": "Switching theme or scheme changes every color in the same frame: setTheme() from behaviors/theme.js turns transitions off for that frame.",
       "sources": [
-        "lexikon-instant-theme-switch"
+        "next-themes",
+        "mui-css-vars"
       ]
     },
     {
       "text": "Height is animated only where nothing else works: Disclosure grows to height auto with interpolate-size inside @supports, and opens at once in browsers without it.",
       "sources": [
-        "lexikon-smooth-height",
         "mdn-interpolate-size"
       ]
     },
     {
       "text": "Changing views goes through changeView() from behaviors/view.js: a view transition with feature detection, so the DOM changes at once without the API or under reduced motion. Each view-transition-name is unique on the page.",
       "sources": [
-        "lexikon-view-transitions",
         "mdn-view-transitions"
       ]
     },
     {
       "text": "Direction says where you went: forward slides the old view out to the left and the new one in from the right, back the opposite. A short distance with a fade, not a full-screen sweep.",
       "sources": [
-        "lexikon-directional-slides",
         "chrome-directional"
       ]
     },
     {
-      "text": "When an icon swaps in place (copy to check), cross-fade opacity and scale with a slight blur instead of a hard cut. No component swaps icons yet; this rule is for the first one that does.",
+      "text": "When an icon swaps in place (copy to check), cross-fade opacity and scale with a slight blur instead of a hard cut. No component swaps icons yet; this rule is for the first one that does. The blur is the one filter transition allowed: that file gets an allow entry in the transition check.",
       "sources": [
-        "lexikon-blurred-icon-swaps"
+        "krehel-animating-icons",
+        "chrome-animated-blur"
       ]
     }
   ],
@@ -88,10 +85,10 @@
     {
       "id": "layout-transition",
       "number": 1,
-      "text": "Transitions on layout properties (left, top, width, height, margin, padding) or on all",
+      "text": "Transitions on layout properties (left, top, width, height, margin, padding), on filter or box-shadow, or on all",
       "status": "limited",
       "reason": "Only transform and opacity animate.",
-      "css": "transition(-property)?:[^;]*\\b(all|left|top|right|bottom|width|height|(min-|max-)?(inline|block)-size|margin|padding)\\b",
+      "css": "transition(-property)?:[^;]*\\b(all|left|top|right|bottom|width|height|(min-|max-)?(inline|block)-size|margin|padding|(backdrop-)?filter|box-shadow)\\b",
       "allow": [
         {
           "file": "components/disclosure.css",

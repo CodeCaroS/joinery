@@ -1,0 +1,17 @@
+{#- Error summary: after a failed submit, every problem of the form as a link to its field, at the top of
+    main above the h1. errors: [{field, text}], field is the input's id. Renders nothing without errors.
+    enhance.js gives it focus when the page loads and moves focus to a field from its link. -#}
+{%- macro ErrorSummary(id, errors=[], title="There is a problem", attempt=0, class_=none) -%}
+{%- if errors -%}
+<div{{ jn_attrs(kwargs, {"id": id, "class": jn_cx("jn-error-summary", class_), "role": "group", "aria-labelledby": id ~ "-title", "tabindex": "-1"}) }}>
+<div class="jn-error-summary__body" role="alert">
+<h2 class="jn-error-summary__title" id="{{ id }}-title"><span class="jn-error-summary__icon" aria-hidden="true">!</span>{{ title }}</h2>
+<ul class="jn-error-summary__list">
+{%- for error in errors -%}
+<li><a class="jn-error-summary__link" href="#{{ error.field }}">{{ error.text }}</a></li>
+{%- endfor -%}
+</ul>
+</div>
+</div>
+{%- endif -%}
+{%- endmacro %}

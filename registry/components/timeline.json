@@ -52,6 +52,7 @@
       "role": "The block's time range (\"0:12 to 0:15\"), read before its text."
     }
   ],
+  "attributes": "jn-timeline",
   "props": [
     {
       "name": "label",
@@ -67,6 +68,12 @@
       "name": "lanes",
       "type": "{ label: string, tone?: \"plain\" | \"marker\", events: { start: number, end: number, text: string }[] }[]",
       "description": "The lanes from top to bottom; times in seconds. Events may come in any order."
+    },
+    {
+      "name": "rangeLabel",
+      "type": "string",
+      "default": "\"{start} to {end}\"",
+      "description": "How each event's span is worded for screen readers; {start} and {end} are the times."
     }
   ],
   "events": [
@@ -137,7 +144,6 @@
     {
       "text": "Set times in tabular figures, so labels on the axis do not jump in width.",
       "sources": [
-        "lexikon-tabular-numbers",
         "mdn-font-variant-numeric"
       ]
     }

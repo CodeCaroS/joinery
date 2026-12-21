@@ -24,6 +24,7 @@
       "role": "The content."
     }
   ],
+  "attributes": "jn-disclosure",
   "props": [
     {
       "name": "summary",
@@ -66,21 +67,18 @@
     {
       "text": "Accordions suit long pages where people need only a few sections: FAQs, product details, long content on phones. Not when most people read nearly everything, for little content, or for deep hierarchies (use tabs or a local navigation).",
       "sources": [
-        "lexikon-accordion",
         "nng-accordions"
       ]
     },
     {
       "text": "The summary says exactly what the panel holds; it looks expandable (a caret or plus).",
       "sources": [
-        "lexikon-accordion",
         "nng-accordions"
       ]
     },
     {
       "text": "Allow several panels open at once by default; the exclusive name accordion is for steps where only one makes sense. Offer expand all and collapse all on long lists. Never hide something essential in a closed panel.",
       "sources": [
-        "lexikon-accordion",
         "nng-accordions"
       ]
     }

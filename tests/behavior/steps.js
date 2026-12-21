@@ -1,11 +1,16 @@
 // The step vocabulary for all feature files. Steps talk about what a user sees and does
-// (roles and accessible names), never about framework internals, so one scenario fits React, Vue and Svelte.
+// (roles and accessible names), never about framework internals, so one scenario fits React, Vue, Svelte and Jinja.
 import { expect } from "vitest";
 import { commands, page, userEvent } from "vitest/browser";
 import { mountComponent } from "./mount.js";
 
 const wait = ms => new Promise(r => setTimeout(r, ms));
-const byRole = (w, role, name) => page.elementLocator(w.mounted.target).getByRole(role, { name, exact: false });
+// Names match whole, so "Save" never passes for "Save draft". Playwright's name computation doesn't know
+// CSS alternative text (content: "✓" / ""), which browsers and axe leave out of the name; it reads it
+// as the text ✓" / ", so that prefix is allowed and nothing else.
+const escapeRe = text => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const wholeName = name => new RegExp(`^(?:\\S+" / " )?${escapeRe(name)}$`);
+const byRole = (w, role, name) => page.elementLocator(w.mounted.target).getByRole(role, { name: wholeName(name) });
 const el = (w, role, name) => byRole(w, role, name).element();
 const pointer = (target, type) => target.dispatchEvent(new PointerEvent(type, { bubbles: type !== "pointerleave", pointerId: 1, isPrimary: true }));
 const keyEvent = (target, type, key) => target.dispatchEvent(new KeyboardEvent(type, { key, code: key === " " ? "Space" : key, bubbles: true, cancelable: true }));
@@ -29,14 +34,55 @@ export const steps = [
     w.outside.focus();
     w.cleanup = [...(w.cleanup ?? []), () => w.outside.remove()];
   }],
+  // A form field elsewhere on the page, as the field an ErrorSummary link leads to.
+  [/^the page has a text field "(.+)" with the id "(.+)" outside it$/, async (w, label, id) => {
+    const field = document.createElement("p");
+    field.append(Object.assign(document.createElement("label"), { htmlFor: id, textContent: label }), Object.assign(document.createElement("input"), { type: "text", id }));
+    w.mounted.target.after(field);
+    w.cleanup = [...(w.cleanup ?? []), () => field.remove()];
+  }],
   // The clipboard, replaced for the scenario: headless browsers may refuse the real one.
   [/^the clipboard (works|is blocked)$/, async (w, state) => {
     const writeText = async text => { if (state !== "works") throw new DOMException("Denied", "NotAllowedError"); w.clipboard = text; };
     Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
     w.cleanup = [...(w.cleanup ?? []), () => delete navigator.clipboard];
   }],
+  [/^the page runs right to left$/, async w => {
+    document.documentElement.dir = "rtl";
+    w.cleanup = [...(w.cleanup ?? []), () => document.documentElement.removeAttribute("dir")];
+  }],
   [/^the window is (\d+) px wide$/, async (w, px) => { await page.viewport(Number(px), 896); w.resized = true; }],
   [/^the app sets "(\w+)" to (.+)$/, async (w, key, json) => { await w.mounted.set(key, JSON.parse(json)); }],
+  // The app answers by showing no filters: a framework re-renders with items [], a server page comes
+  // back without the component.
+  [/^the app removes every filter$/, async w => {
+    if (w.framework === "jinja") w.mounted.target.replaceChildren(); else await w.mounted.set("items", []);
+  }],
+  // Where both thumbs meet at the end of the track, the one a pointer hits there.
+  [/^a press at the end of the track reaches the slider "(.+)"$/, async (w, name) => {
+    const track = w.mounted.target.querySelector(".jn-range__track").getBoundingClientRect();
+    await expect.poll(() => document.elementFromPoint(track.right - 4, track.top + track.height / 2)).toBe(el(w, "slider", name));
+  }],
+  [/^the heading "(.+)" outside it is focused$/, async (w, text) => {
+    await expect.poll(() => document.activeElement?.tagName === "H2" && document.activeElement.textContent === text).toBe(true);
+  }],
+  // The last batch came: a framework re-renders with every item shown, a server page swaps the button
+  // out and writes the new status.
+  [/^the app shows the last batch$/, async w => {
+    if (w.framework !== "jinja") { await w.mounted.set("shown", w.mounted.get("total") ?? w.example[1].props.total); return; }
+    // A server page swaps the whole part (htmx outerHTML), as the Jinja docs suggest.
+    w.mounted.target.querySelector(".jn-more").outerHTML =
+      `<div class="jn-more"><p class="jn-more__status" role="status">All ${w.example[1].props.total} shown</p></div>`;
+  }],
+  [/^the status "(.+)" is focused$/, async (w, text) => {
+    await expect.poll(() => document.activeElement?.getAttribute("role") === "status" && document.activeElement.textContent === text).toBe(true);
+  }],
+  // Something outside the component that can take focus, such as the heading of the results.
+  [/^there is a heading "(.+)" with the id "(.+)" outside it$/, async (w, text, id) => {
+    const heading = Object.assign(document.createElement("h2"), { id, tabIndex: -1, textContent: text });
+    w.mounted.target.before(heading);
+    w.cleanup = [...(w.cleanup ?? []), () => heading.remove()];
+  }],
 
   // When (specific steps first: the first matching definition wins)
   [/^I click the button "(.+)" outside it$/, async (w, name) => { await userEvent.click(w.outside); }],
@@ -67,6 +113,11 @@ export const steps = [
     const touch = type => t.dispatchEvent(new PointerEvent(type, { bubbles: type !== "pointerleave", pointerId: 2, isPrimary: true, pointerType: "touch", clientX: r.x + 5, clientY: r.y + 5 }));
     touch("pointerdown"); await wait(Number(ms)); touch("pointerup"); touch("pointerleave");
     t.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+  }],
+  // A finger that slides off: touch stays with the element it started on, so only pointermove says it left.
+  [/^the finger slides off the (\w+) "(.+)"$/, async (w, role, name) => {
+    const t = el(w, role, name), r = t.getBoundingClientRect();
+    t.dispatchEvent(new PointerEvent("pointermove", { bubbles: true, pointerId: 2, isPrimary: true, pointerType: "touch", clientX: r.right + 40, clientY: r.y + 5 }));
   }],
   [/^I release the pointer$/, async w => { pointer(w.held, "pointerup"); }],
   [/^the pointer leaves the (\w+) "(.+)"$/, async (w, role, name) => {
@@ -108,7 +159,15 @@ export const steps = [
     // A toast that appears under a resting pointer counts as hovered; move the pointer off it.
     await userEvent.unhover(w.mounted.target.querySelector(".jn-toast__box"));
   }],
+  [/^I hover the tooltip$/, async w => { await page.elementLocator(w.mounted.target.querySelector(".jn-tooltip__bubble")).hover(); }],
   [/^I stop hovering$/, async w => { await userEvent.unhover(w.mounted.target.querySelector(".jn-tooltip")); }],
+  // An input method editor (Pinyin, kana) confirms a candidate with a key while composing: the key event carries isComposing.
+  [/^I press (\w+) while an input method is composing$/, async (w, key) => {
+    const target = document.activeElement;
+    target.dispatchEvent(new CompositionEvent("compositionstart", { bubbles: true, data: "" }));
+    target.dispatchEvent(new KeyboardEvent("keydown", { key, code: key, isComposing: true, bubbles: true, cancelable: true }));
+    target.dispatchEvent(new CompositionEvent("compositionend", { bubbles: true, data: "" }));
+  }],
   [/^I press Alt\+(\w+)$/, async (w, key) => { await userEvent.keyboard(`{Alt>}{${key}}{/Alt}`); }],
   [/^I press (\w+)$/, async (w, key) => { await userEvent.keyboard(`{${key}}`); }],
   [/^I press and keep holding (\w+)$/, async (w, key) => { w.key = KEYS[key]; w.keyTarget = document.activeElement; keyEvent(w.keyTarget, "keydown", w.key); }],
@@ -165,7 +224,17 @@ export const steps = [
   [/^there are (\d+) options$/, async (w, n) => {
     await expect.poll(() => w.mounted.target.querySelectorAll("[role=option]:not([hidden])").length).toBe(Number(n));
   }],
+  [/^the text field "(.+)" outside it is focused$/, async (w, label) => {
+    await expect.element(page.getByRole("textbox", { name: label, exact: true })).toHaveFocus();
+  }],
   [/^the (\w+) "(.+)" is focused$/, async (w, role, name) => { await expect.element(byRole(w, role, name)).toHaveFocus(); }],
+  // A tab's panel is in the DOM but hidden, so a framework did not unmount it.
+  [/^the page keeps the panel of "(.+)", hidden$/, async (w, name) => {
+    const panel = document.getElementById(el(w, "tab", name).getAttribute("aria-controls"));
+    expect(panel).not.toBe(null);
+    expect(panel.hidden).toBe(true);
+  }],
+  [/^the (\w+) "(.+)" is not focused$/, async (w, role, name) => { await expect.element(byRole(w, role, name)).not.toHaveFocus(); }],
   [/^the (\w+) "(.+)" can be reached with Tab$/, async (w, role, name) => { expect(el(w, role, name).tabIndex).toBeGreaterThanOrEqual(0); }],
   [/^the (\w+) "(.+)" is at least (\d+) px high$/, async (w, role, name, px) => {
     expect(el(w, role, name).getBoundingClientRect().height).toBeGreaterThanOrEqual(Number(px));
@@ -183,8 +252,16 @@ export const steps = [
     expect(s.querySelectorAll(".jn-skeleton__line")).toHaveLength(Number(n));
     expect(s.querySelectorAll(".jn-skeleton__media")).toHaveLength(media ? 1 : 0);
   }],
-  [/^the checkbox "(.+)" is (not )?checked$/, async (w, name, not) => {
-    await expect.poll(() => el(w, "checkbox", name).checked).toBe(!not);
+  [/^the (checkbox|radio) "(.+)" is (not )?checked$/, async (w, role, name, not) => {
+    await expect.poll(() => el(w, role, name).checked).toBe(!not);
+  }],
+  [/^the (\w+) "(.+)" is at most (\d+) px wide$/, async (w, role, name, px) => {
+    expect(el(w, role, name).getBoundingClientRect().width).toBeLessThanOrEqual(Number(px));
+  }],
+  [/^the (\w+) "(.+)" fits in the window$/, async (w, role, name) => {
+    const box = el(w, role, name).getBoundingClientRect();
+    expect(box.left).toBeGreaterThanOrEqual(0);
+    expect(box.right).toBeLessThanOrEqual(document.documentElement.clientWidth);
   }],
   [/^the (\w+) "(.+)" is as wide as the (\w+) "(.+)"$/, async (w, r1, n1, r2, n2) => {
     expect(Math.round(el(w, r1, n1).getBoundingClientRect().width)).toBe(Math.round(el(w, r2, n2).getBoundingClientRect().width));
@@ -214,7 +291,10 @@ export const steps = [
   [/^the tooltip is (shown|hidden)$/, async (w, state) => {
     await expect.poll(() => w.mounted.target.querySelector(".jn-tooltip").hasAttribute("data-open")).toBe(state === "shown");
   }],
-  [/^there is no (\w+) named "(.+)"$/, async (w, role, name) => { await expect.element(byRole(w, role, name)).not.toBeInTheDocument(); }],
+  // "No X named …" is strict the other way: no name may even contain the text.
+  [/^there is no (\w+) named "(.+)"$/, async (w, role, name) => {
+    await expect.element(page.elementLocator(w.mounted.target).getByRole(role, { name, exact: false })).not.toBeInTheDocument();
+  }],
   [/^the (\w+) "(.+)" is described by "(.+)"$/, async (w, role, name, text) => {
     await expect.element(byRole(w, role, name)).toHaveAccessibleDescription(text);
   }],
@@ -251,6 +331,9 @@ export const steps = [
   }],
   [/^there is no badge$/, async w => { expect(w.mounted.target.querySelector(".jn-badge")).toBe(null); }],
   [/^the clipboard holds "(.*)"$/, async (w, text) => { await expect.poll(() => w.clipboard).toBe(text); }],
+  [/^the last status reads "(.*)"$/, async (w, text) => {
+    await expect.poll(() => [...w.mounted.target.querySelectorAll("[role=status]")].at(-1)?.textContent.trim()).toBe(text);
+  }],
   [/^the (status|alert) reads "(.*)"$/, async (w, role, text) => {
     await expect.poll(() => w.mounted.target.querySelector(`[role=${role}]`)?.textContent.trim()).toBe(text);
   }],
@@ -261,7 +344,7 @@ export const steps = [
     await expect.poll(() => { const s = el(w, "combobox", name); return s.options ? s.options[s.selectedIndex]?.textContent : s.value; }).toBe(label);
   }],
   [/^the list of options is (open|closed)$/, async (w, state) => {
-    await expect.poll(() => el(w, "combobox", "").getAttribute("aria-expanded")).toBe(String(state === "open"));
+    await expect.poll(() => w.mounted.target.querySelector("[role=combobox]").getAttribute("aria-expanded")).toBe(String(state === "open"));
   }],
   [/^the card has (\d+) links?$/, async (w, n) => { expect(w.mounted.target.querySelectorAll("a")).toHaveLength(Number(n)); }],
   [/^a click on the picture reaches the link "(.+)"$/, async (w, name) => {

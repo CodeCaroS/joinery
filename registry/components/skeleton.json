@@ -24,6 +24,7 @@
       "role": "One line of text; the last of several is shorter."
     }
   ],
+  "attributes": "jn-skeleton",
   "props": [
     {
       "name": "lines",
@@ -49,29 +50,26 @@
     {
       "text": "Under one second show nothing; up to about ten seconds a skeleton for a whole page; longer, a progress indicator with a value; uploads, downloads and conversions always a progress bar.",
       "sources": [
-        "lexikon-skeleton",
         "nng-skeleton"
       ]
     },
     {
       "text": "Mirror the real structure (lines, image block); a frame alone (header and footer only) is not a skeleton.",
       "sources": [
-        "lexikon-skeleton",
         "nng-skeleton"
       ]
     },
     {
       "text": "Static, not shimmering: animation can distract and cause accessibility problems.",
       "sources": [
-        "lexikon-skeleton",
         "nng-skeleton"
       ]
     },
     {
       "text": "Only for the first load: on reload keep the last content and show the line (Instant feedback). A skeleton does not replace making it faster.",
       "sources": [
-        "lexikon-skeleton",
-        "lead-raycast"
+        "lead-raycast",
+        "nng-skeleton"
       ]
     }
   ],

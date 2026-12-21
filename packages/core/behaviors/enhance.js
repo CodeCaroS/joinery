@@ -11,11 +11,12 @@
 // What the app can change: every enhanced element has element.joinery = { get(key), set(key, value),
 // destroy() }, for the state a framework would hold: "open" (Dialog, ConfirmDialog, BottomSheet,
 // CommandMenu, UndoToast, Drawer, Popover), "value" (ProgressLine), "loading" and "options" (Combobox), "loading" and "disabled" (Button).
-import { createHold, HOLD_KEYS } from "./hold.js";
+import { createHold, HOLD_KEYS, pointerOutside } from "./hold.js";
 import { createTooltip } from "./tooltip.js";
 import { createSheetDrag } from "./sheet.js";
 import { createCountdown, UNDO_DURATION } from "./countdown.js";
 import { filterCommands, moveActive } from "./commands.js";
+import { isComposing } from "./keys.js";
 import { readTheme, saveTheme, applyTheme, STORAGE_KEY } from "./theme-store.js";
 import { setVar } from "./css-var.js";
 import { placeTimeline } from "./timeline.js";
@@ -24,8 +25,11 @@ import { syncPopover, onPopoverClose, isOpen } from "./popover.js";
 import { createMenu } from "./menu.js";
 import { createCombobox, COMBOBOX_TEXTS } from "./combobox.js";
 import { copyText, COPY_TEXTS, COPIED_MS } from "./copy.js";
-import { fill, folded, toggleValue, refocusAfterRemove, watchStickyHeight } from "./chips.js";
+import { fill, focusWhenEmpty, folded, toggleValue, refocusAfterRemove, watchStickyHeight } from "./chips.js";
 import { nextDirection, sortRows } from "./table.js";
+import { keepFocusIn } from "./pages.js";
+import { createErrorSummary } from "./error-summary.js";
+import { tabFromKey, showTab } from "./tabs.js";
 
 const emit = (el, name, detail) => el.dispatchEvent(new CustomEvent(`joinery:${name}`, { bubbles: true, detail }));
 const num = (value, fallback) => (value === undefined || value === "" || Number.isNaN(Number(value)) ? fallback : Number(value));
@@ -37,18 +41,15 @@ function controller(el, { get = () => undefined, set = () => {} } = {}, cleanups
 }
 
 // A native <dialog>: "open" drives showModal()/close(); the close event (Escape, close()) tells the app.
+// data-open says the page was rendered with open=true: it opens at once, as in the frameworks.
 function modal(dialog, cleanups, onClose = () => emit(dialog, "close")) {
-  on(dialog, "close", onClose, cleanups);
-  // A server cannot open a modal: the Jinja macros mark open=true with data-open, and it opens here.
-  // It opens once: the attribute is removed, so a later enhance() does not reopen a dialog the user closed.
-  if (dialog.hasAttribute("data-open")) {
-    dialog.removeAttribute("data-open");
-    if (dialog.isConnected && !dialog.open) dialog.showModal();
-  }
+  on(dialog, "close", () => { dialog.removeAttribute("data-open"); onClose(); }, cleanups);
+  if (dialog.hasAttribute("data-open") && !dialog.open) dialog.showModal();
   return {
     get: key => (key === "open" ? dialog.open : undefined),
     set: (key, value) => {
       if (key !== "open") return;
+      dialog.toggleAttribute("data-open", !!value);
       if (value && !dialog.open) dialog.showModal();
       if (!value && dialog.open) dialog.close();
     },
@@ -78,7 +79,8 @@ const ENHANCERS = {
     setVar(el, "--jn-hold-duration", `${duration}ms`);
     const hold = createHold({ duration, onChange: s => { el.dataset.state = s; }, onConfirm: () => emit(el, "confirm") });
     c.push(() => hold.destroy());
-    on(el, "pointerdown", event => { el.setPointerCapture?.(event.pointerId); hold.start(); }, c);
+    on(el, "pointerdown", () => hold.start(), c);
+    on(el, "pointermove", event => { if (pointerOutside(el, event)) hold.cancel(); }, c);
     for (const type of ["pointerup", "pointercancel", "pointerleave", "blur"]) on(el, type, () => hold.cancel(), c);
     on(el, "keydown", event => { if (HOLD_KEYS.includes(event.key) && !event.repeat) { event.preventDefault(); hold.start(); } }, c);
     on(el, "keyup", event => { if (HOLD_KEYS.includes(event.key)) hold.cancel(); }, c);
@@ -145,6 +147,25 @@ const ENHANCERS = {
   },
 
   ".jn-check__input": (el, c) => { on(el, "change", () => emit(el, "change", el.checked), c); },
+  // Tabs: a click or (automatic activation) an arrow key selects; the panels are shown and hidden in place.
+  ".jn-tabs": (el, c) => {
+    const list = el.querySelector(".jn-tabs__list");
+    if (!list) return;
+    const select = tab => {
+      if (tab.getAttribute("aria-selected") === "true") return;
+      showTab(el, tab.dataset.value);
+      emit(el, "change", tab.dataset.value);
+    };
+    on(list, "click", event => { const tab = event.target.closest('[role="tab"]'); if (tab) select(tab); }, c);
+    on(list, "keydown", event => {
+      const tab = tabFromKey(event, list);
+      if (!tab) return;
+      tab.focus();
+      if (el.dataset.activation !== "manual") select(tab);
+    }, c);
+  },
+  // RadioGroup: the browser moves the choice (click, arrow keys); the group reports the chosen value.
+  ".jn-radios": (el, c) => { on(el, "change", event => { if (event.target.matches(".jn-radios__input")) emit(el, "change", event.target.value); }, c); },
   ".jn-field__control:not(.jn-combobox__input)": (el, c) => { on(el, "input", () => emit(el, "change", el.value), c); },
 
   ".jn-progress": el => {
@@ -197,11 +218,11 @@ const ENHANCERS = {
   ".jn-popover": (el, c) => {
     const trigger = el.querySelector(".jn-popover__trigger");
     const panel = el.querySelector(".jn-popover__panel");
-    c.push(onPopoverClose(panel, () => emit(el, "close")));
-    if (panel.hasAttribute("data-open")) { panel.removeAttribute("data-open"); if (panel.isConnected) syncPopover(panel, trigger, true); }
+    c.push(onPopoverClose(panel, () => { el.removeAttribute("data-open"); emit(el, "close"); }));
+    if (el.hasAttribute("data-open")) syncPopover(panel, trigger, true);
     return {
       get: key => (key === "open" ? isOpen(panel) : undefined),
-      set: (key, value) => { if (key === "open") syncPopover(panel, trigger, value); },
+      set: (key, value) => { if (key === "open") { el.toggleAttribute("data-open", !!value); syncPopover(panel, trigger, value); } },
     };
   },
 
@@ -291,10 +312,10 @@ const ENHANCERS = {
     const chosen = () => chips.filter(b => b.getAttribute("aria-pressed") === "true").map(b => b.dataset.value);
     const more = el.querySelector(".jn-chips__more");
     const visible = el.dataset.visible === undefined ? -1 : Number(el.dataset.visible);
-    let expanded = false;
+    let expanded = false, keep = null;
     const refold = () => {
       if (visible < 0) return;
-      const { hidden, count } = folded(options, chosen(), visible, expanded);
+      const { hidden, count } = folded(options, chosen(), visible, expanded, keep);
       chips.forEach((b, i) => { b.parentElement.hidden = hidden[i]; });
       if (more) {
         more.setAttribute("aria-expanded", String(expanded));
@@ -307,8 +328,10 @@ const ENHANCERS = {
       if (chip) {
         const values = toggleValue(options, chosen(), chip.dataset.value);
         for (const b of chips) b.setAttribute("aria-pressed", String(values.includes(b.dataset.value)));
+        keep = chip.dataset.value;
+        refold();
         emit(el, "change", values);
-      } else if (more && event.target.closest(".jn-chips__more")) { expanded = !expanded; refold(); }
+      } else if (more && event.target.closest(".jn-chips__more")) { keep = null; expanded = !expanded; refold(); }
     }, c);
     return { get: key => (key === "value" ? chosen() : undefined) };
   },
@@ -323,6 +346,22 @@ const ENHANCERS = {
         requestAnimationFrame(() => refocusAfterRemove(el, index));
       } else if (event.target.closest(".jn-active-filters__clear")) emit(el, "clear");
     }, c);
+    // A server page (htmx, fetch) swaps the group out after a remove. Only if focus was in it and fell to
+    // the page's start: a new group with filters gets focus on its first remove button, none left sends it to emptyFocus.
+    if (el.dataset.emptyFocus && typeof MutationObserver !== "undefined") {
+      let inside = false;
+      on(el.ownerDocument, "focusin", event => { inside = el.contains(event.target); }, c);
+      const observer = new MutationObserver(() => {
+        if (el.isConnected) return;
+        observer.disconnect();
+        const active = document.activeElement;
+        if (!inside || (active && active !== document.body)) return;
+        const next = document.querySelector(`.jn-active-filters[data-empty-focus="${CSS.escape(el.dataset.emptyFocus)}"] .jn-chip__remove`);
+        next ? next.focus() : focusWhenEmpty(el.dataset.emptyFocus);
+      });
+      observer.observe(el.ownerDocument.body, { childList: true, subtree: true });
+      c.push(() => observer.disconnect());
+    }
   },
 
   ".jn-filterbar--sticky": (el, c) => { c.push(watchStickyHeight(el)); },
@@ -338,23 +377,20 @@ const ENHANCERS = {
       keywords: o.dataset.keywords ? o.dataset.keywords.split(",") : undefined, el: o,
     }));
     let shown = commands, active = 0;
-    let empty = el.querySelector(".jn-command__empty");
+    const empty = el.querySelector(".jn-command__empty");
     const render = () => {
       list.replaceChildren(...shown.map(x => x.el));
       shown.forEach((x, i) => x.el.setAttribute("aria-selected", i === active ? "true" : "false"));
       const current = shown[active];
       current ? input.setAttribute("aria-activedescendant", current.el.id) : input.removeAttribute("aria-activedescendant");
       current?.el.scrollIntoView?.({ block: "nearest" });
-      if (!shown.length && !empty) {
-        empty = Object.assign(document.createElement("p"), { className: "jn-command__empty", textContent: el.dataset.emptyText ?? "No command found" });
-        empty.setAttribute("role", "status");
-        list.after(empty);
-      }
-      if (shown.length && empty) { empty.remove(); empty = null; }
+      // The status is always there; its text changes, so it is announced.
+      if (empty) empty.textContent = shown.length ? "" : empty.dataset.emptyText;
     };
     const run = command => { if (command) { emit(el, "run", command.id); el.close(); } };
     on(input, "input", () => { shown = filterCommands(commands, input.value); active = 0; render(); }, c);
     on(input, "keydown", event => {
+      if (isComposing(event)) return;
       if (event.key === "ArrowDown" || event.key === "ArrowUp") {
         event.preventDefault();
         active = moveActive(Math.min(active, shown.length - 1), event.key === "ArrowDown" ? 1 : -1, shown.length);
@@ -386,7 +422,7 @@ const ENHANCERS = {
       const box = Object.assign(document.createElement("div"), { className: "jn-toast__box" });
       const p = Object.assign(document.createElement("p"), { className: "jn-toast__message", textContent: message });
       const undo = Object.assign(document.createElement("button"), { type: "button", className: "jn-toast__undo", textContent: undoLabel });
-      undo.addEventListener("click", () => { close(); emit(el, "undo"); });
+      undo.addEventListener("click", () => { countdown?.returnFocus(); close(); emit(el, "undo"); });
       box.append(...(plain ? [p] : [p, undo]));
       el.append(box);
       countdown = createCountdown(box, duration, () => { close(); emit(el, "expire"); });
@@ -429,11 +465,20 @@ const ENHANCERS = {
     }, c);
   },
 
+  // Error summary: rendered by the server after a failed submit; it takes focus and its links focus their fields.
+  ".jn-error-summary": (el, c) => {
+    const summary = createErrorSummary(el);
+    c.push(() => summary.destroy());
+    // Shown again after another failed submit without a page load: set("attempt", n) moves focus back.
+    return { set: key => { if (key === "attempt") el.focus(); } };
+  },
+
   ".jn-more": (el, c) => {
     on(el, "click", event => {
       const button = event.target.closest(".jn-button");
       if (button && button.getAttribute("aria-busy") !== "true") emit(el, "more");
     }, c);
+    c.push(keepFocusIn(el, where => where.querySelector(".jn-more__status")));
   },
 
   ".jn-consent": (el, c) => {

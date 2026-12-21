@@ -16,6 +16,7 @@
   "anatomy": [
     {
       "part": "jn-combobox",
+      "hook": true,
       "role": "The field (jn-field) with data-value, or data-multiple for several choices."
     },
     {
@@ -36,7 +37,7 @@
     },
     {
       "part": "jn-combobox__input",
-      "role": "<input role=combobox> with aria-expanded, aria-controls, aria-autocomplete=list and aria-activedescendant."
+      "role": "<input role=combobox> with aria-expanded, aria-controls, aria-autocomplete=list and aria-activedescendant. Extra attributes (name, data-*, aria-*) go here; class goes on the field."
     },
     {
       "part": "jn-combobox__popup",
@@ -59,6 +60,7 @@
       "role": "role=status, only for screen readers: the number of results, no results, or loading."
     }
   ],
+  "attributes": "jn-combobox__input",
   "props": [
     {
       "name": "id",
@@ -168,7 +170,8 @@
     {
       "text": "For a few known options, keep the native select or visible choices; a combobox pays off with many options or typed search.",
       "sources": [
-        "lexikon-dropdown"
+        "nng-dropdowns",
+        "nng-checkboxes"
       ]
     }
   ],

@@ -35,3 +35,11 @@ export function createHold({ duration = 1200, onConfirm, onChange, resetAfter = 
 
 /** Keys that hold the button from the keyboard. Auto-repeat must be ignored by the caller (event.repeat). */
 export const HOLD_KEYS = [" ", "Enter"];
+
+// Sliding off the button cancels. A mouse that leaves sends pointerleave; a finger doesn't (touch is
+// captured by the element it started on), so pointermove checks whether the point is still on it.
+// Never capture the pointer: that would keep a hold going after the user slid away to abort.
+export function pointerOutside(el, event) {
+  const r = el.getBoundingClientRect();
+  return event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom;
+}

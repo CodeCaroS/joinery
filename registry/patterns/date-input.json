@@ -7,7 +7,6 @@
     {
       "text": "Use TextField with type=\"date\": the browser shows its own picker in the reader's language, and the value is always yyyy-mm-dd. min and max limit the range and are checked by constraint validation.",
       "sources": [
-        "lexikon-date-picker",
         "mdn-input-date"
       ]
     },
@@ -20,14 +19,13 @@
     {
       "text": "A custom calendar only when the calendar itself must show something (ranges, blocked days): a field plus a \"Choose date\" button opening a modal Dialog with a grid of day buttons, one of them in the Tab order; arrows move by day and week, Page Up and Down by month, Shift with them by year, Home and End to the week's ends, Enter picks, Escape closes and focus returns to the button.",
       "sources": [
-        "lexikon-date-picker",
         "apg-datepicker"
       ]
     },
     {
-      "text": "Dates far in the past, like a birthday, are faster typed than browsed month by month (own reading in the Lexikon).",
+      "text": "Dates far in the past, like a birthday, are faster typed than browsed month by month.",
       "sources": [
-        "lexikon-date-picker"
+        "nng-dropdowns"
       ]
     }
   ],

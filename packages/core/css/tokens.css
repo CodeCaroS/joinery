@@ -32,14 +32,21 @@
   --jn-size-target: 44px;
   --jn-size-target-min: 24px;
   --jn-size-line: 4px;
+  --jn-size-border: 2px;
+  --jn-size-mark: 3px;
+  --jn-size-dot: 8px;
+  --jn-size-rail: 88px;
+  --jn-size-blur: 6px;
   --jn-focus-width: 3px;
   --jn-focus-offset: 2px;
+  --jn-shadow-raised: 0 16px 48px 0 #0000002e;
   --jn-motion-fast: 120ms;
   --jn-motion-slow: 400ms;
   --jn-motion-ease: cubic-bezier(.2, 0, 0, 1);
   --jn-motion-hold: 1200ms;
   --jn-motion-press: 0.97;
   --jn-motion-enter: 0.97;
+  --jn-motion-loop: 1200ms;
 }
 
 /* Theme "plain" (default): Black and white with one yellow highlighter: the marker is the only accent. */

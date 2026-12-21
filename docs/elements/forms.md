@@ -8,28 +8,36 @@ How forms check input, show errors and ask for codes and consent, beyond the sin
 
 ## Rules
 
-- Check in the browser for quick feedback, and always again on the server: the browser check can be bypassed. ([lexikon-input-validation](#source-lexikon-input-validation), [owasp-input-validation](#source-owasp-input-validation))
-- Check against what is allowed (an allowlist), syntax and meaning (an end date after the start date), and reject invalid input with a clear message instead of repairing it. ([lexikon-input-validation](#source-lexikon-input-validation), [owasp-input-validation](#source-owasp-input-validation))
-- Don't reject real input to look safe: blocking apostrophes rejects real names and still doesn't prevent injection. ([lexikon-input-validation](#source-lexikon-input-validation), [owasp-input-validation](#source-owasp-input-validation))
-- After a failed submit, shake only the field in error, once, with shake() from behaviors/shake.js; it adds to the error text and aria-invalid and never replaces them. Not while typing. Under reduced motion the error border is the signal. ([lexikon-shake-on-error](#source-lexikon-shake-on-error))
-- Login errors don't say whether the name or the password was wrong; throttle failed attempts per account and keep "Forgot password" open during a lockout. ([lexikon-login-limit](#source-lexikon-login-limit), [owasp-authentication](#source-owasp-authentication))
-- One-time codes: type=text, inputmode=numeric, autocomplete=one-time-code. SMS codes alone are not phishing-resistant. ([lexikon-otp-autofill](#source-lexikon-otp-autofill), [webdev-sms-otp](#source-webdev-sms-otp))
-- Consent is asked for each purpose separately and explicitly, before the data is used, and can be withdrawn. ([lexikon-consent-forms](#source-lexikon-consent-forms), [uwg-7](#source-uwg-7))
+- Check in the browser for quick feedback, and always again on the server: the browser check can be bypassed. ([owasp-input-validation](#source-owasp-input-validation))
+- Check against what is allowed (an allowlist), syntax and meaning (an end date after the start date), and reject invalid input with a clear message instead of repairing it. ([owasp-input-validation](#source-owasp-input-validation))
+- Don't reject real input to look safe: blocking apostrophes rejects real names and still doesn't prevent injection. ([owasp-input-validation](#source-owasp-input-validation))
+- Check the answers when the form is submitted, not when a field loses focus and not while typing: early messages mostly interrupt people who type slowly, and a field left empty is not yet a mistake. The exception is a count that is already over its limit, such as characters in a message. ([govuk-validation](#source-govuk-validation), [nng-error-messages](#source-nng-error-messages))
+- After a failed submit, show the page again with every answer kept, the right ones too, an ErrorSummary at the top and the message at each field. ([govuk-validation](#source-govuk-validation), [govuk-error-summary](#source-govuk-error-summary), [nng-error-messages](#source-nng-error-messages))
+- A form that shows its own messages turns off the browser's: novalidate on the form and no required on the fields, so place, look and wording of every error are the same and reach screen readers. ([govuk-validation](#source-govuk-validation))
+- An error message says what went wrong and how to fix it, in plain words with the field's own label words ("Enter your date of birth", "Date of birth must be in the past"). No codes, no blame ("invalid", "wrong"), no jokes, never only "An error occurred". ([nng-error-messages](#source-nng-error-messages), [govuk-error-message](#source-govuk-error-message))
+- Ignore what people add by habit in numbers and codes (spaces, dashes, brackets) instead of rejecting it. ([govuk-validation](#source-govuk-validation))
+- After a failed submit, shake only the field in error, once, with shake() from behaviors/shake.js; it adds to the error text and aria-invalid and never replaces them. Not while typing. Under reduced motion the error border is the signal. ([shake-motion-forms](#source-shake-motion-forms), [shake-gallery](#source-shake-gallery))
+- Login errors don't say whether the name or the password was wrong; throttle failed attempts per account and keep "Forgot password" open during a lockout. ([owasp-authentication](#source-owasp-authentication))
+- One-time codes: type=text, inputmode=numeric, autocomplete=one-time-code. SMS codes alone are not phishing-resistant. ([webdev-sms-otp](#source-webdev-sms-otp))
+- Consent is asked for each purpose separately and explicitly, before the data is used, and can be withdrawn. ([uwg-7](#source-uwg-7), [gdpr-art7](#source-gdpr-art7))
 
 ## Relations
 
 - constrains [TextField](text-field.md): Errors after submit with text, aria-invalid and an optional shake; one-time codes with the right input attributes.
 - constrains [Checkbox](checkbox.md): Consent boxes start unchecked, one per purpose.
+- constrains [ErrorSummary](error-summary.md): After every submit that finds an error; with the answers kept and "Error: " in the page title.
 - pairs with [Button](button.md): One primary submit Button; it shows loading while the form is sent.
 
 ## Sources
 
-- <a id="source-lexikon-input-validation"></a>**lexikon-input-validation** (lexikon): [Lexikon entry Eingabevalidierung (input validation), after OWASP](https://github.com/CodeCaroS/lexikon/blob/main/Sicherheit/Eingabevalidierung.md)
 - <a id="source-owasp-input-validation"></a>**owasp-input-validation** (docs): [OWASP: Input Validation Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html)
-- <a id="source-lexikon-shake-on-error"></a>**lexikon-shake-on-error** (lexikon): [Lexikon entry Shake on Error](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Shake%20on%20Error.md)
-- <a id="source-lexikon-login-limit"></a>**lexikon-login-limit** (lexikon): [Lexikon entry Limit für Fehlversuche (failed attempts limit), after OWASP and NIST](https://github.com/CodeCaroS/lexikon/blob/main/Sicherheit/Limit%20f%C3%BCr%20Fehlversuche.md)
+- <a id="source-govuk-validation"></a>**govuk-validation** (docs): [GOV.UK Design System: Recover from validation errors (when to validate, keep answers, "Error:" in the title, turn off HTML5 validation)](https://design-system.service.gov.uk/patterns/validation/)
+- <a id="source-nng-error-messages"></a>**nng-error-messages** (docs): [Nielsen Norman Group: Error-Message Guidelines (2023)](https://www.nngroup.com/articles/error-message-guidelines/)
+- <a id="source-govuk-error-summary"></a>**govuk-error-summary** (docs): [GOV.UK Design System: Error summary (focus, heading, one link per error, placement, same text as the field)](https://design-system.service.gov.uk/components/error-summary/)
+- <a id="source-govuk-error-message"></a>**govuk-error-message** (docs): [GOV.UK Design System: Error message (wording, words from the label, hidden "Error:" prefix)](https://design-system.service.gov.uk/components/error-message/)
+- <a id="source-shake-motion-forms"></a>**shake-motion-forms** (article): [Skill-Wiki: Motion in forms (shake adds to the error text, only the field, not while typing; secondary)](https://skill-wiki.github.io/atom/frontend-design/pattern-motion-forms)
+- <a id="source-shake-gallery"></a>**shake-gallery** (article): [Animation Gallery: Error shake feedback (once, with aria-invalid, a static alternative)](https://animation-gallery.pages.dev/animations/error-shake-feedback/)
 - <a id="source-owasp-authentication"></a>**owasp-authentication** (docs): [OWASP: Authentication Cheat Sheet (account lockout, throttling, generic errors)](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)
-- <a id="source-lexikon-otp-autofill"></a>**lexikon-otp-autofill** (lexikon): [Lexikon entry One-Time-Code Autofill, after web.dev](https://github.com/CodeCaroS/lexikon/blob/main/Sicherheit/One-Time-Code%20Autofill.md)
 - <a id="source-webdev-sms-otp"></a>**webdev-sms-otp** (docs): [web.dev: SMS OTP form best practices](https://web.dev/articles/sms-otp-form)
-- <a id="source-lexikon-consent-forms"></a>**lexikon-consent-forms** (lexikon): [Lexikon entry Einwilligung in Formularen (consent in forms), after UWG § 7 and GDPR Art. 17](https://github.com/CodeCaroS/lexikon/blob/main/Recht%20und%20Datenschutz/Einwilligung%20in%20Formularen.md)
 - <a id="source-uwg-7"></a>**uwg-7** (standard): [German Unfair Competition Act (UWG) § 7: unsolicited advertising](https://www.gesetze-im-internet.de/uwg_2004/__7.html)
+- <a id="source-gdpr-art7"></a>**gdpr-art7** (standard): [GDPR Art. 7: conditions for consent (withdrawal as easy as giving)](https://eur-lex.europa.eu/eli/reg/2016/679/oj)

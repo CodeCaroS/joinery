@@ -2,7 +2,7 @@
 
 # StatusMessage
 
-Component · stable · id `status-message`
+Component · [stable](../README.md#status) · id `status-message`
 
 A line next to what it is about, announced when its text changes: a result, or an error that needs action.
 
@@ -13,109 +13,6 @@ Results of an action on this page ("Saved 3 videos"), and errors that need actio
 ## When not to use
 
 A field's own error (TextField error), a confirmation the user may miss without harm away from the action (Toast), or progress (ProgressLine).
-
-## Import
-
-| Framework | Import |
-|---|---|
-| React | `import { StatusMessage } from "@codecaros/joinery-react"` |
-| Vue | `import { StatusMessage } from "@codecaros/joinery-vue"` |
-| Svelte | `import { StatusMessage } from "@codecaros/joinery-svelte"` |
-| Jinja (Python) | `{% from "joinery/status-message.jinja" import StatusMessage %}`, behavior from `behaviors/auto.js` |
-| CSS | `@codecaros/joinery-core/css/components/status-message.css` (or all of `@codecaros/joinery-core/joinery.css`) |
-
-Source files: [react](../../packages/react/src/StatusMessage.jsx), [vue](../../packages/vue/src/StatusMessage.vue), [svelte](../../packages/svelte/src/StatusMessage.svelte), [components/status-message.css](../../packages/core/css/components/status-message.css).
-
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-message` | <p> with role=status (info, ok) or role=alert (error). Rendered from the start, empty. |
-| `.jn-message__icon` | A symbol for the tone (✓ ok, ! error), aria-hidden; the words say it too. |
-| `.jn-message__text` | The message. |
-
-## Props
-
-| Name | Type | Default | Description |
-|---|---|---|---|
-| tone | `"info" | "ok" | "error"` | `"info"` | error makes it an alert, read at once. |
-| children / default slot | `content` |  | The message; empty until there is one. |
-
-## State
-
-`none`: No state of its own: what it shows comes from its props.
-
-## States
-
-`empty`, `info`, `ok`, `error`
-
-## Accessibility
-
-- Polite for results, assertive (alert) only for errors that need action.
-- The region exists before the message arrives, so it is announced.
-- Tone is shown by a symbol and the words, never by color alone.
-
-What a screen reader announces for each example: [screen-reader/status-message.md](../screen-reader/status-message.md).
-
-## Rules
-
-- Status messages are announced without moving focus. ([wcag-status-messages](#source-wcag-status-messages), [mdn-live-regions](#source-mdn-live-regions))
-- role=alert only for important, time-sensitive messages; it interrupts. ([apg-alert](#source-apg-alert))
-- Color is never the only signal. ([wcag-use-of-color](#source-wcag-use-of-color))
-
-## Relations
-
-- pairs with [ListSummary](list-summary.md): The summary shows the state, the message announces a result.
-- is an alternative to [Toast](toast.md): StatusMessage stays next to its cause; Toast is a passing note.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-ok`, `--jn-color-error`
-- uses foundation [Radius](radius.md) via `--jn-radius-s`
-- uses foundation [Space](space.md) via `--jn-space-2`
-- uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-heavy`, `--jn-weight-bold`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-space-2` | `8px` |
-| `--jn-text-s` | `0.875rem` |
-| `--jn-weight-heavy` | `800` |
-| `--jn-radius-s` | `3px` |
-| `--jn-color-ok` | plain #1e6b34 / #7fd69a, blue #2f6f5e / #a8dadc, contrast #206b38 / #7cd591, csv #206b38 / #7cd591, pencil #206b38 / #7cd591 |
-| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
-| `--jn-weight-bold` | `700` |
-
-## Behavior
-
-Written in Gherkin in [status-message.feature](../../registry/components/status-message.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component, and against the Jinja HTML wired by `behaviors/enhance.js`.
-
-```gherkin
-Feature: StatusMessage
-  A line that is announced when its text changes. Results are polite, errors are alerts. The tone is
-  in the symbol and the words, not only the color.
-
-  Scenario: A result is a polite status
-    Given the StatusMessage with:
-      """
-      { "props": { "tone": "ok" }, "text": "Saved 3 videos" }
-      """
-    Then the status reads "✓Saved 3 videos"
-    And the symbol is hidden from screen readers
-
-  Scenario: An error is an alert
-    Given the StatusMessage with:
-      """
-      { "props": { "tone": "error" }, "text": "Could not reach the server" }
-      """
-    Then the alert reads "!Could not reach the server"
-
-  Scenario: Waiting for a message, it is in place and silent
-    Given the StatusMessage with:
-      """
-      { "props": { "tone": "info" } }
-      """
-    Then the live region is in place and silent
-```
 
 ## Examples
 
@@ -150,6 +47,112 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```html
 <p class="jn-message jn-message--info" role="status"></p>
 ```
+
+## Import
+
+| Framework | Import |
+|---|---|
+| React | `import { StatusMessage } from "@codecaros/joinery-react"` |
+| Vue | `import { StatusMessage } from "@codecaros/joinery-vue"` |
+| Svelte | `import { StatusMessage } from "@codecaros/joinery-svelte"` |
+| Jinja (Python) | `{% from "joinery/status-message.jinja" import StatusMessage %}`, behavior from `behaviors/auto.js` |
+| CSS | `@codecaros/joinery-core/css/components/status-message.css` (or all of `@codecaros/joinery-core/joinery.css`) |
+
+Source files: [react](../../packages/react/src/StatusMessage.jsx), [vue](../../packages/vue/src/StatusMessage.vue), [svelte](../../packages/svelte/src/StatusMessage.svelte), [components/status-message.css](../../packages/core/css/components/status-message.css).
+
+## Props
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| tone | `"info" | "ok" | "error"` | `"info"` | error makes it an alert, read at once. |
+| children / default slot | `content` |  | The message; empty until there is one. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-message`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
+
+## State
+
+`none`: No state of its own: what it shows comes from its props.
+
+## States
+
+`empty`, `info`, `ok`, `error`
+
+## Accessibility
+
+- Polite for results, assertive (alert) only for errors that need action.
+- The region exists before the message arrives, so it is announced.
+- Tone is shown by a symbol and the words, never by color alone.
+
+What a screen reader announces for each example: [screen-reader/status-message.md](../screen-reader/status-message.md).
+
+## Rules
+
+- Status messages are announced without moving focus. ([wcag-status-messages](#source-wcag-status-messages), [mdn-live-regions](#source-mdn-live-regions))
+- role=alert only for important, time-sensitive messages; it interrupts. ([apg-alert](#source-apg-alert))
+- Color is never the only signal. ([wcag-use-of-color](#source-wcag-use-of-color))
+
+## Behavior
+
+Written in Gherkin in [status-message.feature](../../registry/components/status-message.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component, and against the Jinja HTML wired by `behaviors/enhance.js`.
+
+```gherkin
+Feature: StatusMessage
+  A line that is announced when its text changes. Results are polite, errors are alerts. The tone is
+  in the symbol and the words, not only the color.
+
+  Scenario: A result is a polite status
+    Given the StatusMessage with:
+      """
+      { "props": { "tone": "ok" }, "text": "Saved 3 videos" }
+      """
+    Then the status reads "✓Saved 3 videos"
+    And the symbol is hidden from screen readers
+
+  Scenario: An error is an alert
+    Given the StatusMessage with:
+      """
+      { "props": { "tone": "error" }, "text": "Could not reach the server" }
+      """
+    Then the alert reads "!Could not reach the server"
+
+  Scenario: Waiting for a message, it is in place and silent
+    Given the StatusMessage with:
+      """
+      { "props": { "tone": "info" } }
+      """
+    Then the live region is in place and silent
+```
+
+## Relations
+
+- is an alternative to [ErrorSummary](error-summary.md): ErrorSummary for answers that failed the check; StatusMessage for a failure that is not about the answers, next to its cause.
+- pairs with [ListSummary](list-summary.md): The summary shows the state, the message announces a result.
+- is an alternative to [Toast](toast.md): StatusMessage stays next to its cause; Toast is a passing note.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-ok`, `--jn-color-error`
+- uses foundation [Radius](radius.md) via `--jn-radius-s`
+- uses foundation [Space](space.md) via `--jn-space-2`
+- uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-heavy`, `--jn-weight-bold`
+
+## Anatomy
+
+| Part | Role |
+|---|---|
+| `.jn-message` | <p> with role=status (info, ok) or role=alert (error). Rendered from the start, empty. |
+| `.jn-message__icon` | A symbol for the tone (✓ ok, ! error), aria-hidden; the words say it too. |
+| `.jn-message__text` | The message. |
+
+## Tokens
+
+| Token | Value |
+|---|---|
+| `--jn-space-2` | `8px` |
+| `--jn-text-s` | `0.875rem` |
+| `--jn-weight-heavy` | `800` |
+| `--jn-radius-s` | `3px` |
+| `--jn-color-ok` | plain #1e6b34 / #7fd69a, blue #2f6f5e / #a8dadc, contrast #206b38 / #7cd591, csv #206b38 / #7cd591, pencil #206b38 / #7cd591 |
+| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
+| `--jn-weight-bold` | `700` |
 
 ## Sources
 

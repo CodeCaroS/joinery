@@ -14,7 +14,7 @@
   "anatomy": [
     {
       "part": "jn-field",
-      "role": "Wrapper, a one-column grid."
+      "role": "Wrapper, a one-column grid. jn-field--xs, --s or --m narrows the control."
     },
     {
       "part": "jn-field__label",
@@ -33,6 +33,7 @@
       "role": "Error text, linked with aria-describedby; the control gets aria-invalid."
     }
   ],
+  "attributes": "jn-field__control",
   "props": [
     {
       "name": "id",
@@ -59,6 +60,12 @@
       "type": "boolean",
       "default": "false",
       "description": "Renders a textarea."
+    },
+    {
+      "name": "width",
+      "type": "\"xs\" | \"s\" | \"m\" | \"full\"",
+      "default": "\"full\"",
+      "description": "Width that hints at the expected input: xs about 5 characters (CVC, postcode), s about 10 (date, phone), m about 20 (city, name). Set in ch, never wider than the field."
     },
     {
       "name": "value",
@@ -105,8 +112,14 @@
     {
       "text": "For a one-time code use type=text with inputmode=numeric and autocomplete=one-time-code: the phone offers the code, and leading zeros survive.",
       "sources": [
-        "lexikon-otp-autofill",
         "webdev-sms-otp"
+      ]
+    },
+    {
+      "text": "A field's width hints at the length of the expected input: a postcode or CVC field as wide as a street field suggests the wrong input. Steps are set in characters, so they follow the font size and zoom; long or unknown input keeps the full width.",
+      "sources": [
+        "govuk-text-input",
+        "baymard-field-width"
       ]
     }
   ],
@@ -159,6 +172,27 @@
         "hint": "Within the next year."
       },
       "html": "<div class=\"jn-field\"><label class=\"jn-field__label\" for=\"publish\">Publish on</label><input type=\"date\" min=\"2026-12-19\" max=\"2027-12-31\" id=\"publish\" class=\"jn-field__control\" aria-describedby=\"publish-hint\"/><p class=\"jn-field__hint\" id=\"publish-hint\">Within the next year.</p></div>"
+    },
+    {
+      "name": "Short field for a code",
+      "props": {
+        "id": "cvc",
+        "label": "Security code",
+        "inputmode": "numeric",
+        "autocomplete": "cc-csc",
+        "width": "xs"
+      },
+      "html": "<div class=\"jn-field jn-field--xs\"><label class=\"jn-field__label\" for=\"cvc\">Security code</label><input inputmode=\"numeric\" autocomplete=\"cc-csc\" id=\"cvc\" class=\"jn-field__control\"/></div>"
+    },
+    {
+      "name": "Medium field for a city",
+      "props": {
+        "id": "city",
+        "label": "City",
+        "autocomplete": "address-level2",
+        "width": "m"
+      },
+      "html": "<div class=\"jn-field jn-field--m\"><label class=\"jn-field__label\" for=\"city\">City</label><input autocomplete=\"address-level2\" id=\"city\" class=\"jn-field__control\"/></div>"
     }
   ]
 }

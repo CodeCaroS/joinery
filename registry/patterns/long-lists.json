@@ -7,33 +7,33 @@
     {
       "text": "Infinite scroll for flat content that keeps coming and for browsing without a goal, such as feeds.",
       "sources": [
-        "lexikon-infinite-scroll"
+        "nng-infinite-scroll"
       ]
     },
     {
       "text": "Not for goal-directed tasks where people find or compare items: they lose their position, the end and the comparison.",
       "sources": [
-        "lexikon-infinite-scroll"
+        "nng-infinite-scroll"
       ]
     },
     {
       "text": "Numbered pages let people jump to a page directly; clicks don't hurt as long as each one is worth it.",
       "sources": [
-        "lexikon-infinite-scroll",
-        "lexikon-offset-pagination"
+        "nng-infinite-scroll",
+        "winand-no-offset"
       ]
     },
     {
       "text": "An infinite list is a role=feed with aria-busy while loading, reset to false afterwards.",
       "sources": [
-        "apg-feed",
-        "lexikon-infinite-scroll"
+        "apg-feed"
       ]
     },
     {
       "text": "Load the next portion before the end is visible when the guess is cheap.",
       "sources": [
-        "lexikon-prefetching"
+        "tanstack-prefetching",
+        "mdn-intersection-observer"
       ]
     },
     {

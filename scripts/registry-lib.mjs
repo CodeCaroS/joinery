@@ -84,6 +84,12 @@ export function loadRegistry() {
 
 export const read_ = read;
 
+// What a component's status promises (docs index and site).
+export const STATUS_MEANING = {
+  stable: "built in all four integrations and tested; its props, events and HTML change only with a CHANGELOG entry (under Breaking while joinery is 0.x, raising the minor version)",
+  planned: "described in the registry, not built yet; the API may still change",
+  deprecated: "still works for at least one more minor release; the page names its replacement",
+};
 // Who holds a component's state (the registry field "state").
 export const STATE_MEANING = {
   none: "No state of its own: what it shows comes from its props.",

@@ -8,10 +8,10 @@ The area at the bottom of every page: a second chance for people who did not fin
 
 ## Rules
 
-- Utility links (contact, privacy, terms) on every site; a doormat repeating the main navigation on long pages; a full sitemap only for about 25 pages or fewer. ([lexikon-footer](#source-lexikon-footer), [nng-footers](#source-nng-footers))
-- At most two levels, plain link names (not "Resources"), readable size and contrast; never hidden or collapsed. ([lexikon-footer](#source-lexikon-footer), [nng-footers](#source-nng-footers), [wcag-contrast](#source-wcag-contrast))
-- With infinite scroll there is no end of page: a small footer elsewhere, or LoadMore so the footer stays reachable. ([lexikon-footer](#source-lexikon-footer), [nng-footers](#source-nng-footers))
-- It complements the main navigation and never replaces visible navigation at the top. ([lexikon-footer](#source-lexikon-footer), [lexikon-hamburger](#source-lexikon-hamburger))
+- Utility links (contact, privacy, terms) on every site; a doormat repeating the main navigation on long pages; a full sitemap only for about 25 pages or fewer. ([nng-footers](#source-nng-footers))
+- At most two levels, plain link names (not "Resources"), readable size and contrast; never hidden or collapsed. ([nng-footers](#source-nng-footers), [wcag-contrast](#source-wcag-contrast))
+- With infinite scroll there is no end of page: a small footer elsewhere, or LoadMore so the footer stays reachable. ([nng-footers](#source-nng-footers))
+- It complements the main navigation and never replaces visible navigation at the top. ([nng-footers](#source-nng-footers), [nng-hamburger](#source-nng-hamburger))
 
 ## Relations
 
@@ -22,7 +22,6 @@ The area at the bottom of every page: a second chance for people who did not fin
 
 ## Sources
 
-- <a id="source-lexikon-footer"></a>**lexikon-footer** (lexikon): [Lexikon entry Footer, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Footer.md)
 - <a id="source-nng-footers"></a>**nng-footers** (docs): [Nielsen Norman Group: Footers 101, Design Patterns and When to Use Each (2019)](https://www.nngroup.com/articles/footers/)
 - <a id="source-wcag-contrast"></a>**wcag-contrast** (standard): [WCAG 2.2 SC 1.4.3 Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
-- <a id="source-lexikon-hamburger"></a>**lexikon-hamburger** (lexikon): [Lexikon entry Hamburger-Menü, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Hamburger-Men%C3%BC.md)
+- <a id="source-nng-hamburger"></a>**nng-hamburger** (docs): [Nielsen Norman Group: Hamburger Menus and Hidden Navigation Hurt UX Metrics (2016)](https://www.nngroup.com/articles/hamburger-menus/)

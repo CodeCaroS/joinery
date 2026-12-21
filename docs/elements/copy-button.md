@@ -2,7 +2,7 @@
 
 # CopyButton
 
-Component · stable · id `copy-button`
+Component · [stable](../README.md#status) · id `copy-button`
 
 A Button that puts a value on the clipboard and says so beside it, shown and announced; if the browser refuses, it says how to copy by hand.
 
@@ -13,6 +13,20 @@ A value people paste elsewhere: a link, a transcript, all found text at once ("C
 ## When not to use
 
 Sharing to apps (the Web Share API), or text that is short and selectable anyway.
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Copy a link
+
+```json
+{"props":{"value":"https://example.com/v/42"},"text":"Copy link"}
+```
+
+```html
+<span class="jn-copy"><button type="button" class="jn-button jn-button--secondary jn-copy__button" data-value="https://example.com/v/42"><span class="jn-button__label">Copy link</span></button><span class="jn-copy__status" role="status"></span></span>
+```
 
 ## Import
 
@@ -26,14 +40,6 @@ Sharing to apps (the Web Share API), or text that is short and selectable anyway
 
 Source files: [react](../../packages/react/src/CopyButton.jsx), [vue](../../packages/vue/src/CopyButton.vue), [svelte](../../packages/svelte/src/CopyButton.svelte), [components/button.css](../../packages/core/css/components/button.css), [components/copy-button.css](../../packages/core/css/components/copy-button.css), [behavior](../../packages/core/behaviors/copy.js).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-copy` | Wrapper with the button and its status. |
-| `.jn-copy__button` | A Button carrying the value in data-value. Its name never changes. |
-| `.jn-copy__status` | role=status beside the button: "Copied" for two seconds, or how to copy by hand. |
-
 ## Props
 
 | Name | Type | Default | Description |
@@ -43,6 +49,8 @@ Source files: [react](../../packages/react/src/CopyButton.jsx), [vue](../../pack
 | variant | `string` | `"secondary"` | The button's variant. |
 | size | `"medium" | "small"` | `"medium"` | The button's size. |
 | children / default slot | `content` |  | The button's label, e.g. "Copy link". |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-copy`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
@@ -67,42 +75,6 @@ What a screen reader announces for each example: [screen-reader/copy-button.md](
 
 - writeText needs a secure context and may be refused; handle the failure. ([mdn-clipboard-writetext](#source-mdn-clipboard-writetext))
 - The result is announced as a status message. ([wcag-status-messages](#source-wcag-status-messages))
-
-## Relations
-
-- is used inside [CodeBlock](code-block.md): The copy action is a small CopyButton.
-- contains [Button](button.md): The trigger is a Button.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`, `--jn-color-error`, `--jn-color-quiet`
-- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`, `--jn-motion-press`
-- uses foundation [Radius](radius.md) via `--jn-radius-m`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-target-min`, `--jn-size-line`
-- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-1`
-- uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-weight-regular`, `--jn-text-s`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-space-2` | `8px` |
-| `--jn-size-target` | `44px` |
-| `--jn-space-3` | `16px` |
-| `--jn-weight-bold` | `700` |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
-| `--jn-radius-m` | `6px` |
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
-| `--jn-motion-fast` | `120ms` |
-| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
-| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
-| `--jn-weight-regular` | `400` |
-| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
-| `--jn-size-target-min` | `24px` |
-| `--jn-space-1` | `4px` |
-| `--jn-text-s` | `0.875rem` |
-| `--jn-size-line` | `4px` |
-| `--jn-motion-slow` | `400ms` |
-| `--jn-motion-press` | `0.97` |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
 
 ## Behavior
 
@@ -138,21 +110,58 @@ Feature: CopyButton
     When I click the button "Copy link"
     Then the status reads "Could not copy. Select the text and press Ctrl+C."
     And "copy" is not reported
+
+  Scenario: Enter copies too
+    Given the clipboard works
+    When I focus the button "Copy link"
+    And I press Enter
+    Then the clipboard holds "https://example.com/v/42"
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- is used inside [CodeBlock](code-block.md): The copy action is a small CopyButton.
+- contains [Button](button.md): The trigger is a Button.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`, `--jn-color-error`, `--jn-color-quiet`
+- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`, `--jn-motion-press`
+- uses foundation [Radius](radius.md) via `--jn-radius-m`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-border`, `--jn-size-target-min`, `--jn-size-line`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-1`
+- uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-weight-regular`, `--jn-text-s`
 
-### Copy a link
+## Anatomy
 
-```json
-{"props":{"value":"https://example.com/v/42"},"text":"Copy link"}
-```
+| Part | Role |
+|---|---|
+| `.jn-copy` | Wrapper with the button and its status. |
+| `.jn-copy__button` | A Button carrying the value in data-value. Its name never changes. |
+| `.jn-copy__status` | role=status beside the button: "Copied" for two seconds, or how to copy by hand. |
 
-```html
-<span class="jn-copy"><button type="button" class="jn-button jn-button--secondary jn-copy__button" data-value="https://example.com/v/42"><span class="jn-button__label">Copy link</span></button><span class="jn-copy__status" role="status"></span></span>
-```
+## Tokens
+
+| Token | Value |
+|---|---|
+| `--jn-space-2` | `8px` |
+| `--jn-size-target` | `44px` |
+| `--jn-space-3` | `16px` |
+| `--jn-weight-bold` | `700` |
+| `--jn-size-border` | `2px` |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-radius-m` | `6px` |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
+| `--jn-motion-fast` | `120ms` |
+| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
+| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
+| `--jn-weight-regular` | `400` |
+| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
+| `--jn-size-target-min` | `24px` |
+| `--jn-space-1` | `4px` |
+| `--jn-text-s` | `0.875rem` |
+| `--jn-size-line` | `4px` |
+| `--jn-motion-slow` | `400ms` |
+| `--jn-motion-press` | `0.97` |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
 
 ## Sources
 

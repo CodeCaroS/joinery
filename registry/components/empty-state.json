@@ -28,6 +28,7 @@
       "role": "At most one primary Button, optionally a quiet link to learn more."
     }
   ],
+  "attributes": "jn-empty",
   "props": [
     {
       "name": "title",
@@ -56,28 +57,24 @@
     {
       "text": "Say the system's status: an empty area without words makes people doubt the app works.",
       "sources": [
-        "lexikon-empty-state",
         "nng-empty-state"
       ]
     },
     {
       "text": "Teach in context: tell how the place gets filled (\"Star a video and it shows up here\").",
       "sources": [
-        "lexikon-empty-state",
         "nng-empty-state"
       ]
     },
     {
       "text": "Offer a direct way to the next task: one primary action, maybe a link to learn more.",
       "sources": [
-        "lexikon-empty-state",
         "nng-empty-state"
       ]
     },
     {
       "text": "Never show it while loading is still going on.",
       "sources": [
-        "lexikon-empty-state",
         "nng-empty-state"
       ]
     }

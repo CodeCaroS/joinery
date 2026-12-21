@@ -8,9 +8,9 @@ Main navigation hidden behind a three-line icon. It saves space and costs discov
 
 ## Rules
 
-- Not on the desktop: in NN/g's study 27 % used hidden navigation on the desktop against 48 % visible and 50 % combined, and tasks took at least 39 % longer. Keep the main items visible at the top or in a NavRail. ([lexikon-hamburger](#source-lexikon-hamburger), [nng-hamburger](#source-nng-hamburger))
-- On phones show four or fewer main links (BottomBar); with more, show the most used and put the rest in a menu, combined navigation (86 % found it, 57 % with everything hidden). ([lexikon-hamburger](#source-lexikon-hamburger), [nng-hamburger](#source-nng-hamburger), [nng-mobile-nav](#source-nng-mobile-nav))
-- If there must be a menu: at the top, apart from the logo, labelled "Menu" next to the icon, looking like a button, ideally next to a visible search field. ([lexikon-hamburger](#source-lexikon-hamburger), [nng-mobile-nav](#source-nng-mobile-nav), [lexikon-navigation-rail](#source-lexikon-navigation-rail))
+- Not on the desktop: in NN/g's study 27 % used hidden navigation on the desktop against 48 % visible and 50 % combined, and tasks took at least 39 % longer. Keep the main items visible at the top or in a NavRail. ([nng-hamburger](#source-nng-hamburger))
+- On phones show four or fewer main links (BottomBar); with more, show the most used and put the rest in a menu, combined navigation (86 % found it, 57 % with everything hidden). ([nng-hamburger](#source-nng-hamburger), [nng-mobile-nav](#source-nng-mobile-nav))
+- If there must be a menu: at the top, apart from the logo, labelled "Menu" next to the icon, looking like a button, ideally next to a visible search field. ([nng-mobile-nav](#source-nng-mobile-nav), [nng-desktop-nav](#source-nng-desktop-nav))
 
 ## Relations
 
@@ -21,7 +21,6 @@ Main navigation hidden behind a three-line icon. It saves space and costs discov
 
 ## Sources
 
-- <a id="source-lexikon-hamburger"></a>**lexikon-hamburger** (lexikon): [Lexikon entry Hamburger-Menü, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Hamburger-Men%C3%BC.md)
 - <a id="source-nng-hamburger"></a>**nng-hamburger** (docs): [Nielsen Norman Group: Hamburger Menus and Hidden Navigation Hurt UX Metrics (2016)](https://www.nngroup.com/articles/hamburger-menus/)
 - <a id="source-nng-mobile-nav"></a>**nng-mobile-nav** (docs): [Nielsen Norman Group: How to Make Navigation (Even a Hamburger) Discoverable on Mobile (2016)](https://www.nngroup.com/articles/find-navigation-mobile-even-hamburger/)
-- <a id="source-lexikon-navigation-rail"></a>**lexikon-navigation-rail** (lexikon): [Lexikon entry Navigation Rail, after Android Developers and Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Navigation%20Rail.md)
+- <a id="source-nng-desktop-nav"></a>**nng-desktop-nav** (docs): [Nielsen Norman Group: Beyond the Hamburger: How to Make Navigation Discoverable on Desktops (2016)](https://www.nngroup.com/articles/find-navigation-desktop-not-hamburger/)

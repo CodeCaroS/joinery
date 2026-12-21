@@ -5,7 +5,7 @@
 // iframe, so dialogs, drawers and enhance.js behave as in a real page), a theme comparison per
 // component, and a themes page that makes a custom theme in the browser.
 import { cpSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
-import { loadRegistry, exists, read_, STATE_MEANING } from "./registry-lib.mjs";
+import { loadRegistry, exists, read_, STATE_MEANING, STATUS_MEANING } from "./registry-lib.mjs";
 import { loadThemes } from "./tokens-lib.mjs";
 import { highlightLines } from "../packages/core/behaviors/highlight.js";
 
@@ -18,7 +18,7 @@ const out = new URL("../site/", import.meta.url);
 // carrying it a second time in data-value.
 const codeLines = (code, language) => highlightLines(code, language)
   .map(line => `<span class="jn-code__line">${line.map(t => (t.t ? `<span class="jn-code__${t.t}">${esc(t.s)}</span>` : esc(t.s))).join("")}</span>`).join("\n");
-const codeBlock = (id, label, code, language) => `<div class="jn-code"><div class="jn-code__bar"><p class="jn-code__label">${esc(label)}</p><span class="jn-copy"><button type="button" class="jn-button jn-button--secondary jn-button--small jn-copy__button" data-copy-from="${id}"><span class="jn-button__label">Copy ${esc(label)}</span></button><span class="jn-copy__status" role="status"></span></span></div><pre class="jn-code__body" id="${id}" tabindex="0" aria-label="${esc(label)}"><code${language ? ` class="language-${language}"` : ""}>${codeLines(code, language)}</code></pre></div>`;
+const codeBlock = (id, label, code, language, name = label) => `<div class="jn-code"><div class="jn-code__bar"><p class="jn-code__label">${esc(label)}</p><span class="jn-copy"><button type="button" class="jn-button jn-button--secondary jn-button--small jn-copy__button" data-copy-from="${id}"><span class="jn-button__label">Copy ${esc(name)}</span></button><span class="jn-copy__status" role="status"></span></span></div><pre class="jn-code__body" id="${id}" tabindex="0" role="region" aria-label="${esc(name)}"><code${language ? ` class="language-${language}"` : ""}>${codeLines(code, language)}</code></pre></div>`;
 
 // Example HTML over several lines: block elements start a new, indented line; inline content (text,
 // buttons, links, spans, inputs) stays where it is, so the whitespace added never changes the layout.
@@ -68,12 +68,12 @@ const labelOf = type => {
 };
 const elLink = id => byId.has(id) ? `<a href="${id}.html">${esc(byId.get(id).name)}</a>` : `<code>${esc(id)}</code>`;
 const srcLinks = ids => (ids ?? []).length
-  ? (ids).map(id => sources[id] ? `<a href="${esc(sources[id].url)}" rel="noopener">${esc(sources[id].title)}</a>` : esc(id)).join("; ")
+  ? (ids).map(id => sources[id]?.url ? `<a href="${esc(sources[id].url)}" rel="noopener">${esc(sources[id].title)}</a>` : esc(sources[id]?.title ?? id)).join("; ")
   : "own assessment";
 
-// Content-Security-Policy as a meta tag: scripts and styles only from the site itself. Examples
-// carry no inline script; style attributes in examples (progress widths) need 'unsafe-inline' for styles.
-const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'";
+// Content-Security-Policy as a meta tag: scripts and styles only from the site itself, no inline
+// script and no style attribute (swatches get their color through the CSSOM, see site.js).
+const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'";
 const head = ({ title, depth = 0, extra = "" }) => {
   const up = "../".repeat(depth);
   return `<!DOCTYPE html>
@@ -182,7 +182,7 @@ function gherkin(text) {
 // ---------- One page per element ----------
 const colorSwatch = n => {
   const t = tokenByName.get(n);
-  return t?.group === "color" ? `<span class="site-swatch" style="background: var(--jn-${n})" aria-hidden="true"></span>` : "";
+  return t?.group === "color" ? `<span class="site-swatch" data-swatch="var(--jn-${n})" aria-hidden="true"></span>` : "";
 };
 const searchText = el => [el.name, el.id, el.summary, ...(el.anatomy ?? []).map(a => a.part), ...(el._tokens ?? []), ...(el.props ?? []).map(p => p.name)].join(" ").toLowerCase();
 
@@ -190,22 +190,22 @@ for (const el of elements) {
   const S = []; // [id, heading, html]
   const add = (heading, html) => html && S.push([slug(heading), heading, html]);
 
+  if (el.whenToUse || el.whenNotToUse) add("When to use", `${el.whenToUse ? `<p>${prose(el.whenToUse)}</p>` : ""}${el.whenNotToUse ? `<h3>When not to use</h3><p>${prose(el.whenNotToUse)}</p>` : ""}`);
   if (el.examples?.length) {
     add("Examples", `${el.examples.map((ex, i) => {
       const code = codeFor(el, ex);
       return `<figure class="site-example" aria-labelledby="ex-${i}">
   <figcaption><h3 id="ex-${i}">${esc(ex.name)}</h3> <a href="examples/${el.id}-${i + 1}.html">Open alone</a> <a href="compare/${el.id}-${i + 1}.html">Compare themes</a></figcaption>
   <iframe class="site-frame" src="examples/${el.id}-${i + 1}.html" title="${esc(`${el.name} example: ${ex.name}`)}" loading="lazy"></iframe>
-  <div class="site-code" data-code>${FW.map(([k, label]) => `<div class="site-code__panel" data-fw="${k}"${k === "html" ? "" : " hidden"}>${codeBlock(`code-${i}-${k}`, label, code[k], FW_LANGUAGE[k])}</div>`).join("")}</div>
+  <div class="site-code" data-code>${FW.map(([k, label]) => `<div class="site-code__panel" data-fw="${k}"${k === "html" ? "" : " hidden"}>${codeBlock(`code-${i}-${k}`, label, code[k], FW_LANGUAGE[k], `${ex.name} ${label}`)}</div>`).join("")}</div>
 </figure>`;
     }).join("\n")}`);
   }
-  if (el.whenToUse || el.whenNotToUse) add("When to use", `${el.whenToUse ? `<p>${prose(el.whenToUse)}</p>` : ""}${el.whenNotToUse ? `<h3>When not to use</h3><p>${prose(el.whenNotToUse)}</p>` : ""}`);
+  if (el.kind === "component") add("Install", `<dl class="site-dl"><dt>React</dt><dd><code>npm i @codecaros/joinery-react</code></dd><dt>Vue</dt><dd><code>npm i @codecaros/joinery-vue</code></dd><dt>Svelte</dt><dd><code>npm i @codecaros/joinery-svelte</code></dd><dt>Python (Jinja)</dt><dd><code>pip install codecaros-joinery</code></dd><dt>CSS</dt><dd>${el.css.map(f => `<code>@codecaros/joinery-core/css/${esc(f)}</code>`).join(", ")}</dd></dl>`);
+  if (el.props?.length) add("Props", `<div class="site-scroll" tabindex="0" role="region" aria-label="Props table"><table class="site-table"><thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead><tbody>${el.props.map(p => `<tr><th scope="row"><code>${esc(p.name)}</code></th><td><code>${esc(p.type)}</code></td><td>${p.default ? `<code>${esc(p.default)}</code>` : ""}</td><td>${prose(p.description)}</td></tr>`).join("")}</tbody></table></div>${el.kind === "component" ? `<p>Other attributes (<code>aria-*</code>, <code>data-*</code> and native ones such as <code>required</code>) go to <code>.${esc(el.attributes)}</code>.</p>` : ""}${el.events?.length ? `<h3>Events</h3><dl class="site-dl">${el.events.map(e => `<dt><code>${esc(e.name)}</code></dt><dd>${prose(e.description)}</dd>`).join("")}</dl>` : ""}${el.state ? `<h3>State</h3><p><code>${esc(el.state)}</code>: ${esc(STATE_MEANING[el.state])}</p>` : ""}${el.states?.length ? `<h3>States</h3><p>${el.states.map(s => `<code>${esc(s)}</code>`).join(", ")}</p>` : ""}`);
+  if (el.a11y?.length) add("Accessibility", `<ul>${el.a11y.map(a => `<li>${prose(a)}</li>`).join("")}</ul>`);
   if (el.rules?.length) add("Rules", `<ol class="site-rules">${el.rules.map(r => `<li><p>${prose(r.text)}</p><p class="site-src">Source: ${srcLinks(r.sources)}</p></li>`).join("")}</ol>`);
   if (el.checks?.length) add("Checklist", `<div class="site-scroll" tabindex="0" role="region" aria-label="Checklist table"><table class="site-table"><thead><tr><th scope="col">#</th><th scope="col">Check</th><th scope="col">Status</th><th scope="col">Why</th></tr></thead><tbody>${el.checks.map(c => `<tr><td>${esc(c.number)}</td><td>${prose(c.text)}</td><td>${esc(c.status)}</td><td>${prose(c.reason)}</td></tr>`).join("")}</tbody></table></div>`);
-  if (el.props?.length) add("Props", `<div class="site-scroll" tabindex="0" role="region" aria-label="Props table"><table class="site-table"><thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead><tbody>${el.props.map(p => `<tr><th scope="row"><code>${esc(p.name)}</code></th><td><code>${esc(p.type)}</code></td><td>${p.default ? `<code>${esc(p.default)}</code>` : ""}</td><td>${prose(p.description)}</td></tr>`).join("")}</tbody></table></div>${el.events?.length ? `<h3>Events</h3><dl class="site-dl">${el.events.map(e => `<dt><code>${esc(e.name)}</code></dt><dd>${prose(e.description)}</dd>`).join("")}</dl>` : ""}${el.state ? `<h3>State</h3><p><code>${esc(el.state)}</code>: ${esc(STATE_MEANING[el.state])}</p>` : ""}${el.states?.length ? `<h3>States</h3><p>${el.states.map(s => `<code>${esc(s)}</code>`).join(", ")}</p>` : ""}`);
-  if (el.anatomy?.length) add("Anatomy", `<dl class="site-dl">${el.anatomy.map(a => `<dt><code>.${esc(a.part)}</code></dt><dd>${prose(a.role)}</dd>`).join("")}</dl>`);
-  if (el.a11y?.length) add("Accessibility", `<ul>${el.a11y.map(a => `<li>${prose(a)}</li>`).join("")}</ul>`);
   // What a screen reader announces, from tests/behavior/screen-reader.test.js.
   const spokenPath = `docs/screen-reader/${el.id}.md`;
   if (exists(spokenPath)) {
@@ -221,13 +221,12 @@ for (const el of elements) {
   const usedBy = edges.filter(e => e.from === el.id && e.type === "used-by");
   const uses = edges.filter(e => e.from === el.id && e.type === "uses-foundation");
   if (rel.length || usedBy.length || uses.length) add("Relations", `<ul>${rel.map(e => `<li>${esc(labelOf(e.type))} ${elLink(e.to)}${e.note ? `: ${prose(e.note)}` : ""}</li>`).join("")}${uses.length ? `<li>uses ${uses.map(e => elLink(e.to)).join(", ")}</li>` : ""}${usedBy.length ? `<li>is used by ${usedBy.map(e => elLink(e.to)).join(", ")}</li>` : ""}</ul>`);
+  if (el.anatomy?.length) add("Anatomy", `<dl class="site-dl">${el.anatomy.map(a => `<dt><code>.${esc(a.part)}</code></dt><dd>${prose(a.role)}</dd>`).join("")}</dl>`);
   if (el._tokens?.length || el.cssVars?.length) add("Tokens", `<ul class="site-tokens">${(el._tokens ?? []).map(n => `<li>${colorSwatch(n)}<code>--jn-${esc(n)}</code>${tokenByName.get(n)?.value ? ` <span class="site-quiet">${esc(tokenByName.get(n).value)}</span>` : ""}</li>`).join("")}</ul>${el.cssVars?.length ? `<h3>Component variables</h3><dl class="site-dl">${el.cssVars.map(v => `<dt><code>--jn-${esc(v.name)}</code></dt><dd>${prose(v.description)}</dd>`).join("")}</dl>` : ""}`);
-  if (el.kind === "component") add("Install", `<dl class="site-dl"><dt>React</dt><dd><code>npm i @codecaros/joinery-react</code></dd><dt>Vue</dt><dd><code>npm i @codecaros/joinery-vue</code></dd><dt>Svelte</dt><dd><code>npm i @codecaros/joinery-svelte</code></dd><dt>Python (Jinja)</dt><dd><code>pip install codecaros-joinery</code></dd><dt>CSS</dt><dd>${el.css.map(f => `<code>@codecaros/joinery-core/css/${esc(f)}</code>`).join(", ")}</dd></dl>`);
-
   const kindHref = `index.html?kind=${el.kind}`;
   const main = `<article class="site-entry">
 <h1>${esc(el.name)}</h1>
-<p class="site-meta">${KIND_LABEL[el.kind]}${el.status ? ` · ${esc(el.status)}` : ""}</p>
+<p class="site-meta">${KIND_LABEL[el.kind]}${el.status ? ` · <a href="index.html#status">${esc(el.status)}</a>` : ""}</p>
 <p class="site-lead">${prose(el.summary)}</p>
 <nav class="site-toc" aria-label="On this page"><ul>${S.map(([id, h]) => `<li><a href="#${id}">${esc(h)}</a></li>`).join("")}</ul></nav>
 ${el.examples?.length ? `<div class="site-fw"><div class="jn-segmented" role="group" aria-label="Code for" data-fw-switch>${FW.map(([k, l], i) => `<button type="button" class="jn-segmented__option" data-value="${k}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div></div>` : ""}
@@ -277,7 +276,8 @@ writeFileSync(new URL("index.html", out), shell({
   <p class="site-quiet" role="status" data-count>${elements.length} elements</p>
 </form>
 ${rows}
-<p class="site-empty" hidden data-empty>Nothing matches. Try a shorter word, or show all kinds.</p>`,
+<p class="site-empty" hidden data-empty>Nothing matches. Try a shorter word, or show all kinds.</p>
+<section aria-labelledby="status"><h2 id="status">Status</h2><dl class="site-dl">${Object.entries(STATUS_MEANING).map(([k, v]) => `<dt><code>${esc(k)}</code></dt><dd>${prose(v[0].toUpperCase() + v.slice(1))}.</dd>`).join("")}</dl></section>`,
 }));
 
 // ---------- Themes, and a custom theme made in the browser ----------
@@ -290,7 +290,7 @@ writeFileSync(new URL("themes.html", out), shell({
 <p class="site-lead">A theme is colors and a font, nothing else. Every built-in theme passes the same contrast checks in light and dark; one that fails does not build.</p>
 <section aria-labelledby="built-in"><h2 id="built-in">Built in</h2>
 <ul class="site-themes">${themes.map(t => `<li><h3>${esc(t.label ?? t.name)}</h3><p>${prose(t.description)}</p><p class="site-quiet">Font: ${t.font ? `<code>${esc(t.font)}</code>` : "system sans"}</p>
-<table class="site-table site-table--swatch"><caption class="jn-sr">${esc(t.name)} colors</caption><thead><tr><th scope="col">Color</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead><tbody>${swatchNames.map(k => `<tr><th scope="row">${k}</th>${t.colors[k].map(v => `<td><span class="site-swatch" style="background:${esc(v)}" aria-hidden="true"></span><code>${esc(v)}</code></td>`).join("")}</tr>`).join("")}</tbody></table></li>`).join("")}</ul>
+<table class="site-table site-table--swatch"><caption class="jn-sr">${esc(t.name)} colors</caption><thead><tr><th scope="col">Color</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead><tbody>${swatchNames.map(k => `<tr><th scope="row">${k}</th>${t.colors[k].map(v => `<td><span class="site-swatch" data-swatch="${esc(v)}" aria-hidden="true"></span><code>${esc(v)}</code></td>`).join("")}</tr>`).join("")}</tbody></table></li>`).join("")}</ul>
 </section>
 <section aria-labelledby="custom"><h2 id="custom">Make your own</h2>
 <p>Pick one accent color. joinery derives the rest in OKLCH and checks every pair against WCAG AA. The same function runs in <code>npm run theme -- new &lt;name&gt; --accent &lt;color&gt;</code>.</p>

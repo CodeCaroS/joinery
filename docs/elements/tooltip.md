@@ -2,7 +2,7 @@
 
 # Tooltip
 
-Component · stable · id `tooltip`
+Component · [stable](../README.md#status) · id `tooltip`
 
 A short label above its trigger, with the shortcut if there is one. The first waits, the following ones come at once.
 
@@ -13,6 +13,20 @@ Naming an icon-only button, or showing the shortcut of a toolbar action.
 ## When not to use
 
 Anything the user needs to finish the task: touch screens have no hover. Long text, links or buttons inside: use a Disclosure or a Dialog.
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Around a button, with a shortcut
+
+```json
+{"props":{"id":"copy-tip","text":"Copy link","shortcut":"Mod+C","apple":false}}
+```
+
+```html
+<span class="jn-tooltip"><button type="button">Copy</button><span class="jn-tooltip__bubble" id="copy-tip" role="tooltip" data-keyshortcuts="Control+C">Copy link<kbd class="jn-kbd" aria-hidden="true">Ctrl+C</kbd></span></span>
+```
 
 ## Import
 
@@ -26,14 +40,6 @@ Anything the user needs to finish the task: touch screens have no hover. Long te
 
 Source files: [react](../../packages/react/src/Tooltip.jsx), [vue](../../packages/vue/src/Tooltip.vue), [svelte](../../packages/svelte/src/Tooltip.svelte), [keyboard.css](../../packages/core/css/keyboard.css), [components/tooltip.css](../../packages/core/css/components/tooltip.css), [behavior](../../packages/core/behaviors/tooltip.js).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-tooltip` | Wrapper around exactly one focusable trigger. data-open while shown, data-instant when it skipped the delay. |
-| `.jn-tooltip__bubble` | role=tooltip; the trigger's aria-describedby points at it. Never focusable, never holds controls. |
-| `.jn-kbd` | The shortcut, formatted per platform; the trigger gets aria-keyshortcuts. |
-
 ## Props
 
 | Name | Type | Default | Description |
@@ -45,6 +51,8 @@ Source files: [react](../../packages/react/src/Tooltip.jsx), [vue](../../package
 | delay | `number (ms)` | `700` | Wait before the first tooltip on hover. |
 | skip | `number (ms)` | `300` | How long after one closes the next comes without delay and animation. |
 | children / default slot | `content` |  | The trigger: one button or link. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-tooltip`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## State
 
@@ -65,39 +73,11 @@ What a screen reader announces for each example: [screen-reader/tooltip.md](../s
 
 ## Rules
 
-- The first tooltip waits (700 ms); for 300 ms after one closes, the next opens without delay and without animation, so moving along a toolbar feels fast. ([lexikon-tooltip-skip-delay](#source-lexikon-tooltip-skip-delay), [radix-tooltip](#source-radix-tooltip))
-- It enters from --jn-motion-enter with a fade, like every appearing surface. ([lexikon-scale-from-097](#source-lexikon-scale-from-097))
-- Show the shortcut in the tooltip, also on keyboard focus, not only on hover. ([lexikon-shortcut-hints](#source-lexikon-shortcut-hints), [nng-accelerators](#source-nng-accelerators))
-- Never the only place for essential information: on touch it only appears on a long press, which few people try. ([lexikon-shortcut-hints](#source-lexikon-shortcut-hints))
-
-## Relations
-
-- is an alternative to [Popover](popover.md): Tooltip describes on hover and focus; Popover opens on click and can hold controls.
-- pairs with [Button](button.md): Mostly around a quiet or icon-only Button.
-- pairs with [CommandMenu](command-menu.md): Both teach shortcuts: the tooltip where the action lives, the menu for all of them.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-paper`
-- uses foundation [Motion](motion.md) via `--jn-motion-enter`, `--jn-motion-fast`, `--jn-motion-ease`
-- uses foundation [Radius](radius.md) via `--jn-radius-s`
-- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`
-- uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`, `--jn-leading-tight`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-text-s` | `0.875rem` |
-| `--jn-weight-bold` | `700` |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
-| `--jn-space-2` | `8px` |
-| `--jn-space-1` | `4px` |
-| `--jn-leading-tight` | `1.1` |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
-| `--jn-radius-s` | `3px` |
-| `--jn-motion-enter` | `0.97` |
-| `--jn-motion-fast` | `120ms` |
-| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
+- The pointer can move from the trigger onto the tooltip without it going: leaving hides it only after 150 ms, and coming back cancels that. Escape hides it without moving the pointer. ([wcag-content-on-hover](#source-wcag-content-on-hover))
+- The first tooltip waits (700 ms); for 300 ms after one closes, the next opens without delay and without animation, so moving along a toolbar feels fast. ([radix-tooltip](#source-radix-tooltip))
+- It enters from --jn-motion-enter with a fade, like every appearing surface. ([kowalski-animation-tips](#source-kowalski-animation-tips), [chrome-top-layer](#source-chrome-top-layer))
+- Show the shortcut in the tooltip, also on keyboard focus, not only on hover. ([nng-accelerators](#source-nng-accelerators))
+- Never the only place for essential information: on touch it only appears on a long press, which few people try. ([cognite-kbd](#source-cognite-kbd))
 
 ## Behavior
 
@@ -130,6 +110,13 @@ Feature: Tooltip
     And I stop hovering
     Then the tooltip is hidden
 
+  Scenario: The pointer can move onto the tooltip without it going
+    When I hover the button "Copy"
+    And I wait 300 ms
+    And I hover the tooltip
+    And I wait 300 ms
+    Then the tooltip is shown
+
   Scenario: Keyboard focus shows it at once, Escape hides it
     When I press Tab
     Then the tooltip is shown
@@ -149,24 +136,48 @@ Feature: Tooltip
     Then the tooltip is hidden
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- is an alternative to [Popover](popover.md): Tooltip describes on hover and focus; Popover opens on click and can hold controls.
+- pairs with [Button](button.md): Mostly around a quiet or icon-only Button.
+- pairs with [CommandMenu](command-menu.md): Both teach shortcuts: the tooltip where the action lives, the menu for all of them.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-paper`
+- uses foundation [Motion](motion.md) via `--jn-motion-enter`, `--jn-motion-fast`, `--jn-motion-ease`
+- uses foundation [Radius](radius.md) via `--jn-radius-s`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`
+- uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`, `--jn-leading-tight`
 
-### Around a button, with a shortcut
+## Anatomy
 
-```json
-{"props":{"id":"copy-tip","text":"Copy link","shortcut":"Mod+C","apple":false}}
-```
+| Part | Role |
+|---|---|
+| `.jn-tooltip` | Wrapper around exactly one focusable trigger. data-open while shown, data-instant when it skipped the delay. |
+| `.jn-tooltip__bubble` | role=tooltip; the trigger's aria-describedby points at it. Never focusable, never holds controls. |
+| `.jn-kbd` | The shortcut, formatted per platform; the trigger gets aria-keyshortcuts. |
 
-```html
-<span class="jn-tooltip"><button type="button">Copy</button><span class="jn-tooltip__bubble" id="copy-tip" role="tooltip" data-keyshortcuts="Control+C">Copy link<kbd class="jn-kbd" aria-hidden="true">Ctrl+C</kbd></span></span>
-```
+## Tokens
+
+| Token | Value |
+|---|---|
+| `--jn-text-s` | `0.875rem` |
+| `--jn-weight-bold` | `700` |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
+| `--jn-space-2` | `8px` |
+| `--jn-space-1` | `4px` |
+| `--jn-leading-tight` | `1.1` |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
+| `--jn-radius-s` | `3px` |
+| `--jn-motion-enter` | `0.97` |
+| `--jn-motion-fast` | `120ms` |
+| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
 
 ## Sources
 
-- <a id="source-lexikon-tooltip-skip-delay"></a>**lexikon-tooltip-skip-delay** (lexikon): [Lexikon entry Tooltip Skip Delay, after Radix UI](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Tooltip%20Skip%20Delay.md)
+- <a id="source-wcag-content-on-hover"></a>**wcag-content-on-hover** (standard): [WCAG 2.2, 1.4.13 Content on Hover or Focus](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html)
 - <a id="source-radix-tooltip"></a>**radix-tooltip** (docs): [Radix UI: Tooltip (delayDuration 700 ms, skipDelayDuration 300 ms)](https://www.radix-ui.com/primitives/docs/components/tooltip)
-- <a id="source-lexikon-scale-from-097"></a>**lexikon-scale-from-097** (lexikon): [Lexikon entry Scale from 0.97, after Emil Kowalski and Chrome for Developers](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Scale%20from%200.97.md)
-- <a id="source-lexikon-shortcut-hints"></a>**lexikon-shortcut-hints** (lexikon): [Lexikon entry Shortcut Hints, after Nielsen Norman Group and Primer](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Shortcut%20Hints.md)
+- <a id="source-kowalski-animation-tips"></a>**kowalski-animation-tips** (article): [Emil Kowalski: 7 practical animation tips (scale on press, never from scale 0)](https://emilkowal.ski/ui/7-practical-animation-tips)
+- <a id="source-chrome-top-layer"></a>**chrome-top-layer** (docs): [Chrome for Developers: Animate to and from the top layer (@starting-style for dialogs)](https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/animate-to-from-top-layer)
 - <a id="source-nng-accelerators"></a>**nng-accelerators** (docs): [Nielsen Norman Group: UI Accelerators (show shortcuts in tooltips and menus)](https://www.nngroup.com/articles/ui-accelerators/)
+- <a id="source-cognite-kbd"></a>**cognite-kbd** (docs): [Cognite Aura design system: Kbd (never the only way, no clashes)](https://docs.cognite.com/aura-design-system/primitives/kbd)

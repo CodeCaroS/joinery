@@ -39,3 +39,10 @@ Feature: Popover
     When the app sets "open" to false
     Then the popover is closed
     And the app's "open" is false
+
+  Scenario: Rendered open, it opens at once
+    Given the Popover with:
+      """
+      { "props": { "id": "filters", "label": "Filters", "open": true }, "text": "Show only finished videos." }
+      """
+    Then the popover is open

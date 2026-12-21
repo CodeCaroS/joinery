@@ -5,6 +5,7 @@
 // use matchesShortcut() from @codecaros/joinery-core/behaviors/shortcut.js.
 import { computed, nextTick, onMounted, ref, watch } from "vue";
 import { filterCommands, moveActive } from "@codecaros/joinery-core/behaviors/commands.js";
+import { isComposing } from "@codecaros/joinery-core/behaviors/keys.js";
 import { formatShortcut, ariaKeyShortcuts, isApple } from "@codecaros/joinery-core/behaviors/shortcut.js";
 const props = defineProps({
   id: { type: String, required: true }, open: Boolean,
@@ -32,6 +33,7 @@ watch([active, query], () => nextTick(() => el.value?.querySelector('[aria-selec
 function run(command) { if (command) emit("run", command.id); }
 function input(event) { query.value = event.target.value; active.value = 0; }
 function keydown(event) {
+  if (isComposing(event)) return;
   if (event.key === "ArrowDown" || event.key === "ArrowUp") {
     event.preventDefault();
     active.value = moveActive(Math.min(active.value, shown.value.length - 1), event.key === "ArrowDown" ? 1 : -1, shown.value.length);
@@ -40,7 +42,7 @@ function keydown(event) {
 </script>
 
 <template>
-  <dialog ref="el" :id="id" class="jn-dialog jn-command" :aria-label="label" @close="emit('close')">
+  <dialog ref="el" :id="id" class="jn-dialog jn-command" :aria-label="label" :data-open="open ? '' : undefined" @close="emit('close')">
     <input class="jn-command__input" type="text" role="combobox" :aria-label="label" aria-expanded="true"
       :aria-controls="`${id}-list`" aria-autocomplete="list" :aria-activedescendant="current ? `${id}-${current.id}` : undefined"
       :placeholder="placeholder" autocomplete="off" :value="query" @input="input" @keydown="keydown" />
@@ -53,7 +55,7 @@ function keydown(event) {
         <kbd v-if="command.shortcut" class="jn-kbd" aria-hidden="true">{{ formatShortcut(command.shortcut, { apple: mac }) }}</kbd>
       </li>
     </ul>
-    <p v-if="!shown.length" class="jn-command__empty" role="status">{{ emptyText }}</p>
+    <p class="jn-command__empty" role="status" :data-empty-text="emptyText">{{ shown.length ? "" : emptyText }}</p>
     <p class="jn-command__footer" aria-hidden="true"><span>{{ runLabel }}</span><kbd class="jn-kbd">{{ mac ? "↩" : "Enter" }}</kbd></p>
   </dialog>
 </template>

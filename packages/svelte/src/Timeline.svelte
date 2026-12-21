@@ -2,8 +2,8 @@
   // Timeline lanes: lanes ([{ label, tone: "plain" | "marker", events: [{ start, end, text }] }]) on one time axis of
   // duration seconds. Each event is a button; onseek(start) when one is activated. label names the whole timeline.
   import { layoutTimeline, placeTimeline } from "@codecaros/joinery-core/behaviors/timeline.js";
-  let { label, duration, lanes = [], onseek, class: className, ...rest } = $props();
-  const layout = $derived(layoutTimeline({ duration, lanes }));
+  let { label, duration, lanes = [], rangeLabel = "{start} to {end}", onseek, class: className, ...rest } = $props();
+  const layout = $derived(layoutTimeline({ duration, lanes, rangeLabel }));
   let el = $state(null);
   $effect(() => { layout; placeTimeline(el); });
 </script>

@@ -2,7 +2,7 @@
 
 # LoadMore
 
-Component · stable · id `load-more`
+Component · [stable](../README.md#status) · id `load-more`
 
 How many items are shown, and a button for the next batch. Works with or without a known total.
 
@@ -13,135 +13,6 @@ Lists people read on, where they decide when more comes; with cursor pagination 
 ## When not to use
 
 When people need to jump to a page or compare across pages: use Pagination.
-
-## Import
-
-| Framework | Import |
-|---|---|
-| React | `import { LoadMore } from "@codecaros/joinery-react"` |
-| Vue | `import { LoadMore } from "@codecaros/joinery-vue"` |
-| Svelte | `import { LoadMore } from "@codecaros/joinery-svelte"` |
-| Jinja (Python) | `{% from "joinery/load-more.jinja" import LoadMore %}`, behavior from `behaviors/auto.js` |
-| CSS | `@codecaros/joinery-core/css/components/button.css`, `@codecaros/joinery-core/css/components/load-more.css` (or all of `@codecaros/joinery-core/joinery.css`) |
-
-Source files: [react](../../packages/react/src/LoadMore.jsx), [vue](../../packages/vue/src/LoadMore.vue), [svelte](../../packages/svelte/src/LoadMore.svelte), [components/button.css](../../packages/core/css/components/button.css), [components/load-more.css](../../packages/core/css/components/load-more.css).
-
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-more` | Wrapper below the list. |
-| `.jn-more__status` | role=status: "Showing 20 of 134", announced when the count changes. |
-| `.jn-button__label` | The Button: "Show 20 more", loading while the batch comes. |
-
-## Props
-
-| Name | Type | Default | Description |
-|---|---|---|---|
-| shown | `number` | `0` | Items shown so far. |
-| total | `number` |  | All items, if the server knows (offset). Leave out for a cursor. |
-| step | `number` | `20` | Batch size, named on the button. |
-| loading | `boolean` | `false` | The next batch is on its way. |
-| done | `boolean` | `false` | No more items (a cursor came back empty). |
-| texts | `object` |  | status, statusOpen, more, end, with {shown}, {total} and {step}. |
-
-## Events
-
-- **more**: Asks for the next batch. React: onMore, Vue: @more, Svelte: onmore.
-
-## State
-
-`controlled`: Controlled: the app holds the value or open state and sets it from the events (v-model, bind:value).
-
-## States
-
-`more to load`, `loading`, `all shown`
-
-## Accessibility
-
-- The count is a status message: screen readers hear "Showing 40 of 134" when the batch arrives, without losing their place.
-- The button keeps focus and width while loading (Button's loading state).
-
-What a screen reader announces for each example: [screen-reader/load-more.md](../screen-reader/load-more.md).
-
-## Rules
-
-- A load-more button is the middle way between pages and infinite scroll: the user decides when more comes. ([lexikon-infinite-scroll](#source-lexikon-infinite-scroll))
-- With changing data, load the next batch by cursor (after the last item seen), so nothing shows twice or goes missing. ([lexikon-cursor-pagination](#source-lexikon-cursor-pagination), [winand-no-offset](#source-winand-no-offset))
-- Say how many are shown and, if known, how many there are. (*no source: own assessment*)
-
-## Relations
-
-- is an alternative to [ListGroup](list-group.md): LoadMore extends the list in place, the link leads to a page with all of it.
-- implements [Long lists](long-lists.md): The load-more way; the feed variant adds role=feed and aria-busy on the list.
-- contains [Button](button.md): A secondary Button with the loading state.
-- is an alternative to [Pagination](pagination.md): Pages to find and compare; LoadMore to keep reading.
-- pairs with [Footer](footer.md)
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`, `--jn-color-error`, `--jn-color-quiet`
-- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`, `--jn-motion-press`
-- uses foundation [Radius](radius.md) via `--jn-radius-m`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-target-min`, `--jn-size-line`
-- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-1`
-- uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-weight-regular`, `--jn-text-s`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-space-2` | `8px` |
-| `--jn-size-target` | `44px` |
-| `--jn-space-3` | `16px` |
-| `--jn-weight-bold` | `700` |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
-| `--jn-radius-m` | `6px` |
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
-| `--jn-motion-fast` | `120ms` |
-| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
-| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
-| `--jn-weight-regular` | `400` |
-| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
-| `--jn-size-target-min` | `24px` |
-| `--jn-space-1` | `4px` |
-| `--jn-text-s` | `0.875rem` |
-| `--jn-size-line` | `4px` |
-| `--jn-motion-slow` | `400ms` |
-| `--jn-motion-press` | `0.97` |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
-
-## Behavior
-
-Written in Gherkin in [load-more.feature](../../registry/components/load-more.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component, and against the Jinja HTML wired by `behaviors/enhance.js`.
-
-```gherkin
-Feature: LoadMore
-  The count is a status message; the button asks for the next batch and is gone once all are shown.
-
-  Scenario: Asks for more
-    Given the LoadMore with:
-      """
-      { "props": { "shown": 20, "total": 134 } }
-      """
-    Then the text "Showing 20 of 134" is shown
-    When I click the button "Show 20 more"
-    Then "more" is reported 1 time
-
-  Scenario: Nothing more to load
-    Given the LoadMore with:
-      """
-      { "props": { "shown": 134, "total": 134 } }
-      """
-    Then the text "All 134 shown" is shown
-    And there is no button named "Show 20 more"
-
-  Scenario: Loading blocks a second request
-    Given the LoadMore with:
-      """
-      { "props": { "shown": 40, "loading": true } }
-      """
-    When I click the button "Show 20 more"
-    Then "more" is not reported
-```
 
 ## Examples
 
@@ -177,8 +48,149 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 <div class="jn-more"><p class="jn-more__status" role="status">Showing 40</p><button type="button" class="jn-button jn-button--secondary" aria-busy="true"><span class="jn-button__label">Show 20 more</span></button></div>
 ```
 
+## Import
+
+| Framework | Import |
+|---|---|
+| React | `import { LoadMore } from "@codecaros/joinery-react"` |
+| Vue | `import { LoadMore } from "@codecaros/joinery-vue"` |
+| Svelte | `import { LoadMore } from "@codecaros/joinery-svelte"` |
+| Jinja (Python) | `{% from "joinery/load-more.jinja" import LoadMore %}`, behavior from `behaviors/auto.js` |
+| CSS | `@codecaros/joinery-core/css/components/button.css`, `@codecaros/joinery-core/css/components/load-more.css` (or all of `@codecaros/joinery-core/joinery.css`) |
+
+Source files: [react](../../packages/react/src/LoadMore.jsx), [vue](../../packages/vue/src/LoadMore.vue), [svelte](../../packages/svelte/src/LoadMore.svelte), [components/button.css](../../packages/core/css/components/button.css), [components/load-more.css](../../packages/core/css/components/load-more.css).
+
+## Props
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| shown | `number` | `0` | Items shown so far. |
+| total | `number` |  | All items, if the server knows (offset). Leave out for a cursor. |
+| step | `number` | `20` | Batch size, named on the button. |
+| loading | `boolean` | `false` | The next batch is on its way. |
+| done | `boolean` | `false` | No more items (a cursor came back empty). |
+| texts | `object` |  | status, statusOpen, more, end, with {shown}, {total} and {step}. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-more`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
+
+## Events
+
+- **more**: Asks for the next batch. React: onMore, Vue: @more, Svelte: onmore.
+
+## State
+
+`controlled`: Controlled: the app holds the value or open state and sets it from the events (v-model, bind:value).
+
+## States
+
+`more to load`, `loading`, `all shown`
+
+## Accessibility
+
+- The count is a status message: screen readers hear "Showing 40 of 134" when the batch arrives, without losing their place.
+- The button keeps focus and width while loading (Button's loading state). When the last batch takes the button away, focus goes to the status line, not to the page start. Some screen readers then read the line twice (as focus and as a status), which is the smaller harm than losing the place.
+
+What a screen reader announces for each example: [screen-reader/load-more.md](../screen-reader/load-more.md).
+
+## Rules
+
+- A load-more button is the middle way between pages and infinite scroll: the user decides when more comes. (*no source: own assessment*)
+- With changing data, load the next batch by cursor (after the last item seen), so nothing shows twice or goes missing. ([winand-no-offset](#source-winand-no-offset))
+- Say how many are shown and, if known, how many there are. (*no source: own assessment*)
+
+## Behavior
+
+Written in Gherkin in [load-more.feature](../../registry/components/load-more.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component, and against the Jinja HTML wired by `behaviors/enhance.js`.
+
+```gherkin
+Feature: LoadMore
+  The count is a status message; the button asks for the next batch and is gone once all are shown.
+
+  Scenario: Asks for more
+    Given the LoadMore with:
+      """
+      { "props": { "shown": 20, "total": 134 } }
+      """
+    Then the text "Showing 20 of 134" is shown
+    When I click the button "Show 20 more"
+    Then "more" is reported 1 time
+
+  Scenario: Nothing more to load
+    Given the LoadMore with:
+      """
+      { "props": { "shown": 134, "total": 134 } }
+      """
+    Then the text "All 134 shown" is shown
+    And there is no button named "Show 20 more"
+
+  Scenario: Loading blocks a second request
+    Given the LoadMore with:
+      """
+      { "props": { "shown": 40, "loading": true } }
+      """
+    When I click the button "Show 20 more"
+    Then "more" is not reported
+
+  Scenario: With the keyboard, the last batch keeps focus on the status, not the page start
+    Given the LoadMore with:
+      """
+      { "props": { "shown": 120, "total": 134 } }
+      """
+    When I focus the button "Show 20 more"
+    And I press Enter
+    Then "more" is reported 1 time
+    When the app shows the last batch
+    Then the status "All 134 shown" is focused
+```
+
+## Relations
+
+- is an alternative to [ListGroup](list-group.md): LoadMore extends the list in place, the link leads to a page with all of it.
+- implements [Long lists](long-lists.md): The load-more way; the feed variant adds role=feed and aria-busy on the list.
+- contains [Button](button.md): A secondary Button with the loading state.
+- is an alternative to [Pagination](pagination.md): Pages to find and compare; LoadMore to keep reading.
+- pairs with [Footer](footer.md)
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`, `--jn-color-error`, `--jn-color-quiet`
+- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`, `--jn-motion-press`
+- uses foundation [Radius](radius.md) via `--jn-radius-m`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-border`, `--jn-size-target-min`, `--jn-size-line`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-1`
+- uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-weight-regular`, `--jn-text-s`
+
+## Anatomy
+
+| Part | Role |
+|---|---|
+| `.jn-more` | Wrapper below the list. |
+| `.jn-more__status` | role=status: "Showing 20 of 134", announced when the count changes. |
+| `.jn-button__label` | The Button: "Show 20 more", loading while the batch comes. |
+
+## Tokens
+
+| Token | Value |
+|---|---|
+| `--jn-space-2` | `8px` |
+| `--jn-size-target` | `44px` |
+| `--jn-space-3` | `16px` |
+| `--jn-weight-bold` | `700` |
+| `--jn-size-border` | `2px` |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-radius-m` | `6px` |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
+| `--jn-motion-fast` | `120ms` |
+| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
+| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
+| `--jn-weight-regular` | `400` |
+| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
+| `--jn-size-target-min` | `24px` |
+| `--jn-space-1` | `4px` |
+| `--jn-text-s` | `0.875rem` |
+| `--jn-size-line` | `4px` |
+| `--jn-motion-slow` | `400ms` |
+| `--jn-motion-press` | `0.97` |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
+
 ## Sources
 
-- <a id="source-lexikon-infinite-scroll"></a>**lexikon-infinite-scroll** (lexikon): [Lexikon entry Infinite Scroll, after Nielsen Norman Group and the WAI-ARIA feed pattern](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Infinite%20Scroll.md)
-- <a id="source-lexikon-cursor-pagination"></a>**lexikon-cursor-pagination** (lexikon): [Lexikon entry Cursor-Pagination (keyset pagination), after Markus Winand](https://github.com/CodeCaroS/lexikon/blob/main/API%20und%20Kommunikation/Cursor-Pagination.md)
 - <a id="source-winand-no-offset"></a>**winand-no-offset** (docs): [Markus Winand: We need tool support for keyset pagination (use-the-index-luke.com/no-offset)](https://use-the-index-luke.com/no-offset)

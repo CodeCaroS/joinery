@@ -11,11 +11,11 @@ Minimum target sizes and the height of thin progress lines.
 - Anything you tap is at least 44 by 44 px (size-target). ([wcag-target-aaa](#source-wcag-target-aaa), [lead-button-rules](#source-lead-button-rules))
 - Only dense, secondary controls may go down to 24 px (size-target-min), and then they need spacing around them. ([wcag-target-aa](#source-wcag-target-aa))
 - Give spacing between adjacent targets to the targets themselves, so the pointer never falls into a gap. ([lead-nav-gaps](#source-lead-nav-gaps))
-- Where a visible element must stay small, grow its hit area beyond its edges instead of moving it. ([lexikon-hit-slop](#source-lexikon-hit-slop))
+- Where a visible element must stay small, grow its hit area beyond its edges instead of moving it. ([rn-pressable](#source-rn-pressable), [wcag-target-aa](#source-wcag-target-aa))
 
 ## Relations
 
-- used by [ActiveFilters](active-filters.md), [AppBar](app-bar.md), [BottomBar](bottom-bar.md), [BottomSheet](bottom-sheet.md), [Breadcrumbs](breadcrumbs.md), [Button](button.md), [Checkbox](checkbox.md), [CodeBlock](code-block.md), [Combobox](combobox.md), [CommandMenu](command-menu.md), [CopyButton](copy-button.md), [Disclosure](disclosure.md), [Drawer](drawer.md), [FileUpload](file-upload.md), [FilterChips](filter-chips.md), [HoldButton](hold-button.md), [ListGroup](list-group.md), [LoadMore](load-more.md), [Menu](menu.md), [NavRail](nav-rail.md), [Pagination](pagination.md), [Popover](popover.md), [ProgressLine](progress-line.md), [RangeSlider](range-slider.md), [SegmentedControl](segmented-control.md), [Select](select.md), [StatTile](stat-tile.md), [Stepper](stepper.md), [Table](table.md), [TextField](text-field.md), [Timeline](timeline.md), [Toast](toast.md), [ToggleSwitch](toggle-switch.md), [UndoToast](undo-toast.md)
+- used by [ActiveFilters](active-filters.md), [AppBar](app-bar.md), [Badge](badge.md), [BottomBar](bottom-bar.md), [BottomSheet](bottom-sheet.md), [Breadcrumbs](breadcrumbs.md), [Button](button.md), [Checkbox](checkbox.md), [CodeBlock](code-block.md), [Combobox](combobox.md), [CommandMenu](command-menu.md), [ConfirmDialog](confirm-dialog.md), [CopyButton](copy-button.md), [Dialog](dialog.md), [Disclosure](disclosure.md), [Drawer](drawer.md), [FileUpload](file-upload.md), [FilterChips](filter-chips.md), [HoldButton](hold-button.md), [ListGroup](list-group.md), [LoadMore](load-more.md), [Mark](mark.md), [Menu](menu.md), [NavRail](nav-rail.md), [Pagination](pagination.md), [Popover](popover.md), [ProgressLine](progress-line.md), [RadioGroup](radio-group.md), [RangeSlider](range-slider.md), [SegmentedControl](segmented-control.md), [Select](select.md), [StatTile](stat-tile.md), [StatusTag](status-tag.md), [Stepper](stepper.md), [Table](table.md), [Tabs](tabs.md), [TextField](text-field.md), [Timeline](timeline.md), [Toast](toast.md), [ToggleSwitch](toggle-switch.md), [UndoToast](undo-toast.md)
 
 ## Tokens
 
@@ -24,6 +24,11 @@ Minimum target sizes and the height of thin progress lines.
 | `--jn-size-target` | `44px` |
 | `--jn-size-target-min` | `24px` |
 | `--jn-size-line` | `4px` |
+| `--jn-size-border` | `2px` |
+| `--jn-size-mark` | `3px` |
+| `--jn-size-dot` | `8px` |
+| `--jn-size-rail` | `88px` |
+| `--jn-size-blur` | `6px` |
 
 ## Sources
 
@@ -31,4 +36,4 @@ Minimum target sizes and the height of thin progress lines.
 - <a id="source-lead-button-rules"></a>**lead-button-rules** (lead): [Video: six rules for buttons (44 px, label names the action, one primary, keep width while loading, keep focus ring, disabled with a reason)](https://vm.tiktok.com/YG75TeHYp/)
 - <a id="source-wcag-target-aa"></a>**wcag-target-aa** (standard): [WCAG 2.2 SC 2.5.8 Target Size (Minimum), 24 by 24 CSS px](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)
 - <a id="source-lead-nav-gaps"></a>**lead-nav-gaps** (lead): [Video: no gaps between nav links, give the space to the link](https://vm.tiktok.com/YG75GMEQd/)
-- <a id="source-lexikon-hit-slop"></a>**lexikon-hit-slop** (lexikon): [Lexikon entry Hit Slop](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Hit%20Slop.md)
+- <a id="source-rn-pressable"></a>**rn-pressable** (docs): [React Native: Pressable (hitSlop, pressRetentionOffset)](https://reactnative.dev/docs/pressable)

@@ -1,0 +1,20 @@
+{#- Tabs (APG tabs pattern): panels of one page, one shown at a time. id prefixes the tab and panel ids;
+    label names the tab list. tabs: [{value, label, content}]; content is the panel's text; panel, a macro
+    that takes the tab, renders richer content. value is the selected tab
+    (the first by default). activation "automatic" or "manual" is read by joinery.js. Every panel stays in
+    the page, hidden when not selected. Tab values become part of ids: keep them id-safe. -#}
+{%- macro Tabs(id, label, tabs, value=none, activation="automatic", panel=none, class_=none) -%}
+{%- set selected = value if value in (tabs | map(attribute="value") | list) else (tabs[0].value if tabs else none) -%}
+<div{{ jn_attrs(kwargs, {"class": jn_cx("jn-tabs", class_), "data-activation": "manual" if activation == "manual" else none}) }}>
+<div class="jn-tabs__list" role="tablist" aria-label="{{ label }}">
+{%- for tab in tabs -%}
+<button type="button" role="tab" class="jn-tabs__tab" id="{{ id }}-tab-{{ tab.value }}" data-value="{{ tab.value }}" aria-selected="{{ 'true' if tab.value == selected else 'false' }}" aria-controls="{{ id }}-panel-{{ tab.value }}" tabindex="{{ 0 if tab.value == selected else -1 }}">{{ tab.label }}</button>
+{%- endfor -%}
+</div>
+{%- for tab in tabs -%}
+<div{{ jn_attrs({"class": "jn-tabs__panel", "role": "tabpanel", "id": id ~ "-panel-" ~ tab.value, "aria-labelledby": id ~ "-tab-" ~ tab.value, "tabindex": "0", "hidden": tab.value != selected}) }}>
+{%- if panel %}{{ panel(tab) }}{% else %}{{ tab.content }}{% endif -%}
+</div>
+{%- endfor -%}
+</div>
+{%- endmacro %}

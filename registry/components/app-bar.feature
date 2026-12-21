@@ -30,3 +30,10 @@ Feature: AppBar
       """
     Then there is no link named "Skip to content"
     And there is a link named "joinery"
+
+  Scenario: Tab goes skip link, home, then the navigation
+    When I focus the link "Skip to content"
+    And I press Tab
+    Then the link "unsaid" is focused
+    When I press Tab
+    Then the link "Queue" is focused

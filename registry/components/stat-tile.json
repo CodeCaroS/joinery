@@ -28,6 +28,7 @@
       "role": "Compared with what: last week, the goal, the average."
     }
   ],
+  "attributes": "jn-stat",
   "props": [
     {
       "name": "label",
@@ -48,7 +49,13 @@
       "name": "flag",
       "type": "boolean",
       "default": "false",
-      "description": "Marks the one tile that needs attention."
+      "description": "Marks the one tile that needs attention: a line for the eye and flagLabel for screen readers."
+    },
+    {
+      "name": "flagLabel",
+      "type": "string",
+      "default": "\"Needs attention\"",
+      "description": "What a flagged tile says to screen readers, after the comparison (WCAG 1.3.1: the flag is not only a line)."
     }
   ],
   "states": [
@@ -73,7 +80,7 @@
     {
       "text": "No border or box around the tile.",
       "sources": [
-        "lexikon-ai-slop"
+        "ai-slop-list"
       ]
     }
   ],
@@ -93,7 +100,7 @@
         "compare": "3 last week",
         "flag": true
       },
-      "html": "<div class=\"jn-stat jn-stat--flag\"><p class=\"jn-stat__label\">Failed jobs</p><p class=\"jn-stat__value\">12</p><p class=\"jn-stat__compare\">3 last week</p></div>"
+      "html": "<div class=\"jn-stat jn-stat--flag\"><p class=\"jn-stat__label\">Failed jobs</p><p class=\"jn-stat__value\">12</p><p class=\"jn-stat__compare\">3 last week</p><p class=\"jn-sr\">Needs attention</p></div>"
     }
   ]
 }

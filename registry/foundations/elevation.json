@@ -3,7 +3,9 @@
   "kind": "foundation",
   "name": "Elevation and surfaces",
   "summary": "Two levels: paper for the page, raised for what floats above it (Dialog, BottomSheet, CommandMenu). In light mode a shadow lifts the raised surface; in dark mode it is lighter instead. Edges are semi-transparent, nested corners concentric, and scroll areas fade only where there is more.",
-  "tokenGroups": [],
+  "tokenGroups": [
+    "shadow"
+  ],
   "css": [
     "surfaces.css"
   ],
@@ -11,7 +13,6 @@
     {
       "text": "Higher is lighter in dark mode: raised is paper with a white overlay of about 12 % (#2e2e2e on #121212), because shadows barely show on dark ground. The shadow stays as an extra.",
       "sources": [
-        "lexikon-dark-mode-depth",
         "material-dark-theme",
         "atlassian-elevation"
       ]
@@ -23,21 +24,26 @@
       ]
     },
     {
+      "text": "One shadow token, --jn-shadow-raised, for every raised surface that casts one, never stacked or made heavier for emphasis. At most two shadow strengths (own assessment: joinery has two levels, paper and raised).",
+      "sources": []
+    },
+    {
       "text": "Raised surfaces have a semi-transparent edge (--jn-color-edge) instead of a solid line, with background-clip: padding-box so their own background does not show through it.",
       "sources": [
-        "lexikon-alpha-borders"
+        "hobday-alpha-border",
+        "mdn-background-clip"
       ]
     },
     {
       "text": "Nested corners are concentric: inner radius = outer radius minus the gap (and border), never below 0. CommandMenu's options: 8px dialog radius minus 8px list padding = square. Where the gap is larger than the outer radius, the inner element keeps its own radius (own reading: its corner no longer reads as nested).",
       "sources": [
-        "lexikon-concentric-radius"
+        "cloudfour-nested-radius",
+        "krehel-concentric"
       ]
     },
     {
       "text": "Scroll areas fade at an edge only where there is more to scroll: .jn-scroll-fade uses mask-image with stops moved by a scroll-driven animation. A list that fits shows no fade, and browsers without scroll timelines show none either.",
       "sources": [
-        "lexikon-masked-edges",
         "mdn-mask-image",
         "mdn-scroll-timeline"
       ]
@@ -68,6 +74,16 @@
     {
       "name": "fade-end",
       "description": "Length of the fade at the bottom; 0 when scrolled to the end."
+    }
+  ],
+  "checks": [
+    {
+      "id": "raw-shadow",
+      "number": 1,
+      "text": "Shadows that are not the elevation token",
+      "status": "never",
+      "reason": "box-shadow is var(--jn-shadow-*), none, or an inset line without blur in a token color that marks the current item. No text-shadow or drop-shadow. Heavy or stacked shadows make a surface look cheap.",
+      "css": "box-shadow\\s*:(?!\\s*(none\\b|var\\(--jn-shadow-[a-z]+\\)\\s*([;}!]|$)|inset\\s+(0|var\\([^()]+\\)|calc\\((?:[^()]|\\([^()]*\\))*\\))\\s+(0|var\\([^()]+\\)|calc\\((?:[^()]|\\([^()]*\\))*\\))\\s+var\\(--jn-color-[a-z-]+\\)\\s*([;}!]|$)))|text-shadow\\s*:(?!\\s*none)|drop-shadow\\("
     }
   ]
 }

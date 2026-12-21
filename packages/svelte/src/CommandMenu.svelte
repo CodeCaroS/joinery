@@ -5,6 +5,7 @@
   // use matchesShortcut() from @codecaros/joinery-core/behaviors/shortcut.js.
   import { tick } from "svelte";
   import { filterCommands, moveActive } from "@codecaros/joinery-core/behaviors/commands.js";
+  import { isComposing } from "@codecaros/joinery-core/behaviors/keys.js";
   import { formatShortcut, ariaKeyShortcuts, isApple } from "@codecaros/joinery-core/behaviors/shortcut.js";
   let { id, open = false, commands = [], recent = [], label = "Commands", placeholder = "Type a command",
         emptyText = "No command found", runLabel = "Run", apple, onrun, onclose, class: className, ...rest } = $props();
@@ -22,6 +23,7 @@
   $effect(() => { active; query; tick().then(() => el?.querySelector('[aria-selected="true"]')?.scrollIntoView?.({ block: "nearest" })); });
   function run(command) { if (command) onrun?.(command.id); }
   function keydown(event) {
+    if (isComposing(event)) return;
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
       active = moveActive(Math.min(active, shown.length - 1), event.key === "ArrowDown" ? 1 : -1, shown.length);
@@ -29,7 +31,7 @@
   }
 </script>
 
-<dialog {...rest} bind:this={el} {id} class={["jn-dialog", "jn-command", className]} aria-label={label} onclose={() => onclose?.()}>
+<dialog {...rest} bind:this={el} {id} class={["jn-dialog", "jn-command", className]} aria-label={label} data-open={open ? "" : undefined} onclose={() => onclose?.()}>
   <input class="jn-command__input" type="text" role="combobox" aria-label={label} aria-expanded="true"
     aria-controls="{id}-list" aria-autocomplete="list" aria-activedescendant={current ? `${id}-${current.id}` : undefined}
     {placeholder} autocomplete="off" value={query} oninput={event => { query = event.target.value; active = 0; }} onkeydown={keydown} />
@@ -43,6 +45,6 @@
       </li>
     {/each}
   </ul>
-  {#if !shown.length}<p class="jn-command__empty" role="status">{emptyText}</p>{/if}
+  <p class="jn-command__empty" role="status" data-empty-text={emptyText}>{shown.length ? "" : emptyText}</p>
   <p class="jn-command__footer" aria-hidden="true"><span>{runLabel}</span><kbd class="jn-kbd">{mac ? "↩" : "Enter"}</kbd></p>
 </dialog>

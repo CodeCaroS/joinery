@@ -9,7 +9,6 @@
       "text": "Data is rendered as text through the framework's escaping. No component uses an HTML sink (innerHTML, outerHTML, insertAdjacentHTML, document.write, dangerouslySetInnerHTML, v-html, {@html}) or builds code from strings (eval, new Function, string timers). A check enforces it.",
       "sources": [
         "owasp-xss",
-        "lexikon-xss",
         "owasp-top10-2025"
       ]
     },
@@ -23,7 +22,6 @@
     {
       "text": "Components work under a strict CSP: script-src with nonces or hashes, style-src without 'unsafe-inline', object-src 'none', base-uri 'none', frame-ancestors 'none'. They render no style attributes and no inline event handlers; custom properties are set through the CSSOM (setVar() in behaviors/css-var.js), which a CSP does not block. A check enforces it.",
       "sources": [
-        "lexikon-csp",
         "mdn-csp"
       ]
     },
@@ -36,14 +34,14 @@
     {
       "text": "CSP is defense in depth, not the main protection: escaping comes first. Recommended headers for pages that use joinery: Content-Security-Policy as above, X-Content-Type-Options: nosniff, and HSTS on HTTPS.",
       "sources": [
-        "lexikon-xss",
-        "lexikon-csp"
+        "owasp-xss",
+        "mdn-nosniff",
+        "mdn-csp"
       ]
     },
     {
       "text": "FileUpload's accept is a hint for the file dialog; dropped files bypass it. checkFiles() in behaviors/upload.js sorts files by type and size for a clear message. The server checks again and decides: extension allowlist, type by content (not the Content-Type sent), size limits, a new storage name, storage outside the web root, no execute rights.",
       "sources": [
-        "lexikon-exposed-uploads",
         "owasp-file-upload",
         "owasp-input-validation"
       ]
@@ -51,7 +49,6 @@
     {
       "text": "Supply chain: npm ci from the committed lockfile, npm audit in CI, Dependabot for npm and GitHub Actions, actions pinned to full commit SHAs, the workflow token read-only. Packages are published only by the Release workflow, through npm trusted publishing (no stored npm token) and with a provenance statement.",
       "sources": [
-        "lexikon-package-manager",
         "owasp-dependencies",
         "github-actions-hardening",
         "npm-provenance",
@@ -61,7 +58,7 @@
     {
       "text": "No secrets in the repository, the examples or the docs; CI needs none to verify.",
       "sources": [
-        "lexikon-secrets"
+        "owasp-secrets"
       ]
     },
     {
@@ -78,7 +75,7 @@
       "text": "HTML sinks and code from strings",
       "status": "never",
       "reason": "Data is rendered as text; a sink turns it into markup or code (XSS).",
-      "source": "innerHTML|outerHTML|insertAdjacentHTML|document\\.write|dangerouslySetInnerHTML|v-html|\\{@html|\\beval\\(|new Function\\(|set(Timeout|Interval)\\(\\s*[\"'`]"
+      "source": "innerHTML|outerHTML|insertAdjacentHTML|document\\.write|dangerouslySetInnerHTML|v-html|\\{@html|\\beval\\(|new Function\\(|set(Timeout|Interval)\\(\\s*[\"'`]|\\|\\s*safe\\b|Markup\\(|autoescape\\s+false"
     },
     {
       "id": "style-attributes",

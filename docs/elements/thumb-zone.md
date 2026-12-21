@@ -8,10 +8,10 @@ On phones held in one hand, some areas are easy to reach and others need a stret
 
 ## Rules
 
-- Frequent controls (navigation, the main action) go where the thumb reaches easily, typically a bottom bar instead of a hamburger menu at the top. ([lexikon-thumb-zone](#source-lexikon-thumb-zone))
-- Not a rigid template: put main actions in the middle half to two thirds of the screen and make targets at the edges and corners larger. ([lexikon-thumb-zone](#source-lexikon-thumb-zone))
-- Don't hide dangerous functions in a hard-to-reach corner because it feels safe; keep irreversible actions away from the routine controls. ([lexikon-thumb-zone](#source-lexikon-thumb-zone))
-- A bottom bar holds at most five items. ([lexikon-thumb-zone](#source-lexikon-thumb-zone))
+- Frequent controls (navigation, the main action) go where the thumb reaches easily, typically a bottom bar instead of a hamburger menu at the top. ([smashing-thumb-zone](#source-smashing-thumb-zone), [smashing-one-hand](#source-smashing-one-hand))
+- Not a rigid template: put main actions in the middle half to two thirds of the screen and make targets at the edges and corners larger. ([hoober-2017](#source-hoober-2017))
+- Don't hide dangerous functions in a hard-to-reach corner because it feels safe; keep irreversible actions away from the routine controls. ([hoober-2013](#source-hoober-2013), [hoober-2017](#source-hoober-2017))
+- A bottom bar holds at most five items. ([smashing-one-hand](#source-smashing-one-hand))
 
 ## Relations
 
@@ -23,4 +23,7 @@ On phones held in one hand, some areas are easy to reach and others need a stret
 
 ## Sources
 
-- <a id="source-lexikon-thumb-zone"></a>**lexikon-thumb-zone** (lexikon): [Lexikon entry Daumenzone (thumb zone), after Steven Hoober](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Daumenzone.md)
+- <a id="source-smashing-thumb-zone"></a>**smashing-thumb-zone** (article): [Samantha Ingram, Smashing Magazine: The Thumb Zone: Designing For Mobile Users (2016)](https://www.smashingmagazine.com/2016/09/the-thumb-zone-designing-for-mobile-users/)
+- <a id="source-smashing-one-hand"></a>**smashing-one-hand** (article): [Maitrik Kataria, Smashing Magazine: How To Design Mobile Apps For One-Hand Usage (2020)](https://www.smashingmagazine.com/2020/02/design-mobile-apps-one-hand-usage/)
+- <a id="source-hoober-2017"></a>**hoober-2017** (docs): [Steven Hoober, UXmatters: Design for Fingers, Touch, and People, Part 3 (2017)](https://www.uxmatters.com/mt/archives/2017/07/design-for-fingers-touch-and-people-part-3.php)
+- <a id="source-hoober-2013"></a>**hoober-2013** (docs): [Steven Hoober, UXmatters: How Do Users Really Hold Mobile Devices? (2013, field study of 1,333 people)](https://www.uxmatters.com/mt/archives/2013/02/how-do-users-really-hold-mobile-devices.php)

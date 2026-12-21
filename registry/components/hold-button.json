@@ -30,6 +30,7 @@
       "role": "Hidden instruction: press and hold to confirm."
     }
   ],
+  "attributes": "jn-hold",
   "props": [
     {
       "name": "duration",
@@ -62,26 +63,27 @@
   ],
   "a11y": [
     "Works with Space and Enter held down; key auto-repeat is ignored.",
-    "Leaving the button, losing focus or a cancelled pointer all cancel the hold.",
+    "Leaving the button (a finger sliding off too), losing focus or a cancelled pointer all cancel the hold. The pointer is never captured, so sliding away to abort works.",
     "The fill stays under reduced motion because it carries information."
   ],
   "rules": [
     {
       "text": "Hold for one to two seconds (default 1.2 s), show progress, cancel on early release.",
       "sources": [
-        "lexikon-hold-to-confirm"
+        "baymard-accidental-taps",
+        "motion-hold-to-confirm"
       ]
     },
     {
       "text": "Only for rare actions that can't be undone.",
       "sources": [
-        "lexikon-hold-to-confirm"
+        "baymard-accidental-taps"
       ]
     },
     {
       "text": "Say that it must be held; people don't expect it on the web.",
       "sources": [
-        "lexikon-hold-to-confirm"
+        "baymard-accidental-taps"
       ]
     }
   ],

@@ -2,7 +2,7 @@
 
 # ProgressLine
 
-Component · stable · id `progress-line`
+Component · [stable](../README.md#status) · id `progress-line`
 
 A thin bar for progress. With a value it fills; without one it runs.
 
@@ -13,6 +13,30 @@ Loading and long jobs. Prefer it to a spinner: it takes less space and doesn't s
 ## When not to use
 
 Waits under about a second: show the old content instead and replace it when the new one arrives.
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### 40 percent
+
+```json
+{"props":{"label":"Queue","value":40}}
+```
+
+```html
+<div class="jn-progress" role="progressbar" aria-label="Queue" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"><span class="jn-progress__fill"></span></div>
+```
+
+### Unknown
+
+```json
+{"props":{"label":"Loading"}}
+```
+
+```html
+<div class="jn-progress jn-progress--indeterminate" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><span class="jn-progress__fill"></span></div>
+```
 
 ## Import
 
@@ -26,19 +50,14 @@ Waits under about a second: show the old content instead and replace it when the
 
 Source files: [react](../../packages/react/src/ProgressLine.jsx), [vue](../../packages/vue/src/ProgressLine.vue), [svelte](../../packages/svelte/src/ProgressLine.svelte), [components/progress-line.css](../../packages/core/css/components/progress-line.css).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-progress` | role=progressbar with aria-valuenow when known. |
-| `.jn-progress__fill` | Width from --jn-progress. |
-
 ## Props
 
 | Name | Type | Default | Description |
 |---|---|---|---|
 | label | `string` |  | Accessible name, e.g. "Queue". |
 | value | `number 0 to 100` |  | Leave out while unknown. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-progress`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## State
 
@@ -58,36 +77,6 @@ What a screen reader announces for each example: [screen-reader/progress-line.md
 ## Rules
 
 - A thin line instead of a spinner. ([lead-raycast](#source-lead-raycast))
-
-## Relations
-
-- is constrained by [Security](security.md): Value through the CSSOM and attr(), no style attribute.
-- is used inside [FileUpload](file-upload.md): One per uploading file, named by the file name.
-- is used inside [ListRow](list-row.md): While the item runs.
-- is an alternative to [Skeleton](skeleton.md): Skeleton for the first load of a known layout, the line for work in progress.
-- pairs with [StatusTag](status-tag.md): The tag names the state of one item; the line shows progress of the whole set.
-- is constrained by [Instant feedback](instant-feedback.md): The line is the loading signal; no spinners.
-- is constrained by [Long lists](long-lists.md): While the next page loads, a line under the list, not a spinner.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-soft`, `--jn-color-accent`
-- uses foundation [Motion](motion.md) via `--jn-motion-slow`, `--jn-motion-ease`
-- uses foundation [Radius](radius.md) via `--jn-radius-round`
-- uses foundation [Sizing](sizing.md) via `--jn-size-line`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-size-line` | `4px` |
-| `--jn-radius-round` | `999px` |
-| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
-| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
-| `--jn-motion-slow` | `400ms` |
-| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
-
-Component variables (set by the component, not tokens):
-
-- `--jn-progress`: Set by the component from value; the fill width in percent.
 
 ## Behavior
 
@@ -124,29 +113,43 @@ Feature: ProgressLine
     And the progressbar "Loading" has no fill value
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- is constrained by [Security](security.md): Value through the CSSOM and attr(), no style attribute.
+- is used inside [FileUpload](file-upload.md): One per uploading file, named by the file name.
+- is used inside [ListRow](list-row.md): While the item runs.
+- is an alternative to [Skeleton](skeleton.md): Skeleton for the first load of a known layout, the line for work in progress.
+- pairs with [StatusTag](status-tag.md): The tag names the state of one item; the line shows progress of the whole set.
+- is constrained by [Instant feedback](instant-feedback.md): The line is the loading signal; no spinners.
+- is constrained by [Long lists](long-lists.md): While the next page loads, a line under the list, not a spinner.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-soft`, `--jn-color-accent`
+- uses foundation [Motion](motion.md) via `--jn-motion-slow`, `--jn-motion-ease`, `--jn-motion-loop`
+- uses foundation [Radius](radius.md) via `--jn-radius-round`
+- uses foundation [Sizing](sizing.md) via `--jn-size-line`
 
-### 40 percent
+## Anatomy
 
-```json
-{"props":{"label":"Queue","value":40}}
-```
+| Part | Role |
+|---|---|
+| `.jn-progress` | role=progressbar with aria-valuenow when known. |
+| `.jn-progress__fill` | Width from --jn-progress. |
 
-```html
-<div class="jn-progress" role="progressbar" aria-label="Queue" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"><span class="jn-progress__fill"></span></div>
-```
+## Tokens
 
-### Unknown
+| Token | Value |
+|---|---|
+| `--jn-size-line` | `4px` |
+| `--jn-radius-round` | `999px` |
+| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
+| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
+| `--jn-motion-slow` | `400ms` |
+| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
+| `--jn-motion-loop` | `1200ms` |
 
-```json
-{"props":{"label":"Loading"}}
-```
+Component variables (set by the component, not tokens):
 
-```html
-<div class="jn-progress jn-progress--indeterminate" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><span class="jn-progress__fill"></span></div>
-```
+- `--jn-progress`: Set by the component from value; the fill width in percent.
 
 ## Sources
 

@@ -1,9 +1,9 @@
 {#- Text field with a visible label. id ties label, hint and error to the control; multiline renders a
     textarea. Other attributes (type, autocomplete, min ...) go to the control. -#}
-{%- macro TextField(id, label, hint=none, error=none, multiline=false, value=none, class_=none) -%}
+{%- macro TextField(id, label, hint=none, error=none, multiline=false, width="full", value=none, class_=none) -%}
 {%- set described = [id ~ "-hint" if hint, id ~ "-error" if error] | select | join(" ") -%}
 {%- set control = {"id": id, "class": "jn-field__control", "aria-describedby": described or none, "aria-invalid": "true" if error else none} -%}
-<div class="{{ jn_cx('jn-field', class_) }}">
+<div class="{{ jn_cx('jn-field', 'jn-field--' ~ width if width != 'full', class_) }}">
 <label class="jn-field__label" for="{{ id }}">{{ label }}</label>
 {%- if multiline -%}
 <textarea{{ jn_attrs(kwargs, control) }}>{{ value if value is not none else "" }}</textarea>

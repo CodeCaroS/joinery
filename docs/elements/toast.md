@@ -2,7 +2,7 @@
 
 # Toast
 
-Component · stable · id `toast`
+Component · [stable](../README.md#status) · id `toast`
 
 A short confirmation that needs no answer ("Copied", "Saved"): the UndoToast's box without Undo.
 
@@ -13,6 +13,20 @@ Confirming an action whose result is not visible where the user is, when nothing
 ## When not to use
 
 Errors or anything the user must act on (StatusMessage next to the cause), anything that can be undone (UndoToast), or a result that is already visible on screen.
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Closed (as rendered on the server)
+
+```json
+{"props":{"message":"Link copied"}}
+```
+
+```html
+<div class="jn-toast jn-toast--plain" role="status" data-duration="4000"></div>
+```
 
 ## Import
 
@@ -26,14 +40,6 @@ Errors or anything the user must act on (StatusMessage next to the cause), anyth
 
 Source files: [react](../../packages/react/src/Toast.jsx), [vue](../../packages/vue/src/Toast.vue), [svelte](../../packages/svelte/src/Toast.svelte), [components/undo-toast.css](../../packages/core/css/components/undo-toast.css), [components/toast.css](../../packages/core/css/components/toast.css).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-toast` | The live region (role=status), always rendered, with jn-toast--plain. |
-| `.jn-toast__box` | The dark box, only while open. |
-| `.jn-toast__message` | The message. |
-
 ## Props
 
 | Name | Type | Default | Description |
@@ -41,6 +47,8 @@ Source files: [react](../../packages/react/src/Toast.jsx), [vue](../../packages/
 | open | `boolean` | `false` | Shows the box and starts the countdown. |
 | message | `string` |  | What happened, in a few words. |
 | duration | `number` | `4000` | Milliseconds until it goes; paused while the pointer rests on it or the page is hidden. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-toast`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
@@ -65,40 +73,7 @@ What a screen reader announces for each example: [screen-reader/toast.md](../scr
 ## Rules
 
 - A status message is announced without moving focus. ([wcag-status-messages](#source-wcag-status-messages), [mdn-live-regions](#source-mdn-live-regions))
-- What disappears on a timer holds nothing the user needs to act on. ([wcag-timing](#source-wcag-timing), [lexikon-undo-toasts](#source-lexikon-undo-toasts))
-
-## Relations
-
-- is an alternative to [StatusMessage](status-message.md): StatusMessage stays next to its cause; Toast is a passing note.
-- is an alternative to [UndoToast](undo-toast.md): UndoToast when the action can be taken back; Toast when there is nothing to undo.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-paper`
-- uses foundation [Focus](focus.md) via `--jn-focus-width`
-- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`
-- uses foundation [Radius](radius.md) via `--jn-radius-l`, `--jn-radius-m`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target`
-- uses foundation [Space](space.md) via `--jn-space-4`, `--jn-space-3`, `--jn-space-1`, `--jn-space-2`, `--jn-space-5`
-- uses foundation [Typography](typography.md) via `--jn-weight-bold`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-space-4` | `24px` |
-| `--jn-space-3` | `16px` |
-| `--jn-space-1` | `4px` |
-| `--jn-radius-l` | `8px` |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
-| `--jn-space-2` | `8px` |
-| `--jn-space-5` | `32px` |
-| `--jn-motion-fast` | `120ms` |
-| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
-| `--jn-motion-slow` | `400ms` |
-| `--jn-size-target` | `44px` |
-| `--jn-weight-bold` | `700` |
-| `--jn-radius-m` | `6px` |
-| `--jn-focus-width` | `3px` |
+- What disappears on a timer holds nothing the user needs to act on. ([wcag-timing](#source-wcag-timing), [ala-never-warning](#source-ala-never-warning))
 
 ## Behavior
 
@@ -135,23 +110,50 @@ Feature: Toast
     Then "expire" is not reported
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- is an alternative to [StatusMessage](status-message.md): StatusMessage stays next to its cause; Toast is a passing note.
+- is an alternative to [UndoToast](undo-toast.md): UndoToast when the action can be taken back; Toast when there is nothing to undo.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-paper`
+- uses foundation [Focus](focus.md) via `--jn-focus-width`
+- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`
+- uses foundation [Radius](radius.md) via `--jn-radius-l`, `--jn-radius-m`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target`
+- uses foundation [Space](space.md) via `--jn-space-4`, `--jn-space-3`, `--jn-space-1`, `--jn-space-2`
+- uses foundation [Typography](typography.md) via `--jn-weight-bold`
 
-### Closed (as rendered on the server)
+## Anatomy
 
-```json
-{"props":{"message":"Link copied"}}
-```
+| Part | Role |
+|---|---|
+| `.jn-toast` | The live region (role=status), always rendered, with jn-toast--plain. |
+| `.jn-toast__box` | The dark box, only while open. |
+| `.jn-toast__message` | The message. |
 
-```html
-<div class="jn-toast jn-toast--plain" role="status" data-duration="4000"></div>
-```
+## Tokens
+
+| Token | Value |
+|---|---|
+| `--jn-space-4` | `24px` |
+| `--jn-space-3` | `16px` |
+| `--jn-space-1` | `4px` |
+| `--jn-radius-l` | `8px` |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
+| `--jn-shadow-raised` | `0 16px 48px 0 #0000002e` |
+| `--jn-motion-fast` | `120ms` |
+| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
+| `--jn-motion-slow` | `400ms` |
+| `--jn-size-target` | `44px` |
+| `--jn-weight-bold` | `700` |
+| `--jn-radius-m` | `6px` |
+| `--jn-focus-width` | `3px` |
+| `--jn-space-2` | `8px` |
 
 ## Sources
 
 - <a id="source-wcag-status-messages"></a>**wcag-status-messages** (standard): [WCAG 2.2, 4.1.3 Status Messages (AA)](https://www.w3.org/TR/WCAG22/#status-messages)
 - <a id="source-mdn-live-regions"></a>**mdn-live-regions** (docs): [MDN: ARIA live regions](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions)
 - <a id="source-wcag-timing"></a>**wcag-timing** (standard): [WCAG 2.2, 2.2.1 Timing Adjustable (A)](https://www.w3.org/TR/WCAG22/#timing-adjustable)
-- <a id="source-lexikon-undo-toasts"></a>**lexikon-undo-toasts** (lexikon): [Lexikon entry Undo Toasts](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Undo%20Toasts.md)
+- <a id="source-ala-never-warning"></a>**ala-never-warning** (docs): [A List Apart (Aza Raskin): Never Use a Warning When You Mean Undo](https://alistapart.com/article/neveruseawarning)

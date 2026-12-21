@@ -2,7 +2,7 @@
 
 # Card
 
-Component · stable · id `card`
+Component · [stable](../README.md#status) · id `card`
 
 One item of a collection with its picture, title, meta line and a few actions. The title is the link and covers the card; actions stay usable above it.
 
@@ -13,6 +13,30 @@ Collections people scan by picture: videos, documents, products. Several in a jn
 ## When not to use
 
 Lists people read or compare line by line (ListRow or a table), a single item on its own page, or content that needs a box to stand out (it doesn't: space does that).
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Video with picture
+
+```json
+{"props":{"id":"v42","title":"Why CSS has no parent selector","href":"/result/42","image":{"src":"/media/42.jpg"},"duration":"1:25","meta":"@aniakubow · 3 days ago"}}
+```
+
+```html
+<article class="jn-card" aria-labelledby="v42-title"><div class="jn-card__media"><img class="jn-card__image" src="/media/42.jpg" alt="" loading="lazy" decoding="async"/><span class="jn-card__duration"><span class="jn-sr">Duration </span>1:25</span></div><h3 class="jn-card__title" id="v42-title"><a class="jn-card__link" href="/result/42">Why CSS has no parent selector</a></h3><p class="jn-card__meta">@aniakubow · 3 days ago</p></article>
+```
+
+### No preview, portrait
+
+```json
+{"props":{"id":"v43","title":"Five shortcuts for faster Git","href":"/result/43","ratio":"portrait","meta":"@thehypekevin"}}
+```
+
+```html
+<article class="jn-card jn-card--portrait" aria-labelledby="v43-title"><div class="jn-card__media"><span class="jn-card__empty">No preview</span></div><h3 class="jn-card__title" id="v43-title"><a class="jn-card__link" href="/result/43">Five shortcuts for faster Git</a></h3><p class="jn-card__meta">@thehypekevin</p></article>
+```
 
 ## Import
 
@@ -25,23 +49,6 @@ Lists people read or compare line by line (ListRow or a table), a single item on
 | CSS | `@codecaros/joinery-core/css/components/card.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/Card.jsx), [vue](../../packages/vue/src/Card.vue), [svelte](../../packages/svelte/src/Card.svelte), [components/card.css](../../packages/core/css/components/card.css).
-
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-card` | <article>, labelled by its title. --portrait and --square change the picture's ratio. |
-| `.jn-card__media` | The picture area, 16:9 by default, soft background while loading. |
-| `.jn-card__image` | <img>, lazy, alt "" by default: the title names the item. |
-| `.jn-card__empty` | "No preview" when there is no picture: a plain word, no pattern. |
-| `.jn-card__duration` | Duration on the picture, with a hidden "Duration" before it. |
-| `.jn-card__title` | The heading (level, default 3). |
-| `.jn-card__link` | The only link; its ::after covers the card so the picture opens it too. |
-| `.jn-card__meta` | One quiet line: channel, date, size. |
-| `.jn-card__body` | Optional content above the link layer, selectable. |
-| `.jn-card__actions` | A few small Buttons or a CopyButton, above the link layer. |
-| `.jn-card-grid` | <ul> that lays cards out in columns of at least 14rem; one <li> per card. |
-| `.jn-sr` | "Duration", for screen readers. |
 
 ## Props
 
@@ -59,6 +66,8 @@ Source files: [react](../../packages/react/src/Card.jsx), [vue](../../packages/v
 | emptyText | `string` | `"No preview"` | Shown without a picture. |
 | actions | `content` |  | React: actions prop, Vue: #actions slot, Svelte: actions snippet. |
 | children / default slot | `content` |  | Optional body, e.g. found text. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-card`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## State
 
@@ -80,40 +89,7 @@ What a screen reader announces for each example: [screen-reader/card.md](../scre
 
 - A card groups the information about one item; in a collection, cards are scanned by picture and title. ([nng-cards](#source-nng-cards))
 - Make the title the link and stretch its click area over the card, instead of wrapping the card in a link. ([inclusive-cards](#source-inclusive-cards), [roselli-block-links](#source-roselli-block-links))
-- No border or box: the card sits on the page. ([lexikon-ai-slop](#source-lexikon-ai-slop))
-
-## Relations
-
-- contains [Button](button.md): Actions are small Buttons.
-- pairs with [FilterBar](filter-bar.md): A FilterBar above a jn-card-grid narrows the collection.
-- is an alternative to [ListRow](list-row.md): Card when people pick by picture, ListRow when they watch states.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-soft`, `--jn-color-quiet`, `--jn-color-paper`, `--jn-color-ink`
-- uses foundation [Focus](focus.md) via `--jn-focus-width`, `--jn-focus-offset`
-- uses foundation [Radius](radius.md) via `--jn-radius-m`, `--jn-radius-s`
-- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`, `--jn-space-5`, `--jn-space-4`
-- uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`, `--jn-text-m`, `--jn-leading-tight`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-space-2` | `8px` |
-| `--jn-radius-m` | `6px` |
-| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
-| `--jn-text-s` | `0.875rem` |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
-| `--jn-space-1` | `4px` |
-| `--jn-weight-bold` | `700` |
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
-| `--jn-radius-s` | `3px` |
-| `--jn-text-m` | `1rem` |
-| `--jn-leading-tight` | `1.1` |
-| `--jn-focus-width` | `3px` |
-| `--jn-focus-offset` | `2px` |
-| `--jn-space-5` | `32px` |
-| `--jn-space-4` | `24px` |
+- No border or box: the card sits on the page. ([ai-slop-list](#source-ai-slop-list))
 
 ## Behavior
 
@@ -143,35 +119,65 @@ Feature: Card
   Scenario: Without a picture it says so, and the duration is read with its label
     Then the text "No preview" is shown
     And the text "Duration 1:25" is shown
+
+  Scenario: The card's one link is reached with Tab
+    When I press Tab
+    Then the link "Why CSS has no parent selector" is focused
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- contains [Button](button.md): Actions are small Buttons.
+- pairs with [FilterBar](filter-bar.md): A FilterBar above a jn-card-grid narrows the collection.
+- is an alternative to [ListRow](list-row.md): Card when people pick by picture, ListRow when they watch states.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-soft`, `--jn-color-quiet`, `--jn-color-paper`, `--jn-color-ink`
+- uses foundation [Focus](focus.md) via `--jn-focus-width`, `--jn-focus-offset`
+- uses foundation [Radius](radius.md) via `--jn-radius-m`, `--jn-radius-s`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`, `--jn-space-5`, `--jn-space-4`
+- uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`, `--jn-text-m`, `--jn-leading-tight`
 
-### Video with picture
+## Anatomy
 
-```json
-{"props":{"id":"v42","title":"Why CSS has no parent selector","href":"/result/42","image":{"src":"/media/42.jpg"},"duration":"1:25","meta":"@aniakubow · 3 days ago"}}
-```
+| Part | Role |
+|---|---|
+| `.jn-card` | <article>, labelled by its title. --portrait and --square change the picture's ratio. |
+| `.jn-card__media` | The picture area, 16:9 by default, soft background while loading. |
+| `.jn-card__image` | <img>, lazy, alt "" by default: the title names the item. |
+| `.jn-card__empty` | "No preview" when there is no picture: a plain word, no pattern. |
+| `.jn-card__duration` | Duration on the picture, with a hidden "Duration" before it. |
+| `.jn-card__title` | The heading (level, default 3). |
+| `.jn-card__link` | The only link; its ::after covers the card so the picture opens it too. |
+| `.jn-card__meta` | One quiet line: channel, date, size. |
+| `.jn-card__body` | Optional content above the link layer, selectable. |
+| `.jn-card__actions` | A few small Buttons or a CopyButton, above the link layer. |
+| `.jn-card-grid` | <ul> that lays cards out in columns of at least 14rem; one <li> per card. |
+| `.jn-sr` | "Duration", for screen readers. |
 
-```html
-<article class="jn-card" aria-labelledby="v42-title"><div class="jn-card__media"><img class="jn-card__image" src="/media/42.jpg" alt="" loading="lazy" decoding="async"/><span class="jn-card__duration"><span class="jn-sr">Duration </span>1:25</span></div><h3 class="jn-card__title" id="v42-title"><a class="jn-card__link" href="/result/42">Why CSS has no parent selector</a></h3><p class="jn-card__meta">@aniakubow · 3 days ago</p></article>
-```
+## Tokens
 
-### No preview, portrait
-
-```json
-{"props":{"id":"v43","title":"Five shortcuts for faster Git","href":"/result/43","ratio":"portrait","meta":"@thehypekevin"}}
-```
-
-```html
-<article class="jn-card jn-card--portrait" aria-labelledby="v43-title"><div class="jn-card__media"><span class="jn-card__empty">No preview</span></div><h3 class="jn-card__title" id="v43-title"><a class="jn-card__link" href="/result/43">Five shortcuts for faster Git</a></h3><p class="jn-card__meta">@thehypekevin</p></article>
-```
+| Token | Value |
+|---|---|
+| `--jn-space-2` | `8px` |
+| `--jn-radius-m` | `6px` |
+| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
+| `--jn-text-s` | `0.875rem` |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
+| `--jn-space-1` | `4px` |
+| `--jn-weight-bold` | `700` |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-radius-s` | `3px` |
+| `--jn-text-m` | `1rem` |
+| `--jn-leading-tight` | `1.1` |
+| `--jn-focus-width` | `3px` |
+| `--jn-focus-offset` | `2px` |
+| `--jn-space-5` | `32px` |
+| `--jn-space-4` | `24px` |
 
 ## Sources
 
 - <a id="source-nng-cards"></a>**nng-cards** (docs): [Nielsen Norman Group: Cards, UI-component definition](https://www.nngroup.com/articles/cards-component/)
 - <a id="source-inclusive-cards"></a>**inclusive-cards** (docs): [Heydon Pickering, Inclusive Components: Cards (the title link stretched over the card)](https://inclusive-components.design/cards/)
 - <a id="source-roselli-block-links"></a>**roselli-block-links** (docs): [Adrian Roselli: Block Links, Cards, Clickable Regions, Rows, Etc.](https://adrianroselli.com/2020/02/block-links-cards-clickable-regions-etc.html)
-- <a id="source-lexikon-ai-slop"></a>**lexikon-ai-slop** (lexikon): [Lexikon entry KI-Design-Slop - 20 Erkennungsmerkmale (an opinion list from a screenshot, author unknown; it names the indicators without reasons)](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/KI-Design-Slop%20-%2020%20Erkennungsmerkmale.md)
+- <a id="source-ai-slop-list"></a>**ai-slop-list** (lead): "20 AI Design Slop Indicators (in under 30 seconds)": an opinion list shared as an image, author unknown, no reasons given

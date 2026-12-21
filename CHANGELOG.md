@@ -1,12 +1,127 @@
 # Changelog
 
-## 0.33.0
+## 0.39.0
 
 Screen reader tests (closes #133).
 
 - Guidepup's virtual screen reader reads every registry example, open and closed, in React, Vue, Svelte and Jinja (`tests/behavior/screen-reader.test.js`). The test fails when the four announce something different or when a control has no name. What it heard is committed per component in `docs/screen-reader/<id>.md` and shown on each component's docs page under "Screen reader".
 - Real screen readers: a new workflow runs NVDA with Chromium on Windows and VoiceOver with WebKit on macOS over twelve key examples of the docs site (`tests/screen-readers/`). Every control the virtual screen reader names must be announced; the spoken logs are uploaded. It reports and does not block pull requests yet.
-- Fixed: in Jinja, `open=true` on Dialog, ConfirmDialog, BottomSheet, Drawer, CommandMenu and Popover did nothing. The macros now mark it with `data-open`, and `enhance.js` opens it, as the framework components do. Found by the new test.
+
+## 0.38.0
+
+Tabs, RadioGroup, field widths, token-only checks and clearer component pages (closes #86, #87, #94, #95, #111).
+
+### Added
+
+- `Tabs` after the WAI-ARIA APG tabs pattern: tablist, tabs with `aria-selected` and `aria-controls`, panels labelled by their tab, roving tabindex, ArrowLeft/ArrowRight (swapped in right-to-left), Home and End, automatic or `activation="manual"`. Every panel stays in the page, hidden when not selected. Rich panels through `panel` (React function, Vue scoped slot, Svelte snippet, Jinja macro). Keyboard logic shared in `behaviors/tabs.js`; in forced colors the selected tab keeps a Highlight underline.
+- `RadioGroup`: a fieldset whose legend asks the question, native radios (the browser's arrow keys), hint and error under the legend describing the group, 24 px targets. The first radio carries the group's id, so an ErrorSummary link lands on it.
+- `width` on TextField and Select: `"xs"` (about 5 characters), `"s"` (10), `"m"` (20) or `"full"` (default). Set in `ch`, never wider than the field; after GOV.UK's text input widths and Baymard's research on field length.
+- Typography, Space and Elevation checks: `font-size` only from `--jn-text-*` (or `inherit`, `1em`, the field's `max(var(--jn-text-m), 1em)`), spacing only from `--jn-space-*` (1–2px nudges allowed), `box-shadow` only `--jn-shadow-*`, `none` or an inset line; at most two shadow tokens. The Typography page counts the font sizes the CSS uses (4 of 4).
+- Token `--jn-shadow-raised` (DTCG type `shadow` in the token export).
+- Registry field `attributes`: the part that receives other attributes, shown on every component page and checked for every component in all four integrations by `parity.test.js`.
+- Status definitions (stable, planned, deprecated) in the docs index and on the site; every page links its status there.
+- CONTRIBUTING.md: setup, the smaller test loops, how to add a component, issue, PR and label rules.
+
+### Changed
+
+- Component pages (docs and site) put usage first: when to use, examples, import, props (with where other attributes go), events and state, then accessibility, rules and behavior, then relations, anatomy, tokens and sources.
+
+### Breaking (visible)
+
+- Dialog and UndoToast share one shadow, `--jn-shadow-raised` (0 16px 48px, black at 18 %). UndoToast's shadow is larger than before, and in dark mode the shadow is dark instead of a light glow from the ink color. Migration: none needed.
+- ListRow's state tag uses `margin-block-start` instead of `margin-top` (no visible change in left-to-right).
+
+## 0.37.0
+
+Primary sources everywhere, Enter that belongs to an input method, and an error summary for forms (closes #145, #146, #147).
+
+### Added
+
+- `ErrorSummary`: after a failed submit, every problem of the form as a link to its field, first in `main` above the `h1`. It takes focus when it appears (also for one error), a link focuses its field and scrolls the label (or a short group's legend) into view; `attempt` moves focus back on every further failed submit. React, Vue, Svelte and Jinja; the vanilla behavior is `behaviors/error-summary.js` and `enhance.js`.
+- Forms pattern: check on submit, not on blur or while typing; keep every answer; `novalidate` when the page shows its own messages; how an error message is worded; ignore spaces and dashes in numbers. After GOV.UK's validation pattern and NN/g's error-message guidelines.
+- `behaviors/keys.js` with `isComposing()`, and a Keyboard and access check (number 5): a file that acts on Enter in a keydown must also test `isComposing`.
+- Source kind `article` for a practitioner's article or a summary of other sources. A `lead` may have no URL; docs and site show its title without a link.
+
+### Fixed
+
+- Combobox and CommandMenu (all frameworks and Jinja) ignore Enter, the arrows and Escape while an input method composes, so confirming Pinyin or kana characters no longer picks an option or runs a command.
+
+### Changed
+
+- Every rule that had a source cites the primary sources directly (WCAG, WAI-ARIA, MDN, NN/g, GOV.UK, OWASP, Android, Apple, laws and rulings). 76 intermediate sources are gone, 46 direct ones are new; two rules that rested only on our own reading (LoadMore as the middle way, sliders for approximate values) now say so as own assessment. The check rejects unknown source kinds and sources without an https URL.
+
+## 0.36.0
+
+CSS side of the critic's audit (closes #140).
+
+### Breaking (visible)
+
+- CommandMenu and Menu labels and FileUpload file names wrap instead of being cut with "…", so long ones make their row taller. Migration: none needed; if a fixed-height layout depends on one line, shorten the texts.
+- StatusTag's live dot pulses at `--jn-motion-loop` (1.2 s, was 1.4 s).
+- A Timeline block widens to its whole label while hovered or focused and then sits above its neighbors.
+- Button's hover change is instant (no `filter` transition).
+
+### Changed
+
+- Motion: Button no longer transitions `filter` (only `scale` moves); the motion check now also catches transitions on `filter`, `backdrop-filter` and `box-shadow`.
+- ActiveFilters' remove button is a full 24 px high (WCAG 2.5.8), it was 22.
+- No more cut-off text that can't be read: CommandMenu and Menu labels and FileUpload names wrap; a short Timeline block widens to its whole label on hover and focus.
+- New tokens instead of one-off values: `--jn-size-border` (2px), `--jn-size-mark` (3px edge of the current item), `--jn-size-dot` (8px), `--jn-size-rail` (88px), `--jn-size-blur` (6px), `--jn-motion-loop` (1200ms). Used by Badge, BottomBar, Button, Card, Dialog, Disclosure, Drawer, Mark, NavRail, ProgressLine, StatusTag and Timeline. StatusTag's live dot now pulses at `--jn-motion-loop` (was 1.4s).
+- Right to left: Button's busy line, CodeBlock's bar, Combobox, CommandMenu and Menu active edges, Disclosure's chevron, HoldButton's fill, Mark's edge, NavRail, ProgressLine's fill, Timeline ticks and UndoToast use logical properties or a `:dir(rtl)` variant.
+- Jinja prop names are the registry's camelCase names everywhere, as the Python README said (GUIDELINES said snake_case). RangeSlider's `low_label`, `high_label`, `to_text` and Stepper's `count_text`, `done_label` become `lowLabel`, `highLabel`, `toText`, `countText`, `doneLabel`. The old names still work and are deprecated.
+
+## 0.35.0
+
+Fixes from the critic's audit of the components: focus, announcements and parity (closes #139).
+
+### Breaking
+
+- Combobox: extra attributes (`name`, `data-*`, `aria-*`, `title`, `hidden`) now land on the input instead of the field `div`, in all four integrations; `class` stays on the field. Migration: selectors or scripts that read such attributes from `.jn-combobox` read them from `.jn-combobox__input` now; to hide the whole field, wrap it or put `hidden` on a parent.
+- Vue TextField, Select and Checkbox put `class` on the field wrapper like React, Svelte and Jinja (before: on the control). Migration: styles aimed at `.my-class` as the input become `.my-class .jn-field__control` (or `.jn-check__input`).
+- React Checkbox without `onChange` is uncontrolled: `checked` is its start value and later changes to it are ignored, like the others. Migration: pass `onChange` to control it.
+- Tooltip's bubble takes the pointer while open (WCAG 1.4.13), so it can cover what is right under it for 150 ms after leaving. Migration: none needed; where it covers a control, move the trigger or shorten the text.
+
+### Fixed
+
+- Focus never falls to the page start: UndoToast's Undo sends focus back where it came from; LoadMore's last batch moves focus to the status line; ActiveFilters has a new `emptyFocus` prop for when the last filter goes (also when a server page swaps it out); un-pressing a FilterChip past the fold keeps it until the next Show more / Show fewer (and Jinja now refolds like the others); ConsentBanner's Choose focuses the first purpose in every framework.
+- Announced: CopyButton's status stays in the accessibility tree while empty; CommandMenu's "No command found" status is always rendered and only its text changes; FileUpload has a status line ("2 of 3 uploaded, 1 failed", texts `summary` and `failedSummary`); a flagged StatTile says `flagLabel` ("Needs attention") to screen readers.
+- HoldButton no longer captures the pointer, and a finger sliding off cancels, so sliding away to abort works on touch.
+- Tooltip can be hovered (WCAG 1.4.13): leaving hides it after 150 ms, coming back or moving onto the bubble keeps it.
+- RangeSlider: when both thumbs meet at the top, the low one comes up so the pointer can move it.
+- Combobox's active option keeps an outline in forced colors; CodeBlock's scrollable code is a named region.
+- Jinja parity: `open=true` opens Dialog, BottomSheet, ConfirmDialog, Drawer and Popover at once (all four integrations render `data-open`); ThemeSwitch's `storageKey`, CommandMenu's `emptyText` and ConsentBanner's `texts.save` now reach the script; CopyButton and CodeBlock with partial `texts` no longer write an empty status.
+- Attributes: Combobox puts extra attributes on the input and the class on the field; Vue TextField, Select and Checkbox put `class` on the field like the others; React Checkbox without `onChange` toggles on its own like the others; Vue FilterBar follows later changes to `sticky`.
+- New text props instead of hard-coded English: ListRow `progressLabel` ("{title}: progress"), Timeline `rangeLabel` ("{start} to {end}").
+- ListSummary no longer starts with "·" when there are no items.
+- `progressLabel` and `rangeLabel` fill every placeholder and keep `$` in titles as typed (JS replacement patterns matched Jinja's output only by luck).
+- CommandMenu rendered with `open` opens at once in Jinja too (`data-open`).
+- After a server swap (htmx `outerHTML`), LoadMore's focus finds the new status line, and ActiveFilters sends focus to the new group's first remove button when filters are left, `emptyFocus` only when none are, and nothing when focus wasn't in the group.
+- Every interactive component now has a keyboard scenario (Button, ActiveFilters, AppBar, Breadcrumbs, Card, CodeBlock, ConsentBanner, CopyButton, FilterChips, LoadMore, Pagination, Select, Stepper, UndoToast).
+- Registry: Dialog says to always give a closing button (APG); Tooltip cites WCAG 1.4.13; rules whose source didn't say them are own assessment now (links vs buttons in BottomBar and NavRail) or cite the right one (ListGroup: WCAG 2.4.4; FileUpload: no OWASP for a UI rule).
+
+## 0.34.1
+
+Fixes from the critic's audit of tooling, checks and docs (closes #138).
+
+- Security: `joinery.setup(env)` now always escapes the props of the `joinery/` macros, whatever the host app's autoescape setting. Before, a bare `Environment()` or a Flask app rendering a non-.html template put user text from props into the page raw (XSS). Content passed in a `{% call %}` block is the calling template's own output, so that template must escape too: `setup()` now warns when the environment escapes nothing, and the Python README says what to set for Flask. `packages/python/tests/test_setup.py` covers it. If you keep a persistent Jinja bytecode cache, clear it once.
+- Breaking for a template that doesn't escape: an HTML prop built there (a dialog's `actions`) is now escaped; wrap it in `Markup(...)`, or let the template escape.
+- Release: the publish job installs PyYAML, which `npm run verify` needs; every release would have failed before `npm publish`. CI and release install the Python tools from hashed requirement files in `.github/python/` (the wheel is built without isolation, so its backend, hatchling, is hashed too), and Dependabot keeps them current.
+- The docs site's CSP no longer allows inline styles (`style-src 'self'`). Swatches get their color through the CSSOM, the theme maker uses a constructed stylesheet. The site check now opens every compare page and records CSP violations in every frame, so a style attribute anywhere on the site fails CI (axe's own measuring styles don't count).
+- The docs site deploys only after CI passed on main, and only the commit that is still the tip of main.
+- `check-registry`: the source checks (HTML sinks, style attributes, unsafe links, div handlers, tabindex, alt) also scan the Jinja macros and the behaviors, and `|safe` and `Markup(` count as HTML sinks. Only comments that start a line are skipped, so a "/*" in a string can't hide code. The export and anatomy checks match whole names, not substrings; an anatomy part only for scripts says `"hook": true`. A rule without a `sources` key fails.
+- Gherkin: steps match accessible names whole ("Save" no longer passes for "Save draft"), while "there is no X named" still fails on any name that contains the text; the FilterChips and HoldButton scenarios now name their buttons in full. `Rule:` blocks and `Scenario Outline` fail loudly instead of not running.
+- `forced-colors.test.js` runs for Jinja too.
+- Registry: Accessibility says what axe really covers (four integrations, every theme); the HoldButton keyboard rule no longer cites a source that doesn't state it; `wcag-focus` merged into `wcag-focus-visible` (the id `wcag-focus` is gone from `graph.json`).
+- Docs: GUIDELINES names the checks that really enforce Strict CSP, Motion and Forced colors; AGENTS.md, README and START.md say four integrations, every theme and the Node versions CI really runs.
+
+## 0.34.0
+
+Typed design tokens (closes #123).
+
+- `tokens/tokens.json` gives every token a `$type` (on the group, or on the token in the mixed groups icon and motion), as the Design Tokens Format Module 2025.10 defines them: color, dimension, fontFamily, fontWeight, duration, cubicBezier, number.
+- `npm run docs` writes `packages/core/design/<theme>/light.tokens.json` and `dark.tokens.json`: one valid 2025.10 file per theme and scheme, with colors as sRGB objects (hex fallback, alpha where the theme has one), sizes and durations as value and unit, and the custom property each token becomes in `$extensions`. Style Dictionary, Terrazzo or a Figma variables import can read them. The Python wheel ships them next to DESIGN.md.
+- Left out and named in each file's description: `icon-size` (1.25em; the format allows only px and rem) and colors a theme sets to `transparent`.
+- `tests/dtcg.test.js` validates every file against the format's rules, checks that only those tokens are left out, and fails when a checked-in file is out of date.
 
 ## 0.32.0
 
@@ -119,7 +234,7 @@ Range slider (closes #60).
 
 Stepper (closes #59).
 
-- `Stepper`: where you are in a wizard. A count line in words ("Step 2 of 4: Payment"), then the steps as an ordered list; done steps get a check mark, say "(done)" and can link back, the current one has `aria-current="step"` and a filled mark, upcoming steps are never links. In compact windows only the marks and the current name stay; the count line says the rest. Rules after Nielsen Norman Group's wizard guidelines and the Lexikon entry.
+- `Stepper`: where you are in a wizard. A count line in words ("Step 2 of 4: Payment"), then the steps as an ordered list; done steps get a check mark, say "(done)" and can link back, the current one has `aria-current="step"` and a filled mark, upcoming steps are never links. In compact windows only the marks and the current name stay; the count line says the rest. Rules after Nielsen Norman Group's wizard guidelines.
 
 ## 0.23.0
 
@@ -172,7 +287,7 @@ First building blocks so that unsaid can be built from joinery (closes #64, #66,
 
 ## 0.18.0
 
-Drawer, Popover and Badge, from the Lexikon backlog (#31; closes #56, #57, #58).
+Drawer, Popover and Badge, from the component backlog (#31; closes #56, #57, #58).
 
 - `Drawer`: a modal navigation drawer on `<dialog>`, sliding in from the inline start edge (from the right in right-to-left pages). Close button, Escape and a click beside it (`closedby="any"`) close it; focus goes back to the menu button. The hamburger-menu pattern now constrains it: the top destinations stay visible.
 - `Popover`: a button and a layer on the native Popover API (`popover="auto"`, `popovertarget`). Light dismiss, top layer and focus return come from the browser; with CSS anchor positioning it opens below its button and flips. `open` lets the app open it, `close` reports every close. `behaviors/popover.js`.
@@ -226,7 +341,7 @@ On npm: `@codecaros/joinery-core`, `@codecaros/joinery-react`, `@codecaros/joine
 - ConsentBanner: Reject all and Accept all as equal buttons of the same width on the first layer, Choose for one unchecked box per purpose, a link to the privacy policy. It sits in the page, not over it. Reports the ids agreed to.
 - Pattern Dark patterns: what joinery never builds (unequal choices, harder cancelling, false urgency, confirmshaming, pre-ticked boxes), with a check against confirmshaming labels.
 - Pattern Carousel: joinery offers none; the rules for when one is required (no auto-advance on phones, a pause, at most five slides, position shown).
-- Disclosure: accordion rules from the Lexikon (when to group, several open by default, never hide essentials).
+- Disclosure: accordion rules after Nielsen Norman Group (when to group, several open by default, never hide essentials).
 
 ## 0.11.0
 
@@ -250,14 +365,14 @@ Security, after the OWASP Top 10:2025.
 - BottomBar: three to five destinations at the bottom of compact windows, sticky, padded by the bottom safe area, with full-height touch targets and two signals on the current item. The small-window half of the navigation rail pattern.
 - Breadcrumbs: the path from home to the current page, which is text with `aria-current`, never a link. Separators come from CSS with empty alternative text. In compact windows only the parent and the current page stay, and the link is a full touch target.
 - `layout.css`: `.jn-compact-only` and `.jn-wide-only` to show BottomBar or NavRail by window size.
-- Patterns Hamburger menu, Mega menu and Footer, after the Nielsen Norman Group studies in the Lexikon.
+- Patterns Hamburger menu, Mega menu and Footer, after the Nielsen Norman Group studies.
 - Test harness: steps to set the window width and to measure target height; the current page as text.
 
 ## 0.8.0
 
 - Foundation Elevation and surfaces: new tokens `--jn-color-raised` (lighter than paper in dark mode, after Material's elevation overlay) and `--jn-color-edge` (semi-transparent border). Dialog, BottomSheet and CommandMenu sit on the raised surface with an alpha edge. CommandMenu's options get concentric corners. `.jn-scroll-fade` (in `surfaces.css`) fades a scroll area only on the side with more to scroll, via a scroll-driven mask; the CommandMenu list uses it.
 - Foundation Layout and viewport: window sizes compact, medium and expanded (600px, 840px), bottom bar versus NavRail, svh and dvh instead of vh (new check), safe-area insets, `overscroll-behavior: contain` in Dialog and the CommandMenu list.
-- Typography: type sizes are rem now, so they follow the reader's font size; headings `text-wrap: balance`, paragraphs `pretty`; `.jn-prose` keeps running text to 65 characters; rules for zoom and text spacing (WCAG 1.4.4, 1.4.12, 1.4.8); tabular figures cite the Lexikon.
+- Typography: type sizes are rem now, so they follow the reader's font size; headings `text-wrap: balance`, paragraphs `pretty`; `.jn-prose` keeps running text to 65 characters; rules for zoom and text spacing (WCAG 1.4.4, 1.4.12, 1.4.8); tabular figures cite MDN.
 - Foundation Icons: `.jn-icon` (in `icons.css`), size in em, stroke 1.5px next to regular text and 2px next to bold text and on the current NavRail item. New tokens `--jn-icon-size`, `--jn-icon-stroke`, `--jn-icon-stroke-bold`.
 - Checks: concentric radii derived from tokens pass the squircle check; gradients in masks are not gradient backgrounds.
 
@@ -286,7 +401,7 @@ Security, after the OWASP Top 10:2025.
 
 ## 0.4.0
 
-- Motion foundation, after nine Lexikon entries: Button, HoldButton and SegmentedControl scale to 0.97 while pressed; Dialog appears from 0.97 with a fade (`@starting-style`) and fades out; ProgressLine fills with `translate` instead of `width`; Disclosure grows to height auto where `interpolate-size` works. New tokens `--jn-motion-press` and `--jn-motion-enter`.
+- Motion foundation, after web.dev, Chrome for Developers, MDN and practitioners' notes: Button, HoldButton and SegmentedControl scale to 0.97 while pressed; Dialog appears from 0.97 with a fade (`@starting-style`) and fades out; ProgressLine fills with `translate` instead of `width`; Disclosure grows to height auto where `interpolate-size` works. New tokens `--jn-motion-press` and `--jn-motion-enter`.
 - New behaviors: `theme.js` (`setTheme()`, theme changes in one frame with transitions off) and `view.js` (`changeView()`, view transitions with forward and back slides from `css/motion.css`, instant without the API or under reduced motion). The gallery uses `setTheme()`.
 - New foundation Keyboard and access: keyboard-only use, reading order, alt texts, shortcut hints. `behaviors/shortcut.js` formats and matches shortcuts written with Mod (Command on Apple, Ctrl elsewhere); `.jn-kbd` shows them.
 - Checks now run over the framework code and the examples too, not only the CSS: layout transitions, scale from 0, keyframes for state changes, motion without a reduced-motion branch, click handlers on div or span, pointer events without key events, positive tabindex, images without alt, `outline: none`.
@@ -294,7 +409,7 @@ Security, after the OWASP Top 10:2025.
 
 ## 0.3.0
 
-- New foundation Anti-patterns: the 20 AI design slop indicators from the Lexikon, each marked never or limited with a reason. Nine of them are checked in the CSS and one in the examples by `npm run check`, like a lint rule.
+- New foundation Anti-patterns: the 20 AI design slop indicators (an opinion list), each marked never or limited with a reason. Nine of them are checked in the CSS and one in the examples by `npm run check`, like a lint rule.
 - StatusTag is in normal case instead of capitals; StatTile has no box and no negative letter spacing.
 
 ## 0.2.0

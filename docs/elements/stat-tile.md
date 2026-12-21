@@ -2,7 +2,7 @@
 
 # StatTile
 
-Component · stable · id `stat-tile`
+Component · [stable](../README.md#status) · id `stat-tile`
 
 One number with its label and a comparison, without a box around it. Only the outlier is flagged.
 
@@ -13,6 +13,20 @@ Dashboards and summaries, for numbers that change a decision.
 ## When not to use
 
 Numbers nobody acts on: leave the tile out.
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Flagged
+
+```json
+{"props":{"label":"Failed jobs","value":"12","compare":"3 last week","flag":true}}
+```
+
+```html
+<div class="jn-stat jn-stat--flag"><p class="jn-stat__label">Failed jobs</p><p class="jn-stat__value">12</p><p class="jn-stat__compare">3 last week</p><p class="jn-sr">Needs attention</p></div>
+```
 
 ## Import
 
@@ -26,15 +40,6 @@ Numbers nobody acts on: leave the tile out.
 
 Source files: [react](../../packages/react/src/StatTile.jsx), [vue](../../packages/vue/src/StatTile.vue), [svelte](../../packages/svelte/src/StatTile.svelte), [components/stat-tile.css](../../packages/core/css/components/stat-tile.css).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-stat` | The tile. |
-| `.jn-stat__label` | What is counted. |
-| `.jn-stat__value` | The number, large, tabular figures. |
-| `.jn-stat__compare` | Compared with what: last week, the goal, the average. |
-
 ## Props
 
 | Name | Type | Default | Description |
@@ -42,7 +47,10 @@ Source files: [react](../../packages/react/src/StatTile.jsx), [vue](../../packag
 | label | `string` |  | What is counted. |
 | value | `string | number` |  | Formatted number. |
 | compare | `string` |  | Required: the comparison. |
-| flag | `boolean` | `false` | Marks the one tile that needs attention. |
+| flag | `boolean` | `false` | Marks the one tile that needs attention: a line for the eye and flagLabel for screen readers. |
+| flagLabel | `string` | `"Needs attention"` | What a flagged tile says to screen readers, after the comparison (WCAG 1.3.1: the flag is not only a line). |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-stat`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## State
 
@@ -62,7 +70,31 @@ What a screen reader announces for each example: [screen-reader/stat-tile.md](..
 
 - Every number with a comparison; drop tiles that change no decision. ([lead-dashboard](#source-lead-dashboard))
 - Color only the outlier. ([lead-dashboard](#source-lead-dashboard))
-- No border or box around the tile. ([lexikon-ai-slop](#source-lexikon-ai-slop))
+- No border or box around the tile. ([ai-slop-list](#source-ai-slop-list))
+
+## Behavior
+
+Written in Gherkin in [stat-tile.feature](../../registry/components/stat-tile.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component, and against the Jinja HTML wired by `behaviors/enhance.js`.
+
+```gherkin
+Feature: StatTile
+  Read in order, the tile says what is counted, the number, and what it is compared with. A flagged
+  tile also says so in words, not only with its line.
+
+  Scenario: Label, value and comparison read in order
+    Given the StatTile with:
+      """
+      { "props": { "label": "Failed jobs", "value": "12", "compare": "3 last week", "flag": true } }
+      """
+    Then the text reads "Failed jobs 12 3 last week Needs attention"
+
+  Scenario: An unflagged tile says nothing more
+    Given the StatTile with:
+      """
+      { "props": { "label": "Jobs", "value": "140", "compare": "128 last week" } }
+      """
+    Then the text reads "Jobs 140 128 last week"
+```
 
 ## Relations
 
@@ -73,6 +105,15 @@ What a screen reader announces for each example: [screen-reader/stat-tile.md](..
 - uses foundation [Sizing](sizing.md) via `--jn-size-line`
 - uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-2`
 - uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-text-xl`, `--jn-weight-heavy`, `--jn-leading-tight`
+
+## Anatomy
+
+| Part | Role |
+|---|---|
+| `.jn-stat` | The tile. |
+| `.jn-stat__label` | What is counted. |
+| `.jn-stat__value` | The number, large, tabular figures. |
+| `.jn-stat__compare` | Compared with what: last week, the goal, the average. |
 
 ## Tokens
 
@@ -88,37 +129,7 @@ What a screen reader announces for each example: [screen-reader/stat-tile.md](..
 | `--jn-size-line` | `4px` |
 | `--jn-color-marker` | plain #ffe14d / #ffe14d, blue #a8dadc / #a8dadc, contrast #00e5ff / #00e5ff, csv #fca311 / #fca311, pencil #ffc9bd / #ffc9bd |
 
-## Behavior
-
-Written in Gherkin in [stat-tile.feature](../../registry/components/stat-tile.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component, and against the Jinja HTML wired by `behaviors/enhance.js`.
-
-```gherkin
-Feature: StatTile
-  Read in order, the tile says what is counted, the number, and what it is compared with.
-
-  Scenario: Label, value and comparison read in order
-    Given the StatTile with:
-      """
-      { "props": { "label": "Failed jobs", "value": "12", "compare": "3 last week", "flag": true } }
-      """
-    Then the text reads "Failed jobs 12 3 last week"
-```
-
-## Examples
-
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
-
-### Flagged
-
-```json
-{"props":{"label":"Failed jobs","value":"12","compare":"3 last week","flag":true}}
-```
-
-```html
-<div class="jn-stat jn-stat--flag"><p class="jn-stat__label">Failed jobs</p><p class="jn-stat__value">12</p><p class="jn-stat__compare">3 last week</p></div>
-```
-
 ## Sources
 
 - <a id="source-lead-dashboard"></a>**lead-dashboard** (lead): [Video: dashboard rules (every number with a comparison, color only the outlier)](https://vm.tiktok.com/YGWnmT5Q6/)
-- <a id="source-lexikon-ai-slop"></a>**lexikon-ai-slop** (lexikon): [Lexikon entry KI-Design-Slop - 20 Erkennungsmerkmale (an opinion list from a screenshot, author unknown; it names the indicators without reasons)](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/KI-Design-Slop%20-%2020%20Erkennungsmerkmale.md)
+- <a id="source-ai-slop-list"></a>**ai-slop-list** (lead): "20 AI Design Slop Indicators (in under 30 seconds)": an opinion list shared as an image, author unknown, no reasons given

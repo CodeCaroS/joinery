@@ -44,6 +44,7 @@
       "role": "The caller's tools (children / default slot), at the end of the line."
     }
   ],
+  "attributes": "jn-appbar",
   "props": [
     {
       "name": "title",

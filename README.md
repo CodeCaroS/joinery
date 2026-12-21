@@ -10,7 +10,7 @@ A design system you can come back to: every element, every rule and every relati
 
 | Layer | Where | What |
 |---|---|---|
-| Tokens | [`tokens/tokens.json`](tokens/tokens.json) | Spacing, type, sizes, motion; the color meanings. Themes (colors and font, light and dark) in [`tokens/themes/`](tokens/themes/): plain, blue, contrast, csv, pencil, and your own ([THEMES.md](THEMES.md)). Built into [`tokens.css`](packages/core/css/tokens.css). |
+| Tokens | [`tokens/tokens.json`](tokens/tokens.json) | Spacing, type, sizes, motion; the color meanings. Themes (colors and font, light and dark) in [`tokens/themes/`](tokens/themes/): plain, blue, contrast, csv, pencil, and your own ([THEMES.md](THEMES.md)). Built into [`tokens.css`](packages/core/css/tokens.css), and exported per theme and scheme as Design Tokens Format Module 2025.10 files (`packages/core/design/<theme>/<scheme>.tokens.json`) for token tools. |
 | CSS | [`packages/core/css/`](packages/core/css/) | One stylesheet per component. All four integrations use the same classes, so the look lives in one place. |
 | Behaviors | [`packages/core/behaviors/`](packages/core/behaviors/) | Framework-free logic shared by the wrappers, e.g. the hold-to-confirm state machine, the instant theme switch, view transitions and keyboard shortcuts. |
 | Components | [`packages/react`](packages/react/src/), [`packages/vue`](packages/vue/src/), [`packages/svelte`](packages/svelte/src/), [`packages/python`](packages/python/) | Thin wrappers that render the same HTML; Jinja macros plus `behaviors/auto.js` for server-rendered pages. |
@@ -24,7 +24,7 @@ A design system you can come back to: every element, every rule and every relati
 <!-- elements:start -->
 **Foundations (15):** Accessibility, Anti-patterns, Base, Color, Elevation and surfaces, Focus, Icons, Keyboard and access, Layout and viewport, Motion, Radius, Security, Sizing, Space, Typography.
 
-**Components (50):** ActiveFilters, AppBar, Badge, BottomBar, BottomSheet, Breadcrumbs, Button, Card, Checkbox, CodeBlock, Combobox, CommandMenu, ConfirmDialog, ConsentBanner, CopyButton, Dialog, Disclosure, Drawer, EmptyState, FileUpload, FilterBar, FilterChips, HoldButton, ListGroup, ListRow, ListSummary, LoadMore, Mark, Menu, NavRail, Pagination, Popover, ProgressLine, RangeSlider, SegmentedControl, Select, Skeleton, SkipLink, StatTile, StatusMessage, StatusTag, Stepper, Table, TextField, ThemeSwitch, Timeline, Toast, ToggleSwitch, Tooltip, UndoToast.
+**Components (53):** ActiveFilters, AppBar, Badge, BottomBar, BottomSheet, Breadcrumbs, Button, Card, Checkbox, CodeBlock, Combobox, CommandMenu, ConfirmDialog, ConsentBanner, CopyButton, Dialog, Disclosure, Drawer, EmptyState, ErrorSummary, FileUpload, FilterBar, FilterChips, HoldButton, ListGroup, ListRow, ListSummary, LoadMore, Mark, Menu, NavRail, Pagination, Popover, ProgressLine, RadioGroup, RangeSlider, SegmentedControl, Select, Skeleton, SkipLink, StatTile, StatusMessage, StatusTag, Stepper, Table, Tabs, TextField, ThemeSwitch, Timeline, Toast, ToggleSwitch, Tooltip, UndoToast.
 
 **Patterns (15):** Carousel, Dark patterns, Date input, Footer, Forms, Hamburger menu, Hold to confirm, Instant feedback, Long lists, Mega menu, Navigation rail, One primary action, Optimistic updates, Thumb zone, Undo instead of asking.
 
@@ -39,17 +39,17 @@ Example, from [docs/elements/hold-button.md](docs/elements/hold-button.md): Hold
 
 ## Where the rules come from
 
-Every rule names its sources, and every source has a kind: **standard** (WCAG), **docs** (WAI-ARIA practices, MDN, Material), **lexikon** (entries in CodeCaroS/lexikon, checked against primary sources), **product** (the shipped unsaid UI) or **lead** (a short video that pointed at an idea and was not verified). A rule without a source is shown as *own assessment*. The full list is at the end of [docs/README.md](docs/README.md).
+Every rule names its sources, and every source has a kind: **standard** (WCAG), **docs** (WAI-ARIA practices, MDN, Material), **article** (a practitioner's article or a summary of other sources), **product** (the shipped unsaid UI) or **lead** (a short video or image that pointed at an idea and was not verified). A rule without a source is shown as *own assessment*. The full list is at the end of [docs/README.md](docs/README.md).
 
 ## How it stays true
 
 `npm run verify` runs everything CI runs, including the docs site check:
 
-- **Registry check** ([`scripts/check-registry.mjs`](scripts/check-registry.mjs)): ids, kinds, relation targets and sources exist; every component has CSS, all three implementations, examples and a feature file; every CSS class is documented in the anatomy and every anatomy part has CSS; every token used exists; relations aren't declared twice; no CSS uses an anti-pattern (italics, all caps, negative letter spacing, gradients, serif faces, monospace outside CodeBlock, radii outside the tokens); motion stays on transform and opacity with a reduced-motion branch; the framework code has no click handlers on div or span, no pointer events without key events, no positive tabindex and no image without alt; example titles end without a period. Each check lives in the `checks` list of its foundation.
+- **Registry check** ([`scripts/check-registry.mjs`](scripts/check-registry.mjs)): ids, kinds, relation targets and sources exist; every component has CSS, all three implementations, examples and a feature file; every CSS class is documented in the anatomy and every anatomy part has CSS (unless marked `hook`); every rule names its sources (or `[]` for own assessment); every token used exists; relations aren't declared twice; no CSS uses an anti-pattern (italics, all caps, negative letter spacing, gradients, serif faces, monospace outside CodeBlock, radii outside the tokens); motion stays on transform and opacity with a reduced-motion branch; the framework code, the Jinja macros and the behaviors have no HTML sinks, no click handlers on div or span, no pointer events without key events, no positive tabindex and no image without alt; example titles end without a period. Each check lives in the `checks` list of its foundation.
 - **Parity test** ([`tests/parity.test.js`](tests/parity.test.js)): every example is rendered on the server by React, Vue, Svelte and Jinja and must match the documented HTML exactly.
 - **Contrast test** ([`tests/contrast.test.js`](tests/contrast.test.js)): text pairs reach 4.5:1 and component edges 3:1, in every theme and both schemes, and for themes made from any accent.
 - **Behavior scenarios** ([`tests/behavior/`](tests/behavior/)): every Gherkin scenario runs in a real Chromium against the React, Vue, Svelte and Jinja component, with real clicks, keys and the native dialog. Steps speak in roles and accessible names, so a scenario also checks what a screen reader gets.
-- **Accessibility** ([`tests/behavior/a11y.test.js`](tests/behavior/a11y.test.js), [`forced-colors.test.js`](tests/behavior/forced-colors.test.js)): axe-core (WCAG 2.2 AA) over every example in all four integrations and four looks, reflow at 320 px and 200% text, focus not obscured, Windows high contrast.
+- **Accessibility** ([`tests/behavior/a11y.test.js`](tests/behavior/a11y.test.js), [`forced-colors.test.js`](tests/behavior/forced-colors.test.js)): axe-core (WCAG 2.2 AA) over every example in all four integrations and every built-in theme, reflow at 320 px and 200% text, focus not obscured, Windows high contrast.
 - **Unit test** ([`tests/hold.test.js`](tests/hold.test.js)): the hold-to-confirm state machine.
 - **Screen readers** ([`tests/behavior/screen-reader.test.js`](tests/behavior/screen-reader.test.js), [`tests/screen-readers/`](tests/screen-readers/)): Guidepup's virtual screen reader reads every example in all four integrations; they must announce the same and name every control, and the transcripts are in [`docs/screen-reader/`](docs/screen-reader/) and on each docs page. NVDA (Windows) and VoiceOver (macOS) read the key examples in a separate workflow and upload what they said.
 - **Docs site** ([`tests/site/check.mjs`](tests/site/check.mjs)): builds the site and runs axe-core on every page and preview, checks links and skip links, and fails on console errors (a CSP violation shows up there).
@@ -72,7 +72,7 @@ npm run verify      # tokens, registry check, docs, tests, docs site
 open docs/gallery.html
 ```
 
-Changes go through issues and pull requests (`Closes #n`). [GUIDELINES.md](GUIDELINES.md) sets the binding quality criteria (Must, Should, May) and how each one is checked; [AGENTS.md](AGENTS.md) describes the steps for adding an element. Both apply to people too.
+Changes go through issues and pull requests (`Closes #n`); [CONTRIBUTING.md](CONTRIBUTING.md) has the setup and the steps. [GUIDELINES.md](GUIDELINES.md) sets the binding quality criteria (Must, Should, May) and how each one is checked; [AGENTS.md](AGENTS.md) describes the steps for adding an element. Both apply to people too.
 
 ## License
 

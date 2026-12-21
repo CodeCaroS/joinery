@@ -26,6 +26,7 @@
       "role": "<div popover=\"auto\">, in the top layer while open. Has no role of its own: give its content one."
     }
   ],
+  "attributes": "jn-popover",
   "props": [
     {
       "name": "id",
@@ -75,14 +76,12 @@
     {
       "text": "Use the native popover attribute and a popovertarget button; auto popovers close on Escape and on a click beside them.",
       "sources": [
-        "lexikon-popover",
         "mdn-popover-api"
       ]
     },
     {
       "text": "popover gives no role: the content brings its own.",
       "sources": [
-        "lexikon-popover",
         "mdn-popover-api"
       ]
     },
@@ -96,7 +95,7 @@
     {
       "text": "For menus and small forms where the page stays usable, never for a decision that must be made.",
       "sources": [
-        "lexikon-popover"
+        "mdn-popover-api"
       ]
     }
   ],

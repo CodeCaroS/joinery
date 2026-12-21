@@ -19,5 +19,6 @@ Read from start to end with Guidepup's virtual screen reader, in React, Vue, Sve
 1. option, Open queue, not selected, key shortcuts Control+1, position 2, set size 3
 1. option, Switch theme, not selected, position 3, set size 3
 1. end of listbox, Commands, orientated vertically
+1. status
 1. end of dialog, Commands
 1. end of document

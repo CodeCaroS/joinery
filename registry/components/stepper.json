@@ -44,6 +44,7 @@
       "role": "\" (done)\" after the name of a done step."
     }
   ],
+  "attributes": "jn-stepper",
   "props": [
     {
       "name": "steps",
@@ -66,13 +67,13 @@
       "name": "countText",
       "type": "string",
       "default": "\"Step {n} of {total}\"",
-      "description": "The count line; {n} and {total} are filled in, the current step's name follows."
+      "description": "The count line; {n} and {total} are filled in, the current step's name follows. Jinja's old name `count_text` still works and is deprecated."
     },
     {
       "name": "doneLabel",
       "type": "string",
       "default": "\"done\"",
-      "description": "Read after the name of each done step."
+      "description": "Read after the name of each done step. Jinja's old name `done_label` still works and is deprecated."
     }
   ],
   "states": [
@@ -91,15 +92,13 @@
     {
       "text": "Show the steps and highlight the current one, in a fixed order.",
       "sources": [
-        "nng-wizards",
-        "lexikon-stepper"
+        "nng-wizards"
       ]
     },
     {
       "text": "Use a stepper for newcomers and rare flows, not for tasks people repeat.",
       "sources": [
-        "nng-wizards",
-        "lexikon-stepper"
+        "nng-wizards"
       ]
     },
     {

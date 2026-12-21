@@ -3,7 +3,7 @@
 {%- macro CopyButton(value, texts=none, variant="secondary", size="medium", class_=none) -%}
 {%- set t = {"label": "Copy", "copied": "Copied", "failed": "Could not copy. Select the text and press Ctrl+C."} -%}
 {%- if texts %}{% set t = dict(t, **texts) %}{% endif -%}
-<span{{ jn_attrs(kwargs, {"class": jn_cx("jn-copy", class_), "data-copied": texts.copied if texts else none, "data-failed": texts.failed if texts else none}) }}>
+<span{{ jn_attrs(kwargs, {"class": jn_cx("jn-copy", class_), "data-copied": texts.get("copied") if texts else none, "data-failed": texts.get("failed") if texts else none}) }}>
 <button type="button" class="{{ jn_cx('jn-button', 'jn-button--' ~ variant, 'jn-button--small' if size == 'small' else none, 'jn-copy__button') }}" data-value="{{ value }}"><span class="jn-button__label">{{ caller() if caller else t.label }}</span></button>
 <span class="jn-copy__status" role="status"></span>
 </span>

@@ -32,6 +32,7 @@
       "role": "Link to the whole group, with the count: \"Show all 24\"."
     }
   ],
+  "attributes": "jn-group",
   "props": [
     {
       "name": "title",
@@ -86,14 +87,13 @@
     {
       "text": "Show counts in tabular figures, so they don't jump as they change.",
       "sources": [
-        "lexikon-tabular-numbers",
         "mdn-font-variant-numeric"
       ]
     },
     {
       "text": "When only part of a group is shown, say how many there are in the link to the rest.",
       "sources": [
-        "wcag-headings-labels"
+        "wcag-link-purpose"
       ]
     }
   ],

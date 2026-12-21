@@ -21,10 +21,14 @@
 .jn-command__option[aria-selected="true"] {
   background: var(--jn-color-soft); box-shadow: inset var(--jn-size-line) 0 var(--jn-color-accent);
 }
-.jn-command__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jn-command__label { min-width: 0; overflow-wrap: anywhere; }
+.jn-command__option .jn-kbd { flex: none; } /* wraps: a cut label could not be read */
 .jn-command__empty { margin: 0; padding: var(--jn-space-4); color: var(--jn-color-quiet); }
+.jn-command__empty:empty { padding: 0; }
 .jn-command__footer {
   display: flex; justify-content: flex-end; align-items: center; gap: var(--jn-space-2);
   margin: 0; padding: var(--jn-space-2) var(--jn-space-4);
   border-top: 1px solid var(--jn-color-line); font-size: var(--jn-text-s); color: var(--jn-color-quiet);
 }
+/* Right to left: the edge sits on the right. */
+.jn-command__option[aria-selected="true"]:dir(rtl) { box-shadow: inset calc(var(--jn-size-line) * -1) 0 var(--jn-color-accent); }

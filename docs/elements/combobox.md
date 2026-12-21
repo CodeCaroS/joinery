@@ -2,7 +2,7 @@
 
 # Combobox
 
-Component · stable · id `combobox`
+Component · [stable](../README.md#status) · id `combobox`
 
 A text field that filters a list of options as you type (APG combobox with a listbox popup). One choice or several as chips, a status line with the number of results, and options the app loads itself.
 
@@ -13,6 +13,40 @@ Choosing from many options people know by name (countries, people, tags), or fro
 ## When not to use
 
 A few known options (Select, a native select, or SegmentedControl); free text (TextField); running commands (CommandMenu); actions on a thing (Menu).
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### One choice
+
+```json
+{"props":{"id":"country","label":"Country","options":[{"value":"at","label":"Austria"},{"value":"be","label":"Belgium"},{"value":"dk","label":"Denmark"},{"value":"fr","label":"France"},{"value":"de","label":"Germany"},{"value":"nl","label":"Netherlands"},{"value":"ch","label":"Switzerland"}],"hint":"Type to search."}}
+```
+
+```html
+<div class="jn-field jn-combobox" data-value=""><label class="jn-field__label" id="country-label" for="country">Country</label><div class="jn-combobox__box"><input id="country" class="jn-field__control jn-combobox__input" type="text" role="combobox" aria-expanded="false" aria-controls="country-list" aria-autocomplete="list" autoComplete="off" aria-describedby="country-hint" value=""/><div class="jn-combobox__popup" hidden=""><ul id="country-list" class="jn-combobox__list" role="listbox" aria-labelledby="country-label"><li id="country-opt-0" class="jn-combobox__option" role="option" data-value="at" aria-selected="false">Austria</li><li id="country-opt-1" class="jn-combobox__option" role="option" data-value="be" aria-selected="false">Belgium</li><li id="country-opt-2" class="jn-combobox__option" role="option" data-value="dk" aria-selected="false">Denmark</li><li id="country-opt-3" class="jn-combobox__option" role="option" data-value="fr" aria-selected="false">France</li><li id="country-opt-4" class="jn-combobox__option" role="option" data-value="de" aria-selected="false">Germany</li><li id="country-opt-5" class="jn-combobox__option" role="option" data-value="nl" aria-selected="false">Netherlands</li><li id="country-opt-6" class="jn-combobox__option" role="option" data-value="ch" aria-selected="false">Switzerland</li></ul><p class="jn-combobox__note" aria-hidden="true" hidden=""></p></div></div><p class="jn-combobox__status jn-sr" role="status"></p><p class="jn-field__hint" id="country-hint">Type to search.</p></div>
+```
+
+### Several choices as chips
+
+```json
+{"props":{"id":"topics","label":"Topics","multiple":true,"options":[{"value":"design","label":"Design"},{"value":"a11y","label":"Accessibility"},{"value":"code","label":"Code"},{"value":"motion","label":"Motion"}],"value":["design","a11y"]}}
+```
+
+```html
+<div class="jn-field jn-combobox" data-multiple=""><label class="jn-field__label" id="topics-label" for="topics">Topics</label><ul class="jn-combobox__chosen" aria-labelledby="topics-label"><li><button type="button" class="jn-combobox__chip" data-value="design" aria-label="Remove Design">Design<span class="jn-combobox__x" aria-hidden="true"></span></button></li><li><button type="button" class="jn-combobox__chip" data-value="a11y" aria-label="Remove Accessibility">Accessibility<span class="jn-combobox__x" aria-hidden="true"></span></button></li></ul><div class="jn-combobox__box"><input id="topics" class="jn-field__control jn-combobox__input" type="text" role="combobox" aria-expanded="false" aria-controls="topics-list" aria-autocomplete="list" autoComplete="off" value=""/><div class="jn-combobox__popup" hidden=""><ul id="topics-list" class="jn-combobox__list" role="listbox" aria-labelledby="topics-label" aria-multiselectable="true"><li id="topics-opt-0" class="jn-combobox__option" role="option" data-value="design" aria-selected="true">Design</li><li id="topics-opt-1" class="jn-combobox__option" role="option" data-value="a11y" aria-selected="true">Accessibility</li><li id="topics-opt-2" class="jn-combobox__option" role="option" data-value="code" aria-selected="false">Code</li><li id="topics-opt-3" class="jn-combobox__option" role="option" data-value="motion" aria-selected="false">Motion</li></ul><p class="jn-combobox__note" aria-hidden="true" hidden=""></p></div></div><p class="jn-combobox__status jn-sr" role="status"></p></div>
+```
+
+### Results the app loads
+
+```json
+{"props":{"id":"person","label":"Person","filter":false,"loading":true,"options":[]}}
+```
+
+```html
+<div class="jn-field jn-combobox" data-value="" data-filter="off"><label class="jn-field__label" id="person-label" for="person">Person</label><div class="jn-combobox__box"><input id="person" class="jn-field__control jn-combobox__input" type="text" role="combobox" aria-expanded="false" aria-controls="person-list" aria-autocomplete="list" autoComplete="off" value=""/><div class="jn-combobox__popup" hidden=""><ul id="person-list" class="jn-combobox__list" role="listbox" aria-labelledby="person-label" aria-busy="true"></ul><p class="jn-combobox__note" aria-hidden="true" hidden=""></p></div></div><p class="jn-combobox__status jn-sr" role="status"></p></div>
+```
 
 ## Import
 
@@ -25,22 +59,6 @@ A few known options (Select, a native select, or SegmentedControl); free text (T
 | CSS | `@codecaros/joinery-core/css/components/text-field.css`, `@codecaros/joinery-core/css/components/combobox.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/Combobox.jsx), [vue](../../packages/vue/src/Combobox.vue), [svelte](../../packages/svelte/src/Combobox.svelte), [components/text-field.css](../../packages/core/css/components/text-field.css), [components/combobox.css](../../packages/core/css/components/combobox.css), [behavior](../../packages/core/behaviors/combobox.js).
-
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-combobox` | The field (jn-field) with data-value, or data-multiple for several choices. |
-| `.jn-combobox__chosen` | Several choices: the chosen values as a list named by the label. |
-| `.jn-combobox__chip` | A chosen value; a button that removes it ("Remove Design"). |
-| `.jn-combobox__x` | The chip's cross, hidden from screen readers. |
-| `.jn-combobox__box` | Holds the field and its list, so the list sits right below the field. |
-| `.jn-combobox__input` | <input role=combobox> with aria-expanded, aria-controls, aria-autocomplete=list and aria-activedescendant. |
-| `.jn-combobox__popup` | The open list and its note; hidden while closed. |
-| `.jn-combobox__list` | role=listbox named by the label; aria-multiselectable for several, aria-busy while loading. |
-| `.jn-combobox__option` | role=option; data-active on the active one, aria-selected on the active one (one choice) or the chosen ones (several). |
-| `.jn-combobox__note` | "No results" or "Loading…" in the list, hidden from screen readers (the status says it). |
-| `.jn-combobox__status` | role=status, only for screen readers: the number of results, no results, or loading. |
 
 ## Props
 
@@ -57,6 +75,8 @@ Source files: [react](../../packages/react/src/Combobox.jsx), [vue](../../packag
 | error | `string` |  | Error below the field; sets aria-invalid. |
 | placeholder | `string` |  | An example, never instead of the label. |
 | texts | `object` |  | { results: "{count} results", one, none, loading, remove: "Remove {label}", removed: "{label} removed" }. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-combobox__input`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
@@ -86,47 +106,7 @@ What a screen reader announces for each example: [screen-reader/combobox.md](../
 - An input with role=combobox, aria-expanded, aria-controls and aria-autocomplete=list; DOM focus stays on it and aria-activedescendant points at the active option. ([apg-combobox](#source-apg-combobox), [apg-combobox-autocomplete](#source-apg-combobox-autocomplete))
 - Down Arrow opens the listbox and moves into it, Alt+Down only opens it, Enter accepts the active option, Escape closes the list or clears the field. ([apg-combobox](#source-apg-combobox), [apg-combobox-autocomplete](#source-apg-combobox-autocomplete))
 - The number of results, "no results" and loading are status messages that reach screen readers without moving focus. ([wcag-status-messages](#source-wcag-status-messages))
-- For a few known options, keep the native select or visible choices; a combobox pays off with many options or typed search. ([lexikon-dropdown](#source-lexikon-dropdown))
-
-## Relations
-
-- extends [TextField](text-field.md): The same frame, label, hint and error.
-- is an alternative to [Select](select.md): Select for a few known options; Combobox when there are many or the app looks them up.
-- is an alternative to [FilterChips](filter-chips.md): FilterChips show every option at once; Combobox searches many and shows the chosen ones as chips.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-paper`, `--jn-color-ink`, `--jn-color-error`, `--jn-color-edge`, `--jn-color-raised`, `--jn-color-soft`, `--jn-color-accent`
-- uses foundation [Motion](motion.md) via `--jn-motion-slow`, `--jn-motion-ease`
-- uses foundation [Radius](radius.md) via `--jn-radius-m`, `--jn-radius-s`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-line`, `--jn-size-target-min`
-- uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-2`, `--jn-space-3`
-- uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-text-m`, `--jn-text-s`, `--jn-leading-tight`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-space-1` | `4px` |
-| `--jn-weight-bold` | `700` |
-| `--jn-size-target` | `44px` |
-| `--jn-space-2` | `8px` |
-| `--jn-space-3` | `16px` |
-| `--jn-text-m` | `1rem` |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
-| `--jn-radius-m` | `6px` |
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
-| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
-| `--jn-text-s` | `0.875rem` |
-| `--jn-motion-slow` | `400ms` |
-| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
-| `--jn-radius-s` | `3px` |
-| `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, pencil #24262b1f / #ecedf01f |
-| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2e3033, contrast #ffffff / #1f1f1f, csv #ffffff / #1f1f1f, pencil #ffffff / #2d2f34 |
-| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
-| `--jn-size-line` | `4px` |
-| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
-| `--jn-size-target-min` | `24px` |
-| `--jn-leading-tight` | `1.1` |
+- For a few known options, keep the native select or visible choices; a combobox pays off with many options or typed search. ([nng-dropdowns](#source-nng-dropdowns), [nng-checkboxes](#source-nng-checkboxes))
 
 ## Behavior
 
@@ -154,6 +134,21 @@ Feature: Combobox
     Then "change" is reported with "ch"
     And the combobox "Country" shows "Switzerland"
     And the list of options is closed
+
+  Scenario: Keys that belong to an input method pick and close nothing
+    Given the Combobox with:
+      """
+      { "props": { "id": "country", "label": "Country", "options": [ { "value": "at", "label": "Austria" }, { "value": "de", "label": "Germany" }, { "value": "ch", "label": "Switzerland" } ] } }
+      """
+    When I type "r" into the combobox "Country"
+    Then the option "Austria" is active
+    When I press Enter while an input method is composing
+    Then "change" is not reported
+    And the list of options is open
+    When I press Escape while an input method is composing
+    Then the list of options is open
+    When I press ArrowDown while an input method is composing
+    Then the option "Austria" is active
 
   Scenario: Arrows open the list and wrap; Escape closes it and keeps the choice
     Given the Combobox with:
@@ -241,45 +236,76 @@ Feature: Combobox
     And focus moves away
     Then "change" is reported with ""
     And the list of options is closed
+
+  Scenario: Extra attributes go to the input, the class to the field
+    Given the Combobox with:
+      """
+      { "props": { "id": "country", "label": "Country", "class": "wide", "name": "country", "aria-required": "true", "options": [ { "value": "at", "label": "Austria" } ] } }
+      """
+    Then the combobox "Country" has "aria-required" set to "true"
+    And the combobox "Country" has "name" set to "country"
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- extends [TextField](text-field.md): The same frame, label, hint and error.
+- is an alternative to [Select](select.md): Select for a few known options; Combobox when there are many or the app looks them up.
+- is an alternative to [FilterChips](filter-chips.md): FilterChips show every option at once; Combobox searches many and shows the chosen ones as chips.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-paper`, `--jn-color-ink`, `--jn-color-error`, `--jn-color-edge`, `--jn-color-raised`, `--jn-color-soft`, `--jn-color-accent`
+- uses foundation [Motion](motion.md) via `--jn-motion-slow`, `--jn-motion-ease`
+- uses foundation [Radius](radius.md) via `--jn-radius-m`, `--jn-radius-s`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-line`, `--jn-size-target-min`
+- uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-2`, `--jn-space-3`
+- uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-text-m`, `--jn-text-s`, `--jn-leading-tight`
 
-### One choice
+## Anatomy
 
-```json
-{"props":{"id":"country","label":"Country","options":[{"value":"at","label":"Austria"},{"value":"be","label":"Belgium"},{"value":"dk","label":"Denmark"},{"value":"fr","label":"France"},{"value":"de","label":"Germany"},{"value":"nl","label":"Netherlands"},{"value":"ch","label":"Switzerland"}],"hint":"Type to search."}}
-```
+| Part | Role |
+|---|---|
+| `.jn-combobox` | The field (jn-field) with data-value, or data-multiple for several choices. |
+| `.jn-combobox__chosen` | Several choices: the chosen values as a list named by the label. |
+| `.jn-combobox__chip` | A chosen value; a button that removes it ("Remove Design"). |
+| `.jn-combobox__x` | The chip's cross, hidden from screen readers. |
+| `.jn-combobox__box` | Holds the field and its list, so the list sits right below the field. |
+| `.jn-combobox__input` | <input role=combobox> with aria-expanded, aria-controls, aria-autocomplete=list and aria-activedescendant. Extra attributes (name, data-*, aria-*) go here; class goes on the field. |
+| `.jn-combobox__popup` | The open list and its note; hidden while closed. |
+| `.jn-combobox__list` | role=listbox named by the label; aria-multiselectable for several, aria-busy while loading. |
+| `.jn-combobox__option` | role=option; data-active on the active one, aria-selected on the active one (one choice) or the chosen ones (several). |
+| `.jn-combobox__note` | "No results" or "Loading…" in the list, hidden from screen readers (the status says it). |
+| `.jn-combobox__status` | role=status, only for screen readers: the number of results, no results, or loading. |
 
-```html
-<div class="jn-field jn-combobox" data-value=""><label class="jn-field__label" id="country-label" for="country">Country</label><div class="jn-combobox__box"><input id="country" class="jn-field__control jn-combobox__input" type="text" role="combobox" aria-expanded="false" aria-controls="country-list" aria-autocomplete="list" autoComplete="off" aria-describedby="country-hint" value=""/><div class="jn-combobox__popup" hidden=""><ul id="country-list" class="jn-combobox__list" role="listbox" aria-labelledby="country-label"><li id="country-opt-0" class="jn-combobox__option" role="option" data-value="at" aria-selected="false">Austria</li><li id="country-opt-1" class="jn-combobox__option" role="option" data-value="be" aria-selected="false">Belgium</li><li id="country-opt-2" class="jn-combobox__option" role="option" data-value="dk" aria-selected="false">Denmark</li><li id="country-opt-3" class="jn-combobox__option" role="option" data-value="fr" aria-selected="false">France</li><li id="country-opt-4" class="jn-combobox__option" role="option" data-value="de" aria-selected="false">Germany</li><li id="country-opt-5" class="jn-combobox__option" role="option" data-value="nl" aria-selected="false">Netherlands</li><li id="country-opt-6" class="jn-combobox__option" role="option" data-value="ch" aria-selected="false">Switzerland</li></ul><p class="jn-combobox__note" aria-hidden="true" hidden=""></p></div></div><p class="jn-combobox__status jn-sr" role="status"></p><p class="jn-field__hint" id="country-hint">Type to search.</p></div>
-```
+## Tokens
 
-### Several choices as chips
-
-```json
-{"props":{"id":"topics","label":"Topics","multiple":true,"options":[{"value":"design","label":"Design"},{"value":"a11y","label":"Accessibility"},{"value":"code","label":"Code"},{"value":"motion","label":"Motion"}],"value":["design","a11y"]}}
-```
-
-```html
-<div class="jn-field jn-combobox" data-multiple=""><label class="jn-field__label" id="topics-label" for="topics">Topics</label><ul class="jn-combobox__chosen" aria-labelledby="topics-label"><li><button type="button" class="jn-combobox__chip" data-value="design" aria-label="Remove Design">Design<span class="jn-combobox__x" aria-hidden="true"></span></button></li><li><button type="button" class="jn-combobox__chip" data-value="a11y" aria-label="Remove Accessibility">Accessibility<span class="jn-combobox__x" aria-hidden="true"></span></button></li></ul><div class="jn-combobox__box"><input id="topics" class="jn-field__control jn-combobox__input" type="text" role="combobox" aria-expanded="false" aria-controls="topics-list" aria-autocomplete="list" autoComplete="off" value=""/><div class="jn-combobox__popup" hidden=""><ul id="topics-list" class="jn-combobox__list" role="listbox" aria-labelledby="topics-label" aria-multiselectable="true"><li id="topics-opt-0" class="jn-combobox__option" role="option" data-value="design" aria-selected="true">Design</li><li id="topics-opt-1" class="jn-combobox__option" role="option" data-value="a11y" aria-selected="true">Accessibility</li><li id="topics-opt-2" class="jn-combobox__option" role="option" data-value="code" aria-selected="false">Code</li><li id="topics-opt-3" class="jn-combobox__option" role="option" data-value="motion" aria-selected="false">Motion</li></ul><p class="jn-combobox__note" aria-hidden="true" hidden=""></p></div></div><p class="jn-combobox__status jn-sr" role="status"></p></div>
-```
-
-### Results the app loads
-
-```json
-{"props":{"id":"person","label":"Person","filter":false,"loading":true,"options":[]}}
-```
-
-```html
-<div class="jn-field jn-combobox" data-value="" data-filter="off"><label class="jn-field__label" id="person-label" for="person">Person</label><div class="jn-combobox__box"><input id="person" class="jn-field__control jn-combobox__input" type="text" role="combobox" aria-expanded="false" aria-controls="person-list" aria-autocomplete="list" autoComplete="off" value=""/><div class="jn-combobox__popup" hidden=""><ul id="person-list" class="jn-combobox__list" role="listbox" aria-labelledby="person-label" aria-busy="true"></ul><p class="jn-combobox__note" aria-hidden="true" hidden=""></p></div></div><p class="jn-combobox__status jn-sr" role="status"></p></div>
-```
+| Token | Value |
+|---|---|
+| `--jn-space-1` | `4px` |
+| `--jn-weight-bold` | `700` |
+| `--jn-size-target` | `44px` |
+| `--jn-space-2` | `8px` |
+| `--jn-space-3` | `16px` |
+| `--jn-text-m` | `1rem` |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
+| `--jn-radius-m` | `6px` |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
+| `--jn-text-s` | `0.875rem` |
+| `--jn-motion-slow` | `400ms` |
+| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
+| `--jn-radius-s` | `3px` |
+| `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, pencil #24262b1f / #ecedf01f |
+| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2e3033, contrast #ffffff / #1f1f1f, csv #ffffff / #1f1f1f, pencil #ffffff / #2d2f34 |
+| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
+| `--jn-size-line` | `4px` |
+| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
+| `--jn-size-target-min` | `24px` |
+| `--jn-leading-tight` | `1.1` |
 
 ## Sources
 
 - <a id="source-apg-combobox"></a>**apg-combobox** (docs): [WAI-ARIA Authoring Practices: Combobox pattern (listbox popup, aria-activedescendant)](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/)
 - <a id="source-apg-combobox-autocomplete"></a>**apg-combobox-autocomplete** (standard): [WAI-ARIA Authoring Practices: Editable Combobox With List Autocomplete example](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-autocomplete-list/)
 - <a id="source-wcag-status-messages"></a>**wcag-status-messages** (standard): [WCAG 2.2, 4.1.3 Status Messages (AA)](https://www.w3.org/TR/WCAG22/#status-messages)
-- <a id="source-lexikon-dropdown"></a>**lexikon-dropdown** (lexikon): [Lexikon entry Dropdown, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Dropdown.md)
+- <a id="source-nng-dropdowns"></a>**nng-dropdowns** (docs): [Nielsen Norman Group: Dropdowns: Design Guidelines (2017)](https://www.nngroup.com/articles/drop-down-menus/)
+- <a id="source-nng-checkboxes"></a>**nng-checkboxes** (docs): [Nielsen Norman Group: Checkboxes: Design Guidelines (2024)](https://www.nngroup.com/articles/checkboxes-design-guidelines/)

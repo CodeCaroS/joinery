@@ -2,7 +2,7 @@
 
 # Skeleton
 
-Component · stable · id `skeleton`
+Component · [stable](../README.md#status) · id `skeleton`
 
 Static grey blocks in the shape of the content to come, for the first load of a page or list whose layout is known.
 
@@ -13,6 +13,20 @@ First load of a whole page or list with a known structure, expected to take abou
 ## When not to use
 
 Under a second (show nothing), longer than ten seconds or with known progress (ProgressLine with a value), uploads and downloads (FileUpload), and reloads: keep the old content and show the line instead.
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Card loading
+
+```json
+{"props":{"lines":2,"media":true}}
+```
+
+```html
+<div class="jn-skeleton" aria-hidden="true"><span class="jn-skeleton__media"></span><span class="jn-skeleton__line"></span><span class="jn-skeleton__line"></span></div>
+```
 
 ## Import
 
@@ -26,20 +40,14 @@ Under a second (show nothing), longer than ten seconds or with known progress (P
 
 Source files: [react](../../packages/react/src/Skeleton.jsx), [vue](../../packages/vue/src/Skeleton.vue), [svelte](../../packages/svelte/src/Skeleton.svelte), [components/skeleton.css](../../packages/core/css/components/skeleton.css).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-skeleton` | Container, aria-hidden. The region that loads carries aria-busy=true. |
-| `.jn-skeleton__media` | Optional 16:9 block for an image. |
-| `.jn-skeleton__line` | One line of text; the last of several is shorter. |
-
 ## Props
 
 | Name | Type | Default | Description |
 |---|---|---|---|
 | lines | `number` | `3` | Number of text lines. |
 | media | `boolean` | `false` | A block for an image above the lines. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-skeleton`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## State
 
@@ -58,28 +66,10 @@ What a screen reader announces for each example: [screen-reader/skeleton.md](../
 
 ## Rules
 
-- Under one second show nothing; up to about ten seconds a skeleton for a whole page; longer, a progress indicator with a value; uploads, downloads and conversions always a progress bar. ([lexikon-skeleton](#source-lexikon-skeleton), [nng-skeleton](#source-nng-skeleton))
-- Mirror the real structure (lines, image block); a frame alone (header and footer only) is not a skeleton. ([lexikon-skeleton](#source-lexikon-skeleton), [nng-skeleton](#source-nng-skeleton))
-- Static, not shimmering: animation can distract and cause accessibility problems. ([lexikon-skeleton](#source-lexikon-skeleton), [nng-skeleton](#source-nng-skeleton))
-- Only for the first load: on reload keep the last content and show the line (Instant feedback). A skeleton does not replace making it faster. ([lexikon-skeleton](#source-lexikon-skeleton), [lead-raycast](#source-lead-raycast))
-
-## Relations
-
-- is an alternative to [ProgressLine](progress-line.md): Skeleton for the first load of a known layout, the line for work in progress.
-- implements [Instant feedback](instant-feedback.md)
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-soft`
-- uses foundation [Radius](radius.md) via `--jn-radius-l`, `--jn-radius-s`
-- uses foundation [Space](space.md) via `--jn-space-2`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-space-2` | `8px` |
-| `--jn-radius-l` | `8px` |
-| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
-| `--jn-radius-s` | `3px` |
+- Under one second show nothing; up to about ten seconds a skeleton for a whole page; longer, a progress indicator with a value; uploads, downloads and conversions always a progress bar. ([nng-skeleton](#source-nng-skeleton))
+- Mirror the real structure (lines, image block); a frame alone (header and footer only) is not a skeleton. ([nng-skeleton](#source-nng-skeleton))
+- Static, not shimmering: animation can distract and cause accessibility problems. ([nng-skeleton](#source-nng-skeleton))
+- Only for the first load: on reload keep the last content and show the line (Instant feedback). A skeleton does not replace making it faster. ([lead-raycast](#source-lead-raycast), [nng-skeleton](#source-nng-skeleton))
 
 ## Behavior
 
@@ -98,22 +88,33 @@ Feature: Skeleton
     And the skeleton has 2 lines and an image block
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- is an alternative to [ProgressLine](progress-line.md): Skeleton for the first load of a known layout, the line for work in progress.
+- implements [Instant feedback](instant-feedback.md)
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-soft`
+- uses foundation [Radius](radius.md) via `--jn-radius-l`, `--jn-radius-s`
+- uses foundation [Space](space.md) via `--jn-space-2`
 
-### Card loading
+## Anatomy
 
-```json
-{"props":{"lines":2,"media":true}}
-```
+| Part | Role |
+|---|---|
+| `.jn-skeleton` | Container, aria-hidden. The region that loads carries aria-busy=true. |
+| `.jn-skeleton__media` | Optional 16:9 block for an image. |
+| `.jn-skeleton__line` | One line of text; the last of several is shorter. |
 
-```html
-<div class="jn-skeleton" aria-hidden="true"><span class="jn-skeleton__media"></span><span class="jn-skeleton__line"></span><span class="jn-skeleton__line"></span></div>
-```
+## Tokens
+
+| Token | Value |
+|---|---|
+| `--jn-space-2` | `8px` |
+| `--jn-radius-l` | `8px` |
+| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
+| `--jn-radius-s` | `3px` |
 
 ## Sources
 
-- <a id="source-lexikon-skeleton"></a>**lexikon-skeleton** (lexikon): [Lexikon entry Skeleton Loaders, after Nielsen Norman Group](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Skeleton%20Loaders.md)
 - <a id="source-nng-skeleton"></a>**nng-skeleton** (docs): [Nielsen Norman Group: Skeleton Screens 101 (progress bars for uploads and long waits)](https://www.nngroup.com/articles/skeleton-screens/)
 - <a id="source-lead-raycast"></a>**lead-raycast** (lead): [Video: why Raycast feels instant (stale results first, a thin line instead of a spinner, blur instead of darken)](https://vm.tiktok.com/YG7nRhjbn/)

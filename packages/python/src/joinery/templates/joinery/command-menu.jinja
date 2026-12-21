@@ -4,7 +4,7 @@
   emptyText="No command found", runLabel="Run", apple=false, class_=none) -%}
 {%- set shown = jn_order_commands(commands, recent) -%}
 {%- set current = shown[0] if shown else none -%}
-<dialog{{ jn_attrs(kwargs, {"id": id, "class": jn_cx("jn-dialog", "jn-command", class_), "aria-label": label, "data-open": open}) }}>
+<dialog{{ jn_attrs(kwargs, {"id": id, "class": jn_cx("jn-dialog", "jn-command", class_), "aria-label": label, "data-open": "" if open else none}) }}>
 <input{{ jn_attrs({"class": "jn-command__input", "type": "text", "role": "combobox", "aria-label": label, "aria-expanded": "true",
   "aria-controls": id ~ "-list", "aria-autocomplete": "list", "aria-activedescendant": id ~ "-" ~ current.id if current else none,
   "placeholder": placeholder, "autocomplete": "off", "value": ""}) }}>
@@ -17,7 +17,7 @@
 </li>
 {%- endfor -%}
 </ul>
-{%- if not shown %}<p class="jn-command__empty" role="status">{{ emptyText }}</p>{% endif -%}
+<p class="jn-command__empty" role="status" data-empty-text="{{ emptyText }}">{{ "" if shown else emptyText }}</p>
 <p class="jn-command__footer" aria-hidden="true"><span>{{ runLabel }}</span><kbd class="jn-kbd">{{ "↩" if apple else "Enter" }}</kbd></p>
 </dialog>
 {%- endmacro %}

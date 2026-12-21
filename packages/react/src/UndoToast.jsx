@@ -17,7 +17,7 @@ export function UndoToast({ open = false, message, undoLabel = "Undo", duration 
     countdown.current = createCountdown(box.current, duration, () => expire.current?.());
     return () => countdown.current?.stop();
   }, [open, duration]);
-  const undo = () => { countdown.current?.stop(); onUndo?.(); };
+  const undo = () => { countdown.current?.returnFocus(); countdown.current?.stop(); onUndo?.(); };
   return (
     <div {...rest} className={cx("jn-toast", className)} role="status" data-duration={duration}>
       {open && (

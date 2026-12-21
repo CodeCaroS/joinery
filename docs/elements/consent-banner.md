@@ -2,7 +2,7 @@
 
 # ConsentBanner
 
-Component · stable · id `consent-banner`
+Component · [stable](../README.md#status) · id `consent-banner`
 
 Asks before anything that tracks or stores on the device runs. Reject all and Accept all are equal buttons side by side; Choose shows one unchecked box per purpose.
 
@@ -13,6 +13,20 @@ Only when something not strictly necessary stores or reads information on the de
 ## When not to use
 
 Strictly necessary storage (a session, the chosen theme) needs no banner. Best of all: no tracking, no banner.
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Two purposes
+
+```json
+{"props":{"id":"consent","title":"Cookies on joinery docs","text":"We count visits and can show embedded videos. Both are off until you agree.","purposes":[{"id":"stats","label":"Count visits to improve the docs","hint":"Anonymous page counts, kept for 13 months."},{"id":"video","label":"Show embedded videos","hint":"Loads players from the video host, which sets its own cookies."}],"privacyHref":"/privacy"}}
+```
+
+```html
+<section class="jn-consent" aria-labelledby="consent-title" data-save-label="Save choice"><h2 class="jn-consent__title" id="consent-title">Cookies on joinery docs</h2><p class="jn-consent__text">We count visits and can show embedded videos. Both are off until you agree. <a class="jn-consent__link" href="/privacy">Privacy policy</a></p><ul class="jn-consent__purposes" aria-label="Purposes" hidden=""><li><div class="jn-check"><input type="checkbox" id="consent-stats" class="jn-check__input" aria-describedby="consent-stats-hint"/><label class="jn-check__label" for="consent-stats">Count visits to improve the docs</label><p class="jn-check__hint" id="consent-stats-hint">Anonymous page counts, kept for 13 months.</p></div></li><li><div class="jn-check"><input type="checkbox" id="consent-video" class="jn-check__input" aria-describedby="consent-video-hint"/><label class="jn-check__label" for="consent-video">Show embedded videos</label><p class="jn-check__hint" id="consent-video-hint">Loads players from the video host, which sets its own cookies.</p></div></li></ul><div class="jn-consent__actions"><button type="button" class="jn-button jn-button--secondary"><span class="jn-button__label">Reject all</span></button><button type="button" class="jn-button jn-button--secondary"><span class="jn-button__label">Accept all</span></button><button type="button" class="jn-button jn-button--quiet"><span class="jn-button__label">Choose</span></button></div></section>
+```
 
 ## Import
 
@@ -26,17 +40,6 @@ Strictly necessary storage (a session, the chosen theme) needs no banner. Best o
 
 Source files: [react](../../packages/react/src/ConsentBanner.jsx), [vue](../../packages/vue/src/ConsentBanner.vue), [svelte](../../packages/svelte/src/ConsentBanner.svelte), [components/consent-banner.css](../../packages/core/css/components/consent-banner.css).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-consent` | <section> named by its title, in the page flow, on the raised surface. |
-| `.jn-consent__title` | <h2>: what is asked. |
-| `.jn-consent__text` | What happens with which data, and the link to the privacy policy. |
-| `.jn-consent__link` | Link to the privacy policy, through safeHref(). |
-| `.jn-consent__purposes` | After Choose: one Checkbox per purpose, all unchecked. |
-| `.jn-consent__actions` | Reject all and Accept all, same variant and width; then Choose or Save choice. |
-
 ## Props
 
 | Name | Type | Default | Description |
@@ -47,6 +50,8 @@ Source files: [react](../../packages/react/src/ConsentBanner.jsx), [vue](../../p
 | purposes | `{ id, label, hint? }[]` |  | One per purpose; without purposes there is no Choose. |
 | privacyHref | `string` |  | Link to the privacy policy. |
 | texts | `object` |  | Overrides the button words. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-consent`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
@@ -63,42 +68,17 @@ Source files: [react](../../packages/react/src/ConsentBanner.jsx), [vue](../../p
 ## Accessibility
 
 - A section named by its h2, in reading order: no focus trap, the page stays usable.
-- Purposes are real checkboxes with labels and hints.
+- Purposes are real checkboxes with labels and hints. Choose takes focus to the first one, in every framework.
 
 What a screen reader announces for each example: [screen-reader/consent-banner.md](../screen-reader/consent-banner.md).
 
 ## Rules
 
-- Storing or reading information on the device needs consent unless it is strictly necessary for a service the person asked for. ([tdddg-25](#source-tdddg-25), [lexikon-cookie-banner](#source-lexikon-cookie-banner))
-- Rejecting is as easy as accepting: Reject all sits next to Accept all, same variant, same width, on the first layer. A CNIL fine of 150 million euros against Google was for making refusal harder than consent. ([lexikon-cookie-banner](#source-lexikon-cookie-banner), [lexikon-dark-patterns](#source-lexikon-dark-patterns))
-- No pre-ticked boxes: consent is an active act, one box per purpose. ([eugh-planet49](#source-eugh-planet49), [lexikon-consent-forms](#source-lexikon-consent-forms))
-- Nothing that tracks loads before the decision; withdrawing must be as easy as consenting, so the choice can be reopened from every page (a footer link). ([lexikon-cookie-banner](#source-lexikon-cookie-banner), [gdpr-art7](#source-gdpr-art7))
-- The banner does not cover the imprint or the privacy policy: it sits in the page, not as a modal over it. ([lexikon-cookie-banner](#source-lexikon-cookie-banner))
-
-## Relations
-
-- implements [Dark patterns](dark-patterns.md): Equal choices, no pre-ticked boxes.
-- contains [Checkbox](checkbox.md)
-- contains [Button](button.md)
-- pairs with [Footer](footer.md): The footer link reopens the choice.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-edge`, `--jn-color-raised`
-- uses foundation [Radius](radius.md) via `--jn-radius-l`
-- uses foundation [Space](space.md) via `--jn-space-3`, `--jn-space-4`, `--jn-space-2`
-- uses foundation [Typography](typography.md) via `--jn-text-l`, `--jn-leading-tight`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-space-3` | `16px` |
-| `--jn-space-4` | `24px` |
-| `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, pencil #24262b1f / #ecedf01f |
-| `--jn-radius-l` | `8px` |
-| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2e3033, contrast #ffffff / #1f1f1f, csv #ffffff / #1f1f1f, pencil #ffffff / #2d2f34 |
-| `--jn-text-l` | `1.375rem` |
-| `--jn-leading-tight` | `1.1` |
-| `--jn-space-2` | `8px` |
+- Storing or reading information on the device needs consent unless it is strictly necessary for a service the person asked for. ([tdddg-25](#source-tdddg-25))
+- Rejecting is as easy as accepting: Reject all sits next to Accept all, same variant, same width, on the first layer. A CNIL fine of 150 million euros against Google was for making refusal harder than consent. ([lfdi-bw-cookies](#source-lfdi-bw-cookies), [cnil-google-2022](#source-cnil-google-2022), [dsa-art25](#source-dsa-art25))
+- No pre-ticked boxes: consent is an active act, one box per purpose. ([eugh-planet49](#source-eugh-planet49), [uwg-7](#source-uwg-7))
+- Nothing that tracks loads before the decision; withdrawing must be as easy as consenting, so the choice can be reopened from every page (a footer link). ([gdpr-art7](#source-gdpr-art7), [dsk-webtracking](#source-dsk-webtracking))
+- The banner does not cover the imprint or the privacy policy: it sits in the page, not as a modal over it. ([dsk-webtracking](#source-dsk-webtracking))
 
 ## Behavior
 
@@ -137,27 +117,59 @@ Feature: ConsentBanner
     When I click the label "Show embedded videos"
     And I click the button "Save choice"
     Then "decide" is reported with "video"
+
+  Scenario: With the keyboard, Choose moves focus to the first purpose
+    When I focus the button "Choose"
+    And I press Enter
+    Then the checkbox "Count visits" is focused
+    When I press Space
+    And I press Tab 4 times
+    Then the button "Save choice" is focused
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- implements [Dark patterns](dark-patterns.md): Equal choices, no pre-ticked boxes.
+- contains [Checkbox](checkbox.md)
+- contains [Button](button.md)
+- pairs with [Footer](footer.md): The footer link reopens the choice.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-edge`, `--jn-color-raised`
+- uses foundation [Radius](radius.md) via `--jn-radius-l`
+- uses foundation [Space](space.md) via `--jn-space-3`, `--jn-space-4`, `--jn-space-2`
+- uses foundation [Typography](typography.md) via `--jn-text-l`, `--jn-leading-tight`
 
-### Two purposes
+## Anatomy
 
-```json
-{"props":{"id":"consent","title":"Cookies on joinery docs","text":"We count visits and can show embedded videos. Both are off until you agree.","purposes":[{"id":"stats","label":"Count visits to improve the docs","hint":"Anonymous page counts, kept for 13 months."},{"id":"video","label":"Show embedded videos","hint":"Loads players from the video host, which sets its own cookies."}],"privacyHref":"/privacy"}}
-```
+| Part | Role |
+|---|---|
+| `.jn-consent` | <section> named by its title, in the page flow, on the raised surface. |
+| `.jn-consent__title` | <h2>: what is asked. |
+| `.jn-consent__text` | What happens with which data, and the link to the privacy policy. |
+| `.jn-consent__link` | Link to the privacy policy, through safeHref(). |
+| `.jn-consent__purposes` | After Choose: one Checkbox per purpose, all unchecked. |
+| `.jn-consent__actions` | Reject all and Accept all, same variant and width; then Choose or Save choice. |
 
-```html
-<section class="jn-consent" aria-labelledby="consent-title"><h2 class="jn-consent__title" id="consent-title">Cookies on joinery docs</h2><p class="jn-consent__text">We count visits and can show embedded videos. Both are off until you agree. <a class="jn-consent__link" href="/privacy">Privacy policy</a></p><ul class="jn-consent__purposes" aria-label="Purposes" hidden=""><li><div class="jn-check"><input type="checkbox" id="consent-stats" class="jn-check__input" aria-describedby="consent-stats-hint"/><label class="jn-check__label" for="consent-stats">Count visits to improve the docs</label><p class="jn-check__hint" id="consent-stats-hint">Anonymous page counts, kept for 13 months.</p></div></li><li><div class="jn-check"><input type="checkbox" id="consent-video" class="jn-check__input" aria-describedby="consent-video-hint"/><label class="jn-check__label" for="consent-video">Show embedded videos</label><p class="jn-check__hint" id="consent-video-hint">Loads players from the video host, which sets its own cookies.</p></div></li></ul><div class="jn-consent__actions"><button type="button" class="jn-button jn-button--secondary"><span class="jn-button__label">Reject all</span></button><button type="button" class="jn-button jn-button--secondary"><span class="jn-button__label">Accept all</span></button><button type="button" class="jn-button jn-button--quiet"><span class="jn-button__label">Choose</span></button></div></section>
-```
+## Tokens
+
+| Token | Value |
+|---|---|
+| `--jn-space-3` | `16px` |
+| `--jn-space-4` | `24px` |
+| `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, pencil #24262b1f / #ecedf01f |
+| `--jn-radius-l` | `8px` |
+| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2e3033, contrast #ffffff / #1f1f1f, csv #ffffff / #1f1f1f, pencil #ffffff / #2d2f34 |
+| `--jn-text-l` | `1.375rem` |
+| `--jn-leading-tight` | `1.1` |
+| `--jn-space-2` | `8px` |
 
 ## Sources
 
 - <a id="source-tdddg-25"></a>**tdddg-25** (standard): [§ 25 TDDDG: consent for storing and reading information on end devices](https://www.gesetze-im-internet.de/ttdsg/__25.html)
-- <a id="source-lexikon-cookie-banner"></a>**lexikon-cookie-banner** (lexikon): [Lexikon entry Cookie-Banner und Tracking](https://github.com/CodeCaroS/lexikon/blob/main/Recht%20und%20Datenschutz/Cookie-Banner%20und%20Tracking.md)
-- <a id="source-lexikon-dark-patterns"></a>**lexikon-dark-patterns** (lexikon): [Lexikon entry Dark Patterns](https://github.com/CodeCaroS/lexikon/blob/main/Recht%20und%20Datenschutz/Dark%20Patterns.md)
+- <a id="source-lfdi-bw-cookies"></a>**lfdi-bw-cookies** (docs): [Data protection authority Baden-Württemberg: Zum Einsatz von Cookies und Cookie-Bannern (2019)](https://www.baden-wuerttemberg.datenschutz.de/wp-content/uploads/2019/10/Zum-Einsatz-von-Cookies-und-Cookie-Bannern.pdf)
+- <a id="source-cnil-google-2022"></a>**cnil-google-2022** (article): [TechCrunch: France spanks Google, Facebook over cookie consent dark patterns (CNIL fines, January 2022)](https://techcrunch.com/2022/01/06/cnil-facebook-google-cookie-consent-eprivacy-breaches/)
+- <a id="source-dsa-art25"></a>**dsa-art25** (standard): [Digital Services Act, Regulation (EU) 2022/2065, Art. 25 Online interface design and organisation](https://eur-lex.europa.eu/eli/reg/2022/2065/oj)
 - <a id="source-eugh-planet49"></a>**eugh-planet49** (standard): [CJEU C-673/17 Planet49 (2019): pre-ticked boxes are no valid consent](https://curia.europa.eu/juris/liste.jsf?num=C-673/17)
-- <a id="source-lexikon-consent-forms"></a>**lexikon-consent-forms** (lexikon): [Lexikon entry Einwilligung in Formularen (consent in forms), after UWG § 7 and GDPR Art. 17](https://github.com/CodeCaroS/lexikon/blob/main/Recht%20und%20Datenschutz/Einwilligung%20in%20Formularen.md)
+- <a id="source-uwg-7"></a>**uwg-7** (standard): [German Unfair Competition Act (UWG) § 7: unsolicited advertising](https://www.gesetze-im-internet.de/uwg_2004/__7.html)
 - <a id="source-gdpr-art7"></a>**gdpr-art7** (standard): [GDPR Art. 7: conditions for consent (withdrawal as easy as giving)](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
+- <a id="source-dsk-webtracking"></a>**dsk-webtracking** (article): [Dr. Datenschutz: Aufsichtsbehörden: konkrete Vorgaben zu Webtracking (DSK guidance for telemedia, 2021)](https://www.dr-datenschutz.de/aufsichtsbehoerden-konkrete-vorgaben-zu-webtracking/)

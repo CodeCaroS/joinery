@@ -16,10 +16,10 @@ Interfaces that push people into decisions they would not have made otherwise. j
 
 ## Rules
 
-- Never favour one option visually when both are real choices (accept and reject, keep and cancel): same variant, same size, same layer. ([lexikon-dark-patterns](#source-lexikon-dark-patterns), [dsa-art25](#source-dsa-art25))
-- Cancelling is never harder than signing up; settings are never harder to change than to accept. ([lexikon-dark-patterns](#source-lexikon-dark-patterns))
-- No false urgency (fake countdowns, "only 2 left" without basis), no confirmshaming ("No thanks, I don't like saving money"), no free trials that hide the paid end, no costs that appear only at the end of checkout. ([lexikon-dark-patterns](#source-lexikon-dark-patterns))
-- No pre-ticked boxes for consent or extras; defaults that bind must be easy to change. ([lexikon-dark-patterns](#source-lexikon-dark-patterns), [eugh-planet49](#source-eugh-planet49))
+- Never favour one option visually when both are real choices (accept and reject, keep and cancel): same variant, same size, same layer. ([dsa-art25](#source-dsa-art25), [taylorwessing-dark-patterns](#source-taylorwessing-dark-patterns))
+- Cancelling is never harder than signing up; settings are never harder to change than to accept. ([dsa-art25](#source-dsa-art25), [taylorwessing-dark-patterns](#source-taylorwessing-dark-patterns))
+- No false urgency (fake countdowns, "only 2 left" without basis), no confirmshaming ("No thanks, I don't like saving money"), no free trials that hide the paid end, no costs that appear only at the end of checkout. ([dsa-art25](#source-dsa-art25), [taylorwessing-dark-patterns](#source-taylorwessing-dark-patterns))
+- No pre-ticked boxes for consent or extras; defaults that bind must be easy to change. ([eugh-planet49](#source-eugh-planet49), [dsa-art25](#source-dsa-art25), [taylorwessing-dark-patterns](#source-taylorwessing-dark-patterns))
 
 ## Relations
 
@@ -30,6 +30,6 @@ Interfaces that push people into decisions they would not have made otherwise. j
 
 ## Sources
 
-- <a id="source-lexikon-dark-patterns"></a>**lexikon-dark-patterns** (lexikon): [Lexikon entry Dark Patterns](https://github.com/CodeCaroS/lexikon/blob/main/Recht%20und%20Datenschutz/Dark%20Patterns.md)
 - <a id="source-dsa-art25"></a>**dsa-art25** (standard): [Digital Services Act, Regulation (EU) 2022/2065, Art. 25 Online interface design and organisation](https://eur-lex.europa.eu/eli/reg/2022/2065/oj)
+- <a id="source-taylorwessing-dark-patterns"></a>**taylorwessing-dark-patterns** (article): [Taylor Wessing: What is a dark pattern? (Art. 25 DSA, examples)](https://www.taylorwessing.com/de/insights-and-events/insights/2022/12/what-is-a-dark-pattern)
 - <a id="source-eugh-planet49"></a>**eugh-planet49** (standard): [CJEU C-673/17 Planet49 (2019): pre-ticked boxes are no valid consent](https://curia.europa.eu/juris/liste.jsf?num=C-673/17)

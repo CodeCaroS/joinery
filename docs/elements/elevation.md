@@ -6,13 +6,22 @@ Foundation · id `elevation`
 
 Two levels: paper for the page, raised for what floats above it (Dialog, BottomSheet, CommandMenu). In light mode a shadow lifts the raised surface; in dark mode it is lighter instead. Edges are semi-transparent, nested corners concentric, and scroll areas fade only where there is more.
 
+## Checklist
+
+**never**: joinery does not do this. **limited**: only where the reason says. **Checked**: `npm run check` finds it automatically.
+
+| # | Check | Status | Why | Checked |
+|---|---|---|---|---|
+| 1 | Shadows that are not the elevation token | never | box-shadow is var(--jn-shadow-*), none, or an inset line without blur in a token color that marks the current item. No text-shadow or drop-shadow. Heavy or stacked shadows make a surface look cheap. | yes, in CSS |
+
 ## Rules
 
-- Higher is lighter in dark mode: raised is paper with a white overlay of about 12 % (#2e2e2e on #121212), because shadows barely show on dark ground. The shadow stays as an extra. ([lexikon-dark-mode-depth](#source-lexikon-dark-mode-depth), [material-dark-theme](#source-material-dark-theme), [atlassian-elevation](#source-atlassian-elevation))
+- Higher is lighter in dark mode: raised is paper with a white overlay of about 12 % (#2e2e2e on #121212), because shadows barely show on dark ground. The shadow stays as an extra. ([material-dark-theme](#source-material-dark-theme), [atlassian-elevation](#source-atlassian-elevation))
 - Two levels are enough for now: paper and raised (--jn-color-raised). soft is recessed, not raised. A new level needs a component that sits on a raised surface and must stand out from it. ([atlassian-elevation](#source-atlassian-elevation))
-- Raised surfaces have a semi-transparent edge (--jn-color-edge) instead of a solid line, with background-clip: padding-box so their own background does not show through it. ([lexikon-alpha-borders](#source-lexikon-alpha-borders))
-- Nested corners are concentric: inner radius = outer radius minus the gap (and border), never below 0. CommandMenu's options: 8px dialog radius minus 8px list padding = square. Where the gap is larger than the outer radius, the inner element keeps its own radius (own reading: its corner no longer reads as nested). ([lexikon-concentric-radius](#source-lexikon-concentric-radius))
-- Scroll areas fade at an edge only where there is more to scroll: .jn-scroll-fade uses mask-image with stops moved by a scroll-driven animation. A list that fits shows no fade, and browsers without scroll timelines show none either. ([lexikon-masked-edges](#source-lexikon-masked-edges), [mdn-mask-image](#source-mdn-mask-image), [mdn-scroll-timeline](#source-mdn-scroll-timeline))
+- One shadow token, --jn-shadow-raised, for every raised surface that casts one, never stacked or made heavier for emphasis. At most two shadow strengths (own assessment: joinery has two levels, paper and raised). (*no source: own assessment*)
+- Raised surfaces have a semi-transparent edge (--jn-color-edge) instead of a solid line, with background-clip: padding-box so their own background does not show through it. ([hobday-alpha-border](#source-hobday-alpha-border), [mdn-background-clip](#source-mdn-background-clip))
+- Nested corners are concentric: inner radius = outer radius minus the gap (and border), never below 0. CommandMenu's options: 8px dialog radius minus 8px list padding = square. Where the gap is larger than the outer radius, the inner element keeps its own radius (own reading: its corner no longer reads as nested). ([cloudfour-nested-radius](#source-cloudfour-nested-radius), [krehel-concentric](#source-krehel-concentric))
+- Scroll areas fade at an edge only where there is more to scroll: .jn-scroll-fade uses mask-image with stops moved by a scroll-driven animation. A list that fits shows no fade, and browsers without scroll timelines show none either. ([mdn-mask-image](#source-mdn-mask-image), [mdn-scroll-timeline](#source-mdn-scroll-timeline))
 
 ## Relations
 
@@ -33,11 +42,11 @@ Component variables (set by the component, not tokens):
 
 ## Sources
 
-- <a id="source-lexikon-dark-mode-depth"></a>**lexikon-dark-mode-depth** (lexikon): [Lexikon entry Dark Mode Depth, after Material Design and Atlassian](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Dark%20Mode%20Depth.md)
 - <a id="source-material-dark-theme"></a>**material-dark-theme** (docs): [Material Design 2: Dark theme (elevation as lighter surfaces)](https://m2.material.io/design/color/dark-theme)
 - <a id="source-atlassian-elevation"></a>**atlassian-elevation** (docs): [Atlassian Design: Elevation](https://atlassian.design/foundations/elevation)
-- <a id="source-lexikon-alpha-borders"></a>**lexikon-alpha-borders** (lexikon): [Lexikon entry Alpha Borders](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Alpha%20Borders.md)
-- <a id="source-lexikon-concentric-radius"></a>**lexikon-concentric-radius** (lexikon): [Lexikon entry Concentric Radius](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Concentric%20Radius.md)
-- <a id="source-lexikon-masked-edges"></a>**lexikon-masked-edges** (lexikon): [Lexikon entry Masked Edges, after MDN](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Masked%20Edges.md)
+- <a id="source-hobday-alpha-border"></a>**hobday-alpha-border** (article): [Anthony Hobday: Semi-transparent border as element contrast helper](https://anthonyhobday.com/sideprojects/visualtechniques/techniques/borders/semi-transparent-border-as-element-contrast-helper)
+- <a id="source-mdn-background-clip"></a>**mdn-background-clip** (docs): [MDN: background-clip](https://developer.mozilla.org/en-US/docs/Web/CSS/background-clip)
+- <a id="source-cloudfour-nested-radius"></a>**cloudfour-nested-radius** (article): [Cloud Four: The math behind nesting rounded corners](https://cloudfour.com/thinks/the-math-behind-nesting-rounded-corners/)
+- <a id="source-krehel-concentric"></a>**krehel-concentric** (article): [Jakub Krehel: Concentric border radius](https://jakub.kr/work/concentric-border-radius)
 - <a id="source-mdn-mask-image"></a>**mdn-mask-image** (docs): [MDN: mask-image](https://developer.mozilla.org/en-US/docs/Web/CSS/mask-image)
 - <a id="source-mdn-scroll-timeline"></a>**mdn-scroll-timeline** (docs): [MDN: CSS scroll-driven animations](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations)

@@ -2,7 +2,7 @@
 
 # Button
 
-Component · stable · id `button`
+Component · [stable](../README.md#status) · id `button`
 
 Starts an action. Four variants: primary, secondary, quiet and danger.
 
@@ -13,6 +13,50 @@ For actions on the current page: save, add, export, open a dialog.
 ## When not to use
 
 For going to another page: use a link. For a destructive action that can't be undone: use Hold button.
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Primary
+
+```json
+{"props":{},"text":"Save changes"}
+```
+
+```html
+<button type="button" class="jn-button jn-button--primary"><span class="jn-button__label">Save changes</span></button>
+```
+
+### Secondary while loading
+
+```json
+{"props":{"variant":"secondary","loading":true},"text":"Export"}
+```
+
+```html
+<button type="button" class="jn-button jn-button--secondary" aria-busy="true"><span class="jn-button__label">Export</span></button>
+```
+
+### Disabled with a reason
+
+```json
+{"props":{"disabled":true,"aria-describedby":"publish-why"},"text":"Publish"}
+```
+
+```html
+<button type="button" class="jn-button jn-button--primary" aria-disabled="true" aria-describedby="publish-why"><span class="jn-button__label">Publish</span></button>
+```
+
+### Small, in a dense row
+
+```json
+{"props":{"variant":"secondary","size":"small"},"text":"Retry"}
+```
+
+```html
+<button type="button" class="jn-button jn-button--secondary jn-button--small"><span class="jn-button__label">Retry</span></button>
+```
 
 ## Import
 
@@ -26,13 +70,6 @@ For going to another page: use a link. For a destructive action that can't be un
 
 Source files: [react](../../packages/react/src/Button.jsx), [vue](../../packages/vue/src/Button.vue), [svelte](../../packages/svelte/src/Button.svelte), [components/button.css](../../packages/core/css/components/button.css).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-button` | The <button> element. Carries the variant class and the states. |
-| `.jn-button__label` | The text. Stays in place while loading so the width doesn't change. |
-
 ## Props
 
 | Name | Type | Default | Description |
@@ -43,6 +80,8 @@ Source files: [react](../../packages/react/src/Button.jsx), [vue](../../packages
 | disabled | `boolean` | `false` | Sets aria-disabled and blocks clicks. Point aria-describedby at the text that says why. |
 | loading | `boolean` | `false` | Sets aria-busy, keeps the width, shows a running line, blocks clicks. |
 | children / default slot | `content` |  | The label. It names the action: "Create workspace", not "Submit". |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-button`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
@@ -72,61 +111,6 @@ What a screen reader announces for each example: [screen-reader/button.md](../sc
 - A disabled button says why, in visible text next to it. ([lead-button-rules](#source-lead-button-rules), [mdn-aria-disabled](#source-mdn-aria-disabled))
 - At least 44 by 44 px. ([wcag-target-aaa](#source-wcag-target-aaa))
 - A small size still keeps 24 by 24 CSS px, and small targets are spaced so a 24 px circle around each touches no other. ([wcag-target-aa](#source-wcag-target-aa))
-
-## Relations
-
-- is used inside [Card](card.md): Actions are small Buttons.
-- is used inside [ConfirmDialog](confirm-dialog.md): A secondary Button for the safe outcome, a danger Button for the risky one.
-- is used inside [ConsentBanner](consent-banner.md)
-- is used inside [CopyButton](copy-button.md): The trigger is a Button.
-- is used inside [Dialog](dialog.md): Actions in the footer are Buttons; at most one primary.
-- is used inside [EmptyState](empty-state.md): One primary Button at most.
-- is used inside [FileUpload](file-upload.md): Quiet buttons for Retry and Remove.
-- is extended by [HoldButton](hold-button.md): Uses the danger variant of Button and adds the hold behavior.
-- pairs with [ListRow](list-row.md): Small Buttons as row actions.
-- is used inside [LoadMore](load-more.md): A secondary Button with the loading state.
-- is used inside [Menu](menu.md): The trigger is a Button with popovertarget.
-- is used inside [Popover](popover.md): The trigger is a Button with popovertarget.
-- pairs with [Stepper](stepper.md): Back and next buttons below the step, labelled with what happens ("Continue to payment").
-- pairs with [TextField](text-field.md): The submit button sits below the last field, left aligned with it.
-- pairs with [Tooltip](tooltip.md): Mostly around a quiet or icon-only Button.
-- is constrained by [Dark patterns](dark-patterns.md): Equal choices look equal.
-- pairs with [Forms](forms.md): One primary submit Button; it shows loading while the form is sent.
-- is constrained by [Instant feedback](instant-feedback.md): Loading buttons keep their width and show the line.
-- is constrained by [Long lists](long-lists.md): Load more is a secondary Button that names the count: "Show 20 more".
-- is constrained by [One primary action](one-primary-action.md)
-- is constrained by [Optimistic updates](optimistic-updates.md): No loading state for an action that is shown optimistically.
-- is constrained by [Thumb zone](thumb-zone.md): On phones the primary Button of a screen sits low and central, not in a corner.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`, `--jn-color-error`
-- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`, `--jn-motion-press`
-- uses foundation [Radius](radius.md) via `--jn-radius-m`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-target-min`, `--jn-size-line`
-- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-1`
-- uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-weight-regular`, `--jn-text-s`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-space-2` | `8px` |
-| `--jn-size-target` | `44px` |
-| `--jn-space-3` | `16px` |
-| `--jn-weight-bold` | `700` |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
-| `--jn-radius-m` | `6px` |
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
-| `--jn-motion-fast` | `120ms` |
-| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
-| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
-| `--jn-weight-regular` | `400` |
-| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
-| `--jn-size-target-min` | `24px` |
-| `--jn-space-1` | `4px` |
-| `--jn-text-s` | `0.875rem` |
-| `--jn-size-line` | `4px` |
-| `--jn-motion-slow` | `400ms` |
-| `--jn-motion-press` | `0.97` |
 
 ## Behavior
 
@@ -183,51 +167,87 @@ Feature: Button
       { "props": { "variant": "secondary", "size": "small" }, "text": "Retry" }
       """
     Then the button "Retry" is at least 24 px high
+
+  Scenario: Enter and Space press it, a disabled one ignores both
+    Given the Button with:
+      """
+      { "props": {}, "text": "Save changes" }
+      """
+    When I focus the button "Save changes"
+    And I press Enter
+    And I press Space
+    Then "click" is reported 2 times
+    Given the Button with:
+      """
+      { "props": { "disabled": true }, "text": "Publish" }
+      """
+    When I focus the button "Publish"
+    And I press Enter
+    Then "click" is not reported
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- is used inside [Card](card.md): Actions are small Buttons.
+- is used inside [ConfirmDialog](confirm-dialog.md): A secondary Button for the safe outcome, a danger Button for the risky one.
+- is used inside [ConsentBanner](consent-banner.md)
+- is used inside [CopyButton](copy-button.md): The trigger is a Button.
+- is used inside [Dialog](dialog.md): Actions in the footer are Buttons; at most one primary.
+- is used inside [EmptyState](empty-state.md): One primary Button at most.
+- is used inside [FileUpload](file-upload.md): Quiet buttons for Retry and Remove.
+- is extended by [HoldButton](hold-button.md): Uses the danger variant of Button and adds the hold behavior.
+- pairs with [ListRow](list-row.md): Small Buttons as row actions.
+- is used inside [LoadMore](load-more.md): A secondary Button with the loading state.
+- is used inside [Menu](menu.md): The trigger is a Button with popovertarget.
+- is used inside [Popover](popover.md): The trigger is a Button with popovertarget.
+- pairs with [Stepper](stepper.md): Back and next buttons below the step, labelled with what happens ("Continue to payment").
+- pairs with [TextField](text-field.md): The submit button sits below the last field, left aligned with it.
+- pairs with [Tooltip](tooltip.md): Mostly around a quiet or icon-only Button.
+- is constrained by [Dark patterns](dark-patterns.md): Equal choices look equal.
+- pairs with [Forms](forms.md): One primary submit Button; it shows loading while the form is sent.
+- is constrained by [Instant feedback](instant-feedback.md): Loading buttons keep their width and show the line.
+- is constrained by [Long lists](long-lists.md): Load more is a secondary Button that names the count: "Show 20 more".
+- is constrained by [One primary action](one-primary-action.md)
+- is constrained by [Optimistic updates](optimistic-updates.md): No loading state for an action that is shown optimistically.
+- is constrained by [Thumb zone](thumb-zone.md): On phones the primary Button of a screen sits low and central, not in a corner.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`, `--jn-color-error`
+- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`, `--jn-motion-press`
+- uses foundation [Radius](radius.md) via `--jn-radius-m`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-border`, `--jn-size-target-min`, `--jn-size-line`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-1`
+- uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-weight-regular`, `--jn-text-s`
 
-### Primary
+## Anatomy
 
-```json
-{"props":{},"text":"Save changes"}
-```
+| Part | Role |
+|---|---|
+| `.jn-button` | The <button> element. Carries the variant class and the states. |
+| `.jn-button__label` | The text. Stays in place while loading so the width doesn't change. |
 
-```html
-<button type="button" class="jn-button jn-button--primary"><span class="jn-button__label">Save changes</span></button>
-```
+## Tokens
 
-### Secondary while loading
-
-```json
-{"props":{"variant":"secondary","loading":true},"text":"Export"}
-```
-
-```html
-<button type="button" class="jn-button jn-button--secondary" aria-busy="true"><span class="jn-button__label">Export</span></button>
-```
-
-### Disabled with a reason
-
-```json
-{"props":{"disabled":true,"aria-describedby":"publish-why"},"text":"Publish"}
-```
-
-```html
-<button type="button" class="jn-button jn-button--primary" aria-disabled="true" aria-describedby="publish-why"><span class="jn-button__label">Publish</span></button>
-```
-
-### Small, in a dense row
-
-```json
-{"props":{"variant":"secondary","size":"small"},"text":"Retry"}
-```
-
-```html
-<button type="button" class="jn-button jn-button--secondary jn-button--small"><span class="jn-button__label">Retry</span></button>
-```
+| Token | Value |
+|---|---|
+| `--jn-space-2` | `8px` |
+| `--jn-size-target` | `44px` |
+| `--jn-space-3` | `16px` |
+| `--jn-weight-bold` | `700` |
+| `--jn-size-border` | `2px` |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-radius-m` | `6px` |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
+| `--jn-motion-fast` | `120ms` |
+| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
+| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
+| `--jn-weight-regular` | `400` |
+| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
+| `--jn-size-target-min` | `24px` |
+| `--jn-space-1` | `4px` |
+| `--jn-text-s` | `0.875rem` |
+| `--jn-size-line` | `4px` |
+| `--jn-motion-slow` | `400ms` |
+| `--jn-motion-press` | `0.97` |
 
 ## Sources
 

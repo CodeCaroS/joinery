@@ -11,7 +11,7 @@
 {%- for o in options %}{% set _ = labels.update({o.value: o.label}) %}{% endfor -%}
 {%- set single = "" if multiple or not value else labels.get(value, value) -%}
 {%- set described = [id ~ "-hint" if hint else none, id ~ "-error" if error else none] | select | join(" ") -%}
-<div{{ jn_attrs(kwargs, {"class": jn_cx("jn-field", "jn-combobox", class_), "data-value": none if multiple else (value or ""),
+<div{{ jn_attrs({"class": jn_cx("jn-field", "jn-combobox", class_), "data-value": none if multiple else (value or ""),
   "data-label": none if multiple or not value else single, "data-multiple": "" if multiple else none,
   "data-filter": none if filter else "off", "data-text-results": t.results if texts else none, "data-text-one": t.one if texts else none,
   "data-text-none": t.none if texts else none, "data-text-loading": t.loading if texts else none, "data-text-remove": t.remove if texts else none, "data-text-removed": t.removed if texts else none}) }}>
@@ -24,7 +24,7 @@
 </ul>
 {%- endif -%}
 <div class="jn-combobox__box">
-<input{{ jn_attrs({"id": id, "class": "jn-field__control jn-combobox__input", "type": "text", "role": "combobox", "aria-expanded": "false",
+<input{{ jn_attrs(kwargs, {"id": id, "class": "jn-field__control jn-combobox__input", "type": "text", "role": "combobox", "aria-expanded": "false",
   "aria-controls": id ~ "-list", "aria-autocomplete": "list", "autocomplete": "off", "placeholder": placeholder, "value": single,
   "aria-describedby": described or none, "aria-invalid": "true" if error else none}) }}>
 <div class="jn-combobox__popup" hidden>

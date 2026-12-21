@@ -22,7 +22,8 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.13"
-      - run: python -m pip install "jinja2>=3.1,<4" "pyyaml>=6,<7"
+      # Pinned with hashes (.github/python/, uv pip compile); Dependabot keeps them current.
+      - run: python -m pip install --require-hashes -r .github/python/requirements-ci.txt
       # Exactly the versions in package-lock.json, without install scripts of dependencies.
       - run: npm ci --ignore-scripts
       - run: npm audit --audit-level=moderate

@@ -53,6 +53,7 @@
       "role": "The row's buttons (children / default slot); under the text in narrow windows."
     }
   ],
+  "attributes": "jn-row",
   "props": [
     {
       "name": "state",
@@ -84,6 +85,12 @@
       "name": "progress",
       "type": "number | null",
       "description": "0 to 100; null while the amount is unknown; leave out for no bar."
+    },
+    {
+      "name": "progressLabel",
+      "type": "string",
+      "default": "\"{title}: progress\"",
+      "description": "The progress bar's name; {title} is the row's title."
     },
     {
       "name": "error",

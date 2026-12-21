@@ -49,6 +49,7 @@
       "role": "Optional content below the list, e.g. account and settings."
     }
   ],
+  "attributes": "jn-dialog",
   "props": [
     {
       "name": "id",
@@ -102,24 +103,22 @@
     {
       "text": "Modal: lies over the content; standard: shares the screen with it. joinery's Drawer is the modal kind.",
       "sources": [
-        "lexikon-drawer",
         "android-navigation-drawer"
       ]
     },
     {
       "text": "A modal drawer behaves like a modal dialog: focus in, Escape closes, focus back to the button that opened it.",
       "sources": [
-        "lexikon-drawer",
-        "lexikon-modal-dialog",
-        "apg-dialog"
+        "apg-dialog",
+        "android-navigation-drawer",
+        "nng-modal"
       ]
     },
     {
       "text": "For many or rarely used destinations; what is in a drawer is hidden, so the top destinations stay visible.",
       "sources": [
-        "lexikon-drawer",
-        "lexikon-hamburger",
-        "nng-hamburger"
+        "nng-hamburger",
+        "android-navigation-drawer"
       ]
     },
     {

@@ -2,7 +2,7 @@
 
 # SkipLink
 
-Component · stable · id `skip-link`
+Component · [stable](../README.md#status) · id `skip-link`
 
 The first link on a page: hidden until a keyboard reaches it, then it jumps past the header to the main content.
 
@@ -13,6 +13,20 @@ Every page with a header or navigation before the main content. AppBar includes 
 ## When not to use
 
 As a way to hide other content, or several of them in a row: one link to the main content is enough.
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### To the main content
+
+```json
+{"props":{}}
+```
+
+```html
+<a class="jn-skip" href="#main">Skip to content</a>
+```
 
 ## Import
 
@@ -26,18 +40,14 @@ As a way to hide other content, or several of them in a row: one link to the mai
 
 Source files: [react](../../packages/react/src/SkipLink.jsx), [vue](../../packages/vue/src/SkipLink.vue), [svelte](../../packages/svelte/src/SkipLink.svelte), [components/skip-link.css](../../packages/core/css/components/skip-link.css).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-skip` | A link to the id of the main content; off-screen until focused, then shown at the top start corner. |
-
 ## Props
 
 | Name | Type | Default | Description |
 |---|---|---|---|
 | target | `string` | `"main"` | Id of the main content, without #. The target should take focus (tabindex=-1 on <main>). |
 | label | `string` | `"Skip to content"` | The visible text once focused. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-skip`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## State
 
@@ -60,27 +70,6 @@ What a screen reader announces for each example: [screen-reader/skip-link.md](..
 - Put one link to the main content first on every page that repeats a header or navigation. ([wcag-bypass-blocks](#source-wcag-bypass-blocks), [webaim-skipnav](#source-webaim-skipnav))
 - Show it when it gets focus, above everything else, so sighted keyboard users see where Tab went. ([webaim-skipnav](#source-webaim-skipnav), [wcag-focus-visible](#source-wcag-focus-visible), [wcag-focus-not-obscured](#source-wcag-focus-not-obscured))
 - The target is the main landmark, and it can take focus, so the next Tab continues inside the content. ([webaim-skipnav](#source-webaim-skipnav), [apg-landmarks](#source-apg-landmarks))
-
-## Relations
-
-- is used inside [AppBar](app-bar.md): The skip link comes first in the header.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-paper`, `--jn-color-ink`
-- uses foundation [Radius](radius.md) via `--jn-radius-m`
-- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-4`
-- uses foundation [Typography](typography.md) via `--jn-weight-bold`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-space-2` | `8px` |
-| `--jn-space-3` | `16px` |
-| `--jn-weight-bold` | `700` |
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
-| `--jn-radius-m` | `6px` |
-| `--jn-space-4` | `24px` |
 
 ## Behavior
 
@@ -114,19 +103,32 @@ Feature: SkipLink
     Then the link "Skip to results" leads to "#results"
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- is used inside [AppBar](app-bar.md): The skip link comes first in the header.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-paper`, `--jn-color-ink`
+- uses foundation [Radius](radius.md) via `--jn-radius-m`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-4`
+- uses foundation [Typography](typography.md) via `--jn-weight-bold`
 
-### To the main content
+## Anatomy
 
-```json
-{"props":{}}
-```
+| Part | Role |
+|---|---|
+| `.jn-skip` | A link to the id of the main content; off-screen until focused, then shown at the top start corner. |
 
-```html
-<a class="jn-skip" href="#main">Skip to content</a>
-```
+## Tokens
+
+| Token | Value |
+|---|---|
+| `--jn-space-2` | `8px` |
+| `--jn-space-3` | `16px` |
+| `--jn-weight-bold` | `700` |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-radius-m` | `6px` |
+| `--jn-space-4` | `24px` |
 
 ## Sources
 

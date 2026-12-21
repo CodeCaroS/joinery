@@ -7,27 +7,30 @@
     {
       "text": "Never favour one option visually when both are real choices (accept and reject, keep and cancel): same variant, same size, same layer.",
       "sources": [
-        "lexikon-dark-patterns",
-        "dsa-art25"
+        "dsa-art25",
+        "taylorwessing-dark-patterns"
       ]
     },
     {
       "text": "Cancelling is never harder than signing up; settings are never harder to change than to accept.",
       "sources": [
-        "lexikon-dark-patterns"
+        "dsa-art25",
+        "taylorwessing-dark-patterns"
       ]
     },
     {
       "text": "No false urgency (fake countdowns, \"only 2 left\" without basis), no confirmshaming (\"No thanks, I don't like saving money\"), no free trials that hide the paid end, no costs that appear only at the end of checkout.",
       "sources": [
-        "lexikon-dark-patterns"
+        "dsa-art25",
+        "taylorwessing-dark-patterns"
       ]
     },
     {
       "text": "No pre-ticked boxes for consent or extras; defaults that bind must be easy to change.",
       "sources": [
-        "lexikon-dark-patterns",
-        "eugh-planet49"
+        "eugh-planet49",
+        "dsa-art25",
+        "taylorwessing-dark-patterns"
       ]
     }
   ],

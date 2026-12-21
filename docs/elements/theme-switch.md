@@ -2,7 +2,7 @@
 
 # ThemeSwitch
 
-Component · stable · id `theme-switch`
+Component · [stable](../README.md#status) · id `theme-switch`
 
 Light, dark or the system's setting, and the theme: applied to the page at once and remembered.
 
@@ -13,6 +13,30 @@ Once per product, in the settings or the footer, wherever someone looks for how 
 ## When not to use
 
 Per screen or per section. Color mode is a setting of the whole app, not of a view.
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Mode and theme
+
+```json
+{"props":{}}
+```
+
+```html
+<div class="jn-theme-switch"><div class="jn-segmented" role="group" aria-label="Color mode"><button type="button" class="jn-segmented__option" data-value="light" aria-pressed="false">Light</button><button type="button" class="jn-segmented__option" data-value="dark" aria-pressed="false">Dark</button><button type="button" class="jn-segmented__option" data-value="system" aria-pressed="true">System</button></div><div class="jn-segmented" role="group" aria-label="Theme"><button type="button" class="jn-segmented__option" data-value="plain" aria-pressed="true">plain</button><button type="button" class="jn-segmented__option" data-value="blue" aria-pressed="false">blue</button><button type="button" class="jn-segmented__option" data-value="contrast" aria-pressed="false">contrast</button><button type="button" class="jn-segmented__option" data-value="csv" aria-pressed="false">csv</button><button type="button" class="jn-segmented__option" data-value="pencil" aria-pressed="false">pencil</button></div></div>
+```
+
+### One theme, mode only
+
+```json
+{"props":{"themes":[{"value":"plain","label":"plain"}]}}
+```
+
+```html
+<div class="jn-theme-switch"><div class="jn-segmented" role="group" aria-label="Color mode"><button type="button" class="jn-segmented__option" data-value="light" aria-pressed="false">Light</button><button type="button" class="jn-segmented__option" data-value="dark" aria-pressed="false">Dark</button><button type="button" class="jn-segmented__option" data-value="system" aria-pressed="true">System</button></div></div>
+```
 
 ## Import
 
@@ -26,12 +50,6 @@ Per screen or per section. Color mode is a setting of the whole app, not of a vi
 
 Source files: [react](../../packages/react/src/ThemeSwitch.jsx), [vue](../../packages/vue/src/ThemeSwitch.vue), [svelte](../../packages/svelte/src/ThemeSwitch.svelte), [components/theme-switch.css](../../packages/core/css/components/theme-switch.css).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-theme-switch` | Holds a SegmentedControl named "Color mode" (Light, Dark, System) and one named "Theme" when there is more than one theme. |
-
 ## Props
 
 | Name | Type | Default | Description |
@@ -39,6 +57,8 @@ Source files: [react](../../packages/react/src/ThemeSwitch.jsx), [vue](../../pac
 | themes | `{ value, label }[]` |  | The themes, the first is the default. Default: every built-in theme (THEMES, generated from tokens/themes/). With one theme the theme choice is not shown. |
 | labels | `{ scheme, light, dark, system, theme }` |  | The visible words, for other languages. Defaults: Color mode, Light, Dark, System, Theme. |
 | storageKey | `string` | `"joinery-theme"` | The localStorage key. Default joinery-theme; theme-boot.js reads the same key (data-key on its script tag). |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-theme-switch`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
@@ -62,24 +82,11 @@ What a screen reader announces for each example: [screen-reader/theme-switch.md]
 ## Rules
 
 - System is the default and follows prefers-color-scheme through color-scheme: light dark; Light and Dark set data-scheme on <html>, System removes it. ([mdn-prefers-color-scheme](#source-mdn-prefers-color-scheme), [mdn-color-scheme](#source-mdn-color-scheme))
-- All colors change in the same frame (setTheme switches transitions off for it), so nothing fades at its own speed. ([lexikon-instant-theme-switch](#source-lexikon-instant-theme-switch))
+- All colors change in the same frame (setTheme switches transitions off for it), so nothing fades at its own speed. ([next-themes](#source-next-themes), [mui-css-vars](#source-mui-css-vars))
 - The stored choice is applied before the first paint by behaviors/theme-boot.js, a blocking script in <head>, so a dark page never flashes white. It is an external file, so a strict CSP needs no nonce for it. ([mdn-csp](#source-mdn-csp))
 - Stored values are checked against the known modes and themes on read; anything else is ignored, never written into the page. ([owasp-xss](#source-owasp-xss))
 - Blocked or full storage only means the choice isn't remembered; the switch keeps working. ([mdn-local-storage](#source-mdn-local-storage))
 - Both themes reach the contrast minimums in light and dark, so every combination the switch offers is readable. ([wcag-contrast](#source-wcag-contrast))
-
-## Relations
-
-- pairs with [AppBar](app-bar.md): Usually at the end of the bar.
-- contains [SegmentedControl](segmented-control.md): One for the color mode, one for the theme.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Space](space.md) via `--jn-space-2`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-space-2` | `8px` |
 
 ## Behavior
 
@@ -150,37 +157,41 @@ Feature: ThemeSwitch
       """
     Then there is a group named "Color mode"
     And there is no group named "Theme"
+
+  Scenario: A custom storage key is used
+    Given the ThemeSwitch with:
+      """
+      { "props": { "storageKey": "my-app-theme" } }
+      """
+    When I click the button "Dark"
+    Then "my-app-theme" is stored as {"theme": "plain", "scheme": "dark"}
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- pairs with [AppBar](app-bar.md): Usually at the end of the bar.
+- contains [SegmentedControl](segmented-control.md): One for the color mode, one for the theme.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Space](space.md) via `--jn-space-2`
 
-### Mode and theme
+## Anatomy
 
-```json
-{"props":{}}
-```
+| Part | Role |
+|---|---|
+| `.jn-theme-switch` | Holds a SegmentedControl named "Color mode" (Light, Dark, System) and one named "Theme" when there is more than one theme. |
 
-```html
-<div class="jn-theme-switch"><div class="jn-segmented" role="group" aria-label="Color mode"><button type="button" class="jn-segmented__option" data-value="light" aria-pressed="false">Light</button><button type="button" class="jn-segmented__option" data-value="dark" aria-pressed="false">Dark</button><button type="button" class="jn-segmented__option" data-value="system" aria-pressed="true">System</button></div><div class="jn-segmented" role="group" aria-label="Theme"><button type="button" class="jn-segmented__option" data-value="plain" aria-pressed="true">plain</button><button type="button" class="jn-segmented__option" data-value="blue" aria-pressed="false">blue</button><button type="button" class="jn-segmented__option" data-value="contrast" aria-pressed="false">contrast</button><button type="button" class="jn-segmented__option" data-value="csv" aria-pressed="false">csv</button><button type="button" class="jn-segmented__option" data-value="pencil" aria-pressed="false">pencil</button></div></div>
-```
+## Tokens
 
-### One theme, mode only
-
-```json
-{"props":{"themes":[{"value":"plain","label":"plain"}]}}
-```
-
-```html
-<div class="jn-theme-switch"><div class="jn-segmented" role="group" aria-label="Color mode"><button type="button" class="jn-segmented__option" data-value="light" aria-pressed="false">Light</button><button type="button" class="jn-segmented__option" data-value="dark" aria-pressed="false">Dark</button><button type="button" class="jn-segmented__option" data-value="system" aria-pressed="true">System</button></div></div>
-```
+| Token | Value |
+|---|---|
+| `--jn-space-2` | `8px` |
 
 ## Sources
 
 - <a id="source-mdn-prefers-color-scheme"></a>**mdn-prefers-color-scheme** (docs): [MDN: prefers-color-scheme](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme)
 - <a id="source-mdn-color-scheme"></a>**mdn-color-scheme** (docs): [MDN: color-scheme](https://developer.mozilla.org/en-US/docs/Web/CSS/color-scheme)
-- <a id="source-lexikon-instant-theme-switch"></a>**lexikon-instant-theme-switch** (lexikon): [Lexikon entry Instant Theme Switch, after next-themes and Material UI](https://github.com/CodeCaroS/lexikon/blob/main/UI%20und%20UX/Instant%20Theme%20Switch.md)
+- <a id="source-next-themes"></a>**next-themes** (docs): [next-themes README: disableTransitionOnChange](https://unpkg.com/next-themes@0.4.6/README.md)
+- <a id="source-mui-css-vars"></a>**mui-css-vars** (docs): [Material UI: CSS theme variables, configuration (disableTransitionOnChange)](https://mui.com/material-ui/customization/css-theme-variables/configuration/)
 - <a id="source-mdn-csp"></a>**mdn-csp** (docs): [MDN: Content Security Policy (CSP), strict CSP, nonces and hashes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP)
 - <a id="source-owasp-xss"></a>**owasp-xss** (docs): [OWASP Cheat Sheet Series: Cross Site Scripting Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html)
 - <a id="source-mdn-local-storage"></a>**mdn-local-storage** (docs): [MDN: Window.localStorage (exceptions)](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage)
