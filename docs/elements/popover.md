@@ -150,6 +150,7 @@ Feature: Popover
 
 ## Relations
 
+- pairs with [Calendar](calendar.md): Opens the Calendar from a button next to a date field on wide screens.
 - contains [Button](button.md): The trigger is a Button with popovertarget.
 - is an alternative to [Dialog](dialog.md): Dialog blocks the page for a decision; Popover leaves it usable.
 - is an alternative to [Tooltip](tooltip.md): Tooltip describes on hover and focus; Popover opens on click and can hold controls.

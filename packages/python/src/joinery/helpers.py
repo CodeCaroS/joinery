@@ -433,3 +433,64 @@ def month_weeks(month, week_start=1):
     import datetime
     y, m = (int(p) for p in month.split("-"))
     return _grid(datetime.date(y, m, 1), datetime.date(y, m, calendar.monthrange(y, m)[1]), week_start)
+
+
+CALENDAR_TEXTS = {"previous": "Previous month", "next": "Next month", "marked": "has entries"}
+
+
+def _add_months(date, n):
+    import calendar
+    y, m, d = (int(p) for p in date.split("-"))
+    total = y * 12 + (m - 1) + n
+    ny, nm = total // 12, total % 12 + 1
+    return f"{ny:04d}-{nm:02d}-{min(d, calendar.monthrange(ny, nm)[1]):02d}"
+
+
+def clamp_day(date, min_=None, max_=None):
+    if min_ and date < min_:
+        return min_
+    if max_ and date > max_:
+        return max_
+    return date
+
+
+def start_day(value=None, month=None, today=None, min_=None, max_=None):
+    """The Calendar's Tab stop: the chosen day, else today if month holds it, else the first of month, else today."""
+    import datetime
+    if value:
+        day = value
+    elif month:
+        day = today if today and today.startswith(month) else f"{month}-01"
+    else:
+        day = today or datetime.date.today().isoformat()
+    return clamp_day(day, min_, max_)
+
+
+def calendar_month(active, value=None, today=None, min_=None, max_=None, marked=(), disabled=(), week_start=1, month_names=None, marked_label=None):
+    """The same as calendarMonth() in behaviors/calendar.js: title, previous, next and the week rows of day cells."""
+    names = month_names or MONTH_NAMES
+    label_marked = marked_label or CALENDAR_TEXTS["marked"]
+    marked, disabled = list(marked or ()), list(disabled or ())
+    month = active[:7]
+    y, m = (int(p) for p in month.split("-"))
+    before, after = _add_months(f"{month}-01", -1)[:7], _add_months(f"{month}-01", 1)[:7]
+    rows = []
+    for row in month_weeks(month, week_start):
+        cells = []
+        for date in row:
+            if not date:
+                cells.append(None)
+                continue
+            is_marked = date in marked
+            label = day_label(date, names)
+            cells.append({
+                "date": date, "day": int(date[8:]), "label": f"{label}, {label_marked}" if is_marked else label,
+                "selected": date == value, "today": date == today, "marked": is_marked, "stop": date == active,
+                "disabled": date in disabled or bool(min_ and date < min_) or bool(max_ and date > max_),
+            })
+        rows.append(cells)
+    return {
+        "month": month, "title": f"{names[m - 1]} {y}", "rows": rows,
+        "previous": None if min_ and before < min_[:7] else before,
+        "next": None if max_ and after > max_[:7] else after,
+    }

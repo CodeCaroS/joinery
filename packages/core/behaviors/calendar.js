@@ -114,3 +114,45 @@ export function revealDay(scroller, date) {
   const box = scroller.getBoundingClientRect(), at = cell.getBoundingClientRect();
   scroller.scrollLeft += at.left - box.left - (box.width - at.width) / 2;
 }
+
+export const CALENDAR_TEXTS = { previous: "Previous month", next: "Next month", marked: "has entries" };
+
+/** The date of today in UTC. Pass today from the app instead when the page is rendered on a server. */
+export const todayIso = () => new Date().toISOString().slice(0, 10);
+
+/** date kept within min and max (ISO days, either may be left out). */
+export const clampDay = (date, min, max) => (min && date < min ? min : max && date > max ? max : date);
+
+/**
+ * The day a Calendar starts on (its Tab stop): the chosen day, else today if month (YYYY-MM) holds it, else
+ * the first of month, else today; kept within min and max.
+ */
+export function startDay({ value, month, today, min, max } = {}) {
+  const day = value || (month ? (today?.startsWith(month) ? today : `${month}-01`) : today || todayIso());
+  return clampDay(day, min, max);
+}
+
+/**
+ * What a Calendar shows for the month of active (the day with the Tab stop): its title ("March 2026"), the
+ * months before and after (null when they lie wholly outside min and max) and the week rows of days, each
+ * { date, day, label, selected, today, disabled, marked, stop } or null outside the month.
+ */
+export function calendarMonth({ active, value, today, min, max, marked = [], disabled = [], weekStart = 1, monthNames = MONTH_NAMES, markedLabel = CALENDAR_TEXTS.marked }) {
+  const month = active.slice(0, 7);
+  const [y, m] = month.split("-").map(Number);
+  const before = addMonths(`${month}-01`, -1).slice(0, 7), after = addMonths(`${month}-01`, 1).slice(0, 7);
+  const rows = monthWeeks(month, weekStart).map(row => row.map(date => {
+    if (!date) return null;
+    const isMarked = marked.includes(date);
+    return {
+      date, day: Number(date.slice(8)), label: isMarked ? `${dayLabel(date, monthNames)}, ${markedLabel}` : dayLabel(date, monthNames),
+      selected: date === value, today: date === today, marked: isMarked, stop: date === active,
+      disabled: disabled.includes(date) || Boolean(min && date < min) || Boolean(max && date > max),
+    };
+  }));
+  return {
+    month, title: `${monthNames[m - 1]} ${y}`, rows,
+    previous: min && before < min.slice(0, 7) ? null : before,
+    next: max && after > max.slice(0, 7) ? null : after,
+  };
+}

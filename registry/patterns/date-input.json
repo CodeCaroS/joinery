@@ -2,7 +2,7 @@
   "id": "date-input",
   "kind": "pattern",
   "name": "Date input",
-  "summary": "Dates go into a native date field first. joinery ships no calendar widget; a custom one is only worth building with the full keyboard model of the WAI-ARIA date picker dialog.",
+  "summary": "Dates go into a native date field first. The Calendar component is for days near now where the calendar itself must show something (entries, blocked days, the week around a day).",
   "rules": [
     {
       "text": "Use TextField with type=\"date\": the browser shows its own picker in the reader's language, and the value is always yyyy-mm-dd. min and max limit the range and are checked by constraint validation.",
@@ -17,7 +17,7 @@
       ]
     },
     {
-      "text": "A custom calendar only when the calendar itself must show something (ranges, blocked days): a field plus a \"Choose date\" button opening a modal Dialog with a grid of day buttons, one of them in the Tab order; arrows move by day and week, Page Up and Down by month, Shift with them by year, Home and End to the week's ends, Enter picks, Escape closes and focus returns to the button.",
+      "text": "A Calendar only when the calendar itself must show something (entries, blocked days): a field plus a \"Choose date\" button opening the Calendar in a Popover or Dialog (a BottomSheet on phones); one day in the Tab order, arrows move by day and week, Page Up and Down by month, Shift with them by year, Home and End to the week's ends, Enter picks, Escape closes and focus returns to the button.",
       "sources": [
         "apg-datepicker"
       ]
@@ -45,6 +45,11 @@
       "type": "pairs-with",
       "target": "dialog",
       "note": "A custom calendar lives in a modal Dialog."
+    },
+    {
+      "type": "pairs-with",
+      "target": "calendar",
+      "note": "The Calendar component for days that must show entries or blocked days."
     }
   ]
 }

@@ -59,3 +59,4 @@ export { ActivityIndicator } from "./ActivityIndicator.jsx";
 export { ToastStack } from "./ToastStack.jsx";
 export { Icon } from "./Icon.jsx";
 export { YearHeatmap } from "./YearHeatmap.jsx";
+export { Calendar } from "./Calendar.jsx";

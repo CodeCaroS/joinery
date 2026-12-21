@@ -38,6 +38,7 @@ flowchart LR
     bottom_sheet[BottomSheet]
     breadcrumbs[Breadcrumbs]
     button[Button]
+    calendar[Calendar]
     card[Card]
     checkbox[Checkbox]
     code_block[CodeBlock]
@@ -148,6 +149,10 @@ flowchart LR
   bottom_sheet -- extends --> dialog
   bottom_sheet -- implements --> thumb_zone
   breadcrumbs -- pairs-with --> nav_rail
+  calendar -- pairs-with --> popover
+  calendar -- pairs-with --> bottom_sheet
+  calendar -- pairs-with --> text_field
+  calendar -- alternative-to --> year_heatmap
   card -- contains --> button
   card -- pairs-with --> filter_bar
   checkbox -- alternative-to --> toggle_switch
@@ -258,6 +263,7 @@ flowchart LR
   dark_patterns -- constrains --> confirm_dialog
   date_input -- constrains --> text_field
   date_input -- pairs-with --> dialog
+  date_input -- pairs-with --> calendar
   footer -- pairs-with --> long_lists
   footer -- pairs-with --> load_more
   forms -- constrains --> text_field
@@ -333,6 +339,11 @@ flowchart LR
   button -.-> sizing
   button -.-> space
   button -.-> typography
+  calendar -.-> color
+  calendar -.-> radius
+  calendar -.-> sizing
+  calendar -.-> space
+  calendar -.-> typography
   card -.-> color
   card -.-> focus
   card -.-> radius
@@ -648,6 +659,10 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [BottomSheet](elements/bottom-sheet.md) | extends | [Dialog](elements/dialog.md) | Same native modal; slides up from the bottom instead of scaling in, adds a drag bar and a close button. |
 | [BottomSheet](elements/bottom-sheet.md) | implements | [Thumb zone](elements/thumb-zone.md) | Its actions sit low on small screens; check the thumb zone rules before relying on that. |
 | [Breadcrumbs](elements/breadcrumbs.md) | pairs-with | [NavRail](elements/nav-rail.md) | The rail shows the top level, breadcrumbs the way down from it. |
+| [Calendar](elements/calendar.md) | pairs-with | [Popover](elements/popover.md) | Opens the Calendar from a button next to a date field on wide screens. |
+| [Calendar](elements/calendar.md) | pairs-with | [BottomSheet](elements/bottom-sheet.md) | Opens the Calendar on phones. |
+| [Calendar](elements/calendar.md) | pairs-with | [TextField](elements/text-field.md) | Keeps typing a date possible next to the Calendar. |
+| [Calendar](elements/calendar.md) | alternative-to | [YearHeatmap](elements/year-heatmap.md) | YearHeatmap shows a whole year of levels; Calendar chooses one day of a month. |
 | [Card](elements/card.md) | contains | [Button](elements/button.md) | Actions are small Buttons. |
 | [Card](elements/card.md) | pairs-with | [FilterBar](elements/filter-bar.md) | A FilterBar above a jn-card-grid narrows the collection. |
 | [Checkbox](elements/checkbox.md) | alternative-to | [ToggleSwitch](elements/toggle-switch.md) | Checkbox for choices sent with a form, switch for settings that act at once. |
@@ -758,6 +773,7 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [Dark patterns](elements/dark-patterns.md) | constrains | [ConfirmDialog](elements/confirm-dialog.md) | Outcome labels name the action, not a guilt trip. |
 | [Date input](elements/date-input.md) | constrains | [TextField](elements/text-field.md) | type=date with min and max. |
 | [Date input](elements/date-input.md) | pairs-with | [Dialog](elements/dialog.md) | A custom calendar lives in a modal Dialog. |
+| [Date input](elements/date-input.md) | pairs-with | [Calendar](elements/calendar.md) | The Calendar component for days that must show entries or blocked days. |
 | [Footer](elements/footer.md) | pairs-with | [Long lists](elements/long-lists.md) | Infinite scroll needs a footer elsewhere; LoadMore keeps it reachable. |
 | [Footer](elements/footer.md) | pairs-with | [LoadMore](elements/load-more.md) |  |
 | [Forms](elements/forms.md) | constrains | [TextField](elements/text-field.md) | Errors after submit with text, aria-invalid and an optional shake; one-time codes with the right input attributes. |
@@ -799,6 +815,7 @@ Which component uses which foundation, and through how many tokens.
 | [BottomSheet](elements/bottom-sheet.md) |  |  | 6 |  |  |  |  |  |  | 4 | 3 |  | 2 | 6 |  | 2 |
 | [Breadcrumbs](elements/breadcrumbs.md) |  |  | 2 |  |  |  |  |  |  |  |  |  | 2 | 1 |  | 2 |
 | [Button](elements/button.md) |  |  | 4 |  |  |  |  |  |  | 4 | 1 |  | 5 | 3 |  | 3 |
+| [Calendar](elements/calendar.md) |  |  | 5 |  |  |  |  |  |  |  | 2 |  | 4 | 1 |  | 4 |
 | [Card](elements/card.md) |  |  | 4 |  |  | 2 |  |  |  |  | 2 |  |  | 4 |  | 4 |
 | [Checkbox](elements/checkbox.md) |  |  | 3 |  |  |  |  |  |  |  |  |  | 1 | 2 |  | 2 |
 | [CodeBlock](elements/code-block.md) |  |  | 9 |  |  | 1 |  |  |  | 4 | 1 |  | 5 | 3 |  | 5 |

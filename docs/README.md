@@ -42,6 +42,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [BottomSheet](elements/bottom-sheet.md) | A modal Dialog anchored to the bottom edge, for short tasks on phones. Slides up, can be swiped down, always has a close button. |
 | [Breadcrumbs](elements/breadcrumbs.md) | The path from home to the current page in the hierarchy, as a line of links ending in the current page as text. |
 | [Button](elements/button.md) | Starts an action. Four variants: primary, secondary, quiet and danger. |
+| [Calendar](elements/calendar.md) | One month of days to choose one: the chosen day filled, today ringed, days that carry something with a dot, days that can't be chosen faded and struck through. |
 | [Card](elements/card.md) | One item of a collection with its picture, title, meta line and a few actions. The title is the link and covers the card; actions stay usable above it. |
 | [Checkbox](elements/checkbox.md) | A native checkbox with its label beside it, for choices sent with a form and for consent. |
 | [CodeBlock](elements/code-block.md) | Shown code with its name and a copy button in a bar on top, as one box: highlighted by language, line by line with optional line numbers, always the full width, scrolling inside the box. |
@@ -101,7 +102,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [Agent bridge](elements/agent-bridge.md) | Let an AI agent in the page read the controls a person could use, with their names and state, and work them through the same DOM, instead of clicking screenshots. createAgentBridge() in behaviors/agent.js. |
 | [Carousel](elements/carousel.md) | Several items shown one after another in the same place. joinery offers no carousel: a static hero or a visible list does the job better. These rules are for when one is required anyway. |
 | [Dark patterns](elements/dark-patterns.md) | Interfaces that push people into decisions they would not have made otherwise. joinery never builds them; for online platforms in the EU, Art. 25 DSA forbids deceptive or manipulative design. |
-| [Date input](elements/date-input.md) | Dates go into a native date field first. joinery ships no calendar widget; a custom one is only worth building with the full keyboard model of the WAI-ARIA date picker dialog. |
+| [Date input](elements/date-input.md) | Dates go into a native date field first. The Calendar component is for days near now where the calendar itself must show something (entries, blocked days, the week around a day). |
 | [Footer](elements/footer.md) | The area at the bottom of every page: a second chance for people who did not find what they wanted above, and the place people scroll to on purpose for contact, legal and company details. |
 | [Forms](elements/forms.md) | How forms check input, show errors and ask for codes and consent, beyond the single field. |
 | [Hamburger menu](elements/hamburger-menu.md) | Main navigation hidden behind a three-line icon. It saves space and costs discoverability: hidden navigation is used far less than visible navigation. joinery has no hamburger button; it shows the top destinations and keeps only the rest in a Drawer. |
@@ -360,3 +361,4 @@ Kinds: **standard** and **docs** are primary sources; **article** is a practitio
 | infoq-vercel-ui-sdk | article | [InfoQ: Vercel Releases UI SDK for Agents to Compose UI from Reusable Behaviors (November 2026), on an agent bridge that lists state and actions instead of clicking](https://www.infoq.com/news/2026/11/vercel-ui-sdk/) |
 | apg-grid | docs | [W3C WAI-ARIA Authoring Practices: Grid pattern, keyboard interaction (roving tabindex, one Tab stop)](https://www.w3.org/WAI/ARIA/apg/patterns/grid/) |
 | wcag-target-size | standard | [WCAG 2.2 SC 2.5.8 Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) |
+| govuk-dates | docs | [GOV.UK Design System: Dates pattern (memorable dates are typed, not picked from a calendar)](https://design-system.service.gov.uk/patterns/dates/) |

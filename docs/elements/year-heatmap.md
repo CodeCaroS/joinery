@@ -148,6 +148,7 @@ Feature: YearHeatmap
 
 ## Relations
 
+- is an alternative to [Calendar](calendar.md): YearHeatmap shows a whole year of levels; Calendar chooses one day of a month.
 - is an alternative to [Table](table.md): A Table when exact numbers matter more than the shape of the year.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-soft`, `--jn-color-ink`, `--jn-color-paper`, `--jn-color-accent`

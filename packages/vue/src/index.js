@@ -59,3 +59,4 @@ export { default as ActivityIndicator } from "./ActivityIndicator.vue";
 export { default as ToastStack } from "./ToastStack.vue";
 export { default as Icon } from "./Icon.vue";
 export { default as YearHeatmap } from "./YearHeatmap.vue";
+export { default as Calendar } from "./Calendar.vue";
