@@ -47,6 +47,8 @@ GLOBALS = {
     "jn_sort_rows": helpers.sort_rows,
     "jn_cell_text": helpers.cell_text,
     "jn_find_column": helpers.find_column,
+    "jn_initials": helpers.initials,
+    "jn_more_text": helpers.more_text,
     "jn_themes": THEMES,
 }
 

@@ -53,3 +53,21 @@ Read from start to end with Guidepup's virtual screen reader, in React, Vue, Sve
 1. City
 1. textbox, City
 1. end of document
+
+## Price with a currency prefix
+
+1. document
+1. Price €
+1. textbox, Price, €
+1. end of document
+
+## Weight with a unit suffix
+
+1. document
+1. Weight
+1. textbox, Weight, kg Rounded to one decimal.
+1. kg
+1. paragraph
+1. Rounded to one decimal.
+1. end of paragraph
+1. end of document

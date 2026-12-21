@@ -51,3 +51,6 @@ export { default as ListRow } from "./ListRow.vue";
 export { default as ListGroup } from "./ListGroup.vue";
 export { default as ListSummary } from "./ListSummary.vue";
 export { default as Timeline } from "./Timeline.vue";
+export { default as Avatar } from "./Avatar.vue";
+export { default as AvatarGroup } from "./AvatarGroup.vue";
+export { default as NumberField } from "./NumberField.vue";

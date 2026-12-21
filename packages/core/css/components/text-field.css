@@ -30,3 +30,26 @@ textarea.jn-field__control { min-height: calc(var(--jn-size-target) * 2.2); resi
 .jn-field__control[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
 .jn-field__control[type="color"]::-webkit-color-swatch { border: 0; border-radius: var(--jn-radius-s); }
 .jn-field__control[type="color"]::-moz-color-swatch { border: 0; border-radius: var(--jn-radius-s); }
+
+/* Input group (prefix, suffix, NumberField's buttons): everything shares the control's frame, so "€",
+   "https://" or "kg" read as part of the field. Affixes are text, not controls, and are read with the input via
+   aria-describedby. Borders meet without doubling: a part before the control drops its end border, a part
+   after it its start border; only the outer ends are rounded. */
+.jn-field__group { display: flex; align-items: stretch; min-width: 0; }
+.jn-field__group .jn-field__control { flex: 1 1 auto; min-width: 0; }
+.jn-field--xs .jn-field__group .jn-field__control,
+.jn-field--s .jn-field__group .jn-field__control,
+.jn-field--m .jn-field__group .jn-field__control { flex: 0 1 auto; }
+.jn-field__affix {
+  display: flex; align-items: center; flex: none;
+  padding-inline: var(--jn-space-3);
+  border: 1px solid var(--jn-color-quiet); background: var(--jn-color-soft); color: var(--jn-color-ink);
+  white-space: nowrap;
+}
+.jn-field__group > * { border-radius: 0; }
+.jn-field__group > :first-child { border-start-start-radius: var(--jn-radius-m); border-end-start-radius: var(--jn-radius-m); }
+.jn-field__group > :last-child { border-start-end-radius: var(--jn-radius-m); border-end-end-radius: var(--jn-radius-m); }
+.jn-field__group > :has(~ .jn-field__control) { border-inline-end: 0; }
+.jn-field__group > .jn-field__control ~ * { border-inline-start: 0; }
+/* The focus ring of one part is drawn over its neighbours, not under them. */
+.jn-field__group > :focus-visible { position: relative; z-index: 1; }

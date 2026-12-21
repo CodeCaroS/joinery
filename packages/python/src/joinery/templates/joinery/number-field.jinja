@@ -1,0 +1,26 @@
+{#- Number field: a labelled type=number input between − and + buttons. value is a number or none (empty).
+    Typing is allowed and checked by the browser against min, max and step; behaviors/enhance.js makes the
+    buttons step within them and fires joinery:change. unit ("kg") sits in the frame and is read with the
+    input. disabled or readonly also stops the buttons. The buttons are out of the tab order (arrow keys step the focused input) and named from
+    decreaseLabel / increaseLabel ("{label}" is replaced). Other attributes go to the input. -#}
+{%- macro NumberField(id, label, hint=none, error=none, value=none, min=none, max=none, step=1, unit=none, width="s", decreaseLabel="Decrease {label}", increaseLabel="Increase {label}", class_=none) -%}
+{%- set described = [id ~ "-unit" if unit, id ~ "-hint" if hint, id ~ "-error" if error] | select | join(" ") -%}
+{#- Form values arrive as strings: compare as numbers. -#}
+{%- set has_value = value is not none and value != "" -%}
+{%- set locked = kwargs.get("disabled") or kwargs.get("readonly") -%}
+{%- set at_min = locked or (has_value and min is not none and value | float <= min | float) -%}
+{%- set at_max = locked or (has_value and max is not none and value | float >= max | float) -%}
+{%- set inputmode = "decimal" if min is not none and min != "" and min | float >= 0 else none -%}
+<div class="{{ jn_cx('jn-field', 'jn-number', 'jn-field--' ~ width if width != 'full', class_) }}">
+<label class="jn-field__label" for="{{ id }}">{{ label }}</label>
+<div class="jn-field__group">
+<button{{ jn_attrs({"type": "button", "class": "jn-number__step", "tabindex": "-1", "aria-controls": id, "aria-label": decreaseLabel.replace("{label}", label), "aria-disabled": "true" if at_min else none}) }}>−</button>
+<input{{ jn_attrs(kwargs, {"type": "number", "id": id, "class": "jn-field__control jn-number__input", "inputmode": inputmode, "min": min, "max": max, "step": step, "value": value if has_value else "", "aria-describedby": described or none, "aria-invalid": "true" if error else none}) }}>
+{%- if unit %}<span class="jn-field__affix" id="{{ id }}-unit">{{ unit }}</span>{% endif -%}
+<button{{ jn_attrs({"type": "button", "class": "jn-number__step", "tabindex": "-1", "aria-controls": id, "aria-label": increaseLabel.replace("{label}", label), "aria-disabled": "true" if at_max else none}) }}>+</button>
+</div>
+<span class="jn-sr" role="status"></span>
+{%- if hint %}<p class="jn-field__hint" id="{{ id }}-hint">{{ hint }}</p>{% endif -%}
+{%- if error %}<p class="jn-field__error" id="{{ id }}-error">{{ error }}</p>{% endif -%}
+</div>
+{%- endmacro %}

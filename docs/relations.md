@@ -28,6 +28,8 @@ flowchart LR
   subgraph components
     active_filters[ActiveFilters]
     app_bar[AppBar]
+    avatar_group[AvatarGroup]
+    avatar[Avatar]
     badge[Badge]
     bottom_bar[BottomBar]
     bottom_sheet[BottomSheet]
@@ -57,6 +59,7 @@ flowchart LR
     mark[Mark]
     menu[Menu]
     nav_rail[NavRail]
+    number_field[NumberField]
     pagination[Pagination]
     popover[Popover]
     progress_line[ProgressLine]
@@ -124,6 +127,8 @@ flowchart LR
   app_bar -- contains --> skip_link
   app_bar -- pairs-with --> theme_switch
   app_bar -- alternative-to --> nav_rail
+  avatar_group -- contains --> avatar
+  avatar -- pairs-with --> list_row
   badge -- pairs-with --> nav_rail
   badge -- alternative-to --> status_tag
   bottom_bar -- implements --> thumb_zone
@@ -187,6 +192,8 @@ flowchart LR
   menu -- alternative-to --> select
   menu -- alternative-to --> command_menu
   nav_rail -- implements --> navigation_rail
+  number_field -- alternative-to --> range_slider
+  number_field -- alternative-to --> text_field
   pagination -- implements --> long_lists
   pagination -- alternative-to --> load_more
   popover -- contains --> button
@@ -266,6 +273,15 @@ flowchart LR
   app_bar -.-> sizing
   app_bar -.-> space
   app_bar -.-> typography
+  avatar_group -.-> color
+  avatar_group -.-> radius
+  avatar_group -.-> sizing
+  avatar_group -.-> space
+  avatar_group -.-> typography
+  avatar -.-> color
+  avatar -.-> radius
+  avatar -.-> sizing
+  avatar -.-> typography
   badge -.-> color
   badge -.-> radius
   badge -.-> sizing
@@ -415,6 +431,12 @@ flowchart LR
   nav_rail -.-> sizing
   nav_rail -.-> space
   nav_rail -.-> typography
+  number_field -.-> color
+  number_field -.-> motion
+  number_field -.-> radius
+  number_field -.-> sizing
+  number_field -.-> space
+  number_field -.-> typography
   pagination -.-> color
   pagination -.-> radius
   pagination -.-> sizing
@@ -570,6 +592,8 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [AppBar](elements/app-bar.md) | contains | [SkipLink](elements/skip-link.md) | The skip link comes first in the header. |
 | [AppBar](elements/app-bar.md) | pairs-with | [ThemeSwitch](elements/theme-switch.md) | Usually at the end of the bar. |
 | [AppBar](elements/app-bar.md) | alternative-to | [NavRail](elements/nav-rail.md) | The rail for many destinations or app-like layouts, the bar for a few. |
+| [AvatarGroup](elements/avatar-group.md) | contains | [Avatar](elements/avatar.md) | One Avatar per shown person. |
+| [Avatar](elements/avatar.md) | pairs-with | [ListRow](elements/list-row.md) | An avatar at the start of a row names who it is about. |
 | [Badge](elements/badge.md) | pairs-with | [NavRail](elements/nav-rail.md) | A count on a destination, inside the item's label. |
 | [Badge](elements/badge.md) | alternative-to | [StatusTag](elements/status-tag.md) | StatusTag names a state that changes; Badge counts things. |
 | [BottomBar](elements/bottom-bar.md) | implements | [Thumb zone](elements/thumb-zone.md) |  |
@@ -633,6 +657,8 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [Menu](elements/menu.md) | alternative-to | [Select](elements/select.md) | Select picks a value that stays shown; Menu runs an action and closes. |
 | [Menu](elements/menu.md) | alternative-to | [CommandMenu](elements/command-menu.md) | CommandMenu searches many commands; Menu lists a few for one thing. |
 | [NavRail](elements/nav-rail.md) | implements | [Navigation rail](elements/navigation-rail.md) |  |
+| [NumberField](elements/number-field.md) | alternative-to | [RangeSlider](elements/range-slider.md) | RangeSlider for a rough value; a number field for the exact one, often beside it. |
+| [NumberField](elements/number-field.md) | alternative-to | [TextField](elements/text-field.md) | TextField with inputmode=numeric for codes and long numbers. |
 | [Pagination](elements/pagination.md) | implements | [Long lists](elements/long-lists.md) | The numbered-pages way. |
 | [Pagination](elements/pagination.md) | alternative-to | [LoadMore](elements/load-more.md) | Pages to find and compare; LoadMore to keep reading. |
 | [Popover](elements/popover.md) | contains | [Button](elements/button.md) | The trigger is a Button with popovertarget. |
@@ -710,6 +736,8 @@ Which component uses which foundation, and through how many tokens.
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | [ActiveFilters](elements/active-filters.md) |  |  | 5 |  |  |  |  |  | 4 | 2 |  | 4 | 3 | 4 |
 | [AppBar](elements/app-bar.md) |  |  | 5 |  |  |  |  |  |  | 1 |  | 1 | 4 | 3 |
+| [AvatarGroup](elements/avatar-group.md) |  |  | 5 |  |  |  |  |  |  | 2 |  | 2 | 1 | 4 |
+| [Avatar](elements/avatar.md) |  |  | 2 |  |  |  |  |  |  | 2 |  | 2 |  | 4 |
 | [Badge](elements/badge.md) |  |  | 2 |  |  |  |  |  |  | 2 |  | 1 | 1 | 2 |
 | [BottomBar](elements/bottom-bar.md) |  |  | 5 |  | 1 |  |  |  |  | 1 |  | 2 | 3 | 3 |
 | [BottomSheet](elements/bottom-sheet.md) |  |  | 6 |  |  |  |  |  | 4 | 3 |  | 2 | 6 | 2 |
@@ -739,13 +767,14 @@ Which component uses which foundation, and through how many tokens.
 | [Mark](elements/mark.md) |  |  | 3 |  |  |  |  |  |  | 1 |  | 1 |  |  |
 | [Menu](elements/menu.md) |  |  | 9 |  | 1 |  |  |  | 4 | 1 |  | 4 | 4 | 3 |
 | [NavRail](elements/nav-rail.md) |  |  | 4 |  |  |  |  |  |  | 2 |  | 3 | 2 | 3 |
+| [NumberField](elements/number-field.md) |  |  | 5 |  |  |  |  |  | 2 | 2 |  | 1 | 3 | 4 |
 | [Pagination](elements/pagination.md) |  |  | 3 |  |  |  |  |  |  | 1 |  | 2 | 2 | 1 |
 | [Popover](elements/popover.md) |  |  | 6 |  |  |  |  |  | 4 | 1 |  | 4 | 3 | 3 |
 | [ProgressLine](elements/progress-line.md) |  |  | 2 |  |  |  |  |  | 3 | 1 |  | 1 |  |  |
 | [RadioGroup](elements/radio-group.md) |  |  | 3 |  |  |  |  |  |  |  |  | 1 | 2 | 2 |
 | [RangeSlider](elements/range-slider.md) |  |  | 5 |  | 2 |  |  |  |  | 1 |  | 2 | 1 | 2 |
 | [SegmentedControl](elements/segmented-control.md) |  |  | 5 |  |  |  |  |  | 3 | 1 |  | 1 | 2 | 2 |
-| [Select](elements/select.md) |  |  | 4 |  |  |  |  |  | 2 | 2 |  | 1 | 4 | 3 |
+| [Select](elements/select.md) |  |  | 5 |  |  |  |  |  | 2 | 2 |  | 1 | 4 | 3 |
 | [Skeleton](elements/skeleton.md) |  |  | 1 |  |  |  |  |  |  | 2 |  |  | 1 |  |
 | [SkipLink](elements/skip-link.md) |  |  | 2 |  |  |  |  |  |  | 1 |  |  | 3 | 1 |
 | [StatTile](elements/stat-tile.md) |  |  | 2 |  |  |  |  |  |  |  |  | 1 | 2 | 4 |
@@ -754,7 +783,7 @@ Which component uses which foundation, and through how many tokens.
 | [Stepper](elements/stepper.md) |  |  | 3 |  |  |  |  |  |  | 1 |  | 1 | 2 | 2 |
 | [Table](elements/table.md) |  |  | 4 |  |  |  |  |  |  |  |  | 1 | 3 | 3 |
 | [Tabs](elements/tabs.md) |  |  | 5 |  |  |  |  |  |  | 1 |  | 2 | 2 | 1 |
-| [TextField](elements/text-field.md) |  |  | 4 |  |  |  |  |  | 2 | 2 |  | 1 | 3 | 3 |
+| [TextField](elements/text-field.md) |  |  | 5 |  |  |  |  |  | 2 | 2 |  | 1 | 3 | 3 |
 | [ThemeSwitch](elements/theme-switch.md) |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
 | [Timeline](elements/timeline.md) |  |  | 6 |  |  |  |  |  |  | 1 |  | 2 | 3 | 2 |
 | [Toast](elements/toast.md) |  |  | 2 |  | 1 |  |  |  | 3 | 2 |  | 1 | 4 | 1 |

@@ -50,16 +50,18 @@ for (const el of components) {
 // Reflow (WCAG 1.4.10) and text resize (1.4.4): every example fits a 320 px wide window without
 // scrolling sideways, and still fits when the text is twice as large (640 px window, 200% root font).
 describe("Reflow", () => {
-  afterEach(async () => { root.style.removeProperty("font-size"); await page.viewport(414, 896); });
+  afterEach(async () => { root.style.removeProperty("font-size"); root.removeAttribute("dir"); await page.viewport(414, 896); });
   for (const el of components) {
     for (const ex of variants(el)) {
       test(`${el.name}: ${ex.name}`, async () => {
-        for (const [width, fontSize] of [[320, null], [640, "200%"]]) {
+        // Also right to left (#99): a mirrored layout must not overflow either.
+        for (const [width, fontSize, dir] of [[320, null, "ltr"], [640, "200%", "ltr"], [320, null, "rtl"]]) {
           await page.viewport(width, 800);
-          if (fontSize) root.style.setProperty("font-size", fontSize);
+          if (fontSize) root.style.setProperty("font-size", fontSize); else root.style.removeProperty("font-size");
+          root.dir = dir;
           for (const framework of ["react", "vue", "svelte", "jinja"]) {
             mounted = await mountComponent(framework, el.name, ex);
-            expect(root.scrollWidth, `${framework} at ${width} px${fontSize ? `, text ${fontSize}` : ""}`).toBeLessThanOrEqual(width);
+            expect(root.scrollWidth, `${framework} at ${width} px${fontSize ? `, text ${fontSize}` : ""}, ${dir}`).toBeLessThanOrEqual(width);
             mounted.destroy(); mounted = undefined;
           }
         }
@@ -92,6 +94,36 @@ describe("Focus not obscured", () => {
             expect(hidden, `${button.textContent} under the ${name}`).toBe(false);
           }
         } finally { scrollTo(0, 0); }
+      });
+    }
+  }
+});
+
+// Right to left (#99): components with a direction draw in mirror image. The part's center, measured
+// across its container, sits at 1 - x when the page runs right to left.
+describe("Right to left", () => {
+  afterEach(() => root.removeAttribute("dir"));
+  const CASES = [
+    ["ProgressLine", 0, ".jn-progress__fill", ".jn-progress"],
+    ["ToggleSwitch", 0, ".jn-switch__thumb", ".jn-switch__track"],
+    ["Breadcrumbs", 0, ".jn-crumbs__current", ".jn-crumbs__list"],
+    ["Timeline", 0, ".jn-timeline__block", ".jn-timeline__track"],
+    ["Tabs", 0, ".jn-tabs__tab", ".jn-tabs__list"],
+  ];
+  const at = (target, part, box) => {
+    const p = target.querySelector(part).getBoundingClientRect(), b = target.querySelector(box).getBoundingClientRect();
+    return (p.left + p.width / 2 - b.left) / b.width;
+  };
+  for (const [name, index, part, box] of CASES) {
+    const ex = components.find(c => c.name === name).examples[index];
+    for (const framework of ["react", "vue", "svelte", "jinja"]) {
+      test(`${name}: ${part} is mirrored (${framework})`, async () => {
+        mounted = await mountComponent(framework, name, ex);
+        const ltr = at(mounted.target, part, box);
+        mounted.destroy();
+        root.dir = "rtl";
+        mounted = await mountComponent(framework, name, ex);
+        await expect.poll(() => at(mounted.target, part, box)).toBeCloseTo(1 - ltr, 1);
       });
     }
   }

@@ -61,3 +61,12 @@ class Environment(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Initials(unittest.TestCase):
+    def test_first_and_last_word(self):
+        self.assertEqual(helpers.initials("Ada Lovelace"), "AL")
+        self.assertEqual(helpers.initials("grace brewster murray hopper"), "GH")
+        self.assertEqual(helpers.initials("Grace"), "G")
+        self.assertEqual(helpers.initials("  "), "")
+        self.assertEqual(helpers.initials(None), "")

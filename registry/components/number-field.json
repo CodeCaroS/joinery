@@ -1,0 +1,217 @@
+{
+  "id": "number-field",
+  "kind": "component",
+  "name": "NumberField",
+  "status": "stable",
+  "state": "controlled",
+  "model": "value",
+  "summary": "A labelled number input between − and + buttons, with min, max, step and an optional unit in the frame.",
+  "whenToUse": "Amounts people count up or down: quantity, guests, servings, a weight or a duration, where typing and stepping both make sense.",
+  "whenNotToUse": "Numbers that are really codes (card number, postcode, one-time code): use a TextField with inputmode=numeric. A rough value on a scale: RangeSlider.",
+  "css": [
+    "components/text-field.css",
+    "components/number-field.css"
+  ],
+  "anatomy": [
+    {
+      "part": "jn-number",
+      "role": "Wrapper, a jn-field. jn-field--xs, --s (default), --m or none narrows the input."
+    },
+    {
+      "part": "jn-field__label",
+      "role": "Visible <label> for the input."
+    },
+    {
+      "part": "jn-field__group",
+      "role": "The frame: − button, input, unit, + button."
+    },
+    {
+      "part": "jn-number__step",
+      "role": "− and + buttons, named \"Decrease …\" / \"Increase …\", out of the tab order, aria-disabled at min or max."
+    },
+    {
+      "part": "jn-number__input",
+      "role": "<input type=number> (also jn-field__control). Other attributes go here."
+    },
+    {
+      "part": "jn-field__affix",
+      "role": "The unit, linked with aria-describedby."
+    },
+    {
+      "part": "jn-sr",
+      "role": "Status that says the new value after a button press."
+    },
+    {
+      "part": "jn-field__hint",
+      "role": "Help text, linked with aria-describedby."
+    },
+    {
+      "part": "jn-field__error",
+      "role": "Error text, linked with aria-describedby; the input gets aria-invalid."
+    }
+  ],
+  "attributes": "jn-number__input",
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "description": "Required. Ties label, unit, hint, error and the buttons to the input."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": "Visible label; also completes the buttons' names."
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "description": "Optional help below the field."
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "description": "Optional error. Says what to do, not only what is wrong."
+    },
+    {
+      "name": "value",
+      "type": "number | null",
+      "description": "The number; empty when not set, and null after the field is cleared. React: value + onChange, Vue: v-model, Svelte: bind:value."
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "description": "Lowest value; the − button stops here."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "description": "Highest value; the + button stops here."
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "default": "1",
+      "description": "Step of the buttons and arrow keys, counted from min (or 0)."
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "description": "Optional unit in the frame after the input (\"kg\", \"min\"), read with it as its description."
+    },
+    {
+      "name": "width",
+      "type": "\"xs\" | \"s\" | \"m\" | \"full\"",
+      "default": "\"s\"",
+      "description": "Width of the input, as in TextField."
+    },
+    {
+      "name": "decreaseLabel",
+      "type": "string",
+      "default": "\"Decrease {label}\"",
+      "description": "Name of the − button; {label} is replaced by the label."
+    },
+    {
+      "name": "increaseLabel",
+      "type": "string",
+      "default": "\"Increase {label}\"",
+      "description": "Name of the + button; {label} is replaced by the label."
+    }
+  ],
+  "events": [
+    {
+      "name": "change",
+      "description": "The value changed by typing or a button; carries the number or null. React: onChange, Vue: update:modelValue, Svelte: onchange, vanilla: joinery:change."
+    }
+  ],
+  "states": [
+    "hover",
+    "focus-visible",
+    "aria-invalid",
+    "aria-disabled"
+  ],
+  "a11y": [
+    "A native type=number input: role spinbutton, Up and Down arrows step it, the browser checks min, max and step.",
+    "The − and + buttons have names (\"Decrease Guests\") and are left out of the tab order, since the arrow keys do the same; touch and screen reader users can still press them.",
+    "After a press the new value is said in a status, because focus stays on the button.",
+    "At min or max the button is aria-disabled, so it stays findable and says why nothing happens.",
+    "The buttons are at least the minimum target size; the unit is read with the input."
+  ],
+  "rules": [
+    {
+      "text": "Use a number field for amounts that are counted or measured. Numbers that are codes keep a text input with inputmode=numeric: type=number drops leading zeros and rounds long numbers.",
+      "sources": [
+        "govuk-text-input"
+      ]
+    },
+    {
+      "text": "Arrow keys step the focused input; the − and + buttons are for pointer and touch and can stay out of the tab order.",
+      "sources": [
+        "apg-spinbutton"
+      ]
+    },
+    {
+      "text": "The − and + buttons are at least 44 by 44 CSS px, larger than the browser's own spinners.",
+      "sources": [
+        "wcag-target-aaa"
+      ]
+    },
+    {
+      "text": "A button that cannot act at min or max is marked with aria-disabled rather than disabled, so it keeps focus and stays announced.",
+      "sources": [
+        "mdn-aria-disabled"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "range-slider",
+      "note": "RangeSlider for a rough value; a number field for the exact one, often beside it."
+    },
+    {
+      "type": "alternative-to",
+      "target": "text-field",
+      "note": "TextField with inputmode=numeric for codes and long numbers."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Guests",
+      "props": {
+        "id": "guests",
+        "label": "Guests",
+        "value": 2,
+        "min": 1,
+        "max": 12,
+        "width": "xs"
+      },
+      "html": "<div class=\"jn-field jn-number jn-field--xs\"><label class=\"jn-field__label\" for=\"guests\">Guests</label><div class=\"jn-field__group\"><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"guests\" aria-label=\"Decrease Guests\">−</button><input type=\"number\" id=\"guests\" class=\"jn-field__control jn-number__input\" inputMode=\"decimal\" min=\"1\" max=\"12\" step=\"1\" value=\"2\"/><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"guests\" aria-label=\"Increase Guests\">+</button></div><span class=\"jn-sr\" role=\"status\"></span></div>"
+    },
+    {
+      "name": "Weight with a unit and a hint",
+      "props": {
+        "id": "weight",
+        "label": "Weight",
+        "value": 2.5,
+        "min": 0,
+        "step": 0.5,
+        "unit": "kg",
+        "hint": "In steps of half a kilo."
+      },
+      "html": "<div class=\"jn-field jn-number jn-field--s\"><label class=\"jn-field__label\" for=\"weight\">Weight</label><div class=\"jn-field__group\"><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"weight\" aria-label=\"Decrease Weight\">−</button><input type=\"number\" id=\"weight\" class=\"jn-field__control jn-number__input\" inputMode=\"decimal\" min=\"0\" step=\"0.5\" aria-describedby=\"weight-unit weight-hint\" value=\"2.5\"/><span class=\"jn-field__affix\" id=\"weight-unit\">kg</span><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"weight\" aria-label=\"Increase Weight\">+</button></div><span class=\"jn-sr\" role=\"status\"></span><p class=\"jn-field__hint\" id=\"weight-hint\">In steps of half a kilo.</p></div>"
+    },
+    {
+      "name": "Empty with an error",
+      "props": {
+        "id": "minutes",
+        "label": "Duration",
+        "min": 5,
+        "max": 240,
+        "step": 5,
+        "unit": "min",
+        "error": "Enter a duration between 5 and 240 minutes."
+      },
+      "html": "<div class=\"jn-field jn-number jn-field--s\"><label class=\"jn-field__label\" for=\"minutes\">Duration</label><div class=\"jn-field__group\"><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"minutes\" aria-label=\"Decrease Duration\">−</button><input type=\"number\" id=\"minutes\" class=\"jn-field__control jn-number__input\" inputMode=\"decimal\" min=\"5\" max=\"240\" step=\"5\" aria-describedby=\"minutes-unit minutes-error\" aria-invalid=\"true\" value=\"\"/><span class=\"jn-field__affix\" id=\"minutes-unit\">min</span><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"minutes\" aria-label=\"Increase Duration\">+</button></div><span class=\"jn-sr\" role=\"status\"></span><p class=\"jn-field__error\" id=\"minutes-error\">Enter a duration between 5 and 240 minutes.</p></div>"
+    }
+  ]
+}

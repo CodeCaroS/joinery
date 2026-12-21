@@ -9,10 +9,11 @@ The few page-wide rules every component relies on: font, background, box sizing,
 ## Rules
 
 - Put class="jn-root" on <body> (or on the part of the page joinery owns). (*no source: own assessment*)
+- When joinery owns the page (jn-root on <body>), the root reserves the scrollbar's room with scrollbar-gutter: stable, so content does not shift sideways when the page starts to scroll. ([mdn-scrollbar-gutter](#source-mdn-scrollbar-gutter))
 
 ## Relations
 
-- used by [ActiveFilters](active-filters.md), [AppBar](app-bar.md), [Badge](badge.md), [BottomBar](bottom-bar.md), [BottomSheet](bottom-sheet.md), [Breadcrumbs](breadcrumbs.md), [Button](button.md), [Card](card.md), [Checkbox](checkbox.md), [CodeBlock](code-block.md), [Combobox](combobox.md), [CommandMenu](command-menu.md), [ConfirmDialog](confirm-dialog.md), [ConsentBanner](consent-banner.md), [CopyButton](copy-button.md), [Dialog](dialog.md), [Disclosure](disclosure.md), [Drawer](drawer.md), [EmptyState](empty-state.md), [ErrorSummary](error-summary.md), [FileUpload](file-upload.md), [FilterBar](filter-bar.md), [FilterChips](filter-chips.md), [HoldButton](hold-button.md), [ListGroup](list-group.md), [ListRow](list-row.md), [ListSummary](list-summary.md), [LoadMore](load-more.md), [Mark](mark.md), [Menu](menu.md), [NavRail](nav-rail.md), [Pagination](pagination.md), [Popover](popover.md), [ProgressLine](progress-line.md), [RadioGroup](radio-group.md), [RangeSlider](range-slider.md), [SegmentedControl](segmented-control.md), [Select](select.md), [Skeleton](skeleton.md), [SkipLink](skip-link.md), [StatTile](stat-tile.md), [StatusMessage](status-message.md), [StatusTag](status-tag.md), [Stepper](stepper.md), [Table](table.md), [Tabs](tabs.md), [TextField](text-field.md), [ThemeSwitch](theme-switch.md), [Timeline](timeline.md), [Toast](toast.md), [ToggleSwitch](toggle-switch.md), [Tooltip](tooltip.md), [UndoToast](undo-toast.md)
+- used by [ActiveFilters](active-filters.md), [AppBar](app-bar.md), [AvatarGroup](avatar-group.md), [Avatar](avatar.md), [Badge](badge.md), [BottomBar](bottom-bar.md), [BottomSheet](bottom-sheet.md), [Breadcrumbs](breadcrumbs.md), [Button](button.md), [Card](card.md), [Checkbox](checkbox.md), [CodeBlock](code-block.md), [Combobox](combobox.md), [CommandMenu](command-menu.md), [ConfirmDialog](confirm-dialog.md), [ConsentBanner](consent-banner.md), [CopyButton](copy-button.md), [Dialog](dialog.md), [Disclosure](disclosure.md), [Drawer](drawer.md), [EmptyState](empty-state.md), [ErrorSummary](error-summary.md), [FileUpload](file-upload.md), [FilterBar](filter-bar.md), [FilterChips](filter-chips.md), [HoldButton](hold-button.md), [ListGroup](list-group.md), [ListRow](list-row.md), [ListSummary](list-summary.md), [LoadMore](load-more.md), [Mark](mark.md), [Menu](menu.md), [NavRail](nav-rail.md), [NumberField](number-field.md), [Pagination](pagination.md), [Popover](popover.md), [ProgressLine](progress-line.md), [RadioGroup](radio-group.md), [RangeSlider](range-slider.md), [SegmentedControl](segmented-control.md), [Select](select.md), [Skeleton](skeleton.md), [SkipLink](skip-link.md), [StatTile](stat-tile.md), [StatusMessage](status-message.md), [StatusTag](status-tag.md), [Stepper](stepper.md), [Table](table.md), [Tabs](tabs.md), [TextField](text-field.md), [ThemeSwitch](theme-switch.md), [Timeline](timeline.md), [Toast](toast.md), [ToggleSwitch](toggle-switch.md), [Tooltip](tooltip.md), [UndoToast](undo-toast.md)
 
 ## Tokens
 
@@ -26,3 +27,7 @@ The few page-wide rules every component relies on: font, background, box sizing,
 | `--jn-focus-width` | `3px` |
 | `--jn-focus-offset` | `2px` |
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
+
+## Sources
+
+- <a id="source-mdn-scrollbar-gutter"></a>**mdn-scrollbar-gutter** (docs): [MDN: scrollbar-gutter (reserve space for the scrollbar to avoid layout shifts)](https://developer.mozilla.org/en-US/docs/Web/CSS/scrollbar-gutter)

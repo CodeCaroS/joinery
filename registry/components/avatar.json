@@ -1,0 +1,112 @@
+{
+  "id": "avatar",
+  "kind": "component",
+  "name": "Avatar",
+  "status": "stable",
+  "state": "own",
+  "summary": "A person's picture, or their initials when there is no picture or it fails to load.",
+  "whenToUse": "Next to or instead of a person's name where people are recognized by face: an author, an assignee, the signed-in account.",
+  "whenNotToUse": "Decoration without a person behind it, or logos and file types (use an icon). Several people at once: AvatarGroup.",
+  "css": [
+    "components/avatar.css"
+  ],
+  "behavior": "packages/core/behaviors/avatar.js",
+  "anatomy": [
+    {
+      "part": "jn-avatar",
+      "role": "role=img with aria-label = the name, or aria-hidden when decorative. jn-avatar--s is the small size. Other attributes go here."
+    },
+    {
+      "part": "jn-avatar__initials",
+      "role": "Initials of the first and last word of the name, aria-hidden; shown under the picture."
+    },
+    {
+      "part": "jn-avatar__img",
+      "role": "<img alt=\"\"> covering the initials; removed (frameworks) or hidden (Jinja) when it fails to load."
+    }
+  ],
+  "attributes": "jn-avatar",
+  "props": [
+    {
+      "name": "name",
+      "type": "string",
+      "description": "The person's name: read as the avatar's name and the source of the initials."
+    },
+    {
+      "name": "src",
+      "type": "string",
+      "description": "Optional picture URL."
+    },
+    {
+      "name": "size",
+      "type": "\"m\" | \"s\"",
+      "default": "\"m\"",
+      "description": "m 44px (the touch target), s 24px (the minimum target), for lists and inline text."
+    },
+    {
+      "name": "decorative",
+      "type": "boolean",
+      "default": "false",
+      "description": "Hides the avatar from screen readers when the name is written right beside it, so it isn't read twice."
+    }
+  ],
+  "states": [
+    "picture",
+    "initials",
+    "decorative"
+  ],
+  "a11y": [
+    "One name, whatever loads: the wrapper is role=img with the person's name, the picture has empty alt and the initials are hidden.",
+    "decorative: when the name stands right beside the avatar, the avatar is hidden from screen readers.",
+    "Initials are ink on the soft surface, checked for contrast in every theme."
+  ],
+  "rules": [
+    {
+      "text": "Every image has a text alternative; an image whose meaning is already in the text beside it gets empty alt.",
+      "sources": [
+        "wcag-non-text-content",
+        "wai-images-decorative"
+      ]
+    },
+    {
+      "text": "When the picture is missing or fails to load, the initials stay, so the slot never shows a broken image or an empty box.",
+      "sources": []
+    },
+    {
+      "text": "Initials and their background meet 4.5:1.",
+      "sources": [
+        "wcag-contrast"
+      ]
+    },
+    {
+      "text": "Square with small corners like every joinery surface; circles and pills are for dots only.",
+      "sources": []
+    }
+  ],
+  "relations": [
+    {
+      "type": "pairs-with",
+      "target": "list-row",
+      "note": "An avatar at the start of a row names who it is about."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Initials, no picture",
+      "props": {
+        "name": "Ada Lovelace"
+      },
+      "html": "<span class=\"jn-avatar\" role=\"img\" aria-label=\"Ada Lovelace\"><span class=\"jn-avatar__initials\" aria-hidden=\"true\">AL</span></span>"
+    },
+    {
+      "name": "Picture, small, next to the name",
+      "props": {
+        "name": "Grace Hopper",
+        "src": "/people/grace.jpg",
+        "size": "s",
+        "decorative": true
+      },
+      "html": "<span class=\"jn-avatar jn-avatar--s\" aria-hidden=\"true\"><span class=\"jn-avatar__initials\" aria-hidden=\"true\">GH</span><img class=\"jn-avatar__img\" src=\"/people/grace.jpg\" alt=\"\" loading=\"lazy\" decoding=\"async\"/></span>"
+    }
+  ]
+}

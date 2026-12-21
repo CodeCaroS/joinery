@@ -4,6 +4,7 @@ import { uploadSummary } from "@codecaros/joinery-core/behaviors/upload.js";
 import { folded } from "@codecaros/joinery-core/behaviors/chips.js";
 import { layoutTimeline } from "@codecaros/joinery-core/behaviors/timeline.js";
 import { nextTab } from "@codecaros/joinery-core/behaviors/tabs.js";
+import { initials, moreText } from "@codecaros/joinery-core/behaviors/avatar.js";
 
 describe("uploadSummary", () => {
   test("says nothing without files", () => expect(uploadSummary([])).toBe(""));
@@ -47,4 +48,15 @@ describe("tabs: nextTab", () => {
     expect(nextTab("ArrowLeft", 0, 3, true)).toBe(1);
     expect(nextTab("ArrowRight", 0, 3, true)).toBe(2);
   });
+});
+
+describe("avatar", () => {
+  test("initials: first letter of the first and the last word", () => {
+    expect(initials("Ada Lovelace")).toBe("AL");
+    expect(initials("grace brewster murray hopper")).toBe("GH");
+    expect(initials("Grace")).toBe("G");
+    expect(initials("  ")).toBe("");
+    expect(initials(undefined)).toBe("");
+  });
+  test("moreText fills in the count", () => expect(moreText("{n} more", 3)).toBe("3 more"));
 });

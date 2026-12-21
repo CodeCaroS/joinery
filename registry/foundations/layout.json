@@ -2,7 +2,7 @@
   "id": "layout",
   "kind": "foundation",
   "name": "Layout and viewport",
-  "summary": "One page for every width, switched at three window sizes. Heights use the small or dynamic viewport, edges keep the safe area free, and scroll areas inside overlays stop at their end.",
+  "summary": "One page for every width, switched at three window sizes. Heights use the small or dynamic viewport, edges keep the safe area free, and scroll areas inside overlays stop at their end. Four layout primitives (stack, cluster, grid, container) place things with gaps from the space scale.",
   "tokenGroups": [],
   "breakpoints": [
     {
@@ -63,6 +63,19 @@
       "sources": [
         "mdn-overscroll"
       ]
+    },
+    {
+      "text": "Layout uses logical properties (inline-start and inline-end instead of left and right), so a component mirrors when the page runs right to left; parts that point a direction (a fill that grows, a separator, an active edge) get a :dir(rtl) variant where a logical property can't say it. The check catches left, right and their physical properties by name; it cannot see the side order inside shorthands (margin: 0 1rem 0 0, inset: 0 auto auto 0), so those still need review.",
+      "sources": [
+        "mdn-logical-properties"
+      ]
+    },
+    {
+      "text": "Place components with the layout primitives instead of ad-hoc flex or grid CSS: .jn-stack for a vertical rhythm, .jn-cluster for a wrapping row (buttons, chips), .jn-grid for as many columns as fit (each at least 16rem, .jn-grid--s 10rem, .jn-grid--l 22rem), .jn-container for a centered page width of 72rem (.jn-container--narrow 42rem) with side padding. Gaps come from the space scale: .jn-gap-1 to .jn-gap-6. Smaller steps inside a group than between groups.",
+      "sources": [
+        "every-layout",
+        "lead-spacing"
+      ]
     }
   ],
   "checks": [
@@ -73,6 +86,24 @@
       "status": "never",
       "reason": "On phones vh is the large viewport; use svh or dvh.",
       "css": "\\d(\\.\\d+)?vh\\b"
+    },
+    {
+      "id": "physical-sides",
+      "number": 2,
+      "text": "Physical left and right",
+      "status": "limited",
+      "reason": "Components use logical properties (margin-inline-start, inset-inline-end, text-align: start, border-start-start-radius), so they mirror in right-to-left languages. Physical sides only where something is centered, which looks the same both ways.",
+      "css": "(^|[;{\\s])((margin|padding|border|inset|scroll-margin|scroll-padding)-(left|right)(-[a-z]+)?|left|right|border-(top|bottom)-(left|right)-radius)\\s*:|(text-align|float|clear)\\s*:\\s*(left|right)\\b",
+      "allow": [
+        {
+          "file": "components/bottom-sheet.css",
+          "reason": "the grab handle is centered: left: 50% with translate -50%"
+        },
+        {
+          "file": "components/tooltip.css",
+          "reason": "the bubble is centered over its trigger: left: 50% or anchor(center)"
+        }
+      ]
     }
   ],
   "relations": [
@@ -94,5 +125,15 @@
   ],
   "css": [
     "layout.css"
+  ],
+  "cssVars": [
+    {
+      "name": "gap",
+      "description": "The gap of a stack, cluster or grid; set by .jn-gap-1 to .jn-gap-6."
+    },
+    {
+      "name": "grid-min",
+      "description": "Minimum column width of .jn-grid; set by .jn-grid--s and .jn-grid--l."
+    }
   ]
 }

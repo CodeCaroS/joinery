@@ -148,6 +148,7 @@ Feature: ListRow
 
 ## Relations
 
+- pairs with [Avatar](avatar.md): An avatar at the start of a row names who it is about.
 - is used inside [ListGroup](list-group.md): The rows of the group.
 - contains [StatusTag](status-tag.md): Same classes as StatusTag for the state.
 - contains [ProgressLine](progress-line.md): While the item runs.

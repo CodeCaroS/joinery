@@ -4,7 +4,7 @@
 
 Foundation · id `layout`
 
-One page for every width, switched at three window sizes. Heights use the small or dynamic viewport, edges keep the safe area free, and scroll areas inside overlays stop at their end.
+One page for every width, switched at three window sizes. Heights use the small or dynamic viewport, edges keep the safe area free, and scroll areas inside overlays stop at their end. Four layout primitives (stack, cluster, grid, container) place things with gaps from the space scale.
 
 ## Checklist
 
@@ -13,6 +13,7 @@ One page for every width, switched at three window sizes. Heights use the small 
 | # | Check | Status | Why | Checked |
 |---|---|---|---|---|
 | 1 | vh for heights | never | On phones vh is the large viewport; use svh or dvh. | yes, in CSS |
+| 2 | Physical left and right | limited | Components use logical properties (margin-inline-start, inset-inline-end, text-align: start, border-start-start-radius), so they mirror in right-to-left languages. Physical sides only where something is centered, which looks the same both ways. Allowed in: `components/bottom-sheet.css` (the grab handle is centered: left: 50% with translate -50%); `components/tooltip.css` (the bubble is centered over its trigger: left: 50% or anchor(center)). | yes, in CSS |
 
 ## Rules
 
@@ -23,12 +24,30 @@ One page for every width, switched at three window sizes. Heights use the small 
 - No vh: on phones it equals lvh and pushes content under the address bar. Use svh for heights that must stay visible (command list, offsets) and dvh where a surface fills the screen exactly (BottomSheet's 85dvh); dvh can jump while scrolling. ([mdn-viewport-units](#source-mdn-viewport-units))
 - Anything fixed to an edge pads itself with env(safe-area-inset-*) so the notch and the home indicator never cover it: padding-bottom: calc(var(--jn-space-4) + env(safe-area-inset-bottom)). Names are case-sensitive. ([mdn-env](#source-mdn-env))
 - Scroll areas inside overlays (Dialog, BottomSheet, CommandMenu list) set overscroll-behavior: contain, so scrolling stops at their end instead of moving the page behind. Normal pages keep the platform's bounce. ([mdn-overscroll](#source-mdn-overscroll))
+- Layout uses logical properties (inline-start and inline-end instead of left and right), so a component mirrors when the page runs right to left; parts that point a direction (a fill that grows, a separator, an active edge) get a :dir(rtl) variant where a logical property can't say it. The check catches left, right and their physical properties by name; it cannot see the side order inside shorthands (margin: 0 1rem 0 0, inset: 0 auto auto 0), so those still need review. ([mdn-logical-properties](#source-mdn-logical-properties))
+- Place components with the layout primitives instead of ad-hoc flex or grid CSS: .jn-stack for a vertical rhythm, .jn-cluster for a wrapping row (buttons, chips), .jn-grid for as many columns as fit (each at least 16rem, .jn-grid--s 10rem, .jn-grid--l 22rem), .jn-container for a centered page width of 72rem (.jn-container--narrow 42rem) with side padding. Gaps come from the space scale: .jn-gap-1 to .jn-gap-6. Smaller steps inside a group than between groups. ([every-layout](#source-every-layout), [lead-spacing](#source-lead-spacing))
 
 ## Relations
 
 - constrains [NavRail](nav-rail.md): Rail from medium windows up.
 - constrains [BottomSheet](bottom-sheet.md): dvh height, safe area, contained scrolling.
 - constrains [BottomBar](bottom-bar.md): Compact windows only.
+
+## Tokens
+
+| Token | Value |
+|---|---|
+| `--jn-space-3` | `16px` |
+| `--jn-space-2` | `8px` |
+| `--jn-space-1` | `4px` |
+| `--jn-space-4` | `24px` |
+| `--jn-space-5` | `32px` |
+| `--jn-space-6` | `48px` |
+
+Component variables (set by the component, not tokens):
+
+- `--jn-gap`: The gap of a stack, cluster or grid; set by .jn-gap-1 to .jn-gap-6.
+- `--jn-grid-min`: Minimum column width of .jn-grid; set by .jn-grid--s and .jn-grid--l.
 
 ## Sources
 
@@ -38,3 +57,6 @@ One page for every width, switched at three window sizes. Heights use the small 
 - <a id="source-mdn-viewport-units"></a>**mdn-viewport-units** (docs): [MDN: <length>, viewport units svh, lvh, dvh](https://developer.mozilla.org/en-US/docs/Web/CSS/length)
 - <a id="source-mdn-env"></a>**mdn-env** (docs): [MDN: env() and safe-area-inset-*](https://developer.mozilla.org/en-US/docs/Web/CSS/env)
 - <a id="source-mdn-overscroll"></a>**mdn-overscroll** (docs): [MDN: overscroll-behavior](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overscroll-behavior)
+- <a id="source-mdn-logical-properties"></a>**mdn-logical-properties** (docs): [MDN: CSS logical properties and values (inline and block instead of left, right, top, bottom)](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values)
+- <a id="source-every-layout"></a>**every-layout** (article): [Every Layout (Pickering, Bell): the Stack, Cluster, Grid and Center primitives](https://every-layout.dev/layouts/)
+- <a id="source-lead-spacing"></a>**lead-spacing** (lead): [Video: spacing from a scale (4, 8, 16, 24, 32, 48; smaller inside groups)](https://vm.tiktok.com/YG75GMwSb)

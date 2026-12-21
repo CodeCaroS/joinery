@@ -30,6 +30,8 @@ import { nextDirection, sortRows } from "./table.js";
 import { keepFocusIn } from "./pages.js";
 import { createErrorSummary } from "./error-summary.js";
 import { tabFromKey, showTab } from "./tabs.js";
+import { imageFailed } from "./avatar.js";
+import { stepValue, atLimit, readNumber, saidText } from "./number.js";
 
 const emit = (el, name, detail) => el.dispatchEvent(new CustomEvent(`joinery:${name}`, { bubbles: true, detail }));
 const num = (value, fallback) => (value === undefined || value === "" || Number.isNaN(Number(value)) ? fallback : Number(value));
@@ -147,6 +149,46 @@ const ENHANCERS = {
   },
 
   ".jn-check__input": (el, c) => { on(el, "change", () => emit(el, "change", el.checked), c); },
+  // Number field: − and + step within min and max, the new value is said in the status; joinery:change with a
+  // number, or null when the input is empty.
+  ".jn-number": (el, c) => {
+    const input = el.querySelector(".jn-number__input");
+    const buttons = [...el.querySelectorAll(".jn-number__step")];
+    const status = el.querySelector('[role="status"]');
+    const unit = el.querySelector(".jn-field__affix")?.textContent;
+    const limits = () => ({ min: input.min, max: input.max, step: input.step, locked: input.disabled || input.readOnly });
+    const mark = () => buttons.forEach((b, i) => {
+      if (atLimit(readNumber(input), i === 0 ? -1 : 1, limits())) b.setAttribute("aria-disabled", "true");
+      else b.removeAttribute("aria-disabled");
+    });
+    on(el, "click", event => {
+      const i = buttons.indexOf(event.target.closest(".jn-number__step"));
+      if (i < 0) return;
+      const direction = i === 0 ? -1 : 1;
+      if (atLimit(readNumber(input), direction, limits())) return;
+      const next = stepValue(readNumber(input), direction, limits());
+      input.value = String(next);
+      if (status) status.textContent = saidText(next, unit, status.textContent);
+      mark();
+      // Form code listening for input and change hears a press as it hears typing.
+      stepping = true;
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+      stepping = false;
+      emit(el, "change", next);
+    }, c);
+    let stepping = false;
+    on(input, "input", () => { mark(); if (!stepping) emit(el, "change", readNumber(input)); }, c);
+    return {
+      get: key => (key === "value" ? readNumber(input) : undefined),
+      set: (key, value) => { if (key === "value") { input.value = value ?? ""; mark(); } },
+    };
+  },
+  // Avatar: a picture that is missing or fails to load is hidden, so the initials under it show.
+  ".jn-avatar__img": (el, c) => {
+    if (imageFailed(el)) el.hidden = true;
+    on(el, "error", () => { el.hidden = true; }, c);
+  },
   // Tabs: a click or (automatic activation) an arrow key selects; the panels are shown and hidden in place.
   ".jn-tabs": (el, c) => {
     const list = el.querySelector(".jn-tabs__list");

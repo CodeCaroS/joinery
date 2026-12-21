@@ -18,7 +18,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [Focus](elements/focus.md) | A 3px ink outline on :focus-visible, everywhere, never removed. |
 | [Icons](elements/icons.md) | Stroke icons sized in em, with a stroke width matched to the text next to them. An icon names nothing on its own: the label stays. |
 | [Keyboard and access](elements/keyboard.md) | Everything works without a mouse, in the order it is read, with a visible focus ring. Images say what they show. Shortcuts are shown where their action lives and are never the only way in. |
-| [Layout and viewport](elements/layout.md) | One page for every width, switched at three window sizes. Heights use the small or dynamic viewport, edges keep the safe area free, and scroll areas inside overlays stop at their end. |
+| [Layout and viewport](elements/layout.md) | One page for every width, switched at three window sizes. Heights use the small or dynamic viewport, edges keep the safe area free, and scroll areas inside overlays stop at their end. Four layout primitives (stack, cluster, grid, container) place things with gaps from the space scale. |
 | [Motion](elements/motion.md) | Short transitions on transform and opacity, one easing, and a reduced-motion branch in every file that moves. Decoration stops under prefers-reduced-motion; motion that carries information stays. |
 | [Radius](elements/radius.md) | Small radii keep the look technical. round is only for dots and thin lines. |
 | [Security](elements/security.md) | What a component library can do about the OWASP Top 10:2025: render data as text, let only navigating URLs into links, work under a strict Content Security Policy, help but never replace server checks for uploads, and keep its own supply chain pinned and audited. |
@@ -32,6 +32,8 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 |---|---|
 | [ActiveFilters](elements/active-filters.md) | What narrows the list right now: one input chip per filter with its own remove button, and "Clear filters". |
 | [AppBar](elements/app-bar.md) | The page header: a skip link, the name linking home, the main navigation with the current page marked, and room for tools such as the ThemeSwitch. |
+| [AvatarGroup](elements/avatar-group.md) | The first few people of a list as avatars, then +n for the rest. |
+| [Avatar](elements/avatar.md) | A person's picture, or their initials when there is no picture or it fails to load. |
 | [Badge](elements/badge.md) | A count or a dot inside another element, e.g. unread messages on a navigation item. The number is capped on screen; the full count is read as part of the element's name. |
 | [BottomBar](elements/bottom-bar.md) | Three to five top-level destinations in a bar at the bottom of compact windows, each with a visible label. |
 | [BottomSheet](elements/bottom-sheet.md) | A modal Dialog anchored to the bottom edge, for short tasks on phones. Slides up, can be swiped down, always has a close button. |
@@ -61,6 +63,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [Mark](elements/mark.md) | The highlighter. Marks the one thing on a screen a reader must not miss. |
 | [Menu](elements/menu.md) | A button that opens a list of actions (APG menu button) with groups, separators, shortcuts and destructive items; the same list as a context menu on a right click or a long press. |
 | [NavRail](elements/nav-rail.md) | A narrow vertical column of three to seven top-level destinations, each with a visible label. |
+| [NumberField](elements/number-field.md) | A labelled number input between − and + buttons, with min, max, step and an optional unit in the frame. |
 | [Pagination](elements/pagination.md) | Previous, numbered pages with gaps, next. Links when pages have URLs, buttons otherwise. |
 | [Popover](elements/popover.md) | A button and a non-modal layer on the native Popover API. The page stays usable; Escape or a click beside it closes it. |
 | [ProgressLine](elements/progress-line.md) | A thin bar for progress. With a value it fills; without one it runs. |
@@ -319,9 +322,14 @@ Kinds: **standard** and **docs** are primary sources; **article** is a practitio
 | govuk-validation | docs | [GOV.UK Design System: Recover from validation errors (when to validate, keep answers, "Error:" in the title, turn off HTML5 validation)](https://design-system.service.gov.uk/patterns/validation/) |
 | govuk-error-message | docs | [GOV.UK Design System: Error message (wording, words from the label, hidden "Error:" prefix)](https://design-system.service.gov.uk/components/error-message/) |
 | css-transitions-reversing | standard | [W3C CSS Transitions Level 1: Faster reversing of interrupted transitions](https://www.w3.org/TR/css-transitions-1/#reversing) |
-| govuk-text-input | docs | [GOV.UK Design System: Text input (appropriately-sized inputs, fixed widths in characters)](https://design-system.service.gov.uk/components/text-input/) |
+| govuk-text-input | docs | [GOV.UK Design System: Text input (appropriately-sized inputs, fixed widths in characters, prefixes and suffixes, asking for numbers)](https://design-system.service.gov.uk/components/text-input/) |
 | baymard-field-width | article | [Baymard Institute: Form field usability, matching user expectations (field width as a hint to the expected input)](https://baymard.com/blog/form-field-usability-matching-user-expectations) |
 | apg-radio | standard | [WAI-ARIA Authoring Practices: Radio Group pattern (Tab to the checked radio, arrow keys move and select)](https://www.w3.org/WAI/ARIA/apg/patterns/radio/) |
 | govuk-radios | docs | [GOV.UK Design System: Radios (legend as the question, hint and error under the legend, vertical by default)](https://design-system.service.gov.uk/components/radios/) |
 | apg-tabs | standard | [WAI-ARIA Authoring Practices: Tabs pattern (tablist, tab, tabpanel, roving tabindex, automatic or manual activation)](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) |
 | nng-tabs | docs | [Nielsen Norman Group: Tabs, Used Right (switching views of related content, not for steps or navigation)](https://www.nngroup.com/articles/tabs-used-right/) |
+| mdn-logical-properties | docs | [MDN: CSS logical properties and values (inline and block instead of left, right, top, bottom)](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values) |
+| every-layout | article | [Every Layout (Pickering, Bell): the Stack, Cluster, Grid and Center primitives](https://every-layout.dev/layouts/) |
+| wai-images-decorative | docs | [W3C WAI Images tutorial: decorative images (empty alt when the text beside the image says the same)](https://www.w3.org/WAI/tutorials/images/decorative/) |
+| apg-spinbutton | docs | [WAI-ARIA Authoring Practices: Spinbutton pattern (arrow keys step the value, increase and decrease buttons optional)](https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/) |
+| mdn-scrollbar-gutter | docs | [MDN: scrollbar-gutter (reserve space for the scrollbar to avoid layout shifts)](https://developer.mozilla.org/en-US/docs/Web/CSS/scrollbar-gutter) |

@@ -53,7 +53,7 @@ Automated accessibility tests find only part of the problems. A new interactive 
 | Must | **Light and dark** are checked as a whole (text, edges, states, focus), not only the background. | CI: as above |
 | Must | **States.** Hover, focus, active, disabled, loading and error look and behave the same way across components (same tokens, same cues besides color). | Review |
 | Must | **Forced colors** (Windows high contrast): every state shown with a fill stays visible. | CI: `forced-colors.test.js` (the states it lists, in all four integrations) |
-| Should | **Right-to-left**: logical properties (`inline-start`, `margin-inline`) instead of left/right. | Review. Check and RTL pass: #99 |
+| Should | **Right-to-left**: logical properties (`inline-start`, `margin-inline`) instead of left/right. | CI: [Layout](docs/elements/layout.md) check for physical sides; reflow at 320 px and mirror-image checks in right-to-left in `a11y.test.js` |
 | Must | **Taste.** The [Anti-patterns](docs/elements/anti-patterns.md) hold: no gradients, serif faces, monospace outside code (CodeBlock), italics, all caps, tinted backgrounds. | CI: anti-pattern checks |
 
 ## 4. Testing and release rules

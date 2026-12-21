@@ -47,6 +47,12 @@ export const steps = [
     Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
     w.cleanup = [...(w.cleanup ?? []), () => delete navigator.clipboard];
   }],
+  // The initials are visible: no picture covers them (none given, or it failed and was removed or hidden).
+  [/^the avatar shows the initials "(.+)"$/, async (w, text) => {
+    const avatar = w.mounted.target.querySelector(".jn-avatar");
+    expect(avatar.querySelector(".jn-avatar__initials").textContent).toBe(text);
+    await expect.poll(() => [...avatar.querySelectorAll(".jn-avatar__img")].filter(i => !i.hidden).length).toBe(0);
+  }],
   [/^the page runs right to left$/, async w => {
     document.documentElement.dir = "rtl";
     w.cleanup = [...(w.cleanup ?? []), () => document.documentElement.removeAttribute("dir")];

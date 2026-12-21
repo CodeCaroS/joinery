@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 import vue from "@vitejs/plugin-vue";
 import { svelte } from "@sveltejs/vite-plugin-svelte";
@@ -6,7 +7,7 @@ import { playwright } from "@vitest/browser-playwright";
 const plugins = () => [vue(), svelte()];
 // Tests run against the sources. The published React and Vue packages point at dist/,
 // which tests/packages.test.js checks separately.
-const src = pkg => new URL(`./packages/${pkg}/src/index.js`, import.meta.url).pathname;
+const src = pkg => fileURLToPath(new URL(`./packages/${pkg}/src/index.js`, import.meta.url));
 const resolve = {
   alias: [
     { find: /^@codecaros\/joinery-react$/, replacement: src("react") },

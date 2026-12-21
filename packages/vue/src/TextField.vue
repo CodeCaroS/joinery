@@ -9,6 +9,8 @@ const props = defineProps({
   hint: String,
   error: String,
   width: { type: String, default: "full" },
+  prefix: { type: String, default: undefined },
+  suffix: { type: String, default: undefined },
   multiline: Boolean,
   modelValue: { type: String, default: undefined },
 });
@@ -16,14 +18,30 @@ const emit = defineEmits(["update:modelValue"]);
 // class goes on the field, as in React, Svelte and Jinja; every other attribute on the control.
 const attrs = useAttrs();
 const controlAttrs = computed(() => { const { class: _, ...rest } = attrs; return rest; });
+// prefix and suffix sit in the field's frame and describe the input; not with multiline.
+const affixed = computed(() => !props.multiline && Boolean(props.prefix || props.suffix));
 const described = computed(() =>
-  [props.hint && `${props.id}-hint`, props.error && `${props.id}-error`].filter(Boolean).join(" ") || undefined);
+  [affixed.value && props.prefix && `${props.id}-prefix`, affixed.value && props.suffix && `${props.id}-suffix`,
+    props.hint && `${props.id}-hint`, props.error && `${props.id}-error`].filter(Boolean).join(" ") || undefined);
 </script>
 
 <template>
   <div :class="['jn-field', width !== 'full' && `jn-field--${width}`, attrs.class]">
     <label class="jn-field__label" :for="id">{{ label }}</label>
-    <component
+    <div v-if="affixed" class="jn-field__group">
+      <span v-if="prefix" class="jn-field__affix" :id="`${id}-prefix`">{{ prefix }}</span>
+      <input
+        v-bind="controlAttrs"
+        :id="id"
+        class="jn-field__control"
+        :value="modelValue"
+        :aria-describedby="described"
+        :aria-invalid="error ? 'true' : undefined"
+        @input="emit('update:modelValue', $event.target.value)"
+      />
+      <span v-if="suffix" class="jn-field__affix" :id="`${id}-suffix`">{{ suffix }}</span>
+    </div>
+    <component v-else
       :is="multiline ? 'textarea' : 'input'"
       v-bind="controlAttrs"
       :id="id"

@@ -318,6 +318,12 @@
         {
           "text": "Put class=\"jn-root\" on <body> (or on the part of the page joinery owns).",
           "sources": []
+        },
+        {
+          "text": "When joinery owns the page (jn-root on <body>), the root reserves the scrollbar's room with scrollbar-gutter: stable, so content does not shift sideways when the page starts to scroll.",
+          "sources": [
+            "mdn-scrollbar-gutter"
+          ]
         }
       ],
       "file": "registry/foundations/base.json",
@@ -743,7 +749,7 @@
       "id": "layout",
       "kind": "foundation",
       "name": "Layout and viewport",
-      "summary": "One page for every width, switched at three window sizes. Heights use the small or dynamic viewport, edges keep the safe area free, and scroll areas inside overlays stop at their end.",
+      "summary": "One page for every width, switched at three window sizes. Heights use the small or dynamic viewport, edges keep the safe area free, and scroll areas inside overlays stop at their end. Four layout primitives (stack, cluster, grid, container) place things with gaps from the space scale.",
       "tokenGroups": [],
       "breakpoints": [
         {
@@ -804,6 +810,19 @@
           "sources": [
             "mdn-overscroll"
           ]
+        },
+        {
+          "text": "Layout uses logical properties (inline-start and inline-end instead of left and right), so a component mirrors when the page runs right to left; parts that point a direction (a fill that grows, a separator, an active edge) get a :dir(rtl) variant where a logical property can't say it. The check catches left, right and their physical properties by name; it cannot see the side order inside shorthands (margin: 0 1rem 0 0, inset: 0 auto auto 0), so those still need review.",
+          "sources": [
+            "mdn-logical-properties"
+          ]
+        },
+        {
+          "text": "Place components with the layout primitives instead of ad-hoc flex or grid CSS: .jn-stack for a vertical rhythm, .jn-cluster for a wrapping row (buttons, chips), .jn-grid for as many columns as fit (each at least 16rem, .jn-grid--s 10rem, .jn-grid--l 22rem), .jn-container for a centered page width of 72rem (.jn-container--narrow 42rem) with side padding. Gaps come from the space scale: .jn-gap-1 to .jn-gap-6. Smaller steps inside a group than between groups.",
+          "sources": [
+            "every-layout",
+            "lead-spacing"
+          ]
         }
       ],
       "checks": [
@@ -814,6 +833,24 @@
           "status": "never",
           "reason": "On phones vh is the large viewport; use svh or dvh.",
           "css": "\\d(\\.\\d+)?vh\\b"
+        },
+        {
+          "id": "physical-sides",
+          "number": 2,
+          "text": "Physical left and right",
+          "status": "limited",
+          "reason": "Components use logical properties (margin-inline-start, inset-inline-end, text-align: start, border-start-start-radius), so they mirror in right-to-left languages. Physical sides only where something is centered, which looks the same both ways.",
+          "css": "(^|[;{\\s])((margin|padding|border|inset|scroll-margin|scroll-padding)-(left|right)(-[a-z]+)?|left|right|border-(top|bottom)-(left|right)-radius)\\s*:|(text-align|float|clear)\\s*:\\s*(left|right)\\b",
+          "allow": [
+            {
+              "file": "components/bottom-sheet.css",
+              "reason": "the grab handle is centered: left: 50% with translate -50%"
+            },
+            {
+              "file": "components/tooltip.css",
+              "reason": "the bubble is centered over its trigger: left: 50% or anchor(center)"
+            }
+          ]
         }
       ],
       "relations": [
@@ -836,8 +873,25 @@
       "css": [
         "layout.css"
       ],
+      "cssVars": [
+        {
+          "name": "gap",
+          "description": "The gap of a stack, cluster or grid; set by .jn-gap-1 to .jn-gap-6."
+        },
+        {
+          "name": "grid-min",
+          "description": "Minimum column width of .jn-grid; set by .jn-grid--s and .jn-grid--l."
+        }
+      ],
       "file": "registry/foundations/layout.json",
-      "tokens": []
+      "tokens": [
+        "space-3",
+        "space-2",
+        "space-1",
+        "space-4",
+        "space-5",
+        "space-6"
+      ]
     },
     {
       "id": "motion",
@@ -1710,6 +1764,252 @@
         "color-soft",
         "weight-bold",
         "color-accent"
+      ]
+    },
+    {
+      "id": "avatar-group",
+      "kind": "component",
+      "name": "AvatarGroup",
+      "status": "stable",
+      "state": "none",
+      "summary": "The first few people of a list as avatars, then +n for the rest.",
+      "whenToUse": "Who is involved, at a glance: editors of a document, people in a channel, assignees.",
+      "whenNotToUse": "When the reader needs every name: list them. A single person: Avatar.",
+      "css": [
+        "components/avatar.css",
+        "components/avatar-group.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-avatars",
+          "role": "role=group with aria-label naming who these are, e.g. \"Editors\". Other attributes go here."
+        },
+        {
+          "part": "jn-avatars__more",
+          "role": "\"+n\" in an avatar-sized box, role=img read as moreText (\"3 more\")."
+        }
+      ],
+      "attributes": "jn-avatars",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Names the group, e.g. \"Editors\"."
+        },
+        {
+          "name": "people",
+          "type": "{ name, src }[]",
+          "description": "Everyone in the group, in order."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "default": "3",
+          "description": "How many avatars are shown before +n."
+        },
+        {
+          "name": "size",
+          "type": "\"m\" | \"s\"",
+          "default": "\"m\"",
+          "description": "Size of every avatar."
+        },
+        {
+          "name": "moreText",
+          "type": "string",
+          "default": "\"{n} more\"",
+          "description": "What +n is read as; {n} is the number."
+        }
+      ],
+      "a11y": [
+        "A named group: screen readers hear the label, every shown person's name, then \"3 more\".",
+        "+n is never the only way to reach the full list: link the group to it where people need every name."
+      ],
+      "rules": [
+        {
+          "text": "Show a few faces and a count, not every face: the count says how many, the faces say who matters most.",
+          "sources": []
+        },
+        {
+          "text": "The +n is read with words, not as \"plus three\".",
+          "sources": [
+            "wcag-name-role-value"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "contains",
+          "target": "avatar",
+          "note": "One Avatar per shown person."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Five editors, three shown",
+          "props": {
+            "label": "Editors",
+            "people": [
+              {
+                "name": "Ada Lovelace"
+              },
+              {
+                "name": "Grace Hopper"
+              },
+              {
+                "name": "Katherine Johnson"
+              },
+              {
+                "name": "Margaret Hamilton"
+              },
+              {
+                "name": "Radia Perlman"
+              }
+            ]
+          },
+          "html": "<div class=\"jn-avatars\" role=\"group\" aria-label=\"Editors\"><span class=\"jn-avatar\" role=\"img\" aria-label=\"Ada Lovelace\"><span class=\"jn-avatar__initials\" aria-hidden=\"true\">AL</span></span><span class=\"jn-avatar\" role=\"img\" aria-label=\"Grace Hopper\"><span class=\"jn-avatar__initials\" aria-hidden=\"true\">GH</span></span><span class=\"jn-avatar\" role=\"img\" aria-label=\"Katherine Johnson\"><span class=\"jn-avatar__initials\" aria-hidden=\"true\">KJ</span></span><span class=\"jn-avatar jn-avatars__more\" role=\"img\" aria-label=\"2 more\"><span aria-hidden=\"true\">+2</span></span></div>"
+        }
+      ],
+      "file": "registry/components/avatar-group.json",
+      "tokens": [
+        "size-target",
+        "radius-m",
+        "color-soft",
+        "color-ink",
+        "text-m",
+        "weight-bold",
+        "leading-tight",
+        "size-target-min",
+        "radius-s",
+        "text-s",
+        "space-1",
+        "color-paper",
+        "color-quiet",
+        "color-line"
+      ]
+    },
+    {
+      "id": "avatar",
+      "kind": "component",
+      "name": "Avatar",
+      "status": "stable",
+      "state": "own",
+      "summary": "A person's picture, or their initials when there is no picture or it fails to load.",
+      "whenToUse": "Next to or instead of a person's name where people are recognized by face: an author, an assignee, the signed-in account.",
+      "whenNotToUse": "Decoration without a person behind it, or logos and file types (use an icon). Several people at once: AvatarGroup.",
+      "css": [
+        "components/avatar.css"
+      ],
+      "behavior": "packages/core/behaviors/avatar.js",
+      "anatomy": [
+        {
+          "part": "jn-avatar",
+          "role": "role=img with aria-label = the name, or aria-hidden when decorative. jn-avatar--s is the small size. Other attributes go here."
+        },
+        {
+          "part": "jn-avatar__initials",
+          "role": "Initials of the first and last word of the name, aria-hidden; shown under the picture."
+        },
+        {
+          "part": "jn-avatar__img",
+          "role": "<img alt=\"\"> covering the initials; removed (frameworks) or hidden (Jinja) when it fails to load."
+        }
+      ],
+      "attributes": "jn-avatar",
+      "props": [
+        {
+          "name": "name",
+          "type": "string",
+          "description": "The person's name: read as the avatar's name and the source of the initials."
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "description": "Optional picture URL."
+        },
+        {
+          "name": "size",
+          "type": "\"m\" | \"s\"",
+          "default": "\"m\"",
+          "description": "m 44px (the touch target), s 24px (the minimum target), for lists and inline text."
+        },
+        {
+          "name": "decorative",
+          "type": "boolean",
+          "default": "false",
+          "description": "Hides the avatar from screen readers when the name is written right beside it, so it isn't read twice."
+        }
+      ],
+      "states": [
+        "picture",
+        "initials",
+        "decorative"
+      ],
+      "a11y": [
+        "One name, whatever loads: the wrapper is role=img with the person's name, the picture has empty alt and the initials are hidden.",
+        "decorative: when the name stands right beside the avatar, the avatar is hidden from screen readers.",
+        "Initials are ink on the soft surface, checked for contrast in every theme."
+      ],
+      "rules": [
+        {
+          "text": "Every image has a text alternative; an image whose meaning is already in the text beside it gets empty alt.",
+          "sources": [
+            "wcag-non-text-content",
+            "wai-images-decorative"
+          ]
+        },
+        {
+          "text": "When the picture is missing or fails to load, the initials stay, so the slot never shows a broken image or an empty box.",
+          "sources": []
+        },
+        {
+          "text": "Initials and their background meet 4.5:1.",
+          "sources": [
+            "wcag-contrast"
+          ]
+        },
+        {
+          "text": "Square with small corners like every joinery surface; circles and pills are for dots only.",
+          "sources": []
+        }
+      ],
+      "relations": [
+        {
+          "type": "pairs-with",
+          "target": "list-row",
+          "note": "An avatar at the start of a row names who it is about."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Initials, no picture",
+          "props": {
+            "name": "Ada Lovelace"
+          },
+          "html": "<span class=\"jn-avatar\" role=\"img\" aria-label=\"Ada Lovelace\"><span class=\"jn-avatar__initials\" aria-hidden=\"true\">AL</span></span>"
+        },
+        {
+          "name": "Picture, small, next to the name",
+          "props": {
+            "name": "Grace Hopper",
+            "src": "/people/grace.jpg",
+            "size": "s",
+            "decorative": true
+          },
+          "html": "<span class=\"jn-avatar jn-avatar--s\" aria-hidden=\"true\"><span class=\"jn-avatar__initials\" aria-hidden=\"true\">GH</span><img class=\"jn-avatar__img\" src=\"/people/grace.jpg\" alt=\"\" loading=\"lazy\" decoding=\"async\"/></span>"
+        }
+      ],
+      "file": "registry/components/avatar.json",
+      "tokens": [
+        "size-target",
+        "radius-m",
+        "color-soft",
+        "color-ink",
+        "text-m",
+        "weight-bold",
+        "leading-tight",
+        "size-target-min",
+        "radius-s",
+        "text-s"
       ]
     },
     {
@@ -3393,9 +3693,9 @@
         "motion-slow",
         "motion-ease",
         "radius-s",
+        "color-soft",
         "color-edge",
         "color-raised",
-        "color-soft",
         "size-line",
         "color-accent",
         "size-target-min",
@@ -6729,6 +7029,243 @@
       ]
     },
     {
+      "id": "number-field",
+      "kind": "component",
+      "name": "NumberField",
+      "status": "stable",
+      "state": "controlled",
+      "model": "value",
+      "summary": "A labelled number input between − and + buttons, with min, max, step and an optional unit in the frame.",
+      "whenToUse": "Amounts people count up or down: quantity, guests, servings, a weight or a duration, where typing and stepping both make sense.",
+      "whenNotToUse": "Numbers that are really codes (card number, postcode, one-time code): use a TextField with inputmode=numeric. A rough value on a scale: RangeSlider.",
+      "css": [
+        "components/text-field.css",
+        "components/number-field.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-number",
+          "role": "Wrapper, a jn-field. jn-field--xs, --s (default), --m or none narrows the input."
+        },
+        {
+          "part": "jn-field__label",
+          "role": "Visible <label> for the input."
+        },
+        {
+          "part": "jn-field__group",
+          "role": "The frame: − button, input, unit, + button."
+        },
+        {
+          "part": "jn-number__step",
+          "role": "− and + buttons, named \"Decrease …\" / \"Increase …\", out of the tab order, aria-disabled at min or max."
+        },
+        {
+          "part": "jn-number__input",
+          "role": "<input type=number> (also jn-field__control). Other attributes go here."
+        },
+        {
+          "part": "jn-field__affix",
+          "role": "The unit, linked with aria-describedby."
+        },
+        {
+          "part": "jn-sr",
+          "role": "Status that says the new value after a button press."
+        },
+        {
+          "part": "jn-field__hint",
+          "role": "Help text, linked with aria-describedby."
+        },
+        {
+          "part": "jn-field__error",
+          "role": "Error text, linked with aria-describedby; the input gets aria-invalid."
+        }
+      ],
+      "attributes": "jn-number__input",
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Required. Ties label, unit, hint, error and the buttons to the input."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Visible label; also completes the buttons' names."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "description": "Optional help below the field."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "description": "Optional error. Says what to do, not only what is wrong."
+        },
+        {
+          "name": "value",
+          "type": "number | null",
+          "description": "The number; empty when not set, and null after the field is cleared. React: value + onChange, Vue: v-model, Svelte: bind:value."
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "description": "Lowest value; the − button stops here."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "description": "Highest value; the + button stops here."
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "default": "1",
+          "description": "Step of the buttons and arrow keys, counted from min (or 0)."
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "description": "Optional unit in the frame after the input (\"kg\", \"min\"), read with it as its description."
+        },
+        {
+          "name": "width",
+          "type": "\"xs\" | \"s\" | \"m\" | \"full\"",
+          "default": "\"s\"",
+          "description": "Width of the input, as in TextField."
+        },
+        {
+          "name": "decreaseLabel",
+          "type": "string",
+          "default": "\"Decrease {label}\"",
+          "description": "Name of the − button; {label} is replaced by the label."
+        },
+        {
+          "name": "increaseLabel",
+          "type": "string",
+          "default": "\"Increase {label}\"",
+          "description": "Name of the + button; {label} is replaced by the label."
+        }
+      ],
+      "events": [
+        {
+          "name": "change",
+          "description": "The value changed by typing or a button; carries the number or null. React: onChange, Vue: update:modelValue, Svelte: onchange, vanilla: joinery:change."
+        }
+      ],
+      "states": [
+        "hover",
+        "focus-visible",
+        "aria-invalid",
+        "aria-disabled"
+      ],
+      "a11y": [
+        "A native type=number input: role spinbutton, Up and Down arrows step it, the browser checks min, max and step.",
+        "The − and + buttons have names (\"Decrease Guests\") and are left out of the tab order, since the arrow keys do the same; touch and screen reader users can still press them.",
+        "After a press the new value is said in a status, because focus stays on the button.",
+        "At min or max the button is aria-disabled, so it stays findable and says why nothing happens.",
+        "The buttons are at least the minimum target size; the unit is read with the input."
+      ],
+      "rules": [
+        {
+          "text": "Use a number field for amounts that are counted or measured. Numbers that are codes keep a text input with inputmode=numeric: type=number drops leading zeros and rounds long numbers.",
+          "sources": [
+            "govuk-text-input"
+          ]
+        },
+        {
+          "text": "Arrow keys step the focused input; the − and + buttons are for pointer and touch and can stay out of the tab order.",
+          "sources": [
+            "apg-spinbutton"
+          ]
+        },
+        {
+          "text": "The − and + buttons are at least 44 by 44 CSS px, larger than the browser's own spinners.",
+          "sources": [
+            "wcag-target-aaa"
+          ]
+        },
+        {
+          "text": "A button that cannot act at min or max is marked with aria-disabled rather than disabled, so it keeps focus and stays announced.",
+          "sources": [
+            "mdn-aria-disabled"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "alternative-to",
+          "target": "range-slider",
+          "note": "RangeSlider for a rough value; a number field for the exact one, often beside it."
+        },
+        {
+          "type": "alternative-to",
+          "target": "text-field",
+          "note": "TextField with inputmode=numeric for codes and long numbers."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Guests",
+          "props": {
+            "id": "guests",
+            "label": "Guests",
+            "value": 2,
+            "min": 1,
+            "max": 12,
+            "width": "xs"
+          },
+          "html": "<div class=\"jn-field jn-number jn-field--xs\"><label class=\"jn-field__label\" for=\"guests\">Guests</label><div class=\"jn-field__group\"><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"guests\" aria-label=\"Decrease Guests\">−</button><input type=\"number\" id=\"guests\" class=\"jn-field__control jn-number__input\" inputMode=\"decimal\" min=\"1\" max=\"12\" step=\"1\" value=\"2\"/><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"guests\" aria-label=\"Increase Guests\">+</button></div><span class=\"jn-sr\" role=\"status\"></span></div>"
+        },
+        {
+          "name": "Weight with a unit and a hint",
+          "props": {
+            "id": "weight",
+            "label": "Weight",
+            "value": 2.5,
+            "min": 0,
+            "step": 0.5,
+            "unit": "kg",
+            "hint": "In steps of half a kilo."
+          },
+          "html": "<div class=\"jn-field jn-number jn-field--s\"><label class=\"jn-field__label\" for=\"weight\">Weight</label><div class=\"jn-field__group\"><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"weight\" aria-label=\"Decrease Weight\">−</button><input type=\"number\" id=\"weight\" class=\"jn-field__control jn-number__input\" inputMode=\"decimal\" min=\"0\" step=\"0.5\" aria-describedby=\"weight-unit weight-hint\" value=\"2.5\"/><span class=\"jn-field__affix\" id=\"weight-unit\">kg</span><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"weight\" aria-label=\"Increase Weight\">+</button></div><span class=\"jn-sr\" role=\"status\"></span><p class=\"jn-field__hint\" id=\"weight-hint\">In steps of half a kilo.</p></div>"
+        },
+        {
+          "name": "Empty with an error",
+          "props": {
+            "id": "minutes",
+            "label": "Duration",
+            "min": 5,
+            "max": 240,
+            "step": 5,
+            "unit": "min",
+            "error": "Enter a duration between 5 and 240 minutes."
+          },
+          "html": "<div class=\"jn-field jn-number jn-field--s\"><label class=\"jn-field__label\" for=\"minutes\">Duration</label><div class=\"jn-field__group\"><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"minutes\" aria-label=\"Decrease Duration\">−</button><input type=\"number\" id=\"minutes\" class=\"jn-field__control jn-number__input\" inputMode=\"decimal\" min=\"5\" max=\"240\" step=\"5\" aria-describedby=\"minutes-unit minutes-error\" aria-invalid=\"true\" value=\"\"/><span class=\"jn-field__affix\" id=\"minutes-unit\">min</span><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"minutes\" aria-label=\"Increase Duration\">+</button></div><span class=\"jn-sr\" role=\"status\"></span><p class=\"jn-field__error\" id=\"minutes-error\">Enter a duration between 5 and 240 minutes.</p></div>"
+        }
+      ],
+      "file": "registry/components/number-field.json",
+      "tokens": [
+        "space-1",
+        "weight-bold",
+        "size-target",
+        "space-2",
+        "space-3",
+        "text-m",
+        "color-quiet",
+        "radius-m",
+        "color-paper",
+        "color-ink",
+        "color-error",
+        "text-s",
+        "motion-slow",
+        "motion-ease",
+        "radius-s",
+        "color-soft",
+        "text-l"
+      ]
+    },
+    {
       "id": "pagination",
       "kind": "component",
       "name": "Pagination",
@@ -7831,6 +8368,7 @@
         "motion-slow",
         "motion-ease",
         "radius-s",
+        "color-soft",
         "space-4"
       ]
     },
@@ -9026,8 +9564,16 @@
           "role": "Visible <label>. Never replaced by a placeholder."
         },
         {
+          "part": "jn-field__group",
+          "role": "Only with prefix or suffix: a row that holds the affixes and the control in one frame."
+        },
+        {
           "part": "jn-field__control",
           "role": "<input> or <textarea>. Other attributes go here."
+        },
+        {
+          "part": "jn-field__affix",
+          "role": "Prefix or suffix text (€, https://, kg), linked with aria-describedby. Text, never a control."
         },
         {
           "part": "jn-field__hint",
@@ -9073,6 +9619,16 @@
           "description": "Width that hints at the expected input: xs about 5 characters (CVC, postcode), s about 10 (date, phone), m about 20 (city, name). Set in ch, never wider than the field."
         },
         {
+          "name": "prefix",
+          "type": "string",
+          "description": "Optional text in the frame before the input, such as \"€\" or \"https://\". Read with the input as its description. Not with multiline."
+        },
+        {
+          "name": "suffix",
+          "type": "string",
+          "description": "Optional text in the frame after the input, such as \"kg\" or \"%\". Read with the input as its description. Not with multiline."
+        },
+        {
           "name": "value",
           "type": "string",
           "description": "React: value + onChange, Vue: v-model, Svelte: bind:value."
@@ -9087,7 +9643,8 @@
         "Label is a real <label for>.",
         "Hint and error are read with the control via aria-describedby.",
         "Font size at least 16px.",
-        "type=\"color\" shows the native picker as a swatch exactly as high as a text field, so fields in a row line up."
+        "type=\"color\" shows the native picker as a swatch exactly as high as a text field, so fields in a row line up.",
+        "A prefix or suffix is read after the label as the input's description, so \"Price\" is heard with \"€\"."
       ],
       "rules": [
         {
@@ -9125,6 +9682,12 @@
           "sources": [
             "govuk-text-input",
             "baymard-field-width"
+          ]
+        },
+        {
+          "text": "A prefix or suffix shows a unit or symbol people already know (€, kg, https://). The label still names the field on its own; the affix is a short reminder, never the only place a unit is stated in words.",
+          "sources": [
+            "govuk-text-input"
           ]
         }
       ],
@@ -9198,6 +9761,29 @@
             "width": "m"
           },
           "html": "<div class=\"jn-field jn-field--m\"><label class=\"jn-field__label\" for=\"city\">City</label><input autocomplete=\"address-level2\" id=\"city\" class=\"jn-field__control\"/></div>"
+        },
+        {
+          "name": "Price with a currency prefix",
+          "props": {
+            "id": "price",
+            "label": "Price",
+            "inputmode": "decimal",
+            "width": "s",
+            "prefix": "€"
+          },
+          "html": "<div class=\"jn-field jn-field--s\"><label class=\"jn-field__label\" for=\"price\">Price</label><div class=\"jn-field__group\"><span class=\"jn-field__affix\" id=\"price-prefix\">€</span><input inputmode=\"decimal\" id=\"price\" class=\"jn-field__control\" aria-describedby=\"price-prefix\"/></div></div>"
+        },
+        {
+          "name": "Weight with a unit suffix",
+          "props": {
+            "id": "weight",
+            "label": "Weight",
+            "inputmode": "decimal",
+            "width": "xs",
+            "suffix": "kg",
+            "hint": "Rounded to one decimal."
+          },
+          "html": "<div class=\"jn-field jn-field--xs\"><label class=\"jn-field__label\" for=\"weight\">Weight</label><div class=\"jn-field__group\"><input inputmode=\"decimal\" id=\"weight\" class=\"jn-field__control\" aria-describedby=\"weight-suffix weight-hint\"/><span class=\"jn-field__affix\" id=\"weight-suffix\">kg</span></div><p class=\"jn-field__hint\" id=\"weight-hint\">Rounded to one decimal.</p></div>"
         }
       ],
       "file": "registry/components/text-field.json",
@@ -9216,7 +9802,8 @@
         "text-s",
         "motion-slow",
         "motion-ease",
-        "radius-s"
+        "radius-s",
+        "color-soft"
       ]
     },
     {
@@ -11501,6 +12088,188 @@
       "declared": false
     },
     {
+      "from": "avatar-group",
+      "to": "avatar",
+      "type": "contains",
+      "note": "One Avatar per shown person.",
+      "declared": true
+    },
+    {
+      "from": "avatar",
+      "to": "avatar-group",
+      "type": "contained-in",
+      "note": "One Avatar per shown person.",
+      "declared": false
+    },
+    {
+      "from": "avatar-group",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "avatar-group",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "avatar-group",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-soft, color-ink, color-paper, color-quiet, color-line",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "avatar-group",
+      "type": "used-by",
+      "note": "color-soft, color-ink, color-paper, color-quiet, color-line",
+      "declared": false
+    },
+    {
+      "from": "avatar-group",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-m, radius-s",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "avatar-group",
+      "type": "used-by",
+      "note": "radius-m, radius-s",
+      "declared": false
+    },
+    {
+      "from": "avatar-group",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-target, size-target-min",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "avatar-group",
+      "type": "used-by",
+      "note": "size-target, size-target-min",
+      "declared": false
+    },
+    {
+      "from": "avatar-group",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-1",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "avatar-group",
+      "type": "used-by",
+      "note": "space-1",
+      "declared": false
+    },
+    {
+      "from": "avatar-group",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "text-m, weight-bold, leading-tight, text-s",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "avatar-group",
+      "type": "used-by",
+      "note": "text-m, weight-bold, leading-tight, text-s",
+      "declared": false
+    },
+    {
+      "from": "avatar",
+      "to": "list-row",
+      "type": "pairs-with",
+      "note": "An avatar at the start of a row names who it is about.",
+      "declared": true
+    },
+    {
+      "from": "list-row",
+      "to": "avatar",
+      "type": "pairs-with",
+      "note": "An avatar at the start of a row names who it is about.",
+      "declared": false
+    },
+    {
+      "from": "avatar",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "avatar",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "avatar",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-soft, color-ink",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "avatar",
+      "type": "used-by",
+      "note": "color-soft, color-ink",
+      "declared": false
+    },
+    {
+      "from": "avatar",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-m, radius-s",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "avatar",
+      "type": "used-by",
+      "note": "radius-m, radius-s",
+      "declared": false
+    },
+    {
+      "from": "avatar",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-target, size-target-min",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "avatar",
+      "type": "used-by",
+      "note": "size-target, size-target-min",
+      "declared": false
+    },
+    {
+      "from": "avatar",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "text-m, weight-bold, leading-tight, text-s",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "avatar",
+      "type": "used-by",
+      "note": "text-m, weight-bold, leading-tight, text-s",
+      "declared": false
+    },
+    {
       "from": "badge",
       "to": "nav-rail",
       "type": "pairs-with",
@@ -12456,14 +13225,14 @@
       "from": "combobox",
       "to": "color",
       "type": "uses-foundation",
-      "note": "color-quiet, color-paper, color-ink, color-error, color-edge, color-raised, color-soft, color-accent",
+      "note": "color-quiet, color-paper, color-ink, color-error, color-soft, color-edge, color-raised, color-accent",
       "declared": false
     },
     {
       "from": "color",
       "to": "combobox",
       "type": "used-by",
-      "note": "color-quiet, color-paper, color-ink, color-error, color-edge, color-raised, color-soft, color-accent",
+      "note": "color-quiet, color-paper, color-ink, color-error, color-soft, color-edge, color-raised, color-accent",
       "declared": false
     },
     {
@@ -14875,6 +15644,132 @@
       "declared": false
     },
     {
+      "from": "number-field",
+      "to": "range-slider",
+      "type": "alternative-to",
+      "note": "RangeSlider for a rough value; a number field for the exact one, often beside it.",
+      "declared": true
+    },
+    {
+      "from": "range-slider",
+      "to": "number-field",
+      "type": "alternative-to",
+      "note": "RangeSlider for a rough value; a number field for the exact one, often beside it.",
+      "declared": false
+    },
+    {
+      "from": "number-field",
+      "to": "text-field",
+      "type": "alternative-to",
+      "note": "TextField with inputmode=numeric for codes and long numbers.",
+      "declared": true
+    },
+    {
+      "from": "text-field",
+      "to": "number-field",
+      "type": "alternative-to",
+      "note": "TextField with inputmode=numeric for codes and long numbers.",
+      "declared": false
+    },
+    {
+      "from": "number-field",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "number-field",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "number-field",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-quiet, color-paper, color-ink, color-error, color-soft",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "number-field",
+      "type": "used-by",
+      "note": "color-quiet, color-paper, color-ink, color-error, color-soft",
+      "declared": false
+    },
+    {
+      "from": "number-field",
+      "to": "motion",
+      "type": "uses-foundation",
+      "note": "motion-slow, motion-ease",
+      "declared": false
+    },
+    {
+      "from": "motion",
+      "to": "number-field",
+      "type": "used-by",
+      "note": "motion-slow, motion-ease",
+      "declared": false
+    },
+    {
+      "from": "number-field",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-m, radius-s",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "number-field",
+      "type": "used-by",
+      "note": "radius-m, radius-s",
+      "declared": false
+    },
+    {
+      "from": "number-field",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-target",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "number-field",
+      "type": "used-by",
+      "note": "size-target",
+      "declared": false
+    },
+    {
+      "from": "number-field",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-1, space-2, space-3",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "number-field",
+      "type": "used-by",
+      "note": "space-1, space-2, space-3",
+      "declared": false
+    },
+    {
+      "from": "number-field",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "weight-bold, text-m, text-s, text-l",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "number-field",
+      "type": "used-by",
+      "note": "weight-bold, text-m, text-s, text-l",
+      "declared": false
+    },
+    {
       "from": "pagination",
       "to": "long-lists",
       "type": "implements",
@@ -15592,14 +16487,14 @@
       "from": "select",
       "to": "color",
       "type": "uses-foundation",
-      "note": "color-quiet, color-paper, color-ink, color-error",
+      "note": "color-quiet, color-paper, color-ink, color-error, color-soft",
       "declared": false
     },
     {
       "from": "color",
       "to": "select",
       "type": "used-by",
-      "note": "color-quiet, color-paper, color-ink, color-error",
+      "note": "color-quiet, color-paper, color-ink, color-error, color-soft",
       "declared": false
     },
     {
@@ -16474,14 +17369,14 @@
       "from": "text-field",
       "to": "color",
       "type": "uses-foundation",
-      "note": "color-quiet, color-paper, color-ink, color-error",
+      "note": "color-quiet, color-paper, color-ink, color-error, color-soft",
       "declared": false
     },
     {
       "from": "color",
       "to": "text-field",
       "type": "used-by",
-      "note": "color-quiet, color-paper, color-ink, color-error",
+      "note": "color-quiet, color-paper, color-ink, color-error, color-soft",
       "declared": false
     },
     {
@@ -19429,7 +20324,7 @@
     },
     "govuk-text-input": {
       "kind": "docs",
-      "title": "GOV.UK Design System: Text input (appropriately-sized inputs, fixed widths in characters)",
+      "title": "GOV.UK Design System: Text input (appropriately-sized inputs, fixed widths in characters, prefixes and suffixes, asking for numbers)",
       "url": "https://design-system.service.gov.uk/components/text-input/"
     },
     "baymard-field-width": {
@@ -19456,6 +20351,31 @@
       "kind": "docs",
       "title": "Nielsen Norman Group: Tabs, Used Right (switching views of related content, not for steps or navigation)",
       "url": "https://www.nngroup.com/articles/tabs-used-right/"
+    },
+    "mdn-logical-properties": {
+      "kind": "docs",
+      "title": "MDN: CSS logical properties and values (inline and block instead of left, right, top, bottom)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values"
+    },
+    "every-layout": {
+      "kind": "article",
+      "title": "Every Layout (Pickering, Bell): the Stack, Cluster, Grid and Center primitives",
+      "url": "https://every-layout.dev/layouts/"
+    },
+    "wai-images-decorative": {
+      "kind": "docs",
+      "title": "W3C WAI Images tutorial: decorative images (empty alt when the text beside the image says the same)",
+      "url": "https://www.w3.org/WAI/tutorials/images/decorative/"
+    },
+    "apg-spinbutton": {
+      "kind": "docs",
+      "title": "WAI-ARIA Authoring Practices: Spinbutton pattern (arrow keys step the value, increase and decrease buttons optional)",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/"
+    },
+    "mdn-scrollbar-gutter": {
+      "kind": "docs",
+      "title": "MDN: scrollbar-gutter (reserve space for the scrollbar to avoid layout shifts)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/scrollbar-gutter"
     }
   }
 }

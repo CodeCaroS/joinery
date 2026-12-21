@@ -1,0 +1,104 @@
+{
+  "id": "avatar-group",
+  "kind": "component",
+  "name": "AvatarGroup",
+  "status": "stable",
+  "state": "none",
+  "summary": "The first few people of a list as avatars, then +n for the rest.",
+  "whenToUse": "Who is involved, at a glance: editors of a document, people in a channel, assignees.",
+  "whenNotToUse": "When the reader needs every name: list them. A single person: Avatar.",
+  "css": [
+    "components/avatar.css",
+    "components/avatar-group.css"
+  ],
+  "anatomy": [
+    {
+      "part": "jn-avatars",
+      "role": "role=group with aria-label naming who these are, e.g. \"Editors\". Other attributes go here."
+    },
+    {
+      "part": "jn-avatars__more",
+      "role": "\"+n\" in an avatar-sized box, role=img read as moreText (\"3 more\")."
+    }
+  ],
+  "attributes": "jn-avatars",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "description": "Names the group, e.g. \"Editors\"."
+    },
+    {
+      "name": "people",
+      "type": "{ name, src }[]",
+      "description": "Everyone in the group, in order."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "default": "3",
+      "description": "How many avatars are shown before +n."
+    },
+    {
+      "name": "size",
+      "type": "\"m\" | \"s\"",
+      "default": "\"m\"",
+      "description": "Size of every avatar."
+    },
+    {
+      "name": "moreText",
+      "type": "string",
+      "default": "\"{n} more\"",
+      "description": "What +n is read as; {n} is the number."
+    }
+  ],
+  "a11y": [
+    "A named group: screen readers hear the label, every shown person's name, then \"3 more\".",
+    "+n is never the only way to reach the full list: link the group to it where people need every name."
+  ],
+  "rules": [
+    {
+      "text": "Show a few faces and a count, not every face: the count says how many, the faces say who matters most.",
+      "sources": []
+    },
+    {
+      "text": "The +n is read with words, not as \"plus three\".",
+      "sources": [
+        "wcag-name-role-value"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "contains",
+      "target": "avatar",
+      "note": "One Avatar per shown person."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Five editors, three shown",
+      "props": {
+        "label": "Editors",
+        "people": [
+          {
+            "name": "Ada Lovelace"
+          },
+          {
+            "name": "Grace Hopper"
+          },
+          {
+            "name": "Katherine Johnson"
+          },
+          {
+            "name": "Margaret Hamilton"
+          },
+          {
+            "name": "Radia Perlman"
+          }
+        ]
+      },
+      "html": "<div class=\"jn-avatars\" role=\"group\" aria-label=\"Editors\"><span class=\"jn-avatar\" role=\"img\" aria-label=\"Ada Lovelace\"><span class=\"jn-avatar__initials\" aria-hidden=\"true\">AL</span></span><span class=\"jn-avatar\" role=\"img\" aria-label=\"Grace Hopper\"><span class=\"jn-avatar__initials\" aria-hidden=\"true\">GH</span></span><span class=\"jn-avatar\" role=\"img\" aria-label=\"Katherine Johnson\"><span class=\"jn-avatar__initials\" aria-hidden=\"true\">KJ</span></span><span class=\"jn-avatar jn-avatars__more\" role=\"img\" aria-label=\"2 more\"><span aria-hidden=\"true\">+2</span></span></div>"
+    }
+  ]
+}
