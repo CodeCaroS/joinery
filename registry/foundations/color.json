@@ -49,6 +49,8 @@
     {
       "text": "Disabled looks the same everywhere: --jn-opacity-disabled, a not-allowed cursor, no hover, and GrayText in forced colors. Read-only fields stay fully readable on the soft surface.",
       "sources": [
+        "mdn-aria-disabled",
+        "mdn-forced-colors",
         "wcag-contrast"
       ]
     }

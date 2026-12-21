@@ -26,3 +26,28 @@ test("a component moved to another place stays wired", async () => {
   expect(el.joinery).toBeDefined();
   there.remove();
 });
+
+test("a component inside a removed container is destroyed too", async () => {
+  const wrap = document.createElement("section");
+  const el = toggle();
+  wrap.append(el);
+  document.body.append(wrap);
+  await settle();
+  expect(el.joinery).toBeDefined();
+  wrap.remove();
+  await settle();
+  expect(el.joinery).toBeUndefined();
+});
+
+test("a component removed and added back later is wired again", async () => {
+  const el = toggle();
+  document.body.append(el);
+  await settle();
+  el.remove();
+  await settle();
+  await settle();
+  document.body.append(el);
+  await settle();
+  expect(el.joinery).toBeDefined();
+  el.remove();
+});

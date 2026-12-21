@@ -88,14 +88,16 @@ export function createMenu(root, { onSelect = () => {}, longPress = MENU_LONG_PR
   const openAt = (clientX, y) => {
     if (isOpen()) list.hidePopover();
     const rtl = getComputedStyle(area).direction === "rtl";
-    const x = rtl ? innerWidth - clientX : clientX;
+    // The viewport without its scrollbar: the fixed list is placed against that, not against innerWidth.
+    const vw = document.documentElement.clientWidth, vh = document.documentElement.clientHeight;
+    const x = rtl ? vw - clientX : clientX;
     list.dataset.atPointer = "";
     setVar(list, "--jn-menu-x", `${x}px`);
     setVar(list, "--jn-menu-y", `${y}px`);
     list.showPopover();
     const box = list.getBoundingClientRect();
-    setVar(list, "--jn-menu-x", `${Math.max(0, Math.min(x, innerWidth - box.width))}px`);
-    setVar(list, "--jn-menu-y", `${Math.max(0, Math.min(y, innerHeight - box.height))}px`);
+    setVar(list, "--jn-menu-x", `${Math.max(0, Math.min(x, vw - box.width))}px`);
+    setVar(list, "--jn-menu-y", `${Math.max(0, Math.min(y, vh - box.height))}px`);
   };
   on(area, "contextmenu", event => {
     event.preventDefault();
@@ -114,6 +116,9 @@ export function createMenu(root, { onSelect = () => {}, longPress = MENU_LONG_PR
     const box = area.getBoundingClientRect();
     openAt(getComputedStyle(area).direction === "rtl" ? box.right : box.left, box.top);
   });
+  // The browser's own context menu never opens over this one (the context-menu key sends it on key up,
+  // when focus is already in the list).
+  on(list, "contextmenu", event => event.preventDefault());
   // iOS fires no contextmenu: a long press without moving opens it there too.
   on(area, "pointerdown", event => {
     if (event.pointerType !== "touch") return;

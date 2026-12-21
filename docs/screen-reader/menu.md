@@ -13,7 +13,7 @@ Read from start to end with Guidepup's virtual screen reader, in React, Vue, Sve
 ## Grouped, as a context menu
 
 1. document
-1. group, Row actions
+1. group, Row actions, key shortcuts Shift+F10
 1. Right-click or long-press this row.
-1. end of group, Row actions
+1. end of group, Row actions, key shortcuts Shift+F10
 1. end of document

@@ -14,7 +14,7 @@ Five built-in themes (plain, blue, contrast, csv, pencil) and your own, each wit
 - Color is never the only signal: a state also has a word, an edge or a shape. ([wcag-use-of-color](#source-wcag-use-of-color))
 - Light and dark come from light-dark() and color-scheme, so one token holds both values. ([mdn-light-dark](#source-mdn-light-dark), [lead-ania-kubow](#source-lead-ania-kubow))
 - Dark paper is a dark grey or a deep tint of the brand color (plain #121212, csv a navy near-black), never pure black; only the contrast theme uses black on purpose. Checked by tests/contrast.test.js. ([material-dark-theme](#source-material-dark-theme))
-- Disabled looks the same everywhere: --jn-opacity-disabled, a not-allowed cursor, no hover, and GrayText in forced colors. Read-only fields stay fully readable on the soft surface. ([wcag-contrast](#source-wcag-contrast))
+- Disabled looks the same everywhere: --jn-opacity-disabled, a not-allowed cursor, no hover, and GrayText in forced colors. Read-only fields stay fully readable on the soft surface. ([mdn-aria-disabled](#source-mdn-aria-disabled), [mdn-forced-colors](#source-mdn-forced-colors), [wcag-contrast](#source-wcag-contrast))
 
 ## Relations
 
@@ -52,3 +52,5 @@ Five built-in themes (plain, blue, contrast, csv, pencil) and your own, each wit
 - <a id="source-mdn-light-dark"></a>**mdn-light-dark** (docs): [MDN: light-dark() CSS function](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark)
 - <a id="source-lead-ania-kubow"></a>**lead-ania-kubow** (lead): [Ania Kubow's CSS videos (@aniakubow): light-dark(), details name, dialog, accent-color, 16 px inputs on iOS, prefers-reduced-motion](https://www.tiktok.com/@aniakubow)
 - <a id="source-material-dark-theme"></a>**material-dark-theme** (docs): [Material Design 2: Dark theme (elevation as lighter surfaces)](https://m2.material.io/design/color/dark-theme)
+- <a id="source-mdn-aria-disabled"></a>**mdn-aria-disabled** (docs): [MDN: aria-disabled](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-disabled)
+- <a id="source-mdn-forced-colors"></a>**mdn-forced-colors** (docs): [MDN: forced-colors](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors)

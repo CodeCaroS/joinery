@@ -4,6 +4,13 @@
 
 Fixes from the critic's whole-repo review (closes #165, #166, #167, #168, #169, #170).
 
+Breaking, and how to move:
+
+- A context-menu area (Menu with `context`) is now a tab stop with role=group and aria-keyshortcuts="Shift+F10". If the area already holds its own focusable row, nothing else changes; if you relied on it not being focusable, put the menu around a smaller element.
+- Svelte 5.0 to 5.15 is no longer supported: update to 5.16 or newer.
+- Disabled and read-only fields look different (faded, soft surface). If you styled them yourself, check that your rules still win.
+- Menus, lists, the drawer, the bottom sheet and dialogs always keep room for a scrollbar (dialog and sheet on both edges). With classic scrollbars they are a little wider inside; set `scrollbar-gutter: auto` on them to opt out.
+
 - enhance.js and auto.js: components taken out of the page are destroyed, so their listeners (some on document) go with them; a moved component stays wired. Behavior scenarios now count NumberField's change events in every integration.
 - Right to left: a context menu opens at the pointer, view transitions slide toward the reading direction, and the drawer keeps clear of the right-hand safe area.
 - Keyboard: a context-menu area is focusable (role=group, named by the menu's label) and opens with Shift+F10 or the context-menu key; Table sorting has a keyboard scenario.

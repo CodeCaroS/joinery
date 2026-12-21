@@ -121,14 +121,19 @@ describe("Right to left", () => {
       root.dir = "rtl";
       mounted = await mountComponent(framework, "Menu", menu);
       const area = mounted.target.querySelector(".jn-menu__area");
-      area.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 60, clientY: 80, button: 2 }));
       const list = mounted.target.querySelector(".jn-menu__list");
-      await expect.poll(() => Math.round(list.getBoundingClientRect().right)).toBeGreaterThan(0);
-      const box = list.getBoundingClientRect();
-      // Right to left the list grows leftward from the pointer, unless it would leave the window: then it is kept inside.
-      expect(box.left).toBeGreaterThanOrEqual(-1);
-      expect(Math.abs(box.right - 60) < 2 || Math.abs(box.left) < 2).toBe(true);
-      list.hidePopover?.();
+      const open = async x => {
+        area.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: x, clientY: 80, button: 2 }));
+        await expect.poll(() => list.matches(":popover-open")).toBe(true);
+        return list.getBoundingClientRect();
+      };
+      // Right to left the list grows leftward from the pointer...
+      const x = document.documentElement.clientWidth - 20;
+      expect(Math.abs((await open(x)).right - x)).toBeLessThan(2);
+      list.hidePopover();
+      // ...unless it would leave the window: then it is kept inside.
+      expect(Math.abs((await open(30)).left)).toBeLessThan(2);
+      list.hidePopover();
     });
   }
   for (const [name, index, part, box] of CASES) {

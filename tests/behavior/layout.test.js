@@ -123,5 +123,16 @@ test.each([".jn-combobox__list", ".jn-command__list", ".jn-menu__list", ".jn-dia
   el.className = [first, ...rest].join(" ");
   box.append(el);
   document.body.append(box);
-  expect(getComputedStyle(el).scrollbarGutter).toBe("stable");
+  expect(getComputedStyle(el).scrollbarGutter).toMatch(/^stable/);
+});
+
+// An invalid field keeps its error border under the pointer.
+test("hovering an invalid field keeps the error border", async () => {
+  box = document.createElement("div");
+  box.innerHTML = '<div class="jn-field"><input class="jn-field__control" aria-invalid="true"></div>';
+  document.body.append(box);
+  const input = box.querySelector("input");
+  const error = getComputedStyle(input).borderColor;
+  await page.elementLocator(input).hover();
+  expect(getComputedStyle(input).borderColor).toBe(error);
 });
