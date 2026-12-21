@@ -1043,5 +1043,10 @@
     "kind": "docs",
     "title": "Nielsen Norman Group: Tabs, Used Right (switching views of related content, not for steps or navigation)",
     "url": "https://www.nngroup.com/articles/tabs-used-right/"
+  },
+  "mdn-logical-properties": {
+    "kind": "docs",
+    "title": "MDN: CSS logical properties and values (inline and block instead of left, right, top, bottom)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values"
   }
 }

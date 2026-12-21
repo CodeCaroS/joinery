@@ -253,6 +253,8 @@ Copy `app.css` from the React quickstart to `static/app.css`, run `.venv/bin/uvi
 
 **Server rendering.** Every component renders complete HTML on the server: the parity test renders each registry example with React, Vue and Svelte on the server and with Jinja, and requires the same HTML. Behavior attaches after hydration (in an effect) or, without a framework, through `auto.js`.
 
+**Right to left.** Set `dir="rtl"` on `<html>` (or any container) and joinery mirrors: component CSS uses logical properties (checked by the [Layout](docs/elements/layout.md) foundation), parts that point a direction have a `:dir(rtl)` variant, and the arrow keys of Tabs swap. Every example is checked for reflow at 320 px in right-to-left too, and ProgressLine, ToggleSwitch, Breadcrumbs, Timeline and Tabs are checked to draw in mirror image (`tests/behavior/a11y.test.js`). Texts are not translated: pass your own labels.
+
 **Content Security Policy.** joinery sets no inline `style` attributes; components set their custom properties from script through the CSSOM, which `style-src 'self'` allows. Load `theme-boot.js` as a file, not inline.
 
 ## Versions

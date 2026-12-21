@@ -63,6 +63,12 @@
       "sources": [
         "mdn-overscroll"
       ]
+    },
+    {
+      "text": "Layout uses logical properties (inline-start and inline-end instead of left and right), so a component mirrors when the page runs right to left; parts that point a direction (a fill that grows, a separator, an active edge) get a :dir(rtl) variant where a logical property can't say it.",
+      "sources": [
+        "mdn-logical-properties"
+      ]
     }
   ],
   "checks": [
@@ -73,6 +79,24 @@
       "status": "never",
       "reason": "On phones vh is the large viewport; use svh or dvh.",
       "css": "\\d(\\.\\d+)?vh\\b"
+    },
+    {
+      "id": "physical-sides",
+      "number": 2,
+      "text": "Physical left and right",
+      "status": "limited",
+      "reason": "Components use logical properties (margin-inline-start, inset-inline-end, text-align: start, border-start-start-radius), so they mirror in right-to-left languages. Physical sides only where something is centered, which looks the same both ways.",
+      "css": "(^|[;{\\s])((margin|padding|border|inset|scroll-margin|scroll-padding)-(left|right)(-[a-z]+)?|left|right|border-(top|bottom)-(left|right)-radius)\\s*:|(text-align|float|clear)\\s*:\\s*(left|right)\\b",
+      "allow": [
+        {
+          "file": "components/bottom-sheet.css",
+          "reason": "the grab handle is centered: left: 50% with translate -50%"
+        },
+        {
+          "file": "components/tooltip.css",
+          "reason": "the bubble is centered over its trigger: left: 50% or anchor(center)"
+        }
+      ]
     }
   ],
   "relations": [
