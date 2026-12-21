@@ -399,6 +399,7 @@ flowchart LR
   button -.-> space
   button -.-> typography
   calendar -.-> color
+  calendar -.-> focus
   calendar -.-> radius
   calendar -.-> sizing
   calendar -.-> space
@@ -961,7 +962,7 @@ Which component uses which foundation, and through how many tokens.
 | [BottomSheet](elements/bottom-sheet.md) |  |  | 6 |  |  |  |  |  |  | 4 | 3 |  | 2 | 6 |  | 2 |
 | [Breadcrumbs](elements/breadcrumbs.md) |  |  | 2 |  |  |  |  |  |  |  |  |  | 2 | 1 |  | 2 |
 | [Button](elements/button.md) |  |  | 4 |  |  |  |  |  |  | 4 | 1 |  | 5 | 3 |  | 3 |
-| [Calendar](elements/calendar.md) |  |  | 5 |  |  |  |  |  |  |  | 2 |  | 4 | 1 |  | 5 |
+| [Calendar](elements/calendar.md) |  |  | 5 |  |  | 1 |  |  |  |  | 2 |  | 4 | 1 |  | 5 |
 | [Card](elements/card.md) |  |  | 4 |  |  | 2 |  |  |  |  | 2 |  |  | 4 |  | 4 |
 | [ChatComposer](elements/chat-composer.md) |  |  | 5 |  |  |  |  |  |  | 4 | 1 |  | 5 | 3 |  | 5 |
 | [ChatLog](elements/chat-log.md) |  |  | 5 |  |  |  |  |  |  |  | 1 |  | 2 | 3 |  | 2 |

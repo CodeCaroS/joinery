@@ -19,10 +19,15 @@
 .jn-calendar__weekday { padding: var(--jn-space-1) 0; font-size: var(--jn-text-s); font-weight: var(--jn-weight-regular); color: var(--jn-color-quiet); text-align: center; }
 .jn-calendar__slot { padding: 0; text-align: center; }
 .jn-calendar__day {
-  position: relative; display: grid; place-items: center; inline-size: var(--jn-size-target); block-size: var(--jn-size-target); padding: 0;
+  position: relative; display: grid; place-items: center; inline-size: var(--jn-size-target); block-size: var(--jn-size-target);
   font: inherit; font-variant-numeric: tabular-nums; color: var(--jn-color-ink); background: transparent; border: 0; border-radius: var(--jn-radius-round); cursor: pointer;
   -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  /* Every surface (chosen, hover, pressed) is drawn inside the same inset as today's ring, so two circles side
+     by side keep a gap; the target stays the whole cell. */
+  box-sizing: border-box; padding: var(--jn-space-1); background-clip: content-box;
 }
+/* The focus ring hugs the drawn circle, not the cell, so it keeps clear of the circle next door. */
+.jn-calendar__day:focus-visible { outline-offset: calc(var(--jn-focus-offset) - var(--jn-space-1)); }
 /* Today: a ring of its own (an even border on a circle, not an outline, which Safari draws unevenly on round
    boxes), inset from the cell so it keeps a gap to a chosen day beside it. */
 .jn-calendar__day[aria-current="date"]::before {
@@ -30,7 +35,7 @@
   border-radius: var(--jn-radius-round); pointer-events: none;
 }
 .jn-calendar__day[aria-current="date"]:focus-visible::before { content: none; }
-.jn-calendar__slot[aria-selected="true"] > .jn-calendar__day { color: var(--jn-color-on-accent); background: var(--jn-color-accent); font-weight: var(--jn-weight-bold); }
+.jn-calendar__slot[aria-selected="true"] > .jn-calendar__day { color: var(--jn-color-on-accent); background-color: var(--jn-color-accent); font-weight: var(--jn-weight-bold); }
 .jn-calendar__day[data-marked]::after {
   content: ""; position: absolute; inset-block-end: calc(var(--jn-space-1) * 2); inset-inline-start: 50%; inline-size: calc(var(--jn-size-dot) * 0.75); block-size: calc(var(--jn-size-dot) * 0.75);
   border-radius: var(--jn-radius-round); background: currentColor; translate: -50% 0;
@@ -39,11 +44,11 @@
 .jn-calendar__day[aria-disabled="true"] { opacity: var(--jn-opacity-disabled); text-decoration: line-through; cursor: not-allowed; }
 @media (hover: hover) {
   .jn-calendar__step:not([aria-disabled="true"]):hover,
-  .jn-calendar__slot:not([aria-selected="true"]) > .jn-calendar__day:not([aria-disabled="true"]):hover { background: var(--jn-color-soft); }
+  .jn-calendar__slot:not([aria-selected="true"]) > .jn-calendar__day:not([aria-disabled="true"]):hover { background-color: var(--jn-color-soft); }
 }
 .jn-calendar__step:not([aria-disabled="true"]):active,
-.jn-calendar__slot:not([aria-selected="true"]) > .jn-calendar__day:not([aria-disabled="true"]):active { background: var(--jn-color-soft); }
+.jn-calendar__slot:not([aria-selected="true"]) > .jn-calendar__day:not([aria-disabled="true"]):active { background-color: var(--jn-color-soft); }
 @media (forced-colors: active) {
-  .jn-calendar__slot[aria-selected="true"] > .jn-calendar__day { forced-color-adjust: none; color: HighlightText; background: Highlight; }
+  .jn-calendar__slot[aria-selected="true"] > .jn-calendar__day { forced-color-adjust: none; color: HighlightText; background-color: Highlight; }
   .jn-calendar__day[aria-disabled="true"] { color: GrayText; }
 }

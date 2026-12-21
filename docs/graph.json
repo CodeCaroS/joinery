@@ -4222,7 +4222,7 @@
         "focus-visible"
       ],
       "interaction": {
-        "default": "day numbers on paper; the chosen day filled with the accent, today with an inner ink ring, marked days with a dot",
+        "default": "day numbers on paper; the chosen day filled with the accent, today with an ink ring, both drawn inside the cell with a gap, so circles side by side never touch; marked days with a dot",
         "hover": "day or month button on the soft surface (pointer devices only)",
         "focus": "the shared focus ring; arrow keys move it between days, into the next or previous month",
         "active": "day or month button on the soft surface",
@@ -4348,6 +4348,7 @@
         "weight-regular",
         "color-quiet",
         "radius-round",
+        "focus-offset",
         "size-border",
         "color-on-accent",
         "color-accent",
@@ -19431,6 +19432,20 @@
       "to": "calendar",
       "type": "used-by",
       "note": "color-ink, color-quiet, color-on-accent, color-accent, color-soft",
+      "declared": false
+    },
+    {
+      "from": "calendar",
+      "to": "focus",
+      "type": "uses-foundation",
+      "note": "focus-offset",
+      "declared": false
+    },
+    {
+      "from": "focus",
+      "to": "calendar",
+      "type": "used-by",
+      "note": "focus-offset",
       "declared": false
     },
     {
