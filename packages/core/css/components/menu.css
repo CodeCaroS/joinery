@@ -8,7 +8,7 @@
 .jn-menu--context > .jn-menu__area { display: block; -webkit-touch-callout: none; }
 .jn-menu__list {
   box-sizing: border-box; min-width: 12rem; max-width: min(20rem, calc(100vw - 2 * var(--jn-space-3)));
-  max-height: min(24rem, 70svh); overflow-y: auto; overscroll-behavior: contain;
+  max-height: min(24rem, 70svh); overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; /* no sideways jump when the list starts or stops scrolling */
   padding: var(--jn-space-1); border: 1px solid var(--jn-color-edge); border-radius: var(--jn-radius-m);
   background: var(--jn-color-raised); background-clip: padding-box; color: var(--jn-color-ink);
   transition: opacity var(--jn-motion-fast) var(--jn-motion-ease),
@@ -35,6 +35,7 @@
   border-radius: max(0px, calc(var(--jn-radius-m) - var(--jn-space-1))); /* concentric: list radius minus its padding */
 }
 .jn-menu__item:hover, .jn-menu__item:focus { background: var(--jn-color-soft); box-shadow: inset var(--jn-size-line) 0 var(--jn-color-accent); }
+.jn-menu__item:is(:hover, :focus):dir(rtl) { box-shadow: inset calc(var(--jn-size-line) * -1) 0 var(--jn-color-accent); } /* the marker on the start edge */
 .jn-menu__item:focus-visible { outline-offset: calc(var(--jn-focus-width) * -1); }
 .jn-menu__item--danger { color: var(--jn-color-error); }
 .jn-menu__item[aria-disabled="true"] { color: var(--jn-color-quiet); cursor: not-allowed; background: none; box-shadow: none; }

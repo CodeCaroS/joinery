@@ -26,3 +26,6 @@
   .jn-dialog, .jn-dialog:not([open]) { scale: none; }
   @starting-style { .jn-dialog[open] { scale: none; } }
 }
+/* A modal dialog scrolls itself when it is taller than the window: its content keeps its width when an
+   error or a longer text makes it start scrolling. */
+.jn-dialog { scrollbar-gutter: stable both-edges; } /* both edges: centered content stays centered */

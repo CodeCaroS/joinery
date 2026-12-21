@@ -162,6 +162,7 @@ Feature: ToggleSwitch
 | `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
 | `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
 | `--jn-color-on-accent` | plain #ffffff / #121212, blue #ffffff / #ffffff, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
+| `--jn-opacity-disabled` | `0.45` |
 
 Component variables (set by the component, not tokens):
 

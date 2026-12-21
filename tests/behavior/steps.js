@@ -175,6 +175,7 @@ export const steps = [
     target.dispatchEvent(new CompositionEvent("compositionend", { bubbles: true, data: "" }));
   }],
   [/^I press Alt\+(\w+)$/, async (w, key) => { await userEvent.keyboard(`{Alt>}{${key}}{/Alt}`); }],
+  [/^I press Shift\+(\w+)$/, async (w, key) => { await userEvent.keyboard(`{Shift>}{${key}}{/Shift}`); }],
   [/^I press (\w+)$/, async (w, key) => { await userEvent.keyboard(`{${key}}`); }],
   [/^I press and keep holding (\w+)$/, async (w, key) => { w.key = KEYS[key]; w.keyTarget = document.activeElement; keyEvent(w.keyTarget, "keydown", w.key); }],
   [/^I let go of (\w+)$/, async (w, key) => { keyEvent(w.keyTarget, "keyup", KEYS[key]); }],
@@ -193,6 +194,12 @@ export const steps = [
     w.mounted.destroy();
     for (const key of ["theme", "scheme"]) delete document.documentElement.dataset[key];
     w.mounted = await mountComponent(w.framework, ...w.example);
+  }],
+  // Tabs forward like a keyboard user until the control has focus (at most 10 stops).
+  [/^I press Tab until the (\w+) "(.+)" is focused$/, async (w, role, name) => {
+    const target = el(w, role, name);
+    for (let i = 0; i < 10 && document.activeElement !== target; i++) await userEvent.keyboard("{Tab}");
+    expect(document.activeElement).toBe(target);
   }],
   [/^I press Tab (\d+) times$/, async (w, n) => { for (let i = 0; i < Number(n); i++) await userEvent.keyboard("{Tab}"); }],
   [/^I wait (\d+) ms$/, async (w, ms) => { await wait(Number(ms)); }],

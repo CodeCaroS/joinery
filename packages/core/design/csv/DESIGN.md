@@ -1,7 +1,7 @@
 ---
 version: "alpha"
 name: "joinery csv"
-description: "joinery 0.41.0, theme csv: The CSV & Co. brand: navy ink, amber marker, Archivo where it is installed. Dark amber #a65f00 carries small accents on white."
+description: "joinery 0.42.0, theme csv: The CSV & Co. brand: navy ink, amber marker, Archivo where it is installed. Dark amber #a65f00 carries small accents on white."
 colors:
   primary: "#14213d"
   tertiary: "#fca311"
@@ -156,6 +156,7 @@ Neutral paper and ink carry almost everything. The marker (#fca311) is the highl
 - Color is never the only signal: a state also has a word, an edge or a shape.
 - Light and dark come from light-dark() and color-scheme, so one token holds both values.
 - Dark paper is a dark grey or a deep tint of the brand color (plain #121212, csv a navy near-black), never pure black; only the contrast theme uses black on purpose. Checked by tests/contrast.test.js.
+- Disabled looks the same everywhere: --jn-opacity-disabled, a not-allowed cursor, no hover, and GrayText in forced colors. Read-only fields stay fully readable on the soft surface.
 
 ## Typography
 

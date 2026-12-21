@@ -9,3 +9,6 @@
 .jn-check__hint, .jn-check__error { grid-column: 2; margin: 0; font-size: var(--jn-text-s); }
 .jn-check__hint { color: var(--jn-color-quiet); }
 .jn-check__error { font-weight: var(--jn-weight-bold); color: var(--jn-color-error); }
+/* Disabled: faded box and label, no pointer cursor. */
+.jn-check:has(.jn-check__input:disabled) { opacity: var(--jn-opacity-disabled); }
+.jn-check__input:disabled, .jn-check:has(.jn-check__input:disabled) .jn-check__label { cursor: not-allowed; }

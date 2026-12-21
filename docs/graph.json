@@ -320,7 +320,7 @@
           "sources": []
         },
         {
-          "text": "When joinery owns the page (jn-root on <body>), the root reserves the scrollbar's room with scrollbar-gutter: stable, so content does not shift sideways when the page starts to scroll.",
+          "text": "When joinery owns the page (jn-root on <body>), the root reserves the scrollbar's room with scrollbar-gutter: stable, so content does not shift sideways when the page starts to scroll. With jn-root on an inner element joinery leaves the page alone: add html { scrollbar-gutter: stable } yourself. Scroll areas inside components (lists, menus, drawer, bottom sheet, dialog) reserve their own gutter.",
           "sources": [
             "mdn-scrollbar-gutter"
           ]
@@ -344,7 +344,8 @@
       "name": "Color",
       "summary": "Five built-in themes (plain, blue, contrast, csv, pencil) and your own, each with a light and a dark side. The page stays white or neutral dark; color is spent on meaning, not decoration.",
       "tokenGroups": [
-        "color"
+        "color",
+        "opacity"
       ],
       "rules": [
         {
@@ -384,6 +385,14 @@
           "sources": [
             "material-dark-theme"
           ]
+        },
+        {
+          "text": "Disabled looks the same everywhere: --jn-opacity-disabled, a not-allowed cursor, no hover, and GrayText in forced colors. Read-only fields stay fully readable on the soft surface.",
+          "sources": [
+            "mdn-aria-disabled",
+            "mdn-forced-colors",
+            "wcag-contrast"
+          ]
         }
       ],
       "file": "registry/foundations/color.json",
@@ -404,7 +413,8 @@
         "color-ok",
         "color-code-keyword",
         "color-code-string",
-        "color-code-literal"
+        "color-code-literal",
+        "opacity-disabled"
       ]
     },
     {
@@ -1573,6 +1583,7 @@
         "size-target-min",
         "space-1",
         "text-s",
+        "opacity-disabled",
         "size-line",
         "motion-slow",
         "motion-press",
@@ -2936,6 +2947,7 @@
         "size-target-min",
         "space-1",
         "text-s",
+        "opacity-disabled",
         "size-line",
         "motion-slow",
         "motion-press"
@@ -3294,7 +3306,8 @@
         "text-s",
         "color-quiet",
         "weight-bold",
-        "color-error"
+        "color-error",
+        "opacity-disabled"
       ]
     },
     {
@@ -3532,6 +3545,7 @@
         "size-target-min",
         "space-1",
         "text-s",
+        "opacity-disabled",
         "size-line",
         "motion-slow",
         "motion-press",
@@ -3834,12 +3848,13 @@
         "radius-m",
         "color-paper",
         "color-ink",
+        "opacity-disabled",
+        "color-soft",
         "color-error",
         "text-s",
         "motion-slow",
         "motion-ease",
         "radius-s",
-        "color-soft",
         "text-l",
         "color-edge",
         "color-raised",
@@ -4574,6 +4589,7 @@
         "size-target-min",
         "space-1",
         "text-s",
+        "opacity-disabled",
         "size-line",
         "motion-slow",
         "motion-press",
@@ -5578,6 +5594,7 @@
         "motion-fast",
         "weight-regular",
         "size-target-min",
+        "opacity-disabled",
         "motion-press",
         "space-5",
         "space-4",
@@ -5911,6 +5928,7 @@
         "size-target-min",
         "space-1",
         "text-s",
+        "opacity-disabled",
         "size-line",
         "motion-slow",
         "motion-press",
@@ -6058,6 +6076,7 @@
         "size-target-min",
         "space-1",
         "text-s",
+        "opacity-disabled",
         "size-line",
         "motion-slow",
         "motion-press",
@@ -6682,6 +6701,7 @@
         "size-target-min",
         "space-1",
         "text-s",
+        "opacity-disabled",
         "size-line",
         "motion-slow",
         "motion-press",
@@ -6781,7 +6801,7 @@
         },
         {
           "part": "jn-menu__area",
-          "role": "Context menu only: the content a right click or a long press opens the menu on."
+          "role": "Context menu only: the content a right click or a long press opens the menu on. Focusable (tabindex=0), role=group named by label, so the keyboard can reach it and open the menu."
         },
         {
           "part": "jn-menu__list",
@@ -7001,7 +7021,7 @@
             ]
           },
           "text": "Right-click or long-press this row.",
-          "html": "<div class=\"jn-menu jn-menu--context\"><div class=\"jn-menu__area\">Right-click or long-press this row.</div><div id=\"row-menu\" class=\"jn-menu__list\" role=\"menu\" aria-label=\"Row actions\" popover=\"auto\"><div class=\"jn-menu__group\" role=\"group\" aria-labelledby=\"row-menu-g0\"><div class=\"jn-menu__heading\" id=\"row-menu-g0\" role=\"presentation\">Edit</div><button type=\"button\" class=\"jn-menu__item\" role=\"menuitem\" tabindex=\"-1\" data-value=\"copy\" aria-keyshortcuts=\"Control+C\"><span class=\"jn-menu__label\">Copy</span><kbd class=\"jn-kbd\" aria-hidden=\"true\">Ctrl+C</kbd></button><button type=\"button\" class=\"jn-menu__item\" role=\"menuitem\" tabindex=\"-1\" data-value=\"paste\" aria-keyshortcuts=\"Control+V\"><span class=\"jn-menu__label\">Paste</span><kbd class=\"jn-kbd\" aria-hidden=\"true\">Ctrl+V</kbd></button></div><div class=\"jn-menu__separator\" role=\"separator\"></div><button type=\"button\" class=\"jn-menu__item jn-menu__item--danger\" role=\"menuitem\" tabindex=\"-1\" data-value=\"remove\"><span class=\"jn-menu__label\">Remove row</span></button></div></div>"
+          "html": "<div class=\"jn-menu jn-menu--context\"><div class=\"jn-menu__area\" tabindex=\"0\" role=\"group\" aria-label=\"Row actions\" aria-keyshortcuts=\"Shift+F10\">Right-click or long-press this row.</div><div id=\"row-menu\" class=\"jn-menu__list\" role=\"menu\" aria-label=\"Row actions\" popover=\"auto\"><div class=\"jn-menu__group\" role=\"group\" aria-labelledby=\"row-menu-g0\"><div class=\"jn-menu__heading\" id=\"row-menu-g0\" role=\"presentation\">Edit</div><button type=\"button\" class=\"jn-menu__item\" role=\"menuitem\" tabindex=\"-1\" data-value=\"copy\" aria-keyshortcuts=\"Control+C\"><span class=\"jn-menu__label\">Copy</span><kbd class=\"jn-kbd\" aria-hidden=\"true\">Ctrl+C</kbd></button><button type=\"button\" class=\"jn-menu__item\" role=\"menuitem\" tabindex=\"-1\" data-value=\"paste\" aria-keyshortcuts=\"Control+V\"><span class=\"jn-menu__label\">Paste</span><kbd class=\"jn-kbd\" aria-hidden=\"true\">Ctrl+V</kbd></button></div><div class=\"jn-menu__separator\" role=\"separator\"></div><button type=\"button\" class=\"jn-menu__item jn-menu__item--danger\" role=\"menuitem\" tabindex=\"-1\" data-value=\"remove\"><span class=\"jn-menu__label\">Remove row</span></button></div></div>"
         }
       ],
       "cssVars": [
@@ -7032,6 +7052,7 @@
         "size-target-min",
         "space-1",
         "text-s",
+        "opacity-disabled",
         "size-line",
         "motion-slow",
         "motion-press",
@@ -7403,12 +7424,13 @@
         "radius-m",
         "color-paper",
         "color-ink",
+        "opacity-disabled",
+        "color-soft",
         "color-error",
         "text-s",
         "motion-slow",
         "motion-ease",
         "radius-s",
-        "color-soft",
         "text-l"
       ]
     },
@@ -7551,6 +7573,7 @@
         "weight-bold",
         "size-line",
         "color-accent",
+        "opacity-disabled",
         "color-quiet"
       ]
     },
@@ -7723,12 +7746,13 @@
         "radius-m",
         "color-paper",
         "color-ink",
+        "opacity-disabled",
+        "color-soft",
         "color-error",
         "text-s",
         "motion-slow",
         "motion-ease",
         "radius-s",
-        "color-soft",
         "text-l"
       ]
     },
@@ -7879,6 +7903,7 @@
         "size-target-min",
         "space-1",
         "text-s",
+        "opacity-disabled",
         "size-line",
         "motion-slow",
         "motion-press",
@@ -8182,7 +8207,8 @@
         "color-quiet",
         "color-error",
         "size-target-min",
-        "color-accent"
+        "color-accent",
+        "opacity-disabled"
       ]
     },
     {
@@ -8399,7 +8425,8 @@
         "focus-width",
         "focus-offset",
         "text-s",
-        "color-quiet"
+        "color-quiet",
+        "opacity-disabled"
       ]
     },
     {
@@ -8688,12 +8715,13 @@
         "radius-m",
         "color-paper",
         "color-ink",
+        "opacity-disabled",
+        "color-soft",
         "color-error",
         "text-s",
         "motion-slow",
         "motion-ease",
         "radius-s",
-        "color-soft",
         "text-l",
         "space-4"
       ]
@@ -9976,7 +10004,9 @@
       "states": [
         "hover",
         "focus-visible",
-        "aria-invalid"
+        "aria-invalid",
+        "disabled",
+        "readonly"
       ],
       "a11y": [
         "Label is a real <label for>.",
@@ -10147,6 +10177,17 @@
             "value": "chairs"
           },
           "html": "<div class=\"jn-field\"><label class=\"jn-field__label\" for=\"q\">Search</label><div class=\"jn-field__group\"><input type=\"search\" id=\"q\" class=\"jn-field__control\" value=\"chairs\"/><button type=\"button\" class=\"jn-field__clear\" aria-controls=\"q\" aria-label=\"Clear Search\"><span aria-hidden=\"true\">×</span></button></div></div>"
+        },
+        {
+          "name": "Read-only with a hint",
+          "props": {
+            "id": "plan",
+            "label": "Plan",
+            "value": "Free",
+            "hint": "Change it under Billing.",
+            "readOnly": true
+          },
+          "html": "<div class=\"jn-field\"><label class=\"jn-field__label\" for=\"plan\">Plan</label><input readOnly=\"\" id=\"plan\" class=\"jn-field__control\" aria-describedby=\"plan-hint\" value=\"Free\"/><p class=\"jn-field__hint\" id=\"plan-hint\">Change it under Billing.</p></div>"
         }
       ],
       "file": "registry/components/text-field.json",
@@ -10161,12 +10202,13 @@
         "radius-m",
         "color-paper",
         "color-ink",
+        "opacity-disabled",
+        "color-soft",
         "color-error",
         "text-s",
         "motion-slow",
         "motion-ease",
         "radius-s",
-        "color-soft",
         "text-l"
       ]
     },
@@ -10968,7 +11010,8 @@
         "motion-fast",
         "motion-ease",
         "color-accent",
-        "color-on-accent"
+        "color-on-accent",
+        "opacity-disabled"
       ]
     },
     {
@@ -13854,14 +13897,14 @@
       "from": "combobox",
       "to": "color",
       "type": "uses-foundation",
-      "note": "color-quiet, color-paper, color-ink, color-error, color-soft, color-edge, color-raised, color-accent",
+      "note": "color-quiet, color-paper, color-ink, color-soft, color-error, color-edge, color-raised, color-accent",
       "declared": false
     },
     {
       "from": "color",
       "to": "combobox",
       "type": "used-by",
-      "note": "color-quiet, color-paper, color-ink, color-error, color-soft, color-edge, color-raised, color-accent",
+      "note": "color-quiet, color-paper, color-ink, color-soft, color-error, color-edge, color-raised, color-accent",
       "declared": false
     },
     {
@@ -16318,14 +16361,14 @@
       "from": "number-field",
       "to": "color",
       "type": "uses-foundation",
-      "note": "color-quiet, color-paper, color-ink, color-error, color-soft",
+      "note": "color-quiet, color-paper, color-ink, color-soft, color-error",
       "declared": false
     },
     {
       "from": "color",
       "to": "number-field",
       "type": "used-by",
-      "note": "color-quiet, color-paper, color-ink, color-error, color-soft",
+      "note": "color-quiet, color-paper, color-ink, color-soft, color-error",
       "declared": false
     },
     {
@@ -16542,14 +16585,14 @@
       "from": "password-field",
       "to": "color",
       "type": "uses-foundation",
-      "note": "color-quiet, color-paper, color-ink, color-error, color-soft",
+      "note": "color-quiet, color-paper, color-ink, color-soft, color-error",
       "declared": false
     },
     {
       "from": "color",
       "to": "password-field",
       "type": "used-by",
-      "note": "color-quiet, color-paper, color-ink, color-error, color-soft",
+      "note": "color-quiet, color-paper, color-ink, color-soft, color-error",
       "declared": false
     },
     {
@@ -17228,14 +17271,14 @@
       "from": "select",
       "to": "color",
       "type": "uses-foundation",
-      "note": "color-quiet, color-paper, color-ink, color-error, color-soft",
+      "note": "color-quiet, color-paper, color-ink, color-soft, color-error",
       "declared": false
     },
     {
       "from": "color",
       "to": "select",
       "type": "used-by",
-      "note": "color-quiet, color-paper, color-ink, color-error, color-soft",
+      "note": "color-quiet, color-paper, color-ink, color-soft, color-error",
       "declared": false
     },
     {
@@ -18124,14 +18167,14 @@
       "from": "text-field",
       "to": "color",
       "type": "uses-foundation",
-      "note": "color-quiet, color-paper, color-ink, color-error, color-soft",
+      "note": "color-quiet, color-paper, color-ink, color-soft, color-error",
       "declared": false
     },
     {
       "from": "color",
       "to": "text-field",
       "type": "used-by",
-      "note": "color-quiet, color-paper, color-ink, color-error, color-soft",
+      "note": "color-quiet, color-paper, color-ink, color-soft, color-error",
       "declared": false
     },
     {
@@ -20151,6 +20194,13 @@
       "var": "--jn-shadow-raised",
       "description": "",
       "value": "0 16px 48px 0 #0000002e"
+    },
+    {
+      "name": "opacity-disabled",
+      "group": "opacity",
+      "var": "--jn-opacity-disabled",
+      "description": "A disabled or aria-disabled control: faded, still readable, the same in every component.",
+      "value": "0.45"
     },
     {
       "name": "motion-fast",

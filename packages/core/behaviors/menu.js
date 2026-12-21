@@ -83,15 +83,21 @@ export function createMenu(root, { onSelect = () => {}, longPress = MENU_LONG_PR
 
   // Context menu: opens where the pointer is, kept inside the window. The keyboard's context-menu key
   // (or Shift+F10) gives no pointer position, so it opens at the area's corner.
-  const openAt = (x, y) => {
+  // x is a pointer position from the left; CSS places the list from the inline start, which is the right
+  // edge right to left, so x is turned into a distance from that edge first.
+  const openAt = (clientX, y) => {
     if (isOpen()) list.hidePopover();
+    const rtl = getComputedStyle(area).direction === "rtl";
+    // The viewport without its scrollbar: the fixed list is placed against that, not against innerWidth.
+    const vw = document.documentElement.clientWidth, vh = document.documentElement.clientHeight;
+    const x = rtl ? vw - clientX : clientX;
     list.dataset.atPointer = "";
     setVar(list, "--jn-menu-x", `${x}px`);
     setVar(list, "--jn-menu-y", `${y}px`);
     list.showPopover();
     const box = list.getBoundingClientRect();
-    setVar(list, "--jn-menu-x", `${Math.max(0, Math.min(x, innerWidth - box.width))}px`);
-    setVar(list, "--jn-menu-y", `${Math.max(0, Math.min(y, innerHeight - box.height))}px`);
+    setVar(list, "--jn-menu-x", `${Math.max(0, Math.min(x, vw - box.width))}px`);
+    setVar(list, "--jn-menu-y", `${Math.max(0, Math.min(y, vh - box.height))}px`);
   };
   on(area, "contextmenu", event => {
     event.preventDefault();
@@ -99,8 +105,20 @@ export function createMenu(root, { onSelect = () => {}, longPress = MENU_LONG_PR
     if (press) { clearTimeout(press.timer); pressed = true; }
     const fromKey = event.button === -1 || (event.clientX === 0 && event.clientY === 0);
     const box = area.getBoundingClientRect();
-    openAt(fromKey ? box.left : event.clientX, fromKey ? box.top : event.clientY);
+    const start = getComputedStyle(area).direction === "rtl" ? box.right : box.left;
+    openAt(fromKey ? start : event.clientX, fromKey ? box.top : event.clientY);
   });
+  // The context-menu key and Shift+F10 on the focused area open it at its corner, also where the browser
+  // sends no contextmenu event for them.
+  on(area, "keydown", event => {
+    if (event.target !== area || !(event.key === "ContextMenu" || (event.shiftKey && event.key === "F10"))) return;
+    event.preventDefault();
+    const box = area.getBoundingClientRect();
+    openAt(getComputedStyle(area).direction === "rtl" ? box.right : box.left, box.top);
+  });
+  // The browser's own context menu never opens over this one (the context-menu key sends it on key up,
+  // when focus is already in the list).
+  on(list, "contextmenu", event => event.preventDefault());
   // iOS fires no contextmenu: a long press without moving opens it there too.
   on(area, "pointerdown", event => {
     if (event.pointerType !== "touch") return;

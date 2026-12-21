@@ -114,3 +114,25 @@ test("a quiet button's label keeps its underline", () => {
   document.body.append(box);
   expect(getComputedStyle(box.querySelector(".jn-button__label")).textDecorationLine).toBe("underline");
 });
+
+// #169: scroll areas inside components keep their width when they start or stop scrolling.
+test.each([".jn-combobox__list", ".jn-command__list", ".jn-menu__list", ".jn-dialog.jn-drawer", ".jn-dialog.jn-sheet", ".jn-dialog"])("%s reserves its scrollbar gutter", selector => {
+  box = document.createElement("div");
+  const [first, ...rest] = selector.slice(1).split(".");
+  const el = document.createElement(selector.includes("dialog") ? "dialog" : "div");
+  el.className = [first, ...rest].join(" ");
+  box.append(el);
+  document.body.append(box);
+  expect(getComputedStyle(el).scrollbarGutter).toMatch(/^stable/);
+});
+
+// An invalid field keeps its error border under the pointer.
+test("hovering an invalid field keeps the error border", async () => {
+  box = document.createElement("div");
+  box.innerHTML = '<div class="jn-field"><input class="jn-field__control" aria-invalid="true"></div>';
+  document.body.append(box);
+  const input = box.querySelector("input");
+  const error = getComputedStyle(input).borderColor;
+  await page.elementLocator(input).hover();
+  expect(getComputedStyle(input).borderColor).toBe(error);
+});

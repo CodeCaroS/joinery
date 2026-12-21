@@ -114,6 +114,28 @@ describe("Right to left", () => {
     const p = target.querySelector(part).getBoundingClientRect(), b = target.querySelector(box).getBoundingClientRect();
     return (p.left + p.width / 2 - b.left) / b.width;
   };
+  // A context menu opens at the pointer whichever way the page runs (#166).
+  const menu = components.find(c => c.name === "Menu").examples[1];
+  for (const framework of ["react", "vue", "svelte", "jinja"]) {
+    test(`Menu: a context menu opens at the pointer right to left (${framework})`, async () => {
+      root.dir = "rtl";
+      mounted = await mountComponent(framework, "Menu", menu);
+      const area = mounted.target.querySelector(".jn-menu__area");
+      const list = mounted.target.querySelector(".jn-menu__list");
+      const open = async x => {
+        area.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: x, clientY: 80, button: 2 }));
+        await expect.poll(() => list.matches(":popover-open")).toBe(true);
+        return list.getBoundingClientRect();
+      };
+      // Right to left the list grows leftward from the pointer...
+      const x = document.documentElement.clientWidth - 20;
+      expect(Math.abs((await open(x)).right - x)).toBeLessThan(2);
+      list.hidePopover();
+      // ...unless it would leave the window: then it is kept inside.
+      expect(Math.abs((await open(30)).left)).toBeLessThan(2);
+      list.hidePopover();
+    });
+  }
   for (const [name, index, part, box] of CASES) {
     const ex = components.find(c => c.name === name).examples[index];
     for (const framework of ["react", "vue", "svelte", "jinja"]) {

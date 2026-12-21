@@ -121,7 +121,7 @@ Add the same `src/app.css` as in the React quickstart, put `class="jn-root"` on 
 
 ## Svelte
 
-Needs Node 22 or newer and Svelte 5.
+Needs Node 22 or newer and Svelte 5.16 or newer (class lists as arrays).
 
 ```sh
 npm create vite@latest profile -- --template svelte
@@ -244,7 +244,7 @@ Copy `app.css` from the React quickstart to `static/app.css`, run `.venv/bin/uvi
 |---|---|---|
 | React | 18 and newer (peer dependency `>=18`) | 19 |
 | Vue | 3.4 and newer (`^3.4`) | 3.5 |
-| Svelte | 5 (`^5`) | 5 |
+| Svelte | 5.16 (`^5.16.0`) | 5 |
 | Node (tooling) | 22 and newer | 22 (CI), 24 (release) |
 | Python | 3.10 and newer | 3.13 |
 | Jinja | 3.1 and newer, below 4 | 3.1 |

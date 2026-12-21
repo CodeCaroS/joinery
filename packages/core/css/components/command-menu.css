@@ -11,7 +11,7 @@
 }
 .jn-command__input::placeholder { color: var(--jn-color-quiet); }
 .jn-command__input:focus-visible { outline-offset: calc(var(--jn-focus-width) * -1); }
-.jn-command__list { list-style: none; margin: 0; padding: var(--jn-space-2); max-height: min(20rem, 50svh); overflow-y: auto; overscroll-behavior: contain; }
+.jn-command__list { list-style: none; margin: 0; padding: var(--jn-space-2); max-height: min(20rem, 50svh); overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; /* no sideways jump when the list starts or stops scrolling */ }
 .jn-command__option {
   display: flex; align-items: center; justify-content: space-between; gap: var(--jn-space-3);
   min-height: var(--jn-size-target); padding: var(--jn-space-2) var(--jn-space-3);

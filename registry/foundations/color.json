@@ -4,7 +4,8 @@
   "name": "Color",
   "summary": "Five built-in themes (plain, blue, contrast, csv, pencil) and your own, each with a light and a dark side. The page stays white or neutral dark; color is spent on meaning, not decoration.",
   "tokenGroups": [
-    "color"
+    "color",
+    "opacity"
   ],
   "rules": [
     {
@@ -43,6 +44,14 @@
       "text": "Dark paper is a dark grey or a deep tint of the brand color (plain #121212, csv a navy near-black), never pure black; only the contrast theme uses black on purpose. Checked by tests/contrast.test.js.",
       "sources": [
         "material-dark-theme"
+      ]
+    },
+    {
+      "text": "Disabled looks the same everywhere: --jn-opacity-disabled, a not-allowed cursor, no hover, and GrayText in forced colors. Read-only fields stay fully readable on the soft surface.",
+      "sources": [
+        "mdn-aria-disabled",
+        "mdn-forced-colors",
+        "wcag-contrast"
       ]
     }
   ]

@@ -35,7 +35,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<div class="jn-menu jn-menu--context"><div class="jn-menu__area">Right-click or long-press this row.</div><div id="row-menu" class="jn-menu__list" role="menu" aria-label="Row actions" popover="auto"><div class="jn-menu__group" role="group" aria-labelledby="row-menu-g0"><div class="jn-menu__heading" id="row-menu-g0" role="presentation">Edit</div><button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="copy" aria-keyshortcuts="Control+C"><span class="jn-menu__label">Copy</span><kbd class="jn-kbd" aria-hidden="true">Ctrl+C</kbd></button><button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="paste" aria-keyshortcuts="Control+V"><span class="jn-menu__label">Paste</span><kbd class="jn-kbd" aria-hidden="true">Ctrl+V</kbd></button></div><div class="jn-menu__separator" role="separator"></div><button type="button" class="jn-menu__item jn-menu__item--danger" role="menuitem" tabindex="-1" data-value="remove"><span class="jn-menu__label">Remove row</span></button></div></div>
+<div class="jn-menu jn-menu--context"><div class="jn-menu__area" tabindex="0" role="group" aria-label="Row actions" aria-keyshortcuts="Shift+F10">Right-click or long-press this row.</div><div id="row-menu" class="jn-menu__list" role="menu" aria-label="Row actions" popover="auto"><div class="jn-menu__group" role="group" aria-labelledby="row-menu-g0"><div class="jn-menu__heading" id="row-menu-g0" role="presentation">Edit</div><button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="copy" aria-keyshortcuts="Control+C"><span class="jn-menu__label">Copy</span><kbd class="jn-kbd" aria-hidden="true">Ctrl+C</kbd></button><button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="paste" aria-keyshortcuts="Control+V"><span class="jn-menu__label">Paste</span><kbd class="jn-kbd" aria-hidden="true">Ctrl+V</kbd></button></div><div class="jn-menu__separator" role="separator"></div><button type="button" class="jn-menu__item jn-menu__item--danger" role="menuitem" tabindex="-1" data-value="remove"><span class="jn-menu__label">Remove row</span></button></div></div>
 ```
 
 ## Import
@@ -189,6 +189,17 @@ Feature: Menu
     And I press Enter
     Then "select" is reported with "remove"
     And the popover is closed
+
+  Scenario: Shift+F10 on the focused area opens the context menu
+    Given the Menu with:
+      """
+      { "props": { "id": "row-menu", "label": "Row actions", "context": true, "items": [ { "value": "copy", "label": "Copy" }, { "value": "remove", "label": "Remove row" } ] }, "text": "Right-click this row." }
+      """
+    When I press Tab
+    Then the group "Row actions" is focused
+    When I press Shift+F10
+    Then the popover is open
+    And the menuitem "Copy" is focused
 ```
 
 ## Relations
@@ -212,7 +223,7 @@ Feature: Menu
 | `.jn-menu` | Wrapper with display: contents; holds the button (or the area) and the list. |
 | `.jn-menu--context` | Context menu: the list opens at the pointer in the area, there is no button. |
 | `.jn-menu__button` | A Button with popovertarget, aria-haspopup=menu and aria-expanded. |
-| `.jn-menu__area` | Context menu only: the content a right click or a long press opens the menu on. |
+| `.jn-menu__area` | Context menu only: the content a right click or a long press opens the menu on. Focusable (tabindex=0), role=group named by label, so the keyboard can reach it and open the menu. |
 | `.jn-menu__list` | <div role="menu" popover="auto"> named by label; in the top layer while open. |
 | `.jn-menu__item` | A button with role=menuitem and tabindex=-1; data-value is what select reports. |
 | `.jn-menu__item--danger` | A destructive item, in the error color. |
@@ -242,6 +253,7 @@ Feature: Menu
 | `--jn-size-target-min` | `24px` |
 | `--jn-space-1` | `4px` |
 | `--jn-text-s` | `0.875rem` |
+| `--jn-opacity-disabled` | `0.45` |
 | `--jn-size-line` | `4px` |
 | `--jn-motion-slow` | `400ms` |
 | `--jn-motion-press` | `0.97` |

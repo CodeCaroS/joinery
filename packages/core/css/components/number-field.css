@@ -16,5 +16,5 @@
 }
 .jn-number__step:hover { background: var(--jn-color-paper); }
 /* At min or max, or when the field is disabled: faded like every aria-disabled button. */
-.jn-number__step[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+.jn-number__step[aria-disabled="true"] { opacity: var(--jn-opacity-disabled); cursor: not-allowed; }
 .jn-number__step[aria-disabled="true"]:hover { background: var(--jn-color-soft); }

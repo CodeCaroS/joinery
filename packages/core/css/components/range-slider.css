@@ -38,3 +38,7 @@
 .jn-range__input:focus-visible::-webkit-slider-thumb { outline: var(--jn-focus-width) solid var(--jn-color-ink); outline-offset: var(--jn-focus-offset); }
 .jn-range__input:focus-visible::-moz-range-thumb { outline: var(--jn-focus-width) solid var(--jn-color-ink); outline-offset: var(--jn-focus-offset); }
 .jn-range__values { margin: 0; font-size: var(--jn-text-s); color: var(--jn-color-quiet); font-variant-numeric: tabular-nums; }
+/* Disabled: the whole slider fades and the thumb no longer offers grabbing. */
+.jn-range:has(.jn-range__input:disabled), .jn-range:disabled { opacity: var(--jn-opacity-disabled); }
+.jn-range__input:disabled::-webkit-slider-thumb { cursor: not-allowed; }
+.jn-range__input:disabled::-moz-range-thumb { cursor: not-allowed; }

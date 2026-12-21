@@ -14,7 +14,12 @@
 .jn-field--s .jn-field__control { width: calc(10ch + 2 * var(--jn-space-3) + 2px); max-width: 100%; }
 .jn-field--m .jn-field__control { width: calc(20ch + 2 * var(--jn-space-3) + 2px); max-width: 100%; }
 textarea.jn-field__control { min-height: calc(var(--jn-size-target) * 2.2); resize: vertical; }
-.jn-field__control:hover { border-color: var(--jn-color-ink); }
+.jn-field__control:hover:where(:not(:disabled, [readonly])) { border-color: var(--jn-color-ink); }
+/* Disabled: faded like every disabled control, on the soft surface, no hover. Read-only: still fully
+   readable and selectable, on the soft surface so it does not look like a field to type in. */
+.jn-field__control:disabled { opacity: var(--jn-opacity-disabled); background: var(--jn-color-soft); cursor: not-allowed; }
+.jn-field__control[readonly] { background: var(--jn-color-soft); }
+.jn-field__group:has(> .jn-field__control:disabled) > :not(.jn-field__control) { opacity: var(--jn-opacity-disabled); cursor: not-allowed; }
 .jn-field__control[aria-invalid="true"] { border-color: var(--jn-color-error); border-width: 2px; }
 .jn-field__hint { margin: 0; font-size: var(--jn-text-s); color: var(--jn-color-quiet); }
 .jn-field__error { margin: 0; font-size: var(--jn-text-s); font-weight: var(--jn-weight-bold); color: var(--jn-color-error); }

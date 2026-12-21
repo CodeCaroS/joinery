@@ -108,6 +108,16 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 <div class="jn-field"><label class="jn-field__label" for="q">Search</label><div class="jn-field__group"><input type="search" id="q" class="jn-field__control" value="chairs"/><button type="button" class="jn-field__clear" aria-controls="q" aria-label="Clear Search"><span aria-hidden="true">×</span></button></div></div>
 ```
 
+### Read-only with a hint
+
+```json
+{"props":{"id":"plan","label":"Plan","value":"Free","hint":"Change it under Billing.","readOnly":true}}
+```
+
+```html
+<div class="jn-field"><label class="jn-field__label" for="plan">Plan</label><input readOnly="" id="plan" class="jn-field__control" aria-describedby="plan-hint" value="Free"/><p class="jn-field__hint" id="plan-hint">Change it under Billing.</p></div>
+```
+
 ## Import
 
 | Framework | Import |
@@ -143,7 +153,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 ## States
 
-`hover`, `focus-visible`, `aria-invalid`
+`hover`, `focus-visible`, `aria-invalid`, `disabled`, `readonly`
 
 ## Accessibility
 
@@ -254,7 +264,7 @@ Feature: TextField
   Scenario: A read-only field has no clear button
     Given the TextField with:
       """
-      { "props": { "id": "q", "label": "Search", "clearLabel": "Clear {label}", "value": "chairs", "readonly": true } }
+      { "props": { "id": "q", "label": "Search", "clearLabel": "Clear {label}", "value": "chairs", "readOnly": true } }
       """
     Then there is no button named "Clear Search"
 ```
@@ -275,7 +285,7 @@ Feature: TextField
 - is constrained by [Date input](date-input.md): type=date with min and max.
 - is constrained by [Forms](forms.md): Errors after submit with text, aria-invalid and an optional shake; one-time codes with the right input attributes.
 - uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-paper`, `--jn-color-ink`, `--jn-color-error`, `--jn-color-soft`
+- uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-paper`, `--jn-color-ink`, `--jn-color-soft`, `--jn-color-error`
 - uses foundation [Motion](motion.md) via `--jn-motion-slow`, `--jn-motion-ease`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`, `--jn-radius-s`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`
@@ -310,12 +320,13 @@ Feature: TextField
 | `--jn-radius-m` | `6px` |
 | `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #0b1222, pencil #ffffff / #141518 |
 | `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-opacity-disabled` | `0.45` |
+| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #131b2e, pencil #f5f5f6 / #1c1d21 |
 | `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
 | `--jn-text-s` | `0.875rem` |
 | `--jn-motion-slow` | `400ms` |
 | `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
 | `--jn-radius-s` | `3px` |
-| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #131b2e, pencil #f5f5f6 / #1c1d21 |
 | `--jn-text-l` | `1.375rem` |
 
 ## Sources

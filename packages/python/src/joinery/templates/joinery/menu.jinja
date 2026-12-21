@@ -11,7 +11,7 @@
 {%- endmacro -%}
 {%- macro Menu(id, label, items=[], variant="secondary", context=false, apple=false, class_=none) -%}
 <div{{ jn_attrs(kwargs, {"class": jn_cx("jn-menu", "jn-menu--context" if context else none, class_)}) }}>
-{%- if context -%}<div class="jn-menu__area">{{ caller() if caller else "" }}</div>
+{%- if context -%}<div class="jn-menu__area" tabindex="0" role="group" aria-label="{{ label }}" aria-keyshortcuts="Shift+F10">{{ caller() if caller else "" }}</div>
 {%- else -%}<button type="button" class="jn-button jn-button--{{ variant }} jn-menu__button" popovertarget="{{ id }}" aria-haspopup="menu" aria-expanded="false" aria-controls="{{ id }}"><span class="jn-button__label">{{ label }}</span></button>
 {%- endif -%}
 <div id="{{ id }}" class="jn-menu__list" role="menu" aria-label="{{ label }}" popover="auto">

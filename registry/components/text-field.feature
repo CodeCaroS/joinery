@@ -80,6 +80,6 @@ Feature: TextField
   Scenario: A read-only field has no clear button
     Given the TextField with:
       """
-      { "props": { "id": "q", "label": "Search", "clearLabel": "Clear {label}", "value": "chairs", "readonly": true } }
+      { "props": { "id": "q", "label": "Search", "clearLabel": "Clear {label}", "value": "chairs", "readOnly": true } }
       """
     Then there is no button named "Clear Search"

@@ -42,7 +42,7 @@ export function Menu({ id, label, items = [], variant = "secondary", context = f
   return (
     <div {...rest} ref={ref} className={cx("jn-menu", context && "jn-menu--context", className)}>
       {context
-        ? <div className="jn-menu__area">{children}</div>
+        ? <div className="jn-menu__area" tabIndex={0} role="group" aria-label={label} aria-keyshortcuts="Shift+F10">{children}</div>
         : (
           <button type="button" className={cx("jn-button", `jn-button--${variant}`, "jn-menu__button")} popoverTarget={id}
             aria-haspopup="menu" aria-expanded="false" aria-controls={id}>

@@ -7,7 +7,7 @@
 {%- set described = [id ~ "-unit" if unit, id ~ "-hint" if hint, id ~ "-error" if error] | select | join(" ") -%}
 {#- Form values arrive as strings: compare as numbers. -#}
 {%- set has_value = value is not none and value != "" -%}
-{%- set locked = kwargs.get("disabled") or kwargs.get("readonly") -%}
+{%- set locked = kwargs.get("disabled") or kwargs.get("readonly") or kwargs.get("readOnly") -%}
 {%- set at_min = locked or (has_value and min is not none and value | float <= min | float) -%}
 {%- set at_max = locked or (has_value and max is not none and value | float >= max | float) -%}
 {%- set inputmode = "decimal" if min is not none and min != "" and min | float >= 0 else none -%}

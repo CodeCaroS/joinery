@@ -25,6 +25,9 @@ export function normalize(html) {
       return `<${tag}${list.length ? " " + list.join(" ") : ""}>`;
     })
     .replace(/(<(?:[^>"]|"[^"]*")*>)|([^<]+)/g, (_, tag, text) => tag ?? escapeText(text))
+    // Whitespace between tags is dropped. Almost every joinery part is a flex or grid box, where such
+    // whitespace renders nothing, and the renderers differ in it only there (checked for #170: a stricter
+    // rule flagged 24 examples, none with a visible space).
     .replace(/>\s+</g, "><")
     .trim();
 }

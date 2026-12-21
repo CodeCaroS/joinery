@@ -1,7 +1,7 @@
 ---
 version: "alpha"
 name: "joinery pencil"
-description: "joinery 0.41.0, theme pencil: Graphite on white and the salmon red of a carpenter's pencil mark, the mark on the workpiece that joinery is named after. Rounded system font where there is one."
+description: "joinery 0.42.0, theme pencil: Graphite on white and the salmon red of a carpenter's pencil mark, the mark on the workpiece that joinery is named after. Rounded system font where there is one."
 colors:
   primary: "#24262b"
   tertiary: "#ffc9bd"
@@ -155,6 +155,7 @@ Neutral paper and ink carry almost everything. The marker (#ffc9bd) is the highl
 - Color is never the only signal: a state also has a word, an edge or a shape.
 - Light and dark come from light-dark() and color-scheme, so one token holds both values.
 - Dark paper is a dark grey or a deep tint of the brand color (plain #121212, csv a navy near-black), never pure black; only the contrast theme uses black on purpose. Checked by tests/contrast.test.js.
+- Disabled looks the same everywhere: --jn-opacity-disabled, a not-allowed cursor, no hover, and GrayText in forced colors. Read-only fields stay fully readable on the soft surface.
 
 ## Typography
 

@@ -67,3 +67,15 @@ Feature: NumberField
     And I click the button "Decrease Guests"
     And I click the button "Increase Guests"
     Then the status reads "3"
+
+  Scenario: Each change is reported once, as a number
+    Given the NumberField with:
+      """
+      { "props": { "id": "guests", "label": "Guests", "value": 2, "min": 1, "max": 12 } }
+      """
+    When I click the button "Increase Guests"
+    Then "change" is reported 1 time
+    And "change" is reported with 3
+    When I type "7" into the spinbutton "Guests"
+    Then "change" is reported 2 times
+    And "change" is reported with 7

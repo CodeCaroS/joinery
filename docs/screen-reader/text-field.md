@@ -79,3 +79,13 @@ Read from start to end with Guidepup's virtual screen reader, in React, Vue, Sve
 1. searchbox, Search, chairs
 1. button, Clear Search, 1 control
 1. end of document
+
+## Read-only with a hint
+
+1. document
+1. Plan
+1. textbox, Plan, Free, Change it under Billing., read only
+1. paragraph
+1. Change it under Billing.
+1. end of paragraph
+1. end of document
