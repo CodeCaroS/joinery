@@ -38,6 +38,7 @@ flowchart LR
     bottom_sheet[BottomSheet]
     breadcrumbs[Breadcrumbs]
     button[Button]
+    calendar[Calendar]
     card[Card]
     checkbox[Checkbox]
     code_block[CodeBlock]
@@ -55,6 +56,7 @@ flowchart LR
     filter_bar[FilterBar]
     filter_chips[FilterChips]
     hold_button[HoldButton]
+    icon[Icon]
     list_group[ListGroup]
     list_row[ListRow]
     list_summary[ListSummary]
@@ -87,8 +89,10 @@ flowchart LR
     toggle_switch[ToggleSwitch]
     tooltip[Tooltip]
     undo_toast[UndoToast]
+    year_heatmap[YearHeatmap]
   end
   subgraph patterns
+    agent_bridge{{Agent bridge}}
     carousel{{Carousel}}
     dark_patterns{{Dark patterns}}
     date_input{{Date input}}
@@ -145,6 +149,10 @@ flowchart LR
   bottom_sheet -- extends --> dialog
   bottom_sheet -- implements --> thumb_zone
   breadcrumbs -- pairs-with --> nav_rail
+  calendar -- pairs-with --> popover
+  calendar -- pairs-with --> bottom_sheet
+  calendar -- pairs-with --> text_field
+  calendar -- alternative-to --> year_heatmap
   card -- contains --> button
   card -- pairs-with --> filter_bar
   checkbox -- alternative-to --> toggle_switch
@@ -186,6 +194,8 @@ flowchart LR
   hold_button -- extends --> button
   hold_button -- implements --> hold_to_confirm
   hold_button -- alternative-to --> dialog
+  icon -- pairs-with --> button
+  icon -- pairs-with --> nav_rail
   list_group -- contains --> list_row
   list_group -- pairs-with --> list_summary
   list_group -- alternative-to --> load_more
@@ -244,12 +254,16 @@ flowchart LR
   undo_toast -- implements --> undo
   undo_toast -- alternative-to --> confirm_dialog
   undo_toast -- pairs-with --> hold_button
+  year_heatmap -- alternative-to --> table
+  agent_bridge -- pairs-with --> confirm_dialog
+  agent_bridge -- pairs-with --> hold_button
   carousel -- constrains --> motion
   dark_patterns -- constrains --> button
   dark_patterns -- constrains --> checkbox
   dark_patterns -- constrains --> confirm_dialog
   date_input -- constrains --> text_field
   date_input -- pairs-with --> dialog
+  date_input -- pairs-with --> calendar
   footer -- pairs-with --> long_lists
   footer -- pairs-with --> load_more
   forms -- constrains --> text_field
@@ -325,6 +339,11 @@ flowchart LR
   button -.-> sizing
   button -.-> space
   button -.-> typography
+  calendar -.-> color
+  calendar -.-> radius
+  calendar -.-> sizing
+  calendar -.-> space
+  calendar -.-> typography
   card -.-> color
   card -.-> focus
   card -.-> radius
@@ -575,6 +594,11 @@ flowchart LR
   undo_toast -.-> sizing
   undo_toast -.-> space
   undo_toast -.-> typography
+  year_heatmap -.-> color
+  year_heatmap -.-> radius
+  year_heatmap -.-> sizing
+  year_heatmap -.-> space
+  year_heatmap -.-> typography
 ```
 
 Solid arrows are declared relations, dotted ones are token use. Every component also uses [Base](elements/base.md).
@@ -635,6 +659,10 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [BottomSheet](elements/bottom-sheet.md) | extends | [Dialog](elements/dialog.md) | Same native modal; slides up from the bottom instead of scaling in, adds a drag bar and a close button. |
 | [BottomSheet](elements/bottom-sheet.md) | implements | [Thumb zone](elements/thumb-zone.md) | Its actions sit low on small screens; check the thumb zone rules before relying on that. |
 | [Breadcrumbs](elements/breadcrumbs.md) | pairs-with | [NavRail](elements/nav-rail.md) | The rail shows the top level, breadcrumbs the way down from it. |
+| [Calendar](elements/calendar.md) | pairs-with | [Popover](elements/popover.md) | Opens the Calendar from a button next to a date field on wide screens. |
+| [Calendar](elements/calendar.md) | pairs-with | [BottomSheet](elements/bottom-sheet.md) | Opens the Calendar on phones. |
+| [Calendar](elements/calendar.md) | pairs-with | [TextField](elements/text-field.md) | Keeps typing a date possible next to the Calendar. |
+| [Calendar](elements/calendar.md) | alternative-to | [YearHeatmap](elements/year-heatmap.md) | YearHeatmap shows a whole year of levels; Calendar chooses one day of a month. |
 | [Card](elements/card.md) | contains | [Button](elements/button.md) | Actions are small Buttons. |
 | [Card](elements/card.md) | pairs-with | [FilterBar](elements/filter-bar.md) | A FilterBar above a jn-card-grid narrows the collection. |
 | [Checkbox](elements/checkbox.md) | alternative-to | [ToggleSwitch](elements/toggle-switch.md) | Checkbox for choices sent with a form, switch for settings that act at once. |
@@ -676,6 +704,8 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [HoldButton](elements/hold-button.md) | extends | [Button](elements/button.md) | Uses the danger variant of Button and adds the hold behavior. |
 | [HoldButton](elements/hold-button.md) | implements | [Hold to confirm](elements/hold-to-confirm.md) |  |
 | [HoldButton](elements/hold-button.md) | alternative-to | [Dialog](elements/dialog.md) | A confirmation dialog interrupts everyone who triggers the action; holding only asks for a deliberate gesture. Use the dialog when the user must read something before deciding. |
+| [Icon](elements/icon.md) | pairs-with | [Button](elements/button.md) | An icon beside the label, or alone in an icon-only button that carries the name. |
+| [Icon](elements/icon.md) | pairs-with | [NavRail](elements/nav-rail.md) | Destination icons, bold on the current item. |
 | [ListGroup](elements/list-group.md) | contains | [ListRow](elements/list-row.md) | The rows of the group. |
 | [ListGroup](elements/list-group.md) | pairs-with | [ListSummary](elements/list-summary.md) | The summary above all groups, the counts per group in the headings. |
 | [ListGroup](elements/list-group.md) | alternative-to | [LoadMore](elements/load-more.md) | LoadMore extends the list in place, the link leads to a page with all of it. |
@@ -734,12 +764,16 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [UndoToast](elements/undo-toast.md) | implements | [Undo instead of asking](elements/undo.md) |  |
 | [UndoToast](elements/undo-toast.md) | alternative-to | [ConfirmDialog](elements/confirm-dialog.md) | Undo for reversible actions, asking for irreversible ones. |
 | [UndoToast](elements/undo-toast.md) | pairs-with | [HoldButton](elements/hold-button.md) | Hold first, then a short undo window. |
+| [YearHeatmap](elements/year-heatmap.md) | alternative-to | [Table](elements/table.md) | A Table when exact numbers matter more than the shape of the year. |
+| [Agent bridge](elements/agent-bridge.md) | pairs-with | [ConfirmDialog](elements/confirm-dialog.md) | confirm() can open a ConfirmDialog for actions marked data-agent-confirm. |
+| [Agent bridge](elements/agent-bridge.md) | pairs-with | [HoldButton](elements/hold-button.md) | Hold to confirm stays a person's gesture: give it data-agent-confirm, or leave it out of allow. |
 | [Carousel](elements/carousel.md) | constrains | [Motion](elements/motion.md) | No movement without a pause control. |
 | [Dark patterns](elements/dark-patterns.md) | constrains | [Button](elements/button.md) | Equal choices look equal. |
 | [Dark patterns](elements/dark-patterns.md) | constrains | [Checkbox](elements/checkbox.md) | Never checked in advance for consent or extras. |
 | [Dark patterns](elements/dark-patterns.md) | constrains | [ConfirmDialog](elements/confirm-dialog.md) | Outcome labels name the action, not a guilt trip. |
 | [Date input](elements/date-input.md) | constrains | [TextField](elements/text-field.md) | type=date with min and max. |
 | [Date input](elements/date-input.md) | pairs-with | [Dialog](elements/dialog.md) | A custom calendar lives in a modal Dialog. |
+| [Date input](elements/date-input.md) | pairs-with | [Calendar](elements/calendar.md) | The Calendar component for days that must show entries or blocked days. |
 | [Footer](elements/footer.md) | pairs-with | [Long lists](elements/long-lists.md) | Infinite scroll needs a footer elsewhere; LoadMore keeps it reachable. |
 | [Footer](elements/footer.md) | pairs-with | [LoadMore](elements/load-more.md) |  |
 | [Forms](elements/forms.md) | constrains | [TextField](elements/text-field.md) | Errors after submit with text, aria-invalid and an optional shake; one-time codes with the right input attributes. |
@@ -781,6 +815,7 @@ Which component uses which foundation, and through how many tokens.
 | [BottomSheet](elements/bottom-sheet.md) |  |  | 6 |  |  |  |  |  |  | 4 | 3 |  | 2 | 6 |  | 2 |
 | [Breadcrumbs](elements/breadcrumbs.md) |  |  | 2 |  |  |  |  |  |  |  |  |  | 2 | 1 |  | 2 |
 | [Button](elements/button.md) |  |  | 4 |  |  |  |  |  |  | 4 | 1 |  | 5 | 3 |  | 3 |
+| [Calendar](elements/calendar.md) |  |  | 5 |  |  |  |  |  |  |  | 2 |  | 4 | 1 |  | 5 |
 | [Card](elements/card.md) |  |  | 4 |  |  | 2 |  |  |  |  | 2 |  |  | 4 |  | 4 |
 | [Checkbox](elements/checkbox.md) |  |  | 3 |  |  |  |  |  |  |  |  |  | 1 | 2 |  | 2 |
 | [CodeBlock](elements/code-block.md) |  |  | 9 |  |  | 1 |  |  |  | 4 | 1 |  | 5 | 3 |  | 5 |
@@ -798,6 +833,7 @@ Which component uses which foundation, and through how many tokens.
 | [FilterBar](elements/filter-bar.md) |  |  | 2 |  |  |  |  |  |  |  |  |  |  | 3 |  | 1 |
 | [FilterChips](elements/filter-chips.md) |  |  | 5 |  |  |  |  |  |  | 4 | 2 |  | 5 | 3 |  | 4 |
 | [HoldButton](elements/hold-button.md) |  |  | 4 |  |  |  |  |  |  | 5 | 1 |  | 5 | 3 |  | 3 |
+| [Icon](elements/icon.md) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | [ListGroup](elements/list-group.md) |  |  | 2 |  |  |  |  |  |  |  |  |  | 1 | 3 |  | 2 |
 | [ListRow](elements/list-row.md) |  |  | 3 |  |  |  |  |  |  |  |  |  |  | 3 |  | 2 |
 | [ListSummary](elements/list-summary.md) |  |  | 2 |  |  |  |  |  |  |  |  |  |  | 2 |  | 2 |
@@ -830,3 +866,4 @@ Which component uses which foundation, and through how many tokens.
 | [ToggleSwitch](elements/toggle-switch.md) |  |  | 4 |  |  |  |  |  |  | 2 | 1 |  | 2 | 3 |  |  |
 | [Tooltip](elements/tooltip.md) |  |  | 3 |  |  |  |  |  |  | 3 | 1 |  |  | 2 |  | 3 |
 | [UndoToast](elements/undo-toast.md) |  |  | 2 |  |  | 1 |  |  |  | 3 | 2 |  | 1 | 3 |  | 1 |
+| [YearHeatmap](elements/year-heatmap.md) |  |  | 5 |  |  |  |  |  |  |  | 2 |  | 2 | 3 |  | 4 |

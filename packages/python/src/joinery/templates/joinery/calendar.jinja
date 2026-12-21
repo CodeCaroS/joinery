@@ -1,0 +1,17 @@
+{#- Calendar: one month of days to choose one (APG date picker grid). value is the chosen ISO day; month
+    ("2026-03") is shown when no day is chosen; today marks the day. min and max limit the choice, disabled
+    lists days that cannot be chosen, marked lists days that carry something (a dot, read as "has entries").
+    enhance.js adds the arrow keys and the month buttons, draws other months from the data attributes and
+    reports joinery:change with the day chosen and joinery:month with each month shown. -#}
+{%- macro Calendar(value=none, month=none, today=none, min=none, max=none, marked=none, disabled=none, weekStart=1, monthNames=none, dayNames=none, texts=none, class_=none) -%}
+{%- set t = dict(jn_calendar_texts, **(texts or {})) -%}
+{%- set marked = marked or [] -%}
+{%- set disabled = disabled or [] -%}
+{%- set active = jn_start_day(value, month, today, min, max) -%}
+{%- set view = jn_calendar_month(active, value, today, min, max, marked, disabled, weekStart, monthNames, t.marked) -%}
+<div{{ jn_attrs(kwargs, {"class": jn_cx("jn-calendar", class_), "data-value": value or none, "data-today": today, "data-min": min, "data-max": max, "data-marked-days": marked|join(" ") if marked else none, "data-disabled-days": disabled|join(" ") if disabled else none, "data-month-names": monthNames|join("|") if monthNames else none, "data-marked-label": t.marked if t.marked != jn_calendar_texts.marked else none}) }}><div class="jn-calendar__nav"><button type="button" class="jn-calendar__step" data-step="-1" aria-label="{{ t.previous }}"{% if not view.previous %} aria-disabled="true"{% endif %}><span class="jn-calendar__chevron" aria-hidden="true"></span></button><div class="jn-calendar__title" aria-live="polite">{{ view.title }}</div><button type="button" class="jn-calendar__step" data-step="1" aria-label="{{ t.next }}"{% if not view.next %} aria-disabled="true"{% endif %}><span class="jn-calendar__chevron" aria-hidden="true"></span></button></div><table role="grid" aria-label="{{ view.title }}" class="jn-calendar__grid" data-week-start="{{ weekStart }}"><thead><tr>{% for name in jn_weekday_order(weekStart, dayNames) %}<th scope="col" abbr="{{ name }}" class="jn-calendar__weekday">{{ name[:2] }}</th>{% endfor %}</tr></thead><tbody>
+{%- for row in view.rows -%}
+<tr>{% for cell in row %}<td class="jn-calendar__slot"{% if cell and cell.selected %} aria-selected="true"{% endif %}>{% if cell %}<button type="button" class="jn-calendar__day" data-date="{{ cell.date }}" tabindex="{{ 0 if cell.stop else -1 }}" aria-label="{{ cell.label }}"{% if cell.today %} aria-current="date"{% endif %}{% if cell.disabled %} aria-disabled="true"{% endif %}{% if cell.marked %} data-marked=""{% endif %}>{{ cell.day }}</button>{% endif %}</td>{% endfor %}</tr>
+{%- endfor -%}
+</tbody></table></div>
+{%- endmacro %}

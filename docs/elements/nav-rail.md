@@ -138,6 +138,7 @@ Feature: NavRail
 - is an alternative to [BottomBar](bottom-bar.md): Same destinations; the window size decides.
 - pairs with [Breadcrumbs](breadcrumbs.md): The rail shows the top level, breadcrumbs the way down from it.
 - is an alternative to [Drawer](drawer.md): NavRail keeps three to seven destinations visible; Drawer holds many, hidden.
+- pairs with [Icon](icon.md): Destination icons, bold on the current item.
 - implements [Navigation rail](navigation-rail.md)
 - is an alternative to [Hamburger menu](hamburger-menu.md): Hidden instead of visible navigation; the rail wins on medium and expanded windows.
 - is constrained by [Thumb zone](thumb-zone.md): On phones the rail becomes a BottomBar of at most five items.

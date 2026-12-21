@@ -39,3 +39,7 @@ Behavior comes from one module script, the same code the React, Vue and Svelte c
 It wires every component on the page and every one added later (htmx swaps included). Components report what happens as bubbling `joinery:<event>` events (`joinery:confirm`, `joinery:change` with the value in `event.detail`, `joinery:close` ...), and `element.joinery.set("open", true)` opens a dialog, sheet, command menu or toast. Every Gherkin scenario runs against the Jinja HTML with this script too.
 
 Every component, rule and relation is documented, with live previews, at https://codecaros.github.io/joinery/ (source: https://github.com/CodeCaroS/joinery). MIT license.
+
+## Icons
+
+The Icon path data comes from Solar by 480 Design under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); credit it where you credit other licenses. Everything else is MIT.

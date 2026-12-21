@@ -42,6 +42,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [BottomSheet](elements/bottom-sheet.md) | A modal Dialog anchored to the bottom edge, for short tasks on phones. Slides up, can be swiped down, always has a close button. |
 | [Breadcrumbs](elements/breadcrumbs.md) | The path from home to the current page in the hierarchy, as a line of links ending in the current page as text. |
 | [Button](elements/button.md) | Starts an action. Four variants: primary, secondary, quiet and danger. |
+| [Calendar](elements/calendar.md) | One month of days to choose one: the chosen day filled, today ringed, days that carry something with a dot, days that can't be chosen faded and struck through. |
 | [Card](elements/card.md) | One item of a collection with its picture, title, meta line and a few actions. The title is the link and covers the card; actions stay usable above it. |
 | [Checkbox](elements/checkbox.md) | A native checkbox with its label beside it, for choices sent with a form and for consent. |
 | [CodeBlock](elements/code-block.md) | Shown code with its name and a copy button in a bar on top, as one box: highlighted by language, line by line with optional line numbers, always the full width, scrolling inside the box. |
@@ -59,6 +60,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [FilterBar](elements/filter-bar.md) | Search, filters and sort above a list, with one politely announced line for the result count. Optionally sticky. |
 | [FilterChips](elements/filter-chips.md) | Toggle buttons that narrow a list, one per option, with an optional count. Square-cornered, and a pressed chip carries a check mark. |
 | [HoldButton](elements/hold-button.md) | A danger button that only fires after being held. The fill shows how long is left; letting go early cancels. |
+| [Icon](elements/icon.md) | One of 38 recommended icons (Solar, Linear style), drawn with the text color, sized in em and stroked like the text beside it. Decoration next to words, a named image when it stands alone. |
 | [ListGroup](elements/list-group.md) | A heading with the number of items, the rows under it, and a link to all of them when only some are shown. |
 | [ListRow](elements/list-row.md) | One item of a queue-like list: its state as a word, the title, where it comes from, progress while it runs, an error and a hint, and its actions. |
 | [ListSummary](elements/list-summary.md) | One line of counts for a whole list, with an optional note such as the time left. |
@@ -91,14 +93,16 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [ToggleSwitch](elements/toggle-switch.md) | An on/off switch for a setting that applies at once. The label says what is on. |
 | [Tooltip](elements/tooltip.md) | A short label above its trigger, with the shortcut if there is one. The first waits, the following ones come at once. |
 | [UndoToast](elements/undo-toast.md) | A short message that an action has happened, with an Undo button for a few seconds. The action is already done; Undo takes it back. |
+| [YearHeatmap](elements/year-heatmap.md) | A whole year of days, a week per column, for habits and streaks. Each day shows its level as a dot that grows with it and is a button named with the date and the level. |
 
 ## Patterns
 
 | Element | Summary |
 |---|---|
+| [Agent bridge](elements/agent-bridge.md) | Let an AI agent in the page read the controls a person could use, with their names and state, and work them through the same DOM, instead of clicking screenshots. createAgentBridge() in behaviors/agent.js. |
 | [Carousel](elements/carousel.md) | Several items shown one after another in the same place. joinery offers no carousel: a static hero or a visible list does the job better. These rules are for when one is required anyway. |
 | [Dark patterns](elements/dark-patterns.md) | Interfaces that push people into decisions they would not have made otherwise. joinery never builds them; for online platforms in the EU, Art. 25 DSA forbids deceptive or manipulative design. |
-| [Date input](elements/date-input.md) | Dates go into a native date field first. joinery ships no calendar widget; a custom one is only worth building with the full keyboard model of the WAI-ARIA date picker dialog. |
+| [Date input](elements/date-input.md) | Dates go into a native date field first. The Calendar component is for days near now where the calendar itself must show something (entries, blocked days, the week around a day). |
 | [Footer](elements/footer.md) | The area at the bottom of every page: a second chance for people who did not find what they wanted above, and the place people scroll to on purpose for contact, legal and company details. |
 | [Forms](elements/forms.md) | How forms check input, show errors and ask for codes and consent, beyond the single field. |
 | [Hamburger menu](elements/hamburger-menu.md) | Main navigation hidden behind a three-line icon. It saves space and costs discoverability: hidden navigation is used far less than visible navigation. joinery has no hamburger button; it shows the top destinations and keeps only the rest in a Drawer. |
@@ -115,6 +119,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 ## Status
 
 - **stable**: built in all four integrations and tested; its props, events and HTML change only with a CHANGELOG entry (under Breaking while joinery is 0.x, raising the minor version).
+- **preview**: built in all four integrations and tested automatically; waits for the manual keyboard and screen reader run (#80) before it becomes stable, so its props, events and HTML may still change.
 - **planned**: described in the registry, not built yet; the API may still change.
 - **deprecated**: still works for at least one more minor release; the page names its replacement.
 
@@ -352,3 +357,8 @@ Kinds: **standard** and **docs** are primary sources; **article** is a practitio
 | apple-heif | docs | [Apple Support: Using HEIF or HEVC media on Apple devices](https://support.apple.com/en-us/116944) |
 | w3c-css-scroll-snap | standard | [W3C CSS Scroll Snap Module Level 1](https://www.w3.org/TR/css-scroll-snap-1/) |
 | govuk-button | docs | [GOV.UK Design System: Button (write button text in sentence case, describing the action it performs)](https://design-system.service.gov.uk/components/button/) |
+| solar-icons | docs | [Solar icon set by 480 Design, Linear style (CC BY 4.0; the data comes from the @iconify-json/solar package)](https://github.com/480-Design/Solar-Icon-Set) |
+| cc-by-4 | standard | [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) |
+| apg-grid | docs | [W3C WAI-ARIA Authoring Practices: Grid pattern, keyboard interaction (roving tabindex, one Tab stop)](https://www.w3.org/WAI/ARIA/apg/patterns/grid/) |
+| wcag-target-size | standard | [WCAG 2.2 SC 2.5.8 Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) |
+| govuk-dates | docs | [GOV.UK Design System: Dates pattern (memorable dates are typed, not picked from a calendar)](https://design-system.service.gov.uk/patterns/dates/) |

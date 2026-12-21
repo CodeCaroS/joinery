@@ -223,6 +223,7 @@ Feature: Button
 - is used inside [EmptyState](empty-state.md): One primary Button at most.
 - is used inside [FileUpload](file-upload.md): Quiet buttons for Retry and Remove.
 - is extended by [HoldButton](hold-button.md): Uses the danger variant of Button and adds the hold behavior.
+- pairs with [Icon](icon.md): An icon beside the label, or alone in an icon-only button that carries the name.
 - pairs with [ListRow](list-row.md): Small Buttons as row actions.
 - is used inside [LoadMore](load-more.md): A secondary Button with the loading state.
 - is used inside [Menu](menu.md): The trigger is a Button with popovertarget.

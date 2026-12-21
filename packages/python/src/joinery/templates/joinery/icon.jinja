@@ -1,0 +1,9 @@
+{#- Icon: one of the recommended icons (Solar Linear, CC BY 4.0), drawn in the text color and sized in em.
+    Without label it is decoration (aria-hidden); with label it is an image with that name. optical nudges a
+    one-sided glyph (play, arrow) to look centered. -#}
+{%- macro Icon(name, label=none, optical=false, class_=none) -%}
+{%- set paths = jn_icons.get(name) -%}
+{%- if paths -%}
+<svg{{ jn_attrs(kwargs, {"class": jn_cx("jn-icon", "jn-icon--optical" if optical else none, class_), "viewBox": "0 0 24 24", "focusable": "false", "role": "img" if label else none, "aria-label": label or none, "aria-hidden": none if label else "true"}) }}>{% for d in paths %}<path d="{{ d }}"></path>{% endfor %}</svg>
+{%- endif -%}
+{%- endmacro %}

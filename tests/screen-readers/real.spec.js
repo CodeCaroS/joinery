@@ -42,7 +42,16 @@ for (const [id, n, words] of CASES) {
     // Every preview starts with its title as a heading. If the reader did not land on it, it is in the
     // browser's own UI (NVDA sometimes ends up in the address bar's list): focus the page and try again.
     const title = (await page.locator("h1").first().textContent()).trim().toLowerCase();
+    // NVDA then hears only empty phrases and "expanded, list" (#154): Escape closes the address bar's
+    // suggestion list, F6 moves focus from the browser's UI to the page.
     for (let i = 0; i < 3 && !(await screenReader.spokenPhraseLog()).some(p => p.toLowerCase().includes(title)); i++) {
+      // Only when the page has lost focus to the browser's UI: in the page, Escape could close an example's
+      // popover and F6 would move focus out to the toolbar.
+      if (reader === "nvda" && !(await page.evaluate(() => document.hasFocus()))) {
+        await screenReader.press("Escape");
+        await screenReader.press("F6");
+        await screenReader.perform(screenReader.keyboardCommands.reportCurrentFocus);
+      }
       await page.bringToFront();
       await page.locator("main").click({ position: { x: 1, y: 1 } });
       await screenReader.navigateToWebContent();

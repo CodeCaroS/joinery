@@ -240,6 +240,9 @@ export const steps = [
   [/^the text field "(.+)" outside it is focused$/, async (w, label) => {
     await expect.element(page.getByRole("textbox", { name: label, exact: true })).toHaveFocus();
   }],
+  // A day in a grid (Calendar): the selection sits on its grid cell, as in the APG date picker.
+  [/^the day "(.+)" is selected$/, async (w, name) => { await expect.poll(() => el(w, "button", name).closest("td")?.getAttribute("aria-selected")).toBe("true"); }],
+  [/^the day "(.+)" is not selected$/, async (w, name) => { await expect.poll(() => el(w, "button", name).closest("td")?.getAttribute("aria-selected") ?? null).toBe(null); }],
   [/^the (\w+) "(.+)" is focused$/, async (w, role, name) => { await expect.element(byRole(w, role, name)).toHaveFocus(); }],
   // A tab's panel is in the DOM but hidden, so a framework did not unmount it.
   [/^the page keeps the panel of "(.+)", hidden$/, async (w, name) => {
@@ -372,6 +375,8 @@ export const steps = [
     expect(badge.classList.contains("jn-badge--dot")).toBe(true);
     expect(badge.textContent).toBe(spoken);
   }],
+  [/^the icon is hidden from screen readers$/, async w => { expect(w.mounted.target.querySelector("svg.jn-icon")?.getAttribute("aria-hidden")).toBe("true"); }],
+  [/^the icon is not drawn$/, async w => { expect(w.mounted.target.querySelector("svg")).toBe(null); }],
   [/^there is no badge$/, async w => { expect(w.mounted.target.querySelector(".jn-badge")).toBe(null); }],
   [/^the clipboard holds "(.*)"$/, async (w, text) => { await expect.poll(() => w.clipboard).toBe(text); }],
   [/^the last status reads "(.*)"$/, async (w, text) => {

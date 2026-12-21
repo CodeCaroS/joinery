@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.44.0
+
+Icons, an agent bridge, a year of days and a calendar (closes #135, #149, #161, #162; refs #154).
+
+Nothing breaking.
+
+- Icon: 38 recommended icons from Solar Linear (CC BY 4.0, credit in START.md), the same paths in React, Vue, Svelte and Jinja (`jn_icons`); `npm run icons` rebuilds them from `@iconify-json/solar`.
+- Agent bridge: `createAgentBridge({ root, allow, confirm })` in `behaviors/agent.js` lists the controls on a page (`snapshot()`) and acts through the real ones (`act(ref, action, value)`), so an AI agent goes through the same checks a person does; secrets and everything in `[data-agent-private]` read as "(hidden)", disabled controls and controls behind an open modal dialog refuse, `data-agent-confirm` asks first and checks again after the answer. A Combobox is typed into, then its option clicked.
+- YearHeatmap: a year (or part of it) of days, a week per column, each day a button named with its date and level, shown as a dot that grows with the level; one Tab stop, arrow keys, PageUp and PageDown by month.
+- Calendar: one month to choose a day, following the APG date picker keys (arrows, Home, End, PageUp and PageDown, with Shift by year), with today, the chosen day, marked days (a dot, read as "has entries"), min, max and disabled days; `month` reports each month shown. The date input pattern now points to it.
+- Calendar math shared by both in `behaviors/calendar.js`, and in Python as `jn_year_weeks`, `jn_month_weeks`, `jn_calendar_month`.
+- New status `preview`: built and tested automatically, waiting for the manual keyboard and screen reader run before `stable`. Calendar and YearHeatmap start there.
+- License: `@codecaros/joinery-core` and the Python package are now `MIT AND CC-BY-4.0`, because they ship the Solar icon path data; the credit is in their LICENSE and README.
+- Screen reader tests: NVDA is brought back from Chrome's address bar before each page, and Chrome starts without first-run and translate prompts.
+
 ## 0.43.0
 
 States, phones, copy, edge cases and visual regression (closes #81, #82, #100, #124, #125).

@@ -365,3 +365,132 @@ def json_compact(value):
     import json
 
     return json.dumps(value, separators=(",", ":"), ensure_ascii=False)
+
+
+# behaviors/calendar.js
+MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+
+
+def _date(value):
+    import datetime
+    y, m, d = (int(p) for p in value.split("-"))
+    return datetime.date(y, m, d)
+
+
+def _iso(day):
+    return f"{day.year:04d}-{day.month:02d}-{day.day:02d}"
+
+
+def _weekday(day):
+    """0 Sunday ... 6 Saturday, as Date.getUTCDay()."""
+    return (day.weekday() + 1) % 7
+
+
+def day_label(date, month_names=None):
+    """"12 March 2026", the name a day cell is read by."""
+    day = _date(date)
+    return f"{day.day} {(month_names or MONTH_NAMES)[day.month - 1]} {day.year}"
+
+
+def weekday_order(week_start=1, day_names=None):
+    names = day_names or DAY_NAMES
+    return [names[(week_start + i) % 7] for i in range(7)]
+
+
+def _grid(first, last, week_start):
+    import datetime
+    day = first - datetime.timedelta(days=(_weekday(first) - week_start) % 7)
+    weeks = []
+    while day <= last:
+        week = []
+        for _ in range(7):
+            week.append(_iso(day) if first <= day <= last else None)
+            day += datetime.timedelta(days=1)
+        weeks.append(week)
+    return weeks
+
+
+def year_weeks(year, week_start=1, start=None, end=None):
+    """A year (or start..end within it) as week columns: {"weeks": [[iso or None] * 7], "months": [{"month", "span"}]}."""
+    import datetime
+    first = _date(start) if start else datetime.date(year, 1, 1)
+    last = _date(end) if end else datetime.date(year, 12, 31)
+    weeks = _grid(first, last, week_start)
+    months = []
+    for week in weeks:
+        month = int(next(d for d in week if d)[5:7])
+        if months and months[-1]["month"] == month:
+            months[-1]["span"] += 1
+        else:
+            months.append({"month": month, "span": 1})
+    return {"weeks": weeks, "months": months}
+
+
+def month_weeks(month, week_start=1):
+    """A month ("YYYY-MM") as week rows of 7, None outside the month."""
+    import calendar
+    import datetime
+    y, m = (int(p) for p in month.split("-"))
+    return _grid(datetime.date(y, m, 1), datetime.date(y, m, calendar.monthrange(y, m)[1]), week_start)
+
+
+CALENDAR_TEXTS = {"previous": "Previous month", "next": "Next month", "marked": "has entries"}
+
+
+def _add_months(date, n):
+    import calendar
+    y, m, d = (int(p) for p in date.split("-"))
+    total = y * 12 + (m - 1) + n
+    ny, nm = total // 12, total % 12 + 1
+    return f"{ny:04d}-{nm:02d}-{min(d, calendar.monthrange(ny, nm)[1]):02d}"
+
+
+def clamp_day(date, min_=None, max_=None):
+    if min_ and date < min_:
+        return min_
+    if max_ and date > max_:
+        return max_
+    return date
+
+
+def start_day(value=None, month=None, today=None, min_=None, max_=None):
+    """The Calendar's Tab stop: the chosen day, else today if month holds it, else the first of month, else today."""
+    import datetime
+    if value:
+        day = value
+    elif month:
+        day = today if today and today.startswith(month) else f"{month}-01"
+    else:
+        day = today or datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    return clamp_day(day, min_, max_)
+
+
+def calendar_month(active, value=None, today=None, min_=None, max_=None, marked=(), disabled=(), week_start=1, month_names=None, marked_label=None):
+    """The same as calendarMonth() in behaviors/calendar.js: title, previous, next and the week rows of day cells."""
+    names = month_names or MONTH_NAMES
+    label_marked = marked_label or CALENDAR_TEXTS["marked"]
+    marked, disabled = list(marked or ()), list(disabled or ())
+    month = active[:7]
+    y, m = (int(p) for p in month.split("-"))
+    before, after = _add_months(f"{month}-01", -1)[:7], _add_months(f"{month}-01", 1)[:7]
+    rows = []
+    for row in month_weeks(month, week_start):
+        cells = []
+        for date in row:
+            if not date:
+                cells.append(None)
+                continue
+            is_marked = date in marked
+            label = day_label(date, names)
+            cells.append({
+                "date": date, "day": int(date[8:]), "label": f"{label}, {label_marked}" if is_marked else label,
+                "selected": date == value, "today": date == today, "marked": is_marked, "stop": date == active,
+                "disabled": date in disabled or bool(min_ and date < min_) or bool(max_ and date > max_),
+            })
+        rows.append(cells)
+    return {
+        "month": month, "title": f"{names[m - 1]} {y}", "rows": rows,
+        "previous": None if min_ and before < min_[:7] else before,
+        "next": None if max_ and after > max_[:7] else after,
+    }

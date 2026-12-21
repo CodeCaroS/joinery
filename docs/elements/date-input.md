@@ -4,13 +4,13 @@
 
 Pattern · id `date-input`
 
-Dates go into a native date field first. joinery ships no calendar widget; a custom one is only worth building with the full keyboard model of the WAI-ARIA date picker dialog.
+Dates go into a native date field first. The Calendar component is for days near now where the calendar itself must show something (entries, blocked days, the week around a day).
 
 ## Rules
 
 - Use TextField with type="date": the browser shows its own picker in the reader's language, and the value is always yyyy-mm-dd. min and max limit the range and are checked by constraint validation. ([mdn-input-date](#source-mdn-input-date))
 - type="time" and type="datetime-local" for times. ([mdn-input-date](#source-mdn-input-date))
-- A custom calendar only when the calendar itself must show something (ranges, blocked days): a field plus a "Choose date" button opening a modal Dialog with a grid of day buttons, one of them in the Tab order; arrows move by day and week, Page Up and Down by month, Shift with them by year, Home and End to the week's ends, Enter picks, Escape closes and focus returns to the button. ([apg-datepicker](#source-apg-datepicker))
+- A Calendar only when the calendar itself must show something (entries, blocked days): a field plus a "Choose date" button opening the Calendar in a Popover or Dialog (a BottomSheet on phones); one day in the Tab order, arrows move by day and week, Page Up and Down by month, Shift with them by year, Home and End to the week's ends, Enter picks, Escape closes and focus returns to the button. ([apg-datepicker](#source-apg-datepicker))
 - Dates far in the past, like a birthday, are faster typed than browsed month by month. ([nng-dropdowns](#source-nng-dropdowns))
 - Store a moment as UTC (or with its offset), show it in the reader's own time zone, and name the zone when people in different zones read the same time (a meeting, a deadline). A date without a time, like a birthday, has no zone: store it as a plain date. ([w3c-timezone](#source-w3c-timezone))
 
@@ -18,6 +18,7 @@ Dates go into a native date field first. joinery ships no calendar widget; a cus
 
 - constrains [TextField](text-field.md): type=date with min and max.
 - pairs with [Dialog](dialog.md): A custom calendar lives in a modal Dialog.
+- pairs with [Calendar](calendar.md): The Calendar component for days that must show entries or blocked days.
 
 ## Sources
 

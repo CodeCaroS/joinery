@@ -337,6 +337,7 @@ Feature: TextField
 
 ## Relations
 
+- pairs with [Calendar](calendar.md): Keeps typing a date possible next to the Calendar.
 - pairs with [Checkbox](checkbox.md): Same label, hint and error structure in a form.
 - is extended by [Combobox](combobox.md): The same frame, label, hint and error.
 - pairs with [ErrorSummary](error-summary.md): Each link leads to a TextField whose error says the same words.

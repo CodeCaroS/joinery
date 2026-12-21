@@ -27,7 +27,8 @@ describe.each(names)("@codecaros/joinery-%s", name => {
   test("is published publicly, with provenance, from its own folder of the repository", () => {
     expect(pkg.publishConfig).toEqual({ access: "public", provenance: true });
     expect(pkg.repository.directory).toBe(`packages/${name}`);
-    expect(pkg.license).toBe("MIT");
+    // Core ships the Solar icon path data (CC BY 4.0); the framework packages import it from core.
+    expect(pkg.license).toBe(name === "core" ? "MIT AND CC-BY-4.0" : "MIT");
   });
   test("every export points at a file", () => {
     const values = v => (typeof v === "string" ? [v] : Object.values(v).flatMap(values));

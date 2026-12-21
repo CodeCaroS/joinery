@@ -1138,5 +1138,30 @@
     "kind": "docs",
     "title": "GOV.UK Design System: Button (write button text in sentence case, describing the action it performs)",
     "url": "https://design-system.service.gov.uk/components/button/"
+  },
+  "solar-icons": {
+    "kind": "docs",
+    "title": "Solar icon set by 480 Design, Linear style (CC BY 4.0; the data comes from the @iconify-json/solar package)",
+    "url": "https://github.com/480-Design/Solar-Icon-Set"
+  },
+  "cc-by-4": {
+    "kind": "standard",
+    "title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "apg-grid": {
+    "kind": "docs",
+    "title": "W3C WAI-ARIA Authoring Practices: Grid pattern, keyboard interaction (roving tabindex, one Tab stop)",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/grid/"
+  },
+  "wcag-target-size": {
+    "kind": "standard",
+    "title": "WCAG 2.2 SC 2.5.8 Target Size (Minimum)",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html"
+  },
+  "govuk-dates": {
+    "kind": "docs",
+    "title": "GOV.UK Design System: Dates pattern (memorable dates are typed, not picked from a calendar)",
+    "url": "https://design-system.service.gov.uk/patterns/dates/"
   }
 }

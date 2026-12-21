@@ -57,3 +57,6 @@ export { default as NumberField } from "./NumberField.svelte";
 export { default as PasswordField } from "./PasswordField.svelte";
 export { default as ActivityIndicator } from "./ActivityIndicator.svelte";
 export { default as ToastStack } from "./ToastStack.svelte";
+export { default as Icon } from "./Icon.svelte";
+export { default as YearHeatmap } from "./YearHeatmap.svelte";
+export { default as Calendar } from "./Calendar.svelte";

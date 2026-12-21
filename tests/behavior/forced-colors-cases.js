@@ -10,5 +10,7 @@ export const CASES = {
   combobox: ["Combobox", { props: { id: "fc-country", label: "Country", options: [{ value: "at", label: "Austria" }, { value: "be", label: "Belgium" }] } }],
   fieldOn: ["TextField", { props: { id: "fc-name", label: "Name", value: "Ada" } }],
   fieldOff: ["TextField", { props: { id: "fc-name", label: "Name", value: "Ada", disabled: true } }],
+  calendar: ["Calendar", { props: { value: "2026-03-12", today: "2026-03-13" } }],
+  heatmap: ["YearHeatmap", { props: { year: 2026, label: "Reading", values: { "2026-03-02": 1 }, today: "2026-03-13", start: "2026-03-01", end: "2026-03-08" } }],
   toast: ["UndoToast", { props: { open: true, message: "Moved 3 videos" } }],
 };

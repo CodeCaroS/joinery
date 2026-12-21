@@ -1,0 +1,222 @@
+{
+  "id": "year-heatmap",
+  "kind": "component",
+  "name": "YearHeatmap",
+  "status": "preview",
+  "state": "none",
+  "summary": "A whole year of days, a week per column, for habits and streaks. Each day shows its level as a dot that grows with it and is a button named with the date and the level.",
+  "whenToUse": "A habit, streak or count per day where the shape of a whole year matters: how often, which months, where it broke off.",
+  "whenNotToUse": "Exact numbers people compare (use a Table or a chart with values), choosing a date (Calendar), or fewer than a few weeks of data (a list reads better).",
+  "css": [
+    "components/year-heatmap.css"
+  ],
+  "behavior": "packages/core/behaviors/calendar.js",
+  "anatomy": [
+    {
+      "part": "jn-heatmap",
+      "role": "The whole: the scrolling grid and the legend. data-steps holds how many levels there are."
+    },
+    {
+      "part": "jn-heatmap__scroll",
+      "role": "Scrolls the grid sideways on narrow screens; starts at today."
+    },
+    {
+      "part": "jn-heatmap__grid",
+      "role": "<table role=grid>: weekdays as rows, weeks as columns. Screen readers switch to focus mode in it, so arrow keys move between days (one Tab stop)."
+    },
+    {
+      "part": "jn-heatmap__caption",
+      "role": "<caption>: what is tracked and the year; names the table."
+    },
+    {
+      "part": "jn-heatmap__corner",
+      "role": "The empty cell above the weekday names."
+    },
+    {
+      "part": "jn-heatmap__month",
+      "role": "<th> over the weeks of a month, its short name."
+    },
+    {
+      "part": "jn-heatmap__weekday",
+      "role": "<th scope=row>, the short weekday name."
+    },
+    {
+      "part": "jn-heatmap__slot",
+      "role": "<td> for one day; empty for days outside the year."
+    },
+    {
+      "part": "jn-heatmap__cell",
+      "role": "<button> for one day: data-date, data-level, aria-label \"12 March 2026: done\", aria-current=date on today."
+    },
+    {
+      "part": "jn-heatmap__dot",
+      "role": "The level: a ring at 0, a dot that grows to full size at the top level."
+    },
+    {
+      "part": "jn-heatmap__legend",
+      "role": "<ul> with every level's dot and name, so the sizes can be read."
+    },
+    {
+      "part": "jn-heatmap__key",
+      "role": "One legend entry."
+    },
+    {
+      "part": "jn-heatmap__swatch",
+      "role": "The legend's dot in a day-sized box, data-level as on the days."
+    }
+  ],
+  "attributes": "jn-heatmap",
+  "props": [
+    {
+      "name": "year",
+      "type": "number",
+      "description": "The year shown."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": "What is tracked (\"Reading\"); the caption reads it with the year."
+    },
+    {
+      "name": "values",
+      "type": "Record<string, number>",
+      "default": "{}",
+      "description": "Level per ISO day (\"2026-03-12\": 2); missing days are level 0."
+    },
+    {
+      "name": "levels",
+      "type": "string[]",
+      "default": "[\"Nothing\", \"Done\"]",
+      "description": "2 to 5 names, from nothing to the most; read with each day and shown in the legend."
+    },
+    {
+      "name": "today",
+      "type": "string",
+      "description": "ISO day to mark (aria-current=date), the first Tab stop and where the grid scrolls to (without it, the first day shown). Pass it from the app, so the server and the browser agree."
+    },
+    {
+      "name": "weekStart",
+      "type": "number",
+      "default": "1",
+      "description": "First day of the week: 1 Monday, 0 Sunday."
+    },
+    {
+      "name": "start",
+      "type": "string",
+      "description": "First ISO day shown, within the year (default 1 January): show a quarter on a phone."
+    },
+    {
+      "name": "end",
+      "type": "string",
+      "description": "Last ISO day shown, within the year (default 31 December)."
+    },
+    {
+      "name": "monthNames",
+      "type": "string[]",
+      "default": "English",
+      "description": "Twelve month names, for another language; the grid shows the first three letters."
+    },
+    {
+      "name": "dayNames",
+      "type": "string[]",
+      "default": "English",
+      "description": "Seven weekday names starting on Sunday."
+    }
+  ],
+  "events": [
+    {
+      "name": "select",
+      "description": "With the ISO day clicked or pressed. React: onSelect, Vue: select, Svelte: onselect, enhance.js: joinery:select."
+    }
+  ],
+  "states": [
+    "level 0 to 4",
+    "today"
+  ],
+  "a11y": [
+    "A table with a caption: screen readers announce its size and read the weekday and month headers with each day.",
+    "Each day is a button named with the date and its level (\"12 March 2026: done\"), so the level is never told by color or size alone.",
+    "One Tab stop: arrow keys move by day and by week, Home and End to the ends of the week, PageUp and PageDown by month (APG grid keyboard); role=grid makes screen readers pass the keys through.",
+    "Every day is 24px, the minimum target size."
+  ],
+  "rules": [
+    {
+      "text": "The level is told three ways: the dot's size, the legend that names each size, and the day's name. Color alone never carries it.",
+      "sources": [
+        "wcag-use-of-color"
+      ]
+    },
+    {
+      "text": "Use 2 to 5 levels. More sizes can't be told apart at 24px.",
+      "sources": []
+    },
+    {
+      "text": "One Tab stop for the whole grid, arrow keys inside it, so a year of 365 buttons costs one Tab press.",
+      "sources": [
+        "apg-grid"
+      ]
+    },
+    {
+      "text": "Days are at least 24px; the grid scrolls sideways on a phone instead of shrinking them, and starts at today.",
+      "sources": [
+        "wcag-target-size"
+      ]
+    },
+    {
+      "text": "Pass today from the app: the server can't know the reader's day, and a guess would differ between the HTML and the browser.",
+      "sources": [
+        "w3c-timezone"
+      ]
+    }
+  ],
+  "interaction": {
+    "default": "a ring for nothing, dots that grow with the level, on the soft surface; today with an inner ink ring",
+    "hover": "an inner quiet ring around the day (pointer devices only)",
+    "focus": "the shared focus ring; arrow keys move it between days",
+    "active": "the day on paper",
+    "disabled": "n/a: every day of the year can be chosen",
+    "loading": "n/a: the app shows the grid when its values are there",
+    "error": "n/a: nothing can fail",
+    "success": "n/a: the level of each day is the result"
+  },
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "table",
+      "note": "A Table when exact numbers matter more than the shape of the year."
+    }
+  ],
+  "examples": [
+    {
+      "name": "One month of a habit",
+      "props": {
+        "year": 2026,
+        "label": "Reading",
+        "levels": [
+          "Not read",
+          "Some pages",
+          "A chapter"
+        ],
+        "values": {
+          "2026-03-02": 1,
+          "2026-03-03": 2,
+          "2026-03-04": 2,
+          "2026-03-05": 1,
+          "2026-03-09": 2,
+          "2026-03-12": 2,
+          "2026-03-13": 1
+        },
+        "today": "2026-03-13",
+        "start": "2026-03-01",
+        "end": "2026-03-31"
+      },
+      "html": "<div class=\"jn-heatmap\" data-steps=\"3\"><div class=\"jn-heatmap__scroll\"><table role=\"grid\" class=\"jn-heatmap__grid\" data-week-start=\"1\"><caption class=\"jn-heatmap__caption\">Reading 2026</caption><thead><tr><td class=\"jn-heatmap__corner\"></td><th scope=\"col\" colSpan=\"6\" class=\"jn-heatmap__month\">Mar</th></tr></thead><tbody><tr><th scope=\"row\" class=\"jn-heatmap__weekday\">Mon</th><td class=\"jn-heatmap__slot\"></td><td class=\"jn-heatmap__slot\"><button type=\"button\" class=\"jn-heatmap__cell\" data-date=\"2026-03-02\" data-level=\"1\" tabindex=\"-1\" aria-label=\"2 March 2026: Some pages\"><span class=\"jn-heatmap__dot\" aria-hidden=\"true\"></span></button></td><td class=\"jn-heatmap__slot\"><button type=\"button\" class=\"jn-heatmap__cell\" data-date=\"2026-03-09\" data-level=\"2\" tabindex=\"-1\" aria-label=\"9 March 2026: A chapter\"><span class=\"jn-heatmap__dot\" aria-hidden=\"true\"></span></button></td><td class=\"jn-heatmap__slot\"><button type=\"button\" class=\"jn-heatmap__cell\" data-date=\"2026-03-16\" data-level=\"0\" tabindex=\"-1\" aria-label=\"16 March 2026: Not read\"><span class=\"jn-heatmap__dot\" aria-hidden=\"true\"></span></button></td><td class=\"jn-heatmap__slot\"><button type=\"button\" class=\"jn-heatmap__cell\" data-date=\"2026-03-23\" data-level=\"0\" tabindex=\"-1\" aria-label=\"23 March 2026: Not read\"><span class=\"jn-heatmap__dot\" aria-hidden=\"true\"></span></button></td><td class=\"jn-heatmap__slot\"><button type=\"button\" class=\"jn-heatmap__cell\" data-date=\"2026-03-30\" data-level=\"0\" tabindex=\"-1\" aria-label=\"30 March 2026: Not read\"><span class=\"jn-heatmap__dot\" aria-hidden=\"true\"></span></button></td></tr><tr><th scope=\"row\" class=\"jn-heatmap__weekday\">Tue</th><td class=\"jn-heatmap__slot\"></td><td class=\"jn-heatmap__slot\"><button type=\"button\" class=\"jn-heatmap__cell\" data-date=\"2026-03-03\" data-level=\"2\" tabindex=\"-1\" aria-label=\"3 March 2026: A chapter\"><span class=\"jn-heatmap__dot\" aria-hidden=\"true\"></span></button></td><td class=\"jn-heatmap__slot\"><button type=\"button\" class=\"jn-heatmap__cell\" data-date=\"2026-03-10\" data-level=\"0\" tabindex=\"-1\" aria-label=\"10 March 2026: Not read\"><span class=\"jn-heatmap__dot\" aria-hidden=\"true\"></span></button></td><td class=\"jn-heatmap__slot\"><button type=\"button\" class=\"jn-heatmap__cell\" data-date=\"2026-03-17\" data-level=\"0\" tabindex=\"-1\" aria-label=\"17 March 2026: Not read\"><span class=\"jn-heatmap__dot\" aria-hidden=\"true\"></span></button></td><td class=\"jn-heatmap__slot\"><button type=\"button\" class=\"jn-heatmap__cell\" data-date=\"2026-03-24\" data-level=\"0\" tabindex=\"-1\" aria-label=\"24 March 2026: Not read\"><span class=\"jn-heatmap__dot\" aria-hidden=\"true\"></span></button></td><td class=\"jn-heatmap__slot\"><button type=\"button\" class=\"jn-heatmap__cell\" data-date=\"2026-03-31\" data-level=\"0\" tabindex=\"-1\" aria-label=\"31 March 2026: Not read\"><span class=\"jn-heatmap__dot\" aria-hidden=\"true\"></span></button></td></tr><tr><th scope=\"row\" class=\"jn-heatmap__weekday\">Wed</th><td class=\"jn-heatmap__slot\"></td><td class=\"jn-heatmap__slot\"><button type=\"button\" class=\"jn-heatmap__cell\" data-date=\"2026-03-04\" data-level=\"2\" tabindex=\"-1\" aria-label=\"4 March 2026: A chapter\"><span class=\"jn-heatmap__dot\" aria-hidden=\"true\"></span></button></td><td class=\"jn-heatmap__slot\"><button type=\"button\" class=\"jn-heatmap__cell\" data-date=\"2026-03-11\" data-level=\"0\" tabindex=\"-1\" aria-label=\"11 March 2026: Not read\"><span class=\"jn-heatmap__dot\" aria-hidden=\"true\"></span></button></td><td class=\"jn-heatmap__slot\"><button type=\"button\" class=\"jn-heatmap__cell\" data-date=\"2026-03-18\" data-level=\"0\" tabindex=\"-1\" aria-label=\"18 March 2026: Not read\"><span class=\"jn-heatmap__dot\" aria-hidden=\"true\"></span></button></td><td class=\"jn-heatmap__slot\"><button type=\"button\" class=\"jn-heatmap__cell\" data-date=\"2026-03-25\" data-level=\"0\" tabindex=\"-1\" aria-label=\"25 March 2026: Not read\"><span class=\"jn-heatmap__dot\" aria-hidden=\"true\"></span></button></td><td class=\"jn-heatmap__slot\"></td></tr><tr><th scope=\"row\" class=\"jn-heatmap__weekday\">Thu</th><td class=\"jn-heatmap__slot\"></td><td class=\"jn-heatmap__slot\"><button type=\"button\" class=\"jn-heatmap__cell\" data-date=\"2026-03-05\" data-level=\"1\" tabindex=\"-1\" aria-label=\"5 March 2026: Some pages\"><span class=\"jn-heatmap__dot\" aria-hidden=\"true\"></span></button></td><td class=\"jn-heatmap__slot\"><button type=\"button\" class=\"jn-heatmap__cell\" data-date=\"2026-03-12\" data-level=\"2\" tabindex=\"-1\" aria-label=\"12 March 2026: A chapter\"><span class=\"jn-heatmap__dot\" aria-hidden=\"true\"></span></button></td><td class=\"jn-heatmap__slot\"><button type=\"button\" class=\"jn-heatmap__cell\" data-date=\"2026-03-19\" data-level=\"0\" tabindex=\"-1\" aria-label=\"19 March 2026: Not read\"><span class=\"jn-heatmap__dot\" aria-hidden=\"true\"></span></button></td><td class=\"jn-heatmap__slot\"><button type=\"button\" class=\"jn-heatmap__cell\" data-date=\"2026-03-26\" data-level=\"0\" tabindex=\"-1\" aria-label=\"26 March 2026: Not read\"><span class=\"jn-heatmap__dot\" aria-hidden=\"true\"></span></button></td><td class=\"jn-heatmap__slot\"></td></tr><tr><th scope=\"row\" class=\"jn-heatmap__weekday\">Fri</th><td class=\"jn-heatmap__slot\"></td><td class=\"jn-heatmap__slot\"><button type=\"button\" class=\"jn-heatmap__cell\" data-date=\"2026-03-06\" data-level=\"0\" tabindex=\"-1\" aria-label=\"6 March 2026: Not read\"><span class=\"jn-heatmap__dot\" aria-hidden=\"true\"></span></button></td><td class=\"jn-heatmap__slot\"><button type=\"button\" class=\"jn-heatmap__cell\" data-date=\"2026-03-13\" data-level=\"1\" tabindex=\"0\" aria-label=\"13 March 2026: Some pages\" aria-current=\"date\"><span class=\"jn-heatmap__dot\" aria-hidden=\"true\"></span></button></td><td class=\"jn-heatmap__slot\"><button type=\"button\" class=\"jn-heatmap__cell\" data-date=\"2026-03-20\" data-level=\"0\" tabindex=\"-1\" aria-label=\"20 March 2026: Not read\"><span class=\"jn-heatmap__dot\" aria-hidden=\"true\"></span></button></td><td class=\"jn-heatmap__slot\"><button type=\"button\" class=\"jn-heatmap__cell\" data-date=\"2026-03-27\" data-level=\"0\" tabindex=\"-1\" aria-label=\"27 March 2026: Not read\"><span class=\"jn-heatmap__dot\" aria-hidden=\"true\"></span></button></td><td class=\"jn-heatmap__slot\"></td></tr><tr><th scope=\"row\" class=\"jn-heatmap__weekday\">Sat</th><td class=\"jn-heatmap__slot\"></td><td class=\"jn-heatmap__slot\"><button type=\"button\" class=\"jn-heatmap__cell\" data-date=\"2026-03-07\" data-level=\"0\" tabindex=\"-1\" aria-label=\"7 March 2026: Not read\"><span class=\"jn-heatmap__dot\" aria-hidden=\"true\"></span></button></td><td class=\"jn-heatmap__slot\"><button type=\"button\" class=\"jn-heatmap__cell\" data-date=\"2026-03-14\" data-level=\"0\" tabindex=\"-1\" aria-label=\"14 March 2026: Not read\"><span class=\"jn-heatmap__dot\" aria-hidden=\"true\"></span></button></td><td class=\"jn-heatmap__slot\"><button type=\"button\" class=\"jn-heatmap__cell\" data-date=\"2026-03-21\" data-level=\"0\" tabindex=\"-1\" aria-label=\"21 March 2026: Not read\"><span class=\"jn-heatmap__dot\" aria-hidden=\"true\"></span></button></td><td class=\"jn-heatmap__slot\"><button type=\"button\" class=\"jn-heatmap__cell\" data-date=\"2026-03-28\" data-level=\"0\" tabindex=\"-1\" aria-label=\"28 March 2026: Not read\"><span class=\"jn-heatmap__dot\" aria-hidden=\"true\"></span></button></td><td class=\"jn-heatmap__slot\"></td></tr><tr><th scope=\"row\" class=\"jn-heatmap__weekday\">Sun</th><td class=\"jn-heatmap__slot\"><button type=\"button\" class=\"jn-heatmap__cell\" data-date=\"2026-03-01\" data-level=\"0\" tabindex=\"-1\" aria-label=\"1 March 2026: Not read\"><span class=\"jn-heatmap__dot\" aria-hidden=\"true\"></span></button></td><td class=\"jn-heatmap__slot\"><button type=\"button\" class=\"jn-heatmap__cell\" data-date=\"2026-03-08\" data-level=\"0\" tabindex=\"-1\" aria-label=\"8 March 2026: Not read\"><span class=\"jn-heatmap__dot\" aria-hidden=\"true\"></span></button></td><td class=\"jn-heatmap__slot\"><button type=\"button\" class=\"jn-heatmap__cell\" data-date=\"2026-03-15\" data-level=\"0\" tabindex=\"-1\" aria-label=\"15 March 2026: Not read\"><span class=\"jn-heatmap__dot\" aria-hidden=\"true\"></span></button></td><td class=\"jn-heatmap__slot\"><button type=\"button\" class=\"jn-heatmap__cell\" data-date=\"2026-03-22\" data-level=\"0\" tabindex=\"-1\" aria-label=\"22 March 2026: Not read\"><span class=\"jn-heatmap__dot\" aria-hidden=\"true\"></span></button></td><td class=\"jn-heatmap__slot\"><button type=\"button\" class=\"jn-heatmap__cell\" data-date=\"2026-03-29\" data-level=\"0\" tabindex=\"-1\" aria-label=\"29 March 2026: Not read\"><span class=\"jn-heatmap__dot\" aria-hidden=\"true\"></span></button></td><td class=\"jn-heatmap__slot\"></td></tr></tbody></table></div><ul class=\"jn-heatmap__legend\"><li class=\"jn-heatmap__key\"><span class=\"jn-heatmap__swatch\" data-level=\"0\" aria-hidden=\"true\"><span class=\"jn-heatmap__dot\"></span></span>Not read</li><li class=\"jn-heatmap__key\"><span class=\"jn-heatmap__swatch\" data-level=\"1\" aria-hidden=\"true\"><span class=\"jn-heatmap__dot\"></span></span>Some pages</li><li class=\"jn-heatmap__key\"><span class=\"jn-heatmap__swatch\" data-level=\"2\" aria-hidden=\"true\"><span class=\"jn-heatmap__dot\"></span></span>A chapter</li></ul></div>"
+    }
+  ],
+  "cssVars": [
+    {
+      "name": "heatmap-cell",
+      "description": "Size of a day: the minimum target size, 24px."
+    }
+  ]
+}
