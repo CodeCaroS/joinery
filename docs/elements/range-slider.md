@@ -180,10 +180,10 @@ Feature: RangeSlider
 | `--jn-weight-bold` | `700` |
 | `--jn-size-line` | `4px` |
 | `--jn-radius-round` | `999px` |
-| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2b2b2b, pencil #e1e2e5 / #33363c |
+| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2c3650, pencil #e1e2e5 / #33363c |
 | `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
 | `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #0b1222, pencil #ffffff / #141518 |
 | `--jn-focus-width` | `3px` |
 | `--jn-focus-offset` | `2px` |
 | `--jn-text-s` | `0.875rem` |

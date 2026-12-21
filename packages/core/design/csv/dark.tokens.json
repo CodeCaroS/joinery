@@ -7,11 +7,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0,
-          0,
-          0
+          0.0431,
+          0.0706,
+          0.1333
         ],
-        "hex": "#000000"
+        "hex": "#0b1222"
       },
       "$description": "Page background. Always white or neutral dark, never tinted.",
       "$extensions": {
@@ -61,11 +61,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.1686,
-          0.1686,
-          0.1686
+          0.1725,
+          0.2118,
+          0.3137
         ],
-        "hex": "#2b2b2b"
+        "hex": "#2c3650"
       },
       "$description": "Borders and dividers. Decorative only, never the only signal of a state.",
       "$extensions": {
@@ -98,11 +98,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.0667,
-          0.0667,
-          0.0667
+          0.0745,
+          0.1059,
+          0.1804
         ],
-        "hex": "#111111"
+        "hex": "#131b2e"
       },
       "$description": "Recessed surfaces: input areas, tracks, panels.",
       "$extensions": {
@@ -116,11 +116,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.1216,
-          0.1216,
-          0.1216
+          0.1059,
+          0.1412,
+          0.2235
         ],
-        "hex": "#1f1f1f"
+        "hex": "#1b2439"
       },
       "$description": "Surfaces above the page: Dialog, BottomSheet, CommandMenu. White in light mode, where a shadow lifts them; in dark mode lighter than paper, because shadows barely show on dark ground (white overlay of 11.9 %, elevation 8 in the Material formula).",
       "$extensions": {

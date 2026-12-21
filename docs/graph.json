@@ -378,6 +378,12 @@
             "mdn-light-dark",
             "lead-ania-kubow"
           ]
+        },
+        {
+          "text": "Dark paper is a dark grey or a deep tint of the brand color (plain #121212, csv a navy near-black), never pure black; only the contrast theme uses black on purpose. Checked by tests/contrast.test.js.",
+          "sources": [
+            "material-dark-theme"
+          ]
         }
       ],
       "file": "registry/foundations/color.json",
@@ -562,6 +568,12 @@
           "text": "Icons next to a label are decorative: aria-hidden on the svg, the label names the action (NavRail keeps its labels).",
           "sources": [
             "wcag-non-text-content"
+          ]
+        },
+        {
+          "text": "An asymmetric glyph (play, send, a forward arrow) in an icon-only button is centered by eye, not by its box: jn-icon--optical moves it an eighth of its size toward its open side, mirrored right to left.",
+          "sources": [
+            "shestopalov-optical-alignment"
           ]
         }
       ],
@@ -18907,7 +18919,7 @@
         ],
         "csv": [
           "#ffffff",
-          "#000000"
+          "#0b1222"
         ],
         "pencil": [
           "#ffffff",
@@ -18991,7 +19003,7 @@
         ],
         "csv": [
           "#e5e5e5",
-          "#2b2b2b"
+          "#2c3650"
         ],
         "pencil": [
           "#e1e2e5",
@@ -19047,7 +19059,7 @@
         ],
         "csv": [
           "#f2f2f2",
-          "#111111"
+          "#131b2e"
         ],
         "pencil": [
           "#f5f5f6",
@@ -19075,7 +19087,7 @@
         ],
         "csv": [
           "#ffffff",
-          "#1f1f1f"
+          "#1b2439"
         ],
         "pencil": [
           "#ffffff",
@@ -20730,6 +20742,11 @@
       "kind": "standard",
       "title": "HTML Standard: Autofill (autocomplete tokens such as current-password and new-password)",
       "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofill"
+    },
+    "shestopalov-optical-alignment": {
+      "kind": "article",
+      "title": "Slava Shestopalov: Eyeballing, or Optical Alignment in Design (RingCentral UX; the play triangle moved toward its point)",
+      "url": "https://medium.com/ringcentral-ux/eyeballing-or-optical-alignment-in-design-4ef5ab2d326f"
     }
   }
 }

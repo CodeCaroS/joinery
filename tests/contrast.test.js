@@ -16,6 +16,12 @@ describe.each(themes.map(t => [t.name, t]))("theme %s", (_, theme) => {
   }
 });
 
+// #84: dark mode is a dark grey or a deep tint of the brand, not black: pure black under light text smears
+// on OLED screens and makes raised surfaces hard to tell apart. Only the contrast theme is black on purpose.
+test.each(themes.filter(t => t.name !== "contrast").map(t => [t.name, t]))("%s: dark paper is not pure black", (_, theme) => {
+  expect(theme.colors.paper[1].toLowerCase()).not.toBe("#000000");
+});
+
 describe("createTheme", () => {
   test("OKLCH round trip keeps sRGB colors", () => {
     for (const hex of ["#457b9d", "#e63946", "#fca311", "#111111", "#ffffff", "#00e5ff"]) expect(oklchToHex(hexToOklch(hex))).toBe(hex);

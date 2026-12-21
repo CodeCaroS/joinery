@@ -24,13 +24,13 @@ colors:
     code-string: "#006a3a"
     code-literal: "#8b3f00"
   dark:
-    paper: "#000000"
+    paper: "#0b1222"
     ink: "#e5e5e5"
     quiet: "#a8a8a8"
-    line: "#2b2b2b"
+    line: "#2c3650"
     edge: "#e5e5e51f"
-    soft: "#111111"
-    raised: "#1f1f1f"
+    soft: "#131b2e"
+    raised: "#1b2439"
     accent: "#fca311"
     on-accent: "#000000"
     marker-text: "#000000"
@@ -132,13 +132,13 @@ Packages: `@codecaros/joinery-react`, `@codecaros/joinery-vue`, `@codecaros/join
 
 Neutral paper and ink carry almost everything. The marker (#fca311) is the highlight: it means attention, and nothing else gets that color. The accent (#a65f00) fills progress and pressed states. Token names map one to one to custom properties: `colors.light.ink` and `colors.dark.ink` are the two values of `--jn-color-ink`.
 
-- **paper** (`--jn-color-paper`, #ffffff / #000000): Page background. Always white or neutral dark, never tinted.
+- **paper** (`--jn-color-paper`, #ffffff / #0b1222): Page background. Always white or neutral dark, never tinted.
 - **ink** (`--jn-color-ink`, #14213d / #e5e5e5): Main text, primary buttons, focus ring.
 - **quiet** (`--jn-color-quiet`, #5c5c5c / #a8a8a8): Secondary text: hints, meta data, inactive tabs. Passes 4.5:1 on paper and soft.
-- **line** (`--jn-color-line`, #e5e5e5 / #2b2b2b): Borders and dividers. Decorative only, never the only signal of a state.
+- **line** (`--jn-color-line`, #e5e5e5 / #2c3650): Borders and dividers. Decorative only, never the only signal of a state.
 - **edge** (`--jn-color-edge`, #14213d1f / #e5e5e51f): Semi-transparent border for raised surfaces: it mixes with whatever is behind it. Use with background-clip: padding-box so the surface does not show through.
-- **soft** (`--jn-color-soft`, #f2f2f2 / #111111): Recessed surfaces: input areas, tracks, panels.
-- **raised** (`--jn-color-raised`, #ffffff / #1f1f1f): Surfaces above the page: Dialog, BottomSheet, CommandMenu. White in light mode, where a shadow lifts them; in dark mode lighter than paper, because shadows barely show on dark ground (white overlay of 11.9 %, elevation 8 in the Material formula).
+- **soft** (`--jn-color-soft`, #f2f2f2 / #131b2e): Recessed surfaces: input areas, tracks, panels.
+- **raised** (`--jn-color-raised`, #ffffff / #1b2439): Surfaces above the page: Dialog, BottomSheet, CommandMenu. White in light mode, where a shadow lifts them; in dark mode lighter than paper, because shadows barely show on dark ground (white overlay of 11.9 %, elevation 8 in the Material formula).
 - **accent** (`--jn-color-accent`, #a65f00 / #fca311): Fill for progress and the pressed state in the blue theme; equals ink in plain.
 - **on-accent** (`--jn-color-on-accent`, #ffffff / #000000): Text on accent fills.
 - **marker** (`--jn-color-marker`, #fca311 / #fca311): The highlighter. The only accent of the plain theme.
@@ -155,6 +155,7 @@ Neutral paper and ink carry almost everything. The marker (#fca311) is the highl
 - Text colors reach 4.5:1 against paper and soft; tests/contrast.test.js checks every pair in both themes and both schemes.
 - Color is never the only signal: a state also has a word, an edge or a shape.
 - Light and dark come from light-dark() and color-scheme, so one token holds both values.
+- Dark paper is a dark grey or a deep tint of the brand color (plain #121212, csv a navy near-black), never pure black; only the contrast theme uses black on purpose. Checked by tests/contrast.test.js.
 
 ## Typography
 

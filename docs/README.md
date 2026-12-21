@@ -336,3 +336,4 @@ Kinds: **standard** and **docs** are primary sources; **article** is a practitio
 | mdn-scrollbar-gutter | docs | [MDN: scrollbar-gutter (reserve space for the scrollbar to avoid layout shifts)](https://developer.mozilla.org/en-US/docs/Web/CSS/scrollbar-gutter) |
 | govuk-password-input | docs | [GOV.UK Design System: Password input (Show / Hide button, announce the change, hide again on submit, autocomplete)](https://design-system.service.gov.uk/components/password-input/) |
 | whatwg-autofill | standard | [HTML Standard: Autofill (autocomplete tokens such as current-password and new-password)](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofill) |
+| shestopalov-optical-alignment | article | [Slava Shestopalov: Eyeballing, or Optical Alignment in Design (RingCentral UX; the play triangle moved toward its point)](https://medium.com/ringcentral-ux/eyeballing-or-optical-alignment-in-design-4ef5ab2d326f) |

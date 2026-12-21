@@ -63,7 +63,7 @@ Font: `Archivo, system-ui, -apple-system, "Segoe UI", sans-serif`
 
 | Color | Light | Dark |
 |---|---|---|
-| paper | `#ffffff` | `#000000` |
+| paper | `#ffffff` | `#0b1222` |
 | ink | `#14213d` | `#e5e5e5` |
 | quiet | `#5c5c5c` | `#a8a8a8` |
 | accent | `#a65f00` | `#fca311` |

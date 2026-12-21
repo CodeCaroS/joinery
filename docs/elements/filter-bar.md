@@ -124,7 +124,7 @@ Feature: FilterBar
 | Token | Value |
 |---|---|
 | `--jn-space-3` | `16px` |
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #0b1222, pencil #ffffff / #141518 |
 | `--jn-space-2` | `8px` |
 | `--jn-space-4` | `24px` |
 | `--jn-text-s` | `0.875rem` |

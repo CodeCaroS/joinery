@@ -7,3 +7,9 @@
 }
 :is(strong, b, th, [aria-current], .jn-button--primary) > .jn-icon,
 .jn-rail__item[aria-current] .jn-rail__icon > svg, .jn-bar__item[aria-current] .jn-bar__icon > svg { stroke-width: var(--jn-icon-stroke-bold); }
+
+/* Optical centering: a glyph whose weight sits to one side (play ▶, send, a forward arrow) looks off-center
+   when its box is centered. jn-icon--optical moves it an eighth of its size toward its open side, mirrored
+   right to left. Use it in icon-only buttons; beside a label the gap already balances it. */
+.jn-icon--optical { translate: calc(var(--jn-icon-size) / 8) 0; }
+.jn-icon--optical:dir(rtl) { translate: calc(var(--jn-icon-size) / -8) 0; }
