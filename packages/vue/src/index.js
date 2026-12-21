@@ -58,3 +58,4 @@ export { default as PasswordField } from "./PasswordField.vue";
 export { default as ActivityIndicator } from "./ActivityIndicator.vue";
 export { default as ToastStack } from "./ToastStack.vue";
 export { default as Icon } from "./Icon.vue";
+export { default as YearHeatmap } from "./YearHeatmap.vue";

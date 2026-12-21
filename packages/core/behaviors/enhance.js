@@ -6,7 +6,7 @@
 // value in event.detail, e.g. joinery:confirm (HoldButton, ConfirmDialog), joinery:change (pressed option,
 // switch, checkbox, text, page, theme), joinery:close, joinery:cancel, joinery:run (command id),
 // joinery:add (File objects), joinery:retry / joinery:remove (file id), joinery:more, joinery:undo,
-// joinery:expire, joinery:decide (ids agreed to), joinery:change also for RangeSlider (number or [low, high]), joinery:copy (the value copied), joinery:clear (ActiveFilters), joinery:sort ({ key, direction }, Table), joinery:select (the item's value, Menu), joinery:search (the text typed in a Combobox), joinery:toggle (open or not, Disclosure), joinery:click (a Button that is not disabled or busy).
+// joinery:expire, joinery:decide (ids agreed to), joinery:change also for RangeSlider (number or [low, high]), joinery:copy (the value copied), joinery:clear (ActiveFilters), joinery:sort ({ key, direction }, Table), joinery:select (the item's value, Menu; the day, YearHeatmap), joinery:search (the text typed in a Combobox), joinery:toggle (open or not, Disclosure), joinery:click (a Button that is not disabled or busy).
 //
 // What the app can change: every enhanced element has element.joinery = { get(key), set(key, value),
 // destroy() }, for the state a framework would hold: "open" (Dialog, ConfirmDialog, BottomSheet,
@@ -33,6 +33,7 @@ import { tabFromKey, showTab } from "./tabs.js";
 import { imageFailed } from "./avatar.js";
 import { stepValue, atLimit, readNumber, saidText } from "./number.js";
 import { clearInput, PASSWORD_TEXTS } from "./field.js";
+import { dayFromEvent, focusDay, revealDay } from "./calendar.js";
 
 const emit = (el, name, detail) => el.dispatchEvent(new CustomEvent(`joinery:${name}`, { bubbles: true, detail }));
 const num = (value, fallback) => (value === undefined || value === "" || Number.isNaN(Number(value)) ? fallback : Number(value));
@@ -609,6 +610,15 @@ const ENHANCERS = {
         emit(el, "decide", boxes().map((b, i) => (b.checked ? all[i] : null)).filter(Boolean));
       }
     }, c);
+  },
+
+  ".jn-heatmap": (el, c) => {
+    const grid = el.querySelector(".jn-heatmap__grid");
+    const scroller = el.querySelector(".jn-heatmap__scroll");
+    const stop = grid.querySelector('.jn-heatmap__cell[tabindex="0"]');
+    if (stop) revealDay(scroller, stop.dataset.date);
+    on(grid, "keydown", event => { const to = dayFromEvent(event, grid, "columns"); if (to) focusDay(grid, to); }, c);
+    on(grid, "click", event => { const cell = event.target.closest(".jn-heatmap__cell"); if (cell) emit(el, "select", cell.dataset.date); }, c);
   },
 
   ".jn-theme-switch": (el, c) => {

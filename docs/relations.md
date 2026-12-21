@@ -88,6 +88,7 @@ flowchart LR
     toggle_switch[ToggleSwitch]
     tooltip[Tooltip]
     undo_toast[UndoToast]
+    year_heatmap[YearHeatmap]
   end
   subgraph patterns
     agent_bridge{{Agent bridge}}
@@ -248,6 +249,7 @@ flowchart LR
   undo_toast -- implements --> undo
   undo_toast -- alternative-to --> confirm_dialog
   undo_toast -- pairs-with --> hold_button
+  year_heatmap -- alternative-to --> table
   agent_bridge -- pairs-with --> confirm_dialog
   agent_bridge -- pairs-with --> hold_button
   carousel -- constrains --> motion
@@ -581,6 +583,11 @@ flowchart LR
   undo_toast -.-> sizing
   undo_toast -.-> space
   undo_toast -.-> typography
+  year_heatmap -.-> color
+  year_heatmap -.-> radius
+  year_heatmap -.-> sizing
+  year_heatmap -.-> space
+  year_heatmap -.-> typography
 ```
 
 Solid arrows are declared relations, dotted ones are token use. Every component also uses [Base](elements/base.md).
@@ -742,6 +749,7 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [UndoToast](elements/undo-toast.md) | implements | [Undo instead of asking](elements/undo.md) |  |
 | [UndoToast](elements/undo-toast.md) | alternative-to | [ConfirmDialog](elements/confirm-dialog.md) | Undo for reversible actions, asking for irreversible ones. |
 | [UndoToast](elements/undo-toast.md) | pairs-with | [HoldButton](elements/hold-button.md) | Hold first, then a short undo window. |
+| [YearHeatmap](elements/year-heatmap.md) | alternative-to | [Table](elements/table.md) | A Table when exact numbers matter more than the shape of the year. |
 | [Agent bridge](elements/agent-bridge.md) | pairs-with | [ConfirmDialog](elements/confirm-dialog.md) | confirm() can open a ConfirmDialog for actions marked data-agent-confirm. |
 | [Agent bridge](elements/agent-bridge.md) | pairs-with | [HoldButton](elements/hold-button.md) | Hold to confirm stays a person's gesture: give it data-agent-confirm, or leave it out of allow. |
 | [Carousel](elements/carousel.md) | constrains | [Motion](elements/motion.md) | No movement without a pause control. |
@@ -841,3 +849,4 @@ Which component uses which foundation, and through how many tokens.
 | [ToggleSwitch](elements/toggle-switch.md) |  |  | 4 |  |  |  |  |  |  | 2 | 1 |  | 2 | 3 |  |  |
 | [Tooltip](elements/tooltip.md) |  |  | 3 |  |  |  |  |  |  | 3 | 1 |  |  | 2 |  | 3 |
 | [UndoToast](elements/undo-toast.md) |  |  | 2 |  |  | 1 |  |  |  | 3 | 2 |  | 1 | 3 |  | 1 |
+| [YearHeatmap](elements/year-heatmap.md) |  |  | 5 |  |  |  |  |  |  |  | 2 |  | 2 | 3 |  | 4 |

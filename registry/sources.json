@@ -1153,5 +1153,15 @@
     "kind": "article",
     "title": "InfoQ: Vercel Releases UI SDK for Agents to Compose UI from Reusable Behaviors (November 2026), on an agent bridge that lists state and actions instead of clicking",
     "url": "https://www.infoq.com/news/2026/11/vercel-ui-sdk/"
+  },
+  "apg-grid": {
+    "kind": "docs",
+    "title": "W3C WAI-ARIA Authoring Practices: Grid pattern, keyboard interaction (roving tabindex, one Tab stop)",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/grid/"
+  },
+  "wcag-target-size": {
+    "kind": "standard",
+    "title": "WCAG 2.2 SC 2.5.8 Target Size (Minimum)",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html"
   }
 }

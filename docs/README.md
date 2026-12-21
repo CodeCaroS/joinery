@@ -92,6 +92,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [ToggleSwitch](elements/toggle-switch.md) | An on/off switch for a setting that applies at once. The label says what is on. |
 | [Tooltip](elements/tooltip.md) | A short label above its trigger, with the shortcut if there is one. The first waits, the following ones come at once. |
 | [UndoToast](elements/undo-toast.md) | A short message that an action has happened, with an Undo button for a few seconds. The action is already done; Undo takes it back. |
+| [YearHeatmap](elements/year-heatmap.md) | A whole year of days, a week per column, for habits and streaks. Each day shows its level as a dot that grows with it and is a button named with the date and the level. |
 
 ## Patterns
 
@@ -357,3 +358,5 @@ Kinds: **standard** and **docs** are primary sources; **article** is a practitio
 | solar-icons | docs | [Solar icon set by 480 Design, Linear style (CC BY 4.0; the data comes from the @iconify-json/solar package)](https://github.com/480-Design/Solar-Icon-Set) |
 | cc-by-4 | standard | [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) |
 | infoq-vercel-ui-sdk | article | [InfoQ: Vercel Releases UI SDK for Agents to Compose UI from Reusable Behaviors (November 2026), on an agent bridge that lists state and actions instead of clicking](https://www.infoq.com/news/2026/11/vercel-ui-sdk/) |
+| apg-grid | docs | [W3C WAI-ARIA Authoring Practices: Grid pattern, keyboard interaction (roving tabindex, one Tab stop)](https://www.w3.org/WAI/ARIA/apg/patterns/grid/) |
+| wcag-target-size | standard | [WCAG 2.2 SC 2.5.8 Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) |

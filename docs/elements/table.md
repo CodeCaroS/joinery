@@ -160,6 +160,7 @@ Feature: Table
 ## Relations
 
 - is an alternative to [ListRow](list-row.md): ListRow for items with one main line; Table when fields are compared across rows.
+- is an alternative to [YearHeatmap](year-heatmap.md): A Table when exact numbers matter more than the shape of the year.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-soft`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target-min`

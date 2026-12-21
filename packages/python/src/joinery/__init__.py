@@ -54,6 +54,12 @@ GLOBALS = {
     "jn_initials": helpers.initials,
     "jn_more_text": helpers.more_text,
     "jn_json": helpers.json_compact,
+    "jn_year_weeks": helpers.year_weeks,
+    "jn_month_weeks": helpers.month_weeks,
+    "jn_day_label": helpers.day_label,
+    "jn_weekday_order": helpers.weekday_order,
+    "jn_month_names": helpers.MONTH_NAMES,
+    "jn_day_names": helpers.DAY_NAMES,
     "jn_themes": THEMES,
     "jn_icons": ICONS,
 }
