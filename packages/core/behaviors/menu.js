@@ -83,8 +83,12 @@ export function createMenu(root, { onSelect = () => {}, longPress = MENU_LONG_PR
 
   // Context menu: opens where the pointer is, kept inside the window. The keyboard's context-menu key
   // (or Shift+F10) gives no pointer position, so it opens at the area's corner.
-  const openAt = (x, y) => {
+  // x is a pointer position from the left; CSS places the list from the inline start, which is the right
+  // edge right to left, so x is turned into a distance from that edge first.
+  const openAt = (clientX, y) => {
     if (isOpen()) list.hidePopover();
+    const rtl = getComputedStyle(area).direction === "rtl";
+    const x = rtl ? innerWidth - clientX : clientX;
     list.dataset.atPointer = "";
     setVar(list, "--jn-menu-x", `${x}px`);
     setVar(list, "--jn-menu-y", `${y}px`);
@@ -99,7 +103,8 @@ export function createMenu(root, { onSelect = () => {}, longPress = MENU_LONG_PR
     if (press) { clearTimeout(press.timer); pressed = true; }
     const fromKey = event.button === -1 || (event.clientX === 0 && event.clientY === 0);
     const box = area.getBoundingClientRect();
-    openAt(fromKey ? box.left : event.clientX, fromKey ? box.top : event.clientY);
+    const start = getComputedStyle(area).direction === "rtl" ? box.right : box.left;
+    openAt(fromKey ? start : event.clientX, fromKey ? box.top : event.clientY);
   });
   // iOS fires no contextmenu: a long press without moving opens it there too.
   on(area, "pointerdown", event => {

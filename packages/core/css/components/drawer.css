@@ -13,6 +13,8 @@
   transition: translate var(--jn-motion-slow) var(--jn-motion-ease), opacity var(--jn-motion-fast) var(--jn-motion-ease),
     overlay var(--jn-motion-slow) allow-discrete, display var(--jn-motion-slow) allow-discrete;
 }
+/* Right to left the drawer's start edge is the right one, so it keeps clear of that side's notch. */
+.jn-dialog.jn-drawer:dir(rtl) { padding-inline-start: max(var(--jn-space-3), env(safe-area-inset-right)); }
 .jn-dialog.jn-drawer:not([open]) { translate: -100% 0; scale: none; opacity: 1; }
 .jn-dialog.jn-drawer:dir(rtl):not([open]) { translate: 100% 0; }
 @starting-style {
