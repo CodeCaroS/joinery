@@ -74,6 +74,7 @@ Source files: [react](../../packages/react/src/Checkbox.jsx), [vue](../../packag
 - pairs with [TextField](text-field.md): Same label, hint and error structure in a form.
 - is used inside [ConsentBanner](consent-banner.md)
 - is an alternative to [FilterChips](filter-chips.md): Checkboxes in a form; chips above a list that changes as you press.
+- pairs with [RadioGroup](radio-group.md): Same box size, label and hint/error structure: one choice versus several.
 - is constrained by [Dark patterns](dark-patterns.md): Never checked in advance for consent or extras.
 - is constrained by [Forms](forms.md): Consent boxes start unchecked, one per purpose.
 - uses foundation [Base](base.md) via its base styles

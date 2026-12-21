@@ -20,6 +20,7 @@ export { Pagination, PAGINATION_TEXTS } from "./Pagination.jsx";
 export { LoadMore, LOAD_MORE_TEXTS } from "./LoadMore.jsx";
 export { BottomSheet } from "./BottomSheet.jsx";
 export { Checkbox } from "./Checkbox.jsx";
+export { RadioGroup } from "./RadioGroup.jsx";
 export { BottomBar } from "./BottomBar.jsx";
 export { Breadcrumbs } from "./Breadcrumbs.jsx";
 export { Stepper } from "./Stepper.jsx";

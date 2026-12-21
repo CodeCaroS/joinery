@@ -146,6 +146,8 @@ const ENHANCERS = {
   },
 
   ".jn-check__input": (el, c) => { on(el, "change", () => emit(el, "change", el.checked), c); },
+  // RadioGroup: the browser moves the choice (click, arrow keys); the group reports the chosen value.
+  ".jn-radios": (el, c) => { on(el, "change", event => { if (event.target.matches(".jn-radios__input")) emit(el, "change", event.target.value); }, c); },
   ".jn-field__control:not(.jn-combobox__input)": (el, c) => { on(el, "input", () => emit(el, "change", el.value), c); },
 
   ".jn-progress": el => {

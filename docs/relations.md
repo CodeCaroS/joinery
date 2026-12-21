@@ -60,6 +60,7 @@ flowchart LR
     pagination[Pagination]
     popover[Popover]
     progress_line[ProgressLine]
+    radio_group[RadioGroup]
     range_slider[RangeSlider]
     segmented_control[SegmentedControl]
     select[Select]
@@ -190,6 +191,9 @@ flowchart LR
   popover -- contains --> button
   popover -- alternative-to --> dialog
   popover -- alternative-to --> tooltip
+  radio_group -- alternative-to --> select
+  radio_group -- alternative-to --> segmented_control
+  radio_group -- pairs-with --> checkbox
   range_slider -- pairs-with --> text_field
   range_slider -- alternative-to --> segmented_control
   range_slider -- pairs-with --> filter_bar
@@ -422,6 +426,10 @@ flowchart LR
   progress_line -.-> motion
   progress_line -.-> radius
   progress_line -.-> sizing
+  radio_group -.-> color
+  radio_group -.-> sizing
+  radio_group -.-> space
+  radio_group -.-> typography
   range_slider -.-> color
   range_slider -.-> focus
   range_slider -.-> radius
@@ -621,6 +629,9 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [Popover](elements/popover.md) | contains | [Button](elements/button.md) | The trigger is a Button with popovertarget. |
 | [Popover](elements/popover.md) | alternative-to | [Dialog](elements/dialog.md) | Dialog blocks the page for a decision; Popover leaves it usable. |
 | [Popover](elements/popover.md) | alternative-to | [Tooltip](elements/tooltip.md) | Tooltip describes on hover and focus; Popover opens on click and can hold controls. |
+| [RadioGroup](elements/radio-group.md) | alternative-to | [Select](elements/select.md) | Radios up to about five options, Select for more. |
+| [RadioGroup](elements/radio-group.md) | alternative-to | [SegmentedControl](elements/segmented-control.md) | Radios in a form that is sent later, SegmentedControl for a view or setting that applies at once. |
+| [RadioGroup](elements/radio-group.md) | pairs-with | [Checkbox](elements/checkbox.md) | Same box size, label and hint/error structure: one choice versus several. |
 | [RangeSlider](elements/range-slider.md) | pairs-with | [TextField](elements/text-field.md) | Number fields next to it for exact values. |
 | [RangeSlider](elements/range-slider.md) | alternative-to | [SegmentedControl](elements/segmented-control.md) | SegmentedControl for a few fixed choices. |
 | [RangeSlider](elements/range-slider.md) | pairs-with | [FilterBar](elements/filter-bar.md) | As a price or duration filter. |
@@ -719,6 +730,7 @@ Which component uses which foundation, and through how many tokens.
 | [Pagination](elements/pagination.md) |  |  | 3 |  |  |  |  |  |  | 1 |  | 2 | 2 | 1 |
 | [Popover](elements/popover.md) |  |  | 6 |  |  |  |  |  | 4 | 1 |  | 4 | 3 | 3 |
 | [ProgressLine](elements/progress-line.md) |  |  | 2 |  |  |  |  |  | 3 | 1 |  | 1 |  |  |
+| [RadioGroup](elements/radio-group.md) |  |  | 3 |  |  |  |  |  |  |  |  | 1 | 2 | 2 |
 | [RangeSlider](elements/range-slider.md) |  |  | 5 |  | 2 |  |  |  |  | 1 |  | 2 | 1 | 2 |
 | [SegmentedControl](elements/segmented-control.md) |  |  | 5 |  |  |  |  |  | 3 | 1 |  | 1 | 2 | 2 |
 | [Select](elements/select.md) |  |  | 4 |  |  |  |  |  | 2 | 2 |  | 1 | 4 | 3 |

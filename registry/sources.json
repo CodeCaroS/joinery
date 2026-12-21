@@ -1023,5 +1023,15 @@
     "kind": "article",
     "title": "Baymard Institute: Form field usability, matching user expectations (field width as a hint to the expected input)",
     "url": "https://baymard.com/blog/form-field-usability-matching-user-expectations"
+  },
+  "apg-radio": {
+    "kind": "standard",
+    "title": "WAI-ARIA Authoring Practices: Radio Group pattern (Tab to the checked radio, arrow keys move and select)",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/radio/"
+  },
+  "govuk-radios": {
+    "kind": "docs",
+    "title": "GOV.UK Design System: Radios (legend as the question, hint and error under the legend, vertical by default)",
+    "url": "https://design-system.service.gov.uk/components/radios/"
   }
 }

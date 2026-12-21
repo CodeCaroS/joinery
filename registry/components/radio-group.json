@@ -1,0 +1,195 @@
+{
+  "id": "radio-group",
+  "kind": "component",
+  "name": "RadioGroup",
+  "status": "stable",
+  "state": "controlled",
+  "summary": "A fieldset with a legend and native radio buttons: one choice out of a few, sent with a form.",
+  "whenToUse": "One answer out of two to about five options that all stay visible, in a form that is sent later: delivery, a plan, a yes/no question that needs an answer.",
+  "whenNotToUse": "More than about five options: Select. Switching a view or a setting that applies at once: SegmentedControl. Several answers at once: one Checkbox each.",
+  "css": [
+    "components/radio-group.css"
+  ],
+  "model": "value",
+  "anatomy": [
+    {
+      "part": "jn-radios",
+      "role": "<fieldset>: groups the radios; hint and error describe it with aria-describedby. Other attributes go here."
+    },
+    {
+      "part": "jn-radios__legend",
+      "role": "<legend>: the question, read as the group's name."
+    },
+    {
+      "part": "jn-radios__hint",
+      "role": "Optional help under the legend."
+    },
+    {
+      "part": "jn-radios__error",
+      "role": "Error text under the legend, before the options, so it is read before the choice."
+    },
+    {
+      "part": "jn-radios__option",
+      "role": "Row: radio, then its label."
+    },
+    {
+      "part": "jn-radios__input",
+      "role": "Native <input type=\"radio\">, 24px, name = the group's id. The first one carries the id itself, so an ErrorSummary link lands on it."
+    },
+    {
+      "part": "jn-radios__label",
+      "role": "<label for>: part of the target."
+    }
+  ],
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "description": "Required. The radios' name and the first radio's id; the others get id-value. Ties hint and error to the group."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": "The legend: the question, e.g. \"Delivery\"."
+    },
+    {
+      "name": "options",
+      "type": "{ value, label }[]",
+      "description": "The choices, in a sensible order (not alphabetical by default)."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "description": "The checked option; none for a question that needs an active answer. React: value + onChange, Vue: v-model, Svelte: bind:value."
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "description": "Optional help under the legend."
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "description": "Error text. Says what to choose, e.g. \"Choose how you want it delivered\"."
+    }
+  ],
+  "events": [
+    {
+      "name": "change",
+      "description": "With the chosen value. React: onChange, Vue: update:modelValue, Svelte: onchange."
+    }
+  ],
+  "states": [
+    "unchecked",
+    "checked",
+    "invalid"
+  ],
+  "a11y": [
+    "A fieldset and legend: screen readers read the question with every radio.",
+    "Native radios: Tab reaches the checked radio (or the first), the arrow keys move and select, Space selects. The browser does this, nothing is scripted.",
+    "Hint and error describe the group; the error is text, never only a red edge.",
+    "Each radio is 24px and its label is part of the target."
+  ],
+  "rules": [
+    {
+      "text": "Group the radios in a fieldset whose legend asks the question.",
+      "sources": [
+        "wcag-info-relationships",
+        "govuk-radios"
+      ]
+    },
+    {
+      "text": "Radios for one choice out of a few options that stay visible; a dropdown for many, because it hides them.",
+      "sources": [
+        "nng-checkboxes",
+        "nng-dropdowns"
+      ]
+    },
+    {
+      "text": "Native radio keys: Tab into the group lands on the checked radio, the arrow keys move and select.",
+      "sources": [
+        "apg-radio"
+      ]
+    },
+    {
+      "text": "Stack the options vertically, one per line: easier to scan and to tap.",
+      "sources": [
+        "govuk-radios"
+      ]
+    },
+    {
+      "text": "The error says what to choose, in words next to the question.",
+      "sources": [
+        "wcag-error-id"
+      ]
+    },
+    {
+      "text": "Each radio and its label reach at least 24 by 24 px.",
+      "sources": [
+        "wcag-target-aa"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "select",
+      "note": "Radios up to about five options, Select for more."
+    },
+    {
+      "type": "alternative-to",
+      "target": "segmented-control",
+      "note": "Radios in a form that is sent later, SegmentedControl for a view or setting that applies at once."
+    },
+    {
+      "type": "pairs-with",
+      "target": "checkbox",
+      "note": "Same box size, label and hint/error structure: one choice versus several."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Delivery, one preselected",
+      "props": {
+        "id": "delivery",
+        "label": "Delivery",
+        "value": "standard",
+        "options": [
+          {
+            "value": "standard",
+            "label": "Standard, 3 to 5 days"
+          },
+          {
+            "value": "express",
+            "label": "Express, next day"
+          },
+          {
+            "value": "pickup",
+            "label": "Pick up in the shop"
+          }
+        ]
+      },
+      "html": "<fieldset class=\"jn-radios\"><legend class=\"jn-radios__legend\">Delivery</legend><div class=\"jn-radios__option\"><input type=\"radio\" class=\"jn-radios__input\" id=\"delivery\" name=\"delivery\" checked=\"\" value=\"standard\"/><label class=\"jn-radios__label\" for=\"delivery\">Standard, 3 to 5 days</label></div><div class=\"jn-radios__option\"><input type=\"radio\" class=\"jn-radios__input\" id=\"delivery-express\" name=\"delivery\" value=\"express\"/><label class=\"jn-radios__label\" for=\"delivery-express\">Express, next day</label></div><div class=\"jn-radios__option\"><input type=\"radio\" class=\"jn-radios__input\" id=\"delivery-pickup\" name=\"delivery\" value=\"pickup\"/><label class=\"jn-radios__label\" for=\"delivery-pickup\">Pick up in the shop</label></div></fieldset>"
+    },
+    {
+      "name": "Question with a hint and an error",
+      "props": {
+        "id": "contact",
+        "label": "How should we contact you?",
+        "hint": "We only use it for this order.",
+        "error": "Choose how we should contact you.",
+        "options": [
+          {
+            "value": "email",
+            "label": "E-mail"
+          },
+          {
+            "value": "phone",
+            "label": "Phone"
+          }
+        ]
+      },
+      "html": "<fieldset class=\"jn-radios\" aria-describedby=\"contact-hint contact-error\"><legend class=\"jn-radios__legend\">How should we contact you?</legend><p class=\"jn-radios__hint\" id=\"contact-hint\">We only use it for this order.</p><p class=\"jn-radios__error\" id=\"contact-error\">Choose how we should contact you.</p><div class=\"jn-radios__option\"><input type=\"radio\" class=\"jn-radios__input\" id=\"contact\" name=\"contact\" value=\"email\"/><label class=\"jn-radios__label\" for=\"contact\">E-mail</label></div><div class=\"jn-radios__option\"><input type=\"radio\" class=\"jn-radios__input\" id=\"contact-phone\" name=\"contact\" value=\"phone\"/><label class=\"jn-radios__label\" for=\"contact-phone\">Phone</label></div></fieldset>"
+    }
+  ]
+}

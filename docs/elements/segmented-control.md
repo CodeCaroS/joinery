@@ -67,6 +67,7 @@ Source files: [react](../../packages/react/src/SegmentedControl.jsx), [vue](../.
 
 - is constrained by [Keyboard and access](keyboard.md): Each option is a button in the tab order: Tab moves between them, Space and Enter choose.
 - is an alternative to [FilterChips](filter-chips.md): SegmentedControl for one choice of a few; FilterChips for several at once.
+- is an alternative to [RadioGroup](radio-group.md): Radios in a form that is sent later, SegmentedControl for a view or setting that applies at once.
 - is an alternative to [RangeSlider](range-slider.md): SegmentedControl for a few fixed choices.
 - is an alternative to [Select](select.md): SegmentedControl keeps two to five options visible; Select folds more away.
 - is used inside [ThemeSwitch](theme-switch.md): One for the color mode, one for the theme.

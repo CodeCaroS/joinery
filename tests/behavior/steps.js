@@ -224,6 +224,7 @@ export const steps = [
     await expect.element(page.getByRole("textbox", { name: label, exact: true })).toHaveFocus();
   }],
   [/^the (\w+) "(.+)" is focused$/, async (w, role, name) => { await expect.element(byRole(w, role, name)).toHaveFocus(); }],
+  [/^the (\w+) "(.+)" is not focused$/, async (w, role, name) => { await expect.element(byRole(w, role, name)).not.toHaveFocus(); }],
   [/^the (\w+) "(.+)" can be reached with Tab$/, async (w, role, name) => { expect(el(w, role, name).tabIndex).toBeGreaterThanOrEqual(0); }],
   [/^the (\w+) "(.+)" is at least (\d+) px high$/, async (w, role, name, px) => {
     expect(el(w, role, name).getBoundingClientRect().height).toBeGreaterThanOrEqual(Number(px));
@@ -241,8 +242,8 @@ export const steps = [
     expect(s.querySelectorAll(".jn-skeleton__line")).toHaveLength(Number(n));
     expect(s.querySelectorAll(".jn-skeleton__media")).toHaveLength(media ? 1 : 0);
   }],
-  [/^the checkbox "(.+)" is (not )?checked$/, async (w, name, not) => {
-    await expect.poll(() => el(w, "checkbox", name).checked).toBe(!not);
+  [/^the (checkbox|radio) "(.+)" is (not )?checked$/, async (w, role, name, not) => {
+    await expect.poll(() => el(w, role, name).checked).toBe(!not);
   }],
   [/^the (\w+) "(.+)" is at most (\d+) px wide$/, async (w, role, name, px) => {
     expect(el(w, role, name).getBoundingClientRect().width).toBeLessThanOrEqual(Number(px));

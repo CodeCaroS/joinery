@@ -76,6 +76,7 @@ Source files: [react](../../packages/react/src/Select.jsx), [vue](../../packages
 - is an alternative to [Combobox](combobox.md): Select for a few known options; Combobox when there are many or the app looks them up.
 - is used inside [FilterBar](filter-bar.md): Sort order.
 - is an alternative to [Menu](menu.md): Select picks a value that stays shown; Menu runs an action and closes.
+- is an alternative to [RadioGroup](radio-group.md): Radios up to about five options, Select for more.
 - extends [TextField](text-field.md): Same frame, label, hint and error; a native select instead of an input.
 - is an alternative to [SegmentedControl](segmented-control.md): SegmentedControl keeps two to five options visible; Select folds more away.
 - uses foundation [Base](base.md) via its base styles
