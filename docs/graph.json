@@ -6781,7 +6781,7 @@
         },
         {
           "part": "jn-menu__area",
-          "role": "Context menu only: the content a right click or a long press opens the menu on."
+          "role": "Context menu only: the content a right click or a long press opens the menu on. Focusable (tabindex=0), role=group named by label, so the keyboard can reach it and open the menu."
         },
         {
           "part": "jn-menu__list",

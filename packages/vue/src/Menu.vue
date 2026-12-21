@@ -25,7 +25,7 @@ onBeforeUnmount(() => menu?.destroy());
 
 <template>
   <div ref="el" :class="['jn-menu', context && 'jn-menu--context']">
-    <div v-if="context" class="jn-menu__area"><slot /></div>
+    <div v-if="context" class="jn-menu__area" tabindex="0" role="group" :aria-label="label"><slot /></div>
     <button v-else type="button" :class="['jn-button', `jn-button--${variant}`, 'jn-menu__button']" :popovertarget="id"
       aria-haspopup="menu" aria-expanded="false" :aria-controls="id"><span class="jn-button__label">{{ label }}</span></button>
     <div :id="id" class="jn-menu__list" role="menu" :aria-label="label" popover="auto">

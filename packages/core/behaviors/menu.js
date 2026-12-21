@@ -106,6 +106,14 @@ export function createMenu(root, { onSelect = () => {}, longPress = MENU_LONG_PR
     const start = getComputedStyle(area).direction === "rtl" ? box.right : box.left;
     openAt(fromKey ? start : event.clientX, fromKey ? box.top : event.clientY);
   });
+  // The context-menu key and Shift+F10 on the focused area open it at its corner, also where the browser
+  // sends no contextmenu event for them.
+  on(area, "keydown", event => {
+    if (event.target !== area || !(event.key === "ContextMenu" || (event.shiftKey && event.key === "F10"))) return;
+    event.preventDefault();
+    const box = area.getBoundingClientRect();
+    openAt(getComputedStyle(area).direction === "rtl" ? box.right : box.left, box.top);
+  });
   // iOS fires no contextmenu: a long press without moving opens it there too.
   on(area, "pointerdown", event => {
     if (event.pointerType !== "touch") return;

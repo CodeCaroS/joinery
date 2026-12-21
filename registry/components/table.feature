@@ -38,3 +38,10 @@ Feature: Table
   Scenario: A wide table scrolls in its own region on a phone
     Given the window is 320 px wide
     Then the region "Files" can be reached with Tab
+
+  Scenario: The keyboard sorts too
+    When I press Tab until the button "Name" is focused
+    And I press Enter
+    Then the column "Name" is sorted ascending
+    When I press Space
+    Then the column "Name" is sorted descending

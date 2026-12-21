@@ -87,3 +87,14 @@ Feature: Menu
     And I press Enter
     Then "select" is reported with "remove"
     And the popover is closed
+
+  Scenario: Shift+F10 on the focused area opens the context menu
+    Given the Menu with:
+      """
+      { "props": { "id": "row-menu", "label": "Row actions", "context": true, "items": [ { "value": "copy", "label": "Copy" }, { "value": "remove", "label": "Remove row" } ] }, "text": "Right-click this row." }
+      """
+    When I press Tab
+    Then the group "Row actions" is focused
+    When I press Shift+F10
+    Then the popover is open
+    And the menuitem "Copy" is focused

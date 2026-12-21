@@ -20,7 +20,7 @@
 
 <div {...rest} bind:this={el} class={["jn-menu", context && "jn-menu--context", className]}>
   {#if context}
-    <div class="jn-menu__area">{@render children?.()}</div>
+    <div class="jn-menu__area" tabindex="0" role="group" aria-label={label}>{@render children?.()}</div>
   {:else}
     <button type="button" class={["jn-button", `jn-button--${variant}`, "jn-menu__button"]} popovertarget={id}
       aria-haspopup="menu" aria-expanded="false" aria-controls={id}><span class="jn-button__label">{label}</span></button>
