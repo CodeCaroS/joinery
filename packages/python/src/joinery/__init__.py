@@ -49,6 +49,7 @@ GLOBALS = {
     "jn_find_column": helpers.find_column,
     "jn_initials": helpers.initials,
     "jn_more_text": helpers.more_text,
+    "jn_json": helpers.json_compact,
     "jn_themes": THEMES,
 }
 

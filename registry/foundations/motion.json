@@ -135,6 +135,10 @@
         {
           "file": "surfaces.css",
           "reason": "masked edges, driven by scrolling, not by time"
+        },
+        {
+          "file": "components/activity-indicator.css",
+          "reason": "running dots, a loop"
         }
       ]
     },

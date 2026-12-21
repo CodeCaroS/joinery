@@ -51,3 +51,22 @@ class SetupEscapesMacros(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PasswordNeverInPage(unittest.TestCase):
+    def test_value_is_dropped(self):
+        env = joinery.environment()
+        env.loader = joinery.loader()
+        html = env.from_string(
+            '{% from "joinery/password-field.jinja" import PasswordField %}'
+            '{{ PasswordField(id="pw", label="Password", value="hunter2-secret") }}'
+        ).render()
+        self.assertNotIn("hunter2-secret", html)
+        self.assertIn('type="password"', html)
+
+
+class JsonCompact(unittest.TestCase):
+    def test_matches_json_stringify(self):
+        from joinery.helpers import json_compact
+
+        self.assertEqual(json_compact({"show": "Anzeigen", "hide": "Verbergen"}), '{"show":"Anzeigen","hide":"Verbergen"}')

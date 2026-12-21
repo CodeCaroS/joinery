@@ -135,8 +135,8 @@ Feature: BottomBar
 
 | Token | Value |
 |---|---|
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
-| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2b2b2b, pencil #e1e2e5 / #33363c |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #0b1222, pencil #ffffff / #141518 |
+| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2c3650, pencil #e1e2e5 / #33363c |
 | `--jn-space-1` | `4px` |
 | `--jn-size-target` | `44px` |
 | `--jn-space-2` | `8px` |

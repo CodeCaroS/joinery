@@ -1,7 +1,7 @@
 ---
 version: "alpha"
 name: "joinery csv"
-description: "joinery 0.40.0, theme csv: The CSV & Co. brand: navy ink, amber marker, Archivo where it is installed. Dark amber #a65f00 carries small accents on white."
+description: "joinery 0.41.0, theme csv: The CSV & Co. brand: navy ink, amber marker, Archivo where it is installed. Dark amber #a65f00 carries small accents on white."
 colors:
   primary: "#14213d"
   tertiary: "#fca311"
@@ -24,13 +24,13 @@ colors:
     code-string: "#006a3a"
     code-literal: "#8b3f00"
   dark:
-    paper: "#000000"
+    paper: "#0b1222"
     ink: "#e5e5e5"
     quiet: "#a8a8a8"
-    line: "#2b2b2b"
+    line: "#2c3650"
     edge: "#e5e5e51f"
-    soft: "#111111"
-    raised: "#1f1f1f"
+    soft: "#131b2e"
+    raised: "#1b2439"
     accent: "#fca311"
     on-accent: "#000000"
     marker-text: "#000000"
@@ -132,13 +132,13 @@ Packages: `@codecaros/joinery-react`, `@codecaros/joinery-vue`, `@codecaros/join
 
 Neutral paper and ink carry almost everything. The marker (#fca311) is the highlight: it means attention, and nothing else gets that color. The accent (#a65f00) fills progress and pressed states. Token names map one to one to custom properties: `colors.light.ink` and `colors.dark.ink` are the two values of `--jn-color-ink`.
 
-- **paper** (`--jn-color-paper`, #ffffff / #000000): Page background. Always white or neutral dark, never tinted.
+- **paper** (`--jn-color-paper`, #ffffff / #0b1222): Page background. Always white or neutral dark, never tinted.
 - **ink** (`--jn-color-ink`, #14213d / #e5e5e5): Main text, primary buttons, focus ring.
 - **quiet** (`--jn-color-quiet`, #5c5c5c / #a8a8a8): Secondary text: hints, meta data, inactive tabs. Passes 4.5:1 on paper and soft.
-- **line** (`--jn-color-line`, #e5e5e5 / #2b2b2b): Borders and dividers. Decorative only, never the only signal of a state.
+- **line** (`--jn-color-line`, #e5e5e5 / #2c3650): Borders and dividers. Decorative only, never the only signal of a state.
 - **edge** (`--jn-color-edge`, #14213d1f / #e5e5e51f): Semi-transparent border for raised surfaces: it mixes with whatever is behind it. Use with background-clip: padding-box so the surface does not show through.
-- **soft** (`--jn-color-soft`, #f2f2f2 / #111111): Recessed surfaces: input areas, tracks, panels.
-- **raised** (`--jn-color-raised`, #ffffff / #1f1f1f): Surfaces above the page: Dialog, BottomSheet, CommandMenu. White in light mode, where a shadow lifts them; in dark mode lighter than paper, because shadows barely show on dark ground (white overlay of 11.9 %, elevation 8 in the Material formula).
+- **soft** (`--jn-color-soft`, #f2f2f2 / #131b2e): Recessed surfaces: input areas, tracks, panels.
+- **raised** (`--jn-color-raised`, #ffffff / #1b2439): Surfaces above the page: Dialog, BottomSheet, CommandMenu. White in light mode, where a shadow lifts them; in dark mode lighter than paper, because shadows barely show on dark ground (white overlay of 11.9 %, elevation 8 in the Material formula).
 - **accent** (`--jn-color-accent`, #a65f00 / #fca311): Fill for progress and the pressed state in the blue theme; equals ink in plain.
 - **on-accent** (`--jn-color-on-accent`, #ffffff / #000000): Text on accent fills.
 - **marker** (`--jn-color-marker`, #fca311 / #fca311): The highlighter. The only accent of the plain theme.
@@ -155,6 +155,7 @@ Neutral paper and ink carry almost everything. The marker (#fca311) is the highl
 - Text colors reach 4.5:1 against paper and soft; tests/contrast.test.js checks every pair in both themes and both schemes.
 - Color is never the only signal: a state also has a word, an edge or a shape.
 - Light and dark come from light-dark() and color-scheme, so one token holds both values.
+- Dark paper is a dark grey or a deep tint of the brand color (plain #121212, csv a navy near-black), never pure black; only the contrast theme uses black on purpose. Checked by tests/contrast.test.js.
 
 ## Typography
 
@@ -255,6 +256,7 @@ Plain, short and specific. These rules come from the registry entries named in b
 Use these instead of writing your own. Each has the same props in React, Vue, Svelte and Jinja; the page in the docs lists anatomy, props, events and accessibility notes. The `components` tokens above are a summary for tools; the CSS in `@codecaros/joinery-core` is the source.
 
 - **ActiveFilters**: What narrows the list right now: one input chip per filter with its own remove button, and "Clear filters". Use: Above a filtered list, when filters come from several controls or from the URL and people need to see and undo them. Not: A single filter that is visible in its own control already.
+- **ActivityIndicator**: A small glyph for waiting, running, done or failed, each with its own shape and a name. Use: The state of one item in a list row, a queue or a status line, where a StatusTag would be too wide. Not: Progress of a known length (ProgressLine), a page that is loading (Skeleton), or a message the user must read (StatusMessage).
 - **AppBar**: The page header: a skip link, the name linking home, the main navigation with the current page marked, and room for tools such as the ThemeSwitch. Use: At the top of every page of a site or web app with a few top-level destinations. Not: For more than about seven destinations (use a NavRail or a Drawer) or for actions on the current page (put those in the page).
 - **AvatarGroup**: The first few people of a list as avatars, then +n for the rest. Use: Who is involved, at a glance: editors of a document, people in a channel, assignees. Not: When the reader needs every name: list them. A single person: Avatar.
 - **Avatar**: A person's picture, or their initials when there is no picture or it fails to load. Use: Next to or instead of a person's name where people are recognized by face: an author, an assignee, the signed-in account. Not: Decoration without a person behind it, or logos and file types (use an icon). Several people at once: AvatarGroup.
@@ -289,6 +291,7 @@ Use these instead of writing your own. Each has the same props in React, Vue, Sv
 - **NavRail**: A narrow vertical column of three to seven top-level destinations, each with a visible label. Use: Apps with a handful of main sections on tablet and desktop widths. Not: More than seven destinations or deep trees: use a full sidebar with at most two levels. Phones: use a bottom bar in the thumb zone.
 - **NumberField**: A labelled number input between − and + buttons, with min, max, step and an optional unit in the frame. Use: Amounts people count up or down: quantity, guests, servings, a weight or a duration, where typing and stepping both make sense. Not: Numbers that are really codes (card number, postcode, one-time code): use a TextField with inputmode=numeric. A rough value on a scale: RangeSlider.
 - **Pagination**: Previous, numbered pages with gaps, next. Links when pages have URLs, buttons otherwise. Use: Lists people search or compare in, where jumping to a page or coming back to one matters (offset pagination). Not: Feeds whose items change between loads: offsets shift and show doubles; use LoadMore with a cursor.
+- **PasswordField**: A labelled password input with a Show / Hide button that reveals the password as plain text and back. Use: Signing in and choosing a password. Not: One-time codes (TextField with autocomplete=one-time-code) or other secrets that are pasted, not typed.
 - **Popover**: A button and a non-modal layer on the native Popover API. The page stays usable; Escape or a click beside it closes it. Use: Menus, a few options, hints and small forms, when the rest of the page should stay usable. Not: A decision the user must make before going on (ConfirmDialog or Dialog), long content, or a hint on hover and focus (Tooltip).
 - **ProgressLine**: A thin bar for progress. With a value it fills; without one it runs. Use: Loading and long jobs. Prefer it to a spinner: it takes less space and doesn't shift the layout. Not: Waits under about a second: show the old content instead and replace it when the new one arrives.
 - **RadioGroup**: A fieldset with a legend and native radio buttons: one choice out of a few, sent with a form. Use: One answer out of two to about five options that all stay visible, in a form that is sent later: delivery, a plan, a yes/no question that needs an answer. Not: More than about five options: Select. Switching a view or a setting that applies at once: SegmentedControl. Several answers at once: one Checkbox each.
@@ -306,6 +309,7 @@ Use these instead of writing your own. Each has the same props in React, Vue, Sv
 - **TextField**: A labelled input or textarea with an optional hint and error below. Use: Any free text entry. Not: Choosing from known values (segmented control, select, radios).
 - **ThemeSwitch**: Light, dark or the system's setting, and the theme: applied to the page at once and remembered. Use: Once per product, in the settings or the footer, wherever someone looks for how the app looks. Not: Per screen or per section. Color mode is a setting of the whole app, not of a view.
 - **Timeline**: Parallel lanes on one time axis, for example what a video says and what it only shows. Every event is a button that jumps to its start; overlapping events stack. Use: Comparing a few tracks of timed events against each other: transcript and on-screen text, speakers, chapters next to markers. Not: One track only, read from top to bottom (use a list of ListRows or a plain list with times); exact durations people compare as numbers (use a table).
+- **ToastStack**: Several short confirmations at once: at most three shown, the rest waiting, each with its own countdown. Use: Confirmations that can pile up quickly ("Saved", "Copied", "Moved to archive") from several actions in a row. Not: Errors or anything the user must act on (StatusMessage or the field's error), or a single confirmation (Toast).
 - **Toast**: A short confirmation that needs no answer ("Copied", "Saved"): the UndoToast's box without Undo. Use: Confirming an action whose result is not visible where the user is, when nothing can or needs to be undone. Not: Errors or anything the user must act on (StatusMessage next to the cause), anything that can be undone (UndoToast), or a result that is already visible on screen.
 - **ToggleSwitch**: An on/off switch for a setting that applies at once. The label says what is on. Use: Settings with two opposite states that take effect immediately, without Save. Not: Choices sent later with a form: use a checkbox. More than two options: SegmentedControl or radio buttons.
 - **Tooltip**: A short label above its trigger, with the shortcut if there is one. The first waits, the following ones come at once. Use: Naming an icon-only button, or showing the shortcut of a toolbar action. Not: Anything the user needs to finish the task: touch screens have no hover. Long text, links or buttons inside: use a Disclosure or a Dialog.

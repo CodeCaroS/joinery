@@ -1,7 +1,9 @@
 <script setup>
 // Text field with a visible label. id is required: it ties label, hint and error to the control.
-// multiline renders a textarea. v-model holds the text. Other attributes go to the control.
-import { computed, useAttrs } from "vue";
+// multiline renders a textarea. v-model holds the text. Other attributes go to the control. clearLabel
+// ("Clear {label}") adds a clear button in the frame, shown while there is text; not with multiline.
+import { computed, ref, useAttrs } from "vue";
+import { clearInput, fieldActionName } from "@codecaros/joinery-core/behaviors/field.js";
 defineOptions({ inheritAttrs: false });
 const props = defineProps({
   id: { type: String, required: true },
@@ -11,6 +13,7 @@ const props = defineProps({
   width: { type: String, default: "full" },
   prefix: { type: String, default: undefined },
   suffix: { type: String, default: undefined },
+  clearLabel: { type: String, default: undefined },
   multiline: Boolean,
   modelValue: { type: String, default: undefined },
 });
@@ -19,7 +22,13 @@ const emit = defineEmits(["update:modelValue"]);
 const attrs = useAttrs();
 const controlAttrs = computed(() => { const { class: _, ...rest } = attrs; return rest; });
 // prefix and suffix sit in the field's frame and describe the input; not with multiline.
-const affixed = computed(() => !props.multiline && Boolean(props.prefix || props.suffix));
+const affixed = computed(() => !props.multiline && Boolean(props.prefix || props.suffix || props.clearLabel));
+const input = ref(null);
+const typed = ref(null);
+const filled = computed(() => Boolean(props.modelValue !== undefined ? props.modelValue : typed.value ?? attrs.value));
+const set = v => v !== undefined && v !== false;
+const locked = computed(() => set(attrs.disabled) || set(attrs.readonly));
+function onInput(event) { typed.value = event.target.value; emit("update:modelValue", event.target.value); }
 const described = computed(() =>
   [affixed.value && props.prefix && `${props.id}-prefix`, affixed.value && props.suffix && `${props.id}-suffix`,
     props.hint && `${props.id}-hint`, props.error && `${props.id}-error`].filter(Boolean).join(" ") || undefined);
@@ -37,9 +46,12 @@ const described = computed(() =>
         :value="modelValue"
         :aria-describedby="described"
         :aria-invalid="error ? 'true' : undefined"
-        @input="emit('update:modelValue', $event.target.value)"
+        ref="input"
+        @input="onInput"
       />
       <span v-if="suffix" class="jn-field__affix" :id="`${id}-suffix`">{{ suffix }}</span>
+      <button v-if="clearLabel" type="button" class="jn-field__clear" :aria-controls="id" :aria-label="fieldActionName(clearLabel, label)"
+        :hidden="!filled || locked" @click="clearInput(input)"><span aria-hidden="true">×</span></button>
     </div>
     <component v-else
       :is="multiline ? 'textarea' : 'input'"

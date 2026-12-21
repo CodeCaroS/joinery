@@ -35,7 +35,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<div class="jn-field"><label class="jn-field__label" for="email">Email</label><input type="email" id="email" class="jn-field__control" aria-describedby="email-error" aria-invalid="true"><p class="jn-field__error" id="email-error">Enter an address with an @.</p></div>
+<div class="jn-field"><label class="jn-field__label" for="email">Email</label><input type="email" id="email" class="jn-field__control" aria-describedby="email-error" aria-invalid="true"/><p class="jn-field__error" id="email-error">Enter an address with an @.</p></div>
 ```
 
 ### One-time code
@@ -45,7 +45,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<div class="jn-field"><label class="jn-field__label" for="otp">Code from the SMS</label><input autocomplete="one-time-code" inputmode="numeric" id="otp" class="jn-field__control"></div>
+<div class="jn-field"><label class="jn-field__label" for="otp">Code from the SMS</label><input autocomplete="one-time-code" inputmode="numeric" id="otp" class="jn-field__control"/></div>
 ```
 
 ### Date with a range
@@ -98,6 +98,16 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 <div class="jn-field jn-field--xs"><label class="jn-field__label" for="weight">Weight</label><div class="jn-field__group"><input inputmode="decimal" id="weight" class="jn-field__control" aria-describedby="weight-suffix weight-hint"/><span class="jn-field__affix" id="weight-suffix">kg</span></div><p class="jn-field__hint" id="weight-hint">Rounded to one decimal.</p></div>
 ```
 
+### Search with a clear button
+
+```json
+{"props":{"id":"q","label":"Search","type":"search","clearLabel":"Clear {label}","value":"chairs"}}
+```
+
+```html
+<div class="jn-field"><label class="jn-field__label" for="q">Search</label><div class="jn-field__group"><input type="search" id="q" class="jn-field__control" value="chairs"/><button type="button" class="jn-field__clear" aria-controls="q" aria-label="Clear Search"><span aria-hidden="true">×</span></button></div></div>
+```
+
 ## Import
 
 | Framework | Import |
@@ -122,6 +132,7 @@ Source files: [react](../../packages/react/src/TextField.jsx), [vue](../../packa
 | width | `"xs" | "s" | "m" | "full"` | `"full"` | Width that hints at the expected input: xs about 5 characters (CVC, postcode), s about 10 (date, phone), m about 20 (city, name). Set in ch, never wider than the field. |
 | prefix | `string` |  | Optional text in the frame before the input, such as "€" or "https://". Read with the input as its description. Not with multiline. |
 | suffix | `string` |  | Optional text in the frame after the input, such as "kg" or "%". Read with the input as its description. Not with multiline. |
+| clearLabel | `string` |  | Optional name of a clear button in the frame, such as "Clear {label}" ({label} is replaced). Shown while there is text; empties the field as typing would and puts focus back. Not with multiline. |
 | value | `string` |  | React: value + onChange, Vue: v-model, Svelte: bind:value. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-field__control`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
@@ -141,6 +152,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 - Font size at least 16px.
 - type="color" shows the native picker as a swatch exactly as high as a text field, so fields in a row line up.
 - A prefix or suffix is read after the label as the input's description, so "Price" is heard with "€".
+- The clear button is a real button after the input in the tab order, named from the field ("Clear Search"); clearing puts focus back in the input.
 
 What a screen reader announces for each example: [screen-reader/text-field.md](../screen-reader/text-field.md).
 
@@ -153,6 +165,7 @@ What a screen reader announces for each example: [screen-reader/text-field.md](.
 - For a one-time code use type=text with inputmode=numeric and autocomplete=one-time-code: the phone offers the code, and leading zeros survive. ([webdev-sms-otp](#source-webdev-sms-otp))
 - A field's width hints at the length of the expected input: a postcode or CVC field as wide as a street field suggests the wrong input. Steps are set in characters, so they follow the font size and zoom; long or unknown input keeps the full width. ([govuk-text-input](#source-govuk-text-input), [baymard-field-width](#source-baymard-field-width))
 - A prefix or suffix shows a unit or symbol people already know (€, kg, https://). The label still names the field on its own; the affix is a short reminder, never the only place a unit is stated in words. ([govuk-text-input](#source-govuk-text-input))
+- An action inside a field (clear, show password) is a real button with a name, in the tab order after the input and at least the target size; it never replaces the label. To copy a value, put a CopyButton beside a read-only field. ([wcag-target-aaa](#source-wcag-target-aaa), [govuk-password-input](#source-govuk-password-input))
 
 ## Behavior
 
@@ -218,6 +231,32 @@ Feature: TextField
     Then the textbox "Price" is described by "€ Without cents."
     When I type "12" into the textbox "Price"
     Then the app's "value" is "12"
+
+  Scenario: The clear button empties the field and puts focus back
+    Given the TextField with:
+      """
+      { "props": { "id": "q", "label": "Search", "type": "search", "clearLabel": "Clear {label}", "value": "chairs" } }
+      """
+    When I click the button "Clear Search"
+    Then the app's "value" is ""
+    And the searchbox "Search" is focused
+    And there is no button named "Clear Search"
+
+  Scenario: The clear button appears once there is text
+    Given the TextField with:
+      """
+      { "props": { "id": "q", "label": "Search", "type": "search", "suffix": "in all notes", "clearLabel": "Clear {label}", "value": "" } }
+      """
+    Then there is no button named "Clear Search"
+    When I type "lamp" into the searchbox "Search"
+    Then there is a button named "Clear Search"
+
+  Scenario: A read-only field has no clear button
+    Given the TextField with:
+      """
+      { "props": { "id": "q", "label": "Search", "clearLabel": "Clear {label}", "value": "chairs", "readonly": true } }
+      """
+    Then there is no button named "Clear Search"
 ```
 
 ## Relations
@@ -227,9 +266,11 @@ Feature: TextField
 - pairs with [ErrorSummary](error-summary.md): Each link leads to a TextField whose error says the same words.
 - is used inside [FilterBar](filter-bar.md): Search, with a visible label.
 - is an alternative to [NumberField](number-field.md): TextField with inputmode=numeric for codes and long numbers.
+- is an alternative to [PasswordField](password-field.md): TextField for everything that is not a password.
 - pairs with [RangeSlider](range-slider.md): Number fields next to it for exact values.
 - is extended by [Select](select.md): Same frame, label, hint and error; a native select instead of an input.
 - pairs with [Button](button.md): The submit button sits below the last field, left aligned with it.
+- pairs with [CopyButton](copy-button.md): A CopyButton beside a read-only field copies its value.
 - pairs with [ToggleSwitch](toggle-switch.md): In settings: switches act at once, text fields often need Save; keep the two groups apart.
 - is constrained by [Date input](date-input.md): type=date with min and max.
 - is constrained by [Forms](forms.md): Errors after submit with text, aria-invalid and an optional shake; one-time codes with the right input attributes.
@@ -239,7 +280,7 @@ Feature: TextField
 - uses foundation [Radius](radius.md) via `--jn-radius-m`, `--jn-radius-s`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`
 - uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-2`, `--jn-space-3`
-- uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-text-m`, `--jn-text-s`
+- uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-text-m`, `--jn-text-s`, `--jn-text-l`
 
 ## Anatomy
 
@@ -250,6 +291,8 @@ Feature: TextField
 | `.jn-field__group` | Only with prefix or suffix: a row that holds the affixes and the control in one frame. |
 | `.jn-field__control` | <input> or <textarea>. Other attributes go here. |
 | `.jn-field__affix` | Prefix or suffix text (€, https://, kg), linked with aria-describedby. Text, never a control. |
+| `.jn-field__clear` | Only with clearLabel: a button at the end of the frame that empties the field; hidden while it is empty. |
+| `.jn-field__action` | A labelled button at the end of the frame, such as PasswordField's Show / Hide; styled like the clear button. |
 | `.jn-field__hint` | Help text, linked with aria-describedby. |
 | `.jn-field__error` | Error text, linked with aria-describedby; the control gets aria-invalid. |
 
@@ -265,14 +308,15 @@ Feature: TextField
 | `--jn-text-m` | `1rem` |
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
 | `--jn-radius-m` | `6px` |
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #0b1222, pencil #ffffff / #141518 |
 | `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
 | `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
 | `--jn-text-s` | `0.875rem` |
 | `--jn-motion-slow` | `400ms` |
 | `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
 | `--jn-radius-s` | `3px` |
-| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
+| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #131b2e, pencil #f5f5f6 / #1c1d21 |
+| `--jn-text-l` | `1.375rem` |
 
 ## Sources
 
@@ -283,3 +327,5 @@ Feature: TextField
 - <a id="source-webdev-sms-otp"></a>**webdev-sms-otp** (docs): [web.dev: SMS OTP form best practices](https://web.dev/articles/sms-otp-form)
 - <a id="source-govuk-text-input"></a>**govuk-text-input** (docs): [GOV.UK Design System: Text input (appropriately-sized inputs, fixed widths in characters, prefixes and suffixes, asking for numbers)](https://design-system.service.gov.uk/components/text-input/)
 - <a id="source-baymard-field-width"></a>**baymard-field-width** (article): [Baymard Institute: Form field usability, matching user expectations (field width as a hint to the expected input)](https://baymard.com/blog/form-field-usability-matching-user-expectations)
+- <a id="source-wcag-target-aaa"></a>**wcag-target-aaa** (standard): [WCAG 2.2 SC 2.5.5 Target Size (Enhanced), 44 by 44 CSS px](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html)
+- <a id="source-govuk-password-input"></a>**govuk-password-input** (docs): [GOV.UK Design System: Password input (Show / Hide button, announce the change, hide again on submit, autocomplete)](https://design-system.service.gov.uk/components/password-input/)

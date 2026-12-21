@@ -378,6 +378,12 @@
             "mdn-light-dark",
             "lead-ania-kubow"
           ]
+        },
+        {
+          "text": "Dark paper is a dark grey or a deep tint of the brand color (plain #121212, csv a navy near-black), never pure black; only the contrast theme uses black on purpose. Checked by tests/contrast.test.js.",
+          "sources": [
+            "material-dark-theme"
+          ]
         }
       ],
       "file": "registry/foundations/color.json",
@@ -562,6 +568,12 @@
           "text": "Icons next to a label are decorative: aria-hidden on the svg, the label names the action (NavRail keeps its labels).",
           "sources": [
             "wcag-non-text-content"
+          ]
+        },
+        {
+          "text": "An asymmetric glyph (play, send, a forward arrow) in an icon-only button is centered by eye, not by its box: jn-icon--optical moves it an eighth of its size toward its open side, mirrored right to left.",
+          "sources": [
+            "shestopalov-optical-alignment"
           ]
         }
       ],
@@ -1030,6 +1042,10 @@
             {
               "file": "surfaces.css",
               "reason": "masked edges, driven by scrolling, not by time"
+            },
+            {
+              "file": "components/activity-indicator.css",
+              "reason": "running dots, a loop"
             }
           ]
         },
@@ -1563,6 +1579,136 @@
         "leading-tight",
         "color-quiet",
         "radius-s"
+      ]
+    },
+    {
+      "id": "activity-indicator",
+      "kind": "component",
+      "name": "ActivityIndicator",
+      "status": "stable",
+      "state": "none",
+      "summary": "A small glyph for waiting, running, done or failed, each with its own shape and a name.",
+      "whenToUse": "The state of one item in a list row, a queue or a status line, where a StatusTag would be too wide.",
+      "whenNotToUse": "Progress of a known length (ProgressLine), a page that is loading (Skeleton), or a message the user must read (StatusMessage).",
+      "css": [
+        "components/activity-indicator.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-activity",
+          "role": "Wrapper; role=img named after the state unless a visible label is shown. jn-activity--neutral, --running, --ok or --failed."
+        },
+        {
+          "part": "jn-activity__glyph",
+          "role": "The SVG glyph: ring, three dots, check or cross. aria-hidden."
+        },
+        {
+          "part": "jn-activity__label",
+          "role": "Optional visible name beside the glyph."
+        }
+      ],
+      "attributes": "jn-activity",
+      "props": [
+        {
+          "name": "state",
+          "type": "\"neutral\" | \"running\" | \"ok\" | \"failed\"",
+          "default": "\"neutral\"",
+          "description": "The state, with StatusTag's names: waiting, running, done, failed."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Optional visible name; then the glyph is decoration and the text is read."
+        },
+        {
+          "name": "names",
+          "type": "{ neutral, running, ok, failed }",
+          "description": "Names read when no label is shown (ACTIVITY_NAMES by default: Waiting, Running, Done, Failed)."
+        }
+      ],
+      "states": [],
+      "a11y": [
+        "Never color alone: each state has its own shape (ring, dots, check, cross) and a name.",
+        "Without a visible label the glyph is role=img with the state's name; with one, the glyph is hidden and the text is read.",
+        "It does not announce changes. Say a change once with StatusMessage and set aria-busy on the region that is working.",
+        "Under prefers-reduced-motion the running dots stand still.",
+        "Sized in em like icons, drawn in currentColor, so it follows zoom and forced colors."
+      ],
+      "rules": [
+        {
+          "text": "Four states are enough to tell apart at text size; more glyphs than that need words instead.",
+          "sources": [
+            "wcag-use-of-color"
+          ]
+        },
+        {
+          "text": "A state change that matters is announced once through a status message, not by the glyph.",
+          "sources": [
+            "wcag-status-messages"
+          ]
+        },
+        {
+          "text": "Running is a still frame under reduced motion.",
+          "sources": [
+            "wcag-motion"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "alternative-to",
+          "target": "status-tag",
+          "note": "StatusTag when there is room for the word in a frame."
+        },
+        {
+          "type": "pairs-with",
+          "target": "list-row",
+          "note": "At the start or end of a row in a queue."
+        },
+        {
+          "type": "pairs-with",
+          "target": "status-message",
+          "note": "StatusMessage says the change once."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Running, named only",
+          "props": {
+            "state": "running"
+          },
+          "html": "<span class=\"jn-activity jn-activity--running\" role=\"img\" aria-label=\"Running\"><svg class=\"jn-activity__glyph\" viewBox=\"0 0 16 16\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M1.5 8a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0M6.5 8a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0M11.5 8a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0\"></path></svg></span>"
+        },
+        {
+          "name": "Done with a label",
+          "props": {
+            "state": "ok",
+            "label": "Transcribed"
+          },
+          "html": "<span class=\"jn-activity jn-activity--ok\"><svg class=\"jn-activity__glyph\" viewBox=\"0 0 16 16\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3 8.5l3.25 3.25l6.75 -7.5\"></path></svg><span class=\"jn-activity__label\">Transcribed</span></span>"
+        },
+        {
+          "name": "Failed in German",
+          "props": {
+            "state": "failed",
+            "names": {
+              "failed": "Fehlgeschlagen"
+            }
+          },
+          "html": "<span class=\"jn-activity jn-activity--failed\" role=\"img\" aria-label=\"Fehlgeschlagen\"><svg class=\"jn-activity__glyph\" viewBox=\"0 0 16 16\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 4l8 8M12 4l-8 8\"></path></svg></span>"
+        }
+      ],
+      "file": "registry/components/activity-indicator.json",
+      "tokens": [
+        "space-1",
+        "color-quiet",
+        "icon-size",
+        "icon-stroke-bold",
+        "text-s",
+        "color-ink",
+        "color-ok",
+        "color-error",
+        "motion-loop"
       ]
     },
     {
@@ -3694,6 +3840,7 @@
         "motion-ease",
         "radius-s",
         "color-soft",
+        "text-l",
         "color-edge",
         "color-raised",
         "size-line",
@@ -7408,6 +7555,184 @@
       ]
     },
     {
+      "id": "password-field",
+      "kind": "component",
+      "name": "PasswordField",
+      "status": "stable",
+      "state": "controlled",
+      "model": "value",
+      "summary": "A labelled password input with a Show / Hide button that reveals the password as plain text and back.",
+      "whenToUse": "Signing in and choosing a password.",
+      "whenNotToUse": "One-time codes (TextField with autocomplete=one-time-code) or other secrets that are pasted, not typed.",
+      "css": [
+        "components/text-field.css",
+        "components/password-field.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-password",
+          "role": "Wrapper, a jn-field. Carries data-texts when texts are overridden."
+        },
+        {
+          "part": "jn-field__label",
+          "role": "Visible <label> for the input."
+        },
+        {
+          "part": "jn-field__group",
+          "role": "The frame: input and toggle."
+        },
+        {
+          "part": "jn-password__input",
+          "role": "<input type=password> (text while shown), also jn-field__control. Other attributes go here."
+        },
+        {
+          "part": "jn-password__toggle",
+          "role": "Show / Hide button (also jn-field__action), named \"Show password\" or \"Hide password\"."
+        },
+        {
+          "part": "jn-sr",
+          "role": "Status that says \"Your password is visible\" or \"… hidden\" after a press."
+        },
+        {
+          "part": "jn-field__hint",
+          "role": "Help text, linked with aria-describedby."
+        },
+        {
+          "part": "jn-field__error",
+          "role": "Error text, linked with aria-describedby; the input gets aria-invalid."
+        }
+      ],
+      "attributes": "jn-password__input",
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Required. Ties label, hint, error and the toggle to the input."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Visible label, such as \"Password\" or \"New password\"."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "description": "Optional help below the field, such as the password rules."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "description": "Optional error. Says what to do, not only what is wrong."
+        },
+        {
+          "name": "autocomplete",
+          "type": "\"current-password\" | \"new-password\"",
+          "default": "\"current-password\"",
+          "description": "current-password to sign in, new-password when choosing one: password managers fill or suggest."
+        },
+        {
+          "name": "width",
+          "type": "\"xs\" | \"s\" | \"m\" | \"full\"",
+          "default": "\"full\"",
+          "description": "Width, as in TextField."
+        },
+        {
+          "name": "texts",
+          "type": "{ show, hide, showName, hideName, shown, hidden }",
+          "description": "Overrides the toggle's texts and the status (defaults in PASSWORD_TEXTS)."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "description": "The password. React: value + onChange, Vue: v-model, Svelte: bind:value. Jinja never writes it into the page."
+        }
+      ],
+      "events": [
+        {
+          "name": "toggle",
+          "description": "The password was shown (true) or hidden (false). React: onToggle, Vue: toggle, Svelte: ontoggle, vanilla: joinery:toggle."
+        }
+      ],
+      "states": [
+        "hover",
+        "focus-visible",
+        "aria-invalid"
+      ],
+      "a11y": [
+        "The toggle is a real button after the input in the tab order; its visible text and its name change together (Show / Show password, Hide / Hide password).",
+        "After a press a status says whether the password is visible, because the input itself does not announce the change.",
+        "The password is hidden again when the form is sent, so it is not left on screen or kept in the browser as plain text.",
+        "spellcheck and autocapitalize are off, so the password is not sent to a spell checker or changed by the phone."
+      ],
+      "rules": [
+        {
+          "text": "Offer a Show button on password fields; hide the password again when the form is submitted.",
+          "sources": [
+            "govuk-password-input"
+          ]
+        },
+        {
+          "text": "Set autocomplete to current-password when signing in and new-password when choosing one, so password managers can fill or suggest.",
+          "sources": [
+            "whatwg-autofill"
+          ]
+        },
+        {
+          "text": "Never block pasting into a password field: it breaks password managers.",
+          "sources": [
+            "govuk-password-input"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "alternative-to",
+          "target": "text-field",
+          "note": "TextField for everything that is not a password."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Sign in",
+          "props": {
+            "id": "password",
+            "label": "Password"
+          },
+          "html": "<div class=\"jn-field jn-password\"><label class=\"jn-field__label\" for=\"password\">Password</label><div class=\"jn-field__group\"><input type=\"password\" id=\"password\" class=\"jn-field__control jn-password__input\" autoComplete=\"current-password\" spellCheck=\"false\" autoCapitalize=\"none\"/><button type=\"button\" class=\"jn-field__action jn-password__toggle\" aria-controls=\"password\" aria-label=\"Show password\"><span>Show</span><span aria-hidden=\"true\">Hide</span></button></div><span class=\"jn-sr\" role=\"status\"></span></div>"
+        },
+        {
+          "name": "New password with rules",
+          "props": {
+            "id": "new-password",
+            "label": "New password",
+            "autocomplete": "new-password",
+            "hint": "At least 12 characters."
+          },
+          "html": "<div class=\"jn-field jn-password\"><label class=\"jn-field__label\" for=\"new-password\">New password</label><div class=\"jn-field__group\"><input type=\"password\" id=\"new-password\" class=\"jn-field__control jn-password__input\" autoComplete=\"new-password\" spellCheck=\"false\" autoCapitalize=\"none\" aria-describedby=\"new-password-hint\"/><button type=\"button\" class=\"jn-field__action jn-password__toggle\" aria-controls=\"new-password\" aria-label=\"Show password\"><span>Show</span><span aria-hidden=\"true\">Hide</span></button></div><span class=\"jn-sr\" role=\"status\"></span><p class=\"jn-field__hint\" id=\"new-password-hint\">At least 12 characters.</p></div>"
+        }
+      ],
+      "file": "registry/components/password-field.json",
+      "tokens": [
+        "space-1",
+        "weight-bold",
+        "size-target",
+        "space-2",
+        "space-3",
+        "text-m",
+        "color-quiet",
+        "radius-m",
+        "color-paper",
+        "color-ink",
+        "color-error",
+        "text-s",
+        "motion-slow",
+        "motion-ease",
+        "radius-s",
+        "color-soft",
+        "text-l"
+      ]
+    },
+    {
       "id": "popover",
       "kind": "component",
       "name": "Popover",
@@ -8369,6 +8694,7 @@
         "motion-ease",
         "radius-s",
         "color-soft",
+        "text-l",
         "space-4"
       ]
     },
@@ -9576,6 +9902,14 @@
           "role": "Prefix or suffix text (€, https://, kg), linked with aria-describedby. Text, never a control."
         },
         {
+          "part": "jn-field__clear",
+          "role": "Only with clearLabel: a button at the end of the frame that empties the field; hidden while it is empty."
+        },
+        {
+          "part": "jn-field__action",
+          "role": "A labelled button at the end of the frame, such as PasswordField's Show / Hide; styled like the clear button."
+        },
+        {
           "part": "jn-field__hint",
           "role": "Help text, linked with aria-describedby."
         },
@@ -9629,6 +9963,11 @@
           "description": "Optional text in the frame after the input, such as \"kg\" or \"%\". Read with the input as its description. Not with multiline."
         },
         {
+          "name": "clearLabel",
+          "type": "string",
+          "description": "Optional name of a clear button in the frame, such as \"Clear {label}\" ({label} is replaced). Shown while there is text; empties the field as typing would and puts focus back. Not with multiline."
+        },
+        {
           "name": "value",
           "type": "string",
           "description": "React: value + onChange, Vue: v-model, Svelte: bind:value."
@@ -9644,7 +9983,8 @@
         "Hint and error are read with the control via aria-describedby.",
         "Font size at least 16px.",
         "type=\"color\" shows the native picker as a swatch exactly as high as a text field, so fields in a row line up.",
-        "A prefix or suffix is read after the label as the input's description, so \"Price\" is heard with \"€\"."
+        "A prefix or suffix is read after the label as the input's description, so \"Price\" is heard with \"€\".",
+        "The clear button is a real button after the input in the tab order, named from the field (\"Clear Search\"); clearing puts focus back in the input."
       ],
       "rules": [
         {
@@ -9689,6 +10029,13 @@
           "sources": [
             "govuk-text-input"
           ]
+        },
+        {
+          "text": "An action inside a field (clear, show password) is a real button with a name, in the tab order after the input and at least the target size; it never replaces the label. To copy a value, put a CopyButton beside a read-only field.",
+          "sources": [
+            "wcag-target-aaa",
+            "govuk-password-input"
+          ]
         }
       ],
       "relations": [
@@ -9696,6 +10043,11 @@
           "type": "pairs-with",
           "target": "button",
           "note": "The submit button sits below the last field, left aligned with it."
+        },
+        {
+          "type": "pairs-with",
+          "target": "copy-button",
+          "note": "A CopyButton beside a read-only field copies its value."
         }
       ],
       "examples": [
@@ -9717,7 +10069,7 @@
             "type": "email",
             "error": "Enter an address with an @."
           },
-          "html": "<div class=\"jn-field\"><label class=\"jn-field__label\" for=\"email\">Email</label><input type=\"email\" id=\"email\" class=\"jn-field__control\" aria-describedby=\"email-error\" aria-invalid=\"true\"><p class=\"jn-field__error\" id=\"email-error\">Enter an address with an @.</p></div>"
+          "html": "<div class=\"jn-field\"><label class=\"jn-field__label\" for=\"email\">Email</label><input type=\"email\" id=\"email\" class=\"jn-field__control\" aria-describedby=\"email-error\" aria-invalid=\"true\"/><p class=\"jn-field__error\" id=\"email-error\">Enter an address with an @.</p></div>"
         },
         {
           "name": "One-time code",
@@ -9727,7 +10079,7 @@
             "autocomplete": "one-time-code",
             "inputmode": "numeric"
           },
-          "html": "<div class=\"jn-field\"><label class=\"jn-field__label\" for=\"otp\">Code from the SMS</label><input autocomplete=\"one-time-code\" inputmode=\"numeric\" id=\"otp\" class=\"jn-field__control\"></div>"
+          "html": "<div class=\"jn-field\"><label class=\"jn-field__label\" for=\"otp\">Code from the SMS</label><input autocomplete=\"one-time-code\" inputmode=\"numeric\" id=\"otp\" class=\"jn-field__control\"/></div>"
         },
         {
           "name": "Date with a range",
@@ -9784,6 +10136,17 @@
             "hint": "Rounded to one decimal."
           },
           "html": "<div class=\"jn-field jn-field--xs\"><label class=\"jn-field__label\" for=\"weight\">Weight</label><div class=\"jn-field__group\"><input inputmode=\"decimal\" id=\"weight\" class=\"jn-field__control\" aria-describedby=\"weight-suffix weight-hint\"/><span class=\"jn-field__affix\" id=\"weight-suffix\">kg</span></div><p class=\"jn-field__hint\" id=\"weight-hint\">Rounded to one decimal.</p></div>"
+        },
+        {
+          "name": "Search with a clear button",
+          "props": {
+            "id": "q",
+            "label": "Search",
+            "type": "search",
+            "clearLabel": "Clear {label}",
+            "value": "chairs"
+          },
+          "html": "<div class=\"jn-field\"><label class=\"jn-field__label\" for=\"q\">Search</label><div class=\"jn-field__group\"><input type=\"search\" id=\"q\" class=\"jn-field__control\" value=\"chairs\"/><button type=\"button\" class=\"jn-field__clear\" aria-controls=\"q\" aria-label=\"Clear Search\"><span aria-hidden=\"true\">×</span></button></div></div>"
         }
       ],
       "file": "registry/components/text-field.json",
@@ -9803,7 +10166,8 @@
         "motion-slow",
         "motion-ease",
         "radius-s",
-        "color-soft"
+        "color-soft",
+        "text-l"
       ]
     },
     {
@@ -10189,6 +10553,159 @@
         "color-marker-text",
         "size-border",
         "color-quiet"
+      ]
+    },
+    {
+      "id": "toast-stack",
+      "kind": "component",
+      "name": "ToastStack",
+      "status": "stable",
+      "state": "controlled",
+      "summary": "Several short confirmations at once: at most three shown, the rest waiting, each with its own countdown.",
+      "whenToUse": "Confirmations that can pile up quickly (\"Saved\", \"Copied\", \"Moved to archive\") from several actions in a row.",
+      "whenNotToUse": "Errors or anything the user must act on (StatusMessage or the field's error), or a single confirmation (Toast).",
+      "css": [
+        "components/undo-toast.css",
+        "components/toast.css",
+        "components/toast-stack.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-toasts",
+          "role": "The live region (role=status, also jn-toast jn-toast--plain), always rendered and fixed low in the middle."
+        },
+        {
+          "part": "jn-toast__box",
+          "role": "One toast, with data-id; hidden while it waits."
+        },
+        {
+          "part": "jn-toast__message",
+          "role": "The confirmation text."
+        }
+      ],
+      "attributes": "jn-toasts",
+      "props": [
+        {
+          "name": "toasts",
+          "type": "{ id, message }[]",
+          "default": "[]",
+          "description": "The app's list, oldest first. React: toasts + onExpire, Vue: toasts + expire, Svelte: toasts + onexpire."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "default": "3",
+          "description": "How many show at once; later ones wait."
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "default": "4000",
+          "description": "Milliseconds each toast stays once shown, paused while the pointer or focus is on it."
+        }
+      ],
+      "events": [
+        {
+          "name": "expire",
+          "description": "A toast's time is up; carries its id. Take it out of toasts. React: onExpire, Vue: expire, Svelte: onexpire, vanilla: joinery:expire (enhance.js removes it itself). In the frameworks the toast stays until the app takes it out of toasts."
+        }
+      ],
+      "states": [],
+      "a11y": [
+        "One live region for all toasts, with aria-atomic=false and aria-relevant=additions: each toast is announced once, when it appears, and the others are not read again.",
+        "Each countdown stops while the pointer rests on its toast, while focus is in it and while the page is hidden.",
+        "Waiting toasts are hidden, so they are not read before they show.",
+        "Toasts already in the page when it loads are not announced, since live regions only speak changes: add them after load."
+      ],
+      "rules": [
+        {
+          "text": "A status message is announced without moving focus.",
+          "sources": [
+            "wcag-status-messages"
+          ]
+        },
+        {
+          "text": "What disappears on a timer holds nothing the user needs to act on, and its time can be held by resting on it.",
+          "sources": [
+            "wcag-timing"
+          ]
+        },
+        {
+          "text": "At most three toasts at once: more covers the content behind them and is not read anyway. Own assessment; the count is set with max.",
+          "sources": []
+        }
+      ],
+      "relations": [
+        {
+          "type": "alternative-to",
+          "target": "toast",
+          "note": "Toast for a single confirmation."
+        },
+        {
+          "type": "alternative-to",
+          "target": "status-message",
+          "note": "StatusMessage for errors and anything that must stay."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Two confirmations",
+          "props": {
+            "toasts": [
+              {
+                "id": "1",
+                "message": "Saved"
+              },
+              {
+                "id": "2",
+                "message": "Copied"
+              }
+            ]
+          },
+          "html": "<div class=\"jn-toast jn-toast--plain jn-toasts\" role=\"status\" aria-atomic=\"false\" aria-relevant=\"additions\" data-duration=\"4000\" data-max=\"3\"><div class=\"jn-toast__box\" data-id=\"1\"><p class=\"jn-toast__message\">Saved</p></div><div class=\"jn-toast__box\" data-id=\"2\"><p class=\"jn-toast__message\">Copied</p></div></div>"
+        },
+        {
+          "name": "Four, one waiting",
+          "props": {
+            "toasts": [
+              {
+                "id": "a",
+                "message": "Moved to archive"
+              },
+              {
+                "id": "b",
+                "message": "Moved to archive"
+              },
+              {
+                "id": "c",
+                "message": "Moved to archive"
+              },
+              {
+                "id": "d",
+                "message": "Moved to archive"
+              }
+            ]
+          },
+          "html": "<div class=\"jn-toast jn-toast--plain jn-toasts\" role=\"status\" aria-atomic=\"false\" aria-relevant=\"additions\" data-duration=\"4000\" data-max=\"3\"><div class=\"jn-toast__box\" data-id=\"a\"><p class=\"jn-toast__message\">Moved to archive</p></div><div class=\"jn-toast__box\" data-id=\"b\"><p class=\"jn-toast__message\">Moved to archive</p></div><div class=\"jn-toast__box\" data-id=\"c\"><p class=\"jn-toast__message\">Moved to archive</p></div><div class=\"jn-toast__box\" data-id=\"d\" hidden=\"\"><p class=\"jn-toast__message\">Moved to archive</p></div></div>"
+        }
+      ],
+      "file": "registry/components/toast-stack.json",
+      "tokens": [
+        "space-4",
+        "space-3",
+        "space-1",
+        "radius-l",
+        "color-ink",
+        "color-paper",
+        "shadow-raised",
+        "motion-fast",
+        "motion-ease",
+        "motion-slow",
+        "size-target",
+        "weight-bold",
+        "radius-m",
+        "focus-width",
+        "space-2"
       ]
     },
     {
@@ -11962,6 +12479,118 @@
       "declared": false
     },
     {
+      "from": "activity-indicator",
+      "to": "status-tag",
+      "type": "alternative-to",
+      "note": "StatusTag when there is room for the word in a frame.",
+      "declared": true
+    },
+    {
+      "from": "status-tag",
+      "to": "activity-indicator",
+      "type": "alternative-to",
+      "note": "StatusTag when there is room for the word in a frame.",
+      "declared": false
+    },
+    {
+      "from": "activity-indicator",
+      "to": "list-row",
+      "type": "pairs-with",
+      "note": "At the start or end of a row in a queue.",
+      "declared": true
+    },
+    {
+      "from": "list-row",
+      "to": "activity-indicator",
+      "type": "pairs-with",
+      "note": "At the start or end of a row in a queue.",
+      "declared": false
+    },
+    {
+      "from": "activity-indicator",
+      "to": "status-message",
+      "type": "pairs-with",
+      "note": "StatusMessage says the change once.",
+      "declared": true
+    },
+    {
+      "from": "status-message",
+      "to": "activity-indicator",
+      "type": "pairs-with",
+      "note": "StatusMessage says the change once.",
+      "declared": false
+    },
+    {
+      "from": "activity-indicator",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "activity-indicator",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "activity-indicator",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-quiet, color-ink, color-ok, color-error",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "activity-indicator",
+      "type": "used-by",
+      "note": "color-quiet, color-ink, color-ok, color-error",
+      "declared": false
+    },
+    {
+      "from": "activity-indicator",
+      "to": "motion",
+      "type": "uses-foundation",
+      "note": "motion-loop",
+      "declared": false
+    },
+    {
+      "from": "motion",
+      "to": "activity-indicator",
+      "type": "used-by",
+      "note": "motion-loop",
+      "declared": false
+    },
+    {
+      "from": "activity-indicator",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-1",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "activity-indicator",
+      "type": "used-by",
+      "note": "space-1",
+      "declared": false
+    },
+    {
+      "from": "activity-indicator",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "text-s",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "activity-indicator",
+      "type": "used-by",
+      "note": "text-s",
+      "declared": false
+    },
+    {
       "from": "app-bar",
       "to": "skip-link",
       "type": "contains",
@@ -13295,14 +13924,14 @@
       "from": "combobox",
       "to": "typography",
       "type": "uses-foundation",
-      "note": "weight-bold, text-m, text-s, leading-tight",
+      "note": "weight-bold, text-m, text-s, text-l, leading-tight",
       "declared": false
     },
     {
       "from": "typography",
       "to": "combobox",
       "type": "used-by",
-      "note": "weight-bold, text-m, text-s, leading-tight",
+      "note": "weight-bold, text-m, text-s, text-l, leading-tight",
       "declared": false
     },
     {
@@ -15882,6 +16511,118 @@
       "declared": false
     },
     {
+      "from": "password-field",
+      "to": "text-field",
+      "type": "alternative-to",
+      "note": "TextField for everything that is not a password.",
+      "declared": true
+    },
+    {
+      "from": "text-field",
+      "to": "password-field",
+      "type": "alternative-to",
+      "note": "TextField for everything that is not a password.",
+      "declared": false
+    },
+    {
+      "from": "password-field",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "password-field",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "password-field",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-quiet, color-paper, color-ink, color-error, color-soft",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "password-field",
+      "type": "used-by",
+      "note": "color-quiet, color-paper, color-ink, color-error, color-soft",
+      "declared": false
+    },
+    {
+      "from": "password-field",
+      "to": "motion",
+      "type": "uses-foundation",
+      "note": "motion-slow, motion-ease",
+      "declared": false
+    },
+    {
+      "from": "motion",
+      "to": "password-field",
+      "type": "used-by",
+      "note": "motion-slow, motion-ease",
+      "declared": false
+    },
+    {
+      "from": "password-field",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-m, radius-s",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "password-field",
+      "type": "used-by",
+      "note": "radius-m, radius-s",
+      "declared": false
+    },
+    {
+      "from": "password-field",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-target",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "password-field",
+      "type": "used-by",
+      "note": "size-target",
+      "declared": false
+    },
+    {
+      "from": "password-field",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-1, space-2, space-3",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "password-field",
+      "type": "used-by",
+      "note": "space-1, space-2, space-3",
+      "declared": false
+    },
+    {
+      "from": "password-field",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "weight-bold, text-m, text-s, text-l",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "password-field",
+      "type": "used-by",
+      "note": "weight-bold, text-m, text-s, text-l",
+      "declared": false
+    },
+    {
       "from": "popover",
       "to": "button",
       "type": "contains",
@@ -16557,14 +17298,14 @@
       "from": "select",
       "to": "typography",
       "type": "uses-foundation",
-      "note": "weight-bold, text-m, text-s",
+      "note": "weight-bold, text-m, text-s, text-l",
       "declared": false
     },
     {
       "from": "typography",
       "to": "select",
       "type": "used-by",
-      "note": "weight-bold, text-m, text-s",
+      "note": "weight-bold, text-m, text-s, text-l",
       "declared": false
     },
     {
@@ -17353,6 +18094,20 @@
     },
     {
       "from": "text-field",
+      "to": "copy-button",
+      "type": "pairs-with",
+      "note": "A CopyButton beside a read-only field copies its value.",
+      "declared": true
+    },
+    {
+      "from": "copy-button",
+      "to": "text-field",
+      "type": "pairs-with",
+      "note": "A CopyButton beside a read-only field copies its value.",
+      "declared": false
+    },
+    {
+      "from": "text-field",
       "to": "base",
       "type": "uses-foundation",
       "note": "",
@@ -17439,14 +18194,14 @@
       "from": "text-field",
       "to": "typography",
       "type": "uses-foundation",
-      "note": "weight-bold, text-m, text-s",
+      "note": "weight-bold, text-m, text-s, text-l",
       "declared": false
     },
     {
       "from": "typography",
       "to": "text-field",
       "type": "used-by",
-      "note": "weight-bold, text-m, text-s",
+      "note": "weight-bold, text-m, text-s, text-l",
       "declared": false
     },
     {
@@ -17601,6 +18356,146 @@
       "to": "timeline",
       "type": "used-by",
       "note": "text-s, weight-bold",
+      "declared": false
+    },
+    {
+      "from": "toast-stack",
+      "to": "toast",
+      "type": "alternative-to",
+      "note": "Toast for a single confirmation.",
+      "declared": true
+    },
+    {
+      "from": "toast",
+      "to": "toast-stack",
+      "type": "alternative-to",
+      "note": "Toast for a single confirmation.",
+      "declared": false
+    },
+    {
+      "from": "toast-stack",
+      "to": "status-message",
+      "type": "alternative-to",
+      "note": "StatusMessage for errors and anything that must stay.",
+      "declared": true
+    },
+    {
+      "from": "status-message",
+      "to": "toast-stack",
+      "type": "alternative-to",
+      "note": "StatusMessage for errors and anything that must stay.",
+      "declared": false
+    },
+    {
+      "from": "toast-stack",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "toast-stack",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "toast-stack",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-ink, color-paper",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "toast-stack",
+      "type": "used-by",
+      "note": "color-ink, color-paper",
+      "declared": false
+    },
+    {
+      "from": "toast-stack",
+      "to": "focus",
+      "type": "uses-foundation",
+      "note": "focus-width",
+      "declared": false
+    },
+    {
+      "from": "focus",
+      "to": "toast-stack",
+      "type": "used-by",
+      "note": "focus-width",
+      "declared": false
+    },
+    {
+      "from": "toast-stack",
+      "to": "motion",
+      "type": "uses-foundation",
+      "note": "motion-fast, motion-ease, motion-slow",
+      "declared": false
+    },
+    {
+      "from": "motion",
+      "to": "toast-stack",
+      "type": "used-by",
+      "note": "motion-fast, motion-ease, motion-slow",
+      "declared": false
+    },
+    {
+      "from": "toast-stack",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-l, radius-m",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "toast-stack",
+      "type": "used-by",
+      "note": "radius-l, radius-m",
+      "declared": false
+    },
+    {
+      "from": "toast-stack",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-target",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "toast-stack",
+      "type": "used-by",
+      "note": "size-target",
+      "declared": false
+    },
+    {
+      "from": "toast-stack",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-4, space-3, space-1, space-2",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "toast-stack",
+      "type": "used-by",
+      "note": "space-4, space-3, space-1, space-2",
+      "declared": false
+    },
+    {
+      "from": "toast-stack",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "weight-bold",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "toast-stack",
+      "type": "used-by",
+      "note": "weight-bold",
       "declared": false
     },
     {
@@ -18563,7 +19458,7 @@
         ],
         "csv": [
           "#ffffff",
-          "#000000"
+          "#0b1222"
         ],
         "pencil": [
           "#ffffff",
@@ -18647,7 +19542,7 @@
         ],
         "csv": [
           "#e5e5e5",
-          "#2b2b2b"
+          "#2c3650"
         ],
         "pencil": [
           "#e1e2e5",
@@ -18703,7 +19598,7 @@
         ],
         "csv": [
           "#f2f2f2",
-          "#111111"
+          "#131b2e"
         ],
         "pencil": [
           "#f5f5f6",
@@ -18731,7 +19626,7 @@
         ],
         "csv": [
           "#ffffff",
-          "#1f1f1f"
+          "#1b2439"
         ],
         "pencil": [
           "#ffffff",
@@ -20376,6 +21271,21 @@
       "kind": "docs",
       "title": "MDN: scrollbar-gutter (reserve space for the scrollbar to avoid layout shifts)",
       "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/scrollbar-gutter"
+    },
+    "govuk-password-input": {
+      "kind": "docs",
+      "title": "GOV.UK Design System: Password input (Show / Hide button, announce the change, hide again on submit, autocomplete)",
+      "url": "https://design-system.service.gov.uk/components/password-input/"
+    },
+    "whatwg-autofill": {
+      "kind": "standard",
+      "title": "HTML Standard: Autofill (autocomplete tokens such as current-password and new-password)",
+      "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofill"
+    },
+    "shestopalov-optical-alignment": {
+      "kind": "article",
+      "title": "Slava Shestopalov: Eyeballing, or Optical Alignment in Design (RingCentral UX; the play triangle moved toward its point)",
+      "url": "https://medium.com/ringcentral-ux/eyeballing-or-optical-alignment-in-design-4ef5ab2d326f"
     }
   }
 }

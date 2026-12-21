@@ -20,7 +20,7 @@ A 3px ink outline on :focus-visible, everywhere, never removed.
 
 ## Relations
 
-- used by [BottomBar](bottom-bar.md), [Card](card.md), [CodeBlock](code-block.md), [CommandMenu](command-menu.md), [FileUpload](file-upload.md), [Menu](menu.md), [RangeSlider](range-slider.md), [Toast](toast.md), [UndoToast](undo-toast.md)
+- used by [BottomBar](bottom-bar.md), [Card](card.md), [CodeBlock](code-block.md), [CommandMenu](command-menu.md), [FileUpload](file-upload.md), [Menu](menu.md), [RangeSlider](range-slider.md), [ToastStack](toast-stack.md), [Toast](toast.md), [UndoToast](undo-toast.md)
 
 ## Tokens
 

@@ -99,6 +99,7 @@ Feature: StatusTag
 ## Relations
 
 - is constrained by [Anti-patterns](anti-patterns.md): The only tag in joinery: for a changing state, in normal case.
+- is an alternative to [ActivityIndicator](activity-indicator.md): StatusTag when there is room for the word in a frame.
 - is an alternative to [Badge](badge.md): StatusTag names a state that changes; Badge counts things.
 - is used inside [FileUpload](file-upload.md): The file's state as a word.
 - is used inside [ListRow](list-row.md): Same classes as StatusTag for the state.
@@ -126,7 +127,7 @@ Feature: StatusTag
 | `--jn-text-s` | `0.875rem` |
 | `--jn-weight-bold` | `700` |
 | `--jn-leading-body` | `1.55` |
-| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2b2b2b, pencil #e1e2e5 / #33363c |
+| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2c3650, pencil #e1e2e5 / #33363c |
 | `--jn-radius-s` | `3px` |
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
 | `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |

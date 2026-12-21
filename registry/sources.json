@@ -1068,5 +1068,20 @@
     "kind": "docs",
     "title": "MDN: scrollbar-gutter (reserve space for the scrollbar to avoid layout shifts)",
     "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/scrollbar-gutter"
+  },
+  "govuk-password-input": {
+    "kind": "docs",
+    "title": "GOV.UK Design System: Password input (Show / Hide button, announce the change, hide again on submit, autocomplete)",
+    "url": "https://design-system.service.gov.uk/components/password-input/"
+  },
+  "whatwg-autofill": {
+    "kind": "standard",
+    "title": "HTML Standard: Autofill (autocomplete tokens such as current-password and new-password)",
+    "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofill"
+  },
+  "shestopalov-optical-alignment": {
+    "kind": "article",
+    "title": "Slava Shestopalov: Eyeballing, or Optical Alignment in Design (RingCentral UX; the play triangle moved toward its point)",
+    "url": "https://medium.com/ringcentral-ux/eyeballing-or-optical-alignment-in-design-4ef5ab2d326f"
   }
 }

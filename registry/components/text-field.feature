@@ -57,3 +57,29 @@ Feature: TextField
     Then the textbox "Price" is described by "€ Without cents."
     When I type "12" into the textbox "Price"
     Then the app's "value" is "12"
+
+  Scenario: The clear button empties the field and puts focus back
+    Given the TextField with:
+      """
+      { "props": { "id": "q", "label": "Search", "type": "search", "clearLabel": "Clear {label}", "value": "chairs" } }
+      """
+    When I click the button "Clear Search"
+    Then the app's "value" is ""
+    And the searchbox "Search" is focused
+    And there is no button named "Clear Search"
+
+  Scenario: The clear button appears once there is text
+    Given the TextField with:
+      """
+      { "props": { "id": "q", "label": "Search", "type": "search", "suffix": "in all notes", "clearLabel": "Clear {label}", "value": "" } }
+      """
+    Then there is no button named "Clear Search"
+    When I type "lamp" into the searchbox "Search"
+    Then there is a button named "Clear Search"
+
+  Scenario: A read-only field has no clear button
+    Given the TextField with:
+      """
+      { "props": { "id": "q", "label": "Search", "clearLabel": "Clear {label}", "value": "chairs", "readonly": true } }
+      """
+    Then there is no button named "Clear Search"

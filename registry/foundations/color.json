@@ -1,12 +1,49 @@
 {
-  "id": "color", "kind": "foundation", "name": "Color",
+  "id": "color",
+  "kind": "foundation",
+  "name": "Color",
   "summary": "Five built-in themes (plain, blue, contrast, csv, pencil) and your own, each with a light and a dark side. The page stays white or neutral dark; color is spent on meaning, not decoration.",
-  "tokenGroups": ["color"],
+  "tokenGroups": [
+    "color"
+  ],
   "rules": [
-    { "text": "One accent, and it means one thing. In plain it is the yellow marker; nothing else is yellow.", "sources": ["unsaid-ui", "impeccable"] },
-    { "text": "No tinted page backgrounds (no beige, no sage, no cream). Paper is #fff or #121212.", "sources": ["unsaid-ui"] },
-    { "text": "Text colors reach 4.5:1 against paper and soft; tests/contrast.test.js checks every pair in both themes and both schemes.", "sources": ["wcag-contrast"] },
-    { "text": "Color is never the only signal: a state also has a word, an edge or a shape.", "sources": ["wcag-use-of-color"] },
-    { "text": "Light and dark come from light-dark() and color-scheme, so one token holds both values.", "sources": ["mdn-light-dark", "lead-ania-kubow"] }
+    {
+      "text": "One accent, and it means one thing. In plain it is the yellow marker; nothing else is yellow.",
+      "sources": [
+        "unsaid-ui",
+        "impeccable"
+      ]
+    },
+    {
+      "text": "No tinted page backgrounds (no beige, no sage, no cream). Paper is #fff or #121212.",
+      "sources": [
+        "unsaid-ui"
+      ]
+    },
+    {
+      "text": "Text colors reach 4.5:1 against paper and soft; tests/contrast.test.js checks every pair in both themes and both schemes.",
+      "sources": [
+        "wcag-contrast"
+      ]
+    },
+    {
+      "text": "Color is never the only signal: a state also has a word, an edge or a shape.",
+      "sources": [
+        "wcag-use-of-color"
+      ]
+    },
+    {
+      "text": "Light and dark come from light-dark() and color-scheme, so one token holds both values.",
+      "sources": [
+        "mdn-light-dark",
+        "lead-ania-kubow"
+      ]
+    },
+    {
+      "text": "Dark paper is a dark grey or a deep tint of the brand color (plain #121212, csv a navy near-black), never pure black; only the contrast theme uses black on purpose. Checked by tests/contrast.test.js.",
+      "sources": [
+        "material-dark-theme"
+      ]
+    }
   ]
 }

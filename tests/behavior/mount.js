@@ -14,6 +14,12 @@ import { jinjaKey } from "./jinja-key.js";
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
 // Events that end a dialog or toast (cancel, run, undo, expire) close it, like an app would; the rest are only recorded.
+// A ToastStack's expire carries an id: the app takes that toast out of its list.
+export const ended = (state, id) => ({
+  ...state,
+  ...("open" in state ? { open: false } : {}),
+  ...(id !== undefined && Array.isArray(state.toasts) ? { toasts: state.toasts.filter(t => t.id !== id) } : {}),
+});
 // Values: a command or file id, or the names of added files joined with ", ".
 export const decisions = (record, close) => ({
   onCancel: () => { close(); record("cancel"); },
@@ -23,7 +29,7 @@ export const decisions = (record, close) => ({
   onRemove: id => record("remove", id),
   onMore: () => record("more"),
   onUndo: () => { close(); record("undo"); },
-  onExpire: () => { close(); record("expire"); },
+  onExpire: id => { close(id); record("expire", id); },
   onDecide: ids => record("decide", ids.join(", ")),
   onCopy: value => record("copy", value),
   onClear: () => record("clear"),
@@ -57,7 +63,7 @@ function mountReact(name, { props, text, child }, record, target) {
         record("change", value);
       },
       onClose: () => { setState(s => ({ ...s, open: false })); record("close"); },
-      ...decisions(record, () => setState(s => ({ ...s, open: false }))),
+      ...decisions(record, id => setState(s => ended(s, id))),
     }, child ? createElement(child.tag, childAttrs(child), child.text) : text);
   }
   const root = createRoot(target);
@@ -83,7 +89,7 @@ function mountVue(name, { props, text, child }, record, target) {
         onConfirm: () => { if ("open" in state) state.open = false; record("confirm"); },
         "onUpdate:modelValue": value => { state[modelKey(state)] = value; record("change", value); },
         onClose: () => { state.open = false; record("close"); },
-        ...decisions(record, () => { state.open = false; }),
+        ...decisions(record, id => { Object.assign(state, ended(state, id)); }),
         // Components that emit a plain "change" (Pagination) rather than v-model.
         ...([].concat(Vue[name].emits ?? []).includes("change") ? { onChange: value => record("change", value) } : {}),
       }, child ? { default: () => h(child.tag, childAttrs(child), child.text) } : text ? { default: () => text } : undefined);
@@ -110,7 +116,7 @@ function mountJinja(name, example, record, target) {
     if (type === "add") value = value.map(f => f.name).join(", ");
     if (type === "decide") value = value.join(", ");
     if (type === "change") state[modelKey(state)] = value;
-    if (["confirm", "cancel", "run", "undo", "expire"].includes(type) && "open" in state) state.open = false;
+    if (["confirm", "cancel", "run", "undo", "expire"].includes(type)) Object.assign(state, ended(state, type === "expire" ? value : undefined));
     if (type === "close") state.open = false;
     record(type, value);
   }]);

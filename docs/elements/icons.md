@@ -12,6 +12,7 @@ Stroke icons sized in em, with a stroke width matched to the text next to them. 
 - One stroke width across the set; vector-effect: non-scaling-stroke keeps it in px whatever the viewBox. ([lucide-stroke](#source-lucide-stroke), [mdn-vector-effect](#source-mdn-vector-effect))
 - Icons are sized in em (--jn-icon-size, 1.25em) so they grow with the text when it is zoomed or enlarged. ([wcag-resize-text](#source-wcag-resize-text))
 - Icons next to a label are decorative: aria-hidden on the svg, the label names the action (NavRail keeps its labels). ([wcag-non-text-content](#source-wcag-non-text-content))
+- An asymmetric glyph (play, send, a forward arrow) in an icon-only button is centered by eye, not by its box: jn-icon--optical moves it an eighth of its size toward its open side, mirrored right to left. ([shestopalov-optical-alignment](#source-shestopalov-optical-alignment))
 
 ## Relations
 
@@ -32,3 +33,4 @@ Stroke icons sized in em, with a stroke width matched to the text next to them. 
 - <a id="source-mdn-vector-effect"></a>**mdn-vector-effect** (docs): [MDN: vector-effect (non-scaling-stroke)](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/vector-effect)
 - <a id="source-wcag-resize-text"></a>**wcag-resize-text** (standard): [WCAG 2.2, 1.4.4 Resize Text (AA)](https://www.w3.org/TR/WCAG22/#resize-text)
 - <a id="source-wcag-non-text-content"></a>**wcag-non-text-content** (standard): [WCAG 2.2 SC 1.1.1 Non-text Content](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html)
+- <a id="source-shestopalov-optical-alignment"></a>**shestopalov-optical-alignment** (article): [Slava Shestopalov: Eyeballing, or Optical Alignment in Design (RingCentral UX; the play triangle moved toward its point)](https://medium.com/ringcentral-ux/eyeballing-or-optical-alignment-in-design-4ef5ab2d326f)

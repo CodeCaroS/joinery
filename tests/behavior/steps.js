@@ -277,6 +277,26 @@ export const steps = [
   }],
   [/^I note the width of the (\w+) "(.+)"$/, async (w, role, name) => { w.width = Math.round(el(w, role, name).getBoundingClientRect().width); }],
   [/^there is an? (\w+) named "(.+)"$/, async (w, role, name) => { await expect.element(byRole(w, role, name)).toBeInTheDocument(); }],
+  // PasswordField: the input behind the label shows the text (type=text) or dots (type=password).
+  [/^the field "(.+)" (shows|hides) what is typed$/, async (w, label, how) => {
+    const input = () => document.getElementById(w.mounted.target.querySelector(`label`)?.htmlFor);
+    await expect.poll(() => input()?.type).toBe(how === "shows" ? "text" : "password");
+  }],
+  // Puts the component into a form and sends it; the page does not navigate.
+  [/^the form around it is sent$/, async w => {
+    const form = document.createElement("form");
+    form.addEventListener("submit", event => event.preventDefault());
+    w.mounted.target.before(form);
+    form.append(w.mounted.target);
+    form.requestSubmit();
+    w.cleanup = [...(w.cleanup ?? []), () => form.remove()];
+    await new Promise(r => setTimeout(r, 0));
+  }],
+  // ToastStack: a toast is shown, waiting (in the list but hidden) or gone.
+  [/^the toast "(.+)" is (shown|waiting|gone)$/, async (w, text, how) => {
+    const find = () => [...w.mounted.target.querySelectorAll(".jn-toast__box")].find(b => b.textContent.trim() === text);
+    await expect.poll(() => { const b = find(); return !b ? "gone" : b.hidden ? "waiting" : "shown"; }).toBe(how);
+  }],
   [/^the text "(.+)" is shown$/, async (w, text) => { expect(w.mounted.target.textContent).toContain(text); }],
   [/^the text "(.+)" is marked$/, async (w, text) => {
     expect([...w.mounted.target.querySelectorAll("mark")].map(m => m.textContent.trim())).toContain(text);

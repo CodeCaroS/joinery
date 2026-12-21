@@ -15,6 +15,7 @@ const IGNORED = new Set(["classname", "class", "children"]);
 const ALLOWED = {
   // The server cannot know the platform or the stored theme, so Jinja is told; the browser finds out.
   apple: "Jinja defaults to non-Apple signs; in the browser undefined means: detect the platform",
+  "PasswordField.value": "React forwards value to the input like any attribute; Jinja never writes a password into the page",
   "ConsentBanner.choosing": "Jinja renders the open choice panel; in the frameworks it is internal state",
   "ThemeSwitch.scheme": "Jinja renders the stored choice the browser later reads itself",
   "ThemeSwitch.theme": "Jinja renders the stored choice the browser later reads itself",
@@ -91,7 +92,9 @@ describe.each(components.map(el => [el.name, el]))("%s", (_, el) => {
   test("reports the registry's events in every integration", () => {
     const registry = (el.events ?? []).map(e => e.name).sort();
     if (el.name === "TextField") return; // native input events, forwarded like any attribute
-    for (const fw of ["react", "vue", "svelte"]) expect([...all[fw].events].sort(), fw).toEqual(registry);
+    // PasswordField: the typed value comes as native input events (Vue's v-model is one), toggle is its own.
+    const own = events => (el.name === "PasswordField" ? events.filter(e => e !== "change") : events);
+    for (const fw of ["react", "vue", "svelte"]) expect(own([...all[fw].events]).sort(), fw).toEqual(registry);
     expect(registry.filter(e => !enhanced.has(e)), "enhance.js").toEqual([]);
   });
 

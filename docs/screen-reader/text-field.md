@@ -71,3 +71,11 @@ Read from start to end with Guidepup's virtual screen reader, in React, Vue, Sve
 1. Rounded to one decimal.
 1. end of paragraph
 1. end of document
+
+## Search with a clear button
+
+1. document
+1. Search
+1. searchbox, Search, chairs
+1. button, Clear Search, 1 control
+1. end of document

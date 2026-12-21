@@ -54,3 +54,6 @@ export { default as Timeline } from "./Timeline.svelte";
 export { default as Avatar } from "./Avatar.svelte";
 export { default as AvatarGroup } from "./AvatarGroup.svelte";
 export { default as NumberField } from "./NumberField.svelte";
+export { default as PasswordField } from "./PasswordField.svelte";
+export { default as ActivityIndicator } from "./ActivityIndicator.svelte";
+export { default as ToastStack } from "./ToastStack.svelte";

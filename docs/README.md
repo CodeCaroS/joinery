@@ -31,6 +31,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | Element | Summary |
 |---|---|
 | [ActiveFilters](elements/active-filters.md) | What narrows the list right now: one input chip per filter with its own remove button, and "Clear filters". |
+| [ActivityIndicator](elements/activity-indicator.md) | A small glyph for waiting, running, done or failed, each with its own shape and a name. |
 | [AppBar](elements/app-bar.md) | The page header: a skip link, the name linking home, the main navigation with the current page marked, and room for tools such as the ThemeSwitch. |
 | [AvatarGroup](elements/avatar-group.md) | The first few people of a list as avatars, then +n for the rest. |
 | [Avatar](elements/avatar.md) | A person's picture, or their initials when there is no picture or it fails to load. |
@@ -65,6 +66,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [NavRail](elements/nav-rail.md) | A narrow vertical column of three to seven top-level destinations, each with a visible label. |
 | [NumberField](elements/number-field.md) | A labelled number input between − and + buttons, with min, max, step and an optional unit in the frame. |
 | [Pagination](elements/pagination.md) | Previous, numbered pages with gaps, next. Links when pages have URLs, buttons otherwise. |
+| [PasswordField](elements/password-field.md) | A labelled password input with a Show / Hide button that reveals the password as plain text and back. |
 | [Popover](elements/popover.md) | A button and a non-modal layer on the native Popover API. The page stays usable; Escape or a click beside it closes it. |
 | [ProgressLine](elements/progress-line.md) | A thin bar for progress. With a value it fills; without one it runs. |
 | [RadioGroup](elements/radio-group.md) | A fieldset with a legend and native radio buttons: one choice out of a few, sent with a form. |
@@ -82,6 +84,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [TextField](elements/text-field.md) | A labelled input or textarea with an optional hint and error below. |
 | [ThemeSwitch](elements/theme-switch.md) | Light, dark or the system's setting, and the theme: applied to the page at once and remembered. |
 | [Timeline](elements/timeline.md) | Parallel lanes on one time axis, for example what a video says and what it only shows. Every event is a button that jumps to its start; overlapping events stack. |
+| [ToastStack](elements/toast-stack.md) | Several short confirmations at once: at most three shown, the rest waiting, each with its own countdown. |
 | [Toast](elements/toast.md) | A short confirmation that needs no answer ("Copied", "Saved"): the UndoToast's box without Undo. |
 | [ToggleSwitch](elements/toggle-switch.md) | An on/off switch for a setting that applies at once. The label says what is on. |
 | [Tooltip](elements/tooltip.md) | A short label above its trigger, with the shortcut if there is one. The first waits, the following ones come at once. |
@@ -333,3 +336,6 @@ Kinds: **standard** and **docs** are primary sources; **article** is a practitio
 | wai-images-decorative | docs | [W3C WAI Images tutorial: decorative images (empty alt when the text beside the image says the same)](https://www.w3.org/WAI/tutorials/images/decorative/) |
 | apg-spinbutton | docs | [WAI-ARIA Authoring Practices: Spinbutton pattern (arrow keys step the value, increase and decrease buttons optional)](https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/) |
 | mdn-scrollbar-gutter | docs | [MDN: scrollbar-gutter (reserve space for the scrollbar to avoid layout shifts)](https://developer.mozilla.org/en-US/docs/Web/CSS/scrollbar-gutter) |
+| govuk-password-input | docs | [GOV.UK Design System: Password input (Show / Hide button, announce the change, hide again on submit, autocomplete)](https://design-system.service.gov.uk/components/password-input/) |
+| whatwg-autofill | standard | [HTML Standard: Autofill (autocomplete tokens such as current-password and new-password)](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofill) |
+| shestopalov-optical-alignment | article | [Slava Shestopalov: Eyeballing, or Optical Alignment in Design (RingCentral UX; the play triangle moved toward its point)](https://medium.com/ringcentral-ux/eyeballing-or-optical-alignment-in-design-4ef5ab2d326f) |

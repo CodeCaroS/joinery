@@ -148,6 +148,7 @@ Feature: ListRow
 
 ## Relations
 
+- pairs with [ActivityIndicator](activity-indicator.md): At the start or end of a row in a queue.
 - pairs with [Avatar](avatar.md): An avatar at the start of a row names who it is about.
 - is used inside [ListGroup](list-group.md): The rows of the group.
 - contains [StatusTag](status-tag.md): Same classes as StatusTag for the state.
@@ -182,7 +183,7 @@ Feature: ListRow
 |---|---|
 | `--jn-space-1` | `4px` |
 | `--jn-space-3` | `16px` |
-| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2b2b2b, pencil #e1e2e5 / #33363c |
+| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2c3650, pencil #e1e2e5 / #33363c |
 | `--jn-weight-bold` | `700` |
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
 | `--jn-text-s` | `0.875rem` |

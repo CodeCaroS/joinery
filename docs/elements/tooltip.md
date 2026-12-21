@@ -167,7 +167,7 @@ Feature: Tooltip
 | `--jn-space-1` | `4px` |
 | `--jn-leading-tight` | `1.1` |
 | `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #0b1222, pencil #ffffff / #141518 |
 | `--jn-radius-s` | `3px` |
 | `--jn-motion-enter` | `0.97` |
 | `--jn-motion-fast` | `120ms` |

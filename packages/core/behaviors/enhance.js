@@ -32,6 +32,7 @@ import { createErrorSummary } from "./error-summary.js";
 import { tabFromKey, showTab } from "./tabs.js";
 import { imageFailed } from "./avatar.js";
 import { stepValue, atLimit, readNumber, saidText } from "./number.js";
+import { clearInput, PASSWORD_TEXTS } from "./field.js";
 
 const emit = (el, name, detail) => el.dispatchEvent(new CustomEvent(`joinery:${name}`, { bubbles: true, detail }));
 const num = (value, fallback) => (value === undefined || value === "" || Number.isNaN(Number(value)) ? fallback : Number(value));
@@ -185,6 +186,34 @@ const ENHANCERS = {
     };
   },
   // Avatar: a picture that is missing or fails to load is hidden, so the initials under it show.
+  // TextField's clear button: shown while the field has text; a press empties it as typing would.
+  ".jn-field__clear": (el, c) => {
+    const input = el.closest(".jn-field__group")?.querySelector(".jn-field__control");
+    if (!input) return;
+    const sync = () => { el.hidden = !input.value || input.disabled || input.readOnly; };
+    sync();
+    on(input, "input", sync, c);
+    on(el, "click", () => clearInput(input), c);
+  },
+  // PasswordField: the toggle shows and hides the password, says so once, and hides it again on submit.
+  ".jn-password": (el, c) => {
+    const input = el.querySelector(".jn-password__input");
+    const toggle = el.querySelector(".jn-password__toggle");
+    const status = el.querySelector('[role="status"]');
+    if (!input || !toggle) return;
+    const t = { ...PASSWORD_TEXTS, ...JSON.parse(el.dataset.texts || "{}") };
+    const show = visible => {
+      input.type = visible ? "text" : "password";
+      const [now, other] = toggle.children;
+      if (now) now.textContent = visible ? t.hide : t.show;
+      if (other) other.textContent = visible ? t.show : t.hide;
+      toggle.setAttribute("aria-label", visible ? t.hideName : t.showName);
+      if (status) status.textContent = visible ? t.shown : t.hidden;
+      emit(el, "toggle", visible);
+    };
+    on(toggle, "click", () => show(input.type === "password"), c);
+    on(document, "submit", event => { if (input.type === "text" && event.target.contains(input)) show(false); }, c, true);
+  },
   ".jn-avatar__img": (el, c) => {
     if (imageFailed(el)) el.hidden = true;
     on(el, "error", () => { el.hidden = true; }, c);
@@ -208,7 +237,7 @@ const ENHANCERS = {
   },
   // RadioGroup: the browser moves the choice (click, arrow keys); the group reports the chosen value.
   ".jn-radios": (el, c) => { on(el, "change", event => { if (event.target.matches(".jn-radios__input")) emit(el, "change", event.target.value); }, c); },
-  ".jn-field__control:not(.jn-combobox__input)": (el, c) => { on(el, "input", () => emit(el, "change", el.value), c); },
+  ".jn-field__control:not(.jn-combobox__input, .jn-number__input)": (el, c) => { on(el, "input", () => emit(el, "change", el.value), c); },
 
   ".jn-progress": el => {
     const apply = () => {
@@ -452,7 +481,47 @@ const ENHANCERS = {
   },
 
   // UndoToast, and Toast (jn-toast--plain): the same box without Undo.
+  // Toast stack: one countdown per shown toast; when it ends the toast goes, the next waiting one shows and
+  // joinery:expire carries the id. set("toasts", [{ id, message }]) makes the stack match the list: new ones
+  // are added (waiting until there is room), ones no longer listed go. Unlike the frameworks, where the app
+  // takes an expired toast out of its list, the server page has no app list, so the stack removes it itself.
+  ".jn-toasts": (el, c) => {
+    const duration = num(el.dataset.duration, 4000), max = num(el.dataset.max, 3);
+    const running = new Map();
+    const boxes = () => [...el.querySelectorAll(":scope > .jn-toast__box")];
+    const sync = () => {
+      for (const [i, box] of boxes().entries()) {
+        box.hidden = i >= max;
+        if (!box.hidden && !running.has(box)) running.set(box, createCountdown(box, duration, () => {
+          running.delete(box); box.remove(); emit(el, "expire", box.dataset.id); sync();
+        }));
+      }
+    };
+    sync();
+    c.push(() => { for (const countdown of running.values()) countdown.stop(); running.clear(); });
+    return {
+      get: key => (key === "toasts" ? boxes().map(b => ({ id: b.dataset.id, message: b.textContent })) : undefined),
+      set: (key, value) => {
+        if (key !== "toasts") return;
+        const wanted = new Set((value ?? []).map(t => String(t.id)));
+        for (const box of boxes()) {
+          if (wanted.has(box.dataset.id)) continue;
+          running.get(box)?.stop(); running.delete(box); box.remove();
+        }
+        const have = new Set(boxes().map(b => b.dataset.id));
+        for (const t of value ?? []) {
+          if (have.has(String(t.id))) continue;
+          const box = Object.assign(document.createElement("div"), { className: "jn-toast__box", hidden: true });
+          box.dataset.id = t.id;
+          box.append(Object.assign(document.createElement("p"), { className: "jn-toast__message", textContent: t.message }));
+          el.append(box);
+        }
+        sync();
+      },
+    };
+  },
   ".jn-toast": (el, c) => {
+    if (el.classList.contains("jn-toasts")) return;
     const plain = el.classList.contains("jn-toast--plain");
     const duration = num(el.dataset.duration, plain ? 4000 : UNDO_DURATION);
     let countdown = null;
@@ -571,7 +640,15 @@ export function enhance(root = document) {
       const cleanups = [];
       const api = wire(el, cleanups) ?? {};
       const previous = el.joinery;
-      controller(el, api, cleanups);
+      const mine = controller(el, api, cleanups);
+      // A second enhancer on the same element adds to the first instead of replacing its get, set and destroy.
+      if (previous) {
+        el.joinery = {
+          get: key => mine.get(key) ?? previous.get(key),
+          set: (key, value) => { previous.set(key, value); mine.set(key, value); },
+          destroy: () => { mine.destroy(); previous.destroy(); delete el.joinery; },
+        };
+      }
       el.joinery.wired = [...(previous?.wired ?? []), selector];
       done.push(el);
     }

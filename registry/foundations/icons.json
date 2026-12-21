@@ -34,6 +34,12 @@
       "sources": [
         "wcag-non-text-content"
       ]
+    },
+    {
+      "text": "An asymmetric glyph (play, send, a forward arrow) in an icon-only button is centered by eye, not by its box: jn-icon--optical moves it an eighth of its size toward its open side, mirrored right to left.",
+      "sources": [
+        "shestopalov-optical-alignment"
+      ]
     }
   ],
   "relations": [
