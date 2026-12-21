@@ -1,6 +1,7 @@
 {
   "id": "code-block",
   "kind": "component",
+  "group": "Content and data",
   "name": "CodeBlock",
   "status": "stable",
   "state": "own",

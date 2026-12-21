@@ -16,9 +16,12 @@
 textarea.jn-field__control { min-height: calc(var(--jn-size-target) * 2.2); resize: vertical; }
 @media (hover: hover) { .jn-field__control:hover:where(:not(:disabled, [readonly])) { border-color: var(--jn-color-ink); } }
 /* Disabled: faded like every disabled control, on the soft surface, no hover. Read-only: still fully
-   readable and selectable, on the soft surface so it does not look like a field to type in. */
+   readable and selectable in full ink, but without the field's edge: a value on the soft surface, so it
+   does not look like a field to type in (and not faded, so it does not look disabled). */
 .jn-field__control:disabled { opacity: var(--jn-opacity-disabled); background: var(--jn-color-soft); cursor: not-allowed; }
-.jn-field__control[readonly] { background: var(--jn-color-soft); }
+.jn-field__control[readonly] { background: var(--jn-color-soft); border-color: transparent; cursor: default; }
+/* In a group the buttons lose their edge with the field; an error keeps its red edge. */
+.jn-field__group:has(> .jn-field__control[readonly]) > :not([aria-invalid="true"]) { border-color: transparent; }
 .jn-field__group:has(> .jn-field__control:disabled) > :not(.jn-field__control) { opacity: var(--jn-opacity-disabled); cursor: not-allowed; }
 .jn-field__control[aria-invalid="true"] { border-color: var(--jn-color-error); border-width: 2px; }
 .jn-field__hint { margin: 0; font-size: var(--jn-text-s); color: var(--jn-color-quiet); }
@@ -28,6 +31,16 @@ textarea.jn-field__control { min-height: calc(var(--jn-size-target) * 2.2); resi
   .jn-field[data-shake] .jn-field__control { animation: jn-field-shake var(--jn-motion-slow) var(--jn-motion-ease); }
 }
 @keyframes jn-field-shake { 20%, 60% { translate: calc(var(--jn-space-2) * -1) 0; } 40%, 80% { translate: var(--jn-space-2) 0; } }
+
+/* Date and time fields: Safari on iPhone gives them an own minimum width and centers the value, so a date
+   field stuck out past the others and scrolled the page sideways. They take the width of every other field
+   and show the value at the start. The appearance reset is for iOS only (-webkit-touch-callout exists only
+   there); elsewhere it would drop the calendar button. */
+.jn-field__control:is([type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"]) { min-inline-size: 0; max-inline-size: 100%; }
+.jn-field__control::-webkit-date-and-time-value { min-block-size: 1lh; text-align: start; }
+@supports (-webkit-touch-callout: none) {
+  .jn-field__control:is([type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"]) { -webkit-appearance: none; appearance: none; display: block; }
+}
 
 /* A color field: the native picker as a swatch exactly as high as a text field, so it lines up with the
    fields beside it. */

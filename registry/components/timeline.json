@@ -1,6 +1,7 @@
 {
   "id": "timeline",
   "kind": "component",
+  "group": "Content and data",
   "name": "Timeline",
   "status": "stable",
   "state": "none",

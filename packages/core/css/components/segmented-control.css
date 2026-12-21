@@ -12,7 +12,7 @@
   transition: scale var(--jn-motion-fast) var(--jn-motion-ease);
 }
 .jn-segmented__option[aria-pressed="true"] {
-  background: var(--jn-color-accent); color: var(--jn-color-on-accent); font-weight: var(--jn-weight-bold);
+  background: var(--jn-color-accent); color: var(--jn-color-on-accent); /* no bold: the width stays when the choice moves */
 }
 /* Touch: the own pressed state replaces the grey tap flash, and a double tap does not zoom. */
 .jn-segmented__option { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }

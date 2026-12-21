@@ -1,6 +1,7 @@
 {
   "id": "accordion",
   "kind": "component",
+  "group": "Content and data",
   "name": "Accordion",
   "status": "stable",
   "state": "own",

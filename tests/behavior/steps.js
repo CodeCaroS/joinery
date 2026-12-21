@@ -176,6 +176,7 @@ export const steps = [
   }],
   [/^I press Alt\+(\w+)$/, async (w, key) => { await userEvent.keyboard(`{Alt>}{${key}}{/Alt}`); }],
   [/^I press Shift\+(\w+)$/, async (w, key) => { await userEvent.keyboard(`{Shift>}{${key}}{/Shift}`); }],
+  [/^I press Control\+(\w+)$/, async (w, key) => { await userEvent.keyboard(`{Control>}{${key}}{/Control}`); }],
   [/^I press (\w+)$/, async (w, key) => { await userEvent.keyboard(`{${key}}`); }],
   [/^I press and keep holding (\w+)$/, async (w, key) => { w.key = KEYS[key]; w.keyTarget = document.activeElement; keyEvent(w.keyTarget, "keydown", w.key); }],
   [/^I let go of (\w+)$/, async (w, key) => { keyEvent(w.keyTarget, "keyup", KEYS[key]); }],
@@ -451,8 +452,12 @@ export const steps = [
   [/^the symbol is hidden from screen readers$/, async w => {
     expect(w.mounted.target.querySelector(".jn-message__icon").getAttribute("aria-hidden")).toBe("true");
   }],
-  [/^the combobox "(.+)" shows "(.+)"$/, async (w, name, label) => {
+  [/^the combobox "(.+)" shows "(.*)"$/, async (w, name, label) => {
     await expect.poll(() => { const s = el(w, "combobox", name); return s.options ? s.options[s.selectedIndex]?.textContent : s.value; }).toBe(label);
+  }],
+  [/^the typed part is quieter in the suggestions: (.+)$/, async (w, list) => {
+    const want = JSON.parse(`[${list}]`);
+    await expect.poll(() => [...(CSS.highlights.get("jn-typed") ?? [])].filter(r => w.mounted.target.contains(r.startContainer)).map(r => r.toString())).toEqual(want);
   }],
   [/^the list of options is (open|closed)$/, async (w, state) => {
     await expect.poll(() => w.mounted.target.querySelector("[role=combobox]").getAttribute("aria-expanded")).toBe(String(state === "open"));
@@ -489,6 +494,13 @@ export const steps = [
     expect(current[0].querySelector(".jn-stepper__label")?.textContent.trim() ?? current[0].textContent.trim()).toBe(text);
   }],
   [/^the slider "(.+)" is at (\d+)$/, async (w, name, n) => { await expect.poll(() => el(w, "slider", name).value).toBe(n); }],
+  [/^the chart tooltip says "(.+)"$/, async (w, text) => {
+    const tip = w.mounted.target.querySelector(".jn-chart__tip");
+    await expect.poll(() => [tip.textContent, getComputedStyle(tip).visibility]).toEqual([text, "visible"]);
+  }],
+  [/^the chart tooltip is hidden$/, async w => {
+    await expect.poll(() => getComputedStyle(w.mounted.target.querySelector(".jn-chart__tip")).visibility).toBe("hidden");
+  }],
   [/^the slider "(.+)" reads "(.+)"$/, async (w, name, text) => {
     await expect.poll(() => el(w, "slider", name).getAttribute("aria-valuetext")).toBe(text);
   }],

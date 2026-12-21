@@ -62,3 +62,32 @@ button.addEventListener("click", () => {
   note.textContent = "";
   (input ?? closed).focus();
 });
+
+// Examples that show nothing until something happens (a skip link before the first Tab, a live region the
+// app has not filled yet, a toast that is closed) get a line that says so and a button that makes it happen,
+// so a preview, above all on a phone without Tab, is never an empty frame.
+const DEMOS = [
+  [".jn-skip", "Keyboard users see this link after their first Tab.", "Show the skip link", link => {
+    link.focus();
+    link.addEventListener("click", () => { note.textContent = "Jumped to the main content, past everything before it."; }, { once: true });
+  }],
+  [".jn-message:empty", "Empty until the app has something to say; a screen reader reads the text when it arrives.", "Show a message", box => {
+    // Once: a second press would only repeat the same line. The info tone has no icon.
+    if (box.textContent) return;
+    box.append(Object.assign(document.createElement("span"), { className: "jn-message__text", textContent: "3 new videos since your last visit." }));
+  }],
+  [".jn-toast:empty", "Closed until the app shows it; it closes itself after a few seconds.", "Show the toast", toast => {
+    toast.joinery?.set("message", "Saved to your library.");
+    toast.joinery?.set("open", true);
+  }],
+];
+for (const [selector, text, label, run] of DEMOS) {
+  const target = document.querySelector(selector);
+  if (!target) continue;
+  const line = Object.assign(document.createElement("p"), { className: "preview-demo", textContent: `${text} ` });
+  const show = Object.assign(document.createElement("button"), { type: "button", className: "jn-button jn-button--secondary jn-button--small" });
+  show.append(Object.assign(document.createElement("span"), { className: "jn-button__label", textContent: label }));
+  show.addEventListener("click", () => run(target));
+  line.append(show);
+  document.querySelector("main")?.append(line);
+}

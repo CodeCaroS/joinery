@@ -33,6 +33,7 @@ flowchart LR
     activity_indicator[ActivityIndicator]
     app_bar[AppBar]
     aspect_ratio[AspectRatio]
+    autocomplete[Autocomplete]
     avatar_group[AvatarGroup]
     avatar[Avatar]
     badge[Badge]
@@ -60,6 +61,7 @@ flowchart LR
     file_upload[FileUpload]
     filter_bar[FilterBar]
     filter_chips[FilterChips]
+    heatmap[Heatmap]
     hold_button[HoldButton]
     icon[Icon]
     image_grid[ImageGrid]
@@ -156,6 +158,8 @@ flowchart LR
   app_bar -- contains --> skip_link
   app_bar -- pairs-with --> theme_switch
   app_bar -- alternative-to --> nav_rail
+  autocomplete -- extends --> combobox
+  autocomplete -- alternative-to --> text_field
   avatar_group -- contains --> avatar
   avatar -- pairs-with --> list_row
   badge -- pairs-with --> nav_rail
@@ -172,7 +176,7 @@ flowchart LR
   calendar -- pairs-with --> popover
   calendar -- pairs-with --> bottom_sheet
   calendar -- pairs-with --> text_field
-  calendar -- alternative-to --> year_heatmap
+  calendar -- alternative-to --> heatmap
   card -- contains --> button
   card -- pairs-with --> filter_bar
   chat_composer -- contains --> button
@@ -213,6 +217,7 @@ flowchart LR
   filter_bar -- contains --> text_field
   filter_chips -- alternative-to --> segmented_control
   filter_chips -- alternative-to --> checkbox
+  heatmap -- alternative-to --> table
   hold_button -- extends --> button
   hold_button -- implements --> hold_to_confirm
   hold_button -- alternative-to --> dialog
@@ -287,7 +292,7 @@ flowchart LR
   undo_toast -- implements --> undo
   undo_toast -- alternative-to --> confirm_dialog
   undo_toast -- pairs-with --> hold_button
-  year_heatmap -- alternative-to --> table
+  year_heatmap -- extends --> heatmap
   agent_bridge -- pairs-with --> confirm_dialog
   agent_bridge -- pairs-with --> hold_button
   carousel -- constrains --> motion
@@ -348,6 +353,12 @@ flowchart LR
   app_bar -.-> typography
   aspect_ratio -.-> color
   aspect_ratio -.-> radius
+  autocomplete -.-> color
+  autocomplete -.-> motion
+  autocomplete -.-> radius
+  autocomplete -.-> sizing
+  autocomplete -.-> space
+  autocomplete -.-> typography
   avatar_group -.-> color
   avatar_group -.-> radius
   avatar_group -.-> sizing
@@ -489,6 +500,11 @@ flowchart LR
   filter_chips -.-> sizing
   filter_chips -.-> space
   filter_chips -.-> typography
+  heatmap -.-> color
+  heatmap -.-> radius
+  heatmap -.-> sizing
+  heatmap -.-> space
+  heatmap -.-> typography
   hold_button -.-> color
   hold_button -.-> motion
   hold_button -.-> radius
@@ -505,6 +521,7 @@ flowchart LR
   kbd -.-> space
   kbd -.-> typography
   line_chart -.-> color
+  line_chart -.-> radius
   line_chart -.-> sizing
   line_chart -.-> space
   line_chart -.-> typography
@@ -597,6 +614,7 @@ flowchart LR
   separator -.-> color
   separator -.-> space
   skeleton -.-> color
+  skeleton -.-> motion
   skeleton -.-> radius
   skeleton -.-> space
   skip_link -.-> color
@@ -636,7 +654,6 @@ flowchart LR
   tabs -.-> radius
   tabs -.-> sizing
   tabs -.-> space
-  tabs -.-> typography
   text_field -.-> color
   text_field -.-> motion
   text_field -.-> radius
@@ -750,6 +767,8 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [AppBar](elements/app-bar.md) | contains | [SkipLink](elements/skip-link.md) | The skip link comes first in the header. |
 | [AppBar](elements/app-bar.md) | pairs-with | [ThemeSwitch](elements/theme-switch.md) | Usually at the end of the bar. |
 | [AppBar](elements/app-bar.md) | alternative-to | [NavRail](elements/nav-rail.md) | The rail for many destinations or app-like layouts, the bar for a few. |
+| [Autocomplete](elements/autocomplete.md) | extends | [Combobox](elements/combobox.md) | The same field and list, in free-text mode: the text is the value, the list only suggests. |
+| [Autocomplete](elements/autocomplete.md) | alternative-to | [TextField](elements/text-field.md) | A TextField with the autocomplete attribute when the browser can fill it from the person's own data. |
 | [AvatarGroup](elements/avatar-group.md) | contains | [Avatar](elements/avatar.md) | One Avatar per shown person. |
 | [Avatar](elements/avatar.md) | pairs-with | [ListRow](elements/list-row.md) | An avatar at the start of a row names who it is about. |
 | [Badge](elements/badge.md) | pairs-with | [NavRail](elements/nav-rail.md) | A count on a destination, inside the item's label. |
@@ -766,7 +785,7 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [Calendar](elements/calendar.md) | pairs-with | [Popover](elements/popover.md) | Opens the Calendar from a button next to a date field on wide screens. |
 | [Calendar](elements/calendar.md) | pairs-with | [BottomSheet](elements/bottom-sheet.md) | Opens the Calendar on phones. |
 | [Calendar](elements/calendar.md) | pairs-with | [TextField](elements/text-field.md) | Keeps typing a date possible next to the Calendar. |
-| [Calendar](elements/calendar.md) | alternative-to | [YearHeatmap](elements/year-heatmap.md) | YearHeatmap shows a whole year of levels; Calendar chooses one day of a month. |
+| [Calendar](elements/calendar.md) | alternative-to | [Heatmap](elements/heatmap.md) | Heatmap shows a whole year of levels; Calendar chooses one day of a month. |
 | [Card](elements/card.md) | contains | [Button](elements/button.md) | Actions are small Buttons. |
 | [Card](elements/card.md) | pairs-with | [FilterBar](elements/filter-bar.md) | A FilterBar above a jn-card-grid narrows the collection. |
 | [ChatComposer](elements/chat-composer.md) | contains | [Button](elements/button.md) | The send button is a primary Button. |
@@ -807,6 +826,7 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [FilterBar](elements/filter-bar.md) | contains | [TextField](elements/text-field.md) | Search, with a visible label. |
 | [FilterChips](elements/filter-chips.md) | alternative-to | [SegmentedControl](elements/segmented-control.md) | SegmentedControl for one choice of a few; FilterChips for several at once. |
 | [FilterChips](elements/filter-chips.md) | alternative-to | [Checkbox](elements/checkbox.md) | Checkboxes in a form; chips above a list that changes as you press. |
+| [Heatmap](elements/heatmap.md) | alternative-to | [Table](elements/table.md) | A Table when exact numbers matter more than the shape of the year. |
 | [HoldButton](elements/hold-button.md) | extends | [Button](elements/button.md) | Uses the danger variant of Button and adds the hold behavior. |
 | [HoldButton](elements/hold-button.md) | implements | [Hold to confirm](elements/hold-to-confirm.md) |  |
 | [HoldButton](elements/hold-button.md) | alternative-to | [Dialog](elements/dialog.md) | A confirmation dialog interrupts everyone who triggers the action; holding only asks for a deliberate gesture. Use the dialog when the user must read something before deciding. |
@@ -881,7 +901,7 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [UndoToast](elements/undo-toast.md) | implements | [Undo instead of asking](elements/undo.md) |  |
 | [UndoToast](elements/undo-toast.md) | alternative-to | [ConfirmDialog](elements/confirm-dialog.md) | Undo for reversible actions, asking for irreversible ones. |
 | [UndoToast](elements/undo-toast.md) | pairs-with | [HoldButton](elements/hold-button.md) | Hold first, then a short undo window. |
-| [YearHeatmap](elements/year-heatmap.md) | alternative-to | [Table](elements/table.md) | A Table when exact numbers matter more than the shape of the year. |
+| [YearHeatmap](elements/year-heatmap.md) | extends | [Heatmap](elements/heatmap.md) | YearHeatmap is Heatmap with preset "year"; it is replaced by it. |
 | [Agent bridge](elements/agent-bridge.md) | pairs-with | [ConfirmDialog](elements/confirm-dialog.md) | confirm() can open a ConfirmDialog for actions marked data-agent-confirm. |
 | [Agent bridge](elements/agent-bridge.md) | pairs-with | [HoldButton](elements/hold-button.md) | Hold to confirm stays a person's gesture: give it data-agent-confirm, or leave it out of allow. |
 | [Carousel](elements/carousel.md) | constrains | [Motion](elements/motion.md) | No movement without a pause control. |
@@ -932,6 +952,7 @@ Which component uses which foundation, and through how many tokens.
 | [ActivityIndicator](elements/activity-indicator.md) |  |  | 4 |  |  |  |  |  |  | 1 |  |  |  | 1 |  | 1 |
 | [AppBar](elements/app-bar.md) |  |  | 5 |  |  |  |  |  |  |  | 1 |  | 1 | 4 |  | 3 |
 | [AspectRatio](elements/aspect-ratio.md) |  |  | 1 |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| [Autocomplete](elements/autocomplete.md) |  |  | 8 |  |  |  |  |  |  | 2 | 2 |  | 3 | 3 |  | 5 |
 | [AvatarGroup](elements/avatar-group.md) |  |  | 5 |  |  |  |  |  |  |  | 2 |  | 2 | 1 |  | 4 |
 | [Avatar](elements/avatar.md) |  |  | 2 |  |  |  |  |  |  |  | 2 |  | 2 |  |  | 4 |
 | [Badge](elements/badge.md) |  |  | 2 |  |  |  |  |  |  |  | 2 |  | 1 | 1 |  | 2 |
@@ -955,15 +976,16 @@ Which component uses which foundation, and through how many tokens.
 | [Disclosure](elements/disclosure.md) |  |  | 1 |  |  |  |  |  |  | 2 |  |  | 2 | 2 |  | 1 |
 | [Drawer](elements/drawer.md) |  |  | 8 |  |  |  |  |  |  | 4 | 3 |  | 3 | 4 |  | 3 |
 | [EmptyState](elements/empty-state.md) |  |  | 1 |  |  |  |  |  |  |  |  |  |  | 3 |  | 3 |
-| [ErrorSummary](elements/error-summary.md) |  |  | 1 |  |  |  |  |  |  |  | 1 |  | 1 | 3 |  | 4 |
+| [ErrorSummary](elements/error-summary.md) |  |  | 4 |  |  |  |  |  |  |  | 2 |  | 1 | 5 |  | 2 |
 | [FileUpload](elements/file-upload.md) |  |  | 8 |  |  | 2 |  |  |  | 5 | 4 |  | 6 | 5 |  | 4 |
 | [FilterBar](elements/filter-bar.md) |  |  | 2 |  |  |  |  |  |  |  |  |  |  | 3 |  | 1 |
 | [FilterChips](elements/filter-chips.md) |  |  | 5 |  |  |  |  |  |  | 4 | 2 |  | 5 | 3 |  | 4 |
+| [Heatmap](elements/heatmap.md) |  |  | 5 |  |  |  |  |  |  |  | 2 |  | 2 | 3 |  | 4 |
 | [HoldButton](elements/hold-button.md) |  |  | 4 |  |  |  |  |  |  | 5 | 1 |  | 5 | 3 |  | 3 |
 | [Icon](elements/icon.md) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | [ImageGrid](elements/image-grid.md) |  |  | 2 |  |  |  |  |  |  |  | 1 |  |  | 2 |  | 1 |
 | [Kbd](elements/kbd.md) |  |  | 4 |  |  |  |  |  |  |  | 1 |  | 1 | 1 |  | 2 |
-| [LineChart](elements/line-chart.md) |  |  | 3 |  |  |  |  |  |  |  |  |  | 1 | 3 |  | 2 |
+| [LineChart](elements/line-chart.md) |  |  | 5 |  |  |  |  |  |  |  | 1 |  | 1 | 3 |  | 2 |
 | [ListGroup](elements/list-group.md) |  |  | 2 |  |  |  |  |  |  |  |  |  | 1 | 3 |  | 2 |
 | [ListRow](elements/list-row.md) |  |  | 3 |  |  |  |  |  |  |  |  |  |  | 3 |  | 2 |
 | [ListSummary](elements/list-summary.md) |  |  | 2 |  |  |  |  |  |  |  |  |  |  | 2 |  | 2 |
@@ -979,10 +1001,10 @@ Which component uses which foundation, and through how many tokens.
 | [RadioGroup](elements/radio-group.md) |  |  | 3 |  |  |  |  |  |  |  |  |  | 1 | 2 |  | 4 |
 | [RangeSlider](elements/range-slider.md) |  |  | 5 |  |  | 2 |  |  |  |  | 1 |  | 2 | 1 |  | 2 |
 | [Rating](elements/rating.md) |  |  | 3 |  |  | 1 |  |  |  |  | 1 |  | 1 | 1 |  | 3 |
-| [SegmentedControl](elements/segmented-control.md) |  |  | 6 |  |  |  |  |  |  | 3 | 1 |  | 1 | 2 |  | 2 |
+| [SegmentedControl](elements/segmented-control.md) |  |  | 6 |  |  |  |  |  |  | 3 | 1 |  | 1 | 2 |  | 1 |
 | [Select](elements/select.md) |  |  | 5 |  |  |  |  |  |  | 2 | 2 |  | 1 | 4 |  | 4 |
 | [Separator](elements/separator.md) |  |  | 1 |  |  |  |  |  |  |  |  |  |  | 2 |  |  |
-| [Skeleton](elements/skeleton.md) |  |  | 1 |  |  |  |  |  |  |  | 2 |  |  | 1 |  |  |
+| [Skeleton](elements/skeleton.md) |  |  | 1 |  |  |  |  |  |  | 3 | 2 |  |  | 1 |  |  |
 | [SkipLink](elements/skip-link.md) |  |  | 2 |  |  |  |  |  |  |  | 1 |  |  | 3 |  | 1 |
 | [Sparkline](elements/sparkline.md) |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | [SplitPanels](elements/split-panels.md) |  |  | 2 |  |  | 1 |  |  |  |  | 1 |  | 1 | 1 |  |  |
@@ -991,7 +1013,7 @@ Which component uses which foundation, and through how many tokens.
 | [StatusTag](elements/status-tag.md) |  |  | 6 |  |  |  |  |  |  | 1 | 2 |  | 1 | 2 |  | 3 |
 | [Stepper](elements/stepper.md) |  |  | 3 |  |  |  |  |  |  |  | 1 |  | 1 | 2 |  | 2 |
 | [Table](elements/table.md) |  |  | 4 |  |  |  |  |  |  |  |  |  | 1 | 3 |  | 4 |
-| [Tabs](elements/tabs.md) |  |  | 5 |  |  |  |  |  |  |  | 1 |  | 2 | 2 |  | 1 |
+| [Tabs](elements/tabs.md) |  |  | 5 |  |  |  |  |  |  |  | 1 |  | 2 | 2 |  |  |
 | [TextField](elements/text-field.md) |  |  | 5 |  |  |  |  |  |  | 2 | 2 |  | 1 | 3 |  | 4 |
 | [ThemeSwitch](elements/theme-switch.md) |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |
 | [Timeline](elements/timeline.md) |  |  | 7 |  |  |  |  |  |  |  | 1 |  | 2 | 3 |  | 2 |

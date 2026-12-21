@@ -1,6 +1,7 @@
 {
   "id": "combobox",
   "kind": "component",
+  "group": "Forms",
   "name": "Combobox",
   "status": "stable",
   "state": "controlled",

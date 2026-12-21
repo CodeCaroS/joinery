@@ -5,7 +5,7 @@
 // iframe, so dialogs, drawers and enhance.js behave as in a real page), a theme comparison per
 // component, and a themes page that makes a custom theme in the browser.
 import { cpSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
-import { loadRegistry, exists, read_, STATE_MEANING, STATUS_MEANING } from "./registry-lib.mjs";
+import { loadRegistry, exists, read_, STATE_MEANING, STATUS_MEANING, COMPONENT_GROUPS } from "./registry-lib.mjs";
 import { loadThemes } from "./tokens-lib.mjs";
 import { highlightLines } from "../packages/core/behaviors/highlight.js";
 
@@ -268,10 +268,18 @@ ${html}
 }
 
 // ---------- Index with search and kind filter ----------
+const item = e => `<li data-search="${esc(searchText(e))}"><a href="${e.id}.html">${esc(e.name)}</a>${e.status === "planned" ? ' <span class="site-quiet">planned</span>' : ""}${e.examples?.length ? ' <span class="jn-badge" aria-label="live preview">live</span>' : ""}<p>${prose(e.summary)}</p></li>`;
+const groupId = text => text.toLowerCase().replace(/[^a-z]+/g, "-");
 const rows = KINDS.map(([kind, label]) => {
   const list = elements.filter(e => e.kind === kind);
+  // Components under the group of what they are for (#198); foundations and patterns in one list each.
+  const body = kind === "component"
+    ? COMPONENT_GROUPS.map(g => [g, list.filter(e => e.group === g)]).filter(([, l]) => l.length).map(([g, l]) =>
+      `<section class="site-subgroup" aria-labelledby="g-${groupId(g)}"><h3 id="g-${groupId(g)}">${esc(g)} <span class="site-count">${l.length}</span></h3>
+<ul class="site-list">${l.map(item).join("")}</ul></section>`).join("\n")
+    : `<ul class="site-list">${list.map(item).join("")}</ul>`;
   return `<section class="site-group" data-kind="${kind}" aria-labelledby="k-${kind}"><h2 id="k-${kind}">${label} <span class="site-count">${list.length}</span></h2>
-<ul class="site-list">${list.map(e => `<li data-search="${esc(searchText(e))}"><a href="${e.id}.html">${esc(e.name)}</a>${e.status === "planned" ? ' <span class="site-quiet">planned</span>' : ""}${e.examples?.length ? ' <span class="jn-badge" aria-label="live preview">live</span>' : ""}<p>${prose(e.summary)}</p></li>`).join("")}</ul></section>`;
+${body}</section>`;
 }).join("\n");
 writeFileSync(new URL("index.html", out), shell({
   title: "Elements · joinery",
@@ -296,7 +304,7 @@ writeFileSync(new URL("themes.html", out), shell({
   main: `<h1>Themes</h1>
 <p class="site-lead">A theme is colors and a font, nothing else. Every built-in theme passes the same contrast checks in light and dark; one that fails does not build.</p>
 <section aria-labelledby="built-in"><h2 id="built-in">Built in</h2>
-<ul class="site-themes">${themes.map(t => `<li><h3>${esc(t.label ?? t.name)}</h3><p>${prose(t.description)}</p><p class="site-quiet">Font: ${t.font ? `<code>${esc(t.font)}</code>` : "system sans"}</p>
+<ul class="site-themes">${themes.map(t => `<li><h3>${esc(t.label ?? t.name)}</h3><p>${prose(t.description)}</p><p class="site-quiet">Font: ${t.font ? `<code>${esc(t.font)}</code>` : "system sans"} · Corners: ${t.corners ?? "slight"}</p>
 <table class="site-table site-table--swatch"><caption class="jn-sr">${esc(t.name)} colors</caption><thead><tr><th scope="col">Color</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead><tbody>${swatchNames.map(k => `<tr><th scope="row">${k}</th>${t.colors[k].map(v => `<td><span class="site-swatch" data-swatch="${esc(v)}" aria-hidden="true"></span><code>${esc(v)}</code></td>`).join("")}</tr>`).join("")}</tbody></table></li>`).join("")}</ul>
 </section>
 <section aria-labelledby="custom"><h2 id="custom">Make your own</h2>

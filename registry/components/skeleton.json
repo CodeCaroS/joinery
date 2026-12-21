@@ -1,6 +1,7 @@
 {
   "id": "skeleton",
   "kind": "component",
+  "group": "Feedback",
   "name": "Skeleton",
   "status": "stable",
   "state": "none",
@@ -40,11 +41,12 @@
     }
   ],
   "states": [
-    "static"
+    "static",
+    "pulsing (the first seconds, motion allowed)"
   ],
   "a11y": [
     "Hidden from screen readers; the loading region says aria-busy=true and the content arrives as itself.",
-    "No animation, so nothing to switch off under reduced motion."
+    "A slow pulse of the blocks' lightness, two rounds of about 3 seconds in all, then still (WCAG 2.2.2 needs no pause button below 5 seconds); none at all under reduced motion."
   ],
   "rules": [
     {
@@ -60,9 +62,10 @@
       ]
     },
     {
-      "text": "Static, not shimmering: animation can distract and cause accessibility problems.",
+      "text": "A slow pulse in place, no shimmer sweeping across: it shows that something is coming without pulling the eye. It stops after about 3 seconds, well within 5, so nothing moves for long, and never runs under reduced motion.",
       "sources": [
-        "nng-skeleton"
+        "nng-skeleton",
+        "wcag-pause-stop-hide"
       ]
     },
     {

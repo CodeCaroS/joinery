@@ -223,6 +223,7 @@ What a screen reader announces for each example: [screen-reader/text-field.md](.
 - A number that is not an amount (postcode, card or customer number) is type=text with inputmode=numeric, not type=number: no spinner, no lost leading zeros, no change by the scroll wheel. ([govuk-text-input](#source-govuk-text-input))
 - enterkeyhint names the Enter key on phone keyboards (send in a chat, search in a search field, next in a step of a form). It passes through to the input like every native attribute. ([whatwg-enterkeyhint](#source-whatwg-enterkeyhint))
 - A name field takes what people type: apostrophes, hyphens, spaces, accents and any script, in one field where possible. No pattern that rejects them, and no first name and last name split by default. ([w3c-personal-names](#source-w3c-personal-names))
+- Read-only shows the value in full ink on the soft surface, without the field's edge: it reads as a value to select and copy, not as a field to type in, and not faded like disabled. (*no source: own assessment*)
 
 ## Behavior
 
@@ -337,6 +338,7 @@ Feature: TextField
 
 ## Relations
 
+- is an alternative to [Autocomplete](autocomplete.md): A TextField with the autocomplete attribute when the browser can fill it from the person's own data.
 - pairs with [Calendar](calendar.md): Keeps typing a date possible next to the Calendar.
 - pairs with [Checkbox](checkbox.md): Same label, hint and error structure in a form.
 - is extended by [Combobox](combobox.md): The same frame, label, hint and error.

@@ -1,6 +1,7 @@
 {
   "id": "toggle-switch",
   "kind": "component",
+  "group": "Forms",
   "name": "ToggleSwitch",
   "status": "stable",
   "state": "controlled",

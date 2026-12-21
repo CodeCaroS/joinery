@@ -1,6 +1,7 @@
 {
   "id": "number-field",
   "kind": "component",
+  "group": "Forms",
   "name": "NumberField",
   "status": "stable",
   "state": "controlled",

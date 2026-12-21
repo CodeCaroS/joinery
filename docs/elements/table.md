@@ -188,8 +188,8 @@ Feature: Table
 ## Relations
 
 - is an alternative to [BarChart](bar-chart.md): Many categories, or values people look up exactly: a sortable Table.
+- is an alternative to [Heatmap](heatmap.md): A Table when exact numbers matter more than the shape of the year.
 - is an alternative to [ListRow](list-row.md): ListRow for items with one main line; Table when fields are compared across rows.
-- is an alternative to [YearHeatmap](year-heatmap.md): A Table when exact numbers matter more than the shape of the year.
 - pairs with [Landing page](landing-page.md): Prices people compare.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-soft`

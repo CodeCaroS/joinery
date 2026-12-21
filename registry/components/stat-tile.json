@@ -1,6 +1,7 @@
 {
   "id": "stat-tile",
   "kind": "component",
+  "group": "Content and data",
   "name": "StatTile",
   "status": "stable",
   "state": "none",

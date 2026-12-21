@@ -1,6 +1,7 @@
 {
   "id": "mark",
   "kind": "component",
+  "group": "Content and data",
   "name": "Mark",
   "status": "stable",
   "state": "none",

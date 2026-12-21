@@ -1,6 +1,7 @@
 {
   "id": "command-menu",
   "kind": "component",
+  "group": "Actions",
   "name": "CommandMenu",
   "status": "stable",
   "state": "controlled",

@@ -8,7 +8,7 @@ Generated from `tokens/themes/*.json`. Every theme passes the same contrast chec
 
 Black and white with one yellow highlighter: the marker is the only accent.
 
-Font: the default system stack
+Font: the default system stack · Corners: slight
 
 | Color | Light | Dark |
 |---|---|---|
@@ -25,7 +25,7 @@ Font: the default system stack
 
 Navy, powder blue and a red underline (coolors e63946 f1faee a8dadc 457b9d 1d3557) as accents on a white or neutral dark page.
 
-Font: the default system stack
+Font: the default system stack · Corners: slight
 
 | Color | Light | Dark |
 |---|---|---|
@@ -42,7 +42,7 @@ Font: the default system stack
 
 For low vision: pure black and white, text at 7:1 or more, a marker with a black edge as second signal, and a typeface made for legibility (Atkinson Hyperlegible if installed, else Verdana).
 
-Font: `"Atkinson Hyperlegible", Verdana, system-ui, sans-serif`
+Font: `"Atkinson Hyperlegible", Verdana, system-ui, sans-serif` · Corners: sharp
 
 | Color | Light | Dark |
 |---|---|---|
@@ -59,7 +59,7 @@ Font: `"Atkinson Hyperlegible", Verdana, system-ui, sans-serif`
 
 The CSV & Co. brand: navy ink, amber marker, Archivo where it is installed. Dark amber #a65f00 carries small accents on white.
 
-Font: `Archivo, system-ui, -apple-system, "Segoe UI", sans-serif`
+Font: `Archivo, system-ui, -apple-system, "Segoe UI", sans-serif` · Corners: slight
 
 | Color | Light | Dark |
 |---|---|---|
@@ -76,7 +76,7 @@ Font: `Archivo, system-ui, -apple-system, "Segoe UI", sans-serif`
 
 Graphite on white and the salmon red of a carpenter's pencil mark, the mark on the workpiece that joinery is named after. Rounded system font where there is one.
 
-Font: `ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif`
+Font: `ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif` · Corners: round
 
 | Color | Light | Dark |
 |---|---|---|

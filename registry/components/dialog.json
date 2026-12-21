@@ -1,6 +1,7 @@
 {
   "id": "dialog",
   "kind": "component",
+  "group": "Overlays",
   "name": "Dialog",
   "status": "stable",
   "state": "controlled",

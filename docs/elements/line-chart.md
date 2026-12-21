@@ -4,7 +4,7 @@
 
 Component · [stable](../README.md#status) · id `line-chart`
 
-One line over time, with its range and its first and last label written at the edges, a summary in words, and the values in a table behind "Show data".
+One line over time, with its range and its first and last label written at the edges, a summary in words, and the values in a table behind "Show data". Its points can be picked one at a time, with a tooltip that gives the label and the exact value.
 
 ## When to use
 
@@ -25,7 +25,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<figure class="jn-chart jn-chart--line"><figcaption class="jn-chart__title">Videos saved per week</figcaption><p class="jn-chart__summary">Saving doubled over six weeks, from 12 to 26 a week.</p><div class="jn-chart__plot" aria-hidden="true"><span class="jn-chart__top">26 videos</span><svg class="jn-chart__svg" viewBox="0 0 100 40" preserveAspectRatio="none" focusable="false"><polyline class="jn-chart__line" points="0,40 20,31.4286 40,34.2857 60,20 80,8.5714 100,0"></polyline></svg><span class="jn-chart__bottom">12 videos</span><span class="jn-chart__start">1 Nov</span><span class="jn-chart__end">6 Dec</span></div><details class="jn-chart__data"><summary>Show data</summary><table class="jn-chart__table"><thead><tr><th scope="col">Week</th><th scope="col">Saved</th></tr></thead><tbody><tr><th scope="row">1 Nov</th><td>12 videos</td></tr><tr><th scope="row">8 Nov</th><td>15 videos</td></tr><tr><th scope="row">15 Nov</th><td>14 videos</td></tr><tr><th scope="row">22 Nov</th><td>19 videos</td></tr><tr><th scope="row">29 Nov</th><td>23 videos</td></tr><tr><th scope="row">6 Dec</th><td>26 videos</td></tr></tbody></table></details></figure>
+<figure class="jn-chart jn-chart--line"><figcaption class="jn-chart__title">Videos saved per week</figcaption><p class="jn-chart__summary">Saving doubled over six weeks, from 12 to 26 a week.</p><div class="jn-chart__plot"><span class="jn-chart__top" aria-hidden="true">26 videos</span><svg class="jn-chart__svg" viewBox="0 0 100 40" preserveAspectRatio="none" focusable="false" aria-hidden="true"><polyline class="jn-chart__line" points="0,40 20,31.4286 40,34.2857 60,20 80,8.5714 100,0"></polyline><line class="jn-chart__guide" x1="0" y1="0" x2="0" y2="40"></line><line class="jn-chart__dot" x1="0" y1="0" x2="0" y2="0"></line></svg><span class="jn-chart__bottom" aria-hidden="true">12 videos</span><span class="jn-chart__start" aria-hidden="true">1 Nov</span><span class="jn-chart__end" aria-hidden="true">6 Dec</span><div class="jn-chart__track" role="slider" tabindex="0" aria-label="Videos saved per week" aria-valuemin="0" aria-valuemax="5" aria-valuenow="5" aria-valuetext="6 Dec: 26 videos"></div><span class="jn-chart__tip" aria-hidden="true"></span></div><details class="jn-chart__data"><summary>Show data</summary><table class="jn-chart__table"><thead><tr><th scope="col">Week</th><th scope="col">Saved</th></tr></thead><tbody><tr><th scope="row">1 Nov</th><td>12 videos</td></tr><tr><th scope="row">8 Nov</th><td>15 videos</td></tr><tr><th scope="row">15 Nov</th><td>14 videos</td></tr><tr><th scope="row">22 Nov</th><td>19 videos</td></tr><tr><th scope="row">29 Nov</th><td>23 videos</td></tr><tr><th scope="row">6 Dec</th><td>26 videos</td></tr></tbody></table></details></figure>
 ```
 
 ## Import
@@ -62,16 +62,16 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 ## States
 
-`data hidden`, `data shown`
+`data hidden`, `data shown`, `point picked`
 
 ## Interaction states
 
 | State | Look |
 |---|---|
 | default | the line with its range; "Show data" below it, closed |
-| hover | n/a: the browser's own open and closed marker and the pointer cursor show it can be pressed |
-| focus | the shared focus ring on "Show data" |
-| active | n/a: details opens at once |
+| hover | over the line: the nearest point gets a guide line, a dot and its tooltip (pointer devices only) |
+| focus | the shared focus ring on the line's track (the last point shown) and on "Show data" |
+| active | a tap picks the nearest point and shows its tooltip until a tap elsewhere |
 | disabled | n/a: the data is always available |
 | loading | n/a: draw the chart once the data is there, with a Skeleton before |
 | error | n/a: show a StatusMessage instead of an empty chart |
@@ -79,10 +79,12 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 ## Accessibility
 
-- The picture is aria-hidden; the title, the summary and the table say everything it shows (WCAG 1.1.1, the complex-image approach).
+- The drawing is aria-hidden; the title, the summary and the table say everything it shows (WCAG 1.1.1, the complex-image approach).
+- The track is a slider (APG): one Tab stop, ArrowLeft and ArrowRight (or Down and Up) move a point, Home and End to the ends, and its value text reads the point's label and value. Escape hides the tooltip.
+- The tooltip appears on hover, focus and tap, stays while the pointer is over the line, sits above the plot so it never covers the point (WCAG 1.4.13) and never holds anything the table lacks.
 - The table is a real table with row and column headers, behind a native <details> that works by keyboard.
 - One line in the accent, its range written as text: no meaning in color (WCAG 1.4.1), and the line keeps 3:1 against the paper.
-- In forced colors the line is drawn in CanvasText.
+- In forced colors the line and the dot are drawn in CanvasText, the tooltip in system colors.
 
 What a screen reader announces for each example: [screen-reader/line-chart.md](../screen-reader/line-chart.md).
 
@@ -93,6 +95,7 @@ What a screen reader announces for each example: [screen-reader/line-chart.md](.
 - A line chart need not start at zero when the change is the point; the range is written on the chart. ([ons-axes](#source-ons-axes))
 - One message per chart: one line here, labeled by the title, so it needs no legend. ([gss-charts](#source-gss-charts))
 - The line keeps its width however the box stretches. ([mdn-vector-effect](#source-mdn-vector-effect))
+- Exact values on demand: pointing, tapping or the arrow keys show one point's label and value in a tooltip that never covers the line and stays while hovered; the table still holds them all. ([wcag-content-on-hover](#source-wcag-content-on-hover), [apg-slider](#source-apg-slider))
 
 ## Behavior
 
@@ -101,7 +104,8 @@ Written in Gherkin in [line-chart.feature](../../registry/components/line-chart.
 ```gherkin
 Feature: LineChart
   One line over time. The picture is hidden from screen readers; the title, the summary and a table of the
-  values behind "Show data" say what it shows.
+  values behind "Show data" say what it shows. The points can be picked one at a time: the track over the
+  line is a slider, and the picked point shows its label and value in a tooltip.
 
   Background:
     Given the LineChart with:
@@ -140,6 +144,23 @@ Feature: LineChart
   Scenario: Right to left, the first point is drawn on the start side
     Given the page runs right to left
     Then the first point is drawn on the right
+
+  Scenario: The arrow keys pick the points one at a time, with a tooltip
+    When I press Tab
+    Then the slider "Videos saved per week" is focused
+    And the slider "Videos saved per week" reads "15 Nov: 26 videos"
+    And the chart tooltip says "15 Nov: 26 videos"
+    When I press ArrowLeft
+    Then the slider "Videos saved per week" reads "8 Nov: 20 videos"
+    And the chart tooltip says "8 Nov: 20 videos"
+    When I press Home
+    Then the slider "Videos saved per week" reads "1 Nov: 12 videos"
+
+  Scenario: Escape hides the tooltip and keeps the focus
+    When I press Tab
+    And I press Escape
+    Then the chart tooltip is hidden
+    And the slider "Videos saved per week" is focused
 ```
 
 ## Relations
@@ -147,7 +168,8 @@ Feature: LineChart
 - is an alternative to [BarChart](bar-chart.md): LineChart shows change over time; BarChart compares categories.
 - pairs with [Sparkline](sparkline.md): The same line without axes, word-sized, beside a number.
 - uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-line`, `--jn-color-accent`
+- uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-line`, `--jn-color-accent`, `--jn-color-ink`, `--jn-color-paper`
+- uses foundation [Radius](radius.md) via `--jn-radius-s`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`
 - uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-1`
 - uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-text-s`
@@ -167,6 +189,10 @@ Feature: LineChart
 | `.jn-chart__line` | <polyline> in the accent, 2px. |
 | `.jn-chart__start` | The first label (the earliest point). |
 | `.jn-chart__end` | The last label. |
+| `.jn-chart__track` | role=slider over the line, one Tab stop: arrow keys, Home and End, pointing or tapping pick a point; aria-valuetext reads its label and value ("Week 6: 41 saves"). |
+| `.jn-chart__guide` | <line> in the SVG: a dashed upright line through the picked point. |
+| `.jn-chart__dot` | <line> of length 0 with round caps: the picked point as a dot that stays round. |
+| `.jn-chart__tip` | The tooltip above the plot with the picked point's label and value; aria-hidden, since the slider reads the same. |
 | `.jn-chart__data` | <details> with the values as a table: closed by default, open for anyone who wants the numbers. |
 | `.jn-chart__table` | Two columns: label (row header) and value. |
 
@@ -183,6 +209,13 @@ Feature: LineChart
 | `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
 | `--jn-size-target` | `44px` |
 | `--jn-space-1` | `4px` |
+| `--jn-radius-s` | `3px` |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #0b1222, pencil #ffffff / #141518 |
+
+Component variables (set by the component, not tokens):
+
+- `--jn-chart-x`: Where the picked point is, 0 to 100 along the line; set by chart.js, places the tooltip.
 
 ## Sources
 
@@ -191,3 +224,5 @@ Feature: LineChart
 - <a id="source-ons-axes"></a>**ons-axes** (docs): [ONS Service Manual: Axes and gridlines (bar and column charts start at zero; line charts may start elsewhere when the change is the point)](https://service-manual.ons.gov.uk/data-visualisation/guidance/axes-and-gridlines)
 - <a id="source-gss-charts"></a>**gss-charts** (docs): [UK Government Analysis Function: Data visualisation, charts (bar charts start at zero, horizontal bars for long labels, one message per chart)](https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/)
 - <a id="source-mdn-vector-effect"></a>**mdn-vector-effect** (docs): [MDN: vector-effect (non-scaling-stroke)](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/vector-effect)
+- <a id="source-wcag-content-on-hover"></a>**wcag-content-on-hover** (standard): [WCAG 2.2, 1.4.13 Content on Hover or Focus](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html)
+- <a id="source-apg-slider"></a>**apg-slider** (standard): [WAI-ARIA Authoring Practices: Slider pattern](https://www.w3.org/WAI/ARIA/apg/patterns/slider/)

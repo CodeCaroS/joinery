@@ -1,6 +1,7 @@
 {
   "id": "menu",
   "kind": "component",
+  "group": "Actions",
   "name": "Menu",
   "status": "stable",
   "state": "own",

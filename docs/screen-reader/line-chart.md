@@ -14,6 +14,7 @@ Read from start to end with Guidepup's virtual screen reader, in React, Vue, Sve
 1. paragraph
 1. Saving doubled over six weeks, from 12 to 26 a week.
 1. end of paragraph
+1. slider, Videos saved per week, orientated horizontally, max value 5, min value 0, current value 6 Dec: 26 videos
 1. group
 1. Show data
 1. table

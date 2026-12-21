@@ -1,29 +1,6 @@
-{#- YearHeatmap: one cell per day of a year, a week per column, for habits and streaks. values maps ISO days
-    to a level, an index into levels (2 to 5 names, the first meaning nothing); a level shows as a dot that
-    grows with it. Each day is a button named "12 March 2026: done". enhance.js adds the arrow keys, reports
-    joinery:select with the day clicked and scrolls to today. -#}
+{#- Deprecated: use Heatmap(label, preset="year", current=today). YearHeatmap draws the same Heatmap, with
+    today as its current day, and stays until 0.49 so apps can move over. -#}
+{%- from "joinery/heatmap.jinja" import Heatmap -%}
 {%- macro YearHeatmap(year, label, values=none, levels=["Nothing", "Done"], today=none, weekStart=1, start=none, end=none, monthNames=none, dayNames=none, class_=none) -%}
-{%- set values = values or {} -%}
-{%- set levels = levels or ["Nothing", "Done"] -%}
-{%- set months_ = monthNames or jn_month_names -%}
-{%- set grid = jn_year_weeks(year, weekStart, start, end) -%}
-{%- set ns = namespace(days=[]) -%}
-{%- for week in grid.weeks %}{% for d in week if d %}{% set ns.days = ns.days + [d] %}{% endfor %}{% endfor -%}
-{%- set stop = today if today in ns.days else ns.days[0] -%}
-<div{{ jn_attrs(kwargs, {"class": jn_cx("jn-heatmap", class_), "data-steps": levels|length}) }}><div class="jn-heatmap__scroll"><table role="grid" class="jn-heatmap__grid" data-week-start="{{ weekStart }}"><caption class="jn-heatmap__caption">{{ label }} {{ year }}</caption><thead><tr><td class="jn-heatmap__corner"></td>{% for m in grid.months %}<th scope="col" colspan="{{ m.span }}" class="jn-heatmap__month">{{ months_[m.month - 1][:3] }}</th>{% endfor %}</tr></thead><tbody>
-{%- for name in jn_weekday_order(weekStart, dayNames) -%}
-{%- set row = loop.index0 -%}
-<tr><th scope="row" class="jn-heatmap__weekday">{{ name[:3] }}</th>
-{%- for week in grid.weeks -%}
-<td class="jn-heatmap__slot">
-{%- if week[row] -%}
-{%- set d = week[row] -%}
-{%- set lv = [0, [levels|length - 1, (values.get(d, 0) or 0)|int]|min]|max -%}
-<button type="button" class="jn-heatmap__cell" data-date="{{ d }}" data-level="{{ lv }}" tabindex="{{ 0 if d == stop else -1 }}" aria-label="{{ jn_day_label(d, monthNames) }}: {{ levels[lv] }}"{% if d == today %} aria-current="date"{% endif %}><span class="jn-heatmap__dot" aria-hidden="true"></span></button>
-{%- endif -%}
-</td>
-{%- endfor -%}
-</tr>
-{%- endfor -%}
-</tbody></table></div><ul class="jn-heatmap__legend">{% for name in levels %}<li class="jn-heatmap__key"><span class="jn-heatmap__swatch" data-level="{{ loop.index0 }}" aria-hidden="true"><span class="jn-heatmap__dot"></span></span>{{ name }}</li>{% endfor %}</ul></div>
+{{ Heatmap(label, preset="year", values=values, levels=levels, current=today, year=year, start=start, end=end, weekStart=weekStart, monthNames=monthNames, dayNames=dayNames, class_=class_, **kwargs) }}
 {%- endmacro %}

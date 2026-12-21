@@ -1,6 +1,7 @@
 {
   "id": "segmented-control",
   "kind": "component",
+  "group": "Choosing",
   "name": "SegmentedControl",
   "status": "stable",
   "state": "controlled",
@@ -60,7 +61,7 @@
   },
   "a11y": [
     "Toggle buttons with aria-pressed, as in the APG button pattern.",
-    "The pressed option is also bold, not only filled."
+    "The pressed option is filled: a change of lightness, not only of hue, and a Highlight fill in forced colors. It keeps the regular weight, so the options never change width when the choice moves."
   ],
   "rules": [
     {

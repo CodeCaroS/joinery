@@ -1,6 +1,7 @@
 {
   "id": "sparkline",
   "kind": "component",
+  "group": "Charts",
   "name": "Sparkline",
   "status": "stable",
   "state": "none",

@@ -1,4 +1,6 @@
 export { default as Button } from "./Button.svelte";
+export { default as Autocomplete } from "./Autocomplete.svelte";
+export { default as Heatmap } from "./Heatmap.svelte";
 export { default as HoldButton } from "./HoldButton.svelte";
 export { default as Mark } from "./Mark.svelte";
 export { default as StatusTag } from "./StatusTag.svelte";

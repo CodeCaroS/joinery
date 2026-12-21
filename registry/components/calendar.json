@@ -1,12 +1,13 @@
 {
   "id": "calendar",
   "kind": "component",
+  "group": "Forms",
   "name": "Calendar",
   "status": "preview",
   "state": "both",
   "summary": "One month of days to choose one: the chosen day filled, today ringed, days that carry something with a dot, days that can't be chosen faded and struck through.",
   "whenToUse": "Choosing a day close to now where the weekday or the month around it matters: planning a task, jumping to a day in a log, booking. Opens from a button in a Popover on wide screens and a BottomSheet on phones, or stands in the page.",
-  "whenNotToUse": "Dates people know by heart, like a birthday (three number fields or a TextField are faster), dates far away, or a whole year at a glance (YearHeatmap).",
+  "whenNotToUse": "Dates people know by heart, like a birthday (three number fields or a TextField are faster), dates far away, or a whole year at a glance (Heatmap).",
   "css": [
     "components/calendar.css"
   ],
@@ -209,8 +210,8 @@
     },
     {
       "type": "alternative-to",
-      "target": "year-heatmap",
-      "note": "YearHeatmap shows a whole year of levels; Calendar chooses one day of a month."
+      "target": "heatmap",
+      "note": "Heatmap shows a whole year of levels; Calendar chooses one day of a month."
     }
   ],
   "examples": [

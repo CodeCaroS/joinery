@@ -1,6 +1,7 @@
 {
   "id": "radio-group",
   "kind": "component",
+  "group": "Forms",
   "name": "RadioGroup",
   "status": "stable",
   "state": "both",

@@ -1,6 +1,7 @@
 {
   "id": "chat-composer",
   "kind": "component",
+  "group": "Forms",
   "name": "ChatComposer",
   "status": "stable",
   "state": "own",

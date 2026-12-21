@@ -1,8 +1,21 @@
 {
-  "id": "radius", "kind": "foundation", "name": "Radius",
+  "id": "radius",
+  "kind": "foundation",
+  "name": "Radius",
   "summary": "Small radii keep the look technical. round is only for dots and thin lines.",
-  "tokenGroups": ["radius"],
+  "tokenGroups": [
+    "radius"
+  ],
   "rules": [
-    { "text": "Controls use m (6px), surfaces l (8px), marks and tags s (3px).", "sources": ["unsaid-ui"] }
+    {
+      "text": "Controls use m (6px), surfaces l (8px), marks and tags s (3px).",
+      "sources": [
+        "unsaid-ui"
+      ]
+    },
+    {
+      "text": "A theme may choose its corners as one set: sharp (0), slight (3, 6, 8px, the default) or round (6, 12, 16px). Never a radius per component: marks, controls and surfaces keep their order in every set, and round stays for dots and thin lines. contrast is sharp, pencil round.",
+      "sources": []
+    }
   ]
 }

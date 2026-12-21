@@ -13,6 +13,9 @@ export const FRAMEWORKS = {
   svelte: { dir: "packages/svelte/src/", ext: ".svelte" },
 };
 export const KINDS = { foundations: "foundation", components: "component", patterns: "pattern" };
+// Components are grouped by what they are for (#198): the docs site, README and gallery list them under these
+// headings, in this order. check-registry requires one on every component.
+export const COMPONENT_GROUPS = ["Actions", "Forms", "Choosing", "Navigation", "Feedback", "Overlays", "Content and data", "Charts", "Layout"];
 // Which foundation a token group belongs to.
 export const GROUP_TO_FOUNDATION = {
   color: "color", space: "space", radius: "radius", font: "typography", text: "typography", weight: "typography",

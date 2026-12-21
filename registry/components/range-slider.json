@@ -1,6 +1,7 @@
 {
   "id": "range-slider",
   "kind": "component",
+  "group": "Forms",
   "name": "RangeSlider",
   "status": "stable",
   "state": "controlled",

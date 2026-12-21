@@ -1,6 +1,7 @@
 {
   "id": "tabs",
   "kind": "component",
+  "group": "Navigation",
   "name": "Tabs",
   "status": "stable",
   "state": "both",
@@ -89,7 +90,7 @@
   "a11y": [
     "The APG tabs pattern: tablist, tab with aria-selected and aria-controls, tabpanel labelled by its tab.",
     "Roving tabindex: Tab enters the list on the selected tab and the next Tab goes to the panel. ArrowLeft and ArrowRight move and wrap (swapped in right-to-left), Home and End jump.",
-    "The selected tab is bold and underlined, not only colored; in forced colors the underline is a Highlight border.",
+    "The selected tab is underlined, not only colored; in forced colors the underline is a Highlight border.",
     "Every panel stays in the page (hidden when not selected), so form input in it survives a switch."
   ],
   "rules": [
@@ -112,7 +113,7 @@
       ]
     },
     {
-      "text": "The selected tab stands out by more than color: bold and an underline that connects it to its panel.",
+      "text": "The selected tab stands out by more than color: an underline that connects it to its panel. It keeps the regular weight, so switching never changes the tab's width and the row stays still.",
       "sources": [
         "nng-tabs",
         "wcag-use-of-color"

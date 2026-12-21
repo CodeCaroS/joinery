@@ -1,6 +1,7 @@
 {
   "id": "image-grid",
   "kind": "component",
+  "group": "Content and data",
   "name": "ImageGrid",
   "status": "stable",
   "state": "none",

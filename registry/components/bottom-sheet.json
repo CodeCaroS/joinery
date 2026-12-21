@@ -1,6 +1,7 @@
 {
   "id": "bottom-sheet",
   "kind": "component",
+  "group": "Overlays",
   "name": "BottomSheet",
   "status": "stable",
   "state": "controlled",

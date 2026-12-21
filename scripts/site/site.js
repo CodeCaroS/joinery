@@ -56,6 +56,8 @@ if (form) {
       }
       group.hidden = inGroup === 0;
       shown += inGroup;
+      // A group heading of components (Forms, Charts...) goes with its last shown item.
+      for (const sub of group.querySelectorAll(".site-subgroup")) sub.hidden = !sub.querySelector("[data-search]:not([hidden])");
     }
     for (const o of kinds.querySelectorAll(".jn-segmented__option")) o.setAttribute("aria-pressed", String(o.dataset.value === kind));
     count.textContent = `${shown} ${shown === 1 ? "element" : "elements"}`;

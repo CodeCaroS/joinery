@@ -1,6 +1,7 @@
 {
   "id": "app-bar",
   "kind": "component",
+  "group": "Navigation",
   "name": "AppBar",
   "status": "stable",
   "state": "none",

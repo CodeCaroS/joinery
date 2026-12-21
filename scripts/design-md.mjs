@@ -2,6 +2,7 @@
 // https://github.com/google-labs-code/design.md/blob/main/docs/spec.md
 // Design skills (hallmark, impeccable and others) read a DESIGN.md at the project root before they
 // design anything; this file tells them that joinery already decided. Generated, never edited by hand.
+import { CORNERS } from "../packages/core/behaviors/create-theme.js";
 
 const COLOR_ROLES = ["paper", "ink", "quiet", "line", "edge", "soft", "raised", "accent", "on-accent",
   "marker", "marker-text", "marker-edge", "error", "ok", "code-keyword", "code-string", "code-literal"];
@@ -65,7 +66,9 @@ export function designMd(theme, reg, tree, version) {
     fontFamily: font, fontSize: v("text", r.size), fontWeight: Number(v("weight", r.weight)), lineHeight: Number(v("leading", r.leading)),
   }]));
   const spacing = Object.fromEntries(Object.entries(tree.space).filter(([k]) => !k.startsWith("$")));
-  const rounded = Object.fromEntries(Object.entries(tree.radius).filter(([k]) => !k.startsWith("$")));
+  // A theme's corners (#83) replace s, m and l; round stays.
+  const rounded = Object.fromEntries(Object.entries(tree.radius).filter(([k]) => !k.startsWith("$"))
+    .map(([k, v]) => [k, theme.corners && CORNERS[theme.corners][k] ? CORNERS[theme.corners][k] : v]));
   const motion = Object.fromEntries(Object.entries(MOTION_ROLES).map(([name, r]) => [name, {
     duration: v("motion", r.duration), delay: "0ms", timingFunction: v("motion", "ease"),
   }]));

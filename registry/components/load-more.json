@@ -1,6 +1,7 @@
 {
   "id": "load-more",
   "kind": "component",
+  "group": "Actions",
   "name": "LoadMore",
   "status": "stable",
   "state": "controlled",

@@ -1,5 +1,5 @@
 // Fails when the documentation and the code disagree. Run with `npm run check`.
-import { loadRegistry, FRAMEWORKS, exists, tokensUsedIn, CSS_DIR, read_, STATE_MEANING, STATUS_MEANING, INTERACTION_STATES, isInteractive } from "./registry-lib.mjs";
+import { loadRegistry, FRAMEWORKS, exists, tokensUsedIn, CSS_DIR, read_, STATE_MEANING, STATUS_MEANING, INTERACTION_STATES, isInteractive, COMPONENT_GROUPS } from "./registry-lib.mjs";
 import { splitTop } from "./api-lib.mjs";
 import { readdirSync } from "node:fs";
 import { parseFeature } from "./gherkin-lib.mjs";
@@ -44,6 +44,7 @@ for (const el of elements) {
       if (!el[key] || (Array.isArray(el[key]) && !el[key].length)) err(el, `component needs ${key}`);
     }
     if (!el.css?.length) err(el, "component needs at least one CSS file");
+    if (!COMPONENT_GROUPS.includes(el.group)) err(el, `group must be one of ${COMPONENT_GROUPS.join(", ")}`);
     if (!STATUS_MEANING[el.status]) err(el, `status must be one of ${Object.keys(STATUS_MEANING).join(", ")}`);
     // Where other attributes go (React ...rest, Vue $attrs, Svelte ...rest, Jinja keyword arguments); tests/parity.test.js checks it.
     if (!el.anatomy?.some(p => p.part === el.attributes)) err(el, `attributes must name the anatomy part that receives other attributes, got "${el.attributes}"`);

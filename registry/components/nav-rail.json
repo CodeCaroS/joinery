@@ -1,6 +1,7 @@
 {
   "id": "nav-rail",
   "kind": "component",
+  "group": "Navigation",
   "name": "NavRail",
   "status": "stable",
   "state": "none",

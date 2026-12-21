@@ -46,5 +46,5 @@
     {/each}
   </ul>
   <p class="jn-command__empty" role="status" data-empty-text={emptyText}>{shown.length ? "" : emptyText}</p>
-  <p class="jn-command__footer" aria-hidden="true"><span>{runLabel}</span><kbd class="jn-kbd">{mac ? "↩" : "Enter"}</kbd></p>
+  <p class="jn-command__footer" aria-hidden="true"><span>{runLabel}</span><kbd class="jn-kbd">{mac ? "↩\uFE0E" : "Enter"}</kbd></p>
 </dialog>

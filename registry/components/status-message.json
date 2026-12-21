@@ -1,6 +1,7 @@
 {
   "id": "status-message",
   "kind": "component",
+  "group": "Feedback",
   "name": "StatusMessage",
   "status": "stable",
   "state": "none",

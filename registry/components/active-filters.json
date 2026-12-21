@@ -1,6 +1,7 @@
 {
   "id": "active-filters",
   "kind": "component",
+  "group": "Choosing",
   "name": "ActiveFilters",
   "status": "stable",
   "state": "controlled",

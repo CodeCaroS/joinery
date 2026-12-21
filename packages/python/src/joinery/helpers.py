@@ -82,7 +82,7 @@ def format_bytes(size):
 
 # behaviors/shortcut.js
 MODIFIERS = ["Mod", "Ctrl", "Alt", "Shift"]
-_MAC_SIGNS = {"Mod": "⌘", "Ctrl": "⌃", "Alt": "⌥", "Shift": "⇧", "Enter": "↩", "Escape": "Esc"}
+_MAC_SIGNS = {"Mod": "⌘", "Ctrl": "⌃", "Alt": "⌥", "Shift": "⇧", "Enter": "↩\ufe0e", "Escape": "Esc"}
 _OTHER_NAMES = {"Mod": "Ctrl", "Escape": "Esc"}
 
 
@@ -580,3 +580,127 @@ def tree_tab_stop(items, selected=None):
     if selected in shown:
         return selected
     return shown[0] if shown else None
+
+
+# Heatmap layouts: the same output as heatmapLayout in packages/core/behaviors/heatmap.js
+# (tests/heatmap.test.js compares the two), so the macro draws the same table as the frameworks.
+HEATMAP_PRESETS = ["year", "month", "week", "day", "years"]
+_HOURS = [f"{h:02d}" for h in range(24)]
+_QUARTERS = ["00", "15", "30", "45"]
+
+
+def _parts(date):
+    return [int(p) for p in date.split("-")]
+
+
+def day_range(first, last, month_names=None):
+    """"9–15 March 2026", "30 March – 5 April 2026" or "29 December 2025 – 4 January 2026"."""
+    names = month_names or MONTH_NAMES
+    y1, m1, d1 = _parts(first)
+    y2, m2, d2 = _parts(last)
+    if y1 != y2:
+        return f"{day_label(first, names)} – {day_label(last, names)}"
+    if m1 != m2:
+        return f"{d1} {names[m1 - 1]} – {d2} {names[m2 - 1]} {y2}"
+    return f"{d1}–{d2} {names[m2 - 1]} {y2}"
+
+
+def _hm_first(*values):
+    """The first value that is not None, as heatmap.js reads ?? (a label of None falls back to the key)."""
+    return next((v for v in values if v is not None), None)
+
+
+def _hm_label(value, fallback):
+    if isinstance(value, dict):
+        return str(_hm_first(value.get("label"), value.get("key"), fallback))
+    return str(_hm_first(value, fallback))
+
+
+def _hm_key(value, fallback):
+    if isinstance(value, dict):
+        return str(_hm_first(value.get("key"), value.get("label"), fallback))
+    return str(_hm_first(value, fallback))
+
+
+def heatmap_layout(preset=None, label="", year=None, month=None, date=None, from_year=None, to_year=None, start=None, end=None,
+                   rows=(), columns=(), week_start=1, month_names=None, day_names=None):
+    """The table a Heatmap draws: {caption, head, rows, nav, current, keys}; see heatmap.js."""
+    import datetime
+    # Years may come as text from a form or a URL, as in heatmap.js.
+    year, from_year, to_year = (None if y is None else int(y) for y in (year, from_year, to_year))
+    names = month_names or MONTH_NAMES
+    days = day_names or DAY_NAMES
+
+    def caption(period):
+        return (f"{label} {period}" if label else period) if period else label
+
+    def add(day, n):
+        return _iso(_date(day) + datetime.timedelta(days=n))
+
+    if preset == "year":
+        grid = year_weeks(year, week_start, start, end)
+        out = {
+            "caption": caption(str(year)), "nav": "columns", "current": "date",
+            "head": [{"label": names[m["month"] - 1][:3], "span": m["span"]} for m in grid["months"]],
+            "rows": [{"label": name[:3], "cells": [({"key": w[row], "label": day_label(w[row], names)} if w[row] else None) for w in grid["weeks"]]}
+                     for row, name in enumerate(weekday_order(week_start, days))],
+        }
+    elif preset == "month":
+        y, m = (int(p) for p in month.split("-"))
+        out_rows = []
+        for week in month_weeks(month, week_start):
+            inside = [d for d in week if d]
+            a, b = _parts(inside[0])[2], _parts(inside[-1])[2]
+            out_rows.append({"label": str(a) if a == b else f"{a}–{b}", "cells": [({"key": d, "label": day_label(d, names)} if d else None) for d in week]})
+        out = {"caption": caption(f"{names[m - 1]} {y}"), "nav": "rows", "current": "date",
+               "head": [{"label": n[:3], "span": 1} for n in weekday_order(week_start, days)], "rows": out_rows}
+    elif preset == "week":
+        first = add(date, -((_weekday(_date(date)) - week_start) % 7))
+        week = [add(first, i) for i in range(7)]
+        out = {
+            "caption": caption(day_range(week[0], week[6], names)), "nav": "grid", "current": "time",
+            "head": [{"label": h, "span": 1} for h in _HOURS],
+            "rows": [{"label": f"{days[_weekday(_date(d))][:3]} {_parts(d)[2]}",
+                      "cells": [{"key": f"{d}T{h}", "label": f"{days[_weekday(_date(d))]} {day_label(d, names)}, {h}:00"} for h in _HOURS]} for d in week],
+        }
+    elif preset == "day":
+        out = {
+            "caption": caption(day_label(date, names)), "nav": "grid", "current": "time",
+            "head": [{"label": f":{q}", "span": 1} for q in _QUARTERS],
+            "rows": [{"label": h, "cells": [{"key": f"{date}T{h}:{q}", "label": f"{day_label(date, names)}, {h}:{q}"} for q in _QUARTERS]} for h in _HOURS],
+        }
+    elif preset == "years":
+        years = list(range(from_year, to_year + 1)) if from_year is not None and to_year is not None else []
+        out = {
+            "caption": caption(str(from_year) if from_year == to_year else f"{from_year}–{to_year}"), "nav": "grid", "current": "date",
+            "head": [{"label": n[:3], "span": 1} for n in names],
+            "rows": [{"label": str(y), "cells": [{"key": f"{y:04d}-{i + 1:02d}", "label": f"{n} {y}"} for i, n in enumerate(names)]} for y in years],
+        }
+    else:
+        rows, columns = list(rows or []), list(columns or [])
+        out = {
+            "caption": caption(""), "nav": "grid", "current": "true",
+            "head": [{"label": _hm_label(c, i + 1), "span": 1} for i, c in enumerate(columns)],
+            "rows": [{"label": _hm_label(r, ri + 1),
+                      "cells": [{"key": f"{_hm_key(r, ri + 1)}/{_hm_key(c, ci + 1)}", "label": f"{_hm_label(r, ri + 1)}, {_hm_label(c, ci + 1)}"} for ci, c in enumerate(columns)]}
+                     for ri, r in enumerate(rows)],
+        }
+    out["keys"] = [c["key"] for r in out["rows"] for c in r["cells"] if c]
+    if out["nav"] != "grid":
+        out["keys"].sort()
+    return out
+
+
+def heatmap_level(value, levels):
+    """A value's level: a whole number from 0 to levels - 1."""
+    try:
+        n = int(float(value or 0))
+    except OverflowError:
+        n = levels - 1 if float(value) > 0 else 0
+    except (TypeError, ValueError):
+        n = 0
+    return max(0, min(levels - 1, n))
+
+
+def heatmap_stop(layout, current=None):
+    return current if current is not None and current in layout["keys"] else (layout["keys"][0] if layout["keys"] else None)

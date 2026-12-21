@@ -1,5 +1,6 @@
-/* Tabs: a row of tabs on a line, the selected one bold with an accent underline (as the current page in
-   Pagination), and the panels below. The row wraps on narrow screens instead of scrolling sideways. */
+/* Tabs: a row of tabs on a line, the selected one in ink with an accent underline, and the panels below.
+   It stays the regular weight, so switching never changes a tab's width and the row never jumps. The row
+   wraps on narrow screens instead of scrolling sideways. */
 .jn-tabs { display: grid; gap: var(--jn-space-3); }
 .jn-tabs__list { display: flex; flex-wrap: wrap; gap: 0 var(--jn-space-1); border-block-end: 1px solid var(--jn-color-line); }
 .jn-tabs__tab {
@@ -11,6 +12,6 @@
 .jn-tabs__tab { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .jn-tabs__tab:active { color: var(--jn-color-ink); background: var(--jn-color-soft); }
 .jn-tabs__tab[aria-selected="true"] {
-  color: var(--jn-color-ink); font-weight: var(--jn-weight-bold); box-shadow: inset 0 calc(var(--jn-size-line) * -1) var(--jn-color-accent);
+  color: var(--jn-color-ink); box-shadow: inset 0 calc(var(--jn-size-line) * -1) var(--jn-color-accent);
 }
 .jn-tabs__panel[hidden] { display: none; }

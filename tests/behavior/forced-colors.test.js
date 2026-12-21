@@ -86,7 +86,7 @@ for (const framework of ["react", "vue", "svelte", "jinja"]) {
 
   test(`a heatmap's levels stay apart (${framework})`, async () => {
     mounted = await mount(framework, "heatmap");
-    const dot = date => mounted.target.querySelector(`[data-date="${date}"] .jn-heatmap__dot`);
+    const dot = date => mounted.target.querySelector(`[data-key="${date}"] .jn-heatmap__dot`);
     expect(bg(dot("2026-03-02"))).not.toBe(page());
     expect(getComputedStyle(dot("2026-03-03")).borderTopStyle).not.toBe("none");
   });

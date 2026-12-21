@@ -1,6 +1,7 @@
 {
   "id": "list-row",
   "kind": "component",
+  "group": "Content and data",
   "name": "ListRow",
   "status": "stable",
   "state": "none",

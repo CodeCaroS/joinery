@@ -1,6 +1,7 @@
 {
   "id": "kbd",
   "kind": "component",
+  "group": "Content and data",
   "name": "Kbd",
   "status": "stable",
   "state": "none",

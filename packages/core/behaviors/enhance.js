@@ -6,7 +6,7 @@
 // value in event.detail, e.g. joinery:confirm (HoldButton, ConfirmDialog), joinery:change (pressed option,
 // switch, checkbox, text, page, theme, the day chosen in a Calendar), joinery:month (the month a Calendar shows, "2026-03"), joinery:close, joinery:cancel, joinery:run (command id),
 // joinery:add (File objects), joinery:retry / joinery:remove (file id), joinery:more, joinery:undo,
-// joinery:expire, joinery:decide (ids agreed to), joinery:change also for RangeSlider (number or [low, high]), joinery:copy (the value copied), joinery:clear (ActiveFilters), joinery:sort ({ key, direction }, Table), joinery:select (the item's value, Menu; the day, YearHeatmap), joinery:search (the text typed in a Combobox), joinery:toggle (open or not, Disclosure and each panel of an Accordion; { value, open } for a TreeView branch), joinery:send (the text, ChatComposer), joinery:change also for Rating (number), TreeView (value) and SplitPanels (share in percent), joinery:click (a Button that is not disabled or busy).
+// joinery:expire, joinery:decide (ids agreed to), joinery:change also for RangeSlider (number or [low, high]), joinery:copy (the value copied), joinery:clear (ActiveFilters), joinery:sort ({ key, direction }, Table), joinery:select (the item's value, Menu; the cell's key, Heatmap), joinery:search (the text typed in a Combobox), joinery:change also for Autocomplete (the text as typed or the suggestion taken), joinery:toggle (open or not, Disclosure and each panel of an Accordion; { value, open } for a TreeView branch), joinery:send (the text, ChatComposer), joinery:change also for Rating (number), TreeView (value) and SplitPanels (share in percent), joinery:click (a Button that is not disabled or busy).
 //
 // What the app can change: every enhanced element has element.joinery = { get(key), set(key, value),
 // destroy() }, for the state a framework would hold: "open" (Dialog, ConfirmDialog, BottomSheet,
@@ -38,7 +38,9 @@ import { messageToSend, sendsOnKey } from "./composer.js";
 import { imageFailed } from "./avatar.js";
 import { stepValue, atLimit, readNumber, saidText } from "./number.js";
 import { clearInput, PASSWORD_TEXTS } from "./field.js";
-import { CALENDAR_TEXTS, MONTH_NAMES, addMonths, calendarMonth, clampDay, dayFromEvent, focusDay, revealDay } from "./calendar.js";
+import { CALENDAR_TEXTS, MONTH_NAMES, addMonths, calendarMonth, clampDay, dayFromEvent, focusDay } from "./calendar.js";
+import { focusCell, heatmapFromEvent, layoutFromGrid, revealCell } from "./heatmap.js";
+import { createLineChart } from "./chart.js";
 
 const emit = (el, name, detail) => el.dispatchEvent(new CustomEvent(`joinery:${name}`, { bubbles: true, detail }));
 const num = (value, fallback) => (value === undefined || value === "" || Number.isNaN(Number(value)) ? fallback : Number(value));
@@ -415,8 +417,10 @@ const ENHANCERS = {
         : key === "loading" ? list.getAttribute("aria-busy") === "true" : undefined),
       set: (key, value) => {
         if (key === "loading") { value ? list.setAttribute("aria-busy", "true") : list.removeAttribute("aria-busy"); ctl.refresh(); }
-        // New options, e.g. results the page fetched after joinery:search: [{ value, label }].
-        if (key === "options") {
+        // New options, e.g. results the page fetched after joinery:search: [{ value, label }]. An Autocomplete's
+        // suggestions are plain strings.
+        if (key === "options" || key === "suggestions") {
+          value = value.map(o => (typeof o === "string" ? { value: o, label: o } : o));
           const id = el.querySelector(".jn-combobox__input").id;
           const values = chosen ? [...chosen.querySelectorAll(".jn-combobox__chip")].map(b => b.dataset.value) : [];
           list.replaceChildren(...value.map((o, i) => {
@@ -710,10 +714,13 @@ const ENHANCERS = {
     const grid = el.querySelector(".jn-heatmap__grid");
     const scroller = el.querySelector(".jn-heatmap__scroll");
     const stop = grid.querySelector('.jn-heatmap__cell[tabindex="0"]');
-    if (stop) revealDay(scroller, stop.dataset.date);
-    on(grid, "keydown", event => { const to = dayFromEvent(event, grid, "columns"); if (to) focusDay(grid, to); }, c);
-    on(grid, "click", event => { const cell = event.target.closest(".jn-heatmap__cell"); if (cell) emit(el, "select", cell.dataset.date); }, c);
+    if (stop) revealCell(scroller, stop.dataset.key);
+    on(grid, "keydown", event => { const to = heatmapFromEvent(event, grid, layoutFromGrid(grid)); if (to) focusCell(grid, to); }, c);
+    on(grid, "click", event => { const cell = event.target.closest(".jn-heatmap__cell"); if (cell) emit(el, "select", cell.dataset.key); }, c);
   },
+
+  // LineChart: the points one at a time, with a tooltip (chart.js createLineChart).
+  ".jn-chart--line": (el, c) => { const ctl = createLineChart(el); c.push(() => ctl.destroy()); },
 
   // Calendar: the server drew one month; other months are drawn here from the data attributes on the root,
   // read again on every draw, so an app that changes them (or calls el.joinery.set) is shown the next time.

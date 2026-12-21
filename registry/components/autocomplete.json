@@ -1,0 +1,227 @@
+{
+  "id": "autocomplete",
+  "kind": "component",
+  "group": "Forms",
+  "name": "Autocomplete",
+  "status": "preview",
+  "state": "controlled",
+  "model": "value",
+  "summary": "A text field that suggests completions while people type, and lets them keep their own text: places, earlier searches, tags. The typed part of each suggestion is quieter, so what it adds stands out.",
+  "whenToUse": "Free text where many people type the same few things: a city, a search term used before, a tag that already exists. The suggestions save typing; nothing forces a choice from the list.",
+  "whenNotToUse": "A value that must come from a list (Combobox, or Select for a few options); addresses, names and e-mail, where the browser's own autocomplete attribute on a TextField fills them better; a search that shows results as a page (a TextField of type search).",
+  "css": [
+    "components/text-field.css",
+    "components/combobox.css",
+    "components/autocomplete.css"
+  ],
+  "behavior": "packages/core/behaviors/combobox.js",
+  "anatomy": [
+    {
+      "part": "jn-autocomplete",
+      "role": "The field: a Combobox in free-text mode (data-free). data-value holds the text."
+    },
+    {
+      "part": "jn-field__label",
+      "role": "The visible label, names the input and the list."
+    },
+    {
+      "part": "jn-combobox__box",
+      "role": "Positions the list under the input."
+    },
+    {
+      "part": "jn-combobox__input",
+      "role": "<input role=combobox aria-autocomplete=list>: focus stays here, aria-activedescendant names the active suggestion."
+    },
+    {
+      "part": "jn-combobox__popup",
+      "role": "Holds the list; hidden while closed, and out of the way while no suggestion matches."
+    },
+    {
+      "part": "jn-combobox__list",
+      "role": "<ul role=listbox>, the suggestions; the typed part is painted quieter with the Custom Highlight API (no extra elements)."
+    },
+    {
+      "part": "jn-combobox__option",
+      "role": "<li role=option>, one suggestion; data-active on the active one."
+    },
+    {
+      "part": "jn-combobox__note",
+      "role": "Says loading in the list while the app fetches suggestions."
+    },
+    {
+      "part": "jn-combobox__status",
+      "role": "role=status, visually hidden: how many suggestions there are, for screen readers."
+    },
+    {
+      "part": "jn-field__hint",
+      "role": "Help below the field."
+    },
+    {
+      "part": "jn-field__error",
+      "role": "Error below the field; sets aria-invalid."
+    }
+  ],
+  "attributes": "jn-combobox__input",
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "description": "Required; the input's id. The list is {id}-list, suggestions {id}-opt-{n}."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": "The visible label."
+    },
+    {
+      "name": "suggestions",
+      "type": "string[]",
+      "default": "[]",
+      "description": "The texts to suggest. They are filtered by what is typed (case and accents ignored), unless filter is false."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": "\"\"",
+      "description": "Controlled: the text. React: value + onChange, Vue: v-model, Svelte: bind:value."
+    },
+    {
+      "name": "filter",
+      "type": "boolean",
+      "default": "true",
+      "description": "false: the app filters (it hears change and sets suggestions), e.g. from a server."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "default": "false",
+      "description": "The app is loading suggestions: the list says so and is aria-busy."
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "description": "Help below the field."
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "description": "Error below the field; sets aria-invalid."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "description": "An example, never instead of the label."
+    },
+    {
+      "name": "texts",
+      "type": "{ results, one, none, loading }",
+      "description": "Status texts for another language: \"{count} suggestions\", \"1 suggestion\", \"No suggestions\", \"Loading…\"."
+    }
+  ],
+  "events": [
+    {
+      "name": "change",
+      "description": "With the text, as it is typed and when a suggestion is taken. React: onChange, Vue: update:modelValue, Svelte: onchange, enhance.js: joinery:change."
+    }
+  ],
+  "states": [
+    "closed",
+    "open",
+    "suggestion active",
+    "no suggestions",
+    "loading",
+    "invalid"
+  ],
+  "a11y": [
+    "The APG combobox with list autocomplete: role=combobox, aria-expanded, aria-controls and aria-autocomplete=list on the input; focus stays in the field and aria-activedescendant names the active suggestion.",
+    "No suggestion is active by itself: Enter keeps the typed text (and submits the form) until an arrow key picks one.",
+    "The number of suggestions is a status message; the matching part is painted, not wrapped in elements, so the name of each suggestion stays its plain text."
+  ],
+  "rules": [
+    {
+      "text": "People may keep their own text: a suggestion never replaces what was typed until it is taken with Enter, a click or a tap.",
+      "sources": [
+        "apg-combobox-autocomplete"
+      ]
+    },
+    {
+      "text": "Down Arrow opens the list and moves into it, Enter takes the active suggestion, Escape closes the list and keeps the text (a second Escape clears it).",
+      "sources": [
+        "apg-combobox",
+        "apg-combobox-autocomplete"
+      ]
+    },
+    {
+      "text": "Show the typed part of each suggestion quieter, so what the suggestion adds stands out and the eye finds the difference fast.",
+      "sources": [
+        "nng-search-suggestions"
+      ]
+    },
+    {
+      "text": "Where the browser knows the answer (addresses, names, e-mail, one-time codes), use a TextField with the autocomplete attribute instead: the browser fills it from the person's own data.",
+      "sources": [
+        "whatwg-autofill"
+      ]
+    }
+  ],
+  "interaction": {
+    "default": "text input, list closed",
+    "hover": "suggestion on soft (pointer devices only)",
+    "focus": "the shared focus ring on the input; the active suggestion is marked in the list",
+    "active": "suggestion on the soft surface",
+    "disabled": "n/a: use a read-only TextField instead",
+    "loading": "a line in the list says it is loading",
+    "error": "aria-invalid with the error text below, as TextField",
+    "success": "n/a: the text stands in the input"
+  },
+  "relations": [
+    {
+      "type": "extends",
+      "target": "combobox",
+      "note": "The same field and list, in free-text mode: the text is the value, the list only suggests."
+    },
+    {
+      "type": "alternative-to",
+      "target": "text-field",
+      "note": "A TextField with the autocomplete attribute when the browser can fill it from the person's own data."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Places with free text",
+      "shows": "A destination field that suggests cities as you type, with the typed letters quieter; any other place can be typed too.",
+      "viewport": "phone",
+      "props": {
+        "id": "destination",
+        "label": "Destination",
+        "suggestions": [
+          "Amsterdam",
+          "Barcelona",
+          "Berlin",
+          "Bern",
+          "Bologna",
+          "Bordeaux",
+          "Lisbon",
+          "Lyon"
+        ],
+        "hint": "A city, or any place you like."
+      },
+      "html": "<div class=\"jn-field jn-combobox jn-autocomplete\" data-free=\"\" data-value=\"\" data-text-results=\"{count} suggestions\" data-text-one=\"1 suggestion\" data-text-none=\"No suggestions\" data-text-loading=\"Loading…\"><label class=\"jn-field__label\" id=\"destination-label\" for=\"destination\">Destination</label><div class=\"jn-combobox__box\"><input id=\"destination\" class=\"jn-field__control jn-combobox__input\" type=\"text\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\"destination-list\" aria-autocomplete=\"list\" autoComplete=\"off\" aria-describedby=\"destination-hint\" value=\"\"/><div class=\"jn-combobox__popup\" hidden=\"\"><ul id=\"destination-list\" class=\"jn-combobox__list\" role=\"listbox\" aria-labelledby=\"destination-label\"><li id=\"destination-opt-0\" class=\"jn-combobox__option\" role=\"option\" data-value=\"Amsterdam\" aria-selected=\"false\">Amsterdam</li><li id=\"destination-opt-1\" class=\"jn-combobox__option\" role=\"option\" data-value=\"Barcelona\" aria-selected=\"false\">Barcelona</li><li id=\"destination-opt-2\" class=\"jn-combobox__option\" role=\"option\" data-value=\"Berlin\" aria-selected=\"false\">Berlin</li><li id=\"destination-opt-3\" class=\"jn-combobox__option\" role=\"option\" data-value=\"Bern\" aria-selected=\"false\">Bern</li><li id=\"destination-opt-4\" class=\"jn-combobox__option\" role=\"option\" data-value=\"Bologna\" aria-selected=\"false\">Bologna</li><li id=\"destination-opt-5\" class=\"jn-combobox__option\" role=\"option\" data-value=\"Bordeaux\" aria-selected=\"false\">Bordeaux</li><li id=\"destination-opt-6\" class=\"jn-combobox__option\" role=\"option\" data-value=\"Lisbon\" aria-selected=\"false\">Lisbon</li><li id=\"destination-opt-7\" class=\"jn-combobox__option\" role=\"option\" data-value=\"Lyon\" aria-selected=\"false\">Lyon</li></ul><p class=\"jn-combobox__note\" aria-hidden=\"true\" hidden=\"\"></p></div></div><p class=\"jn-combobox__status jn-sr\" role=\"status\"></p><p class=\"jn-field__hint\" id=\"destination-hint\">A city, or any place you like.</p></div>"
+    },
+    {
+      "name": "With a typed value",
+      "shows": "An autocomplete that already holds text the person typed themselves, which is not one of the suggestions.",
+      "props": {
+        "id": "tag",
+        "label": "Tag",
+        "suggestions": [
+          "design",
+          "design system",
+          "development"
+        ],
+        "value": "design tokens"
+      },
+      "html": "<div class=\"jn-field jn-combobox jn-autocomplete\" data-free=\"\" data-value=\"design tokens\" data-text-results=\"{count} suggestions\" data-text-one=\"1 suggestion\" data-text-none=\"No suggestions\" data-text-loading=\"Loading…\"><label class=\"jn-field__label\" id=\"tag-label\" for=\"tag\">Tag</label><div class=\"jn-combobox__box\"><input id=\"tag\" class=\"jn-field__control jn-combobox__input\" type=\"text\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\"tag-list\" aria-autocomplete=\"list\" autoComplete=\"off\" value=\"design tokens\"/><div class=\"jn-combobox__popup\" hidden=\"\"><ul id=\"tag-list\" class=\"jn-combobox__list\" role=\"listbox\" aria-labelledby=\"tag-label\"><li id=\"tag-opt-0\" class=\"jn-combobox__option\" role=\"option\" data-value=\"design\" aria-selected=\"false\">design</li><li id=\"tag-opt-1\" class=\"jn-combobox__option\" role=\"option\" data-value=\"design system\" aria-selected=\"false\">design system</li><li id=\"tag-opt-2\" class=\"jn-combobox__option\" role=\"option\" data-value=\"development\" aria-selected=\"false\">development</li></ul><p class=\"jn-combobox__note\" aria-hidden=\"true\" hidden=\"\"></p></div></div><p class=\"jn-combobox__status jn-sr\" role=\"status\"></p></div>"
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 {
   "id": "popover",
   "kind": "component",
+  "group": "Overlays",
   "name": "Popover",
   "status": "stable",
   "state": "both",

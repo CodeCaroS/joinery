@@ -1,6 +1,7 @@
 {
   "id": "rating",
   "kind": "component",
+  "group": "Forms",
   "name": "Rating",
   "status": "stable",
   "state": "both",

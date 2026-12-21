@@ -25,7 +25,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<div id="signup-errors" class="jn-error-summary" role="group" aria-labelledby="signup-errors-title" tabindex="-1"><div class="jn-error-summary__body" role="alert"><h2 class="jn-error-summary__title" id="signup-errors-title"><span class="jn-error-summary__icon" aria-hidden="true">!</span>There is a problem</h2><ul class="jn-error-summary__list"><li><a class="jn-error-summary__link" href="#email">Enter an email address in the correct format, like name@example.com</a></li><li><a class="jn-error-summary__link" href="#birth-day">Date of birth must include a month</a></li></ul></div></div>
+<div id="signup-errors" class="jn-error-summary" role="group" aria-labelledby="signup-errors-title" tabindex="-1"><div class="jn-error-summary__body" role="alert"><h2 class="jn-error-summary__title" id="signup-errors-title"><span class="jn-error-summary__icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><rect x="7" y="3" width="2" height="6.5" rx="1"></rect><circle cx="8" cy="11.75" r="1.25"></circle></svg></span>There is a problem</h2><ul class="jn-error-summary__list"><li><a class="jn-error-summary__link" href="#email">Enter an email address in the correct format, like name@example.com</a></li><li><a class="jn-error-summary__link" href="#birth-day">Date of birth must include a month</a></li></ul></div></div>
 ```
 
 ### One error
@@ -35,7 +35,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<div id="code-errors" class="jn-error-summary" role="group" aria-labelledby="code-errors-title" tabindex="-1"><div class="jn-error-summary__body" role="alert"><h2 class="jn-error-summary__title" id="code-errors-title"><span class="jn-error-summary__icon" aria-hidden="true">!</span>There is a problem</h2><ul class="jn-error-summary__list"><li><a class="jn-error-summary__link" href="#code">Enter the 6-digit code from the text message</a></li></ul></div></div>
+<div id="code-errors" class="jn-error-summary" role="group" aria-labelledby="code-errors-title" tabindex="-1"><div class="jn-error-summary__body" role="alert"><h2 class="jn-error-summary__title" id="code-errors-title"><span class="jn-error-summary__icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><rect x="7" y="3" width="2" height="6.5" rx="1"></rect><circle cx="8" cy="11.75" r="1.25"></circle></svg></span>There is a problem</h2><ul class="jn-error-summary__list"><li><a class="jn-error-summary__link" href="#code">Enter the 6-digit code from the text message</a></li></ul></div></div>
 ```
 
 ## Import
@@ -73,9 +73,9 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 | State | Look |
 |---|---|
-| default | error box with a title and one link per error |
+| default | a callout on the soft surface with an error-colored bar at its start edge, a title and one link per error in ink, underlined in the error color |
 | hover | link with a 2px underline (pointer devices only) |
-| focus | the shared focus ring: a 3px ink outline on :focus-visible; the box takes focus when it appears |
+| focus | the shared focus ring with a gap around the whole block; the block takes focus when it appears |
 | active | link with a 3px underline |
 | disabled | n/a: it is hidden when there is no error |
 | loading | n/a: nothing is fetched |
@@ -87,7 +87,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 - It takes focus when it appears and whenever attempt changes, so keyboard and screen reader users start at the problems. The alert inside announces it as well; whether a screen reader then reads it twice belongs to the manual pass (#80).
 - Each link moves focus into its field and scrolls the question into view: the group's legend when legend and field fit in half the window, otherwise the field's label.
 - The app starts the page title with "Error: " while the summary is shown; the component does not touch the title.
-- Errors are shown by the symbol, the heading and the words, never by the color alone.
+- Errors are shown by the bar, the symbol, the heading and the words, never by the color alone; the text itself stays in ink at its normal weight, so the list reads easily (in forced colors a frame replaces the soft surface).
 
 What a screen reader announces for each example: [screen-reader/error-summary.md](../screen-reader/error-summary.md).
 
@@ -159,11 +159,11 @@ Feature: ErrorSummary
 - is an alternative to [StatusMessage](status-message.md): ErrorSummary for answers that failed the check; StatusMessage for a failure that is not about the answers, next to its cause.
 - is constrained by [Forms](forms.md): After every submit that finds an error; with the answers kept and "Error: " in the page title.
 - uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-error`
-- uses foundation [Radius](radius.md) via `--jn-radius-s`
+- uses foundation [Color](color.md) via `--jn-color-soft`, `--jn-color-ink`, `--jn-color-error`, `--jn-color-paper`
+- uses foundation [Radius](radius.md) via `--jn-radius-m`, `--jn-radius-round`
 - uses foundation [Sizing](sizing.md) via `--jn-size-mark`
-- uses foundation [Space](space.md) via `--jn-space-5`, `--jn-space-2`, `--jn-space-1`
-- uses foundation [Typography](typography.md) via `--jn-text-l`, `--jn-weight-heavy`, `--jn-text-s`, `--jn-weight-bold`
+- uses foundation [Space](space.md) via `--jn-space-5`, `--jn-space-3`, `--jn-space-4`, `--jn-space-1`, `--jn-space-2`
+- uses foundation [Typography](typography.md) via `--jn-text-m`, `--jn-weight-bold`
 
 ## Anatomy
 
@@ -181,15 +181,19 @@ Feature: ErrorSummary
 | Token | Value |
 |---|---|
 | `--jn-space-5` | `32px` |
-| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
-| `--jn-space-2` | `8px` |
-| `--jn-text-l` | `1.375rem` |
-| `--jn-weight-heavy` | `800` |
-| `--jn-text-s` | `0.875rem` |
-| `--jn-radius-s` | `3px` |
-| `--jn-space-1` | `4px` |
-| `--jn-weight-bold` | `700` |
+| `--jn-space-3` | `16px` |
+| `--jn-space-4` | `24px` |
+| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #131b2e, pencil #f5f5f6 / #1c1d21 |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
 | `--jn-size-mark` | `3px` |
+| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
+| `--jn-radius-m` | `6px` |
+| `--jn-space-1` | `4px` |
+| `--jn-space-2` | `8px` |
+| `--jn-text-m` | `1rem` |
+| `--jn-weight-bold` | `700` |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #0b1222, pencil #ffffff / #141518 |
+| `--jn-radius-round` | `999px` |
 
 ## Sources
 

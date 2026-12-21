@@ -1,6 +1,7 @@
 {
   "id": "error-summary",
   "kind": "component",
+  "group": "Forms",
   "name": "ErrorSummary",
   "status": "stable",
   "state": "none",
@@ -67,9 +68,9 @@
     "shown"
   ],
   "interaction": {
-    "default": "error box with a title and one link per error",
+    "default": "a callout on the soft surface with an error-colored bar at its start edge, a title and one link per error in ink, underlined in the error color",
     "hover": "link with a 2px underline (pointer devices only)",
-    "focus": "the shared focus ring: a 3px ink outline on :focus-visible; the box takes focus when it appears",
+    "focus": "the shared focus ring with a gap around the whole block; the block takes focus when it appears",
     "active": "link with a 3px underline",
     "disabled": "n/a: it is hidden when there is no error",
     "loading": "n/a: nothing is fetched",
@@ -80,7 +81,7 @@
     "It takes focus when it appears and whenever attempt changes, so keyboard and screen reader users start at the problems. The alert inside announces it as well; whether a screen reader then reads it twice belongs to the manual pass (#80).",
     "Each link moves focus into its field and scrolls the question into view: the group's legend when legend and field fit in half the window, otherwise the field's label.",
     "The app starts the page title with \"Error: \" while the summary is shown; the component does not touch the title.",
-    "Errors are shown by the symbol, the heading and the words, never by the color alone."
+    "Errors are shown by the bar, the symbol, the heading and the words, never by the color alone; the text itself stays in ink at its normal weight, so the list reads easily (in forced colors a frame replaces the soft surface)."
   ],
   "rules": [
     {
@@ -138,7 +139,7 @@
           }
         ]
       },
-      "html": "<div id=\"signup-errors\" class=\"jn-error-summary\" role=\"group\" aria-labelledby=\"signup-errors-title\" tabindex=\"-1\"><div class=\"jn-error-summary__body\" role=\"alert\"><h2 class=\"jn-error-summary__title\" id=\"signup-errors-title\"><span class=\"jn-error-summary__icon\" aria-hidden=\"true\">!</span>There is a problem</h2><ul class=\"jn-error-summary__list\"><li><a class=\"jn-error-summary__link\" href=\"#email\">Enter an email address in the correct format, like name@example.com</a></li><li><a class=\"jn-error-summary__link\" href=\"#birth-day\">Date of birth must include a month</a></li></ul></div></div>"
+      "html": "<div id=\"signup-errors\" class=\"jn-error-summary\" role=\"group\" aria-labelledby=\"signup-errors-title\" tabindex=\"-1\"><div class=\"jn-error-summary__body\" role=\"alert\"><h2 class=\"jn-error-summary__title\" id=\"signup-errors-title\"><span class=\"jn-error-summary__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" focusable=\"false\"><rect x=\"7\" y=\"3\" width=\"2\" height=\"6.5\" rx=\"1\"></rect><circle cx=\"8\" cy=\"11.75\" r=\"1.25\"></circle></svg></span>There is a problem</h2><ul class=\"jn-error-summary__list\"><li><a class=\"jn-error-summary__link\" href=\"#email\">Enter an email address in the correct format, like name@example.com</a></li><li><a class=\"jn-error-summary__link\" href=\"#birth-day\">Date of birth must include a month</a></li></ul></div></div>"
     },
     {
       "name": "One error",
@@ -152,7 +153,7 @@
           }
         ]
       },
-      "html": "<div id=\"code-errors\" class=\"jn-error-summary\" role=\"group\" aria-labelledby=\"code-errors-title\" tabindex=\"-1\"><div class=\"jn-error-summary__body\" role=\"alert\"><h2 class=\"jn-error-summary__title\" id=\"code-errors-title\"><span class=\"jn-error-summary__icon\" aria-hidden=\"true\">!</span>There is a problem</h2><ul class=\"jn-error-summary__list\"><li><a class=\"jn-error-summary__link\" href=\"#code\">Enter the 6-digit code from the text message</a></li></ul></div></div>"
+      "html": "<div id=\"code-errors\" class=\"jn-error-summary\" role=\"group\" aria-labelledby=\"code-errors-title\" tabindex=\"-1\"><div class=\"jn-error-summary__body\" role=\"alert\"><h2 class=\"jn-error-summary__title\" id=\"code-errors-title\"><span class=\"jn-error-summary__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" focusable=\"false\"><rect x=\"7\" y=\"3\" width=\"2\" height=\"6.5\" rx=\"1\"></rect><circle cx=\"8\" cy=\"11.75\" r=\"1.25\"></circle></svg></span>There is a problem</h2><ul class=\"jn-error-summary__list\"><li><a class=\"jn-error-summary__link\" href=\"#code\">Enter the 6-digit code from the text message</a></li></ul></div></div>"
     }
   ]
 }

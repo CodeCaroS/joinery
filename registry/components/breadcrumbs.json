@@ -1,6 +1,7 @@
 {
   "id": "breadcrumbs",
   "kind": "component",
+  "group": "Navigation",
   "name": "Breadcrumbs",
   "status": "stable",
   "state": "none",

@@ -1,6 +1,7 @@
 {
   "id": "disclosure",
   "kind": "component",
+  "group": "Content and data",
   "name": "Disclosure",
   "status": "stable",
   "state": "both",

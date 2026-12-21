@@ -3,6 +3,7 @@
 // Figma variables import. Every token takes its $type from itself or its group in tokens.json; a token
 // without one, or whose value the format cannot express (icon-size is in em), is left out and listed.
 // Used by build-docs (packages/core/design/<theme>/<scheme>.tokens.json) and tests/dtcg.test.js.
+import { CORNERS } from "../packages/core/behaviors/create-theme.js";
 
 export const SPEC = "https://www.designtokens.org/TR/2025.10/format/";
 export const TYPES = ["color", "dimension", "fontFamily", "fontWeight", "duration", "cubicBezier", "number", "shadow"];
@@ -87,6 +88,7 @@ export function dtcg(tree, theme, scheme, version) {
       let css;
       if (group === "color") css = theme.colors[key]?.[i];
       else if (group === "font" && key === "sans" && theme.font) css = theme.font;
+      else if (group === "radius" && theme.corners && CORNERS[theme.corners][key]) css = CORNERS[theme.corners][key];
       else css = typeof raw === "string" ? raw : raw.$value;
       if (!type || css === undefined || css === "transparent") { skipped.push(name); continue; }
       let value;

@@ -1,6 +1,7 @@
 {
   "id": "tooltip",
   "kind": "component",
+  "group": "Overlays",
   "name": "Tooltip",
   "status": "stable",
   "state": "own",

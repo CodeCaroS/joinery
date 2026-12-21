@@ -8,7 +8,7 @@ describe("shortcut", () => {
   it("formats Mod per platform", () => {
     expect(formatShortcut("Mod+K", { apple: true })).toBe("⌘K");
     expect(formatShortcut("Mod+K", { apple: false })).toBe("Ctrl+K");
-    expect(formatShortcut("Mod+Shift+Enter", { apple: true })).toBe("⌘⇧↩");
+    expect(formatShortcut("Mod+Shift+Enter", { apple: true })).toBe("⌘⇧↩\uFE0E");
     expect(formatShortcut("Mod+Shift+Enter", { apple: false })).toBe("Ctrl+Shift+Enter");
   });
   it("writes aria-keyshortcuts", () => {

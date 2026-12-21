@@ -21,7 +21,7 @@ export function ErrorSummary({ id, title = "There is a problem", errors = [], at
   return (
     <div {...rest} ref={ref} id={id} className={cx("jn-error-summary", className)} role="group" aria-labelledby={`${id}-title`} tabIndex={-1}>
       <div className="jn-error-summary__body" role="alert">
-      <h2 className="jn-error-summary__title" id={`${id}-title`}><span className="jn-error-summary__icon" aria-hidden="true">!</span>{title}</h2>
+      <h2 className="jn-error-summary__title" id={`${id}-title`}><span className="jn-error-summary__icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><rect x="7" y="3" width="2" height="6.5" rx="1" /><circle cx="8" cy="11.75" r="1.25" /></svg></span>{title}</h2>
       <ul className="jn-error-summary__list">
         {errors.map((error, i) => (
           <li key={`${i}-${error.field}`}><a className="jn-error-summary__link" href={fieldHref(error.field)}>{error.text}</a></li>

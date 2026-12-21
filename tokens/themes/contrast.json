@@ -3,6 +3,7 @@
   "label": "contrast",
   "description": "For low vision: pure black and white, text at 7:1 or more, a marker with a black edge as second signal, and a typeface made for legibility (Atkinson Hyperlegible if installed, else Verdana).",
   "font": "\"Atkinson Hyperlegible\", Verdana, system-ui, sans-serif",
+  "corners": "sharp",
   "colors": {
     "paper": [
       "#ffffff",

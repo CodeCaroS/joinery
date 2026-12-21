@@ -1,6 +1,7 @@
 {
   "id": "theme-switch",
   "kind": "component",
+  "group": "Choosing",
   "name": "ThemeSwitch",
   "status": "stable",
   "state": "own",

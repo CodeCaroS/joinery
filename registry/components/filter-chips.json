@@ -1,6 +1,7 @@
 {
   "id": "filter-chips",
   "kind": "component",
+  "group": "Choosing",
   "name": "FilterChips",
   "status": "stable",
   "state": "controlled",

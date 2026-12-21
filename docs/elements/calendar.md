@@ -12,7 +12,7 @@ Choosing a day close to now where the weekday or the month around it matters: pl
 
 ## When not to use
 
-Dates people know by heart, like a birthday (three number fields or a TextField are faster), dates far away, or a whole year at a glance (YearHeatmap).
+Dates people know by heart, like a birthday (three number fields or a TextField are faster), dates far away, or a whole year at a glance (Heatmap).
 
 ## Examples
 
@@ -250,7 +250,7 @@ Feature: Calendar
 - pairs with [Popover](popover.md): Opens the Calendar from a button next to a date field on wide screens.
 - pairs with [BottomSheet](bottom-sheet.md): Opens the Calendar on phones.
 - pairs with [TextField](text-field.md): Keeps typing a date possible next to the Calendar.
-- is an alternative to [YearHeatmap](year-heatmap.md): YearHeatmap shows a whole year of levels; Calendar chooses one day of a month.
+- is an alternative to [Heatmap](heatmap.md): Heatmap shows a whole year of levels; Calendar chooses one day of a month.
 - pairs with [Date input](date-input.md): The Calendar component for days that must show entries or blocked days.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-quiet`, `--jn-color-on-accent`, `--jn-color-accent`, `--jn-color-soft`

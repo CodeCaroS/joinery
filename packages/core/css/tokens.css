@@ -114,6 +114,9 @@
   --jn-color-code-string: light-dark(#00572f, #98e2b1);
   --jn-color-code-literal: light-dark(#733200, #ffbd98);
   --jn-font-sans: "Atkinson Hyperlegible", Verdana, system-ui, sans-serif;
+  --jn-radius-s: 0px;
+  --jn-radius-m: 0px;
+  --jn-radius-l: 0px;
 }
 
 /* Theme "csv": The CSV & Co. brand: navy ink, amber marker, Archivo where it is installed. Dark amber #a65f00 carries small accents on white. */
@@ -158,4 +161,7 @@
   --jn-color-code-string: light-dark(#006a3a, #81d39f);
   --jn-color-code-literal: light-dark(#8b3f00, #f7a97c);
   --jn-font-sans: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --jn-radius-s: 6px;
+  --jn-radius-m: 12px;
+  --jn-radius-l: 16px;
 }

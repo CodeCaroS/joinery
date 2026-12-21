@@ -9,3 +9,10 @@
 .preview-note { margin-block: var(--jn-space-3) 0; padding-inline: var(--jn-space-3); font-size: var(--jn-text-s); color: var(--jn-color-quiet); }
 .preview-again { margin-block: var(--jn-space-2) 0; padding-inline: var(--jn-space-3); }
 .preview-again[hidden] { display: none; }
+
+/* The line under an example that shows nothing yet, with the button that makes it happen (preview.js). */
+.preview-demo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--jn-space-2); margin-block: var(--jn-space-3) 0; font-size: var(--jn-text-s); color: var(--jn-color-quiet); }
+/* A row of controls around an example that stands between them (an upright Separator). */
+.pv-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: var(--jn-space-1); }
+/* The skip link appears over the top of the page: room for it above the line that explains it. */
+.pv:has(> .jn-skip) { padding-block-start: calc(var(--jn-size-target) + var(--jn-space-4)); }
