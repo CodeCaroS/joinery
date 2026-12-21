@@ -9,7 +9,7 @@ packages/*/LICENSE
 packages/python/src/joinery/static/
 packages/python/dist/
 __pycache__/
-site/
+/site/
 screen-reader-logs/
 screen-reader-report/
 visual-report/
