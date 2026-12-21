@@ -7459,6 +7459,12 @@
           "name": "error",
           "type": "string",
           "description": "Error below the control."
+        },
+        {
+          "name": "width",
+          "type": "\"xs\" | \"s\" | \"m\" | \"full\"",
+          "default": "\"full\"",
+          "description": "Width that hints at the expected input: xs about 5 characters (CVC, postcode), s about 10 (date, phone), m about 20 (city, name). Set in ch, never wider than the field."
         }
       ],
       "events": [
@@ -7488,6 +7494,13 @@
           "text": "Keep the native select: custom listboxes have to rebuild keyboard, type-ahead and mobile pickers.",
           "sources": [
             "mdn-select"
+          ]
+        },
+        {
+          "text": "A field's width hints at the length of the expected input: a postcode or CVC field as wide as a street field suggests the wrong input. Steps are set in characters, so they follow the font size and zoom; long or unknown input keeps the full width.",
+          "sources": [
+            "govuk-text-input",
+            "baymard-field-width"
           ]
         }
       ],
@@ -7526,6 +7539,25 @@
             ]
           },
           "html": "<div class=\"jn-field\"><label class=\"jn-field__label\" for=\"sort\">Sort by</label><select id=\"sort\" class=\"jn-field__control jn-select\"><option value=\"new\" selected=\"\">Newest first</option><option value=\"old\">Oldest first</option><option value=\"long\">Longest first</option></select></div>"
+        },
+        {
+          "name": "Short select for a month",
+          "props": {
+            "id": "month",
+            "label": "Month",
+            "width": "s",
+            "options": [
+              {
+                "value": "01",
+                "label": "January"
+              },
+              {
+                "value": "02",
+                "label": "February"
+              }
+            ]
+          },
+          "html": "<div class=\"jn-field jn-field--s\"><label class=\"jn-field__label\" for=\"month\">Month</label><select id=\"month\" class=\"jn-field__control jn-select\"><option value=\"01\">January</option><option value=\"02\">February</option></select></div>"
         }
       ],
       "file": "registry/components/select.json",
@@ -7544,7 +7576,8 @@
         "text-s",
         "motion-slow",
         "motion-ease",
-        "radius-s"
+        "radius-s",
+        "space-4"
       ]
     },
     {
@@ -8527,7 +8560,7 @@
       "anatomy": [
         {
           "part": "jn-field",
-          "role": "Wrapper, a one-column grid."
+          "role": "Wrapper, a one-column grid. jn-field--xs, --s or --m narrows the control."
         },
         {
           "part": "jn-field__label",
@@ -8572,6 +8605,12 @@
           "type": "boolean",
           "default": "false",
           "description": "Renders a textarea."
+        },
+        {
+          "name": "width",
+          "type": "\"xs\" | \"s\" | \"m\" | \"full\"",
+          "default": "\"full\"",
+          "description": "Width that hints at the expected input: xs about 5 characters (CVC, postcode), s about 10 (date, phone), m about 20 (city, name). Set in ch, never wider than the field."
         },
         {
           "name": "value",
@@ -8619,6 +8658,13 @@
           "text": "For a one-time code use type=text with inputmode=numeric and autocomplete=one-time-code: the phone offers the code, and leading zeros survive.",
           "sources": [
             "webdev-sms-otp"
+          ]
+        },
+        {
+          "text": "A field's width hints at the length of the expected input: a postcode or CVC field as wide as a street field suggests the wrong input. Steps are set in characters, so they follow the font size and zoom; long or unknown input keeps the full width.",
+          "sources": [
+            "govuk-text-input",
+            "baymard-field-width"
           ]
         }
       ],
@@ -8671,6 +8717,27 @@
             "hint": "Within the next year."
           },
           "html": "<div class=\"jn-field\"><label class=\"jn-field__label\" for=\"publish\">Publish on</label><input type=\"date\" min=\"2026-12-19\" max=\"2027-12-31\" id=\"publish\" class=\"jn-field__control\" aria-describedby=\"publish-hint\"/><p class=\"jn-field__hint\" id=\"publish-hint\">Within the next year.</p></div>"
+        },
+        {
+          "name": "Short field for a code",
+          "props": {
+            "id": "cvc",
+            "label": "Security code",
+            "inputmode": "numeric",
+            "autocomplete": "cc-csc",
+            "width": "xs"
+          },
+          "html": "<div class=\"jn-field jn-field--xs\"><label class=\"jn-field__label\" for=\"cvc\">Security code</label><input inputmode=\"numeric\" autocomplete=\"cc-csc\" id=\"cvc\" class=\"jn-field__control\"/></div>"
+        },
+        {
+          "name": "Medium field for a city",
+          "props": {
+            "id": "city",
+            "label": "City",
+            "autocomplete": "address-level2",
+            "width": "m"
+          },
+          "html": "<div class=\"jn-field jn-field--m\"><label class=\"jn-field__label\" for=\"city\">City</label><input autocomplete=\"address-level2\" id=\"city\" class=\"jn-field__control\"/></div>"
         }
       ],
       "file": "registry/components/text-field.json",
@@ -15003,14 +15070,14 @@
       "from": "select",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-1, space-2, space-3",
+      "note": "space-1, space-2, space-3, space-4",
       "declared": false
     },
     {
       "from": "space",
       "to": "select",
       "type": "used-by",
-      "note": "space-1, space-2, space-3",
+      "note": "space-1, space-2, space-3, space-4",
       "declared": false
     },
     {
@@ -18655,6 +18722,16 @@
       "kind": "standard",
       "title": "W3C CSS Transitions Level 1: Faster reversing of interrupted transitions",
       "url": "https://www.w3.org/TR/css-transitions-1/#reversing"
+    },
+    "govuk-text-input": {
+      "kind": "docs",
+      "title": "GOV.UK Design System: Text input (appropriately-sized inputs, fixed widths in characters)",
+      "url": "https://design-system.service.gov.uk/components/text-input/"
+    },
+    "baymard-field-width": {
+      "kind": "article",
+      "title": "Baymard Institute: Form field usability, matching user expectations (field width as a hint to the expected input)",
+      "url": "https://baymard.com/blog/form-field-usability-matching-user-expectations"
     }
   }
 }

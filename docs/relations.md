@@ -721,7 +721,7 @@ Which component uses which foundation, and through how many tokens.
 | [ProgressLine](elements/progress-line.md) |  |  | 2 |  |  |  |  |  | 3 | 1 |  | 1 |  |  |
 | [RangeSlider](elements/range-slider.md) |  |  | 5 |  | 2 |  |  |  |  | 1 |  | 2 | 1 | 2 |
 | [SegmentedControl](elements/segmented-control.md) |  |  | 5 |  |  |  |  |  | 3 | 1 |  | 1 | 2 | 2 |
-| [Select](elements/select.md) |  |  | 4 |  |  |  |  |  | 2 | 2 |  | 1 | 3 | 3 |
+| [Select](elements/select.md) |  |  | 4 |  |  |  |  |  | 2 | 2 |  | 1 | 4 | 3 |
 | [Skeleton](elements/skeleton.md) |  |  | 1 |  |  |  |  |  |  | 2 |  |  | 1 |  |
 | [SkipLink](elements/skip-link.md) |  |  | 2 |  |  |  |  |  |  | 1 |  |  | 3 | 1 |
 | [StatTile](elements/stat-tile.md) |  |  | 2 |  |  |  |  |  |  |  |  | 1 | 2 | 4 |

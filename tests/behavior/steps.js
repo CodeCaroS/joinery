@@ -244,6 +244,14 @@ export const steps = [
   [/^the checkbox "(.+)" is (not )?checked$/, async (w, name, not) => {
     await expect.poll(() => el(w, "checkbox", name).checked).toBe(!not);
   }],
+  [/^the (\w+) "(.+)" is at most (\d+) px wide$/, async (w, role, name, px) => {
+    expect(el(w, role, name).getBoundingClientRect().width).toBeLessThanOrEqual(Number(px));
+  }],
+  [/^the (\w+) "(.+)" fits in the window$/, async (w, role, name) => {
+    const box = el(w, role, name).getBoundingClientRect();
+    expect(box.left).toBeGreaterThanOrEqual(0);
+    expect(box.right).toBeLessThanOrEqual(document.documentElement.clientWidth);
+  }],
   [/^the (\w+) "(.+)" is as wide as the (\w+) "(.+)"$/, async (w, r1, n1, r2, n2) => {
     expect(Math.round(el(w, r1, n1).getBoundingClientRect().width)).toBe(Math.round(el(w, r2, n2).getBoundingClientRect().width));
   }],

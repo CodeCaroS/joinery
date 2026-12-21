@@ -46,6 +46,7 @@ Source files: [react](../../packages/react/src/Select.jsx), [vue](../../packages
 | value | `string` |  | The chosen value. React: value + onChange(value), Vue: v-model, Svelte: bind:value. |
 | hint | `string` |  | Help below the control. |
 | error | `string` |  | Error below the control. |
+| width | `"xs" | "s" | "m" | "full"` | `"full"` | Width that hints at the expected input: xs about 5 characters (CVC, postcode), s about 10 (date, phone), m about 20 (city, name). Set in ch, never wider than the field. |
 
 ## Events
 
@@ -68,6 +69,7 @@ Source files: [react](../../packages/react/src/Select.jsx), [vue](../../packages
 
 - Every control has a visible label; a select's first option is not a label. ([wcag-labels](#source-wcag-labels), [mdn-select](#source-mdn-select))
 - Keep the native select: custom listboxes have to rebuild keyboard, type-ahead and mobile pickers. ([mdn-select](#source-mdn-select))
+- A field's width hints at the length of the expected input: a postcode or CVC field as wide as a street field suggests the wrong input. Steps are set in characters, so they follow the font size and zoom; long or unknown input keeps the full width. ([govuk-text-input](#source-govuk-text-input), [baymard-field-width](#source-baymard-field-width))
 
 ## Relations
 
@@ -81,7 +83,7 @@ Source files: [react](../../packages/react/src/Select.jsx), [vue](../../packages
 - uses foundation [Motion](motion.md) via `--jn-motion-slow`, `--jn-motion-ease`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`, `--jn-radius-s`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`
-- uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-2`, `--jn-space-3`
+- uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-2`, `--jn-space-3`, `--jn-space-4`
 - uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-text-m`, `--jn-text-s`
 
 ## Tokens
@@ -103,6 +105,7 @@ Source files: [react](../../packages/react/src/Select.jsx), [vue](../../packages
 | `--jn-motion-slow` | `400ms` |
 | `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
 | `--jn-radius-s` | `3px` |
+| `--jn-space-4` | `24px` |
 
 ## Behavior
 
@@ -156,7 +159,19 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 <div class="jn-field"><label class="jn-field__label" for="sort">Sort by</label><select id="sort" class="jn-field__control jn-select"><option value="new" selected="">Newest first</option><option value="old">Oldest first</option><option value="long">Longest first</option></select></div>
 ```
 
+### Short select for a month
+
+```json
+{"props":{"id":"month","label":"Month","width":"s","options":[{"value":"01","label":"January"},{"value":"02","label":"February"}]}}
+```
+
+```html
+<div class="jn-field jn-field--s"><label class="jn-field__label" for="month">Month</label><select id="month" class="jn-field__control jn-select"><option value="01">January</option><option value="02">February</option></select></div>
+```
+
 ## Sources
 
 - <a id="source-wcag-labels"></a>**wcag-labels** (standard): [WCAG 2.2 SC 3.3.2 Labels or Instructions](https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html)
 - <a id="source-mdn-select"></a>**mdn-select** (docs): [MDN: <select> element, accessibility and styling](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/select)
+- <a id="source-govuk-text-input"></a>**govuk-text-input** (docs): [GOV.UK Design System: Text input (appropriately-sized inputs, fixed widths in characters)](https://design-system.service.gov.uk/components/text-input/)
+- <a id="source-baymard-field-width"></a>**baymard-field-width** (article): [Baymard Institute: Form field usability, matching user expectations (field width as a hint to the expected input)](https://baymard.com/blog/form-field-usability-matching-user-expectations)

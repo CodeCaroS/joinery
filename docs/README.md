@@ -311,3 +311,5 @@ Kinds: **standard** and **docs** are primary sources; **article** is a practitio
 | govuk-validation | docs | [GOV.UK Design System: Recover from validation errors (when to validate, keep answers, "Error:" in the title, turn off HTML5 validation)](https://design-system.service.gov.uk/patterns/validation/) |
 | govuk-error-message | docs | [GOV.UK Design System: Error message (wording, words from the label, hidden "Error:" prefix)](https://design-system.service.gov.uk/components/error-message/) |
 | css-transitions-reversing | standard | [W3C CSS Transitions Level 1: Faster reversing of interrupted transitions](https://www.w3.org/TR/css-transitions-1/#reversing) |
+| govuk-text-input | docs | [GOV.UK Design System: Text input (appropriately-sized inputs, fixed widths in characters)](https://design-system.service.gov.uk/components/text-input/) |
+| baymard-field-width | article | [Baymard Institute: Form field usability, matching user expectations (field width as a hint to the expected input)](https://baymard.com/blog/form-field-usability-matching-user-expectations) |

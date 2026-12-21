@@ -9,6 +9,7 @@ const props = defineProps({
   options: { type: Array, required: true },
   hint: String,
   error: String,
+  width: { type: String, default: "full" },
   modelValue: { type: String, default: undefined },
 });
 const emit = defineEmits(["update:modelValue"]);
@@ -20,7 +21,7 @@ const described = computed(() =>
 </script>
 
 <template>
-  <div :class="['jn-field', attrs.class]">
+  <div :class="['jn-field', width !== 'full' && `jn-field--${width}`, attrs.class]">
     <label class="jn-field__label" :for="id">{{ label }}</label>
     <select v-bind="controlAttrs" :id="id" class="jn-field__control jn-select" :aria-describedby="described"
       :aria-invalid="error ? 'true' : undefined" @change="emit('update:modelValue', $event.target.value)">

@@ -30,7 +30,7 @@ Source files: [react](../../packages/react/src/TextField.jsx), [vue](../../packa
 
 | Part | Role |
 |---|---|
-| `.jn-field` | Wrapper, a one-column grid. |
+| `.jn-field` | Wrapper, a one-column grid. jn-field--xs, --s or --m narrows the control. |
 | `.jn-field__label` | Visible <label>. Never replaced by a placeholder. |
 | `.jn-field__control` | <input> or <textarea>. Other attributes go here. |
 | `.jn-field__hint` | Help text, linked with aria-describedby. |
@@ -45,6 +45,7 @@ Source files: [react](../../packages/react/src/TextField.jsx), [vue](../../packa
 | hint | `string` |  | Optional help below the control. |
 | error | `string` |  | Optional error. Says what to do, not only what is wrong. |
 | multiline | `boolean` | `false` | Renders a textarea. |
+| width | `"xs" | "s" | "m" | "full"` | `"full"` | Width that hints at the expected input: xs about 5 characters (CVC, postcode), s about 10 (date, phone), m about 20 (city, name). Set in ch, never wider than the field. |
 | value | `string` |  | React: value + onChange, Vue: v-model, Svelte: bind:value. |
 
 ## State
@@ -69,6 +70,7 @@ Source files: [react](../../packages/react/src/TextField.jsx), [vue](../../packa
 - Never below 16px, or iOS zooms in. ([lead-ania-kubow](#source-lead-ania-kubow))
 - The control's border reaches 3:1 against the page, so the field can be found without its label. ([wcag-non-text](#source-wcag-non-text))
 - For a one-time code use type=text with inputmode=numeric and autocomplete=one-time-code: the phone offers the code, and leading zeros survive. ([webdev-sms-otp](#source-webdev-sms-otp))
+- A field's width hints at the length of the expected input: a postcode or CVC field as wide as a street field suggests the wrong input. Steps are set in characters, so they follow the font size and zoom; long or unknown input keeps the full width. ([govuk-text-input](#source-govuk-text-input), [baymard-field-width](#source-baymard-field-width))
 
 ## Relations
 
@@ -150,6 +152,21 @@ Feature: TextField
       """
     When I click the label "Name"
     Then the textbox "Name" is focused
+
+  Scenario: A short field is as wide as its expected input
+    Given the TextField with:
+      """
+      { "props": { "id": "cvc", "label": "Security code", "inputmode": "numeric", "width": "xs", "value": "" } }
+      """
+    Then the textbox "Security code" is at most 120 px wide
+
+  Scenario: A width step never makes the field wider than a phone
+    Given the window is 320 px wide
+    And the TextField with:
+      """
+      { "props": { "id": "city", "label": "City", "width": "m", "value": "" } }
+      """
+    Then the textbox "City" fits in the window
 ```
 
 ## Examples
@@ -196,6 +213,26 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 <div class="jn-field"><label class="jn-field__label" for="publish">Publish on</label><input type="date" min="2026-12-19" max="2027-12-31" id="publish" class="jn-field__control" aria-describedby="publish-hint"/><p class="jn-field__hint" id="publish-hint">Within the next year.</p></div>
 ```
 
+### Short field for a code
+
+```json
+{"props":{"id":"cvc","label":"Security code","inputmode":"numeric","autocomplete":"cc-csc","width":"xs"}}
+```
+
+```html
+<div class="jn-field jn-field--xs"><label class="jn-field__label" for="cvc">Security code</label><input inputmode="numeric" autocomplete="cc-csc" id="cvc" class="jn-field__control"/></div>
+```
+
+### Medium field for a city
+
+```json
+{"props":{"id":"city","label":"City","autocomplete":"address-level2","width":"m"}}
+```
+
+```html
+<div class="jn-field jn-field--m"><label class="jn-field__label" for="city">City</label><input autocomplete="address-level2" id="city" class="jn-field__control"/></div>
+```
+
 ## Sources
 
 - <a id="source-wcag-labels"></a>**wcag-labels** (standard): [WCAG 2.2 SC 3.3.2 Labels or Instructions](https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html)
@@ -203,3 +240,5 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 - <a id="source-lead-ania-kubow"></a>**lead-ania-kubow** (lead): [Ania Kubow's CSS videos (@aniakubow): light-dark(), details name, dialog, accent-color, 16 px inputs on iOS, prefers-reduced-motion](https://www.tiktok.com/@aniakubow)
 - <a id="source-wcag-non-text"></a>**wcag-non-text** (standard): [WCAG 2.2 SC 1.4.11 Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
 - <a id="source-webdev-sms-otp"></a>**webdev-sms-otp** (docs): [web.dev: SMS OTP form best practices](https://web.dev/articles/sms-otp-form)
+- <a id="source-govuk-text-input"></a>**govuk-text-input** (docs): [GOV.UK Design System: Text input (appropriately-sized inputs, fixed widths in characters)](https://design-system.service.gov.uk/components/text-input/)
+- <a id="source-baymard-field-width"></a>**baymard-field-width** (article): [Baymard Institute: Form field usability, matching user expectations (field width as a hint to the expected input)](https://baymard.com/blog/form-field-usability-matching-user-expectations)

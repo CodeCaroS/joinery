@@ -33,3 +33,18 @@ Feature: TextField
       """
     When I click the label "Name"
     Then the textbox "Name" is focused
+
+  Scenario: A short field is as wide as its expected input
+    Given the TextField with:
+      """
+      { "props": { "id": "cvc", "label": "Security code", "inputmode": "numeric", "width": "xs", "value": "" } }
+      """
+    Then the textbox "Security code" is at most 120 px wide
+
+  Scenario: A width step never makes the field wider than a phone
+    Given the window is 320 px wide
+    And the TextField with:
+      """
+      { "props": { "id": "city", "label": "City", "width": "m", "value": "" } }
+      """
+    Then the textbox "City" fits in the window

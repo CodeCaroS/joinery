@@ -8,6 +8,11 @@
   border: 1px solid var(--jn-color-quiet); border-radius: var(--jn-radius-m); /* 3:1 against paper */
   background: var(--jn-color-paper); color: inherit; caret-color: var(--jn-color-ink);
 }
+/* Width that hints at the expected input (width="xs" | "s" | "m"): steps in ch of the control's own font, so
+   they follow font size and zoom, plus the padding and border; never wider than the field (reflow at 320 px). */
+.jn-field--xs .jn-field__control { width: calc(5ch + 2 * var(--jn-space-3) + 2px); max-width: 100%; }
+.jn-field--s .jn-field__control { width: calc(10ch + 2 * var(--jn-space-3) + 2px); max-width: 100%; }
+.jn-field--m .jn-field__control { width: calc(20ch + 2 * var(--jn-space-3) + 2px); max-width: 100%; }
 textarea.jn-field__control { min-height: calc(var(--jn-size-target) * 2.2); resize: vertical; }
 .jn-field__control:hover { border-color: var(--jn-color-ink); }
 .jn-field__control[aria-invalid="true"] { border-color: var(--jn-color-error); border-width: 2px; }

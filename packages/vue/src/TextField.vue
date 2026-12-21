@@ -8,6 +8,7 @@ const props = defineProps({
   label: { type: String, required: true },
   hint: String,
   error: String,
+  width: { type: String, default: "full" },
   multiline: Boolean,
   modelValue: { type: String, default: undefined },
 });
@@ -20,7 +21,7 @@ const described = computed(() =>
 </script>
 
 <template>
-  <div :class="['jn-field', attrs.class]">
+  <div :class="['jn-field', width !== 'full' && `jn-field--${width}`, attrs.class]">
     <label class="jn-field__label" :for="id">{{ label }}</label>
     <component
       :is="multiline ? 'textarea' : 'input'"
