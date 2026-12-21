@@ -85,7 +85,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 | State | Look |
 |---|---|
-| default | day numbers on paper; the chosen day filled with the accent, today with an inner ink ring, marked days with a dot |
+| default | day numbers on paper; the chosen day filled with the accent, today with an ink ring, both drawn inside the cell with a gap, so circles side by side never touch; marked days with a dot |
 | hover | day or month button on the soft surface (pointer devices only) |
 | focus | the shared focus ring; arrow keys move it between days, into the next or previous month |
 | active | day or month button on the soft surface |
@@ -254,6 +254,7 @@ Feature: Calendar
 - pairs with [Date input](date-input.md): The Calendar component for days that must show entries or blocked days.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-quiet`, `--jn-color-on-accent`, `--jn-color-accent`, `--jn-color-soft`
+- uses foundation [Focus](focus.md) via `--jn-focus-offset`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`, `--jn-radius-round`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-line`, `--jn-size-border`, `--jn-size-dot`
 - uses foundation [Space](space.md) via `--jn-space-1`
@@ -290,6 +291,7 @@ Feature: Calendar
 | `--jn-weight-regular` | `400` |
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
 | `--jn-radius-round` | `999px` |
+| `--jn-focus-offset` | `2px` |
 | `--jn-size-border` | `2px` |
 | `--jn-color-on-accent` | plain #ffffff / #121212, blue #ffffff / #ffffff, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
 | `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |

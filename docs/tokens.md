@@ -113,7 +113,7 @@ Icons sit in the line of text: size in em, stroke width matched to the weight of
 | Token | Value | Used by | Description |
 |---|---|---|---|
 | `--jn-focus-width` | `3px` | [Base](elements/base.md), [Focus](elements/focus.md), [Typography](elements/typography.md), [BottomBar](elements/bottom-bar.md), [Card](elements/card.md), [CodeBlock](elements/code-block.md), [CommandMenu](elements/command-menu.md), [FileUpload](elements/file-upload.md), [Menu](elements/menu.md), [RangeSlider](elements/range-slider.md), [Rating](elements/rating.md), [SplitPanels](elements/split-panels.md), [ToastStack](elements/toast-stack.md), [Toast](elements/toast.md), [TreeView](elements/tree-view.md), [UndoToast](elements/undo-toast.md) |  |
-| `--jn-focus-offset` | `2px` | [Base](elements/base.md), [Focus](elements/focus.md), [Typography](elements/typography.md), [Card](elements/card.md), [FileUpload](elements/file-upload.md), [RangeSlider](elements/range-slider.md) |  |
+| `--jn-focus-offset` | `2px` | [Base](elements/base.md), [Focus](elements/focus.md), [Typography](elements/typography.md), [Calendar](elements/calendar.md), [Card](elements/card.md), [FileUpload](elements/file-upload.md), [RangeSlider](elements/range-slider.md) |  |
 
 ## shadow
 

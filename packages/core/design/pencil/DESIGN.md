@@ -1,7 +1,7 @@
 ---
 version: "alpha"
 name: "joinery pencil"
-description: "joinery 0.49.0, theme pencil: Graphite on white and the salmon red of a carpenter's pencil mark, the mark on the workpiece that joinery is named after. Rounded system font where there is one."
+description: "joinery 0.49.1, theme pencil: Graphite on white and the salmon red of a carpenter's pencil mark, the mark on the workpiece that joinery is named after. Rounded system font where there is one."
 colors:
   primary: "#24262b"
   tertiary: "#ffc9bd"

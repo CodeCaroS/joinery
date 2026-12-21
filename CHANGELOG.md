@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.49.1
+
+- Calendar: the chosen day, hover and pressed surfaces are drawn inside the cell like today's ring (36px circles in the 44px target), so a chosen day beside today no longer touches it (closes #214). If your CSS set `background` on `.jn-calendar__day`, set `background-color` instead, or the circle fills the whole cell again.
+
 ## 0.49.0
 
 Headings in running text hold together, shadows in the theme's ink, and a rule on the optical size of round shapes (closes #210, #211).
