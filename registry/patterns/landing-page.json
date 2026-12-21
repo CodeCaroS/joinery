@@ -1,0 +1,72 @@
+{
+  "id": "landing-page",
+  "kind": "pattern",
+  "name": "Landing page",
+  "summary": "The sections a product page needs, built from joinery's components: a hero with one primary action, what it does, prices, questions, a closing call to action and the footer.",
+  "rules": [
+    {
+      "text": "The first screen says what the product is and does for the reader, in their words, with one primary action. No slogan that would fit any product.",
+      "sources": [
+        "nng-homepage-top-ten"
+      ]
+    },
+    {
+      "text": "Features are a short grid of what people can do, each a heading and one sentence. Plain, not cards in boxes, no icon above every heading, no small label (eyebrow) over each title.",
+      "sources": []
+    },
+    {
+      "text": "Prices are a Table: plans as rows or columns, real numbers with the currency and period, the same features in the same order for every plan, so they can be compared.",
+      "sources": [
+        "smashing-pricing-plans"
+      ]
+    },
+    {
+      "text": "Questions people actually ask, answered in a sentence or two, as Disclosures. An answer that matters to everybody belongs in the page itself, not in the FAQ.",
+      "sources": [
+        "nng-faqs",
+        "plainlanguage-avoid-faqs",
+        "nng-accordions"
+      ]
+    },
+    {
+      "text": "The page ends with the same primary action as the hero, and the footer with contact and legal links.",
+      "sources": []
+    },
+    {
+      "text": "The anti-patterns apply here first: no gradient blob behind the hero, no row of three equal social buttons, no eyebrow over every heading, no filler words (the copy check runs over this page's example too).",
+      "sources": []
+    }
+  ],
+  "relations": [
+    {
+      "type": "pairs-with",
+      "target": "one-primary-action",
+      "note": "One primary action, repeated at the end."
+    },
+    {
+      "type": "pairs-with",
+      "target": "footer"
+    },
+    {
+      "type": "pairs-with",
+      "target": "table",
+      "note": "Prices people compare."
+    },
+    {
+      "type": "pairs-with",
+      "target": "disclosure",
+      "note": "Questions and answers."
+    },
+    {
+      "type": "pairs-with",
+      "target": "anti-patterns",
+      "note": "Marketing pages are where the generic tells show up first."
+    }
+  ],
+  "examples": [
+    {
+      "name": "A product page",
+      "html": "<div class=\"jn-container jn-stack jn-gap-6\"><section class=\"jn-stack\" aria-labelledby=\"lp-hero\"><h1 id=\"lp-hero\">Find any saved video by what was said in it</h1><p class=\"jn-prose\">unsaid reads the speech and on-screen text of your TikTok bookmarks on your own computer, so a search for “sourdough starter” finds the video that only said it.</p><div class=\"jn-cluster\"><a class=\"jn-button jn-button--primary\" href=\"/import\"><span class=\"jn-button__label\">Import your bookmarks</span></a></div></section><section class=\"jn-stack\" aria-labelledby=\"lp-features\"><h2 id=\"lp-features\">What it does</h2><ul class=\"jn-grid\" role=\"list\"><li class=\"jn-stack jn-gap-1\"><h3>Reads speech and text</h3><p>Transcripts and on-screen text for every video, made on your machine.</p></li><li class=\"jn-stack jn-gap-1\"><h3>Searches all of it</h3><p>One field, results as you type, the matching sentence shown.</p></li><li class=\"jn-stack jn-gap-1\"><h3>Sorts into folders</h3><p>Suggests a folder for each video; you confirm or change it.</p></li></ul></section><section class=\"jn-stack\" aria-labelledby=\"lp-pricing\"><h2 id=\"lp-pricing\">Prices</h2><div class=\"jn-table\" role=\"region\" aria-labelledby=\"lp-prices-caption\" tabindex=\"0\"><table class=\"jn-table__table\"><caption class=\"jn-table__caption\" id=\"lp-prices-caption\">Plans per month</caption><thead><tr><th scope=\"col\" class=\"jn-table__head\">Plan</th><th scope=\"col\" class=\"jn-table__head jn-table__head--numeric\">Price (€)</th><th scope=\"col\" class=\"jn-table__head jn-table__head--numeric\">Videos</th><th scope=\"col\" class=\"jn-table__head\">Folders</th></tr></thead><tbody><tr><th scope=\"row\" class=\"jn-table__cell jn-table__cell--row\">Free</th><td class=\"jn-table__cell jn-table__cell--numeric\">0</td><td class=\"jn-table__cell jn-table__cell--numeric\">500</td><td class=\"jn-table__cell\">By hand</td></tr><tr><th scope=\"row\" class=\"jn-table__cell jn-table__cell--row\">Archive</th><td class=\"jn-table__cell jn-table__cell--numeric\">4</td><td class=\"jn-table__cell jn-table__cell--numeric\">20,000</td><td class=\"jn-table__cell\">Suggested</td></tr></tbody></table></div></section><section class=\"jn-stack\" aria-labelledby=\"lp-faq\"><h2 id=\"lp-faq\">Questions</h2><details class=\"jn-disclosure\"><summary class=\"jn-disclosure__summary\">Do my videos leave my computer?</summary><div class=\"jn-disclosure__body\">No. Reading and searching run on your computer; only the bookmark list is downloaded from TikTok.</div></details><details class=\"jn-disclosure\"><summary class=\"jn-disclosure__summary\">Which languages does it read?</summary><div class=\"jn-disclosure__body\">German and English speech, and on-screen text in Latin script.</div></details></section><section class=\"jn-stack\" aria-labelledby=\"lp-start\"><h2 id=\"lp-start\">Start with your bookmarks</h2><p>Export them from TikTok’s privacy settings, then drop the file here.</p><div class=\"jn-cluster\"><a class=\"jn-button jn-button--primary\" href=\"/import\"><span class=\"jn-button__label\">Import your bookmarks</span></a></div></section><footer class=\"jn-cluster\"><a href=\"/contact\">Contact</a><a href=\"/privacy\">Privacy</a><a href=\"/terms\">Terms</a></footer></div>"
+    }
+  ]
+}

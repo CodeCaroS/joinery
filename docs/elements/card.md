@@ -103,6 +103,7 @@ What a screen reader announces for each example: [screen-reader/card.md](../scre
 - A card groups the information about one item; in a collection, cards are scanned by picture and title. ([nng-cards](#source-nng-cards))
 - Make the title the link and stretch its click area over the card, instead of wrapping the card in a link. ([inclusive-cards](#source-inclusive-cards), [roselli-block-links](#source-roselli-block-links))
 - No border or box: the card sits on the page. ([ai-slop-list](#source-ai-slop-list))
+- Pictures keep their own proportions: the media box has a fixed aspect-ratio and the image fills it with object-fit: cover, so it is cropped, never stretched or squashed. ([mdn-object-fit](#source-mdn-object-fit))
 
 ## Behavior
 
@@ -194,3 +195,4 @@ Feature: Card
 - <a id="source-inclusive-cards"></a>**inclusive-cards** (docs): [Heydon Pickering, Inclusive Components: Cards (the title link stretched over the card)](https://inclusive-components.design/cards/)
 - <a id="source-roselli-block-links"></a>**roselli-block-links** (docs): [Adrian Roselli: Block Links, Cards, Clickable Regions, Rows, Etc.](https://adrianroselli.com/2020/02/block-links-cards-clickable-regions-etc.html)
 - <a id="source-ai-slop-list"></a>**ai-slop-list** (lead): "20 AI Design Slop Indicators (in under 30 seconds)": an opinion list shared as an image, author unknown, no reasons given
+- <a id="source-mdn-object-fit"></a>**mdn-object-fit** (docs): [MDN: object-fit (cover keeps the aspect ratio and clips the rest)](https://developer.mozilla.org/en-US/docs/Web/CSS/object-fit)

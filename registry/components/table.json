@@ -6,7 +6,7 @@
   "state": "own",
   "summary": "A real table for data people compare across rows: caption, header cells with scope, numbers right-aligned in tabular figures, optional sorting from the header, and a scrolling region on narrow screens.",
   "whenToUse": "Data with the same fields per row that people scan, compare or sort: files, orders, prices, results.",
-  "whenNotToUse": "Layout, or items with one main line each (use ListRow); on a phone with more than about four columns, consider a list of cards instead.",
+  "whenNotToUse": "Layout, or items with one main line each (use ListRow). On a phone with more than about four columns, set stack so rows become cards; stacked rows can no longer be compared down a column, so keep the sideways scroll when comparing is the point.",
   "css": [
     "components/table.css"
   ],
@@ -14,7 +14,7 @@
   "anatomy": [
     {
       "part": "jn-table",
-      "role": "Wrapper: a region named by the caption that takes focus and scrolls sideways when the table is wider than the screen."
+      "role": "Wrapper: a region named by the caption that takes focus and scrolls sideways when the table is wider than the screen. Modifiers: jn-table--compact and jn-table--comfortable (cell padding), jn-table--stack (rows as cards below 40rem; body cells then carry data-label with their column name)."
     },
     {
       "part": "jn-table__table",
@@ -85,6 +85,18 @@
       "name": "sort",
       "type": "{ key, direction }",
       "description": "Sort to start with; direction \"ascending\" or \"descending\". Rows are rendered in that order, also on the server."
+    },
+    {
+      "name": "density",
+      "type": "\"compact\" | \"default\" | \"comfortable\"",
+      "default": "\"default\"",
+      "description": "Cell padding only: compact for long lists people scan, comfortable for few rows read closely. Sort buttons never go below the minimum target size."
+    },
+    {
+      "name": "stack",
+      "type": "boolean",
+      "default": "false",
+      "description": "Below 40rem of its own width, each row becomes a card: the row header as title, every other cell as column name and value. The table roles are written out (role=table, row, cell), so screen readers keep the column names."
     }
   ],
   "events": [
@@ -141,6 +153,18 @@
       "sources": [
         "wcag-reflow",
         "axe-scrollable-region-focusable"
+      ]
+    },
+    {
+      "text": "On a phone, a table with a few columns scrolls sideways in its region; with many columns people read per row, stack shows each row as a card with the column names beside the values, so nobody scrolls in two directions.",
+      "sources": [
+        "nng-mobile-tables"
+      ]
+    },
+    {
+      "text": "Density changes only the space in the cells, in three steps; text size and targets stay. Compact for long lists people scan, comfortable for few rows read closely.",
+      "sources": [
+        "material-density"
       ]
     }
   ],
@@ -241,6 +265,50 @@
         ]
       },
       "html": "<div class=\"jn-table\" role=\"region\" aria-labelledby=\"prices-caption\" tabindex=\"0\"><table class=\"jn-table__table\" id=\"prices\"><caption class=\"jn-table__caption\" id=\"prices-caption\">Prices per month</caption><thead><tr><th scope=\"col\" class=\"jn-table__head\">Plan</th><th scope=\"col\" class=\"jn-table__head jn-table__head--numeric\">Price (€)</th><th scope=\"col\" class=\"jn-table__head jn-table__head--numeric\">Seats</th></tr></thead><tbody><tr><th scope=\"row\" class=\"jn-table__cell jn-table__cell--row\">Solo</th><td class=\"jn-table__cell jn-table__cell--numeric\">4</td><td class=\"jn-table__cell jn-table__cell--numeric\">1</td></tr><tr><th scope=\"row\" class=\"jn-table__cell jn-table__cell--row\">Team</th><td class=\"jn-table__cell jn-table__cell--numeric\">19</td><td class=\"jn-table__cell jn-table__cell--numeric\">10</td></tr></tbody></table></div>"
+    },
+    {
+      "name": "Compact, rows as cards on a phone",
+      "props": {
+        "id": "plans",
+        "caption": "Plans per month",
+        "density": "compact",
+        "stack": true,
+        "columns": [
+          {
+            "key": "plan",
+            "label": "Plan"
+          },
+          {
+            "key": "price",
+            "label": "Price (€)",
+            "numeric": true
+          },
+          {
+            "key": "videos",
+            "label": "Videos",
+            "numeric": true
+          },
+          {
+            "key": "folders",
+            "label": "Folders"
+          }
+        ],
+        "rows": [
+          {
+            "plan": "Free",
+            "price": 0,
+            "videos": 500,
+            "folders": "By hand"
+          },
+          {
+            "plan": "Archive",
+            "price": 4,
+            "videos": 20000,
+            "folders": "Suggested"
+          }
+        ]
+      },
+      "html": "<div class=\"jn-table jn-table--compact jn-table--stack\" role=\"region\" aria-labelledby=\"plans-caption\" tabindex=\"0\"><table class=\"jn-table__table\" id=\"plans\" role=\"table\"><caption class=\"jn-table__caption\" id=\"plans-caption\">Plans per month</caption><thead role=\"rowgroup\"><tr role=\"row\"><th scope=\"col\" role=\"columnheader\" class=\"jn-table__head\">Plan</th><th scope=\"col\" role=\"columnheader\" class=\"jn-table__head jn-table__head--numeric\">Price (€)</th><th scope=\"col\" role=\"columnheader\" class=\"jn-table__head jn-table__head--numeric\">Videos</th><th scope=\"col\" role=\"columnheader\" class=\"jn-table__head\">Folders</th></tr></thead><tbody role=\"rowgroup\"><tr role=\"row\"><th scope=\"row\" role=\"rowheader\" class=\"jn-table__cell jn-table__cell--row\">Free</th><td role=\"cell\" data-label=\"Price (€)\" class=\"jn-table__cell jn-table__cell--numeric\">0</td><td role=\"cell\" data-label=\"Videos\" class=\"jn-table__cell jn-table__cell--numeric\">500</td><td role=\"cell\" data-label=\"Folders\" class=\"jn-table__cell\">By hand</td></tr><tr role=\"row\"><th scope=\"row\" role=\"rowheader\" class=\"jn-table__cell jn-table__cell--row\">Archive</th><td role=\"cell\" data-label=\"Price (€)\" class=\"jn-table__cell jn-table__cell--numeric\">4</td><td role=\"cell\" data-label=\"Videos\" class=\"jn-table__cell jn-table__cell--numeric\">20000</td><td role=\"cell\" data-label=\"Folders\" class=\"jn-table__cell\">Suggested</td></tr></tbody></table></div>"
     }
   ]
 }

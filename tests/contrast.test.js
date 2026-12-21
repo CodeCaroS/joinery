@@ -46,3 +46,15 @@ describe("createTheme", () => {
     expect(() => createTheme({ name: "Bad Name", accent: "#000000" })).toThrow();
   });
 });
+
+// The scrim floor under text on photos: 74 % of --jn-photo-scrim over the brightest photo (white) must
+// still give --jn-photo-text 4.5:1.
+test("text on the scrim passes 4.5:1 even on a white photo", async () => {
+  const { readFileSync } = await import("node:fs");
+  const tokens = JSON.parse(readFileSync("tokens/tokens.json", "utf8")).photo;
+  const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const lum = c => { const [r, g, b] = c.map(v => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const floor = rgb(tokens.scrim.$value).map(v => v * 0.74 + 1 * 0.26); // color-mix in srgb over white
+  const [a, b] = [lum(rgb(tokens.text.$value)), lum(floor)].sort((x, y) => y - x);
+  expect((a + 0.05) / (b + 0.05)).toBeGreaterThanOrEqual(4.5);
+});

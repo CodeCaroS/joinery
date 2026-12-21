@@ -1,7 +1,7 @@
 /* Undo toast: a dark box low in the middle of the screen, in the thumb zone and above the safe area. The outer
    element is the live region and stays in place without any look; only the box appears and disappears. */
 .jn-toast {
-  position: fixed; inset: auto 0 calc(var(--jn-space-4) + env(safe-area-inset-bottom, 0px)); z-index: 10;
+  position: fixed; inset: auto 0 calc(var(--jn-bar-room, 0px) + var(--jn-space-4) + env(safe-area-inset-bottom, 0px)); z-index: 10; /* --jn-bar-room: a BottomBar's height, so the toast rises above it */
   display: flex; justify-content: center; padding-inline: var(--jn-space-3); pointer-events: none;
 }
 .jn-toast__box {

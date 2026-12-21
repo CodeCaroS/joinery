@@ -122,6 +122,7 @@ Feature: Disclosure
 - is constrained by [Keyboard and access](keyboard.md): The summary is focusable; Enter and Space open and close it.
 - is an alternative to [Stepper](stepper.md): Disclosure sections when the order is free.
 - is an alternative to [Tabs](tabs.md): Disclosure shows or hides one section in the flow; Tabs show one of several panels in the same place.
+- pairs with [Landing page](landing-page.md): Questions and answers.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-line`
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`

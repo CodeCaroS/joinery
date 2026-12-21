@@ -173,6 +173,11 @@
             {
               "file": "components/undo-toast.css",
               "reason": "shadow from ink, hover tint from paper on the dark box"
+            },
+            {
+              "file": "surfaces.css",
+              "lines": "^\\s*color-mix\\(in srgb, var\\(--jn-photo-scrim\\) [\\d.]+%, transparent\\)",
+              "reason": "The eased steps of the scrim under text on photos: one token mixed with transparent."
             }
           ]
         },
@@ -269,7 +274,14 @@
           "text": "Gradient backgrounds",
           "status": "never",
           "reason": "Flat paper; the only colored areas are the marker and accents with meaning.",
-          "css": "^(?!\\s*(-webkit-)?mask).*(linear|radial|conic)-gradient"
+          "css": "^(?!\\s*(-webkit-)?mask).*(linear|radial|conic)-gradient",
+          "allow": [
+            {
+              "file": "surfaces.css",
+              "reason": "The scrim under text on photos: a dark eased fade that keeps the text readable, never a decoration on the page.",
+              "lines": "^\\s*background: linear-gradient\\(to top,$"
+            }
+          ]
         },
         {
           "id": "periods-in-titles",
@@ -393,6 +405,10 @@
             "mdn-forced-colors",
             "wcag-contrast"
           ]
+        },
+        {
+          "text": "A rule of thumb for a theme, often given as 60/30/10: most of a screen is paper (the page), some is soft and raised (cards, sections, sheets), and a small part is accent (the one primary action, the current item, progress, a chosen day). The accent is a budget: if much is accent, nothing stands out. Every component keeps the accent on small parts; no automatic check counts the share on a page, because only the page knows its area, so review it by eye.",
+          "sources": []
         }
       ],
       "file": "registry/foundations/color.json",
@@ -496,6 +512,10 @@
               "instead": "say what people notice"
             },
             {
+              "word": "successfully",
+              "instead": "say the result: \"File uploaded\", not \"Your file has been successfully uploaded\""
+            },
+            {
               "word": "blazing(ly)? fast",
               "instead": "give the number"
             },
@@ -589,7 +609,8 @@
       "name": "Elevation and surfaces",
       "summary": "Two levels: paper for the page, raised for what floats above it (Dialog, BottomSheet, CommandMenu). In light mode a shadow lifts the raised surface; in dark mode it is lighter instead. Edges are semi-transparent, nested corners concentric, and scroll areas fade only where there is more.",
       "tokenGroups": [
-        "shadow"
+        "shadow",
+        "photo"
       ],
       "css": [
         "surfaces.css"
@@ -632,6 +653,13 @@
             "mdn-mask-image",
             "mdn-scroll-timeline"
           ]
+        },
+        {
+          "text": "Text on a photo sits in .jn-scrim__text: a floor of 74 % black behind the text (4.5:1 and more for white text even on a white photo) that grows with the text, and above it a fade with eased stops, so it has no visible edge. The colors are tokens of their own (--jn-photo-scrim, --jn-photo-text), the same in every theme. It is the one gradient joinery ships.",
+          "sources": [
+            "csstricks-easing-gradients",
+            "wcag-contrast"
+          ]
         }
       ],
       "relations": [
@@ -673,7 +701,11 @@
       ],
       "file": "registry/foundations/elevation.json",
       "tokens": [
-        "space-4"
+        "space-4",
+        "space-6",
+        "space-3",
+        "photo-text",
+        "photo-scrim"
       ]
     },
     {
@@ -1668,6 +1700,10 @@
             "mdn-font-variant-numeric",
             "unsaid-ui"
           ]
+        },
+        {
+          "text": "A rule of thumb, not a law: a screen gets by with about three type sizes, and a component uses at most three of the scale's four. Before adding a size, make the step with weight, color, space or position; size, weight, line height and width are tuned together, so changing one usually means adjusting the others. tests/registry.test.js counts the sizes per component.",
+          "sources": []
         }
       ],
       "css": [
@@ -2727,6 +2763,12 @@
           "html": "<nav class=\"jn-bar\" aria-label=\"Main\"><ul class=\"jn-bar__list\"><li><a class=\"jn-bar__item\" href=\"/\" aria-current=\"page\"><span class=\"jn-bar__label\">Queue</span></a></li><li><a class=\"jn-bar__item\" href=\"/found\"><span class=\"jn-bar__label\">Found</span></a></li><li><a class=\"jn-bar__item\" href=\"/search\"><span class=\"jn-bar__label\">Search</span></a></li><li><a class=\"jn-bar__item\" href=\"/settings\"><span class=\"jn-bar__label\">Settings</span></a></li></ul></nav>"
         }
       ],
+      "cssVars": [
+        {
+          "name": "bar-room",
+          "description": "Set on the page while a BottomBar is in it: the bar's height. The page scrolls focus above it, and toasts add it to their distance from the bottom, so neither covers the bar."
+        }
+      ],
       "file": "registry/components/bottom-bar.json",
       "tokens": [
         "color-paper",
@@ -2745,7 +2787,8 @@
         "color-accent",
         "focus-width",
         "icon-size",
-        "text-m"
+        "text-m",
+        "leading-body"
       ]
     },
     {
@@ -3702,6 +3745,12 @@
           "text": "No border or box: the card sits on the page.",
           "sources": [
             "ai-slop-list"
+          ]
+        },
+        {
+          "text": "Pictures keep their own proportions: the media box has a fixed aspect-ratio and the image fills it with object-fit: cover, so it is cropped, never stretched or squashed.",
+          "sources": [
+            "mdn-object-fit"
           ]
         }
       ],
@@ -10473,7 +10522,7 @@
       "state": "own",
       "summary": "A real table for data people compare across rows: caption, header cells with scope, numbers right-aligned in tabular figures, optional sorting from the header, and a scrolling region on narrow screens.",
       "whenToUse": "Data with the same fields per row that people scan, compare or sort: files, orders, prices, results.",
-      "whenNotToUse": "Layout, or items with one main line each (use ListRow); on a phone with more than about four columns, consider a list of cards instead.",
+      "whenNotToUse": "Layout, or items with one main line each (use ListRow). On a phone with more than about four columns, set stack so rows become cards; stacked rows can no longer be compared down a column, so keep the sideways scroll when comparing is the point.",
       "css": [
         "components/table.css"
       ],
@@ -10481,7 +10530,7 @@
       "anatomy": [
         {
           "part": "jn-table",
-          "role": "Wrapper: a region named by the caption that takes focus and scrolls sideways when the table is wider than the screen."
+          "role": "Wrapper: a region named by the caption that takes focus and scrolls sideways when the table is wider than the screen. Modifiers: jn-table--compact and jn-table--comfortable (cell padding), jn-table--stack (rows as cards below 40rem; body cells then carry data-label with their column name)."
         },
         {
           "part": "jn-table__table",
@@ -10552,6 +10601,18 @@
           "name": "sort",
           "type": "{ key, direction }",
           "description": "Sort to start with; direction \"ascending\" or \"descending\". Rows are rendered in that order, also on the server."
+        },
+        {
+          "name": "density",
+          "type": "\"compact\" | \"default\" | \"comfortable\"",
+          "default": "\"default\"",
+          "description": "Cell padding only: compact for long lists people scan, comfortable for few rows read closely. Sort buttons never go below the minimum target size."
+        },
+        {
+          "name": "stack",
+          "type": "boolean",
+          "default": "false",
+          "description": "Below 40rem of its own width, each row becomes a card: the row header as title, every other cell as column name and value. The table roles are written out (role=table, row, cell), so screen readers keep the column names."
         }
       ],
       "events": [
@@ -10608,6 +10669,18 @@
           "sources": [
             "wcag-reflow",
             "axe-scrollable-region-focusable"
+          ]
+        },
+        {
+          "text": "On a phone, a table with a few columns scrolls sideways in its region; with many columns people read per row, stack shows each row as a card with the column names beside the values, so nobody scrolls in two directions.",
+          "sources": [
+            "nng-mobile-tables"
+          ]
+        },
+        {
+          "text": "Density changes only the space in the cells, in three steps; text size and targets stay. Compact for long lists people scan, comfortable for few rows read closely.",
+          "sources": [
+            "material-density"
           ]
         }
       ],
@@ -10708,6 +10781,50 @@
             ]
           },
           "html": "<div class=\"jn-table\" role=\"region\" aria-labelledby=\"prices-caption\" tabindex=\"0\"><table class=\"jn-table__table\" id=\"prices\"><caption class=\"jn-table__caption\" id=\"prices-caption\">Prices per month</caption><thead><tr><th scope=\"col\" class=\"jn-table__head\">Plan</th><th scope=\"col\" class=\"jn-table__head jn-table__head--numeric\">Price (€)</th><th scope=\"col\" class=\"jn-table__head jn-table__head--numeric\">Seats</th></tr></thead><tbody><tr><th scope=\"row\" class=\"jn-table__cell jn-table__cell--row\">Solo</th><td class=\"jn-table__cell jn-table__cell--numeric\">4</td><td class=\"jn-table__cell jn-table__cell--numeric\">1</td></tr><tr><th scope=\"row\" class=\"jn-table__cell jn-table__cell--row\">Team</th><td class=\"jn-table__cell jn-table__cell--numeric\">19</td><td class=\"jn-table__cell jn-table__cell--numeric\">10</td></tr></tbody></table></div>"
+        },
+        {
+          "name": "Compact, rows as cards on a phone",
+          "props": {
+            "id": "plans",
+            "caption": "Plans per month",
+            "density": "compact",
+            "stack": true,
+            "columns": [
+              {
+                "key": "plan",
+                "label": "Plan"
+              },
+              {
+                "key": "price",
+                "label": "Price (€)",
+                "numeric": true
+              },
+              {
+                "key": "videos",
+                "label": "Videos",
+                "numeric": true
+              },
+              {
+                "key": "folders",
+                "label": "Folders"
+              }
+            ],
+            "rows": [
+              {
+                "plan": "Free",
+                "price": 0,
+                "videos": 500,
+                "folders": "By hand"
+              },
+              {
+                "plan": "Archive",
+                "price": 4,
+                "videos": 20000,
+                "folders": "Suggested"
+              }
+            ]
+          },
+          "html": "<div class=\"jn-table jn-table--compact jn-table--stack\" role=\"region\" aria-labelledby=\"plans-caption\" tabindex=\"0\"><table class=\"jn-table__table\" id=\"plans\" role=\"table\"><caption class=\"jn-table__caption\" id=\"plans-caption\">Plans per month</caption><thead role=\"rowgroup\"><tr role=\"row\"><th scope=\"col\" role=\"columnheader\" class=\"jn-table__head\">Plan</th><th scope=\"col\" role=\"columnheader\" class=\"jn-table__head jn-table__head--numeric\">Price (€)</th><th scope=\"col\" role=\"columnheader\" class=\"jn-table__head jn-table__head--numeric\">Videos</th><th scope=\"col\" role=\"columnheader\" class=\"jn-table__head\">Folders</th></tr></thead><tbody role=\"rowgroup\"><tr role=\"row\"><th scope=\"row\" role=\"rowheader\" class=\"jn-table__cell jn-table__cell--row\">Free</th><td role=\"cell\" data-label=\"Price (€)\" class=\"jn-table__cell jn-table__cell--numeric\">0</td><td role=\"cell\" data-label=\"Videos\" class=\"jn-table__cell jn-table__cell--numeric\">500</td><td role=\"cell\" data-label=\"Folders\" class=\"jn-table__cell\">By hand</td></tr><tr role=\"row\"><th scope=\"row\" role=\"rowheader\" class=\"jn-table__cell jn-table__cell--row\">Archive</th><td role=\"cell\" data-label=\"Price (€)\" class=\"jn-table__cell jn-table__cell--numeric\">4</td><td role=\"cell\" data-label=\"Videos\" class=\"jn-table__cell jn-table__cell--numeric\">20000</td><td role=\"cell\" data-label=\"Folders\" class=\"jn-table__cell\">Suggested</td></tr></tbody></table></div>"
         }
       ],
       "file": "registry/components/table.json",
@@ -10722,7 +10839,8 @@
         "color-ink",
         "color-soft",
         "space-1",
-        "size-target-min"
+        "size-target-min",
+        "text-m"
       ]
     },
     {
@@ -11867,6 +11985,12 @@
           "html": "<div class=\"jn-toast jn-toast--plain jn-toasts\" role=\"status\" aria-atomic=\"false\" aria-relevant=\"additions\" data-duration=\"4000\" data-max=\"3\"><div class=\"jn-toast__box\" data-id=\"a\"><p class=\"jn-toast__message\">Moved to archive</p></div><div class=\"jn-toast__box\" data-id=\"b\"><p class=\"jn-toast__message\">Moved to archive</p></div><div class=\"jn-toast__box\" data-id=\"c\"><p class=\"jn-toast__message\">Moved to archive</p></div><div class=\"jn-toast__box\" data-id=\"d\" hidden=\"\"><p class=\"jn-toast__message\">Moved to archive</p></div></div>"
         }
       ],
+      "cssVars": [
+        {
+          "name": "bar-room",
+          "description": "Read, not set: a BottomBar on the page sets it to its height, and the toast rises by that much (0 without a bar)."
+        }
+      ],
       "file": "registry/components/toast-stack.json",
       "tokens": [
         "space-4",
@@ -11988,6 +12112,12 @@
             "message": "Link copied"
           },
           "html": "<div class=\"jn-toast jn-toast--plain\" role=\"status\" data-duration=\"4000\"></div>"
+        }
+      ],
+      "cssVars": [
+        {
+          "name": "bar-room",
+          "description": "Read, not set: a BottomBar on the page sets it to its height, and the toast rises by that much (0 without a bar)."
         }
       ],
       "file": "registry/components/toast.json",
@@ -12478,6 +12608,12 @@
             "message": "Moved 3 videos to the archive"
           },
           "html": "<div class=\"jn-toast\" role=\"status\" data-duration=\"6000\"><div class=\"jn-toast__box\"><p class=\"jn-toast__message\">Moved 3 videos to the archive</p><button type=\"button\" class=\"jn-toast__undo\">Undo</button></div></div>"
+        }
+      ],
+      "cssVars": [
+        {
+          "name": "bar-room",
+          "description": "Read, not set: a BottomBar on the page sets it to its height, and the toast rises by that much (0 without a bar)."
         }
       ],
       "file": "registry/components/undo-toast.json",
@@ -13269,6 +13405,80 @@
       "tokens": []
     },
     {
+      "id": "landing-page",
+      "kind": "pattern",
+      "name": "Landing page",
+      "summary": "The sections a product page needs, built from joinery's components: a hero with one primary action, what it does, prices, questions, a closing call to action and the footer.",
+      "rules": [
+        {
+          "text": "The first screen says what the product is and does for the reader, in their words, with one primary action. No slogan that would fit any product.",
+          "sources": [
+            "nng-homepage-top-ten"
+          ]
+        },
+        {
+          "text": "Features are a short grid of what people can do, each a heading and one sentence. Plain, not cards in boxes, no icon above every heading, no small label (eyebrow) over each title.",
+          "sources": []
+        },
+        {
+          "text": "Prices are a Table: plans as rows or columns, real numbers with the currency and period, the same features in the same order for every plan, so they can be compared.",
+          "sources": [
+            "smashing-pricing-plans"
+          ]
+        },
+        {
+          "text": "Questions people actually ask, answered in a sentence or two, as Disclosures. An answer that matters to everybody belongs in the page itself, not in the FAQ.",
+          "sources": [
+            "nng-faqs",
+            "plainlanguage-avoid-faqs",
+            "nng-accordions"
+          ]
+        },
+        {
+          "text": "The page ends with the same primary action as the hero, and the footer with contact and legal links.",
+          "sources": []
+        },
+        {
+          "text": "The anti-patterns apply here first: no gradient blob behind the hero, no row of three equal social buttons, no eyebrow over every heading, no filler words (the copy check runs over this page's example too).",
+          "sources": []
+        }
+      ],
+      "relations": [
+        {
+          "type": "pairs-with",
+          "target": "one-primary-action",
+          "note": "One primary action, repeated at the end."
+        },
+        {
+          "type": "pairs-with",
+          "target": "footer"
+        },
+        {
+          "type": "pairs-with",
+          "target": "table",
+          "note": "Prices people compare."
+        },
+        {
+          "type": "pairs-with",
+          "target": "disclosure",
+          "note": "Questions and answers."
+        },
+        {
+          "type": "pairs-with",
+          "target": "anti-patterns",
+          "note": "Marketing pages are where the generic tells show up first."
+        }
+      ],
+      "examples": [
+        {
+          "name": "A product page",
+          "html": "<div class=\"jn-container jn-stack jn-gap-6\"><section class=\"jn-stack\" aria-labelledby=\"lp-hero\"><h1 id=\"lp-hero\">Find any saved video by what was said in it</h1><p class=\"jn-prose\">unsaid reads the speech and on-screen text of your TikTok bookmarks on your own computer, so a search for “sourdough starter” finds the video that only said it.</p><div class=\"jn-cluster\"><a class=\"jn-button jn-button--primary\" href=\"/import\"><span class=\"jn-button__label\">Import your bookmarks</span></a></div></section><section class=\"jn-stack\" aria-labelledby=\"lp-features\"><h2 id=\"lp-features\">What it does</h2><ul class=\"jn-grid\" role=\"list\"><li class=\"jn-stack jn-gap-1\"><h3>Reads speech and text</h3><p>Transcripts and on-screen text for every video, made on your machine.</p></li><li class=\"jn-stack jn-gap-1\"><h3>Searches all of it</h3><p>One field, results as you type, the matching sentence shown.</p></li><li class=\"jn-stack jn-gap-1\"><h3>Sorts into folders</h3><p>Suggests a folder for each video; you confirm or change it.</p></li></ul></section><section class=\"jn-stack\" aria-labelledby=\"lp-pricing\"><h2 id=\"lp-pricing\">Prices</h2><div class=\"jn-table\" role=\"region\" aria-labelledby=\"lp-prices-caption\" tabindex=\"0\"><table class=\"jn-table__table\"><caption class=\"jn-table__caption\" id=\"lp-prices-caption\">Plans per month</caption><thead><tr><th scope=\"col\" class=\"jn-table__head\">Plan</th><th scope=\"col\" class=\"jn-table__head jn-table__head--numeric\">Price (€)</th><th scope=\"col\" class=\"jn-table__head jn-table__head--numeric\">Videos</th><th scope=\"col\" class=\"jn-table__head\">Folders</th></tr></thead><tbody><tr><th scope=\"row\" class=\"jn-table__cell jn-table__cell--row\">Free</th><td class=\"jn-table__cell jn-table__cell--numeric\">0</td><td class=\"jn-table__cell jn-table__cell--numeric\">500</td><td class=\"jn-table__cell\">By hand</td></tr><tr><th scope=\"row\" class=\"jn-table__cell jn-table__cell--row\">Archive</th><td class=\"jn-table__cell jn-table__cell--numeric\">4</td><td class=\"jn-table__cell jn-table__cell--numeric\">20,000</td><td class=\"jn-table__cell\">Suggested</td></tr></tbody></table></div></section><section class=\"jn-stack\" aria-labelledby=\"lp-faq\"><h2 id=\"lp-faq\">Questions</h2><details class=\"jn-disclosure\"><summary class=\"jn-disclosure__summary\">Do my videos leave my computer?</summary><div class=\"jn-disclosure__body\">No. Reading and searching run on your computer; only the bookmark list is downloaded from TikTok.</div></details><details class=\"jn-disclosure\"><summary class=\"jn-disclosure__summary\">Which languages does it read?</summary><div class=\"jn-disclosure__body\">German and English speech, and on-screen text in Latin script.</div></details></section><section class=\"jn-stack\" aria-labelledby=\"lp-start\"><h2 id=\"lp-start\">Start with your bookmarks</h2><p>Export them from TikTok’s privacy settings, then drop the file here.</p><div class=\"jn-cluster\"><a class=\"jn-button jn-button--primary\" href=\"/import\"><span class=\"jn-button__label\">Import your bookmarks</span></a></div></section><footer class=\"jn-cluster\"><a href=\"/contact\">Contact</a><a href=\"/privacy\">Privacy</a><a href=\"/terms\">Terms</a></footer></div>"
+        }
+      ],
+      "file": "registry/patterns/landing-page.json",
+      "tokens": []
+    },
+    {
       "id": "long-lists",
       "kind": "pattern",
       "name": "Long lists",
@@ -13420,6 +13630,22 @@
           "sources": [
             "lead-button-rules"
           ]
+        },
+        {
+          "text": "At most one floating action button per screen, and only for its primary action. Two floating buttons compete with each other and cover content twice.",
+          "sources": [
+            "material-fab"
+          ]
+        },
+        {
+          "text": "A toast or snackbar appears above a bottom bar or floating action, never on top of it, so it covers no action and nothing moves under the thumb. joinery's toasts rise above a BottomBar on their own.",
+          "sources": [
+            "material-snackbars"
+          ]
+        },
+        {
+          "text": "A long page may repeat its one primary action at the end (a landing page's closing call to action): it is the same action, and only one of them is on screen at a time.",
+          "sources": []
         }
       ],
       "relations": [
@@ -14677,14 +14903,14 @@
       "from": "bottom-bar",
       "to": "typography",
       "type": "uses-foundation",
-      "note": "text-s, weight-bold, text-m",
+      "note": "text-s, weight-bold, text-m, leading-body",
       "declared": false
     },
     {
       "from": "typography",
       "to": "bottom-bar",
       "type": "used-by",
-      "note": "text-s, weight-bold, text-m",
+      "note": "text-s, weight-bold, text-m, leading-body",
       "declared": false
     },
     {
@@ -19675,14 +19901,14 @@
       "from": "table",
       "to": "typography",
       "type": "uses-foundation",
-      "note": "weight-heavy, text-s, weight-bold",
+      "note": "weight-heavy, text-s, weight-bold, text-m",
       "declared": false
     },
     {
       "from": "typography",
       "to": "table",
       "type": "used-by",
-      "note": "weight-heavy, text-s, weight-bold",
+      "note": "weight-heavy, text-s, weight-bold, text-m",
       "declared": false
     },
     {
@@ -21142,6 +21368,76 @@
       "declared": false
     },
     {
+      "from": "landing-page",
+      "to": "one-primary-action",
+      "type": "pairs-with",
+      "note": "One primary action, repeated at the end.",
+      "declared": true
+    },
+    {
+      "from": "one-primary-action",
+      "to": "landing-page",
+      "type": "pairs-with",
+      "note": "One primary action, repeated at the end.",
+      "declared": false
+    },
+    {
+      "from": "landing-page",
+      "to": "footer",
+      "type": "pairs-with",
+      "note": "",
+      "declared": true
+    },
+    {
+      "from": "footer",
+      "to": "landing-page",
+      "type": "pairs-with",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "landing-page",
+      "to": "table",
+      "type": "pairs-with",
+      "note": "Prices people compare.",
+      "declared": true
+    },
+    {
+      "from": "table",
+      "to": "landing-page",
+      "type": "pairs-with",
+      "note": "Prices people compare.",
+      "declared": false
+    },
+    {
+      "from": "landing-page",
+      "to": "disclosure",
+      "type": "pairs-with",
+      "note": "Questions and answers.",
+      "declared": true
+    },
+    {
+      "from": "disclosure",
+      "to": "landing-page",
+      "type": "pairs-with",
+      "note": "Questions and answers.",
+      "declared": false
+    },
+    {
+      "from": "landing-page",
+      "to": "anti-patterns",
+      "type": "pairs-with",
+      "note": "Marketing pages are where the generic tells show up first.",
+      "declared": true
+    },
+    {
+      "from": "anti-patterns",
+      "to": "landing-page",
+      "type": "pairs-with",
+      "note": "Marketing pages are where the generic tells show up first.",
+      "declared": false
+    },
+    {
       "from": "long-lists",
       "to": "button",
       "type": "constrains",
@@ -22024,6 +22320,20 @@
       "var": "--jn-shadow-raised",
       "description": "",
       "value": "0 16px 48px 0 #0000002e"
+    },
+    {
+      "name": "photo-scrim",
+      "group": "photo",
+      "var": "--jn-photo-scrim",
+      "description": "The dark fade under text on a photo (.jn-scrim__text), mixed with transparency in eased steps.",
+      "value": "#000000"
+    },
+    {
+      "name": "photo-text",
+      "group": "photo",
+      "var": "--jn-photo-text",
+      "description": "Text on the scrim. With the scrim at 70 % or more behind it, it passes 4.5:1 even on a white photo.",
+      "value": "#ffffff"
     },
     {
       "name": "opacity-disabled",
@@ -23246,6 +23556,56 @@
       "kind": "docs",
       "title": "GOV.UK Design System: Dates pattern (memorable dates are typed, not picked from a calendar)",
       "url": "https://design-system.service.gov.uk/patterns/dates/"
+    },
+    "material-fab": {
+      "kind": "docs",
+      "title": "Material Design 3: Floating action button, overview (the FAB holds the most important action of a screen)",
+      "url": "https://m3.material.io/components/floating-action-button/overview"
+    },
+    "mdn-object-fit": {
+      "kind": "docs",
+      "title": "MDN: object-fit (cover keeps the aspect ratio and clips the rest)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/object-fit"
+    },
+    "csstricks-easing-gradients": {
+      "kind": "article",
+      "title": "Andreas Larsen, CSS-Tricks: Easing Linear Gradients (eased stops remove the hard edge of a linear fade)",
+      "url": "https://css-tricks.com/easing-linear-gradients/"
+    },
+    "nng-homepage-top-ten": {
+      "kind": "docs",
+      "title": "Nielsen Norman Group: Top 10 Guidelines for Homepage Usability (say who you are and what the site does, in the first screen)",
+      "url": "https://www.nngroup.com/articles/top-ten-guidelines-for-homepage-usability/"
+    },
+    "nng-faqs": {
+      "kind": "docs",
+      "title": "Nielsen Norman Group: FAQs Still Deliver Great Value (real questions, short answers, grouped)",
+      "url": "https://www.nngroup.com/articles/faqs-deliver-value/"
+    },
+    "plainlanguage-avoid-faqs": {
+      "kind": "docs",
+      "title": "plainlanguage.gov: Avoid FAQs (put the answer where people look for it first)",
+      "url": "https://plainlanguage.gov/guidelines/web/avoid-faqs/"
+    },
+    "smashing-pricing-plans": {
+      "kind": "article",
+      "title": "Vitaly Friedman, Smashing Magazine: Designing Better Pricing Pages (comparable plans, real prices, the same features in the same order)",
+      "url": "https://www.smashingmagazine.com/2022/07/designing-better-pricing-page/"
+    },
+    "nng-mobile-tables": {
+      "kind": "docs",
+      "title": "Nielsen Norman Group: Mobile Tables: Comparisons and Other Data Tables (keep columns comparable; for row-by-row reading, stack each row)",
+      "url": "https://www.nngroup.com/articles/mobile-tables/"
+    },
+    "material-density": {
+      "kind": "docs",
+      "title": "Material Design 2: Applying density (density changes the space in components, never the text size)",
+      "url": "https://material.io/design/layout/applying-density.html"
+    },
+    "material-snackbars": {
+      "kind": "docs",
+      "title": "Material Design: Snackbars (placed above floating action buttons and bottom navigation, never covering them)",
+      "url": "https://material.io/components/snackbars"
     }
   }
 }

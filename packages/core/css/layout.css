@@ -11,6 +11,8 @@
 @property --jn-grid-min { syntax: "*"; inherits: false; }
 .jn-stack { display: flex; flex-direction: column; gap: var(--jn-gap, var(--jn-space-3)); }
 .jn-stack > * { margin-block: 0; }
+/* As a list (<ul class="jn-grid" role="list">) the primitives drop the bullets and the indent. */
+:where(ul, ol):where(.jn-stack, .jn-cluster, .jn-grid) { list-style: none; margin: 0; padding: 0; }
 .jn-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--jn-gap, var(--jn-space-2)); }
 /* Auto-fit grid: as many columns as fit, each at least the minimum (or the full width on a narrower screen). */
 .jn-grid {

@@ -134,5 +134,11 @@
       },
       "html": "<nav class=\"jn-bar\" aria-label=\"Main\"><ul class=\"jn-bar__list\"><li><a class=\"jn-bar__item\" href=\"/\" aria-current=\"page\"><span class=\"jn-bar__label\">Queue</span></a></li><li><a class=\"jn-bar__item\" href=\"/found\"><span class=\"jn-bar__label\">Found</span></a></li><li><a class=\"jn-bar__item\" href=\"/search\"><span class=\"jn-bar__label\">Search</span></a></li><li><a class=\"jn-bar__item\" href=\"/settings\"><span class=\"jn-bar__label\">Settings</span></a></li></ul></nav>"
     }
+  ],
+  "cssVars": [
+    {
+      "name": "bar-room",
+      "description": "Set on the page while a BottomBar is in it: the bar's height. The page scrolls focus above it, and toasts add it to their distance from the bottom, so neither covers the bar."
+    }
   ]
 }

@@ -1163,5 +1163,55 @@
     "kind": "docs",
     "title": "GOV.UK Design System: Dates pattern (memorable dates are typed, not picked from a calendar)",
     "url": "https://design-system.service.gov.uk/patterns/dates/"
+  },
+  "material-fab": {
+    "kind": "docs",
+    "title": "Material Design 3: Floating action button, overview (the FAB holds the most important action of a screen)",
+    "url": "https://m3.material.io/components/floating-action-button/overview"
+  },
+  "mdn-object-fit": {
+    "kind": "docs",
+    "title": "MDN: object-fit (cover keeps the aspect ratio and clips the rest)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/object-fit"
+  },
+  "csstricks-easing-gradients": {
+    "kind": "article",
+    "title": "Andreas Larsen, CSS-Tricks: Easing Linear Gradients (eased stops remove the hard edge of a linear fade)",
+    "url": "https://css-tricks.com/easing-linear-gradients/"
+  },
+  "nng-homepage-top-ten": {
+    "kind": "docs",
+    "title": "Nielsen Norman Group: Top 10 Guidelines for Homepage Usability (say who you are and what the site does, in the first screen)",
+    "url": "https://www.nngroup.com/articles/top-ten-guidelines-for-homepage-usability/"
+  },
+  "nng-faqs": {
+    "kind": "docs",
+    "title": "Nielsen Norman Group: FAQs Still Deliver Great Value (real questions, short answers, grouped)",
+    "url": "https://www.nngroup.com/articles/faqs-deliver-value/"
+  },
+  "plainlanguage-avoid-faqs": {
+    "kind": "docs",
+    "title": "plainlanguage.gov: Avoid FAQs (put the answer where people look for it first)",
+    "url": "https://plainlanguage.gov/guidelines/web/avoid-faqs/"
+  },
+  "smashing-pricing-plans": {
+    "kind": "article",
+    "title": "Vitaly Friedman, Smashing Magazine: Designing Better Pricing Pages (comparable plans, real prices, the same features in the same order)",
+    "url": "https://www.smashingmagazine.com/2022/07/designing-better-pricing-page/"
+  },
+  "nng-mobile-tables": {
+    "kind": "docs",
+    "title": "Nielsen Norman Group: Mobile Tables: Comparisons and Other Data Tables (keep columns comparable; for row-by-row reading, stack each row)",
+    "url": "https://www.nngroup.com/articles/mobile-tables/"
+  },
+  "material-density": {
+    "kind": "docs",
+    "title": "Material Design 2: Applying density (density changes the space in components, never the text size)",
+    "url": "https://material.io/design/layout/applying-density.html"
+  },
+  "material-snackbars": {
+    "kind": "docs",
+    "title": "Material Design: Snackbars (placed above floating action buttons and bottom navigation, never covering them)",
+    "url": "https://material.io/components/snackbars"
   }
 }

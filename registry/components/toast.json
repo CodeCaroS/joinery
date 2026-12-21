@@ -101,5 +101,11 @@
       },
       "html": "<div class=\"jn-toast jn-toast--plain\" role=\"status\" data-duration=\"4000\"></div>"
     }
+  ],
+  "cssVars": [
+    {
+      "name": "bar-room",
+      "description": "Read, not set: a BottomBar on the page sets it to its height, and the toast rises by that much (0 without a bar)."
+    }
   ]
 }

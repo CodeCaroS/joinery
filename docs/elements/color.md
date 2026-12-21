@@ -15,6 +15,7 @@ Five built-in themes (plain, blue, contrast, csv, pencil) and your own, each wit
 - Light and dark come from light-dark() and color-scheme, so one token holds both values. ([mdn-light-dark](#source-mdn-light-dark), [lead-ania-kubow](#source-lead-ania-kubow))
 - Dark paper is a dark grey or a deep tint of the brand color (plain #121212, csv a navy near-black), never pure black; only the contrast theme uses black on purpose. Checked by tests/contrast.test.js. ([material-dark-theme](#source-material-dark-theme))
 - Disabled looks the same everywhere: --jn-opacity-disabled, a not-allowed cursor, no hover, and GrayText in forced colors. Read-only fields stay fully readable on the soft surface. ([mdn-aria-disabled](#source-mdn-aria-disabled), [mdn-forced-colors](#source-mdn-forced-colors), [wcag-contrast](#source-wcag-contrast))
+- A rule of thumb for a theme, often given as 60/30/10: most of a screen is paper (the page), some is soft and raised (cards, sections, sheets), and a small part is accent (the one primary action, the current item, progress, a chosen day). The accent is a budget: if much is accent, nothing stands out. Every component keeps the accent on small parts; no automatic check counts the share on a page, because only the page knows its area, so review it by eye. (*no source: own assessment*)
 
 ## Relations
 

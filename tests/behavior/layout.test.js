@@ -136,3 +136,35 @@ test("hovering an invalid field keeps the error border", async () => {
   await page.elementLocator(input).hover();
   expect(getComputedStyle(input).borderColor).toBe(error);
 });
+
+// Jinja renders the same HTML (parity test), so the three client frameworks cover the layout.
+for (const fw of ["react", "vue", "svelte"]) test(`a toast rises above a bottom bar instead of covering it (${fw})`, async () => {
+  await page.viewport(390, 844);
+  const { mountComponent } = await import("./mount.js");
+  const bar = await mountComponent(fw, "BottomBar", { props: { label: "Main", items: [{ href: "/", label: "Queue", current: true }, { href: "/found", label: "Found" }, { href: "/search", label: "Search" }] } });
+  bar.target.style.cssText = "position: fixed; inset: auto 0 0";
+  const toast = await mountComponent(fw, "UndoToast", { props: { open: true, message: "Moved 3 videos to the archive" } });
+  try {
+    const barTop = bar.target.querySelector(".jn-bar").getBoundingClientRect().top;
+    const boxBottom = toast.target.querySelector(".jn-toast__box").getBoundingClientRect().bottom;
+    expect(boxBottom).toBeLessThanOrEqual(barTop);
+  } finally { toast.destroy(); bar.destroy(); }
+});
+
+test("a stacked table shows rows as cards on a phone and keeps its header for screen readers", async () => {
+  const { mountComponent } = await import("./mount.js");
+  const tables = Object.values(import.meta.glob("../../registry/components/table.json", { import: "default", eager: true }))[0];
+  const ex = tables.examples.find(e => e.props?.stack);
+  for (const [width, stacked] of [[390, true], [1024, false]]) {
+    await page.viewport(width, 800);
+    const m = await mountComponent("react", "Table", ex);
+    try {
+      const cell = m.target.querySelector("td.jn-table__cell");
+      expect(getComputedStyle(cell).display).toBe(stacked ? "grid" : "table-cell");
+      expect(getComputedStyle(m.target.querySelector("thead th")).position).toBe(stacked ? "absolute" : "static");
+      expect(m.target.scrollWidth).toBeLessThanOrEqual(width);
+      // Compact: the cells are tighter than the default 8px, on any width.
+      if (!stacked) expect(parseFloat(getComputedStyle(cell).paddingTop)).toBe(4);
+    } finally { m.destroy(); }
+  }
+});

@@ -242,6 +242,17 @@ Copy `app.css` from the React quickstart to `static/app.css`, run `.venv/bin/uvi
 
 `Icon` draws one of 38 recommended icons (`<Icon name="search" label="Search" />`, `{{ Icon("copy") }}` in Jinja); the list is on the [Icon page](docs/elements/icon.md). They come from Solar by 480 Design, Linear style, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): if your product shows them, credit "Icons: Solar by 480 Design, CC BY 4.0" somewhere people can find it, such as an about or licenses page. The text is exported as `ICON_CREDIT` (`@codecaros/joinery-core/behaviors/icon-paths.js`, `joinery.ICON_CREDIT` in Python). Other icons work too: any stroked 24px `svg` with the class `jn-icon` gets the same size and stroke.
 
+## Text on photos
+
+Put `jn-scrim` on the box that holds the picture and write the text after it. A dark fade with eased stops sits under the text, so light text stays readable on bright photos and the fade has no visible edge:
+
+```html
+<figure class="jn-scrim">
+  <img src="harbour.jpg" alt="Boats in the harbour at dusk">
+  <figcaption class="jn-scrim__text">Harbour, 6 pm</figcaption>
+</figure>
+```
+
 ## Agents
 
 An AI agent running in the page (a browser extension, an in-app assistant) can work joinery screens without clicking screenshots:

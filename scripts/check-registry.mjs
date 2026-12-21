@@ -100,7 +100,7 @@ for (const file of readdirSync(new URL(`../${CSS_DIR}components/`, import.meta.u
       const own = first.replace(/:(not|has|is|where)\((?:[^()]|\([^()]*\))*\)/g, "");
       // … except :where(.jn-x) as the whole start, and :root only to react to a component or a theme.
       const ok = /^[a-z]*\.jn-/.test(own) || /^:where\(\.jn-/.test(first)
-        || /^:root:has\(\.jn-[^)]*\)$/.test(first) || (/^:root\[data-theme[^\]]*\]$/.test(first) && /\s\.jn-/.test(part));
+        || /^:root:has\(\.jn-.*\)$/.test(first) || (/^:root\[data-theme[^\]]*\]$/.test(first) && /\s\.jn-/.test(part));
       if (!ok) errors.push(`${CSS_DIR}components/${file}: selector "${part}" does not start at a .jn- class (CSS isolation)`);
     }
   }
@@ -128,7 +128,7 @@ const blankSourceComments = (text, file) => {
 const targets = {
   css: () => cssAll.map(f => ({ name: f, where: CSS_DIR + f, text: blankComments(read_(CSS_DIR + f)) })),
   source: () => sourceAll.map(f => ({ name: f, where: f, text: blankSourceComments(read_(f), f) })),
-  html: () => elements.filter(e => e.kind === "component").flatMap(e => (e.examples ?? []).map(ex => ({ name: e.id, where: `${e._file} example "${ex.name}"`, text: ex.html }))),
+  html: () => elements.filter(e => e.examples).flatMap(e => (e.examples ?? []).map(ex => ({ name: e.id, where: `${e._file} example "${ex.name}"`, text: ex.html }))),
 };
 for (const el of elements) for (const c of el.checks ?? []) {
   if (!["never", "limited"].includes(c.status)) err(el, `check ${c.id}: status must be never or limited`);
@@ -137,9 +137,13 @@ for (const el of elements) for (const c of el.checks ?? []) {
     if (!c[kind]) continue;
     const re = new RegExp(c[kind], "i"), unless = c.unless && new RegExp(c.unless, "i");
     for (const t of targets[kind]()) {
-      if ((c.allow ?? []).some(a => a.file === t.name)) continue;
+      // An allow entry with "lines" (a regex) only allows the matching lines of the file, so a later line
+      // that breaks the rule in the same file is still caught.
+      const allowed = (c.allow ?? []).filter(a => a.file === t.name);
+      if (allowed.some(a => !a.lines)) continue;
       if (unless?.test(t.text)) continue;
-      t.text.split("\n").forEach((line, i) => { if (re.test(line)) err(el, `${t.where}:${i + 1}: ${el.name} check "${c.text}" (${c.reason})`); });
+      const lineOk = line => allowed.some(a => new RegExp(a.lines, "i").test(line));
+      t.text.split("\n").forEach((line, i) => { if (re.test(line) && !lineOk(line)) err(el, `${t.where}:${i + 1}: ${el.name} check "${c.text}" (${c.reason})`); });
     }
   }
   for (const a of c.allow ?? []) if (![...cssAll, ...sourceAll, ...elements.map(e => e.id)].includes(a.file)) err(el, `check ${c.id}: allowed file ${a.file} does not exist`);
@@ -233,7 +237,7 @@ if (copyEl) {
   });
   const vague = new Set(copyEl.checks.find(c => c.id === "vague-labels")?.labels ?? []);
   const plain = t => t.replace(/<[^>]+>/g, "").replace(/&[a-z]+;/g, " ").trim().toLowerCase();
-  for (const el of elements.filter(e => e.kind === "component")) {
+  for (const el of elements.filter(e => e.kind === "component" || e.examples)) {
     for (const p of el.props ?? []) if (typeof p.default === "string" && vague.has(p.default.replace(/^"|"$/g, "").toLowerCase())) err(copyEl, `${el._file}: prop ${p.name} defaults to ${p.default}, a label that names no action`);
     // Buttons, links and submit inputs: "Read more" and "here" are mostly link texts.
     for (const ex of el.examples ?? []) for (const m of ex.html.matchAll(/<(button|a)\b[^>]*>([\s\S]*?)<\/\1>|<input\b[^>]*type="(?:submit|button)"[^>]*value="([^"]*)"/g)) {
@@ -244,7 +248,7 @@ if (copyEl) {
 }
 
 // Anti-pattern 20: titles, labels and summaries in the examples end without a period.
-for (const el of elements.filter(e => e.kind === "component")) for (const ex of el.examples ?? []) {
+for (const el of elements.filter(e => e.examples)) for (const ex of el.examples ?? []) {
   for (const m of ex.html.matchAll(/<(h[1-6]|label|summary)\b[^>]*>([^<]*)</g)) {
     if (/\.\s*$/.test(m[2])) err(el, `example "${ex.name}": <${m[1]}> "${m[2]}" ends with a period`);
   }

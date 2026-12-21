@@ -141,5 +141,11 @@
       },
       "html": "<div class=\"jn-toast\" role=\"status\" data-duration=\"6000\"><div class=\"jn-toast__box\"><p class=\"jn-toast__message\">Moved 3 videos to the archive</p><button type=\"button\" class=\"jn-toast__undo\">Undo</button></div></div>"
     }
+  ],
+  "cssVars": [
+    {
+      "name": "bar-room",
+      "description": "Read, not set: a BottomBar on the page sets it to its height, and the toast rises by that much (0 without a bar)."
+    }
   ]
 }

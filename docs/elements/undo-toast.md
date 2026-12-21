@@ -189,6 +189,10 @@ Feature: UndoToast
 | `--jn-radius-m` | `6px` |
 | `--jn-focus-width` | `3px` |
 
+Component variables (set by the component, not tokens):
+
+- `--jn-bar-room`: Read, not set: a BottomBar on the page sets it to its height, and the toast rises by that much (0 without a bar).
+
 ## Sources
 
 - <a id="source-ala-never-warning"></a>**ala-never-warning** (docs): [A List Apart (Aza Raskin): Never Use a Warning When You Mean Undo](https://alistapart.com/article/neveruseawarning)

@@ -28,7 +28,7 @@ A design system you can come back to: every element, every rule and every relati
 
 **Components (62):** ActiveFilters, ActivityIndicator, AppBar, AvatarGroup, Avatar, Badge, BottomBar, BottomSheet, Breadcrumbs, Button, Calendar, Card, Checkbox, CodeBlock, Combobox, CommandMenu, ConfirmDialog, ConsentBanner, CopyButton, Dialog, Disclosure, Drawer, EmptyState, ErrorSummary, FileUpload, FilterBar, FilterChips, HoldButton, Icon, ListGroup, ListRow, ListSummary, LoadMore, Mark, Menu, NavRail, NumberField, Pagination, PasswordField, Popover, ProgressLine, RadioGroup, RangeSlider, SegmentedControl, Select, Skeleton, SkipLink, StatTile, StatusMessage, StatusTag, Stepper, Table, Tabs, TextField, ThemeSwitch, Timeline, ToastStack, Toast, ToggleSwitch, Tooltip, UndoToast, YearHeatmap.
 
-**Patterns (16):** Agent bridge, Carousel, Dark patterns, Date input, Footer, Forms, Hamburger menu, Hold to confirm, Instant feedback, Long lists, Mega menu, Navigation rail, One primary action, Optimistic updates, Thumb zone, Undo instead of asking.
+**Patterns (17):** Agent bridge, Carousel, Dark patterns, Date input, Footer, Forms, Hamburger menu, Hold to confirm, Instant feedback, Landing page, Long lists, Mega menu, Navigation rail, One primary action, Optimistic updates, Thumb zone, Undo instead of asking.
 
 Each has a page with live previews on [the docs site](https://codecaros.github.io/joinery/).
 <!-- elements:end -->

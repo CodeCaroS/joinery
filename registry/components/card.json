@@ -165,6 +165,12 @@
       "sources": [
         "ai-slop-list"
       ]
+    },
+    {
+      "text": "Pictures keep their own proportions: the media box has a fixed aspect-ratio and the image fills it with object-fit: cover, so it is cropped, never stretched or squashed.",
+      "sources": [
+        "mdn-object-fit"
+      ]
     }
   ],
   "relations": [

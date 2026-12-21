@@ -15,7 +15,7 @@
 /* Headings balance their lines; paragraphs avoid a lone last word. */
 .jn-root :is(h1, h2, h3, h4) { text-wrap: balance; }
 .jn-root p { text-wrap: pretty; }
-.jn-root a { color: inherit; text-decoration-color: var(--jn-color-quiet); text-underline-offset: 3px; }
+.jn-root :where(a) { color: inherit; text-decoration-color: var(--jn-color-quiet); text-underline-offset: 3px; }
 
 /* Running text: about 65 characters per line, under the 80 of WCAG 1.4.8. */
 .jn-prose { max-inline-size: 65ch; line-height: var(--jn-leading-body); }

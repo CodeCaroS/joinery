@@ -22,6 +22,7 @@ Two levels: paper for the page, raised for what floats above it (Dialog, BottomS
 - Raised surfaces have a semi-transparent edge (--jn-color-edge) instead of a solid line, with background-clip: padding-box so their own background does not show through it. ([hobday-alpha-border](#source-hobday-alpha-border), [mdn-background-clip](#source-mdn-background-clip))
 - Nested corners are concentric: inner radius = outer radius minus the gap (and border), never below 0. CommandMenu's options: 8px dialog radius minus 8px list padding = square. Where the gap is larger than the outer radius, the inner element keeps its own radius (own reading: its corner no longer reads as nested). ([cloudfour-nested-radius](#source-cloudfour-nested-radius), [krehel-concentric](#source-krehel-concentric))
 - Scroll areas fade at an edge only where there is more to scroll: .jn-scroll-fade uses mask-image with stops moved by a scroll-driven animation. A list that fits shows no fade, and browsers without scroll timelines show none either. ([mdn-mask-image](#source-mdn-mask-image), [mdn-scroll-timeline](#source-mdn-scroll-timeline))
+- Text on a photo sits in .jn-scrim__text: a floor of 74 % black behind the text (4.5:1 and more for white text even on a white photo) that grows with the text, and above it a fade with eased stops, so it has no visible edge. The colors are tokens of their own (--jn-photo-scrim, --jn-photo-text), the same in every theme. It is the one gradient joinery ships. ([csstricks-easing-gradients](#source-csstricks-easing-gradients), [wcag-contrast](#source-wcag-contrast))
 
 ## Relations
 
@@ -34,6 +35,10 @@ Two levels: paper for the page, raised for what floats above it (Dialog, BottomS
 | Token | Value |
 |---|---|
 | `--jn-space-4` | `24px` |
+| `--jn-space-6` | `48px` |
+| `--jn-space-3` | `16px` |
+| `--jn-photo-text` | `#ffffff` |
+| `--jn-photo-scrim` | `#000000` |
 
 Component variables (set by the component, not tokens):
 
@@ -50,3 +55,5 @@ Component variables (set by the component, not tokens):
 - <a id="source-krehel-concentric"></a>**krehel-concentric** (article): [Jakub Krehel: Concentric border radius](https://jakub.kr/work/concentric-border-radius)
 - <a id="source-mdn-mask-image"></a>**mdn-mask-image** (docs): [MDN: mask-image](https://developer.mozilla.org/en-US/docs/Web/CSS/mask-image)
 - <a id="source-mdn-scroll-timeline"></a>**mdn-scroll-timeline** (docs): [MDN: CSS scroll-driven animations](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations)
+- <a id="source-csstricks-easing-gradients"></a>**csstricks-easing-gradients** (article): [Andreas Larsen, CSS-Tricks: Easing Linear Gradients (eased stops remove the hard edge of a linear fade)](https://css-tricks.com/easing-linear-gradients/)
+- <a id="source-wcag-contrast"></a>**wcag-contrast** (standard): [WCAG 2.2 SC 1.4.3 Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)

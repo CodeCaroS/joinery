@@ -194,10 +194,12 @@ for (const el of elements) {
   if (el.examples?.length) {
     add("Examples", `${el.examples.map((ex, i) => {
       const code = codeFor(el, ex);
+      // A pattern's example is plain HTML made of components: there is no framework call to show.
+      const fws = el.kind === "component" ? FW : FW.slice(0, 1);
       return `<figure class="site-example" aria-labelledby="ex-${i}">
   <figcaption><h3 id="ex-${i}">${esc(ex.name)}</h3> <a href="examples/${el.id}-${i + 1}.html">Open alone</a> <a href="compare/${el.id}-${i + 1}.html">Compare themes</a></figcaption>
   <iframe class="site-frame" src="examples/${el.id}-${i + 1}.html" title="${esc(`${el.name} example: ${ex.name}`)}" loading="lazy"></iframe>
-  <div class="site-code" data-code>${FW.map(([k, label]) => `<div class="site-code__panel" data-fw="${k}"${k === "html" ? "" : " hidden"}>${codeBlock(`code-${i}-${k}`, label, code[k], FW_LANGUAGE[k], `${ex.name} ${label}`)}</div>`).join("")}</div>
+  <div class="site-code" data-code>${fws.map(([k, label]) => `<div class="site-code__panel" data-fw="${k}"${k === "html" ? "" : " hidden"}>${codeBlock(`code-${i}-${k}`, label, code[k], FW_LANGUAGE[k], `${ex.name} ${label}`)}</div>`).join("")}</div>
 </figure>`;
     }).join("\n")}`);
   }
@@ -229,7 +231,7 @@ for (const el of elements) {
 <p class="site-meta">${KIND_LABEL[el.kind]}${el.status ? ` · <a href="index.html#status">${esc(el.status)}</a>` : ""}</p>
 <p class="site-lead">${prose(el.summary)}</p>
 <nav class="site-toc" aria-label="On this page"><ul>${S.map(([id, h]) => `<li><a href="#${id}">${esc(h)}</a></li>`).join("")}</ul></nav>
-${el.examples?.length ? `<div class="site-fw"><div class="jn-segmented" role="group" aria-label="Code for" data-fw-switch>${FW.map(([k, l], i) => `<button type="button" class="jn-segmented__option" data-value="${k}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div></div>` : ""}
+${el.examples?.length && el.kind === "component" ? `<div class="site-fw"><div class="jn-segmented" role="group" aria-label="Code for" data-fw-switch>${FW.map(([k, l], i) => `<button type="button" class="jn-segmented__option" data-value="${k}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div></div>` : ""}
 ${S.map(([id, h, html]) => `<section aria-labelledby="${id}"><h2 id="${id}">${esc(h)}</h2>\n${html}\n</section>`).join("\n")}
 </article>`;
   writeFileSync(new URL(`${el.id}.html`, out), shell({ title: `${el.name} · joinery`, crumbs: [["Elements", "index.html"], [KIND_LABEL[el.kind] + "s", kindHref], [el.name]], main }));

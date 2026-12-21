@@ -45,3 +45,17 @@ Feature: Table
     Then the column "Name" is sorted ascending
     When I press Space
     Then the column "Name" is sorted descending
+
+  Scenario: Rows become cards on a phone, and the headers can still sort
+    Given the Table with:
+      """
+      { "props": { "id": "plans", "caption": "Plans", "stack": true, "density": "compact",
+        "columns": [ { "key": "plan", "label": "Plan" }, { "key": "price", "label": "Price (€)", "numeric": true, "sortable": true }, { "key": "folders", "label": "Folders" } ],
+        "rows": [ { "plan": "Free", "price": 0, "folders": "By hand" }, { "plan": "Archive", "price": 4, "folders": "Suggested" } ] } }
+      """
+    And the window is 320 px wide
+    Then there is a rowheader named "Free"
+    And the button "Price (€)" is at least 24 px high
+    When I click the button "Price (€)"
+    Then the column "Price (€)" is sorted ascending
+    And "sort" is reported with {"key":"price","direction":"ascending"}

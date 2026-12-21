@@ -9,12 +9,18 @@ Each screen has at most one primary button: the thing most people came to do. Ev
 ## Rules
 
 - At most one primary button per screen. ([lead-button-rules](#source-lead-button-rules))
+- At most one floating action button per screen, and only for its primary action. Two floating buttons compete with each other and cover content twice. ([material-fab](#source-material-fab))
+- A toast or snackbar appears above a bottom bar or floating action, never on top of it, so it covers no action and nothing moves under the thumb. joinery's toasts rise above a BottomBar on their own. ([material-snackbars](#source-material-snackbars))
+- A long page may repeat its one primary action at the end (a landing page's closing call to action): it is the same action, and only one of them is on screen at a time. (*no source: own assessment*)
 
 ## Relations
 
+- pairs with [Landing page](landing-page.md): One primary action, repeated at the end.
 - constrains [Button](button.md)
 - constrains [Dialog](dialog.md): A dialog is its own screen: one primary in its footer.
 
 ## Sources
 
 - <a id="source-lead-button-rules"></a>**lead-button-rules** (lead): [Video: six rules for buttons (44 px, label names the action, one primary, keep width while loading, keep focus ring, disabled with a reason)](https://vm.tiktok.com/YG75TeHYp/)
+- <a id="source-material-fab"></a>**material-fab** (docs): [Material Design 3: Floating action button, overview (the FAB holds the most important action of a screen)](https://m3.material.io/components/floating-action-button/overview)
+- <a id="source-material-snackbars"></a>**material-snackbars** (docs): [Material Design: Snackbars (placed above floating action buttons and bottom navigation, never covering them)](https://material.io/components/snackbars)

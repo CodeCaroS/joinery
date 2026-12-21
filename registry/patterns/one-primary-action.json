@@ -2,7 +2,10 @@
   "id": "one-primary-action", "kind": "pattern", "name": "One primary action",
   "summary": "Each screen has at most one primary button: the thing most people came to do. Everything else is secondary or quiet.",
   "rules": [
-    { "text": "At most one primary button per screen.", "sources": ["lead-button-rules"] }
+    { "text": "At most one primary button per screen.", "sources": ["lead-button-rules"] },
+    { "text": "At most one floating action button per screen, and only for its primary action. Two floating buttons compete with each other and cover content twice.", "sources": ["material-fab"] },
+    { "text": "A toast or snackbar appears above a bottom bar or floating action, never on top of it, so it covers no action and nothing moves under the thumb. joinery's toasts rise above a BottomBar on their own.", "sources": ["material-snackbars"] },
+    { "text": "A long page may repeat its one primary action at the end (a landing page's closing call to action): it is the same action, and only one of them is on screen at a time.", "sources": [] }
   ],
   "relations": [
     { "type": "constrains", "target": "button" },

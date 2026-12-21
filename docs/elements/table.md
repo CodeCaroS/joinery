@@ -12,7 +12,7 @@ Data with the same fields per row that people scan, compare or sort: files, orde
 
 ## When not to use
 
-Layout, or items with one main line each (use ListRow); on a phone with more than about four columns, consider a list of cards instead.
+Layout, or items with one main line each (use ListRow). On a phone with more than about four columns, set stack so rows become cards; stacked rows can no longer be compared down a column, so keep the sideways scroll when comparing is the point.
 
 ## Examples
 
@@ -38,6 +38,16 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 <div class="jn-table" role="region" aria-labelledby="prices-caption" tabindex="0"><table class="jn-table__table" id="prices"><caption class="jn-table__caption" id="prices-caption">Prices per month</caption><thead><tr><th scope="col" class="jn-table__head">Plan</th><th scope="col" class="jn-table__head jn-table__head--numeric">Price (€)</th><th scope="col" class="jn-table__head jn-table__head--numeric">Seats</th></tr></thead><tbody><tr><th scope="row" class="jn-table__cell jn-table__cell--row">Solo</th><td class="jn-table__cell jn-table__cell--numeric">4</td><td class="jn-table__cell jn-table__cell--numeric">1</td></tr><tr><th scope="row" class="jn-table__cell jn-table__cell--row">Team</th><td class="jn-table__cell jn-table__cell--numeric">19</td><td class="jn-table__cell jn-table__cell--numeric">10</td></tr></tbody></table></div>
 ```
 
+### Compact, rows as cards on a phone
+
+```json
+{"props":{"id":"plans","caption":"Plans per month","density":"compact","stack":true,"columns":[{"key":"plan","label":"Plan"},{"key":"price","label":"Price (€)","numeric":true},{"key":"videos","label":"Videos","numeric":true},{"key":"folders","label":"Folders"}],"rows":[{"plan":"Free","price":0,"videos":500,"folders":"By hand"},{"plan":"Archive","price":4,"videos":20000,"folders":"Suggested"}]}}
+```
+
+```html
+<div class="jn-table jn-table--compact jn-table--stack" role="region" aria-labelledby="plans-caption" tabindex="0"><table class="jn-table__table" id="plans" role="table"><caption class="jn-table__caption" id="plans-caption">Plans per month</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader" class="jn-table__head">Plan</th><th scope="col" role="columnheader" class="jn-table__head jn-table__head--numeric">Price (€)</th><th scope="col" role="columnheader" class="jn-table__head jn-table__head--numeric">Videos</th><th scope="col" role="columnheader" class="jn-table__head">Folders</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader" class="jn-table__cell jn-table__cell--row">Free</th><td role="cell" data-label="Price (€)" class="jn-table__cell jn-table__cell--numeric">0</td><td role="cell" data-label="Videos" class="jn-table__cell jn-table__cell--numeric">500</td><td role="cell" data-label="Folders" class="jn-table__cell">By hand</td></tr><tr role="row"><th scope="row" role="rowheader" class="jn-table__cell jn-table__cell--row">Archive</th><td role="cell" data-label="Price (€)" class="jn-table__cell jn-table__cell--numeric">4</td><td role="cell" data-label="Videos" class="jn-table__cell jn-table__cell--numeric">20000</td><td role="cell" data-label="Folders" class="jn-table__cell">Suggested</td></tr></tbody></table></div>
+```
+
 ## Import
 
 | Framework | Import |
@@ -60,6 +70,8 @@ Source files: [react](../../packages/react/src/Table.jsx), [vue](../../packages/
 | rows | `object[]` |  | One object per row, keyed by column key. Values are shown as text. |
 | rowHeader | `string` | `first column` | Key of the column whose cell heads each row. |
 | sort | `{ key, direction }` |  | Sort to start with; direction "ascending" or "descending". Rows are rendered in that order, also on the server. |
+| density | `"compact" | "default" | "comfortable"` | `"default"` | Cell padding only: compact for long lists people scan, comfortable for few rows read closely. Sort buttons never go below the minimum target size. |
+| stack | `boolean` | `false` | Below 40rem of its own width, each row becomes a card: the row header as title, every other cell as column name and value. The table roles are written out (role=table, row, cell), so screen readers keep the column names. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-table`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
@@ -102,6 +114,8 @@ What a screen reader announces for each example: [screen-reader/table.md](../scr
 - Sort with a button in the header cell and aria-sort on that cell; only one column is sorted at a time. ([apg-table-sortable](#source-apg-table-sortable))
 - Numbers are right-aligned in tabular figures, so place values line up. ([mdn-font-variant-numeric](#source-mdn-font-variant-numeric))
 - A wide table scrolls inside its own focusable region, named by its caption; the page keeps its width. ([wcag-reflow](#source-wcag-reflow), [axe-scrollable-region-focusable](#source-axe-scrollable-region-focusable))
+- On a phone, a table with a few columns scrolls sideways in its region; with many columns people read per row, stack shows each row as a card with the column names beside the values, so nobody scrolls in two directions. ([nng-mobile-tables](#source-nng-mobile-tables))
+- Density changes only the space in the cells, in three steps; text size and targets stay. Compact for long lists people scan, comfortable for few rows read closely. ([material-density](#source-material-density))
 
 ## Behavior
 
@@ -155,23 +169,38 @@ Feature: Table
     Then the column "Name" is sorted ascending
     When I press Space
     Then the column "Name" is sorted descending
+
+  Scenario: Rows become cards on a phone, and the headers can still sort
+    Given the Table with:
+      """
+      { "props": { "id": "plans", "caption": "Plans", "stack": true, "density": "compact",
+        "columns": [ { "key": "plan", "label": "Plan" }, { "key": "price", "label": "Price (€)", "numeric": true, "sortable": true }, { "key": "folders", "label": "Folders" } ],
+        "rows": [ { "plan": "Free", "price": 0, "folders": "By hand" }, { "plan": "Archive", "price": 4, "folders": "Suggested" } ] } }
+      """
+    And the window is 320 px wide
+    Then there is a rowheader named "Free"
+    And the button "Price (€)" is at least 24 px high
+    When I click the button "Price (€)"
+    Then the column "Price (€)" is sorted ascending
+    And "sort" is reported with {"key":"price","direction":"ascending"}
 ```
 
 ## Relations
 
 - is an alternative to [ListRow](list-row.md): ListRow for items with one main line; Table when fields are compared across rows.
 - is an alternative to [YearHeatmap](year-heatmap.md): A Table when exact numbers matter more than the shape of the year.
+- pairs with [Landing page](landing-page.md): Prices people compare.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-soft`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target-min`
 - uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-1`
-- uses foundation [Typography](typography.md) via `--jn-weight-heavy`, `--jn-text-s`, `--jn-weight-bold`
+- uses foundation [Typography](typography.md) via `--jn-weight-heavy`, `--jn-text-s`, `--jn-weight-bold`, `--jn-text-m`
 
 ## Anatomy
 
 | Part | Role |
 |---|---|
-| `.jn-table` | Wrapper: a region named by the caption that takes focus and scrolls sideways when the table is wider than the screen. |
+| `.jn-table` | Wrapper: a region named by the caption that takes focus and scrolls sideways when the table is wider than the screen. Modifiers: jn-table--compact and jn-table--comfortable (cell padding), jn-table--stack (rows as cards below 40rem; body cells then carry data-label with their column name). |
 | `.jn-table__table` | The <table>. |
 | `.jn-table__caption` | The <caption>: the table's visible name. |
 | `.jn-table__head` | Column header <th scope=col>; aria-sort on the sorted one. |
@@ -197,6 +226,7 @@ Feature: Table
 | `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #131b2e, pencil #f5f5f6 / #1c1d21 |
 | `--jn-space-1` | `4px` |
 | `--jn-size-target-min` | `24px` |
+| `--jn-text-m` | `1rem` |
 
 ## Sources
 
@@ -208,3 +238,5 @@ Feature: Table
 - <a id="source-mdn-font-variant-numeric"></a>**mdn-font-variant-numeric** (docs): [MDN: font-variant-numeric](https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-numeric)
 - <a id="source-wcag-reflow"></a>**wcag-reflow** (standard): [WCAG 2.2, 1.4.10 Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html)
 - <a id="source-axe-scrollable-region-focusable"></a>**axe-scrollable-region-focusable** (docs): [axe rule: scrollable regions must be reachable by keyboard](https://dequeuniversity.com/rules/axe/4.10/scrollable-region-focusable)
+- <a id="source-nng-mobile-tables"></a>**nng-mobile-tables** (docs): [Nielsen Norman Group: Mobile Tables: Comparisons and Other Data Tables (keep columns comparable; for row-by-row reading, stack each row)](https://www.nngroup.com/articles/mobile-tables/)
+- <a id="source-material-density"></a>**material-density** (docs): [Material Design 2: Applying density (density changes the space in components, never the text size)](https://material.io/design/layout/applying-density.html)
