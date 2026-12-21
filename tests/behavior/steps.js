@@ -180,6 +180,16 @@ export const steps = [
   [/^I press and keep holding (\w+)$/, async (w, key) => { w.key = KEYS[key]; w.keyTarget = document.activeElement; keyEvent(w.keyTarget, "keydown", w.key); }],
   [/^I let go of (\w+)$/, async (w, key) => { keyEvent(w.keyTarget, "keyup", KEYS[key]); }],
   // As a pointer drag ends: the input gets the new value and fires input, like the browser does.
+  // Pointer events on the separator of SplitPanels: press, move to a share of the container's width, release.
+  [/^the textbox "(.+)" is empty$/, async (w, name) => { expect(el(w, "textbox", name).value).toBe(""); }],
+  [/^I drag the separator "(.+)" to (\d+) percent$/, async (w, name, pct) => {
+    const sep = el(w, "separator", name), box = sep.parentElement.getBoundingClientRect(), r = sep.getBoundingClientRect();
+    const at = (type, x) => sep.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId: 1, isPrimary: true, button: 0, clientX: x, clientY: r.top + r.height / 2 }));
+    const rtl = getComputedStyle(sep.parentElement).direction === "rtl";
+    at("pointerdown", r.left + r.width / 2);
+    at("pointermove", box.left + box.width * (rtl ? 100 - Number(pct) : Number(pct)) / 100);
+    at("pointerup", box.left + box.width * (rtl ? 100 - Number(pct) : Number(pct)) / 100);
+  }],
   [/^I drag the slider "(.+)" to (\d+)$/, async (w, name, n) => {
     const input = el(w, "slider", name);
     // The prototype's setter, as the browser itself sets it, so React's value tracker sees a change.
@@ -391,7 +401,8 @@ export const steps = [
   }],
   [/^the shortcut shows "(.+)" and reads "(.+)"$/, async (w, shown, spoken) => {
     const kbd = w.mounted.target.querySelector("kbd.jn-kbd");
-    expect(kbd.querySelector("[aria-hidden=true]").textContent).toBe(shown);
+    // Each key is its own keycap; the step lists them with spaces between.
+    expect([...kbd.querySelectorAll(".jn-kbd__key")].map(k => k.textContent).join(" ")).toBe(shown);
     expect(kbd.querySelector(".jn-sr").textContent).toBe(spoken);
   }],
   [/^the text "(.+)" is read$/, async (w, text) => {

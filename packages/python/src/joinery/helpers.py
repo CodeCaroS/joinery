@@ -120,6 +120,12 @@ _SPOKEN = {
 }
 
 
+def shortcut_keys(shortcut, apple=False):
+    modifiers, key = parse_shortcut(shortcut)
+    names = _MAC_SIGNS if apple else _OTHER_NAMES
+    return [names.get(k) or (k.upper() if len(k) == 1 else k) for k in [*modifiers, key]]
+
+
 def speak_shortcut(shortcut, apple=False):
     modifiers, key = parse_shortcut(shortcut)
     words = _SPOKEN[bool(apple)]
@@ -537,3 +543,40 @@ def line_points(values=(), width=100, height=40, min=None, max=None):
         y = height - (_min(_max(v, r["min"]), r["max"]) - r["min"]) / span * height if span > 0 else height / 2
         out.append(f"{_round4(x)},{_round4(y)}")
     return " ".join(out)
+
+
+# behaviors/ratio.js
+RATIOS = ["1/1", "4/3", "3/2", "16/9", "3/4", "9/16"]
+
+
+def ratio_class(ratio, fallback="16/9"):
+    return (ratio if ratio in RATIOS else fallback).replace("/", "-")
+
+
+# behaviors/rating.js
+def rating_steps(max=5):
+    return list(range(1, _max(1, int(math.floor(max + 0.5))) + 1))
+
+
+def rating_filled(value, max=5):
+    return _min(_max(int(math.floor((value or 0) + 0.5)), 0), max)
+
+
+def rating_text(value, max=5, text="{value} of {max}"):
+    return text.replace("{value}", str(_num(value or 0)), 1).replace("{max}", str(_num(max)), 1)
+
+
+# behaviors/tree.js (the Tab stop when the page is rendered: the selected item if it is shown, else the first)
+def tree_tab_stop(items, selected=None):
+    shown = []
+
+    def walk(lst):
+        for i in lst or ():
+            shown.append(i["value"])
+            if i.get("expanded") and i.get("children"):
+                walk(i["children"])
+
+    walk(items)
+    if selected in shown:
+        return selected
+    return shown[0] if shown else None

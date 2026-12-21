@@ -1,0 +1,127 @@
+{
+  "id": "chat-composer",
+  "kind": "component",
+  "name": "ChatComposer",
+  "status": "stable",
+  "state": "own",
+  "summary": "The field to write the next message and its send button; with a keyboard Enter sends and Shift+Enter adds a line, and the field grows with the text where the browser can.",
+  "whenToUse": "Below a ChatLog, for writing messages to people or an assistant.",
+  "whenNotToUse": "Longer text that is written once and reviewed (a TextField with a textarea and a submit button), or search (Combobox).",
+  "css": [
+    "components/chat-composer.css",
+    "components/button.css"
+  ],
+  "anatomy": [
+    {
+      "part": "jn-composer",
+      "role": "A <form method=post>: field and button in a row, the button at the bottom. Without script it posts, so a message never lands in the address bar."
+    },
+    {
+      "part": "jn-composer__input",
+      "role": "<textarea> with a visually hidden label; grows with its text up to six lines where field-sizing: content is supported (Chrome, Safari), elsewhere it scrolls."
+    },
+    {
+      "part": "jn-composer__send",
+      "role": "The send button: a primary Button (jn-button jn-button--primary)."
+    },
+    {
+      "part": "jn-button",
+      "role": "The Button the send button is made of."
+    },
+    {
+      "part": "jn-button__label",
+      "role": "Its label."
+    }
+  ],
+  "attributes": "jn-composer",
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "description": "The field's id."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": "Names the field for screen readers, e.g. \"Message to Ana\"."
+    },
+    {
+      "name": "sendLabel",
+      "type": "string",
+      "default": "\"Send\"",
+      "description": "The button's label."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "default": "\"message\"",
+      "description": "The field's name, for a form sent without script."
+    }
+  ],
+  "events": [
+    {
+      "name": "send",
+      "description": "With the trimmed text; then the field empties and keeps the focus. Empty messages are not sent. React: onSend, Vue: @send, Svelte: onsend, joinery.js: joinery:send."
+    }
+  ],
+  "states": [
+    "empty",
+    "writing"
+  ],
+  "interaction": {
+    "default": "a one-line field with a quiet border and the primary send button beside it",
+    "hover": "the field's border in ink; the button as Button (only with a pointer that hovers)",
+    "focus": "the shared focus ring on the field and on the button",
+    "active": "the button as Button: slightly smaller when motion is allowed",
+    "disabled": "n/a: while offline, say so in a StatusMessage and keep the text people wrote",
+    "loading": "n/a: the message appears in the log at once; mark it there while it is being sent",
+    "error": "n/a: a message that failed to send is marked in the log with a way to retry",
+    "success": "n/a: the message in the log is the confirmation"
+  },
+  "a11y": [
+    "The field has a label, read by screen readers; it is visually hidden, as the conversation and the Send button show what the field is for.",
+    "With a keyboard, Enter sends and Shift+Enter adds a line; on touch screens, whose keyboards have no Shift, Enter adds a line and the Send button sends.",
+    "Nothing is sent while an input method is composing (Japanese, Chinese, Korean).",
+    "After sending, the focus stays in the field, so the next message can follow at once.",
+    "The field never goes below 16 px text, so iOS does not zoom in."
+  ],
+  "rules": [
+    {
+      "text": "Every field has an accessible name; here a label screen readers read, as the conversation and the Send button make the purpose visible.",
+      "sources": [
+        "wcag-name-role-value"
+      ]
+    },
+    {
+      "text": "Enter must not act while an input method is composing.",
+      "sources": [
+        "w3c-uievents-composition",
+        "mdn-iscomposing"
+      ]
+    },
+    {
+      "text": "A field that grows with its text uses field-sizing: content instead of script; where it is not supported the field scrolls, which still works.",
+      "sources": [
+        "mdn-field-sizing"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "contains",
+      "target": "button",
+      "note": "The send button is a primary Button."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Message",
+      "shows": "A message field with a Send button; with a keyboard Enter sends and Shift+Enter adds a line, and the field grows with the text.",
+      "props": {
+        "id": "message-ana",
+        "label": "Message to Ana"
+      },
+      "html": "<form class=\"jn-composer\" method=\"post\"><label class=\"jn-sr\" for=\"message-ana\">Message to Ana</label><textarea class=\"jn-composer__input\" id=\"message-ana\" name=\"message\" rows=\"1\"></textarea><button type=\"submit\" class=\"jn-button jn-button--primary jn-composer__send\"><span class=\"jn-button__label\">Send</span></button></form>"
+    }
+  ]
+}

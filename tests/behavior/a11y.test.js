@@ -23,6 +23,13 @@ const variants = el => el.examples.flatMap(ex => {
   const opens = (el.props ?? []).some(p => p.name === "open") && !ex.props?.open;
   return opens ? [ex, { ...ex, name: `${ex.name}, open`, props: { ...ex.props, open: true } }] : [ex];
 });
+// Rules turned off for one component, each with its reason. Keep this list short.
+const OFF = {
+  // An open parent item of a tree holds its children (role=group), so axe counts their text as the parent's
+  // visible label. The parent is named by its own row (aria-labelledby), which is the label people see; the
+  // children are items with names of their own. This is the WAI-ARIA tree structure, not a mismatch.
+  TreeView: ["label-content-name-mismatch"],
+};
 const describeViolation = v => `${v.id}: ${v.help}\n${v.nodes.map(n => `  ${n.target.join(" ")}: ${n.failureSummary}`).join("\n")}`;
 
 for (const el of components) {
@@ -38,7 +45,8 @@ for (const el of components) {
             const finite = document.getAnimations().filter(a => a.timeline === document.timeline && a.effect?.getComputedTiming().endTime !== Infinity);
             await Promise.all(finite.map(a => a.finished.catch(() => {})));
             // A modal dialog makes the rest of the page inert, so the check runs on the whole document.
-            const { violations } = await axe.run(document, { runOnly: { type: "tag", values: TAGS }, resultTypes: ["violations"] });
+            const { violations } = await axe.run(document, { runOnly: { type: "tag", values: TAGS }, resultTypes: ["violations"],
+              rules: Object.fromEntries((OFF[el.name] ?? []).map(id => [id, { enabled: false }])) });
             expect(violations.map(describeViolation), `${theme} ${scheme}`).toEqual([]);
           }
         });

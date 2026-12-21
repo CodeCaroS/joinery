@@ -2,5 +2,5 @@
     (the server cannot see the platform). The signs are hidden from screen readers, which hear the keys
     in words. -#}
 {%- macro Kbd(shortcut, apple=false, class_=none) -%}
-<kbd{{ jn_attrs(kwargs, {"class": jn_cx("jn-kbd", class_)}) }}><span aria-hidden="true">{{ jn_format_shortcut(shortcut, apple) }}</span><span class="jn-sr">{{ jn_speak_shortcut(shortcut, apple) }}</span></kbd>
+<kbd{{ jn_attrs(kwargs, {"class": jn_cx("jn-kbd", class_)}) }}><span class="jn-kbd__keys" aria-hidden="true">{% for k in jn_shortcut_keys(shortcut, apple) %}<span class="jn-kbd__key">{{ k }}</span>{% endfor %}</span><span class="jn-sr">{{ jn_speak_shortcut(shortcut, apple) }}</span></kbd>
 {%- endmacro %}

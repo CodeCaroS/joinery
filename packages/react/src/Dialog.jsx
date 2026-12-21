@@ -3,9 +3,11 @@ import { cx } from "./cx.js";
 
 /**
  * Modal dialog on native <dialog>. open drives showModal()/close(); onClose fires on Escape and close().
- * id is required: it ties the title to the dialog. actions go in the footer, primary action last.
+ * id is required: it ties the title to the dialog. actions go in the footer, primary action last. The close
+ * button (✕, named by closeLabel) is there, as touch screens have no Escape key; closeLabel={null} leaves it
+ * out, only for dialogs whose own actions include a way out (ConfirmDialog's Cancel).
  */
-export function Dialog({ id, title, open = false, onClose, actions, className, children, ...rest }) {
+export function Dialog({ id, title, open = false, closeLabel = "Close", onClose, actions, className, children, ...rest }) {
   const ref = useRef(null);
   useEffect(() => {
     const dialog = ref.current;
@@ -16,7 +18,12 @@ export function Dialog({ id, title, open = false, onClose, actions, className, c
   return (
     <dialog {...rest} ref={ref} id={id} className={cx("jn-dialog", className)} aria-labelledby={`${id}-title`} data-open={open ? "" : undefined}
       onClose={() => onClose?.()}>
-      <h2 className="jn-dialog__title" id={`${id}-title`}>{title}</h2>
+      {closeLabel ? (
+        <div className="jn-dialog__bar">
+          <h2 className="jn-dialog__title" id={`${id}-title`}>{title}</h2>
+          <button type="button" className="jn-dialog__close" aria-label={closeLabel} onClick={() => ref.current?.close()}><span aria-hidden="true">✕</span></button>
+        </div>
+      ) : <h2 className="jn-dialog__title" id={`${id}-title`}>{title}</h2>}
       <div className="jn-dialog__body">{children}</div>
       {actions && <div className="jn-dialog__actions">{actions}</div>}
     </dialog>

@@ -14,7 +14,7 @@ function closed() { if (!decided) emit("cancel"); decided = false; }
 </script>
 
 <template>
-  <Dialog :id="id" :title="title" :open="open" class="jn-confirm" @close="closed">
+  <Dialog :id="id" :title="title" :open="open" :close-label="null" class="jn-confirm" @close="closed">
     <slot />
     <template #actions>
       <Button variant="secondary" @click="choose('cancel')">{{ cancelLabel }}</Button>

@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.47.0
+
+Accordion, pictures in fixed ratios, ratings, a tree, two panes to resize, a chat, and today's ring in the Calendar (closes #179, #180, #181, #182, #183, #184, #187, #188, #189, #190, #191, #192, #193, #194, #195, #196, #199).
+
+Breaking, and how to move:
+
+- Kbd renders one `jn-kbd__key` per key inside `jn-kbd__keys` instead of one text; tests or CSS that read the shortcut text ("Ctrl+K") read the keys instead.
+- Accordion has no `exclusive` prop: a `name` alone makes it exclusive.
+- Calendar: today's ring is now a `::before` circle inset by `--jn-space-1` instead of an outline on the day. If your CSS styled the outline of `.jn-calendar__day[aria-current="date"]`, style its `::before` border instead.
+- Registry examples can give a `context`: the HTML the docs place them in, with `{example}` where the component goes (an icon beside its label).
+- Registry examples can give their child element attributes (`"child": { "tag": "img", "attrs": { ... } }`); renderers that read examples need to pass them on.
+
+- Accordion: Disclosures stacked with one shared line between them; several open at once by default, one at a time when it has a `name` (the HTML name attribute, no script). Reports `{ index, open }`.
+- AspectRatio: a box with a fixed ratio (`1/1`, `4/3`, `3/2`, `16/9`, `3/4`, `9/16`) as a class, so a strict CSP holds; pictures inside are cropped, never stretched.
+- ImageGrid: pictures in even rows, one ratio, optional captions, as many columns as fit, loaded lazily.
+- Rating: stars as a radio group with the number under each star, or read-only as one picture read as "4.3 of 5". Filled and empty stars differ in shape.
+- TreeView: the WAI-ARIA tree (one Tab stop, arrows move, open and close, Enter selects, letters jump), right to left aware, selected shown by surface and an accent bar.
+- SplitPanels: two panes and a window splitter moved by pointer, arrows, Home and End; Enter or a plain click shrinks the first pane and puts it back. Below 40rem the panes stack.
+- ChatLog and ChatComposer: messages in a `role="log"` with every author named, own messages at the end side; a composer where Enter sends, Shift+Enter adds a line, nothing is sent while an input method composes, and the field grows with its text.
+- Dialog: a close button (✕) in its corner, named by `closeLabel` ("Close"), so there is always a visible way out on touch screens. `closeLabel={null}` leaves it out; ConfirmDialog does, as its Cancel is the way out.
+- Kbd: each key is a compact keycap (`jn-kbd__key`), close together without "+"; `shortcutKeys()` and `jn_shortcut_keys` list the keys.
+- HoldButton, the context Menu's area and a Tooltip's trigger: a long press on an iPhone no longer starts text selection or the callout.
+- FileUpload: a failed file shows its reason and Retry on one row, Retry at the end, without extra space around it.
+- Checkbox and RadioGroup: the box and the circle sit centered on the label's first line at every text size (they sat about 2px high).
+- Calendar: today's ring is even all around and keeps a gap to the chosen day beside it (it looked uneven in Safari).
+- Docs: four sample pictures for the picture examples, and links in previews no longer lead to missing pages: a click stays in the preview and says where the link would go in an app. Preview frames grow when a list or menu opens, so an open Combobox is no longer cut off. A dialog or CommandMenu that closes after use says what happened and can be shown again.
+
 ## 0.46.0
 
 Separator, keyboard shortcuts in text, a toolbar of toggles, three small charts, OKLCH lightness steps and clearer docs examples (closes #25, #118, #176, #177, #178, #185).

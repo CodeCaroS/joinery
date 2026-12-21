@@ -1,0 +1,152 @@
+{
+  "id": "split-panels",
+  "kind": "component",
+  "name": "SplitPanels",
+  "status": "stable",
+  "state": "own",
+  "summary": "Two panes side by side with a separator people move with the pointer or the arrow keys; below 40rem they stack.",
+  "whenToUse": "A list and its details, or source and preview, where people want to choose how much room each side gets.",
+  "whenNotToUse": "Phones and narrow containers (the panes stack anyway), or a fixed layout nobody needs to change (use a grid).",
+  "css": [
+    "components/split-panels.css"
+  ],
+  "anatomy": [
+    {
+      "part": "jn-split",
+      "role": "The container: a grid whose first column is --jn-split wide, set through the CSSOM."
+    },
+    {
+      "part": "jn-split__pane",
+      "role": "A pane, scrolling on its own; the first one has the id the separator controls."
+    },
+    {
+      "part": "jn-split__separator",
+      "role": "role=separator, focusable, aria-orientation=vertical, with aria-valuenow, -min and -max in percent and aria-valuetext (\"40%\"); a thin line in a 24 px target."
+    }
+  ],
+  "attributes": "jn-split",
+  "cssVars": [
+    {
+      "name": "split",
+      "description": "The first pane's share of the width; set by the script from value."
+    }
+  ],
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "description": "Prefixes the pane ids (<id>-start and <id>-end)."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": "Names the separator, e.g. \"Resize the list\"."
+    },
+    {
+      "name": "start",
+      "type": "content",
+      "description": "The first pane's content (Jinja: HTML)."
+    },
+    {
+      "name": "end",
+      "type": "content",
+      "description": "The second pane's content (Jinja: HTML)."
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "default": "50",
+      "description": "The first pane's share in percent at the start."
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "default": "20",
+      "description": "The smallest share."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "default": "80",
+      "description": "The largest share."
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "default": "5",
+      "description": "How far one arrow key moves the separator, in percent."
+    }
+  ],
+  "events": [
+    {
+      "name": "change",
+      "description": "With the new share in percent. React: onChange, Vue: @change, Svelte: onchange, joinery.js: joinery:change."
+    }
+  ],
+  "states": [
+    "aria-valuenow",
+    "stacked"
+  ],
+  "interaction": {
+    "default": "a thin line between the panes",
+    "hover": "the line in ink and a resize cursor (only with a pointer that hovers)",
+    "focus": "the shared focus ring around the separator's target",
+    "active": "the line in ink while it is dragged",
+    "disabled": "n/a: use a fixed grid when the share must not change",
+    "loading": "n/a: nothing is fetched",
+    "error": "n/a: nothing can fail",
+    "success": "n/a: the new share is the state"
+  },
+  "a11y": [
+    "The APG window splitter: the separator is focusable, ArrowLeft and ArrowRight move it by step (swapped in right to left), Home and End to min and max.",
+    "Enter shrinks the first pane to min and Enter again puts it back, as the APG pattern describes. A click on the separator without dragging does the same, so a pointer that cannot drag can still make room; finer positions without dragging need the keyboard.",
+    "Screen readers say the separator's name and the first pane's share (aria-valuetext \"40%\")."
+  ],
+  "rules": [
+    {
+      "text": "A movable splitter is a focusable separator with a value; the arrow keys move it.",
+      "sources": [
+        "apg-windowsplitter"
+      ]
+    },
+    {
+      "text": "Offer a way to change the split without dragging: the keyboard for any position, a click to shrink and restore.",
+      "sources": [
+        "wcag-dragging"
+      ]
+    },
+    {
+      "text": "At 320 px the panes stack instead of scrolling sideways.",
+      "sources": [
+        "wcag-reflow"
+      ]
+    }
+  ],
+  "relations": [],
+  "examples": [
+    {
+      "name": "List and details",
+      "shows": "A list of messages beside the open message, with a separator that moves with the pointer or the arrow keys.",
+      "props": {
+        "id": "mail",
+        "label": "Resize the message list",
+        "start": "Inbox: 3 new messages",
+        "end": "Ana: The photos from the trip are in the shared folder.",
+        "value": 40
+      },
+      "html": "<div class=\"jn-split\" data-step=\"5\"><div class=\"jn-split__pane\" id=\"mail-start\">Inbox: 3 new messages</div><div class=\"jn-split__separator\" role=\"separator\" tabindex=\"0\" aria-label=\"Resize the message list\" aria-orientation=\"vertical\" aria-controls=\"mail-start\" aria-valuenow=\"40\" aria-valuetext=\"40%\" aria-valuemin=\"20\" aria-valuemax=\"80\"></div><div class=\"jn-split__pane\" id=\"mail-end\">Ana: The photos from the trip are in the shared folder.</div></div>"
+    },
+    {
+      "name": "Stacked",
+      "shows": "The same two panes stacked on a phone, where there is no room to share and the separator is gone.",
+      "props": {
+        "id": "mail-phone",
+        "label": "Resize the message list",
+        "start": "Inbox: 3 new messages",
+        "end": "Ana: The photos from the trip are in the shared folder."
+      },
+      "viewport": "phone",
+      "html": "<div class=\"jn-split\" data-step=\"5\"><div class=\"jn-split__pane\" id=\"mail-phone-start\">Inbox: 3 new messages</div><div class=\"jn-split__separator\" role=\"separator\" tabindex=\"0\" aria-label=\"Resize the message list\" aria-orientation=\"vertical\" aria-controls=\"mail-phone-start\" aria-valuenow=\"50\" aria-valuetext=\"50%\" aria-valuemin=\"20\" aria-valuemax=\"80\"></div><div class=\"jn-split__pane\" id=\"mail-phone-end\">Ana: The photos from the trip are in the shared folder.</div></div>"
+    }
+  ]
+}

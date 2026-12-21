@@ -14,6 +14,7 @@ Read from start to end with Guidepup's virtual screen reader, in React, Vue, Sve
 1. dialog, Remove 3 items?
 1. dialog, Remove 3 items?
 1. heading, Remove 3 items?, level 2
+1. button, Close
 1. They are removed from the queue.
 1. end of dialog, Remove 3 items?
 1. end of document

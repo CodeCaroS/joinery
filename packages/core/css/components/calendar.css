@@ -23,10 +23,16 @@
   font: inherit; font-variant-numeric: tabular-nums; color: var(--jn-color-ink); background: transparent; border: 0; border-radius: var(--jn-radius-round); cursor: pointer;
   -webkit-tap-highlight-color: transparent; touch-action: manipulation;
 }
-.jn-calendar__day[aria-current="date"]:not(:focus-visible) { outline: var(--jn-size-border) solid var(--jn-color-ink); outline-offset: calc(var(--jn-size-border) * -1); }
+/* Today: a ring of its own (an even border on a circle, not an outline, which Safari draws unevenly on round
+   boxes), inset from the cell so it keeps a gap to a chosen day beside it. */
+.jn-calendar__day[aria-current="date"]::before {
+  content: ""; position: absolute; inset: var(--jn-space-1); border: var(--jn-size-border) solid currentColor;
+  border-radius: var(--jn-radius-round); pointer-events: none;
+}
+.jn-calendar__day[aria-current="date"]:focus-visible::before { content: none; }
 .jn-calendar__slot[aria-selected="true"] > .jn-calendar__day { color: var(--jn-color-on-accent); background: var(--jn-color-accent); font-weight: var(--jn-weight-bold); }
 .jn-calendar__day[data-marked]::after {
-  content: ""; position: absolute; inset-block-end: var(--jn-space-1); inset-inline-start: 50%; inline-size: calc(var(--jn-size-dot) * 0.75); block-size: calc(var(--jn-size-dot) * 0.75);
+  content: ""; position: absolute; inset-block-end: calc(var(--jn-space-1) * 2); inset-inline-start: 50%; inline-size: calc(var(--jn-size-dot) * 0.75); block-size: calc(var(--jn-size-dot) * 0.75);
   border-radius: var(--jn-radius-round); background: currentColor; translate: -50% 0;
 }
 .jn-calendar__day[data-marked]:dir(rtl)::after { translate: 50% 0; }

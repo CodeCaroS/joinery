@@ -5,7 +5,10 @@
    heading, separators a thin line. Like Popover it opens below its button and flips when there is no room;
    a context menu sits where the pointer was (--jn-menu-x/--jn-menu-y, set by the script). */
 .jn-menu { display: contents; }
-.jn-menu--context > .jn-menu__area { display: block; -webkit-touch-callout: none; }
+/* A long press opens the menu, so it must not start text selection or the iOS callout as well: Safari
+   needs the -webkit- prefix for user-select. The area's text can't be selected; keep it to the thing the
+   menu is about (a card, a row), not to long text people copy from. */
+.jn-menu--context > .jn-menu__area { display: block; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 .jn-menu__list {
   box-sizing: border-box; min-width: 12rem; max-width: min(20rem, calc(100vw - 2 * var(--jn-space-3)));
   max-height: min(24rem, 70svh); overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; /* no sideways jump when the list starts or stops scrolling */

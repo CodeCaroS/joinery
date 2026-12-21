@@ -1,0 +1,14 @@
+{#- ImageGrid: pictures in even rows, all cropped to one ratio (default "4/3"), with an optional caption
+    under each. items: [{src, alt, caption?}]. alt says what the picture shows; "" only when the caption
+    already says everything. label names the list for screen readers. -#}
+{%- macro ImageGrid(items, label=none, ratio="4/3", eager=0, class_=none) -%}
+{%- if items -%}
+<ul{{ jn_attrs(kwargs, {"class": jn_cx("jn-image-grid", class_), "role": "list", "aria-label": label}) }}>
+{%- for item in items -%}
+<li><figure class="jn-image-grid__item"><div class="jn-ratio jn-ratio--{{ jn_ratio_class(ratio, '4/3') }}"><img{{ jn_attrs({"src": item.src, "alt": item.alt if item.alt is defined and item.alt is not none else "", "loading": none if loop.index0 < eager else "lazy", "decoding": "async"}) }}></div>
+{%- if item.caption %}<figcaption class="jn-image-grid__caption">{{ item.caption }}</figcaption>{% endif -%}
+</figure></li>
+{%- endfor -%}
+</ul>
+{%- endif -%}
+{%- endmacro %}

@@ -14,7 +14,7 @@ Every interactive component names eight states (default, hover, focus, active, d
 |---|---|---|---|---|
 | 1 | An interactive component without all eight states | never | Each of default, hover, focus, active, disabled, loading, error and success has a look or "n/a: <reason>". | yes, in the registry (interactive: it has events, or its examples hold a link, button, form field, summary or tabindex) |
 | 2 | :hover outside @media (hover: hover) | never | Touch screens keep :hover after a tap. | yes, in component CSS |
-| 3 | A hover state without a pressed (:active) state | limited | Touch screens never show hover; the pressed state is their feedback. Allowed in: `components/text-field.css` (pressing a text field places the caret; focus takes over); `components/table.css` (a row is not a control; its sort buttons and links carry their own states). | yes, in component CSS |
+| 3 | A hover state without a pressed (:active) state | limited | Touch screens never show hover; the pressed state is their feedback. Allowed in: `components/text-field.css` (pressing a text field places the caret; focus takes over); `components/chat-composer.css` (pressing a text field places the caret; focus takes over); `components/table.css` (a row is not a control; its sort buttons and links carry their own states). | yes, in component CSS |
 | 4 | A pressed state on top of the browser's tap flash | never | The grey flash hides our own pressed state. | yes, in component CSS |
 
 ## Rules

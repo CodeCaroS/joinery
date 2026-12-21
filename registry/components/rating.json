@@ -1,0 +1,170 @@
+{
+  "id": "rating",
+  "kind": "component",
+  "name": "Rating",
+  "status": "stable",
+  "state": "both",
+  "summary": "Stars to give a rating, as a group of radios with a number under each star, or a row of stars that shows one and is read as \"4 of 5\".",
+  "whenToUse": "Asking for or showing a judgment on a short scale: a recipe, a product, how helpful a page was.",
+  "whenNotToUse": "Exact numbers (show the number), more than ten steps (RangeSlider or NumberField), or a yes or no (two buttons).",
+  "css": [
+    "components/rating.css"
+  ],
+  "model": "value",
+  "anatomy": [
+    {
+      "part": "jn-rating",
+      "role": "As input a <fieldset>, its legend the question; as display a <span role=img> whose aria-label is the rating in words."
+    },
+    {
+      "part": "jn-rating--display",
+      "role": "The read-only look: stars only, read as one picture."
+    },
+    {
+      "part": "jn-rating__legend",
+      "role": "The question, e.g. \"Rate this recipe\"."
+    },
+    {
+      "part": "jn-rating__options",
+      "role": "The stars in a row; they wrap on narrow screens."
+    },
+    {
+      "part": "jn-rating__option",
+      "role": "A <label>: 44 px target with the star and its number."
+    },
+    {
+      "part": "jn-rating__input",
+      "role": "The radio, drawn by the star; it keeps keyboard and screen reader support."
+    },
+    {
+      "part": "jn-rating__star",
+      "role": "The star glyph: an outline when empty, filled up to the chosen one."
+    },
+    {
+      "part": "jn-rating__star--on",
+      "role": "A filled star in the display."
+    },
+    {
+      "part": "jn-rating__number",
+      "role": "The star's number under it, so every choice has a visible name."
+    }
+  ],
+  "attributes": "jn-rating",
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "description": "The radios' name and the first radio's id (for a label or error summary link)."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": "The question, shown as the legend."
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "description": "The chosen number; in the display it may have decimals. React: value + onChange, Vue: v-model, Svelte: bind:value."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "default": "5",
+      "description": "How many stars."
+    },
+    {
+      "name": "readOnly",
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows the rating instead of asking for one."
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "default": "\"{value} of {max}\"",
+      "description": "The words the display is read as, with {value} and {max}."
+    }
+  ],
+  "events": [
+    {
+      "name": "change",
+      "description": "With the chosen number. React: onChange, Vue: update:modelValue, Svelte: onchange (or bind:value), joinery.js: joinery:change."
+    }
+  ],
+  "states": [
+    "empty",
+    "chosen",
+    "read-only"
+  ],
+  "interaction": {
+    "default": "outlined stars with their numbers under them",
+    "hover": "the star's target on the soft surface (only with a pointer that hovers)",
+    "focus": "the shared focus ring around the focused star's target",
+    "active": "the star's target on the soft surface",
+    "disabled": "n/a: show the rating read-only instead",
+    "loading": "n/a: nothing is fetched",
+    "error": "n/a: an unanswered required rating is reported by the form's ErrorSummary",
+    "success": "n/a: the filled stars are the state"
+  },
+  "a11y": [
+    "A radio group in a fieldset: Tab reaches it once, the arrow keys choose, and screen readers say \"3, radio button, 3 of 5, Rate this recipe\".",
+    "Every star has its number written under it, so the choice has a visible name and voice control can say \"click 4\".",
+    "Filled and empty stars differ in shape, not only in color (WCAG 1.4.1), so the rating holds in forced colors.",
+    "The display is one picture with the rating in words, instead of five stars read one by one."
+  ],
+  "rules": [
+    {
+      "text": "Choosing one value from a short scale is a radio group: one Tab stop, the arrow keys move and choose.",
+      "sources": [
+        "apg-radio"
+      ]
+    },
+    {
+      "text": "The group has a visible question as its legend.",
+      "sources": [
+        "wcag-labels",
+        "wcag-info-relationships"
+      ]
+    },
+    {
+      "text": "State is not shown by color alone.",
+      "sources": [
+        "wcag-use-of-color"
+      ]
+    },
+    {
+      "text": "Stars shown as a picture have a text alternative that says the rating.",
+      "sources": [
+        "wcag-non-text-content"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "radio-group",
+      "note": "RadioGroup lists choices with words; Rating is a short scale of stars."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Ask",
+      "shows": "Five stars to rate a recipe, the first three filled because 3 is chosen.",
+      "props": {
+        "id": "recipe-rating",
+        "label": "Rate this recipe",
+        "value": 3
+      },
+      "html": "<fieldset class=\"jn-rating\"><legend class=\"jn-rating__legend\">Rate this recipe</legend><div class=\"jn-rating__options\"><label class=\"jn-rating__option\"><input type=\"radio\" class=\"jn-rating__input\" id=\"recipe-rating\" name=\"recipe-rating\" value=\"1\"/><span class=\"jn-rating__star\" aria-hidden=\"true\"></span><span class=\"jn-rating__number\">1</span></label><label class=\"jn-rating__option\"><input type=\"radio\" class=\"jn-rating__input\" id=\"recipe-rating-2\" name=\"recipe-rating\" value=\"2\"/><span class=\"jn-rating__star\" aria-hidden=\"true\"></span><span class=\"jn-rating__number\">2</span></label><label class=\"jn-rating__option\"><input type=\"radio\" class=\"jn-rating__input\" id=\"recipe-rating-3\" name=\"recipe-rating\" checked=\"\" value=\"3\"/><span class=\"jn-rating__star\" aria-hidden=\"true\"></span><span class=\"jn-rating__number\">3</span></label><label class=\"jn-rating__option\"><input type=\"radio\" class=\"jn-rating__input\" id=\"recipe-rating-4\" name=\"recipe-rating\" value=\"4\"/><span class=\"jn-rating__star\" aria-hidden=\"true\"></span><span class=\"jn-rating__number\">4</span></label><label class=\"jn-rating__option\"><input type=\"radio\" class=\"jn-rating__input\" id=\"recipe-rating-5\" name=\"recipe-rating\" value=\"5\"/><span class=\"jn-rating__star\" aria-hidden=\"true\"></span><span class=\"jn-rating__number\">5</span></label></div></fieldset>"
+    },
+    {
+      "name": "Show",
+      "shows": "A read-only rating of 4.3 shown as four filled stars and one empty, and read as 4.3 of 5.",
+      "props": {
+        "readOnly": true,
+        "value": 4.3
+      },
+      "html": "<span class=\"jn-rating jn-rating--display\" role=\"img\" aria-label=\"4.3 of 5\"><span class=\"jn-rating__star jn-rating__star--on\" aria-hidden=\"true\"></span><span class=\"jn-rating__star jn-rating__star--on\" aria-hidden=\"true\"></span><span class=\"jn-rating__star jn-rating__star--on\" aria-hidden=\"true\"></span><span class=\"jn-rating__star jn-rating__star--on\" aria-hidden=\"true\"></span><span class=\"jn-rating__star\" aria-hidden=\"true\"></span></span>"
+    }
+  ]
+}

@@ -32,9 +32,11 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 
 | Element | Summary |
 |---|---|
+| [Accordion](elements/accordion.md) | A stack of Disclosures with one shared line between them; several can be open at once, or only one when it has a name. |
 | [ActiveFilters](elements/active-filters.md) | What narrows the list right now: one input chip per filter with its own remove button, and "Clear filters". |
 | [ActivityIndicator](elements/activity-indicator.md) | A small glyph for waiting, running, done or failed, each with its own shape and a name. |
 | [AppBar](elements/app-bar.md) | The page header: a skip link, the name linking home, the main navigation with the current page marked, and room for tools such as the ThemeSwitch. |
+| [AspectRatio](elements/aspect-ratio.md) | A box that keeps one ratio, such as 16:9, while its width changes; the picture or video inside fills it and is cropped, never stretched. |
 | [AvatarGroup](elements/avatar-group.md) | The first few people of a list as avatars, then +n for the rest. |
 | [Avatar](elements/avatar.md) | A person's picture, or their initials when there is no picture or it fails to load. |
 | [Badge](elements/badge.md) | A count or a dot inside another element, e.g. unread messages on a navigation item. The number is capped on screen; the full count is read as part of the element's name. |
@@ -45,6 +47,8 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [Button](elements/button.md) | Starts an action. Four variants: primary, secondary, quiet and danger. |
 | [Calendar](elements/calendar.md) | One month of days to choose one: the chosen day filled, today ringed, days that carry something with a dot, days that can't be chosen faded and struck through. |
 | [Card](elements/card.md) | One item of a collection with its picture, title, meta line and a few actions. The title is the link and covers the card; actions stay usable above it. |
+| [ChatComposer](elements/chat-composer.md) | The field to write the next message and its send button; with a keyboard Enter sends and Shift+Enter adds a line, and the field grows with the text where the browser can. |
+| [ChatLog](elements/chat-log.md) | The messages of a conversation, oldest first, in a log region; own messages at the end side on the soft surface, every message named by its author. |
 | [Checkbox](elements/checkbox.md) | A native checkbox with its label beside it, for choices sent with a form and for consent. |
 | [CodeBlock](elements/code-block.md) | Shown code with its name and a copy button in a bar on top, as one box: highlighted by language, line by line with optional line numbers, always the full width, scrolling inside the box. |
 | [Combobox](elements/combobox.md) | A text field that filters a list of options as you type (APG combobox with a listbox popup). One choice or several as chips, a status line with the number of results, and options the app loads itself. |
@@ -62,7 +66,8 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [FilterChips](elements/filter-chips.md) | Toggle buttons that narrow a list, one per option, with an optional count. Square-cornered, and a pressed chip carries a check mark. |
 | [HoldButton](elements/hold-button.md) | A danger button that only fires after being held. The fill shows how long is left; letting go early cancels. |
 | [Icon](elements/icon.md) | One of 38 recommended icons (Solar, Linear style), drawn with the text color, sized in em and stroked like the text beside it. Decoration next to words, a named image when it stands alone. |
-| [Kbd](elements/kbd.md) | A keyboard shortcut in running text, shown with the platform's signs (⌘K on a Mac, Ctrl+K elsewhere) and read out in words. |
+| [ImageGrid](elements/image-grid.md) | Pictures in even rows, all cropped to one ratio, with an optional caption under each; as many columns as fit. |
+| [Kbd](elements/kbd.md) | A keyboard shortcut in running text, each key a compact keycap with the platform's sign (⌘ K on a Mac, Ctrl Shift K elsewhere), read out in words. |
 | [LineChart](elements/line-chart.md) | One line over time, with its range and its first and last label written at the edges, a summary in words, and the values in a table behind "Show data". |
 | [ListGroup](elements/list-group.md) | A heading with the number of items, the rows under it, and a link to all of them when only some are shown. |
 | [ListRow](elements/list-row.md) | One item of a queue-like list: its state as a word, the title, where it comes from, progress while it runs, an error and a hint, and its actions. |
@@ -78,12 +83,14 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [ProgressLine](elements/progress-line.md) | A thin bar for progress. With a value it fills; without one it runs. |
 | [RadioGroup](elements/radio-group.md) | A fieldset with a legend and native radio buttons: one choice out of a few, sent with a form. |
 | [RangeSlider](elements/range-slider.md) | Pick a rough value or a from-to range on one track: native range inputs, two thumbs that cannot pass each other, the values written out below. |
+| [Rating](elements/rating.md) | Stars to give a rating, as a group of radios with a number under each star, or a row of stars that shows one and is read as "4 of 5". |
 | [SegmentedControl](elements/segmented-control.md) | Two to five mutually exclusive options, all visible, one pressed. |
 | [Select](elements/select.md) | A native <select> with a visible label, hint and error, in the TextField frame. |
 | [Separator](elements/separator.md) | A thin line between groups: decorative by default, a real separator when it divides groups that belong together, as in a toolbar or menu. |
 | [Skeleton](elements/skeleton.md) | Static grey blocks in the shape of the content to come, for the first load of a page or list whose layout is known. |
 | [SkipLink](elements/skip-link.md) | The first link on a page: hidden until a keyboard reaches it, then it jumps past the header to the main content. |
 | [Sparkline](elements/sparkline.md) | A word-sized line beside a number that shows the trend and nothing else; its label says the trend in words. |
+| [SplitPanels](elements/split-panels.md) | Two panes side by side with a separator people move with the pointer or the arrow keys; below 40rem they stack. |
 | [StatTile](elements/stat-tile.md) | One number with its label and a comparison, without a box around it. Only the outlier is flagged. |
 | [StatusMessage](elements/status-message.md) | A line next to what it is about, announced when its text changes: a result, or an error that needs action. |
 | [StatusTag](elements/status-tag.md) | A short state word in a thin frame: queued, running, failed, done. |
@@ -98,6 +105,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [ToggleGroup](elements/toggle-group.md) | A toolbar of toggle buttons that are each on or off, like Bold, Italic and Underline. One Tab stop; the arrow keys move between the buttons. |
 | [ToggleSwitch](elements/toggle-switch.md) | An on/off switch for a setting that applies at once. The label says what is on. |
 | [Tooltip](elements/tooltip.md) | A short label above its trigger, with the shortcut if there is one. The first waits, the following ones come at once. |
+| [TreeView](elements/tree-view.md) | Nested items that open and close, one of them selected, such as folders; one Tab stop and the arrow keys of a file tree. |
 | [UndoToast](elements/undo-toast.md) | A short message that an action has happened, with an Undo button for a few seconds. The action is already done; Undo takes it back. |
 | [YearHeatmap](elements/year-heatmap.md) | A whole year of days, a week per column, for habits and streaks. Each day shows its level as a dot that grows with it and is a button named with the date and the level. |
 
@@ -394,3 +402,9 @@ Kinds: **standard** and **docs** are primary sources; **article** is a practitio
 | mdn-custom-highlight | docs | [MDN: CSS Custom Highlight API (style text ranges without adding elements; ::highlight sets colors and decorations only)](https://developer.mozilla.org/en-US/docs/Web/API/CSS_Custom_Highlight_API) |
 | oklch-evil-martians | article | [Evil Martians: OKLCH in CSS, why we moved from RGB and HSL (equal lightness steps look equal; predictable palettes)](https://evilmartians.com/chronicles/oklch-in-css-why-quit-rgb-hsl) |
 | w3c-design-tokens | standard | [W3C Design Tokens Community Group: Format module (aliases let semantic tokens refer to base values)](https://www.designtokens.org/tr/drafts/format/) |
+| apg-treeview | standard | [WAI-ARIA Authoring Practices: Tree View pattern](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/) |
+| apg-windowsplitter | standard | [WAI-ARIA Authoring Practices: Window Splitter pattern](https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/) |
+| aria-log | standard | [WAI-ARIA 1.2: log role](https://www.w3.org/TR/wai-aria-1.2/#log) |
+| mdn-aspect-ratio | docs | [MDN: aspect-ratio](https://developer.mozilla.org/en-US/docs/Web/CSS/aspect-ratio) |
+| mdn-img-loading | docs | [MDN: img, the loading attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img#loading) |
+| mdn-field-sizing | docs | [MDN: field-sizing](https://developer.mozilla.org/en-US/docs/Web/CSS/field-sizing) |

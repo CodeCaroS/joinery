@@ -28,9 +28,11 @@ flowchart LR
     typography[(Typography)]
   end
   subgraph components
+    accordion[Accordion]
     active_filters[ActiveFilters]
     activity_indicator[ActivityIndicator]
     app_bar[AppBar]
+    aspect_ratio[AspectRatio]
     avatar_group[AvatarGroup]
     avatar[Avatar]
     badge[Badge]
@@ -41,6 +43,8 @@ flowchart LR
     button[Button]
     calendar[Calendar]
     card[Card]
+    chat_composer[ChatComposer]
+    chat_log[ChatLog]
     checkbox[Checkbox]
     code_block[CodeBlock]
     combobox[Combobox]
@@ -58,6 +62,7 @@ flowchart LR
     filter_chips[FilterChips]
     hold_button[HoldButton]
     icon[Icon]
+    image_grid[ImageGrid]
     kbd[Kbd]
     line_chart[LineChart]
     list_group[ListGroup]
@@ -74,12 +79,14 @@ flowchart LR
     progress_line[ProgressLine]
     radio_group[RadioGroup]
     range_slider[RangeSlider]
+    rating[Rating]
     segmented_control[SegmentedControl]
     select[Select]
     separator[Separator]
     skeleton[Skeleton]
     skip_link[SkipLink]
     sparkline[Sparkline]
+    split_panels[SplitPanels]
     stat_tile[StatTile]
     status_message[StatusMessage]
     status_tag[StatusTag]
@@ -94,6 +101,7 @@ flowchart LR
     toggle_group[ToggleGroup]
     toggle_switch[ToggleSwitch]
     tooltip[Tooltip]
+    tree_view[TreeView]
     undo_toast[UndoToast]
     year_heatmap[YearHeatmap]
   end
@@ -139,6 +147,8 @@ flowchart LR
   security -- constrains --> pagination
   security -- constrains --> progress_line
   security -- constrains --> hold_button
+  accordion -- contains --> disclosure
+  accordion -- alternative-to --> tabs
   active_filters -- pairs-with --> filter_chips
   activity_indicator -- alternative-to --> status_tag
   activity_indicator -- pairs-with --> list_row
@@ -165,6 +175,8 @@ flowchart LR
   calendar -- alternative-to --> year_heatmap
   card -- contains --> button
   card -- pairs-with --> filter_bar
+  chat_composer -- contains --> button
+  chat_log -- pairs-with --> chat_composer
   checkbox -- alternative-to --> toggle_switch
   checkbox -- pairs-with --> text_field
   code_block -- contains --> copy_button
@@ -206,6 +218,7 @@ flowchart LR
   hold_button -- alternative-to --> dialog
   icon -- pairs-with --> button
   icon -- pairs-with --> nav_rail
+  image_grid -- contains --> aspect_ratio
   kbd -- pairs-with --> tooltip
   kbd -- pairs-with --> command_menu
   line_chart -- pairs-with --> sparkline
@@ -237,6 +250,7 @@ flowchart LR
   range_slider -- pairs-with --> text_field
   range_slider -- alternative-to --> segmented_control
   range_slider -- pairs-with --> filter_bar
+  rating -- alternative-to --> radio_group
   select -- extends --> text_field
   select -- alternative-to --> segmented_control
   separator -- pairs-with --> menu
@@ -269,6 +283,7 @@ flowchart LR
   toggle_switch -- implements --> optimistic_updates
   tooltip -- pairs-with --> button
   tooltip -- pairs-with --> command_menu
+  tree_view -- alternative-to --> accordion
   undo_toast -- implements --> undo
   undo_toast -- alternative-to --> confirm_dialog
   undo_toast -- pairs-with --> hold_button
@@ -311,6 +326,11 @@ flowchart LR
   thumb_zone -- constrains --> button
   thumb_zone -- constrains --> hold_button
   thumb_zone -- constrains --> nav_rail
+  accordion -.-> color
+  accordion -.-> motion
+  accordion -.-> sizing
+  accordion -.-> space
+  accordion -.-> typography
   active_filters -.-> color
   active_filters -.-> motion
   active_filters -.-> radius
@@ -326,6 +346,8 @@ flowchart LR
   app_bar -.-> sizing
   app_bar -.-> space
   app_bar -.-> typography
+  aspect_ratio -.-> color
+  aspect_ratio -.-> radius
   avatar_group -.-> color
   avatar_group -.-> radius
   avatar_group -.-> sizing
@@ -375,6 +397,17 @@ flowchart LR
   card -.-> radius
   card -.-> space
   card -.-> typography
+  chat_composer -.-> color
+  chat_composer -.-> motion
+  chat_composer -.-> radius
+  chat_composer -.-> sizing
+  chat_composer -.-> space
+  chat_composer -.-> typography
+  chat_log -.-> color
+  chat_log -.-> radius
+  chat_log -.-> sizing
+  chat_log -.-> space
+  chat_log -.-> typography
   checkbox -.-> color
   checkbox -.-> sizing
   checkbox -.-> space
@@ -462,7 +495,14 @@ flowchart LR
   hold_button -.-> sizing
   hold_button -.-> space
   hold_button -.-> typography
+  image_grid -.-> color
+  image_grid -.-> radius
+  image_grid -.-> space
+  image_grid -.-> typography
   kbd -.-> color
+  kbd -.-> radius
+  kbd -.-> sizing
+  kbd -.-> space
   kbd -.-> typography
   line_chart -.-> color
   line_chart -.-> sizing
@@ -536,6 +576,12 @@ flowchart LR
   range_slider -.-> sizing
   range_slider -.-> space
   range_slider -.-> typography
+  rating -.-> color
+  rating -.-> focus
+  rating -.-> radius
+  rating -.-> sizing
+  rating -.-> space
+  rating -.-> typography
   segmented_control -.-> color
   segmented_control -.-> motion
   segmented_control -.-> radius
@@ -558,6 +604,11 @@ flowchart LR
   skip_link -.-> space
   skip_link -.-> typography
   sparkline -.-> color
+  split_panels -.-> color
+  split_panels -.-> focus
+  split_panels -.-> radius
+  split_panels -.-> sizing
+  split_panels -.-> space
   stat_tile -.-> color
   stat_tile -.-> sizing
   stat_tile -.-> space
@@ -626,8 +677,15 @@ flowchart LR
   tooltip -.-> color
   tooltip -.-> motion
   tooltip -.-> radius
+  tooltip -.-> sizing
   tooltip -.-> space
   tooltip -.-> typography
+  tree_view -.-> color
+  tree_view -.-> focus
+  tree_view -.-> motion
+  tree_view -.-> radius
+  tree_view -.-> sizing
+  tree_view -.-> space
   undo_toast -.-> color
   undo_toast -.-> focus
   undo_toast -.-> motion
@@ -683,6 +741,8 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [Security](elements/security.md) | constrains | [Pagination](elements/pagination.md) | safeHref() on the filled template. |
 | [Security](elements/security.md) | constrains | [ProgressLine](elements/progress-line.md) | Value through the CSSOM and attr(), no style attribute. |
 | [Security](elements/security.md) | constrains | [HoldButton](elements/hold-button.md) | Duration through the CSSOM. |
+| [Accordion](elements/accordion.md) | contains | [Disclosure](elements/disclosure.md) | Every panel is a Disclosure. |
+| [Accordion](elements/accordion.md) | alternative-to | [Tabs](elements/tabs.md) | Tabs show one section at a time side by side; an Accordion stacks them and fits phones. |
 | [ActiveFilters](elements/active-filters.md) | pairs-with | [FilterChips](elements/filter-chips.md) | FilterChips set filters; ActiveFilters shows and removes them. |
 | [ActivityIndicator](elements/activity-indicator.md) | alternative-to | [StatusTag](elements/status-tag.md) | StatusTag when there is room for the word in a frame. |
 | [ActivityIndicator](elements/activity-indicator.md) | pairs-with | [ListRow](elements/list-row.md) | At the start or end of a row in a queue. |
@@ -709,6 +769,8 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [Calendar](elements/calendar.md) | alternative-to | [YearHeatmap](elements/year-heatmap.md) | YearHeatmap shows a whole year of levels; Calendar chooses one day of a month. |
 | [Card](elements/card.md) | contains | [Button](elements/button.md) | Actions are small Buttons. |
 | [Card](elements/card.md) | pairs-with | [FilterBar](elements/filter-bar.md) | A FilterBar above a jn-card-grid narrows the collection. |
+| [ChatComposer](elements/chat-composer.md) | contains | [Button](elements/button.md) | The send button is a primary Button. |
+| [ChatLog](elements/chat-log.md) | pairs-with | [ChatComposer](elements/chat-composer.md) | The field below the log where the next message is written. |
 | [Checkbox](elements/checkbox.md) | alternative-to | [ToggleSwitch](elements/toggle-switch.md) | Checkbox for choices sent with a form, switch for settings that act at once. |
 | [Checkbox](elements/checkbox.md) | pairs-with | [TextField](elements/text-field.md) | Same label, hint and error structure in a form. |
 | [CodeBlock](elements/code-block.md) | contains | [CopyButton](elements/copy-button.md) | The copy action is a small CopyButton. |
@@ -750,6 +812,7 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [HoldButton](elements/hold-button.md) | alternative-to | [Dialog](elements/dialog.md) | A confirmation dialog interrupts everyone who triggers the action; holding only asks for a deliberate gesture. Use the dialog when the user must read something before deciding. |
 | [Icon](elements/icon.md) | pairs-with | [Button](elements/button.md) | An icon beside the label, or alone in an icon-only button that carries the name. |
 | [Icon](elements/icon.md) | pairs-with | [NavRail](elements/nav-rail.md) | Destination icons, bold on the current item. |
+| [ImageGrid](elements/image-grid.md) | contains | [AspectRatio](elements/aspect-ratio.md) | Every picture sits in an AspectRatio box of the grid's ratio. |
 | [Kbd](elements/kbd.md) | pairs-with | [Tooltip](elements/tooltip.md) | Tooltip shows the same signs next to its trigger. |
 | [Kbd](elements/kbd.md) | pairs-with | [CommandMenu](elements/command-menu.md) | "Press Ctrl+K" in an empty state points to the command menu. |
 | [LineChart](elements/line-chart.md) | pairs-with | [Sparkline](elements/sparkline.md) | The same line without axes, word-sized, beside a number. |
@@ -781,6 +844,7 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [RangeSlider](elements/range-slider.md) | pairs-with | [TextField](elements/text-field.md) | Number fields next to it for exact values. |
 | [RangeSlider](elements/range-slider.md) | alternative-to | [SegmentedControl](elements/segmented-control.md) | SegmentedControl for a few fixed choices. |
 | [RangeSlider](elements/range-slider.md) | pairs-with | [FilterBar](elements/filter-bar.md) | As a price or duration filter. |
+| [Rating](elements/rating.md) | alternative-to | [RadioGroup](elements/radio-group.md) | RadioGroup lists choices with words; Rating is a short scale of stars. |
 | [Select](elements/select.md) | extends | [TextField](elements/text-field.md) | Same frame, label, hint and error; a native select instead of an input. |
 | [Select](elements/select.md) | alternative-to | [SegmentedControl](elements/segmented-control.md) | SegmentedControl keeps two to five options visible; Select folds more away. |
 | [Separator](elements/separator.md) | pairs-with | [Menu](elements/menu.md) | Menu draws its own group separators; this is for groups outside a menu. |
@@ -813,6 +877,7 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [ToggleSwitch](elements/toggle-switch.md) | implements | [Optimistic updates](elements/optimistic-updates.md) | It acts at once; when the setting is saved on a server, flip first and flip back if saving fails. |
 | [Tooltip](elements/tooltip.md) | pairs-with | [Button](elements/button.md) | Mostly around a quiet or icon-only Button. |
 | [Tooltip](elements/tooltip.md) | pairs-with | [CommandMenu](elements/command-menu.md) | Both teach shortcuts: the tooltip where the action lives, the menu for all of them. |
+| [TreeView](elements/tree-view.md) | alternative-to | [Accordion](elements/accordion.md) | For two levels of content to read, an Accordion is simpler than a tree to choose from. |
 | [UndoToast](elements/undo-toast.md) | implements | [Undo instead of asking](elements/undo.md) |  |
 | [UndoToast](elements/undo-toast.md) | alternative-to | [ConfirmDialog](elements/confirm-dialog.md) | Undo for reversible actions, asking for irreversible ones. |
 | [UndoToast](elements/undo-toast.md) | pairs-with | [HoldButton](elements/hold-button.md) | Hold first, then a short undo window. |
@@ -862,9 +927,11 @@ Which component uses which foundation, and through how many tokens.
 
 | Component | Accessibility | Anti-patterns | Color | Copy | Elevation and surfaces | Focus | Icons | Keyboard and access | Layout and viewport | Motion | Radius | Security | Sizing | Space | States | Typography |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| [Accordion](elements/accordion.md) |  |  | 1 |  |  |  |  |  |  | 2 |  |  | 2 | 2 |  | 1 |
 | [ActiveFilters](elements/active-filters.md) |  |  | 5 |  |  |  |  |  |  | 4 | 2 |  | 5 | 3 |  | 4 |
 | [ActivityIndicator](elements/activity-indicator.md) |  |  | 4 |  |  |  |  |  |  | 1 |  |  |  | 1 |  | 1 |
 | [AppBar](elements/app-bar.md) |  |  | 5 |  |  |  |  |  |  |  | 1 |  | 1 | 4 |  | 3 |
+| [AspectRatio](elements/aspect-ratio.md) |  |  | 1 |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
 | [AvatarGroup](elements/avatar-group.md) |  |  | 5 |  |  |  |  |  |  |  | 2 |  | 2 | 1 |  | 4 |
 | [Avatar](elements/avatar.md) |  |  | 2 |  |  |  |  |  |  |  | 2 |  | 2 |  |  | 4 |
 | [Badge](elements/badge.md) |  |  | 2 |  |  |  |  |  |  |  | 2 |  | 1 | 1 |  | 2 |
@@ -875,14 +942,16 @@ Which component uses which foundation, and through how many tokens.
 | [Button](elements/button.md) |  |  | 4 |  |  |  |  |  |  | 4 | 1 |  | 5 | 3 |  | 3 |
 | [Calendar](elements/calendar.md) |  |  | 5 |  |  |  |  |  |  |  | 2 |  | 4 | 1 |  | 5 |
 | [Card](elements/card.md) |  |  | 4 |  |  | 2 |  |  |  |  | 2 |  |  | 4 |  | 4 |
-| [Checkbox](elements/checkbox.md) |  |  | 3 |  |  |  |  |  |  |  |  |  | 1 | 2 |  | 2 |
+| [ChatComposer](elements/chat-composer.md) |  |  | 5 |  |  |  |  |  |  | 4 | 1 |  | 5 | 3 |  | 5 |
+| [ChatLog](elements/chat-log.md) |  |  | 5 |  |  |  |  |  |  |  | 1 |  | 2 | 3 |  | 2 |
+| [Checkbox](elements/checkbox.md) |  |  | 3 |  |  |  |  |  |  |  |  |  | 1 | 2 |  | 4 |
 | [CodeBlock](elements/code-block.md) |  |  | 9 |  |  | 1 |  |  |  | 4 | 1 |  | 5 | 3 |  | 5 |
 | [Combobox](elements/combobox.md) |  |  | 8 |  |  |  |  |  |  | 2 | 2 |  | 3 | 3 |  | 5 |
-| [CommandMenu](elements/command-menu.md) |  |  | 8 |  |  | 1 |  |  |  | 3 | 1 |  | 3 | 4 |  | 4 |
-| [ConfirmDialog](elements/confirm-dialog.md) |  |  | 4 |  |  |  |  |  |  | 3 | 1 |  | 1 | 4 |  | 2 |
+| [CommandMenu](elements/command-menu.md) |  |  | 8 |  |  | 1 |  |  |  | 3 | 3 |  | 4 | 5 |  | 4 |
+| [ConfirmDialog](elements/confirm-dialog.md) |  |  | 5 |  |  |  |  |  |  | 3 | 2 |  | 2 | 4 |  | 2 |
 | [ConsentBanner](elements/consent-banner.md) |  |  | 2 |  |  |  |  |  |  |  | 1 |  |  | 3 |  | 2 |
 | [CopyButton](elements/copy-button.md) |  |  | 5 |  |  |  |  |  |  | 4 | 1 |  | 5 | 3 |  | 3 |
-| [Dialog](elements/dialog.md) |  |  | 4 |  |  |  |  |  |  | 3 | 1 |  | 1 | 4 |  | 2 |
+| [Dialog](elements/dialog.md) |  |  | 5 |  |  |  |  |  |  | 3 | 2 |  | 2 | 4 |  | 2 |
 | [Disclosure](elements/disclosure.md) |  |  | 1 |  |  |  |  |  |  | 2 |  |  | 2 | 2 |  | 1 |
 | [Drawer](elements/drawer.md) |  |  | 8 |  |  |  |  |  |  | 4 | 3 |  | 3 | 4 |  | 3 |
 | [EmptyState](elements/empty-state.md) |  |  | 1 |  |  |  |  |  |  |  |  |  |  | 3 |  | 3 |
@@ -892,7 +961,8 @@ Which component uses which foundation, and through how many tokens.
 | [FilterChips](elements/filter-chips.md) |  |  | 5 |  |  |  |  |  |  | 4 | 2 |  | 5 | 3 |  | 4 |
 | [HoldButton](elements/hold-button.md) |  |  | 4 |  |  |  |  |  |  | 5 | 1 |  | 5 | 3 |  | 3 |
 | [Icon](elements/icon.md) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| [Kbd](elements/kbd.md) |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  | 2 |
+| [ImageGrid](elements/image-grid.md) |  |  | 2 |  |  |  |  |  |  |  | 1 |  |  | 2 |  | 1 |
+| [Kbd](elements/kbd.md) |  |  | 4 |  |  |  |  |  |  |  | 1 |  | 1 | 1 |  | 2 |
 | [LineChart](elements/line-chart.md) |  |  | 3 |  |  |  |  |  |  |  |  |  | 1 | 3 |  | 2 |
 | [ListGroup](elements/list-group.md) |  |  | 2 |  |  |  |  |  |  |  |  |  | 1 | 3 |  | 2 |
 | [ListRow](elements/list-row.md) |  |  | 3 |  |  |  |  |  |  |  |  |  |  | 3 |  | 2 |
@@ -906,14 +976,16 @@ Which component uses which foundation, and through how many tokens.
 | [PasswordField](elements/password-field.md) |  |  | 5 |  |  |  |  |  |  | 2 | 2 |  | 1 | 3 |  | 4 |
 | [Popover](elements/popover.md) |  |  | 6 |  |  |  |  |  |  | 4 | 1 |  | 5 | 3 |  | 3 |
 | [ProgressLine](elements/progress-line.md) |  |  | 2 |  |  |  |  |  |  | 3 | 1 |  | 1 |  |  |  |
-| [RadioGroup](elements/radio-group.md) |  |  | 3 |  |  |  |  |  |  |  |  |  | 1 | 2 |  | 2 |
+| [RadioGroup](elements/radio-group.md) |  |  | 3 |  |  |  |  |  |  |  |  |  | 1 | 2 |  | 4 |
 | [RangeSlider](elements/range-slider.md) |  |  | 5 |  |  | 2 |  |  |  |  | 1 |  | 2 | 1 |  | 2 |
+| [Rating](elements/rating.md) |  |  | 3 |  |  | 1 |  |  |  |  | 1 |  | 1 | 1 |  | 3 |
 | [SegmentedControl](elements/segmented-control.md) |  |  | 6 |  |  |  |  |  |  | 3 | 1 |  | 1 | 2 |  | 2 |
 | [Select](elements/select.md) |  |  | 5 |  |  |  |  |  |  | 2 | 2 |  | 1 | 4 |  | 4 |
 | [Separator](elements/separator.md) |  |  | 1 |  |  |  |  |  |  |  |  |  |  | 2 |  |  |
 | [Skeleton](elements/skeleton.md) |  |  | 1 |  |  |  |  |  |  |  | 2 |  |  | 1 |  |  |
 | [SkipLink](elements/skip-link.md) |  |  | 2 |  |  |  |  |  |  |  | 1 |  |  | 3 |  | 1 |
 | [Sparkline](elements/sparkline.md) |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| [SplitPanels](elements/split-panels.md) |  |  | 2 |  |  | 1 |  |  |  |  | 1 |  | 1 | 1 |  |  |
 | [StatTile](elements/stat-tile.md) |  |  | 2 |  |  |  |  |  |  |  |  |  | 1 | 2 |  | 4 |
 | [StatusMessage](elements/status-message.md) |  |  | 2 |  |  |  |  |  |  |  | 1 |  |  | 1 |  | 3 |
 | [StatusTag](elements/status-tag.md) |  |  | 6 |  |  |  |  |  |  | 1 | 2 |  | 1 | 2 |  | 3 |
@@ -927,6 +999,7 @@ Which component uses which foundation, and through how many tokens.
 | [Toast](elements/toast.md) |  |  | 2 |  |  | 1 |  |  |  | 3 | 2 |  | 1 | 4 |  | 1 |
 | [ToggleGroup](elements/toggle-group.md) |  |  | 6 |  |  |  |  |  |  | 3 | 1 |  | 2 | 2 |  | 1 |
 | [ToggleSwitch](elements/toggle-switch.md) |  |  | 4 |  |  |  |  |  |  | 2 | 1 |  | 2 | 3 |  |  |
-| [Tooltip](elements/tooltip.md) |  |  | 3 |  |  |  |  |  |  | 3 | 1 |  |  | 2 |  | 3 |
+| [Tooltip](elements/tooltip.md) |  |  | 5 |  |  |  |  |  |  | 3 | 1 |  | 1 | 2 |  | 3 |
+| [TreeView](elements/tree-view.md) |  |  | 3 |  |  | 1 |  |  |  | 2 | 1 |  | 3 | 2 |  |  |
 | [UndoToast](elements/undo-toast.md) |  |  | 2 |  |  | 1 |  |  |  | 3 | 2 |  | 1 | 3 |  | 1 |
 | [YearHeatmap](elements/year-heatmap.md) |  |  | 5 |  |  |  |  |  |  |  | 2 |  | 2 | 3 |  | 4 |

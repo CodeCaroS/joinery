@@ -4,7 +4,7 @@
   "name": "Kbd",
   "status": "stable",
   "state": "none",
-  "summary": "A keyboard shortcut in running text, shown with the platform's signs (⌘K on a Mac, Ctrl+K elsewhere) and read out in words.",
+  "summary": "A keyboard shortcut in running text, each key a compact keycap with the platform's sign (⌘ K on a Mac, Ctrl Shift K elsewhere), read out in words.",
   "whenToUse": "Help text, empty states and onboarding that name a shortcut: \"Press Ctrl+K to search\".",
   "whenNotToUse": "Next to the control the shortcut triggers: Menu, CommandMenu and Tooltip show the hint themselves and announce it through aria-keyshortcuts. Not as the only way to an action.",
   "css": [
@@ -14,6 +14,14 @@
     {
       "part": "jn-kbd",
       "role": "<kbd> holding the shortcut twice: the signs for the eye (aria-hidden) and the keys in words for screen readers."
+    },
+    {
+      "part": "jn-kbd__keys",
+      "role": "The keys as drawn, hidden from screen readers."
+    },
+    {
+      "part": "jn-kbd__key",
+      "role": "One key as a compact keycap: a thin edge with a thicker bottom, on the raised surface."
     },
     {
       "part": "jn-sr",
@@ -82,21 +90,21 @@
   "examples": [
     {
       "name": "On a Mac",
-      "shows": "The shortcut Mod+K on a Mac, drawn as the command sign and K and read out as Command K.",
+      "shows": "The shortcut Mod+K on a Mac, drawn as the keycaps ⌘ and K and read out as Command K.",
       "props": {
         "shortcut": "Mod+K",
         "apple": true
       },
-      "html": "<kbd class=\"jn-kbd\"><span aria-hidden=\"true\">⌘K</span><span class=\"jn-sr\">Command K</span></kbd>"
+      "html": "<kbd class=\"jn-kbd\"><span class=\"jn-kbd__keys\" aria-hidden=\"true\"><span class=\"jn-kbd__key\">⌘</span><span class=\"jn-kbd__key\">K</span></span><span class=\"jn-sr\">Command K</span></kbd>"
     },
     {
       "name": "Elsewhere",
-      "shows": "The shortcut Mod+Shift+K outside Apple systems, shown as Ctrl+Shift+K and read as Control Shift K.",
+      "shows": "The shortcut Mod+Shift+K outside Apple systems, drawn as the keycaps Ctrl, Shift and K and read as Control Shift K.",
       "props": {
         "shortcut": "Mod+Shift+K",
         "apple": false
       },
-      "html": "<kbd class=\"jn-kbd\"><span aria-hidden=\"true\">Ctrl+Shift+K</span><span class=\"jn-sr\">Control Shift K</span></kbd>"
+      "html": "<kbd class=\"jn-kbd\"><span class=\"jn-kbd__keys\" aria-hidden=\"true\"><span class=\"jn-kbd__key\">Ctrl</span><span class=\"jn-kbd__key\">Shift</span><span class=\"jn-kbd__key\">K</span></span><span class=\"jn-sr\">Control Shift K</span></kbd>"
     }
   ]
 }

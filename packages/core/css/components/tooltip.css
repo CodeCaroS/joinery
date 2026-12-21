@@ -2,7 +2,7 @@
    (it then escapes overflow and flips below at the top edge); elsewhere positioned inside the wrapper.
    It enters from --jn-motion-enter like every appearing surface; data-instant skips the transition. */
 .jn-tooltip { position: relative; display: inline-flex; anchor-scope: --jn-tooltip; }
-.jn-tooltip > :first-child { anchor-name: --jn-tooltip; -webkit-touch-callout: none; } /* a long press shows the tooltip, not the system menu */
+.jn-tooltip > :first-child { anchor-name: --jn-tooltip; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; } /* a long press shows the tooltip, not the system menu or text selection (Safari needs the prefix) */
 .jn-tooltip__bubble {
   position: absolute; bottom: calc(100% + var(--jn-space-2)); left: 50%; translate: -50% 0; z-index: 1;
   display: flex; align-items: center; gap: var(--jn-space-2);

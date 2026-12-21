@@ -197,12 +197,12 @@ Feature: CommandMenu
 - is an alternative to [Menu](menu.md): CommandMenu searches many commands; Menu lists a few for one thing.
 - pairs with [Tooltip](tooltip.md): Both teach shortcuts: the tooltip where the action lives, the menu for all of them.
 - uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-edge`, `--jn-color-raised`, `--jn-color-ink`, `--jn-color-paper`, `--jn-color-quiet`, `--jn-color-line`, `--jn-color-soft`, `--jn-color-accent`
+- uses foundation [Color](color.md) via `--jn-color-edge`, `--jn-color-raised`, `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`, `--jn-color-quiet`, `--jn-color-line`, `--jn-color-accent`
 - uses foundation [Focus](focus.md) via `--jn-focus-width`
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-enter`
-- uses foundation [Radius](radius.md) via `--jn-radius-l`
-- uses foundation [Sizing](sizing.md) via `--jn-size-blur`, `--jn-size-target`, `--jn-size-line`
-- uses foundation [Space](space.md) via `--jn-space-3`, `--jn-space-4`, `--jn-space-2`, `--jn-space-5`
+- uses foundation [Radius](radius.md) via `--jn-radius-l`, `--jn-radius-m`, `--jn-radius-s`
+- uses foundation [Sizing](sizing.md) via `--jn-size-blur`, `--jn-size-target`, `--jn-size-border`, `--jn-size-line`
+- uses foundation [Space](space.md) via `--jn-space-3`, `--jn-space-4`, `--jn-space-2`, `--jn-space-5`, `--jn-space-1`
 - uses foundation [Typography](typography.md) via `--jn-text-l`, `--jn-leading-tight`, `--jn-text-s`, `--jn-weight-bold`
 
 ## Anatomy
@@ -238,14 +238,18 @@ Feature: CommandMenu
 | `--jn-space-2` | `8px` |
 | `--jn-text-l` | `1.375rem` |
 | `--jn-leading-tight` | `1.1` |
+| `--jn-size-target` | `44px` |
+| `--jn-radius-m` | `6px` |
+| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #131b2e, pencil #f5f5f6 / #1c1d21 |
 | `--jn-space-5` | `32px` |
 | `--jn-text-s` | `0.875rem` |
 | `--jn-weight-bold` | `700` |
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
-| `--jn-size-target` | `44px` |
+| `--jn-space-1` | `4px` |
+| `--jn-size-border` | `2px` |
+| `--jn-radius-s` | `3px` |
 | `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2c3650, pencil #e1e2e5 / #33363c |
 | `--jn-focus-width` | `3px` |
-| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #131b2e, pencil #f5f5f6 / #1c1d21 |
 | `--jn-size-line` | `4px` |
 | `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
 

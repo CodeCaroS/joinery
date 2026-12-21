@@ -13,6 +13,9 @@ const escapeAttr = s => escapeText(s).replace(/"/g, "&quot;");
 export function normalize(html) {
   return html
     .replace(/<!--[\s\S]*?-->/g, "")
+    // React's server renderer adds <link rel="preload" as="image"> for every eager <img>, a hint for the
+    // page's head that the client never renders; the other renderers don't.
+    .replace(/<link (?=[^>]*\brel="preload")(?=[^>]*\bas="image")[^>]*\/?>/g, "")
     .replace(/<([a-z][a-z0-9-]*)((?:\s+[^\s=>/]+(?:="[^"]*")?)*)\s*(\/?)>/g, (_, tag, attrs) => {
       const list = [...attrs.matchAll(/([^\s=>/]+)(?:="([^"]*)")?/g)].map(([, raw, value = ""]) => {
         const name = raw.toLowerCase();

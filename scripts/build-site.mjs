@@ -120,7 +120,8 @@ const py = v => v === null || v === undefined ? "None" : v === true ? "True" : v
   : typeof v === "number" ? String(v) : typeof v === "string" ? JSON.stringify(v)
   : Array.isArray(v) ? `[${v.map(py).join(", ")}]`
   : `{${Object.entries(v).map(([k, x]) => `${JSON.stringify(k)}: ${py(x)}`).join(", ")}}`;
-const inner = ex => ex.child ? `<${ex.child.tag}${ex.child.tag === "button" ? ' type="button"' : ""}>${ex.child.text}</${ex.child.tag}>` : ex.text ?? "";
+const childAttrs = c => ({ ...(c.tag === "button" ? { type: "button" } : {}), ...c.attrs });
+const inner = ex => ex.child ? `<${ex.child.tag}${Object.entries(childAttrs(ex.child)).map(([k, v]) => ` ${k}="${String(v).replace(/"/g, "&quot;")}"`).join("")}${["img", "input"].includes(ex.child.tag) ? " />" : `>${ex.child.text ?? ""}</${ex.child.tag}>`}` : ex.text ?? "";
 const jsxAttrs = props => Object.entries(props ?? {}).map(([k, v]) => v === true ? k : typeof v === "string" ? `${k}="${v}"` : `${k}={${JSON.stringify(v)}}`);
 const vueAttrs = props => Object.entries(props ?? {}).map(([k, v]) => typeof v === "string" ? `${k}="${v}"` : `:${k}='${JSON.stringify(v)}'`);
 const tag = (name, attrs, body) => {
@@ -241,8 +242,11 @@ ${S.map(([id, h, html]) => `<section aria-labelledby="${id}"><h2 id="${id}">${es
     let html = ex.html;
     if (/^<dialog /.test(html)) html = html.replace("<dialog ", "<dialog open "); // shown in place, as in the gallery
     if (el.parent) html = `<${el.parent}>${html}</${el.parent}>`; // a ListRow is an <li>: show it in its list
-    // Example pictures point at an app's own files; here they get a plain stand-in of the same shape.
-    html = html.replace(/(<img\b[^>]*?\ssrc=")(?!data:)[^"]*"/g, `$1${PLACEHOLDER}"`);
+    if (ex.context) html = ex.context.replace("{example}", html); // shown where it is meant to sit, e.g. an icon beside its label
+    // Example pictures point at an app's own files. /photos/<name>.svg are the docs' sample pictures
+    // (scripts/site/samples); any other picture gets a plain stand-in of the same shape.
+    html = html.replace(/(<img\b[^>]*?\ssrc=")\/photos\/([\w-]+\.svg)"/g, "$1../assets/samples/$2\"");
+    html = html.replace(/(<img\b[^>]*?\ssrc=")(?!data:|\.\.\/assets\/samples\/)[^"]*"/g, `$1${PLACEHOLDER}"`);
     writeFileSync(new URL(`examples/${el.id}-${i + 1}.html`, out), `${head({ title: `${el.name}: ${ex.name} · joinery preview`, depth: 1, extra: '<link rel="stylesheet" href="../assets/preview.css">' })}
 <script type="module" src="../assets/joinery/behaviors/auto.js"></script>
 <script type="module" src="../assets/preview.js"></script>

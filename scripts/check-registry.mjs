@@ -76,6 +76,8 @@ for (const el of elements) {
       // #185: every example says what it shows, so the docs never present a preview without a point.
       if (typeof ex.shows !== "string" || !/^\S.{10,}\.$/s.test(ex.shows) || /[.!?]\s+[A-Z]/.test(ex.shows)) err(el, `example "${ex.name}" needs "shows": one sentence on what it shows, ending with a period`);
       if (ex.viewport !== undefined && ex.viewport !== "phone") err(el, `example "${ex.name}": viewport can only be "phone"`);
+      // context: the HTML the preview places the example in (a label beside an icon), with {example} where it goes.
+      if (ex.context !== undefined && (typeof ex.context !== "string" || ex.context.split("{example}").length !== 2)) err(el, `example "${ex.name}": context is HTML with {example} once`);
     }
     // Behavior is described in Gherkin next to the registry entry and run in React, Vue, Svelte and Jinja.
     const featurePath = `registry/components/${el.id}.feature`;

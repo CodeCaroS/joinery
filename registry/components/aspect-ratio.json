@@ -1,0 +1,97 @@
+{
+  "id": "aspect-ratio",
+  "kind": "component",
+  "name": "AspectRatio",
+  "status": "stable",
+  "state": "none",
+  "summary": "A box that keeps one ratio, such as 16:9, while its width changes; the picture or video inside fills it and is cropped, never stretched.",
+  "whenToUse": "Pictures, videos and embeds whose box must exist before they load, so the page does not jump; a row of pictures that should line up.",
+  "whenNotToUse": "Pictures that must be shown whole (a diagram, a screenshot people read): give the img its width and height instead, so nothing is cropped.",
+  "css": [
+    "components/aspect-ratio.css"
+  ],
+  "anatomy": [
+    {
+      "part": "jn-ratio",
+      "role": "The box: soft surface while the picture loads, rounded corners, overflow hidden."
+    },
+    {
+      "part": "jn-ratio--16-9",
+      "role": "The ratio as a class (1-1, 4-3, 3-2, 16-9, 3-4, 9-16): no style attribute, so a strict CSP holds."
+    }
+  ],
+  "attributes": "jn-ratio",
+  "props": [
+    {
+      "name": "ratio",
+      "type": "\"1/1\" | \"4/3\" | \"3/2\" | \"16/9\" | \"3/4\" | \"9/16\"",
+      "default": "\"16/9\"",
+      "description": "Width to height; an unknown ratio falls back to 16/9."
+    },
+    {
+      "name": "children / slot",
+      "type": "content",
+      "description": "The picture, video or iframe; it fills the box (object-fit: cover)."
+    }
+  ],
+  "events": [],
+  "states": [],
+  "a11y": [
+    "The box adds no role; the picture inside carries its own alt text.",
+    "Cropping can cut off what a picture shows: put the important part in the middle, or use a ratio that fits."
+  ],
+  "rules": [
+    {
+      "text": "Reserve the space of media before it loads (aspect-ratio), so content below does not move.",
+      "sources": [
+        "mdn-aspect-ratio"
+      ]
+    },
+    {
+      "text": "Crop with object-fit: cover; never stretch a picture to a box of another ratio.",
+      "sources": [
+        "mdn-object-fit"
+      ]
+    },
+    {
+      "text": "Every picture that says something has a text alternative.",
+      "sources": [
+        "wcag-non-text-content"
+      ]
+    }
+  ],
+  "relations": [],
+  "examples": [
+    {
+      "name": "Wide",
+      "shows": "A 16:9 box with a city picture that keeps its shape as the frame narrows.",
+      "props": {
+        "ratio": "16/9"
+      },
+      "child": {
+        "tag": "img",
+        "attrs": {
+          "src": "/photos/city.svg",
+          "alt": "A city skyline at night with lit windows"
+        }
+      },
+      "html": "<link rel=\"preload\" as=\"image\" href=\"/photos/city.svg\"/><div class=\"jn-ratio jn-ratio--16-9\"><img src=\"/photos/city.svg\" alt=\"A city skyline at night with lit windows\"/></div>"
+    },
+    {
+      "name": "Square",
+      "shows": "A square box that crops a wide harbor picture from both sides instead of stretching it.",
+      "props": {
+        "ratio": "1/1"
+      },
+      "child": {
+        "tag": "img",
+        "attrs": {
+          "src": "/photos/harbor.svg",
+          "alt": "A harbor with sheds and a sailboat"
+        }
+      },
+      "viewport": "phone",
+      "html": "<link rel=\"preload\" as=\"image\" href=\"/photos/harbor.svg\"/><div class=\"jn-ratio jn-ratio--1-1\"><img src=\"/photos/harbor.svg\" alt=\"A harbor with sheds and a sailboat\"/></div>"
+    }
+  ]
+}

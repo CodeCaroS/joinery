@@ -39,11 +39,15 @@ export const decisions = (record, close) => ({
   onSearch: query => record("search", query),
   onToggle: open => record("toggle", open),
   onMonth: month => record("month", month),
+  onSend: text => record("send", text),
 });
 
-// An example's child is text or one element ({ tag, text }), e.g. the button a Tooltip describes.
-export const childHtml = child => `<${child.tag}${child.tag === "button" ? ' type="button"' : ""}>${child.text}</${child.tag}>`;
-const childAttrs = child => (child.tag === "button" ? { type: "button" } : {});
+// An example's child is text or one element ({ tag, text, attrs? }), e.g. the button a Tooltip describes or
+// the picture in an AspectRatio.
+const childAttrs = child => ({ ...(child.tag === "button" ? { type: "button" } : {}), ...child.attrs });
+const VOID = new Set(["img", "input", "br", "hr"]);
+const escape = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); // as tests/render.js
+export const childHtml = child => `<${child.tag}${Object.entries(childAttrs(child)).map(([k, v]) => ` ${k}="${escape(v)}"`).join("")}>${VOID.has(child.tag) ? "" : `${escape(child.text ?? "")}</${child.tag}>`}`;
 const modelKey = state => ("checked" in state ? "checked" : "value");
 
 function mountReact(name, { props, text, child }, record, target) {
@@ -65,7 +69,7 @@ function mountReact(name, { props, text, child }, record, target) {
       },
       onClose: () => { setState(s => ({ ...s, open: false })); record("close"); },
       ...decisions(record, id => setState(s => ended(s, id))),
-    }, child ? createElement(child.tag, childAttrs(child), child.text) : text);
+    }, child ? createElement(child.tag, childAttrs(child), child.text ?? undefined) : text);
   }
   const root = createRoot(target);
   act(() => root.render(createElement(Harness)));
@@ -93,7 +97,7 @@ function mountVue(name, { props, text, child }, record, target) {
         ...decisions(record, id => { Object.assign(state, ended(state, id)); }),
         // Components that emit a plain "change" (Pagination) rather than v-model.
         ...([].concat(Vue[name].emits ?? []).includes("change") ? { onChange: value => record("change", value) } : {}),
-      }, child ? { default: () => h(child.tag, childAttrs(child), child.text) } : text ? { default: () => text } : undefined);
+      }, child ? { default: () => h(child.tag, childAttrs(child), child.text ?? undefined) } : text ? { default: () => text } : undefined);
     },
   });
   app.mount(target);
@@ -106,7 +110,7 @@ function mountVue(name, { props, text, child }, record, target) {
 
 // Jinja: the HTML comes from the macros (rendered in Node by jinja-setup.js), the behavior from
 // enhance() in @codecaros/joinery-core/behaviors/enhance.js, the events from "joinery:<name>".
-const EVENTS = ["click", "confirm", "change", "close", "cancel", "run", "add", "retry", "remove", "more", "undo", "expire", "decide", "copy", "clear", "seek", "sort", "select", "search", "toggle", "month"];
+const EVENTS = ["click", "confirm", "change", "close", "cancel", "run", "add", "retry", "remove", "more", "undo", "expire", "decide", "copy", "clear", "seek", "sort", "select", "search", "toggle", "month", "send"];
 function mountJinja(name, example, record, target) {
   const html = inject("jinja")[jinjaKey(name, example)];
   if (html === undefined) throw new Error(`no Jinja rendering for ${name}; is it mounted by a "Given the ${name} with:" step?`);

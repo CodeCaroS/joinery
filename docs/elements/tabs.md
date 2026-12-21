@@ -195,6 +195,7 @@ Feature: Tabs
 
 ## Relations
 
+- is an alternative to [Accordion](accordion.md): Tabs show one section at a time side by side; an Accordion stacks them and fits phones.
 - is an alternative to [SegmentedControl](segmented-control.md): Tabs switch panels of content; SegmentedControl switches a view or setting of the same content.
 - is an alternative to [Disclosure](disclosure.md): Disclosure shows or hides one section in the flow; Tabs show one of several panels in the same place.
 - is an alternative to [Stepper](stepper.md): Stepper for steps in an order, Tabs for views in no order.

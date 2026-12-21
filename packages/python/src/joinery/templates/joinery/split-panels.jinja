@@ -1,0 +1,7 @@
+{#- SplitPanels: two panes side by side with a separator people move with the pointer or the keyboard. id
+    prefixes the pane ids; label names the separator. start and end are the panes' HTML (Markup). value is
+    the first pane's share in percent (default 50) between min and max; step is how far an arrow key moves
+    it. joinery.js wires the separator and reports "change". -#}
+{%- macro SplitPanels(id, label, start=none, end=none, value=50, min=20, max=80, step=5, class_=none) -%}
+<div{{ jn_attrs(kwargs, {"class": jn_cx("jn-split", class_), "data-step": step}) }}><div class="jn-split__pane" id="{{ id }}-start">{{ start or "" }}</div><div{{ jn_attrs({"class": "jn-split__separator", "role": "separator", "tabindex": "0", "aria-label": label, "aria-orientation": "vertical", "aria-controls": id ~ "-start", "aria-valuenow": value, "aria-valuetext": value ~ "%", "aria-valuemin": min, "aria-valuemax": max}) }}></div><div class="jn-split__pane" id="{{ id }}-end">{{ end or "" }}</div></div>
+{%- endmacro %}

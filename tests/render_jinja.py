@@ -25,8 +25,10 @@ def render(name, example):
     macro = getattr(env.get_template(f"joinery/{elements[name]['id']}.jinja").module, name)
     child, text = example.get("child"), example.get("text")
     if child:
-        attrs = ' type="button"' if child["tag"] == "button" else ""
-        inner = Markup(f"<{child['tag']}{attrs}>{escape(child['text'])}</{child['tag']}>")
+        attrs = {**({"type": "button"} if child["tag"] == "button" else {}), **child.get("attrs", {})}
+        attr_html = "".join(f' {k}="{escape(v)}"' for k, v in attrs.items())
+        void = child["tag"] in ("img", "input", "br", "hr")
+        inner = Markup(f"<{child['tag']}{attr_html}>" + ("" if void else f"{escape(child.get('text', ''))}</{child['tag']}>"))
     else:
         inner = escape(text) if text else None
     props = {("class_" if k == "class" else k): v for k, v in (example.get("props") or {}).items()}

@@ -25,7 +25,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<dialog id="confirm" class="jn-dialog" aria-labelledby="confirm-title"><h2 class="jn-dialog__title" id="confirm-title">Remove 3 items?</h2><div class="jn-dialog__body">They are removed from the queue.</div></dialog>
+<dialog id="confirm" class="jn-dialog" aria-labelledby="confirm-title"><div class="jn-dialog__bar"><h2 class="jn-dialog__title" id="confirm-title">Remove 3 items?</h2><button type="button" class="jn-dialog__close" aria-label="Close"><span aria-hidden="true">✕</span></button></div><div class="jn-dialog__body">They are removed from the queue.</div></dialog>
 ```
 
 ## Import
@@ -47,7 +47,8 @@ Source files: [react](../../packages/react/src/Dialog.jsx), [vue](../../packages
 | id | `string` |  | Required; the title id is derived from it. |
 | title | `string` |  | Dialog title. |
 | open | `boolean` | `false` | Opens with showModal(), closes with close(). |
-| actions | `content` |  | React: actions prop, Vue: #actions slot, Svelte: actions snippet. Always give at least one button that closes the dialog: on touch there is no Escape key. |
+| closeLabel | `string` | `"Close"` | Accessible name of the close button (✕). null leaves the button out: only for dialogs whose own actions include a way out, such as ConfirmDialog's Cancel. |
+| actions | `content` |  | React: actions prop, Vue: #actions slot, Svelte: actions snippet, Jinja: HTML. The decisions the dialog asks for, primary last; the close button is always there besides. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-dialog`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
@@ -68,9 +69,9 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 | State | Look |
 |---|---|
 | default | modal dialog with a title, content and actions |
-| hover | n/a: its actions are Buttons, which carry their own eight states |
+| hover | the close button on the soft surface (only with a pointer that hovers); actions are Buttons with their own states |
 | focus | the shared focus ring: a 3px ink outline on :focus-visible; focus moves in when it opens and back when it closes |
-| active | n/a: its actions are Buttons, which carry their own eight states |
+| active | the close button on the soft surface; actions are Buttons with their own states |
 | disabled | n/a: a dialog is open or closed |
 | loading | n/a: the content shows its own loading |
 | error | n/a: an ErrorSummary or field errors inside |
@@ -81,6 +82,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 - showModal() makes the rest of the page inert and traps focus.
 - Labelled by its title.
 - Without backdrop blur under prefers-reduced-transparency.
+- A visible close button is always there: on touch screens there is no Escape key, and people look for it top right.
 
 What a screen reader announces for each example: [screen-reader/dialog.md](../screen-reader/dialog.md).
 
@@ -89,6 +91,7 @@ What a screen reader announces for each example: [screen-reader/dialog.md](../sc
 - Every dialog has a visible button that closes it (Cancel, Close or the action itself). Escape alone leaves touch users without a way out. ([apg-dialog](#source-apg-dialog))
 - Use the native element and showModal(). ([mdn-dialog](#source-mdn-dialog), [apg-dialog](#source-apg-dialog), [lead-ania-kubow](#source-lead-ania-kubow))
 - Blur the background instead of darkening it. ([lead-raycast](#source-lead-raycast))
+- A modal has a visible way to close it besides its actions, such as a close button in its corner. ([nng-modal](#source-nng-modal))
 
 ## Behavior
 
@@ -115,6 +118,13 @@ Feature: Dialog
   Scenario: Escape closes it and reports close
     When the app sets "open" to true
     And I press Escape
+    Then the dialog is closed
+    And "close" is reported 1 time
+    And the app's "open" is false
+
+  Scenario: The close button closes it and reports close
+    When the app sets "open" to true
+    And I click the button "Close"
     Then the dialog is closed
     And "close" is reported 1 time
     And the app's "open" is false
@@ -154,10 +164,10 @@ Feature: Dialog
 - pairs with [Date input](date-input.md): A custom calendar lives in a modal Dialog.
 - is constrained by [One primary action](one-primary-action.md): A dialog is its own screen: one primary in its footer.
 - uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-edge`, `--jn-color-raised`, `--jn-color-ink`, `--jn-color-paper`
+- uses foundation [Color](color.md) via `--jn-color-edge`, `--jn-color-raised`, `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-enter`
-- uses foundation [Radius](radius.md) via `--jn-radius-l`
-- uses foundation [Sizing](sizing.md) via `--jn-size-blur`
+- uses foundation [Radius](radius.md) via `--jn-radius-l`, `--jn-radius-m`
+- uses foundation [Sizing](sizing.md) via `--jn-size-blur`, `--jn-size-target`
 - uses foundation [Space](space.md) via `--jn-space-3`, `--jn-space-4`, `--jn-space-2`, `--jn-space-5`
 - uses foundation [Typography](typography.md) via `--jn-text-l`, `--jn-leading-tight`
 
@@ -166,7 +176,9 @@ Feature: Dialog
 | Part | Role |
 |---|---|
 | `.jn-dialog` | <dialog>, opened with showModal() so focus is trapped and Escape closes it. |
+| `.jn-dialog__bar` | The title and the close button in one row. |
 | `.jn-dialog__title` | <h2>, referenced by aria-labelledby. |
+| `.jn-dialog__close` | A visible close button (✕) named by closeLabel; always there, as touch screens have no Escape key. |
 | `.jn-dialog__body` | Content. |
 | `.jn-dialog__actions` | Footer with buttons, primary action last. |
 
@@ -189,6 +201,9 @@ Feature: Dialog
 | `--jn-space-2` | `8px` |
 | `--jn-text-l` | `1.375rem` |
 | `--jn-leading-tight` | `1.1` |
+| `--jn-size-target` | `44px` |
+| `--jn-radius-m` | `6px` |
+| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #131b2e, pencil #f5f5f6 / #1c1d21 |
 | `--jn-space-5` | `32px` |
 
 ## Sources
@@ -197,3 +212,4 @@ Feature: Dialog
 - <a id="source-mdn-dialog"></a>**mdn-dialog** (docs): [MDN: <dialog> element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog)
 - <a id="source-lead-ania-kubow"></a>**lead-ania-kubow** (lead): [Ania Kubow's CSS videos (@aniakubow): light-dark(), details name, dialog, accent-color, 16 px inputs on iOS, prefers-reduced-motion](https://www.tiktok.com/@aniakubow)
 - <a id="source-lead-raycast"></a>**lead-raycast** (lead): [Video: why Raycast feels instant (stale results first, a thin line instead of a spinner, blur instead of darken)](https://vm.tiktok.com/YG7nRhjbn/)
+- <a id="source-nng-modal"></a>**nng-modal** (docs): [Nielsen Norman Group: Modal & Nonmodal Dialogs, when (and when not) to use them](https://www.nngroup.com/articles/modal-nonmodal-dialog/)

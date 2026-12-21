@@ -68,7 +68,20 @@ for (const framework of ["react", "vue", "svelte", "jinja"]) {
     mounted = await mount(framework, "calendar");
     const chosen = mounted.target.querySelector('[data-date="2026-03-12"]'), other = mounted.target.querySelector('[data-date="2026-03-11"]');
     expect(bg(chosen)).not.toBe(bg(other));
-    expect(getComputedStyle(mounted.target.querySelector('[data-date="2026-03-13"]')).outlineStyle).not.toBe("none");
+    expect(getComputedStyle(mounted.target.querySelector('[data-date="2026-03-13"]'), "::before").borderTopStyle).toBe("solid");
+  });
+
+  test(`the selected tree item keeps its bar, the others show none (${framework})`, async () => {
+    mounted = await mount(framework, "tree");
+    const edge = v => getComputedStyle(mounted.target.querySelector(`[data-value="${v}"] > .jn-tree__label`)).borderInlineStartColor;
+    expect(edge("notes")).not.toBe(edge("inbox"));
+    expect(edge("inbox")).toBe(page());
+  });
+
+  test(`chosen stars differ from empty ones by shape (${framework})`, async () => {
+    mounted = await mount(framework, "rating");
+    const star = n => getComputedStyle(mounted.target.querySelectorAll(".jn-rating__star")[n], "::before").content;
+    expect(star(0)).not.toBe(star(2));
   });
 
   test(`a heatmap's levels stay apart (${framework})`, async () => {

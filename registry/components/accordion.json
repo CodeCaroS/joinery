@@ -1,0 +1,155 @@
+{
+  "id": "accordion",
+  "kind": "component",
+  "name": "Accordion",
+  "status": "stable",
+  "state": "own",
+  "summary": "A stack of Disclosures with one shared line between them; several can be open at once, or only one when it has a name.",
+  "whenToUse": "A long page where people need only a few of many sections: FAQs, product details, settings groups, long content on phones.",
+  "whenNotToUse": "Content most people read nearly all of, two or three short sections (show them), or steps in order (Stepper).",
+  "css": [
+    "components/disclosure.css",
+    "components/accordion.css"
+  ],
+  "anatomy": [
+    {
+      "part": "jn-accordion",
+      "role": "The group; draws the outer line so two lines never double up."
+    },
+    {
+      "part": "jn-disclosure",
+      "role": "Each panel: a native <details>; with a name they share it, so opening one closes the others."
+    },
+    {
+      "part": "jn-disclosure__summary",
+      "role": "The <summary>: the panel's heading, with a chevron that turns."
+    },
+    {
+      "part": "jn-disclosure__body",
+      "role": "The panel's content."
+    }
+  ],
+  "attributes": "jn-accordion",
+  "props": [
+    {
+      "name": "items",
+      "type": "{ summary, content?, open? }[]",
+      "description": "The panels in order; content is the panel's text, open starts it open."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Makes it exclusive: only one panel open at a time (the HTML name attribute on details). Unique on the page."
+    },
+    {
+      "name": "panel",
+      "type": "(item) => content",
+      "description": "Richer panel content. React: a function, Vue: the scoped slot panel, Svelte: a snippet, Jinja: a macro."
+    }
+  ],
+  "events": [
+    {
+      "name": "toggle",
+      "description": "A panel opened or closed, with { index, open }. React: onToggle, Vue: @toggle, Svelte: ontoggle, joinery.js: joinery:toggle on the Accordion."
+    }
+  ],
+  "states": [
+    "open",
+    "closed"
+  ],
+  "interaction": {
+    "default": "summaries with chevrons between thin lines, panels closed unless open is set",
+    "hover": "n/a: each summary is a whole row; the pointer cursor shows it",
+    "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
+    "active": "n/a: the chevron turns as the panel opens",
+    "disabled": "n/a: show the content instead",
+    "loading": "n/a: nothing is fetched",
+    "error": "n/a: nothing can fail",
+    "success": "n/a: nothing to confirm"
+  },
+  "a11y": [
+    "Native details and summary: Tab reaches each summary, Enter and Space open and close, and screen readers say expanded or collapsed.",
+    "The browser's find in page (Ctrl+F) opens a closed panel that holds the match.",
+    "An exclusive accordion uses the name attribute, no script; browsers without it let several panels open, which still works."
+  ],
+  "rules": [
+    {
+      "text": "Allow several panels open at once by default; an exclusive accordion is for content where only one panel makes sense at a time.",
+      "sources": [
+        "nng-accordions"
+      ]
+    },
+    {
+      "text": "Each summary says exactly what its panel holds, and looks expandable (a chevron).",
+      "sources": [
+        "nng-accordions"
+      ]
+    },
+    {
+      "text": "An exclusive accordion is details elements that share a name; it needs no JavaScript.",
+      "sources": [
+        "mdn-details"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "contains",
+      "target": "disclosure",
+      "note": "Every panel is a Disclosure."
+    },
+    {
+      "type": "alternative-to",
+      "target": "tabs",
+      "note": "Tabs show one section at a time side by side; an Accordion stacks them and fits phones."
+    }
+  ],
+  "examples": [
+    {
+      "name": "FAQ",
+      "shows": "Three questions stacked between thin lines; the first is open, and several can be open at once.",
+      "props": {
+        "items": [
+          {
+            "summary": "Which files can I add?",
+            "content": "Videos, photos and screenshots up to 2 GB each.",
+            "open": true
+          },
+          {
+            "summary": "Does it work without internet?",
+            "content": "Yes, once the models are downloaded everything runs on your computer."
+          },
+          {
+            "summary": "Where are my notes kept?",
+            "content": "In a folder you choose, as plain Markdown files."
+          }
+        ]
+      },
+      "html": "<div class=\"jn-accordion\"><details class=\"jn-disclosure\" open=\"\"><summary class=\"jn-disclosure__summary\">Which files can I add?</summary><div class=\"jn-disclosure__body\">Videos, photos and screenshots up to 2 GB each.</div></details><details class=\"jn-disclosure\"><summary class=\"jn-disclosure__summary\">Does it work without internet?</summary><div class=\"jn-disclosure__body\">Yes, once the models are downloaded everything runs on your computer.</div></details><details class=\"jn-disclosure\"><summary class=\"jn-disclosure__summary\">Where are my notes kept?</summary><div class=\"jn-disclosure__body\">In a folder you choose, as plain Markdown files.</div></details></div>"
+    },
+    {
+      "name": "Exclusive",
+      "shows": "An exclusive accordion where opening one step closes the one that was open.",
+      "props": {
+        "name": "setup-steps",
+        "items": [
+          {
+            "summary": "1. Install",
+            "content": "Download the installer and run it.",
+            "open": true
+          },
+          {
+            "summary": "2. Connect",
+            "content": "Sign in and choose the folder to watch."
+          },
+          {
+            "summary": "3. Sort",
+            "content": "Pick the first files to sort."
+          }
+        ]
+      },
+      "viewport": "phone",
+      "html": "<div class=\"jn-accordion\"><details class=\"jn-disclosure\" name=\"setup-steps\" open=\"\"><summary class=\"jn-disclosure__summary\">1. Install</summary><div class=\"jn-disclosure__body\">Download the installer and run it.</div></details><details class=\"jn-disclosure\" name=\"setup-steps\"><summary class=\"jn-disclosure__summary\">2. Connect</summary><div class=\"jn-disclosure__body\">Sign in and choose the folder to watch.</div></details><details class=\"jn-disclosure\" name=\"setup-steps\"><summary class=\"jn-disclosure__summary\">3. Sort</summary><div class=\"jn-disclosure__body\">Pick the first files to sort.</div></details></div>"
+    }
+  ]
+}
