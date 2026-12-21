@@ -76,3 +76,35 @@ Read from start to end with Guidepup's virtual screen reader, in React, Vue, Sve
 1. end of table, Prices per month
 1. end of region, Prices per month
 1. end of document
+
+## Compact, rows as cards on a phone
+
+1. document
+1. region, Plans per month
+1. table, Plans per month
+1. caption, Plans per month
+1. rowgroup
+1. row, Plan Price (€) Videos Folders
+1. columnheader, Plan
+1. columnheader, Price (€)
+1. columnheader, Videos
+1. columnheader, Folders
+1. end of row, Plan Price (€) Videos Folders
+1. end of rowgroup
+1. rowgroup
+1. row, Free 0 500 By hand
+1. rowheader, Free
+1. cell, 0
+1. cell, 500
+1. cell, By hand
+1. end of row, Free 0 500 By hand
+1. row, Archive 4 20000 Suggested
+1. rowheader, Archive
+1. cell, 4
+1. cell, 20000
+1. cell, Suggested
+1. end of row, Archive 4 20000 Suggested
+1. end of rowgroup
+1. end of table, Plans per month
+1. end of region, Plans per month
+1. end of document

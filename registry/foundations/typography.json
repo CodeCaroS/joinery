@@ -52,6 +52,10 @@
         "mdn-font-variant-numeric",
         "unsaid-ui"
       ]
+    },
+    {
+      "text": "A rule of thumb, not a law: a screen gets by with about three type sizes, and a component uses at most three of the scale's four. Before adding a size, make the step with weight, color, space or position; size, weight, line height and width are tuned together, so changing one usually means adjusting the others. tests/registry.test.js counts the sizes per component.",
+      "sources": []
     }
   ],
   "css": [

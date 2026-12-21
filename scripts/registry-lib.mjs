@@ -16,7 +16,7 @@ export const KINDS = { foundations: "foundation", components: "component", patte
 // Which foundation a token group belongs to.
 export const GROUP_TO_FOUNDATION = {
   color: "color", space: "space", radius: "radius", font: "typography", text: "typography", weight: "typography",
-  leading: "typography", size: "sizing", focus: "focus", motion: "motion",
+  leading: "typography", size: "sizing", focus: "focus", motion: "motion", photo: "elevation",
 };
 
 export const exists = path => existsSync(new URL(path, root));

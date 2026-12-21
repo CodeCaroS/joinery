@@ -53,6 +53,10 @@
         "mdn-forced-colors",
         "wcag-contrast"
       ]
+    },
+    {
+      "text": "A rule of thumb for a theme, often given as 60/30/10: most of a screen is paper (the page), some is soft and raised (cards, sections, sheets), and a small part is accent (the one primary action, the current item, progress, a chosen day). The accent is a budget: if much is accent, nothing stands out. Every component keeps the accent on small parts; no automatic check counts the share on a page, because only the page knows its area, so review it by eye.",
+      "sources": []
     }
   ]
 }

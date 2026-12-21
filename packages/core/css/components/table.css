@@ -26,3 +26,29 @@
 .jn-table__arrow::before { content: "↕" / ""; color: var(--jn-color-quiet); }
 .jn-table__head[aria-sort="ascending"] .jn-table__arrow::before { content: "↑" / ""; color: var(--jn-color-ink); }
 .jn-table__head[aria-sort="descending"] .jn-table__arrow::before { content: "↓" / ""; color: var(--jn-color-ink); }
+
+/* Density: only the cell padding changes. Compact keeps the sort buttons at the minimum target size. */
+.jn-table--compact .jn-table__head, .jn-table--compact .jn-table__cell { padding: var(--jn-space-1) var(--jn-space-2); }
+.jn-table--comfortable .jn-table__head, .jn-table--comfortable .jn-table__cell { padding: var(--jn-space-3) var(--jn-space-3); }
+
+/* Stack: below 40rem of its own width each row becomes a card, the row header as its title and every other
+   cell as "column name: value". The column headers stay for screen readers (visually hidden), and the table
+   roles are explicit in the HTML, so the changed display does not drop them. The names beside the values
+   are drawn for the eye only (alt text ""), as the headers already name the cells. */
+.jn-table--stack { container-type: inline-size; }
+@container (max-width: 40rem) {
+  .jn-table--stack .jn-table__table, .jn-table--stack .jn-table__table > tbody, .jn-table--stack .jn-table__table tr { display: block; }
+  /* Headers without a sort button are hidden for the eye (each cell names its column); sortable ones stay
+     as a row of buttons above the cards, so sorting still works on a phone. */
+  .jn-table--stack .jn-table__table > thead { display: block; }
+  .jn-table--stack .jn-table__table > thead tr { display: flex; flex-wrap: wrap; gap: var(--jn-space-2); padding-block-end: var(--jn-space-2); border-bottom: 1px solid var(--jn-color-line); }
+  .jn-table--stack .jn-table__table > thead th { display: block; padding: 0; border: 0; }
+  .jn-table--stack .jn-table__table > thead th:not(:has(.jn-table__sort)) {
+    position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .jn-table--stack .jn-table__table > caption { display: block; }
+  .jn-table--stack .jn-table__table tbody tr { padding-block: var(--jn-space-2); border-bottom: 1px solid var(--jn-color-line); }
+  .jn-table--stack .jn-table__cell { display: grid; grid-template-columns: minmax(6rem, 40%) 1fr; gap: var(--jn-space-2); padding: var(--jn-space-1) 0; border: 0; white-space: normal; overflow-wrap: anywhere; text-align: start; }
+  .jn-table--stack .jn-table__cell--row { display: block; font-size: var(--jn-text-m); }
+  .jn-table--stack .jn-table__cell[data-label]::before { content: attr(data-label) / ""; font-size: var(--jn-text-s); color: var(--jn-color-quiet); }
+}

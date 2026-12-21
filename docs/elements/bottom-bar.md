@@ -132,7 +132,7 @@ Feature: BottomBar
 - uses foundation [Radius](radius.md) via `--jn-radius-s`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-mark`
 - uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-2`, `--jn-space-3`
-- uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`, `--jn-text-m`
+- uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`, `--jn-text-m`, `--jn-leading-body`
 
 ## Anatomy
 
@@ -165,6 +165,11 @@ Feature: BottomBar
 | `--jn-focus-width` | `3px` |
 | `--jn-icon-size` | `1.25em` |
 | `--jn-text-m` | `1rem` |
+| `--jn-leading-body` | `1.55` |
+
+Component variables (set by the component, not tokens):
+
+- `--jn-bar-room`: Set on the page while a BottomBar is in it: the bar's height. The page scrolls focus above it, and toasts add it to their distance from the bottom, so neither covers the bar.
 
 ## Sources
 

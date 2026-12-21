@@ -108,6 +108,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [Hamburger menu](elements/hamburger-menu.md) | Main navigation hidden behind a three-line icon. It saves space and costs discoverability: hidden navigation is used far less than visible navigation. joinery has no hamburger button; it shows the top destinations and keeps only the rest in a Drawer. |
 | [Hold to confirm](elements/hold-to-confirm.md) | A consequential action fires only after the control has been held for one to two seconds, with visible progress; letting go early cancels. Less disruptive than a confirmation dialog, but it costs every user a wait every time. |
 | [Instant feedback](elements/instant-feedback.md) | The interface reacts at once: keep showing the last known content, replace it when the new one arrives, and show work with a thin line rather than a spinner. |
+| [Landing page](elements/landing-page.md) | The sections a product page needs, built from joinery's components: a hero with one primary action, what it does, prices, questions, a closing call to action and the footer. |
 | [Long lists](elements/long-lists.md) | Showing more items than fit: numbered pages, a load-more button or infinite scroll. Each fits a different job. |
 | [Mega menu](elements/mega-menu.md) | A large, two-dimensional dropdown that shows many grouped options at once, for sites with many sections. joinery documents the rules; it has no component yet. |
 | [Navigation rail](elements/navigation-rail.md) | Top-level navigation as a narrow column at the edge with three to seven destinations: the large-screen counterpart of the bottom bar on phones. |
@@ -362,3 +363,13 @@ Kinds: **standard** and **docs** are primary sources; **article** is a practitio
 | apg-grid | docs | [W3C WAI-ARIA Authoring Practices: Grid pattern, keyboard interaction (roving tabindex, one Tab stop)](https://www.w3.org/WAI/ARIA/apg/patterns/grid/) |
 | wcag-target-size | standard | [WCAG 2.2 SC 2.5.8 Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) |
 | govuk-dates | docs | [GOV.UK Design System: Dates pattern (memorable dates are typed, not picked from a calendar)](https://design-system.service.gov.uk/patterns/dates/) |
+| material-fab | docs | [Material Design 3: Floating action button, overview (the FAB holds the most important action of a screen)](https://m3.material.io/components/floating-action-button/overview) |
+| mdn-object-fit | docs | [MDN: object-fit (cover keeps the aspect ratio and clips the rest)](https://developer.mozilla.org/en-US/docs/Web/CSS/object-fit) |
+| csstricks-easing-gradients | article | [Andreas Larsen, CSS-Tricks: Easing Linear Gradients (eased stops remove the hard edge of a linear fade)](https://css-tricks.com/easing-linear-gradients/) |
+| nng-homepage-top-ten | docs | [Nielsen Norman Group: Top 10 Guidelines for Homepage Usability (say who you are and what the site does, in the first screen)](https://www.nngroup.com/articles/top-ten-guidelines-for-homepage-usability/) |
+| nng-faqs | docs | [Nielsen Norman Group: FAQs Still Deliver Great Value (real questions, short answers, grouped)](https://www.nngroup.com/articles/faqs-deliver-value/) |
+| plainlanguage-avoid-faqs | docs | [plainlanguage.gov: Avoid FAQs (put the answer where people look for it first)](https://plainlanguage.gov/guidelines/web/avoid-faqs/) |
+| smashing-pricing-plans | article | [Vitaly Friedman, Smashing Magazine: Designing Better Pricing Pages (comparable plans, real prices, the same features in the same order)](https://www.smashingmagazine.com/2022/07/designing-better-pricing-page/) |
+| nng-mobile-tables | docs | [Nielsen Norman Group: Mobile Tables: Comparisons and Other Data Tables (keep columns comparable; for row-by-row reading, stack each row)](https://www.nngroup.com/articles/mobile-tables/) |
+| material-density | docs | [Material Design 2: Applying density (density changes the space in components, never the text size)](https://material.io/design/layout/applying-density.html) |
+| material-snackbars | docs | [Material Design: Snackbars (placed above floating action buttons and bottom navigation, never covering them)](https://material.io/components/snackbars) |

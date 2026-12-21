@@ -83,6 +83,11 @@
         {
           "file": "components/undo-toast.css",
           "reason": "shadow from ink, hover tint from paper on the dark box"
+        },
+        {
+          "file": "surfaces.css",
+          "lines": "^\\s*color-mix\\(in srgb, var\\(--jn-photo-scrim\\) [\\d.]+%, transparent\\)",
+          "reason": "The eased steps of the scrim under text on photos: one token mixed with transparent."
         }
       ]
     },
@@ -179,7 +184,14 @@
       "text": "Gradient backgrounds",
       "status": "never",
       "reason": "Flat paper; the only colored areas are the marker and accents with meaning.",
-      "css": "^(?!\\s*(-webkit-)?mask).*(linear|radial|conic)-gradient"
+      "css": "^(?!\\s*(-webkit-)?mask).*(linear|radial|conic)-gradient",
+      "allow": [
+        {
+          "file": "surfaces.css",
+          "reason": "The scrim under text on photos: a dark eased fade that keeps the text readable, never a decoration on the page.",
+          "lines": "^\\s*background: linear-gradient\\(to top,$"
+        }
+      ]
     },
     {
       "id": "periods-in-titles",

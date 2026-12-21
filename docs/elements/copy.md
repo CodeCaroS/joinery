@@ -31,6 +31,7 @@ Plain words that say a fact: no filler words that stand in for one, no stock lin
 - `effortless(ly)?`: say how many steps it takes
 - `supercharge(s|d)?`: say what gets faster, and by how much
 - `delightful`: say what people notice
+- `successfully`: say the result: "File uploaded", not "Your file has been successfully uploaded"
 - `blazing(ly)? fast`: give the number
 - `world-class`: name the comparison
 

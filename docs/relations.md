@@ -101,6 +101,7 @@ flowchart LR
     hamburger_menu{{Hamburger menu}}
     hold_to_confirm{{Hold to confirm}}
     instant_feedback{{Instant feedback}}
+    landing_page{{Landing page}}
     long_lists{{Long lists}}
     mega_menu{{Mega menu}}
     navigation_rail{{Navigation rail}}
@@ -276,6 +277,11 @@ flowchart LR
   hold_to_confirm -- alternative-to --> undo
   instant_feedback -- constrains --> progress_line
   instant_feedback -- constrains --> button
+  landing_page -- pairs-with --> one_primary_action
+  landing_page -- pairs-with --> footer
+  landing_page -- pairs-with --> table
+  landing_page -- pairs-with --> disclosure
+  landing_page -- pairs-with --> anti_patterns
   long_lists -- constrains --> button
   long_lists -- constrains --> progress_line
   mega_menu -- alternative-to --> hamburger_menu
@@ -786,6 +792,11 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [Hold to confirm](elements/hold-to-confirm.md) | alternative-to | [Undo instead of asking](elements/undo.md) | If the action can be undone, skip both and offer Undo. |
 | [Instant feedback](elements/instant-feedback.md) | constrains | [ProgressLine](elements/progress-line.md) | The line is the loading signal; no spinners. |
 | [Instant feedback](elements/instant-feedback.md) | constrains | [Button](elements/button.md) | Loading buttons keep their width and show the line. |
+| [Landing page](elements/landing-page.md) | pairs-with | [One primary action](elements/one-primary-action.md) | One primary action, repeated at the end. |
+| [Landing page](elements/landing-page.md) | pairs-with | [Footer](elements/footer.md) |  |
+| [Landing page](elements/landing-page.md) | pairs-with | [Table](elements/table.md) | Prices people compare. |
+| [Landing page](elements/landing-page.md) | pairs-with | [Disclosure](elements/disclosure.md) | Questions and answers. |
+| [Landing page](elements/landing-page.md) | pairs-with | [Anti-patterns](elements/anti-patterns.md) | Marketing pages are where the generic tells show up first. |
 | [Long lists](elements/long-lists.md) | constrains | [Button](elements/button.md) | Load more is a secondary Button that names the count: "Show 20 more". |
 | [Long lists](elements/long-lists.md) | constrains | [ProgressLine](elements/progress-line.md) | While the next page loads, a line under the list, not a spinner. |
 | [Mega menu](elements/mega-menu.md) | alternative-to | [Hamburger menu](elements/hamburger-menu.md) | Many options visible at once instead of hidden. |
@@ -811,7 +822,7 @@ Which component uses which foundation, and through how many tokens.
 | [AvatarGroup](elements/avatar-group.md) |  |  | 5 |  |  |  |  |  |  |  | 2 |  | 2 | 1 |  | 4 |
 | [Avatar](elements/avatar.md) |  |  | 2 |  |  |  |  |  |  |  | 2 |  | 2 |  |  | 4 |
 | [Badge](elements/badge.md) |  |  | 2 |  |  |  |  |  |  |  | 2 |  | 1 | 1 |  | 2 |
-| [BottomBar](elements/bottom-bar.md) |  |  | 6 |  |  | 1 |  |  |  |  | 1 |  | 2 | 3 |  | 3 |
+| [BottomBar](elements/bottom-bar.md) |  |  | 6 |  |  | 1 |  |  |  |  | 1 |  | 2 | 3 |  | 4 |
 | [BottomSheet](elements/bottom-sheet.md) |  |  | 6 |  |  |  |  |  |  | 4 | 3 |  | 2 | 6 |  | 2 |
 | [Breadcrumbs](elements/breadcrumbs.md) |  |  | 2 |  |  |  |  |  |  |  |  |  | 2 | 1 |  | 2 |
 | [Button](elements/button.md) |  |  | 4 |  |  |  |  |  |  | 4 | 1 |  | 5 | 3 |  | 3 |
@@ -856,7 +867,7 @@ Which component uses which foundation, and through how many tokens.
 | [StatusMessage](elements/status-message.md) |  |  | 2 |  |  |  |  |  |  |  | 1 |  |  | 1 |  | 3 |
 | [StatusTag](elements/status-tag.md) |  |  | 6 |  |  |  |  |  |  | 1 | 2 |  | 1 | 2 |  | 3 |
 | [Stepper](elements/stepper.md) |  |  | 3 |  |  |  |  |  |  |  | 1 |  | 1 | 2 |  | 2 |
-| [Table](elements/table.md) |  |  | 4 |  |  |  |  |  |  |  |  |  | 1 | 3 |  | 3 |
+| [Table](elements/table.md) |  |  | 4 |  |  |  |  |  |  |  |  |  | 1 | 3 |  | 4 |
 | [Tabs](elements/tabs.md) |  |  | 5 |  |  |  |  |  |  |  | 1 |  | 2 | 2 |  | 1 |
 | [TextField](elements/text-field.md) |  |  | 5 |  |  |  |  |  |  | 2 | 2 |  | 1 | 3 |  | 4 |
 | [ThemeSwitch](elements/theme-switch.md) |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |

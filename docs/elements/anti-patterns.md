@@ -18,7 +18,7 @@ What joinery deliberately does not do, after the list of 20 AI design slop indic
 | 4 | Negative letter spacing | never | Headings keep the font's own spacing. | yes, in CSS |
 | 5 | Overly detailed UI | never | Every element must change a decision or carry a state; the registry's whenNotToUse says when to leave a component out. |  |
 | 6 | Too many dividers | limited | Lines only where they are the only separation (between Disclosure items, between list rows). Groups are separated by space from the scale, not by lines. |  |
-| 7 | Many color shades and opacity steps | limited | Colors come only from tokens. color-mix is allowed in the places listed here, each mixing one token with transparent. Allowed in: `components/hold-button.css` (the hold fill is a light error tint behind the label); `components/dialog.css` (the backdrop derives from paper); `components/undo-toast.css` (shadow from ink, hover tint from paper on the dark box). | yes, in CSS |
+| 7 | Many color shades and opacity steps | limited | Colors come only from tokens. color-mix is allowed in the places listed here, each mixing one token with transparent. Allowed in: `components/hold-button.css` (the hold fill is a light error tint behind the label); `components/dialog.css` (the backdrop derives from paper); `components/undo-toast.css` (shadow from ink, hover tint from paper on the dark box); `surfaces.css` (The eased steps of the scrim under text on photos: one token mixed with transparent.). | yes, in CSS |
 | 8 | Containers with borders | limited | Content sits on the page, not in boxes. Borders only where they mark a control's edge (fields, segmented control, buttons) or a layer above the page (Dialog). |  |
 | 9 | Overly detailed charts | never | Charts show the one comparison that matters (see StatTile); no decoration, gridlines only where values are read. |  |
 | 10 | Verbose, redundant text | never | Labels name the action; hints say one thing. Docs and examples follow the same rule. |  |
@@ -30,7 +30,7 @@ What joinery deliberately does not do, after the list of 20 AI design slop indic
 | 16 | Squircles (heavily rounded corners) | never | Radii only from the radius tokens (3, 6, 8 px) or derived from them for concentric corners; round is for dots and thin lines. | yes, in CSS |
 | 17 | Too many monospace fonts | never | No monospace in the interface; code only where code is shown. Allowed in: `components/code-block.css` (CodeBlock is where code is shown). | yes, in CSS |
 | 18 | ALL CAPS subtitles | never | Words keep their case. StatusTag used to be uppercase and is now in normal case. | yes, in CSS |
-| 19 | Gradient backgrounds | never | Flat paper; the only colored areas are the marker and accents with meaning. | yes, in CSS |
+| 19 | Gradient backgrounds | never | Flat paper; the only colored areas are the marker and accents with meaning. Allowed in: `surfaces.css` (The scrim under text on photos: a dark eased fade that keeps the text readable, never a decoration on the page.). | yes, in CSS |
 | 20 | Periods at the end of titles | never | Titles, labels and summaries end without a period; the registry check tests every example's headings, labels and summaries. | yes, in examples |
 
 ## Rules
@@ -44,6 +44,7 @@ What joinery deliberately does not do, after the list of 20 AI design slop indic
 - constrains [StatTile](stat-tile.md): No box: tiles are set apart by space; the flag is a line under the tile.
 - constrains [Disclosure](disclosure.md): Its lines are the only separation between items, so they stay.
 - constrains [Dialog](dialog.md): Keeps its border: it is a layer above the page.
+- pairs with [Landing page](landing-page.md): Marketing pages are where the generic tells show up first.
 
 ## Sources
 

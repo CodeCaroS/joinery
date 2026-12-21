@@ -40,6 +40,8 @@
   --jn-focus-width: 3px;
   --jn-focus-offset: 2px;
   --jn-shadow-raised: 0 16px 48px 0 #0000002e;
+  --jn-photo-scrim: #000000;
+  --jn-photo-text: #ffffff;
   --jn-opacity-disabled: 0.45;
   --jn-motion-fast: 120ms;
   --jn-motion-slow: 400ms;

@@ -25,4 +25,9 @@
 .jn-bar__icon { width: var(--jn-icon-size); height: var(--jn-icon-size); display: grid; place-items: center; font-size: var(--jn-text-m); }
 .jn-bar__label { overflow-wrap: anywhere; }
 /* Focus Not Obscured (WCAG 2.4.11): the page scrolls a focused element above the bar, not under it. */
-:root:has(.jn-bar) { scroll-padding-block-end: calc(var(--jn-size-target) + var(--jn-space-2) + env(safe-area-inset-bottom, 0px)); }
+:root:has(.jn-bar:not([hidden])) {
+  /* The bar's height from its parts (top border, padding, icon at 1.25em of the medium text, gap, one line of
+     label), for toasts and other fixed things at the bottom to stay above it. */
+  --jn-bar-room: calc(1px + max(var(--jn-size-target), var(--jn-space-2) * 2 + var(--jn-text-m) * 1.25 + var(--jn-space-1) + var(--jn-text-s) * var(--jn-leading-body)));
+  scroll-padding-block-end: calc(var(--jn-bar-room) + env(safe-area-inset-bottom, 0px));
+}

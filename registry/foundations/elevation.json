@@ -4,7 +4,8 @@
   "name": "Elevation and surfaces",
   "summary": "Two levels: paper for the page, raised for what floats above it (Dialog, BottomSheet, CommandMenu). In light mode a shadow lifts the raised surface; in dark mode it is lighter instead. Edges are semi-transparent, nested corners concentric, and scroll areas fade only where there is more.",
   "tokenGroups": [
-    "shadow"
+    "shadow",
+    "photo"
   ],
   "css": [
     "surfaces.css"
@@ -46,6 +47,13 @@
       "sources": [
         "mdn-mask-image",
         "mdn-scroll-timeline"
+      ]
+    },
+    {
+      "text": "Text on a photo sits in .jn-scrim__text: a floor of 74 % black behind the text (4.5:1 and more for white text even on a white photo) that grows with the text, and above it a fade with eased stops, so it has no visible edge. The colors are tokens of their own (--jn-photo-scrim, --jn-photo-text), the same in every theme. It is the one gradient joinery ships.",
+      "sources": [
+        "csstricks-easing-gradients",
+        "wcag-contrast"
       ]
     }
   ],

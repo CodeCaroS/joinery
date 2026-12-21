@@ -38,6 +38,7 @@
         { "word": "effortless(ly)?", "instead": "say how many steps it takes" },
         { "word": "supercharge(s|d)?", "instead": "say what gets faster, and by how much" },
         { "word": "delightful", "instead": "say what people notice" },
+        { "word": "successfully", "instead": "say the result: \"File uploaded\", not \"Your file has been successfully uploaded\"" },
         { "word": "blazing(ly)? fast", "instead": "give the number" },
         { "word": "world-class", "instead": "name the comparison" }
       ]

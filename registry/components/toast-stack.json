@@ -141,5 +141,11 @@
       },
       "html": "<div class=\"jn-toast jn-toast--plain jn-toasts\" role=\"status\" aria-atomic=\"false\" aria-relevant=\"additions\" data-duration=\"4000\" data-max=\"3\"><div class=\"jn-toast__box\" data-id=\"a\"><p class=\"jn-toast__message\">Moved to archive</p></div><div class=\"jn-toast__box\" data-id=\"b\"><p class=\"jn-toast__message\">Moved to archive</p></div><div class=\"jn-toast__box\" data-id=\"c\"><p class=\"jn-toast__message\">Moved to archive</p></div><div class=\"jn-toast__box\" data-id=\"d\" hidden=\"\"><p class=\"jn-toast__message\">Moved to archive</p></div></div>"
     }
+  ],
+  "cssVars": [
+    {
+      "name": "bar-room",
+      "description": "Read, not set: a BottomBar on the page sets it to its height, and the toast rises by that much (0 without a bar)."
+    }
   ]
 }

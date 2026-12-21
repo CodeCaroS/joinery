@@ -1,7 +1,7 @@
 ---
 version: "alpha"
 name: "joinery pencil"
-description: "joinery 0.44.0, theme pencil: Graphite on white and the salmon red of a carpenter's pencil mark, the mark on the workpiece that joinery is named after. Rounded system font where there is one."
+description: "joinery 0.45.0, theme pencil: Graphite on white and the salmon red of a carpenter's pencil mark, the mark on the workpiece that joinery is named after. Rounded system font where there is one."
 colors:
   primary: "#24262b"
   tertiary: "#ffc9bd"
@@ -156,6 +156,7 @@ Neutral paper and ink carry almost everything. The marker (#ffc9bd) is the highl
 - Light and dark come from light-dark() and color-scheme, so one token holds both values.
 - Dark paper is a dark grey or a deep tint of the brand color (plain #121212, csv a navy near-black), never pure black; only the contrast theme uses black on purpose. Checked by tests/contrast.test.js.
 - Disabled looks the same everywhere: --jn-opacity-disabled, a not-allowed cursor, no hover, and GrayText in forced colors. Read-only fields stay fully readable on the soft surface.
+- A rule of thumb for a theme, often given as 60/30/10: most of a screen is paper (the page), some is soft and raised (cards, sections, sheets), and a small part is accent (the one primary action, the current item, progress, a chosen day). The accent is a budget: if much is accent, nothing stands out. Every component keeps the accent on small parts; no automatic check counts the share on a page, because only the page knows its area, so review it by eye.
 
 ## Typography
 
@@ -174,6 +175,7 @@ One family: `ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI",
 - Running text in .jn-prose: about 65 characters per line (max-inline-size: 65ch), under the 80 of WCAG 1.4.8, unitless line height of 1.55.
 - Headings use text-wrap: balance (Chromium balances up to 6 lines, Firefox up to 10), paragraphs text-wrap: pretty against a lone last word.
 - Numbers that are compared or that count use tabular figures (font-variant-numeric: tabular-nums): StatTile, Pagination, LoadMore, .jn-kbd. Not in running text.
+- A rule of thumb, not a law: a screen gets by with about three type sizes, and a component uses at most three of the scale's four. Before adding a size, make the step with weight, color, space or position; size, weight, line height and width are tuned together, so changing one usually means adjusting the others. tests/registry.test.js counts the sizes per component.
 
 ## Layout
 
@@ -210,6 +212,7 @@ Two levels: paper for the page, raised for what floats above it (Dialog, BottomS
 - Raised surfaces have a semi-transparent edge (--jn-color-edge) instead of a solid line, with background-clip: padding-box so their own background does not show through it.
 - Nested corners are concentric: inner radius = outer radius minus the gap (and border), never below 0. CommandMenu's options: 8px dialog radius minus 8px list padding = square. Where the gap is larger than the outer radius, the inner element keeps its own radius (own reading: its corner no longer reads as nested).
 - Scroll areas fade at an edge only where there is more to scroll: .jn-scroll-fade uses mask-image with stops moved by a scroll-driven animation. A list that fits shows no fade, and browsers without scroll timelines show none either.
+- Text on a photo sits in .jn-scrim__text: a floor of 74 % black behind the text (4.5:1 and more for white text even on a white photo) that grows with the text, and above it a fade with eased stops, so it has no visible edge. The colors are tokens of their own (--jn-photo-scrim, --jn-photo-text), the same in every theme. It is the one gradient joinery ships.
 
 ## Shapes
 
@@ -306,7 +309,7 @@ Use these instead of writing your own. Each has the same props in React, Vue, Sv
 - **StatusMessage**: A line next to what it is about, announced when its text changes: a result, or an error that needs action. Use: Results of an action on this page ("Saved 3 videos"), and errors that need action, next to their cause. Not: A field's own error (TextField error), a confirmation the user may miss without harm away from the action (Toast), or progress (ProgressLine).
 - **StatusTag**: A short state word in a thin frame: queued, running, failed, done. Use: Next to an item whose state changes: a job, an upload, a build. Not: For categories or tags that never change: plain text is enough.
 - **Stepper**: The steps of a wizard and where you are: a count line in words, then the steps in order, done ones checked, the current one marked. Use: Rare or first-time flows with a fixed order where later steps depend on earlier ones: setup, checkout, configuration. Not: Tasks people repeat often (offer one form or a shortcut), sections that can be filled in any order (use Disclosure), or a position in a hierarchy (use Breadcrumbs).
-- **Table**: A real table for data people compare across rows: caption, header cells with scope, numbers right-aligned in tabular figures, optional sorting from the header, and a scrolling region on narrow screens. Use: Data with the same fields per row that people scan, compare or sort: files, orders, prices, results. Not: Layout, or items with one main line each (use ListRow); on a phone with more than about four columns, consider a list of cards instead.
+- **Table**: A real table for data people compare across rows: caption, header cells with scope, numbers right-aligned in tabular figures, optional sorting from the header, and a scrolling region on narrow screens. Use: Data with the same fields per row that people scan, compare or sort: files, orders, prices, results. Not: Layout, or items with one main line each (use ListRow). On a phone with more than about four columns, set stack so rows become cards; stacked rows can no longer be compared down a column, so keep the sideways scroll when comparing is the point.
 - **Tabs**: Panels of one page under a row of tabs; one panel is shown, the others wait in place. Use: Two to about six views of related content on one page that people switch between and rarely need side by side: profile, security and billing settings; code in three languages. Not: Steps in a flow (Stepper), filtering one list (FilterChips or SegmentedControl), navigating to other pages (links with aria-current, NavRail or AppBar), or content people compare at once (show it together). A single section that opens and closes: Disclosure.
 - **TextField**: A labelled input or textarea with an optional hint and error below. Use: Any free text entry. Not: Choosing from known values (segmented control, select, radios).
 - **ThemeSwitch**: Light, dark or the system's setting, and the theme: applied to the page at once and remembered. Use: Once per product, in the settings or the footer, wherever someone looks for how the app looks. Not: Per screen or per section. Color mode is a setting of the whole app, not of a view.
@@ -331,6 +334,7 @@ How components are combined and when a technique fits; these are guidance, not c
 - **Hamburger menu**: Main navigation hidden behind a three-line icon. It saves space and costs discoverability: hidden navigation is used far less than visible navigation. joinery has no hamburger button; it shows the top destinations and keeps only the rest in a Drawer.
 - **Hold to confirm**: A consequential action fires only after the control has been held for one to two seconds, with visible progress; letting go early cancels. Less disruptive than a confirmation dialog, but it costs every user a wait every time.
 - **Instant feedback**: The interface reacts at once: keep showing the last known content, replace it when the new one arrives, and show work with a thin line rather than a spinner.
+- **Landing page**: The sections a product page needs, built from joinery's components: a hero with one primary action, what it does, prices, questions, a closing call to action and the footer.
 - **Long lists**: Showing more items than fit: numbered pages, a load-more button or infinite scroll. Each fits a different job.
 - **Mega menu**: A large, two-dimensional dropdown that shows many grouped options at once, for sites with many sections. joinery documents the rules; it has no component yet.
 - **Navigation rail**: Top-level navigation as a narrow column at the edge with three to seven destinations: the large-screen counterpart of the bottom bar on phones.

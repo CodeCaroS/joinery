@@ -165,6 +165,10 @@ Feature: Toast
 | `--jn-focus-width` | `3px` |
 | `--jn-space-2` | `8px` |
 
+Component variables (set by the component, not tokens):
+
+- `--jn-bar-room`: Read, not set: a BottomBar on the page sets it to its height, and the toast rises by that much (0 without a bar).
+
 ## Sources
 
 - <a id="source-wcag-status-messages"></a>**wcag-status-messages** (standard): [WCAG 2.2, 4.1.3 Status Messages (AA)](https://www.w3.org/TR/WCAG22/#status-messages)

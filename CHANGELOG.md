@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.45.0
+
+Toasts above the bottom bar, type and color budgets, a landing page pattern and table density (closes #128, #137, #150, #151, #152).
+
+Breaking, and how to move:
+
+- `.jn-root a` became `.jn-root :where(a)`: the page-wide link style no longer outweighs a component's own class, so a link with `jn-button` now looks like a button, and the links of NavRail, BottomBar, AppBar, Breadcrumbs and Drawer show their own quiet color for items that are not current (the ErrorSummary's underline is now in the error color), as their CSS always said. Your own link rules win more easily too; if one relied on losing, give it a class.
+- `ul` and `ol` with `jn-stack`, `jn-cluster` or `jn-grid` lose their bullets and indent. Keep `role="list"` on them, as Safari drops the list role without bullets.
+
+- Toasts rise above a BottomBar: the bar sets `--jn-bar-room` on the page, and UndoToast, Toast and ToastStack add it to their distance from the bottom. The focus scroll padding uses the same height.
+- One primary action pattern: at most one floating action button, and toasts never over a bottom bar or floating action. Copy check: "successfully" (write the result instead).
+- Card: a rule that pictures are cropped (`object-fit: cover` in a box with a fixed ratio), never stretched.
+- Typography: about three type sizes per screen, as a rule of thumb; a test keeps every component at three sizes or fewer.
+- Elevation: `.jn-scrim` and `.jn-scrim__text` for text on photos, a dark fade with eased stops (example in START.md).
+- Color: the 60/30/10 split as a rule of thumb for themes: the accent is a budget. No automatic check, as only the page knows its area.
+- Landing page: a new pattern for product pages (hero with one primary action, features, prices as a Table, questions as Disclosures, closing action, footer), with an example page in every theme. Pattern examples get previews on the docs site, and the copy, period and HTML checks now run over them too.
+- Table: `density` ("compact", "default", "comfortable") changes the cell padding; `stack` shows each row as a card below 40rem of the table's width, with explicit table roles so screen readers keep the column names.
+
 ## 0.44.0
 
 Icons, an agent bridge, a year of days and a calendar (closes #135, #149, #161, #162; refs #154).

@@ -26,6 +26,7 @@ Font sizes the CSS uses: **4** (`--jn-text-s`, `--jn-text-m`, `--jn-text-l`, `--
 - Running text in .jn-prose: about 65 characters per line (max-inline-size: 65ch), under the 80 of WCAG 1.4.8, unitless line height of 1.55. ([wcag-visual-presentation](#source-wcag-visual-presentation))
 - Headings use text-wrap: balance (Chromium balances up to 6 lines, Firefox up to 10), paragraphs text-wrap: pretty against a lone last word. ([mdn-text-wrap-style](#source-mdn-text-wrap-style))
 - Numbers that are compared or that count use tabular figures (font-variant-numeric: tabular-nums): StatTile, Pagination, LoadMore, .jn-kbd. Not in running text. ([mdn-font-variant-numeric](#source-mdn-font-variant-numeric), [unsaid-ui](#source-unsaid-ui))
+- A rule of thumb, not a law: a screen gets by with about three type sizes, and a component uses at most three of the scale's four. Before adding a size, make the step with weight, color, space or position; size, weight, line height and width are tuned together, so changing one usually means adjusting the others. tests/registry.test.js counts the sizes per component. (*no source: own assessment*)
 
 ## Relations
 

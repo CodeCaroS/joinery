@@ -18,6 +18,7 @@ The area at the bottom of every page: a second chance for people who did not fin
 - pairs with [ConsentBanner](consent-banner.md): The footer link reopens the choice.
 - pairs with [Long lists](long-lists.md): Infinite scroll needs a footer elsewhere; LoadMore keeps it reachable.
 - pairs with [LoadMore](load-more.md)
+- pairs with [Landing page](landing-page.md)
 - pairs with [Mega menu](mega-menu.md): The footer's doormat repeats the menu's groups.
 
 ## Sources
