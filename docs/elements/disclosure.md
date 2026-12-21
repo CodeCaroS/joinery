@@ -2,7 +2,7 @@
 
 # Disclosure
 
-Component · stable · id `disclosure`
+Component · [stable](../README.md#status) · id `disclosure`
 
 Native details and summary: a heading that opens the content below it.
 
@@ -13,6 +13,20 @@ Secondary content most people don't need first: settings, explanations, raw outp
 ## When not to use
 
 Content everyone needs; hiding it only adds a click.
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Open
+
+```json
+{"props":{"summary":"What is read","open":true},"text":"Speech and on-screen text."}
+```
+
+```html
+<details class="jn-disclosure" open><summary class="jn-disclosure__summary">What is read</summary><div class="jn-disclosure__body">Speech and on-screen text.</div></details>
+```
 
 ## Import
 
@@ -26,14 +40,6 @@ Content everyone needs; hiding it only adds a click.
 
 Source files: [react](../../packages/react/src/Disclosure.jsx), [vue](../../packages/vue/src/Disclosure.vue), [svelte](../../packages/svelte/src/Disclosure.svelte), [components/disclosure.css](../../packages/core/css/components/disclosure.css).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-disclosure` | <details>. The name attribute groups them into an accordion where only one is open. |
-| `.jn-disclosure__summary` | <summary> with a chevron that turns. |
-| `.jn-disclosure__body` | The content. |
-
 ## Props
 
 | Name | Type | Default | Description |
@@ -41,6 +47,8 @@ Source files: [react](../../packages/react/src/Disclosure.jsx), [vue](../../pack
 | summary | `string` |  | The always visible heading. |
 | open | `boolean` | `false` | Starts open. Svelte: bind:open. |
 | name | `string` |  | Same name on several = exclusive accordion. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-disclosure`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
@@ -64,32 +72,6 @@ Source files: [react](../../packages/react/src/Disclosure.jsx), [vue](../../pack
 - Accordions suit long pages where people need only a few sections: FAQs, product details, long content on phones. Not when most people read nearly everything, for little content, or for deep hierarchies (use tabs or a local navigation). ([nng-accordions](#source-nng-accordions))
 - The summary says exactly what the panel holds; it looks expandable (a caret or plus). ([nng-accordions](#source-nng-accordions))
 - Allow several panels open at once by default; the exclusive name accordion is for steps where only one makes sense. Offer expand all and collapse all on long lists. Never hide something essential in a closed panel. ([nng-accordions](#source-nng-accordions))
-
-## Relations
-
-- is constrained by [Anti-patterns](anti-patterns.md): Its lines are the only separation between items, so they stay.
-- is constrained by [Keyboard and access](keyboard.md): The summary is focusable; Enter and Space open and close it.
-- is an alternative to [Stepper](stepper.md): Disclosure sections when the order is free.
-- is an alternative to [Tabs](tabs.md): Disclosure shows or hides one section in the flow; Tabs show one of several panels in the same place.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-line`
-- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-border`
-- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`
-- uses foundation [Typography](typography.md) via `--jn-weight-bold`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2b2b2b, pencil #e1e2e5 / #33363c |
-| `--jn-space-2` | `8px` |
-| `--jn-size-target` | `44px` |
-| `--jn-weight-bold` | `700` |
-| `--jn-size-border` | `2px` |
-| `--jn-motion-fast` | `120ms` |
-| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
-| `--jn-space-3` | `16px` |
 
 ## Behavior
 
@@ -119,19 +101,39 @@ Feature: Disclosure
     Then the disclosure "What is read" is open
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- is constrained by [Anti-patterns](anti-patterns.md): Its lines are the only separation between items, so they stay.
+- is constrained by [Keyboard and access](keyboard.md): The summary is focusable; Enter and Space open and close it.
+- is an alternative to [Stepper](stepper.md): Disclosure sections when the order is free.
+- is an alternative to [Tabs](tabs.md): Disclosure shows or hides one section in the flow; Tabs show one of several panels in the same place.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-line`
+- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-border`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`
+- uses foundation [Typography](typography.md) via `--jn-weight-bold`
 
-### Open
+## Anatomy
 
-```json
-{"props":{"summary":"What is read","open":true},"text":"Speech and on-screen text."}
-```
+| Part | Role |
+|---|---|
+| `.jn-disclosure` | <details>. The name attribute groups them into an accordion where only one is open. |
+| `.jn-disclosure__summary` | <summary> with a chevron that turns. |
+| `.jn-disclosure__body` | The content. |
 
-```html
-<details class="jn-disclosure" open><summary class="jn-disclosure__summary">What is read</summary><div class="jn-disclosure__body">Speech and on-screen text.</div></details>
-```
+## Tokens
+
+| Token | Value |
+|---|---|
+| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2b2b2b, pencil #e1e2e5 / #33363c |
+| `--jn-space-2` | `8px` |
+| `--jn-size-target` | `44px` |
+| `--jn-weight-bold` | `700` |
+| `--jn-size-border` | `2px` |
+| `--jn-motion-fast` | `120ms` |
+| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
+| `--jn-space-3` | `16px` |
 
 ## Sources
 

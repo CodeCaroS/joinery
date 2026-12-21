@@ -1,7 +1,7 @@
 // Generates docs/ from the registry, the tokens and the CSS. Never edit docs/ by hand: change
 // registry/*.json, tokens/tokens.json or the CSS and run `npm run docs`.
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
-import { loadRegistry, FRAMEWORKS, CSS_DIR, exists, read_, STATE_MEANING } from "./registry-lib.mjs";
+import { loadRegistry, FRAMEWORKS, CSS_DIR, exists, read_, STATE_MEANING, STATUS_MEANING } from "./registry-lib.mjs";
 import { groupDescriptions, loadTokens, loadThemes } from "./tokens-lib.mjs";
 import { designMd } from "./design-md.mjs";
 import { dtcg } from "./dtcg.mjs";
@@ -37,10 +37,11 @@ function fontSizesUsed() {
   return [...used].sort((a, b) => tokens.findIndex(t => t.name === a) - tokens.findIndex(t => t.name === b));
 }
 
-// One page per element.
+// One page per element. Usage first (summary, when to use, examples, import, props, events, state), then
+// accessibility, rules and behavior, then relations and the reference: anatomy, tokens, sources.
 for (const el of elements) {
   const L = [];
-  L.push(`# ${el.name}`, "", `${KIND_LABEL[el.kind]}${el.status ? ` · ${el.status}` : ""} · id \`${el.id}\``, "", el.summary, "");
+  L.push(`# ${el.name}`, "", `${KIND_LABEL[el.kind]}${el.status ? ` · [${el.status}](../README.md#status)` : ""} · id \`${el.id}\``, "", el.summary, "");
   if (el.id === "typography") {
     const scale = tokens.filter(t => t.group === "text").map(t => t.name);
     const used = fontSizesUsed();
@@ -48,6 +49,13 @@ for (const el of elements) {
   }
   if (el.whenToUse) L.push("## When to use", "", el.whenToUse, "");
   if (el.whenNotToUse) L.push("## When not to use", "", el.whenNotToUse, "");
+
+  if (el.examples?.length) {
+    L.push("## Examples", "", "Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.", "");
+    for (const ex of el.examples) {
+      L.push(`### ${ex.name}`, "", "```json", JSON.stringify({ props: ex.props, ...(ex.text ? { text: ex.text } : {}) }), "```", "", "```html", ex.html, "```", "");
+    }
+  }
 
   if (el.kind === "component") {
     L.push("## Import", "", "| Framework | Import |", "|---|---|");
@@ -58,11 +66,11 @@ for (const el of elements) {
     L.push(`| CSS | ${el.css.map(f => `\`@codecaros/joinery-core/css/${f}\``).join(", ")} (or all of \`@codecaros/joinery-core/joinery.css\`) |`, "");
     L.push("Source files: " + Object.entries(FRAMEWORKS).map(([fw, { dir, ext }]) => `[${fw}](../../${dir}${el.name}${ext})`).join(", ")
       + ", " + el.css.map(f => `[${f}](../../${CSS_DIR}${f})`).join(", ") + (el.behavior ? `, [behavior](../../${el.behavior})` : "") + ".", "");
-
     if (el.parent) L.push(`Sits inside a \`<${el.parent}>\` (the component renders the item, the page the list).`, "");
-    L.push("## Anatomy", "", "| Part | Role |", "|---|---|", ...el.anatomy.map(a => `| \`.${a.part}\` | ${a.role} |`), "");
+
     L.push("## Props", "", "| Name | Type | Default | Description |", "|---|---|---|---|",
       ...el.props.map(p => `| ${p.name} | \`${p.type}\` | ${p.default ? `\`${p.default}\`` : ""} | ${p.description} |`), "");
+    L.push(`Other attributes (\`aria-*\`, \`data-*\` and native ones such as \`required\`) go to \`.${el.attributes}\`. React and Svelte take \`className\` / \`class\`, Vue \`class\` and Jinja \`class_\` on the root.`, "");
     if (el.events?.length) L.push("## Events", "", ...el.events.map(e => `- **${e.name}**: ${e.description}`), "");
     if (el.state) L.push("## State", "", `\`${el.state}\`: ${STATE_MEANING[el.state]}`, "");
     if (el.states?.length) L.push("## States", "", el.states.map(s => `\`${s}\``).join(", "), "");
@@ -77,6 +85,12 @@ for (const el of elements) {
 
   if (el.rules?.length) L.push("## Rules", "", ...el.rules.map(r => `- ${r.text} (${src(r.sources)})`), "");
 
+  const featurePath = `registry/components/${el.id}.feature`;
+  if (el.kind === "component" && exists(featurePath)) {
+    L.push("## Behavior", "", `Written in Gherkin in [${el.id}.feature](../../${featurePath}). \`tests/behavior\` runs every scenario in a real browser against the React, Vue and Svelte component, and against the Jinja HTML wired by \`behaviors/enhance.js\`.`, "",
+      "```gherkin", read_(featurePath).trimEnd(), "```", "");
+  }
+
   const mine = edges.filter(e => e.from === el.id && !["uses-foundation", "used-by"].includes(e.type));
   const foundations = edges.filter(e => e.from === el.id && e.type === "uses-foundation");
   const usedBy = edges.filter(e => e.from === el.id && e.type === "used-by");
@@ -88,6 +102,8 @@ for (const el of elements) {
     L.push("");
   }
 
+  if (el.kind === "component") L.push("## Anatomy", "", "| Part | Role |", "|---|---|", ...el.anatomy.map(a => `| \`.${a.part}\` | ${a.role} |`), "");
+
   if (el._tokens.length || el.cssVars?.length) {
     L.push("## Tokens", "");
     if (el._tokens.length) L.push("| Token | Value |", "|---|---|", ...el._tokens.map(n => {
@@ -95,19 +111,6 @@ for (const el of elements) {
       return `| \`--jn-${n}\` | ${t.themes ? themes.map(th => `${th.name} ${t.themes[th.name].join(" / ")}`).join(", ") : `\`${t.value}\``} |`;
     }), "");
     if (el.cssVars?.length) L.push("Component variables (set by the component, not tokens):", "", ...el.cssVars.map(v => `- \`--jn-${v.name}\`: ${v.description}`), "");
-  }
-
-  const featurePath = `registry/components/${el.id}.feature`;
-  if (el.kind === "component" && exists(featurePath)) {
-    L.push("## Behavior", "", `Written in Gherkin in [${el.id}.feature](../../${featurePath}). \`tests/behavior\` runs every scenario in a real browser against the React, Vue and Svelte component, and against the Jinja HTML wired by \`behaviors/enhance.js\`.`, "",
-      "```gherkin", read_(featurePath).trimEnd(), "```", "");
-  }
-
-  if (el.examples?.length) {
-    L.push("## Examples", "", "Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.", "");
-    for (const ex of el.examples) {
-      L.push(`### ${ex.name}`, "", "```json", JSON.stringify({ props: ex.props, ...(ex.text ? { text: ex.text } : {}) }), "```", "", "```html", ex.html, "```", "");
-    }
   }
 
   const cited = [...new Set((el.rules ?? []).flatMap(r => r.sources ?? []))];
@@ -172,6 +175,7 @@ for (const kind of ["foundation", "component", "pattern"]) {
   I.push(`## ${KIND_LABEL[kind]}s`, "", "| Element | Summary |", "|---|---|",
     ...elements.filter(e => e.kind === kind).map(e => `| ${link(e.id, "root")}${e.status === "planned" ? " (planned)" : ""} | ${e.summary} |`), "");
 }
+I.push("## Status", "", ...Object.entries(STATUS_MEANING).map(([k, v]) => `- **${k}**: ${v}.`), "");
 I.push("## Sources", "", "Kinds: **standard** and **docs** are primary sources; **article** is a practitioner's article or a summary of other sources; **product** is our own shipped work; **lead** is a short video or image that pointed at an idea and was not verified.", "",
   "| Id | Kind | Source |", "|---|---|---|", ...Object.entries(sources).map(([id, s]) => `| ${id} | ${s.kind} | ${s.url ? `[${s.title}](${s.url})` : s.title} |`), "");
 writeFileSync(new URL("README.md", out), header + I.join("\n"));

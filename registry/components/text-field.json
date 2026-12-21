@@ -33,6 +33,7 @@
       "role": "Error text, linked with aria-describedby; the control gets aria-invalid."
     }
   ],
+  "attributes": "jn-field__control",
   "props": [
     {
       "name": "id",

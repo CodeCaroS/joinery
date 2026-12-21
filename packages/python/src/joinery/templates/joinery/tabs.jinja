@@ -2,9 +2,9 @@
     label names the tab list. tabs: [{value, label, content}]; content is the panel's text; panel, a macro
     that takes the tab, renders richer content. value is the selected tab
     (the first by default). activation "automatic" or "manual" is read by joinery.js. Every panel stays in
-    the page, hidden when not selected. -#}
+    the page, hidden when not selected. Tab values become part of ids: keep them id-safe. -#}
 {%- macro Tabs(id, label, tabs, value=none, activation="automatic", panel=none, class_=none) -%}
-{%- set selected = value if value is not none else (tabs[0].value if tabs else none) -%}
+{%- set selected = value if value in (tabs | map(attribute="value") | list) else (tabs[0].value if tabs else none) -%}
 <div{{ jn_attrs(kwargs, {"class": jn_cx("jn-tabs", class_), "data-activation": "manual" if activation == "manual" else none}) }}>
 <div class="jn-tabs__list" role="tablist" aria-label="{{ label }}">
 {%- for tab in tabs -%}

@@ -33,6 +33,7 @@
       "role": "The values in words (\"20 € to 80 €\"); hidden from screen readers, which hear each thumb's own value."
     }
   ],
+  "attributes": "jn-range",
   "props": [
     {
       "name": "label",

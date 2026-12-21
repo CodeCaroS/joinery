@@ -33,6 +33,7 @@
       "role": "Optional error, referenced by aria-describedby; sets aria-invalid."
     }
   ],
+  "attributes": "jn-select",
   "props": [
     {
       "name": "id",

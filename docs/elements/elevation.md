@@ -12,13 +12,13 @@ Two levels: paper for the page, raised for what floats above it (Dialog, BottomS
 
 | # | Check | Status | Why | Checked |
 |---|---|---|---|---|
-| 1 | Shadows that are not the elevation token | never | box-shadow is var(--jn-shadow-*), none, or an inset line that marks the current item. Heavy or stacked shadows make a surface look cheap. | yes, in CSS |
+| 1 | Shadows that are not the elevation token | never | box-shadow is var(--jn-shadow-*), none, or an inset line without blur in a token color that marks the current item. No text-shadow or drop-shadow. Heavy or stacked shadows make a surface look cheap. | yes, in CSS |
 
 ## Rules
 
 - Higher is lighter in dark mode: raised is paper with a white overlay of about 12 % (#2e2e2e on #121212), because shadows barely show on dark ground. The shadow stays as an extra. ([material-dark-theme](#source-material-dark-theme), [atlassian-elevation](#source-atlassian-elevation))
 - Two levels are enough for now: paper and raised (--jn-color-raised). soft is recessed, not raised. A new level needs a component that sits on a raised surface and must stand out from it. ([atlassian-elevation](#source-atlassian-elevation))
-- One shadow token, --jn-shadow-raised, for every raised surface that casts one. It is never stacked or made heavier for emphasis, and there are at most two shadow strengths. ([atlassian-elevation](#source-atlassian-elevation))
+- One shadow token, --jn-shadow-raised, for every raised surface that casts one, never stacked or made heavier for emphasis. At most two shadow strengths (own assessment: joinery has two levels, paper and raised). (*no source: own assessment*)
 - Raised surfaces have a semi-transparent edge (--jn-color-edge) instead of a solid line, with background-clip: padding-box so their own background does not show through it. ([hobday-alpha-border](#source-hobday-alpha-border), [mdn-background-clip](#source-mdn-background-clip))
 - Nested corners are concentric: inner radius = outer radius minus the gap (and border), never below 0. CommandMenu's options: 8px dialog radius minus 8px list padding = square. Where the gap is larger than the outer radius, the inner element keeps its own radius (own reading: its corner no longer reads as nested). ([cloudfour-nested-radius](#source-cloudfour-nested-radius), [krehel-concentric](#source-krehel-concentric))
 - Scroll areas fade at an edge only where there is more to scroll: .jn-scroll-fade uses mask-image with stops moved by a scroll-driven animation. A list that fits shows no fade, and browsers without scroll timelines show none either. ([mdn-mask-image](#source-mdn-mask-image), [mdn-scroll-timeline](#source-mdn-scroll-timeline))

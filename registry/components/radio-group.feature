@@ -44,3 +44,12 @@ Feature: RadioGroup
       """
     Then the group "How should we contact you?" is described by "Only for this order. Choose how we should contact you."
     And the radio "E-mail" is not checked
+
+  Scenario: A required group marks every radio as required
+    Given the RadioGroup with:
+      """
+      { "props": { "id": "plan", "label": "Plan", "required": true,
+                   "options": [ { "value": "free", "label": "Free" }, { "value": "pro", "label": "Pro" } ] } }
+      """
+    Then the radio "Free" has "required" set to ""
+    And the radio "Pro" has "required" set to ""

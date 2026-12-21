@@ -9,6 +9,7 @@ const props = defineProps({
   options: { type: Array, required: true },
   hint: String,
   error: String,
+  required: Boolean,
   modelValue: { type: String, default: undefined },
 });
 const emit = defineEmits(["update:modelValue"]);
@@ -23,7 +24,7 @@ const optionId = i => (i === 0 ? props.id : `${props.id}-${props.options[i].valu
     <p v-if="hint" class="jn-radios__hint" :id="`${id}-hint`">{{ hint }}</p>
     <p v-if="error" class="jn-radios__error" :id="`${id}-error`">{{ error }}</p>
     <div v-for="(o, i) in options" :key="o.value" class="jn-radios__option">
-      <input type="radio" class="jn-radios__input" :id="optionId(i)" :name="id" :value="o.value"
+      <input type="radio" class="jn-radios__input" :id="optionId(i)" :name="id" :value="o.value" :required="required || undefined"
         :checked="o.value === modelValue" @change="emit('update:modelValue', o.value)" />
       <label class="jn-radios__label" :for="optionId(i)">{{ o.label }}</label>
     </div>

@@ -2,7 +2,7 @@
 
 # ActiveFilters
 
-Component · stable · id `active-filters`
+Component · [stable](../README.md#status) · id `active-filters`
 
 What narrows the list right now: one input chip per filter with its own remove button, and "Clear filters".
 
@@ -13,6 +13,20 @@ Above a filtered list, when filters come from several controls or from the URL a
 ## When not to use
 
 A single filter that is visible in its own control already.
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Two filters
+
+```json
+{"props":{"id":"active","items":[{"id":"css","label":"CSS"},{"id":"unread","label":"Not read"}]}}
+```
+
+```html
+<div class="jn-active-filters" role="group" aria-labelledby="active-label"><span class="jn-chips__label" id="active-label">Active filters</span><ul class="jn-chips__list"><li><span class="jn-chip jn-chip--input"><span class="jn-chip__label">CSS</span><button type="button" class="jn-chip__remove" aria-label="Remove CSS" data-id="css"><span aria-hidden="true">✕</span></button></span></li><li><span class="jn-chip jn-chip--input"><span class="jn-chip__label">Not read</span><button type="button" class="jn-chip__remove" aria-label="Remove Not read" data-id="unread"><span aria-hidden="true">✕</span></button></span></li></ul><button type="button" class="jn-button jn-button--quiet jn-button--small jn-active-filters__clear"><span class="jn-button__label">Clear filters</span></button></div>
+```
 
 ## Import
 
@@ -26,15 +40,6 @@ A single filter that is visible in its own control already.
 
 Source files: [react](../../packages/react/src/ActiveFilters.jsx), [vue](../../packages/vue/src/ActiveFilters.vue), [svelte](../../packages/svelte/src/ActiveFilters.svelte), [components/button.css](../../packages/core/css/components/button.css), [components/filter-chips.css](../../packages/core/css/components/filter-chips.css), [components/active-filters.css](../../packages/core/css/components/active-filters.css), [behavior](../../packages/core/behaviors/chips.js).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-active-filters` | role=group labelled "Active filters"; rendered only with items. |
-| `.jn-chip` | An input chip (jn-chip--input): the filter's name and a remove button. |
-| `.jn-chip__remove` | <button> named "Remove {label}", at least 24 px. |
-| `.jn-active-filters__clear` | A small quiet Button that removes all. |
-
 ## Props
 
 | Name | Type | Default | Description |
@@ -43,6 +48,8 @@ Source files: [react](../../packages/react/src/ActiveFilters.jsx), [vue](../../p
 | items | `{ id, label }[]` |  | The active filters. |
 | emptyFocus | `string` |  | Id of the element that takes focus when no filter is left (the last one removed, or Clear), such as the search field or the results heading (a heading needs tabindex="-1" to take focus). Without it focus would fall to the page's start. |
 | texts | `{ active, remove, clear }` |  | "Active filters", "Remove {label}", "Clear filters" by default. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-active-filters`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
@@ -66,45 +73,6 @@ Source files: [react](../../packages/react/src/ActiveFilters.jsx), [vue](../../p
 
 - Input chips need a remove control that keyboard and screen-reader users can reach. ([wcag-keyboard](#source-wcag-keyboard), [android-chip](#source-android-chip))
 - Removing an element must not throw focus to the page start. ([wcag-focus-order](#source-wcag-focus-order))
-
-## Relations
-
-- pairs with [FilterChips](filter-chips.md): FilterChips set filters; ActiveFilters shows and removes them.
-- is used inside [FilterBar](filter-bar.md): What is active, with Clear filters.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`, `--jn-color-error`, `--jn-color-quiet`
-- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`, `--jn-motion-press`
-- uses foundation [Radius](radius.md) via `--jn-radius-m`, `--jn-radius-s`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-border`, `--jn-size-target-min`, `--jn-size-line`
-- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-1`
-- uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-weight-regular`, `--jn-text-s`, `--jn-leading-tight`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-space-2` | `8px` |
-| `--jn-size-target` | `44px` |
-| `--jn-space-3` | `16px` |
-| `--jn-weight-bold` | `700` |
-| `--jn-size-border` | `2px` |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
-| `--jn-radius-m` | `6px` |
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
-| `--jn-motion-fast` | `120ms` |
-| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
-| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
-| `--jn-weight-regular` | `400` |
-| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
-| `--jn-size-target-min` | `24px` |
-| `--jn-space-1` | `4px` |
-| `--jn-text-s` | `0.875rem` |
-| `--jn-size-line` | `4px` |
-| `--jn-motion-slow` | `400ms` |
-| `--jn-motion-press` | `0.97` |
-| `--jn-leading-tight` | `1.1` |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
-| `--jn-radius-s` | `3px` |
 
 ## Behavior
 
@@ -162,19 +130,53 @@ Feature: ActiveFilters
     Then the heading "12 results" outside it is focused
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- pairs with [FilterChips](filter-chips.md): FilterChips set filters; ActiveFilters shows and removes them.
+- is used inside [FilterBar](filter-bar.md): What is active, with Clear filters.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`, `--jn-color-error`, `--jn-color-quiet`
+- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`, `--jn-motion-press`
+- uses foundation [Radius](radius.md) via `--jn-radius-m`, `--jn-radius-s`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-border`, `--jn-size-target-min`, `--jn-size-line`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-1`
+- uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-weight-regular`, `--jn-text-s`, `--jn-leading-tight`
 
-### Two filters
+## Anatomy
 
-```json
-{"props":{"id":"active","items":[{"id":"css","label":"CSS"},{"id":"unread","label":"Not read"}]}}
-```
+| Part | Role |
+|---|---|
+| `.jn-active-filters` | role=group labelled "Active filters"; rendered only with items. |
+| `.jn-chip` | An input chip (jn-chip--input): the filter's name and a remove button. |
+| `.jn-chip__remove` | <button> named "Remove {label}", at least 24 px. |
+| `.jn-active-filters__clear` | A small quiet Button that removes all. |
 
-```html
-<div class="jn-active-filters" role="group" aria-labelledby="active-label"><span class="jn-chips__label" id="active-label">Active filters</span><ul class="jn-chips__list"><li><span class="jn-chip jn-chip--input"><span class="jn-chip__label">CSS</span><button type="button" class="jn-chip__remove" aria-label="Remove CSS" data-id="css"><span aria-hidden="true">✕</span></button></span></li><li><span class="jn-chip jn-chip--input"><span class="jn-chip__label">Not read</span><button type="button" class="jn-chip__remove" aria-label="Remove Not read" data-id="unread"><span aria-hidden="true">✕</span></button></span></li></ul><button type="button" class="jn-button jn-button--quiet jn-button--small jn-active-filters__clear"><span class="jn-button__label">Clear filters</span></button></div>
-```
+## Tokens
+
+| Token | Value |
+|---|---|
+| `--jn-space-2` | `8px` |
+| `--jn-size-target` | `44px` |
+| `--jn-space-3` | `16px` |
+| `--jn-weight-bold` | `700` |
+| `--jn-size-border` | `2px` |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-radius-m` | `6px` |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
+| `--jn-motion-fast` | `120ms` |
+| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
+| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
+| `--jn-weight-regular` | `400` |
+| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
+| `--jn-size-target-min` | `24px` |
+| `--jn-space-1` | `4px` |
+| `--jn-text-s` | `0.875rem` |
+| `--jn-size-line` | `4px` |
+| `--jn-motion-slow` | `400ms` |
+| `--jn-motion-press` | `0.97` |
+| `--jn-leading-tight` | `1.1` |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
+| `--jn-radius-s` | `3px` |
 
 ## Sources
 

@@ -2,7 +2,7 @@
 
 # ToggleSwitch
 
-Component · stable · id `toggle-switch`
+Component · [stable](../README.md#status) · id `toggle-switch`
 
 An on/off switch for a setting that applies at once. The label says what is on.
 
@@ -13,6 +13,30 @@ Settings with two opposite states that take effect immediately, without Save.
 ## When not to use
 
 Choices sent later with a form: use a checkbox. More than two options: SegmentedControl or radio buttons.
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### On
+
+```json
+{"props":{"label":"Autoplay videos","checked":true}}
+```
+
+```html
+<button type="button" role="switch" class="jn-switch" aria-checked="true"><span class="jn-switch__label">Autoplay videos</span><span class="jn-switch__track" aria-hidden="true"><span class="jn-switch__thumb"></span></span></button>
+```
+
+### Off and disabled
+
+```json
+{"props":{"label":"Sync over mobile data","disabled":true}}
+```
+
+```html
+<button type="button" role="switch" class="jn-switch" aria-checked="false" aria-disabled="true"><span class="jn-switch__label">Sync over mobile data</span><span class="jn-switch__track" aria-hidden="true"><span class="jn-switch__thumb"></span></span></button>
+```
 
 ## Import
 
@@ -26,15 +50,6 @@ Choices sent later with a form: use a checkbox. More than two options: Segmented
 
 Source files: [react](../../packages/react/src/ToggleSwitch.jsx), [vue](../../packages/vue/src/ToggleSwitch.vue), [svelte](../../packages/svelte/src/ToggleSwitch.svelte), [components/toggle-switch.css](../../packages/core/css/components/toggle-switch.css).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-switch` | <button role="switch"> with aria-checked; the whole row is the target. |
-| `.jn-switch__label` | What is on: "Autoplay videos". Never a question. |
-| `.jn-switch__track` | Decorative: outlined when off, filled with the accent when on. |
-| `.jn-switch__thumb` | Decorative: left when off, right when on (mirrored in right-to-left). |
-
 ## Props
 
 | Name | Type | Default | Description |
@@ -42,6 +57,8 @@ Source files: [react](../../packages/react/src/ToggleSwitch.jsx), [vue](../../pa
 | label | `string` |  | What is on. |
 | checked | `boolean` | `false` | React and Svelte: checked (bindable in Svelte). Vue: v-model. |
 | disabled | `boolean` | `false` | aria-disabled: stays focusable so the reason can be read. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-switch`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
@@ -67,40 +84,6 @@ Source files: [react](../../packages/react/src/ToggleSwitch.jsx), [vue](../../pa
 - The label says what happens when it is on; read it aloud with "on" or "off" after it to test. No questions. ([nng-toggle](#source-nng-toggle))
 - Keep switches apart from fields that need a Save button, and use them the same way everywhere. ([nng-toggle](#source-nng-toggle))
 - Use role=switch with aria-checked on a button. ([apg-switch](#source-apg-switch))
-
-## Relations
-
-- is an alternative to [Checkbox](checkbox.md): Checkbox for choices sent with a form, switch for settings that act at once.
-- is an alternative to [SegmentedControl](segmented-control.md): SegmentedControl when both states need a name of their own (plain / blue); a switch for on and off.
-- pairs with [TextField](text-field.md): In settings: switches act at once, text fields often need Save; keep the two groups apart.
-- implements [Optimistic updates](optimistic-updates.md): It acts at once; when the setting is saved on a server, flip first and flip back if saving fails.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-paper`, `--jn-color-accent`, `--jn-color-on-accent`
-- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`
-- uses foundation [Radius](radius.md) via `--jn-radius-round`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target-min`, `--jn-size-target`
-- uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-3`, `--jn-space-6`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-size-target-min` | `24px` |
-| `--jn-space-1` | `4px` |
-| `--jn-space-3` | `16px` |
-| `--jn-size-target` | `44px` |
-| `--jn-space-6` | `48px` |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
-| `--jn-radius-round` | `999px` |
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
-| `--jn-motion-fast` | `120ms` |
-| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
-| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
-| `--jn-color-on-accent` | plain #ffffff / #121212, blue #ffffff / #ffffff, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
-
-Component variables (set by the component, not tokens):
-
-- `--jn-switch-thumb`: Thumb size, derived from the small target size.
 
 ## Behavior
 
@@ -139,29 +122,48 @@ Feature: ToggleSwitch
     Then "change" is not reported
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- is an alternative to [Checkbox](checkbox.md): Checkbox for choices sent with a form, switch for settings that act at once.
+- is an alternative to [SegmentedControl](segmented-control.md): SegmentedControl when both states need a name of their own (plain / blue); a switch for on and off.
+- pairs with [TextField](text-field.md): In settings: switches act at once, text fields often need Save; keep the two groups apart.
+- implements [Optimistic updates](optimistic-updates.md): It acts at once; when the setting is saved on a server, flip first and flip back if saving fails.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-paper`, `--jn-color-accent`, `--jn-color-on-accent`
+- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`
+- uses foundation [Radius](radius.md) via `--jn-radius-round`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target-min`, `--jn-size-target`
+- uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-3`, `--jn-space-6`
 
-### On
+## Anatomy
 
-```json
-{"props":{"label":"Autoplay videos","checked":true}}
-```
+| Part | Role |
+|---|---|
+| `.jn-switch` | <button role="switch"> with aria-checked; the whole row is the target. |
+| `.jn-switch__label` | What is on: "Autoplay videos". Never a question. |
+| `.jn-switch__track` | Decorative: outlined when off, filled with the accent when on. |
+| `.jn-switch__thumb` | Decorative: left when off, right when on (mirrored in right-to-left). |
 
-```html
-<button type="button" role="switch" class="jn-switch" aria-checked="true"><span class="jn-switch__label">Autoplay videos</span><span class="jn-switch__track" aria-hidden="true"><span class="jn-switch__thumb"></span></span></button>
-```
+## Tokens
 
-### Off and disabled
+| Token | Value |
+|---|---|
+| `--jn-size-target-min` | `24px` |
+| `--jn-space-1` | `4px` |
+| `--jn-space-3` | `16px` |
+| `--jn-size-target` | `44px` |
+| `--jn-space-6` | `48px` |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
+| `--jn-radius-round` | `999px` |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
+| `--jn-motion-fast` | `120ms` |
+| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
+| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
+| `--jn-color-on-accent` | plain #ffffff / #121212, blue #ffffff / #ffffff, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
 
-```json
-{"props":{"label":"Sync over mobile data","disabled":true}}
-```
+Component variables (set by the component, not tokens):
 
-```html
-<button type="button" role="switch" class="jn-switch" aria-checked="false" aria-disabled="true"><span class="jn-switch__label">Sync over mobile data</span><span class="jn-switch__track" aria-hidden="true"><span class="jn-switch__thumb"></span></span></button>
-```
+- `--jn-switch-thumb`: Thumb size, derived from the small target size.
 
 ## Sources
 

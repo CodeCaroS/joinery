@@ -1,7 +1,7 @@
 {#- Radio group: a fieldset with a legend and native radio buttons. id names the group and is the first
     radio's id; the others get id-value. options: [{value, label}]; value is the checked one. Hint and
     error describe the whole group. Other attributes go to the fieldset. -#}
-{%- macro RadioGroup(id, label, options, value=none, hint=none, error=none, class_=none) -%}
+{%- macro RadioGroup(id, label, options, value=none, hint=none, error=none, required=false, class_=none) -%}
 {%- set described = [id ~ "-hint" if hint, id ~ "-error" if error] | select | join(" ") -%}
 <fieldset{{ jn_attrs(kwargs, {"class": jn_cx("jn-radios", class_), "aria-describedby": described or none}) }}>
 <legend class="jn-radios__legend">{{ label }}</legend>
@@ -10,7 +10,7 @@
 {%- for o in options -%}
 {%- set option_id = id if loop.first else id ~ "-" ~ o.value -%}
 <div class="jn-radios__option">
-<input{{ jn_attrs({"type": "radio", "class": "jn-radios__input", "id": option_id, "name": id, "value": o.value, "checked": o.value == value}) }}>
+<input{{ jn_attrs({"type": "radio", "class": "jn-radios__input", "id": option_id, "name": id, "value": o.value, "checked": o.value == value, "required": required}) }}>
 <label class="jn-radios__label" for="{{ option_id }}">{{ o.label }}</label>
 </div>
 {%- endfor -%}

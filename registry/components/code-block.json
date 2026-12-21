@@ -79,6 +79,7 @@
       "role": "Variables ($name, --custom-property), in code-literal."
     }
   ],
+  "attributes": "jn-code",
   "props": [
     {
       "name": "code",

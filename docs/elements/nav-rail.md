@@ -2,7 +2,7 @@
 
 # NavRail
 
-Component · stable · id `nav-rail`
+Component · [stable](../README.md#status) · id `nav-rail`
 
 A narrow vertical column of three to seven top-level destinations, each with a visible label.
 
@@ -13,6 +13,20 @@ Apps with a handful of main sections on tablet and desktop widths.
 ## When not to use
 
 More than seven destinations or deep trees: use a full sidebar with at most two levels. Phones: use a bottom bar in the thumb zone.
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Three destinations
+
+```json
+{"props":{"label":"Main","items":[{"href":"/","label":"Queue","current":true},{"href":"/found","label":"Found"},{"href":"/settings","label":"Settings"}]}}
+```
+
+```html
+<nav class="jn-rail" aria-label="Main"><ul class="jn-rail__list"><li><a class="jn-rail__item" href="/" aria-current="page"><span class="jn-rail__label">Queue</span></a></li><li><a class="jn-rail__item" href="/found"><span class="jn-rail__label">Found</span></a></li><li><a class="jn-rail__item" href="/settings"><span class="jn-rail__label">Settings</span></a></li></ul></nav>
+```
 
 ## Import
 
@@ -26,22 +40,14 @@ More than seven destinations or deep trees: use a full sidebar with at most two 
 
 Source files: [react](../../packages/react/src/NavRail.jsx), [vue](../../packages/vue/src/NavRail.vue), [svelte](../../packages/svelte/src/NavRail.svelte), [components/nav-rail.css](../../packages/core/css/components/nav-rail.css).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-rail` | <nav> with an aria-label. |
-| `.jn-rail__list` | <ul> of destinations, no gaps between items. |
-| `.jn-rail__item` | A link. aria-current=page marks where you are. |
-| `.jn-rail__icon` | Optional icon above the label, hidden from screen readers. |
-| `.jn-rail__label` | Always visible text. |
-
 ## Props
 
 | Name | Type | Default | Description |
 |---|---|---|---|
 | label | `string` |  | Names the navigation, e.g. "Main". |
 | items | `{ href, label, icon?, current? }[]` |  | Destinations. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-rail`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## State
 
@@ -62,47 +68,6 @@ Source files: [react](../../packages/react/src/NavRail.jsx), [vue](../../package
 - Links navigate, buttons toggle: never a button that changes the page. (*no source: own assessment*)
 - The current item has a second signal besides the fill. ([lead-sidebar](#source-lead-sidebar), [wcag-use-of-color](#source-wcag-use-of-color))
 - No gaps between items, so hover never flickers. ([lead-nav-gaps](#source-lead-nav-gaps))
-
-## Relations
-
-- is constrained by [Icons](icons.md): Rail icons: size and stroke, bold on the current item.
-- is constrained by [Keyboard and access](keyboard.md): Plain links in reading order; the current one has aria-current="page".
-- is constrained by [Layout and viewport](layout.md): Rail from medium windows up.
-- is constrained by [Security](security.md): safeHref() on every destination.
-- is an alternative to [AppBar](app-bar.md): The rail for many destinations or app-like layouts, the bar for a few.
-- pairs with [Badge](badge.md): A count on a destination, inside the item's label.
-- is an alternative to [BottomBar](bottom-bar.md): Same destinations; the window size decides.
-- pairs with [Breadcrumbs](breadcrumbs.md): The rail shows the top level, breadcrumbs the way down from it.
-- is an alternative to [Drawer](drawer.md): NavRail keeps three to seven destinations visible; Drawer holds many, hidden.
-- implements [Navigation rail](navigation-rail.md)
-- is an alternative to [Hamburger menu](hamburger-menu.md): Hidden instead of visible navigation; the rail wins on medium and expanded windows.
-- is constrained by [Thumb zone](thumb-zone.md): On phones the rail becomes a BottomBar of at most five items.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-soft`, `--jn-color-accent`
-- uses foundation [Radius](radius.md) via `--jn-radius-l`, `--jn-radius-round`
-- uses foundation [Sizing](sizing.md) via `--jn-size-rail`, `--jn-size-target`, `--jn-size-mark`
-- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`
-- uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`, `--jn-text-m`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-size-rail` | `88px` |
-| `--jn-space-2` | `8px` |
-| `--jn-space-1` | `4px` |
-| `--jn-size-target` | `44px` |
-| `--jn-text-s` | `0.875rem` |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
-| `--jn-radius-l` | `8px` |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
-| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
-| `--jn-weight-bold` | `700` |
-| `--jn-size-mark` | `3px` |
-| `--jn-radius-round` | `999px` |
-| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
-| `--jn-icon-size` | `1.25em` |
-| `--jn-text-m` | `1rem` |
 
 ## Behavior
 
@@ -147,19 +112,56 @@ Feature: NavRail
     Then the link "Settings" is focused
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- is constrained by [Icons](icons.md): Rail icons: size and stroke, bold on the current item.
+- is constrained by [Keyboard and access](keyboard.md): Plain links in reading order; the current one has aria-current="page".
+- is constrained by [Layout and viewport](layout.md): Rail from medium windows up.
+- is constrained by [Security](security.md): safeHref() on every destination.
+- is an alternative to [AppBar](app-bar.md): The rail for many destinations or app-like layouts, the bar for a few.
+- pairs with [Badge](badge.md): A count on a destination, inside the item's label.
+- is an alternative to [BottomBar](bottom-bar.md): Same destinations; the window size decides.
+- pairs with [Breadcrumbs](breadcrumbs.md): The rail shows the top level, breadcrumbs the way down from it.
+- is an alternative to [Drawer](drawer.md): NavRail keeps three to seven destinations visible; Drawer holds many, hidden.
+- implements [Navigation rail](navigation-rail.md)
+- is an alternative to [Hamburger menu](hamburger-menu.md): Hidden instead of visible navigation; the rail wins on medium and expanded windows.
+- is constrained by [Thumb zone](thumb-zone.md): On phones the rail becomes a BottomBar of at most five items.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-soft`, `--jn-color-accent`
+- uses foundation [Radius](radius.md) via `--jn-radius-l`, `--jn-radius-round`
+- uses foundation [Sizing](sizing.md) via `--jn-size-rail`, `--jn-size-target`, `--jn-size-mark`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`
+- uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`, `--jn-text-m`
 
-### Three destinations
+## Anatomy
 
-```json
-{"props":{"label":"Main","items":[{"href":"/","label":"Queue","current":true},{"href":"/found","label":"Found"},{"href":"/settings","label":"Settings"}]}}
-```
+| Part | Role |
+|---|---|
+| `.jn-rail` | <nav> with an aria-label. |
+| `.jn-rail__list` | <ul> of destinations, no gaps between items. |
+| `.jn-rail__item` | A link. aria-current=page marks where you are. |
+| `.jn-rail__icon` | Optional icon above the label, hidden from screen readers. |
+| `.jn-rail__label` | Always visible text. |
 
-```html
-<nav class="jn-rail" aria-label="Main"><ul class="jn-rail__list"><li><a class="jn-rail__item" href="/" aria-current="page"><span class="jn-rail__label">Queue</span></a></li><li><a class="jn-rail__item" href="/found"><span class="jn-rail__label">Found</span></a></li><li><a class="jn-rail__item" href="/settings"><span class="jn-rail__label">Settings</span></a></li></ul></nav>
-```
+## Tokens
+
+| Token | Value |
+|---|---|
+| `--jn-size-rail` | `88px` |
+| `--jn-space-2` | `8px` |
+| `--jn-space-1` | `4px` |
+| `--jn-size-target` | `44px` |
+| `--jn-text-s` | `0.875rem` |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
+| `--jn-radius-l` | `8px` |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
+| `--jn-weight-bold` | `700` |
+| `--jn-size-mark` | `3px` |
+| `--jn-radius-round` | `999px` |
+| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
+| `--jn-icon-size` | `1.25em` |
+| `--jn-text-m` | `1rem` |
 
 ## Sources
 

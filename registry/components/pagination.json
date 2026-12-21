@@ -30,6 +30,7 @@
       "role": "\"…\" where pages are left out; hidden from screen readers."
     }
   ],
+  "attributes": "jn-pagination",
   "props": [
     {
       "name": "page",

@@ -73,3 +73,9 @@ Feature: Tabs
   Scenario: Hidden panels stay in the page
     When I click the tab "Billing"
     Then the page keeps the panel of "Profile", hidden
+
+  Scenario: Right to left swaps the arrow keys
+    Given the page runs right to left
+    When I focus the tab "Profile"
+    And I press ArrowLeft
+    Then the tab "Security" is focused

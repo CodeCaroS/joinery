@@ -2,7 +2,7 @@
 
 # EmptyState
 
-Component · stable · id `empty-state`
+Component · [stable](../README.md#status) · id `empty-state`
 
 What stands in an empty place: what is missing, why, and one way to fill it.
 
@@ -13,6 +13,20 @@ A list, panel or screen with nothing in it yet, or no results for a search or fi
 ## When not to use
 
 While content is still loading: show progress there instead, never "No items" before the answer is in.
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Nothing yet
+
+```json
+{"props":{"title":"No videos yet"},"text":"Add a TikTok link and the read text shows up here."}
+```
+
+```html
+<div class="jn-empty"><p class="jn-empty__title">No videos yet</p><p class="jn-empty__text">Add a TikTok link and the read text shows up here.</p></div>
+```
 
 ## Import
 
@@ -26,15 +40,6 @@ While content is still loading: show progress there instead, never "No items" be
 
 Source files: [react](../../packages/react/src/EmptyState.jsx), [vue](../../packages/vue/src/EmptyState.vue), [svelte](../../packages/svelte/src/EmptyState.svelte), [components/empty-state.css](../../packages/core/css/components/empty-state.css).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-empty` | Wrapper, left-aligned with the content it replaces. |
-| `.jn-empty__title` | What is missing: "No videos yet", "No results for clip". |
-| `.jn-empty__text` | Why it is empty and how it fills, in one or two sentences. |
-| `.jn-empty__actions` | At most one primary Button, optionally a quiet link to learn more. |
-
 ## Props
 
 | Name | Type | Default | Description |
@@ -42,6 +47,8 @@ Source files: [react](../../packages/react/src/EmptyState.jsx), [vue](../../pack
 | title | `string` |  | What is missing. |
 | children / default slot | `content` |  | Why, and how it fills. |
 | action | `content` |  | React: action prop, Vue: #action slot, Svelte: action snippet. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-empty`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## State
 
@@ -62,28 +69,6 @@ Source files: [react](../../packages/react/src/EmptyState.jsx), [vue](../../pack
 - Offer a direct way to the next task: one primary action, maybe a link to learn more. ([nng-empty-state](#source-nng-empty-state))
 - Never show it while loading is still going on. ([nng-empty-state](#source-nng-empty-state))
 
-## Relations
-
-- contains [Button](button.md): One primary Button at most.
-- pairs with [Long lists](long-lists.md): What a list shows when it has no items or no matches.
-- pairs with [FileUpload](file-upload.md): An empty queue can lead straight to adding files.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-quiet`
-- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-5`, `--jn-space-3`
-- uses foundation [Typography](typography.md) via `--jn-text-l`, `--jn-weight-bold`, `--jn-leading-tight`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-space-2` | `8px` |
-| `--jn-space-5` | `32px` |
-| `--jn-text-l` | `1.375rem` |
-| `--jn-weight-bold` | `700` |
-| `--jn-leading-tight` | `1.1` |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
-| `--jn-space-3` | `16px` |
-
 ## Behavior
 
 Written in Gherkin in [empty-state.feature](../../registry/components/empty-state.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component, and against the Jinja HTML wired by `behaviors/enhance.js`.
@@ -100,19 +85,36 @@ Feature: EmptyState
     Then the text reads "No videos yet Add a TikTok link and the read text shows up here."
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- contains [Button](button.md): One primary Button at most.
+- pairs with [Long lists](long-lists.md): What a list shows when it has no items or no matches.
+- pairs with [FileUpload](file-upload.md): An empty queue can lead straight to adding files.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-quiet`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-5`, `--jn-space-3`
+- uses foundation [Typography](typography.md) via `--jn-text-l`, `--jn-weight-bold`, `--jn-leading-tight`
 
-### Nothing yet
+## Anatomy
 
-```json
-{"props":{"title":"No videos yet"},"text":"Add a TikTok link and the read text shows up here."}
-```
+| Part | Role |
+|---|---|
+| `.jn-empty` | Wrapper, left-aligned with the content it replaces. |
+| `.jn-empty__title` | What is missing: "No videos yet", "No results for clip". |
+| `.jn-empty__text` | Why it is empty and how it fills, in one or two sentences. |
+| `.jn-empty__actions` | At most one primary Button, optionally a quiet link to learn more. |
 
-```html
-<div class="jn-empty"><p class="jn-empty__title">No videos yet</p><p class="jn-empty__text">Add a TikTok link and the read text shows up here.</p></div>
-```
+## Tokens
+
+| Token | Value |
+|---|---|
+| `--jn-space-2` | `8px` |
+| `--jn-space-5` | `32px` |
+| `--jn-text-l` | `1.375rem` |
+| `--jn-weight-bold` | `700` |
+| `--jn-leading-tight` | `1.1` |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
+| `--jn-space-3` | `16px` |
 
 ## Sources
 

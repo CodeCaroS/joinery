@@ -47,6 +47,10 @@ export const steps = [
     Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
     w.cleanup = [...(w.cleanup ?? []), () => delete navigator.clipboard];
   }],
+  [/^the page runs right to left$/, async w => {
+    document.documentElement.dir = "rtl";
+    w.cleanup = [...(w.cleanup ?? []), () => document.documentElement.removeAttribute("dir")];
+  }],
   [/^the window is (\d+) px wide$/, async (w, px) => { await page.viewport(Number(px), 896); w.resized = true; }],
   [/^the app sets "(\w+)" to (.+)$/, async (w, key, json) => { await w.mounted.set(key, JSON.parse(json)); }],
   // The app answers by showing no filters: a framework re-renders with items [], a server page comes

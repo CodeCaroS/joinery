@@ -33,6 +33,7 @@
       "role": "Error text, linked with aria-describedby; the input gets aria-invalid."
     }
   ],
+  "attributes": "jn-check__input",
   "props": [
     {
       "name": "id",

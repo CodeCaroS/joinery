@@ -24,6 +24,7 @@
       "role": "The message."
     }
   ],
+  "attributes": "jn-message",
   "props": [
     {
       "name": "tone",

@@ -2,7 +2,7 @@
 
 # Breadcrumbs
 
-Component · stable · id `breadcrumbs`
+Component · [stable](../README.md#status) · id `breadcrumbs`
 
 The path from home to the current page in the hierarchy, as a line of links ending in the current page as text.
 
@@ -13,6 +13,20 @@ Sites with three or more levels, under the main navigation.
 ## When not to use
 
 Flat (one or two levels) or linear sites. Never as a history of visited pages.
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Three levels
+
+```json
+{"props":{"items":[{"href":"/","label":"Home"},{"href":"/components","label":"Components"},{"label":"Breadcrumbs"}]}}
+```
+
+```html
+<nav class="jn-crumbs" aria-label="Breadcrumb"><ol class="jn-crumbs__list"><li class="jn-crumbs__item"><a class="jn-crumbs__link" href="/">Home</a></li><li class="jn-crumbs__item"><a class="jn-crumbs__link" href="/components">Components</a></li><li class="jn-crumbs__item"><span class="jn-crumbs__current" aria-current="page">Breadcrumbs</span></li></ol></nav>
+```
 
 ## Import
 
@@ -26,22 +40,14 @@ Flat (one or two levels) or linear sites. Never as a history of visited pages.
 
 Source files: [react](../../packages/react/src/Breadcrumbs.jsx), [vue](../../packages/vue/src/Breadcrumbs.vue), [svelte](../../packages/svelte/src/Breadcrumbs.svelte), [components/breadcrumbs.css](../../packages/core/css/components/breadcrumbs.css).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-crumbs` | <nav> named "Breadcrumb". |
-| `.jn-crumbs__list` | <ol>, one line; separators come from CSS with empty alternative text. |
-| `.jn-crumbs__item` | <li> per level. |
-| `.jn-crumbs__link` | Link to an ancestor page. |
-| `.jn-crumbs__current` | The current page: text with aria-current=page, not a link. |
-
 ## Props
 
 | Name | Type | Default | Description |
 |---|---|---|---|
 | label | `string` | `"Breadcrumb"` | Names the navigation. |
 | items | `{ href, label }[]` |  | From home to the current page; the last item is the current page and needs no href. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-crumbs`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## State
 
@@ -63,28 +69,6 @@ Source files: [react](../../packages/react/src/Breadcrumbs.jsx), [vue](../../pac
 - Only real pages, no categories without a page. They complement the main and local navigation, never replace them. ([nng-breadcrumbs](#source-nng-breadcrumbs))
 - On phones one line, not wrapped, with targets large enough: in compact windows only the parent and the current page stay, and the link is 44px high. On the desktop the whole trail. ([nng-breadcrumbs](#source-nng-breadcrumbs), [wcag-target-aaa](#source-wcag-target-aaa))
 - A nav named Breadcrumb with an ordered list, and aria-current=page on the current page. ([apg-breadcrumb](#source-apg-breadcrumb))
-
-## Relations
-
-- is constrained by [Security](security.md): safeHref() on every ancestor.
-- pairs with [NavRail](nav-rail.md): The rail shows the top level, breadcrumbs the way down from it.
-- is an alternative to [Stepper](stepper.md): Breadcrumbs for a place in a hierarchy, Stepper for a place in a flow.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-ink`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target`
-- uses foundation [Space](space.md) via `--jn-space-2`
-- uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-text-s` | `0.875rem` |
-| `--jn-space-2` | `8px` |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
-| `--jn-weight-bold` | `700` |
-| `--jn-size-target` | `44px` |
 
 ## Behavior
 
@@ -124,19 +108,37 @@ Feature: Breadcrumbs
     Then the link "Components" is focused
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- is constrained by [Security](security.md): safeHref() on every ancestor.
+- pairs with [NavRail](nav-rail.md): The rail shows the top level, breadcrumbs the way down from it.
+- is an alternative to [Stepper](stepper.md): Breadcrumbs for a place in a hierarchy, Stepper for a place in a flow.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-ink`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target`
+- uses foundation [Space](space.md) via `--jn-space-2`
+- uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`
 
-### Three levels
+## Anatomy
 
-```json
-{"props":{"items":[{"href":"/","label":"Home"},{"href":"/components","label":"Components"},{"label":"Breadcrumbs"}]}}
-```
+| Part | Role |
+|---|---|
+| `.jn-crumbs` | <nav> named "Breadcrumb". |
+| `.jn-crumbs__list` | <ol>, one line; separators come from CSS with empty alternative text. |
+| `.jn-crumbs__item` | <li> per level. |
+| `.jn-crumbs__link` | Link to an ancestor page. |
+| `.jn-crumbs__current` | The current page: text with aria-current=page, not a link. |
 
-```html
-<nav class="jn-crumbs" aria-label="Breadcrumb"><ol class="jn-crumbs__list"><li class="jn-crumbs__item"><a class="jn-crumbs__link" href="/">Home</a></li><li class="jn-crumbs__item"><a class="jn-crumbs__link" href="/components">Components</a></li><li class="jn-crumbs__item"><span class="jn-crumbs__current" aria-current="page">Breadcrumbs</span></li></ol></nav>
-```
+## Tokens
+
+| Token | Value |
+|---|---|
+| `--jn-text-s` | `0.875rem` |
+| `--jn-space-2` | `8px` |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-weight-bold` | `700` |
+| `--jn-size-target` | `44px` |
 
 ## Sources
 

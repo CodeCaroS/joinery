@@ -2,7 +2,7 @@
 
 # Checkbox
 
-Component · stable · id `checkbox`
+Component · [stable](../README.md#status) · id `checkbox`
 
 A native checkbox with its label beside it, for choices sent with a form and for consent.
 
@@ -13,6 +13,30 @@ Yes/no choices that apply when the form is sent; consent, one box per purpose.
 ## When not to use
 
 Settings that apply at once: ToggleSwitch. One of several options: SegmentedControl or radio buttons.
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Consent, unchecked
+
+```json
+{"props":{"id":"news","label":"Send me the monthly joinery newsletter by e-mail","hint":"You can unsubscribe in every issue."}}
+```
+
+```html
+<div class="jn-check"><input type="checkbox" id="news" class="jn-check__input" aria-describedby="news-hint"><label class="jn-check__label" for="news">Send me the monthly joinery newsletter by e-mail</label><p class="jn-check__hint" id="news-hint">You can unsubscribe in every issue.</p></div>
+```
+
+### Checked with an error
+
+```json
+{"props":{"id":"terms","label":"I have read the terms","checked":true,"error":"Please confirm again after the update."}}
+```
+
+```html
+<div class="jn-check"><input type="checkbox" id="terms" class="jn-check__input" aria-describedby="terms-error" aria-invalid="true" checked=""><label class="jn-check__label" for="terms">I have read the terms</label><p class="jn-check__error" id="terms-error">Please confirm again after the update.</p></div>
+```
 
 ## Import
 
@@ -26,16 +50,6 @@ Settings that apply at once: ToggleSwitch. One of several options: SegmentedCont
 
 Source files: [react](../../packages/react/src/Checkbox.jsx), [vue](../../packages/vue/src/Checkbox.vue), [svelte](../../packages/svelte/src/Checkbox.svelte), [components/checkbox.css](../../packages/core/css/components/checkbox.css).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-check` | Row: box, label, then hint and error under the label. |
-| `.jn-check__input` | Native <input type="checkbox">, 24px, accent color when checked. |
-| `.jn-check__label` | <label for>: what is chosen or agreed to. |
-| `.jn-check__hint` | Optional detail, linked with aria-describedby. |
-| `.jn-check__error` | Error text, linked with aria-describedby; the input gets aria-invalid. |
-
 ## Props
 
 | Name | Type | Default | Description |
@@ -45,6 +59,8 @@ Source files: [react](../../packages/react/src/Checkbox.jsx), [vue](../../packag
 | hint | `string` |  | Optional detail. |
 | error | `string` |  | Error text. |
 | checked | `boolean` | `false` | React and Svelte: checked (bindable in Svelte). Vue: v-model. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-check__input`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
@@ -67,34 +83,6 @@ Source files: [react](../../packages/react/src/Checkbox.jsx), [vue](../../packag
 
 - A checkbox applies when the form is sent; something that acts at once is a switch. ([nng-toggle](#source-nng-toggle))
 - Consent is given separately and explicitly, before the data is used, and can be withdrawn; advertising e-mails without it are unlawful in Germany. So consent boxes start unchecked: ticking is the explicit act (own reading). ([uwg-7](#source-uwg-7))
-
-## Relations
-
-- is an alternative to [ToggleSwitch](toggle-switch.md): Checkbox for choices sent with a form, switch for settings that act at once.
-- pairs with [TextField](text-field.md): Same label, hint and error structure in a form.
-- is used inside [ConsentBanner](consent-banner.md)
-- is an alternative to [FilterChips](filter-chips.md): Checkboxes in a form; chips above a list that changes as you press.
-- pairs with [RadioGroup](radio-group.md): Same box size, label and hint/error structure: one choice versus several.
-- is constrained by [Dark patterns](dark-patterns.md): Never checked in advance for consent or extras.
-- is constrained by [Forms](forms.md): Consent boxes start unchecked, one per purpose.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-accent`, `--jn-color-quiet`, `--jn-color-error`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target-min`
-- uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-2`
-- uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-space-1` | `4px` |
-| `--jn-space-2` | `8px` |
-| `--jn-size-target-min` | `24px` |
-| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
-| `--jn-text-s` | `0.875rem` |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
-| `--jn-weight-bold` | `700` |
-| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
 
 ## Behavior
 
@@ -131,29 +119,43 @@ Feature: Checkbox
     And the checkbox "I have read the terms" has "aria-invalid" set to "true"
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- is an alternative to [ToggleSwitch](toggle-switch.md): Checkbox for choices sent with a form, switch for settings that act at once.
+- pairs with [TextField](text-field.md): Same label, hint and error structure in a form.
+- is used inside [ConsentBanner](consent-banner.md)
+- is an alternative to [FilterChips](filter-chips.md): Checkboxes in a form; chips above a list that changes as you press.
+- pairs with [RadioGroup](radio-group.md): Same box size, label and hint/error structure: one choice versus several.
+- is constrained by [Dark patterns](dark-patterns.md): Never checked in advance for consent or extras.
+- is constrained by [Forms](forms.md): Consent boxes start unchecked, one per purpose.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-accent`, `--jn-color-quiet`, `--jn-color-error`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target-min`
+- uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-2`
+- uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`
 
-### Consent, unchecked
+## Anatomy
 
-```json
-{"props":{"id":"news","label":"Send me the monthly joinery newsletter by e-mail","hint":"You can unsubscribe in every issue."}}
-```
+| Part | Role |
+|---|---|
+| `.jn-check` | Row: box, label, then hint and error under the label. |
+| `.jn-check__input` | Native <input type="checkbox">, 24px, accent color when checked. |
+| `.jn-check__label` | <label for>: what is chosen or agreed to. |
+| `.jn-check__hint` | Optional detail, linked with aria-describedby. |
+| `.jn-check__error` | Error text, linked with aria-describedby; the input gets aria-invalid. |
 
-```html
-<div class="jn-check"><input type="checkbox" id="news" class="jn-check__input" aria-describedby="news-hint"><label class="jn-check__label" for="news">Send me the monthly joinery newsletter by e-mail</label><p class="jn-check__hint" id="news-hint">You can unsubscribe in every issue.</p></div>
-```
+## Tokens
 
-### Checked with an error
-
-```json
-{"props":{"id":"terms","label":"I have read the terms","checked":true,"error":"Please confirm again after the update."}}
-```
-
-```html
-<div class="jn-check"><input type="checkbox" id="terms" class="jn-check__input" aria-describedby="terms-error" aria-invalid="true" checked=""><label class="jn-check__label" for="terms">I have read the terms</label><p class="jn-check__error" id="terms-error">Please confirm again after the update.</p></div>
-```
+| Token | Value |
+|---|---|
+| `--jn-space-1` | `4px` |
+| `--jn-space-2` | `8px` |
+| `--jn-size-target-min` | `24px` |
+| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
+| `--jn-text-s` | `0.875rem` |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
+| `--jn-weight-bold` | `700` |
+| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
 
 ## Sources
 

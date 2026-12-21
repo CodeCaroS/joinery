@@ -20,6 +20,7 @@
       "role": "Width from --jn-progress."
     }
   ],
+  "attributes": "jn-progress",
   "props": [
     {
       "name": "label",

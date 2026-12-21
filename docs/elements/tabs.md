@@ -2,7 +2,7 @@
 
 # Tabs
 
-Component · stable · id `tabs`
+Component · [stable](../README.md#status) · id `tabs`
 
 Panels of one page under a row of tabs; one panel is shown, the others wait in place.
 
@@ -13,6 +13,30 @@ Two to about six views of related content on one page that people switch between
 ## When not to use
 
 Steps in a flow (Stepper), filtering one list (FilterChips or SegmentedControl), navigating to other pages (links with aria-current, NavRail or AppBar), or content people compare at once (show it together). A single section that opens and closes: Disclosure.
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Account settings
+
+```json
+{"props":{"id":"account","label":"Account","tabs":[{"value":"profile","label":"Profile","content":"Name, picture and the e-mail address others see."},{"value":"security","label":"Security","content":"Password and two-step sign-in."},{"value":"billing","label":"Billing","content":"Plan, invoices and payment method."}]}}
+```
+
+```html
+<div class="jn-tabs"><div class="jn-tabs__list" role="tablist" aria-label="Account"><button type="button" role="tab" class="jn-tabs__tab" id="account-tab-profile" data-value="profile" aria-selected="true" aria-controls="account-panel-profile" tabindex="0">Profile</button><button type="button" role="tab" class="jn-tabs__tab" id="account-tab-security" data-value="security" aria-selected="false" aria-controls="account-panel-security" tabindex="-1">Security</button><button type="button" role="tab" class="jn-tabs__tab" id="account-tab-billing" data-value="billing" aria-selected="false" aria-controls="account-panel-billing" tabindex="-1">Billing</button></div><div class="jn-tabs__panel" role="tabpanel" id="account-panel-profile" aria-labelledby="account-tab-profile" tabindex="0">Name, picture and the e-mail address others see.</div><div class="jn-tabs__panel" role="tabpanel" id="account-panel-security" aria-labelledby="account-tab-security" tabindex="0" hidden="">Password and two-step sign-in.</div><div class="jn-tabs__panel" role="tabpanel" id="account-panel-billing" aria-labelledby="account-tab-billing" tabindex="0" hidden="">Plan, invoices and payment method.</div></div>
+```
+
+### Manual activation, second tab selected
+
+```json
+{"props":{"id":"code","label":"Example code","value":"vue","activation":"manual","tabs":[{"value":"react","label":"React","content":"import { Tabs } from \"@codecaros/joinery-react\""},{"value":"vue","label":"Vue","content":"import { Tabs } from \"@codecaros/joinery-vue\""}]}}
+```
+
+```html
+<div class="jn-tabs" data-activation="manual"><div class="jn-tabs__list" role="tablist" aria-label="Example code"><button type="button" role="tab" class="jn-tabs__tab" id="code-tab-react" data-value="react" aria-selected="false" aria-controls="code-panel-react" tabindex="-1">React</button><button type="button" role="tab" class="jn-tabs__tab" id="code-tab-vue" data-value="vue" aria-selected="true" aria-controls="code-panel-vue" tabindex="0">Vue</button></div><div class="jn-tabs__panel" role="tabpanel" id="code-panel-react" aria-labelledby="code-tab-react" tabindex="0" hidden="">import { Tabs } from &quot;@codecaros/joinery-react&quot;</div><div class="jn-tabs__panel" role="tabpanel" id="code-panel-vue" aria-labelledby="code-tab-vue" tabindex="0">import { Tabs } from &quot;@codecaros/joinery-vue&quot;</div></div>
+```
 
 ## Import
 
@@ -26,25 +50,18 @@ Steps in a flow (Stepper), filtering one list (FilterChips or SegmentedControl),
 
 Source files: [react](../../packages/react/src/Tabs.jsx), [vue](../../packages/vue/src/Tabs.vue), [svelte](../../packages/svelte/src/Tabs.svelte), [components/tabs.css](../../packages/core/css/components/tabs.css), [behavior](../../packages/core/behaviors/tabs.js).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-tabs` | Wrapper. Other attributes go here; data-activation="manual" for manual activation. |
-| `.jn-tabs__list` | role=tablist with aria-label; the arrow keys move between its tabs. |
-| `.jn-tabs__tab` | <button role=tab> with aria-selected and aria-controls; only the selected one has tabindex=0. |
-| `.jn-tabs__panel` | role=tabpanel, labelled by its tab, tabindex=0 so Tab reaches it; hidden when not selected. |
-
 ## Props
 
 | Name | Type | Default | Description |
 |---|---|---|---|
 | id | `string` |  | Required. Prefixes the ids: id-tab-value and id-panel-value. |
 | label | `string` |  | Names the tab list for screen readers, e.g. "Account". |
-| tabs | `{ value, label, content }[]` |  | The tabs. content is the panel's text; panel renders richer content. |
-| value | `string` |  | The selected tab; the first one when left out. React: value + onChange, Vue: v-model, Svelte: bind:value. |
+| tabs | `{ value, label, content }[]` |  | The tabs. content is the panel's text; panel renders richer content. Values become part of ids: keep them id-safe (letters, digits, dashes). |
+| value | `string` |  | The selected tab; the first one when left out or not among the tabs. React: value + onChange, Vue: v-model, Svelte: bind:value. |
 | activation | `"automatic" | "manual"` | `"automatic"` | automatic: the arrow keys select as they move. manual: they only move focus, Enter or Space selects; for panels that are slow to show. |
 | panel | `(tab) => content` |  | Optional, renders a panel from its tab. React: a function prop, Vue: the scoped slot panel ({ tab }), Svelte: a snippet, Jinja: a macro that takes the tab. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-tabs`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
@@ -72,34 +89,6 @@ Source files: [react](../../packages/react/src/Tabs.jsx), [vue](../../packages/v
 - Tabs switch between related views of one page. They are not steps in a process, not page navigation and not for content people need to compare. ([nng-tabs](#source-nng-tabs))
 - The selected tab stands out by more than color: bold and an underline that connects it to its panel. ([nng-tabs](#source-nng-tabs), [wcag-use-of-color](#source-wcag-use-of-color))
 - One row of short labels. On a narrow screen the row wraps instead of scrolling sideways. ([wcag-reflow](#source-wcag-reflow))
-
-## Relations
-
-- is an alternative to [SegmentedControl](segmented-control.md): Tabs switch panels of content; SegmentedControl switches a view or setting of the same content.
-- is an alternative to [Disclosure](disclosure.md): Disclosure shows or hides one section in the flow; Tabs show one of several panels in the same place.
-- is an alternative to [Stepper](stepper.md): Stepper for steps in an order, Tabs for views in no order.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-soft`, `--jn-color-accent`
-- uses foundation [Radius](radius.md) via `--jn-radius-m`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-line`
-- uses foundation [Space](space.md) via `--jn-space-3`, `--jn-space-1`
-- uses foundation [Typography](typography.md) via `--jn-weight-bold`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-space-3` | `16px` |
-| `--jn-space-1` | `4px` |
-| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2b2b2b, pencil #e1e2e5 / #33363c |
-| `--jn-size-target` | `44px` |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
-| `--jn-radius-m` | `6px` |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
-| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
-| `--jn-weight-bold` | `700` |
-| `--jn-size-line` | `4px` |
-| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
 
 ## Behavior
 
@@ -181,31 +170,50 @@ Feature: Tabs
   Scenario: Hidden panels stay in the page
     When I click the tab "Billing"
     Then the page keeps the panel of "Profile", hidden
+
+  Scenario: Right to left swaps the arrow keys
+    Given the page runs right to left
+    When I focus the tab "Profile"
+    And I press ArrowLeft
+    Then the tab "Security" is focused
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- is an alternative to [SegmentedControl](segmented-control.md): Tabs switch panels of content; SegmentedControl switches a view or setting of the same content.
+- is an alternative to [Disclosure](disclosure.md): Disclosure shows or hides one section in the flow; Tabs show one of several panels in the same place.
+- is an alternative to [Stepper](stepper.md): Stepper for steps in an order, Tabs for views in no order.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-soft`, `--jn-color-accent`
+- uses foundation [Radius](radius.md) via `--jn-radius-m`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-line`
+- uses foundation [Space](space.md) via `--jn-space-3`, `--jn-space-1`
+- uses foundation [Typography](typography.md) via `--jn-weight-bold`
 
-### Account settings
+## Anatomy
 
-```json
-{"props":{"id":"account","label":"Account","tabs":[{"value":"profile","label":"Profile","content":"Name, picture and the e-mail address others see."},{"value":"security","label":"Security","content":"Password and two-step sign-in."},{"value":"billing","label":"Billing","content":"Plan, invoices and payment method."}]}}
-```
+| Part | Role |
+|---|---|
+| `.jn-tabs` | Wrapper. Other attributes go here; data-activation="manual" for manual activation. |
+| `.jn-tabs__list` | role=tablist with aria-label; the arrow keys move between its tabs. |
+| `.jn-tabs__tab` | <button role=tab> with aria-selected and aria-controls; only the selected one has tabindex=0. |
+| `.jn-tabs__panel` | role=tabpanel, labelled by its tab, tabindex=0 so Tab reaches it; hidden when not selected. |
 
-```html
-<div class="jn-tabs"><div class="jn-tabs__list" role="tablist" aria-label="Account"><button type="button" role="tab" class="jn-tabs__tab" id="account-tab-profile" data-value="profile" aria-selected="true" aria-controls="account-panel-profile" tabindex="0">Profile</button><button type="button" role="tab" class="jn-tabs__tab" id="account-tab-security" data-value="security" aria-selected="false" aria-controls="account-panel-security" tabindex="-1">Security</button><button type="button" role="tab" class="jn-tabs__tab" id="account-tab-billing" data-value="billing" aria-selected="false" aria-controls="account-panel-billing" tabindex="-1">Billing</button></div><div class="jn-tabs__panel" role="tabpanel" id="account-panel-profile" aria-labelledby="account-tab-profile" tabindex="0">Name, picture and the e-mail address others see.</div><div class="jn-tabs__panel" role="tabpanel" id="account-panel-security" aria-labelledby="account-tab-security" tabindex="0" hidden="">Password and two-step sign-in.</div><div class="jn-tabs__panel" role="tabpanel" id="account-panel-billing" aria-labelledby="account-tab-billing" tabindex="0" hidden="">Plan, invoices and payment method.</div></div>
-```
+## Tokens
 
-### Manual activation, second tab selected
-
-```json
-{"props":{"id":"code","label":"Example code","value":"vue","activation":"manual","tabs":[{"value":"react","label":"React","content":"import { Tabs } from \"@codecaros/joinery-react\""},{"value":"vue","label":"Vue","content":"import { Tabs } from \"@codecaros/joinery-vue\""}]}}
-```
-
-```html
-<div class="jn-tabs" data-activation="manual"><div class="jn-tabs__list" role="tablist" aria-label="Example code"><button type="button" role="tab" class="jn-tabs__tab" id="code-tab-react" data-value="react" aria-selected="false" aria-controls="code-panel-react" tabindex="-1">React</button><button type="button" role="tab" class="jn-tabs__tab" id="code-tab-vue" data-value="vue" aria-selected="true" aria-controls="code-panel-vue" tabindex="0">Vue</button></div><div class="jn-tabs__panel" role="tabpanel" id="code-panel-react" aria-labelledby="code-tab-react" tabindex="0" hidden="">import { Tabs } from &quot;@codecaros/joinery-react&quot;</div><div class="jn-tabs__panel" role="tabpanel" id="code-panel-vue" aria-labelledby="code-tab-vue" tabindex="0">import { Tabs } from &quot;@codecaros/joinery-vue&quot;</div></div>
-```
+| Token | Value |
+|---|---|
+| `--jn-space-3` | `16px` |
+| `--jn-space-1` | `4px` |
+| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2b2b2b, pencil #e1e2e5 / #33363c |
+| `--jn-size-target` | `44px` |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
+| `--jn-radius-m` | `6px` |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
+| `--jn-weight-bold` | `700` |
+| `--jn-size-line` | `4px` |
+| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
 
 ## Sources
 

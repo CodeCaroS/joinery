@@ -16,6 +16,7 @@
       "role": "The tag. Running adds a pulsing dot before the word."
     }
   ],
+  "attributes": "jn-status",
   "props": [
     {
       "name": "state",

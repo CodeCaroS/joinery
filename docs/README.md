@@ -104,6 +104,12 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [Thumb zone](elements/thumb-zone.md) | On phones held in one hand, some areas are easy to reach and others need a stretch or a change of grip. The grip changes all the time, and touches are most accurate towards the middle of the screen. |
 | [Undo instead of asking](elements/undo.md) | Do the action at once and offer to take it back, instead of asking first. Asking only works for actions that cannot be undone. |
 
+## Status
+
+- **stable**: built in all four integrations and tested; its props, events and HTML change only with a CHANGELOG entry (under Breaking while joinery is 0.x, raising the minor version).
+- **planned**: described in the registry, not built yet; the API may still change.
+- **deprecated**: still works for at least one more minor release; the page names its replacement.
+
 ## Sources
 
 Kinds: **standard** and **docs** are primary sources; **article** is a practitioner's article or a summary of other sources; **product** is our own shipped work; **lead** is a short video or image that pointed at an idea and was not verified.

@@ -44,6 +44,7 @@
       "role": "\" (done)\" after the name of a done step."
     }
   ],
+  "attributes": "jn-stepper",
   "props": [
     {
       "name": "steps",

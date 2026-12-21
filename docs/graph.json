@@ -421,10 +421,8 @@
           ]
         },
         {
-          "text": "One shadow token, --jn-shadow-raised, for every raised surface that casts one. It is never stacked or made heavier for emphasis, and there are at most two shadow strengths.",
-          "sources": [
-            "atlassian-elevation"
-          ]
+          "text": "One shadow token, --jn-shadow-raised, for every raised surface that casts one, never stacked or made heavier for emphasis. At most two shadow strengths (own assessment: joinery has two levels, paper and raised).",
+          "sources": []
         },
         {
           "text": "Raised surfaces have a semi-transparent edge (--jn-color-edge) instead of a solid line, with background-clip: padding-box so their own background does not show through it.",
@@ -481,8 +479,8 @@
           "number": 1,
           "text": "Shadows that are not the elevation token",
           "status": "never",
-          "reason": "box-shadow is var(--jn-shadow-*), none, or an inset line that marks the current item. Heavy or stacked shadows make a surface look cheap.",
-          "css": "box-shadow\\s*:(?!\\s*(none\\b|var\\(--jn-shadow-[a-z]+\\)\\s*([;}!]|$)|inset\\s))"
+          "reason": "box-shadow is var(--jn-shadow-*), none, or an inset line without blur in a token color that marks the current item. No text-shadow or drop-shadow. Heavy or stacked shadows make a surface look cheap.",
+          "css": "box-shadow\\s*:(?!\\s*(none\\b|var\\(--jn-shadow-[a-z]+\\)\\s*([;}!]|$)|inset\\s+(0|var\\([^()]+\\)|calc\\((?:[^()]|\\([^()]*\\))*\\))\\s+(0|var\\([^()]+\\)|calc\\((?:[^()]|\\([^()]*\\))*\\))\\s+var\\(--jn-color-[a-z-]+\\)\\s*([;}!]|$)))|text-shadow\\s*:(?!\\s*none)|drop-shadow\\("
         }
       ],
       "file": "registry/foundations/elevation.json",
@@ -1255,8 +1253,8 @@
           "number": 1,
           "text": "Spacing outside the scale",
           "status": "never",
-          "reason": "gap, margin, padding and inset take --jn-space-* tokens (or calc() of them), 0 or auto. Raw lengths of 1 or 2px are allowed as optical nudges and border compensation, each with a comment that says why.",
-          "css": "(^|[;{\\s])(gap|row-gap|column-gap|margin|padding|inset)(-[a-z-]+)?\\s*:[^;}]*(?<![\\w.#-])-?(?!(0|1|2)px\\b)\\d*\\.?\\d+(px|rem|em|ch)\\b",
+          "reason": "gap, margin, padding and inset take --jn-space-* tokens (or calc() of them), 0 or auto. Raw lengths of 1 or 2px are allowed as optical nudges and border compensation; a comment says why (Review).",
+          "css": "(^|[;{\\s])(gap|row-gap|column-gap|margin|padding|inset)(-[a-z-]+)?\\s*:[^;}]*(?<![\\w.#-])-?(?!(0|1|2)px\\b)\\d*\\.?\\d+(px|rem|em|ch|ex|lh|vw|vh|vi|vb|vmin|vmax)(?![\\w-])",
           "allow": [
             {
               "file": "components/mark.css",
@@ -1265,6 +1263,10 @@
             {
               "file": "components/disclosure.css",
               "reason": "the label starts after the chevron, which is .5em wide"
+            },
+            {
+              "file": "components/command-menu.css",
+              "reason": "the palette sits 12svh from the top of the screen, a share of the viewport, not a distance between elements"
             }
           ]
         }
@@ -1353,7 +1355,7 @@
           "text": "A raw size in the font shorthand",
           "status": "never",
           "reason": "The font shorthand takes inherit or a --jn-text-* token, like font-size.",
-          "css": "(^|[;{\\s])font\\s*:[^;}]*(?<![\\w.#-])\\d*\\.?\\d+(px|rem|em|pt)\\b"
+          "css": "(^|[;{\\s])font\\s*:[^;}]*((?<![\\w.#-])\\d*\\.?\\d+(px|rem|em|pt|%)(?![\\w-])|\\b(xx-small|x-small|small|medium|large|x-large|xx-large|xxx-large|smaller|larger)\\b)"
         }
       ],
       "file": "registry/foundations/typography.json",
@@ -1401,6 +1403,7 @@
           "role": "A small quiet Button that removes all."
         }
       ],
+      "attributes": "jn-active-filters",
       "props": [
         {
           "name": "id",
@@ -1554,6 +1557,7 @@
           "role": "The caller's tools (children / default slot), at the end of the line."
         }
       ],
+      "attributes": "jn-appbar",
       "props": [
         {
           "name": "title",
@@ -1735,6 +1739,7 @@
           "role": "The full count and label (\"250 unread\"), read as part of the element's name."
         }
       ],
+      "attributes": "jn-badge",
       "props": [
         {
           "name": "count",
@@ -1888,6 +1893,7 @@
           "role": "Always visible text."
         }
       ],
+      "attributes": "jn-bar",
       "props": [
         {
           "name": "label",
@@ -2044,6 +2050,7 @@
           "role": "Content."
         }
       ],
+      "attributes": "jn-dialog",
       "props": [
         {
           "name": "id",
@@ -2219,6 +2226,7 @@
           "role": "The current page: text with aria-current=page, not a link."
         }
       ],
+      "attributes": "jn-crumbs",
       "props": [
         {
           "name": "label",
@@ -2334,6 +2342,7 @@
           "role": "The text. Stays in place while loading so the width doesn't change."
         }
       ],
+      "attributes": "jn-button",
       "props": [
         {
           "name": "variant",
@@ -2548,6 +2557,7 @@
           "role": "\"Duration\", for screen readers."
         }
       ],
+      "attributes": "jn-card",
       "props": [
         {
           "name": "id",
@@ -2738,6 +2748,7 @@
           "role": "Error text, linked with aria-describedby; the input gets aria-invalid."
         }
       ],
+      "attributes": "jn-check__input",
       "props": [
         {
           "name": "id",
@@ -2921,6 +2932,7 @@
           "role": "Variables ($name, --custom-property), in code-literal."
         }
       ],
+      "attributes": "jn-code",
       "props": [
         {
           "name": "code",
@@ -3149,6 +3161,7 @@
           "role": "role=status, only for screen readers: the number of results, no results, or loading."
         }
       ],
+      "attributes": "jn-combobox__input",
       "props": [
         {
           "name": "id",
@@ -3442,6 +3455,7 @@
           "role": "Names the main action and its key: Run ↩."
         }
       ],
+      "attributes": "jn-dialog",
       "props": [
         {
           "name": "id",
@@ -3656,6 +3670,7 @@
           "role": "The safe outcome first (secondary Button, focused on open), the risky one last (danger Button)."
         }
       ],
+      "attributes": "jn-dialog",
       "props": [
         {
           "name": "id",
@@ -3851,6 +3866,7 @@
           "role": "Reject all and Accept all, same variant and width; then Choose or Save choice."
         }
       ],
+      "attributes": "jn-consent",
       "props": [
         {
           "name": "id",
@@ -4017,6 +4033,7 @@
           "role": "role=status beside the button: \"Copied\" for two seconds, or how to copy by hand."
         }
       ],
+      "attributes": "jn-copy",
       "props": [
         {
           "name": "value",
@@ -4146,6 +4163,7 @@
           "role": "Footer with buttons, primary action last."
         }
       ],
+      "attributes": "jn-dialog",
       "props": [
         {
           "name": "id",
@@ -4270,6 +4288,7 @@
           "role": "The content."
         }
       ],
+      "attributes": "jn-disclosure",
       "props": [
         {
           "name": "summary",
@@ -4403,6 +4422,7 @@
           "role": "Optional content below the list, e.g. account and settings."
         }
       ],
+      "attributes": "jn-dialog",
       "props": [
         {
           "name": "id",
@@ -4588,6 +4608,7 @@
           "role": "At most one primary Button, optionally a quiet link to learn more."
         }
       ],
+      "attributes": "jn-empty",
       "props": [
         {
           "name": "title",
@@ -4714,6 +4735,7 @@
           "role": "Links to the field's id, in the same words as the message at the field. A click focuses the field and scrolls its label or legend into view."
         }
       ],
+      "attributes": "jn-error-summary",
       "props": [
         {
           "name": "id",
@@ -4895,6 +4917,7 @@
           "role": "Retry (failed files) and Remove (with removable), named with the file."
         }
       ],
+      "attributes": "jn-upload",
       "props": [
         {
           "name": "label",
@@ -5143,6 +5166,7 @@
           "role": "role=status: \"24 of 130 videos\", announced when it changes."
         }
       ],
+      "attributes": "jn-filterbar",
       "props": [
         {
           "name": "label",
@@ -5289,6 +5313,7 @@
           "role": "A small quiet Button, \"Show n more\" / \"Show fewer\", aria-expanded."
         }
       ],
+      "attributes": "jn-chips",
       "props": [
         {
           "name": "id",
@@ -5479,6 +5504,7 @@
           "role": "Hidden instruction: press and hold to confirm."
         }
       ],
+      "attributes": "jn-hold",
       "props": [
         {
           "name": "duration",
@@ -5625,6 +5651,7 @@
           "role": "Link to the whole group, with the count: \"Show all 24\"."
         }
       ],
+      "attributes": "jn-group",
       "props": [
         {
           "name": "title",
@@ -5788,6 +5815,7 @@
           "role": "The row's buttons (children / default slot); under the text in narrow windows."
         }
       ],
+      "attributes": "jn-row",
       "props": [
         {
           "name": "state",
@@ -5983,6 +6011,7 @@
           "role": "A last remark, e.g. the time left."
         }
       ],
+      "attributes": "jn-summary",
       "props": [
         {
           "name": "items",
@@ -6082,6 +6111,7 @@
           "role": "The Button: \"Show 20 more\", loading while the batch comes."
         }
       ],
+      "attributes": "jn-more",
       "props": [
         {
           "name": "shown",
@@ -6229,6 +6259,7 @@
           "role": "A <mark> element with the marker color. In blue it also gets a red left edge."
         }
       ],
+      "attributes": "jn-mark",
       "props": [
         {
           "name": "children / default slot",
@@ -6338,6 +6369,7 @@
           "role": "role=separator: a thin line between items."
         }
       ],
+      "attributes": "jn-menu",
       "props": [
         {
           "name": "id",
@@ -6599,6 +6631,7 @@
           "role": "Always visible text."
         }
       ],
+      "attributes": "jn-rail",
       "props": [
         {
           "name": "label",
@@ -6727,6 +6760,7 @@
           "role": "\"…\" where pages are left out; hidden from screen readers."
         }
       ],
+      "attributes": "jn-pagination",
       "props": [
         {
           "name": "page",
@@ -6864,6 +6898,7 @@
           "role": "<div popover=\"auto\">, in the top layer while open. Has no role of its own: give its content one."
         }
       ],
+      "attributes": "jn-popover",
       "props": [
         {
           "name": "id",
@@ -7011,6 +7046,7 @@
           "role": "Width from --jn-progress."
         }
       ],
+      "attributes": "jn-progress",
       "props": [
         {
           "name": "label",
@@ -7079,7 +7115,7 @@
       "kind": "component",
       "name": "RadioGroup",
       "status": "stable",
-      "state": "controlled",
+      "state": "both",
       "summary": "A fieldset with a legend and native radio buttons: one choice out of a few, sent with a form.",
       "whenToUse": "One answer out of two to about five options that all stay visible, in a form that is sent later: delivery, a plan, a yes/no question that needs an answer.",
       "whenNotToUse": "More than about five options: Select. Switching a view or a setting that applies at once: SegmentedControl. Several answers at once: one Checkbox each.",
@@ -7090,7 +7126,7 @@
       "anatomy": [
         {
           "part": "jn-radios",
-          "role": "<fieldset>: groups the radios; hint and error describe it with aria-describedby. Other attributes go here."
+          "role": "<fieldset>: groups the radios; hint and error describe it with aria-describedby. Other attributes go here, e.g. disabled for the whole group."
         },
         {
           "part": "jn-radios__legend",
@@ -7117,11 +7153,12 @@
           "role": "<label for>: part of the target."
         }
       ],
+      "attributes": "jn-radios",
       "props": [
         {
           "name": "id",
           "type": "string",
-          "description": "Required. The radios' name and the first radio's id; the others get id-value. Ties hint and error to the group."
+          "description": "Required. The radios' name and the first radio's id; the others get id-value. Ties hint and error to the group. Option values become part of ids: keep them id-safe."
         },
         {
           "name": "label",
@@ -7147,6 +7184,12 @@
           "name": "error",
           "type": "string",
           "description": "Error text. Says what to choose, e.g. \"Choose how you want it delivered\"."
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "default": "false",
+          "description": "Sets required on every radio: a fieldset cannot be required, a radio group can."
         }
       ],
       "events": [
@@ -7315,6 +7358,7 @@
           "role": "The values in words (\"20 € to 80 €\"); hidden from screen readers, which hear each thumb's own value."
         }
       ],
+      "attributes": "jn-range",
       "props": [
         {
           "name": "label",
@@ -7519,6 +7563,7 @@
           "role": "A toggle button with aria-pressed."
         }
       ],
+      "attributes": "jn-segmented",
       "props": [
         {
           "name": "label",
@@ -7637,6 +7682,7 @@
           "role": "Optional error, referenced by aria-describedby; sets aria-invalid."
         }
       ],
+      "attributes": "jn-select",
       "props": [
         {
           "name": "id",
@@ -7814,6 +7860,7 @@
           "role": "One line of text; the last of several is shorter."
         }
       ],
+      "attributes": "jn-skeleton",
       "props": [
         {
           "name": "lines",
@@ -7909,6 +7956,7 @@
           "role": "A link to the id of the main content; off-screen until focused, then shown at the top start corner."
         }
       ],
+      "attributes": "jn-skip",
       "props": [
         {
           "name": "target",
@@ -8004,6 +8052,7 @@
           "role": "Compared with what: last week, the goal, the average."
         }
       ],
+      "attributes": "jn-stat",
       "props": [
         {
           "name": "label",
@@ -8117,6 +8166,7 @@
           "role": "The message."
         }
       ],
+      "attributes": "jn-message",
       "props": [
         {
           "name": "tone",
@@ -8223,6 +8273,7 @@
           "role": "The tag. Running adds a pulsing dot before the word."
         }
       ],
+      "attributes": "jn-status",
       "props": [
         {
           "name": "state",
@@ -8356,6 +8407,7 @@
           "role": "\" (done)\" after the name of a done step."
         }
       ],
+      "attributes": "jn-stepper",
       "props": [
         {
           "name": "steps",
@@ -8558,6 +8610,7 @@
           "role": "A number, right-aligned in tabular figures, so digits line up."
         }
       ],
+      "attributes": "jn-table",
       "props": [
         {
           "name": "id",
@@ -8784,6 +8837,7 @@
           "role": "role=tabpanel, labelled by its tab, tabindex=0 so Tab reaches it; hidden when not selected."
         }
       ],
+      "attributes": "jn-tabs",
       "props": [
         {
           "name": "id",
@@ -8798,12 +8852,12 @@
         {
           "name": "tabs",
           "type": "{ value, label, content }[]",
-          "description": "The tabs. content is the panel's text; panel renders richer content."
+          "description": "The tabs. content is the panel's text; panel renders richer content. Values become part of ids: keep them id-safe (letters, digits, dashes)."
         },
         {
           "name": "value",
           "type": "string",
-          "description": "The selected tab; the first one when left out. React: value + onChange, Vue: v-model, Svelte: bind:value."
+          "description": "The selected tab; the first one when left out or not among the tabs. React: value + onChange, Vue: v-model, Svelte: bind:value."
         },
         {
           "name": "activation",
@@ -8984,6 +9038,7 @@
           "role": "Error text, linked with aria-describedby; the control gets aria-invalid."
         }
       ],
+      "attributes": "jn-field__control",
       "props": [
         {
           "name": "id",
@@ -9182,6 +9237,7 @@
           "role": "Holds a SegmentedControl named \"Color mode\" (Light, Dark, System) and one named \"Theme\" when there is more than one theme."
         }
       ],
+      "attributes": "jn-theme-switch",
       "props": [
         {
           "name": "themes",
@@ -9339,6 +9395,7 @@
           "role": "The block's time range (\"0:12 to 0:15\"), read before its text."
         }
       ],
+      "attributes": "jn-timeline",
       "props": [
         {
           "name": "label",
@@ -9574,6 +9631,7 @@
           "role": "The message."
         }
       ],
+      "attributes": "jn-toast",
       "props": [
         {
           "name": "open",
@@ -9690,6 +9748,7 @@
           "role": "Decorative: left when off, right when on (mirrored in right-to-left)."
         }
       ],
+      "attributes": "jn-switch",
       "props": [
         {
           "name": "label",
@@ -9836,6 +9895,7 @@
           "role": "The shortcut, formatted per platform; the trigger gets aria-keyshortcuts."
         }
       ],
+      "attributes": "jn-tooltip",
       "props": [
         {
           "name": "id",
@@ -9993,6 +10053,7 @@
           "role": "Button that takes the action back; a 44px target."
         }
       ],
+      "attributes": "jn-toast",
       "props": [
         {
           "name": "open",

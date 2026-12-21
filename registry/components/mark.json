@@ -16,6 +16,7 @@
       "role": "A <mark> element with the marker color. In blue it also gets a red left edge."
     }
   ],
+  "attributes": "jn-mark",
   "props": [
     {
       "name": "children / default slot",

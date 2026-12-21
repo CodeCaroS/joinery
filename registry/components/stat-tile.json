@@ -28,6 +28,7 @@
       "role": "Compared with what: last week, the goal, the average."
     }
   ],
+  "attributes": "jn-stat",
   "props": [
     {
       "name": "label",

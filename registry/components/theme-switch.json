@@ -16,6 +16,7 @@
       "role": "Holds a SegmentedControl named \"Color mode\" (Light, Dark, System) and one named \"Theme\" when there is more than one theme."
     }
   ],
+  "attributes": "jn-theme-switch",
   "props": [
     {
       "name": "themes",

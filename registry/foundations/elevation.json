@@ -24,10 +24,8 @@
       ]
     },
     {
-      "text": "One shadow token, --jn-shadow-raised, for every raised surface that casts one. It is never stacked or made heavier for emphasis, and there are at most two shadow strengths.",
-      "sources": [
-        "atlassian-elevation"
-      ]
+      "text": "One shadow token, --jn-shadow-raised, for every raised surface that casts one, never stacked or made heavier for emphasis. At most two shadow strengths (own assessment: joinery has two levels, paper and raised).",
+      "sources": []
     },
     {
       "text": "Raised surfaces have a semi-transparent edge (--jn-color-edge) instead of a solid line, with background-clip: padding-box so their own background does not show through it.",
@@ -84,8 +82,8 @@
       "number": 1,
       "text": "Shadows that are not the elevation token",
       "status": "never",
-      "reason": "box-shadow is var(--jn-shadow-*), none, or an inset line that marks the current item. Heavy or stacked shadows make a surface look cheap.",
-      "css": "box-shadow\\s*:(?!\\s*(none\\b|var\\(--jn-shadow-[a-z]+\\)\\s*([;}!]|$)|inset\\s))"
+      "reason": "box-shadow is var(--jn-shadow-*), none, or an inset line without blur in a token color that marks the current item. No text-shadow or drop-shadow. Heavy or stacked shadows make a surface look cheap.",
+      "css": "box-shadow\\s*:(?!\\s*(none\\b|var\\(--jn-shadow-[a-z]+\\)\\s*([;}!]|$)|inset\\s+(0|var\\([^()]+\\)|calc\\((?:[^()]|\\([^()]*\\))*\\))\\s+(0|var\\([^()]+\\)|calc\\((?:[^()]|\\([^()]*\\))*\\))\\s+var\\(--jn-color-[a-z-]+\\)\\s*([;}!]|$)))|text-shadow\\s*:(?!\\s*none)|drop-shadow\\("
     }
   ]
 }

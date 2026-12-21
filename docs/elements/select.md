@@ -2,7 +2,7 @@
 
 # Select
 
-Component · stable · id `select`
+Component · [stable](../README.md#status) · id `select`
 
 A native <select> with a visible label, hint and error, in the TextField frame.
 
@@ -13,6 +13,30 @@ One choice out of a few known options: sort order, a single filter, a language.
 ## When not to use
 
 Two or three options that should stay visible (SegmentedControl), many options people search in (a TextField with suggestions), or several choices at once (Checkbox list, filter chips).
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Sort order
+
+```json
+{"props":{"id":"sort","label":"Sort by","value":"new","options":[{"value":"new","label":"Newest first"},{"value":"old","label":"Oldest first"},{"value":"long","label":"Longest first"}]}}
+```
+
+```html
+<div class="jn-field"><label class="jn-field__label" for="sort">Sort by</label><select id="sort" class="jn-field__control jn-select"><option value="new" selected="">Newest first</option><option value="old">Oldest first</option><option value="long">Longest first</option></select></div>
+```
+
+### Short select for a month
+
+```json
+{"props":{"id":"month","label":"Month","width":"s","options":[{"value":"01","label":"January"},{"value":"02","label":"February"}]}}
+```
+
+```html
+<div class="jn-field jn-field--s"><label class="jn-field__label" for="month">Month</label><select id="month" class="jn-field__control jn-select"><option value="01">January</option><option value="02">February</option></select></div>
+```
 
 ## Import
 
@@ -26,16 +50,6 @@ Two or three options that should stay visible (SegmentedControl), many options p
 
 Source files: [react](../../packages/react/src/Select.jsx), [vue](../../packages/vue/src/Select.vue), [svelte](../../packages/svelte/src/Select.svelte), [components/text-field.css](../../packages/core/css/components/text-field.css), [components/select.css](../../packages/core/css/components/select.css).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-field` | Wrapper: label, control, hint, error. |
-| `.jn-field__label` | Visible <label for>. |
-| `.jn-select` | The native <select> (also jn-field__control); the browser draws arrow and list. |
-| `.jn-field__hint` | Optional help, referenced by aria-describedby. |
-| `.jn-field__error` | Optional error, referenced by aria-describedby; sets aria-invalid. |
-
 ## Props
 
 | Name | Type | Default | Description |
@@ -47,6 +61,8 @@ Source files: [react](../../packages/react/src/Select.jsx), [vue](../../packages
 | hint | `string` |  | Help below the control. |
 | error | `string` |  | Error below the control. |
 | width | `"xs" | "s" | "m" | "full"` | `"full"` | Width that hints at the expected input: xs about 5 characters (CVC, postcode), s about 10 (date, phone), m about 20 (city, name). Set in ch, never wider than the field. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-select`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
@@ -70,43 +86,6 @@ Source files: [react](../../packages/react/src/Select.jsx), [vue](../../packages
 - Every control has a visible label; a select's first option is not a label. ([wcag-labels](#source-wcag-labels), [mdn-select](#source-mdn-select))
 - Keep the native select: custom listboxes have to rebuild keyboard, type-ahead and mobile pickers. ([mdn-select](#source-mdn-select))
 - A field's width hints at the length of the expected input: a postcode or CVC field as wide as a street field suggests the wrong input. Steps are set in characters, so they follow the font size and zoom; long or unknown input keeps the full width. ([govuk-text-input](#source-govuk-text-input), [baymard-field-width](#source-baymard-field-width))
-
-## Relations
-
-- is an alternative to [Combobox](combobox.md): Select for a few known options; Combobox when there are many or the app looks them up.
-- is used inside [FilterBar](filter-bar.md): Sort order.
-- is an alternative to [Menu](menu.md): Select picks a value that stays shown; Menu runs an action and closes.
-- is an alternative to [RadioGroup](radio-group.md): Radios up to about five options, Select for more.
-- extends [TextField](text-field.md): Same frame, label, hint and error; a native select instead of an input.
-- is an alternative to [SegmentedControl](segmented-control.md): SegmentedControl keeps two to five options visible; Select folds more away.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-paper`, `--jn-color-ink`, `--jn-color-error`
-- uses foundation [Motion](motion.md) via `--jn-motion-slow`, `--jn-motion-ease`
-- uses foundation [Radius](radius.md) via `--jn-radius-m`, `--jn-radius-s`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target`
-- uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-2`, `--jn-space-3`, `--jn-space-4`
-- uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-text-m`, `--jn-text-s`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-space-1` | `4px` |
-| `--jn-weight-bold` | `700` |
-| `--jn-size-target` | `44px` |
-| `--jn-space-2` | `8px` |
-| `--jn-space-3` | `16px` |
-| `--jn-text-m` | `1rem` |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
-| `--jn-radius-m` | `6px` |
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
-| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
-| `--jn-text-s` | `0.875rem` |
-| `--jn-motion-slow` | `400ms` |
-| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
-| `--jn-radius-s` | `3px` |
-| `--jn-space-4` | `24px` |
 
 ## Behavior
 
@@ -146,29 +125,52 @@ Feature: Select
     Then "change" is reported with "old"
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- is an alternative to [Combobox](combobox.md): Select for a few known options; Combobox when there are many or the app looks them up.
+- is used inside [FilterBar](filter-bar.md): Sort order.
+- is an alternative to [Menu](menu.md): Select picks a value that stays shown; Menu runs an action and closes.
+- is an alternative to [RadioGroup](radio-group.md): Radios up to about five options, Select for more.
+- extends [TextField](text-field.md): Same frame, label, hint and error; a native select instead of an input.
+- is an alternative to [SegmentedControl](segmented-control.md): SegmentedControl keeps two to five options visible; Select folds more away.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-paper`, `--jn-color-ink`, `--jn-color-error`
+- uses foundation [Motion](motion.md) via `--jn-motion-slow`, `--jn-motion-ease`
+- uses foundation [Radius](radius.md) via `--jn-radius-m`, `--jn-radius-s`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target`
+- uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-2`, `--jn-space-3`, `--jn-space-4`
+- uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-text-m`, `--jn-text-s`
 
-### Sort order
+## Anatomy
 
-```json
-{"props":{"id":"sort","label":"Sort by","value":"new","options":[{"value":"new","label":"Newest first"},{"value":"old","label":"Oldest first"},{"value":"long","label":"Longest first"}]}}
-```
+| Part | Role |
+|---|---|
+| `.jn-field` | Wrapper: label, control, hint, error. |
+| `.jn-field__label` | Visible <label for>. |
+| `.jn-select` | The native <select> (also jn-field__control); the browser draws arrow and list. |
+| `.jn-field__hint` | Optional help, referenced by aria-describedby. |
+| `.jn-field__error` | Optional error, referenced by aria-describedby; sets aria-invalid. |
 
-```html
-<div class="jn-field"><label class="jn-field__label" for="sort">Sort by</label><select id="sort" class="jn-field__control jn-select"><option value="new" selected="">Newest first</option><option value="old">Oldest first</option><option value="long">Longest first</option></select></div>
-```
+## Tokens
 
-### Short select for a month
-
-```json
-{"props":{"id":"month","label":"Month","width":"s","options":[{"value":"01","label":"January"},{"value":"02","label":"February"}]}}
-```
-
-```html
-<div class="jn-field jn-field--s"><label class="jn-field__label" for="month">Month</label><select id="month" class="jn-field__control jn-select"><option value="01">January</option><option value="02">February</option></select></div>
-```
+| Token | Value |
+|---|---|
+| `--jn-space-1` | `4px` |
+| `--jn-weight-bold` | `700` |
+| `--jn-size-target` | `44px` |
+| `--jn-space-2` | `8px` |
+| `--jn-space-3` | `16px` |
+| `--jn-text-m` | `1rem` |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
+| `--jn-radius-m` | `6px` |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
+| `--jn-text-s` | `0.875rem` |
+| `--jn-motion-slow` | `400ms` |
+| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
+| `--jn-radius-s` | `3px` |
+| `--jn-space-4` | `24px` |
 
 ## Sources
 

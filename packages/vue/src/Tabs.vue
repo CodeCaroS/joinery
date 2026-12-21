@@ -3,8 +3,8 @@
 // names the tab list. tabs: [{ value, label, content }]; content is the panel's text, or the scoped slot
 // "panel" ({ tab }) renders richer content. v-model holds the selected tab (the first by default).
 // activation "automatic" selects as the arrow keys move, "manual" only on Enter, Space or a click.
-// Every panel stays in the page, hidden when not selected.
-import { ref, watch } from "vue";
+// Every panel stays in the page, hidden when not selected. Tab values become part of ids: keep them id-safe.
+import { computed, ref, watch } from "vue";
 import { tabFromKey } from "@codecaros/joinery-core/behaviors/tabs.js";
 const props = defineProps({
   id: { type: String, required: true },
@@ -14,9 +14,11 @@ const props = defineProps({
   activation: { type: String, default: "automatic" },
 });
 const emit = defineEmits(["update:modelValue"]);
-const selected = ref(props.modelValue ?? props.tabs[0]?.value);
-watch(() => props.modelValue, v => { if (v !== undefined) selected.value = v; });
-const select = next => { if (next === selected.value) return; selected.value = next; emit("update:modelValue", next); };
+const own = ref(props.modelValue ?? props.tabs[0]?.value);
+watch(() => props.modelValue, v => { if (v !== undefined) own.value = v; });
+// A selection that is not (or no longer) among the tabs falls back to the first, so one tab stays reachable.
+const selected = computed(() => (props.tabs.some(t => t.value === own.value) ? own.value : props.tabs[0]?.value));
+const select = next => { if (next === selected.value) return; own.value = next; emit("update:modelValue", next); };
 const onKeydown = event => {
   const tab = tabFromKey(event, event.currentTarget);
   if (!tab) return;

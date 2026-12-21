@@ -5,7 +5,7 @@
 // iframe, so dialogs, drawers and enhance.js behave as in a real page), a theme comparison per
 // component, and a themes page that makes a custom theme in the browser.
 import { cpSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
-import { loadRegistry, exists, read_, STATE_MEANING } from "./registry-lib.mjs";
+import { loadRegistry, exists, read_, STATE_MEANING, STATUS_MEANING } from "./registry-lib.mjs";
 import { loadThemes } from "./tokens-lib.mjs";
 import { highlightLines } from "../packages/core/behaviors/highlight.js";
 
@@ -190,6 +190,7 @@ for (const el of elements) {
   const S = []; // [id, heading, html]
   const add = (heading, html) => html && S.push([slug(heading), heading, html]);
 
+  if (el.whenToUse || el.whenNotToUse) add("When to use", `${el.whenToUse ? `<p>${prose(el.whenToUse)}</p>` : ""}${el.whenNotToUse ? `<h3>When not to use</h3><p>${prose(el.whenNotToUse)}</p>` : ""}`);
   if (el.examples?.length) {
     add("Examples", `${el.examples.map((ex, i) => {
       const code = codeFor(el, ex);
@@ -200,25 +201,23 @@ for (const el of elements) {
 </figure>`;
     }).join("\n")}`);
   }
-  if (el.whenToUse || el.whenNotToUse) add("When to use", `${el.whenToUse ? `<p>${prose(el.whenToUse)}</p>` : ""}${el.whenNotToUse ? `<h3>When not to use</h3><p>${prose(el.whenNotToUse)}</p>` : ""}`);
+  if (el.kind === "component") add("Install", `<dl class="site-dl"><dt>React</dt><dd><code>npm i @codecaros/joinery-react</code></dd><dt>Vue</dt><dd><code>npm i @codecaros/joinery-vue</code></dd><dt>Svelte</dt><dd><code>npm i @codecaros/joinery-svelte</code></dd><dt>Python (Jinja)</dt><dd><code>pip install codecaros-joinery</code></dd><dt>CSS</dt><dd>${el.css.map(f => `<code>@codecaros/joinery-core/css/${esc(f)}</code>`).join(", ")}</dd></dl>`);
+  if (el.props?.length) add("Props", `<div class="site-scroll" tabindex="0" role="region" aria-label="Props table"><table class="site-table"><thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead><tbody>${el.props.map(p => `<tr><th scope="row"><code>${esc(p.name)}</code></th><td><code>${esc(p.type)}</code></td><td>${p.default ? `<code>${esc(p.default)}</code>` : ""}</td><td>${prose(p.description)}</td></tr>`).join("")}</tbody></table></div>${el.kind === "component" ? `<p>Other attributes (<code>aria-*</code>, <code>data-*</code> and native ones such as <code>required</code>) go to <code>.${esc(el.attributes)}</code>.</p>` : ""}${el.events?.length ? `<h3>Events</h3><dl class="site-dl">${el.events.map(e => `<dt><code>${esc(e.name)}</code></dt><dd>${prose(e.description)}</dd>`).join("")}</dl>` : ""}${el.state ? `<h3>State</h3><p><code>${esc(el.state)}</code>: ${esc(STATE_MEANING[el.state])}</p>` : ""}${el.states?.length ? `<h3>States</h3><p>${el.states.map(s => `<code>${esc(s)}</code>`).join(", ")}</p>` : ""}`);
+  if (el.a11y?.length) add("Accessibility", `<ul>${el.a11y.map(a => `<li>${prose(a)}</li>`).join("")}</ul>`);
   if (el.rules?.length) add("Rules", `<ol class="site-rules">${el.rules.map(r => `<li><p>${prose(r.text)}</p><p class="site-src">Source: ${srcLinks(r.sources)}</p></li>`).join("")}</ol>`);
   if (el.checks?.length) add("Checklist", `<div class="site-scroll" tabindex="0" role="region" aria-label="Checklist table"><table class="site-table"><thead><tr><th scope="col">#</th><th scope="col">Check</th><th scope="col">Status</th><th scope="col">Why</th></tr></thead><tbody>${el.checks.map(c => `<tr><td>${esc(c.number)}</td><td>${prose(c.text)}</td><td>${esc(c.status)}</td><td>${prose(c.reason)}</td></tr>`).join("")}</tbody></table></div>`);
-  if (el.props?.length) add("Props", `<div class="site-scroll" tabindex="0" role="region" aria-label="Props table"><table class="site-table"><thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead><tbody>${el.props.map(p => `<tr><th scope="row"><code>${esc(p.name)}</code></th><td><code>${esc(p.type)}</code></td><td>${p.default ? `<code>${esc(p.default)}</code>` : ""}</td><td>${prose(p.description)}</td></tr>`).join("")}</tbody></table></div>${el.events?.length ? `<h3>Events</h3><dl class="site-dl">${el.events.map(e => `<dt><code>${esc(e.name)}</code></dt><dd>${prose(e.description)}</dd>`).join("")}</dl>` : ""}${el.state ? `<h3>State</h3><p><code>${esc(el.state)}</code>: ${esc(STATE_MEANING[el.state])}</p>` : ""}${el.states?.length ? `<h3>States</h3><p>${el.states.map(s => `<code>${esc(s)}</code>`).join(", ")}</p>` : ""}`);
-  if (el.anatomy?.length) add("Anatomy", `<dl class="site-dl">${el.anatomy.map(a => `<dt><code>.${esc(a.part)}</code></dt><dd>${prose(a.role)}</dd>`).join("")}</dl>`);
-  if (el.a11y?.length) add("Accessibility", `<ul>${el.a11y.map(a => `<li>${prose(a)}</li>`).join("")}</ul>`);
   const featurePath = `registry/components/${el.id}.feature`;
   if (el.kind === "component" && exists(featurePath)) add("Behavior", `<p>Every scenario runs in a real browser against React, Vue, Svelte and the Jinja HTML. <a href="https://github.com/CodeCaroS/joinery/blob/main/${featurePath}">Source: ${el.id}.feature</a></p>${gherkin(read_(featurePath))}`);
   const rel = edges.filter(e => e.from === el.id && e.type !== "uses-foundation" && e.type !== "used-by");
   const usedBy = edges.filter(e => e.from === el.id && e.type === "used-by");
   const uses = edges.filter(e => e.from === el.id && e.type === "uses-foundation");
   if (rel.length || usedBy.length || uses.length) add("Relations", `<ul>${rel.map(e => `<li>${esc(labelOf(e.type))} ${elLink(e.to)}${e.note ? `: ${prose(e.note)}` : ""}</li>`).join("")}${uses.length ? `<li>uses ${uses.map(e => elLink(e.to)).join(", ")}</li>` : ""}${usedBy.length ? `<li>is used by ${usedBy.map(e => elLink(e.to)).join(", ")}</li>` : ""}</ul>`);
+  if (el.anatomy?.length) add("Anatomy", `<dl class="site-dl">${el.anatomy.map(a => `<dt><code>.${esc(a.part)}</code></dt><dd>${prose(a.role)}</dd>`).join("")}</dl>`);
   if (el._tokens?.length || el.cssVars?.length) add("Tokens", `<ul class="site-tokens">${(el._tokens ?? []).map(n => `<li>${colorSwatch(n)}<code>--jn-${esc(n)}</code>${tokenByName.get(n)?.value ? ` <span class="site-quiet">${esc(tokenByName.get(n).value)}</span>` : ""}</li>`).join("")}</ul>${el.cssVars?.length ? `<h3>Component variables</h3><dl class="site-dl">${el.cssVars.map(v => `<dt><code>--jn-${esc(v.name)}</code></dt><dd>${prose(v.description)}</dd>`).join("")}</dl>` : ""}`);
-  if (el.kind === "component") add("Install", `<dl class="site-dl"><dt>React</dt><dd><code>npm i @codecaros/joinery-react</code></dd><dt>Vue</dt><dd><code>npm i @codecaros/joinery-vue</code></dd><dt>Svelte</dt><dd><code>npm i @codecaros/joinery-svelte</code></dd><dt>Python (Jinja)</dt><dd><code>pip install codecaros-joinery</code></dd><dt>CSS</dt><dd>${el.css.map(f => `<code>@codecaros/joinery-core/css/${esc(f)}</code>`).join(", ")}</dd></dl>`);
-
   const kindHref = `index.html?kind=${el.kind}`;
   const main = `<article class="site-entry">
 <h1>${esc(el.name)}</h1>
-<p class="site-meta">${KIND_LABEL[el.kind]}${el.status ? ` · ${esc(el.status)}` : ""}</p>
+<p class="site-meta">${KIND_LABEL[el.kind]}${el.status ? ` · <a href="index.html#status">${esc(el.status)}</a>` : ""}</p>
 <p class="site-lead">${prose(el.summary)}</p>
 <nav class="site-toc" aria-label="On this page"><ul>${S.map(([id, h]) => `<li><a href="#${id}">${esc(h)}</a></li>`).join("")}</ul></nav>
 ${el.examples?.length ? `<div class="site-fw"><div class="jn-segmented" role="group" aria-label="Code for" data-fw-switch>${FW.map(([k, l], i) => `<button type="button" class="jn-segmented__option" data-value="${k}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div></div>` : ""}
@@ -268,7 +267,8 @@ writeFileSync(new URL("index.html", out), shell({
   <p class="site-quiet" role="status" data-count>${elements.length} elements</p>
 </form>
 ${rows}
-<p class="site-empty" hidden data-empty>Nothing matches. Try a shorter word, or show all kinds.</p>`,
+<p class="site-empty" hidden data-empty>Nothing matches. Try a shorter word, or show all kinds.</p>
+<section aria-labelledby="status"><h2 id="status">Status</h2><dl class="site-dl">${Object.entries(STATUS_MEANING).map(([k, v]) => `<dt><code>${esc(k)}</code></dt><dd>${prose(v[0].toUpperCase() + v.slice(1))}.</dd>`).join("")}</dl></section>`,
 }));
 
 // ---------- Themes, and a custom theme made in the browser ----------

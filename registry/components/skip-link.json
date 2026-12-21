@@ -16,6 +16,7 @@
       "role": "A link to the id of the main content; off-screen until focused, then shown at the top start corner."
     }
   ],
+  "attributes": "jn-skip",
   "props": [
     {
       "name": "target",

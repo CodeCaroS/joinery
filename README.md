@@ -71,7 +71,7 @@ npm run verify      # tokens, registry check, docs, tests, docs site
 open docs/gallery.html
 ```
 
-Changes go through issues and pull requests (`Closes #n`). [GUIDELINES.md](GUIDELINES.md) sets the binding quality criteria (Must, Should, May) and how each one is checked; [AGENTS.md](AGENTS.md) describes the steps for adding an element. Both apply to people too.
+Changes go through issues and pull requests (`Closes #n`); [CONTRIBUTING.md](CONTRIBUTING.md) has the setup and the steps. [GUIDELINES.md](GUIDELINES.md) sets the binding quality criteria (Must, Should, May) and how each one is checked; [AGENTS.md](AGENTS.md) describes the steps for adding an element. Both apply to people too.
 
 ## License
 

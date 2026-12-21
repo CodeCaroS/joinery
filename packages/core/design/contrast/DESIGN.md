@@ -1,7 +1,7 @@
 ---
 version: "alpha"
 name: "joinery contrast"
-description: "joinery 0.37.0, theme contrast: For low vision: pure black and white, text at 7:1 or more, a marker with a black edge as second signal, and a typeface made for legibility (Atkinson Hyperlegible if installed, else Verdana)."
+description: "joinery 0.38.0, theme contrast: For low vision: pure black and white, text at 7:1 or more, a marker with a black edge as second signal, and a typeface made for legibility (Atkinson Hyperlegible if installed, else Verdana)."
 colors:
   primary: "#000000"
   tertiary: "#00e5ff"
@@ -203,7 +203,7 @@ Two levels: paper for the page, raised for what floats above it (Dialog, BottomS
 
 - Higher is lighter in dark mode: raised is paper with a white overlay of about 12 % (#2e2e2e on #121212), because shadows barely show on dark ground. The shadow stays as an extra.
 - Two levels are enough for now: paper and raised (--jn-color-raised). soft is recessed, not raised. A new level needs a component that sits on a raised surface and must stand out from it.
-- One shadow token, --jn-shadow-raised, for every raised surface that casts one. It is never stacked or made heavier for emphasis, and there are at most two shadow strengths.
+- One shadow token, --jn-shadow-raised, for every raised surface that casts one, never stacked or made heavier for emphasis. At most two shadow strengths (own assessment: joinery has two levels, paper and raised).
 - Raised surfaces have a semi-transparent edge (--jn-color-edge) instead of a solid line, with background-clip: padding-box so their own background does not show through it.
 - Nested corners are concentric: inner radius = outer radius minus the gap (and border), never below 0. CommandMenu's options: 8px dialog radius minus 8px list padding = square. Where the gap is larger than the outer radius, the inner element keeps its own radius (own reading: its corner no longer reads as nested).
 - Scroll areas fade at an edge only where there is more to scroll: .jn-scroll-fade uses mask-image with stops moved by a scroll-driven animation. A list that fits shows no fade, and browsers without scroll timelines show none either.

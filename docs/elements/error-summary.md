@@ -2,7 +2,7 @@
 
 # ErrorSummary
 
-Component · stable · id `error-summary`
+Component · [stable](../README.md#status) · id `error-summary`
 
 After a failed submit, every problem of the form as a link to its field, at the top of the page. It takes focus when it appears.
 
@@ -13,6 +13,30 @@ A form was submitted and the check found at least one error, also a single one. 
 ## When not to use
 
 Errors while typing (don't show them yet), a failure that is not about the answers, such as a lost connection (StatusMessage), or a field's own message (TextField error).
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Two errors
+
+```json
+{"props":{"id":"signup-errors","errors":[{"field":"email","text":"Enter an email address in the correct format, like name@example.com"},{"field":"birth-day","text":"Date of birth must include a month"}]}}
+```
+
+```html
+<div id="signup-errors" class="jn-error-summary" role="group" aria-labelledby="signup-errors-title" tabindex="-1"><div class="jn-error-summary__body" role="alert"><h2 class="jn-error-summary__title" id="signup-errors-title"><span class="jn-error-summary__icon" aria-hidden="true">!</span>There is a problem</h2><ul class="jn-error-summary__list"><li><a class="jn-error-summary__link" href="#email">Enter an email address in the correct format, like name@example.com</a></li><li><a class="jn-error-summary__link" href="#birth-day">Date of birth must include a month</a></li></ul></div></div>
+```
+
+### One error
+
+```json
+{"props":{"id":"code-errors","errors":[{"field":"code","text":"Enter the 6-digit code from the text message"}]}}
+```
+
+```html
+<div id="code-errors" class="jn-error-summary" role="group" aria-labelledby="code-errors-title" tabindex="-1"><div class="jn-error-summary__body" role="alert"><h2 class="jn-error-summary__title" id="code-errors-title"><span class="jn-error-summary__icon" aria-hidden="true">!</span>There is a problem</h2><ul class="jn-error-summary__list"><li><a class="jn-error-summary__link" href="#code">Enter the 6-digit code from the text message</a></li></ul></div></div>
+```
 
 ## Import
 
@@ -26,17 +50,6 @@ Errors while typing (don't show them yet), a failure that is not about the answe
 
 Source files: [react](../../packages/react/src/ErrorSummary.jsx), [vue](../../packages/vue/src/ErrorSummary.vue), [svelte](../../packages/svelte/src/ErrorSummary.svelte), [components/error-summary.css](../../packages/core/css/components/error-summary.css).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-error-summary` | role=group named by its heading, tabindex=-1 so it can take focus. Rendered only when there are errors, first in main, above the h1. |
-| `.jn-error-summary__body` | role=alert inside the focusable group, as GOV.UK does: the content is announced when it appears. |
-| `.jn-error-summary__title` | h2 "There is a problem", after the symbol. |
-| `.jn-error-summary__icon` | The ! symbol, aria-hidden; the heading says it in words. |
-| `.jn-error-summary__list` | One item per error, in the order of the fields on the page. |
-| `.jn-error-summary__link` | Links to the field's id, in the same words as the message at the field. A click focuses the field and scrolls its label or legend into view. |
-
 ## Props
 
 | Name | Type | Default | Description |
@@ -45,6 +58,8 @@ Source files: [react](../../packages/react/src/ErrorSummary.jsx), [vue](../../pa
 | errors | `{ field, text }[]` | `[]` | field is the id of the input to focus (required): for a date of three fields the first wrong one, for radios and checkboxes the first option. text is the field's own message, word for word. Empty renders nothing. |
 | title | `string` | `"There is a problem"` | The heading. |
 | attempt | `number` | `0` | Count of failed submits. When it changes while the summary is shown, focus moves to it again. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-error-summary`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## State
 
@@ -67,31 +82,6 @@ Source files: [react](../../packages/react/src/ErrorSummary.jsx), [vue](../../pa
 - Put it first in main, below breadcrumbs or a back link and above the h1, and move focus to it. ([govuk-error-summary](#source-govuk-error-summary))
 - One link per error, to the field to fix: for a date of day, month and year the first wrong field, for radios and checkboxes the first option. The link text is the field's message, word for word. ([govuk-error-summary](#source-govuk-error-summary))
 - While it is shown, the page title starts with "Error: ". The app sets the title; the component does not. ([govuk-error-summary](#source-govuk-error-summary), [govuk-validation](#source-govuk-validation))
-
-## Relations
-
-- pairs with [TextField](text-field.md): Each link leads to a TextField whose error says the same words.
-- is an alternative to [StatusMessage](status-message.md): ErrorSummary for answers that failed the check; StatusMessage for a failure that is not about the answers, next to its cause.
-- is constrained by [Forms](forms.md): After every submit that finds an error; with the answers kept and "Error: " in the page title.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-error`
-- uses foundation [Radius](radius.md) via `--jn-radius-s`
-- uses foundation [Space](space.md) via `--jn-space-5`, `--jn-space-2`, `--jn-space-1`
-- uses foundation [Typography](typography.md) via `--jn-text-l`, `--jn-weight-heavy`, `--jn-text-s`, `--jn-weight-bold`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-space-5` | `32px` |
-| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
-| `--jn-space-2` | `8px` |
-| `--jn-text-l` | `1.375rem` |
-| `--jn-weight-heavy` | `800` |
-| `--jn-text-s` | `0.875rem` |
-| `--jn-radius-s` | `3px` |
-| `--jn-space-1` | `4px` |
-| `--jn-weight-bold` | `700` |
 
 ## Behavior
 
@@ -148,29 +138,41 @@ Feature: ErrorSummary
     Then the group "There is a problem" is focused
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- pairs with [TextField](text-field.md): Each link leads to a TextField whose error says the same words.
+- is an alternative to [StatusMessage](status-message.md): ErrorSummary for answers that failed the check; StatusMessage for a failure that is not about the answers, next to its cause.
+- is constrained by [Forms](forms.md): After every submit that finds an error; with the answers kept and "Error: " in the page title.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-error`
+- uses foundation [Radius](radius.md) via `--jn-radius-s`
+- uses foundation [Space](space.md) via `--jn-space-5`, `--jn-space-2`, `--jn-space-1`
+- uses foundation [Typography](typography.md) via `--jn-text-l`, `--jn-weight-heavy`, `--jn-text-s`, `--jn-weight-bold`
 
-### Two errors
+## Anatomy
 
-```json
-{"props":{"id":"signup-errors","errors":[{"field":"email","text":"Enter an email address in the correct format, like name@example.com"},{"field":"birth-day","text":"Date of birth must include a month"}]}}
-```
+| Part | Role |
+|---|---|
+| `.jn-error-summary` | role=group named by its heading, tabindex=-1 so it can take focus. Rendered only when there are errors, first in main, above the h1. |
+| `.jn-error-summary__body` | role=alert inside the focusable group, as GOV.UK does: the content is announced when it appears. |
+| `.jn-error-summary__title` | h2 "There is a problem", after the symbol. |
+| `.jn-error-summary__icon` | The ! symbol, aria-hidden; the heading says it in words. |
+| `.jn-error-summary__list` | One item per error, in the order of the fields on the page. |
+| `.jn-error-summary__link` | Links to the field's id, in the same words as the message at the field. A click focuses the field and scrolls its label or legend into view. |
 
-```html
-<div id="signup-errors" class="jn-error-summary" role="group" aria-labelledby="signup-errors-title" tabindex="-1"><div class="jn-error-summary__body" role="alert"><h2 class="jn-error-summary__title" id="signup-errors-title"><span class="jn-error-summary__icon" aria-hidden="true">!</span>There is a problem</h2><ul class="jn-error-summary__list"><li><a class="jn-error-summary__link" href="#email">Enter an email address in the correct format, like name@example.com</a></li><li><a class="jn-error-summary__link" href="#birth-day">Date of birth must include a month</a></li></ul></div></div>
-```
+## Tokens
 
-### One error
-
-```json
-{"props":{"id":"code-errors","errors":[{"field":"code","text":"Enter the 6-digit code from the text message"}]}}
-```
-
-```html
-<div id="code-errors" class="jn-error-summary" role="group" aria-labelledby="code-errors-title" tabindex="-1"><div class="jn-error-summary__body" role="alert"><h2 class="jn-error-summary__title" id="code-errors-title"><span class="jn-error-summary__icon" aria-hidden="true">!</span>There is a problem</h2><ul class="jn-error-summary__list"><li><a class="jn-error-summary__link" href="#code">Enter the 6-digit code from the text message</a></li></ul></div></div>
-```
+| Token | Value |
+|---|---|
+| `--jn-space-5` | `32px` |
+| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
+| `--jn-space-2` | `8px` |
+| `--jn-text-l` | `1.375rem` |
+| `--jn-weight-heavy` | `800` |
+| `--jn-text-s` | `0.875rem` |
+| `--jn-radius-s` | `3px` |
+| `--jn-space-1` | `4px` |
+| `--jn-weight-bold` | `700` |
 
 ## Sources
 

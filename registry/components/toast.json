@@ -25,6 +25,7 @@
       "role": "The message."
     }
   ],
+  "attributes": "jn-toast",
   "props": [
     {
       "name": "open",

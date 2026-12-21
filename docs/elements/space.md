@@ -12,7 +12,7 @@ A six-step spacing scale. Distances inside a group are smaller than distances be
 
 | # | Check | Status | Why | Checked |
 |---|---|---|---|---|
-| 1 | Spacing outside the scale | never | gap, margin, padding and inset take --jn-space-* tokens (or calc() of them), 0 or auto. Raw lengths of 1 or 2px are allowed as optical nudges and border compensation, each with a comment that says why. Allowed in: `components/mark.css` (the marker hugs the glyphs, so its padding is in em of the marked text); `components/disclosure.css` (the label starts after the chevron, which is .5em wide). | yes, in CSS |
+| 1 | Spacing outside the scale | never | gap, margin, padding and inset take --jn-space-* tokens (or calc() of them), 0 or auto. Raw lengths of 1 or 2px are allowed as optical nudges and border compensation; a comment says why (Review). Allowed in: `components/mark.css` (the marker hugs the glyphs, so its padding is in em of the marked text); `components/disclosure.css` (the label starts after the chevron, which is .5em wide); `components/command-menu.css` (the palette sits 12svh from the top of the screen, a share of the viewport, not a distance between elements). | yes, in CSS |
 
 ## Rules
 

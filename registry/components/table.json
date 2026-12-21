@@ -53,6 +53,7 @@
       "role": "A number, right-aligned in tabular figures, so digits line up."
     }
   ],
+  "attributes": "jn-table",
   "props": [
     {
       "name": "id",

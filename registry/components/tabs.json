@@ -30,6 +30,7 @@
       "role": "role=tabpanel, labelled by its tab, tabindex=0 so Tab reaches it; hidden when not selected."
     }
   ],
+  "attributes": "jn-tabs",
   "props": [
     {
       "name": "id",
@@ -44,12 +45,12 @@
     {
       "name": "tabs",
       "type": "{ value, label, content }[]",
-      "description": "The tabs. content is the panel's text; panel renders richer content."
+      "description": "The tabs. content is the panel's text; panel renders richer content. Values become part of ids: keep them id-safe (letters, digits, dashes)."
     },
     {
       "name": "value",
       "type": "string",
-      "description": "The selected tab; the first one when left out. React: value + onChange, Vue: v-model, Svelte: bind:value."
+      "description": "The selected tab; the first one when left out or not among the tabs. React: value + onChange, Vue: v-model, Svelte: bind:value."
     },
     {
       "name": "activation",

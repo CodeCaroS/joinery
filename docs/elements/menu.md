@@ -2,7 +2,7 @@
 
 # Menu
 
-Component · stable · id `menu`
+Component · [stable](../README.md#status) · id `menu`
 
 A button that opens a list of actions (APG menu button) with groups, separators, shortcuts and destructive items; the same list as a context menu on a right click or a long press.
 
@@ -13,6 +13,30 @@ A few actions on one thing that don't need room on the screen all the time: rena
 ## When not to use
 
 Picking a value that stays shown (Select), searching and running many commands (CommandMenu), site navigation (AppBar, NavRail), or the only way to reach an action (a context menu is hidden).
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Actions for a file
+
+```json
+{"props":{"id":"file-actions","label":"Actions","apple":false,"items":[{"value":"rename","label":"Rename","shortcut":"F2"},{"value":"duplicate","label":"Duplicate","shortcut":"Mod+D"},{"value":"share","label":"Share","disabled":true},{"separator":true},{"value":"delete","label":"Delete","danger":true}]}}
+```
+
+```html
+<div class="jn-menu"><button type="button" class="jn-button jn-button--secondary jn-menu__button" popoverTarget="file-actions" aria-haspopup="menu" aria-expanded="false" aria-controls="file-actions"><span class="jn-button__label">Actions</span></button><div id="file-actions" class="jn-menu__list" role="menu" aria-label="Actions" popover="auto"><button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="rename" aria-keyshortcuts="F2"><span class="jn-menu__label">Rename</span><kbd class="jn-kbd" aria-hidden="true">F2</kbd></button><button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="duplicate" aria-keyshortcuts="Control+D"><span class="jn-menu__label">Duplicate</span><kbd class="jn-kbd" aria-hidden="true">Ctrl+D</kbd></button><button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="share" aria-disabled="true"><span class="jn-menu__label">Share</span></button><div class="jn-menu__separator" role="separator"></div><button type="button" class="jn-menu__item jn-menu__item--danger" role="menuitem" tabindex="-1" data-value="delete"><span class="jn-menu__label">Delete</span></button></div></div>
+```
+
+### Grouped, as a context menu
+
+```json
+{"props":{"id":"row-menu","label":"Row actions","context":true,"apple":false,"items":[{"group":"Edit","items":[{"value":"copy","label":"Copy","shortcut":"Mod+C"},{"value":"paste","label":"Paste","shortcut":"Mod+V"}]},{"separator":true},{"value":"remove","label":"Remove row","danger":true}]},"text":"Right-click or long-press this row."}
+```
+
+```html
+<div class="jn-menu jn-menu--context"><div class="jn-menu__area">Right-click or long-press this row.</div><div id="row-menu" class="jn-menu__list" role="menu" aria-label="Row actions" popover="auto"><div class="jn-menu__group" role="group" aria-labelledby="row-menu-g0"><div class="jn-menu__heading" id="row-menu-g0" role="presentation">Edit</div><button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="copy" aria-keyshortcuts="Control+C"><span class="jn-menu__label">Copy</span><kbd class="jn-kbd" aria-hidden="true">Ctrl+C</kbd></button><button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="paste" aria-keyshortcuts="Control+V"><span class="jn-menu__label">Paste</span><kbd class="jn-kbd" aria-hidden="true">Ctrl+V</kbd></button></div><div class="jn-menu__separator" role="separator"></div><button type="button" class="jn-menu__item jn-menu__item--danger" role="menuitem" tabindex="-1" data-value="remove"><span class="jn-menu__label">Remove row</span></button></div></div>
+```
 
 ## Import
 
@@ -26,23 +50,6 @@ Picking a value that stays shown (Select), searching and running many commands (
 
 Source files: [react](../../packages/react/src/Menu.jsx), [vue](../../packages/vue/src/Menu.vue), [svelte](../../packages/svelte/src/Menu.svelte), [components/button.css](../../packages/core/css/components/button.css), [components/menu.css](../../packages/core/css/components/menu.css), [behavior](../../packages/core/behaviors/menu.js).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-menu` | Wrapper with display: contents; holds the button (or the area) and the list. |
-| `.jn-menu--context` | Context menu: the list opens at the pointer in the area, there is no button. |
-| `.jn-menu__button` | A Button with popovertarget, aria-haspopup=menu and aria-expanded. |
-| `.jn-menu__area` | Context menu only: the content a right click or a long press opens the menu on. |
-| `.jn-menu__list` | <div role="menu" popover="auto"> named by label; in the top layer while open. |
-| `.jn-menu__item` | A button with role=menuitem and tabindex=-1; data-value is what select reports. |
-| `.jn-menu__item--danger` | A destructive item, in the error color. |
-| `.jn-menu__label` | The item's text; typeahead matches its first letter. |
-| `.jn-kbd` | The item's shortcut, hidden from screen readers (aria-keyshortcuts says it). |
-| `.jn-menu__group` | role=group, named by its heading. |
-| `.jn-menu__heading` | The group's small visible name. |
-| `.jn-menu__separator` | role=separator: a thin line between items. |
-
 ## Props
 
 | Name | Type | Default | Description |
@@ -54,6 +61,8 @@ Source files: [react](../../packages/react/src/Menu.jsx), [vue](../../packages/v
 | context | `boolean` | `false` | A context menu on the children instead of a button. |
 | apple | `boolean` |  | Mac signs for shortcuts; in the browser it is detected, on the server say it. |
 | children / default slot | `content` |  | Context menu only: the area it opens on. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-menu`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
@@ -83,56 +92,6 @@ Source files: [react](../../packages/react/src/Menu.jsx), [vue](../../packages/v
 - A context menu is hidden: every action in it must also be reachable another way. ([nng-contextual-menus](#source-nng-contextual-menus))
 - Show the shortcut next to the item it triggers, written for the platform. ([primer-keybinding-hint](#source-primer-keybinding-hint), [dynatrace-shortcuts](#source-dynatrace-shortcuts))
 - Built on the native popover: light dismiss, the top layer and focus return come from the browser. ([mdn-popover-api](#source-mdn-popover-api))
-
-## Relations
-
-- contains [Button](button.md): The trigger is a Button with popovertarget.
-- is an alternative to [Select](select.md): Select picks a value that stays shown; Menu runs an action and closes.
-- is an alternative to [CommandMenu](command-menu.md): CommandMenu searches many commands; Menu lists a few for one thing.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`, `--jn-color-error`, `--jn-color-edge`, `--jn-color-raised`, `--jn-color-accent`, `--jn-color-quiet`, `--jn-color-line`
-- uses foundation [Focus](focus.md) via `--jn-focus-width`
-- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`, `--jn-motion-press`
-- uses foundation [Radius](radius.md) via `--jn-radius-m`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-border`, `--jn-size-target-min`, `--jn-size-line`
-- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-1`, `--jn-space-4`
-- uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-weight-regular`, `--jn-text-s`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-space-2` | `8px` |
-| `--jn-size-target` | `44px` |
-| `--jn-space-3` | `16px` |
-| `--jn-weight-bold` | `700` |
-| `--jn-size-border` | `2px` |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
-| `--jn-radius-m` | `6px` |
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
-| `--jn-motion-fast` | `120ms` |
-| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
-| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
-| `--jn-weight-regular` | `400` |
-| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
-| `--jn-size-target-min` | `24px` |
-| `--jn-space-1` | `4px` |
-| `--jn-text-s` | `0.875rem` |
-| `--jn-size-line` | `4px` |
-| `--jn-motion-slow` | `400ms` |
-| `--jn-motion-press` | `0.97` |
-| `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, pencil #24262b1f / #ecedf01f |
-| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2e3033, contrast #ffffff / #1f1f1f, csv #ffffff / #1f1f1f, pencil #ffffff / #2d2f34 |
-| `--jn-space-4` | `24px` |
-| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
-| `--jn-focus-width` | `3px` |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
-| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2b2b2b, pencil #e1e2e5 / #33363c |
-
-Component variables (set by the component, not tokens):
-
-- `--jn-menu-x`: Context menu: the pointer's x in the window, set by the script, kept inside the window.
-- `--jn-menu-y`: Context menu: the pointer's y in the window, set by the script.
 
 ## Behavior
 
@@ -230,29 +189,72 @@ Feature: Menu
     And the popover is closed
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- contains [Button](button.md): The trigger is a Button with popovertarget.
+- is an alternative to [Select](select.md): Select picks a value that stays shown; Menu runs an action and closes.
+- is an alternative to [CommandMenu](command-menu.md): CommandMenu searches many commands; Menu lists a few for one thing.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`, `--jn-color-error`, `--jn-color-edge`, `--jn-color-raised`, `--jn-color-accent`, `--jn-color-quiet`, `--jn-color-line`
+- uses foundation [Focus](focus.md) via `--jn-focus-width`
+- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`, `--jn-motion-press`
+- uses foundation [Radius](radius.md) via `--jn-radius-m`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-border`, `--jn-size-target-min`, `--jn-size-line`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-1`, `--jn-space-4`
+- uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-weight-regular`, `--jn-text-s`
 
-### Actions for a file
+## Anatomy
 
-```json
-{"props":{"id":"file-actions","label":"Actions","apple":false,"items":[{"value":"rename","label":"Rename","shortcut":"F2"},{"value":"duplicate","label":"Duplicate","shortcut":"Mod+D"},{"value":"share","label":"Share","disabled":true},{"separator":true},{"value":"delete","label":"Delete","danger":true}]}}
-```
+| Part | Role |
+|---|---|
+| `.jn-menu` | Wrapper with display: contents; holds the button (or the area) and the list. |
+| `.jn-menu--context` | Context menu: the list opens at the pointer in the area, there is no button. |
+| `.jn-menu__button` | A Button with popovertarget, aria-haspopup=menu and aria-expanded. |
+| `.jn-menu__area` | Context menu only: the content a right click or a long press opens the menu on. |
+| `.jn-menu__list` | <div role="menu" popover="auto"> named by label; in the top layer while open. |
+| `.jn-menu__item` | A button with role=menuitem and tabindex=-1; data-value is what select reports. |
+| `.jn-menu__item--danger` | A destructive item, in the error color. |
+| `.jn-menu__label` | The item's text; typeahead matches its first letter. |
+| `.jn-kbd` | The item's shortcut, hidden from screen readers (aria-keyshortcuts says it). |
+| `.jn-menu__group` | role=group, named by its heading. |
+| `.jn-menu__heading` | The group's small visible name. |
+| `.jn-menu__separator` | role=separator: a thin line between items. |
 
-```html
-<div class="jn-menu"><button type="button" class="jn-button jn-button--secondary jn-menu__button" popoverTarget="file-actions" aria-haspopup="menu" aria-expanded="false" aria-controls="file-actions"><span class="jn-button__label">Actions</span></button><div id="file-actions" class="jn-menu__list" role="menu" aria-label="Actions" popover="auto"><button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="rename" aria-keyshortcuts="F2"><span class="jn-menu__label">Rename</span><kbd class="jn-kbd" aria-hidden="true">F2</kbd></button><button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="duplicate" aria-keyshortcuts="Control+D"><span class="jn-menu__label">Duplicate</span><kbd class="jn-kbd" aria-hidden="true">Ctrl+D</kbd></button><button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="share" aria-disabled="true"><span class="jn-menu__label">Share</span></button><div class="jn-menu__separator" role="separator"></div><button type="button" class="jn-menu__item jn-menu__item--danger" role="menuitem" tabindex="-1" data-value="delete"><span class="jn-menu__label">Delete</span></button></div></div>
-```
+## Tokens
 
-### Grouped, as a context menu
+| Token | Value |
+|---|---|
+| `--jn-space-2` | `8px` |
+| `--jn-size-target` | `44px` |
+| `--jn-space-3` | `16px` |
+| `--jn-weight-bold` | `700` |
+| `--jn-size-border` | `2px` |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-radius-m` | `6px` |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
+| `--jn-motion-fast` | `120ms` |
+| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
+| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
+| `--jn-weight-regular` | `400` |
+| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
+| `--jn-size-target-min` | `24px` |
+| `--jn-space-1` | `4px` |
+| `--jn-text-s` | `0.875rem` |
+| `--jn-size-line` | `4px` |
+| `--jn-motion-slow` | `400ms` |
+| `--jn-motion-press` | `0.97` |
+| `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, pencil #24262b1f / #ecedf01f |
+| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2e3033, contrast #ffffff / #1f1f1f, csv #ffffff / #1f1f1f, pencil #ffffff / #2d2f34 |
+| `--jn-space-4` | `24px` |
+| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
+| `--jn-focus-width` | `3px` |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
+| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2b2b2b, pencil #e1e2e5 / #33363c |
 
-```json
-{"props":{"id":"row-menu","label":"Row actions","context":true,"apple":false,"items":[{"group":"Edit","items":[{"value":"copy","label":"Copy","shortcut":"Mod+C"},{"value":"paste","label":"Paste","shortcut":"Mod+V"}]},{"separator":true},{"value":"remove","label":"Remove row","danger":true}]},"text":"Right-click or long-press this row."}
-```
+Component variables (set by the component, not tokens):
 
-```html
-<div class="jn-menu jn-menu--context"><div class="jn-menu__area">Right-click or long-press this row.</div><div id="row-menu" class="jn-menu__list" role="menu" aria-label="Row actions" popover="auto"><div class="jn-menu__group" role="group" aria-labelledby="row-menu-g0"><div class="jn-menu__heading" id="row-menu-g0" role="presentation">Edit</div><button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="copy" aria-keyshortcuts="Control+C"><span class="jn-menu__label">Copy</span><kbd class="jn-kbd" aria-hidden="true">Ctrl+C</kbd></button><button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="paste" aria-keyshortcuts="Control+V"><span class="jn-menu__label">Paste</span><kbd class="jn-kbd" aria-hidden="true">Ctrl+V</kbd></button></div><div class="jn-menu__separator" role="separator"></div><button type="button" class="jn-menu__item jn-menu__item--danger" role="menuitem" tabindex="-1" data-value="remove"><span class="jn-menu__label">Remove row</span></button></div></div>
-```
+- `--jn-menu-x`: Context menu: the pointer's x in the window, set by the script, kept inside the window.
+- `--jn-menu-y`: Context menu: the pointer's y in the window, set by the script.
 
 ## Sources
 

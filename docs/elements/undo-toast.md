@@ -2,7 +2,7 @@
 
 # UndoToast
 
-Component · stable · id `undo-toast`
+Component · [stable](../README.md#status) · id `undo-toast`
 
 A short message that an action has happened, with an Undo button for a few seconds. The action is already done; Undo takes it back.
 
@@ -13,6 +13,20 @@ Frequent, reversible actions: archive, remove from a list, move, mark as read.
 ## When not to use
 
 Actions that cannot be undone: ConfirmDialog or HoldButton first (then an undo window can still follow). Errors and messages that need reading: not a toast.
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Archived
+
+```json
+{"props":{"open":true,"message":"Moved 3 videos to the archive"}}
+```
+
+```html
+<div class="jn-toast" role="status" data-duration="6000"><div class="jn-toast__box"><p class="jn-toast__message">Moved 3 videos to the archive</p><button type="button" class="jn-toast__undo">Undo</button></div></div>
+```
 
 ## Import
 
@@ -26,15 +40,6 @@ Actions that cannot be undone: ConfirmDialog or HoldButton first (then an undo w
 
 Source files: [react](../../packages/react/src/UndoToast.jsx), [vue](../../packages/vue/src/UndoToast.vue), [svelte](../../packages/svelte/src/UndoToast.svelte), [components/undo-toast.css](../../packages/core/css/components/undo-toast.css).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-toast` | role=status live region, fixed low in the middle above the safe area; always rendered, no look of its own. |
-| `.jn-toast__box` | The visible box, only while open: message and Undo. |
-| `.jn-toast__message` | What happened, in words: "Moved 3 videos to the archive". |
-| `.jn-toast__undo` | Button that takes the action back; a 44px target. |
-
 ## Props
 
 | Name | Type | Default | Description |
@@ -43,6 +48,8 @@ Source files: [react](../../packages/react/src/UndoToast.jsx), [vue](../../packa
 | message | `string` |  | What happened. |
 | undoLabel | `string` | `"Undo"` | Button text. |
 | duration | `number` | `6000` | Milliseconds until the action is final; paused while hovered, focused or the page is hidden. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-toast`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
@@ -70,40 +77,6 @@ Source files: [react](../../packages/react/src/UndoToast.jsx), [vue](../../packa
 - The window stops while the user hovers or focuses the toast, so it never disappears while being read or reached (own reading of WCAG 2.2.1). ([wcag-timing](#source-wcag-timing))
 - The message is a status message: announced by a live region, without taking focus. ([wcag-status-messages](#source-wcag-status-messages))
 - Low in the middle of the screen, where the thumb reaches and away from the routine controls. ([hoober-2017](#source-hoober-2017))
-
-## Relations
-
-- is an alternative to [Toast](toast.md): UndoToast when the action can be taken back; Toast when there is nothing to undo.
-- implements [Undo instead of asking](undo.md)
-- is an alternative to [ConfirmDialog](confirm-dialog.md): Undo for reversible actions, asking for irreversible ones.
-- pairs with [HoldButton](hold-button.md): Hold first, then a short undo window.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-paper`
-- uses foundation [Focus](focus.md) via `--jn-focus-width`
-- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`
-- uses foundation [Radius](radius.md) via `--jn-radius-l`, `--jn-radius-m`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target`
-- uses foundation [Space](space.md) via `--jn-space-4`, `--jn-space-3`, `--jn-space-1`
-- uses foundation [Typography](typography.md) via `--jn-weight-bold`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-space-4` | `24px` |
-| `--jn-space-3` | `16px` |
-| `--jn-space-1` | `4px` |
-| `--jn-radius-l` | `8px` |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
-| `--jn-shadow-raised` | `0 16px 48px 0 #0000002e` |
-| `--jn-motion-fast` | `120ms` |
-| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
-| `--jn-motion-slow` | `400ms` |
-| `--jn-size-target` | `44px` |
-| `--jn-weight-bold` | `700` |
-| `--jn-radius-m` | `6px` |
-| `--jn-focus-width` | `3px` |
 
 ## Behavior
 
@@ -158,19 +131,48 @@ Feature: UndoToast
     And the button "Archive" outside it is focused again
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- is an alternative to [Toast](toast.md): UndoToast when the action can be taken back; Toast when there is nothing to undo.
+- implements [Undo instead of asking](undo.md)
+- is an alternative to [ConfirmDialog](confirm-dialog.md): Undo for reversible actions, asking for irreversible ones.
+- pairs with [HoldButton](hold-button.md): Hold first, then a short undo window.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-paper`
+- uses foundation [Focus](focus.md) via `--jn-focus-width`
+- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`
+- uses foundation [Radius](radius.md) via `--jn-radius-l`, `--jn-radius-m`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target`
+- uses foundation [Space](space.md) via `--jn-space-4`, `--jn-space-3`, `--jn-space-1`
+- uses foundation [Typography](typography.md) via `--jn-weight-bold`
 
-### Archived
+## Anatomy
 
-```json
-{"props":{"open":true,"message":"Moved 3 videos to the archive"}}
-```
+| Part | Role |
+|---|---|
+| `.jn-toast` | role=status live region, fixed low in the middle above the safe area; always rendered, no look of its own. |
+| `.jn-toast__box` | The visible box, only while open: message and Undo. |
+| `.jn-toast__message` | What happened, in words: "Moved 3 videos to the archive". |
+| `.jn-toast__undo` | Button that takes the action back; a 44px target. |
 
-```html
-<div class="jn-toast" role="status" data-duration="6000"><div class="jn-toast__box"><p class="jn-toast__message">Moved 3 videos to the archive</p><button type="button" class="jn-toast__undo">Undo</button></div></div>
-```
+## Tokens
+
+| Token | Value |
+|---|---|
+| `--jn-space-4` | `24px` |
+| `--jn-space-3` | `16px` |
+| `--jn-space-1` | `4px` |
+| `--jn-radius-l` | `8px` |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
+| `--jn-shadow-raised` | `0 16px 48px 0 #0000002e` |
+| `--jn-motion-fast` | `120ms` |
+| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
+| `--jn-motion-slow` | `400ms` |
+| `--jn-size-target` | `44px` |
+| `--jn-weight-bold` | `700` |
+| `--jn-radius-m` | `6px` |
+| `--jn-focus-width` | `3px` |
 
 ## Sources
 

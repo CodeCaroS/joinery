@@ -72,7 +72,7 @@
       "text": "A raw size in the font shorthand",
       "status": "never",
       "reason": "The font shorthand takes inherit or a --jn-text-* token, like font-size.",
-      "css": "(^|[;{\\s])font\\s*:[^;}]*(?<![\\w.#-])\\d*\\.?\\d+(px|rem|em|pt)\\b"
+      "css": "(^|[;{\\s])font\\s*:[^;}]*((?<![\\w.#-])\\d*\\.?\\d+(px|rem|em|pt|%)(?![\\w-])|\\b(xx-small|x-small|small|medium|large|x-large|xx-large|xxx-large|smaller|larger)\\b)"
     }
   ]
 }

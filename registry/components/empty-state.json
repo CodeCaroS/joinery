@@ -28,6 +28,7 @@
       "role": "At most one primary Button, optionally a quiet link to learn more."
     }
   ],
+  "attributes": "jn-empty",
   "props": [
     {
       "name": "title",

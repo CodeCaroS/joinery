@@ -33,6 +33,7 @@
       "role": "The current page: text with aria-current=page, not a link."
     }
   ],
+  "attributes": "jn-crumbs",
   "props": [
     {
       "name": "label",

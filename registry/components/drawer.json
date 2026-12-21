@@ -49,6 +49,7 @@
       "role": "Optional content below the list, e.g. account and settings."
     }
   ],
+  "attributes": "jn-dialog",
   "props": [
     {
       "name": "id",

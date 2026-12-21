@@ -2,7 +2,7 @@
 
 # StatusTag
 
-Component · stable · id `status-tag`
+Component · [stable](../README.md#status) · id `status-tag`
 
 A short state word in a thin frame: queued, running, failed, done.
 
@@ -13,101 +13,6 @@ Next to an item whose state changes: a job, an upload, a build.
 ## When not to use
 
 For categories or tags that never change: plain text is enough.
-
-## Import
-
-| Framework | Import |
-|---|---|
-| React | `import { StatusTag } from "@codecaros/joinery-react"` |
-| Vue | `import { StatusTag } from "@codecaros/joinery-vue"` |
-| Svelte | `import { StatusTag } from "@codecaros/joinery-svelte"` |
-| Jinja (Python) | `{% from "joinery/status-tag.jinja" import StatusTag %}`, behavior from `behaviors/auto.js` |
-| CSS | `@codecaros/joinery-core/css/components/status-tag.css` (or all of `@codecaros/joinery-core/joinery.css`) |
-
-Source files: [react](../../packages/react/src/StatusTag.jsx), [vue](../../packages/vue/src/StatusTag.vue), [svelte](../../packages/svelte/src/StatusTag.svelte), [components/status-tag.css](../../packages/core/css/components/status-tag.css).
-
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-status` | The tag. Running adds a pulsing dot before the word. |
-
-## Props
-
-| Name | Type | Default | Description |
-|---|---|---|---|
-| state | `"neutral" | "running" | "failed" | "ok"` | `"neutral"` | Sets the color and, for running, the dot. |
-| children / default slot | `content` |  | The state word. Always present. |
-
-## State
-
-`none`: No state of its own: what it shows comes from its props.
-
-## States
-
-`neutral`, `running`, `failed`, `ok`
-
-## Accessibility
-
-- The word carries the state; color and dot only repeat it.
-- The pulse stops under reduced motion.
-
-## Rules
-
-- Color is never the only signal. ([wcag-use-of-color](#source-wcag-use-of-color))
-- Hide the tag for the normal end state (done) when the list shows results anyway. ([unsaid-ui](#source-unsaid-ui))
-- Normal case: the state word is not set in capitals. ([ai-slop-list](#source-ai-slop-list))
-
-## Relations
-
-- is constrained by [Anti-patterns](anti-patterns.md): The only tag in joinery: for a changing state, in normal case.
-- is an alternative to [Badge](badge.md): StatusTag names a state that changes; Badge counts things.
-- is used inside [FileUpload](file-upload.md): The file's state as a word.
-- is used inside [ListRow](list-row.md): Same classes as StatusTag for the state.
-- pairs with [ProgressLine](progress-line.md): The tag names the state of one item; the line shows progress of the whole set.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-quiet`, `--jn-color-accent`, `--jn-color-ink`, `--jn-color-error`, `--jn-color-ok`
-- uses foundation [Motion](motion.md) via `--jn-motion-loop`
-- uses foundation [Radius](radius.md) via `--jn-radius-s`, `--jn-radius-round`
-- uses foundation [Sizing](sizing.md) via `--jn-size-dot`
-- uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-2`
-- uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`, `--jn-leading-body`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-space-1` | `4px` |
-| `--jn-space-2` | `8px` |
-| `--jn-text-s` | `0.875rem` |
-| `--jn-weight-bold` | `700` |
-| `--jn-leading-body` | `1.55` |
-| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2b2b2b, pencil #e1e2e5 / #33363c |
-| `--jn-radius-s` | `3px` |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
-| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
-| `--jn-size-dot` | `8px` |
-| `--jn-radius-round` | `999px` |
-| `--jn-motion-loop` | `1200ms` |
-| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
-| `--jn-color-ok` | plain #1e6b34 / #7fd69a, blue #2f6f5e / #a8dadc, contrast #206b38 / #7cd591, csv #206b38 / #7cd591, pencil #206b38 / #7cd591 |
-
-## Behavior
-
-Written in Gherkin in [status-tag.feature](../../registry/components/status-tag.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component, and against the Jinja HTML wired by `behaviors/enhance.js`.
-
-```gherkin
-Feature: StatusTag
-  The state is always named in words; color and the pulsing dot only repeat it.
-
-  Scenario: The state is readable as text
-    Given the StatusTag with:
-      """
-      { "props": { "state": "failed" }, "text": "failed" }
-      """
-    Then the text "failed" is shown
-```
 
 ## Examples
 
@@ -132,6 +37,103 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```html
 <span class="jn-status jn-status--failed">failed</span>
 ```
+
+## Import
+
+| Framework | Import |
+|---|---|
+| React | `import { StatusTag } from "@codecaros/joinery-react"` |
+| Vue | `import { StatusTag } from "@codecaros/joinery-vue"` |
+| Svelte | `import { StatusTag } from "@codecaros/joinery-svelte"` |
+| Jinja (Python) | `{% from "joinery/status-tag.jinja" import StatusTag %}`, behavior from `behaviors/auto.js` |
+| CSS | `@codecaros/joinery-core/css/components/status-tag.css` (or all of `@codecaros/joinery-core/joinery.css`) |
+
+Source files: [react](../../packages/react/src/StatusTag.jsx), [vue](../../packages/vue/src/StatusTag.vue), [svelte](../../packages/svelte/src/StatusTag.svelte), [components/status-tag.css](../../packages/core/css/components/status-tag.css).
+
+## Props
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| state | `"neutral" | "running" | "failed" | "ok"` | `"neutral"` | Sets the color and, for running, the dot. |
+| children / default slot | `content` |  | The state word. Always present. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-status`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
+
+## State
+
+`none`: No state of its own: what it shows comes from its props.
+
+## States
+
+`neutral`, `running`, `failed`, `ok`
+
+## Accessibility
+
+- The word carries the state; color and dot only repeat it.
+- The pulse stops under reduced motion.
+
+## Rules
+
+- Color is never the only signal. ([wcag-use-of-color](#source-wcag-use-of-color))
+- Hide the tag for the normal end state (done) when the list shows results anyway. ([unsaid-ui](#source-unsaid-ui))
+- Normal case: the state word is not set in capitals. ([ai-slop-list](#source-ai-slop-list))
+
+## Behavior
+
+Written in Gherkin in [status-tag.feature](../../registry/components/status-tag.feature). `tests/behavior` runs every scenario in a real browser against the React, Vue and Svelte component, and against the Jinja HTML wired by `behaviors/enhance.js`.
+
+```gherkin
+Feature: StatusTag
+  The state is always named in words; color and the pulsing dot only repeat it.
+
+  Scenario: The state is readable as text
+    Given the StatusTag with:
+      """
+      { "props": { "state": "failed" }, "text": "failed" }
+      """
+    Then the text "failed" is shown
+```
+
+## Relations
+
+- is constrained by [Anti-patterns](anti-patterns.md): The only tag in joinery: for a changing state, in normal case.
+- is an alternative to [Badge](badge.md): StatusTag names a state that changes; Badge counts things.
+- is used inside [FileUpload](file-upload.md): The file's state as a word.
+- is used inside [ListRow](list-row.md): Same classes as StatusTag for the state.
+- pairs with [ProgressLine](progress-line.md): The tag names the state of one item; the line shows progress of the whole set.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-quiet`, `--jn-color-accent`, `--jn-color-ink`, `--jn-color-error`, `--jn-color-ok`
+- uses foundation [Motion](motion.md) via `--jn-motion-loop`
+- uses foundation [Radius](radius.md) via `--jn-radius-s`, `--jn-radius-round`
+- uses foundation [Sizing](sizing.md) via `--jn-size-dot`
+- uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-2`
+- uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`, `--jn-leading-body`
+
+## Anatomy
+
+| Part | Role |
+|---|---|
+| `.jn-status` | The tag. Running adds a pulsing dot before the word. |
+
+## Tokens
+
+| Token | Value |
+|---|---|
+| `--jn-space-1` | `4px` |
+| `--jn-space-2` | `8px` |
+| `--jn-text-s` | `0.875rem` |
+| `--jn-weight-bold` | `700` |
+| `--jn-leading-body` | `1.55` |
+| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2b2b2b, pencil #e1e2e5 / #33363c |
+| `--jn-radius-s` | `3px` |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
+| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-size-dot` | `8px` |
+| `--jn-radius-round` | `999px` |
+| `--jn-motion-loop` | `1200ms` |
+| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
+| `--jn-color-ok` | plain #1e6b34 / #7fd69a, blue #2f6f5e / #a8dadc, contrast #206b38 / #7cd591, csv #206b38 / #7cd591, pencil #206b38 / #7cd591 |
 
 ## Sources
 

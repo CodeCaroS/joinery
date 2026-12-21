@@ -60,6 +60,7 @@
       "role": "role=status, only for screen readers: the number of results, no results, or loading."
     }
   ],
+  "attributes": "jn-combobox__input",
   "props": [
     {
       "name": "id",

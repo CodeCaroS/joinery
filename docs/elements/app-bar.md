@@ -2,7 +2,7 @@
 
 # AppBar
 
-Component · stable · id `app-bar`
+Component · [stable](../README.md#status) · id `app-bar`
 
 The page header: a skip link, the name linking home, the main navigation with the current page marked, and room for tools such as the ThemeSwitch.
 
@@ -13,6 +13,30 @@ At the top of every page of a site or web app with a few top-level destinations.
 ## When not to use
 
 For more than about seven destinations (use a NavRail or a Drawer) or for actions on the current page (put those in the page).
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Three destinations
+
+```json
+{"props":{"title":"unsaid","items":[{"href":"/","label":"Queue","current":true},{"href":"/library","label":"Library"},{"href":"/settings","label":"Settings"}]}}
+```
+
+```html
+<header class="jn-appbar"><a class="jn-skip" href="#main">Skip to content</a><a class="jn-appbar__home" href="/"><span class="jn-appbar__title">unsaid</span></a><nav class="jn-appbar__nav" aria-label="Main"><ul class="jn-appbar__list"><li><a class="jn-appbar__item" href="/" aria-current="page">Queue</a></li><li><a class="jn-appbar__item" href="/library">Library</a></li><li><a class="jn-appbar__item" href="/settings">Settings</a></li></ul></nav></header>
+```
+
+### Name only, no skip link
+
+```json
+{"props":{"title":"joinery","skipTo":null}}
+```
+
+```html
+<header class="jn-appbar"><a class="jn-appbar__home" href="/"><span class="jn-appbar__title">joinery</span></a></header>
+```
 
 ## Import
 
@@ -26,19 +50,6 @@ For more than about seven destinations (use a NavRail or a Drawer) or for action
 
 Source files: [react](../../packages/react/src/AppBar.jsx), [vue](../../packages/vue/src/AppBar.vue), [svelte](../../packages/svelte/src/AppBar.svelte), [components/app-bar.css](../../packages/core/css/components/app-bar.css).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-appbar` | <header>, the banner landmark of the page; a line below, no fill. |
-| `.jn-appbar__home` | Link home, named by the title. |
-| `.jn-appbar__logo` | Optional logo before the title, hidden from screen readers: the title names the link. |
-| `.jn-appbar__title` | The name of the site or app. |
-| `.jn-appbar__nav` | <nav> named by navLabel, the main navigation. |
-| `.jn-appbar__list` | <ul> of destinations; wraps under the title in narrow windows. |
-| `.jn-appbar__item` | A destination link; the current page has aria-current=page, ink, bold and an accent underline. |
-| `.jn-appbar__end` | The caller's tools (children / default slot), at the end of the line. |
-
 ## Props
 
 | Name | Type | Default | Description |
@@ -51,6 +62,8 @@ Source files: [react](../../packages/react/src/AppBar.jsx), [vue](../../packages
 | skipTo | `string | null` | `"main"` | Id of the main content for the skip link; null for none. |
 | skipLabel | `string` | `"Skip to content"` | Text of the skip link. |
 | children / default slot | `content` |  | Tools at the end, such as a ThemeSwitch. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-appbar`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## State
 
@@ -73,37 +86,6 @@ Source files: [react](../../packages/react/src/AppBar.jsx), [vue](../../packages
 - The header is the banner landmark and the destinations sit in one named navigation landmark. ([apg-landmarks](#source-apg-landmarks))
 - Mark the current page with aria-current and more than color: weight and underline. ([wcag-use-of-color](#source-wcag-use-of-color), [wcag-name-role-value](#source-wcag-name-role-value))
 - Destinations are links, at least 44 px high, and wrap under the title in narrow windows instead of hiding behind a menu. ([wcag-target-aaa](#source-wcag-target-aaa), [wcag-reflow](#source-wcag-reflow))
-
-## Relations
-
-- contains [SkipLink](skip-link.md): The skip link comes first in the header.
-- pairs with [ThemeSwitch](theme-switch.md): Usually at the end of the bar.
-- is an alternative to [NavRail](nav-rail.md): The rail for many destinations or app-like layouts, the bar for a few.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-soft`, `--jn-color-accent`
-- uses foundation [Radius](radius.md) via `--jn-radius-m`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target`
-- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-5`, `--jn-space-3`, `--jn-space-1`
-- uses foundation [Typography](typography.md) via `--jn-text-l`, `--jn-weight-heavy`, `--jn-weight-bold`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-space-2` | `8px` |
-| `--jn-space-5` | `32px` |
-| `--jn-space-3` | `16px` |
-| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2b2b2b, pencil #e1e2e5 / #33363c |
-| `--jn-size-target` | `44px` |
-| `--jn-text-l` | `1.375rem` |
-| `--jn-weight-heavy` | `800` |
-| `--jn-space-1` | `4px` |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
-| `--jn-radius-m` | `6px` |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
-| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
-| `--jn-weight-bold` | `700` |
-| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
 
 ## Behavior
 
@@ -151,29 +133,49 @@ Feature: AppBar
     Then the link "Queue" is focused
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- contains [SkipLink](skip-link.md): The skip link comes first in the header.
+- pairs with [ThemeSwitch](theme-switch.md): Usually at the end of the bar.
+- is an alternative to [NavRail](nav-rail.md): The rail for many destinations or app-like layouts, the bar for a few.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-soft`, `--jn-color-accent`
+- uses foundation [Radius](radius.md) via `--jn-radius-m`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-5`, `--jn-space-3`, `--jn-space-1`
+- uses foundation [Typography](typography.md) via `--jn-text-l`, `--jn-weight-heavy`, `--jn-weight-bold`
 
-### Three destinations
+## Anatomy
 
-```json
-{"props":{"title":"unsaid","items":[{"href":"/","label":"Queue","current":true},{"href":"/library","label":"Library"},{"href":"/settings","label":"Settings"}]}}
-```
+| Part | Role |
+|---|---|
+| `.jn-appbar` | <header>, the banner landmark of the page; a line below, no fill. |
+| `.jn-appbar__home` | Link home, named by the title. |
+| `.jn-appbar__logo` | Optional logo before the title, hidden from screen readers: the title names the link. |
+| `.jn-appbar__title` | The name of the site or app. |
+| `.jn-appbar__nav` | <nav> named by navLabel, the main navigation. |
+| `.jn-appbar__list` | <ul> of destinations; wraps under the title in narrow windows. |
+| `.jn-appbar__item` | A destination link; the current page has aria-current=page, ink, bold and an accent underline. |
+| `.jn-appbar__end` | The caller's tools (children / default slot), at the end of the line. |
 
-```html
-<header class="jn-appbar"><a class="jn-skip" href="#main">Skip to content</a><a class="jn-appbar__home" href="/"><span class="jn-appbar__title">unsaid</span></a><nav class="jn-appbar__nav" aria-label="Main"><ul class="jn-appbar__list"><li><a class="jn-appbar__item" href="/" aria-current="page">Queue</a></li><li><a class="jn-appbar__item" href="/library">Library</a></li><li><a class="jn-appbar__item" href="/settings">Settings</a></li></ul></nav></header>
-```
+## Tokens
 
-### Name only, no skip link
-
-```json
-{"props":{"title":"joinery","skipTo":null}}
-```
-
-```html
-<header class="jn-appbar"><a class="jn-appbar__home" href="/"><span class="jn-appbar__title">joinery</span></a></header>
-```
+| Token | Value |
+|---|---|
+| `--jn-space-2` | `8px` |
+| `--jn-space-5` | `32px` |
+| `--jn-space-3` | `16px` |
+| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2b2b2b, pencil #e1e2e5 / #33363c |
+| `--jn-size-target` | `44px` |
+| `--jn-text-l` | `1.375rem` |
+| `--jn-weight-heavy` | `800` |
+| `--jn-space-1` | `4px` |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
+| `--jn-radius-m` | `6px` |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
+| `--jn-weight-bold` | `700` |
+| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
 
 ## Sources
 

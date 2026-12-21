@@ -3,7 +3,7 @@
   "kind": "component",
   "name": "RadioGroup",
   "status": "stable",
-  "state": "controlled",
+  "state": "both",
   "summary": "A fieldset with a legend and native radio buttons: one choice out of a few, sent with a form.",
   "whenToUse": "One answer out of two to about five options that all stay visible, in a form that is sent later: delivery, a plan, a yes/no question that needs an answer.",
   "whenNotToUse": "More than about five options: Select. Switching a view or a setting that applies at once: SegmentedControl. Several answers at once: one Checkbox each.",
@@ -14,7 +14,7 @@
   "anatomy": [
     {
       "part": "jn-radios",
-      "role": "<fieldset>: groups the radios; hint and error describe it with aria-describedby. Other attributes go here."
+      "role": "<fieldset>: groups the radios; hint and error describe it with aria-describedby. Other attributes go here, e.g. disabled for the whole group."
     },
     {
       "part": "jn-radios__legend",
@@ -41,11 +41,12 @@
       "role": "<label for>: part of the target."
     }
   ],
+  "attributes": "jn-radios",
   "props": [
     {
       "name": "id",
       "type": "string",
-      "description": "Required. The radios' name and the first radio's id; the others get id-value. Ties hint and error to the group."
+      "description": "Required. The radios' name and the first radio's id; the others get id-value. Ties hint and error to the group. Option values become part of ids: keep them id-safe."
     },
     {
       "name": "label",
@@ -71,6 +72,12 @@
       "name": "error",
       "type": "string",
       "description": "Error text. Says what to choose, e.g. \"Choose how you want it delivered\"."
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": "false",
+      "description": "Sets required on every radio: a fieldset cannot be required, a radio group can."
     }
   ],
   "events": [

@@ -2,7 +2,7 @@
 
 # RangeSlider
 
-Component · stable · id `range-slider`
+Component · [stable](../README.md#status) · id `range-slider`
 
 Pick a rough value or a from-to range on one track: native range inputs, two thumbs that cannot pass each other, the values written out below.
 
@@ -13,6 +13,30 @@ Approximate values where quick setting matters more than the exact number: a pri
 ## When not to use
 
 Exact values (use number fields, or offer them next to the slider), or a handful of fixed choices (use SegmentedControl or FilterChips).
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Price from to
+
+```json
+{"props":{"label":"Price","value":[20,80],"min":0,"max":200,"step":5,"format":"{value} €"}}
+```
+
+```html
+<fieldset class="jn-range" data-format="{value} €" data-to="to"><legend class="jn-range__legend">Price</legend><div class="jn-range__track"><input type="range" class="jn-range__input" aria-label="Minimum" min="0" max="200" step="5" aria-valuetext="20 €" value="20"/><input type="range" class="jn-range__input" aria-label="Maximum" min="0" max="200" step="5" aria-valuetext="80 €" value="80"/></div><p class="jn-range__values" aria-hidden="true">20 € to 80 €</p></fieldset>
+```
+
+### One thumb
+
+```json
+{"props":{"label":"Volume","value":40,"format":"{value} %"}}
+```
+
+```html
+<fieldset class="jn-range" data-format="{value} %" data-to="to"><legend class="jn-range__legend">Volume</legend><div class="jn-range__track"><input type="range" class="jn-range__input" aria-label="Volume" min="0" max="100" step="1" aria-valuetext="40 %" value="40"/></div><p class="jn-range__values" aria-hidden="true">40 %</p></fieldset>
+```
 
 ## Import
 
@@ -25,16 +49,6 @@ Exact values (use number fields, or offer them next to the slider), or a handful
 | CSS | `@codecaros/joinery-core/css/components/range-slider.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
 Source files: [react](../../packages/react/src/RangeSlider.jsx), [vue](../../packages/vue/src/RangeSlider.vue), [svelte](../../packages/svelte/src/RangeSlider.svelte), [components/range-slider.css](../../packages/core/css/components/range-slider.css).
-
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-range` | <fieldset>; data-format and data-to carry the words for enhance.js. |
-| `.jn-range__legend` | Names the whole control. |
-| `.jn-range__track` | The line and the fill between the thumbs (--jn-low, --jn-high). |
-| `.jn-range__input` | A native <input type=range> per thumb, named by lowLabel / highLabel (or the label for one thumb), with aria-valuetext from format. |
-| `.jn-range__values` | The values in words ("20 € to 80 €"); hidden from screen readers, which hear each thumb's own value. |
 
 ## Props
 
@@ -49,6 +63,8 @@ Source files: [react](../../packages/react/src/RangeSlider.jsx), [vue](../../pac
 | highLabel | `string` | `"Maximum"` | Name of the high thumb. Jinja's old name `high_label` still works and is deprecated. |
 | format | `string` | `"{value}"` | How a value reads, e.g. "{value} €"; shown below and used as aria-valuetext. |
 | toText | `string` | `"to"` | Joins low and high in the values line. Jinja's old name `to_text` still works and is deprecated. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-range`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
@@ -75,43 +91,6 @@ Source files: [react](../../packages/react/src/RangeSlider.jsx), [vue](../../pac
 - Use a slider for approximate values; offer number fields where the exact value matters. (*no source: own assessment*)
 - Every thumb works with the keyboard. ([wcag-keyboard](#source-wcag-keyboard))
 - Thumbs are at least 24 by 24 px. ([wcag-target-aa](#source-wcag-target-aa))
-
-## Relations
-
-- pairs with [TextField](text-field.md): Number fields next to it for exact values.
-- is an alternative to [SegmentedControl](segmented-control.md): SegmentedControl for a few fixed choices.
-- pairs with [FilterBar](filter-bar.md): As a price or duration filter.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-accent`, `--jn-color-ink`, `--jn-color-paper`, `--jn-color-quiet`
-- uses foundation [Focus](focus.md) via `--jn-focus-width`, `--jn-focus-offset`
-- uses foundation [Radius](radius.md) via `--jn-radius-round`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target-min`, `--jn-size-line`
-- uses foundation [Space](space.md) via `--jn-space-2`
-- uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-text-s`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-size-target-min` | `24px` |
-| `--jn-space-2` | `8px` |
-| `--jn-weight-bold` | `700` |
-| `--jn-size-line` | `4px` |
-| `--jn-radius-round` | `999px` |
-| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2b2b2b, pencil #e1e2e5 / #33363c |
-| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
-| `--jn-focus-width` | `3px` |
-| `--jn-focus-offset` | `2px` |
-| `--jn-text-s` | `0.875rem` |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
-
-Component variables (set by the component, not tokens):
-
-- `--jn-range-thumb`: Thumb size; the minimum target size by default.
-- `--jn-low`: Low thumb's position as a fraction (0 to 1), set by script.
-- `--jn-high`: High thumb's position as a fraction (0 to 1), set by script.
 
 ## Behavior
 
@@ -166,29 +145,52 @@ Feature: RangeSlider
     Then a press at the end of the track reaches the slider "Minimum"
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- pairs with [TextField](text-field.md): Number fields next to it for exact values.
+- is an alternative to [SegmentedControl](segmented-control.md): SegmentedControl for a few fixed choices.
+- pairs with [FilterBar](filter-bar.md): As a price or duration filter.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-accent`, `--jn-color-ink`, `--jn-color-paper`, `--jn-color-quiet`
+- uses foundation [Focus](focus.md) via `--jn-focus-width`, `--jn-focus-offset`
+- uses foundation [Radius](radius.md) via `--jn-radius-round`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target-min`, `--jn-size-line`
+- uses foundation [Space](space.md) via `--jn-space-2`
+- uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-text-s`
 
-### Price from to
+## Anatomy
 
-```json
-{"props":{"label":"Price","value":[20,80],"min":0,"max":200,"step":5,"format":"{value} €"}}
-```
+| Part | Role |
+|---|---|
+| `.jn-range` | <fieldset>; data-format and data-to carry the words for enhance.js. |
+| `.jn-range__legend` | Names the whole control. |
+| `.jn-range__track` | The line and the fill between the thumbs (--jn-low, --jn-high). |
+| `.jn-range__input` | A native <input type=range> per thumb, named by lowLabel / highLabel (or the label for one thumb), with aria-valuetext from format. |
+| `.jn-range__values` | The values in words ("20 € to 80 €"); hidden from screen readers, which hear each thumb's own value. |
 
-```html
-<fieldset class="jn-range" data-format="{value} €" data-to="to"><legend class="jn-range__legend">Price</legend><div class="jn-range__track"><input type="range" class="jn-range__input" aria-label="Minimum" min="0" max="200" step="5" aria-valuetext="20 €" value="20"/><input type="range" class="jn-range__input" aria-label="Maximum" min="0" max="200" step="5" aria-valuetext="80 €" value="80"/></div><p class="jn-range__values" aria-hidden="true">20 € to 80 €</p></fieldset>
-```
+## Tokens
 
-### One thumb
+| Token | Value |
+|---|---|
+| `--jn-size-target-min` | `24px` |
+| `--jn-space-2` | `8px` |
+| `--jn-weight-bold` | `700` |
+| `--jn-size-line` | `4px` |
+| `--jn-radius-round` | `999px` |
+| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2b2b2b, pencil #e1e2e5 / #33363c |
+| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
+| `--jn-focus-width` | `3px` |
+| `--jn-focus-offset` | `2px` |
+| `--jn-text-s` | `0.875rem` |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
 
-```json
-{"props":{"label":"Volume","value":40,"format":"{value} %"}}
-```
+Component variables (set by the component, not tokens):
 
-```html
-<fieldset class="jn-range" data-format="{value} %" data-to="to"><legend class="jn-range__legend">Volume</legend><div class="jn-range__track"><input type="range" class="jn-range__input" aria-label="Volume" min="0" max="100" step="1" aria-valuetext="40 %" value="40"/></div><p class="jn-range__values" aria-hidden="true">40 %</p></fieldset>
-```
+- `--jn-range-thumb`: Thumb size; the minimum target size by default.
+- `--jn-low`: Low thumb's position as a fraction (0 to 1), set by script.
+- `--jn-high`: High thumb's position as a fraction (0 to 1), set by script.
 
 ## Sources
 

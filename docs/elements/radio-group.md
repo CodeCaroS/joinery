@@ -2,7 +2,7 @@
 
 # RadioGroup
 
-Component · stable · id `radio-group`
+Component · [stable](../README.md#status) · id `radio-group`
 
 A fieldset with a legend and native radio buttons: one choice out of a few, sent with a form.
 
@@ -13,6 +13,30 @@ One answer out of two to about five options that all stay visible, in a form tha
 ## When not to use
 
 More than about five options: Select. Switching a view or a setting that applies at once: SegmentedControl. Several answers at once: one Checkbox each.
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Delivery, one preselected
+
+```json
+{"props":{"id":"delivery","label":"Delivery","value":"standard","options":[{"value":"standard","label":"Standard, 3 to 5 days"},{"value":"express","label":"Express, next day"},{"value":"pickup","label":"Pick up in the shop"}]}}
+```
+
+```html
+<fieldset class="jn-radios"><legend class="jn-radios__legend">Delivery</legend><div class="jn-radios__option"><input type="radio" class="jn-radios__input" id="delivery" name="delivery" checked="" value="standard"/><label class="jn-radios__label" for="delivery">Standard, 3 to 5 days</label></div><div class="jn-radios__option"><input type="radio" class="jn-radios__input" id="delivery-express" name="delivery" value="express"/><label class="jn-radios__label" for="delivery-express">Express, next day</label></div><div class="jn-radios__option"><input type="radio" class="jn-radios__input" id="delivery-pickup" name="delivery" value="pickup"/><label class="jn-radios__label" for="delivery-pickup">Pick up in the shop</label></div></fieldset>
+```
+
+### Question with a hint and an error
+
+```json
+{"props":{"id":"contact","label":"How should we contact you?","hint":"We only use it for this order.","error":"Choose how we should contact you.","options":[{"value":"email","label":"E-mail"},{"value":"phone","label":"Phone"}]}}
+```
+
+```html
+<fieldset class="jn-radios" aria-describedby="contact-hint contact-error"><legend class="jn-radios__legend">How should we contact you?</legend><p class="jn-radios__hint" id="contact-hint">We only use it for this order.</p><p class="jn-radios__error" id="contact-error">Choose how we should contact you.</p><div class="jn-radios__option"><input type="radio" class="jn-radios__input" id="contact" name="contact" value="email"/><label class="jn-radios__label" for="contact">E-mail</label></div><div class="jn-radios__option"><input type="radio" class="jn-radios__input" id="contact-phone" name="contact" value="phone"/><label class="jn-radios__label" for="contact-phone">Phone</label></div></fieldset>
+```
 
 ## Import
 
@@ -26,28 +50,19 @@ More than about five options: Select. Switching a view or a setting that applies
 
 Source files: [react](../../packages/react/src/RadioGroup.jsx), [vue](../../packages/vue/src/RadioGroup.vue), [svelte](../../packages/svelte/src/RadioGroup.svelte), [components/radio-group.css](../../packages/core/css/components/radio-group.css).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-radios` | <fieldset>: groups the radios; hint and error describe it with aria-describedby. Other attributes go here. |
-| `.jn-radios__legend` | <legend>: the question, read as the group's name. |
-| `.jn-radios__hint` | Optional help under the legend. |
-| `.jn-radios__error` | Error text under the legend, before the options, so it is read before the choice. |
-| `.jn-radios__option` | Row: radio, then its label. |
-| `.jn-radios__input` | Native <input type="radio">, 24px, name = the group's id. The first one carries the id itself, so an ErrorSummary link lands on it. |
-| `.jn-radios__label` | <label for>: part of the target. |
-
 ## Props
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| id | `string` |  | Required. The radios' name and the first radio's id; the others get id-value. Ties hint and error to the group. |
+| id | `string` |  | Required. The radios' name and the first radio's id; the others get id-value. Ties hint and error to the group. Option values become part of ids: keep them id-safe. |
 | label | `string` |  | The legend: the question, e.g. "Delivery". |
 | options | `{ value, label }[]` |  | The choices, in a sensible order (not alphabetical by default). |
 | value | `string` |  | The checked option; none for a question that needs an active answer. React: value + onChange, Vue: v-model, Svelte: bind:value. |
 | hint | `string` |  | Optional help under the legend. |
 | error | `string` |  | Error text. Says what to choose, e.g. "Choose how you want it delivered". |
+| required | `boolean` | `false` | Sets required on every radio: a fieldset cannot be required, a radio group can. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-radios`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
@@ -55,7 +70,7 @@ Source files: [react](../../packages/react/src/RadioGroup.jsx), [vue](../../pack
 
 ## State
 
-`controlled`: Controlled: the app holds the value or open state and sets it from the events (v-model, bind:value).
+`both`: Works on its own, and the app can also set the state through a prop and hear the changes.
 
 ## States
 
@@ -76,30 +91,6 @@ Source files: [react](../../packages/react/src/RadioGroup.jsx), [vue](../../pack
 - Stack the options vertically, one per line: easier to scan and to tap. ([govuk-radios](#source-govuk-radios))
 - The error says what to choose, in words next to the question. ([wcag-error-id](#source-wcag-error-id))
 - Each radio and its label reach at least 24 by 24 px. ([wcag-target-aa](#source-wcag-target-aa))
-
-## Relations
-
-- is an alternative to [Select](select.md): Radios up to about five options, Select for more.
-- is an alternative to [SegmentedControl](segmented-control.md): Radios in a form that is sent later, SegmentedControl for a view or setting that applies at once.
-- pairs with [Checkbox](checkbox.md): Same box size, label and hint/error structure: one choice versus several.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-error`, `--jn-color-accent`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target-min`
-- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`
-- uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-text-s`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-space-2` | `8px` |
-| `--jn-space-1` | `4px` |
-| `--jn-weight-bold` | `700` |
-| `--jn-text-s` | `0.875rem` |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
-| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
-| `--jn-size-target-min` | `24px` |
-| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
 
 ## Behavior
 
@@ -152,31 +143,52 @@ Feature: RadioGroup
       """
     Then the group "How should we contact you?" is described by "Only for this order. Choose how we should contact you."
     And the radio "E-mail" is not checked
+
+  Scenario: A required group marks every radio as required
+    Given the RadioGroup with:
+      """
+      { "props": { "id": "plan", "label": "Plan", "required": true,
+                   "options": [ { "value": "free", "label": "Free" }, { "value": "pro", "label": "Pro" } ] } }
+      """
+    Then the radio "Free" has "required" set to ""
+    And the radio "Pro" has "required" set to ""
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- is an alternative to [Select](select.md): Radios up to about five options, Select for more.
+- is an alternative to [SegmentedControl](segmented-control.md): Radios in a form that is sent later, SegmentedControl for a view or setting that applies at once.
+- pairs with [Checkbox](checkbox.md): Same box size, label and hint/error structure: one choice versus several.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-error`, `--jn-color-accent`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target-min`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`
+- uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-text-s`
 
-### Delivery, one preselected
+## Anatomy
 
-```json
-{"props":{"id":"delivery","label":"Delivery","value":"standard","options":[{"value":"standard","label":"Standard, 3 to 5 days"},{"value":"express","label":"Express, next day"},{"value":"pickup","label":"Pick up in the shop"}]}}
-```
+| Part | Role |
+|---|---|
+| `.jn-radios` | <fieldset>: groups the radios; hint and error describe it with aria-describedby. Other attributes go here, e.g. disabled for the whole group. |
+| `.jn-radios__legend` | <legend>: the question, read as the group's name. |
+| `.jn-radios__hint` | Optional help under the legend. |
+| `.jn-radios__error` | Error text under the legend, before the options, so it is read before the choice. |
+| `.jn-radios__option` | Row: radio, then its label. |
+| `.jn-radios__input` | Native <input type="radio">, 24px, name = the group's id. The first one carries the id itself, so an ErrorSummary link lands on it. |
+| `.jn-radios__label` | <label for>: part of the target. |
 
-```html
-<fieldset class="jn-radios"><legend class="jn-radios__legend">Delivery</legend><div class="jn-radios__option"><input type="radio" class="jn-radios__input" id="delivery" name="delivery" checked="" value="standard"/><label class="jn-radios__label" for="delivery">Standard, 3 to 5 days</label></div><div class="jn-radios__option"><input type="radio" class="jn-radios__input" id="delivery-express" name="delivery" value="express"/><label class="jn-radios__label" for="delivery-express">Express, next day</label></div><div class="jn-radios__option"><input type="radio" class="jn-radios__input" id="delivery-pickup" name="delivery" value="pickup"/><label class="jn-radios__label" for="delivery-pickup">Pick up in the shop</label></div></fieldset>
-```
+## Tokens
 
-### Question with a hint and an error
-
-```json
-{"props":{"id":"contact","label":"How should we contact you?","hint":"We only use it for this order.","error":"Choose how we should contact you.","options":[{"value":"email","label":"E-mail"},{"value":"phone","label":"Phone"}]}}
-```
-
-```html
-<fieldset class="jn-radios" aria-describedby="contact-hint contact-error"><legend class="jn-radios__legend">How should we contact you?</legend><p class="jn-radios__hint" id="contact-hint">We only use it for this order.</p><p class="jn-radios__error" id="contact-error">Choose how we should contact you.</p><div class="jn-radios__option"><input type="radio" class="jn-radios__input" id="contact" name="contact" value="email"/><label class="jn-radios__label" for="contact">E-mail</label></div><div class="jn-radios__option"><input type="radio" class="jn-radios__input" id="contact-phone" name="contact" value="phone"/><label class="jn-radios__label" for="contact-phone">Phone</label></div></fieldset>
-```
+| Token | Value |
+|---|---|
+| `--jn-space-2` | `8px` |
+| `--jn-space-1` | `4px` |
+| `--jn-weight-bold` | `700` |
+| `--jn-text-s` | `0.875rem` |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
+| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
+| `--jn-size-target-min` | `24px` |
+| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
 
 ## Sources
 

@@ -51,6 +51,7 @@
       "role": "Names the main action and its key: Run ↩."
     }
   ],
+  "attributes": "jn-dialog",
   "props": [
     {
       "name": "id",

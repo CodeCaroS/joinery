@@ -32,6 +32,7 @@
       "role": "Always visible text."
     }
   ],
+  "attributes": "jn-rail",
   "props": [
     {
       "name": "label",
