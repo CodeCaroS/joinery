@@ -1149,11 +1149,6 @@
     "title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
     "url": "https://creativecommons.org/licenses/by/4.0/"
   },
-  "infoq-vercel-ui-sdk": {
-    "kind": "article",
-    "title": "InfoQ: Vercel Releases UI SDK for Agents to Compose UI from Reusable Behaviors (November 2026), on an agent bridge that lists state and actions instead of clicking",
-    "url": "https://www.infoq.com/news/2026/11/vercel-ui-sdk/"
-  },
   "apg-grid": {
     "kind": "docs",
     "title": "W3C WAI-ARIA Authoring Practices: Grid pattern, keyboard interaction (roving tabindex, one Tab stop)",

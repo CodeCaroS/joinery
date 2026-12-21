@@ -32,15 +32,15 @@
   data-month-names={monthNames !== MONTH_NAMES ? monthNames.join("|") : undefined} data-marked-label={t.marked !== CALENDAR_TEXTS.marked ? t.marked : undefined}>
   <div class="jn-calendar__nav">
     <button type="button" class="jn-calendar__step" data-step="-1" aria-label={t.previous} aria-disabled={view.previous ? undefined : "true"} onclick={() => view.previous && move(addMonths(active, -1), false)}><span class="jn-calendar__chevron" aria-hidden="true"></span></button>
+    <div class="jn-calendar__title" aria-live="polite">{view.title}</div>
     <button type="button" class="jn-calendar__step" data-step="1" aria-label={t.next} aria-disabled={view.next ? undefined : "true"} onclick={() => view.next && move(addMonths(active, 1), false)}><span class="jn-calendar__chevron" aria-hidden="true"></span></button>
   </div>
-  <table class="jn-calendar__grid" bind:this={grid} data-week-start={weekStart} {onkeydown}>
-    <caption class="jn-calendar__title" aria-live="polite">{view.title}</caption>
+  <table role="grid" aria-label={view.title} class="jn-calendar__grid" bind:this={grid} data-week-start={weekStart} {onkeydown}>
     <thead><tr>{#each weekdayOrder(weekStart, dayNames) as name (name)}<th scope="col" abbr={name} class="jn-calendar__weekday">{name.slice(0, 2)}</th>{/each}</tr></thead>
     <tbody>
       {#each view.rows as row (row.find(Boolean).date)}
-        <tr>{#each row as cell}<td class="jn-calendar__slot">{#if cell}<button type="button" class="jn-calendar__day" data-date={cell.date} tabindex={cell.stop ? 0 : -1} aria-label={cell.label}
-          aria-pressed={cell.selected ? "true" : undefined} aria-current={cell.today ? "date" : undefined} aria-disabled={cell.disabled ? "true" : undefined}
+        <tr>{#each row as cell}<td class="jn-calendar__slot" aria-selected={cell?.selected ? "true" : undefined}>{#if cell}<button type="button" class="jn-calendar__day" data-date={cell.date} tabindex={cell.stop ? 0 : -1} aria-label={cell.label}
+          aria-current={cell.today ? "date" : undefined} aria-disabled={cell.disabled ? "true" : undefined}
           data-marked={cell.marked ? "" : undefined} onclick={() => choose(cell)}>{cell.day}</button>{/if}</td>{/each}</tr>
       {/each}
     </tbody>

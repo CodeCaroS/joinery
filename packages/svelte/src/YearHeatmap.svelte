@@ -11,7 +11,7 @@
   let scroller = $state();
   const grid = $derived(yearWeeks(year, weekStart, start, end));
   const stop = $derived.by(() => { const days = grid.weeks.flat().filter(Boolean); return days.includes(today) ? today : days[0]; });
-  const level = date => Math.max(0, Math.min(levels.length - 1, Number(values[date] ?? 0) || 0));
+  const level = date => Math.max(0, Math.min(levels.length - 1, Math.trunc(Number(values[date] ?? 0)) || 0));
   $effect(() => { if (scroller) revealDay(scroller, stop); });
   const onkeydown = event => {
     const to = dayFromEvent(event, event.currentTarget, "columns");
@@ -21,7 +21,7 @@
 
 <div {...rest} class={["jn-heatmap", className]} data-steps={levels.length}>
   <div class="jn-heatmap__scroll" bind:this={scroller}>
-    <table class="jn-heatmap__grid" data-week-start={weekStart} {onkeydown}>
+    <table role="grid" class="jn-heatmap__grid" data-week-start={weekStart} {onkeydown}>
       <caption class="jn-heatmap__caption">{`${label} ${year}`}</caption>
       <thead>
         <tr><td class="jn-heatmap__corner"></td>{#each grid.months as m (m.month)}<th scope="col" colspan={m.span} class="jn-heatmap__month">{monthNames[m.month - 1].slice(0, 3)}</th>{/each}</tr>
@@ -38,5 +38,5 @@
       </tbody>
     </table>
   </div>
-  <ul class="jn-heatmap__legend">{#each levels as name, i (name)}<li class="jn-heatmap__key"><span class="jn-heatmap__swatch" data-level={i} aria-hidden="true"><span class="jn-heatmap__dot"></span></span>{name}</li>{/each}</ul>
+  <ul class="jn-heatmap__legend">{#each levels as name, i (i)}<li class="jn-heatmap__key"><span class="jn-heatmap__swatch" data-level={i} aria-hidden="true"><span class="jn-heatmap__dot"></span></span>{name}</li>{/each}</ul>
 </div>

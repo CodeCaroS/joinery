@@ -1,12 +1,12 @@
 /* YearHeatmap: a year of days, a week per column. A day's level is a dot that grows with it (nothing, a
    quarter, half, three quarters, full), so the level reads by size, not only by color. Every day is a
    24px target; the grid scrolls sideways on a phone and prints whole. */
-.jn-heatmap { --jn-heatmap-cell: var(--jn-size-target-min); display: grid; gap: var(--jn-space-2); min-width: 0; }
+.jn-heatmap { --jn-heatmap-cell: var(--jn-size-target-min); display: grid; gap: var(--jn-space-2); min-inline-size: 0; }
 .jn-heatmap__scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-gutter: stable; }
-.jn-heatmap__grid { border-collapse: separate; border-spacing: 2px; font-size: var(--jn-text-s); }
+.jn-heatmap__grid { border-collapse: separate; border-spacing: var(--jn-size-border); /* the hairline between days, the same width as a border */ font-size: var(--jn-text-s); }
 .jn-heatmap__caption { padding-block-end: var(--jn-space-2); text-align: start; font-weight: var(--jn-weight-bold); font-size: var(--jn-text-m); }
 .jn-heatmap__month { padding: 0; text-align: start; font-weight: var(--jn-weight-regular); color: var(--jn-color-quiet); white-space: nowrap; }
-.jn-heatmap__weekday { padding: 0 var(--jn-space-1) 0 0; text-align: start; font-weight: var(--jn-weight-regular); color: var(--jn-color-quiet); }
+.jn-heatmap__weekday { padding: 0; padding-inline-end: var(--jn-space-1); text-align: start; font-weight: var(--jn-weight-regular); color: var(--jn-color-quiet); }
 .jn-heatmap__corner, .jn-heatmap__slot { padding: 0; }
 .jn-heatmap__cell {
   display: grid; place-items: center; inline-size: var(--jn-heatmap-cell); block-size: var(--jn-heatmap-cell); padding: 0;
@@ -19,7 +19,7 @@
 .jn-heatmap__cell:active { background: var(--jn-color-paper); }
 /* The dot: an outline ring at level 0, a filled dot from level 1, full size at the top level. */
 .jn-heatmap__dot { display: block; box-sizing: border-box; inline-size: 25%; aspect-ratio: 1; border-radius: var(--jn-radius-round); background: var(--jn-color-accent); }
-.jn-heatmap [data-level="0"] > .jn-heatmap__dot { inline-size: 25%; background: transparent; border: 1px solid var(--jn-color-quiet); }
+.jn-heatmap [data-level="0"] > .jn-heatmap__dot { inline-size: 25%; background: transparent; border: var(--jn-icon-stroke) solid var(--jn-color-quiet); }
 .jn-heatmap[data-steps="2"] [data-level="1"] > .jn-heatmap__dot,
 .jn-heatmap[data-steps="3"] [data-level="2"] > .jn-heatmap__dot,
 .jn-heatmap[data-steps="4"] [data-level="3"] > .jn-heatmap__dot,

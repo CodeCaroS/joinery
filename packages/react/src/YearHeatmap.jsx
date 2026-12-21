@@ -17,7 +17,7 @@ export function YearHeatmap({ year, label, values = {}, levels = ["Nothing", "Do
   const days = weeks.flat().filter(Boolean);
   const stop = days.includes(today) ? today : days[0];
   const top = levels.length - 1;
-  const level = date => Math.max(0, Math.min(top, Number(values[date] ?? 0) || 0));
+  const level = date => Math.max(0, Math.min(top, Math.trunc(Number(values[date] ?? 0)) || 0));
   useEffect(() => { if (scroller.current) revealDay(scroller.current, stop); }, [stop]);
   const onKeyDown = event => {
     const to = dayFromEvent(event, event.currentTarget, "columns");
@@ -26,7 +26,7 @@ export function YearHeatmap({ year, label, values = {}, levels = ["Nothing", "Do
   return (
     <div {...rest} className={cx("jn-heatmap", className)} data-steps={levels.length}>
       <div className="jn-heatmap__scroll" ref={scroller}>
-        <table className="jn-heatmap__grid" data-week-start={weekStart} onKeyDown={onKeyDown}>
+        <table role="grid" className="jn-heatmap__grid" data-week-start={weekStart} onKeyDown={onKeyDown}>
           <caption className="jn-heatmap__caption">{`${label} ${year}`}</caption>
           <thead>
             <tr><td className="jn-heatmap__corner"></td>{months.map(({ month, span }) => <th key={month} scope="col" colSpan={span} className="jn-heatmap__month">{monthNames[month - 1].slice(0, 3)}</th>)}</tr>
@@ -47,7 +47,7 @@ export function YearHeatmap({ year, label, values = {}, levels = ["Nothing", "Do
           </tbody>
         </table>
       </div>
-      <ul className="jn-heatmap__legend">{levels.map((name, i) => <li key={name} className="jn-heatmap__key"><span className="jn-heatmap__swatch" data-level={i} aria-hidden="true"><span className="jn-heatmap__dot"></span></span>{name}</li>)}</ul>
+      <ul className="jn-heatmap__legend">{levels.map((name, i) => <li key={i} className="jn-heatmap__key"><span className="jn-heatmap__swatch" data-level={i} aria-hidden="true"><span className="jn-heatmap__dot"></span></span>{name}</li>)}</ul>
     </div>
   );
 }

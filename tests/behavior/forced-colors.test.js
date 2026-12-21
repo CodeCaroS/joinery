@@ -64,6 +64,20 @@ for (const framework of ["react", "vue", "svelte", "jinja"]) {
     expect(bg(mounted.target.querySelector(".jn-mark"))).not.toBe(page());
   });
 
+  test(`the chosen day stays filled and today keeps its ring (${framework})`, async () => {
+    mounted = await mount(framework, "calendar");
+    const chosen = mounted.target.querySelector('[data-date="2026-03-12"]'), other = mounted.target.querySelector('[data-date="2026-03-11"]');
+    expect(bg(chosen)).not.toBe(bg(other));
+    expect(getComputedStyle(mounted.target.querySelector('[data-date="2026-03-13"]')).outlineStyle).not.toBe("none");
+  });
+
+  test(`a heatmap's levels stay apart (${framework})`, async () => {
+    mounted = await mount(framework, "heatmap");
+    const dot = date => mounted.target.querySelector(`[data-date="${date}"] .jn-heatmap__dot`);
+    expect(bg(dot("2026-03-02"))).not.toBe(page());
+    expect(getComputedStyle(dot("2026-03-03")).borderTopStyle).not.toBe("none");
+  });
+
   test(`a badge's dot stays visible (${framework})`, async () => {
     mounted = await mount(framework, "badge");
     expect(bg(mounted.target.querySelector(".jn-badge"))).not.toBe(page());

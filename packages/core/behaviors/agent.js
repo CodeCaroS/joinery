@@ -15,11 +15,13 @@
 
 const CONTROLS = "button, a[href], input:not([type=hidden]), select, textarea, [role=switch], [role=tab], [role=option], [role=menuitem], [role=checkbox], [role=radio]";
 const SECRET_AUTOCOMPLETE = /\b(current-password|new-password|one-time-code|cc-number|cc-csc|cc-exp)\b/;
-const TEXT_TYPES = new Set(["text", "email", "search", "tel", "url", "number", "password", "date", "time", "datetime-local", "month", "week", ""]);
 
-const visible = el => !el.closest("[hidden], [inert], [aria-hidden=true]") && el.getClientRects().length > 0;
+// A modal dialog makes the rest of the page inert without an [inert] attribute; only its inside counts then.
+const blockedByModal = el => { const modal = el.ownerDocument.querySelector("dialog:modal"); return modal != null && !modal.contains(el); };
+const shown = el => (el.checkVisibility ? el.checkVisibility({ visibilityProperty: true, opacityProperty: true }) : el.getClientRects().length > 0);
+const visible = el => !el.closest("[hidden], [inert], [aria-hidden=true]") && !blockedByModal(el) && shown(el);
 const disabled = el => el.disabled || el.closest("fieldset:disabled") != null || el.getAttribute("aria-disabled") === "true" || el.getAttribute("aria-busy") === "true";
-const secret = el => el.type === "password" || SECRET_AUTOCOMPLETE.test(el.autocomplete ?? "") || el.closest("[data-agent-private]") != null;
+const secret = el => el.type === "password" || el.classList.contains("jn-password__input") || SECRET_AUTOCOMPLETE.test(el.autocomplete ?? "") || el.closest("[data-agent-private]") != null;
 const text = node => (node?.textContent ?? "").replace(/\s+/g, " ").trim();
 
 /** The accessible name, as far as a page script can tell: aria-labelledby, aria-label, label, alt, text. */
@@ -27,7 +29,8 @@ export function nameOf(el) {
   const ids = el.getAttribute("aria-labelledby");
   if (ids) return ids.split(/\s+/).map(id => text(el.ownerDocument.getElementById(id))).filter(Boolean).join(" ");
   if (el.getAttribute("aria-label")) return el.getAttribute("aria-label").trim();
-  if (el.labels?.length) return [...el.labels].map(text).join(" ");
+  // A label that wraps its control would otherwise also read the control's own text (a select's options).
+  if (el.labels?.length) return [...el.labels].map(l => { const c = l.cloneNode(true); c.querySelectorAll("select, textarea").forEach(n => n.remove()); return text(c); }).join(" ");
   if (el.tagName === "INPUT" && ["submit", "button", "reset"].includes(el.type)) return el.value;
   // Text of the control without parts hidden from screen readers (a badge's visible number, icons).
   const copy = el.cloneNode(true);
@@ -47,6 +50,9 @@ export function roleOf(el) {
   return "button";
 }
 
+// A text input with role=combobox (joinery's Combobox) is typed into; the options it then shows are listed as
+// role=option controls to click. A <select> is chosen from by value.
+const actionsOf = (el, role) => (role === "combobox" && el.tagName !== "SELECT" ? ["fill"] : ACTIONS[role] ?? ["click"]);
 const ACTIONS = { checkbox: ["check", "uncheck"], switch: ["check", "uncheck"], radio: ["check"], textbox: ["fill"], searchbox: ["fill"], slider: ["fill"], combobox: ["choose"], file: [] };
 
 function stateOf(el, role) {
@@ -57,9 +63,13 @@ function stateOf(el, role) {
     const v = el.getAttribute(`aria-${key}`);
     if (v !== null && v !== "false") s[key] = v === "true" ? true : v;
   }
-  if (role === "checkbox" || role === "radio" || role === "switch") s.checked = el.checked ?? el.getAttribute("aria-checked") === "true";
-  if (role === "combobox" && el.tagName === "SELECT") { s.value = el.value; s.options = [...el.options].map(o => ({ value: o.value, text: text(o) })); }
-  else if ("value" in el && ["textbox", "searchbox", "slider"].includes(role)) s.value = secret(el) ? (el.value ? "(hidden)" : "") : el.value;
+  const hide = secret(el);
+  if (role === "checkbox" || role === "radio" || role === "switch") s.checked = hide ? "(hidden)" : el.checked ?? el.getAttribute("aria-checked") === "true";
+  if (el.tagName === "SELECT") {
+    s.value = hide ? (el.value ? "(hidden)" : "") : el.value;
+    // In a private region the agent can still choose, but only by value it already knows: no option list.
+    if (!hide) s.options = [...el.options].map(o => ({ value: o.value, text: text(o) }));
+  } else if ("value" in el && ["textbox", "searchbox", "slider", "combobox"].includes(role)) s.value = hide ? (el.value ? "(hidden)" : "") : el.value;
   if (el.required || el.getAttribute("aria-required") === "true") s.required = true;
   return s;
 }
@@ -83,9 +93,11 @@ export function createAgentBridge({ root = document, allow = null, confirm = nul
   function snapshot() {
     return controls().map(el => {
       const role = roleOf(el);
-      const component = [...(el.closest("[class*='jn-']")?.classList ?? [])].find(c => /^jn-[a-z-]+$/.test(c)) ?? null;
+      // The nearest block class (jn-field, jn-calendar), skipping element classes like jn-calendar__day.
+      let component = null;
+      for (let n = el; n && n !== root && !component; n = n.parentElement) component = [...(n.classList ?? [])].find(c => /^jn-[a-z]+(-[a-z]+)*$/.test(c)) ?? null;
       const state = stateOf(el, role);
-      const actions = state.disabled ? [] : (ACTIONS[role] ?? ["click"]);
+      const actions = state.disabled ? [] : actionsOf(el, role);
       return { ref: refFor(el), role, name: nameOf(el), component, state, actions };
     });
   }
@@ -93,15 +105,21 @@ export function createAgentBridge({ root = document, allow = null, confirm = nul
   /** Does action on the control ref (from snapshot). value: the text for fill, the option value for choose. */
   async function act(ref, action, value) {
     const el = byRef.get(ref)?.deref();
-    if (!el || !el.isConnected) throw new Error(`No control ${ref}: take a new snapshot`);
-    if (!inScope(el) || !visible(el)) throw new Error(`${ref} is not available to agents`);
-    const role = roleOf(el);
-    if (disabled(el)) throw new Error(`${ref} (${nameOf(el)}) is disabled`);
-    if (!(ACTIONS[role] ?? ["click"]).includes(action)) throw new Error(`${ref} (${role}) can't ${action}; it can ${(ACTIONS[role] ?? ["click"]).join(", ") || "nothing"}`);
+    const role = el ? roleOf(el) : null;
+    // Checked again after a confirmation: the page may have changed while the person was answering.
+    const check = () => {
+      if (!el || !el.isConnected) throw new Error(`No control ${ref}: take a new snapshot`);
+      if (!inScope(el) || !visible(el)) throw new Error(`${ref} is not available to agents`);
+      if (disabled(el)) throw new Error(`${ref} (${nameOf(el)}) is disabled`);
+    };
+    check();
+    const allowed = actionsOf(el, role);
+    if (!allowed.includes(action)) throw new Error(`${ref} (${role}) can't ${action}; it can ${allowed.join(", ") || "nothing"}`);
     const asked = el.closest("[data-agent-confirm]");
     if (asked) {
       const ok = confirm && await confirm({ ref, name: nameOf(el), action, text: asked.dataset.agentConfirm || `${action} "${nameOf(el)}"?` });
       if (!ok) throw new Error(`${ref} (${nameOf(el)}) needs a person's confirmation, which was not given`);
+      check();
     }
     el.focus?.({ preventScroll: true });
     if (action === "click") el.click();
@@ -109,7 +127,7 @@ export function createAgentBridge({ root = document, allow = null, confirm = nul
       const on = el.checked ?? el.getAttribute("aria-checked") === "true";
       if (on !== (action === "check")) el.click();
     } else if (action === "fill" || action === "choose") {
-      if (action === "choose" && ![...el.options].some(o => o.value === String(value))) throw new Error(`${ref} has no option "${value}"`);
+      if (action === "choose" && ![...(el.options ?? [])].some(o => o.value === String(value))) throw new Error(`${ref} has no option "${value}"`);
       // The native setter, so frameworks that track the value (React) see the change as typed.
       const proto = Object.getPrototypeOf(el);
       Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(value ?? ""));

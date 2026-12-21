@@ -119,6 +119,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 ## Status
 
 - **stable**: built in all four integrations and tested; its props, events and HTML change only with a CHANGELOG entry (under Breaking while joinery is 0.x, raising the minor version).
+- **preview**: built in all four integrations and tested automatically; waits for the manual keyboard and screen reader run (#80) before it becomes stable, so its props, events and HTML may still change.
 - **planned**: described in the registry, not built yet; the API may still change.
 - **deprecated**: still works for at least one more minor release; the page names its replacement.
 
@@ -358,7 +359,6 @@ Kinds: **standard** and **docs** are primary sources; **article** is a practitio
 | govuk-button | docs | [GOV.UK Design System: Button (write button text in sentence case, describing the action it performs)](https://design-system.service.gov.uk/components/button/) |
 | solar-icons | docs | [Solar icon set by 480 Design, Linear style (CC BY 4.0; the data comes from the @iconify-json/solar package)](https://github.com/480-Design/Solar-Icon-Set) |
 | cc-by-4 | standard | [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) |
-| infoq-vercel-ui-sdk | article | [InfoQ: Vercel Releases UI SDK for Agents to Compose UI from Reusable Behaviors (November 2026), on an agent bridge that lists state and actions instead of clicking](https://www.infoq.com/news/2026/11/vercel-ui-sdk/) |
 | apg-grid | docs | [W3C WAI-ARIA Authoring Practices: Grid pattern, keyboard interaction (roving tabindex, one Tab stop)](https://www.w3.org/WAI/ARIA/apg/patterns/grid/) |
 | wcag-target-size | standard | [WCAG 2.2 SC 2.5.8 Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) |
 | govuk-dates | docs | [GOV.UK Design System: Dates pattern (memorable dates are typed, not picked from a calendar)](https://design-system.service.gov.uk/patterns/dates/) |

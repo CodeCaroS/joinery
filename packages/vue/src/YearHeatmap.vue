@@ -16,7 +16,7 @@ const emit = defineEmits(["select"]);
 const scroller = ref(null);
 const grid = computed(() => yearWeeks(props.year, props.weekStart, props.start, props.end));
 const stop = computed(() => { const days = grid.value.weeks.flat().filter(Boolean); return days.includes(props.today) ? props.today : days[0]; });
-const level = date => Math.max(0, Math.min(props.levels.length - 1, Number(props.values[date] ?? 0) || 0));
+const level = date => Math.max(0, Math.min(props.levels.length - 1, Math.trunc(Number(props.values[date] ?? 0)) || 0));
 const days = computed(() => weekdayOrder(props.weekStart, props.dayNames));
 onMounted(() => revealDay(scroller.value, stop.value));
 watch(stop, value => revealDay(scroller.value, value), { flush: "post" });
@@ -29,7 +29,7 @@ const onKeydown = event => {
 <template>
   <div class="jn-heatmap" :data-steps="levels.length">
     <div ref="scroller" class="jn-heatmap__scroll">
-      <table class="jn-heatmap__grid" :data-week-start="weekStart" @keydown="onKeydown">
+      <table role="grid" class="jn-heatmap__grid" :data-week-start="weekStart" @keydown="onKeydown">
         <caption class="jn-heatmap__caption">{{ `${label} ${year}` }}</caption>
         <thead>
           <tr><td class="jn-heatmap__corner"></td><th v-for="m in grid.months" :key="m.month" scope="col" :colspan="m.span" class="jn-heatmap__month">{{ monthNames[m.month - 1].slice(0, 3) }}</th></tr>
@@ -44,6 +44,6 @@ const onKeydown = event => {
         </tbody>
       </table>
     </div>
-    <ul class="jn-heatmap__legend"><li v-for="(name, i) in levels" :key="name" class="jn-heatmap__key"><span class="jn-heatmap__swatch" :data-level="i" aria-hidden="true"><span class="jn-heatmap__dot"></span></span>{{ name }}</li></ul>
+    <ul class="jn-heatmap__legend"><li v-for="(name, i) in levels" :key="i" class="jn-heatmap__key"><span class="jn-heatmap__swatch" :data-level="i" aria-hidden="true"><span class="jn-heatmap__dot"></span></span>{{ name }}</li></ul>
   </div>
 </template>

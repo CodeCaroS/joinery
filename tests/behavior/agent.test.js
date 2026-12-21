@@ -98,4 +98,48 @@ describe("limits", () => {
     const agent = createAgentBridge({ root: m.target });
     await expect(agent.act(find(agent.snapshot(), "Save").ref, "fill", "x")).rejects.toThrow(/can click/);
   });
+
+  test("behind an open modal dialog nothing outside it is listed or reachable", async () => {
+    const m = await mount("react", "Button", {}, "Outside");
+    const agent = createAgentBridge({ root: document.body });
+    const outside = find(agent.snapshot(), "Outside");
+    const dialog = document.createElement("dialog");
+    dialog.innerHTML = '<button type="button">Inside</button>';
+    document.body.append(dialog);
+    dialog.showModal();
+    try {
+      expect(find(agent.snapshot(), "Outside")).toBeUndefined();
+      expect(find(agent.snapshot(), "Inside")).toBeDefined();
+      await expect(agent.act(outside.ref, "click")).rejects.toThrow(/not available/);
+      expect(m.events.filter(e => e.type === "click")).toHaveLength(0);
+    } finally { dialog.close(); dialog.remove(); }
+  });
+
+  test("a select in a private region reports neither its value nor its options", async () => {
+    const box = document.createElement("div");
+    box.dataset.agentPrivate = "";
+    box.innerHTML = '<label>Diagnosis <select><option value="a">Flu</option><option value="b" selected>Cold</option></select></label>';
+    document.body.append(box);
+    try {
+      const agent = createAgentBridge({ root: box });
+      const field = find(agent.snapshot(), "Diagnosis");
+      expect(field.state).toMatchObject({ value: "(hidden)" });
+      expect(JSON.stringify(agent.snapshot())).not.toMatch(/Flu|Cold/);
+    } finally { box.remove(); }
+  });
 });
+
+for (const framework of ["react", "vue", "svelte", "jinja"]) {
+  test(`${framework}: a Combobox is typed into, then its option clicked`, async () => {
+    const m = await mountExample(framework, "Combobox", "One choice");
+    const agent = createAgentBridge({ root: m.target });
+    const field = find(agent.snapshot(), "Country");
+    expect(field.actions).toEqual(["fill"]);
+    await agent.act(field.ref, "fill", "Ger");
+    expect(find(agent.snapshot(), "Country").state.value).toBe("Ger");
+    const germany = find(agent.snapshot(), "Germany");
+    expect(germany).toMatchObject({ role: "option" });
+    await agent.act(germany.ref, "click");
+    expect(m.events.filter(e => e.type === "change").at(-1)?.value).toBe("de");
+  });
+}

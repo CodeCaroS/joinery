@@ -10,7 +10,8 @@
 //
 // What the app can change: every enhanced element has element.joinery = { get(key), set(key, value),
 // destroy() }, for the state a framework would hold: "open" (Dialog, ConfirmDialog, BottomSheet,
-// CommandMenu, UndoToast, Drawer, Popover), "value" (ProgressLine), "loading" and "options" (Combobox), "loading" and "disabled" (Button).
+// CommandMenu, UndoToast, Drawer, Popover), "value" (ProgressLine), "loading" and "options" (Combobox), "loading" and "disabled" (Button), "value", "today", "min", "max", "marked"
+// and "disabled" (Calendar).
 import { createHold, HOLD_KEYS, pointerOutside } from "./hold.js";
 import { createTooltip } from "./tooltip.js";
 import { createSheetDrag } from "./sheet.js";
@@ -621,21 +622,23 @@ const ENHANCERS = {
     on(grid, "click", event => { const cell = event.target.closest(".jn-heatmap__cell"); if (cell) emit(el, "select", cell.dataset.date); }, c);
   },
 
-  // Calendar: the server drew one month; other months are drawn here from the data attributes on the root.
+  // Calendar: the server drew one month; other months are drawn here from the data attributes on the root,
+  // read again on every draw, so an app that changes them (or calls el.joinery.set) is shown the next time.
   ".jn-calendar": (el, c) => {
     const grid = el.querySelector(".jn-calendar__grid");
     const [previous, next] = el.querySelectorAll(".jn-calendar__step");
     const list = name => (el.dataset[name] ? el.dataset[name].split(" ") : []);
-    const settings = {
+    const settings = () => ({
       today: el.dataset.today, min: el.dataset.min, max: el.dataset.max, marked: list("markedDays"), disabled: list("disabledDays"),
       weekStart: Number(grid.dataset.weekStart ?? 1), monthNames: el.dataset.monthNames ? el.dataset.monthNames.split("|") : MONTH_NAMES,
       markedLabel: el.dataset.markedLabel ?? CALENDAR_TEXTS.marked,
-    };
+    });
     let active = grid.querySelector('.jn-calendar__day[tabindex="0"]')?.dataset.date;
     if (!active) return;
     const draw = () => {
-      const view = calendarMonth({ ...settings, active, value: el.dataset.value });
-      grid.querySelector(".jn-calendar__title").textContent = view.title;
+      const view = calendarMonth({ ...settings(), active, value: el.dataset.value });
+      el.querySelector(".jn-calendar__title").textContent = view.title;
+      grid.setAttribute("aria-label", view.title);
       for (const [button, month] of [[previous, view.previous], [next, view.next]]) {
         if (month) button.removeAttribute("aria-disabled"); else button.setAttribute("aria-disabled", "true");
       }
@@ -646,11 +649,11 @@ const ENHANCERS = {
           const td = tr.appendChild(document.createElement("td"));
           td.className = "jn-calendar__slot";
           if (!cell) continue;
+          if (cell.selected) td.setAttribute("aria-selected", "true");
           const day = td.appendChild(document.createElement("button"));
           Object.assign(day, { type: "button", className: "jn-calendar__day", tabIndex: cell.stop ? 0 : -1, textContent: String(cell.day) });
           day.dataset.date = cell.date;
           day.setAttribute("aria-label", cell.label);
-          if (cell.selected) day.setAttribute("aria-pressed", "true");
           if (cell.today) day.setAttribute("aria-current", "date");
           if (cell.disabled) day.setAttribute("aria-disabled", "true");
           if (cell.marked) day.dataset.marked = "";
@@ -658,10 +661,18 @@ const ENHANCERS = {
       }
       grid.tBodies[0].replaceWith(body);
     };
+    // Within the month shown, the chosen day and the Tab stop change in place, so the focused button stays.
+    const mark = () => {
+      for (const day of grid.querySelectorAll(".jn-calendar__day")) {
+        day.tabIndex = day.dataset.date === active ? 0 : -1;
+        if (day.dataset.date === el.dataset.value) day.parentElement.setAttribute("aria-selected", "true");
+        else day.parentElement.removeAttribute("aria-selected");
+      }
+    };
     const move = (to, focus) => {
       const month = active.slice(0, 7);
-      active = clampDay(to, settings.min, settings.max);
-      if (active.slice(0, 7) !== month) { draw(); emit(el, "month", active.slice(0, 7)); }
+      active = clampDay(to, el.dataset.min, el.dataset.max);
+      if (active.slice(0, 7) !== month) { draw(); emit(el, "month", active.slice(0, 7)); } else mark();
       if (focus) focusDay(grid, active);
     };
     on(grid, "keydown", event => { const to = dayFromEvent(event, grid, "rows"); if (to) move(to, true); }, c);
@@ -669,15 +680,25 @@ const ENHANCERS = {
       const day = event.target.closest(".jn-calendar__day");
       if (!day || day.getAttribute("aria-disabled") === "true") return;
       active = day.dataset.date;
-      if (el.dataset.value === active) return;
+      const changed = el.dataset.value !== active;
       el.dataset.value = active;
-      draw();
-      grid.querySelector(`[data-date="${active}"]`)?.focus();
-      emit(el, "change", active);
+      mark();
+      if (changed) emit(el, "change", active);
     }, c);
     for (const [button, n] of [[previous, -1], [next, 1]]) {
       on(button, "click", () => { if (button.getAttribute("aria-disabled") !== "true") move(addMonths(active, n), false); }, c);
     }
+    const ATTRS = { value: "value", today: "today", min: "min", max: "max", marked: "markedDays", disabled: "disabledDays" };
+    return {
+      get: key => (key === "value" ? el.dataset.value : undefined),
+      set: (key, value) => {
+        if (!(key in ATTRS)) return;
+        const text = Array.isArray(value) ? value.join(" ") : value;
+        if (text) el.dataset[ATTRS[key]] = text; else delete el.dataset[ATTRS[key]];
+        if (key === "value" && value) active = clampDay(value, el.dataset.min, el.dataset.max);
+        draw();
+      },
+    };
   },
 
   ".jn-theme-switch": (el, c) => {

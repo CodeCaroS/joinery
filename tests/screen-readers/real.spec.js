@@ -45,7 +45,9 @@ for (const [id, n, words] of CASES) {
     // NVDA then hears only empty phrases and "expanded, list" (#154): Escape closes the address bar's
     // suggestion list, F6 moves focus from the browser's UI to the page.
     for (let i = 0; i < 3 && !(await screenReader.spokenPhraseLog()).some(p => p.toLowerCase().includes(title)); i++) {
-      if (reader === "nvda") {
+      // Only when the page has lost focus to the browser's UI: in the page, Escape could close an example's
+      // popover and F6 would move focus out to the toolbar.
+      if (reader === "nvda" && !(await page.evaluate(() => document.hasFocus()))) {
         await screenReader.press("Escape");
         await screenReader.press("F6");
         await screenReader.perform(screenReader.keyboardCommands.reportCurrentFocus);

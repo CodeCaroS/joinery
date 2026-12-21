@@ -10,7 +10,7 @@
 {%- set ns = namespace(days=[]) -%}
 {%- for week in grid.weeks %}{% for d in week if d %}{% set ns.days = ns.days + [d] %}{% endfor %}{% endfor -%}
 {%- set stop = today if today in ns.days else ns.days[0] -%}
-<div{{ jn_attrs(kwargs, {"class": jn_cx("jn-heatmap", class_), "data-steps": levels|length}) }}><div class="jn-heatmap__scroll"><table class="jn-heatmap__grid" data-week-start="{{ weekStart }}"><caption class="jn-heatmap__caption">{{ label }} {{ year }}</caption><thead><tr><td class="jn-heatmap__corner"></td>{% for m in grid.months %}<th scope="col" colspan="{{ m.span }}" class="jn-heatmap__month">{{ months_[m.month - 1][:3] }}</th>{% endfor %}</tr></thead><tbody>
+<div{{ jn_attrs(kwargs, {"class": jn_cx("jn-heatmap", class_), "data-steps": levels|length}) }}><div class="jn-heatmap__scroll"><table role="grid" class="jn-heatmap__grid" data-week-start="{{ weekStart }}"><caption class="jn-heatmap__caption">{{ label }} {{ year }}</caption><thead><tr><td class="jn-heatmap__corner"></td>{% for m in grid.months %}<th scope="col" colspan="{{ m.span }}" class="jn-heatmap__month">{{ months_[m.month - 1][:3] }}</th>{% endfor %}</tr></thead><tbody>
 {%- for name in jn_weekday_order(weekStart, dayNames) -%}
 {%- set row = loop.index0 -%}
 <tr><th scope="row" class="jn-heatmap__weekday">{{ name[:3] }}</th>

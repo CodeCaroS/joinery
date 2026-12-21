@@ -1,7 +1,7 @@
 ---
 version: "alpha"
 name: "joinery contrast"
-description: "joinery 0.43.0, theme contrast: For low vision: pure black and white, text at 7:1 or more, a marker with a black edge as second signal, and a typeface made for legibility (Atkinson Hyperlegible if installed, else Verdana)."
+description: "joinery 0.44.0, theme contrast: For low vision: pure black and white, text at 7:1 or more, a marker with a black edge as second signal, and a typeface made for legibility (Atkinson Hyperlegible if installed, else Verdana)."
 colors:
   primary: "#000000"
   tertiary: "#00e5ff"

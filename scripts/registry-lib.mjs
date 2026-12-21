@@ -87,6 +87,7 @@ export const read_ = read;
 // What a component's status promises (docs index and site).
 export const STATUS_MEANING = {
   stable: "built in all four integrations and tested; its props, events and HTML change only with a CHANGELOG entry (under Breaking while joinery is 0.x, raising the minor version)",
+  preview: "built in all four integrations and tested automatically; waits for the manual keyboard and screen reader run (#80) before it becomes stable, so its props, events and HTML may still change",
   planned: "described in the registry, not built yet; the API may still change",
   deprecated: "still works for at least one more minor release; the page names its replacement",
 };

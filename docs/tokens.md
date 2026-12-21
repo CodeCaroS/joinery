@@ -81,7 +81,7 @@ Type sizes in rem, so they follow the reader's own font size setting as well as 
 
 | Token | Value | Used by | Description |
 |---|---|---|---|
-| `--jn-leading-tight` | `1.1` | [ActiveFilters](elements/active-filters.md), [AvatarGroup](elements/avatar-group.md), [Avatar](elements/avatar.md), [BottomSheet](elements/bottom-sheet.md), [Card](elements/card.md), [Combobox](elements/combobox.md), [CommandMenu](elements/command-menu.md), [ConfirmDialog](elements/confirm-dialog.md), [ConsentBanner](elements/consent-banner.md), [Dialog](elements/dialog.md), [Drawer](elements/drawer.md), [EmptyState](elements/empty-state.md), [FilterChips](elements/filter-chips.md), [StatTile](elements/stat-tile.md), [Tooltip](elements/tooltip.md) |  |
+| `--jn-leading-tight` | `1.1` | [ActiveFilters](elements/active-filters.md), [AvatarGroup](elements/avatar-group.md), [Avatar](elements/avatar.md), [BottomSheet](elements/bottom-sheet.md), [Calendar](elements/calendar.md), [Card](elements/card.md), [Combobox](elements/combobox.md), [CommandMenu](elements/command-menu.md), [ConfirmDialog](elements/confirm-dialog.md), [ConsentBanner](elements/consent-banner.md), [Dialog](elements/dialog.md), [Drawer](elements/drawer.md), [EmptyState](elements/empty-state.md), [FilterChips](elements/filter-chips.md), [StatTile](elements/stat-tile.md), [Tooltip](elements/tooltip.md) |  |
 | `--jn-leading-body` | `1.55` | [Base](elements/base.md), [Typography](elements/typography.md), [CodeBlock](elements/code-block.md), [FileUpload](elements/file-upload.md), [StatusTag](elements/status-tag.md) |  |
 
 ## icon
@@ -91,7 +91,7 @@ Icons sit in the line of text: size in em, stroke width matched to the weight of
 | Token | Value | Used by | Description |
 |---|---|---|---|
 | `--jn-icon-size` | `1.25em` | [Icons](elements/icons.md), [ActivityIndicator](elements/activity-indicator.md), [BottomBar](elements/bottom-bar.md), [Icon](elements/icon.md), [NavRail](elements/nav-rail.md) |  |
-| `--jn-icon-stroke` | `1.5px` | [Icons](elements/icons.md), [Icon](elements/icon.md) | Next to regular text. |
+| `--jn-icon-stroke` | `1.5px` | [Icons](elements/icons.md), [Icon](elements/icon.md), [YearHeatmap](elements/year-heatmap.md) | Next to regular text. |
 | `--jn-icon-stroke-bold` | `2px` | [Icons](elements/icons.md), [ActivityIndicator](elements/activity-indicator.md), [Icon](elements/icon.md) | Next to bold text and on the current item. |
 
 ## size

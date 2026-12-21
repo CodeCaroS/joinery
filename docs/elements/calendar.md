@@ -2,7 +2,7 @@
 
 # Calendar
 
-Component · [stable](../README.md#status) · id `calendar`
+Component · [preview](../README.md#status) · id `calendar`
 
 One month of days to choose one: the chosen day filled, today ringed, days that carry something with a dot, days that can't be chosen faded and struck through.
 
@@ -25,7 +25,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<div class="jn-calendar" data-value="2026-03-12" data-today="2026-03-13" data-marked-days="2026-03-02 2026-03-09 2026-03-12" data-disabled-days="2026-03-28"><div class="jn-calendar__nav"><button type="button" class="jn-calendar__step" data-step="-1" aria-label="Previous month"><span class="jn-calendar__chevron" aria-hidden="true"></span></button><button type="button" class="jn-calendar__step" data-step="1" aria-label="Next month"><span class="jn-calendar__chevron" aria-hidden="true"></span></button></div><table class="jn-calendar__grid" data-week-start="1"><caption class="jn-calendar__title" aria-live="polite">March 2026</caption><thead><tr><th scope="col" abbr="Monday" class="jn-calendar__weekday">Mo</th><th scope="col" abbr="Tuesday" class="jn-calendar__weekday">Tu</th><th scope="col" abbr="Wednesday" class="jn-calendar__weekday">We</th><th scope="col" abbr="Thursday" class="jn-calendar__weekday">Th</th><th scope="col" abbr="Friday" class="jn-calendar__weekday">Fr</th><th scope="col" abbr="Saturday" class="jn-calendar__weekday">Sa</th><th scope="col" abbr="Sunday" class="jn-calendar__weekday">Su</th></tr></thead><tbody><tr><td class="jn-calendar__slot"></td><td class="jn-calendar__slot"></td><td class="jn-calendar__slot"></td><td class="jn-calendar__slot"></td><td class="jn-calendar__slot"></td><td class="jn-calendar__slot"></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-01" tabindex="-1" aria-label="1 March 2026">1</button></td></tr><tr><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-02" tabindex="-1" aria-label="2 March 2026, has entries" data-marked="">2</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-03" tabindex="-1" aria-label="3 March 2026">3</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-04" tabindex="-1" aria-label="4 March 2026">4</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-05" tabindex="-1" aria-label="5 March 2026">5</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-06" tabindex="-1" aria-label="6 March 2026">6</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-07" tabindex="-1" aria-label="7 March 2026">7</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-08" tabindex="-1" aria-label="8 March 2026">8</button></td></tr><tr><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-09" tabindex="-1" aria-label="9 March 2026, has entries" data-marked="">9</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-10" tabindex="-1" aria-label="10 March 2026">10</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-11" tabindex="-1" aria-label="11 March 2026">11</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-12" tabindex="0" aria-label="12 March 2026, has entries" aria-pressed="true" data-marked="">12</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-13" tabindex="-1" aria-label="13 March 2026" aria-current="date">13</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-14" tabindex="-1" aria-label="14 March 2026">14</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-15" tabindex="-1" aria-label="15 March 2026">15</button></td></tr><tr><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-16" tabindex="-1" aria-label="16 March 2026">16</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-17" tabindex="-1" aria-label="17 March 2026">17</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-18" tabindex="-1" aria-label="18 March 2026">18</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-19" tabindex="-1" aria-label="19 March 2026">19</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-20" tabindex="-1" aria-label="20 March 2026">20</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-21" tabindex="-1" aria-label="21 March 2026">21</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-22" tabindex="-1" aria-label="22 March 2026">22</button></td></tr><tr><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-23" tabindex="-1" aria-label="23 March 2026">23</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-24" tabindex="-1" aria-label="24 March 2026">24</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-25" tabindex="-1" aria-label="25 March 2026">25</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-26" tabindex="-1" aria-label="26 March 2026">26</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-27" tabindex="-1" aria-label="27 March 2026">27</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-28" tabindex="-1" aria-label="28 March 2026" aria-disabled="true">28</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-29" tabindex="-1" aria-label="29 March 2026">29</button></td></tr><tr><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-30" tabindex="-1" aria-label="30 March 2026">30</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-31" tabindex="-1" aria-label="31 March 2026">31</button></td><td class="jn-calendar__slot"></td><td class="jn-calendar__slot"></td><td class="jn-calendar__slot"></td><td class="jn-calendar__slot"></td><td class="jn-calendar__slot"></td></tr></tbody></table></div>
+<div class="jn-calendar" data-value="2026-03-12" data-today="2026-03-13" data-marked-days="2026-03-02 2026-03-09 2026-03-12" data-disabled-days="2026-03-28"><div class="jn-calendar__nav"><button type="button" class="jn-calendar__step" data-step="-1" aria-label="Previous month"><span class="jn-calendar__chevron" aria-hidden="true"></span></button><div class="jn-calendar__title" aria-live="polite">March 2026</div><button type="button" class="jn-calendar__step" data-step="1" aria-label="Next month"><span class="jn-calendar__chevron" aria-hidden="true"></span></button></div><table role="grid" aria-label="March 2026" class="jn-calendar__grid" data-week-start="1"><thead><tr><th scope="col" abbr="Monday" class="jn-calendar__weekday">Mo</th><th scope="col" abbr="Tuesday" class="jn-calendar__weekday">Tu</th><th scope="col" abbr="Wednesday" class="jn-calendar__weekday">We</th><th scope="col" abbr="Thursday" class="jn-calendar__weekday">Th</th><th scope="col" abbr="Friday" class="jn-calendar__weekday">Fr</th><th scope="col" abbr="Saturday" class="jn-calendar__weekday">Sa</th><th scope="col" abbr="Sunday" class="jn-calendar__weekday">Su</th></tr></thead><tbody><tr><td class="jn-calendar__slot"></td><td class="jn-calendar__slot"></td><td class="jn-calendar__slot"></td><td class="jn-calendar__slot"></td><td class="jn-calendar__slot"></td><td class="jn-calendar__slot"></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-01" tabindex="-1" aria-label="1 March 2026">1</button></td></tr><tr><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-02" tabindex="-1" aria-label="2 March 2026, has entries" data-marked="">2</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-03" tabindex="-1" aria-label="3 March 2026">3</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-04" tabindex="-1" aria-label="4 March 2026">4</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-05" tabindex="-1" aria-label="5 March 2026">5</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-06" tabindex="-1" aria-label="6 March 2026">6</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-07" tabindex="-1" aria-label="7 March 2026">7</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-08" tabindex="-1" aria-label="8 March 2026">8</button></td></tr><tr><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-09" tabindex="-1" aria-label="9 March 2026, has entries" data-marked="">9</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-10" tabindex="-1" aria-label="10 March 2026">10</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-11" tabindex="-1" aria-label="11 March 2026">11</button></td><td class="jn-calendar__slot" aria-selected="true"><button type="button" class="jn-calendar__day" data-date="2026-03-12" tabindex="0" aria-label="12 March 2026, has entries" data-marked="">12</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-13" tabindex="-1" aria-label="13 March 2026" aria-current="date">13</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-14" tabindex="-1" aria-label="14 March 2026">14</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-15" tabindex="-1" aria-label="15 March 2026">15</button></td></tr><tr><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-16" tabindex="-1" aria-label="16 March 2026">16</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-17" tabindex="-1" aria-label="17 March 2026">17</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-18" tabindex="-1" aria-label="18 March 2026">18</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-19" tabindex="-1" aria-label="19 March 2026">19</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-20" tabindex="-1" aria-label="20 March 2026">20</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-21" tabindex="-1" aria-label="21 March 2026">21</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-22" tabindex="-1" aria-label="22 March 2026">22</button></td></tr><tr><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-23" tabindex="-1" aria-label="23 March 2026">23</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-24" tabindex="-1" aria-label="24 March 2026">24</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-25" tabindex="-1" aria-label="25 March 2026">25</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-26" tabindex="-1" aria-label="26 March 2026">26</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-27" tabindex="-1" aria-label="27 March 2026">27</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-28" tabindex="-1" aria-label="28 March 2026" aria-disabled="true">28</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-29" tabindex="-1" aria-label="29 March 2026">29</button></td></tr><tr><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-30" tabindex="-1" aria-label="30 March 2026">30</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-03-31" tabindex="-1" aria-label="31 March 2026">31</button></td><td class="jn-calendar__slot"></td><td class="jn-calendar__slot"></td><td class="jn-calendar__slot"></td><td class="jn-calendar__slot"></td><td class="jn-calendar__slot"></td></tr></tbody></table></div>
 ```
 
 ### Limited to one month, Sunday first
@@ -35,7 +35,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<div class="jn-calendar" data-today="2026-04-03" data-min="2026-04-01" data-max="2026-04-30"><div class="jn-calendar__nav"><button type="button" class="jn-calendar__step" data-step="-1" aria-label="Previous month" aria-disabled="true"><span class="jn-calendar__chevron" aria-hidden="true"></span></button><button type="button" class="jn-calendar__step" data-step="1" aria-label="Next month" aria-disabled="true"><span class="jn-calendar__chevron" aria-hidden="true"></span></button></div><table class="jn-calendar__grid" data-week-start="0"><caption class="jn-calendar__title" aria-live="polite">April 2026</caption><thead><tr><th scope="col" abbr="Sunday" class="jn-calendar__weekday">Su</th><th scope="col" abbr="Monday" class="jn-calendar__weekday">Mo</th><th scope="col" abbr="Tuesday" class="jn-calendar__weekday">Tu</th><th scope="col" abbr="Wednesday" class="jn-calendar__weekday">We</th><th scope="col" abbr="Thursday" class="jn-calendar__weekday">Th</th><th scope="col" abbr="Friday" class="jn-calendar__weekday">Fr</th><th scope="col" abbr="Saturday" class="jn-calendar__weekday">Sa</th></tr></thead><tbody><tr><td class="jn-calendar__slot"></td><td class="jn-calendar__slot"></td><td class="jn-calendar__slot"></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-01" tabindex="-1" aria-label="1 April 2026">1</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-02" tabindex="-1" aria-label="2 April 2026">2</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-03" tabindex="0" aria-label="3 April 2026" aria-current="date">3</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-04" tabindex="-1" aria-label="4 April 2026">4</button></td></tr><tr><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-05" tabindex="-1" aria-label="5 April 2026">5</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-06" tabindex="-1" aria-label="6 April 2026">6</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-07" tabindex="-1" aria-label="7 April 2026">7</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-08" tabindex="-1" aria-label="8 April 2026">8</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-09" tabindex="-1" aria-label="9 April 2026">9</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-10" tabindex="-1" aria-label="10 April 2026">10</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-11" tabindex="-1" aria-label="11 April 2026">11</button></td></tr><tr><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-12" tabindex="-1" aria-label="12 April 2026">12</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-13" tabindex="-1" aria-label="13 April 2026">13</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-14" tabindex="-1" aria-label="14 April 2026">14</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-15" tabindex="-1" aria-label="15 April 2026">15</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-16" tabindex="-1" aria-label="16 April 2026">16</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-17" tabindex="-1" aria-label="17 April 2026">17</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-18" tabindex="-1" aria-label="18 April 2026">18</button></td></tr><tr><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-19" tabindex="-1" aria-label="19 April 2026">19</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-20" tabindex="-1" aria-label="20 April 2026">20</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-21" tabindex="-1" aria-label="21 April 2026">21</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-22" tabindex="-1" aria-label="22 April 2026">22</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-23" tabindex="-1" aria-label="23 April 2026">23</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-24" tabindex="-1" aria-label="24 April 2026">24</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-25" tabindex="-1" aria-label="25 April 2026">25</button></td></tr><tr><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-26" tabindex="-1" aria-label="26 April 2026">26</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-27" tabindex="-1" aria-label="27 April 2026">27</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-28" tabindex="-1" aria-label="28 April 2026">28</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-29" tabindex="-1" aria-label="29 April 2026">29</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-30" tabindex="-1" aria-label="30 April 2026">30</button></td><td class="jn-calendar__slot"></td><td class="jn-calendar__slot"></td></tr></tbody></table></div>
+<div class="jn-calendar" data-today="2026-04-03" data-min="2026-04-01" data-max="2026-04-30"><div class="jn-calendar__nav"><button type="button" class="jn-calendar__step" data-step="-1" aria-label="Previous month" aria-disabled="true"><span class="jn-calendar__chevron" aria-hidden="true"></span></button><div class="jn-calendar__title" aria-live="polite">April 2026</div><button type="button" class="jn-calendar__step" data-step="1" aria-label="Next month" aria-disabled="true"><span class="jn-calendar__chevron" aria-hidden="true"></span></button></div><table role="grid" aria-label="April 2026" class="jn-calendar__grid" data-week-start="0"><thead><tr><th scope="col" abbr="Sunday" class="jn-calendar__weekday">Su</th><th scope="col" abbr="Monday" class="jn-calendar__weekday">Mo</th><th scope="col" abbr="Tuesday" class="jn-calendar__weekday">Tu</th><th scope="col" abbr="Wednesday" class="jn-calendar__weekday">We</th><th scope="col" abbr="Thursday" class="jn-calendar__weekday">Th</th><th scope="col" abbr="Friday" class="jn-calendar__weekday">Fr</th><th scope="col" abbr="Saturday" class="jn-calendar__weekday">Sa</th></tr></thead><tbody><tr><td class="jn-calendar__slot"></td><td class="jn-calendar__slot"></td><td class="jn-calendar__slot"></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-01" tabindex="-1" aria-label="1 April 2026">1</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-02" tabindex="-1" aria-label="2 April 2026">2</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-03" tabindex="0" aria-label="3 April 2026" aria-current="date">3</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-04" tabindex="-1" aria-label="4 April 2026">4</button></td></tr><tr><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-05" tabindex="-1" aria-label="5 April 2026">5</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-06" tabindex="-1" aria-label="6 April 2026">6</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-07" tabindex="-1" aria-label="7 April 2026">7</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-08" tabindex="-1" aria-label="8 April 2026">8</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-09" tabindex="-1" aria-label="9 April 2026">9</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-10" tabindex="-1" aria-label="10 April 2026">10</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-11" tabindex="-1" aria-label="11 April 2026">11</button></td></tr><tr><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-12" tabindex="-1" aria-label="12 April 2026">12</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-13" tabindex="-1" aria-label="13 April 2026">13</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-14" tabindex="-1" aria-label="14 April 2026">14</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-15" tabindex="-1" aria-label="15 April 2026">15</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-16" tabindex="-1" aria-label="16 April 2026">16</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-17" tabindex="-1" aria-label="17 April 2026">17</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-18" tabindex="-1" aria-label="18 April 2026">18</button></td></tr><tr><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-19" tabindex="-1" aria-label="19 April 2026">19</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-20" tabindex="-1" aria-label="20 April 2026">20</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-21" tabindex="-1" aria-label="21 April 2026">21</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-22" tabindex="-1" aria-label="22 April 2026">22</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-23" tabindex="-1" aria-label="23 April 2026">23</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-24" tabindex="-1" aria-label="24 April 2026">24</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-25" tabindex="-1" aria-label="25 April 2026">25</button></td></tr><tr><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-26" tabindex="-1" aria-label="26 April 2026">26</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-27" tabindex="-1" aria-label="27 April 2026">27</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-28" tabindex="-1" aria-label="28 April 2026">28</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-29" tabindex="-1" aria-label="29 April 2026">29</button></td><td class="jn-calendar__slot"><button type="button" class="jn-calendar__day" data-date="2026-04-30" tabindex="-1" aria-label="30 April 2026">30</button></td><td class="jn-calendar__slot"></td><td class="jn-calendar__slot"></td></tr></tbody></table></div>
 ```
 
 ## Import
@@ -79,7 +79,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 ## States
 
-`aria-pressed`, `aria-current`, `aria-disabled`, `marked`, `hover`, `focus-visible`
+`aria-selected`, `aria-current`, `aria-disabled`, `marked`, `hover`, `focus-visible`
 
 ## Interaction states
 
@@ -96,12 +96,14 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 ## Accessibility
 
-- A table with a caption: screen readers read the month as its name and the weekday header with each day.
-- Each day is a button named with the full date; the chosen day has aria-pressed=true, today aria-current=date, marked days add ", has entries".
+- A table with role=grid named with the month: screen readers read the weekday header with each day.
+- Each day is a button named with the full date, in a grid cell that carries aria-selected=true for the chosen day; today has aria-current=date, marked days add ", has entries".
+- The table has role=grid, as in the APG date picker: screen readers switch to focus mode on a day, so the arrow keys reach the calendar instead of moving the reading cursor.
 - One Tab stop: arrow keys move by day and week, Home and End to the week's ends, PageUp and PageDown by month and with Shift by year, crossing into other months (APG date picker).
-- The month buttons keep focus and the new month is announced from the live caption.
+- The month buttons keep focus and the new month is announced from the live title.
 - Disabled days use aria-disabled, so they stay in the keyboard path and are read as unavailable.
 - Every day and month button is 44px.
+- When a key crosses into another month, the day's name already says the month and the live title announces it too; the repeat is accepted so the month button path, which keeps focus, is announced at all.
 
 What a screen reader announces for each example: [screen-reader/calendar.md](../screen-reader/calendar.md).
 
@@ -110,7 +112,7 @@ What a screen reader announces for each example: [screen-reader/calendar.md](../
 - Follow the APG date picker grid: one Tab stop, arrow keys by day and week, PageUp and PageDown by month, Shift with them by year, Home and End within the week. ([apg-datepicker](#source-apg-datepicker), [apg-grid](#source-apg-grid))
 - Dates people know by heart (birthdays, dates on documents) are typed, not picked; keep the Calendar for days near now where the week matters. ([govuk-dates](#source-govuk-dates))
 - Chosen, today, marked and unavailable each differ by more than color: fill, ring, dot and strike-through. ([wcag-use-of-color](#source-wcag-use-of-color))
-- Every day is a 44px target, so a month fits a 320px phone at full size. ([wcag-target-aaa](#source-wcag-target-aaa))
+- Every day is a 44px target. Seven of them are 308px, which leaves 6px on each side of a 320px screen: give the Calendar the full width on phones (a BottomSheet does), and let its title wrap instead of shrinking the days. ([wcag-target-aaa](#source-wcag-target-aaa))
 - Pass today from the app: the server can't know the reader's day, and a guess would differ between the HTML and the browser. ([w3c-timezone](#source-w3c-timezone))
 - In a form, the Calendar sits in a Popover (wide screens) or a BottomSheet (phones) opened by a button next to a TextField that also takes a typed date; the native date input stays the fallback. ([apg-datepicker](#source-apg-datepicker))
 
@@ -130,7 +132,9 @@ Feature: Calendar
       """
     Then there is a button named "12 March 2026, has entries"
     And there is a button named "13 March 2026"
-    And the button "12 March 2026, has entries" has "aria-pressed" set to "true"
+    And the day "12 March 2026, has entries" is selected
+    And the day "13 March 2026" is not selected
+    And the button "13 March 2026" has "aria-current" set to "date"
 
   Scenario: The grid is one Tab stop, starting at the chosen day
     Given the Calendar with:
@@ -154,6 +158,20 @@ Feature: Calendar
     When I press PageDown
     Then the button "20 April 2026" is focused
     And the text "April 2026" is shown
+    And "month" is reported with "2026-04"
+
+  Scenario: Home and End go to the ends of the week, Shift with PageDown a year on
+    Given the Calendar with:
+      """
+      { "props": { "value": "2026-03-12", "today": "2026-03-13", "marked": ["2026-03-02", "2026-03-09", "2026-03-12"], "disabled": ["2026-03-28"] } }
+      """
+    When I focus the button "12 March 2026, has entries"
+    And I press Home
+    Then the button "9 March 2026, has entries" is focused
+    When I press End
+    Then the button "15 March 2026" is focused
+    When I press Shift+PageDown
+    Then the button "15 March 2027" is focused
 
   Scenario: The month buttons change the month shown
     Given the Calendar with:
@@ -163,6 +181,7 @@ Feature: Calendar
     When I click the button "Previous month"
     Then the text "February 2026" is shown
     And "month" is reported with "2026-02"
+    And the button "Previous month" is focused
 
   Scenario: Choosing a day reports it
     Given the Calendar with:
@@ -171,7 +190,38 @@ Feature: Calendar
       """
     When I click the button "13 March 2026"
     Then "change" is reported with "2026-03-13"
-    And the button "13 March 2026" has "aria-pressed" set to "true"
+    And the day "13 March 2026" is selected
+    And the day "12 March 2026, has entries" is not selected
+
+  Scenario: Enter chooses the focused day
+    Given the Calendar with:
+      """
+      { "props": { "value": "2026-03-12", "today": "2026-03-13", "marked": ["2026-03-02", "2026-03-09", "2026-03-12"], "disabled": ["2026-03-28"] } }
+      """
+    When I focus the button "12 March 2026, has entries"
+    And I press ArrowLeft
+    And I press Enter
+    Then "change" is reported with "2026-03-11"
+    And the button "11 March 2026" is focused
+
+  Scenario: A disabled day can be reached but not chosen
+    Given the Calendar with:
+      """
+      { "props": { "value": "2026-03-12", "today": "2026-03-13", "marked": ["2026-03-02", "2026-03-09", "2026-03-12"], "disabled": ["2026-03-28"] } }
+      """
+    Then the button "28 March 2026" has "aria-disabled" set to "true"
+    When I click the button "28 March 2026"
+    Then "change" is not reported
+    And the day "12 March 2026, has entries" is selected
+
+  Scenario: The app chooses another day
+    Given the Calendar with:
+      """
+      { "props": { "value": "2026-03-12", "today": "2026-03-13", "marked": ["2026-03-02", "2026-03-09", "2026-03-12"], "disabled": ["2026-03-28"] } }
+      """
+    When the app sets "value" to "2026-05-04"
+    Then the text "May 2026" is shown
+    And the day "4 May 2026" is selected
 
   Scenario: Days outside min and max cannot be chosen
     Given the Calendar with:
@@ -179,9 +229,20 @@ Feature: Calendar
       { "props": { "month": "2026-04", "today": "2026-04-03", "min": "2026-04-01", "max": "2026-04-30", "weekStart": 0 } }
       """
     Then the button "Previous month" has "aria-disabled" set to "true"
+    And the button "Next month" has "aria-disabled" set to "true"
     When I focus the button "3 April 2026"
     And I press PageDown
     Then the button "30 April 2026" is focused
+
+  Scenario: Right to left, ArrowLeft moves to the next day
+    Given the page runs right to left
+    And the Calendar with:
+      """
+      { "props": { "value": "2026-03-12", "today": "2026-03-13", "marked": ["2026-03-02", "2026-03-09", "2026-03-12"], "disabled": ["2026-03-28"] } }
+      """
+    When I focus the button "12 March 2026, has entries"
+    And I press ArrowLeft
+    Then the button "13 March 2026" is focused
 ```
 
 ## Relations
@@ -196,34 +257,35 @@ Feature: Calendar
 - uses foundation [Radius](radius.md) via `--jn-radius-m`, `--jn-radius-round`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-line`, `--jn-size-border`, `--jn-size-dot`
 - uses foundation [Space](space.md) via `--jn-space-1`
-- uses foundation [Typography](typography.md) via `--jn-text-m`, `--jn-weight-bold`, `--jn-text-s`, `--jn-weight-regular`
+- uses foundation [Typography](typography.md) via `--jn-text-m`, `--jn-leading-tight`, `--jn-weight-bold`, `--jn-text-s`, `--jn-weight-regular`
 
 ## Anatomy
 
 | Part | Role |
 |---|---|
 | `.jn-calendar` | The whole. data-value, data-today, data-min, data-max, data-marked-days, data-disabled-days, data-month-names and data-marked-label carry the settings, so enhance.js can draw other months. |
-| `.jn-calendar__nav` | Holds the two month buttons over the title. |
+| `.jn-calendar__nav` | The row above the days: the two month buttons with the title between them. |
 | `.jn-calendar__step` | <button> to the previous (data-step=-1) or next month (data-step=1); aria-disabled when that month lies outside min and max. |
 | `.jn-calendar__chevron` | The arrow in a month button, drawn in CSS, mirrored right to left. |
-| `.jn-calendar__grid` | <table>: a week per row. Arrow keys move between days (one Tab stop). |
-| `.jn-calendar__title` | <caption>: month and year; names the table and is announced when the month changes (aria-live=polite). |
+| `.jn-calendar__grid` | <table role=grid aria-label="March 2026">: a week per row. Screen readers switch to focus mode in it, so arrow keys move between days (one Tab stop). |
+| `.jn-calendar__title` | Month and year; aria-live=polite, so a new month is announced. The table carries the same words as its aria-label. |
 | `.jn-calendar__weekday` | <th scope=col> with the full name in abbr and two letters shown. |
-| `.jn-calendar__slot` | <td> for one day; empty before the first and after the last day of the month. |
-| `.jn-calendar__day` | <button> for one day: data-date, the day's number, aria-label "12 March 2026" (", has entries" when marked), aria-pressed=true on the chosen day only, aria-current=date on today, aria-disabled for days that can't be chosen, data-marked for a dot. |
+| `.jn-calendar__slot` | <td> (a grid cell) for one day, aria-selected=true on the chosen day; empty before the first and after the last day of the month. |
+| `.jn-calendar__day` | <button> for one day: data-date, the day's number, aria-label "12 March 2026" (", has entries" when marked), aria-current=date on today, aria-disabled for days that can't be chosen, data-marked for a dot. |
 
 ## Tokens
 
 | Token | Value |
 |---|---|
 | `--jn-text-m` | `1rem` |
+| `--jn-space-1` | `4px` |
 | `--jn-size-target` | `44px` |
 | `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
 | `--jn-radius-m` | `6px` |
 | `--jn-opacity-disabled` | `0.45` |
 | `--jn-size-line` | `4px` |
+| `--jn-leading-tight` | `1.1` |
 | `--jn-weight-bold` | `700` |
-| `--jn-space-1` | `4px` |
 | `--jn-text-s` | `0.875rem` |
 | `--jn-weight-regular` | `400` |
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |

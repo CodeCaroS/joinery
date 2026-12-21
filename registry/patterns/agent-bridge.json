@@ -4,15 +4,50 @@
   "name": "Agent bridge",
   "summary": "Let an AI agent in the page read the controls a person could use, with their names and state, and work them through the same DOM, instead of clicking screenshots. createAgentBridge() in behaviors/agent.js.",
   "rules": [
-    { "text": "An agent acts through the same controls a person uses: a real click, the native value setter with input and change events. So every component reports the same joinery events, runs the same validation and makes the same announcements; there is no second, silent path to keep in step.", "sources": ["infoq-vercel-ui-sdk"] },
-    { "text": "snapshot() lists only what a person could use now: visible, not inert, inside allow. Each control comes with its role, its accessible name and its state (pressed, checked, expanded, current, invalid, value), and the actions it takes (click, fill, choose, check, uncheck). A disabled control lists no action.", "sources": ["wcag-name-role-value"] },
-    { "text": "Secrets never leave the page: values of password, one-time-code and card fields, and of anything inside [data-agent-private], are reported as \"(hidden)\".", "sources": ["owasp-secrets"] },
-    { "text": "Limit what an agent may touch with allow (a selector), and mark controls with lasting effects (delete, pay, send) with data-agent-confirm, so confirm() asks a person first.", "sources": [] },
-    { "text": "The server checks an agent's request like a person's: authentication, authorization and input. Several agent actions are several requests, not one transaction.", "sources": ["owasp-input-validation", "owasp-authentication"] },
-    { "text": "Good names make good agent tools: a control without an accessible name is as unusable for an agent as for a screen reader.", "sources": ["wcag-name-role-value"] }
+    {
+      "text": "An agent acts through the same controls a person uses: a real click, the native value setter with input and change events. So every component reports the same joinery events, runs the same validation and makes the same announcements; there is no second, silent path to keep in step.",
+      "sources": []
+    },
+    {
+      "text": "snapshot() lists only what a person could use now: visible, not inert, not behind an open modal dialog, inside allow. Each control comes with its role, its accessible name and its state (pressed, checked, expanded, current, invalid, value), and the actions it takes (click, fill, choose, check, uncheck). A disabled control lists no action.",
+      "sources": [
+        "wcag-name-role-value"
+      ]
+    },
+    {
+      "text": "Secrets never leave the page: values of password, one-time-code and card fields, and the values, options and checked state of anything inside [data-agent-private], are reported as \"(hidden)\" or left out.",
+      "sources": [
+        "owasp-secrets"
+      ]
+    },
+    {
+      "text": "Limit what an agent may touch with allow (a selector), and mark controls with lasting effects (delete, pay, send) with data-agent-confirm, so confirm() asks a person first.",
+      "sources": []
+    },
+    {
+      "text": "The server checks an agent's request like a person's: authentication, authorization and input. Several agent actions are several requests, not one transaction.",
+      "sources": [
+        "owasp-input-validation",
+        "owasp-authentication"
+      ]
+    },
+    {
+      "text": "Good names make good agent tools: a control without an accessible name is as unusable for an agent as for a screen reader.",
+      "sources": [
+        "wcag-name-role-value"
+      ]
+    }
   ],
   "relations": [
-    { "type": "pairs-with", "target": "confirm-dialog", "note": "confirm() can open a ConfirmDialog for actions marked data-agent-confirm." },
-    { "type": "pairs-with", "target": "hold-button", "note": "Hold to confirm stays a person's gesture: give it data-agent-confirm, or leave it out of allow." }
+    {
+      "type": "pairs-with",
+      "target": "confirm-dialog",
+      "note": "confirm() can open a ConfirmDialog for actions marked data-agent-confirm."
+    },
+    {
+      "type": "pairs-with",
+      "target": "hold-button",
+      "note": "Hold to confirm stays a person's gesture: give it data-agent-confirm, or leave it out of allow."
+    }
   ]
 }

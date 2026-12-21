@@ -40,15 +40,15 @@ const choose = cell => {
     :data-month-names="monthNames !== MONTH_NAMES ? monthNames.join('|') : undefined" :data-marked-label="t.marked !== CALENDAR_TEXTS.marked ? t.marked : undefined">
     <div class="jn-calendar__nav">
       <button type="button" class="jn-calendar__step" data-step="-1" :aria-label="t.previous" :aria-disabled="view.previous ? undefined : 'true'" @click="view.previous && move(addMonths(active, -1), false)"><span class="jn-calendar__chevron" aria-hidden="true"></span></button>
+      <div class="jn-calendar__title" aria-live="polite">{{ view.title }}</div>
       <button type="button" class="jn-calendar__step" data-step="1" :aria-label="t.next" :aria-disabled="view.next ? undefined : 'true'" @click="view.next && move(addMonths(active, 1), false)"><span class="jn-calendar__chevron" aria-hidden="true"></span></button>
     </div>
-    <table ref="grid" class="jn-calendar__grid" :data-week-start="weekStart" @keydown="onKeydown">
-      <caption class="jn-calendar__title" aria-live="polite">{{ view.title }}</caption>
+    <table ref="grid" role="grid" :aria-label="view.title" class="jn-calendar__grid" :data-week-start="weekStart" @keydown="onKeydown">
       <thead><tr><th v-for="name in days" :key="name" scope="col" :abbr="name" class="jn-calendar__weekday">{{ name.slice(0, 2) }}</th></tr></thead>
       <tbody>
         <tr v-for="row in view.rows" :key="row.find(Boolean).date">
-          <td v-for="(cell, i) in row" :key="i" class="jn-calendar__slot"><button v-if="cell" type="button" class="jn-calendar__day" :data-date="cell.date" :tabindex="cell.stop ? 0 : -1" :aria-label="cell.label"
-            :aria-pressed="cell.selected ? 'true' : undefined" :aria-current="cell.today ? 'date' : undefined" :aria-disabled="cell.disabled ? 'true' : undefined"
+          <td v-for="(cell, i) in row" :key="i" class="jn-calendar__slot" :aria-selected="cell?.selected ? 'true' : undefined"><button v-if="cell" type="button" class="jn-calendar__day" :data-date="cell.date" :tabindex="cell.stop ? 0 : -1" :aria-label="cell.label"
+            :aria-current="cell.today ? 'date' : undefined" :aria-disabled="cell.disabled ? 'true' : undefined"
             :data-marked="cell.marked ? '' : undefined" @click="choose(cell)">{{ cell.day }}</button></td>
         </tr>
       </tbody>

@@ -462,7 +462,7 @@ def start_day(value=None, month=None, today=None, min_=None, max_=None):
     elif month:
         day = today if today and today.startswith(month) else f"{month}-01"
     else:
-        day = today or datetime.date.today().isoformat()
+        day = today or datetime.datetime.now(datetime.timezone.utc).date().isoformat()
     return clamp_day(day, min_, max_)
 
 
