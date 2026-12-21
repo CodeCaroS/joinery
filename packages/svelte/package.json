@@ -37,6 +37,6 @@
     "@codecaros/joinery-core": "0.41.0"
   },
   "peerDependencies": {
-    "svelte": "^5"
+    "svelte": "^5.16.0"
   }
 }
