@@ -142,12 +142,14 @@ Feature: ToggleGroup
     Then the button "Code" is focused
 
   Scenario: Space presses the focused button, and Tab comes back to it
+    Given the focus is on a button "Back" outside it
     When I focus the button "Bold"
     And I press ArrowRight
     And I press Space
     Then the button "Italic" has "aria-pressed" set to "true"
     When I press Shift+Tab
     Then the button "Italic" is not focused
+    And the button "Back" outside it is focused again
     When I press Tab
     Then the button "Italic" is focused
     And the button "Bold" has "tabindex" set to "-1"
