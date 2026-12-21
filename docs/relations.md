@@ -90,6 +90,7 @@ flowchart LR
     undo_toast[UndoToast]
   end
   subgraph patterns
+    agent_bridge{{Agent bridge}}
     carousel{{Carousel}}
     dark_patterns{{Dark patterns}}
     date_input{{Date input}}
@@ -247,6 +248,8 @@ flowchart LR
   undo_toast -- implements --> undo
   undo_toast -- alternative-to --> confirm_dialog
   undo_toast -- pairs-with --> hold_button
+  agent_bridge -- pairs-with --> confirm_dialog
+  agent_bridge -- pairs-with --> hold_button
   carousel -- constrains --> motion
   dark_patterns -- constrains --> button
   dark_patterns -- constrains --> checkbox
@@ -739,6 +742,8 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [UndoToast](elements/undo-toast.md) | implements | [Undo instead of asking](elements/undo.md) |  |
 | [UndoToast](elements/undo-toast.md) | alternative-to | [ConfirmDialog](elements/confirm-dialog.md) | Undo for reversible actions, asking for irreversible ones. |
 | [UndoToast](elements/undo-toast.md) | pairs-with | [HoldButton](elements/hold-button.md) | Hold first, then a short undo window. |
+| [Agent bridge](elements/agent-bridge.md) | pairs-with | [ConfirmDialog](elements/confirm-dialog.md) | confirm() can open a ConfirmDialog for actions marked data-agent-confirm. |
+| [Agent bridge](elements/agent-bridge.md) | pairs-with | [HoldButton](elements/hold-button.md) | Hold to confirm stays a person's gesture: give it data-agent-confirm, or leave it out of allow. |
 | [Carousel](elements/carousel.md) | constrains | [Motion](elements/motion.md) | No movement without a pause control. |
 | [Dark patterns](elements/dark-patterns.md) | constrains | [Button](elements/button.md) | Equal choices look equal. |
 | [Dark patterns](elements/dark-patterns.md) | constrains | [Checkbox](elements/checkbox.md) | Never checked in advance for consent or extras. |

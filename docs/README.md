@@ -97,6 +97,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 
 | Element | Summary |
 |---|---|
+| [Agent bridge](elements/agent-bridge.md) | Let an AI agent in the page read the controls a person could use, with their names and state, and work them through the same DOM, instead of clicking screenshots. createAgentBridge() in behaviors/agent.js. |
 | [Carousel](elements/carousel.md) | Several items shown one after another in the same place. joinery offers no carousel: a static hero or a visible list does the job better. These rules are for when one is required anyway. |
 | [Dark patterns](elements/dark-patterns.md) | Interfaces that push people into decisions they would not have made otherwise. joinery never builds them; for online platforms in the EU, Art. 25 DSA forbids deceptive or manipulative design. |
 | [Date input](elements/date-input.md) | Dates go into a native date field first. joinery ships no calendar widget; a custom one is only worth building with the full keyboard model of the WAI-ARIA date picker dialog. |
@@ -355,3 +356,4 @@ Kinds: **standard** and **docs** are primary sources; **article** is a practitio
 | govuk-button | docs | [GOV.UK Design System: Button (write button text in sentence case, describing the action it performs)](https://design-system.service.gov.uk/components/button/) |
 | solar-icons | docs | [Solar icon set by 480 Design, Linear style (CC BY 4.0; the data comes from the @iconify-json/solar package)](https://github.com/480-Design/Solar-Icon-Set) |
 | cc-by-4 | standard | [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) |
+| infoq-vercel-ui-sdk | article | [InfoQ: Vercel Releases UI SDK for Agents to Compose UI from Reusable Behaviors (November 2026), on an agent bridge that lists state and actions instead of clicking](https://www.infoq.com/news/2026/11/vercel-ui-sdk/) |

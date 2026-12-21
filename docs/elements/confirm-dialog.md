@@ -162,6 +162,7 @@ Feature: ConfirmDialog
 - is an alternative to [HoldButton](hold-button.md): HoldButton when one rare destructive button needs friction without a dialog; ConfirmDialog when the consequence needs words.
 - is an alternative to [Undo instead of asking](undo.md): Undo instead of asking for anything frequent or reversible; keep Undo after a confirmation too.
 - is an alternative to [UndoToast](undo-toast.md): Undo for reversible actions, asking for irreversible ones.
+- pairs with [Agent bridge](agent-bridge.md): confirm() can open a ConfirmDialog for actions marked data-agent-confirm.
 - is constrained by [Dark patterns](dark-patterns.md): Outcome labels name the action, not a guilt trip.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-edge`, `--jn-color-raised`, `--jn-color-ink`, `--jn-color-paper`

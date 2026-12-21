@@ -318,6 +318,7 @@ Use these instead of writing your own. Each has the same props in React, Vue, Sv
 
 How components are combined and when a technique fits; these are guidance, not components.
 
+- **Agent bridge**: Let an AI agent in the page read the controls a person could use, with their names and state, and work them through the same DOM, instead of clicking screenshots. createAgentBridge() in behaviors/agent.js.
 - **Carousel**: Several items shown one after another in the same place. joinery offers no carousel: a static hero or a visible list does the job better. These rules are for when one is required anyway.
 - **Dark patterns**: Interfaces that push people into decisions they would not have made otherwise. joinery never builds them; for online platforms in the EU, Art. 25 DSA forbids deceptive or manipulative design.
 - **Date input**: Dates go into a native date field first. joinery ships no calendar widget; a custom one is only worth building with the full keyboard model of the WAI-ARIA date picker dialog.
