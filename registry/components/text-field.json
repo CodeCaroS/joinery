@@ -111,6 +111,16 @@
     "disabled",
     "readonly"
   ],
+  "interaction": {
+    "default": "label, input with an edge, optional hint",
+    "hover": "edge in ink (pointer devices only, not when disabled or read-only)",
+    "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
+    "active": "n/a: pressing places the caret; clear and action buttons on the soft surface",
+    "disabled": "faded on the soft surface, no hover",
+    "loading": "n/a: the value is local",
+    "error": "aria-invalid: error edge, error text in words below, a short shake when motion is allowed",
+    "success": "n/a: no green field; a valid value needs no decoration"
+  },
   "a11y": [
     "Label is a real <label for>.",
     "Hint and error are read with the control via aria-describedby.",
@@ -168,6 +178,31 @@
       "sources": [
         "wcag-target-aaa",
         "govuk-password-input"
+      ]
+    },
+    {
+      "text": "An email field is type=email with autocomplete=email: phones show the keyboard with @ and offer the saved address. Accept capitals as typed and compare addresses case-insensitively on the server.",
+      "sources": [
+        "whatwg-autofill",
+        "govuk-text-input"
+      ]
+    },
+    {
+      "text": "A number that is not an amount (postcode, card or customer number) is type=text with inputmode=numeric, not type=number: no spinner, no lost leading zeros, no change by the scroll wheel.",
+      "sources": [
+        "govuk-text-input"
+      ]
+    },
+    {
+      "text": "enterkeyhint names the Enter key on phone keyboards (send in a chat, search in a search field, next in a step of a form). It passes through to the input like every native attribute.",
+      "sources": [
+        "whatwg-enterkeyhint"
+      ]
+    },
+    {
+      "text": "A name field takes what people type: apostrophes, hyphens, spaces, accents and any script, in one field where possible. No pattern that rejects them, and no first name and last name split by default.",
+      "sources": [
+        "w3c-personal-names"
       ]
     }
   ],
@@ -291,6 +326,38 @@
         "readOnly": true
       },
       "html": "<div class=\"jn-field\"><label class=\"jn-field__label\" for=\"plan\">Plan</label><input readOnly=\"\" id=\"plan\" class=\"jn-field__control\" aria-describedby=\"plan-hint\" value=\"Free\"/><p class=\"jn-field__hint\" id=\"plan-hint\">Change it under Billing.</p></div>"
+    },
+    {
+      "name": "Email address",
+      "props": {
+        "id": "email-address",
+        "label": "Email address",
+        "type": "email",
+        "autocomplete": "email",
+        "spellcheck": "false"
+      },
+      "html": "<div class=\"jn-field\"><label class=\"jn-field__label\" for=\"email-address\">Email address</label><input type=\"email\" autocomplete=\"email\" spellcheck=\"false\" id=\"email-address\" class=\"jn-field__control\"/></div>"
+    },
+    {
+      "name": "Number that is not an amount",
+      "props": {
+        "id": "member",
+        "label": "Membership number",
+        "hint": "8 digits, on the back of your card.",
+        "inputmode": "numeric",
+        "width": "s"
+      },
+      "html": "<div class=\"jn-field jn-field--s\"><label class=\"jn-field__label\" for=\"member\">Membership number</label><input inputmode=\"numeric\" id=\"member\" class=\"jn-field__control\" aria-describedby=\"member-hint\"/><p class=\"jn-field__hint\" id=\"member-hint\">8 digits, on the back of your card.</p></div>"
+    },
+    {
+      "name": "Chat message with a send key",
+      "props": {
+        "id": "chat",
+        "label": "Message",
+        "enterkeyhint": "send",
+        "autocomplete": "off"
+      },
+      "html": "<div class=\"jn-field\"><label class=\"jn-field__label\" for=\"chat\">Message</label><input enterkeyhint=\"send\" autocomplete=\"off\" id=\"chat\" class=\"jn-field__control\"/></div>"
     }
   ]
 }

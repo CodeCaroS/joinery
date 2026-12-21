@@ -19,7 +19,10 @@
   font: inherit; font-weight: var(--jn-weight-bold); color: inherit; background: transparent;
   border: 0; border-radius: var(--jn-radius-m); cursor: pointer;
 }
-.jn-toast__undo:hover { background: color-mix(in srgb, var(--jn-color-paper) 16%, transparent); }
+@media (hover: hover) { .jn-toast__undo:hover { background: color-mix(in srgb, var(--jn-color-paper) 16%, transparent); } }
+/* Touch: the own pressed state replaces the grey tap flash, and a double tap does not zoom. */
+.jn-toast__undo { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.jn-toast__undo:active { background: color-mix(in srgb, var(--jn-color-paper) 28%, transparent); }
 .jn-toast__undo:focus-visible { outline-color: var(--jn-color-paper); outline-offset: calc(var(--jn-focus-width) * -1); }
 /* Reduced motion: fade only. */
 @media (prefers-reduced-motion: reduce) {

@@ -74,6 +74,19 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 `unchecked`, `checked`, `invalid`
 
+## Interaction states
+
+| State | Look |
+|---|---|
+| default | native checkbox in the accent color with its label |
+| hover | n/a: the native box shows the browser's own hover |
+| focus | the shared focus ring: a 3px ink outline on :focus-visible |
+| active | n/a: the native box shows the browser's own press |
+| disabled | box and label faded, no pointer cursor |
+| loading | n/a: the value is sent with the form |
+| error | aria-invalid with the error text below the label |
+| success | n/a: checked is the only positive state |
+
 ## Accessibility
 
 - A native checkbox with a real label: the label is part of the target, Space toggles it.

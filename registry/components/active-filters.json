@@ -68,6 +68,16 @@
     "with filters",
     "none (not rendered)"
   ],
+  "interaction": {
+    "default": "input chips on paper, each with a remove button",
+    "hover": "the remove button on soft (pointer devices only); the chip itself stays as it is",
+    "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
+    "active": "remove button on soft; the chip stays on paper, since it is not a button",
+    "disabled": "n/a: an applied filter can always be removed",
+    "loading": "n/a: nothing is fetched",
+    "error": "n/a: nothing can fail",
+    "success": "n/a: the list itself shows the result"
+  },
   "a11y": [
     "Every remove button names what it removes.",
     "After a removal, focus moves to the next remove button, or to Clear, never to the page start. When no filter is left, focus goes to the element named by emptyFocus."

@@ -28,6 +28,12 @@
       "sources": [
         "nng-carousels"
       ]
+    },
+    {
+      "text": "A swipeable carousel snaps to one slide at a time: scroll-snap-type: x mandatory on the track, scroll-snap-align: start and scroll-snap-stop: always on each slide, so a swipe never stops between two slides and a fast flick does not skip any.",
+      "sources": [
+        "w3c-css-scroll-snap"
+      ]
     }
   ],
   "relations": [

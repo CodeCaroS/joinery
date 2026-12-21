@@ -52,6 +52,16 @@
     "focus-visible",
     "compact"
   ],
+  "interaction": {
+    "default": "quiet links, the last crumb is the current page in ink",
+    "hover": "link in ink (pointer devices only)",
+    "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
+    "active": "link in ink with a 3px underline",
+    "disabled": "n/a: every crumb is a real page",
+    "loading": "n/a: nothing is fetched",
+    "error": "n/a: nothing can fail",
+    "success": "n/a: nothing to confirm"
+  },
   "a11y": [
     "An ordered list inside a named nav; the current page has aria-current=page.",
     "Separators are CSS content with empty alternative text, so they are not read."

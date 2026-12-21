@@ -90,6 +90,13 @@ export const STATUS_MEANING = {
   planned: "described in the registry, not built yet; the API may still change",
   deprecated: "still works for at least one more minor release; the page names its replacement",
 };
+// The eight interaction states every interactive component names (registry field `interaction`), each
+// with what it looks like or "n/a: <reason>". Checked by check-registry, shown on every component page.
+export const INTERACTION_STATES = ["default", "hover", "focus", "active", "disabled", "loading", "error", "success"];
+// Interactive: it reports events, or its examples hold a control (link, button, form field, summary, tabindex).
+export const isInteractive = el => el.kind === "component" && (Boolean(el.events?.length)
+  || (el.examples ?? []).some(ex => /<(button|a|input|select|textarea|summary)\b|tabindex="0"/.test(ex.html)));
+
 // Who holds a component's state (the registry field "state").
 export const STATE_MEANING = {
   none: "No state of its own: what it shows comes from its props.",

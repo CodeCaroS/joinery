@@ -7,7 +7,10 @@
   text-align: center; cursor: pointer;
   transition: border-color var(--jn-motion-fast) var(--jn-motion-ease), background-color var(--jn-motion-fast) var(--jn-motion-ease);
 }
-.jn-upload__zone:hover { border-color: var(--jn-color-ink); }
+@media (hover: hover) { .jn-upload__zone:hover { border-color: var(--jn-color-ink); } }
+/* Touch: the own pressed state replaces the grey tap flash, and a double tap does not zoom. */
+.jn-upload__zone { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.jn-upload__zone:active { border-color: var(--jn-color-ink); background: var(--jn-color-soft); }
 .jn-upload__zone:has(:focus-visible) { outline: var(--jn-focus-width) solid var(--jn-color-ink); outline-offset: var(--jn-focus-offset); }
 .jn-upload__zone[data-dragging] { border-style: solid; border-color: var(--jn-color-accent); background: var(--jn-color-soft); }
 /* Visually hidden like .jn-sr (1px box, so it stays focusable and in the accessibility tree). */

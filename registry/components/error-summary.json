@@ -66,6 +66,16 @@
     "hidden",
     "shown"
   ],
+  "interaction": {
+    "default": "error box with a title and one link per error",
+    "hover": "link with a 2px underline (pointer devices only)",
+    "focus": "the shared focus ring: a 3px ink outline on :focus-visible; the box takes focus when it appears",
+    "active": "link with a 3px underline",
+    "disabled": "n/a: it is hidden when there is no error",
+    "loading": "n/a: nothing is fetched",
+    "error": "this component is the error state of a form",
+    "success": "n/a: it disappears when the errors are fixed"
+  },
   "a11y": [
     "It takes focus when it appears and whenever attempt changes, so keyboard and screen reader users start at the problems. The alert inside announces it as well; whether a screen reader then reads it twice belongs to the manual pass (#80).",
     "Each link moves focus into its field and scrolls the question into view: the group's legend when legend and field fit in half the window, otherwise the field's label.",

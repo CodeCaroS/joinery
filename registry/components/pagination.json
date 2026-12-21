@@ -72,6 +72,16 @@
     "middle",
     "last page"
   ],
+  "interaction": {
+    "default": "previous, page links and next; the current page bold with an accent underline",
+    "hover": "link on soft (pointer devices only)",
+    "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
+    "active": "link on the soft surface",
+    "disabled": "previous or next at the ends: aria-disabled, faded",
+    "loading": "n/a: the page change shows its own loading",
+    "error": "n/a: nothing can fail",
+    "success": "n/a: nothing to confirm"
+  },
   "a11y": [
     "A named navigation landmark; the current page has aria-current=\"page\".",
     "Each number is named \"Page n\", which contains its visible text.",

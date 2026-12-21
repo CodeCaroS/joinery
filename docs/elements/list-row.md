@@ -87,6 +87,19 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 `neutral`, `running`, `failed`, `ok`
 
+## Interaction states
+
+| State | Look |
+|---|---|
+| default | title, meta and a status tag in one row |
+| hover | n/a: the title link shows the link states |
+| focus | the shared focus ring: a 3px ink outline on :focus-visible on the title link |
+| active | n/a: the title link shows the link states |
+| disabled | n/a: a row that cannot be opened has no link |
+| loading | running status tag |
+| error | failed status tag in words |
+| success | ok status tag in words |
+
 ## Accessibility
 
 - The state is a word, so it never depends on color.

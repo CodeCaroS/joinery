@@ -62,6 +62,19 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 `hidden`, `open`, `open instantly`
 
+## Interaction states
+
+| State | Look |
+|---|---|
+| default | hidden bubble next to its trigger |
+| hover | the bubble opens after a short delay and stays while the pointer is on it |
+| focus | the bubble opens at once when the trigger gets focus |
+| active | n/a: the trigger is a Button |
+| disabled | n/a: a disabled trigger explains itself in words |
+| loading | n/a: nothing is fetched |
+| error | n/a: nothing can fail |
+| success | n/a: nothing to confirm |
+
 ## Accessibility
 
 - The bubble describes the trigger (aria-describedby); an icon-only trigger still needs its own aria-label.

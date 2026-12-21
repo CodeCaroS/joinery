@@ -81,6 +81,16 @@
     "current",
     "upcoming"
   ],
+  "interaction": {
+    "default": "steps in a row: done, current (aria-current) and upcoming",
+    "hover": "n/a: steps are not links",
+    "focus": "n/a: steps are not links",
+    "active": "n/a: steps are not links",
+    "disabled": "n/a: upcoming steps are quiet, not disabled",
+    "loading": "n/a: the current step shows the work",
+    "error": "n/a: the step's form shows its errors",
+    "success": "done steps carry a check and the word done"
+  },
   "a11y": [
     "An ordered list, so screen readers announce how many steps there are and the position of each.",
     "The current step carries aria-current=step; done steps say \"done\" in words.",

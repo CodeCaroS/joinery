@@ -6,7 +6,10 @@
   min-height: var(--jn-size-target); padding: 0 var(--jn-space-3);
   font: inherit; color: var(--jn-color-quiet); background: transparent; border: 0; border-radius: var(--jn-radius-m) var(--jn-radius-m) 0 0; cursor: pointer;
 }
-.jn-tabs__tab:hover { color: var(--jn-color-ink); background: var(--jn-color-soft); }
+@media (hover: hover) { .jn-tabs__tab:hover { color: var(--jn-color-ink); background: var(--jn-color-soft); } }
+/* Touch: the own pressed state replaces the grey tap flash, and a double tap does not zoom. */
+.jn-tabs__tab { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.jn-tabs__tab:active { color: var(--jn-color-ink); background: var(--jn-color-soft); }
 .jn-tabs__tab[aria-selected="true"] {
   color: var(--jn-color-ink); font-weight: var(--jn-weight-bold); box-shadow: inset 0 calc(var(--jn-size-line) * -1) var(--jn-color-accent);
 }

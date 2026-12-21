@@ -75,6 +75,19 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 `aria-selected`, `hover`, `focus-visible`, `hidden`
 
+## Interaction states
+
+| State | Look |
+|---|---|
+| default | tab list, the selected tab with aria-selected and an accent line |
+| hover | tab in ink on soft (pointer devices only) |
+| focus | the shared focus ring: a 3px ink outline on :focus-visible; arrow keys move between tabs |
+| active | tab on the soft surface |
+| disabled | n/a: leave out tabs that cannot be opened |
+| loading | n/a: the panel shows its own loading |
+| error | n/a: nothing can fail |
+| success | n/a: nothing to confirm |
+
 ## Accessibility
 
 - The APG tabs pattern: tablist, tab with aria-selected and aria-controls, tabpanel labelled by its tab.

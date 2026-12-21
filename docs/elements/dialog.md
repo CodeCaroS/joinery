@@ -63,6 +63,19 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 `open`, `closed`
 
+## Interaction states
+
+| State | Look |
+|---|---|
+| default | modal dialog with a title, content and actions |
+| hover | n/a: its actions are Buttons, which carry their own eight states |
+| focus | the shared focus ring: a 3px ink outline on :focus-visible; focus moves in when it opens and back when it closes |
+| active | n/a: its actions are Buttons, which carry their own eight states |
+| disabled | n/a: a dialog is open or closed |
+| loading | n/a: the content shows its own loading |
+| error | n/a: an ErrorSummary or field errors inside |
+| success | n/a: nothing to confirm |
+
 ## Accessibility
 
 - showModal() makes the rest of the page inert and traps focus.

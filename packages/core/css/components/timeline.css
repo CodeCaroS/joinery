@@ -22,9 +22,14 @@
 }
 .jn-timeline__block--marker { color: var(--jn-color-marker-text); background: var(--jn-color-marker); border-style: dashed; }
 @media (hover: hover) { .jn-timeline__block:hover { border-width: var(--jn-size-border); } }
-/* A short block cuts its label; pointing at it or focusing it widens it to the whole label, above its neighbors. */
+/* Touch: the own pressed state replaces the grey tap flash, and a double tap does not zoom. */
+.jn-timeline__block { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.jn-timeline__block:active { border-width: var(--jn-size-border); background: var(--jn-color-paper); }
+.jn-timeline__block--marker:active { background: var(--jn-color-marker); }
+/* A short block cuts its label; pointing at it, tapping it or focusing it widens it to the whole label, above its neighbors. */
 /* Only ever wider (never narrower than its own span), and never past the end of the track. */
-.jn-timeline__event:has(> .jn-timeline__block:is(:hover, :focus-visible)) { z-index: 1; width: fit-content; min-width: max(var(--jn-size-target-min), calc(var(--jn-span, 0) * 100%)); }
+.jn-timeline__event:has(> .jn-timeline__block:focus) { z-index: 1; width: fit-content; min-width: max(var(--jn-size-target-min), calc(var(--jn-span, 0) * 100%)); }
+@media (hover: hover) { .jn-timeline__event:has(> .jn-timeline__block:hover) { z-index: 1; width: fit-content; min-width: max(var(--jn-size-target-min), calc(var(--jn-span, 0) * 100%)); } }
 .jn-timeline__axis { position: relative; height: 1.5rem; margin-inline-start: calc(var(--jn-timeline-label) + var(--jn-space-3)); font-size: var(--jn-text-s); color: var(--jn-color-quiet); font-variant-numeric: tabular-nums; }
 .jn-timeline__tick { position: absolute; inset-inline-start: calc(var(--jn-at, 0) * 100%); translate: -50% 0; white-space: nowrap; }
 .jn-timeline__tick:first-child { translate: 0 0; }

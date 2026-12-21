@@ -74,6 +74,19 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 `controlled`: Controlled: the app holds the value or open state and sets it from the events (v-model, bind:value).
 
+## Interaction states
+
+| State | Look |
+|---|---|
+| default | track with one or two thumbs and the values in words below |
+| hover | n/a: the thumb offers a grab cursor |
+| focus | the focus ring goes on the thumb, not the whole track |
+| active | n/a: dragging moves the thumb and the fill |
+| disabled | the whole slider fades, the thumb offers no grabbing |
+| loading | n/a: nothing is fetched |
+| error | n/a: the thumbs cannot pass each other |
+| success | n/a: the values in words are the result |
+
 ## Accessibility
 
 - Native range inputs: role slider, arrow keys, Home, End and Page Up/Down come from the browser, and so does support in touch screen readers.

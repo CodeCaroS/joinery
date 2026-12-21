@@ -67,6 +67,16 @@
     "copied",
     "failed"
   ],
+  "interaction": {
+    "default": "a Button with the copy label",
+    "hover": "as Button",
+    "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
+    "active": "as Button",
+    "disabled": "n/a: there is always something to copy",
+    "loading": "n/a: copying is instant",
+    "error": "the label says it could not copy and how to copy by hand, until the next try",
+    "success": "the label says Copied for a moment"
+  },
   "a11y": [
     "The confirmation is shown and announced, without changing the button's name.",
     "A refused copy is explained, and the message stays until the next try."

@@ -66,6 +66,19 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 `open`, `closed`
 
+## Interaction states
+
+| State | Look |
+|---|---|
+| default | dialog with a question, the consequence and two Buttons |
+| hover | n/a: its actions are Buttons, which carry their own eight states |
+| focus | the shared focus ring: a 3px ink outline on :focus-visible; focus starts on the safe choice |
+| active | n/a: its actions are Buttons, which carry their own eight states |
+| disabled | n/a: its actions are Buttons, which carry their own eight states |
+| loading | the confirm Button turns busy while the action runs |
+| error | n/a: the caller shows the failure after the dialog closes |
+| success | n/a: nothing to confirm |
+
 ## Accessibility
 
 - Everything Dialog does: modal, labelled by its title, Escape closes.

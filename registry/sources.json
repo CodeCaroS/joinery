@@ -1083,5 +1083,60 @@
     "kind": "article",
     "title": "Slava Shestopalov: Eyeballing, or Optical Alignment in Design (RingCentral UX; the play triangle moved toward its point)",
     "url": "https://medium.com/ringcentral-ux/eyeballing-or-optical-alignment-in-design-4ef5ab2d326f"
+  },
+  "w3c-mediaqueries-hover": {
+    "kind": "standard",
+    "title": "W3C Media Queries Level 4: the hover feature",
+    "url": "https://www.w3.org/TR/mediaqueries-4/#hover"
+  },
+  "w3c-selectors-active": {
+    "kind": "standard",
+    "title": "W3C Selectors Level 4: the :active pseudo-class",
+    "url": "https://www.w3.org/TR/selectors-4/#active-pseudo"
+  },
+  "mdn-tap-highlight": {
+    "kind": "docs",
+    "title": "MDN: -webkit-tap-highlight-color",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/-webkit-tap-highlight-color"
+  },
+  "mdn-touch-action": {
+    "kind": "docs",
+    "title": "MDN: touch-action (manipulation turns off double-tap zoom only)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/touch-action"
+  },
+  "mdn-aria-busy": {
+    "kind": "docs",
+    "title": "MDN: aria-busy",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-busy"
+  },
+  "whatwg-enterkeyhint": {
+    "kind": "standard",
+    "title": "WHATWG HTML: the enterkeyhint attribute",
+    "url": "https://html.spec.whatwg.org/multipage/interaction.html#input-modalities:-the-enterkeyhint-attribute"
+  },
+  "w3c-personal-names": {
+    "kind": "docs",
+    "title": "W3C Internationalization: Personal names around the world",
+    "url": "https://www.w3.org/International/questions/qa-personal-names"
+  },
+  "w3c-timezone": {
+    "kind": "docs",
+    "title": "W3C Working Group Note: Working with Time and Timezones",
+    "url": "https://www.w3.org/TR/timezone/"
+  },
+  "apple-heif": {
+    "kind": "docs",
+    "title": "Apple Support: Using HEIF or HEVC media on Apple devices",
+    "url": "https://support.apple.com/en-us/116944"
+  },
+  "w3c-css-scroll-snap": {
+    "kind": "standard",
+    "title": "W3C CSS Scroll Snap Module Level 1",
+    "url": "https://www.w3.org/TR/css-scroll-snap-1/"
+  },
+  "govuk-button": {
+    "kind": "docs",
+    "title": "GOV.UK Design System: Button (write button text in sentence case, describing the action it performs)",
+    "url": "https://design-system.service.gov.uk/components/button/"
   }
 }

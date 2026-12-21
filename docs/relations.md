@@ -13,6 +13,7 @@ flowchart LR
     anti_patterns[(Anti-patterns)]
     base[(Base)]
     color[(Color)]
+    copy[(Copy)]
     elevation[(Elevation and surfaces)]
     focus[(Focus)]
     icons[(Icons)]
@@ -23,6 +24,7 @@ flowchart LR
     security[(Security)]
     sizing[(Sizing)]
     space[(Space)]
+    states[(States)]
     typography[(Typography)]
   end
   subgraph components
@@ -390,6 +392,7 @@ flowchart LR
   empty_state -.-> typography
   error_summary -.-> color
   error_summary -.-> radius
+  error_summary -.-> sizing
   error_summary -.-> space
   error_summary -.-> typography
   file_upload -.-> color
@@ -766,64 +769,64 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 
 Which component uses which foundation, and through how many tokens.
 
-| Component | Accessibility | Anti-patterns | Color | Elevation and surfaces | Focus | Icons | Keyboard and access | Layout and viewport | Motion | Radius | Security | Sizing | Space | Typography |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| [ActiveFilters](elements/active-filters.md) |  |  | 5 |  |  |  |  |  | 4 | 2 |  | 4 | 3 | 4 |
-| [ActivityIndicator](elements/activity-indicator.md) |  |  | 4 |  |  |  |  |  | 1 |  |  |  | 1 | 1 |
-| [AppBar](elements/app-bar.md) |  |  | 5 |  |  |  |  |  |  | 1 |  | 1 | 4 | 3 |
-| [AvatarGroup](elements/avatar-group.md) |  |  | 5 |  |  |  |  |  |  | 2 |  | 2 | 1 | 4 |
-| [Avatar](elements/avatar.md) |  |  | 2 |  |  |  |  |  |  | 2 |  | 2 |  | 4 |
-| [Badge](elements/badge.md) |  |  | 2 |  |  |  |  |  |  | 2 |  | 1 | 1 | 2 |
-| [BottomBar](elements/bottom-bar.md) |  |  | 5 |  | 1 |  |  |  |  | 1 |  | 2 | 3 | 3 |
-| [BottomSheet](elements/bottom-sheet.md) |  |  | 6 |  |  |  |  |  | 4 | 3 |  | 2 | 6 | 2 |
-| [Breadcrumbs](elements/breadcrumbs.md) |  |  | 2 |  |  |  |  |  |  |  |  | 1 | 1 | 2 |
-| [Button](elements/button.md) |  |  | 4 |  |  |  |  |  | 4 | 1 |  | 4 | 3 | 3 |
-| [Card](elements/card.md) |  |  | 4 |  | 2 |  |  |  |  | 2 |  |  | 4 | 4 |
-| [Checkbox](elements/checkbox.md) |  |  | 3 |  |  |  |  |  |  |  |  | 1 | 2 | 2 |
-| [CodeBlock](elements/code-block.md) |  |  | 9 |  | 1 |  |  |  | 4 | 1 |  | 4 | 3 | 5 |
-| [Combobox](elements/combobox.md) |  |  | 8 |  |  |  |  |  | 2 | 2 |  | 3 | 3 | 5 |
-| [CommandMenu](elements/command-menu.md) |  |  | 8 |  | 1 |  |  |  | 3 | 1 |  | 3 | 4 | 4 |
-| [ConfirmDialog](elements/confirm-dialog.md) |  |  | 4 |  |  |  |  |  | 3 | 1 |  | 1 | 4 | 2 |
-| [ConsentBanner](elements/consent-banner.md) |  |  | 2 |  |  |  |  |  |  | 1 |  |  | 3 | 2 |
-| [CopyButton](elements/copy-button.md) |  |  | 5 |  |  |  |  |  | 4 | 1 |  | 4 | 3 | 3 |
-| [Dialog](elements/dialog.md) |  |  | 4 |  |  |  |  |  | 3 | 1 |  | 1 | 4 | 2 |
-| [Disclosure](elements/disclosure.md) |  |  | 1 |  |  |  |  |  | 2 |  |  | 2 | 2 | 1 |
-| [Drawer](elements/drawer.md) |  |  | 8 |  |  |  |  |  | 4 | 3 |  | 3 | 4 | 3 |
-| [EmptyState](elements/empty-state.md) |  |  | 1 |  |  |  |  |  |  |  |  |  | 3 | 3 |
-| [ErrorSummary](elements/error-summary.md) |  |  | 1 |  |  |  |  |  |  | 1 |  |  | 3 | 4 |
-| [FileUpload](elements/file-upload.md) |  |  | 8 |  | 2 |  |  |  | 5 | 4 |  | 5 | 5 | 4 |
-| [FilterBar](elements/filter-bar.md) |  |  | 2 |  |  |  |  |  |  |  |  |  | 3 | 1 |
-| [FilterChips](elements/filter-chips.md) |  |  | 5 |  |  |  |  |  | 4 | 2 |  | 4 | 3 | 4 |
-| [HoldButton](elements/hold-button.md) |  |  | 4 |  |  |  |  |  | 5 | 1 |  | 4 | 3 | 3 |
-| [ListGroup](elements/list-group.md) |  |  | 2 |  |  |  |  |  |  |  |  | 1 | 3 | 2 |
-| [ListRow](elements/list-row.md) |  |  | 3 |  |  |  |  |  |  |  |  |  | 3 | 2 |
-| [ListSummary](elements/list-summary.md) |  |  | 2 |  |  |  |  |  |  |  |  |  | 2 | 2 |
-| [LoadMore](elements/load-more.md) |  |  | 5 |  |  |  |  |  | 4 | 1 |  | 4 | 3 | 3 |
-| [Mark](elements/mark.md) |  |  | 3 |  |  |  |  |  |  | 1 |  | 1 |  |  |
-| [Menu](elements/menu.md) |  |  | 9 |  | 1 |  |  |  | 4 | 1 |  | 4 | 4 | 3 |
-| [NavRail](elements/nav-rail.md) |  |  | 4 |  |  |  |  |  |  | 2 |  | 3 | 2 | 3 |
-| [NumberField](elements/number-field.md) |  |  | 5 |  |  |  |  |  | 2 | 2 |  | 1 | 3 | 4 |
-| [Pagination](elements/pagination.md) |  |  | 3 |  |  |  |  |  |  | 1 |  | 2 | 2 | 1 |
-| [PasswordField](elements/password-field.md) |  |  | 5 |  |  |  |  |  | 2 | 2 |  | 1 | 3 | 4 |
-| [Popover](elements/popover.md) |  |  | 6 |  |  |  |  |  | 4 | 1 |  | 4 | 3 | 3 |
-| [ProgressLine](elements/progress-line.md) |  |  | 2 |  |  |  |  |  | 3 | 1 |  | 1 |  |  |
-| [RadioGroup](elements/radio-group.md) |  |  | 3 |  |  |  |  |  |  |  |  | 1 | 2 | 2 |
-| [RangeSlider](elements/range-slider.md) |  |  | 5 |  | 2 |  |  |  |  | 1 |  | 2 | 1 | 2 |
-| [SegmentedControl](elements/segmented-control.md) |  |  | 5 |  |  |  |  |  | 3 | 1 |  | 1 | 2 | 2 |
-| [Select](elements/select.md) |  |  | 5 |  |  |  |  |  | 2 | 2 |  | 1 | 4 | 4 |
-| [Skeleton](elements/skeleton.md) |  |  | 1 |  |  |  |  |  |  | 2 |  |  | 1 |  |
-| [SkipLink](elements/skip-link.md) |  |  | 2 |  |  |  |  |  |  | 1 |  |  | 3 | 1 |
-| [StatTile](elements/stat-tile.md) |  |  | 2 |  |  |  |  |  |  |  |  | 1 | 2 | 4 |
-| [StatusMessage](elements/status-message.md) |  |  | 2 |  |  |  |  |  |  | 1 |  |  | 1 | 3 |
-| [StatusTag](elements/status-tag.md) |  |  | 6 |  |  |  |  |  | 1 | 2 |  | 1 | 2 | 3 |
-| [Stepper](elements/stepper.md) |  |  | 3 |  |  |  |  |  |  | 1 |  | 1 | 2 | 2 |
-| [Table](elements/table.md) |  |  | 4 |  |  |  |  |  |  |  |  | 1 | 3 | 3 |
-| [Tabs](elements/tabs.md) |  |  | 5 |  |  |  |  |  |  | 1 |  | 2 | 2 | 1 |
-| [TextField](elements/text-field.md) |  |  | 5 |  |  |  |  |  | 2 | 2 |  | 1 | 3 | 4 |
-| [ThemeSwitch](elements/theme-switch.md) |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
-| [Timeline](elements/timeline.md) |  |  | 6 |  |  |  |  |  |  | 1 |  | 2 | 3 | 2 |
-| [ToastStack](elements/toast-stack.md) |  |  | 2 |  | 1 |  |  |  | 3 | 2 |  | 1 | 4 | 1 |
-| [Toast](elements/toast.md) |  |  | 2 |  | 1 |  |  |  | 3 | 2 |  | 1 | 4 | 1 |
-| [ToggleSwitch](elements/toggle-switch.md) |  |  | 4 |  |  |  |  |  | 2 | 1 |  | 2 | 3 |  |
-| [Tooltip](elements/tooltip.md) |  |  | 3 |  |  |  |  |  | 3 | 1 |  |  | 2 | 3 |
-| [UndoToast](elements/undo-toast.md) |  |  | 2 |  | 1 |  |  |  | 3 | 2 |  | 1 | 3 | 1 |
+| Component | Accessibility | Anti-patterns | Color | Copy | Elevation and surfaces | Focus | Icons | Keyboard and access | Layout and viewport | Motion | Radius | Security | Sizing | Space | States | Typography |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| [ActiveFilters](elements/active-filters.md) |  |  | 5 |  |  |  |  |  |  | 4 | 2 |  | 5 | 3 |  | 4 |
+| [ActivityIndicator](elements/activity-indicator.md) |  |  | 4 |  |  |  |  |  |  | 1 |  |  |  | 1 |  | 1 |
+| [AppBar](elements/app-bar.md) |  |  | 5 |  |  |  |  |  |  |  | 1 |  | 1 | 4 |  | 3 |
+| [AvatarGroup](elements/avatar-group.md) |  |  | 5 |  |  |  |  |  |  |  | 2 |  | 2 | 1 |  | 4 |
+| [Avatar](elements/avatar.md) |  |  | 2 |  |  |  |  |  |  |  | 2 |  | 2 |  |  | 4 |
+| [Badge](elements/badge.md) |  |  | 2 |  |  |  |  |  |  |  | 2 |  | 1 | 1 |  | 2 |
+| [BottomBar](elements/bottom-bar.md) |  |  | 6 |  |  | 1 |  |  |  |  | 1 |  | 2 | 3 |  | 3 |
+| [BottomSheet](elements/bottom-sheet.md) |  |  | 6 |  |  |  |  |  |  | 4 | 3 |  | 2 | 6 |  | 2 |
+| [Breadcrumbs](elements/breadcrumbs.md) |  |  | 2 |  |  |  |  |  |  |  |  |  | 2 | 1 |  | 2 |
+| [Button](elements/button.md) |  |  | 4 |  |  |  |  |  |  | 4 | 1 |  | 5 | 3 |  | 3 |
+| [Card](elements/card.md) |  |  | 4 |  |  | 2 |  |  |  |  | 2 |  |  | 4 |  | 4 |
+| [Checkbox](elements/checkbox.md) |  |  | 3 |  |  |  |  |  |  |  |  |  | 1 | 2 |  | 2 |
+| [CodeBlock](elements/code-block.md) |  |  | 9 |  |  | 1 |  |  |  | 4 | 1 |  | 5 | 3 |  | 5 |
+| [Combobox](elements/combobox.md) |  |  | 8 |  |  |  |  |  |  | 2 | 2 |  | 3 | 3 |  | 5 |
+| [CommandMenu](elements/command-menu.md) |  |  | 8 |  |  | 1 |  |  |  | 3 | 1 |  | 3 | 4 |  | 4 |
+| [ConfirmDialog](elements/confirm-dialog.md) |  |  | 4 |  |  |  |  |  |  | 3 | 1 |  | 1 | 4 |  | 2 |
+| [ConsentBanner](elements/consent-banner.md) |  |  | 2 |  |  |  |  |  |  |  | 1 |  |  | 3 |  | 2 |
+| [CopyButton](elements/copy-button.md) |  |  | 5 |  |  |  |  |  |  | 4 | 1 |  | 5 | 3 |  | 3 |
+| [Dialog](elements/dialog.md) |  |  | 4 |  |  |  |  |  |  | 3 | 1 |  | 1 | 4 |  | 2 |
+| [Disclosure](elements/disclosure.md) |  |  | 1 |  |  |  |  |  |  | 2 |  |  | 2 | 2 |  | 1 |
+| [Drawer](elements/drawer.md) |  |  | 8 |  |  |  |  |  |  | 4 | 3 |  | 3 | 4 |  | 3 |
+| [EmptyState](elements/empty-state.md) |  |  | 1 |  |  |  |  |  |  |  |  |  |  | 3 |  | 3 |
+| [ErrorSummary](elements/error-summary.md) |  |  | 1 |  |  |  |  |  |  |  | 1 |  | 1 | 3 |  | 4 |
+| [FileUpload](elements/file-upload.md) |  |  | 8 |  |  | 2 |  |  |  | 5 | 4 |  | 6 | 5 |  | 4 |
+| [FilterBar](elements/filter-bar.md) |  |  | 2 |  |  |  |  |  |  |  |  |  |  | 3 |  | 1 |
+| [FilterChips](elements/filter-chips.md) |  |  | 5 |  |  |  |  |  |  | 4 | 2 |  | 5 | 3 |  | 4 |
+| [HoldButton](elements/hold-button.md) |  |  | 4 |  |  |  |  |  |  | 5 | 1 |  | 5 | 3 |  | 3 |
+| [ListGroup](elements/list-group.md) |  |  | 2 |  |  |  |  |  |  |  |  |  | 1 | 3 |  | 2 |
+| [ListRow](elements/list-row.md) |  |  | 3 |  |  |  |  |  |  |  |  |  |  | 3 |  | 2 |
+| [ListSummary](elements/list-summary.md) |  |  | 2 |  |  |  |  |  |  |  |  |  |  | 2 |  | 2 |
+| [LoadMore](elements/load-more.md) |  |  | 5 |  |  |  |  |  |  | 4 | 1 |  | 5 | 3 |  | 3 |
+| [Mark](elements/mark.md) |  |  | 3 |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| [Menu](elements/menu.md) |  |  | 9 |  |  | 1 |  |  |  | 4 | 1 |  | 5 | 4 |  | 3 |
+| [NavRail](elements/nav-rail.md) |  |  | 4 |  |  |  |  |  |  |  | 2 |  | 3 | 2 |  | 3 |
+| [NumberField](elements/number-field.md) |  |  | 5 |  |  |  |  |  |  | 2 | 2 |  | 1 | 3 |  | 4 |
+| [Pagination](elements/pagination.md) |  |  | 3 |  |  |  |  |  |  |  | 1 |  | 2 | 2 |  | 1 |
+| [PasswordField](elements/password-field.md) |  |  | 5 |  |  |  |  |  |  | 2 | 2 |  | 1 | 3 |  | 4 |
+| [Popover](elements/popover.md) |  |  | 6 |  |  |  |  |  |  | 4 | 1 |  | 5 | 3 |  | 3 |
+| [ProgressLine](elements/progress-line.md) |  |  | 2 |  |  |  |  |  |  | 3 | 1 |  | 1 |  |  |  |
+| [RadioGroup](elements/radio-group.md) |  |  | 3 |  |  |  |  |  |  |  |  |  | 1 | 2 |  | 2 |
+| [RangeSlider](elements/range-slider.md) |  |  | 5 |  |  | 2 |  |  |  |  | 1 |  | 2 | 1 |  | 2 |
+| [SegmentedControl](elements/segmented-control.md) |  |  | 6 |  |  |  |  |  |  | 3 | 1 |  | 1 | 2 |  | 2 |
+| [Select](elements/select.md) |  |  | 5 |  |  |  |  |  |  | 2 | 2 |  | 1 | 4 |  | 4 |
+| [Skeleton](elements/skeleton.md) |  |  | 1 |  |  |  |  |  |  |  | 2 |  |  | 1 |  |  |
+| [SkipLink](elements/skip-link.md) |  |  | 2 |  |  |  |  |  |  |  | 1 |  |  | 3 |  | 1 |
+| [StatTile](elements/stat-tile.md) |  |  | 2 |  |  |  |  |  |  |  |  |  | 1 | 2 |  | 4 |
+| [StatusMessage](elements/status-message.md) |  |  | 2 |  |  |  |  |  |  |  | 1 |  |  | 1 |  | 3 |
+| [StatusTag](elements/status-tag.md) |  |  | 6 |  |  |  |  |  |  | 1 | 2 |  | 1 | 2 |  | 3 |
+| [Stepper](elements/stepper.md) |  |  | 3 |  |  |  |  |  |  |  | 1 |  | 1 | 2 |  | 2 |
+| [Table](elements/table.md) |  |  | 4 |  |  |  |  |  |  |  |  |  | 1 | 3 |  | 3 |
+| [Tabs](elements/tabs.md) |  |  | 5 |  |  |  |  |  |  |  | 1 |  | 2 | 2 |  | 1 |
+| [TextField](elements/text-field.md) |  |  | 5 |  |  |  |  |  |  | 2 | 2 |  | 1 | 3 |  | 4 |
+| [ThemeSwitch](elements/theme-switch.md) |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |
+| [Timeline](elements/timeline.md) |  |  | 7 |  |  |  |  |  |  |  | 1 |  | 2 | 3 |  | 2 |
+| [ToastStack](elements/toast-stack.md) |  |  | 2 |  |  | 1 |  |  |  | 3 | 2 |  | 1 | 4 |  | 1 |
+| [Toast](elements/toast.md) |  |  | 2 |  |  | 1 |  |  |  | 3 | 2 |  | 1 | 4 |  | 1 |
+| [ToggleSwitch](elements/toggle-switch.md) |  |  | 4 |  |  |  |  |  |  | 2 | 1 |  | 2 | 3 |  |  |
+| [Tooltip](elements/tooltip.md) |  |  | 3 |  |  |  |  |  |  | 3 | 1 |  |  | 2 |  | 3 |
+| [UndoToast](elements/undo-toast.md) |  |  | 2 |  |  | 1 |  |  |  | 3 | 2 |  | 1 | 3 |  | 1 |

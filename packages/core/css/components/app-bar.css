@@ -17,7 +17,10 @@
   display: inline-flex; align-items: center; min-height: var(--jn-size-target); padding-inline: var(--jn-space-2);
   color: var(--jn-color-quiet); text-decoration: none; border-radius: var(--jn-radius-m);
 }
-.jn-appbar__item:hover { color: var(--jn-color-ink); background: var(--jn-color-soft); }
+@media (hover: hover) { .jn-appbar__item:hover { color: var(--jn-color-ink); background: var(--jn-color-soft); } }
+/* Touch: the own pressed state replaces the grey tap flash, and a double tap does not zoom. */
+.jn-appbar__item { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.jn-appbar__item:active { color: var(--jn-color-ink); background: var(--jn-color-soft); }
 /* Current page: ink, bold and underlined, three signals besides color. */
 .jn-appbar__item[aria-current="page"] {
   color: var(--jn-color-ink); font-weight: var(--jn-weight-bold);

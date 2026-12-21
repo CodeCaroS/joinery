@@ -70,6 +70,16 @@
     "aria-disabled",
     "aria-busy"
   ],
+  "interaction": {
+    "default": "primary: ink fill with paper text; secondary and danger: paper with an edge; quiet: underlined text",
+    "hover": "primary brighter, secondary and danger on soft, quiet with a thicker underline (pointer devices only)",
+    "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
+    "active": "darker (primary) or on soft (secondary, danger), slightly smaller when motion is allowed; quiet gets a 3px underline",
+    "disabled": "aria-disabled: faded, stays focusable so the reason can be read, clicks ignored",
+    "loading": "aria-busy: a running line, the label stays, clicks ignored",
+    "error": "n/a: the result of the action is told by StatusMessage, Toast or the field",
+    "success": "n/a: the result of the action is told by StatusMessage, Toast or the field"
+  },
   "a11y": [
     "Uses aria-disabled instead of the disabled attribute: the button stays in the tab order and screen readers can reach the reason.",
     "aria-busy tells assistive tech that the action is running; the label is still read.",

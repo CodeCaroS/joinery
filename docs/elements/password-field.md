@@ -77,6 +77,19 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 `hover`, `focus-visible`, `aria-invalid`
 
+## Interaction states
+
+| State | Look |
+|---|---|
+| default | TextField with a show and hide button |
+| hover | as TextField; the toggle on soft (pointer devices only) |
+| focus | the shared focus ring: a 3px ink outline on :focus-visible |
+| active | toggle on the soft surface |
+| disabled | as TextField |
+| loading | n/a: the value is local |
+| error | as TextField: aria-invalid with the error text |
+| success | n/a: the value is local |
+
 ## Accessibility
 
 - The toggle is a real button after the input in the tab order; its visible text and its name change together (Show / Show password, Hide / Hide password).

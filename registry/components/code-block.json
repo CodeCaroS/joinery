@@ -132,6 +132,16 @@
     "failed",
     "focus-visible"
   ],
+  "interaction": {
+    "default": "code on the soft surface with a copy button",
+    "hover": "n/a: the copy button is a Button",
+    "focus": "the shared focus ring: a 3px ink outline on :focus-visible on the scrollable code and the button",
+    "active": "n/a: the copy button is a Button",
+    "disabled": "n/a: code can always be copied",
+    "loading": "n/a: nothing is fetched",
+    "error": "the button says it could not copy and to select the text and press Ctrl+C, until the next try",
+    "success": "the button says Copied for a moment"
+  },
   "a11y": [
     "The code region is named by its label and takes focus, so it can be scrolled with arrow keys.",
     "The copy button says what it copies (\"Copy HTML\"); the status is shown and announced without changing the name.",

@@ -65,6 +65,19 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 `asking`, `choosing`
 
+## Interaction states
+
+| State | Look |
+|---|---|
+| default | banner with equal accept and reject Buttons and a choose link |
+| hover | n/a: its actions are Buttons, which carry their own eight states |
+| focus | the shared focus ring: a 3px ink outline on :focus-visible |
+| active | n/a: its actions are Buttons, which carry their own eight states |
+| disabled | n/a: every choice is always possible |
+| loading | n/a: nothing is fetched |
+| error | n/a: nothing can fail |
+| success | n/a: the banner closes |
+
 ## Accessibility
 
 - A section named by its h2, in reading order: no focus trap, the page stays usable.

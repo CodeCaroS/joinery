@@ -62,6 +62,19 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 `open`, `closed`
 
+## Interaction states
+
+| State | Look |
+|---|---|
+| default | a short message at the bottom edge |
+| hover | n/a: a toast holds no actions; UndoToast has one |
+| focus | n/a: a toast never takes focus |
+| active | n/a: a toast holds no actions |
+| disabled | n/a: a toast holds no controls |
+| loading | n/a: nothing is fetched |
+| error | n/a: errors belong next to their cause, not in a toast |
+| success | the message confirms a finished action |
+
 ## Accessibility
 
 - The live region is in place before it speaks, so the message is announced.

@@ -61,6 +61,19 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 `hover`, `focus-visible`
 
+## Interaction states
+
+| State | Look |
+|---|---|
+| default | titled list of ListRows |
+| hover | n/a: the rows carry their own states |
+| focus | n/a: the rows carry their own states |
+| active | n/a: the rows carry their own states |
+| disabled | n/a: the rows carry their own states |
+| loading | n/a: use LoadMore or Skeleton |
+| error | n/a: the rows carry their own states |
+| success | n/a: the rows carry their own states |
+
 ## Accessibility
 
 - A real heading, so heading navigation jumps between groups.

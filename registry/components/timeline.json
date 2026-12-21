@@ -109,6 +109,16 @@
     }
   ],
   "states": [],
+  "interaction": {
+    "default": "lanes with blocks on a time axis",
+    "hover": "block with a 2px edge, widened to its whole label (pointer devices only)",
+    "focus": "the shared focus ring; a focused or tapped block widens to its whole label",
+    "active": "block with a 2px edge on paper",
+    "disabled": "n/a: every event can be opened",
+    "loading": "n/a: the caller shows loading around it",
+    "error": "n/a: nothing can fail",
+    "success": "n/a: nothing to confirm"
+  },
   "a11y": [
     "Each lane is a list named after the lane, so screen readers announce it and how many events it holds.",
     "Every block is a native button: Tab reaches it, Enter and Space activate it.",

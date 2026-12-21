@@ -64,6 +64,19 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 `open`, `dragging`, `closed`
 
+## Interaction states
+
+| State | Look |
+|---|---|
+| default | raised sheet with a grab handle and a close button |
+| hover | close button on soft (pointer devices only) |
+| focus | the shared focus ring: a 3px ink outline on :focus-visible; focus moves into the sheet when it opens |
+| active | close button on the soft surface; dragging the handle moves the sheet (data-dragging) |
+| disabled | n/a: a sheet is open or closed |
+| loading | n/a: nothing is fetched |
+| error | n/a: nothing can fail |
+| success | n/a: nothing to confirm |
+
 ## Accessibility
 
 - A modal dialog: the page behind is inert, focus stays inside, Escape closes, labelled by its title.

@@ -61,6 +61,16 @@
     "holding",
     "done"
   ],
+  "interaction": {
+    "default": "a Button that fills while held",
+    "hover": "as Button",
+    "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
+    "active": "holding: the fill grows over the hold time; letting go early resets it",
+    "disabled": "as Button (aria-disabled)",
+    "loading": "n/a: holding is the wait",
+    "error": "n/a: nothing can fail",
+    "success": "done: the fill is complete (data-state=\"done\")"
+  },
   "a11y": [
     "Works with Space and Enter held down; key auto-repeat is ignored.",
     "Leaving the button (a finger sliding off too), losing focus or a cancelled pointer all cancel the hold. The pointer is never captured, so sliding away to abort works.",

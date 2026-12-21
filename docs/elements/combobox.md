@@ -91,6 +91,19 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 `closed`, `open`, `option active`, `no results`, `loading`, `invalid`
 
+## Interaction states
+
+| State | Look |
+|---|---|
+| default | text input with a list button, list closed |
+| hover | option on soft (pointer devices only) |
+| focus | the shared focus ring: a 3px ink outline on :focus-visible on the input; the active option (aria-activedescendant) is marked in the list |
+| active | option on the soft surface |
+| disabled | n/a: use a read-only TextField instead |
+| loading | a status line in the list says it is loading |
+| error | aria-invalid with the error text below, as TextField |
+| success | n/a: the chosen value stands in the input |
+
 ## Accessibility
 
 - Focus stays in the field; the active option is aria-activedescendant, so screen readers read it while typing goes on.

@@ -65,6 +65,19 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 `open`, `closed`
 
+## Interaction states
+
+| State | Look |
+|---|---|
+| default | side panel with a close button and a list of items, the current one with aria-current |
+| hover | item in ink on soft, close button on soft (pointer devices only) |
+| focus | the shared focus ring: a 3px ink outline on :focus-visible; focus moves in when it opens and back when it closes |
+| active | item or close button on soft; the current item keeps its look |
+| disabled | n/a: leave out what cannot be used |
+| loading | n/a: nothing is fetched |
+| error | n/a: nothing can fail |
+| success | n/a: nothing to confirm |
+
 ## Accessibility
 
 - A modal dialog: the page behind is inert, focus goes in, Escape closes it and focus returns to the menu button.

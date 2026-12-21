@@ -131,6 +131,16 @@
     "with picture",
     "no preview"
   ],
+  "interaction": {
+    "default": "picture, title link and text; the link covers the whole card",
+    "hover": "title underlined in the quiet color (pointer devices only)",
+    "focus": "the focus ring goes around the whole card, the area the link covers",
+    "active": "title underlined in ink",
+    "disabled": "n/a: a card that cannot be opened is not a link",
+    "loading": "n/a: use Skeleton while cards load",
+    "error": "n/a: a missing picture shows the plain stand-in",
+    "success": "n/a: nothing to confirm"
+  },
   "a11y": [
     "One link per card, named by the title: screen readers don't hear the whole card read as a link.",
     "The focus ring goes around the whole card, the area the link covers.",

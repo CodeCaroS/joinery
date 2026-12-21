@@ -74,6 +74,7 @@ for (const el of elements) {
     if (el.events?.length) L.push("## Events", "", ...el.events.map(e => `- **${e.name}**: ${e.description}`), "");
     if (el.state) L.push("## State", "", `\`${el.state}\`: ${STATE_MEANING[el.state]}`, "");
     if (el.states?.length) L.push("## States", "", el.states.map(s => `\`${s}\``).join(", "), "");
+    if (el.interaction) L.push("## Interaction states", "", "| State | Look |", "|---|---|", ...Object.entries(el.interaction).map(([k, v]) => `| ${k} | ${v.replace(/\|/g, "\\|")} |`), "");
     L.push("## Accessibility", "", ...el.a11y.map(a => `- ${a}`), "");
     if (exists(`docs/screen-reader/${el.id}.md`)) L.push(`What a screen reader announces for each example: [screen-reader/${el.id}.md](../screen-reader/${el.id}.md).`, "");
   }
@@ -82,6 +83,11 @@ for (const el of elements) {
     L.push("## Checklist", "", "**never**: joinery does not do this. **limited**: only where the reason says. **Checked**: `npm run check` finds it automatically.", "",
       "| # | Check | Status | Why | Checked |", "|---|---|---|---|---|",
       ...el.checks.map(c => `| ${c.number} | ${c.text} | ${c.status} | ${c.reason}${c.allow ? ` Allowed in: ${c.allow.map(a => `\`${a.file}\` (${a.reason})`).join("; ")}.` : ""} | ${c.css || c.source || c.html ? `yes, in ${["css", "source", "html"].filter(k => c[k]).map(k => ({ css: "CSS", source: "framework code", html: "examples" })[k]).join(", ")}` : c.checkedIn ? `yes, in ${c.checkedIn}` : ""} |`), "");
+    // Word lists (Copy): each entry with its plain replacement.
+    for (const c of el.checks.filter(c => c.words || c.phrases || c.labels)) {
+      L.push(`### ${c.number}. ${c.text}`, "", ...(c.words ?? []).map(w => `- \`${w.word}\`: ${w.instead}`), ...(c.phrases ?? []).map(p => `- \`${p.phrase}\`: ${p.instead}`),
+        ...(c.labels ? [c.labels.map(l => `"${l}"`).join(", ")] : []), "");
+    }
   }
 
   if (el.rules?.length) L.push("## Rules", "", ...el.rules.map(r => `- ${r.text} (${src(r.sources)})`), "");

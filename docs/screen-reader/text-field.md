@@ -89,3 +89,27 @@ Read from start to end with Guidepup's virtual screen reader, in React, Vue, Sve
 1. Change it under Billing.
 1. end of paragraph
 1. end of document
+
+## Email address
+
+1. document
+1. Email address
+1. textbox, Email address
+1. end of document
+
+## Number that is not an amount
+
+1. document
+1. Membership number
+1. textbox, Membership number, 8 digits, on the back of your card.
+1. paragraph
+1. 8 digits, on the back of your card.
+1. end of paragraph
+1. end of document
+
+## Chat message with a send key
+
+1. document
+1. Message
+1. textbox, Message
+1. end of document
