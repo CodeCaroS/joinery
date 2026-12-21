@@ -21,6 +21,7 @@ export { default as LoadMore } from "./LoadMore.vue";
 export { default as BottomSheet } from "./BottomSheet.vue";
 export { default as Checkbox } from "./Checkbox.vue";
 export { default as RadioGroup } from "./RadioGroup.vue";
+export { default as Tabs } from "./Tabs.vue";
 export { default as BottomBar } from "./BottomBar.vue";
 export { default as Breadcrumbs } from "./Breadcrumbs.vue";
 export { default as Stepper } from "./Stepper.vue";

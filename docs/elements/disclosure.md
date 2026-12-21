@@ -70,6 +70,7 @@ Source files: [react](../../packages/react/src/Disclosure.jsx), [vue](../../pack
 - is constrained by [Anti-patterns](anti-patterns.md): Its lines are the only separation between items, so they stay.
 - is constrained by [Keyboard and access](keyboard.md): The summary is focusable; Enter and Space open and close it.
 - is an alternative to [Stepper](stepper.md): Disclosure sections when the order is free.
+- is an alternative to [Tabs](tabs.md): Disclosure shows or hides one section in the flow; Tabs show one of several panels in the same place.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-line`
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`

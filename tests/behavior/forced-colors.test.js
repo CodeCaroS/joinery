@@ -43,6 +43,13 @@ for (const framework of ["react", "vue", "svelte", "jinja"]) {
     expect(bg(track.querySelector(".jn-progress__fill"))).not.toBe(bg(track));
   });
 
+  test(`the selected tab keeps its underline (${framework})`, async () => {
+    mounted = await mount(framework, "tabs");
+    const [on, off] = mounted.target.querySelectorAll(".jn-tabs__tab");
+    expect(getComputedStyle(on).borderBottomStyle).toBe("solid");
+    expect(getComputedStyle(off).borderBottomStyle).toBe("none");
+  });
+
   test(`the marker stays marked (${framework})`, async () => {
     mounted = await mount(framework, "mark");
     expect(bg(mounted.target.querySelector(".jn-mark"))).not.toBe(page());

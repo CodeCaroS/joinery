@@ -78,6 +78,7 @@ Source files: [react](../../packages/react/src/Stepper.jsx), [vue](../../package
 - is an alternative to [Breadcrumbs](breadcrumbs.md): Breadcrumbs for a place in a hierarchy, Stepper for a place in a flow.
 - is an alternative to [Disclosure](disclosure.md): Disclosure sections when the order is free.
 - pairs with [Button](button.md): Back and next buttons below the step, labelled with what happens ("Continue to payment").
+- is an alternative to [Tabs](tabs.md): Stepper for steps in an order, Tabs for views in no order.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-paper`
 - uses foundation [Radius](radius.md) via `--jn-radius-round`

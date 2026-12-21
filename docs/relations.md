@@ -71,6 +71,7 @@ flowchart LR
     status_tag[StatusTag]
     stepper[Stepper]
     table[Table]
+    tabs[Tabs]
     text_field[TextField]
     theme_switch[ThemeSwitch]
     timeline[Timeline]
@@ -208,6 +209,9 @@ flowchart LR
   stepper -- alternative-to --> disclosure
   stepper -- pairs-with --> button
   table -- alternative-to --> list_row
+  tabs -- alternative-to --> segmented_control
+  tabs -- alternative-to --> disclosure
+  tabs -- alternative-to --> stepper
   text_field -- pairs-with --> button
   theme_switch -- contains --> segmented_control
   timeline -- pairs-with --> mark
@@ -478,6 +482,11 @@ flowchart LR
   table -.-> sizing
   table -.-> space
   table -.-> typography
+  tabs -.-> color
+  tabs -.-> radius
+  tabs -.-> sizing
+  tabs -.-> space
+  tabs -.-> typography
   text_field -.-> color
   text_field -.-> motion
   text_field -.-> radius
@@ -646,6 +655,9 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [Stepper](elements/stepper.md) | alternative-to | [Disclosure](elements/disclosure.md) | Disclosure sections when the order is free. |
 | [Stepper](elements/stepper.md) | pairs-with | [Button](elements/button.md) | Back and next buttons below the step, labelled with what happens ("Continue to payment"). |
 | [Table](elements/table.md) | alternative-to | [ListRow](elements/list-row.md) | ListRow for items with one main line; Table when fields are compared across rows. |
+| [Tabs](elements/tabs.md) | alternative-to | [SegmentedControl](elements/segmented-control.md) | Tabs switch panels of content; SegmentedControl switches a view or setting of the same content. |
+| [Tabs](elements/tabs.md) | alternative-to | [Disclosure](elements/disclosure.md) | Disclosure shows or hides one section in the flow; Tabs show one of several panels in the same place. |
+| [Tabs](elements/tabs.md) | alternative-to | [Stepper](elements/stepper.md) | Stepper for steps in an order, Tabs for views in no order. |
 | [TextField](elements/text-field.md) | pairs-with | [Button](elements/button.md) | The submit button sits below the last field, left aligned with it. |
 | [ThemeSwitch](elements/theme-switch.md) | contains | [SegmentedControl](elements/segmented-control.md) | One for the color mode, one for the theme. |
 | [Timeline](elements/timeline.md) | pairs-with | [Mark](elements/mark.md) | The marker lane uses the same highlighter color as Mark. |
@@ -741,6 +753,7 @@ Which component uses which foundation, and through how many tokens.
 | [StatusTag](elements/status-tag.md) |  |  | 6 |  |  |  |  |  | 1 | 2 |  | 1 | 2 | 3 |
 | [Stepper](elements/stepper.md) |  |  | 3 |  |  |  |  |  |  | 1 |  | 1 | 2 | 2 |
 | [Table](elements/table.md) |  |  | 4 |  |  |  |  |  |  |  |  | 1 | 3 | 3 |
+| [Tabs](elements/tabs.md) |  |  | 5 |  |  |  |  |  |  | 1 |  | 2 | 2 | 1 |
 | [TextField](elements/text-field.md) |  |  | 4 |  |  |  |  |  | 2 | 2 |  | 1 | 3 | 3 |
 | [ThemeSwitch](elements/theme-switch.md) |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
 | [Timeline](elements/timeline.md) |  |  | 6 |  |  |  |  |  |  | 1 |  | 2 | 3 | 2 |

@@ -4,6 +4,7 @@ export const CASES = {
   switchOn: ["ToggleSwitch", { props: { label: "Autoplay videos", checked: true } }],
   switchOff: ["ToggleSwitch", { props: { label: "Autoplay videos", checked: false } }],
   progress: ["ProgressLine", { props: { label: "Upload", value: 40 } }],
+  tabs: ["Tabs", { props: { id: "fc-tabs", label: "Account", tabs: [{ value: "profile", label: "Profile", content: "Name" }, { value: "security", label: "Security", content: "Password" }] } }],
   mark: ["Mark", { text: "only shown" }],
   badge: ["Badge", { props: { dot: true, label: "new" } }],
   combobox: ["Combobox", { props: { id: "fc-country", label: "Country", options: [{ value: "at", label: "Austria" }, { value: "be", label: "Belgium" }] } }],

@@ -224,6 +224,12 @@ export const steps = [
     await expect.element(page.getByRole("textbox", { name: label, exact: true })).toHaveFocus();
   }],
   [/^the (\w+) "(.+)" is focused$/, async (w, role, name) => { await expect.element(byRole(w, role, name)).toHaveFocus(); }],
+  // A tab's panel is in the DOM but hidden, so a framework did not unmount it.
+  [/^the page keeps the panel of "(.+)", hidden$/, async (w, name) => {
+    const panel = document.getElementById(el(w, "tab", name).getAttribute("aria-controls"));
+    expect(panel).not.toBe(null);
+    expect(panel.hidden).toBe(true);
+  }],
   [/^the (\w+) "(.+)" is not focused$/, async (w, role, name) => { await expect.element(byRole(w, role, name)).not.toHaveFocus(); }],
   [/^the (\w+) "(.+)" can be reached with Tab$/, async (w, role, name) => { expect(el(w, role, name).tabIndex).toBeGreaterThanOrEqual(0); }],
   [/^the (\w+) "(.+)" is at least (\d+) px high$/, async (w, role, name, px) => {

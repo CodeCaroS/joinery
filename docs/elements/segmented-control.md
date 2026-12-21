@@ -70,6 +70,7 @@ Source files: [react](../../packages/react/src/SegmentedControl.jsx), [vue](../.
 - is an alternative to [RadioGroup](radio-group.md): Radios in a form that is sent later, SegmentedControl for a view or setting that applies at once.
 - is an alternative to [RangeSlider](range-slider.md): SegmentedControl for a few fixed choices.
 - is an alternative to [Select](select.md): SegmentedControl keeps two to five options visible; Select folds more away.
+- is an alternative to [Tabs](tabs.md): Tabs switch panels of content; SegmentedControl switches a view or setting of the same content.
 - is used inside [ThemeSwitch](theme-switch.md): One for the color mode, one for the theme.
 - is an alternative to [ToggleSwitch](toggle-switch.md): SegmentedControl when both states need a name of their own (plain / blue); a switch for on and off.
 - uses foundation [Base](base.md) via its base styles

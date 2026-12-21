@@ -75,6 +75,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [StatusTag](elements/status-tag.md) | A short state word in a thin frame: queued, running, failed, done. |
 | [Stepper](elements/stepper.md) | The steps of a wizard and where you are: a count line in words, then the steps in order, done ones checked, the current one marked. |
 | [Table](elements/table.md) | A real table for data people compare across rows: caption, header cells with scope, numbers right-aligned in tabular figures, optional sorting from the header, and a scrolling region on narrow screens. |
+| [Tabs](elements/tabs.md) | Panels of one page under a row of tabs; one panel is shown, the others wait in place. |
 | [TextField](elements/text-field.md) | A labelled input or textarea with an optional hint and error below. |
 | [ThemeSwitch](elements/theme-switch.md) | Light, dark or the system's setting, and the theme: applied to the page at once and remembered. |
 | [Timeline](elements/timeline.md) | Parallel lanes on one time axis, for example what a video says and what it only shows. Every event is a button that jumps to its start; overlapping events stack. |
@@ -316,3 +317,5 @@ Kinds: **standard** and **docs** are primary sources; **article** is a practitio
 | baymard-field-width | article | [Baymard Institute: Form field usability, matching user expectations (field width as a hint to the expected input)](https://baymard.com/blog/form-field-usability-matching-user-expectations) |
 | apg-radio | standard | [WAI-ARIA Authoring Practices: Radio Group pattern (Tab to the checked radio, arrow keys move and select)](https://www.w3.org/WAI/ARIA/apg/patterns/radio/) |
 | govuk-radios | docs | [GOV.UK Design System: Radios (legend as the question, hint and error under the legend, vertical by default)](https://design-system.service.gov.uk/components/radios/) |
+| apg-tabs | standard | [WAI-ARIA Authoring Practices: Tabs pattern (tablist, tab, tabpanel, roving tabindex, automatic or manual activation)](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) |
+| nng-tabs | docs | [Nielsen Norman Group: Tabs, Used Right (switching views of related content, not for steps or navigation)](https://www.nngroup.com/articles/tabs-used-right/) |

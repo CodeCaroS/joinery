@@ -84,7 +84,9 @@
         }
       ],
       "file": "registry/foundations/accessibility.json",
-      "tokens": []
+      "tokens": [
+        "size-line"
+      ]
     },
     {
       "id": "anti-patterns",
@@ -8751,6 +8753,203 @@
       ]
     },
     {
+      "id": "tabs",
+      "kind": "component",
+      "name": "Tabs",
+      "status": "stable",
+      "state": "both",
+      "summary": "Panels of one page under a row of tabs; one panel is shown, the others wait in place.",
+      "whenToUse": "Two to about six views of related content on one page that people switch between and rarely need side by side: profile, security and billing settings; code in three languages.",
+      "whenNotToUse": "Steps in a flow (Stepper), filtering one list (FilterChips or SegmentedControl), navigating to other pages (links with aria-current, NavRail or AppBar), or content people compare at once (show it together). A single section that opens and closes: Disclosure.",
+      "css": [
+        "components/tabs.css"
+      ],
+      "behavior": "packages/core/behaviors/tabs.js",
+      "model": "value",
+      "anatomy": [
+        {
+          "part": "jn-tabs",
+          "role": "Wrapper. Other attributes go here; data-activation=\"manual\" for manual activation."
+        },
+        {
+          "part": "jn-tabs__list",
+          "role": "role=tablist with aria-label; the arrow keys move between its tabs."
+        },
+        {
+          "part": "jn-tabs__tab",
+          "role": "<button role=tab> with aria-selected and aria-controls; only the selected one has tabindex=0."
+        },
+        {
+          "part": "jn-tabs__panel",
+          "role": "role=tabpanel, labelled by its tab, tabindex=0 so Tab reaches it; hidden when not selected."
+        }
+      ],
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Required. Prefixes the ids: id-tab-value and id-panel-value."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Names the tab list for screen readers, e.g. \"Account\"."
+        },
+        {
+          "name": "tabs",
+          "type": "{ value, label, content }[]",
+          "description": "The tabs. content is the panel's text; panel renders richer content."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "description": "The selected tab; the first one when left out. React: value + onChange, Vue: v-model, Svelte: bind:value."
+        },
+        {
+          "name": "activation",
+          "type": "\"automatic\" | \"manual\"",
+          "default": "\"automatic\"",
+          "description": "automatic: the arrow keys select as they move. manual: they only move focus, Enter or Space selects; for panels that are slow to show."
+        },
+        {
+          "name": "panel",
+          "type": "(tab) => content",
+          "description": "Optional, renders a panel from its tab. React: a function prop, Vue: the scoped slot panel ({ tab }), Svelte: a snippet, Jinja: a macro that takes the tab."
+        }
+      ],
+      "events": [
+        {
+          "name": "change",
+          "description": "With the value of the newly selected tab. React: onChange, Vue: update:modelValue, Svelte: onchange."
+        }
+      ],
+      "states": [
+        "aria-selected",
+        "hover",
+        "focus-visible",
+        "hidden"
+      ],
+      "a11y": [
+        "The APG tabs pattern: tablist, tab with aria-selected and aria-controls, tabpanel labelled by its tab.",
+        "Roving tabindex: Tab enters the list on the selected tab and the next Tab goes to the panel. ArrowLeft and ArrowRight move and wrap (swapped in right-to-left), Home and End jump.",
+        "The selected tab is bold and underlined, not only colored; in forced colors the underline is a Highlight border.",
+        "Every panel stays in the page (hidden when not selected), so form input in it survives a switch."
+      ],
+      "rules": [
+        {
+          "text": "Tabs follow the APG pattern: role=tablist, tab and tabpanel, aria-selected on the chosen tab, aria-controls to its panel, and only the selected tab in the Tab order.",
+          "sources": [
+            "apg-tabs"
+          ]
+        },
+        {
+          "text": "Automatic activation when a panel shows at once; manual activation (Enter or Space) when showing it takes noticeable time.",
+          "sources": [
+            "apg-tabs"
+          ]
+        },
+        {
+          "text": "Tabs switch between related views of one page. They are not steps in a process, not page navigation and not for content people need to compare.",
+          "sources": [
+            "nng-tabs"
+          ]
+        },
+        {
+          "text": "The selected tab stands out by more than color: bold and an underline that connects it to its panel.",
+          "sources": [
+            "nng-tabs",
+            "wcag-use-of-color"
+          ]
+        },
+        {
+          "text": "One row of short labels. On a narrow screen the row wraps instead of scrolling sideways.",
+          "sources": [
+            "wcag-reflow"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "alternative-to",
+          "target": "segmented-control",
+          "note": "Tabs switch panels of content; SegmentedControl switches a view or setting of the same content."
+        },
+        {
+          "type": "alternative-to",
+          "target": "disclosure",
+          "note": "Disclosure shows or hides one section in the flow; Tabs show one of several panels in the same place."
+        },
+        {
+          "type": "alternative-to",
+          "target": "stepper",
+          "note": "Stepper for steps in an order, Tabs for views in no order."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Account settings",
+          "props": {
+            "id": "account",
+            "label": "Account",
+            "tabs": [
+              {
+                "value": "profile",
+                "label": "Profile",
+                "content": "Name, picture and the e-mail address others see."
+              },
+              {
+                "value": "security",
+                "label": "Security",
+                "content": "Password and two-step sign-in."
+              },
+              {
+                "value": "billing",
+                "label": "Billing",
+                "content": "Plan, invoices and payment method."
+              }
+            ]
+          },
+          "html": "<div class=\"jn-tabs\"><div class=\"jn-tabs__list\" role=\"tablist\" aria-label=\"Account\"><button type=\"button\" role=\"tab\" class=\"jn-tabs__tab\" id=\"account-tab-profile\" data-value=\"profile\" aria-selected=\"true\" aria-controls=\"account-panel-profile\" tabindex=\"0\">Profile</button><button type=\"button\" role=\"tab\" class=\"jn-tabs__tab\" id=\"account-tab-security\" data-value=\"security\" aria-selected=\"false\" aria-controls=\"account-panel-security\" tabindex=\"-1\">Security</button><button type=\"button\" role=\"tab\" class=\"jn-tabs__tab\" id=\"account-tab-billing\" data-value=\"billing\" aria-selected=\"false\" aria-controls=\"account-panel-billing\" tabindex=\"-1\">Billing</button></div><div class=\"jn-tabs__panel\" role=\"tabpanel\" id=\"account-panel-profile\" aria-labelledby=\"account-tab-profile\" tabindex=\"0\">Name, picture and the e-mail address others see.</div><div class=\"jn-tabs__panel\" role=\"tabpanel\" id=\"account-panel-security\" aria-labelledby=\"account-tab-security\" tabindex=\"0\" hidden=\"\">Password and two-step sign-in.</div><div class=\"jn-tabs__panel\" role=\"tabpanel\" id=\"account-panel-billing\" aria-labelledby=\"account-tab-billing\" tabindex=\"0\" hidden=\"\">Plan, invoices and payment method.</div></div>"
+        },
+        {
+          "name": "Manual activation, second tab selected",
+          "props": {
+            "id": "code",
+            "label": "Example code",
+            "value": "vue",
+            "activation": "manual",
+            "tabs": [
+              {
+                "value": "react",
+                "label": "React",
+                "content": "import { Tabs } from \"@codecaros/joinery-react\""
+              },
+              {
+                "value": "vue",
+                "label": "Vue",
+                "content": "import { Tabs } from \"@codecaros/joinery-vue\""
+              }
+            ]
+          },
+          "html": "<div class=\"jn-tabs\" data-activation=\"manual\"><div class=\"jn-tabs__list\" role=\"tablist\" aria-label=\"Example code\"><button type=\"button\" role=\"tab\" class=\"jn-tabs__tab\" id=\"code-tab-react\" data-value=\"react\" aria-selected=\"false\" aria-controls=\"code-panel-react\" tabindex=\"-1\">React</button><button type=\"button\" role=\"tab\" class=\"jn-tabs__tab\" id=\"code-tab-vue\" data-value=\"vue\" aria-selected=\"true\" aria-controls=\"code-panel-vue\" tabindex=\"0\">Vue</button></div><div class=\"jn-tabs__panel\" role=\"tabpanel\" id=\"code-panel-react\" aria-labelledby=\"code-tab-react\" tabindex=\"0\" hidden=\"\">import { Tabs } from &quot;@codecaros/joinery-react&quot;</div><div class=\"jn-tabs__panel\" role=\"tabpanel\" id=\"code-panel-vue\" aria-labelledby=\"code-tab-vue\" tabindex=\"0\">import { Tabs } from &quot;@codecaros/joinery-vue&quot;</div></div>"
+        }
+      ],
+      "file": "registry/components/tabs.json",
+      "tokens": [
+        "space-3",
+        "space-1",
+        "color-line",
+        "size-target",
+        "color-quiet",
+        "radius-m",
+        "color-ink",
+        "color-soft",
+        "weight-bold",
+        "size-line",
+        "color-accent"
+      ]
+    },
+    {
       "id": "text-field",
       "kind": "component",
       "name": "TextField",
@@ -16057,6 +16256,132 @@
       "declared": false
     },
     {
+      "from": "tabs",
+      "to": "segmented-control",
+      "type": "alternative-to",
+      "note": "Tabs switch panels of content; SegmentedControl switches a view or setting of the same content.",
+      "declared": true
+    },
+    {
+      "from": "segmented-control",
+      "to": "tabs",
+      "type": "alternative-to",
+      "note": "Tabs switch panels of content; SegmentedControl switches a view or setting of the same content.",
+      "declared": false
+    },
+    {
+      "from": "tabs",
+      "to": "disclosure",
+      "type": "alternative-to",
+      "note": "Disclosure shows or hides one section in the flow; Tabs show one of several panels in the same place.",
+      "declared": true
+    },
+    {
+      "from": "disclosure",
+      "to": "tabs",
+      "type": "alternative-to",
+      "note": "Disclosure shows or hides one section in the flow; Tabs show one of several panels in the same place.",
+      "declared": false
+    },
+    {
+      "from": "tabs",
+      "to": "stepper",
+      "type": "alternative-to",
+      "note": "Stepper for steps in an order, Tabs for views in no order.",
+      "declared": true
+    },
+    {
+      "from": "stepper",
+      "to": "tabs",
+      "type": "alternative-to",
+      "note": "Stepper for steps in an order, Tabs for views in no order.",
+      "declared": false
+    },
+    {
+      "from": "tabs",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "tabs",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "tabs",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-line, color-quiet, color-ink, color-soft, color-accent",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "tabs",
+      "type": "used-by",
+      "note": "color-line, color-quiet, color-ink, color-soft, color-accent",
+      "declared": false
+    },
+    {
+      "from": "tabs",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-m",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "tabs",
+      "type": "used-by",
+      "note": "radius-m",
+      "declared": false
+    },
+    {
+      "from": "tabs",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-target, size-line",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "tabs",
+      "type": "used-by",
+      "note": "size-target, size-line",
+      "declared": false
+    },
+    {
+      "from": "tabs",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-3, space-1",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "tabs",
+      "type": "used-by",
+      "note": "space-3, space-1",
+      "declared": false
+    },
+    {
+      "from": "tabs",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "weight-bold",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "tabs",
+      "type": "used-by",
+      "note": "weight-bold",
+      "declared": false
+    },
+    {
       "from": "text-field",
       "to": "button",
       "type": "pairs-with",
@@ -19060,6 +19385,16 @@
       "kind": "docs",
       "title": "GOV.UK Design System: Radios (legend as the question, hint and error under the legend, vertical by default)",
       "url": "https://design-system.service.gov.uk/components/radios/"
+    },
+    "apg-tabs": {
+      "kind": "standard",
+      "title": "WAI-ARIA Authoring Practices: Tabs pattern (tablist, tab, tabpanel, roving tabindex, automatic or manual activation)",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/"
+    },
+    "nng-tabs": {
+      "kind": "docs",
+      "title": "Nielsen Norman Group: Tabs, Used Right (switching views of related content, not for steps or navigation)",
+      "url": "https://www.nngroup.com/articles/tabs-used-right/"
     }
   }
 }

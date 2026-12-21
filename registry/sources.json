@@ -1033,5 +1033,15 @@
     "kind": "docs",
     "title": "GOV.UK Design System: Radios (legend as the question, hint and error under the legend, vertical by default)",
     "url": "https://design-system.service.gov.uk/components/radios/"
+  },
+  "apg-tabs": {
+    "kind": "standard",
+    "title": "WAI-ARIA Authoring Practices: Tabs pattern (tablist, tab, tabpanel, roving tabindex, automatic or manual activation)",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/"
+  },
+  "nng-tabs": {
+    "kind": "docs",
+    "title": "Nielsen Norman Group: Tabs, Used Right (switching views of related content, not for steps or navigation)",
+    "url": "https://www.nngroup.com/articles/tabs-used-right/"
   }
 }

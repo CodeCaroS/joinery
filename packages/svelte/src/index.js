@@ -21,6 +21,7 @@ export { default as LoadMore } from "./LoadMore.svelte";
 export { default as BottomSheet } from "./BottomSheet.svelte";
 export { default as Checkbox } from "./Checkbox.svelte";
 export { default as RadioGroup } from "./RadioGroup.svelte";
+export { default as Tabs } from "./Tabs.svelte";
 export { default as BottomBar } from "./BottomBar.svelte";
 export { default as Breadcrumbs } from "./Breadcrumbs.svelte";
 export { default as Stepper } from "./Stepper.svelte";
