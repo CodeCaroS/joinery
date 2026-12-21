@@ -56,6 +56,13 @@
     {
       "text": "A rule of thumb, not a law: a screen gets by with about three type sizes, and a component uses at most three of the scale's four. Before adding a size, make the step with weight, color, space or position; size, weight, line height and width are tuned together, so changing one usually means adjusting the others. tests/registry.test.js counts the sizes per component.",
       "sources": []
+    },
+    {
+      "text": "The larger the text, the smaller its line height: body text 1.55 (--jn-leading-body), headings 1.25 (--jn-leading-heading), large titles in components 1.1 (--jn-leading-tight). base.css sets headings in .jn-root at zero specificity, so a two-line heading in running text holds together and a component's own title wins. Text still survives a reader's line height of 1.5 (WCAG 1.4.12): nothing that holds text has a fixed height.",
+      "sources": [
+        "m3-type-scale",
+        "wcag-text-spacing"
+      ]
     }
   ],
   "css": [

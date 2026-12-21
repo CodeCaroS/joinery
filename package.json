@@ -1,7 +1,7 @@
 {
   "name": "joinery",
   "private": true,
-  "version": "0.48.0",
+  "version": "0.49.0",
   "description": "Design system: tokens, shared CSS, React/Vue/Svelte components and a documented map of how every element relates to the others.",
   "type": "module",
   "license": "MIT",

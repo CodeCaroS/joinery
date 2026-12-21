@@ -27,6 +27,7 @@ Font sizes the CSS uses: **4** (`--jn-text-s`, `--jn-text-m`, `--jn-text-l`, `--
 - Headings use text-wrap: balance (Chromium balances up to 6 lines, Firefox up to 10), paragraphs text-wrap: pretty against a lone last word. ([mdn-text-wrap-style](#source-mdn-text-wrap-style))
 - Numbers that are compared or that count use tabular figures (font-variant-numeric: tabular-nums): StatTile, Pagination, LoadMore, .jn-kbd. Not in running text. ([mdn-font-variant-numeric](#source-mdn-font-variant-numeric), [unsaid-ui](#source-unsaid-ui))
 - A rule of thumb, not a law: a screen gets by with about three type sizes, and a component uses at most three of the scale's four. Before adding a size, make the step with weight, color, space or position; size, weight, line height and width are tuned together, so changing one usually means adjusting the others. tests/registry.test.js counts the sizes per component. (*no source: own assessment*)
+- The larger the text, the smaller its line height: body text 1.55 (--jn-leading-body), headings 1.25 (--jn-leading-heading), large titles in components 1.1 (--jn-leading-tight). base.css sets headings in .jn-root at zero specificity, so a two-line heading in running text holds together and a component's own title wins. Text still survives a reader's line height of 1.5 (WCAG 1.4.12): nothing that holds text has a fixed height. ([m3-type-scale](#source-m3-type-scale), [wcag-text-spacing](#source-wcag-text-spacing))
 
 ## Relations
 
@@ -43,6 +44,7 @@ Font sizes the CSS uses: **4** (`--jn-text-s`, `--jn-text-m`, `--jn-text-l`, `--
 | `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
 | `--jn-focus-width` | `3px` |
 | `--jn-focus-offset` | `2px` |
+| `--jn-leading-heading` | `1.25` |
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
 
 ## Sources
@@ -54,3 +56,4 @@ Font sizes the CSS uses: **4** (`--jn-text-s`, `--jn-text-m`, `--jn-text-l`, `--
 - <a id="source-wcag-visual-presentation"></a>**wcag-visual-presentation** (standard): [WCAG 2.2, 1.4.8 Visual Presentation (AAA)](https://www.w3.org/TR/WCAG22/#visual-presentation)
 - <a id="source-mdn-text-wrap-style"></a>**mdn-text-wrap-style** (docs): [MDN: text-wrap-style (balance, pretty)](https://developer.mozilla.org/en-US/docs/Web/CSS/text-wrap-style)
 - <a id="source-mdn-font-variant-numeric"></a>**mdn-font-variant-numeric** (docs): [MDN: font-variant-numeric](https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-numeric)
+- <a id="source-m3-type-scale"></a>**m3-type-scale** (docs): [Material Design 3: Type scale tokens (line height falls as size grows: body large 16/24, headline large 32/40, display large 57/64)](https://m3.material.io/styles/typography/type-scale-tokens)

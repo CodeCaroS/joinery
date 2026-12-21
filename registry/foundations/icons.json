@@ -40,6 +40,12 @@
       "sources": [
         "shestopalov-optical-alignment"
       ]
+    },
+    {
+      "text": "Round shapes look smaller than square ones of the same size, so a circle is drawn a little larger: on a 24 grid a circle of 20 matches a square of 18. The Solar icons are drawn to such keylines, and native radio circles already fill their 24px box while the checkbox square sits inset. A round dot or badge placed beside a square part gets the same allowance instead of the same width.",
+      "sources": [
+        "material-icon-keylines"
+      ]
     }
   ],
   "relations": [

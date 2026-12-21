@@ -25,6 +25,7 @@
   --jn-weight-bold: 700;
   --jn-weight-heavy: 800;
   --jn-leading-tight: 1.1;
+  --jn-leading-heading: 1.25;
   --jn-leading-body: 1.55;
   --jn-icon-size: 1.25em;
   --jn-icon-stroke: 1.5px;
@@ -71,6 +72,7 @@
   --jn-color-code-keyword: light-dark(#444da4, #aab9ff);
   --jn-color-code-string: light-dark(#006a3a, #81d39f);
   --jn-color-code-literal: light-dark(#8b3f00, #f7a97c);
+  --jn-shadow-raised: 0 16px 48px 0 light-dark(#1111112e, #0000002e);
 }
 
 /* Theme "blue": Navy, powder blue and a red underline (coolors e63946 f1faee a8dadc 457b9d 1d3557) as accents on a white or neutral dark page. */
@@ -92,6 +94,7 @@
   --jn-color-code-keyword: light-dark(#444da4, #aab9ff);
   --jn-color-code-string: light-dark(#006a3a, #81d39f);
   --jn-color-code-literal: light-dark(#8b3f00, #f7a97c);
+  --jn-shadow-raised: 0 16px 48px 0 light-dark(#1d35572e, #0000002e);
 }
 
 /* Theme "contrast": For low vision: pure black and white, text at 7:1 or more, a marker with a black edge as second signal, and a typeface made for legibility (Atkinson Hyperlegible if installed, else Verdana). */
@@ -113,6 +116,7 @@
   --jn-color-code-keyword: light-dark(#353b91, #bfcbff);
   --jn-color-code-string: light-dark(#00572f, #98e2b1);
   --jn-color-code-literal: light-dark(#733200, #ffbd98);
+  --jn-shadow-raised: 0 16px 48px 0 light-dark(#0000002e, #0000002e);
   --jn-font-sans: "Atkinson Hyperlegible", Verdana, system-ui, sans-serif;
   --jn-radius-s: 0px;
   --jn-radius-m: 0px;
@@ -138,6 +142,7 @@
   --jn-color-code-keyword: light-dark(#444da4, #aab9ff);
   --jn-color-code-string: light-dark(#006a3a, #81d39f);
   --jn-color-code-literal: light-dark(#8b3f00, #f7a97c);
+  --jn-shadow-raised: 0 16px 48px 0 light-dark(#14213d2e, #0000002e);
   --jn-font-sans: Archivo, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
@@ -160,6 +165,7 @@
   --jn-color-code-keyword: light-dark(#444da4, #aab9ff);
   --jn-color-code-string: light-dark(#006a3a, #81d39f);
   --jn-color-code-literal: light-dark(#8b3f00, #f7a97c);
+  --jn-shadow-raised: 0 16px 48px 0 light-dark(#24262b2e, #0000002e);
   --jn-font-sans: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
   --jn-radius-s: 6px;
   --jn-radius-m: 12px;

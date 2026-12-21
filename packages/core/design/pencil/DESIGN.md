@@ -1,7 +1,7 @@
 ---
 version: "alpha"
 name: "joinery pencil"
-description: "joinery 0.48.0, theme pencil: Graphite on white and the salmon red of a carpenter's pencil mark, the mark on the workpiece that joinery is named after. Rounded system font where there is one."
+description: "joinery 0.49.0, theme pencil: Graphite on white and the salmon red of a carpenter's pencil mark, the mark on the workpiece that joinery is named after. Rounded system font where there is one."
 colors:
   primary: "#24262b"
   tertiary: "#ffc9bd"
@@ -177,6 +177,7 @@ One family: `ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI",
 - Headings use text-wrap: balance (Chromium balances up to 6 lines, Firefox up to 10), paragraphs text-wrap: pretty against a lone last word.
 - Numbers that are compared or that count use tabular figures (font-variant-numeric: tabular-nums): StatTile, Pagination, LoadMore, .jn-kbd. Not in running text.
 - A rule of thumb, not a law: a screen gets by with about three type sizes, and a component uses at most three of the scale's four. Before adding a size, make the step with weight, color, space or position; size, weight, line height and width are tuned together, so changing one usually means adjusting the others. tests/registry.test.js counts the sizes per component.
+- The larger the text, the smaller its line height: body text 1.55 (--jn-leading-body), headings 1.25 (--jn-leading-heading), large titles in components 1.1 (--jn-leading-tight). base.css sets headings in .jn-root at zero specificity, so a two-line heading in running text holds together and a component's own title wins. Text still survives a reader's line height of 1.5 (WCAG 1.4.12): nothing that holds text has a fixed height.
 
 ## Layout
 
@@ -214,6 +215,7 @@ Two levels: paper for the page, raised for what floats above it (Dialog, BottomS
 - Nested corners are concentric: inner radius = outer radius minus the gap (and border), never below 0. CommandMenu's options: 8px dialog radius minus 8px list padding = square. Where the gap is larger than the outer radius, the inner element keeps its own radius (own reading: its corner no longer reads as nested).
 - Scroll areas fade at an edge only where there is more to scroll: .jn-scroll-fade uses mask-image with stops moved by a scroll-driven animation. A list that fits shows no fade, and browsers without scroll timelines show none either.
 - Text on a photo sits in .jn-scrim__text: a floor of 74 % black behind the text (4.5:1 and more for white text even on a white photo) that grows with the text, and above it a fade with eased stops, so it has no visible edge. The colors are tokens of their own (--jn-photo-scrim, --jn-photo-text), the same in every theme. It is the one gradient joinery ships.
+- The shadow takes the theme's ink, not pure black: each theme tints --jn-shadow-raised with its light ink at the same strength (18 %), so a blue theme casts a blue-grey shadow; dark mode keeps black. Compared side by side in the blue, csv and pencil themes before it was chosen.
 
 ## Shapes
 

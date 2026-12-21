@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.49.0
+
+Headings in running text hold together, shadows in the theme's ink, and a rule on the optical size of round shapes (closes #210, #211).
+
+Breaking, and how to move:
+
+- Headings (h1 to h4) inside `.jn-root` have a line height of 1.25 (`--jn-leading-heading`) instead of the body's 1.55. Components with their own title line height (Dialog, Card, ConsentBanner) are unchanged; ErrorSummary's and ListGroup's titles take the new value. To keep the old spacing, set `h1, h2, h3, h4 { line-height: var(--jn-leading-body) }`.
+- `--jn-shadow-raised` is tinted with each theme's light ink at the same 18 % (a blue-grey shadow in the blue theme; dark mode and contrast stay black). A shadow you set on `:root` now loses to `:root[data-theme]`: set it there, or later in the cascade, to keep your own. Screenshots of raised surfaces change.
+
+- Typography: the larger the text, the smaller its line height (body 1.55, headings 1.25, large titles 1.1), with Material's type scale as the source.
+- Icons: round shapes are drawn a little larger than square ones to look the same size (Material keylines). The Solar icons and the native radio and checkbox already follow it, so nothing else changes.
+- Themes: `createTheme` and `npm run theme` tint the shadow the same way; the DTCG exports carry the tinted light shadow.
+
 ## 0.48.0
 
 Heatmap with presets and a free matrix, Autocomplete, a pulsing Skeleton, tooltips in the line chart, components grouped in the docs, theme corners and a calmer ErrorSummary (closes #83, #197, #198, #200, #201, #202, #203, #204, #205, #206, #207, #208).

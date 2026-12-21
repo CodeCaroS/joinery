@@ -12,8 +12,11 @@
 .jn-root *, .jn-root *::before, .jn-root *::after { box-sizing: border-box; }
 .jn-root [hidden] { display: none !important; }
 .jn-root :focus-visible { outline: var(--jn-focus-width) solid var(--jn-color-ink); outline-offset: var(--jn-focus-offset); }
-/* Headings balance their lines; paragraphs avoid a lone last word. */
+/* Headings balance their lines; paragraphs avoid a lone last word. The larger the text, the smaller its line
+   height: headings take 1.25 instead of the body's 1.55, so a two-line heading in running text holds together.
+   :where() keeps it at zero specificity, so a component's own title line height wins. */
 .jn-root :is(h1, h2, h3, h4) { text-wrap: balance; }
+:where(.jn-root) :where(h1, h2, h3, h4) { line-height: var(--jn-leading-heading); }
 .jn-root p { text-wrap: pretty; }
 .jn-root :where(a) { color: inherit; text-decoration-color: var(--jn-color-quiet); text-underline-offset: 3px; }
 

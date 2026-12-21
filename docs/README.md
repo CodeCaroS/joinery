@@ -453,3 +453,5 @@ Kinds: **standard** and **docs** are primary sources; **article** is a practitio
 | mdn-img-loading | docs | [MDN: img, the loading attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img#loading) |
 | mdn-field-sizing | docs | [MDN: field-sizing](https://developer.mozilla.org/en-US/docs/Web/CSS/field-sizing) |
 | nng-search-suggestions | docs | [Nielsen Norman Group: Site Search Suggestions (mark what differs from the typed text, let people keep their own query)](https://www.nngroup.com/articles/site-search-suggestions/) |
+| material-icon-keylines | docs | [Material Design (2014): System icons, keyline shapes (on a 24dp grid a circle is 20dp across, a square 18dp, so both look the same size)](https://m1.material.io/style/icons.html) |
+| m3-type-scale | docs | [Material Design 3: Type scale tokens (line height falls as size grows: body large 16/24, headline large 32/40, display large 57/64)](https://m3.material.io/styles/typography/type-scale-tokens) |
