@@ -24,6 +24,7 @@ Breaking, and how to move:
 - Table: the sort arrow is no longer an emoji on an iPhone.
 - TextField: date and time fields no longer overflow on an iPhone; a read-only field shows as a value on the soft surface, without the field's edge (an error keeps its red edge).
 - `highlightMatches(container, query, { fold: true })` ignores accents as well as case.
+- Development: the screen-reader tests' `plist` dependency is lifted to 5.2 through an npm override (advisory GHSA-rwwr-mcmf-whxp, published today); nothing shipped uses it.
 
 ## 0.47.0
 

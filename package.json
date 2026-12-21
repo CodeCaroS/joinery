@@ -46,5 +46,8 @@
   },
   "workspaces": [
     "packages/*"
-  ]
+  ],
+  "overrides": {
+    "plist": "^5.2.2"
+  }
 }
