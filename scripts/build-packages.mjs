@@ -3,10 +3,12 @@
 // Every file is compiled on its own (no bundling), so imports and tree shaking stay as in src.
 import { copyFileSync, cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { transformWithOxc } from "vite";
 import { compileScript, parse } from "@vue/compiler-sfc";
 
-const root = new URL("../packages/", import.meta.url).pathname;
+// fileURLToPath, not .pathname: on Windows .pathname is "/C:/…", which path.join turns into "C:\\C:\\…" (#155).
+const root = fileURLToPath(new URL("../packages/", import.meta.url));
 // Local imports point at the compiled files.
 const relink = code => code.replace(/(from\s+["']\.\/[^"']+)\.(jsx|vue)(["'])/g, "$1.js$3");
 
