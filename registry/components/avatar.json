@@ -93,6 +93,7 @@
   "examples": [
     {
       "name": "Initials, no picture",
+      "shows": "With no picture, the avatar falls back to a round badge with the initials AL, and the full name is read out.",
       "props": {
         "name": "Ada Lovelace"
       },
@@ -100,6 +101,7 @@
     },
     {
       "name": "Picture, small, next to the name",
+      "shows": "A small avatar with a picture, set beside the person's name, so it is hidden from screen readers; initials show until the image loads.",
       "props": {
         "name": "Grace Hopper",
         "src": "/people/grace.jpg",

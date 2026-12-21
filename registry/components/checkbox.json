@@ -116,6 +116,7 @@
   "examples": [
     {
       "name": "Consent, unchecked",
+      "shows": "An unchecked consent box with its label beside it and a hint below; nothing is pre-ticked for the newsletter.",
       "props": {
         "id": "news",
         "label": "Send me the monthly joinery newsletter by e-mail",
@@ -125,6 +126,7 @@
     },
     {
       "name": "Checked with an error",
+      "shows": "A checked box that carries an error message, marked invalid and linked to the text, so the problem is read with the field.",
       "props": {
         "id": "terms",
         "label": "I have read the terms",

@@ -181,6 +181,7 @@
   "examples": [
     {
       "name": "Running",
+      "shows": "A running queue item with its state word, title as a link, source, progress and actions.",
       "props": {
         "state": "running",
         "stateLabel": "Running",
@@ -193,6 +194,7 @@
     },
     {
       "name": "Failed, with a hint",
+      "shows": "A failed item with the state word Failed, the error message and a hint on what to do next.",
       "props": {
         "state": "failed",
         "stateLabel": "Failed",
@@ -209,6 +211,7 @@
     },
     {
       "name": "Waiting",
+      "shows": "A waiting item in its simplest form: a neutral state word, a title and a source, with no progress, error or actions.",
       "props": {
         "stateLabel": "Waiting",
         "title": "Recipe video",

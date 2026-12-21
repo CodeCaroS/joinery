@@ -191,6 +191,7 @@
   "examples": [
     {
       "name": "Actions for a file",
+      "shows": "A menu button that opens a list of file actions with shortcuts, separators and a destructive item, operated with arrow keys.",
       "props": {
         "id": "file-actions",
         "label": "Actions",
@@ -225,6 +226,7 @@
     },
     {
       "name": "Grouped, as a context menu",
+      "shows": "The same menu as a context menu: open it with a right click, a long press or Shift+F10 on the area; items are grouped under Edit and other headings.",
       "props": {
         "id": "row-menu",
         "label": "Row actions",

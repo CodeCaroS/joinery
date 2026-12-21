@@ -377,6 +377,58 @@ export const steps = [
   }],
   [/^the icon is hidden from screen readers$/, async w => { expect(w.mounted.target.querySelector("svg.jn-icon")?.getAttribute("aria-hidden")).toBe("true"); }],
   [/^the icon is not drawn$/, async w => { expect(w.mounted.target.querySelector("svg")).toBe(null); }],
+  // Counts what assistive technology sees: role=none and aria-hidden parts are left out.
+  [/^screen readers find (no|one|\d+) (\w+?)s?$/, async (w, n, role) => {
+    const want = n === "no" ? 0 : n === "one" ? 1 : Number(n);
+    expect(await page.elementLocator(w.mounted.target).getByRole(role).all()).toHaveLength(want);
+  }],
+  [/^the (\w+) is (upright|across)$/, async (w, role, how) => {
+    const line = w.mounted.target.querySelector(".jn-separator").getBoundingClientRect();
+    expect(how === "upright" ? line.height > line.width : line.width > line.height).toBe(true);
+    // A real separator also tells screen readers which way it runs (horizontal is the default).
+    const sep = w.mounted.target.querySelector('[role="separator"]');
+    if (sep) expect(sep.getAttribute("aria-orientation") ?? "horizontal").toBe(how === "upright" ? "vertical" : "horizontal");
+  }],
+  [/^the shortcut shows "(.+)" and reads "(.+)"$/, async (w, shown, spoken) => {
+    const kbd = w.mounted.target.querySelector("kbd.jn-kbd");
+    expect(kbd.querySelector("[aria-hidden=true]").textContent).toBe(shown);
+    expect(kbd.querySelector(".jn-sr").textContent).toBe(spoken);
+  }],
+  [/^the text "(.+)" is read$/, async (w, text) => {
+    const node = [...w.mounted.target.querySelectorAll("*")].find(e => e.textContent === text && !e.children.length);
+    expect(node, `no element holds "${text}"`).toBeTruthy();
+    expect(node.closest('[aria-hidden="true"]'), "it sits inside aria-hidden").toBe(null);
+  }],
+  // BarChart: a label and its value are in one list item.
+  [/^the text "(.+)" stands beside "(.+)"$/, async (w, label, value) => {
+    const row = [...w.mounted.target.querySelectorAll("li")].find(li => li.textContent.includes(label));
+    expect(row?.textContent).toContain(value);
+  }],
+  [/^the bar for "(.+)" fills (\d+) percent$/, async (w, label, pct) => {
+    const row = [...w.mounted.target.querySelectorAll("li")].find(li => li.textContent.includes(label));
+    const svg = row.querySelector("svg").getBoundingClientRect(), bar = row.querySelector("rect").getBoundingClientRect();
+    expect(Math.round((bar.width / svg.width) * 100)).toBe(Number(pct));
+  }],
+  [/^the line starts at the bottom and ends at the top$/, async w => {
+    const line = w.mounted.target.querySelector("polyline"), box = line.ownerSVGElement.viewBox.baseVal;
+    const pts = [...line.points];
+    expect(pts[0].y).toBe(box.height);
+    expect(pts.at(-1).y).toBe(0);
+  }],
+  [/^there is no sparkline$/, async w => { expect(w.mounted.target.querySelector(".jn-sparkline")).toBe(null); }],
+  // Right to left: the drawing is mirrored, so its start (first point, bar base) is on the right.
+  [/^the first point is drawn on the right$/, async w => {
+    const svg = w.mounted.target.querySelector("polyline").ownerSVGElement, box = svg.getBoundingClientRect();
+    const first = svg.createSVGPoint(); [first.x, first.y] = [svg.querySelector("polyline").points[0].x, 0];
+    const at = first.matrixTransform(svg.getScreenCTM());
+    expect(at.x).toBeGreaterThan(box.left + box.width / 2);
+  }],
+  [/^the bar for "(.+)" starts on the right$/, async (w, label) => {
+    const row = [...w.mounted.target.querySelectorAll("li")].find(li => li.textContent.includes(label));
+    const svg = row.querySelector("svg").getBoundingClientRect(), bar = row.querySelector("rect").getBoundingClientRect();
+    expect(Math.round(bar.right)).toBe(Math.round(svg.right));
+    expect(bar.left).toBeGreaterThan(svg.left + 1);
+  }],
   [/^there is no badge$/, async w => { expect(w.mounted.target.querySelector(".jn-badge")).toBe(null); }],
   [/^the clipboard holds "(.*)"$/, async (w, text) => { await expect.poll(() => w.clipboard).toBe(text); }],
   [/^the last status reads "(.*)"$/, async (w, text) => {

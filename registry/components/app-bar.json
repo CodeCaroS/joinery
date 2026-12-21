@@ -162,6 +162,7 @@
   "examples": [
     {
       "name": "Three destinations",
+      "shows": "A header with the app name and three destinations; the current page is marked, and the skip link appears only when a keyboard reaches it.",
       "props": {
         "title": "unsaid",
         "items": [
@@ -184,6 +185,7 @@
     },
     {
       "name": "Name only, no skip link",
+      "shows": "A minimal header with only the name linking home: no navigation and, with the skip link turned off, nothing hidden before it.",
       "props": {
         "title": "joinery",
         "skipTo": null

@@ -9,6 +9,13 @@
   ],
   "rules": [
     {
+      "text": "Two tiers: the theme files hold the base values, the --jn-color-* names are what components use, so a theme changes values without touching a component. The neutrals form a scale in OKLCH lightness (paper, soft, line, quiet, ink, each further from the paper than the one before, checked in tests/lightness.test.js), and createTheme derives its colors in OKLCH, where equal steps look equal.",
+      "sources": [
+        "w3c-design-tokens",
+        "oklch-evil-martians"
+      ]
+    },
+    {
       "text": "One accent, and it means one thing. In plain it is the yellow marker; nothing else is yellow.",
       "sources": [
         "unsaid-ui",

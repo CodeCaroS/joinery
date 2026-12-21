@@ -221,6 +221,7 @@
   "examples": [
     {
       "name": "Textarea with hint",
+      "shows": "A Links textarea with a hint below it saying one per line.",
       "props": {
         "id": "links",
         "label": "Links",
@@ -231,6 +232,7 @@
     },
     {
       "name": "Input with error",
+      "shows": "An email input marked invalid, with its error message under the field and linked to it.",
       "props": {
         "id": "email",
         "label": "Email",
@@ -241,6 +243,7 @@
     },
     {
       "name": "One-time code",
+      "shows": "A code field set up for one-time codes, so phones offer the SMS code and show a numeric keyboard.",
       "props": {
         "id": "otp",
         "label": "Code from the SMS",
@@ -251,6 +254,7 @@
     },
     {
       "name": "Date with a range",
+      "shows": "A date input limited to a window from December 19, 2026 to the end of 2027, with a hint about that range.",
       "props": {
         "id": "publish",
         "label": "Publish on",
@@ -263,6 +267,7 @@
     },
     {
       "name": "Short field for a code",
+      "shows": "A narrow field for a security code, sized to the few digits it holds instead of the full width.",
       "props": {
         "id": "cvc",
         "label": "Security code",
@@ -274,6 +279,7 @@
     },
     {
       "name": "Medium field for a city",
+      "shows": "A medium-width field for a city, with an address autocomplete value for browsers.",
       "props": {
         "id": "city",
         "label": "City",
@@ -284,6 +290,7 @@
     },
     {
       "name": "Price with a currency prefix",
+      "shows": "A Price field with the euro sign as a fixed prefix inside the frame and a decimal keyboard.",
       "props": {
         "id": "price",
         "label": "Price",
@@ -295,6 +302,7 @@
     },
     {
       "name": "Weight with a unit suffix",
+      "shows": "A Weight field with kg as a fixed suffix inside the frame, plus a hint on rounding.",
       "props": {
         "id": "weight",
         "label": "Weight",
@@ -307,6 +315,7 @@
     },
     {
       "name": "Search with a clear button",
+      "shows": "A search field holding the word chairs with a clear button whose name includes the label.",
       "props": {
         "id": "q",
         "label": "Search",
@@ -318,6 +327,7 @@
     },
     {
       "name": "Read-only with a hint",
+      "shows": "A read-only Plan field showing Free, with a hint pointing to Billing; it can be focused and copied but not edited.",
       "props": {
         "id": "plan",
         "label": "Plan",
@@ -329,6 +339,7 @@
     },
     {
       "name": "Email address",
+      "shows": "An Email address field with the email type and autocomplete, and spell checking turned off.",
       "props": {
         "id": "email-address",
         "label": "Email address",
@@ -340,6 +351,7 @@
     },
     {
       "name": "Number that is not an amount",
+      "shows": "A Membership number field that uses a numeric keyboard but is a text field, because an ID is not an amount; it has a hint.",
       "props": {
         "id": "member",
         "label": "Membership number",
@@ -351,6 +363,7 @@
     },
     {
       "name": "Chat message with a send key",
+      "shows": "A chat message field whose mobile keyboard shows a Send key, with autocomplete turned off.",
       "props": {
         "id": "chat",
         "label": "Message",

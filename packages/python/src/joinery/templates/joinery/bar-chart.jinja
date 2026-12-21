@@ -1,0 +1,14 @@
+{#- BarChart: horizontal bars with the label and the value written beside each bar, so the chart reads as
+    a list without the picture. title names the figure; summary says what to take away. data: [{label,
+    value}] in the order to show; max sets the full bar width; unit follows every value. -#}
+{%- macro BarChart(title, data, summary=none, max=none, unit=none, class_=none) -%}
+{%- if data -%}
+<figure{{ jn_attrs(kwargs, {"class": jn_cx("jn-chart", class_)}) }}><figcaption class="jn-chart__title">{{ title }}</figcaption>
+{%- if summary %}<p class="jn-chart__summary">{{ summary }}</p>{% endif -%}
+<ul class="jn-chart__bars" role="list">
+{%- for row in jn_bar_layout(data, max) -%}
+<li class="jn-chart__row"><span class="jn-chart__label">{{ row.label }}</span><svg class="jn-chart__bar" viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="{{ row.width }}" height="1"></rect></svg><span class="jn-chart__value">{{ (jn_num(row.value) ~ " " ~ unit) if unit else jn_num(row.value) }}</span></li>
+{%- endfor -%}
+</ul></figure>
+{%- endif -%}
+{%- endmacro %}

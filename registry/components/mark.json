@@ -14,6 +14,10 @@
     {
       "part": "jn-mark",
       "role": "A <mark> element with the marker color. In blue it also gets a red left edge."
+    },
+    {
+      "part": "jn-marked",
+      "role": "Set by highlightMatches() (behaviors/highlight-matches.js) on a container whose search matches are painted with the CSS Custom Highlight API, without <mark> elements."
     }
   ],
   "attributes": "jn-mark",
@@ -30,6 +34,12 @@
     "Marker text stays dark in dark mode because the marker stays bright."
   ],
   "rules": [
+    {
+      "text": "Search matches in a list are painted with the CSS Custom Highlight API (highlightMatches): no elements are added, so the text that is read and the rendered DOM stay as they are. Where the API is missing, wrap the matches in Mark.",
+      "sources": [
+        "mdn-custom-highlight"
+      ]
+    },
     {
       "text": "The marker is the plain theme's only accent and means one thing per product.",
       "sources": [
@@ -48,6 +58,7 @@
   "examples": [
     {
       "name": "Finding",
+      "shows": "The two words only shown painted with the marker, the one thing on the screen a reader must not miss.",
       "props": {},
       "text": "only shown",
       "html": "<mark class=\"jn-mark\">only shown</mark>"

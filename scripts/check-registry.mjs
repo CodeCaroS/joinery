@@ -71,7 +71,12 @@ for (const el of elements) {
     // A part marked "hook" is a class for scripts and tests that needs no rule of its own.
     const hooks = new Set(el.anatomy.filter(a => a.hook).map(a => a.part));
     for (const p of parts) if (!new RegExp(`\\.${p}(?![\\w-])`).test(css) && p !== "jn-sr" && !hooks.has(p)) err(el, `anatomy part ${p} has no CSS`);
-    for (const ex of el.examples ?? []) if (!ex.name || typeof ex.html !== "string") err(el, "example needs name and html");
+    for (const ex of el.examples ?? []) {
+      if (!ex.name || typeof ex.html !== "string") err(el, "example needs name and html");
+      // #185: every example says what it shows, so the docs never present a preview without a point.
+      if (typeof ex.shows !== "string" || !/^\S.{10,}\.$/s.test(ex.shows) || /[.!?]\s+[A-Z]/.test(ex.shows)) err(el, `example "${ex.name}" needs "shows": one sentence on what it shows, ending with a period`);
+      if (ex.viewport !== undefined && ex.viewport !== "phone") err(el, `example "${ex.name}": viewport can only be "phone"`);
+    }
     // Behavior is described in Gherkin next to the registry entry and run in React, Vue, Svelte and Jinja.
     const featurePath = `registry/components/${el.id}.feature`;
     if (!exists(featurePath)) err(el, `missing behavior spec ${featurePath}`);
@@ -259,11 +264,14 @@ const shadows = tokens.filter(t => t.group === "shadow");
 if (shadows.length > 2) err(byId.get("elevation"), `${shadows.length} shadow tokens (${shadows.map(t => t.var).join(", ")}); at most two strengths`);
 
 // Each relation is declared on one side only: the reverse is generated.
-const declared = new Set();
+const declared = new Set(), linked = new Set();
 for (const el of elements) for (const r of el.relations ?? []) {
   const inv = relationTypes[r.type]?.inverse;
   if (declared.has(`${r.target}|${inv}|${el.id}`)) err(el, `relation ${r.type} -> ${r.target} is already declared from the other side`);
+  // Any relation back, of whatever type, would show two links between the same pair.
+  else if (linked.has(`${r.target}|${el.id}`)) err(el, `relation ${r.type} -> ${r.target}: ${r.target} already relates to ${el.id}; keep one`);
   declared.add(`${el.id}|${r.type}|${r.target}`);
+  linked.add(`${el.id}|${r.target}`);
 }
 
 // Every CSS file belongs to an element, and every token is used somewhere.

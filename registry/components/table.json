@@ -178,6 +178,7 @@
   "examples": [
     {
       "name": "Files, sorted by size",
+      "shows": "A Files table sorted by size, with a caption, header cells that sort when pressed, and numbers right-aligned in tabular figures.",
       "props": {
         "id": "files",
         "caption": "Files",
@@ -232,6 +233,7 @@
     },
     {
       "name": "Without sorting",
+      "shows": "A Prices per month table without sorting, so the headers are plain text and nothing is pressable.",
       "props": {
         "id": "prices",
         "caption": "Prices per month",
@@ -268,6 +270,8 @@
     },
     {
       "name": "Compact, rows as cards on a phone",
+      "shows": "Compact rows on a phone: below 40rem each row becomes a card with the column names beside the values; the Price header stays above them as a sort button, the other headers are hidden for the eye.",
+      "viewport": "phone",
       "props": {
         "id": "plans",
         "caption": "Plans per month",
@@ -281,7 +285,8 @@
           {
             "key": "price",
             "label": "Price (€)",
-            "numeric": true
+            "numeric": true,
+            "sortable": true
           },
           {
             "key": "videos",
@@ -308,7 +313,7 @@
           }
         ]
       },
-      "html": "<div class=\"jn-table jn-table--compact jn-table--stack\" role=\"region\" aria-labelledby=\"plans-caption\" tabindex=\"0\"><table class=\"jn-table__table\" id=\"plans\" role=\"table\"><caption class=\"jn-table__caption\" id=\"plans-caption\">Plans per month</caption><thead role=\"rowgroup\"><tr role=\"row\"><th scope=\"col\" role=\"columnheader\" class=\"jn-table__head\">Plan</th><th scope=\"col\" role=\"columnheader\" class=\"jn-table__head jn-table__head--numeric\">Price (€)</th><th scope=\"col\" role=\"columnheader\" class=\"jn-table__head jn-table__head--numeric\">Videos</th><th scope=\"col\" role=\"columnheader\" class=\"jn-table__head\">Folders</th></tr></thead><tbody role=\"rowgroup\"><tr role=\"row\"><th scope=\"row\" role=\"rowheader\" class=\"jn-table__cell jn-table__cell--row\">Free</th><td role=\"cell\" data-label=\"Price (€)\" class=\"jn-table__cell jn-table__cell--numeric\">0</td><td role=\"cell\" data-label=\"Videos\" class=\"jn-table__cell jn-table__cell--numeric\">500</td><td role=\"cell\" data-label=\"Folders\" class=\"jn-table__cell\">By hand</td></tr><tr role=\"row\"><th scope=\"row\" role=\"rowheader\" class=\"jn-table__cell jn-table__cell--row\">Archive</th><td role=\"cell\" data-label=\"Price (€)\" class=\"jn-table__cell jn-table__cell--numeric\">4</td><td role=\"cell\" data-label=\"Videos\" class=\"jn-table__cell jn-table__cell--numeric\">20000</td><td role=\"cell\" data-label=\"Folders\" class=\"jn-table__cell\">Suggested</td></tr></tbody></table></div>"
+      "html": "<div class=\"jn-table jn-table--compact jn-table--stack\" role=\"region\" aria-labelledby=\"plans-caption\" tabindex=\"0\"><table class=\"jn-table__table\" id=\"plans\" role=\"table\"><caption class=\"jn-table__caption\" id=\"plans-caption\">Plans per month</caption><thead role=\"rowgroup\"><tr role=\"row\"><th scope=\"col\" role=\"columnheader\" class=\"jn-table__head\">Plan</th><th scope=\"col\" role=\"columnheader\" class=\"jn-table__head jn-table__head--numeric\"><button type=\"button\" class=\"jn-table__sort\" data-key=\"price\">Price (€)<span class=\"jn-table__arrow\" aria-hidden=\"true\"></span></button></th><th scope=\"col\" role=\"columnheader\" class=\"jn-table__head jn-table__head--numeric\">Videos</th><th scope=\"col\" role=\"columnheader\" class=\"jn-table__head\">Folders</th></tr></thead><tbody role=\"rowgroup\"><tr role=\"row\"><th scope=\"row\" role=\"rowheader\" class=\"jn-table__cell jn-table__cell--row\">Free</th><td role=\"cell\" data-label=\"Price (€)\" class=\"jn-table__cell jn-table__cell--numeric\">0</td><td role=\"cell\" data-label=\"Videos\" class=\"jn-table__cell jn-table__cell--numeric\">500</td><td role=\"cell\" data-label=\"Folders\" class=\"jn-table__cell\">By hand</td></tr><tr role=\"row\"><th scope=\"row\" role=\"rowheader\" class=\"jn-table__cell jn-table__cell--row\">Archive</th><td role=\"cell\" data-label=\"Price (€)\" class=\"jn-table__cell jn-table__cell--numeric\">4</td><td role=\"cell\" data-label=\"Videos\" class=\"jn-table__cell jn-table__cell--numeric\">20000</td><td role=\"cell\" data-label=\"Folders\" class=\"jn-table__cell\">Suggested</td></tr></tbody></table></div>"
     }
   ]
 }

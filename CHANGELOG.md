@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.46.0
+
+Separator, keyboard shortcuts in text, a toolbar of toggles, three small charts, OKLCH lightness steps and clearer docs examples (closes #25, #118, #176, #177, #178, #185).
+
+Breaking, and how to move:
+
+- Every registry example needs `shows`: one sentence on what it demonstrates. check-registry fails without it; all 128 examples have one.
+
+- Separator: a thin line between groups, decorative by default (`role="none"`), a real `role="separator"` with `decorative={false}`, upright with `vertical`.
+- Kbd: a shortcut in running text, written with Mod and shown per platform (⌘K or Ctrl+K), the signs hidden from screen readers, which hear the keys in words (`speakShortcut()` in `behaviors/shortcut.js`, `jn_speak_shortcut` in Jinja).
+- ToggleGroup: a toolbar (`role="toolbar"`) of toggle buttons that are each on or off, one Tab stop, arrow keys inside, `{ separator: true }` between groups. One choice of several stays a SegmentedControl.
+- BarChart, LineChart, Sparkline: one series each in the accent, drawn with SVG attributes (no style attributes, so a strict CSP holds). Bars start at zero with labels and values written beside them; the line chart has a required summary, its range at the edges and the values in a table behind "Show data"; the sparkline is word-sized with its trend in words.
+- Color: the two token tiers are written down (theme files hold the values, `--jn-color-*` is what components use), and a test keeps every theme's neutrals a scale in OKLCH lightness, paper to ink.
+- Mark: `highlightMatches(container, query)` in `behaviors/highlight-matches.js` paints search matches with the CSS Custom Highlight API, without adding elements.
+- Docs: each example says what it shows under its heading, the code waits behind "Show code", phone layouts (Table rows as cards, BottomBar) are previewed at phone width (`viewport: "phone"`), and the stacked Table example now sorts.
+
 ## 0.45.0
 
 Toasts above the bottom bar, type and color budgets, a landing page pattern and table density (closes #128, #137, #150, #151, #152).

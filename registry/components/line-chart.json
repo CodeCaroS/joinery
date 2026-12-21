@@ -1,0 +1,218 @@
+{
+  "id": "line-chart",
+  "kind": "component",
+  "name": "LineChart",
+  "status": "stable",
+  "state": "none",
+  "summary": "One line over time, with its range and its first and last label written at the edges, a summary in words, and the values in a table behind \"Show data\".",
+  "whenToUse": "Showing how one measure changed over time: saves per week, minutes watched per day.",
+  "whenNotToUse": "Comparing categories (BarChart), two or three numbers (say them in a sentence or StatTiles), or several lines at once (not covered yet: each line would need its own direct label).",
+  "css": [
+    "components/chart.css",
+    "components/line-chart.css"
+  ],
+  "anatomy": [
+    {
+      "part": "jn-chart",
+      "role": "<figure> around the chart; its <figcaption> is the title."
+    },
+    {
+      "part": "jn-chart--line",
+      "role": "The line chart layout."
+    },
+    {
+      "part": "jn-chart__title",
+      "role": "<figcaption>: what is measured, with its unit."
+    },
+    {
+      "part": "jn-chart__summary",
+      "role": "Required: what the line shows, in one sentence (\"Saves doubled in March\")."
+    },
+    {
+      "part": "jn-chart__plot",
+      "role": "The picture, aria-hidden: the SVG line with the highest and lowest value on the side and the first and last label below."
+    },
+    {
+      "part": "jn-chart__top",
+      "role": "The top of the range."
+    },
+    {
+      "part": "jn-chart__bottom",
+      "role": "The bottom of the range."
+    },
+    {
+      "part": "jn-chart__svg",
+      "role": "The drawing box; it stretches to the width, the line keeps its stroke width."
+    },
+    {
+      "part": "jn-chart__line",
+      "role": "<polyline> in the accent, 2px."
+    },
+    {
+      "part": "jn-chart__start",
+      "role": "The first label (the earliest point)."
+    },
+    {
+      "part": "jn-chart__end",
+      "role": "The last label."
+    },
+    {
+      "part": "jn-chart__data",
+      "role": "<details> with the values as a table: closed by default, open for anyone who wants the numbers."
+    },
+    {
+      "part": "jn-chart__table",
+      "role": "Two columns: label (row header) and value."
+    }
+  ],
+  "attributes": "jn-chart",
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "description": "What is measured, with the unit if there is one."
+    },
+    {
+      "name": "summary",
+      "type": "string",
+      "description": "What the line shows. Required: screen readers get the summary and the table, not the picture."
+    },
+    {
+      "name": "points",
+      "type": "{ label, value }[]",
+      "description": "The points in time order."
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "description": "Bottom of the range; the lowest value when left out. Set 0 when the distance from zero matters."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "description": "Top of the range; the highest value when left out."
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "description": "Written after the values in the range and the table."
+    },
+    {
+      "name": "labelHeader",
+      "type": "string",
+      "default": "\"When\"",
+      "description": "Header of the label column in the table."
+    },
+    {
+      "name": "valueHeader",
+      "type": "string",
+      "default": "\"Value\"",
+      "description": "Header of the value column."
+    },
+    {
+      "name": "dataLabel",
+      "type": "string",
+      "default": "\"Show data\"",
+      "description": "The text that opens the table."
+    }
+  ],
+  "states": [
+    "data hidden",
+    "data shown"
+  ],
+  "a11y": [
+    "The picture is aria-hidden; the title, the summary and the table say everything it shows (WCAG 1.1.1, the complex-image approach).",
+    "The table is a real table with row and column headers, behind a native <details> that works by keyboard.",
+    "One line in the accent, its range written as text: no meaning in color (WCAG 1.4.1), and the line keeps 3:1 against the paper.",
+    "In forced colors the line is drawn in CanvasText."
+  ],
+  "rules": [
+    {
+      "text": "A complex image gets a short description and the full data as text or a table.",
+      "sources": [
+        "wai-complex-images"
+      ]
+    },
+    {
+      "text": "Every chart has a title and a text summary of the main message, and the data is available as a table.",
+      "sources": [
+        "gss-charts-checklist"
+      ]
+    },
+    {
+      "text": "A line chart need not start at zero when the change is the point; the range is written on the chart.",
+      "sources": [
+        "ons-axes"
+      ]
+    },
+    {
+      "text": "One message per chart: one line here, labeled by the title, so it needs no legend.",
+      "sources": [
+        "gss-charts"
+      ]
+    },
+    {
+      "text": "The line keeps its width however the box stretches.",
+      "sources": [
+        "mdn-vector-effect"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "pairs-with",
+      "target": "sparkline",
+      "note": "The same line without axes, word-sized, beside a number."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Saves per week",
+      "shows": "A line of videos saved per week with its range and first and last labels written at the edges, a summary in words, and the values in a table behind Show data.",
+      "props": {
+        "title": "Videos saved per week",
+        "summary": "Saving doubled over six weeks, from 12 to 26 a week.",
+        "unit": "videos",
+        "labelHeader": "Week",
+        "valueHeader": "Saved",
+        "points": [
+          {
+            "label": "1 Nov",
+            "value": 12
+          },
+          {
+            "label": "8 Nov",
+            "value": 15
+          },
+          {
+            "label": "15 Nov",
+            "value": 14
+          },
+          {
+            "label": "22 Nov",
+            "value": 19
+          },
+          {
+            "label": "29 Nov",
+            "value": 23
+          },
+          {
+            "label": "6 Dec",
+            "value": 26
+          }
+        ]
+      },
+      "html": "<figure class=\"jn-chart jn-chart--line\"><figcaption class=\"jn-chart__title\">Videos saved per week</figcaption><p class=\"jn-chart__summary\">Saving doubled over six weeks, from 12 to 26 a week.</p><div class=\"jn-chart__plot\" aria-hidden=\"true\"><span class=\"jn-chart__top\">26 videos</span><svg class=\"jn-chart__svg\" viewBox=\"0 0 100 40\" preserveAspectRatio=\"none\" focusable=\"false\"><polyline class=\"jn-chart__line\" points=\"0,40 20,31.4286 40,34.2857 60,20 80,8.5714 100,0\"></polyline></svg><span class=\"jn-chart__bottom\">12 videos</span><span class=\"jn-chart__start\">1 Nov</span><span class=\"jn-chart__end\">6 Dec</span></div><details class=\"jn-chart__data\"><summary>Show data</summary><table class=\"jn-chart__table\"><thead><tr><th scope=\"col\">Week</th><th scope=\"col\">Saved</th></tr></thead><tbody><tr><th scope=\"row\">1 Nov</th><td>12 videos</td></tr><tr><th scope=\"row\">8 Nov</th><td>15 videos</td></tr><tr><th scope=\"row\">15 Nov</th><td>14 videos</td></tr><tr><th scope=\"row\">22 Nov</th><td>19 videos</td></tr><tr><th scope=\"row\">29 Nov</th><td>23 videos</td></tr><tr><th scope=\"row\">6 Dec</th><td>26 videos</td></tr></tbody></table></details></figure>"
+    }
+  ],
+  "interaction": {
+    "default": "the line with its range; \"Show data\" below it, closed",
+    "hover": "n/a: the browser's own open and closed marker and the pointer cursor show it can be pressed",
+    "focus": "the shared focus ring on \"Show data\"",
+    "active": "n/a: details opens at once",
+    "disabled": "n/a: the data is always available",
+    "loading": "n/a: draw the chart once the data is there, with a Skeleton before",
+    "error": "n/a: show a StatusMessage instead of an empty chart",
+    "success": "n/a: nothing is submitted"
+  }
+}

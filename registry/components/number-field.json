@@ -187,6 +187,7 @@
   "examples": [
     {
       "name": "Guests",
+      "shows": "A Guests field between minus and plus buttons, set to 2 and limited to 1 to 12, in a narrow frame.",
       "props": {
         "id": "guests",
         "label": "Guests",
@@ -199,6 +200,7 @@
     },
     {
       "name": "Weight with a unit and a hint",
+      "shows": "A Weight field in steps of 0.5 with the unit kg inside the frame and a hint below.",
       "props": {
         "id": "weight",
         "label": "Weight",
@@ -212,6 +214,7 @@
     },
     {
       "name": "Empty with an error",
+      "shows": "An empty Duration field with minutes as its unit, limits of 5 to 240 and an error message linked to the input.",
       "props": {
         "id": "minutes",
         "label": "Duration",

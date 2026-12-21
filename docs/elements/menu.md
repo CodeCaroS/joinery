@@ -220,6 +220,7 @@ Feature: Menu
 - contains [Button](button.md): The trigger is a Button with popovertarget.
 - is an alternative to [Select](select.md): Select picks a value that stays shown; Menu runs an action and closes.
 - is an alternative to [CommandMenu](command-menu.md): CommandMenu searches many commands; Menu lists a few for one thing.
+- pairs with [Separator](separator.md): Menu draws its own group separators; this is for groups outside a menu.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`, `--jn-color-error`, `--jn-color-edge`, `--jn-color-raised`, `--jn-color-accent`, `--jn-color-quiet`, `--jn-color-line`
 - uses foundation [Focus](focus.md) via `--jn-focus-width`

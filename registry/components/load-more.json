@@ -118,6 +118,7 @@
   "examples": [
     {
       "name": "20 of 134",
+      "shows": "A status line, Showing 20 of 134, and a button for the next 20.",
       "props": {
         "shown": 20,
         "total": 134
@@ -126,6 +127,7 @@
     },
     {
       "name": "All shown",
+      "shows": "When everything is shown the line reads All 134 shown and the button is gone.",
       "props": {
         "shown": 134,
         "total": 134
@@ -134,6 +136,7 @@
     },
     {
       "name": "Cursor, total unknown, loading",
+      "shows": "A list with no known total: the status says Showing 40 and the button is marked busy while the next batch loads.",
       "props": {
         "shown": 40,
         "loading": true

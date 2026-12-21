@@ -1,0 +1,6 @@
+{#- Kbd: a keyboard shortcut in running text. shortcut is written with Mod; apple picks the Mac signs
+    (the server cannot see the platform). The signs are hidden from screen readers, which hear the keys
+    in words. -#}
+{%- macro Kbd(shortcut, apple=false, class_=none) -%}
+<kbd{{ jn_attrs(kwargs, {"class": jn_cx("jn-kbd", class_)}) }}><span aria-hidden="true">{{ jn_format_shortcut(shortcut, apple) }}</span><span class="jn-sr">{{ jn_speak_shortcut(shortcut, apple) }}</span></kbd>
+{%- endmacro %}

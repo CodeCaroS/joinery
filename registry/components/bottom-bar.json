@@ -110,6 +110,8 @@
   "examples": [
     {
       "name": "Four destinations",
+      "shows": "Four destinations in a bar along the bottom of a narrow window, each with a visible label and the current one marked.",
+      "viewport": "phone",
       "props": {
         "label": "Main",
         "items": [

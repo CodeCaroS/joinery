@@ -1,0 +1,102 @@
+{
+  "id": "kbd",
+  "kind": "component",
+  "name": "Kbd",
+  "status": "stable",
+  "state": "none",
+  "summary": "A keyboard shortcut in running text, shown with the platform's signs (⌘K on a Mac, Ctrl+K elsewhere) and read out in words.",
+  "whenToUse": "Help text, empty states and onboarding that name a shortcut: \"Press Ctrl+K to search\".",
+  "whenNotToUse": "Next to the control the shortcut triggers: Menu, CommandMenu and Tooltip show the hint themselves and announce it through aria-keyshortcuts. Not as the only way to an action.",
+  "css": [
+    "keyboard.css"
+  ],
+  "anatomy": [
+    {
+      "part": "jn-kbd",
+      "role": "<kbd> holding the shortcut twice: the signs for the eye (aria-hidden) and the keys in words for screen readers."
+    },
+    {
+      "part": "jn-sr",
+      "role": "The keys in words, e.g. \"Command Shift K\"."
+    }
+  ],
+  "attributes": "jn-kbd",
+  "props": [
+    {
+      "name": "shortcut",
+      "type": "string",
+      "description": "Written with Mod (Command on Apple platforms, Ctrl elsewhere), Ctrl, Alt, Shift and a key: \"Mod+Shift+K\"."
+    },
+    {
+      "name": "apple",
+      "type": "boolean",
+      "default": "detected (Jinja: false)",
+      "description": "Format for Apple platforms. Detected in the browser when left out; pass it when the page is rendered on a server, which cannot see the platform, or the text changes on hydration."
+    }
+  ],
+  "states": [
+    "apple",
+    "other platforms"
+  ],
+  "a11y": [
+    "The signs ⌘ ⌥ ⇧ are hidden from screen readers, which read them badly or not at all; the hidden text says the keys in words.",
+    "<kbd> marks the text as keyboard input."
+  ],
+  "rules": [
+    {
+      "text": "<kbd> marks keyboard input.",
+      "sources": [
+        "mdn-kbd"
+      ]
+    },
+    {
+      "text": "One <kbd> holds the whole shortcut, with the keys in words beside the signs; nesting one <kbd> per key, as HTML allows, would split what is read. joinery's own choice.",
+      "sources": []
+    },
+    {
+      "text": "On a Mac, shortcuts are written with the signs ⌘ ⌥ ⌃ ⇧, elsewhere with the names Ctrl, Alt and Shift joined by +.",
+      "sources": [
+        "apple-keyboard-symbols",
+        "primer-keybinding-hint"
+      ]
+    },
+    {
+      "text": "A shortcut is an extra, never the only way to an action.",
+      "sources": [
+        "nng-accelerators"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "pairs-with",
+      "target": "tooltip",
+      "note": "Tooltip shows the same signs next to its trigger."
+    },
+    {
+      "type": "pairs-with",
+      "target": "command-menu",
+      "note": "\"Press Ctrl+K\" in an empty state points to the command menu."
+    }
+  ],
+  "examples": [
+    {
+      "name": "On a Mac",
+      "shows": "The shortcut Mod+K on a Mac, drawn as the command sign and K and read out as Command K.",
+      "props": {
+        "shortcut": "Mod+K",
+        "apple": true
+      },
+      "html": "<kbd class=\"jn-kbd\"><span aria-hidden=\"true\">⌘K</span><span class=\"jn-sr\">Command K</span></kbd>"
+    },
+    {
+      "name": "Elsewhere",
+      "shows": "The shortcut Mod+Shift+K outside Apple systems, shown as Ctrl+Shift+K and read as Control Shift K.",
+      "props": {
+        "shortcut": "Mod+Shift+K",
+        "apple": false
+      },
+      "html": "<kbd class=\"jn-kbd\"><span aria-hidden=\"true\">Ctrl+Shift+K</span><span class=\"jn-sr\">Control Shift K</span></kbd>"
+    }
+  ]
+}

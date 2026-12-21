@@ -189,6 +189,7 @@
   "examples": [
     {
       "name": "One month of a habit",
+      "shows": "March of a reading habit, one week per column; each day is a button named with its date and level, shown as a dot that grows.",
       "props": {
         "year": 2026,
         "label": "Reading",

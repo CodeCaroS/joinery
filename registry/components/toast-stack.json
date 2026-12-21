@@ -103,6 +103,7 @@
   "examples": [
     {
       "name": "Two confirmations",
+      "shows": "Two confirmations, Saved and Copied, shown together, each with its own countdown.",
       "props": {
         "toasts": [
           {
@@ -119,6 +120,7 @@
     },
     {
       "name": "Four, one waiting",
+      "shows": "Four messages where only three show at once and the fourth waits until one disappears.",
       "props": {
         "toasts": [
           {

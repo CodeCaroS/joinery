@@ -99,6 +99,8 @@ Feature: StatTile
 ## Relations
 
 - is constrained by [Anti-patterns](anti-patterns.md): No box: tiles are set apart by space; the flag is a line under the tile.
+- pairs with [BarChart](bar-chart.md): A StatTile states the total; the chart shows how it splits.
+- pairs with [Sparkline](sparkline.md): The trend beside the figure.
 - pairs with [Mark](mark.md): A flagged tile uses the marker color as its bottom edge: the same meaning as Mark, so never flag a tile and mark text on the same screen for different reasons.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-marker`

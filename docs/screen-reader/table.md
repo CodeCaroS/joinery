@@ -87,6 +87,8 @@ Read from start to end with Guidepup's virtual screen reader, in React, Vue, Sve
 1. row, Plan Price (€) Videos Folders
 1. columnheader, Plan
 1. columnheader, Price (€)
+1. button, Price (€)
+1. end of columnheader, Price (€)
 1. columnheader, Videos
 1. columnheader, Folders
 1. end of row, Plan Price (€) Videos Folders

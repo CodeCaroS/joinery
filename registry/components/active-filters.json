@@ -107,6 +107,7 @@
   "examples": [
     {
       "name": "Two filters",
+      "shows": "Two applied filters, CSS and Not read, each as a chip with its own remove button; look for the Clear filters action beside them.",
       "props": {
         "id": "active",
         "items": [

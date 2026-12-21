@@ -116,6 +116,7 @@
   "examples": [
     {
       "name": "Delete all",
+      "shows": "A danger button, Delete all, that fires only after being held for 1.5 seconds; a fill shows the time left and letting go early cancels.",
       "props": {
         "duration": 1500
       },

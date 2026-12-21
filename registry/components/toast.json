@@ -96,6 +96,7 @@
   "examples": [
     {
       "name": "Closed (as rendered on the server)",
+      "shows": "A Link copied message that needs no answer, shown closed with a four-second duration; when it appears it is announced and fades away by itself.",
       "props": {
         "message": "Link copied"
       },

@@ -104,6 +104,7 @@
   "examples": [
     {
       "name": "With a result line",
+      "shows": "The bar for search, filters and sort, here with only the result line 24 of 130 videos, which is announced politely when it changes.",
       "props": {
         "result": "24 of 130 videos"
       },

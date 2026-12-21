@@ -361,6 +361,13 @@
       ],
       "rules": [
         {
+          "text": "Two tiers: the theme files hold the base values, the --jn-color-* names are what components use, so a theme changes values without touching a component. The neutrals form a scale in OKLCH lightness (paper, soft, line, quiet, ink, each further from the paper than the one before, checked in tests/lightness.test.js), and createTheme derives its colors in OKLCH, where equal steps look equal.",
+          "sources": [
+            "w3c-design-tokens",
+            "oklch-evil-martians"
+          ]
+        },
+        {
           "text": "One accent, and it means one thing. In plain it is the yellow marker; nothing else is yellow.",
           "sources": [
             "unsaid-ui",
@@ -1848,6 +1855,7 @@
       "examples": [
         {
           "name": "Two filters",
+          "shows": "Two applied filters, CSS and Not read, each as a chip with its own remove button; look for the Clear filters action beside them.",
           "props": {
             "id": "active",
             "items": [
@@ -1985,6 +1993,7 @@
       "examples": [
         {
           "name": "Running, named only",
+          "shows": "A running glyph with no visible text; its shape alone signals the state, and the name Running is only read out.",
           "props": {
             "state": "running"
           },
@@ -1992,6 +2001,7 @@
         },
         {
           "name": "Done with a label",
+          "shows": "A done glyph with the visible label Transcribed beside it, so the state shows as a shape and as a word.",
           "props": {
             "state": "ok",
             "label": "Transcribed"
@@ -2000,6 +2010,7 @@
         },
         {
           "name": "Failed in German",
+          "shows": "A failed glyph whose spoken name is set to German, so the screen reader says Fehlgeschlagen instead of the English default.",
           "props": {
             "state": "failed",
             "names": {
@@ -2186,6 +2197,7 @@
       "examples": [
         {
           "name": "Three destinations",
+          "shows": "A header with the app name and three destinations; the current page is marked, and the skip link appears only when a keyboard reaches it.",
           "props": {
             "title": "unsaid",
             "items": [
@@ -2208,6 +2220,7 @@
         },
         {
           "name": "Name only, no skip link",
+          "shows": "A minimal header with only the name linking home: no navigation and, with the skip link turned off, nothing hidden before it.",
           "props": {
             "title": "joinery",
             "skipTo": null
@@ -2313,6 +2326,7 @@
       "examples": [
         {
           "name": "Five editors, three shown",
+          "shows": "Five editors reduced to three avatars followed by +2; the group is named Editors and each person is still listed by name for screen readers.",
           "props": {
             "label": "Editors",
             "people": [
@@ -2449,6 +2463,7 @@
       "examples": [
         {
           "name": "Initials, no picture",
+          "shows": "With no picture, the avatar falls back to a round badge with the initials AL, and the full name is read out.",
           "props": {
             "name": "Ada Lovelace"
           },
@@ -2456,6 +2471,7 @@
         },
         {
           "name": "Picture, small, next to the name",
+          "shows": "A small avatar with a picture, set beside the person's name, so it is hidden from screen readers; initials show until the image loads.",
           "props": {
             "name": "Grace Hopper",
             "src": "/people/grace.jpg",
@@ -2591,6 +2607,7 @@
       "examples": [
         {
           "name": "Count",
+          "shows": "A small round count of 3 inside another element; screen readers hear 3 unread rather than the bare number.",
           "props": {
             "count": 3,
             "label": "unread"
@@ -2599,6 +2616,7 @@
         },
         {
           "name": "Capped",
+          "shows": "A count of 250 reads 99+ on screen, while the full 250 unread is read out.",
           "props": {
             "count": 250,
             "label": "unread"
@@ -2607,6 +2625,7 @@
         },
         {
           "name": "Dot",
+          "shows": "A dot without a number for something new; look for the plain dot, with the word new available only to screen readers.",
           "props": {
             "dot": true,
             "label": "new"
@@ -2624,6 +2643,179 @@
         "radius-s",
         "size-dot",
         "radius-round"
+      ]
+    },
+    {
+      "id": "bar-chart",
+      "kind": "component",
+      "name": "BarChart",
+      "status": "stable",
+      "state": "none",
+      "summary": "Horizontal bars from zero, with the label and the value written beside each bar, so the chart reads as a list without the picture.",
+      "whenToUse": "Comparing amounts between a few categories: videos per folder, time per project. Long labels fit, since the bars run sideways.",
+      "whenNotToUse": "Change over time (LineChart), parts of a whole with two or three parts (say it in a sentence), or more than about 12 bars (a Table with sorting).",
+      "css": [
+        "components/chart.css",
+        "components/bar-chart.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-chart",
+          "role": "<figure> around the chart; its <figcaption> is the title."
+        },
+        {
+          "part": "jn-chart__title",
+          "role": "<figcaption>: what is measured, with its unit (\"Videos per folder\")."
+        },
+        {
+          "part": "jn-chart__summary",
+          "role": "What to take away, in one sentence. Optional here, as every value is written out."
+        },
+        {
+          "part": "jn-chart__bars",
+          "role": "<ul role=list>: one row per bar; labels, bars and values line up in three columns."
+        },
+        {
+          "part": "jn-chart__row",
+          "role": "<li>: label, bar and value of one category."
+        },
+        {
+          "part": "jn-chart__label",
+          "role": "The category, written beside its bar (no legend)."
+        },
+        {
+          "part": "jn-chart__bar",
+          "role": "An SVG bar, aria-hidden: its width is the value as a share of max, from zero."
+        },
+        {
+          "part": "jn-chart__value",
+          "role": "The value as text, with the unit."
+        }
+      ],
+      "attributes": "jn-chart",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "description": "What is measured, with the unit if there is one."
+        },
+        {
+          "name": "summary",
+          "type": "string",
+          "description": "The one thing to take away."
+        },
+        {
+          "name": "data",
+          "type": "{ label, value }[]",
+          "description": "The bars in the order to show; sort them when ranking is the point. Values are shown as given, so format them first; negative values draw as empty bars."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "description": "The value of a full bar. The largest value when left out; set it to compare several charts on one scale."
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "description": "Written after every value: \"videos\"."
+        }
+      ],
+      "states": [
+        "with summary",
+        "on a common scale (max)"
+      ],
+      "a11y": [
+        "Every value is text beside its bar, so the chart is a list of \"label value\" pairs for screen readers and nothing is lost when the picture is hidden (aria-hidden SVG).",
+        "No legend and no meaning in color: one series, labels and values written out (WCAG 1.4.1).",
+        "role=list keeps the list in Safari, which drops it from lists without bullets.",
+        "In forced colors the bars are drawn in CanvasText."
+      ],
+      "rules": [
+        {
+          "text": "Bars start at zero; a cut axis makes small differences look large.",
+          "sources": [
+            "ons-axes",
+            "gss-charts"
+          ]
+        },
+        {
+          "text": "Horizontal bars fit long category labels, written beside the bars instead of in a legend.",
+          "sources": [
+            "gss-charts",
+            "gss-charts-checklist"
+          ]
+        },
+        {
+          "text": "A chart has a title that says what is measured, and its information is available as text.",
+          "sources": [
+            "gss-charts-checklist",
+            "wai-complex-images"
+          ]
+        },
+        {
+          "text": "Not color alone: one series, labeled directly.",
+          "sources": [
+            "wcag-use-of-color",
+            "gss-charts-checklist"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "alternative-to",
+          "target": "line-chart",
+          "note": "LineChart shows change over time; BarChart compares categories."
+        },
+        {
+          "type": "alternative-to",
+          "target": "table",
+          "note": "Many categories, or values people look up exactly: a sortable Table."
+        },
+        {
+          "type": "pairs-with",
+          "target": "stat-tile",
+          "note": "A StatTile states the total; the chart shows how it splits."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Videos per folder",
+          "shows": "Horizontal bars from zero with each folder name and value written beside its bar, so the chart reads as a list even without the picture.",
+          "props": {
+            "title": "Videos per folder",
+            "summary": "Recipes holds almost half of all saved videos.",
+            "unit": "videos",
+            "data": [
+              {
+                "label": "Recipes",
+                "value": 120
+              },
+              {
+                "label": "Woodworking",
+                "value": 64
+              },
+              {
+                "label": "Travel",
+                "value": 38
+              },
+              {
+                "label": "Unsorted",
+                "value": 30
+              }
+            ]
+          },
+          "html": "<figure class=\"jn-chart\"><figcaption class=\"jn-chart__title\">Videos per folder</figcaption><p class=\"jn-chart__summary\">Recipes holds almost half of all saved videos.</p><ul class=\"jn-chart__bars\" role=\"list\"><li class=\"jn-chart__row\"><span class=\"jn-chart__label\">Recipes</span><svg class=\"jn-chart__bar\" viewBox=\"0 0 100 1\" preserveAspectRatio=\"none\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"100\" height=\"1\"></rect></svg><span class=\"jn-chart__value\">120 videos</span></li><li class=\"jn-chart__row\"><span class=\"jn-chart__label\">Woodworking</span><svg class=\"jn-chart__bar\" viewBox=\"0 0 100 1\" preserveAspectRatio=\"none\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"53.3333\" height=\"1\"></rect></svg><span class=\"jn-chart__value\">64 videos</span></li><li class=\"jn-chart__row\"><span class=\"jn-chart__label\">Travel</span><svg class=\"jn-chart__bar\" viewBox=\"0 0 100 1\" preserveAspectRatio=\"none\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"31.6667\" height=\"1\"></rect></svg><span class=\"jn-chart__value\">38 videos</span></li><li class=\"jn-chart__row\"><span class=\"jn-chart__label\">Unsorted</span><svg class=\"jn-chart__bar\" viewBox=\"0 0 100 1\" preserveAspectRatio=\"none\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"25\" height=\"1\"></rect></svg><span class=\"jn-chart__value\">30 videos</span></li></ul></figure>"
+        }
+      ],
+      "file": "registry/components/bar-chart.json",
+      "tokens": [
+        "space-2",
+        "weight-bold",
+        "text-s",
+        "color-quiet",
+        "space-1",
+        "space-3",
+        "color-accent"
       ]
     },
     {
@@ -2738,6 +2930,8 @@
       "examples": [
         {
           "name": "Four destinations",
+          "shows": "Four destinations in a bar along the bottom of a narrow window, each with a visible label and the current one marked.",
+          "viewport": "phone",
           "props": {
             "label": "Main",
             "items": [
@@ -2950,6 +3144,7 @@
       "examples": [
         {
           "name": "Closed (as rendered on the server)",
+          "shows": "A sheet that slides up from the bottom edge with a grabber and a close button; it is shown closed as the server renders it, and opens from a trigger.",
           "props": {
             "id": "share",
             "title": "Share video"
@@ -3097,6 +3292,7 @@
       "examples": [
         {
           "name": "Three levels",
+          "shows": "A three-level path from Home through Components to the current page; the first two are links, the last one is plain text.",
           "props": {
             "items": [
               {
@@ -3256,12 +3452,14 @@
       "examples": [
         {
           "name": "Primary",
+          "shows": "The primary button, the single strongest action on a screen, with a text label.",
           "props": {},
           "text": "Save changes",
           "html": "<button type=\"button\" class=\"jn-button jn-button--primary\"><span class=\"jn-button__label\">Save changes</span></button>"
         },
         {
           "name": "Secondary while loading",
+          "shows": "A secondary button while loading: it stays the same size and is marked busy, so the layout does not jump.",
           "props": {
             "variant": "secondary",
             "loading": true
@@ -3271,6 +3469,7 @@
         },
         {
           "name": "Disabled with a reason",
+          "shows": "A disabled Publish button that stays focusable and points to a reason text, so keyboard users can find out why it is off.",
           "props": {
             "disabled": true,
             "aria-describedby": "publish-why"
@@ -3280,6 +3479,7 @@
         },
         {
           "name": "Small, in a dense row",
+          "shows": "A small secondary Retry button for use inside a dense row, where a full-size button would crowd the content.",
           "props": {
             "variant": "secondary",
             "size": "small"
@@ -3531,6 +3731,7 @@
       "examples": [
         {
           "name": "A month with entries",
+          "shows": "One month with March 12 chosen, today ringed, three days with a dot for entries, and March 28 faded and struck through as unavailable.",
           "props": {
             "value": "2026-03-12",
             "today": "2026-03-13",
@@ -3547,6 +3748,7 @@
         },
         {
           "name": "Limited to one month, Sunday first",
+          "shows": "April limited to its own days and starting the week on Sunday; days outside the range cannot be chosen and the nav buttons stop at the limits.",
           "props": {
             "month": "2026-04",
             "today": "2026-04-03",
@@ -3769,6 +3971,7 @@
       "examples": [
         {
           "name": "Video with picture",
+          "shows": "A video card with a picture, its duration, a title and a meta line; the title link makes the whole card one target.",
           "props": {
             "id": "v42",
             "title": "Why CSS has no parent selector",
@@ -3783,6 +3986,7 @@
         },
         {
           "name": "No preview, portrait",
+          "shows": "A portrait card for a video with no preview: a No preview placeholder fills the picture area, so the card keeps its shape.",
           "props": {
             "id": "v43",
             "title": "Five shortcuts for faster Git",
@@ -3931,6 +4135,7 @@
       "examples": [
         {
           "name": "Consent, unchecked",
+          "shows": "An unchecked consent box with its label beside it and a hint below; nothing is pre-ticked for the newsletter.",
           "props": {
             "id": "news",
             "label": "Send me the monthly joinery newsletter by e-mail",
@@ -3940,6 +4145,7 @@
         },
         {
           "name": "Checked with an error",
+          "shows": "A checked box that carries an error message, marked invalid and linked to the text, so the problem is read with the field.",
           "props": {
             "id": "terms",
             "label": "I have read the terms",
@@ -4151,6 +4357,7 @@
       "examples": [
         {
           "name": "HTML snippet",
+          "shows": "A short HTML snippet in one box, with its name and a Copy button in the bar on top and the code highlighted by language.",
           "props": {
             "label": "HTML",
             "language": "html",
@@ -4160,6 +4367,7 @@
         },
         {
           "name": "TypeScript with line numbers",
+          "shows": "TypeScript code with line numbers down the left, so a reader can point to a line.",
           "props": {
             "label": "TypeScript",
             "language": "ts",
@@ -4170,6 +4378,7 @@
         },
         {
           "name": "PHP",
+          "shows": "A PHP snippet, showing that highlighting follows the language setting rather than the HTML example.",
           "props": {
             "label": "PHP",
             "language": "php",
@@ -4179,6 +4388,7 @@
         },
         {
           "name": "Wrapping a long line",
+          "shows": "A long shell command that wraps onto several lines instead of scrolling sideways, with a custom Copy command button label.",
           "props": {
             "label": "Command",
             "copyLabel": "Copy command",
@@ -4429,6 +4639,7 @@
       "examples": [
         {
           "name": "One choice",
+          "shows": "A Country field that filters the option list as you type; choose one entry and the field keeps that single value.",
           "props": {
             "id": "country",
             "label": "Country",
@@ -4468,6 +4679,7 @@
         },
         {
           "name": "Several choices as chips",
+          "shows": "A Topics field where each pick becomes a removable chip above the input, and several options can be chosen.",
           "props": {
             "id": "topics",
             "label": "Topics",
@@ -4499,6 +4711,7 @@
         },
         {
           "name": "Results the app loads",
+          "shows": "A Person field for results the app loads itself: filtering is off and a loading state shows while the options are fetched.",
           "props": {
             "id": "person",
             "label": "Person",
@@ -4722,6 +4935,7 @@
       "examples": [
         {
           "name": "Three commands, one recent (closed, as rendered on the server)",
+          "shows": "A command palette with three commands, one listed as recent and each showing its shortcut; it is shown closed and opens as a modal.",
           "props": {
             "id": "cmd",
             "apple": false,
@@ -4953,6 +5167,7 @@
       "examples": [
         {
           "name": "Delete a file (closed, as rendered on the server)",
+          "shows": "A confirmation that names the consequence in its title, with two buttons that say the outcome, Delete file and Keep file; shown closed.",
           "props": {
             "id": "delete",
             "title": "Delete notes.txt?",
@@ -5137,6 +5352,7 @@
       "examples": [
         {
           "name": "Two purposes",
+          "shows": "A cookie notice with Reject all and Accept all as equal buttons side by side; Choose reveals one unchecked box per purpose.",
           "props": {
             "id": "consent",
             "title": "Cookies on joinery docs",
@@ -5277,6 +5493,7 @@
       "examples": [
         {
           "name": "Copy a link",
+          "shows": "A Copy link button that puts the URL on the clipboard and says so in a status text next to it, which is also announced.",
           "props": {
             "value": "https://example.com/v/42"
           },
@@ -5421,6 +5638,7 @@
       "examples": [
         {
           "name": "Closed (as rendered on the server)",
+          "shows": "A modal dialog asking Remove 3 items?, shown closed; when opened, the page behind is blurred rather than darkened.",
           "props": {
             "id": "confirm",
             "title": "Remove 3 items?"
@@ -5548,6 +5766,7 @@
       "examples": [
         {
           "name": "Open",
+          "shows": "A summary line that opens a block of content below it; this one starts open, showing what is read from a video.",
           "props": {
             "summary": "What is read",
             "open": true
@@ -5729,6 +5948,7 @@
       "examples": [
         {
           "name": "Closed (as rendered on the server)",
+          "shows": "A navigation drawer that slides in from the start edge with a Menu title and links; shown closed, and a click beside it or Escape closes it.",
           "props": {
             "id": "menu",
             "title": "Menu",
@@ -5886,6 +6106,7 @@
       "examples": [
         {
           "name": "Nothing yet",
+          "shows": "An empty list that says what is missing and why, with the title No videos yet and one line telling the reader how to fill it.",
           "props": {
             "title": "No videos yet"
           },
@@ -6030,6 +6251,7 @@
       "examples": [
         {
           "name": "Two errors",
+          "shows": "Two form problems at the top of the page, each a link that jumps to its field; the box takes focus when it appears.",
           "props": {
             "id": "signup-errors",
             "errors": [
@@ -6047,6 +6269,7 @@
         },
         {
           "name": "One error",
+          "shows": "A single error for a code field, listed with the same link-to-field pattern as a longer summary.",
           "props": {
             "id": "code-errors",
             "errors": [
@@ -6292,6 +6515,7 @@
       "examples": [
         {
           "name": "Empty",
+          "shows": "An empty drop zone that is also the file button, with the hint or drop them here and a limit to video files.",
           "props": {
             "label": "Add videos",
             "hint": "or drop them here",
@@ -6301,6 +6525,7 @@
         },
         {
           "name": "Three files in different states",
+          "shows": "Three files in different states, an upload in progress with a bar, a finished file and one with an error, each in its own row.",
           "props": {
             "label": "Add videos",
             "files": [
@@ -6481,6 +6706,7 @@
       "examples": [
         {
           "name": "With a result line",
+          "shows": "The bar for search, filters and sort, here with only the result line 24 of 130 videos, which is announced politely when it changes.",
           "props": {
             "result": "24 of 130 videos"
           },
@@ -6654,6 +6880,7 @@
       "examples": [
         {
           "name": "Tags with counts, folded",
+          "shows": "Tag toggle chips with counts, folded to three visible; the pressed CSS chip carries a check mark and the rest sit behind a show more control.",
           "props": {
             "id": "tags",
             "label": "Tags",
@@ -6838,6 +7065,7 @@
       "examples": [
         {
           "name": "Delete all",
+          "shows": "A danger button, Delete all, that fires only after being held for 1.5 seconds; a fill shows the time left and letting go early cancels.",
           "props": {
             "duration": 1500
           },
@@ -6966,6 +7194,7 @@
       "examples": [
         {
           "name": "Beside a label",
+          "shows": "The copy icon next to a text label: decorative, hidden from screen readers, and sized and stroked like the text beside it.",
           "props": {
             "name": "copy"
           },
@@ -6973,6 +7202,7 @@
         },
         {
           "name": "Standing alone, named",
+          "shows": "The search icon standing alone, so it carries the name Search for assistive technology.",
           "props": {
             "name": "search",
             "label": "Search"
@@ -6981,6 +7211,7 @@
         },
         {
           "name": "Optically centered",
+          "shows": "The play icon with optical centering, which nudges the triangle so it looks centered in its box.",
           "props": {
             "name": "play",
             "label": "Play",
@@ -6994,6 +7225,344 @@
         "icon-size",
         "icon-stroke",
         "icon-stroke-bold"
+      ]
+    },
+    {
+      "id": "kbd",
+      "kind": "component",
+      "name": "Kbd",
+      "status": "stable",
+      "state": "none",
+      "summary": "A keyboard shortcut in running text, shown with the platform's signs (⌘K on a Mac, Ctrl+K elsewhere) and read out in words.",
+      "whenToUse": "Help text, empty states and onboarding that name a shortcut: \"Press Ctrl+K to search\".",
+      "whenNotToUse": "Next to the control the shortcut triggers: Menu, CommandMenu and Tooltip show the hint themselves and announce it through aria-keyshortcuts. Not as the only way to an action.",
+      "css": [
+        "keyboard.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-kbd",
+          "role": "<kbd> holding the shortcut twice: the signs for the eye (aria-hidden) and the keys in words for screen readers."
+        },
+        {
+          "part": "jn-sr",
+          "role": "The keys in words, e.g. \"Command Shift K\"."
+        }
+      ],
+      "attributes": "jn-kbd",
+      "props": [
+        {
+          "name": "shortcut",
+          "type": "string",
+          "description": "Written with Mod (Command on Apple platforms, Ctrl elsewhere), Ctrl, Alt, Shift and a key: \"Mod+Shift+K\"."
+        },
+        {
+          "name": "apple",
+          "type": "boolean",
+          "default": "detected (Jinja: false)",
+          "description": "Format for Apple platforms. Detected in the browser when left out; pass it when the page is rendered on a server, which cannot see the platform, or the text changes on hydration."
+        }
+      ],
+      "states": [
+        "apple",
+        "other platforms"
+      ],
+      "a11y": [
+        "The signs ⌘ ⌥ ⇧ are hidden from screen readers, which read them badly or not at all; the hidden text says the keys in words.",
+        "<kbd> marks the text as keyboard input."
+      ],
+      "rules": [
+        {
+          "text": "<kbd> marks keyboard input.",
+          "sources": [
+            "mdn-kbd"
+          ]
+        },
+        {
+          "text": "One <kbd> holds the whole shortcut, with the keys in words beside the signs; nesting one <kbd> per key, as HTML allows, would split what is read. joinery's own choice.",
+          "sources": []
+        },
+        {
+          "text": "On a Mac, shortcuts are written with the signs ⌘ ⌥ ⌃ ⇧, elsewhere with the names Ctrl, Alt and Shift joined by +.",
+          "sources": [
+            "apple-keyboard-symbols",
+            "primer-keybinding-hint"
+          ]
+        },
+        {
+          "text": "A shortcut is an extra, never the only way to an action.",
+          "sources": [
+            "nng-accelerators"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "pairs-with",
+          "target": "tooltip",
+          "note": "Tooltip shows the same signs next to its trigger."
+        },
+        {
+          "type": "pairs-with",
+          "target": "command-menu",
+          "note": "\"Press Ctrl+K\" in an empty state points to the command menu."
+        }
+      ],
+      "examples": [
+        {
+          "name": "On a Mac",
+          "shows": "The shortcut Mod+K on a Mac, drawn as the command sign and K and read out as Command K.",
+          "props": {
+            "shortcut": "Mod+K",
+            "apple": true
+          },
+          "html": "<kbd class=\"jn-kbd\"><span aria-hidden=\"true\">⌘K</span><span class=\"jn-sr\">Command K</span></kbd>"
+        },
+        {
+          "name": "Elsewhere",
+          "shows": "The shortcut Mod+Shift+K outside Apple systems, shown as Ctrl+Shift+K and read as Control Shift K.",
+          "props": {
+            "shortcut": "Mod+Shift+K",
+            "apple": false
+          },
+          "html": "<kbd class=\"jn-kbd\"><span aria-hidden=\"true\">Ctrl+Shift+K</span><span class=\"jn-sr\">Control Shift K</span></kbd>"
+        }
+      ],
+      "file": "registry/components/kbd.json",
+      "tokens": [
+        "text-s",
+        "weight-bold",
+        "color-quiet"
+      ]
+    },
+    {
+      "id": "line-chart",
+      "kind": "component",
+      "name": "LineChart",
+      "status": "stable",
+      "state": "none",
+      "summary": "One line over time, with its range and its first and last label written at the edges, a summary in words, and the values in a table behind \"Show data\".",
+      "whenToUse": "Showing how one measure changed over time: saves per week, minutes watched per day.",
+      "whenNotToUse": "Comparing categories (BarChart), two or three numbers (say them in a sentence or StatTiles), or several lines at once (not covered yet: each line would need its own direct label).",
+      "css": [
+        "components/chart.css",
+        "components/line-chart.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-chart",
+          "role": "<figure> around the chart; its <figcaption> is the title."
+        },
+        {
+          "part": "jn-chart--line",
+          "role": "The line chart layout."
+        },
+        {
+          "part": "jn-chart__title",
+          "role": "<figcaption>: what is measured, with its unit."
+        },
+        {
+          "part": "jn-chart__summary",
+          "role": "Required: what the line shows, in one sentence (\"Saves doubled in March\")."
+        },
+        {
+          "part": "jn-chart__plot",
+          "role": "The picture, aria-hidden: the SVG line with the highest and lowest value on the side and the first and last label below."
+        },
+        {
+          "part": "jn-chart__top",
+          "role": "The top of the range."
+        },
+        {
+          "part": "jn-chart__bottom",
+          "role": "The bottom of the range."
+        },
+        {
+          "part": "jn-chart__svg",
+          "role": "The drawing box; it stretches to the width, the line keeps its stroke width."
+        },
+        {
+          "part": "jn-chart__line",
+          "role": "<polyline> in the accent, 2px."
+        },
+        {
+          "part": "jn-chart__start",
+          "role": "The first label (the earliest point)."
+        },
+        {
+          "part": "jn-chart__end",
+          "role": "The last label."
+        },
+        {
+          "part": "jn-chart__data",
+          "role": "<details> with the values as a table: closed by default, open for anyone who wants the numbers."
+        },
+        {
+          "part": "jn-chart__table",
+          "role": "Two columns: label (row header) and value."
+        }
+      ],
+      "attributes": "jn-chart",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "description": "What is measured, with the unit if there is one."
+        },
+        {
+          "name": "summary",
+          "type": "string",
+          "description": "What the line shows. Required: screen readers get the summary and the table, not the picture."
+        },
+        {
+          "name": "points",
+          "type": "{ label, value }[]",
+          "description": "The points in time order."
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "description": "Bottom of the range; the lowest value when left out. Set 0 when the distance from zero matters."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "description": "Top of the range; the highest value when left out."
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "description": "Written after the values in the range and the table."
+        },
+        {
+          "name": "labelHeader",
+          "type": "string",
+          "default": "\"When\"",
+          "description": "Header of the label column in the table."
+        },
+        {
+          "name": "valueHeader",
+          "type": "string",
+          "default": "\"Value\"",
+          "description": "Header of the value column."
+        },
+        {
+          "name": "dataLabel",
+          "type": "string",
+          "default": "\"Show data\"",
+          "description": "The text that opens the table."
+        }
+      ],
+      "states": [
+        "data hidden",
+        "data shown"
+      ],
+      "a11y": [
+        "The picture is aria-hidden; the title, the summary and the table say everything it shows (WCAG 1.1.1, the complex-image approach).",
+        "The table is a real table with row and column headers, behind a native <details> that works by keyboard.",
+        "One line in the accent, its range written as text: no meaning in color (WCAG 1.4.1), and the line keeps 3:1 against the paper.",
+        "In forced colors the line is drawn in CanvasText."
+      ],
+      "rules": [
+        {
+          "text": "A complex image gets a short description and the full data as text or a table.",
+          "sources": [
+            "wai-complex-images"
+          ]
+        },
+        {
+          "text": "Every chart has a title and a text summary of the main message, and the data is available as a table.",
+          "sources": [
+            "gss-charts-checklist"
+          ]
+        },
+        {
+          "text": "A line chart need not start at zero when the change is the point; the range is written on the chart.",
+          "sources": [
+            "ons-axes"
+          ]
+        },
+        {
+          "text": "One message per chart: one line here, labeled by the title, so it needs no legend.",
+          "sources": [
+            "gss-charts"
+          ]
+        },
+        {
+          "text": "The line keeps its width however the box stretches.",
+          "sources": [
+            "mdn-vector-effect"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "pairs-with",
+          "target": "sparkline",
+          "note": "The same line without axes, word-sized, beside a number."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Saves per week",
+          "shows": "A line of videos saved per week with its range and first and last labels written at the edges, a summary in words, and the values in a table behind Show data.",
+          "props": {
+            "title": "Videos saved per week",
+            "summary": "Saving doubled over six weeks, from 12 to 26 a week.",
+            "unit": "videos",
+            "labelHeader": "Week",
+            "valueHeader": "Saved",
+            "points": [
+              {
+                "label": "1 Nov",
+                "value": 12
+              },
+              {
+                "label": "8 Nov",
+                "value": 15
+              },
+              {
+                "label": "15 Nov",
+                "value": 14
+              },
+              {
+                "label": "22 Nov",
+                "value": 19
+              },
+              {
+                "label": "29 Nov",
+                "value": 23
+              },
+              {
+                "label": "6 Dec",
+                "value": 26
+              }
+            ]
+          },
+          "html": "<figure class=\"jn-chart jn-chart--line\"><figcaption class=\"jn-chart__title\">Videos saved per week</figcaption><p class=\"jn-chart__summary\">Saving doubled over six weeks, from 12 to 26 a week.</p><div class=\"jn-chart__plot\" aria-hidden=\"true\"><span class=\"jn-chart__top\">26 videos</span><svg class=\"jn-chart__svg\" viewBox=\"0 0 100 40\" preserveAspectRatio=\"none\" focusable=\"false\"><polyline class=\"jn-chart__line\" points=\"0,40 20,31.4286 40,34.2857 60,20 80,8.5714 100,0\"></polyline></svg><span class=\"jn-chart__bottom\">12 videos</span><span class=\"jn-chart__start\">1 Nov</span><span class=\"jn-chart__end\">6 Dec</span></div><details class=\"jn-chart__data\"><summary>Show data</summary><table class=\"jn-chart__table\"><thead><tr><th scope=\"col\">Week</th><th scope=\"col\">Saved</th></tr></thead><tbody><tr><th scope=\"row\">1 Nov</th><td>12 videos</td></tr><tr><th scope=\"row\">8 Nov</th><td>15 videos</td></tr><tr><th scope=\"row\">15 Nov</th><td>14 videos</td></tr><tr><th scope=\"row\">22 Nov</th><td>19 videos</td></tr><tr><th scope=\"row\">29 Nov</th><td>23 videos</td></tr><tr><th scope=\"row\">6 Dec</th><td>26 videos</td></tr></tbody></table></details></figure>"
+        }
+      ],
+      "interaction": {
+        "default": "the line with its range; \"Show data\" below it, closed",
+        "hover": "n/a: the browser's own open and closed marker and the pointer cursor show it can be pressed",
+        "focus": "the shared focus ring on \"Show data\"",
+        "active": "n/a: details opens at once",
+        "disabled": "n/a: the data is always available",
+        "loading": "n/a: draw the chart once the data is there, with a Skeleton before",
+        "error": "n/a: show a StatusMessage instead of an empty chart",
+        "success": "n/a: nothing is submitted"
+      },
+      "file": "registry/components/line-chart.json",
+      "tokens": [
+        "space-2",
+        "weight-bold",
+        "text-s",
+        "color-quiet",
+        "space-3",
+        "color-line",
+        "color-accent",
+        "size-target",
+        "space-1"
       ]
     },
     {
@@ -7125,6 +7694,7 @@
       "examples": [
         {
           "name": "Waiting, partly shown",
+          "shows": "A Waiting group with its count of 24 beside the heading, one row shown, and a link to all of them because the list is only partly shown.",
           "props": {
             "title": "Waiting",
             "count": 24,
@@ -7332,6 +7902,7 @@
       "examples": [
         {
           "name": "Running",
+          "shows": "A running queue item with its state word, title as a link, source, progress and actions.",
           "props": {
             "state": "running",
             "stateLabel": "Running",
@@ -7344,6 +7915,7 @@
         },
         {
           "name": "Failed, with a hint",
+          "shows": "A failed item with the state word Failed, the error message and a hint on what to do next.",
           "props": {
             "state": "failed",
             "stateLabel": "Failed",
@@ -7360,6 +7932,7 @@
         },
         {
           "name": "Waiting",
+          "shows": "A waiting item in its simplest form: a neutral state word, a title and a source, with no progress, error or actions.",
           "props": {
             "stateLabel": "Waiting",
             "title": "Recipe video",
@@ -7453,6 +8026,7 @@
       "examples": [
         {
           "name": "Queue",
+          "shows": "One line of counts for a whole queue, 3 running, 12 waiting and 1 failed, with the numbers set apart from the words.",
           "props": {
             "items": [
               {
@@ -7603,6 +8177,7 @@
       "examples": [
         {
           "name": "20 of 134",
+          "shows": "A status line, Showing 20 of 134, and a button for the next 20.",
           "props": {
             "shown": 20,
             "total": 134
@@ -7611,6 +8186,7 @@
         },
         {
           "name": "All shown",
+          "shows": "When everything is shown the line reads All 134 shown and the button is gone.",
           "props": {
             "shown": 134,
             "total": 134
@@ -7619,6 +8195,7 @@
         },
         {
           "name": "Cursor, total unknown, loading",
+          "shows": "A list with no known total: the status says Showing 40 and the button is marked busy while the next batch loads.",
           "props": {
             "shown": 40,
             "loading": true
@@ -7668,6 +8245,10 @@
         {
           "part": "jn-mark",
           "role": "A <mark> element with the marker color. In blue it also gets a red left edge."
+        },
+        {
+          "part": "jn-marked",
+          "role": "Set by highlightMatches() (behaviors/highlight-matches.js) on a container whose search matches are painted with the CSS Custom Highlight API, without <mark> elements."
         }
       ],
       "attributes": "jn-mark",
@@ -7684,6 +8265,12 @@
         "Marker text stays dark in dark mode because the marker stays bright."
       ],
       "rules": [
+        {
+          "text": "Search matches in a list are painted with the CSS Custom Highlight API (highlightMatches): no elements are added, so the text that is read and the rendered DOM stay as they are. Where the API is missing, wrap the matches in Mark.",
+          "sources": [
+            "mdn-custom-highlight"
+          ]
+        },
         {
           "text": "The marker is the plain theme's only accent and means one thing per product.",
           "sources": [
@@ -7702,6 +8289,7 @@
       "examples": [
         {
           "name": "Finding",
+          "shows": "The two words only shown painted with the marker, the one thing on the screen a reader must not miss.",
           "props": {},
           "text": "only shown",
           "html": "<mark class=\"jn-mark\">only shown</mark>"
@@ -7909,6 +8497,7 @@
       "examples": [
         {
           "name": "Actions for a file",
+          "shows": "A menu button that opens a list of file actions with shortcuts, separators and a destructive item, operated with arrow keys.",
           "props": {
             "id": "file-actions",
             "label": "Actions",
@@ -7943,6 +8532,7 @@
         },
         {
           "name": "Grouped, as a context menu",
+          "shows": "The same menu as a context menu: open it with a right click, a long press or Shift+F10 on the area; items are grouped under Edit and other headings.",
           "props": {
             "id": "row-menu",
             "label": "Row actions",
@@ -8121,6 +8711,7 @@
       "examples": [
         {
           "name": "Three destinations",
+          "shows": "A narrow vertical column with three destinations, each with a visible label and the current one marked.",
           "props": {
             "label": "Main",
             "items": [
@@ -8350,6 +8941,7 @@
       "examples": [
         {
           "name": "Guests",
+          "shows": "A Guests field between minus and plus buttons, set to 2 and limited to 1 to 12, in a narrow frame.",
           "props": {
             "id": "guests",
             "label": "Guests",
@@ -8362,6 +8954,7 @@
         },
         {
           "name": "Weight with a unit and a hint",
+          "shows": "A Weight field in steps of 0.5 with the unit kg inside the frame and a hint below.",
           "props": {
             "id": "weight",
             "label": "Weight",
@@ -8375,6 +8968,7 @@
         },
         {
           "name": "Empty with an error",
+          "shows": "An empty Duration field with minutes as its unit, limits of 5 to 240 and an error message linked to the input.",
           "props": {
             "id": "minutes",
             "label": "Duration",
@@ -8532,6 +9126,7 @@
       "examples": [
         {
           "name": "Page 5 of 10, as links",
+          "shows": "Page 5 of 10 as links with real URLs, showing Previous, the first and last pages, numbers around the current one and gaps between.",
           "props": {
             "page": 5,
             "count": 10,
@@ -8541,6 +9136,7 @@
         },
         {
           "name": "First of 3, as buttons",
+          "shows": "Page 1 of 3 as buttons for pages without URLs; Previous is disabled and the current page is marked.",
           "props": {
             "page": 1,
             "count": 3
@@ -8712,6 +9308,7 @@
       "examples": [
         {
           "name": "Sign in",
+          "shows": "A password field with one toggle button that shows the typed text and hides it again, and says which state it is in.",
           "props": {
             "id": "password",
             "label": "Password"
@@ -8720,6 +9317,7 @@
         },
         {
           "name": "New password with rules",
+          "shows": "A new password field with rules in its hint and a new-password autocomplete value, so password managers offer a generated one.",
           "props": {
             "id": "new-password",
             "label": "New password",
@@ -8882,6 +9480,7 @@
       "examples": [
         {
           "name": "Closed (as rendered on the server)",
+          "shows": "A Filters button for a non-modal layer, shown closed as the server renders it; Escape or a click beside the open layer closes it.",
           "props": {
             "id": "filters",
             "label": "Filters"
@@ -8972,6 +9571,7 @@
       "examples": [
         {
           "name": "40 percent",
+          "shows": "A thin bar for the queue filled to 40 percent, with the value available to assistive technology.",
           "props": {
             "label": "Queue",
             "value": 40
@@ -8980,6 +9580,7 @@
         },
         {
           "name": "Unknown",
+          "shows": "A bar with no value that runs back and forth, for when the time left is unknown.",
           "props": {
             "label": "Loading"
           },
@@ -9172,6 +9773,7 @@
       "examples": [
         {
           "name": "Delivery, one preselected",
+          "shows": "A Delivery question with native radio buttons and Standard preselected; only one can be chosen.",
           "props": {
             "id": "delivery",
             "label": "Delivery",
@@ -9195,6 +9797,7 @@
         },
         {
           "name": "Question with a hint and an error",
+          "shows": "A radio question with a hint and an error, both linked to the group so they are read after the legend.",
           "props": {
             "id": "contact",
             "label": "How should we contact you?",
@@ -9414,6 +10017,7 @@
       "examples": [
         {
           "name": "Price from to",
+          "shows": "A price range with two thumbs that cannot pass each other, and the chosen values written below in euros.",
           "props": {
             "label": "Price",
             "value": [
@@ -9429,6 +10033,7 @@
         },
         {
           "name": "One thumb",
+          "shows": "A single-thumb Volume slider set to 40 with the value shown as a percent.",
           "props": {
             "label": "Volume",
             "value": 40,
@@ -9537,6 +10142,7 @@
       "examples": [
         {
           "name": "Theme switch",
+          "shows": "A theme choice as a row of connected buttons, with plain pressed; exactly one option is on at a time.",
           "props": {
             "label": "Theme",
             "value": "plain",
@@ -9709,6 +10315,7 @@
       "examples": [
         {
           "name": "Sort order",
+          "shows": "A native Sort by menu with Newest first selected, label above it, in the same frame as a text field.",
           "props": {
             "id": "sort",
             "label": "Sort by",
@@ -9732,6 +10339,7 @@
         },
         {
           "name": "Short select for a month",
+          "shows": "A short Month select that uses the small width, because a month name needs little room.",
           "props": {
             "id": "month",
             "label": "Month",
@@ -9771,6 +10379,111 @@
         "radius-s",
         "text-l",
         "space-4"
+      ]
+    },
+    {
+      "id": "separator",
+      "kind": "component",
+      "name": "Separator",
+      "status": "stable",
+      "state": "none",
+      "summary": "A thin line between groups: decorative by default, a real separator when it divides groups that belong together, as in a toolbar or menu.",
+      "whenToUse": "Grouping controls in a row (a toolbar: text styles | alignment), or setting apart a group in a menu or a long settings panel where space alone is not enough.",
+      "whenNotToUse": "Between every item of a list or every card (space and alignment group them already; lines everywhere are noise), or between sections of running text (use <hr>, the thematic break).",
+      "css": [
+        "components/separator.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-separator",
+          "role": "<div> with role=none (decorative) or role=separator. A 1px line in the line color, horizontal across its container."
+        },
+        {
+          "part": "jn-separator--vertical",
+          "role": "Upright, as tall as its row, between controls; a real separator then carries aria-orientation=vertical."
+        }
+      ],
+      "attributes": "jn-separator",
+      "props": [
+        {
+          "name": "decorative",
+          "type": "boolean",
+          "default": "true",
+          "description": "Only for the eye: role=none, so screen readers do not announce it. false: role=separator, announced between the groups."
+        },
+        {
+          "name": "vertical",
+          "type": "boolean",
+          "default": "false",
+          "description": "Upright, for a row of controls."
+        }
+      ],
+      "states": [
+        "decorative",
+        "separator",
+        "vertical"
+      ],
+      "a11y": [
+        "Decorative lines are role=none: a line announced between every group adds noise without meaning.",
+        "A real separator is role=separator (with aria-orientation=vertical when upright). It is not focusable: only a separator that can be moved, as in split panels, takes focus.",
+        "The line does not carry meaning on its own: groups also have names or headings where they need them (WCAG 1.3.1).",
+        "In forced colors the line is drawn in CanvasText."
+      ],
+      "rules": [
+        {
+          "text": "role=separator divides sections or groups; a static separator is not focusable.",
+          "sources": [
+            "aria-separator"
+          ]
+        },
+        {
+          "text": "A line that only decorates is kept out of the accessibility tree with role=none.",
+          "sources": [
+            "aria-none"
+          ]
+        },
+        {
+          "text": "Between sections of text, <hr> is the thematic break and needs no component.",
+          "sources": [
+            "mdn-hr"
+          ]
+        },
+        {
+          "text": "Space groups first; a line is for when space alone does not show where one group ends.",
+          "sources": [
+            "nng-proximity"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "pairs-with",
+          "target": "menu",
+          "note": "Menu draws its own group separators; this is for groups outside a menu."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Between two groups",
+          "shows": "A thin decorative line between two groups, ignored by screen readers.",
+          "props": {},
+          "html": "<div class=\"jn-separator\" role=\"none\"></div>"
+        },
+        {
+          "name": "Upright, between controls",
+          "shows": "An upright line between controls that is a real separator, announced as vertical because it divides groups that belong together.",
+          "props": {
+            "decorative": false,
+            "vertical": true
+          },
+          "html": "<div class=\"jn-separator jn-separator--vertical\" role=\"separator\" aria-orientation=\"vertical\"></div>"
+        }
+      ],
+      "file": "registry/components/separator.json",
+      "tokens": [
+        "space-3",
+        "color-line",
+        "space-1"
       ]
     },
     {
@@ -9862,6 +10575,7 @@
       "examples": [
         {
           "name": "Card loading",
+          "shows": "Grey blocks in the shape of a card, a picture and two text lines, shown while a list loads; they are hidden from screen readers.",
           "props": {
             "lines": 2,
             "media": true
@@ -9956,6 +10670,7 @@
       "examples": [
         {
           "name": "To the main content",
+          "shows": "The first link on a page, Skip to content; it stays hidden until a keyboard focuses it, then jumps past the header to the main content.",
           "props": {},
           "html": "<a class=\"jn-skip\" href=\"#main\">Skip to content</a>"
         }
@@ -9969,6 +10684,102 @@
         "color-ink",
         "radius-m",
         "space-4"
+      ]
+    },
+    {
+      "id": "sparkline",
+      "kind": "component",
+      "name": "Sparkline",
+      "status": "stable",
+      "state": "none",
+      "summary": "A word-sized line beside a number that shows the trend and nothing else; its label says the trend in words.",
+      "whenToUse": "Next to a figure that changes over time: in a StatTile, a table cell, a list row.",
+      "whenNotToUse": "When the values themselves matter (LineChart with its table), or when there is no number beside it to anchor it.",
+      "css": [
+        "components/sparkline.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-sparkline",
+          "role": "<span> that flows in text."
+        },
+        {
+          "part": "jn-sparkline__svg",
+          "role": "The line, aria-hidden, 4em wide and as high as a line of text."
+        },
+        {
+          "part": "jn-sparkline__line",
+          "role": "<polyline> in the accent, 2px whatever the size."
+        },
+        {
+          "part": "jn-sr",
+          "role": "The trend in words, read instead of the picture."
+        }
+      ],
+      "attributes": "jn-sparkline",
+      "props": [
+        {
+          "name": "values",
+          "type": "number[]",
+          "description": "The numbers in time order."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "The trend in words: \"Rising from 12 to 26 over six weeks\"."
+        }
+      ],
+      "states": [
+        "rising",
+        "falling",
+        "flat"
+      ],
+      "a11y": [
+        "The line is aria-hidden; the hidden label gives the trend in words, so nothing depends on seeing the shape (WCAG 1.1.1).",
+        "In forced colors the line is drawn in CanvasText."
+      ],
+      "rules": [
+        {
+          "text": "A sparkline is word-sized and sits in the flow of text and numbers, without axes.",
+          "sources": [
+            "tufte-sparklines"
+          ]
+        },
+        {
+          "text": "Its meaning is also given as text.",
+          "sources": [
+            "wcag-non-text-content"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "pairs-with",
+          "target": "stat-tile",
+          "note": "The trend beside the figure."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Rising",
+          "shows": "A word-sized line of six values that rises, with a label that says the trend in words rather than leaving it to the picture.",
+          "props": {
+            "values": [
+              12,
+              15,
+              14,
+              19,
+              23,
+              26
+            ],
+            "label": "Rising from 12 to 26 over six weeks"
+          },
+          "html": "<span class=\"jn-sparkline\"><svg class=\"jn-sparkline__svg\" viewBox=\"0 0 100 24\" preserveAspectRatio=\"none\" aria-hidden=\"true\" focusable=\"false\"><polyline class=\"jn-sparkline__line\" points=\"0,24 20,18.8571 40,20.5714 60,12 80,5.1429 100,0\"></polyline></svg><span class=\"jn-sr\">Rising from 12 to 26 over six weeks</span></span>"
+        }
+      ],
+      "file": "registry/components/sparkline.json",
+      "tokens": [
+        "color-accent"
       ]
     },
     {
@@ -10067,6 +10878,7 @@
       "examples": [
         {
           "name": "Flagged",
+          "shows": "One number, 12 failed jobs, with its comparison to 3 last week and a flag marking it as the outlier that needs attention.",
           "props": {
             "label": "Failed jobs",
             "value": "12",
@@ -10171,6 +10983,7 @@
       "examples": [
         {
           "name": "Result",
+          "shows": "A result line with a check mark, Saved 3 videos, announced politely as a status when its text changes.",
           "props": {
             "tone": "ok"
           },
@@ -10179,6 +10992,7 @@
         },
         {
           "name": "Error",
+          "shows": "An error line with an exclamation mark that is announced at once as an alert, because it needs action.",
           "props": {
             "tone": "error"
           },
@@ -10187,6 +11001,7 @@
         },
         {
           "name": "Empty, waiting",
+          "shows": "An empty message with no text yet; the live region exists from the start so the later text is announced when it appears.",
           "props": {
             "tone": "info"
           },
@@ -10276,6 +11091,7 @@
       "examples": [
         {
           "name": "Running",
+          "shows": "A running state word in a thin frame; the state is the text itself, not only a color.",
           "props": {
             "state": "running"
           },
@@ -10284,6 +11100,7 @@
         },
         {
           "name": "Failed",
+          "shows": "A failed state word in the same thin frame, with the word failed doing the work and the color only supporting it.",
           "props": {
             "state": "failed"
           },
@@ -10462,6 +11279,7 @@
       "examples": [
         {
           "name": "Second of four, first one links back",
+          "shows": "Step 2 of 4, Payment, in words above the list; the finished first step is checked and links back, and the current one is marked.",
           "props": {
             "current": 1,
             "steps": [
@@ -10484,6 +11302,7 @@
         },
         {
           "name": "Last step",
+          "shows": "The last step of three: the first two are checked and the count line reads Step 3 of 3, Publish.",
           "props": {
             "current": 2,
             "steps": [
@@ -10694,6 +11513,7 @@
       "examples": [
         {
           "name": "Files, sorted by size",
+          "shows": "A Files table sorted by size, with a caption, header cells that sort when pressed, and numbers right-aligned in tabular figures.",
           "props": {
             "id": "files",
             "caption": "Files",
@@ -10748,6 +11568,7 @@
         },
         {
           "name": "Without sorting",
+          "shows": "A Prices per month table without sorting, so the headers are plain text and nothing is pressable.",
           "props": {
             "id": "prices",
             "caption": "Prices per month",
@@ -10784,6 +11605,8 @@
         },
         {
           "name": "Compact, rows as cards on a phone",
+          "shows": "Compact rows on a phone: below 40rem each row becomes a card with the column names beside the values; the Price header stays above them as a sort button, the other headers are hidden for the eye.",
+          "viewport": "phone",
           "props": {
             "id": "plans",
             "caption": "Plans per month",
@@ -10797,7 +11620,8 @@
               {
                 "key": "price",
                 "label": "Price (€)",
-                "numeric": true
+                "numeric": true,
+                "sortable": true
               },
               {
                 "key": "videos",
@@ -10824,7 +11648,7 @@
               }
             ]
           },
-          "html": "<div class=\"jn-table jn-table--compact jn-table--stack\" role=\"region\" aria-labelledby=\"plans-caption\" tabindex=\"0\"><table class=\"jn-table__table\" id=\"plans\" role=\"table\"><caption class=\"jn-table__caption\" id=\"plans-caption\">Plans per month</caption><thead role=\"rowgroup\"><tr role=\"row\"><th scope=\"col\" role=\"columnheader\" class=\"jn-table__head\">Plan</th><th scope=\"col\" role=\"columnheader\" class=\"jn-table__head jn-table__head--numeric\">Price (€)</th><th scope=\"col\" role=\"columnheader\" class=\"jn-table__head jn-table__head--numeric\">Videos</th><th scope=\"col\" role=\"columnheader\" class=\"jn-table__head\">Folders</th></tr></thead><tbody role=\"rowgroup\"><tr role=\"row\"><th scope=\"row\" role=\"rowheader\" class=\"jn-table__cell jn-table__cell--row\">Free</th><td role=\"cell\" data-label=\"Price (€)\" class=\"jn-table__cell jn-table__cell--numeric\">0</td><td role=\"cell\" data-label=\"Videos\" class=\"jn-table__cell jn-table__cell--numeric\">500</td><td role=\"cell\" data-label=\"Folders\" class=\"jn-table__cell\">By hand</td></tr><tr role=\"row\"><th scope=\"row\" role=\"rowheader\" class=\"jn-table__cell jn-table__cell--row\">Archive</th><td role=\"cell\" data-label=\"Price (€)\" class=\"jn-table__cell jn-table__cell--numeric\">4</td><td role=\"cell\" data-label=\"Videos\" class=\"jn-table__cell jn-table__cell--numeric\">20000</td><td role=\"cell\" data-label=\"Folders\" class=\"jn-table__cell\">Suggested</td></tr></tbody></table></div>"
+          "html": "<div class=\"jn-table jn-table--compact jn-table--stack\" role=\"region\" aria-labelledby=\"plans-caption\" tabindex=\"0\"><table class=\"jn-table__table\" id=\"plans\" role=\"table\"><caption class=\"jn-table__caption\" id=\"plans-caption\">Plans per month</caption><thead role=\"rowgroup\"><tr role=\"row\"><th scope=\"col\" role=\"columnheader\" class=\"jn-table__head\">Plan</th><th scope=\"col\" role=\"columnheader\" class=\"jn-table__head jn-table__head--numeric\"><button type=\"button\" class=\"jn-table__sort\" data-key=\"price\">Price (€)<span class=\"jn-table__arrow\" aria-hidden=\"true\"></span></button></th><th scope=\"col\" role=\"columnheader\" class=\"jn-table__head jn-table__head--numeric\">Videos</th><th scope=\"col\" role=\"columnheader\" class=\"jn-table__head\">Folders</th></tr></thead><tbody role=\"rowgroup\"><tr role=\"row\"><th scope=\"row\" role=\"rowheader\" class=\"jn-table__cell jn-table__cell--row\">Free</th><td role=\"cell\" data-label=\"Price (€)\" class=\"jn-table__cell jn-table__cell--numeric\">0</td><td role=\"cell\" data-label=\"Videos\" class=\"jn-table__cell jn-table__cell--numeric\">500</td><td role=\"cell\" data-label=\"Folders\" class=\"jn-table__cell\">By hand</td></tr><tr role=\"row\"><th scope=\"row\" role=\"rowheader\" class=\"jn-table__cell jn-table__cell--row\">Archive</th><td role=\"cell\" data-label=\"Price (€)\" class=\"jn-table__cell jn-table__cell--numeric\">4</td><td role=\"cell\" data-label=\"Videos\" class=\"jn-table__cell jn-table__cell--numeric\">20000</td><td role=\"cell\" data-label=\"Folders\" class=\"jn-table__cell\">Suggested</td></tr></tbody></table></div>"
         }
       ],
       "file": "registry/components/table.json",
@@ -10990,6 +11814,7 @@
       "examples": [
         {
           "name": "Account settings",
+          "shows": "Account settings as tabs: the first panel, Profile, is visible and the others wait in place; arrow keys move focus and select.",
           "props": {
             "id": "account",
             "label": "Account",
@@ -11015,6 +11840,7 @@
         },
         {
           "name": "Manual activation, second tab selected",
+          "shows": "Tabs with manual activation and the second tab selected: arrow keys move focus only, and Enter or Space opens the panel.",
           "props": {
             "id": "code",
             "label": "Example code",
@@ -11274,6 +12100,7 @@
       "examples": [
         {
           "name": "Textarea with hint",
+          "shows": "A Links textarea with a hint below it saying one per line.",
           "props": {
             "id": "links",
             "label": "Links",
@@ -11284,6 +12111,7 @@
         },
         {
           "name": "Input with error",
+          "shows": "An email input marked invalid, with its error message under the field and linked to it.",
           "props": {
             "id": "email",
             "label": "Email",
@@ -11294,6 +12122,7 @@
         },
         {
           "name": "One-time code",
+          "shows": "A code field set up for one-time codes, so phones offer the SMS code and show a numeric keyboard.",
           "props": {
             "id": "otp",
             "label": "Code from the SMS",
@@ -11304,6 +12133,7 @@
         },
         {
           "name": "Date with a range",
+          "shows": "A date input limited to a window from December 19, 2026 to the end of 2027, with a hint about that range.",
           "props": {
             "id": "publish",
             "label": "Publish on",
@@ -11316,6 +12146,7 @@
         },
         {
           "name": "Short field for a code",
+          "shows": "A narrow field for a security code, sized to the few digits it holds instead of the full width.",
           "props": {
             "id": "cvc",
             "label": "Security code",
@@ -11327,6 +12158,7 @@
         },
         {
           "name": "Medium field for a city",
+          "shows": "A medium-width field for a city, with an address autocomplete value for browsers.",
           "props": {
             "id": "city",
             "label": "City",
@@ -11337,6 +12169,7 @@
         },
         {
           "name": "Price with a currency prefix",
+          "shows": "A Price field with the euro sign as a fixed prefix inside the frame and a decimal keyboard.",
           "props": {
             "id": "price",
             "label": "Price",
@@ -11348,6 +12181,7 @@
         },
         {
           "name": "Weight with a unit suffix",
+          "shows": "A Weight field with kg as a fixed suffix inside the frame, plus a hint on rounding.",
           "props": {
             "id": "weight",
             "label": "Weight",
@@ -11360,6 +12194,7 @@
         },
         {
           "name": "Search with a clear button",
+          "shows": "A search field holding the word chairs with a clear button whose name includes the label.",
           "props": {
             "id": "q",
             "label": "Search",
@@ -11371,6 +12206,7 @@
         },
         {
           "name": "Read-only with a hint",
+          "shows": "A read-only Plan field showing Free, with a hint pointing to Billing; it can be focused and copied but not edited.",
           "props": {
             "id": "plan",
             "label": "Plan",
@@ -11382,6 +12218,7 @@
         },
         {
           "name": "Email address",
+          "shows": "An Email address field with the email type and autocomplete, and spell checking turned off.",
           "props": {
             "id": "email-address",
             "label": "Email address",
@@ -11393,6 +12230,7 @@
         },
         {
           "name": "Number that is not an amount",
+          "shows": "A Membership number field that uses a numeric keyboard but is a text field, because an ID is not an amount; it has a hint.",
           "props": {
             "id": "member",
             "label": "Membership number",
@@ -11404,6 +12242,7 @@
         },
         {
           "name": "Chat message with a send key",
+          "shows": "A chat message field whose mobile keyboard shows a Send key, with autocomplete turned off.",
           "props": {
             "id": "chat",
             "label": "Message",
@@ -11546,11 +12385,13 @@
       "examples": [
         {
           "name": "Mode and theme",
+          "shows": "Two button groups side by side, one for Light, Dark or System and one for the theme; a choice applies to the page at once.",
           "props": {},
           "html": "<div class=\"jn-theme-switch\"><div class=\"jn-segmented\" role=\"group\" aria-label=\"Color mode\"><button type=\"button\" class=\"jn-segmented__option\" data-value=\"light\" aria-pressed=\"false\">Light</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"dark\" aria-pressed=\"false\">Dark</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"system\" aria-pressed=\"true\">System</button></div><div class=\"jn-segmented\" role=\"group\" aria-label=\"Theme\"><button type=\"button\" class=\"jn-segmented__option\" data-value=\"plain\" aria-pressed=\"true\">plain</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"blue\" aria-pressed=\"false\">blue</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"contrast\" aria-pressed=\"false\">contrast</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"csv\" aria-pressed=\"false\">csv</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"pencil\" aria-pressed=\"false\">pencil</button></div></div>"
         },
         {
           "name": "One theme, mode only",
+          "shows": "With only one theme available, just the color mode group is shown.",
           "props": {
             "themes": [
               {
@@ -11742,6 +12583,7 @@
       "examples": [
         {
           "name": "Said and shown",
+          "shows": "Two lanes, Said and Shown, on one 60-second axis; each event is a button that jumps to its start and overlapping events stack.",
           "props": {
             "label": "Said and shown",
             "duration": 60,
@@ -11793,6 +12635,7 @@
         },
         {
           "name": "One lane, an hour long",
+          "shows": "A single Chapters lane across an hour-long video, with the axis labelled in hours and minutes.",
           "props": {
             "label": "Chapters",
             "duration": 3725,
@@ -11946,6 +12789,7 @@
       "examples": [
         {
           "name": "Two confirmations",
+          "shows": "Two confirmations, Saved and Copied, shown together, each with its own countdown.",
           "props": {
             "toasts": [
               {
@@ -11962,6 +12806,7 @@
         },
         {
           "name": "Four, one waiting",
+          "shows": "Four messages where only three show at once and the fourth waits until one disappears.",
           "props": {
             "toasts": [
               {
@@ -12108,6 +12953,7 @@
       "examples": [
         {
           "name": "Closed (as rendered on the server)",
+          "shows": "A Link copied message that needs no answer, shown closed with a four-second duration; when it appears it is announced and fades away by itself.",
           "props": {
             "message": "Link copied"
           },
@@ -12137,6 +12983,176 @@
         "radius-m",
         "focus-width",
         "space-2"
+      ]
+    },
+    {
+      "id": "toggle-group",
+      "kind": "component",
+      "name": "ToggleGroup",
+      "status": "stable",
+      "state": "controlled",
+      "summary": "A toolbar of toggle buttons that are each on or off, like Bold, Italic and Underline. One Tab stop; the arrow keys move between the buttons.",
+      "whenToUse": "Several settings that apply at once and can be combined: text styles in an editor, columns shown in a view, layers on a map.",
+      "whenNotToUse": "One choice out of several (use SegmentedControl, or RadioGroup in a form), a single on/off setting (ToggleSwitch), or actions that do not stay on (buttons).",
+      "css": [
+        "components/toggle-group.css",
+        "components/separator.css"
+      ],
+      "model": "value",
+      "anatomy": [
+        {
+          "part": "jn-toggle-group",
+          "role": "role=toolbar with an aria-label naming it. One Tab stop: only one button has tabindex=0 (roving tabindex)."
+        },
+        {
+          "part": "jn-toggle-group__item",
+          "role": "A <button> with aria-pressed; the label stays the same whether it is on or off."
+        },
+        {
+          "part": "jn-separator",
+          "role": "Between groups of buttons: an upright Separator with role=separator."
+        }
+      ],
+      "attributes": "jn-toggle-group",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Names the toolbar for screen readers, e.g. \"Text style\"."
+        },
+        {
+          "name": "items",
+          "type": "({ value, label } | { separator: true })[]",
+          "description": "The buttons in order; { separator: true } splits them into groups."
+        },
+        {
+          "name": "value",
+          "type": "string[]",
+          "default": "[]",
+          "description": "The pressed buttons. React: value + onChange, Vue: v-model, Svelte: bind:value."
+        }
+      ],
+      "events": [
+        {
+          "name": "change",
+          "description": "With the new array of pressed values, in the order of the buttons. React: onChange, Vue: update:modelValue, Svelte: onchange."
+        }
+      ],
+      "states": [
+        "aria-pressed",
+        "roving tabindex"
+      ],
+      "interaction": {
+        "default": "a row of outlined buttons; pressed ones filled with the accent with a line along their bottom edge",
+        "hover": "unpressed buttons on the soft surface (only with a pointer that hovers)",
+        "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
+        "active": "button on the soft surface, slightly smaller when motion is allowed",
+        "disabled": "n/a: leave out what cannot be used",
+        "loading": "n/a: nothing is fetched",
+        "error": "n/a: nothing can fail",
+        "success": "n/a: pressed is the state"
+      },
+      "a11y": [
+        "role=toolbar named by label; Tab enters on one button and leaves the toolbar, ArrowRight/ArrowLeft move between buttons and wrap (swapped in right to left), Home and End jump to the ends.",
+        "Each button is a toggle button (aria-pressed) whose label does not change with its state, so screen readers say \"Bold, toggle button, pressed\".",
+        "Pressed is shown twice: accent fill and a line along the bottom edge, not color alone (WCAG 1.4.1); in forced colors it is Highlight.",
+        "Buttons are at least 44 px high and wide (WCAG 2.5.5)."
+      ],
+      "rules": [
+        {
+          "text": "A group of three or more controls is a toolbar with one Tab stop; the arrow keys move inside it.",
+          "sources": [
+            "apg-toolbar"
+          ]
+        },
+        {
+          "text": "A toggle button keeps its label and carries aria-pressed; changing the label instead would say the opposite of its state.",
+          "sources": [
+            "apg-button"
+          ]
+        },
+        {
+          "text": "Separators split a toolbar into groups.",
+          "sources": [
+            "apg-toolbar",
+            "aria-separator"
+          ]
+        },
+        {
+          "text": "State is not shown by color alone.",
+          "sources": [
+            "wcag-use-of-color"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "alternative-to",
+          "target": "segmented-control",
+          "note": "SegmentedControl is one choice of several; ToggleGroup buttons are each on or off."
+        },
+        {
+          "type": "contains",
+          "target": "separator",
+          "note": "Upright separators between groups of buttons."
+        },
+        {
+          "type": "alternative-to",
+          "target": "toggle-switch",
+          "note": "A single setting outside a toolbar is a ToggleSwitch."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Text style",
+          "shows": "A Text style toolbar where Bold, Italic, Underline and, after a separator, Code are each on or off; Tab enters once and arrows move within.",
+          "props": {
+            "label": "Text style",
+            "items": [
+              {
+                "value": "bold",
+                "label": "Bold"
+              },
+              {
+                "value": "italic",
+                "label": "Italic"
+              },
+              {
+                "value": "underline",
+                "label": "Underline"
+              },
+              {
+                "separator": true
+              },
+              {
+                "value": "code",
+                "label": "Code"
+              }
+            ],
+            "value": [
+              "bold"
+            ]
+          },
+          "html": "<div class=\"jn-toggle-group\" role=\"toolbar\" aria-label=\"Text style\"><button type=\"button\" class=\"jn-toggle-group__item\" data-value=\"bold\" aria-pressed=\"true\" tabindex=\"0\">Bold</button><button type=\"button\" class=\"jn-toggle-group__item\" data-value=\"italic\" aria-pressed=\"false\" tabindex=\"-1\">Italic</button><button type=\"button\" class=\"jn-toggle-group__item\" data-value=\"underline\" aria-pressed=\"false\" tabindex=\"-1\">Underline</button><div class=\"jn-separator jn-separator--vertical\" role=\"separator\" aria-orientation=\"vertical\"></div><button type=\"button\" class=\"jn-toggle-group__item\" data-value=\"code\" aria-pressed=\"false\" tabindex=\"-1\">Code</button></div>"
+        }
+      ],
+      "file": "registry/components/toggle-group.json",
+      "tokens": [
+        "space-1",
+        "size-target",
+        "space-3",
+        "text-s",
+        "color-ink",
+        "color-paper",
+        "color-line",
+        "radius-m",
+        "motion-fast",
+        "motion-ease",
+        "color-soft",
+        "color-accent",
+        "color-on-accent",
+        "size-line",
+        "motion-press"
       ]
     },
     {
@@ -12268,6 +13284,7 @@
       "examples": [
         {
           "name": "On",
+          "shows": "A switch for Autoplay videos that is on, with the label saying what is on; changing it applies at once.",
           "props": {
             "label": "Autoplay videos",
             "checked": true
@@ -12276,6 +13293,7 @@
         },
         {
           "name": "Off and disabled",
+          "shows": "A switch that is off and disabled, so it cannot be changed; it is still read with its label and state.",
           "props": {
             "label": "Sync over mobile data",
             "disabled": true
@@ -12437,6 +13455,7 @@
       "examples": [
         {
           "name": "Around a button, with a shortcut",
+          "shows": "A short label, Copy link, above a Copy button with its shortcut shown; it appears on hover or focus and the first one waits.",
           "props": {
             "id": "copy-tip",
             "text": "Copy link",
@@ -12603,6 +13622,7 @@
       "examples": [
         {
           "name": "Archived",
+          "shows": "A message that three videos were moved to the archive, with an Undo button visible for six seconds; the action is already done.",
           "props": {
             "open": true,
             "message": "Moved 3 videos to the archive"
@@ -12825,6 +13845,7 @@
       "examples": [
         {
           "name": "One month of a habit",
+          "shows": "March of a reading habit, one week per column; each day is a button named with its date and level, shown as a dot that grows.",
           "props": {
             "year": 2026,
             "label": "Reading",
@@ -13472,6 +14493,7 @@
       "examples": [
         {
           "name": "A product page",
+          "shows": "A full product page built from joinery components: a hero with one primary action, features, prices, questions and a closing call to action.",
           "html": "<div class=\"jn-container jn-stack jn-gap-6\"><section class=\"jn-stack\" aria-labelledby=\"lp-hero\"><h1 id=\"lp-hero\">Find any saved video by what was said in it</h1><p class=\"jn-prose\">unsaid reads the speech and on-screen text of your TikTok bookmarks on your own computer, so a search for “sourdough starter” finds the video that only said it.</p><div class=\"jn-cluster\"><a class=\"jn-button jn-button--primary\" href=\"/import\"><span class=\"jn-button__label\">Import your bookmarks</span></a></div></section><section class=\"jn-stack\" aria-labelledby=\"lp-features\"><h2 id=\"lp-features\">What it does</h2><ul class=\"jn-grid\" role=\"list\"><li class=\"jn-stack jn-gap-1\"><h3>Reads speech and text</h3><p>Transcripts and on-screen text for every video, made on your machine.</p></li><li class=\"jn-stack jn-gap-1\"><h3>Searches all of it</h3><p>One field, results as you type, the matching sentence shown.</p></li><li class=\"jn-stack jn-gap-1\"><h3>Sorts into folders</h3><p>Suggests a folder for each video; you confirm or change it.</p></li></ul></section><section class=\"jn-stack\" aria-labelledby=\"lp-pricing\"><h2 id=\"lp-pricing\">Prices</h2><div class=\"jn-table\" role=\"region\" aria-labelledby=\"lp-prices-caption\" tabindex=\"0\"><table class=\"jn-table__table\"><caption class=\"jn-table__caption\" id=\"lp-prices-caption\">Plans per month</caption><thead><tr><th scope=\"col\" class=\"jn-table__head\">Plan</th><th scope=\"col\" class=\"jn-table__head jn-table__head--numeric\">Price (€)</th><th scope=\"col\" class=\"jn-table__head jn-table__head--numeric\">Videos</th><th scope=\"col\" class=\"jn-table__head\">Folders</th></tr></thead><tbody><tr><th scope=\"row\" class=\"jn-table__cell jn-table__cell--row\">Free</th><td class=\"jn-table__cell jn-table__cell--numeric\">0</td><td class=\"jn-table__cell jn-table__cell--numeric\">500</td><td class=\"jn-table__cell\">By hand</td></tr><tr><th scope=\"row\" class=\"jn-table__cell jn-table__cell--row\">Archive</th><td class=\"jn-table__cell jn-table__cell--numeric\">4</td><td class=\"jn-table__cell jn-table__cell--numeric\">20,000</td><td class=\"jn-table__cell\">Suggested</td></tr></tbody></table></div></section><section class=\"jn-stack\" aria-labelledby=\"lp-faq\"><h2 id=\"lp-faq\">Questions</h2><details class=\"jn-disclosure\"><summary class=\"jn-disclosure__summary\">Do my videos leave my computer?</summary><div class=\"jn-disclosure__body\">No. Reading and searching run on your computer; only the bookmark list is downloaded from TikTok.</div></details><details class=\"jn-disclosure\"><summary class=\"jn-disclosure__summary\">Which languages does it read?</summary><div class=\"jn-disclosure__body\">German and English speech, and on-screen text in Latin script.</div></details></section><section class=\"jn-stack\" aria-labelledby=\"lp-start\"><h2 id=\"lp-start\">Start with your bookmarks</h2><p>Export them from TikTok’s privacy settings, then drop the file here.</p><div class=\"jn-cluster\"><a class=\"jn-button jn-button--primary\" href=\"/import\"><span class=\"jn-button__label\">Import your bookmarks</span></a></div></section><footer class=\"jn-cluster\"><a href=\"/contact\">Contact</a><a href=\"/privacy\">Privacy</a><a href=\"/terms\">Terms</a></footer></div>"
         }
       ],
@@ -14771,6 +15793,104 @@
       "to": "badge",
       "type": "used-by",
       "note": "text-s, weight-bold",
+      "declared": false
+    },
+    {
+      "from": "bar-chart",
+      "to": "line-chart",
+      "type": "alternative-to",
+      "note": "LineChart shows change over time; BarChart compares categories.",
+      "declared": true
+    },
+    {
+      "from": "line-chart",
+      "to": "bar-chart",
+      "type": "alternative-to",
+      "note": "LineChart shows change over time; BarChart compares categories.",
+      "declared": false
+    },
+    {
+      "from": "bar-chart",
+      "to": "table",
+      "type": "alternative-to",
+      "note": "Many categories, or values people look up exactly: a sortable Table.",
+      "declared": true
+    },
+    {
+      "from": "table",
+      "to": "bar-chart",
+      "type": "alternative-to",
+      "note": "Many categories, or values people look up exactly: a sortable Table.",
+      "declared": false
+    },
+    {
+      "from": "bar-chart",
+      "to": "stat-tile",
+      "type": "pairs-with",
+      "note": "A StatTile states the total; the chart shows how it splits.",
+      "declared": true
+    },
+    {
+      "from": "stat-tile",
+      "to": "bar-chart",
+      "type": "pairs-with",
+      "note": "A StatTile states the total; the chart shows how it splits.",
+      "declared": false
+    },
+    {
+      "from": "bar-chart",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "bar-chart",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "bar-chart",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-quiet, color-accent",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "bar-chart",
+      "type": "used-by",
+      "note": "color-quiet, color-accent",
+      "declared": false
+    },
+    {
+      "from": "bar-chart",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-2, space-1, space-3",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "bar-chart",
+      "type": "used-by",
+      "note": "space-2, space-1, space-3",
+      "declared": false
+    },
+    {
+      "from": "bar-chart",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "weight-bold, text-s",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "bar-chart",
+      "type": "used-by",
+      "note": "weight-bold, text-s",
       "declared": false
     },
     {
@@ -17504,6 +18624,160 @@
       "declared": false
     },
     {
+      "from": "kbd",
+      "to": "tooltip",
+      "type": "pairs-with",
+      "note": "Tooltip shows the same signs next to its trigger.",
+      "declared": true
+    },
+    {
+      "from": "tooltip",
+      "to": "kbd",
+      "type": "pairs-with",
+      "note": "Tooltip shows the same signs next to its trigger.",
+      "declared": false
+    },
+    {
+      "from": "kbd",
+      "to": "command-menu",
+      "type": "pairs-with",
+      "note": "\"Press Ctrl+K\" in an empty state points to the command menu.",
+      "declared": true
+    },
+    {
+      "from": "command-menu",
+      "to": "kbd",
+      "type": "pairs-with",
+      "note": "\"Press Ctrl+K\" in an empty state points to the command menu.",
+      "declared": false
+    },
+    {
+      "from": "kbd",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "kbd",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "kbd",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-quiet",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "kbd",
+      "type": "used-by",
+      "note": "color-quiet",
+      "declared": false
+    },
+    {
+      "from": "kbd",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "text-s, weight-bold",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "kbd",
+      "type": "used-by",
+      "note": "text-s, weight-bold",
+      "declared": false
+    },
+    {
+      "from": "line-chart",
+      "to": "sparkline",
+      "type": "pairs-with",
+      "note": "The same line without axes, word-sized, beside a number.",
+      "declared": true
+    },
+    {
+      "from": "sparkline",
+      "to": "line-chart",
+      "type": "pairs-with",
+      "note": "The same line without axes, word-sized, beside a number.",
+      "declared": false
+    },
+    {
+      "from": "line-chart",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "line-chart",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "line-chart",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-quiet, color-line, color-accent",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "line-chart",
+      "type": "used-by",
+      "note": "color-quiet, color-line, color-accent",
+      "declared": false
+    },
+    {
+      "from": "line-chart",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-target",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "line-chart",
+      "type": "used-by",
+      "note": "size-target",
+      "declared": false
+    },
+    {
+      "from": "line-chart",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-2, space-3, space-1",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "line-chart",
+      "type": "used-by",
+      "note": "space-2, space-3, space-1",
+      "declared": false
+    },
+    {
+      "from": "line-chart",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "weight-bold, text-s",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "line-chart",
+      "type": "used-by",
+      "note": "weight-bold, text-s",
+      "declared": false
+    },
+    {
       "from": "list-group",
       "to": "list-row",
       "type": "contains",
@@ -19268,6 +20542,62 @@
       "declared": false
     },
     {
+      "from": "separator",
+      "to": "menu",
+      "type": "pairs-with",
+      "note": "Menu draws its own group separators; this is for groups outside a menu.",
+      "declared": true
+    },
+    {
+      "from": "menu",
+      "to": "separator",
+      "type": "pairs-with",
+      "note": "Menu draws its own group separators; this is for groups outside a menu.",
+      "declared": false
+    },
+    {
+      "from": "separator",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "separator",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "separator",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-line",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "separator",
+      "type": "used-by",
+      "note": "color-line",
+      "declared": false
+    },
+    {
+      "from": "separator",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-3, space-1",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "separator",
+      "type": "used-by",
+      "note": "space-3, space-1",
+      "declared": false
+    },
+    {
       "from": "skeleton",
       "to": "progress-line",
       "type": "alternative-to",
@@ -19419,6 +20749,48 @@
       "to": "skip-link",
       "type": "used-by",
       "note": "weight-bold",
+      "declared": false
+    },
+    {
+      "from": "sparkline",
+      "to": "stat-tile",
+      "type": "pairs-with",
+      "note": "The trend beside the figure.",
+      "declared": true
+    },
+    {
+      "from": "stat-tile",
+      "to": "sparkline",
+      "type": "pairs-with",
+      "note": "The trend beside the figure.",
+      "declared": false
+    },
+    {
+      "from": "sparkline",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "sparkline",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "sparkline",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-accent",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "sparkline",
+      "type": "used-by",
+      "note": "color-accent",
       "declared": false
     },
     {
@@ -20581,6 +21953,146 @@
       "to": "toast",
       "type": "used-by",
       "note": "weight-bold",
+      "declared": false
+    },
+    {
+      "from": "toggle-group",
+      "to": "segmented-control",
+      "type": "alternative-to",
+      "note": "SegmentedControl is one choice of several; ToggleGroup buttons are each on or off.",
+      "declared": true
+    },
+    {
+      "from": "segmented-control",
+      "to": "toggle-group",
+      "type": "alternative-to",
+      "note": "SegmentedControl is one choice of several; ToggleGroup buttons are each on or off.",
+      "declared": false
+    },
+    {
+      "from": "toggle-group",
+      "to": "separator",
+      "type": "contains",
+      "note": "Upright separators between groups of buttons.",
+      "declared": true
+    },
+    {
+      "from": "separator",
+      "to": "toggle-group",
+      "type": "contained-in",
+      "note": "Upright separators between groups of buttons.",
+      "declared": false
+    },
+    {
+      "from": "toggle-group",
+      "to": "toggle-switch",
+      "type": "alternative-to",
+      "note": "A single setting outside a toolbar is a ToggleSwitch.",
+      "declared": true
+    },
+    {
+      "from": "toggle-switch",
+      "to": "toggle-group",
+      "type": "alternative-to",
+      "note": "A single setting outside a toolbar is a ToggleSwitch.",
+      "declared": false
+    },
+    {
+      "from": "toggle-group",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "toggle-group",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "toggle-group",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-ink, color-paper, color-line, color-soft, color-accent, color-on-accent",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "toggle-group",
+      "type": "used-by",
+      "note": "color-ink, color-paper, color-line, color-soft, color-accent, color-on-accent",
+      "declared": false
+    },
+    {
+      "from": "toggle-group",
+      "to": "motion",
+      "type": "uses-foundation",
+      "note": "motion-fast, motion-ease, motion-press",
+      "declared": false
+    },
+    {
+      "from": "motion",
+      "to": "toggle-group",
+      "type": "used-by",
+      "note": "motion-fast, motion-ease, motion-press",
+      "declared": false
+    },
+    {
+      "from": "toggle-group",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-m",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "toggle-group",
+      "type": "used-by",
+      "note": "radius-m",
+      "declared": false
+    },
+    {
+      "from": "toggle-group",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-target, size-line",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "toggle-group",
+      "type": "used-by",
+      "note": "size-target, size-line",
+      "declared": false
+    },
+    {
+      "from": "toggle-group",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-1, space-3",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "toggle-group",
+      "type": "used-by",
+      "note": "space-1, space-3",
+      "declared": false
+    },
+    {
+      "from": "toggle-group",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "text-s",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "toggle-group",
+      "type": "used-by",
+      "note": "text-s",
       "declared": false
     },
     {
@@ -23606,6 +25118,81 @@
       "kind": "docs",
       "title": "Material Design: Snackbars (placed above floating action buttons and bottom navigation, never covering them)",
       "url": "https://material.io/components/snackbars"
+    },
+    "mdn-hr": {
+      "kind": "docs",
+      "title": "MDN: <hr>, the thematic break between paragraph-level elements (implicit role separator)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/hr"
+    },
+    "aria-separator": {
+      "kind": "standard",
+      "title": "WAI-ARIA 1.2: separator role (a divider between sections or groups; focusable only when it can be moved)",
+      "url": "https://www.w3.org/TR/wai-aria-1.2/#separator"
+    },
+    "aria-none": {
+      "kind": "standard",
+      "title": "WAI-ARIA 1.2: none and presentation roles (remove an element's meaning for assistive technology)",
+      "url": "https://www.w3.org/TR/wai-aria-1.2/#none"
+    },
+    "apg-toolbar": {
+      "kind": "docs",
+      "title": "WAI-ARIA Authoring Practices: Toolbar pattern (one Tab stop, arrow keys move between controls, toggle buttons with aria-pressed)",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/"
+    },
+    "mdn-kbd": {
+      "kind": "docs",
+      "title": "MDN: <kbd>, the keyboard input element (nested <kbd> for key combinations)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/kbd"
+    },
+    "apple-keyboard-symbols": {
+      "kind": "docs",
+      "title": "Apple Support: Mac keyboard shortcuts (the symbols ⌘ Command, ⌥ Option, ⌃ Control, ⇧ Shift)",
+      "url": "https://support.apple.com/en-us/102650"
+    },
+    "nng-proximity": {
+      "kind": "docs",
+      "title": "Nielsen Norman Group: Proximity Principle in Visual Design (space groups related items; borders are one extra cue among others)",
+      "url": "https://www.nngroup.com/articles/gestalt-proximity/"
+    },
+    "wai-complex-images": {
+      "kind": "docs",
+      "title": "W3C WAI Images Tutorial: Complex images (a short text alternative plus the data as text or a table)",
+      "url": "https://www.w3.org/WAI/tutorials/images/complex/"
+    },
+    "gss-charts-checklist": {
+      "kind": "docs",
+      "title": "UK Government Analysis Function: Accessible charts, a checklist of the basics (title, text summary, data table, direct labels, not color alone)",
+      "url": "https://analysisfunction.civilservice.gov.uk/policy-store/charts-a-checklist/"
+    },
+    "gss-charts": {
+      "kind": "docs",
+      "title": "UK Government Analysis Function: Data visualisation, charts (bar charts start at zero, horizontal bars for long labels, one message per chart)",
+      "url": "https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/"
+    },
+    "ons-axes": {
+      "kind": "docs",
+      "title": "ONS Service Manual: Axes and gridlines (bar and column charts start at zero; line charts may start elsewhere when the change is the point)",
+      "url": "https://service-manual.ons.gov.uk/data-visualisation/guidance/axes-and-gridlines"
+    },
+    "tufte-sparklines": {
+      "kind": "article",
+      "title": "Edward Tufte: Sparkline theory and practice (small, word-sized graphics in the flow of text and numbers)",
+      "url": "https://www.edwardtufte.com/notebook/sparkline-theory-and-practice-edward-tufte/"
+    },
+    "mdn-custom-highlight": {
+      "kind": "docs",
+      "title": "MDN: CSS Custom Highlight API (style text ranges without adding elements; ::highlight sets colors and decorations only)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/CSS_Custom_Highlight_API"
+    },
+    "oklch-evil-martians": {
+      "kind": "article",
+      "title": "Evil Martians: OKLCH in CSS, why we moved from RGB and HSL (equal lightness steps look equal; predictable palettes)",
+      "url": "https://evilmartians.com/chronicles/oklch-in-css-why-quit-rgb-hsl"
+    },
+    "w3c-design-tokens": {
+      "kind": "standard",
+      "title": "W3C Design Tokens Community Group: Format module (aliases let semantic tokens refer to base values)",
+      "url": "https://www.designtokens.org/tr/drafts/format/"
     }
   }
 }

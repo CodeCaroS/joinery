@@ -159,6 +159,7 @@
   "examples": [
     {
       "name": "Closed (as rendered on the server)",
+      "shows": "A navigation drawer that slides in from the start edge with a Menu title and links; shown closed, and a click beside it or Escape closes it.",
       "props": {
         "id": "menu",
         "title": "Menu",

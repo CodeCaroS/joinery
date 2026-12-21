@@ -32,6 +32,16 @@ export function ariaKeyShortcuts(shortcut, { apple = isApple() } = {}) {
   return [...modifiers.map(m => aria[m]), key.length === 1 ? key.toUpperCase() : key].join("+");
 }
 
+// What a screen reader should say for a shortcut, in words: the signs ⌘ ⌥ ⇧ are read badly or not at all.
+//   speakShortcut("Mod+Shift+K") -> "Command Shift K" on a Mac, "Control Shift K" elsewhere
+const SPOKEN = { apple: { Mod: "Command", Ctrl: "Control", Alt: "Option", Shift: "Shift", Enter: "Return" }, other: { Mod: "Control", Ctrl: "Control", Alt: "Alt", Shift: "Shift" } };
+
+export function speakShortcut(shortcut, { apple = isApple() } = {}) {
+  const { modifiers, key } = parseShortcut(shortcut);
+  const words = SPOKEN[apple ? "apple" : "other"];
+  return [...modifiers, key].map(k => words[k] ?? (k.length === 1 ? k.toUpperCase() : k)).join(" ");
+}
+
 const typing = target => !!target?.closest?.("input, textarea, select, [contenteditable]:not([contenteditable=false])");
 
 export function matchesShortcut(event, shortcut, { apple = isApple() } = {}) {

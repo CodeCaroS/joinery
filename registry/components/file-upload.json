@@ -217,6 +217,7 @@
   "examples": [
     {
       "name": "Empty",
+      "shows": "An empty drop zone that is also the file button, with the hint or drop them here and a limit to video files.",
       "props": {
         "label": "Add videos",
         "hint": "or drop them here",
@@ -226,6 +227,7 @@
     },
     {
       "name": "Three files in different states",
+      "shows": "Three files in different states, an upload in progress with a bar, a finished file and one with an error, each in its own row.",
       "props": {
         "label": "Add videos",
         "files": [

@@ -1,0 +1,6 @@
+{#- Separator: a thin line between groups. decorative (the default) keeps it out of the accessibility tree
+    (role=none); decorative=false when it separates groups that belong together, as in a toolbar or menu
+    (role=separator). vertical draws it upright. Between sections of running text, use <hr>. -#}
+{%- macro Separator(decorative=true, vertical=false, class_=none) -%}
+<div{{ jn_attrs(kwargs, {"class": jn_cx("jn-separator", "jn-separator--vertical" if vertical else none, class_), "role": "none" if decorative else "separator", "aria-orientation": "vertical" if (vertical and not decorative) else none}) }}></div>
+{%- endmacro %}

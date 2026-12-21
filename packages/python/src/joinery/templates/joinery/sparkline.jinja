@@ -1,0 +1,7 @@
+{#- Sparkline: a word-sized line beside a number, showing the trend and nothing else. label says the trend
+    in words; screen readers hear it, the line is hidden from them. values: the numbers in order. -#}
+{%- macro Sparkline(values, label, class_=none) -%}
+{%- if values -%}
+<span{{ jn_attrs(kwargs, {"class": jn_cx("jn-sparkline", class_)}) }}><svg class="jn-sparkline__svg" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polyline class="jn-sparkline__line" points="{{ jn_line_points(values, 100, 24) }}"></polyline></svg><span class="jn-sr">{{ label }}</span></span>
+{%- endif -%}
+{%- endmacro %}

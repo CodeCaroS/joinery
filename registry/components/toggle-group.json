@@ -1,0 +1,152 @@
+{
+  "id": "toggle-group",
+  "kind": "component",
+  "name": "ToggleGroup",
+  "status": "stable",
+  "state": "controlled",
+  "summary": "A toolbar of toggle buttons that are each on or off, like Bold, Italic and Underline. One Tab stop; the arrow keys move between the buttons.",
+  "whenToUse": "Several settings that apply at once and can be combined: text styles in an editor, columns shown in a view, layers on a map.",
+  "whenNotToUse": "One choice out of several (use SegmentedControl, or RadioGroup in a form), a single on/off setting (ToggleSwitch), or actions that do not stay on (buttons).",
+  "css": [
+    "components/toggle-group.css",
+    "components/separator.css"
+  ],
+  "model": "value",
+  "anatomy": [
+    {
+      "part": "jn-toggle-group",
+      "role": "role=toolbar with an aria-label naming it. One Tab stop: only one button has tabindex=0 (roving tabindex)."
+    },
+    {
+      "part": "jn-toggle-group__item",
+      "role": "A <button> with aria-pressed; the label stays the same whether it is on or off."
+    },
+    {
+      "part": "jn-separator",
+      "role": "Between groups of buttons: an upright Separator with role=separator."
+    }
+  ],
+  "attributes": "jn-toggle-group",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "description": "Names the toolbar for screen readers, e.g. \"Text style\"."
+    },
+    {
+      "name": "items",
+      "type": "({ value, label } | { separator: true })[]",
+      "description": "The buttons in order; { separator: true } splits them into groups."
+    },
+    {
+      "name": "value",
+      "type": "string[]",
+      "default": "[]",
+      "description": "The pressed buttons. React: value + onChange, Vue: v-model, Svelte: bind:value."
+    }
+  ],
+  "events": [
+    {
+      "name": "change",
+      "description": "With the new array of pressed values, in the order of the buttons. React: onChange, Vue: update:modelValue, Svelte: onchange."
+    }
+  ],
+  "states": [
+    "aria-pressed",
+    "roving tabindex"
+  ],
+  "interaction": {
+    "default": "a row of outlined buttons; pressed ones filled with the accent with a line along their bottom edge",
+    "hover": "unpressed buttons on the soft surface (only with a pointer that hovers)",
+    "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
+    "active": "button on the soft surface, slightly smaller when motion is allowed",
+    "disabled": "n/a: leave out what cannot be used",
+    "loading": "n/a: nothing is fetched",
+    "error": "n/a: nothing can fail",
+    "success": "n/a: pressed is the state"
+  },
+  "a11y": [
+    "role=toolbar named by label; Tab enters on one button and leaves the toolbar, ArrowRight/ArrowLeft move between buttons and wrap (swapped in right to left), Home and End jump to the ends.",
+    "Each button is a toggle button (aria-pressed) whose label does not change with its state, so screen readers say \"Bold, toggle button, pressed\".",
+    "Pressed is shown twice: accent fill and a line along the bottom edge, not color alone (WCAG 1.4.1); in forced colors it is Highlight.",
+    "Buttons are at least 44 px high and wide (WCAG 2.5.5)."
+  ],
+  "rules": [
+    {
+      "text": "A group of three or more controls is a toolbar with one Tab stop; the arrow keys move inside it.",
+      "sources": [
+        "apg-toolbar"
+      ]
+    },
+    {
+      "text": "A toggle button keeps its label and carries aria-pressed; changing the label instead would say the opposite of its state.",
+      "sources": [
+        "apg-button"
+      ]
+    },
+    {
+      "text": "Separators split a toolbar into groups.",
+      "sources": [
+        "apg-toolbar",
+        "aria-separator"
+      ]
+    },
+    {
+      "text": "State is not shown by color alone.",
+      "sources": [
+        "wcag-use-of-color"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "segmented-control",
+      "note": "SegmentedControl is one choice of several; ToggleGroup buttons are each on or off."
+    },
+    {
+      "type": "contains",
+      "target": "separator",
+      "note": "Upright separators between groups of buttons."
+    },
+    {
+      "type": "alternative-to",
+      "target": "toggle-switch",
+      "note": "A single setting outside a toolbar is a ToggleSwitch."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Text style",
+      "shows": "A Text style toolbar where Bold, Italic, Underline and, after a separator, Code are each on or off; Tab enters once and arrows move within.",
+      "props": {
+        "label": "Text style",
+        "items": [
+          {
+            "value": "bold",
+            "label": "Bold"
+          },
+          {
+            "value": "italic",
+            "label": "Italic"
+          },
+          {
+            "value": "underline",
+            "label": "Underline"
+          },
+          {
+            "separator": true
+          },
+          {
+            "value": "code",
+            "label": "Code"
+          }
+        ],
+        "value": [
+          "bold"
+        ]
+      },
+      "html": "<div class=\"jn-toggle-group\" role=\"toolbar\" aria-label=\"Text style\"><button type=\"button\" class=\"jn-toggle-group__item\" data-value=\"bold\" aria-pressed=\"true\" tabindex=\"0\">Bold</button><button type=\"button\" class=\"jn-toggle-group__item\" data-value=\"italic\" aria-pressed=\"false\" tabindex=\"-1\">Italic</button><button type=\"button\" class=\"jn-toggle-group__item\" data-value=\"underline\" aria-pressed=\"false\" tabindex=\"-1\">Underline</button><div class=\"jn-separator jn-separator--vertical\" role=\"separator\" aria-orientation=\"vertical\"></div><button type=\"button\" class=\"jn-toggle-group__item\" data-value=\"code\" aria-pressed=\"false\" tabindex=\"-1\">Code</button></div>"
+    }
+  ]
+}

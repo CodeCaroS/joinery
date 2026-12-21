@@ -5,6 +5,7 @@ the Jinja macros is the same HTML the React, Vue and Svelte components render.
 """
 from __future__ import annotations
 
+import builtins
 import json
 import math
 import re
@@ -111,6 +112,18 @@ def aria_key_shortcuts(shortcut, apple=False):
     modifiers, key = parse_shortcut(shortcut)
     aria = {"Mod": "Meta" if apple else "Control", "Ctrl": "Control", "Alt": "Alt", "Shift": "Shift"}
     return "+".join([*(aria[m] for m in modifiers), key.upper() if len(key) == 1 else key])
+
+
+_SPOKEN = {
+    True: {"Mod": "Command", "Ctrl": "Control", "Alt": "Option", "Shift": "Shift", "Enter": "Return"},
+    False: {"Mod": "Control", "Ctrl": "Control", "Alt": "Alt", "Shift": "Shift"},
+}
+
+
+def speak_shortcut(shortcut, apple=False):
+    modifiers, key = parse_shortcut(shortcut)
+    words = _SPOKEN[bool(apple)]
+    return " ".join(words.get(k) or (k.upper() if len(k) == 1 else k) for k in [*modifiers, key])
 
 
 # behaviors/commands.js (the order before anything is typed: recent commands first)
@@ -494,3 +507,33 @@ def calendar_month(active, value=None, today=None, min_=None, max_=None, marked=
         "previous": None if min_ and before < min_[:7] else before,
         "next": None if max_ and after > max_[:7] else after,
     }
+
+
+# behaviors/chart.js (min and max are argument names here, as in JavaScript)
+_max, _min = builtins.max, builtins.min
+
+
+def bar_layout(data=(), max=None):
+    top = max if max is not None else _max([0, *(d["value"] for d in data)])
+    return [{**d, "width": _round4(_min(_max(d["value"], 0), top) / top * 100) if top > 0 else 0} for d in data]
+
+
+def line_range(values=(), min=None, max=None):
+    values = list(values)
+    if not values:
+        return {"min": 0 if min is None else min, "max": 0 if max is None else max}
+    return {"min": min if min is not None else _min(values), "max": max if max is not None else _max(values)}
+
+
+def line_points(values=(), width=100, height=40, min=None, max=None):
+    values = list(values)
+    if not values:
+        return ""
+    r = line_range(values, min, max)
+    span = r["max"] - r["min"]
+    out = []
+    for i, v in enumerate(values):
+        x = width / 2 if len(values) == 1 else i / (len(values) - 1) * width
+        y = height - (_min(_max(v, r["min"]), r["max"]) - r["min"]) / span * height if span > 0 else height / 2
+        out.append(f"{_round4(x)},{_round4(y)}")
+    return " ".join(out)

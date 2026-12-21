@@ -70,6 +70,7 @@
   "examples": [
     {
       "name": "Running",
+      "shows": "A running state word in a thin frame; the state is the text itself, not only a color.",
       "props": {
         "state": "running"
       },
@@ -78,6 +79,7 @@
     },
     {
       "name": "Failed",
+      "shows": "A failed state word in the same thin frame, with the word failed doing the work and the color only supporting it.",
       "props": {
         "state": "failed"
       },

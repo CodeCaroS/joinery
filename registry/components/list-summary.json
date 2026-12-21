@@ -71,6 +71,7 @@
   "examples": [
     {
       "name": "Queue",
+      "shows": "One line of counts for a whole queue, 3 running, 12 waiting and 1 failed, with the numbers set apart from the words.",
       "props": {
         "items": [
           {

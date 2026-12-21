@@ -1213,5 +1213,80 @@
     "kind": "docs",
     "title": "Material Design: Snackbars (placed above floating action buttons and bottom navigation, never covering them)",
     "url": "https://material.io/components/snackbars"
+  },
+  "mdn-hr": {
+    "kind": "docs",
+    "title": "MDN: <hr>, the thematic break between paragraph-level elements (implicit role separator)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/hr"
+  },
+  "aria-separator": {
+    "kind": "standard",
+    "title": "WAI-ARIA 1.2: separator role (a divider between sections or groups; focusable only when it can be moved)",
+    "url": "https://www.w3.org/TR/wai-aria-1.2/#separator"
+  },
+  "aria-none": {
+    "kind": "standard",
+    "title": "WAI-ARIA 1.2: none and presentation roles (remove an element's meaning for assistive technology)",
+    "url": "https://www.w3.org/TR/wai-aria-1.2/#none"
+  },
+  "apg-toolbar": {
+    "kind": "docs",
+    "title": "WAI-ARIA Authoring Practices: Toolbar pattern (one Tab stop, arrow keys move between controls, toggle buttons with aria-pressed)",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/"
+  },
+  "mdn-kbd": {
+    "kind": "docs",
+    "title": "MDN: <kbd>, the keyboard input element (nested <kbd> for key combinations)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/kbd"
+  },
+  "apple-keyboard-symbols": {
+    "kind": "docs",
+    "title": "Apple Support: Mac keyboard shortcuts (the symbols ⌘ Command, ⌥ Option, ⌃ Control, ⇧ Shift)",
+    "url": "https://support.apple.com/en-us/102650"
+  },
+  "nng-proximity": {
+    "kind": "docs",
+    "title": "Nielsen Norman Group: Proximity Principle in Visual Design (space groups related items; borders are one extra cue among others)",
+    "url": "https://www.nngroup.com/articles/gestalt-proximity/"
+  },
+  "wai-complex-images": {
+    "kind": "docs",
+    "title": "W3C WAI Images Tutorial: Complex images (a short text alternative plus the data as text or a table)",
+    "url": "https://www.w3.org/WAI/tutorials/images/complex/"
+  },
+  "gss-charts-checklist": {
+    "kind": "docs",
+    "title": "UK Government Analysis Function: Accessible charts, a checklist of the basics (title, text summary, data table, direct labels, not color alone)",
+    "url": "https://analysisfunction.civilservice.gov.uk/policy-store/charts-a-checklist/"
+  },
+  "gss-charts": {
+    "kind": "docs",
+    "title": "UK Government Analysis Function: Data visualisation, charts (bar charts start at zero, horizontal bars for long labels, one message per chart)",
+    "url": "https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/"
+  },
+  "ons-axes": {
+    "kind": "docs",
+    "title": "ONS Service Manual: Axes and gridlines (bar and column charts start at zero; line charts may start elsewhere when the change is the point)",
+    "url": "https://service-manual.ons.gov.uk/data-visualisation/guidance/axes-and-gridlines"
+  },
+  "tufte-sparklines": {
+    "kind": "article",
+    "title": "Edward Tufte: Sparkline theory and practice (small, word-sized graphics in the flow of text and numbers)",
+    "url": "https://www.edwardtufte.com/notebook/sparkline-theory-and-practice-edward-tufte/"
+  },
+  "mdn-custom-highlight": {
+    "kind": "docs",
+    "title": "MDN: CSS Custom Highlight API (style text ranges without adding elements; ::highlight sets colors and decorations only)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/CSS_Custom_Highlight_API"
+  },
+  "oklch-evil-martians": {
+    "kind": "article",
+    "title": "Evil Martians: OKLCH in CSS, why we moved from RGB and HSL (equal lightness steps look equal; predictable palettes)",
+    "url": "https://evilmartians.com/chronicles/oklch-in-css-why-quit-rgb-hsl"
+  },
+  "w3c-design-tokens": {
+    "kind": "standard",
+    "title": "W3C Design Tokens Community Group: Format module (aliases let semantic tokens refer to base values)",
+    "url": "https://www.designtokens.org/tr/drafts/format/"
   }
 }

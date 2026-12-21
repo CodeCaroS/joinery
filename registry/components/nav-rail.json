@@ -99,6 +99,7 @@
   "examples": [
     {
       "name": "Three destinations",
+      "shows": "A narrow vertical column with three destinations, each with a visible label and the current one marked.",
       "props": {
         "label": "Main",
         "items": [

@@ -31,6 +31,7 @@ import { nextDirection, sortRows } from "./table.js";
 import { keepFocusIn } from "./pages.js";
 import { createErrorSummary } from "./error-summary.js";
 import { tabFromKey, showTab } from "./tabs.js";
+import { toggleItemFromKey, moveTabStop } from "./toggle-group.js";
 import { imageFailed } from "./avatar.js";
 import { stepValue, atLimit, readNumber, saidText } from "./number.js";
 import { clearInput, PASSWORD_TEXTS } from "./field.js";
@@ -121,6 +122,30 @@ const ENHANCERS = {
       for (const o of el.querySelectorAll(".jn-segmented__option")) o.setAttribute("aria-pressed", o === option ? "true" : "false");
       emit(el, "change", option.dataset.value);
     }, c);
+  },
+
+  // ToggleGroup: a click flips one button; the arrow keys move the group's one Tab stop.
+  ".jn-toggle-group": (el, c) => {
+    const items = () => [...el.querySelectorAll(".jn-toggle-group__item")];
+    const pressed = () => items().filter(i => i.getAttribute("aria-pressed") === "true").map(i => i.dataset.value);
+    on(el, "click", event => {
+      const item = event.target.closest(".jn-toggle-group__item");
+      if (!item) return;
+      item.setAttribute("aria-pressed", String(item.getAttribute("aria-pressed") !== "true"));
+      moveTabStop(el, item);
+      emit(el, "change", pressed());
+    }, c);
+    on(el, "keydown", event => {
+      const item = toggleItemFromKey(event, el);
+      if (!item) return;
+      moveTabStop(el, item);
+      item.focus();
+    }, c);
+    on(el, "focusin", event => { if (event.target.matches(".jn-toggle-group__item")) moveTabStop(el, event.target); }, c);
+    return {
+      get: key => (key === "value" ? pressed() : undefined),
+      set: (key, value) => { if (key === "value") for (const i of items()) i.setAttribute("aria-pressed", String((value ?? []).includes(i.dataset.value))); },
+    };
   },
 
   // Table: a sortable header sorts the rows in place (by cell text, numbers for numeric columns).
