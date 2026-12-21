@@ -1,0 +1,54 @@
+// Layout primitives (#117): stack, cluster, grid and container place their children with gaps from the
+// space scale, and the grid collapses to one column on a phone.
+import { afterEach, expect, test } from "vitest";
+import { page } from "vitest/browser";
+import "@codecaros/joinery-core/joinery.css";
+
+let box;
+afterEach(async () => { box?.remove(); await page.viewport(414, 896); });
+const make = (cls, n = 3) => {
+  box = document.createElement("div");
+  box.className = cls;
+  for (let i = 0; i < n; i++) box.append(Object.assign(document.createElement("p"), { textContent: `Item ${i + 1}` }));
+  document.body.append(box);
+  return [...box.children].map(c => c.getBoundingClientRect());
+};
+const space = n => getComputedStyle(document.documentElement).getPropertyValue(`--jn-space-${n}`).trim();
+
+test("a stack puts its children below each other, 16px apart by default", () => {
+  const [a, b] = make("jn-stack");
+  expect(b.top - a.bottom).toBe(parseFloat(space(3)));
+  expect(a.left).toBe(b.left);
+});
+
+test("a gap class picks another step of the scale", () => {
+  const [a, b] = make("jn-stack jn-gap-5");
+  expect(b.top - a.bottom).toBe(parseFloat(space(5)));
+});
+
+test("a cluster is a row that wraps", async () => {
+  await page.viewport(320, 800);
+  const rects = make("jn-cluster", 12);
+  expect(rects[1].top).toBe(rects[0].top);
+  expect(rects.at(-1).top).toBeGreaterThan(rects[0].top);
+  expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320);
+});
+
+test("a grid fits as many columns as it can and one on a phone", async () => {
+  await page.viewport(1024, 800);
+  let [a, b] = make("jn-grid");
+  expect(b.top).toBe(a.top);
+  box.remove();
+  await page.viewport(320, 800);
+  [a, b] = make("jn-grid");
+  expect(b.top).toBeGreaterThan(a.top);
+  expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320);
+});
+
+test("a container is centered and never wider than its maximum", async () => {
+  await page.viewport(1600, 800);
+  make("jn-container", 1);
+  const r = box.getBoundingClientRect();
+  expect(Math.round(r.left)).toBe(Math.round(document.documentElement.clientWidth - r.right));
+  expect(r.width).toBeLessThanOrEqual(72 * 16);
+});

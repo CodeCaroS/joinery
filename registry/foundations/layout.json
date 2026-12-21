@@ -2,7 +2,7 @@
   "id": "layout",
   "kind": "foundation",
   "name": "Layout and viewport",
-  "summary": "One page for every width, switched at three window sizes. Heights use the small or dynamic viewport, edges keep the safe area free, and scroll areas inside overlays stop at their end.",
+  "summary": "One page for every width, switched at three window sizes. Heights use the small or dynamic viewport, edges keep the safe area free, and scroll areas inside overlays stop at their end. Four layout primitives (stack, cluster, grid, container) place things with gaps from the space scale.",
   "tokenGroups": [],
   "breakpoints": [
     {
@@ -69,6 +69,13 @@
       "sources": [
         "mdn-logical-properties"
       ]
+    },
+    {
+      "text": "Place components with the layout primitives instead of ad-hoc flex or grid CSS: .jn-stack for a vertical rhythm, .jn-cluster for a wrapping row (buttons, chips), .jn-grid for as many columns as fit (each at least 16rem, .jn-grid--s 10rem, .jn-grid--l 22rem), .jn-container for a centered page width of 72rem (.jn-container--narrow 42rem) with side padding. Gaps come from the space scale: .jn-gap-1 to .jn-gap-6. Smaller steps inside a group than between groups.",
+      "sources": [
+        "every-layout",
+        "lead-spacing"
+      ]
     }
   ],
   "checks": [
@@ -118,5 +125,15 @@
   ],
   "css": [
     "layout.css"
+  ],
+  "cssVars": [
+    {
+      "name": "gap",
+      "description": "The gap of a stack, cluster or grid; set by .jn-gap-1 to .jn-gap-6."
+    },
+    {
+      "name": "grid-min",
+      "description": "Minimum column width of .jn-grid; set by .jn-grid--s and .jn-grid--l."
+    }
   ]
 }

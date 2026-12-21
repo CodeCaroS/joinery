@@ -31,6 +31,7 @@ joinery has already made the visual decisions. Your job is to pick the right com
 | One answer out of two to five, sent with a form | **RadioGroup** | a Select (hides the options) or a SegmentedControl |
 | Short input such as a postcode, CVC or date | **TextField** with `width` `"xs"` or `"s"` | a full-width field |
 | Several views of related content on one page | **Tabs** | tabs for steps (Stepper) or for navigation (links) |
+| Arrange components on a page | `.jn-stack`, `.jn-cluster`, `.jn-grid`, `.jn-container` with `.jn-gap-1` to `.jn-gap-6` | your own flex or grid CSS with raw gaps |
 | Data compared across rows | **Table** | a grid of Cards |
 | A queue or a feed of items | **ListGroup** with **ListRow**, **ListSummary** above | a Table |
 | A collection with pictures | **Card** | |
