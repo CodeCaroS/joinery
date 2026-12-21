@@ -35,7 +35,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<div class="jn-menu jn-menu--context"><div class="jn-menu__area">Right-click or long-press this row.</div><div id="row-menu" class="jn-menu__list" role="menu" aria-label="Row actions" popover="auto"><div class="jn-menu__group" role="group" aria-labelledby="row-menu-g0"><div class="jn-menu__heading" id="row-menu-g0" role="presentation">Edit</div><button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="copy" aria-keyshortcuts="Control+C"><span class="jn-menu__label">Copy</span><kbd class="jn-kbd" aria-hidden="true">Ctrl+C</kbd></button><button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="paste" aria-keyshortcuts="Control+V"><span class="jn-menu__label">Paste</span><kbd class="jn-kbd" aria-hidden="true">Ctrl+V</kbd></button></div><div class="jn-menu__separator" role="separator"></div><button type="button" class="jn-menu__item jn-menu__item--danger" role="menuitem" tabindex="-1" data-value="remove"><span class="jn-menu__label">Remove row</span></button></div></div>
+<div class="jn-menu jn-menu--context"><div class="jn-menu__area" tabindex="0" role="group" aria-label="Row actions">Right-click or long-press this row.</div><div id="row-menu" class="jn-menu__list" role="menu" aria-label="Row actions" popover="auto"><div class="jn-menu__group" role="group" aria-labelledby="row-menu-g0"><div class="jn-menu__heading" id="row-menu-g0" role="presentation">Edit</div><button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="copy" aria-keyshortcuts="Control+C"><span class="jn-menu__label">Copy</span><kbd class="jn-kbd" aria-hidden="true">Ctrl+C</kbd></button><button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="paste" aria-keyshortcuts="Control+V"><span class="jn-menu__label">Paste</span><kbd class="jn-kbd" aria-hidden="true">Ctrl+V</kbd></button></div><div class="jn-menu__separator" role="separator"></div><button type="button" class="jn-menu__item jn-menu__item--danger" role="menuitem" tabindex="-1" data-value="remove"><span class="jn-menu__label">Remove row</span></button></div></div>
 ```
 
 ## Import
@@ -253,6 +253,7 @@ Feature: Menu
 | `--jn-size-target-min` | `24px` |
 | `--jn-space-1` | `4px` |
 | `--jn-text-s` | `0.875rem` |
+| `--jn-opacity-disabled` | `0.45` |
 | `--jn-size-line` | `4px` |
 | `--jn-motion-slow` | `400ms` |
 | `--jn-motion-press` | `0.97` |

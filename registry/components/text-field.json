@@ -107,7 +107,9 @@
   "states": [
     "hover",
     "focus-visible",
-    "aria-invalid"
+    "aria-invalid",
+    "disabled",
+    "readonly"
   ],
   "a11y": [
     "Label is a real <label for>.",
@@ -278,6 +280,17 @@
         "value": "chairs"
       },
       "html": "<div class=\"jn-field\"><label class=\"jn-field__label\" for=\"q\">Search</label><div class=\"jn-field__group\"><input type=\"search\" id=\"q\" class=\"jn-field__control\" value=\"chairs\"/><button type=\"button\" class=\"jn-field__clear\" aria-controls=\"q\" aria-label=\"Clear Search\"><span aria-hidden=\"true\">×</span></button></div></div>"
+    },
+    {
+      "name": "Read-only with a hint",
+      "props": {
+        "id": "plan",
+        "label": "Plan",
+        "value": "Free",
+        "hint": "Change it under Billing.",
+        "readOnly": true
+      },
+      "html": "<div class=\"jn-field\"><label class=\"jn-field__label\" for=\"plan\">Plan</label><input readOnly=\"\" id=\"plan\" class=\"jn-field__control\" aria-describedby=\"plan-hint\" value=\"Free\"/><p class=\"jn-field__hint\" id=\"plan-hint\">Change it under Billing.</p></div>"
     }
   ]
 }

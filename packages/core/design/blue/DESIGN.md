@@ -153,6 +153,7 @@ Neutral paper and ink carry almost everything. The marker (#a8dadc) is the highl
 - Color is never the only signal: a state also has a word, an edge or a shape.
 - Light and dark come from light-dark() and color-scheme, so one token holds both values.
 - Dark paper is a dark grey or a deep tint of the brand color (plain #121212, csv a navy near-black), never pure black; only the contrast theme uses black on purpose. Checked by tests/contrast.test.js.
+- Disabled looks the same everywhere: --jn-opacity-disabled, a not-allowed cursor, no hover, and GrayText in forced colors. Read-only fields stay fully readable on the soft surface.
 
 ## Typography
 

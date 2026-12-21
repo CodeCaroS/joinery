@@ -158,6 +158,7 @@ Feature: Checkbox
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
 | `--jn-weight-bold` | `700` |
 | `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
+| `--jn-opacity-disabled` | `0.45` |
 
 ## Sources
 

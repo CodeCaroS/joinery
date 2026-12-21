@@ -8,5 +8,7 @@ export const CASES = {
   mark: ["Mark", { text: "only shown" }],
   badge: ["Badge", { props: { dot: true, label: "new" } }],
   combobox: ["Combobox", { props: { id: "fc-country", label: "Country", options: [{ value: "at", label: "Austria" }, { value: "be", label: "Belgium" }] } }],
+  fieldOn: ["TextField", { props: { id: "fc-name", label: "Name", value: "Ada" } }],
+  fieldOff: ["TextField", { props: { id: "fc-name", label: "Name", value: "Ada", disabled: true } }],
   toast: ["UndoToast", { props: { open: true, message: "Moved 3 videos" } }],
 };

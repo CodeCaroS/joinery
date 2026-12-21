@@ -8,7 +8,7 @@
   let { id, label, hint, error, value = $bindable(), min, max, step = 1, unit, width = "s",
         decreaseLabel = "Decrease {label}", increaseLabel = "Increase {label}", onchange, class: className, ...rest } = $props();
   let said = $state("");
-  const limits = $derived({ min, max, locked: Boolean(rest.disabled || rest.readonly) });
+  const limits = $derived({ min, max, locked: Boolean(rest.disabled || rest.readonly || rest.readOnly) });
   const described = $derived([unit && `${id}-unit`, hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(" ") || undefined);
   function set(next) { value = next; onchange?.(next); }
   function press(direction) {

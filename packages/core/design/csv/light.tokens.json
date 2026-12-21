@@ -735,6 +735,18 @@
       }
     }
   },
+  "opacity": {
+    "disabled": {
+      "$type": "number",
+      "$value": 0.45,
+      "$description": "A disabled or aria-disabled control: faded, still readable, the same in every component.",
+      "$extensions": {
+        "io.github.codecaros.joinery": {
+          "css": "var(--jn-opacity-disabled)"
+        }
+      }
+    }
+  },
   "motion": {
     "$description": "Durations. Anything that only decorates is switched off under prefers-reduced-motion; anything that carries information (hold progress, loading) stays but without easing tricks.",
     "fast": {

@@ -25,5 +25,5 @@
 }
 .jn-switch:dir(rtl)[aria-checked="true"] .jn-switch__thumb { translate: calc((var(--jn-space-6) - 4px - var(--jn-switch-thumb) - 2 * var(--jn-space-1)) * -1) 0; }
 .jn-switch__label { min-width: 0; }
-.jn-switch[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+.jn-switch[aria-disabled="true"] { opacity: var(--jn-opacity-disabled); cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) { .jn-switch__track, .jn-switch__thumb { transition: none; } }

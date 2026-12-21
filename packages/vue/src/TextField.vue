@@ -27,7 +27,7 @@ const input = ref(null);
 const typed = ref(null);
 const filled = computed(() => Boolean(props.modelValue !== undefined ? props.modelValue : typed.value ?? attrs.value));
 const set = v => v !== undefined && v !== false;
-const locked = computed(() => set(attrs.disabled) || set(attrs.readonly));
+const locked = computed(() => set(attrs.disabled) || set(attrs.readonly) || set(attrs.readOnly));
 function onInput(event) { typed.value = event.target.value; emit("update:modelValue", event.target.value); }
 const described = computed(() =>
   [affixed.value && props.prefix && `${props.id}-prefix`, affixed.value && props.suffix && `${props.id}-suffix`,

@@ -186,6 +186,7 @@ Feature: LoadMore
 | `--jn-size-target-min` | `24px` |
 | `--jn-space-1` | `4px` |
 | `--jn-text-s` | `0.875rem` |
+| `--jn-opacity-disabled` | `0.45` |
 | `--jn-size-line` | `4px` |
 | `--jn-motion-slow` | `400ms` |
 | `--jn-motion-press` | `0.97` |

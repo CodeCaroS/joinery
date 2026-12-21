@@ -224,6 +224,7 @@ Feature: FileUpload
 | `--jn-motion-fast` | `120ms` |
 | `--jn-weight-regular` | `400` |
 | `--jn-size-target-min` | `24px` |
+| `--jn-opacity-disabled` | `0.45` |
 | `--jn-motion-press` | `0.97` |
 | `--jn-space-5` | `32px` |
 | `--jn-space-4` | `24px` |

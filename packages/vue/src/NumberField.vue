@@ -28,7 +28,7 @@ const said = ref("");
 const described = computed(() =>
   [props.unit && `${props.id}-unit`, props.hint && `${props.id}-hint`, props.error && `${props.id}-error`].filter(Boolean).join(" ") || undefined);
 const on = v => v !== undefined && v !== false;
-const locked = computed(() => on(attrs.disabled) || on(attrs.readonly));
+const locked = computed(() => on(attrs.disabled) || on(attrs.readonly) || on(attrs.readOnly));
 const limit = direction => atLimit(props.modelValue, direction, { min: props.min, max: props.max, locked: locked.value });
 function press(direction) {
   if (limit(direction)) return;

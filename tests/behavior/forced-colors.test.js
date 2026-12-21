@@ -37,6 +37,15 @@ for (const framework of ["react", "vue", "svelte", "jinja"]) {
     expect(onTrack).not.toBe(bg(mounted.target.querySelector(".jn-switch__track")));
   });
 
+  // #168: a disabled field reads as disabled: GrayText, not the same color as an enabled one.
+  test(`a disabled field looks different from an enabled one (${framework})`, async () => {
+    mounted = await mount(framework, "fieldOn");
+    const on = getComputedStyle(mounted.target.querySelector(".jn-field__control")).color;
+    mounted.destroy();
+    mounted = await mount(framework, "fieldOff");
+    expect(getComputedStyle(mounted.target.querySelector(".jn-field__control")).color).not.toBe(on);
+  });
+
   test(`the progress fill shows against its track (${framework})`, async () => {
     mounted = await mount(framework, "progress");
     const track = mounted.target.querySelector(".jn-progress");

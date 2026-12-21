@@ -30,7 +30,7 @@
 }
 
 /* Disabled stays focusable (aria-disabled), so its reason can be read and announced. */
-.jn-button[aria-disabled="true"] { opacity: .45; cursor: not-allowed; filter: none; }
+.jn-button[aria-disabled="true"] { opacity: var(--jn-opacity-disabled); cursor: not-allowed; filter: none; }
 
 /* Loading keeps the width: the label stays in place, invisible, and a line runs along the bottom. */
 .jn-button[aria-busy="true"] { cursor: progress; }

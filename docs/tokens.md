@@ -122,6 +122,12 @@ The one shadow joinery has: it lifts raised surfaces (Dialog, UndoToast) off the
 |---|---|---|---|
 | `--jn-shadow-raised` | `0 16px 48px 0 #0000002e` | [BottomSheet](elements/bottom-sheet.md), [CommandMenu](elements/command-menu.md), [ConfirmDialog](elements/confirm-dialog.md), [Dialog](elements/dialog.md), [Drawer](elements/drawer.md), [ToastStack](elements/toast-stack.md), [Toast](elements/toast.md), [UndoToast](elements/undo-toast.md) |  |
 
+## opacity
+
+| Token | Value | Used by | Description |
+|---|---|---|---|
+| `--jn-opacity-disabled` | `0.45` | [Color](elements/color.md), [ActiveFilters](elements/active-filters.md), [Button](elements/button.md), [Checkbox](elements/checkbox.md), [CodeBlock](elements/code-block.md), [Combobox](elements/combobox.md), [CopyButton](elements/copy-button.md), [FileUpload](elements/file-upload.md), [FilterChips](elements/filter-chips.md), [HoldButton](elements/hold-button.md), [LoadMore](elements/load-more.md), [Menu](elements/menu.md), [NumberField](elements/number-field.md), [Pagination](elements/pagination.md), [PasswordField](elements/password-field.md), [Popover](elements/popover.md), [RadioGroup](elements/radio-group.md), [RangeSlider](elements/range-slider.md), [Select](elements/select.md), [TextField](elements/text-field.md), [ToggleSwitch](elements/toggle-switch.md) | A disabled or aria-disabled control: faded, still readable, the same in every component. |
+
 ## motion
 
 Durations. Anything that only decorates is switched off under prefers-reduced-motion; anything that carries information (hold progress, loading) stays but without easing tricks.

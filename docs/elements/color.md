@@ -14,6 +14,7 @@ Five built-in themes (plain, blue, contrast, csv, pencil) and your own, each wit
 - Color is never the only signal: a state also has a word, an edge or a shape. ([wcag-use-of-color](#source-wcag-use-of-color))
 - Light and dark come from light-dark() and color-scheme, so one token holds both values. ([mdn-light-dark](#source-mdn-light-dark), [lead-ania-kubow](#source-lead-ania-kubow))
 - Dark paper is a dark grey or a deep tint of the brand color (plain #121212, csv a navy near-black), never pure black; only the contrast theme uses black on purpose. Checked by tests/contrast.test.js. ([material-dark-theme](#source-material-dark-theme))
+- Disabled looks the same everywhere: --jn-opacity-disabled, a not-allowed cursor, no hover, and GrayText in forced colors. Read-only fields stay fully readable on the soft surface. ([wcag-contrast](#source-wcag-contrast))
 
 ## Relations
 
@@ -40,6 +41,7 @@ Five built-in themes (plain, blue, contrast, csv, pencil) and your own, each wit
 | `--jn-color-code-keyword` | plain #444da4 / #aab9ff, blue #444da4 / #aab9ff, contrast #353b91 / #bfcbff, csv #444da4 / #aab9ff, pencil #444da4 / #aab9ff |
 | `--jn-color-code-string` | plain #006a3a / #81d39f, blue #006a3a / #81d39f, contrast #00572f / #98e2b1, csv #006a3a / #81d39f, pencil #006a3a / #81d39f |
 | `--jn-color-code-literal` | plain #8b3f00 / #f7a97c, blue #8b3f00 / #f7a97c, contrast #733200 / #ffbd98, csv #8b3f00 / #f7a97c, pencil #8b3f00 / #f7a97c |
+| `--jn-opacity-disabled` | `0.45` |
 
 ## Sources
 
