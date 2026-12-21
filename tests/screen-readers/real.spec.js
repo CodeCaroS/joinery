@@ -39,10 +39,12 @@ for (const [id, n, words] of CASES) {
     await page.goto(`examples/${id}-${n}.html`, { waitUntil: "load" });
     await page.locator("main, body").first().waitFor();
     await screenReader.navigateToWebContent();
-    // If the reader landed outside the page (it says nothing, or the browser's own UI), put the focus on the
-    // page and try once more.
-    if (!(await screenReader.spokenPhraseLog()).some(p => p.trim())) {
-      await page.locator("body").click({ position: { x: 1, y: 1 } });
+    // Every preview starts with its title as a heading. If the reader did not land on it, it is in the
+    // browser's own UI (NVDA sometimes ends up in the address bar's list): focus the page and try again.
+    const title = (await page.locator("h1").first().textContent()).trim().toLowerCase();
+    for (let i = 0; i < 3 && !(await screenReader.spokenPhraseLog()).some(p => p.toLowerCase().includes(title)); i++) {
+      await page.bringToFront();
+      await page.locator("main").click({ position: { x: 1, y: 1 } });
       await screenReader.navigateToWebContent();
     }
     // A control counts as announced when one phrase holds its role and its name. In browse mode NVDA reads a
