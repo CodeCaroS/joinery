@@ -119,6 +119,8 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 - The bar is at least 44 px high and the button sits at its end, so the target never shifts the code.
 - Highlighting only colors text (4.5:1 on soft and paper in every theme, 7:1 in contrast); the line numbers are hidden from screen readers and selection.
 
+What a screen reader announces for each example: [screen-reader/code-block.md](../screen-reader/code-block.md).
+
 ## Rules
 
 - A region that scrolls must be reachable by keyboard: the <pre> gets tabindex=0 and a name. ([wcag-keyboard](#source-wcag-keyboard), [axe-scrollable-region-focusable](#source-axe-scrollable-region-focusable))

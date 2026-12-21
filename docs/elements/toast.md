@@ -68,6 +68,8 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 - No control inside: nothing can be missed when it goes.
 - The time pauses while the pointer rests on it.
 
+What a screen reader announces for each example: [screen-reader/toast.md](../screen-reader/toast.md).
+
 ## Rules
 
 - A status message is announced without moving focus. ([wcag-status-messages](#source-wcag-status-messages), [mdn-live-regions](#source-mdn-live-regions))

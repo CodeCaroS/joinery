@@ -1,7 +1,7 @@
 {
   "name": "joinery",
   "private": true,
-  "version": "0.38.0",
+  "version": "0.39.0",
   "description": "Design system: tokens, shared CSS, React/Vue/Svelte components and a documented map of how every element relates to the others.",
   "type": "module",
   "license": "MIT",
@@ -22,6 +22,11 @@
   "devDependencies": {
     "@cucumber/gherkin": "^43.1.1",
     "@cucumber/messages": "^35.0.0",
+    "@guidepup/guidepup": "^0.41.0",
+    "@guidepup/playwright": "^0.22.0",
+    "@guidepup/setup": "^0.30.0",
+    "@guidepup/virtual-screen-reader": "^0.33.0",
+    "@playwright/test": "^1.66.0",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@vitejs/plugin-vue": "^6.0.0",
     "@vitest/browser-playwright": "^5.1.2",

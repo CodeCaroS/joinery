@@ -78,6 +78,8 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 - Only done steps link back; upcoming steps are not links, so the order cannot be skipped.
 - In compact windows the count line keeps the position readable while the names of other steps are hidden visually only.
 
+What a screen reader announces for each example: [screen-reader/stepper.md](../screen-reader/stepper.md).
+
 ## Rules
 
 - Show the steps and highlight the current one, in a fixed order. ([nng-wizards](#source-nng-wizards))

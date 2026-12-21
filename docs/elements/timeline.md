@@ -77,6 +77,8 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 - Lanes differ in fill and edge style, not only in color, and their names stand next to the swatches.
 - Short events still get a block of at least the minimum target size.
 
+What a screen reader announces for each example: [screen-reader/timeline.md](../screen-reader/timeline.md).
+
 ## Rules
 
 - Tell lanes apart by name and by a second cue (fill, edge), never by color alone. ([wcag-use-of-color](#source-wcag-use-of-color))

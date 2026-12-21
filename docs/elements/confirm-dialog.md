@@ -72,6 +72,8 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 - showModal() focuses the first button, which is the safe one, so Enter never confirms by accident.
 - Both buttons are named by their outcome, so a screen reader user hears what happens, not "OK".
 
+What a screen reader announces for each example: [screen-reader/confirm-dialog.md](../screen-reader/confirm-dialog.md).
+
 ## Checklist
 
 **never**: joinery does not do this. **limited**: only where the reason says. **Checked**: `npm run check` finds it automatically.

@@ -82,6 +82,8 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 - The selected tab is bold and underlined, not only colored; in forced colors the underline is a Highlight border.
 - Every panel stays in the page (hidden when not selected), so form input in it survives a switch.
 
+What a screen reader announces for each example: [screen-reader/tabs.md](../screen-reader/tabs.md).
+
 ## Rules
 
 - Tabs follow the APG pattern: role=tablist, tab and tabpanel, aria-selected on the chosen tab, aria-controls to its panel, and only the selected tab in the Tab order. ([apg-tabs](#source-apg-tabs))

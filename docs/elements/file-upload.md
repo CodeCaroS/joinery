@@ -86,6 +86,8 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 - Retry and Remove buttons carry the file name in their accessible name.
 - A status line (role=status), always rendered, says how many files are uploaded and how many failed, so the outcome is announced.
 
+What a screen reader announces for each example: [screen-reader/file-upload.md](../screen-reader/file-upload.md).
+
 ## Rules
 
 - Progress per file with a progress bar, not a spinner; above about 10 seconds show the time left (detail). ([nng-skeleton](#source-nng-skeleton), [mdn-xhr-upload](#source-mdn-xhr-upload))

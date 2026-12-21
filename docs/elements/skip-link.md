@@ -63,6 +63,8 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 - Visible when focused: a link that stays invisible on focus fails Focus Visible.
 - Off-screen by translation, not display:none, so it stays in the tab order.
 
+What a screen reader announces for each example: [screen-reader/skip-link.md](../screen-reader/skip-link.md).
+
 ## Rules
 
 - Put one link to the main content first on every page that repeats a header or navigation. ([wcag-bypass-blocks](#source-wcag-bypass-blocks), [webaim-skipnav](#source-webaim-skipnav))

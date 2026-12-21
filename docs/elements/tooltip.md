@@ -69,6 +69,8 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 - The shortcut is announced through aria-keyshortcuts, the visible key is aria-hidden.
 - On touch a long press (500 ms) shows it; the tap that ends the press does not activate the trigger, and the tooltip hides 1.5 s after the finger lifts.
 
+What a screen reader announces for each example: [screen-reader/tooltip.md](../screen-reader/tooltip.md).
+
 ## Rules
 
 - The pointer can move from the trigger onto the tooltip without it going: leaving hides it only after 150 ms, and coming back cancels that. Escape hides it without moving the pointer. ([wcag-content-on-hover](#source-wcag-content-on-hover))

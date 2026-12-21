@@ -58,6 +58,8 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 - Plain text, not a live region: a line that changes every second would interrupt. Announce finished items with StatusMessage instead.
 - The separators are CSS content with empty alternative text, so they are not read.
 
+What a screen reader announces for each example: [screen-reader/list-summary.md](../screen-reader/list-summary.md).
+
 ## Rules
 
 - Counts in tabular figures, so the line doesn't jump. ([mdn-font-variant-numeric](#source-mdn-font-variant-numeric))

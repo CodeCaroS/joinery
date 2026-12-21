@@ -70,6 +70,8 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 - A section named by its h2, in reading order: no focus trap, the page stays usable.
 - Purposes are real checkboxes with labels and hints. Choose takes focus to the first one, in every framework.
 
+What a screen reader announces for each example: [screen-reader/consent-banner.md](../screen-reader/consent-banner.md).
+
 ## Rules
 
 - Storing or reading information on the device needs consent unless it is strictly necessary for a service the person asked for. ([tdddg-25](#source-tdddg-25))

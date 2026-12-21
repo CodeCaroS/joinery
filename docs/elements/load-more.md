@@ -90,6 +90,8 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 - The count is a status message: screen readers hear "Showing 40 of 134" when the batch arrives, without losing their place.
 - The button keeps focus and width while loading (Button's loading state). When the last batch takes the button away, focus goes to the status line, not to the page start. Some screen readers then read the line twice (as focus and as a status), which is the smaller harm than losing the place.
 
+What a screen reader announces for each example: [screen-reader/load-more.md](../screen-reader/load-more.md).
+
 ## Rules
 
 - A load-more button is the middle way between pages and infinite scroll: the user decides when more comes. (*no source: own assessment*)

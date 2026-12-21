@@ -80,6 +80,8 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 - Each number is named "Page n", which contains its visible text.
 - Previous on the first page and Next on the last stay in place but are aria-disabled, so the layout doesn't jump.
 
+What a screen reader announces for each example: [screen-reader/pagination.md](../screen-reader/pagination.md).
+
 ## Rules
 
 - Numbered pages let people jump to a page and come back to it; a URL per page makes that bookmarkable. ([winand-no-offset](#source-winand-no-offset), [nng-infinite-scroll](#source-nng-infinite-scroll))

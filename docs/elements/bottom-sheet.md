@@ -70,6 +70,8 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 - Swiping is never the only way out: the close button is visible and named.
 - Under reduced motion it fades instead of sliding.
 
+What a screen reader announces for each example: [screen-reader/bottom-sheet.md](../screen-reader/bottom-sheet.md).
+
 ## Rules
 
 - For short, temporary context; not for long or complex content, not instead of a page, and never one sheet on another. ([nng-bottom-sheet](#source-nng-bottom-sheet))

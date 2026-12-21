@@ -71,6 +71,8 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 - Not modal: the rest of the page stays reachable.
 - Under reduced motion it fades without moving.
 
+What a screen reader announces for each example: [screen-reader/popover.md](../screen-reader/popover.md).
+
 ## Rules
 
 - Use the native popover attribute and a popovertarget button; auto popovers close on Escape and on a click beside them. ([mdn-popover-api](#source-mdn-popover-api))

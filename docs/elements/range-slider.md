@@ -83,6 +83,8 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 - The values are also written out in words, so nobody has to read them off the track.
 - Thumbs are at least the minimum target size; the focus ring sits on the focused thumb.
 
+What a screen reader announces for each example: [screen-reader/range-slider.md](../screen-reader/range-slider.md).
+
 ## Rules
 
 - Give each thumb role slider with its value, minimum, maximum and a name; use aria-valuetext when the number alone is unclear. ([apg-slider](#source-apg-slider), [mdn-input-range](#source-mdn-input-range))

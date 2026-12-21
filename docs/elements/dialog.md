@@ -69,6 +69,8 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 - Labelled by its title.
 - Without backdrop blur under prefers-reduced-transparency.
 
+What a screen reader announces for each example: [screen-reader/dialog.md](../screen-reader/dialog.md).
+
 ## Rules
 
 - Every dialog has a visible button that closes it (Cancel, Close or the action itself). Escape alone leaves touch users without a way out. ([apg-dialog](#source-apg-dialog))

@@ -70,6 +70,8 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 - The timer pauses while the pointer is over the box or focus is inside it, and while the page is hidden.
 - Undo is a real button and reachable with Tab. Pressing it sends focus back to where it came from before the box goes, not to the page start.
 
+What a screen reader announces for each example: [screen-reader/undo-toast.md](../screen-reader/undo-toast.md).
+
 ## Rules
 
 - Where an action can be undone, do it at once and offer undo instead of a warning: confirmations get clicked away out of habit. ([ala-never-warning](#source-ala-never-warning))

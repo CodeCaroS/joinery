@@ -65,6 +65,8 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 - Sticky, it keeps focused elements from scrolling under it (scroll-padding from its measured height).
 - Search fields keep a visible label.
 
+What a screen reader announces for each example: [screen-reader/filter-bar.md](../screen-reader/filter-bar.md).
+
 ## Rules
 
 - The new result count is announced without moving focus. ([wcag-status-messages](#source-wcag-status-messages))

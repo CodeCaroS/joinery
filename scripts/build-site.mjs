@@ -206,6 +206,15 @@ for (const el of elements) {
   if (el.a11y?.length) add("Accessibility", `<ul>${el.a11y.map(a => `<li>${prose(a)}</li>`).join("")}</ul>`);
   if (el.rules?.length) add("Rules", `<ol class="site-rules">${el.rules.map(r => `<li><p>${prose(r.text)}</p><p class="site-src">Source: ${srcLinks(r.sources)}</p></li>`).join("")}</ol>`);
   if (el.checks?.length) add("Checklist", `<div class="site-scroll" tabindex="0" role="region" aria-label="Checklist table"><table class="site-table"><thead><tr><th scope="col">#</th><th scope="col">Check</th><th scope="col">Status</th><th scope="col">Why</th></tr></thead><tbody>${el.checks.map(c => `<tr><td>${esc(c.number)}</td><td>${prose(c.text)}</td><td>${esc(c.status)}</td><td>${prose(c.reason)}</td></tr>`).join("")}</tbody></table></div>`);
+  // What a screen reader announces, from tests/behavior/screen-reader.test.js.
+  const spokenPath = `docs/screen-reader/${el.id}.md`;
+  if (exists(spokenPath)) {
+    const parts = read_(spokenPath).split(/^## /m).slice(1).map(part => {
+      const [title, ...lines] = part.split("\n");
+      return `<h3>${esc(title)}</h3><ol class="site-spoken">${lines.filter(l => l.startsWith("1. ")).map(l => `<li>${esc(l.slice(3))}</li>`).join("")}</ol>`;
+    });
+    add("Screen reader", `<p>What a screen reader announces when it reads each example from start to end: Guidepup's virtual screen reader, the same in React, Vue, Svelte and Jinja. A simulation of the W3C name and role rules; NVDA and VoiceOver run separately in CI.</p>${parts.join("")}`);
+  }
   const featurePath = `registry/components/${el.id}.feature`;
   if (el.kind === "component" && exists(featurePath)) add("Behavior", `<p>Every scenario runs in a real browser against React, Vue, Svelte and the Jinja HTML. <a href="https://github.com/CodeCaroS/joinery/blob/main/${featurePath}">Source: ${el.id}.feature</a></p>${gherkin(read_(featurePath))}`);
   const rel = edges.filter(e => e.from === el.id && e.type !== "uses-foundation" && e.type !== "used-by");

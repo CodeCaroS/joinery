@@ -71,6 +71,8 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 - The check mark has empty alternative text, so it is not read; the pressed state is.
 - Chips are at least 24 px high with 8 px between them (WCAG 2.5.8).
 
+What a screen reader announces for each example: [screen-reader/filter-chips.md](../screen-reader/filter-chips.md).
+
 ## Rules
 
 - Filter chips narrow content from a set of options; input chips stand for something the user entered. ([android-chip](#source-android-chip))

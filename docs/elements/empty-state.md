@@ -62,6 +62,8 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 - Plain text, read in place. When it replaces a list after a filter, announce the count with a status message (LoadMore does) rather than moving focus.
 
+What a screen reader announces for each example: [screen-reader/empty-state.md](../screen-reader/empty-state.md).
+
 ## Rules
 
 - Say the system's status: an empty area without words makes people doubt the app works. ([nng-empty-state](#source-nng-empty-state))

@@ -71,6 +71,8 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 - The navigation is labelled by the drawer's title; the current page is marked with aria-current.
 - Under reduced motion it fades instead of sliding; in right-to-left pages it comes from the right.
 
+What a screen reader announces for each example: [screen-reader/drawer.md](../screen-reader/drawer.md).
+
 ## Rules
 
 - Modal: lies over the content; standard: shares the screen with it. joinery's Drawer is the modal kind. ([android-navigation-drawer](#source-android-navigation-drawer))

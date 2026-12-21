@@ -62,6 +62,8 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 - Hidden from screen readers; the loading region says aria-busy=true and the content arrives as itself.
 - No animation, so nothing to switch off under reduced motion.
 
+What a screen reader announces for each example: [screen-reader/skeleton.md](../screen-reader/skeleton.md).
+
 ## Rules
 
 - Under one second show nothing; up to about ten seconds a skeleton for a whole page; longer, a progress indicator with a value; uploads, downloads and conversions always a progress bar. ([nng-skeleton](#source-nng-skeleton))

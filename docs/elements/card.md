@@ -83,6 +83,8 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 - The focus ring goes around the whole card, the area the link covers.
 - Body and actions sit above the link layer, so text stays selectable and buttons work.
 
+What a screen reader announces for each example: [screen-reader/card.md](../screen-reader/card.md).
+
 ## Rules
 
 - A card groups the information about one item; in a collection, cards are scanned by picture and title. ([nng-cards](#source-nng-cards))

@@ -68,6 +68,8 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 - Leaving the button (a finger sliding off too), losing focus or a cancelled pointer all cancel the hold. The pointer is never captured, so sliding away to abort works.
 - The fill stays under reduced motion because it carries information.
 
+What a screen reader announces for each example: [screen-reader/hold-button.md](../screen-reader/hold-button.md).
+
 ## Rules
 
 - Hold for one to two seconds (default 1.2 s), show progress, cancel on early release. ([baymard-accidental-taps](#source-baymard-accidental-taps), [motion-hold-to-confirm](#source-motion-hold-to-confirm))

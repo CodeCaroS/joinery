@@ -84,6 +84,8 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 - The button says aria-haspopup=menu and aria-expanded; a shortcut is aria-keyshortcuts on its item, the visible kbd is hidden from screen readers.
 - A context menu also opens with the keyboard's context-menu key or Shift+F10, at the area's corner.
 
+What a screen reader announces for each example: [screen-reader/menu.md](../screen-reader/menu.md).
+
 ## Rules
 
 - A button with aria-haspopup=menu opens a role=menu of menuitems; Enter, Space and ArrowDown focus the first item, ArrowUp the last, Escape gives focus back to the button. ([apg-menu-button](#source-apg-menu-button), [apg-menu](#source-apg-menu))

@@ -83,6 +83,8 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 - Hint and error describe the group; the error is text, never only a red edge.
 - Each radio is 24px and its label is part of the target.
 
+What a screen reader announces for each example: [screen-reader/radio-group.md](../screen-reader/radio-group.md).
+
 ## Rules
 
 - Group the radios in a fieldset whose legend asks the question. ([wcag-info-relationships](#source-wcag-info-relationships), [govuk-radios](#source-govuk-radios))

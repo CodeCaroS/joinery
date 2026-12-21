@@ -67,6 +67,8 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 - Toggle buttons with aria-pressed, as in the APG button pattern.
 - The pressed option is also bold, not only filled.
 
+What a screen reader announces for each example: [screen-reader/segmented-control.md](../screen-reader/segmented-control.md).
+
 ## Rules
 
 - Toggle buttons expose their state with aria-pressed. ([apg-button](#source-apg-button))

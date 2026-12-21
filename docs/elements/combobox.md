@@ -99,6 +99,8 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 - With several choices the chosen values are buttons named "Remove …"; Backspace in the empty field removes the last one, and the status line says what was removed.
 - Leaving the field closes the list; with one choice, the field shows the chosen label again, or, if it was emptied, the choice is cleared.
 
+What a screen reader announces for each example: [screen-reader/combobox.md](../screen-reader/combobox.md).
+
 ## Rules
 
 - An input with role=combobox, aria-expanded, aria-controls and aria-autocomplete=list; DOM focus stays on it and aria-activedescendant points at the active option. ([apg-combobox](#source-apg-combobox), [apg-combobox-autocomplete](#source-apg-combobox-autocomplete))

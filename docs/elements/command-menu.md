@@ -75,6 +75,8 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 - Each option carries aria-keyshortcuts; the visible key hint is aria-hidden, so it is not read twice.
 - "No command found" is a status message, announced without moving focus.
 
+What a screen reader announces for each example: [screen-reader/command-menu.md](../screen-reader/command-menu.md).
+
 ## Rules
 
 - Open with a shortcut (Mod+K or Mod+Shift+P), search incrementally or fuzzily, and show recent commands first. ([wikipedia-command-palette](#source-wikipedia-command-palette))

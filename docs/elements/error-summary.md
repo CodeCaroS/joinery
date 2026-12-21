@@ -76,6 +76,8 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 - The app starts the page title with "Error: " while the summary is shown; the component does not touch the title.
 - Errors are shown by the symbol, the heading and the words, never by the color alone.
 
+What a screen reader announces for each example: [screen-reader/error-summary.md](../screen-reader/error-summary.md).
+
 ## Rules
 
 - Show it after every submit that finds an error, also for one error, and always together with the message at the field. ([govuk-error-summary](#source-govuk-error-summary))

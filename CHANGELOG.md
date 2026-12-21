@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.39.0
+
+Screen reader tests (closes #133).
+
+- Guidepup's virtual screen reader reads every registry example, open and closed, in React, Vue, Svelte and Jinja (`tests/behavior/screen-reader.test.js`). The test fails when the four announce something different or when a control has no name. What it heard is committed per component in `docs/screen-reader/<id>.md` and shown on each component's docs page under "Screen reader".
+- Real screen readers: a new workflow runs NVDA with Chromium on Windows and VoiceOver with WebKit on macOS over twelve key examples of the docs site (`tests/screen-readers/`). Every control the virtual screen reader names must be announced; the spoken logs are uploaded. It reports and does not block pull requests yet.
+
 ## 0.38.0
 
 Tabs, RadioGroup, field widths, token-only checks and clearer component pages (closes #86, #87, #94, #95, #111).

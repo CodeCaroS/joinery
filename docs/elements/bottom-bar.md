@@ -63,6 +63,8 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 - The current item has two signals: bold text and a line on its top edge.
 - Labels stay visible; icons are aria-hidden.
 
+What a screen reader announces for each example: [screen-reader/bottom-bar.md](../screen-reader/bottom-bar.md).
+
 ## Rules
 
 - Three to five destinations; navigation in the thumb zone instead of a hamburger menu at the top. ([smashing-one-hand](#source-smashing-one-hand), [android-layout-nav](#source-android-layout-nav))
