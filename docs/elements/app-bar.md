@@ -73,6 +73,19 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 `hover`, `focus-visible`, `current`
 
+## Interaction states
+
+| State | Look |
+|---|---|
+| default | quiet items, the current one in ink with aria-current |
+| hover | item in ink on soft (pointer devices only) |
+| focus | the shared focus ring: a 3px ink outline on :focus-visible |
+| active | item on the soft surface |
+| disabled | n/a: leave out what cannot be used |
+| loading | n/a: nothing is fetched |
+| error | n/a: nothing can fail |
+| success | n/a: nothing to confirm |
+
 ## Accessibility
 
 - One <header> (banner) and one named <nav>, so landmarks lead to both.

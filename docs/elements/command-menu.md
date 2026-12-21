@@ -69,6 +69,19 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 `open`, `closed`, `no match`
 
+## Interaction states
+
+| State | Look |
+|---|---|
+| default | dialog with a search field and a list of commands |
+| hover | n/a: the selected command (aria-selected) follows the keys and the pointer |
+| focus | the shared focus ring: a 3px ink outline on :focus-visible; focus stays in the search field |
+| active | n/a: choosing runs the command and closes the menu |
+| disabled | n/a: commands that cannot run are left out |
+| loading | n/a: nothing is fetched |
+| error | n/a: no match shows an empty line with the query |
+| success | n/a: the command's own result shows it |
+
 ## Accessibility
 
 - Combobox with a listbox popup: focus stays in the field, arrows move the active option via aria-activedescendant.

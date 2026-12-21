@@ -69,6 +69,19 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 `hidden`, `shown`
 
+## Interaction states
+
+| State | Look |
+|---|---|
+| default | error box with a title and one link per error |
+| hover | link with a 2px underline (pointer devices only) |
+| focus | the shared focus ring: a 3px ink outline on :focus-visible; the box takes focus when it appears |
+| active | link with a 3px underline |
+| disabled | n/a: it is hidden when there is no error |
+| loading | n/a: nothing is fetched |
+| error | this component is the error state of a form |
+| success | n/a: it disappears when the errors are fixed |
+
 ## Accessibility
 
 - It takes focus when it appears and whenever attempt changes, so keyboard and screen reader users start at the problems. The alert inside announces it as well; whether a screen reader then reads it twice belongs to the manual pass (#80).
@@ -148,6 +161,7 @@ Feature: ErrorSummary
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-error`
 - uses foundation [Radius](radius.md) via `--jn-radius-s`
+- uses foundation [Sizing](sizing.md) via `--jn-size-mark`
 - uses foundation [Space](space.md) via `--jn-space-5`, `--jn-space-2`, `--jn-space-1`
 - uses foundation [Typography](typography.md) via `--jn-text-l`, `--jn-weight-heavy`, `--jn-text-s`, `--jn-weight-bold`
 
@@ -175,6 +189,7 @@ Feature: ErrorSummary
 | `--jn-radius-s` | `3px` |
 | `--jn-space-1` | `4px` |
 | `--jn-weight-bold` | `700` |
+| `--jn-size-mark` | `3px` |
 
 ## Sources
 

@@ -57,6 +57,19 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 `hover`, `focus-visible`, `compact`
 
+## Interaction states
+
+| State | Look |
+|---|---|
+| default | quiet links, the last crumb is the current page in ink |
+| hover | link in ink (pointer devices only) |
+| focus | the shared focus ring: a 3px ink outline on :focus-visible |
+| active | link in ink with a 3px underline |
+| disabled | n/a: every crumb is a real page |
+| loading | n/a: nothing is fetched |
+| error | n/a: nothing can fail |
+| success | n/a: nothing to confirm |
+
 ## Accessibility
 
 - An ordered list inside a named nav; the current page has aria-current=page.
@@ -117,7 +130,7 @@ Feature: Breadcrumbs
 - is an alternative to [Stepper](stepper.md): Breadcrumbs for a place in a hierarchy, Stepper for a place in a flow.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-ink`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target`
+- uses foundation [Sizing](sizing.md) via `--jn-size-mark`, `--jn-size-target`
 - uses foundation [Space](space.md) via `--jn-space-2`
 - uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`
 
@@ -139,6 +152,7 @@ Feature: Breadcrumbs
 | `--jn-space-2` | `8px` |
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
 | `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-size-mark` | `3px` |
 | `--jn-weight-bold` | `700` |
 | `--jn-size-target` | `44px` |
 

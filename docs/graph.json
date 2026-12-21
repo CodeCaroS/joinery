@@ -418,6 +418,172 @@
       ]
     },
     {
+      "id": "copy",
+      "kind": "foundation",
+      "name": "Copy",
+      "summary": "Plain words that say a fact: no filler words that stand in for one, no stock lines, no template residue, and button labels that name the action and its object.",
+      "rules": [
+        {
+          "text": "Write what the thing does, in the reader's words. A word like seamless or robust stands in for a fact that is missing: name the fact instead (\"works offline\", \"tested in four frameworks\").",
+          "sources": []
+        },
+        {
+          "text": "A button label names the action and, where it is not obvious, its object, in sentence case: \"Copy code\", \"Save changes\", \"Delete 3 files\". Never \"Click here\", \"Submit\" or \"OK\" on their own.",
+          "sources": [
+            "govuk-button"
+          ]
+        },
+        {
+          "text": "No template residue in examples and docs: no lorem ipsum, no [Company Name], no Jane Doe or John Doe. Examples use real-looking content from the domain they show.",
+          "sources": []
+        }
+      ],
+      "checks": [
+        {
+          "id": "filler-words",
+          "number": 1,
+          "text": "Filler words that stand in for a fact",
+          "status": "never",
+          "reason": "Each one hides what the thing actually does; see the list for the plain replacement.",
+          "checkedIn": "the registry, hand-written docs and example labels",
+          "words": [
+            {
+              "word": "seamless(ly)?",
+              "instead": "say what does not break (\"keeps the scroll position\")"
+            },
+            {
+              "word": "robust",
+              "instead": "say what it survives (\"works without JavaScript\")"
+            },
+            {
+              "word": "empower(s|ing)?",
+              "instead": "say what people can now do"
+            },
+            {
+              "word": "elevate(s|d)?",
+              "instead": "say what changes"
+            },
+            {
+              "word": "unlock(s|ing)?",
+              "instead": "say what becomes possible"
+            },
+            {
+              "word": "leverag(e|es|ing)",
+              "instead": "use"
+            },
+            {
+              "word": "cutting-edge",
+              "instead": "name the feature"
+            },
+            {
+              "word": "state-of-the-art",
+              "instead": "name the feature"
+            },
+            {
+              "word": "game-?changer",
+              "instead": "say what it changes"
+            },
+            {
+              "word": "effortless(ly)?",
+              "instead": "say how many steps it takes"
+            },
+            {
+              "word": "supercharge(s|d)?",
+              "instead": "say what gets faster, and by how much"
+            },
+            {
+              "word": "delightful",
+              "instead": "say what people notice"
+            },
+            {
+              "word": "blazing(ly)? fast",
+              "instead": "give the number"
+            },
+            {
+              "word": "world-class",
+              "instead": "name the comparison"
+            }
+          ]
+        },
+        {
+          "id": "stock-lines",
+          "number": 2,
+          "text": "Stock lines",
+          "status": "never",
+          "reason": "They fit any product, so they say nothing about this one.",
+          "checkedIn": "the registry, hand-written docs and example labels",
+          "phrases": [
+            {
+              "phrase": "say goodbye to",
+              "instead": "name what is gone"
+            },
+            {
+              "phrase": "made simple",
+              "instead": "say which steps are left out"
+            },
+            {
+              "phrase": "in just a few clicks",
+              "instead": "give the number of steps"
+            },
+            {
+              "phrase": "take (it|your \\w+) to the next level",
+              "instead": "say what improves"
+            },
+            {
+              "phrase": "look no further",
+              "instead": "say what it is"
+            },
+            {
+              "phrase": "unleash",
+              "instead": "say what it does"
+            }
+          ]
+        },
+        {
+          "id": "residue",
+          "number": 3,
+          "text": "Template residue",
+          "status": "never",
+          "reason": "Placeholder text shows that nobody wrote this example.",
+          "checkedIn": "the registry, hand-written docs and example labels",
+          "phrases": [
+            {
+              "phrase": "lorem ipsum",
+              "instead": "real content from the domain"
+            },
+            {
+              "phrase": "\\[(company|product|your) name\\]",
+              "instead": "a real name"
+            },
+            {
+              "phrase": "(jane|john) doe",
+              "instead": "a real-looking name"
+            }
+          ]
+        },
+        {
+          "id": "vague-labels",
+          "number": 4,
+          "text": "Button labels that name no action",
+          "status": "never",
+          "reason": "\"Click here\", \"Submit\" or \"OK\" alone does not say what happens.",
+          "checkedIn": "default labels (prop defaults) and the texts of buttons, links and submit inputs in the examples",
+          "labels": [
+            "click here",
+            "here",
+            "submit",
+            "ok",
+            "go",
+            "read more",
+            "learn more",
+            "click"
+          ]
+        }
+      ],
+      "file": "registry/foundations/copy.json",
+      "tokens": []
+    },
+    {
       "id": "elevation",
       "kind": "foundation",
       "name": "Elevation and surfaces",
@@ -1362,6 +1528,93 @@
       ]
     },
     {
+      "id": "states",
+      "kind": "foundation",
+      "name": "States",
+      "summary": "Every interactive component names eight states (default, hover, focus, active, disabled, loading, error, success), hover only where a pointer can hover, and its own pressed state on touch.",
+      "rules": [
+        {
+          "text": "Every interactive component lists all eight states in its registry entry (`interaction`): what each looks like, or \"n/a: <reason>\" when it has none. A missing state is then a decision, not an oversight.",
+          "sources": []
+        },
+        {
+          "text": "Hover styles sit inside @media (hover: hover). On a touch screen a tap leaves :hover behind until the next tap elsewhere, so a bare hover looks like a stuck selection.",
+          "sources": [
+            "w3c-mediaqueries-hover"
+          ]
+        },
+        {
+          "text": "Every control with a hover state also has a pressed state (:active) that works without motion too, so a tap on a touch screen, where hover never shows, still answers. Pressed uses the soft surface (or an underline for links), never the line color, which is too faint for text in some themes.",
+          "sources": [
+            "w3c-selectors-active"
+          ]
+        },
+        {
+          "text": "A control with its own pressed state turns off the browser's grey tap flash (-webkit-tap-highlight-color: transparent) and sets touch-action: manipulation, so a quick second tap is a second tap and not a zoom.",
+          "sources": [
+            "mdn-tap-highlight",
+            "mdn-touch-action"
+          ]
+        },
+        {
+          "text": "Disabled controls fade to --jn-opacity-disabled and show the not-allowed cursor; loading keeps the label and says so with aria-busy or a status line; error is told in words next to the cause; success needs no green decoration when the result itself shows.",
+          "sources": [
+            "mdn-aria-disabled",
+            "mdn-aria-busy",
+            "wcag-use-of-color"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "id": "eight-states",
+          "number": 1,
+          "text": "An interactive component without all eight states",
+          "status": "never",
+          "reason": "Each of default, hover, focus, active, disabled, loading, error and success has a look or \"n/a: <reason>\".",
+          "checkedIn": "the registry (interactive: it has events, or its examples hold a link, button, form field, summary or tabindex)"
+        },
+        {
+          "id": "hover-media",
+          "number": 2,
+          "text": ":hover outside @media (hover: hover)",
+          "status": "never",
+          "reason": "Touch screens keep :hover after a tap.",
+          "checkedIn": "component CSS"
+        },
+        {
+          "id": "active-with-hover",
+          "number": 3,
+          "text": "A hover state without a pressed (:active) state",
+          "status": "limited",
+          "reason": "Touch screens never show hover; the pressed state is their feedback.",
+          "checkedIn": "component CSS",
+          "allow": [
+            {
+              "file": "components/text-field.css",
+              "selector": ".jn-field__control",
+              "reason": "pressing a text field places the caret; focus takes over"
+            },
+            {
+              "file": "components/table.css",
+              "selector": "tr",
+              "reason": "a row is not a control; its sort buttons and links carry their own states"
+            }
+          ]
+        },
+        {
+          "id": "tap-highlight",
+          "number": 4,
+          "text": "A pressed state on top of the browser's tap flash",
+          "status": "never",
+          "reason": "The grey flash hides our own pressed state.",
+          "checkedIn": "component CSS"
+        }
+      ],
+      "file": "registry/foundations/states.json",
+      "tokens": []
+    },
+    {
       "id": "typography",
       "kind": "foundation",
       "name": "Typography",
@@ -1520,6 +1773,16 @@
         "with filters",
         "none (not rendered)"
       ],
+      "interaction": {
+        "default": "input chips on paper, each with a remove button",
+        "hover": "the remove button on soft (pointer devices only); the chip itself stays as it is",
+        "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
+        "active": "remove button on soft; the chip stays on paper, since it is not a button",
+        "disabled": "n/a: an applied filter can always be removed",
+        "loading": "n/a: nothing is fetched",
+        "error": "n/a: nothing can fail",
+        "success": "n/a: the list itself shows the result"
+      },
       "a11y": [
         "Every remove button names what it removes.",
         "After a removal, focus moves to the next remove button, or to Clear, never to the page start. When no filter is left, focus goes to the element named by emptyFocus."
@@ -1580,6 +1843,7 @@
         "color-soft",
         "weight-regular",
         "color-error",
+        "size-mark",
         "size-target-min",
         "space-1",
         "text-s",
@@ -1821,6 +2085,16 @@
         "focus-visible",
         "current"
       ],
+      "interaction": {
+        "default": "quiet items, the current one in ink with aria-current",
+        "hover": "item in ink on soft (pointer devices only)",
+        "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
+        "active": "item on the soft surface",
+        "disabled": "n/a: leave out what cannot be used",
+        "loading": "n/a: nothing is fetched",
+        "error": "n/a: nothing can fail",
+        "success": "n/a: nothing to confirm"
+      },
       "a11y": [
         "One <header> (banner) and one named <nav>, so landmarks lead to both.",
         "The skip link comes first and jumps to the main content.",
@@ -2368,6 +2642,16 @@
         "focus-visible",
         "aria-current"
       ],
+      "interaction": {
+        "default": "quiet items with icon and label, the current one in ink with aria-current",
+        "hover": "item in ink (pointer devices only)",
+        "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
+        "active": "item in ink on soft",
+        "disabled": "n/a: leave out what cannot be used",
+        "loading": "n/a: nothing is fetched",
+        "error": "n/a: nothing can fail",
+        "success": "n/a: nothing to confirm"
+      },
       "a11y": [
         "aria-current=page on the current item.",
         "The current item has two signals: bold text and a line on its top edge.",
@@ -2453,6 +2737,7 @@
         "text-s",
         "color-quiet",
         "color-ink",
+        "color-soft",
         "weight-bold",
         "space-3",
         "size-mark",
@@ -2548,6 +2833,16 @@
         "dragging",
         "closed"
       ],
+      "interaction": {
+        "default": "raised sheet with a grab handle and a close button",
+        "hover": "close button on soft (pointer devices only)",
+        "focus": "the shared focus ring: a 3px ink outline on :focus-visible; focus moves into the sheet when it opens",
+        "active": "close button on the soft surface; dragging the handle moves the sheet (data-dragging)",
+        "disabled": "n/a: a sheet is open or closed",
+        "loading": "n/a: nothing is fetched",
+        "error": "n/a: nothing can fail",
+        "success": "n/a: nothing to confirm"
+      },
       "a11y": [
         "A modal dialog: the page behind is inert, focus stays inside, Escape closes, labelled by its title.",
         "Swiping is never the only way out: the close button is visible and named.",
@@ -2702,6 +2997,16 @@
         "focus-visible",
         "compact"
       ],
+      "interaction": {
+        "default": "quiet links, the last crumb is the current page in ink",
+        "hover": "link in ink (pointer devices only)",
+        "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
+        "active": "link in ink with a 3px underline",
+        "disabled": "n/a: every crumb is a real page",
+        "loading": "n/a: nothing is fetched",
+        "error": "n/a: nothing can fail",
+        "success": "n/a: nothing to confirm"
+      },
       "a11y": [
         "An ordered list inside a named nav; the current page has aria-current=page.",
         "Separators are CSS content with empty alternative text, so they are not read."
@@ -2773,6 +3078,7 @@
         "space-2",
         "color-quiet",
         "color-ink",
+        "size-mark",
         "weight-bold",
         "size-target"
       ]
@@ -2849,6 +3155,16 @@
         "aria-disabled",
         "aria-busy"
       ],
+      "interaction": {
+        "default": "primary: ink fill with paper text; secondary and danger: paper with an edge; quiet: underlined text",
+        "hover": "primary brighter, secondary and danger on soft, quiet with a thicker underline (pointer devices only)",
+        "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
+        "active": "darker (primary) or on soft (secondary, danger), slightly smaller when motion is allowed; quiet gets a 3px underline",
+        "disabled": "aria-disabled: faded, stays focusable so the reason can be read, clicks ignored",
+        "loading": "aria-busy: a running line, the label stays, clicks ignored",
+        "error": "n/a: the result of the action is told by StatusMessage, Toast or the field",
+        "success": "n/a: the result of the action is told by StatusMessage, Toast or the field"
+      },
       "a11y": [
         "Uses aria-disabled instead of the disabled attribute: the button stays in the tab order and screen readers can reach the reason.",
         "aria-busy tells assistive tech that the action is running; the label is still read.",
@@ -2944,6 +3260,7 @@
         "color-soft",
         "weight-regular",
         "color-error",
+        "size-mark",
         "size-target-min",
         "space-1",
         "text-s",
@@ -3086,6 +3403,16 @@
         "with picture",
         "no preview"
       ],
+      "interaction": {
+        "default": "picture, title link and text; the link covers the whole card",
+        "hover": "title underlined in the quiet color (pointer devices only)",
+        "focus": "the focus ring goes around the whole card, the area the link covers",
+        "active": "title underlined in ink",
+        "disabled": "n/a: a card that cannot be opened is not a link",
+        "loading": "n/a: use Skeleton while cards load",
+        "error": "n/a: a missing picture shows the plain stand-in",
+        "success": "n/a: nothing to confirm"
+      },
       "a11y": [
         "One link per card, named by the title: screen readers don't hear the whole card read as a link.",
         "The focus ring goes around the whole card, the area the link covers.",
@@ -3246,6 +3573,16 @@
         "checked",
         "invalid"
       ],
+      "interaction": {
+        "default": "native checkbox in the accent color with its label",
+        "hover": "n/a: the native box shows the browser's own hover",
+        "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
+        "active": "n/a: the native box shows the browser's own press",
+        "disabled": "box and label faded, no pointer cursor",
+        "loading": "n/a: the value is sent with the form",
+        "error": "aria-invalid with the error text below the label",
+        "success": "n/a: checked is the only positive state"
+      },
       "a11y": [
         "A native checkbox with a real label: the label is part of the target, Space toggles it.",
         "Hint and error are its description; aria-invalid marks an error."
@@ -3444,6 +3781,16 @@
         "failed",
         "focus-visible"
       ],
+      "interaction": {
+        "default": "code on the soft surface with a copy button",
+        "hover": "n/a: the copy button is a Button",
+        "focus": "the shared focus ring: a 3px ink outline on :focus-visible on the scrollable code and the button",
+        "active": "n/a: the copy button is a Button",
+        "disabled": "n/a: code can always be copied",
+        "loading": "n/a: nothing is fetched",
+        "error": "the button says it could not copy and to select the text and press Ctrl+C, until the next try",
+        "success": "the button says Copied for a moment"
+      },
       "a11y": [
         "The code region is named by its label and takes focus, so it can be scrolled with arrow keys.",
         "The copy button says what it copies (\"Copy HTML\"); the status is shown and announced without changing the name.",
@@ -3542,6 +3889,7 @@
         "color-soft",
         "weight-regular",
         "color-error",
+        "size-mark",
         "size-target-min",
         "space-1",
         "text-s",
@@ -3700,6 +4048,16 @@
         "loading",
         "invalid"
       ],
+      "interaction": {
+        "default": "text input with a list button, list closed",
+        "hover": "option on soft (pointer devices only)",
+        "focus": "the shared focus ring: a 3px ink outline on :focus-visible on the input; the active option (aria-activedescendant) is marked in the list",
+        "active": "option on the soft surface",
+        "disabled": "n/a: use a read-only TextField instead",
+        "loading": "a status line in the list says it is loading",
+        "error": "aria-invalid with the error text below, as TextField",
+        "success": "n/a: the chosen value stands in the input"
+      },
       "a11y": [
         "Focus stays in the field; the active option is aria-activedescendant, so screen readers read it while typing goes on.",
         "ArrowDown/ArrowUp open the list and move, wrapping; Alt+ArrowDown only opens it; Enter picks; Escape closes, and clears the text when the list is already closed.",
@@ -3986,6 +4344,16 @@
         "closed",
         "no match"
       ],
+      "interaction": {
+        "default": "dialog with a search field and a list of commands",
+        "hover": "n/a: the selected command (aria-selected) follows the keys and the pointer",
+        "focus": "the shared focus ring: a 3px ink outline on :focus-visible; focus stays in the search field",
+        "active": "n/a: choosing runs the command and closes the menu",
+        "disabled": "n/a: commands that cannot run are left out",
+        "loading": "n/a: nothing is fetched",
+        "error": "n/a: no match shows an empty line with the query",
+        "success": "n/a: the command's own result shows it"
+      },
       "a11y": [
         "Combobox with a listbox popup: focus stays in the field, arrows move the active option via aria-activedescendant.",
         "Each option carries aria-keyshortcuts; the visible key hint is aria-hidden, so it is not read twice.",
@@ -4180,6 +4548,16 @@
         "open",
         "closed"
       ],
+      "interaction": {
+        "default": "dialog with a question, the consequence and two Buttons",
+        "hover": "n/a: its actions are Buttons, which carry their own eight states",
+        "focus": "the shared focus ring: a 3px ink outline on :focus-visible; focus starts on the safe choice",
+        "active": "n/a: its actions are Buttons, which carry their own eight states",
+        "disabled": "n/a: its actions are Buttons, which carry their own eight states",
+        "loading": "the confirm Button turns busy while the action runs",
+        "error": "n/a: the caller shows the failure after the dialog closes",
+        "success": "n/a: nothing to confirm"
+      },
       "a11y": [
         "Everything Dialog does: modal, labelled by its title, Escape closes.",
         "showModal() focuses the first button, which is the safe one, so Enter never confirms by accident.",
@@ -4371,6 +4749,16 @@
         "asking",
         "choosing"
       ],
+      "interaction": {
+        "default": "banner with equal accept and reject Buttons and a choose link",
+        "hover": "n/a: its actions are Buttons, which carry their own eight states",
+        "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
+        "active": "n/a: its actions are Buttons, which carry their own eight states",
+        "disabled": "n/a: every choice is always possible",
+        "loading": "n/a: nothing is fetched",
+        "error": "n/a: nothing can fail",
+        "success": "n/a: the banner closes"
+      },
       "a11y": [
         "A section named by its h2, in reading order: no focus trap, the page stays usable.",
         "Purposes are real checkboxes with labels and hints. Choose takes focus to the first one, in every framework."
@@ -4536,6 +4924,16 @@
         "copied",
         "failed"
       ],
+      "interaction": {
+        "default": "a Button with the copy label",
+        "hover": "as Button",
+        "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
+        "active": "as Button",
+        "disabled": "n/a: there is always something to copy",
+        "loading": "n/a: copying is instant",
+        "error": "the label says it could not copy and how to copy by hand, until the next try",
+        "success": "the label says Copied for a moment"
+      },
       "a11y": [
         "The confirmation is shown and announced, without changing the button's name.",
         "A refused copy is explained, and the message stays until the next try."
@@ -4586,6 +4984,7 @@
         "color-soft",
         "weight-regular",
         "color-error",
+        "size-mark",
         "size-target-min",
         "space-1",
         "text-s",
@@ -4660,6 +5059,16 @@
         "open",
         "closed"
       ],
+      "interaction": {
+        "default": "modal dialog with a title, content and actions",
+        "hover": "n/a: its actions are Buttons, which carry their own eight states",
+        "focus": "the shared focus ring: a 3px ink outline on :focus-visible; focus moves in when it opens and back when it closes",
+        "active": "n/a: its actions are Buttons, which carry their own eight states",
+        "disabled": "n/a: a dialog is open or closed",
+        "loading": "n/a: the content shows its own loading",
+        "error": "n/a: an ErrorSummary or field errors inside",
+        "success": "n/a: nothing to confirm"
+      },
       "a11y": [
         "showModal() makes the rest of the page inert and traps focus.",
         "Labelled by its title.",
@@ -4780,6 +5189,16 @@
         "open",
         "closed"
       ],
+      "interaction": {
+        "default": "summary with a chevron, content hidden",
+        "hover": "n/a: the summary is the whole row; the pointer cursor shows it",
+        "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
+        "active": "n/a: the chevron turns as the content opens",
+        "disabled": "n/a: show the content instead",
+        "loading": "n/a: nothing is fetched",
+        "error": "n/a: nothing can fail",
+        "success": "n/a: nothing to confirm"
+      },
       "a11y": [
         "Native element: keyboard and screen reader support come for free."
       ],
@@ -4930,6 +5349,16 @@
         "open",
         "closed"
       ],
+      "interaction": {
+        "default": "side panel with a close button and a list of items, the current one with aria-current",
+        "hover": "item in ink on soft, close button on soft (pointer devices only)",
+        "focus": "the shared focus ring: a 3px ink outline on :focus-visible; focus moves in when it opens and back when it closes",
+        "active": "item or close button on soft; the current item keeps its look",
+        "disabled": "n/a: leave out what cannot be used",
+        "loading": "n/a: nothing is fetched",
+        "error": "n/a: nothing can fail",
+        "success": "n/a: nothing to confirm"
+      },
       "a11y": [
         "A modal dialog: the page behind is inert, focus goes in, Escape closes it and focus returns to the menu button.",
         "The navigation is labelled by the drawer's title; the current page is marked with aria-current.",
@@ -5228,6 +5657,16 @@
         "hidden",
         "shown"
       ],
+      "interaction": {
+        "default": "error box with a title and one link per error",
+        "hover": "link with a 2px underline (pointer devices only)",
+        "focus": "the shared focus ring: a 3px ink outline on :focus-visible; the box takes focus when it appears",
+        "active": "link with a 3px underline",
+        "disabled": "n/a: it is hidden when there is no error",
+        "loading": "n/a: nothing is fetched",
+        "error": "this component is the error state of a form",
+        "success": "n/a: it disappears when the errors are fixed"
+      },
       "a11y": [
         "It takes focus when it appears and whenever attempt changes, so keyboard and screen reader users start at the problems. The alert inside announces it as well; whether a screen reader then reads it twice belongs to the manual pass (#80).",
         "Each link moves focus into its field and scrolls the question into view: the group's legend when legend and field fit in half the window, otherwise the field's label.",
@@ -5315,7 +5754,8 @@
         "text-s",
         "radius-s",
         "space-1",
-        "weight-bold"
+        "weight-bold",
+        "size-mark"
       ]
     },
     {
@@ -5442,6 +5882,16 @@
         "done",
         "failed"
       ],
+      "interaction": {
+        "default": "drop zone with a dashed edge and a file button",
+        "hover": "zone edge in ink (pointer devices only)",
+        "focus": "the shared focus ring: a 3px ink outline on :focus-visible on the file button",
+        "active": "zone on soft with an ink edge",
+        "disabled": "n/a: leave the upload out when it is not possible",
+        "loading": "uploading and processing show a progress line and the file name",
+        "error": "failed shows the reason and a retry",
+        "success": "done shows the file with a remove action"
+      },
       "a11y": [
         "The drop zone is a label around a real file input, so the keyboard opens the same picker as a click; dropping is an extra, never the only way.",
         "Each file's progress is a ProgressLine named by the file name.",
@@ -5493,6 +5943,12 @@
           "text": "For large files or unstable connections, resume interrupted uploads with tus (HEAD for the offset, PATCH from there).",
           "sources": [
             "tus-protocol"
+          ]
+        },
+        {
+          "text": "accept=\"image/*\" also takes photos straight from an iPhone, which are HEIC files unless the person changed the camera format. Accept them (checkFiles judges a file without a type by its ending, as Windows and Linux give .heic none), and convert them on the server if it needs JPEG; never ask people to convert first.",
+          "sources": [
+            "apple-heif"
           ]
         }
       ],
@@ -5593,6 +6049,7 @@
         "color-paper",
         "motion-fast",
         "weight-regular",
+        "size-mark",
         "size-target-min",
         "opacity-disabled",
         "motion-press",
@@ -5824,6 +6281,16 @@
         "folded",
         "expanded"
       ],
+      "interaction": {
+        "default": "toggle chips, pressed ones filled (aria-pressed)",
+        "hover": "chip on soft (pointer devices only)",
+        "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
+        "active": "an unpressed chip on soft; a pressed chip keeps its fill",
+        "disabled": "n/a: a filter without results says 0 instead",
+        "loading": "n/a: nothing is fetched",
+        "error": "n/a: nothing can fail",
+        "success": "n/a: pressed is the chosen state"
+      },
       "a11y": [
         "Each chip is a toggle button: aria-pressed says whether it is on.",
         "The check mark has empty alternative text, so it is not read; the pressed state is.",
@@ -5925,6 +6392,7 @@
         "color-soft",
         "weight-regular",
         "color-error",
+        "size-mark",
         "size-target-min",
         "space-1",
         "text-s",
@@ -6000,6 +6468,16 @@
         "holding",
         "done"
       ],
+      "interaction": {
+        "default": "a Button that fills while held",
+        "hover": "as Button",
+        "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
+        "active": "holding: the fill grows over the hold time; letting go early resets it",
+        "disabled": "as Button (aria-disabled)",
+        "loading": "n/a: holding is the wait",
+        "error": "n/a: nothing can fail",
+        "success": "done: the fill is complete (data-state=\"done\")"
+      },
       "a11y": [
         "Works with Space and Enter held down; key auto-repeat is ignored.",
         "Leaving the button (a finger sliding off too), losing focus or a cancelled pointer all cancel the hold. The pointer is never captured, so sliding away to abort works.",
@@ -6073,6 +6551,7 @@
         "color-soft",
         "weight-regular",
         "color-error",
+        "size-mark",
         "size-target-min",
         "space-1",
         "text-s",
@@ -6156,6 +6635,16 @@
         "hover",
         "focus-visible"
       ],
+      "interaction": {
+        "default": "titled list of ListRows",
+        "hover": "n/a: the rows carry their own states",
+        "focus": "n/a: the rows carry their own states",
+        "active": "n/a: the rows carry their own states",
+        "disabled": "n/a: the rows carry their own states",
+        "loading": "n/a: use LoadMore or Skeleton",
+        "error": "n/a: the rows carry their own states",
+        "success": "n/a: the rows carry their own states"
+      },
       "a11y": [
         "A real heading, so heading navigation jumps between groups.",
         "The count is part of the heading text.",
@@ -6342,6 +6831,16 @@
         "failed",
         "ok"
       ],
+      "interaction": {
+        "default": "title, meta and a status tag in one row",
+        "hover": "n/a: the title link shows the link states",
+        "focus": "the shared focus ring: a 3px ink outline on :focus-visible on the title link",
+        "active": "n/a: the title link shows the link states",
+        "disabled": "n/a: a row that cannot be opened has no link",
+        "loading": "running status tag",
+        "error": "failed status tag in words",
+        "success": "ok status tag in words"
+      },
       "a11y": [
         "The state is a word, so it never depends on color.",
         "The progress bar is named after the item, so several bars on a page can be told apart.",
@@ -6625,6 +7124,16 @@
         "loading",
         "all shown"
       ],
+      "interaction": {
+        "default": "a Button under the list and a count of what is shown",
+        "hover": "as Button",
+        "focus": "the shared focus ring: a 3px ink outline on :focus-visible; focus moves to the first new item",
+        "active": "as Button",
+        "disabled": "n/a: when all is shown the button is replaced by a line saying so",
+        "loading": "the Button turns busy",
+        "error": "n/a: the caller shows the failure with a StatusMessage",
+        "success": "all shown: a line says everything is listed"
+      },
       "a11y": [
         "The count is a status message: screen readers hear \"Showing 40 of 134\" when the batch arrives, without losing their place.",
         "The button keeps focus and width while loading (Button's loading state). When the last batch takes the button away, focus goes to the status line, not to the page start. Some screen readers then read the line twice (as focus and as a status), which is the smaller harm than losing the place."
@@ -6698,6 +7207,7 @@
         "color-soft",
         "weight-regular",
         "color-error",
+        "size-mark",
         "size-target-min",
         "space-1",
         "text-s",
@@ -6888,6 +7398,16 @@
         "item focused",
         "item disabled"
       ],
+      "interaction": {
+        "default": "closed; open: a raised list of items",
+        "hover": "item on soft with the accent marker on the start edge (pointer devices only)",
+        "focus": "the focused item looks like the hovered one, and keys move focus",
+        "active": "item on the soft surface",
+        "disabled": "aria-disabled item: quiet, not-allowed cursor, no marker, still focusable",
+        "loading": "n/a: nothing is fetched",
+        "error": "n/a: nothing can fail",
+        "success": "n/a: choosing closes the menu"
+      },
       "a11y": [
         "Enter, Space or ArrowDown on the button opens it with focus on the first item, ArrowUp on the last.",
         "ArrowUp/ArrowDown move and wrap, Home/End jump, a letter moves to the next item that starts with it.",
@@ -7049,6 +7569,7 @@
         "color-soft",
         "weight-regular",
         "color-error",
+        "size-mark",
         "size-target-min",
         "space-1",
         "text-s",
@@ -7117,6 +7638,16 @@
         "focus-visible",
         "aria-current"
       ],
+      "interaction": {
+        "default": "quiet items with icon and label, the current one with aria-current",
+        "hover": "item in ink on soft (pointer devices only)",
+        "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
+        "active": "item on soft; the current item keeps its look",
+        "disabled": "n/a: leave out what cannot be used",
+        "loading": "n/a: nothing is fetched",
+        "error": "n/a: nothing can fail",
+        "success": "n/a: nothing to confirm"
+      },
       "a11y": [
         "aria-current=page on the current item.",
         "The current item has two signals: fill and a bar on the leading edge."
@@ -7327,6 +7858,16 @@
         "aria-invalid",
         "aria-disabled"
       ],
+      "interaction": {
+        "default": "input with minus and plus buttons in the TextField frame",
+        "hover": "step button on paper, input edge in ink (pointer devices only)",
+        "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
+        "active": "step button on the soft surface",
+        "disabled": "aria-disabled step buttons at the limits fade; a disabled field fades as a whole",
+        "loading": "n/a: the value is local",
+        "error": "aria-invalid with the error text below",
+        "success": "n/a: the value is the result"
+      },
       "a11y": [
         "A native type=number input: role spinbutton, Up and Down arrows step it, the browser checks min, max and step.",
         "The − and + buttons have names (\"Decrease Guests\") and are left out of the tab order, since the arrow keys do the same; touch and screen reader users can still press them.",
@@ -7508,6 +8049,16 @@
         "middle",
         "last page"
       ],
+      "interaction": {
+        "default": "previous, page links and next; the current page bold with an accent underline",
+        "hover": "link on soft (pointer devices only)",
+        "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
+        "active": "link on the soft surface",
+        "disabled": "previous or next at the ends: aria-disabled, faded",
+        "loading": "n/a: the page change shows its own loading",
+        "error": "n/a: nothing can fail",
+        "success": "n/a: nothing to confirm"
+      },
       "a11y": [
         "A named navigation landmark; the current page has aria-current=\"page\".",
         "Each number is named \"Page n\", which contains its visible text.",
@@ -7681,6 +8232,16 @@
         "focus-visible",
         "aria-invalid"
       ],
+      "interaction": {
+        "default": "TextField with a show and hide button",
+        "hover": "as TextField; the toggle on soft (pointer devices only)",
+        "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
+        "active": "toggle on the soft surface",
+        "disabled": "as TextField",
+        "loading": "n/a: the value is local",
+        "error": "as TextField: aria-invalid with the error text",
+        "success": "n/a: the value is local"
+      },
       "a11y": [
         "The toggle is a real button after the input in the tab order; its visible text and its name change together (Show / Show password, Hide / Hide password).",
         "After a press a status says whether the password is visible, because the input itself does not announce the change.",
@@ -7824,6 +8385,16 @@
         "open",
         "closed"
       ],
+      "interaction": {
+        "default": "a Button that opens a raised panel next to it",
+        "hover": "n/a: its actions are Buttons, which carry their own eight states",
+        "focus": "the shared focus ring: a 3px ink outline on :focus-visible; focus moves into the panel",
+        "active": "n/a: its actions are Buttons, which carry their own eight states",
+        "disabled": "as Button",
+        "loading": "n/a: the content shows its own loading",
+        "error": "n/a: nothing can fail",
+        "success": "n/a: nothing to confirm"
+      },
       "a11y": [
         "The browser tells assistive technology that the button expands the panel, and gives focus back to it on Escape.",
         "The panel comes right after the button in the DOM, so Tab goes into it.",
@@ -7900,6 +8471,7 @@
         "color-soft",
         "weight-regular",
         "color-error",
+        "size-mark",
         "size-target-min",
         "space-1",
         "text-s",
@@ -8090,6 +8662,16 @@
         "checked",
         "invalid"
       ],
+      "interaction": {
+        "default": "fieldset with native radios in the accent color",
+        "hover": "n/a: the native radio shows the browser's own hover",
+        "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
+        "active": "n/a: the native radio shows the browser's own press",
+        "disabled": "one radio or the whole group faded, no pointer cursor",
+        "loading": "n/a: the value is sent with the form",
+        "error": "aria-invalid with the error text under the legend",
+        "success": "n/a: the chosen radio is the result"
+      },
       "a11y": [
         "A fieldset and legend: screen readers read the question with every radio.",
         "Native radios: Tab reaches the checked radio (or the first), the arrow keys move and select, Space selects. The browser does this, nothing is scripted.",
@@ -8323,6 +8905,16 @@
         }
       ],
       "states": [],
+      "interaction": {
+        "default": "track with one or two thumbs and the values in words below",
+        "hover": "n/a: the thumb offers a grab cursor",
+        "focus": "the focus ring goes on the thumb, not the whole track",
+        "active": "n/a: dragging moves the thumb and the fill",
+        "disabled": "the whole slider fades, the thumb offers no grabbing",
+        "loading": "n/a: nothing is fetched",
+        "error": "n/a: the thumbs cannot pass each other",
+        "success": "n/a: the values in words are the result"
+      },
       "a11y": [
         "Native range inputs: role slider, arrow keys, Home, End and Page Up/Down come from the browser, and so does support in touch screen readers.",
         "Each thumb has its own name (\"Minimum\", \"Maximum\") inside a fieldset named by the legend.",
@@ -8479,6 +9071,16 @@
       "states": [
         "aria-pressed"
       ],
+      "interaction": {
+        "default": "a row of options, the pressed one filled (aria-pressed)",
+        "hover": "n/a: the options are big enough; the pointer cursor shows them",
+        "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
+        "active": "option on the soft surface, slightly smaller when motion is allowed",
+        "disabled": "n/a: leave out what cannot be chosen",
+        "loading": "n/a: nothing is fetched",
+        "error": "n/a: nothing can fail",
+        "success": "n/a: pressed is the chosen state"
+      },
       "a11y": [
         "Toggle buttons with aria-pressed, as in the APG button pattern.",
         "The pressed option is also bold, not only filled."
@@ -8533,6 +9135,7 @@
         "color-accent",
         "color-on-accent",
         "weight-bold",
+        "color-soft",
         "motion-press"
       ]
     },
@@ -8621,6 +9224,16 @@
         "default",
         "invalid"
       ],
+      "interaction": {
+        "default": "native select in the TextField frame",
+        "hover": "as TextField: edge in ink (pointer devices only)",
+        "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
+        "active": "n/a: the browser opens its own picker",
+        "disabled": "as TextField",
+        "loading": "n/a: options are known when it renders",
+        "error": "aria-invalid with the error text below",
+        "success": "n/a: the chosen option is the result"
+      },
       "a11y": [
         "The native control: arrow keys, type-ahead and the platform's touch picker work everywhere.",
         "A visible label, never a first option standing in for one."
@@ -8866,6 +9479,16 @@
       "states": [
         "focus-visible"
       ],
+      "interaction": {
+        "default": "hidden above the page",
+        "hover": "n/a: only reached by Tab",
+        "focus": "slides into the top start corner, ink on paper",
+        "active": "n/a: following it moves focus to the main content",
+        "disabled": "n/a: always present",
+        "loading": "n/a: nothing is fetched",
+        "error": "n/a: nothing can fail",
+        "success": "n/a: nothing to confirm"
+      },
       "a11y": [
         "A real link, first in the tab order, so screen readers and keyboards reach it before anything else.",
         "Visible when focused: a link that stays invisible on focus fails Focus Visible.",
@@ -9336,6 +9959,16 @@
         "current",
         "upcoming"
       ],
+      "interaction": {
+        "default": "steps in a row: done, current (aria-current) and upcoming",
+        "hover": "n/a: steps are not links",
+        "focus": "n/a: steps are not links",
+        "active": "n/a: steps are not links",
+        "disabled": "n/a: upcoming steps are quiet, not disabled",
+        "loading": "n/a: the current step shows the work",
+        "error": "n/a: the step's form shows its errors",
+        "success": "done steps carry a check and the word done"
+      },
       "a11y": [
         "An ordered list, so screen readers announce how many steps there are and the position of each.",
         "The current step carries aria-current=step; done steps say \"done\" in words.",
@@ -9548,6 +10181,16 @@
         "descending",
         "focus-visible"
       ],
+      "interaction": {
+        "default": "header row with sort buttons, rows under it",
+        "hover": "row on soft (pointer devices only)",
+        "focus": "the shared focus ring: a 3px ink outline on :focus-visible on the sort buttons",
+        "active": "n/a: the sort button is a Button inside the header",
+        "disabled": "n/a: columns that cannot be sorted have no button",
+        "loading": "n/a: use Skeleton rows",
+        "error": "n/a: an EmptyState or StatusMessage instead of rows",
+        "success": "n/a: the sort order says ascending or descending"
+      },
       "a11y": [
         "The caption names the table and its scroll region; header cells have scope, the first cell of each row is a row header.",
         "A sortable header holds a button and the cell carries aria-sort; the arrow is decoration.",
@@ -9775,6 +10418,16 @@
         "focus-visible",
         "hidden"
       ],
+      "interaction": {
+        "default": "tab list, the selected tab with aria-selected and an accent line",
+        "hover": "tab in ink on soft (pointer devices only)",
+        "focus": "the shared focus ring: a 3px ink outline on :focus-visible; arrow keys move between tabs",
+        "active": "tab on the soft surface",
+        "disabled": "n/a: leave out tabs that cannot be opened",
+        "loading": "n/a: the panel shows its own loading",
+        "error": "n/a: nothing can fail",
+        "success": "n/a: nothing to confirm"
+      },
       "a11y": [
         "The APG tabs pattern: tablist, tab with aria-selected and aria-controls, tabpanel labelled by its tab.",
         "Roving tabindex: Tab enters the list on the selected tab and the next Tab goes to the panel. ArrowLeft and ArrowRight move and wrap (swapped in right-to-left), Home and End jump.",
@@ -10008,6 +10661,16 @@
         "disabled",
         "readonly"
       ],
+      "interaction": {
+        "default": "label, input with an edge, optional hint",
+        "hover": "edge in ink (pointer devices only, not when disabled or read-only)",
+        "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
+        "active": "n/a: pressing places the caret; clear and action buttons on the soft surface",
+        "disabled": "faded on the soft surface, no hover",
+        "loading": "n/a: the value is local",
+        "error": "aria-invalid: error edge, error text in words below, a short shake when motion is allowed",
+        "success": "n/a: no green field; a valid value needs no decoration"
+      },
       "a11y": [
         "Label is a real <label for>.",
         "Hint and error are read with the control via aria-describedby.",
@@ -10065,6 +10728,31 @@
           "sources": [
             "wcag-target-aaa",
             "govuk-password-input"
+          ]
+        },
+        {
+          "text": "An email field is type=email with autocomplete=email: phones show the keyboard with @ and offer the saved address. Accept capitals as typed and compare addresses case-insensitively on the server.",
+          "sources": [
+            "whatwg-autofill",
+            "govuk-text-input"
+          ]
+        },
+        {
+          "text": "A number that is not an amount (postcode, card or customer number) is type=text with inputmode=numeric, not type=number: no spinner, no lost leading zeros, no change by the scroll wheel.",
+          "sources": [
+            "govuk-text-input"
+          ]
+        },
+        {
+          "text": "enterkeyhint names the Enter key on phone keyboards (send in a chat, search in a search field, next in a step of a form). It passes through to the input like every native attribute.",
+          "sources": [
+            "whatwg-enterkeyhint"
+          ]
+        },
+        {
+          "text": "A name field takes what people type: apostrophes, hyphens, spaces, accents and any script, in one field where possible. No pattern that rejects them, and no first name and last name split by default.",
+          "sources": [
+            "w3c-personal-names"
           ]
         }
       ],
@@ -10188,6 +10876,38 @@
             "readOnly": true
           },
           "html": "<div class=\"jn-field\"><label class=\"jn-field__label\" for=\"plan\">Plan</label><input readOnly=\"\" id=\"plan\" class=\"jn-field__control\" aria-describedby=\"plan-hint\" value=\"Free\"/><p class=\"jn-field__hint\" id=\"plan-hint\">Change it under Billing.</p></div>"
+        },
+        {
+          "name": "Email address",
+          "props": {
+            "id": "email-address",
+            "label": "Email address",
+            "type": "email",
+            "autocomplete": "email",
+            "spellcheck": "false"
+          },
+          "html": "<div class=\"jn-field\"><label class=\"jn-field__label\" for=\"email-address\">Email address</label><input type=\"email\" autocomplete=\"email\" spellcheck=\"false\" id=\"email-address\" class=\"jn-field__control\"/></div>"
+        },
+        {
+          "name": "Number that is not an amount",
+          "props": {
+            "id": "member",
+            "label": "Membership number",
+            "hint": "8 digits, on the back of your card.",
+            "inputmode": "numeric",
+            "width": "s"
+          },
+          "html": "<div class=\"jn-field jn-field--s\"><label class=\"jn-field__label\" for=\"member\">Membership number</label><input inputmode=\"numeric\" id=\"member\" class=\"jn-field__control\" aria-describedby=\"member-hint\"/><p class=\"jn-field__hint\" id=\"member-hint\">8 digits, on the back of your card.</p></div>"
+        },
+        {
+          "name": "Chat message with a send key",
+          "props": {
+            "id": "chat",
+            "label": "Message",
+            "enterkeyhint": "send",
+            "autocomplete": "off"
+          },
+          "html": "<div class=\"jn-field\"><label class=\"jn-field__label\" for=\"chat\">Message</label><input enterkeyhint=\"send\" autocomplete=\"off\" id=\"chat\" class=\"jn-field__control\"/></div>"
         }
       ],
       "file": "registry/components/text-field.json",
@@ -10259,6 +10979,16 @@
         "data-scheme and data-theme on <html>",
         "aria-pressed on the options"
       ],
+      "interaction": {
+        "default": "segmented options for light, dark and system, the pressed one filled",
+        "hover": "as SegmentedControl",
+        "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
+        "active": "as SegmentedControl",
+        "disabled": "n/a: the look can always change",
+        "loading": "n/a: nothing is fetched",
+        "error": "n/a: nothing can fail",
+        "success": "n/a: the page changes look at once"
+      },
       "a11y": [
         "Two named groups of toggle buttons with aria-pressed, so a screen reader hears \"Color mode, Dark, pressed\".",
         "System is a choice of its own and the default, so the operating system's setting is respected until someone overrides it."
@@ -10445,6 +11175,16 @@
         }
       ],
       "states": [],
+      "interaction": {
+        "default": "lanes with blocks on a time axis",
+        "hover": "block with a 2px edge, widened to its whole label (pointer devices only)",
+        "focus": "the shared focus ring; a focused or tapped block widens to its whole label",
+        "active": "block with a 2px edge on paper",
+        "disabled": "n/a: every event can be opened",
+        "loading": "n/a: the caller shows loading around it",
+        "error": "n/a: nothing can fail",
+        "success": "n/a: nothing to confirm"
+      },
       "a11y": [
         "Each lane is a list named after the lane, so screen readers announce it and how many events it holds.",
         "Every block is a native button: Tab reaches it, Enter and Space activate it.",
@@ -10594,6 +11334,7 @@
         "radius-s",
         "color-marker-text",
         "size-border",
+        "color-paper",
         "color-quiet"
       ]
     },
@@ -10653,6 +11394,16 @@
         }
       ],
       "states": [],
+      "interaction": {
+        "default": "up to three toasts, the rest wait",
+        "hover": "n/a: toasts hold no actions",
+        "focus": "n/a: toasts never take focus",
+        "active": "n/a: toasts hold no actions",
+        "disabled": "n/a: a toast holds no controls",
+        "loading": "n/a: nothing is fetched",
+        "error": "n/a: errors belong next to their cause, not in a toast",
+        "success": "each toast confirms a finished action"
+      },
       "a11y": [
         "One live region for all toasts, with aria-atomic=false and aria-relevant=additions: each toast is announced once, when it appears, and the others are not read again.",
         "Each countdown stops while the pointer rests on its toast, while focus is in it and while the page is hidden.",
@@ -10807,6 +11558,16 @@
         "open",
         "closed"
       ],
+      "interaction": {
+        "default": "a short message at the bottom edge",
+        "hover": "n/a: a toast holds no actions; UndoToast has one",
+        "focus": "n/a: a toast never takes focus",
+        "active": "n/a: a toast holds no actions",
+        "disabled": "n/a: a toast holds no controls",
+        "loading": "n/a: nothing is fetched",
+        "error": "n/a: errors belong next to their cause, not in a toast",
+        "success": "the message confirms a finished action"
+      },
       "a11y": [
         "The live region is in place before it speaks, so the message is announced.",
         "No control inside: nothing can be missed when it goes.",
@@ -10925,6 +11686,16 @@
         "on",
         "disabled"
       ],
+      "interaction": {
+        "default": "track and thumb, the label says what is on",
+        "hover": "n/a: the whole row is the target; the pointer cursor shows it",
+        "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
+        "active": "n/a: the thumb slides across (at once with reduced motion)",
+        "disabled": "aria-disabled: faded, not-allowed cursor, still focusable",
+        "loading": "n/a: the setting applies at once; a failure flips it back with a StatusMessage",
+        "error": "n/a: a failure flips it back with a StatusMessage",
+        "success": "on: filled track, thumb at the end"
+      },
       "cssVars": [
         {
           "name": "switch-thumb",
@@ -11087,6 +11858,16 @@
         "open",
         "open instantly"
       ],
+      "interaction": {
+        "default": "hidden bubble next to its trigger",
+        "hover": "the bubble opens after a short delay and stays while the pointer is on it",
+        "focus": "the bubble opens at once when the trigger gets focus",
+        "active": "n/a: the trigger is a Button",
+        "disabled": "n/a: a disabled trigger explains itself in words",
+        "loading": "n/a: nothing is fetched",
+        "error": "n/a: nothing can fail",
+        "success": "n/a: nothing to confirm"
+      },
       "a11y": [
         "The bubble describes the trigger (aria-describedby); an icon-only trigger still needs its own aria-label.",
         "Keyboard focus shows it at once, Escape hides it without moving focus.",
@@ -11241,6 +12022,16 @@
         "open",
         "paused"
       ],
+      "interaction": {
+        "default": "message with an undo button, closing on its own",
+        "hover": "undo button lighter (pointer devices only); the countdown pauses",
+        "focus": "the shared focus ring: a 3px ink outline on :focus-visible; the countdown pauses while focused",
+        "active": "undo button lighter still",
+        "disabled": "n/a: undo is possible until it closes",
+        "loading": "n/a: nothing is fetched",
+        "error": "n/a: nothing can fail",
+        "success": "n/a: undoing closes it and the change is reverted"
+      },
       "a11y": [
         "The live region (role=status) exists before it speaks, so the message is announced without moving focus.",
         "The timer pauses while the pointer is over the box or focus is inside it, and while the page is hidden.",
@@ -11352,6 +12143,12 @@
           "sources": [
             "nng-carousels"
           ]
+        },
+        {
+          "text": "A swipeable carousel snaps to one slide at a time: scroll-snap-type: x mandatory on the track, scroll-snap-align: start and scroll-snap-stop: always on each slide, so a swipe never stops between two slides and a fast flick does not skip any.",
+          "sources": [
+            "w3c-css-scroll-snap"
+          ]
         }
       ],
       "relations": [
@@ -11458,6 +12255,12 @@
           "text": "Dates far in the past, like a birthday, are faster typed than browsed month by month.",
           "sources": [
             "nng-dropdowns"
+          ]
+        },
+        {
+          "text": "Store a moment as UTC (or with its offset), show it in the reader's own time zone, and name the zone when people in different zones read the same time (a meeting, a deadline). A date without a time, like a birthday, has no zone: store it as a plain date.",
+          "sources": [
+            "w3c-timezone"
           ]
         }
       ],
@@ -11981,6 +12784,10 @@
           "sources": [
             "tanstack-optimistic"
           ]
+        },
+        {
+          "text": "When the request fails after the interface already moved on (the signal drops right after saving), say so in a StatusMessage next to the change, keep what was entered, and offer Retry; a retry reuses the same request id, so the server never saves it twice. Payments are never optimistic: their button stays busy until the server answers.",
+          "sources": []
         }
       ],
       "relations": [
@@ -12483,14 +13290,14 @@
       "from": "active-filters",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-target, size-border, size-target-min, size-line",
+      "note": "size-target, size-border, size-mark, size-target-min, size-line",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "active-filters",
       "type": "used-by",
-      "note": "size-target, size-border, size-target-min, size-line",
+      "note": "size-target, size-border, size-mark, size-target-min, size-line",
       "declared": false
     },
     {
@@ -13113,14 +13920,14 @@
       "from": "bottom-bar",
       "to": "color",
       "type": "uses-foundation",
-      "note": "color-paper, color-line, color-quiet, color-ink, color-accent",
+      "note": "color-paper, color-line, color-quiet, color-ink, color-soft, color-accent",
       "declared": false
     },
     {
       "from": "color",
       "to": "bottom-bar",
       "type": "used-by",
-      "note": "color-paper, color-line, color-quiet, color-ink, color-accent",
+      "note": "color-paper, color-line, color-quiet, color-ink, color-soft, color-accent",
       "declared": false
     },
     {
@@ -13365,14 +14172,14 @@
       "from": "breadcrumbs",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-target",
+      "note": "size-mark, size-target",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "breadcrumbs",
       "type": "used-by",
-      "note": "size-target",
+      "note": "size-mark, size-target",
       "declared": false
     },
     {
@@ -13463,14 +14270,14 @@
       "from": "button",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-target, size-border, size-target-min, size-line",
+      "note": "size-target, size-border, size-mark, size-target-min, size-line",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "button",
       "type": "used-by",
-      "note": "size-target, size-border, size-target-min, size-line",
+      "note": "size-target, size-border, size-mark, size-target-min, size-line",
       "declared": false
     },
     {
@@ -13799,14 +14606,14 @@
       "from": "code-block",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-target, size-border, size-target-min, size-line",
+      "note": "size-target, size-border, size-mark, size-target-min, size-line",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "code-block",
       "type": "used-by",
-      "note": "size-target, size-border, size-target-min, size-line",
+      "note": "size-target, size-border, size-mark, size-target-min, size-line",
       "declared": false
     },
     {
@@ -14471,14 +15278,14 @@
       "from": "copy-button",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-target, size-border, size-target-min, size-line",
+      "note": "size-target, size-border, size-mark, size-target-min, size-line",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "copy-button",
       "type": "used-by",
-      "note": "size-target, size-border, size-target-min, size-line",
+      "note": "size-target, size-border, size-mark, size-target-min, size-line",
       "declared": false
     },
     {
@@ -15015,6 +15822,20 @@
     },
     {
       "from": "error-summary",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-mark",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "error-summary",
+      "type": "used-by",
+      "note": "size-mark",
+      "declared": false
+    },
+    {
+      "from": "error-summary",
       "to": "space",
       "type": "uses-foundation",
       "note": "space-5, space-2, space-1",
@@ -15171,14 +15992,14 @@
       "from": "file-upload",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-line, size-dot, size-target, size-border, size-target-min",
+      "note": "size-line, size-dot, size-target, size-border, size-mark, size-target-min",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "file-upload",
       "type": "used-by",
-      "note": "size-line, size-dot, size-target, size-border, size-target-min",
+      "note": "size-line, size-dot, size-target, size-border, size-mark, size-target-min",
       "declared": false
     },
     {
@@ -15409,14 +16230,14 @@
       "from": "filter-chips",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-target, size-border, size-target-min, size-line",
+      "note": "size-target, size-border, size-mark, size-target-min, size-line",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "filter-chips",
       "type": "used-by",
-      "note": "size-target, size-border, size-target-min, size-line",
+      "note": "size-target, size-border, size-mark, size-target-min, size-line",
       "declared": false
     },
     {
@@ -15549,14 +16370,14 @@
       "from": "hold-button",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-target, size-border, size-target-min, size-line",
+      "note": "size-target, size-border, size-mark, size-target-min, size-line",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "hold-button",
       "type": "used-by",
-      "note": "size-target, size-border, size-target-min, size-line",
+      "note": "size-target, size-border, size-mark, size-target-min, size-line",
       "declared": false
     },
     {
@@ -15969,14 +16790,14 @@
       "from": "load-more",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-target, size-border, size-target-min, size-line",
+      "note": "size-target, size-border, size-mark, size-target-min, size-line",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "load-more",
       "type": "used-by",
-      "note": "size-target, size-border, size-target-min, size-line",
+      "note": "size-target, size-border, size-mark, size-target-min, size-line",
       "declared": false
     },
     {
@@ -16179,14 +17000,14 @@
       "from": "menu",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-target, size-border, size-target-min, size-line",
+      "note": "size-target, size-border, size-mark, size-target-min, size-line",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "menu",
       "type": "used-by",
-      "note": "size-target, size-border, size-target-min, size-line",
+      "note": "size-target, size-border, size-mark, size-target-min, size-line",
       "declared": false
     },
     {
@@ -16767,14 +17588,14 @@
       "from": "popover",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-target, size-border, size-target-min, size-line",
+      "note": "size-target, size-border, size-mark, size-target-min, size-line",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "popover",
       "type": "used-by",
-      "note": "size-target, size-border, size-target-min, size-line",
+      "note": "size-target, size-border, size-mark, size-target-min, size-line",
       "declared": false
     },
     {
@@ -17145,14 +17966,14 @@
       "from": "segmented-control",
       "to": "color",
       "type": "uses-foundation",
-      "note": "color-line, color-paper, color-quiet, color-accent, color-on-accent",
+      "note": "color-line, color-paper, color-quiet, color-accent, color-on-accent, color-soft",
       "declared": false
     },
     {
       "from": "color",
       "to": "segmented-control",
       "type": "used-by",
-      "note": "color-line, color-paper, color-quiet, color-accent, color-on-accent",
+      "note": "color-line, color-paper, color-quiet, color-accent, color-on-accent, color-soft",
       "declared": false
     },
     {
@@ -18335,14 +19156,14 @@
       "from": "timeline",
       "to": "color",
       "type": "uses-foundation",
-      "note": "color-ink, color-soft, color-marker, color-line, color-marker-text, color-quiet",
+      "note": "color-ink, color-soft, color-marker, color-line, color-marker-text, color-paper, color-quiet",
       "declared": false
     },
     {
       "from": "color",
       "to": "timeline",
       "type": "used-by",
-      "note": "color-ink, color-soft, color-marker, color-line, color-marker-text, color-quiet",
+      "note": "color-ink, color-soft, color-marker, color-line, color-marker-text, color-paper, color-quiet",
       "declared": false
     },
     {
@@ -21336,6 +22157,61 @@
       "kind": "article",
       "title": "Slava Shestopalov: Eyeballing, or Optical Alignment in Design (RingCentral UX; the play triangle moved toward its point)",
       "url": "https://medium.com/ringcentral-ux/eyeballing-or-optical-alignment-in-design-4ef5ab2d326f"
+    },
+    "w3c-mediaqueries-hover": {
+      "kind": "standard",
+      "title": "W3C Media Queries Level 4: the hover feature",
+      "url": "https://www.w3.org/TR/mediaqueries-4/#hover"
+    },
+    "w3c-selectors-active": {
+      "kind": "standard",
+      "title": "W3C Selectors Level 4: the :active pseudo-class",
+      "url": "https://www.w3.org/TR/selectors-4/#active-pseudo"
+    },
+    "mdn-tap-highlight": {
+      "kind": "docs",
+      "title": "MDN: -webkit-tap-highlight-color",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/-webkit-tap-highlight-color"
+    },
+    "mdn-touch-action": {
+      "kind": "docs",
+      "title": "MDN: touch-action (manipulation turns off double-tap zoom only)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/touch-action"
+    },
+    "mdn-aria-busy": {
+      "kind": "docs",
+      "title": "MDN: aria-busy",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-busy"
+    },
+    "whatwg-enterkeyhint": {
+      "kind": "standard",
+      "title": "WHATWG HTML: the enterkeyhint attribute",
+      "url": "https://html.spec.whatwg.org/multipage/interaction.html#input-modalities:-the-enterkeyhint-attribute"
+    },
+    "w3c-personal-names": {
+      "kind": "docs",
+      "title": "W3C Internationalization: Personal names around the world",
+      "url": "https://www.w3.org/International/questions/qa-personal-names"
+    },
+    "w3c-timezone": {
+      "kind": "docs",
+      "title": "W3C Working Group Note: Working with Time and Timezones",
+      "url": "https://www.w3.org/TR/timezone/"
+    },
+    "apple-heif": {
+      "kind": "docs",
+      "title": "Apple Support: Using HEIF or HEVC media on Apple devices",
+      "url": "https://support.apple.com/en-us/116944"
+    },
+    "w3c-css-scroll-snap": {
+      "kind": "standard",
+      "title": "W3C CSS Scroll Snap Module Level 1",
+      "url": "https://www.w3.org/TR/css-scroll-snap-1/"
+    },
+    "govuk-button": {
+      "kind": "docs",
+      "title": "GOV.UK Design System: Button (write button text in sentence case, describing the action it performs)",
+      "url": "https://design-system.service.gov.uk/components/button/"
     }
   }
 }

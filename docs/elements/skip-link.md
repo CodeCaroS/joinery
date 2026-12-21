@@ -57,6 +57,19 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 `focus-visible`
 
+## Interaction states
+
+| State | Look |
+|---|---|
+| default | hidden above the page |
+| hover | n/a: only reached by Tab |
+| focus | slides into the top start corner, ink on paper |
+| active | n/a: following it moves focus to the main content |
+| disabled | n/a: always present |
+| loading | n/a: nothing is fetched |
+| error | n/a: nothing can fail |
+| success | n/a: nothing to confirm |
+
 ## Accessibility
 
 - A real link, first in the tab order, so screen readers and keyboards reach it before anything else.

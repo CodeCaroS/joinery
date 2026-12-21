@@ -90,6 +90,16 @@
     "folded",
     "expanded"
   ],
+  "interaction": {
+    "default": "toggle chips, pressed ones filled (aria-pressed)",
+    "hover": "chip on soft (pointer devices only)",
+    "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
+    "active": "an unpressed chip on soft; a pressed chip keeps its fill",
+    "disabled": "n/a: a filter without results says 0 instead",
+    "loading": "n/a: nothing is fetched",
+    "error": "n/a: nothing can fail",
+    "success": "n/a: pressed is the chosen state"
+  },
   "a11y": [
     "Each chip is a toggle button: aria-pressed says whether it is on.",
     "The check mark has empty alternative text, so it is not read; the pressed state is.",

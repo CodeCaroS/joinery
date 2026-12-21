@@ -65,3 +65,17 @@ Feature: Button
     When I focus the button "Publish"
     And I press Enter
     Then "click" is not reported
+
+  Scenario: A busy submit button sends its form only once
+    Given the Button with:
+      """
+      { "props": { "type": "submit" }, "text": "Pay now" }
+      """
+    And the component sits in a form
+    When I click the button "Pay now"
+    And the app sets "loading" to true
+    And I double-click the button "Pay now"
+    And I focus the button "Pay now"
+    And I press Enter
+    And I press Enter
+    Then the form is sent 1 time

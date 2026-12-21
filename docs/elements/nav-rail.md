@@ -57,6 +57,19 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 `hover`, `focus-visible`, `aria-current`
 
+## Interaction states
+
+| State | Look |
+|---|---|
+| default | quiet items with icon and label, the current one with aria-current |
+| hover | item in ink on soft (pointer devices only) |
+| focus | the shared focus ring: a 3px ink outline on :focus-visible |
+| active | item on soft; the current item keeps its look |
+| disabled | n/a: leave out what cannot be used |
+| loading | n/a: nothing is fetched |
+| error | n/a: nothing can fail |
+| success | n/a: nothing to confirm |
+
 ## Accessibility
 
 - aria-current=page on the current item.

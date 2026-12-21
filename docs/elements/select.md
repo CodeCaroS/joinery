@@ -76,6 +76,19 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 `default`, `invalid`
 
+## Interaction states
+
+| State | Look |
+|---|---|
+| default | native select in the TextField frame |
+| hover | as TextField: edge in ink (pointer devices only) |
+| focus | the shared focus ring: a 3px ink outline on :focus-visible |
+| active | n/a: the browser opens its own picker |
+| disabled | as TextField |
+| loading | n/a: options are known when it renders |
+| error | aria-invalid with the error text below |
+| success | n/a: the chosen option is the result |
+
 ## Accessibility
 
 - The native control: arrow keys, type-ahead and the platform's touch picker work everywhere.

@@ -70,6 +70,19 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 `done`, `current`, `upcoming`
 
+## Interaction states
+
+| State | Look |
+|---|---|
+| default | steps in a row: done, current (aria-current) and upcoming |
+| hover | n/a: steps are not links |
+| focus | n/a: steps are not links |
+| active | n/a: steps are not links |
+| disabled | n/a: upcoming steps are quiet, not disabled |
+| loading | n/a: the current step shows the work |
+| error | n/a: the step's form shows its errors |
+| success | done steps carry a check and the word done |
+
 ## Accessibility
 
 - An ordered list, so screen readers announce how many steps there are and the position of each.

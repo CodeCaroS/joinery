@@ -8,7 +8,8 @@
     { "text": "If one place shows the change, render it from the pending request (for example a half-transparent new row); on failure keep the input for a Retry, no rollback needed.", "sources": ["tanstack-optimistic"] },
     { "text": "If several places show it, change the cache: save the old state first, restore it on error, and always refetch when the request settles.", "sources": ["tanstack-optimistic"] },
     { "text": "The shown state can briefly differ from the server, and a rollback is not always right; refetching is often the safer end.", "sources": ["tanstack-optimistic"] },
-    { "text": "An optimistic action shows no loading state on its button: the result is already there.", "sources": ["tanstack-optimistic"] }
+    { "text": "An optimistic action shows no loading state on its button: the result is already there.", "sources": ["tanstack-optimistic"] },
+    { "text": "When the request fails after the interface already moved on (the signal drops right after saving), say so in a StatusMessage next to the change, keep what was entered, and offer Retry; a retry reuses the same request id, so the server never saves it twice. Payments are never optimistic: their button stays busy until the server answers.", "sources": [] }
   ],
   "relations": [
     { "type": "constrains", "target": "button", "note": "No loading state for an action that is shown optimistically." },

@@ -62,6 +62,19 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 `open`, `closed`
 
+## Interaction states
+
+| State | Look |
+|---|---|
+| default | summary with a chevron, content hidden |
+| hover | n/a: the summary is the whole row; the pointer cursor shows it |
+| focus | the shared focus ring: a 3px ink outline on :focus-visible |
+| active | n/a: the chevron turns as the content opens |
+| disabled | n/a: show the content instead |
+| loading | n/a: nothing is fetched |
+| error | n/a: nothing can fail |
+| success | n/a: nothing to confirm |
+
 ## Accessibility
 
 - Native element: keyboard and screen reader support come for free.

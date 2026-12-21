@@ -118,6 +118,36 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 <div class="jn-field"><label class="jn-field__label" for="plan">Plan</label><input readOnly="" id="plan" class="jn-field__control" aria-describedby="plan-hint" value="Free"/><p class="jn-field__hint" id="plan-hint">Change it under Billing.</p></div>
 ```
 
+### Email address
+
+```json
+{"props":{"id":"email-address","label":"Email address","type":"email","autocomplete":"email","spellcheck":"false"}}
+```
+
+```html
+<div class="jn-field"><label class="jn-field__label" for="email-address">Email address</label><input type="email" autocomplete="email" spellcheck="false" id="email-address" class="jn-field__control"/></div>
+```
+
+### Number that is not an amount
+
+```json
+{"props":{"id":"member","label":"Membership number","hint":"8 digits, on the back of your card.","inputmode":"numeric","width":"s"}}
+```
+
+```html
+<div class="jn-field jn-field--s"><label class="jn-field__label" for="member">Membership number</label><input inputmode="numeric" id="member" class="jn-field__control" aria-describedby="member-hint"/><p class="jn-field__hint" id="member-hint">8 digits, on the back of your card.</p></div>
+```
+
+### Chat message with a send key
+
+```json
+{"props":{"id":"chat","label":"Message","enterkeyhint":"send","autocomplete":"off"}}
+```
+
+```html
+<div class="jn-field"><label class="jn-field__label" for="chat">Message</label><input enterkeyhint="send" autocomplete="off" id="chat" class="jn-field__control"/></div>
+```
+
 ## Import
 
 | Framework | Import |
@@ -155,6 +185,19 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 `hover`, `focus-visible`, `aria-invalid`, `disabled`, `readonly`
 
+## Interaction states
+
+| State | Look |
+|---|---|
+| default | label, input with an edge, optional hint |
+| hover | edge in ink (pointer devices only, not when disabled or read-only) |
+| focus | the shared focus ring: a 3px ink outline on :focus-visible |
+| active | n/a: pressing places the caret; clear and action buttons on the soft surface |
+| disabled | faded on the soft surface, no hover |
+| loading | n/a: the value is local |
+| error | aria-invalid: error edge, error text in words below, a short shake when motion is allowed |
+| success | n/a: no green field; a valid value needs no decoration |
+
 ## Accessibility
 
 - Label is a real <label for>.
@@ -176,6 +219,10 @@ What a screen reader announces for each example: [screen-reader/text-field.md](.
 - A field's width hints at the length of the expected input: a postcode or CVC field as wide as a street field suggests the wrong input. Steps are set in characters, so they follow the font size and zoom; long or unknown input keeps the full width. ([govuk-text-input](#source-govuk-text-input), [baymard-field-width](#source-baymard-field-width))
 - A prefix or suffix shows a unit or symbol people already know (€, kg, https://). The label still names the field on its own; the affix is a short reminder, never the only place a unit is stated in words. ([govuk-text-input](#source-govuk-text-input))
 - An action inside a field (clear, show password) is a real button with a name, in the tab order after the input and at least the target size; it never replaces the label. To copy a value, put a CopyButton beside a read-only field. ([wcag-target-aaa](#source-wcag-target-aaa), [govuk-password-input](#source-govuk-password-input))
+- An email field is type=email with autocomplete=email: phones show the keyboard with @ and offer the saved address. Accept capitals as typed and compare addresses case-insensitively on the server. ([whatwg-autofill](#source-whatwg-autofill), [govuk-text-input](#source-govuk-text-input))
+- A number that is not an amount (postcode, card or customer number) is type=text with inputmode=numeric, not type=number: no spinner, no lost leading zeros, no change by the scroll wheel. ([govuk-text-input](#source-govuk-text-input))
+- enterkeyhint names the Enter key on phone keyboards (send in a chat, search in a search field, next in a step of a form). It passes through to the input like every native attribute. ([whatwg-enterkeyhint](#source-whatwg-enterkeyhint))
+- A name field takes what people type: apostrophes, hyphens, spaces, accents and any script, in one field where possible. No pattern that rejects them, and no first name and last name split by default. ([w3c-personal-names](#source-w3c-personal-names))
 
 ## Behavior
 
@@ -267,6 +314,25 @@ Feature: TextField
       { "props": { "id": "q", "label": "Search", "clearLabel": "Clear {label}", "value": "chairs", "readOnly": true } }
       """
     Then there is no button named "Clear Search"
+
+  Scenario: Names keep apostrophes, hyphens, accents and other scripts
+    Given the TextField with:
+      """
+      { "props": { "id": "full-name", "label": "Full name", "autocomplete": "name", "value": "" } }
+      """
+    When I type "Siân O'Brien-Nguyễn 王秀英" into the textbox "Full name"
+    Then the app's "value" is "Siân O'Brien-Nguyễn 王秀英"
+    And the textbox "Full name" has no "pattern"
+
+  Scenario: An email field asks for the email keyboard and the saved address
+    Given the TextField with:
+      """
+      { "props": { "id": "email-address", "label": "Email address", "type": "email", "autocomplete": "email", "value": "" } }
+      """
+    Then the textbox "Email address" has "type" set to "email"
+    And the textbox "Email address" has "autocomplete" set to "email"
+    When I type "Caro@Example.org" into the textbox "Email address"
+    Then the app's "value" is "Caro@Example.org"
 ```
 
 ## Relations
@@ -340,3 +406,6 @@ Feature: TextField
 - <a id="source-baymard-field-width"></a>**baymard-field-width** (article): [Baymard Institute: Form field usability, matching user expectations (field width as a hint to the expected input)](https://baymard.com/blog/form-field-usability-matching-user-expectations)
 - <a id="source-wcag-target-aaa"></a>**wcag-target-aaa** (standard): [WCAG 2.2 SC 2.5.5 Target Size (Enhanced), 44 by 44 CSS px](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html)
 - <a id="source-govuk-password-input"></a>**govuk-password-input** (docs): [GOV.UK Design System: Password input (Show / Hide button, announce the change, hide again on submit, autocomplete)](https://design-system.service.gov.uk/components/password-input/)
+- <a id="source-whatwg-autofill"></a>**whatwg-autofill** (standard): [HTML Standard: Autofill (autocomplete tokens such as current-password and new-password)](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofill)
+- <a id="source-whatwg-enterkeyhint"></a>**whatwg-enterkeyhint** (standard): [WHATWG HTML: the enterkeyhint attribute](https://html.spec.whatwg.org/multipage/interaction.html#input-modalities:-the-enterkeyhint-attribute)
+- <a id="source-w3c-personal-names"></a>**w3c-personal-names** (docs): [W3C Internationalization: Personal names around the world](https://www.w3.org/International/questions/qa-personal-names)

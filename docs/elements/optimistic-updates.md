@@ -13,6 +13,7 @@ Show the expected result at once, before the server answers, and take it back if
 - If several places show it, change the cache: save the old state first, restore it on error, and always refetch when the request settles. ([tanstack-optimistic](#source-tanstack-optimistic))
 - The shown state can briefly differ from the server, and a rollback is not always right; refetching is often the safer end. ([tanstack-optimistic](#source-tanstack-optimistic))
 - An optimistic action shows no loading state on its button: the result is already there. ([tanstack-optimistic](#source-tanstack-optimistic))
+- When the request fails after the interface already moved on (the signal drops right after saving), say so in a StatusMessage next to the change, keep what was entered, and offer Retry; a retry reuses the same request id, so the server never saves it twice. Payments are never optimistic: their button stays busy until the server answers. (*no source: own assessment*)
 
 ## Relations
 

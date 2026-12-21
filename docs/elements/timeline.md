@@ -69,6 +69,19 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 `none`: No state of its own: what it shows comes from its props.
 
+## Interaction states
+
+| State | Look |
+|---|---|
+| default | lanes with blocks on a time axis |
+| hover | block with a 2px edge, widened to its whole label (pointer devices only) |
+| focus | the shared focus ring; a focused or tapped block widens to its whole label |
+| active | block with a 2px edge on paper |
+| disabled | n/a: every event can be opened |
+| loading | n/a: the caller shows loading around it |
+| error | n/a: nothing can fail |
+| success | n/a: nothing to confirm |
+
 ## Accessibility
 
 - Each lane is a list named after the lane, so screen readers announce it and how many events it holds.
@@ -143,7 +156,7 @@ Feature: Timeline
 - pairs with [Mark](mark.md): The marker lane uses the same highlighter color as Mark.
 - is an alternative to [ListRow](list-row.md): A list when the order matters more than how events overlap in time.
 - uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-soft`, `--jn-color-marker`, `--jn-color-line`, `--jn-color-marker-text`, `--jn-color-quiet`
+- uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-soft`, `--jn-color-marker`, `--jn-color-line`, `--jn-color-marker-text`, `--jn-color-paper`, `--jn-color-quiet`
 - uses foundation [Radius](radius.md) via `--jn-radius-s`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target-min`, `--jn-size-border`
 - uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-1`
@@ -181,6 +194,7 @@ Feature: Timeline
 | `--jn-radius-s` | `3px` |
 | `--jn-color-marker-text` | plain #111111 / #111111, blue #1d3557 / #1d3557, contrast #000000 / #000000, csv #14213d / #000000, pencil #24262b / #24262b |
 | `--jn-size-border` | `2px` |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #0b1222, pencil #ffffff / #141518 |
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
 
 Component variables (set by the component, not tokens):

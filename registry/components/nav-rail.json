@@ -50,6 +50,16 @@
     "focus-visible",
     "aria-current"
   ],
+  "interaction": {
+    "default": "quiet items with icon and label, the current one with aria-current",
+    "hover": "item in ink on soft (pointer devices only)",
+    "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
+    "active": "item on soft; the current item keeps its look",
+    "disabled": "n/a: leave out what cannot be used",
+    "loading": "n/a: nothing is fetched",
+    "error": "n/a: nothing can fail",
+    "success": "n/a: nothing to confirm"
+  },
   "a11y": [
     "aria-current=page on the current item.",
     "The current item has two signals: fill and a bar on the leading edge."

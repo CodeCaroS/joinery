@@ -289,6 +289,16 @@ export const steps = [
     const input = () => document.getElementById(w.mounted.target.querySelector(`label`)?.htmlFor);
     await expect.poll(() => input()?.type).toBe(how === "shows" ? "text" : "password");
   }],
+  // Puts the component into a form that counts how often it is sent (#82, double submit).
+  [/^the component sits in a form$/, async w => {
+    const form = document.createElement("form");
+    w.submits = 0;
+    form.addEventListener("submit", event => { event.preventDefault(); w.submits++; });
+    w.mounted.target.before(form);
+    form.append(w.mounted.target);
+    w.cleanup = [...(w.cleanup ?? []), () => form.remove()];
+  }],
+  [/^the form is sent (\d+) times?$/, async (w, n) => { await new Promise(r => setTimeout(r, 0)); expect(w.submits).toBe(Number(n)); }],
   // Puts the component into a form and sends it; the page does not navigate.
   [/^the form around it is sent$/, async w => {
     const form = document.createElement("form");

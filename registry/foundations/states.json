@@ -1,0 +1,66 @@
+{
+  "id": "states",
+  "kind": "foundation",
+  "name": "States",
+  "summary": "Every interactive component names eight states (default, hover, focus, active, disabled, loading, error, success), hover only where a pointer can hover, and its own pressed state on touch.",
+  "rules": [
+    {
+      "text": "Every interactive component lists all eight states in its registry entry (`interaction`): what each looks like, or \"n/a: <reason>\" when it has none. A missing state is then a decision, not an oversight.",
+      "sources": []
+    },
+    {
+      "text": "Hover styles sit inside @media (hover: hover). On a touch screen a tap leaves :hover behind until the next tap elsewhere, so a bare hover looks like a stuck selection.",
+      "sources": ["w3c-mediaqueries-hover"]
+    },
+    {
+      "text": "Every control with a hover state also has a pressed state (:active) that works without motion too, so a tap on a touch screen, where hover never shows, still answers. Pressed uses the soft surface (or an underline for links), never the line color, which is too faint for text in some themes.",
+      "sources": ["w3c-selectors-active"]
+    },
+    {
+      "text": "A control with its own pressed state turns off the browser's grey tap flash (-webkit-tap-highlight-color: transparent) and sets touch-action: manipulation, so a quick second tap is a second tap and not a zoom.",
+      "sources": ["mdn-tap-highlight", "mdn-touch-action"]
+    },
+    {
+      "text": "Disabled controls fade to --jn-opacity-disabled and show the not-allowed cursor; loading keeps the label and says so with aria-busy or a status line; error is told in words next to the cause; success needs no green decoration when the result itself shows.",
+      "sources": ["mdn-aria-disabled", "mdn-aria-busy", "wcag-use-of-color"]
+    }
+  ],
+  "checks": [
+    {
+      "id": "eight-states",
+      "number": 1,
+      "text": "An interactive component without all eight states",
+      "status": "never",
+      "reason": "Each of default, hover, focus, active, disabled, loading, error and success has a look or \"n/a: <reason>\".",
+      "checkedIn": "the registry (interactive: it has events, or its examples hold a link, button, form field, summary or tabindex)"
+    },
+    {
+      "id": "hover-media",
+      "number": 2,
+      "text": ":hover outside @media (hover: hover)",
+      "status": "never",
+      "reason": "Touch screens keep :hover after a tap.",
+      "checkedIn": "component CSS"
+    },
+    {
+      "id": "active-with-hover",
+      "number": 3,
+      "text": "A hover state without a pressed (:active) state",
+      "status": "limited",
+      "reason": "Touch screens never show hover; the pressed state is their feedback.",
+      "checkedIn": "component CSS",
+      "allow": [
+        { "file": "components/text-field.css", "selector": ".jn-field__control", "reason": "pressing a text field places the caret; focus takes over" },
+        { "file": "components/table.css", "selector": "tr", "reason": "a row is not a control; its sort buttons and links carry their own states" }
+      ]
+    },
+    {
+      "id": "tap-highlight",
+      "number": 4,
+      "text": "A pressed state on top of the browser's tap flash",
+      "status": "never",
+      "reason": "The grey flash hides our own pressed state.",
+      "checkedIn": "component CSS"
+    }
+  ]
+}

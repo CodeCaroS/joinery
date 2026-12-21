@@ -1,0 +1,84 @@
+{
+  "id": "copy",
+  "kind": "foundation",
+  "name": "Copy",
+  "summary": "Plain words that say a fact: no filler words that stand in for one, no stock lines, no template residue, and button labels that name the action and its object.",
+  "rules": [
+    {
+      "text": "Write what the thing does, in the reader's words. A word like seamless or robust stands in for a fact that is missing: name the fact instead (\"works offline\", \"tested in four frameworks\").",
+      "sources": []
+    },
+    {
+      "text": "A button label names the action and, where it is not obvious, its object, in sentence case: \"Copy code\", \"Save changes\", \"Delete 3 files\". Never \"Click here\", \"Submit\" or \"OK\" on their own.",
+      "sources": ["govuk-button"]
+    },
+    {
+      "text": "No template residue in examples and docs: no lorem ipsum, no [Company Name], no Jane Doe or John Doe. Examples use real-looking content from the domain they show.",
+      "sources": []
+    }
+  ],
+  "checks": [
+    {
+      "id": "filler-words",
+      "number": 1,
+      "text": "Filler words that stand in for a fact",
+      "status": "never",
+      "reason": "Each one hides what the thing actually does; see the list for the plain replacement.",
+      "checkedIn": "the registry, hand-written docs and example labels",
+      "words": [
+        { "word": "seamless(ly)?", "instead": "say what does not break (\"keeps the scroll position\")" },
+        { "word": "robust", "instead": "say what it survives (\"works without JavaScript\")" },
+        { "word": "empower(s|ing)?", "instead": "say what people can now do" },
+        { "word": "elevate(s|d)?", "instead": "say what changes" },
+        { "word": "unlock(s|ing)?", "instead": "say what becomes possible" },
+        { "word": "leverag(e|es|ing)", "instead": "use" },
+        { "word": "cutting-edge", "instead": "name the feature" },
+        { "word": "state-of-the-art", "instead": "name the feature" },
+        { "word": "game-?changer", "instead": "say what it changes" },
+        { "word": "effortless(ly)?", "instead": "say how many steps it takes" },
+        { "word": "supercharge(s|d)?", "instead": "say what gets faster, and by how much" },
+        { "word": "delightful", "instead": "say what people notice" },
+        { "word": "blazing(ly)? fast", "instead": "give the number" },
+        { "word": "world-class", "instead": "name the comparison" }
+      ]
+    },
+    {
+      "id": "stock-lines",
+      "number": 2,
+      "text": "Stock lines",
+      "status": "never",
+      "reason": "They fit any product, so they say nothing about this one.",
+      "checkedIn": "the registry, hand-written docs and example labels",
+      "phrases": [
+        { "phrase": "say goodbye to", "instead": "name what is gone" },
+        { "phrase": "made simple", "instead": "say which steps are left out" },
+        { "phrase": "in just a few clicks", "instead": "give the number of steps" },
+        { "phrase": "take (it|your \\w+) to the next level", "instead": "say what improves" },
+        { "phrase": "look no further", "instead": "say what it is" },
+        { "phrase": "unleash", "instead": "say what it does" }
+      ]
+    },
+    {
+      "id": "residue",
+      "number": 3,
+      "text": "Template residue",
+      "status": "never",
+      "reason": "Placeholder text shows that nobody wrote this example.",
+      "checkedIn": "the registry, hand-written docs and example labels",
+      "phrases": [
+        { "phrase": "lorem ipsum", "instead": "real content from the domain" },
+        { "phrase": "\\[(company|product|your) name\\]", "instead": "a real name" },
+        { "phrase": "(jane|john) doe", "instead": "a real-looking name" }
+      ]
+    },
+    {
+      "id": "vague-labels",
+      "number": 4,
+      "text": "Button labels that name no action",
+      "status": "never",
+      "reason": "\"Click here\", \"Submit\" or \"OK\" alone does not say what happens.",
+      "checkedIn": "default labels (prop defaults) and the texts of buttons, links and submit inputs in the examples",
+      "labels": ["click here", "here", "submit", "ok", "go", "read more", "learn more", "click"]
+    }
+  ]
+}

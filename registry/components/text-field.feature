@@ -83,3 +83,22 @@ Feature: TextField
       { "props": { "id": "q", "label": "Search", "clearLabel": "Clear {label}", "value": "chairs", "readOnly": true } }
       """
     Then there is no button named "Clear Search"
+
+  Scenario: Names keep apostrophes, hyphens, accents and other scripts
+    Given the TextField with:
+      """
+      { "props": { "id": "full-name", "label": "Full name", "autocomplete": "name", "value": "" } }
+      """
+    When I type "Siân O'Brien-Nguyễn 王秀英" into the textbox "Full name"
+    Then the app's "value" is "Siân O'Brien-Nguyễn 王秀英"
+    And the textbox "Full name" has no "pattern"
+
+  Scenario: An email field asks for the email keyboard and the saved address
+    Given the TextField with:
+      """
+      { "props": { "id": "email-address", "label": "Email address", "type": "email", "autocomplete": "email", "value": "" } }
+      """
+    Then the textbox "Email address" has "type" set to "email"
+    And the textbox "Email address" has "autocomplete" set to "email"
+    When I type "Caro@Example.org" into the textbox "Email address"
+    Then the app's "value" is "Caro@Example.org"

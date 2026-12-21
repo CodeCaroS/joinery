@@ -20,6 +20,11 @@ describe("checkFiles", () => {
     expect(accepted.map(f => f.name)).toEqual(["clip.mp4", "talk.MOV"]);
     expect(rejected.map(r => [r.file.name, r.reason])).toEqual([["evil.svg", "type"], ["big.mp4", "size"], ["empty.mp4", "empty"]]);
   });
+  test("a photo without a type, as an iPhone's HEIC on Windows or Linux, is judged by its ending", () => {
+    const { accepted, rejected } = checkFiles([file("IMG_0042.HEIC", "", 10), file("notes.txt", "", 10)], { accept: "image/*" });
+    expect(accepted.map(f => f.name)).toEqual(["IMG_0042.HEIC"]);
+    expect(rejected.map(r => r.file.name)).toEqual(["notes.txt"]);
+  });
   test("no accept means any type", () => {
     expect(checkFiles([file("a.txt", "text/plain", 1)]).accepted).toHaveLength(1);
   });

@@ -78,6 +78,19 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 `empty`, `dragging`, `uploading`, `processing`, `done`, `failed`
 
+## Interaction states
+
+| State | Look |
+|---|---|
+| default | drop zone with a dashed edge and a file button |
+| hover | zone edge in ink (pointer devices only) |
+| focus | the shared focus ring: a 3px ink outline on :focus-visible on the file button |
+| active | zone on soft with an ink edge |
+| disabled | n/a: leave the upload out when it is not possible |
+| loading | uploading and processing show a progress line and the file name |
+| error | failed shows the reason and a retry |
+| success | done shows the file with a remove action |
+
 ## Accessibility
 
 - The drop zone is a label around a real file input, so the keyboard opens the same picker as a click; dropping is an extra, never the only way.
@@ -97,6 +110,7 @@ What a screen reader announces for each example: [screen-reader/file-upload.md](
 - accept only filters the picker. The server checks every file: allowed extensions, file signature, size, its own file names, storage outside the web root. ([mdn-file-input](#source-mdn-file-input), [owasp-file-upload](#source-owasp-file-upload))
 - Local previews use object URLs that are revoked when the preview goes away (preview() returns revoke). ([mdn-revoke-object-url](#source-mdn-revoke-object-url))
 - For large files or unstable connections, resume interrupted uploads with tus (HEAD for the offset, PATCH from there). ([tus-protocol](#source-tus-protocol))
+- accept="image/*" also takes photos straight from an iPhone, which are HEIC files unless the person changed the camera format. Accept them (checkFiles judges a file without a type by its ending, as Windows and Linux give .heic none), and convert them on the server if it needs JPEG; never ask people to convert first. ([apple-heif](#source-apple-heif))
 
 ## Behavior
 
@@ -173,7 +187,7 @@ Feature: FileUpload
 - uses foundation [Focus](focus.md) via `--jn-focus-width`, `--jn-focus-offset`
 - uses foundation [Motion](motion.md) via `--jn-motion-slow`, `--jn-motion-ease`, `--jn-motion-loop`, `--jn-motion-fast`, `--jn-motion-press`
 - uses foundation [Radius](radius.md) via `--jn-radius-round`, `--jn-radius-s`, `--jn-radius-m`, `--jn-radius-l`
-- uses foundation [Sizing](sizing.md) via `--jn-size-line`, `--jn-size-dot`, `--jn-size-target`, `--jn-size-border`, `--jn-size-target-min`
+- uses foundation [Sizing](sizing.md) via `--jn-size-line`, `--jn-size-dot`, `--jn-size-target`, `--jn-size-border`, `--jn-size-mark`, `--jn-size-target-min`
 - uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-2`, `--jn-space-3`, `--jn-space-5`, `--jn-space-4`
 - uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`, `--jn-leading-body`, `--jn-weight-regular`
 
@@ -223,6 +237,7 @@ Feature: FileUpload
 | `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #0b1222, pencil #ffffff / #141518 |
 | `--jn-motion-fast` | `120ms` |
 | `--jn-weight-regular` | `400` |
+| `--jn-size-mark` | `3px` |
 | `--jn-size-target-min` | `24px` |
 | `--jn-opacity-disabled` | `0.45` |
 | `--jn-motion-press` | `0.97` |
@@ -246,3 +261,4 @@ Component variables (set by the component, not tokens):
 - <a id="source-mdn-file-dnd"></a>**mdn-file-dnd** (docs): [MDN: File drag and drop (cancel dragover, catch drops on window)](https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API/File_drag_and_drop)
 - <a id="source-mdn-file-input"></a>**mdn-file-input** (docs): [MDN: <input type="file"> (accept is a hint, check on the server)](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/file)
 - <a id="source-mdn-revoke-object-url"></a>**mdn-revoke-object-url** (docs): [MDN: URL.revokeObjectURL()](https://developer.mozilla.org/en-US/docs/Web/API/URL/revokeObjectURL_static)
+- <a id="source-apple-heif"></a>**apple-heif** (docs): [Apple Support: Using HEIF or HEVC media on Apple devices](https://support.apple.com/en-us/116944)

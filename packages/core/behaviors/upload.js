@@ -66,11 +66,19 @@ export function catchStrayDrops(target = window) {
  * as a failed row that says why. This is for the person, not for security: the server checks again
  * (type by content, size, a new name of its own), because anything in the browser can be bypassed.
  */
+// Some systems give no type for newer formats (an iPhone's .heic on Windows or Linux has type ""); then
+// the name's ending decides for image/*, video/* and audio/*.
+const ENDINGS = {
+  "image/": ["jpg", "jpeg", "png", "gif", "webp", "avif", "heic", "heif", "svg", "bmp", "tif", "tiff"],
+  "video/": ["mp4", "mov", "m4v", "webm", "mkv", "avi", "hevc"],
+  "audio/": ["mp3", "m4a", "aac", "wav", "ogg", "opus", "flac"],
+};
 export function checkFiles(files, { accept = "", maxSize = Infinity } = {}) {
   const rules = accept.split(",").map(r => r.trim().toLowerCase()).filter(Boolean);
   const typeOk = file => !rules.length || rules.some(rule => {
     if (rule.startsWith(".")) return file.name.toLowerCase().endsWith(rule);
-    if (rule.endsWith("/*")) return (file.type || "").toLowerCase().startsWith(rule.slice(0, -1));
+    if (rule.endsWith("/*") && !file.type) return (ENDINGS[rule.slice(0, -1)] ?? []).includes(file.name.toLowerCase().split(".").pop());
+    if (rule.endsWith("/*")) return file.type.toLowerCase().startsWith(rule.slice(0, -1));
     return (file.type || "").toLowerCase() === rule;
   });
   const accepted = [], rejected = [];

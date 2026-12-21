@@ -1,5 +1,5 @@
 // Fails when the documentation and the code disagree. Run with `npm run check`.
-import { loadRegistry, FRAMEWORKS, exists, tokensUsedIn, CSS_DIR, read_, STATE_MEANING, STATUS_MEANING } from "./registry-lib.mjs";
+import { loadRegistry, FRAMEWORKS, exists, tokensUsedIn, CSS_DIR, read_, STATE_MEANING, STATUS_MEANING, INTERACTION_STATES, isInteractive } from "./registry-lib.mjs";
 import { splitTop } from "./api-lib.mjs";
 import { readdirSync } from "node:fs";
 import { parseFeature } from "./gherkin-lib.mjs";
@@ -144,6 +144,105 @@ for (const el of elements) for (const c of el.checks ?? []) {
   }
   for (const a of c.allow ?? []) if (![...cssAll, ...sourceAll, ...elements.map(e => e.id)].includes(a.file)) err(el, `check ${c.id}: allowed file ${a.file} does not exist`);
 }
+// States: every interactive component names all eight interaction states, with a look or "n/a: <reason>".
+for (const el of elements.filter(e => e.kind === "component")) {
+  const states = el.interaction;
+  if (!states) { if (isInteractive(el)) err(el, `interactive component without "interaction": name ${INTERACTION_STATES.join(", ")} (a look, or "n/a: <reason>")`); continue; }
+  const keys = Object.keys(states);
+  if (keys.join() !== INTERACTION_STATES.join()) err(el, `interaction: keys must be ${INTERACTION_STATES.join(", ")} in this order (has ${keys.join(", ")})`);
+  for (const [k, v] of Object.entries(states)) {
+    if (typeof v !== "string" || !v.trim()) err(el, `interaction.${k}: describe the look, or write "n/a: <reason>"`);
+    else if (/^n\/a\b/i.test(v) && !/^n\/a: \S/i.test(v)) err(el, `interaction.${k}: "n/a" needs a reason ("n/a: <reason>")`);
+  }
+}
+
+// States in CSS: hover only on devices that can hover, a pressed state for every hovered control, and
+// touch feedback of our own on every pressed control. Walks the rules of each component file with their
+// enclosing at-rules and their declarations.
+const HOVER_MEDIA = /@media[^{]*\(\s*(any-)?hover\s*:\s*hover\s*\)/;
+const MOTION_ONLY = /prefers-reduced-motion\s*:\s*no-preference/;
+const statesCheck = byId.get("states");
+const allowedHover = new Set((statesCheck?.checks ?? []).find(c => c.id === "active-with-hover")?.allow?.map(a => a.file + " " + a.selector) ?? []);
+// The hovered or pressed element's own compound: the part before the pseudo-class, without anything in
+// parentheses (:not(…), :is(…), :has(…)), after the last combinator.
+const ownCompound = (part, pseudo) => {
+  let c = part.slice(0, part.indexOf(pseudo));
+  while (/\([^()]*\)/.test(c)) c = c.replace(/\([^()]*\)/g, "");
+  return c.split(/[\s>+~]+/).at(-1);
+};
+const hasClass = (compound, cls) => new RegExp(`${cls.replace(/[.-]/g, "\\$&")}(?![\\w-])`).test(compound);
+for (const file of listCss("components/")) {
+  const text = blankComments(read_(CSS_DIR + file));
+  const rules = [], stack = [];
+  let start = 0, line = 1, startLine = 1;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (ch === "\n") line++;
+    if (ch === "{") {
+      const prelude = text.slice(start, i).trim();
+      stack.push({ prelude, rule: prelude.startsWith("@") ? null : { selector: prelude, parents: stack.map(s => s.prelude), line: startLine, body: "", from: i + 1 } });
+      if (stack.at(-1).rule) rules.push(stack.at(-1).rule);
+      start = i + 1; startLine = line;
+    } else if (ch === "}") { const top = stack.pop(); if (top?.rule) top.rule.body = text.slice(top.rule.from, i); start = i + 1; startLine = line; }
+    else if (ch === ";") { start = i + 1; startLine = line; }
+    else if (/\s/.test(ch) && start === i) { start = i + 1; startLine = ch === "\n" ? line : startLine; }
+  }
+  const where = CSS_DIR + file;
+  // Pressed rules that count: a real :active (not :not(:active)) outside a motion-only block, which
+  // would leave reduced motion without any press.
+  const pressedParts = rules.filter(r => !r.parents.some(p => MOTION_ONLY.test(p)))
+    .flatMap(r => splitTop(r.selector).filter(q => /:active(?!\))/.test(q.replace(/:not\(:active\)/g, ""))));
+  for (const r of rules.filter(r => r.selector.includes(":hover"))) {
+    if (!r.parents.some(p => HOVER_MEDIA.test(p))) err(statesCheck, `${where}:${r.line}: "${r.selector}" uses :hover outside @media (hover: hover); touch screens keep it after a tap`);
+    for (const part of splitTop(r.selector).filter(p => p.includes(":hover"))) {
+      const compound = ownCompound(part, ":hover");
+      if (/\[aria-disabled|:disabled/.test(compound)) continue; // resets a hover on a disabled control
+      const cls = compound.match(/\.jn-[\w-]+/g)?.at(-1) ?? compound;
+      if (allowedHover.has(`${file} ${cls}`)) continue;
+      if (!cls.startsWith(".jn-")) { err(statesCheck, `${where}:${r.line}: the hovered element in "${part}" has no .jn- class of its own, so its pressed state can't be checked`); continue; }
+      if (!pressedParts.some(q => hasClass(ownCompound(q, ":active"), cls) || hasClass(q.slice(0, q.indexOf(":active")), cls))) {
+        err(statesCheck, `${where}:${r.line}: ${cls} has a hover state but no :active (pressed) rule that also works with reduced motion`);
+      }
+    }
+  }
+  // Every pressed element turns off the tap flash and double-tap zoom itself (a rule naming its class).
+  const pressedClasses = new Set(pressedParts.map(q => ownCompound(q, ":active").match(/\.jn-[\w-]+/g)?.at(-1)).filter(Boolean));
+  for (const cls of pressedClasses) {
+    const base = cls.replace(/--[\w-]+$/, ""); // a modifier (.jn-button--quiet) is on an element that also has its base class
+    const own = rules.filter(r => splitTop(r.selector).some(q => [cls, base].some(c => hasClass(q.split(/[\s>+~]+/).at(-1), c))));
+    if (!own.some(r => /-webkit-tap-highlight-color:\s*transparent/.test(r.body))) err(statesCheck, `${where}: ${cls} has a pressed state but keeps the browser's tap flash (-webkit-tap-highlight-color: transparent)`);
+    if (!own.some(r => /touch-action:\s*(manipulation|none)/.test(r.body))) err(statesCheck, `${where}: ${cls} has a pressed state but no touch-action: manipulation (a quick second tap zooms)`);
+  }
+}
+for (const a of (statesCheck?.checks ?? []).flatMap(c => c.allow ?? [])) {
+  if (!a.selector || !listCss("components/").includes(a.file)) err(statesCheck, `allowed ${a.file} ${a.selector ?? ""}: needs an existing component file and a selector`);
+}
+
+// Copy: filler words, stock lines and template residue in the registry and the hand-written docs, and
+// button labels that name no action. The Copy foundation itself names the words and is left out, and so
+// are source titles, which quote other people.
+const copyEl = byId.get("copy");
+if (copyEl) {
+  const listJson = dir => readdirSync(new URL(`../${dir}`, import.meta.url)).filter(f => /\.(json|feature)$/.test(f)).map(f => dir + f);
+  const copyFiles = [...["foundations", "components", "patterns"].flatMap(k => listJson(`registry/${k}/`)), "registry/relations.json",
+    "GUIDELINES.md", "CONTRIBUTING.md", "START.md", "AGENTS.md", "RELEASING.md"].filter(f => f !== "registry/foundations/copy.json" && exists(f));
+  const patterns = copyEl.checks.flatMap(c => [...(c.words ?? []).map(w => ({ c, re: new RegExp(`\\b${w.word}\\b`, "i"), instead: w.instead })),
+    ...(c.phrases ?? []).map(p => ({ c, re: new RegExp(p.phrase, "i"), instead: p.instead }))]);
+  for (const f of copyFiles) read_(f).split("\n").forEach((line, i) => {
+    for (const { c, re, instead } of patterns) if (re.test(line)) err(copyEl, `${f}:${i + 1}: ${c.text}: "${line.match(re)[0]}" (instead: ${instead})`);
+  });
+  const vague = new Set(copyEl.checks.find(c => c.id === "vague-labels")?.labels ?? []);
+  const plain = t => t.replace(/<[^>]+>/g, "").replace(/&[a-z]+;/g, " ").trim().toLowerCase();
+  for (const el of elements.filter(e => e.kind === "component")) {
+    for (const p of el.props ?? []) if (typeof p.default === "string" && vague.has(p.default.replace(/^"|"$/g, "").toLowerCase())) err(copyEl, `${el._file}: prop ${p.name} defaults to ${p.default}, a label that names no action`);
+    // Buttons, links and submit inputs: "Read more" and "here" are mostly link texts.
+    for (const ex of el.examples ?? []) for (const m of ex.html.matchAll(/<(button|a)\b[^>]*>([\s\S]*?)<\/\1>|<input\b[^>]*type="(?:submit|button)"[^>]*value="([^"]*)"/g)) {
+      const label = plain(m[2] ?? m[3]);
+      if (vague.has(label)) err(copyEl, `${el._file} example "${ex.name}": ${m[1] ?? "input"} "${label}" names no action`);
+    }
+  }
+}
+
 // Anti-pattern 20: titles, labels and summaries in the examples end without a period.
 for (const el of elements.filter(e => e.kind === "component")) for (const ex of el.examples ?? []) {
   for (const m of ex.html.matchAll(/<(h[1-6]|label|summary)\b[^>]*>([^<]*)</g)) {

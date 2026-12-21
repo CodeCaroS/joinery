@@ -32,7 +32,10 @@
   padding: 0; font: inherit; font-size: var(--jn-text-l); line-height: 1;
   color: inherit; background: transparent; border: 0; border-radius: var(--jn-radius-m); cursor: pointer;
 }
-.jn-drawer__close:hover { background: var(--jn-color-soft); }
+@media (hover: hover) { .jn-drawer__close:hover { background: var(--jn-color-soft); } }
+/* Touch: the own pressed state replaces the grey tap flash, and a double tap does not zoom. */
+.jn-drawer__close, .jn-drawer__item { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.jn-drawer__close:active { background: var(--jn-color-soft); }
 .jn-drawer__nav { margin-top: var(--jn-space-2); }
 .jn-drawer__list { list-style: none; margin: 0; padding: 0; display: grid; }
 .jn-drawer__item {
@@ -40,7 +43,8 @@
   padding: var(--jn-space-2) var(--jn-space-3); /* no gaps between items: hover never flickers */
   text-decoration: none; color: var(--jn-color-quiet); border-radius: var(--jn-radius-m);
 }
-.jn-drawer__item:hover { color: var(--jn-color-ink); background: var(--jn-color-soft); }
+@media (hover: hover) { .jn-drawer__item:hover { color: var(--jn-color-ink); background: var(--jn-color-soft); } }
+.jn-drawer__item:active { color: var(--jn-color-ink); background: var(--jn-color-soft); }
 .jn-drawer__item[aria-current="page"] { color: var(--jn-color-ink); font-weight: var(--jn-weight-bold); background: var(--jn-color-soft); }
 .jn-drawer__item[aria-current="page"]::before {
   content: ""; position: absolute; inset-block: var(--jn-space-2); inset-inline-start: 0; inline-size: var(--jn-size-mark);

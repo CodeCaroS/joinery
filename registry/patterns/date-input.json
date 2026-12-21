@@ -27,6 +27,12 @@
       "sources": [
         "nng-dropdowns"
       ]
+    },
+    {
+      "text": "Store a moment as UTC (or with its offset), show it in the reader's own time zone, and name the zone when people in different zones read the same time (a meeting, a deadline). A date without a time, like a birthday, has no zone: store it as a plain date.",
+      "sources": [
+        "w3c-timezone"
+      ]
     }
   ],
   "relations": [

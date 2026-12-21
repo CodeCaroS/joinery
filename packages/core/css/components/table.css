@@ -12,7 +12,7 @@
 .jn-table__head { font-size: var(--jn-text-s); font-weight: var(--jn-weight-bold); color: var(--jn-color-quiet); white-space: nowrap; border-bottom-color: var(--jn-color-ink); }
 .jn-table__cell--row { font-weight: var(--jn-weight-bold); }
 .jn-table__head--numeric, .jn-table__cell--numeric { text-align: end; }
-.jn-table__table tbody tr:hover { background: var(--jn-color-soft); }
+@media (hover: hover) { .jn-table__table tbody tr:hover { background: var(--jn-color-soft); } }
 
 /* The sort button fills the header cell, so the whole header is the target. */
 .jn-table__sort {

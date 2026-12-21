@@ -75,6 +75,19 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 `unsorted`, `ascending`, `descending`, `focus-visible`
 
+## Interaction states
+
+| State | Look |
+|---|---|
+| default | header row with sort buttons, rows under it |
+| hover | row on soft (pointer devices only) |
+| focus | the shared focus ring: a 3px ink outline on :focus-visible on the sort buttons |
+| active | n/a: the sort button is a Button inside the header |
+| disabled | n/a: columns that cannot be sorted have no button |
+| loading | n/a: use Skeleton rows |
+| error | n/a: an EmptyState or StatusMessage instead of rows |
+| success | n/a: the sort order says ascending or descending |
+
 ## Accessibility
 
 - The caption names the table and its scroll region; header cells have scope, the first cell of each row is a row header.

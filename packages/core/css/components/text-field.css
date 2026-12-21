@@ -14,7 +14,7 @@
 .jn-field--s .jn-field__control { width: calc(10ch + 2 * var(--jn-space-3) + 2px); max-width: 100%; }
 .jn-field--m .jn-field__control { width: calc(20ch + 2 * var(--jn-space-3) + 2px); max-width: 100%; }
 textarea.jn-field__control { min-height: calc(var(--jn-size-target) * 2.2); resize: vertical; }
-.jn-field__control:hover:where(:not(:disabled, [readonly])) { border-color: var(--jn-color-ink); }
+@media (hover: hover) { .jn-field__control:hover:where(:not(:disabled, [readonly])) { border-color: var(--jn-color-ink); } }
 /* Disabled: faded like every disabled control, on the soft surface, no hover. Read-only: still fully
    readable and selectable, on the soft surface so it does not look like a field to type in. */
 .jn-field__control:disabled { opacity: var(--jn-opacity-disabled); background: var(--jn-color-soft); cursor: not-allowed; }
@@ -70,7 +70,10 @@ textarea.jn-field__control { min-height: calc(var(--jn-size-target) * 2.2); resi
   cursor: pointer;
 }
 .jn-field__clear { font-size: var(--jn-text-l); line-height: 1; padding: 0; }
-.jn-field__clear:hover, .jn-field__action:hover { background: var(--jn-color-soft); }
+@media (hover: hover) { .jn-field__clear:hover, .jn-field__action:hover { background: var(--jn-color-soft); } }
+/* Touch: the own pressed state replaces the grey tap flash, and a double tap does not zoom. */
+.jn-field__clear, .jn-field__action { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.jn-field__clear:active, .jn-field__action:active { background: var(--jn-color-soft); }
 .jn-field__group > :has(+ [hidden]:last-child) {
   border-start-end-radius: var(--jn-radius-m); border-end-end-radius: var(--jn-radius-m);
 }

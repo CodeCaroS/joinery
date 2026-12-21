@@ -71,6 +71,16 @@
     "hover",
     "focus-visible"
   ],
+  "interaction": {
+    "default": "titled list of ListRows",
+    "hover": "n/a: the rows carry their own states",
+    "focus": "n/a: the rows carry their own states",
+    "active": "n/a: the rows carry their own states",
+    "disabled": "n/a: the rows carry their own states",
+    "loading": "n/a: use LoadMore or Skeleton",
+    "error": "n/a: the rows carry their own states",
+    "success": "n/a: the rows carry their own states"
+  },
   "a11y": [
     "A real heading, so heading navigation jumps between groups.",
     "The count is part of the heading text.",

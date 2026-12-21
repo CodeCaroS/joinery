@@ -14,6 +14,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [Anti-patterns](elements/anti-patterns.md) | What joinery deliberately does not do, after the list of 20 AI design slop indicators. Each indicator is marked never or limited, with the reason; the ones that can be seen in CSS are checked automatically like a lint rule. |
 | [Base](elements/base.md) | The few page-wide rules every component relies on: font, background, box sizing, focus ring, screen-reader-only text. Scoped to .jn-root so joinery can live inside an existing page. |
 | [Color](elements/color.md) | Five built-in themes (plain, blue, contrast, csv, pencil) and your own, each with a light and a dark side. The page stays white or neutral dark; color is spent on meaning, not decoration. |
+| [Copy](elements/copy.md) | Plain words that say a fact: no filler words that stand in for one, no stock lines, no template residue, and button labels that name the action and its object. |
 | [Elevation and surfaces](elements/elevation.md) | Two levels: paper for the page, raised for what floats above it (Dialog, BottomSheet, CommandMenu). In light mode a shadow lifts the raised surface; in dark mode it is lighter instead. Edges are semi-transparent, nested corners concentric, and scroll areas fade only where there is more. |
 | [Focus](elements/focus.md) | A 3px ink outline on :focus-visible, everywhere, never removed. |
 | [Icons](elements/icons.md) | Stroke icons sized in em, with a stroke width matched to the text next to them. An icon names nothing on its own: the label stays. |
@@ -24,6 +25,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [Security](elements/security.md) | What a component library can do about the OWASP Top 10:2025: render data as text, let only navigating URLs into links, work under a strict Content Security Policy, help but never replace server checks for uploads, and keep its own supply chain pinned and audited. |
 | [Sizing](elements/sizing.md) | Minimum target sizes and the height of thin progress lines. |
 | [Space](elements/space.md) | A six-step spacing scale. Distances inside a group are smaller than distances between groups. |
+| [States](elements/states.md) | Every interactive component names eight states (default, hover, focus, active, disabled, loading, error, success), hover only where a pointer can hover, and its own pressed state on touch. |
 | [Typography](elements/typography.md) | The system sans at four sizes in rem and four weights. Hierarchy comes from weight and size, not from a second typeface. Text survives zoom and the reader's own spacing. |
 
 ## Components
@@ -339,3 +341,14 @@ Kinds: **standard** and **docs** are primary sources; **article** is a practitio
 | govuk-password-input | docs | [GOV.UK Design System: Password input (Show / Hide button, announce the change, hide again on submit, autocomplete)](https://design-system.service.gov.uk/components/password-input/) |
 | whatwg-autofill | standard | [HTML Standard: Autofill (autocomplete tokens such as current-password and new-password)](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofill) |
 | shestopalov-optical-alignment | article | [Slava Shestopalov: Eyeballing, or Optical Alignment in Design (RingCentral UX; the play triangle moved toward its point)](https://medium.com/ringcentral-ux/eyeballing-or-optical-alignment-in-design-4ef5ab2d326f) |
+| w3c-mediaqueries-hover | standard | [W3C Media Queries Level 4: the hover feature](https://www.w3.org/TR/mediaqueries-4/#hover) |
+| w3c-selectors-active | standard | [W3C Selectors Level 4: the :active pseudo-class](https://www.w3.org/TR/selectors-4/#active-pseudo) |
+| mdn-tap-highlight | docs | [MDN: -webkit-tap-highlight-color](https://developer.mozilla.org/en-US/docs/Web/CSS/-webkit-tap-highlight-color) |
+| mdn-touch-action | docs | [MDN: touch-action (manipulation turns off double-tap zoom only)](https://developer.mozilla.org/en-US/docs/Web/CSS/touch-action) |
+| mdn-aria-busy | docs | [MDN: aria-busy](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-busy) |
+| whatwg-enterkeyhint | standard | [WHATWG HTML: the enterkeyhint attribute](https://html.spec.whatwg.org/multipage/interaction.html#input-modalities:-the-enterkeyhint-attribute) |
+| w3c-personal-names | docs | [W3C Internationalization: Personal names around the world](https://www.w3.org/International/questions/qa-personal-names) |
+| w3c-timezone | docs | [W3C Working Group Note: Working with Time and Timezones](https://www.w3.org/TR/timezone/) |
+| apple-heif | docs | [Apple Support: Using HEIF or HEVC media on Apple devices](https://support.apple.com/en-us/116944) |
+| w3c-css-scroll-snap | standard | [W3C CSS Scroll Snap Module Level 1](https://www.w3.org/TR/css-scroll-snap-1/) |
+| govuk-button | docs | [GOV.UK Design System: Button (write button text in sentence case, describing the action it performs)](https://design-system.service.gov.uk/components/button/) |

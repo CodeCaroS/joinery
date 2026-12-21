@@ -54,6 +54,16 @@
     }
   ],
   "states": [],
+  "interaction": {
+    "default": "up to three toasts, the rest wait",
+    "hover": "n/a: toasts hold no actions",
+    "focus": "n/a: toasts never take focus",
+    "active": "n/a: toasts hold no actions",
+    "disabled": "n/a: a toast holds no controls",
+    "loading": "n/a: nothing is fetched",
+    "error": "n/a: errors belong next to their cause, not in a toast",
+    "success": "each toast confirms a finished action"
+  },
   "a11y": [
     "One live region for all toasts, with aria-atomic=false and aria-relevant=additions: each toast is announced once, when it appears, and the others are not read again.",
     "Each countdown stops while the pointer rests on its toast, while focus is in it and while the page is hidden.",

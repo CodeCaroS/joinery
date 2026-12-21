@@ -122,6 +122,16 @@
     "done",
     "failed"
   ],
+  "interaction": {
+    "default": "drop zone with a dashed edge and a file button",
+    "hover": "zone edge in ink (pointer devices only)",
+    "focus": "the shared focus ring: a 3px ink outline on :focus-visible on the file button",
+    "active": "zone on soft with an ink edge",
+    "disabled": "n/a: leave the upload out when it is not possible",
+    "loading": "uploading and processing show a progress line and the file name",
+    "error": "failed shows the reason and a retry",
+    "success": "done shows the file with a remove action"
+  },
   "a11y": [
     "The drop zone is a label around a real file input, so the keyboard opens the same picker as a click; dropping is an extra, never the only way.",
     "Each file's progress is a ProgressLine named by the file name.",
@@ -173,6 +183,12 @@
       "text": "For large files or unstable connections, resume interrupted uploads with tus (HEAD for the offset, PATCH from there).",
       "sources": [
         "tus-protocol"
+      ]
+    },
+    {
+      "text": "accept=\"image/*\" also takes photos straight from an iPhone, which are HEIC files unless the person changed the camera format. Accept them (checkFiles judges a file without a type by its ending, as Windows and Linux give .heic none), and convert them on the server if it needs JPEG; never ask people to convert first.",
+      "sources": [
+        "apple-heif"
       ]
     }
   ],

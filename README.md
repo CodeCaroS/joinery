@@ -24,7 +24,7 @@ A design system you can come back to: every element, every rule and every relati
 ## The elements
 
 <!-- elements:start -->
-**Foundations (15):** Accessibility, Anti-patterns, Base, Color, Elevation and surfaces, Focus, Icons, Keyboard and access, Layout and viewport, Motion, Radius, Security, Sizing, Space, Typography.
+**Foundations (17):** Accessibility, Anti-patterns, Base, Color, Copy, Elevation and surfaces, Focus, Icons, Keyboard and access, Layout and viewport, Motion, Radius, Security, Sizing, Space, States, Typography.
 
 **Components (59):** ActiveFilters, ActivityIndicator, AppBar, AvatarGroup, Avatar, Badge, BottomBar, BottomSheet, Breadcrumbs, Button, Card, Checkbox, CodeBlock, Combobox, CommandMenu, ConfirmDialog, ConsentBanner, CopyButton, Dialog, Disclosure, Drawer, EmptyState, ErrorSummary, FileUpload, FilterBar, FilterChips, HoldButton, ListGroup, ListRow, ListSummary, LoadMore, Mark, Menu, NavRail, NumberField, Pagination, PasswordField, Popover, ProgressLine, RadioGroup, RangeSlider, SegmentedControl, Select, Skeleton, SkipLink, StatTile, StatusMessage, StatusTag, Stepper, Table, Tabs, TextField, ThemeSwitch, Timeline, ToastStack, Toast, ToggleSwitch, Tooltip, UndoToast.
 

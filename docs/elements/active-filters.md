@@ -64,6 +64,19 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 `with filters`, `none (not rendered)`
 
+## Interaction states
+
+| State | Look |
+|---|---|
+| default | input chips on paper, each with a remove button |
+| hover | the remove button on soft (pointer devices only); the chip itself stays as it is |
+| focus | the shared focus ring: a 3px ink outline on :focus-visible |
+| active | remove button on soft; the chip stays on paper, since it is not a button |
+| disabled | n/a: an applied filter can always be removed |
+| loading | n/a: nothing is fetched |
+| error | n/a: nothing can fail |
+| success | n/a: the list itself shows the result |
+
 ## Accessibility
 
 - Every remove button names what it removes.
@@ -140,7 +153,7 @@ Feature: ActiveFilters
 - uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`, `--jn-color-error`, `--jn-color-quiet`
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`, `--jn-motion-press`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`, `--jn-radius-s`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-border`, `--jn-size-target-min`, `--jn-size-line`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-border`, `--jn-size-mark`, `--jn-size-target-min`, `--jn-size-line`
 - uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-1`
 - uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-weight-regular`, `--jn-text-s`, `--jn-leading-tight`
 
@@ -170,6 +183,7 @@ Feature: ActiveFilters
 | `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #131b2e, pencil #f5f5f6 / #1c1d21 |
 | `--jn-weight-regular` | `400` |
 | `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
+| `--jn-size-mark` | `3px` |
 | `--jn-size-target-min` | `24px` |
 | `--jn-space-1` | `4px` |
 | `--jn-text-s` | `0.875rem` |

@@ -68,6 +68,19 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 `controlled`: Controlled: the app holds the value or open state and sets it from the events (v-model, bind:value).
 
+## Interaction states
+
+| State | Look |
+|---|---|
+| default | up to three toasts, the rest wait |
+| hover | n/a: toasts hold no actions |
+| focus | n/a: toasts never take focus |
+| active | n/a: toasts hold no actions |
+| disabled | n/a: a toast holds no controls |
+| loading | n/a: nothing is fetched |
+| error | n/a: errors belong next to their cause, not in a toast |
+| success | each toast confirms a finished action |
+
 ## Accessibility
 
 - One live region for all toasts, with aria-atomic=false and aria-relevant=additions: each toast is announced once, when it appears, and the others are not read again.

@@ -18,7 +18,10 @@
   border-radius: max(0px, calc(var(--jn-radius-m) - var(--jn-space-1))); /* concentric: popup radius minus its padding */
 }
 .jn-combobox__option[hidden] { display: none; }
-.jn-combobox__option:hover { background: var(--jn-color-soft); }
+@media (hover: hover) { .jn-combobox__option:hover { background: var(--jn-color-soft); } }
+/* Touch: the own pressed state replaces the grey tap flash, and a double tap does not zoom. */
+.jn-combobox__option { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.jn-combobox__option:active { background: var(--jn-color-soft); }
 .jn-combobox__option[data-active] { background: var(--jn-color-soft); box-shadow: inset var(--jn-size-line) 0 var(--jn-color-accent); }
 .jn-combobox__list[aria-multiselectable="true"] .jn-combobox__option::before { content: "" / ""; width: 1em; flex: none; }
 .jn-combobox__list[aria-multiselectable="true"] .jn-combobox__option[aria-selected="true"]::before { content: "✓" / ""; font-weight: var(--jn-weight-bold); }

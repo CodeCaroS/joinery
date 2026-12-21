@@ -64,6 +64,19 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 `idle`, `copied`, `failed`
 
+## Interaction states
+
+| State | Look |
+|---|---|
+| default | a Button with the copy label |
+| hover | as Button |
+| focus | the shared focus ring: a 3px ink outline on :focus-visible |
+| active | as Button |
+| disabled | n/a: there is always something to copy |
+| loading | n/a: copying is instant |
+| error | the label says it could not copy and how to copy by hand, until the next try |
+| success | the label says Copied for a moment |
+
 ## Accessibility
 
 - The confirmation is shown and announced, without changing the button's name.
@@ -127,7 +140,7 @@ Feature: CopyButton
 - uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`, `--jn-color-error`, `--jn-color-quiet`
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`, `--jn-motion-press`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-border`, `--jn-size-target-min`, `--jn-size-line`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-border`, `--jn-size-mark`, `--jn-size-target-min`, `--jn-size-line`
 - uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-1`
 - uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-weight-regular`, `--jn-text-s`
 
@@ -156,6 +169,7 @@ Feature: CopyButton
 | `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #131b2e, pencil #f5f5f6 / #1c1d21 |
 | `--jn-weight-regular` | `400` |
 | `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
+| `--jn-size-mark` | `3px` |
 | `--jn-size-target-min` | `24px` |
 | `--jn-space-1` | `4px` |
 | `--jn-text-s` | `0.875rem` |

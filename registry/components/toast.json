@@ -55,6 +55,16 @@
     "open",
     "closed"
   ],
+  "interaction": {
+    "default": "a short message at the bottom edge",
+    "hover": "n/a: a toast holds no actions; UndoToast has one",
+    "focus": "n/a: a toast never takes focus",
+    "active": "n/a: a toast holds no actions",
+    "disabled": "n/a: a toast holds no controls",
+    "loading": "n/a: nothing is fetched",
+    "error": "n/a: errors belong next to their cause, not in a toast",
+    "success": "the message confirms a finished action"
+  },
   "a11y": [
     "The live region is in place before it speaks, so the message is announced.",
     "No control inside: nothing can be missed when it goes.",

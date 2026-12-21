@@ -72,6 +72,19 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 `data-scheme and data-theme on <html>`, `aria-pressed on the options`
 
+## Interaction states
+
+| State | Look |
+|---|---|
+| default | segmented options for light, dark and system, the pressed one filled |
+| hover | as SegmentedControl |
+| focus | the shared focus ring: a 3px ink outline on :focus-visible |
+| active | as SegmentedControl |
+| disabled | n/a: the look can always change |
+| loading | n/a: nothing is fetched |
+| error | n/a: nothing can fail |
+| success | n/a: the page changes look at once |
+
 ## Accessibility
 
 - Two named groups of toggle buttons with aria-pressed, so a screen reader hears "Color mode, Dark, pressed".

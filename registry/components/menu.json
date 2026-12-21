@@ -114,6 +114,16 @@
     "item focused",
     "item disabled"
   ],
+  "interaction": {
+    "default": "closed; open: a raised list of items",
+    "hover": "item on soft with the accent marker on the start edge (pointer devices only)",
+    "focus": "the focused item looks like the hovered one, and keys move focus",
+    "active": "item on the soft surface",
+    "disabled": "aria-disabled item: quiet, not-allowed cursor, no marker, still focusable",
+    "loading": "n/a: nothing is fetched",
+    "error": "n/a: nothing can fail",
+    "success": "n/a: choosing closes the menu"
+  },
   "a11y": [
     "Enter, Space or ArrowDown on the button opens it with focus on the first item, ArrowUp on the last.",
     "ArrowUp/ArrowDown move and wrap, Home/End jump, a letter moves to the next item that starts with it.",

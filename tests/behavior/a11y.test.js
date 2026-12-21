@@ -70,6 +70,24 @@ describe("Reflow", () => {
   }
 });
 
+// Mobile input (#81): iOS zooms into a form control whose text is smaller than 16px, so every input,
+// select and textarea in every example is at least 16px. The HTML is the same in all four integrations
+// (parity.test.js), so React is enough here.
+describe("Form controls are at least 16px", () => {
+  const withControls = components.filter(el => el.examples?.some(ex => /<(input|select|textarea)\b/.test(ex.html)));
+  for (const el of withControls) {
+    test(el.name, async () => {
+      for (const ex of variants(el)) {
+        mounted = await mountComponent("react", el.name, ex);
+        // Native checkboxes, radios, ranges and file inputs show no text to zoom into.
+        const controls = [...document.querySelectorAll("input, select, textarea")].filter(c => !["checkbox", "radio", "range", "file", "hidden", "color", "submit", "button", "image", "reset"].includes(c.type));
+        for (const c of controls) expect(parseFloat(getComputedStyle(c).fontSize), `${ex.name}: ${c.outerHTML.slice(0, 80)}`).toBeGreaterThanOrEqual(16);
+        mounted.destroy(); mounted = undefined;
+      }
+    });
+  }
+});
+
 // Focus Not Obscured (WCAG 2.4.11): a control that gets focus is never entirely hidden under the bottom bar
 // or the undo toast. The list sits in the same container as the bar, as in an app.
 describe("Focus not obscured", () => {

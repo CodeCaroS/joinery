@@ -12,6 +12,7 @@ Dates go into a native date field first. joinery ships no calendar widget; a cus
 - type="time" and type="datetime-local" for times. ([mdn-input-date](#source-mdn-input-date))
 - A custom calendar only when the calendar itself must show something (ranges, blocked days): a field plus a "Choose date" button opening a modal Dialog with a grid of day buttons, one of them in the Tab order; arrows move by day and week, Page Up and Down by month, Shift with them by year, Home and End to the week's ends, Enter picks, Escape closes and focus returns to the button. ([apg-datepicker](#source-apg-datepicker))
 - Dates far in the past, like a birthday, are faster typed than browsed month by month. ([nng-dropdowns](#source-nng-dropdowns))
+- Store a moment as UTC (or with its offset), show it in the reader's own time zone, and name the zone when people in different zones read the same time (a meeting, a deadline). A date without a time, like a birthday, has no zone: store it as a plain date. ([w3c-timezone](#source-w3c-timezone))
 
 ## Relations
 
@@ -23,3 +24,4 @@ Dates go into a native date field first. joinery ships no calendar widget; a cus
 - <a id="source-mdn-input-date"></a>**mdn-input-date** (docs): [MDN: <input type="date"> (value yyyy-mm-dd, min and max)](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/date)
 - <a id="source-apg-datepicker"></a>**apg-datepicker** (docs): [WAI-ARIA Authoring Practices: Date Picker Dialog example](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/)
 - <a id="source-nng-dropdowns"></a>**nng-dropdowns** (docs): [Nielsen Norman Group: Dropdowns: Design Guidelines (2017)](https://www.nngroup.com/articles/drop-down-menus/)
+- <a id="source-w3c-timezone"></a>**w3c-timezone** (docs): [W3C Working Group Note: Working with Time and Timezones](https://www.w3.org/TR/timezone/)

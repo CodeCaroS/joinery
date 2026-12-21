@@ -64,6 +64,19 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 `closed`, `open`, `paused`
 
+## Interaction states
+
+| State | Look |
+|---|---|
+| default | message with an undo button, closing on its own |
+| hover | undo button lighter (pointer devices only); the countdown pauses |
+| focus | the shared focus ring: a 3px ink outline on :focus-visible; the countdown pauses while focused |
+| active | undo button lighter still |
+| disabled | n/a: undo is possible until it closes |
+| loading | n/a: nothing is fetched |
+| error | n/a: nothing can fail |
+| success | n/a: undoing closes it and the change is reverted |
+
 ## Accessibility
 
 - The live region (role=status) exists before it speaks, so the message is announced without moving focus.

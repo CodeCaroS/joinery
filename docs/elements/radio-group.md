@@ -76,6 +76,19 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 `unchecked`, `checked`, `invalid`
 
+## Interaction states
+
+| State | Look |
+|---|---|
+| default | fieldset with native radios in the accent color |
+| hover | n/a: the native radio shows the browser's own hover |
+| focus | the shared focus ring: a 3px ink outline on :focus-visible |
+| active | n/a: the native radio shows the browser's own press |
+| disabled | one radio or the whole group faded, no pointer cursor |
+| loading | n/a: the value is sent with the form |
+| error | aria-invalid with the error text under the legend |
+| success | n/a: the chosen radio is the result |
+
 ## Accessibility
 
 - A fieldset and legend: screen readers read the question with every radio.

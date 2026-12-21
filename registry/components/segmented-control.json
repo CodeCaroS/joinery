@@ -48,6 +48,16 @@
   "states": [
     "aria-pressed"
   ],
+  "interaction": {
+    "default": "a row of options, the pressed one filled (aria-pressed)",
+    "hover": "n/a: the options are big enough; the pointer cursor shows them",
+    "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
+    "active": "option on the soft surface, slightly smaller when motion is allowed",
+    "disabled": "n/a: leave out what cannot be chosen",
+    "loading": "n/a: nothing is fetched",
+    "error": "n/a: nothing can fail",
+    "success": "n/a: pressed is the chosen state"
+  },
   "a11y": [
     "Toggle buttons with aria-pressed, as in the APG button pattern.",
     "The pressed option is also bold, not only filled."
