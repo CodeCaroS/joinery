@@ -68,3 +68,9 @@ describe("convert", () => {
     expect(problems({ g: { $type: "duration", a: { $value: { value: 1, unit: "ms" } } } })).toEqual([]);
   });
 });
+
+test("the light export tints the shadow with the theme's ink, as tokens.css does (#210)", () => {
+  const blue = themes.find(t => t.name === "blue");
+  expect(dtcg(tree, blue, "light", version).file.shadow.raised.$value.color.hex).toBe("#1d3557");
+  expect(dtcg(tree, blue, "dark", version).file.shadow.raised.$value.color.hex).toBe("#000000");
+});

@@ -55,6 +55,10 @@
         "csstricks-easing-gradients",
         "wcag-contrast"
       ]
+    },
+    {
+      "text": "The shadow takes the theme's ink, not pure black: each theme tints --jn-shadow-raised with its light ink at the same strength (18 %), so a blue theme casts a blue-grey shadow; dark mode keeps black. Compared side by side in the blue, csv and pencil themes before it was chosen.",
+      "sources": []
     }
   ],
   "relations": [

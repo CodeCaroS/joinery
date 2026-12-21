@@ -13,6 +13,7 @@ Stroke icons sized in em, with a stroke width matched to the text next to them. 
 - Icons are sized in em (--jn-icon-size, 1.25em) so they grow with the text when it is zoomed or enlarged. ([wcag-resize-text](#source-wcag-resize-text))
 - Icons next to a label are decorative: aria-hidden on the svg, the label names the action (NavRail keeps its labels). ([wcag-non-text-content](#source-wcag-non-text-content))
 - An asymmetric glyph (play, send, a forward arrow) in an icon-only button is centered by eye, not by its box: jn-icon--optical moves it an eighth of its size toward its open side, mirrored right to left. ([shestopalov-optical-alignment](#source-shestopalov-optical-alignment))
+- Round shapes look smaller than square ones of the same size, so a circle is drawn a little larger: on a 24 grid a circle of 20 matches a square of 18. The Solar icons are drawn to such keylines, and native radio circles already fill their 24px box while the checkbox square sits inset. A round dot or badge placed beside a square part gets the same allowance instead of the same width. ([material-icon-keylines](#source-material-icon-keylines))
 
 ## Relations
 
@@ -34,3 +35,4 @@ Stroke icons sized in em, with a stroke width matched to the text next to them. 
 - <a id="source-wcag-resize-text"></a>**wcag-resize-text** (standard): [WCAG 2.2, 1.4.4 Resize Text (AA)](https://www.w3.org/TR/WCAG22/#resize-text)
 - <a id="source-wcag-non-text-content"></a>**wcag-non-text-content** (standard): [WCAG 2.2 SC 1.1.1 Non-text Content](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html)
 - <a id="source-shestopalov-optical-alignment"></a>**shestopalov-optical-alignment** (article): [Slava Shestopalov: Eyeballing, or Optical Alignment in Design (RingCentral UX; the play triangle moved toward its point)](https://medium.com/ringcentral-ux/eyeballing-or-optical-alignment-in-design-4ef5ab2d326f)
+- <a id="source-material-icon-keylines"></a>**material-icon-keylines** (docs): [Material Design (2014): System icons, keyline shapes (on a 24dp grid a circle is 20dp across, a square 18dp, so both look the same size)](https://m1.material.io/style/icons.html)

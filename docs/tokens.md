@@ -82,6 +82,7 @@ Type sizes in rem, so they follow the reader's own font size setting as well as 
 | Token | Value | Used by | Description |
 |---|---|---|---|
 | `--jn-leading-tight` | `1.1` | [ActiveFilters](elements/active-filters.md), [Autocomplete](elements/autocomplete.md), [AvatarGroup](elements/avatar-group.md), [Avatar](elements/avatar.md), [BottomSheet](elements/bottom-sheet.md), [Calendar](elements/calendar.md), [Card](elements/card.md), [Combobox](elements/combobox.md), [CommandMenu](elements/command-menu.md), [ConfirmDialog](elements/confirm-dialog.md), [ConsentBanner](elements/consent-banner.md), [Dialog](elements/dialog.md), [Drawer](elements/drawer.md), [EmptyState](elements/empty-state.md), [FilterChips](elements/filter-chips.md), [StatTile](elements/stat-tile.md), [Tooltip](elements/tooltip.md) |  |
+| `--jn-leading-heading` | `1.25` | [Base](elements/base.md), [Typography](elements/typography.md) |  |
 | `--jn-leading-body` | `1.55` | [Base](elements/base.md), [Typography](elements/typography.md), [BottomBar](elements/bottom-bar.md), [ChatComposer](elements/chat-composer.md), [Checkbox](elements/checkbox.md), [CodeBlock](elements/code-block.md), [FileUpload](elements/file-upload.md), [RadioGroup](elements/radio-group.md), [StatusTag](elements/status-tag.md) |  |
 
 ## icon
@@ -116,7 +117,7 @@ Icons sit in the line of text: size in em, stroke width matched to the weight of
 
 ## shadow
 
-The one shadow joinery has: it lifts raised surfaces (Dialog, UndoToast) off the page in light mode. In dark mode raised surfaces are lighter instead, and the shadow stays as an extra. A second strength needs a reason in the Elevation foundation; check-registry allows at most two.
+The one shadow joinery has: it lifts raised surfaces (Dialog, UndoToast) off the page in light mode. The value here is black at 18 %; every theme replaces the black with its light ink at the same strength (a blue-grey shadow in the blue theme, black in contrast). Dark mode keeps black, where raised surfaces are lighter instead and the shadow is an extra. A second strength needs a reason in the Elevation foundation; check-registry allows at most two.
 
 | Token | Value | Used by | Description |
 |---|---|---|---|

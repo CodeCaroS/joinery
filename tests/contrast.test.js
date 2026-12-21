@@ -2,7 +2,8 @@
 // and a theme made by createTheme from any accent keeps them too.
 import { describe, expect, test } from "vitest";
 import { loadThemes } from "../scripts/tokens-lib.mjs";
-import { CONTRAST_PAIRS, contrast, createTheme, themeCss, hexToOklch, oklchToHex } from "../packages/core/behaviors/create-theme.js";
+import { CONTRAST_PAIRS, SHADOW_RAISED, contrast, createTheme, themeCss, hexToOklch, oklchToHex, tintShadowColor } from "../packages/core/behaviors/create-theme.js";
+import { loadTokens } from "../scripts/tokens-lib.mjs";
 
 export const ratio = contrast;
 const themes = loadThemes();
@@ -44,6 +45,13 @@ describe("createTheme", () => {
     expect(() => themeCss({ ...theme, font: "x; } body { display: none" })).toThrow();
     expect(() => themeCss({ ...theme, colors: { ...theme.colors, ink: ["red;}", "#000000"] } })).toThrow();
     expect(() => createTheme({ name: "Bad Name", accent: "#000000" })).toThrow();
+  });
+  test("the raised shadow takes the theme's light ink at the token's strength, black in dark mode (#210)", () => {
+    expect(loadTokens().shadow.raised).toBe(SHADOW_RAISED);
+    const blue = themeCss({ ...createTheme({ name: "shop", accent: "#e63946" }), name: "shop" });
+    const ink = createTheme({ name: "shop", accent: "#e63946" }).colors.ink[0].slice(0, 7);
+    expect(blue).toContain(`--jn-shadow-raised: 0 16px 48px 0 light-dark(${ink}2e, #0000002e);`);
+    expect(tintShadowColor("#0000002e", "transparent")).toBe("#0000002e");
   });
   test("a theme's corners set s, m and l together and nothing else (#83)", () => {
     const sharp = themeCss(createTheme({ name: "shop", accent: "#e63946", corners: "sharp" }));

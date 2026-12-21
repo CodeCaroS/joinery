@@ -164,11 +164,26 @@ export function createTheme({ name, label = name, accent, marker, font, corners,
   return { name, label, description, ...(font ? { font } : {}), ...(corners ? { corners } : {}), colors };
 }
 
-/** The CSS for one theme: a [data-theme] block with light-dark() pairs, and the font and corners if it has them. */
+/** tokens.json shadow.raised, kept in step by tests/contrast.test.js: the geometry and black at 18 %. */
+export const SHADOW_RAISED = "0 16px 48px 0 #0000002e";
+const splitShadow = s => { const at = s.lastIndexOf(" "); return [s.slice(0, at), s.slice(at + 1)]; };
+/** The shadow's color with the ink's hue and the shadow's own alpha; black when the ink is no plain hex color. */
+export function tintShadowColor(color, ink) {
+  const alpha = /^#[0-9a-f]{8}$/i.test(color) ? color.slice(7) : "ff";
+  return /^#[0-9a-f]{6}([0-9a-f]{2})?$/i.test(ink ?? "") ? `${ink.slice(0, 7)}${alpha}` : color;
+}
+/** A one-layer shadow ("x y blur spread #color") tinted with the ink, as the light scheme of a theme uses it. */
+export const tintShadow = (shadow, ink) => { const [geometry, color] = splitShadow(shadow); return `${geometry} ${tintShadowColor(color, ink)}`; };
+
+/** The CSS for one theme: a [data-theme] block with light-dark() pairs, the shadow in its ink, and the font and corners if it has them. */
 export function themeCss(theme, { selector = `:root[data-theme="${theme.name}"]`, prefix = "jn" } = {}) {
   if (!NAME_PATTERN.test(theme.name)) throw new Error(`bad theme name: ${theme.name}`);
   const safe = v => { if (!/^(#[0-9a-f]{6}([0-9a-f]{2})?|transparent)$/i.test(v)) throw new Error(`not a color: ${v}`); return v; };
   const lines = COLOR_NAMES.map(k => `  --${prefix}-color-${k}: light-dark(${safe(theme.colors[k][0])}, ${safe(theme.colors[k][1])});`);
+  // The raised shadow takes the theme's light ink, at the strength of the black one, so it belongs to the
+  // theme's colors; dark mode keeps black, where a light ink would glow instead of shade.
+  const [geometry, black] = splitShadow(SHADOW_RAISED);
+  lines.push(`  --${prefix}-shadow-raised: ${geometry} light-dark(${tintShadowColor(black, theme.colors.ink[0])}, ${black});`);
   if (theme.font) {
     if (/[;{}<>\\]/.test(theme.font)) throw new Error("font stack must not contain ; { } < > or \\");
     lines.push(`  --${prefix}-font-sans: ${theme.font};`);

@@ -1323,5 +1323,15 @@
     "kind": "docs",
     "title": "Nielsen Norman Group: Site Search Suggestions (mark what differs from the typed text, let people keep their own query)",
     "url": "https://www.nngroup.com/articles/site-search-suggestions/"
+  },
+  "material-icon-keylines": {
+    "kind": "docs",
+    "title": "Material Design (2014): System icons, keyline shapes (on a 24dp grid a circle is 20dp across, a square 18dp, so both look the same size)",
+    "url": "https://m1.material.io/style/icons.html"
+  },
+  "m3-type-scale": {
+    "kind": "docs",
+    "title": "Material Design 3: Type scale tokens (line height falls as size grows: body large 16/24, headline large 32/40, display large 57/64)",
+    "url": "https://m3.material.io/styles/typography/type-scale-tokens"
   }
 }
