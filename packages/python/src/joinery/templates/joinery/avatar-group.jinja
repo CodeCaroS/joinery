@@ -1,0 +1,13 @@
+{#- Avatar group: the first max people as avatars, then "+n" for the rest, read as moreText ("{n} more").
+    label names the group. people: [{name, src}]. -#}
+{%- from "joinery/avatar.jinja" import Avatar -%}
+{%- macro AvatarGroup(label, people, max=3, size="m", moreText="{n} more", class_=none) -%}
+{%- set shown = people[:max] -%}
+{%- set hidden = people | length - shown | length -%}
+<div{{ jn_attrs(kwargs, {"class": jn_cx("jn-avatars", class_), "role": "group", "aria-label": label}) }}>
+{%- for p in shown %}{{ Avatar(p.name, src=p.src, size=size) }}{% endfor -%}
+{%- if hidden > 0 -%}
+<span class="{{ jn_cx('jn-avatar', 'jn-avatars__more', 'jn-avatar--' ~ size if size != 'm') }}" role="img" aria-label="{{ jn_more_text(moreText, hidden) }}"><span aria-hidden="true">+{{ hidden }}</span></span>
+{%- endif -%}
+</div>
+{%- endmacro %}

@@ -1,0 +1,9 @@
+{#- Avatar: a person's picture, or their initials when there is none or it fails to load (joinery.js hides a
+    picture that fails). name is read as the avatar's name (role=img); the picture has empty alt.
+    decorative hides it when the name is right beside it. size "m" (44px) or "s" (24px). -#}
+{%- macro Avatar(name, src=none, size="m", decorative=false, class_=none) -%}
+<span{{ jn_attrs(kwargs, {"class": jn_cx("jn-avatar", "jn-avatar--" ~ size if size != "m", class_), "role": none if decorative else "img", "aria-label": none if decorative else name, "aria-hidden": "true" if decorative else none}) }}>
+<span class="jn-avatar__initials" aria-hidden="true">{{ jn_initials(name) }}</span>
+{%- if src %}<img class="jn-avatar__img" src="{{ src }}" alt="" loading="lazy" decoding="async">{% endif -%}
+</span>
+{%- endmacro %}

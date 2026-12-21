@@ -344,3 +344,17 @@ def without(kwargs, *names):
     """kwargs without the given names, as a new dict (kwargs itself is left alone)."""
     return {k: v for k, v in kwargs.items() if k not in names}
 
+
+
+# behaviors/avatar.js
+def initials(name):
+    """"Ada Lovelace" -> "AL", "Grace" -> "G": first letter of the first and the last word."""
+    words = str(name or "").split()
+    if not words:
+        return ""
+    return (words[0][0] + (words[-1][0] if len(words) > 1 else "")).upper()
+
+
+def more_text(text, n):
+    """"{n} more" with n filled in."""
+    return str(text).replace("{n}", str(n))

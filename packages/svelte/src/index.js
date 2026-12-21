@@ -51,3 +51,5 @@ export { default as ListRow } from "./ListRow.svelte";
 export { default as ListGroup } from "./ListGroup.svelte";
 export { default as ListSummary } from "./ListSummary.svelte";
 export { default as Timeline } from "./Timeline.svelte";
+export { default as Avatar } from "./Avatar.svelte";
+export { default as AvatarGroup } from "./AvatarGroup.svelte";

@@ -30,6 +30,7 @@ import { nextDirection, sortRows } from "./table.js";
 import { keepFocusIn } from "./pages.js";
 import { createErrorSummary } from "./error-summary.js";
 import { tabFromKey, showTab } from "./tabs.js";
+import { imageFailed } from "./avatar.js";
 
 const emit = (el, name, detail) => el.dispatchEvent(new CustomEvent(`joinery:${name}`, { bubbles: true, detail }));
 const num = (value, fallback) => (value === undefined || value === "" || Number.isNaN(Number(value)) ? fallback : Number(value));
@@ -147,6 +148,11 @@ const ENHANCERS = {
   },
 
   ".jn-check__input": (el, c) => { on(el, "change", () => emit(el, "change", el.checked), c); },
+  // Avatar: a picture that is missing or fails to load is hidden, so the initials under it show.
+  ".jn-avatar__img": (el, c) => {
+    if (imageFailed(el)) el.hidden = true;
+    on(el, "error", () => { el.hidden = true; }, c);
+  },
   // Tabs: a click or (automatic activation) an arrow key selects; the panels are shown and hidden in place.
   ".jn-tabs": (el, c) => {
     const list = el.querySelector(".jn-tabs__list");

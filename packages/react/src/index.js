@@ -51,3 +51,5 @@ export { ListRow } from "./ListRow.jsx";
 export { ListGroup } from "./ListGroup.jsx";
 export { ListSummary } from "./ListSummary.jsx";
 export { Timeline } from "./Timeline.jsx";
+export { Avatar } from "./Avatar.jsx";
+export { AvatarGroup } from "./AvatarGroup.jsx";

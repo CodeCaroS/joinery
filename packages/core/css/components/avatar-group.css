@@ -1,0 +1,4 @@
+/* Avatar group: avatars in a row with a small gap (no overlapping stack), ending in a "+n" of the same size
+   that reads as a count, not as a person: paper with a line edge, quiet text. */
+.jn-avatars { display: flex; flex-wrap: wrap; align-items: center; gap: var(--jn-space-1); }
+.jn-avatars__more { background: var(--jn-color-paper); color: var(--jn-color-quiet); outline: 1px solid var(--jn-color-line); outline-offset: -1px; }

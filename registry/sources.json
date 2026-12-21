@@ -1053,5 +1053,10 @@
     "kind": "article",
     "title": "Every Layout (Pickering, Bell): the Stack, Cluster, Grid and Center primitives",
     "url": "https://every-layout.dev/layouts/"
+  },
+  "wai-images-decorative": {
+    "kind": "docs",
+    "title": "W3C WAI Images tutorial: decorative images (empty alt when the text beside the image says the same)",
+    "url": "https://www.w3.org/WAI/tutorials/images/decorative/"
   }
 }

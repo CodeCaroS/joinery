@@ -10,6 +10,8 @@
 @import "./forced-colors.css";
 @import "./components/active-filters.css";
 @import "./components/app-bar.css";
+@import "./components/avatar.css";
+@import "./components/avatar-group.css";
 @import "./components/badge.css";
 @import "./components/bottom-bar.css";
 @import "./components/bottom-sheet.css";

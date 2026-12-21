@@ -28,6 +28,8 @@ flowchart LR
   subgraph components
     active_filters[ActiveFilters]
     app_bar[AppBar]
+    avatar_group[AvatarGroup]
+    avatar[Avatar]
     badge[Badge]
     bottom_bar[BottomBar]
     bottom_sheet[BottomSheet]
@@ -124,6 +126,8 @@ flowchart LR
   app_bar -- contains --> skip_link
   app_bar -- pairs-with --> theme_switch
   app_bar -- alternative-to --> nav_rail
+  avatar_group -- contains --> avatar
+  avatar -- pairs-with --> list_row
   badge -- pairs-with --> nav_rail
   badge -- alternative-to --> status_tag
   bottom_bar -- implements --> thumb_zone
@@ -266,6 +270,15 @@ flowchart LR
   app_bar -.-> sizing
   app_bar -.-> space
   app_bar -.-> typography
+  avatar_group -.-> color
+  avatar_group -.-> radius
+  avatar_group -.-> sizing
+  avatar_group -.-> space
+  avatar_group -.-> typography
+  avatar -.-> color
+  avatar -.-> radius
+  avatar -.-> sizing
+  avatar -.-> typography
   badge -.-> color
   badge -.-> radius
   badge -.-> sizing
@@ -570,6 +583,8 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [AppBar](elements/app-bar.md) | contains | [SkipLink](elements/skip-link.md) | The skip link comes first in the header. |
 | [AppBar](elements/app-bar.md) | pairs-with | [ThemeSwitch](elements/theme-switch.md) | Usually at the end of the bar. |
 | [AppBar](elements/app-bar.md) | alternative-to | [NavRail](elements/nav-rail.md) | The rail for many destinations or app-like layouts, the bar for a few. |
+| [AvatarGroup](elements/avatar-group.md) | contains | [Avatar](elements/avatar.md) | One Avatar per shown person. |
+| [Avatar](elements/avatar.md) | pairs-with | [ListRow](elements/list-row.md) | An avatar at the start of a row names who it is about. |
 | [Badge](elements/badge.md) | pairs-with | [NavRail](elements/nav-rail.md) | A count on a destination, inside the item's label. |
 | [Badge](elements/badge.md) | alternative-to | [StatusTag](elements/status-tag.md) | StatusTag names a state that changes; Badge counts things. |
 | [BottomBar](elements/bottom-bar.md) | implements | [Thumb zone](elements/thumb-zone.md) |  |
@@ -710,6 +725,8 @@ Which component uses which foundation, and through how many tokens.
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | [ActiveFilters](elements/active-filters.md) |  |  | 5 |  |  |  |  |  | 4 | 2 |  | 4 | 3 | 4 |
 | [AppBar](elements/app-bar.md) |  |  | 5 |  |  |  |  |  |  | 1 |  | 1 | 4 | 3 |
+| [AvatarGroup](elements/avatar-group.md) |  |  | 5 |  |  |  |  |  |  | 2 |  | 2 | 1 | 4 |
+| [Avatar](elements/avatar.md) |  |  | 2 |  |  |  |  |  |  | 2 |  | 2 |  | 4 |
 | [Badge](elements/badge.md) |  |  | 2 |  |  |  |  |  |  | 2 |  | 1 | 1 | 2 |
 | [BottomBar](elements/bottom-bar.md) |  |  | 5 |  | 1 |  |  |  |  | 1 |  | 2 | 3 | 3 |
 | [BottomSheet](elements/bottom-sheet.md) |  |  | 6 |  |  |  |  |  | 4 | 3 |  | 2 | 6 | 2 |
