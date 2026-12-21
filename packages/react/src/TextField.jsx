@@ -40,7 +40,7 @@ export function TextField({ id, label, hint, error, multiline = false, width = "
           {suffix && <span className="jn-field__affix" id={`${id}-suffix`}>{suffix}</span>}
           {clearLabel && (
             <button type="button" className="jn-field__clear" aria-controls={id} aria-label={fieldActionName(clearLabel, label)}
-              hidden={!filled} onClick={() => clearInput(input.current)}><span aria-hidden="true">×</span></button>
+              hidden={!filled || Boolean(rest.disabled || rest.readOnly || rest.readonly)} onClick={() => clearInput(input.current)}><span aria-hidden="true">×</span></button>
           )}
         </div>
       ) : control}

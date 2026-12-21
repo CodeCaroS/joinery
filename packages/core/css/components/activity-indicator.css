@@ -13,4 +13,4 @@
 @media (prefers-reduced-motion: no-preference) {
   .jn-activity--running .jn-activity__glyph { animation: jn-activity-pulse var(--jn-motion-loop) ease-in-out infinite; }
 }
-@keyframes jn-activity-pulse { 50% { opacity: .35; } }
+@keyframes jn-activity-pulse { 50% { opacity: .6; } } /* stays above 3:1 against paper */

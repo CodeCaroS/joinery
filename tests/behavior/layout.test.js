@@ -107,3 +107,10 @@ test("an optical icon moves an eighth of its size toward its open side", () => {
   expect(parseFloat(getComputedStyle(ltr).translate)).toBeCloseTo(size / 8, 1);
   expect(parseFloat(getComputedStyle(rtl).translate)).toBeCloseTo(-size / 8, 1);
 });
+
+test("a quiet button's label keeps its underline", () => {
+  box = document.createElement("div");
+  box.innerHTML = '<button class="jn-button jn-button--quiet"><span class="jn-button__label">Skip</span></button>';
+  document.body.append(box);
+  expect(getComputedStyle(box.querySelector(".jn-button__label")).textDecorationLine).toBe("underline");
+});

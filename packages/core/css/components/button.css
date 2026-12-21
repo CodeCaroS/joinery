@@ -37,6 +37,8 @@
 /* The label holds the children: an icon and its text sit in one row with the button's gap, also in a narrow
    button (#163). */
 .jn-button__label { display: inline-flex; align-items: center; gap: inherit; }
+/* A flex label is an atomic box that the button's underline does not reach: the quiet button passes it on. */
+.jn-button--quiet .jn-button__label { text-decoration: inherit; }
 .jn-button[aria-busy="true"] .jn-button__label { opacity: 0; } /* opacity, not visibility: the label stays the accessible name */
 .jn-button[aria-busy="true"]::after {
   content: ""; position: absolute; inset-inline-start: 0; inset-block-end: 0; height: var(--jn-size-line); width: 40%;

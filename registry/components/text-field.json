@@ -200,7 +200,7 @@
         "type": "email",
         "error": "Enter an address with an @."
       },
-      "html": "<div class=\"jn-field\"><label class=\"jn-field__label\" for=\"email\">Email</label><input type=\"email\" id=\"email\" class=\"jn-field__control\" aria-describedby=\"email-error\" aria-invalid=\"true\"><p class=\"jn-field__error\" id=\"email-error\">Enter an address with an @.</p></div>"
+      "html": "<div class=\"jn-field\"><label class=\"jn-field__label\" for=\"email\">Email</label><input type=\"email\" id=\"email\" class=\"jn-field__control\" aria-describedby=\"email-error\" aria-invalid=\"true\"/><p class=\"jn-field__error\" id=\"email-error\">Enter an address with an @.</p></div>"
     },
     {
       "name": "One-time code",
@@ -210,7 +210,7 @@
         "autocomplete": "one-time-code",
         "inputmode": "numeric"
       },
-      "html": "<div class=\"jn-field\"><label class=\"jn-field__label\" for=\"otp\">Code from the SMS</label><input autocomplete=\"one-time-code\" inputmode=\"numeric\" id=\"otp\" class=\"jn-field__control\"></div>"
+      "html": "<div class=\"jn-field\"><label class=\"jn-field__label\" for=\"otp\">Code from the SMS</label><input autocomplete=\"one-time-code\" inputmode=\"numeric\" id=\"otp\" class=\"jn-field__control\"/></div>"
     },
     {
       "name": "Date with a range",

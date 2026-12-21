@@ -12,12 +12,11 @@
   let input = $state();
   const described = $derived([hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(" ") || undefined);
   function show(next) { visible = next; said = next ? t.shown : t.hidden; ontoggle?.(next); }
+  // Sending the form hides the password again; the document finds the form whenever the field is put into one.
   $effect(() => {
-    const form = input?.form;
-    if (!form) return;
-    const hide = () => { if (input?.type === "text") show(false); };
-    form.addEventListener("submit", hide);
-    return () => form.removeEventListener("submit", hide);
+    const hide = event => { if (input?.type === "text" && event.target.contains(input)) show(false); };
+    document.addEventListener("submit", hide, true);
+    return () => document.removeEventListener("submit", hide, true);
   });
 </script>
 
@@ -30,7 +29,7 @@
       aria-describedby={described} aria-invalid={error ? "true" : undefined} />
     <button type="button" class="jn-field__action jn-password__toggle" aria-controls={id}
       aria-label={visible ? t.hideName : t.showName} onclick={() => show(!visible)}>
-      <span>{visible ? t.hide : t.show}</span>
+      <span>{visible ? t.hide : t.show}</span><span aria-hidden="true">{visible ? t.show : t.hide}</span>
     </button>
   </div>
   <span class="jn-sr" role="status">{said}</span>

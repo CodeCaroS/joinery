@@ -4,8 +4,8 @@
   // from names. It announces nothing itself: use StatusMessage for changes, aria-busy on the working region.
   import { activityGlyph, ACTIVITY_NAMES } from "@codecaros/joinery-core/behaviors/activity.js";
   let { state = "neutral", label, names, class: className, ...rest } = $props();
-  const shown = $derived(label !== undefined);
-  const name = $derived(label ?? { ...ACTIVITY_NAMES, ...names }[state] ?? ACTIVITY_NAMES.neutral);
+  const shown = $derived(label != null && label !== "");
+  const name = $derived(shown ? label : { ...ACTIVITY_NAMES, ...names }[state] ?? ACTIVITY_NAMES.neutral);
 </script>
 
 <span {...rest} class={["jn-activity", `jn-activity--${state}`, className]} role={shown ? undefined : "img"} aria-label={shown ? undefined : name}>

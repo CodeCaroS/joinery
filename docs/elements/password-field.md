@@ -25,7 +25,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<div class="jn-field jn-password"><label class="jn-field__label" for="password">Password</label><div class="jn-field__group"><input type="password" id="password" class="jn-field__control jn-password__input" autoComplete="current-password" spellCheck="false" autoCapitalize="none"/><button type="button" class="jn-field__action jn-password__toggle" aria-controls="password" aria-label="Show password"><span>Show</span></button></div><span class="jn-sr" role="status"></span></div>
+<div class="jn-field jn-password"><label class="jn-field__label" for="password">Password</label><div class="jn-field__group"><input type="password" id="password" class="jn-field__control jn-password__input" autoComplete="current-password" spellCheck="false" autoCapitalize="none"/><button type="button" class="jn-field__action jn-password__toggle" aria-controls="password" aria-label="Show password"><span>Show</span><span aria-hidden="true">Hide</span></button></div><span class="jn-sr" role="status"></span></div>
 ```
 
 ### New password with rules
@@ -35,7 +35,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<div class="jn-field jn-password"><label class="jn-field__label" for="new-password">New password</label><div class="jn-field__group"><input type="password" id="new-password" class="jn-field__control jn-password__input" autoComplete="new-password" spellCheck="false" autoCapitalize="none" aria-describedby="new-password-hint"/><button type="button" class="jn-field__action jn-password__toggle" aria-controls="new-password" aria-label="Show password"><span>Show</span></button></div><span class="jn-sr" role="status"></span><p class="jn-field__hint" id="new-password-hint">At least 12 characters.</p></div>
+<div class="jn-field jn-password"><label class="jn-field__label" for="new-password">New password</label><div class="jn-field__group"><input type="password" id="new-password" class="jn-field__control jn-password__input" autoComplete="new-password" spellCheck="false" autoCapitalize="none" aria-describedby="new-password-hint"/><button type="button" class="jn-field__action jn-password__toggle" aria-controls="new-password" aria-label="Show password"><span>Show</span><span aria-hidden="true">Hide</span></button></div><span class="jn-sr" role="status"></span><p class="jn-field__hint" id="new-password-hint">At least 12 characters.</p></div>
 ```
 
 ## Import
@@ -120,6 +120,27 @@ Feature: PasswordField
       """
     Then the button "Show password" has "aria-controls" set to "new-password"
     And the button "Show password" is at least 44 px high
+
+  Scenario: Show turns the dots into text and back
+    Given the PasswordField with:
+      """
+      { "props": { "id": "password", "label": "Password", "value": "" } }
+      """
+    Then the field "Password" hides what is typed
+    When I click the button "Show password"
+    Then the field "Password" shows what is typed
+    When I click the button "Hide password"
+    Then the field "Password" hides what is typed
+
+  Scenario: Sending the form hides the password again
+    Given the PasswordField with:
+      """
+      { "props": { "id": "password", "label": "Password", "value": "" } }
+      """
+    When I click the button "Show password"
+    And the form around it is sent
+    Then the field "Password" hides what is typed
+    And there is a button named "Show password"
 ```
 
 ## Relations

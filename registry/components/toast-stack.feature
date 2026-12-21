@@ -5,7 +5,7 @@ Feature: ToastStack
   Scenario: At most three show, the fourth waits
     Given the ToastStack with:
       """
-      { "props": { "duration": 300, "toasts": [ { "id": "a", "message": "First" }, { "id": "b", "message": "Second" },
+      { "props": { "duration": 5000, "toasts": [ { "id": "a", "message": "First" }, { "id": "b", "message": "Second" },
                    { "id": "c", "message": "Third" }, { "id": "d", "message": "Fourth" } ] } }
       """
     Then the toast "Third" is shown
@@ -21,3 +21,13 @@ Feature: ToastStack
     Then "expire" is reported 1 time
     And the toast "Second" is shown
     And the toast "First" is gone
+
+  Scenario: Resting the pointer on a toast keeps it
+    Given the ToastStack with:
+      """
+      { "props": { "duration": 300, "toasts": [ { "id": "a", "message": "First" } ] } }
+      """
+    When I hover the toast
+    And I wait 450 ms
+    Then "expire" is not reported
+    And the toast "First" is shown

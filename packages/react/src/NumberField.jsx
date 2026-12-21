@@ -12,7 +12,7 @@ import { cx } from "./cx.js";
 export function NumberField({ id, label, hint, error, value, min, max, step = 1, unit, width = "s",
   decreaseLabel = "Decrease {label}", increaseLabel = "Increase {label}", onChange, className, ...rest }) {
   const [said, setSaid] = useState("");
-  const limits = { min, max, locked: rest.disabled || rest.readOnly };
+  const limits = { min, max, locked: rest.disabled || rest.readOnly || rest.readonly };
   const described = [unit && `${id}-unit`, hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(" ") || undefined;
   const press = direction => {
     if (atLimit(value, direction, limits)) return;

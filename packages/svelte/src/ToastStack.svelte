@@ -17,6 +17,6 @@
   }
 </script>
 
-<div {...rest} class={["jn-toast", "jn-toast--plain", "jn-toasts", className]} role="status" data-duration={duration} data-max={max}>
+<div {...rest} class={["jn-toast", "jn-toast--plain", "jn-toasts", className]} role="status" aria-atomic="false" aria-relevant="additions" data-duration={duration} data-max={max}>
   {#each toasts as t, i (t.id)}<div class="jn-toast__box" data-id={t.id} hidden={i >= max} use:countdown={{ id: t.id, shown: i < max }}><p class="jn-toast__message">{t.message}</p></div>{/each}
 </div>

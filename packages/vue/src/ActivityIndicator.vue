@@ -9,8 +9,8 @@ const props = defineProps({
   label: { type: String, default: undefined },
   names: { type: Object, default: undefined },
 });
-const shown = computed(() => props.label !== undefined);
-const name = computed(() => props.label ?? { ...ACTIVITY_NAMES, ...props.names }[props.state] ?? ACTIVITY_NAMES.neutral);
+const shown = computed(() => props.label != null && props.label !== "");
+const name = computed(() => shown.value ? props.label : { ...ACTIVITY_NAMES, ...props.names }[props.state] ?? ACTIVITY_NAMES.neutral);
 </script>
 
 <template>

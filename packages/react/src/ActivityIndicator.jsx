@@ -10,8 +10,8 @@ export { ACTIVITY_NAMES };
  * nothing itself: say a change once with StatusMessage, and set aria-busy on the region that is working.
  */
 export function ActivityIndicator({ state = "neutral", label, names, className, ...rest }) {
-  const name = label ?? { ...ACTIVITY_NAMES, ...names }[state] ?? ACTIVITY_NAMES.neutral;
-  const shown = label !== undefined;
+  const shown = label != null && label !== "";
+  const name = shown ? label : { ...ACTIVITY_NAMES, ...names }[state] ?? ACTIVITY_NAMES.neutral;
   return (
     <span {...rest} className={cx("jn-activity", `jn-activity--${state}`, className)}
       role={shown ? undefined : "img"} aria-label={shown ? undefined : name}>

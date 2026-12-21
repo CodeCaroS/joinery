@@ -35,7 +35,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<div class="jn-field"><label class="jn-field__label" for="email">Email</label><input type="email" id="email" class="jn-field__control" aria-describedby="email-error" aria-invalid="true"><p class="jn-field__error" id="email-error">Enter an address with an @.</p></div>
+<div class="jn-field"><label class="jn-field__label" for="email">Email</label><input type="email" id="email" class="jn-field__control" aria-describedby="email-error" aria-invalid="true"/><p class="jn-field__error" id="email-error">Enter an address with an @.</p></div>
 ```
 
 ### One-time code
@@ -45,7 +45,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<div class="jn-field"><label class="jn-field__label" for="otp">Code from the SMS</label><input autocomplete="one-time-code" inputmode="numeric" id="otp" class="jn-field__control"></div>
+<div class="jn-field"><label class="jn-field__label" for="otp">Code from the SMS</label><input autocomplete="one-time-code" inputmode="numeric" id="otp" class="jn-field__control"/></div>
 ```
 
 ### Date with a range
@@ -241,6 +241,22 @@ Feature: TextField
     Then the app's "value" is ""
     And the searchbox "Search" is focused
     And there is no button named "Clear Search"
+
+  Scenario: The clear button appears once there is text
+    Given the TextField with:
+      """
+      { "props": { "id": "q", "label": "Search", "type": "search", "suffix": "in all notes", "clearLabel": "Clear {label}", "value": "" } }
+      """
+    Then there is no button named "Clear Search"
+    When I type "lamp" into the searchbox "Search"
+    Then there is a button named "Clear Search"
+
+  Scenario: A read-only field has no clear button
+    Given the TextField with:
+      """
+      { "props": { "id": "q", "label": "Search", "clearLabel": "Clear {label}", "value": "chairs", "readonly": true } }
+      """
+    Then there is no button named "Clear Search"
 ```
 
 ## Relations

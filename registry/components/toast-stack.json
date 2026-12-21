@@ -50,14 +50,15 @@
   "events": [
     {
       "name": "expire",
-      "description": "A toast's time is up; carries its id. Take it out of toasts. React: onExpire, Vue: expire, Svelte: onexpire, vanilla: joinery:expire (enhance.js removes it itself)."
+      "description": "A toast's time is up; carries its id. Take it out of toasts. React: onExpire, Vue: expire, Svelte: onexpire, vanilla: joinery:expire (enhance.js removes it itself). In the frameworks the toast stays until the app takes it out of toasts."
     }
   ],
   "states": [],
   "a11y": [
-    "One live region for all toasts: each is announced once, when it appears, without moving focus.",
+    "One live region for all toasts, with aria-atomic=false and aria-relevant=additions: each toast is announced once, when it appears, and the others are not read again.",
     "Each countdown stops while the pointer rests on its toast, while focus is in it and while the page is hidden.",
-    "Waiting toasts are hidden, so they are not read before they show."
+    "Waiting toasts are hidden, so they are not read before they show.",
+    "Toasts already in the page when it loads are not announced, since live regions only speak changes: add them after load."
   ],
   "rules": [
     {
@@ -104,7 +105,7 @@
           }
         ]
       },
-      "html": "<div class=\"jn-toast jn-toast--plain jn-toasts\" role=\"status\" data-duration=\"4000\" data-max=\"3\"><div class=\"jn-toast__box\" data-id=\"1\"><p class=\"jn-toast__message\">Saved</p></div><div class=\"jn-toast__box\" data-id=\"2\"><p class=\"jn-toast__message\">Copied</p></div></div>"
+      "html": "<div class=\"jn-toast jn-toast--plain jn-toasts\" role=\"status\" aria-atomic=\"false\" aria-relevant=\"additions\" data-duration=\"4000\" data-max=\"3\"><div class=\"jn-toast__box\" data-id=\"1\"><p class=\"jn-toast__message\">Saved</p></div><div class=\"jn-toast__box\" data-id=\"2\"><p class=\"jn-toast__message\">Copied</p></div></div>"
     },
     {
       "name": "Four, one waiting",
@@ -128,7 +129,7 @@
           }
         ]
       },
-      "html": "<div class=\"jn-toast jn-toast--plain jn-toasts\" role=\"status\" data-duration=\"4000\" data-max=\"3\"><div class=\"jn-toast__box\" data-id=\"a\"><p class=\"jn-toast__message\">Moved to archive</p></div><div class=\"jn-toast__box\" data-id=\"b\"><p class=\"jn-toast__message\">Moved to archive</p></div><div class=\"jn-toast__box\" data-id=\"c\"><p class=\"jn-toast__message\">Moved to archive</p></div><div class=\"jn-toast__box\" data-id=\"d\" hidden=\"\"><p class=\"jn-toast__message\">Moved to archive</p></div></div>"
+      "html": "<div class=\"jn-toast jn-toast--plain jn-toasts\" role=\"status\" aria-atomic=\"false\" aria-relevant=\"additions\" data-duration=\"4000\" data-max=\"3\"><div class=\"jn-toast__box\" data-id=\"a\"><p class=\"jn-toast__message\">Moved to archive</p></div><div class=\"jn-toast__box\" data-id=\"b\"><p class=\"jn-toast__message\">Moved to archive</p></div><div class=\"jn-toast__box\" data-id=\"c\"><p class=\"jn-toast__message\">Moved to archive</p></div><div class=\"jn-toast__box\" data-id=\"d\" hidden=\"\"><p class=\"jn-toast__message\">Moved to archive</p></div></div>"
     }
   ]
 }

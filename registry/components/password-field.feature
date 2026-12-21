@@ -21,3 +21,24 @@ Feature: PasswordField
       """
     Then the button "Show password" has "aria-controls" set to "new-password"
     And the button "Show password" is at least 44 px high
+
+  Scenario: Show turns the dots into text and back
+    Given the PasswordField with:
+      """
+      { "props": { "id": "password", "label": "Password", "value": "" } }
+      """
+    Then the field "Password" hides what is typed
+    When I click the button "Show password"
+    Then the field "Password" shows what is typed
+    When I click the button "Hide password"
+    Then the field "Password" hides what is typed
+
+  Scenario: Sending the form hides the password again
+    Given the PasswordField with:
+      """
+      { "props": { "id": "password", "label": "Password", "value": "" } }
+      """
+    When I click the button "Show password"
+    And the form around it is sent
+    Then the field "Password" hides what is typed
+    And there is a button named "Show password"

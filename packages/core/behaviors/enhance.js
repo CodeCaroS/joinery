@@ -190,7 +190,7 @@ const ENHANCERS = {
   ".jn-field__clear": (el, c) => {
     const input = el.closest(".jn-field__group")?.querySelector(".jn-field__control");
     if (!input) return;
-    const sync = () => { el.hidden = !input.value; };
+    const sync = () => { el.hidden = !input.value || input.disabled || input.readOnly; };
     sync();
     on(input, "input", sync, c);
     on(el, "click", () => clearInput(input), c);
@@ -204,13 +204,15 @@ const ENHANCERS = {
     const t = { ...PASSWORD_TEXTS, ...JSON.parse(el.dataset.texts || "{}") };
     const show = visible => {
       input.type = visible ? "text" : "password";
-      toggle.firstElementChild.textContent = visible ? t.hide : t.show;
+      const [now, other] = toggle.children;
+      if (now) now.textContent = visible ? t.hide : t.show;
+      if (other) other.textContent = visible ? t.show : t.hide;
       toggle.setAttribute("aria-label", visible ? t.hideName : t.showName);
       if (status) status.textContent = visible ? t.shown : t.hidden;
       emit(el, "toggle", visible);
     };
     on(toggle, "click", () => show(input.type === "password"), c);
-    if (input.form) on(input.form, "submit", () => { if (input.type === "text") show(false); }, c);
+    on(document, "submit", event => { if (input.type === "text" && event.target.contains(input)) show(false); }, c, true);
   },
   ".jn-avatar__img": (el, c) => {
     if (imageFailed(el)) el.hidden = true;
@@ -480,7 +482,9 @@ const ENHANCERS = {
 
   // UndoToast, and Toast (jn-toast--plain): the same box without Undo.
   // Toast stack: one countdown per shown toast; when it ends the toast goes, the next waiting one shows and
-  // joinery:expire carries the id. set("toasts", [{ id, message }]) adds the ones not there yet.
+  // joinery:expire carries the id. set("toasts", [{ id, message }]) makes the stack match the list: new ones
+  // are added (waiting until there is room), ones no longer listed go. Unlike the frameworks, where the app
+  // takes an expired toast out of its list, the server page has no app list, so the stack removes it itself.
   ".jn-toasts": (el, c) => {
     const duration = num(el.dataset.duration, 4000), max = num(el.dataset.max, 3);
     const running = new Map();
@@ -499,6 +503,11 @@ const ENHANCERS = {
       get: key => (key === "toasts" ? boxes().map(b => ({ id: b.dataset.id, message: b.textContent })) : undefined),
       set: (key, value) => {
         if (key !== "toasts") return;
+        const wanted = new Set((value ?? []).map(t => String(t.id)));
+        for (const box of boxes()) {
+          if (wanted.has(box.dataset.id)) continue;
+          running.get(box)?.stop(); running.delete(box); box.remove();
+        }
         const have = new Set(boxes().map(b => b.dataset.id));
         for (const t of value ?? []) {
           if (have.has(String(t.id))) continue;

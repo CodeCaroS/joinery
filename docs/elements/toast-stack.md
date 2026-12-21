@@ -25,7 +25,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<div class="jn-toast jn-toast--plain jn-toasts" role="status" data-duration="4000" data-max="3"><div class="jn-toast__box" data-id="1"><p class="jn-toast__message">Saved</p></div><div class="jn-toast__box" data-id="2"><p class="jn-toast__message">Copied</p></div></div>
+<div class="jn-toast jn-toast--plain jn-toasts" role="status" aria-atomic="false" aria-relevant="additions" data-duration="4000" data-max="3"><div class="jn-toast__box" data-id="1"><p class="jn-toast__message">Saved</p></div><div class="jn-toast__box" data-id="2"><p class="jn-toast__message">Copied</p></div></div>
 ```
 
 ### Four, one waiting
@@ -35,7 +35,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<div class="jn-toast jn-toast--plain jn-toasts" role="status" data-duration="4000" data-max="3"><div class="jn-toast__box" data-id="a"><p class="jn-toast__message">Moved to archive</p></div><div class="jn-toast__box" data-id="b"><p class="jn-toast__message">Moved to archive</p></div><div class="jn-toast__box" data-id="c"><p class="jn-toast__message">Moved to archive</p></div><div class="jn-toast__box" data-id="d" hidden=""><p class="jn-toast__message">Moved to archive</p></div></div>
+<div class="jn-toast jn-toast--plain jn-toasts" role="status" aria-atomic="false" aria-relevant="additions" data-duration="4000" data-max="3"><div class="jn-toast__box" data-id="a"><p class="jn-toast__message">Moved to archive</p></div><div class="jn-toast__box" data-id="b"><p class="jn-toast__message">Moved to archive</p></div><div class="jn-toast__box" data-id="c"><p class="jn-toast__message">Moved to archive</p></div><div class="jn-toast__box" data-id="d" hidden=""><p class="jn-toast__message">Moved to archive</p></div></div>
 ```
 
 ## Import
@@ -62,7 +62,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 ## Events
 
-- **expire**: A toast's time is up; carries its id. Take it out of toasts. React: onExpire, Vue: expire, Svelte: onexpire, vanilla: joinery:expire (enhance.js removes it itself).
+- **expire**: A toast's time is up; carries its id. Take it out of toasts. React: onExpire, Vue: expire, Svelte: onexpire, vanilla: joinery:expire (enhance.js removes it itself). In the frameworks the toast stays until the app takes it out of toasts.
 
 ## State
 
@@ -70,9 +70,10 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 ## Accessibility
 
-- One live region for all toasts: each is announced once, when it appears, without moving focus.
+- One live region for all toasts, with aria-atomic=false and aria-relevant=additions: each toast is announced once, when it appears, and the others are not read again.
 - Each countdown stops while the pointer rests on its toast, while focus is in it and while the page is hidden.
 - Waiting toasts are hidden, so they are not read before they show.
+- Toasts already in the page when it loads are not announced, since live regions only speak changes: add them after load.
 
 What a screen reader announces for each example: [screen-reader/toast-stack.md](../screen-reader/toast-stack.md).
 
@@ -94,7 +95,7 @@ Feature: ToastStack
   Scenario: At most three show, the fourth waits
     Given the ToastStack with:
       """
-      { "props": { "duration": 300, "toasts": [ { "id": "a", "message": "First" }, { "id": "b", "message": "Second" },
+      { "props": { "duration": 5000, "toasts": [ { "id": "a", "message": "First" }, { "id": "b", "message": "Second" },
                    { "id": "c", "message": "Third" }, { "id": "d", "message": "Fourth" } ] } }
       """
     Then the toast "Third" is shown
@@ -110,6 +111,16 @@ Feature: ToastStack
     Then "expire" is reported 1 time
     And the toast "Second" is shown
     And the toast "First" is gone
+
+  Scenario: Resting the pointer on a toast keeps it
+    Given the ToastStack with:
+      """
+      { "props": { "duration": 300, "toasts": [ { "id": "a", "message": "First" } ] } }
+      """
+    When I hover the toast
+    And I wait 450 ms
+    Then "expire" is not reported
+    And the toast "First" is shown
 ```
 
 ## Relations

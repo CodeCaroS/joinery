@@ -19,7 +19,7 @@ const vCountdown = { mounted: sync, updated: sync, beforeUnmount: el => el._coun
 </script>
 
 <template>
-  <div class="jn-toast jn-toast--plain jn-toasts" role="status" :data-duration="duration" :data-max="max">
+  <div class="jn-toast jn-toast--plain jn-toasts" role="status" aria-atomic="false" aria-relevant="additions" :data-duration="duration" :data-max="max">
     <div v-for="(t, i) in toasts" :key="t.id" v-countdown="{ id: t.id, shown: i < max }" class="jn-toast__box" :data-id="t.id" :hidden="i >= max">
       <p class="jn-toast__message">{{ t.message }}</p>
     </div>

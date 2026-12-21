@@ -17,13 +17,17 @@ export function PasswordField({ id, label, hint, error, autocomplete = "current-
   const [said, setSaid] = useState("");
   const input = useRef(null);
   const show = next => { setVisible(next); setSaid(next ? t.shown : t.hidden); onToggle?.(next); };
+  // Sending the form hides the password again. Listening on the document finds the form whenever the field
+  // is put into one, and needs no form at mount.
+  const visibleRef = useRef(visible);
+  visibleRef.current = visible;
+  const hideRef = useRef(null);
+  hideRef.current = () => show(false);
   useEffect(() => {
-    const form = input.current?.form;
-    if (!form) return;
-    const hide = () => { if (input.current?.type === "text") show(false); };
-    form.addEventListener("submit", hide);
-    return () => form.removeEventListener("submit", hide);
-  });
+    const hide = event => { if (visibleRef.current && event.target.contains(input.current)) hideRef.current(); };
+    document.addEventListener("submit", hide, true);
+    return () => document.removeEventListener("submit", hide, true);
+  }, []);
   const described = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(" ") || undefined;
   return (
     <div className={cx("jn-field", "jn-password", width !== "full" && `jn-field--${width}`, className)}
@@ -35,7 +39,7 @@ export function PasswordField({ id, label, hint, error, autocomplete = "current-
           aria-describedby={described} aria-invalid={error ? "true" : undefined} />
         <button type="button" className="jn-field__action jn-password__toggle" aria-controls={id}
           aria-label={visible ? t.hideName : t.showName} onClick={() => show(!visible)}>
-          <span>{visible ? t.hide : t.show}</span>
+          <span>{visible ? t.hide : t.show}</span><span aria-hidden="true">{visible ? t.show : t.hide}</span>
         </button>
       </div>
       <span className="jn-sr" role="status">{said}</span>

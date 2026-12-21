@@ -26,7 +26,7 @@ function Item({ toast, shown, duration, onExpire }) {
  */
 export function ToastStack({ toasts = [], max = 3, duration = 4000, onExpire, className, ...rest }) {
   return (
-    <div {...rest} className={cx("jn-toast", "jn-toast--plain", "jn-toasts", className)} role="status"
+    <div {...rest} className={cx("jn-toast", "jn-toast--plain", "jn-toasts", className)} role="status" aria-atomic="false" aria-relevant="additions"
       data-duration={duration} data-max={max}>
       {toasts.map((t, i) => <Item key={t.id} toast={t} shown={i < max} duration={duration} onExpire={onExpire} />)}
     </div>

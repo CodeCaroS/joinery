@@ -26,6 +26,8 @@ const affixed = computed(() => !props.multiline && Boolean(props.prefix || props
 const input = ref(null);
 const typed = ref(null);
 const filled = computed(() => Boolean(props.modelValue !== undefined ? props.modelValue : typed.value ?? attrs.value));
+const set = v => v !== undefined && v !== false;
+const locked = computed(() => set(attrs.disabled) || set(attrs.readonly));
 function onInput(event) { typed.value = event.target.value; emit("update:modelValue", event.target.value); }
 const described = computed(() =>
   [affixed.value && props.prefix && `${props.id}-prefix`, affixed.value && props.suffix && `${props.id}-suffix`,
@@ -49,7 +51,7 @@ const described = computed(() =>
       />
       <span v-if="suffix" class="jn-field__affix" :id="`${id}-suffix`">{{ suffix }}</span>
       <button v-if="clearLabel" type="button" class="jn-field__clear" :aria-controls="id" :aria-label="fieldActionName(clearLabel, label)"
-        :hidden="!filled" @click="clearInput(input)"><span aria-hidden="true">×</span></button>
+        :hidden="!filled || locked" @click="clearInput(input)"><span aria-hidden="true">×</span></button>
     </div>
     <component v-else
       :is="multiline ? 'textarea' : 'input'"

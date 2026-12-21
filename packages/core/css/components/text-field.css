@@ -66,6 +66,8 @@ textarea.jn-field__control { min-height: calc(var(--jn-size-target) * 2.2); resi
 }
 .jn-field__clear { font-size: var(--jn-text-l); line-height: 1; padding: 0; }
 .jn-field__clear:hover, .jn-field__action:hover { background: var(--jn-color-soft); }
-.jn-field__group > .jn-field__control:has(+ [hidden]:last-child) {
+.jn-field__group > :has(+ [hidden]:last-child) {
   border-start-end-radius: var(--jn-radius-m); border-end-end-radius: var(--jn-radius-m);
 }
+/* A search input with our clear button drops the browser's own, smaller one, so there is one × only. */
+.jn-field__group:has(.jn-field__clear) .jn-field__control::-webkit-search-cancel-button { appearance: none; }

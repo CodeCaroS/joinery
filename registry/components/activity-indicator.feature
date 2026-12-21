@@ -22,3 +22,10 @@ Feature: ActivityIndicator
       """
     Then there is no img named "Transcribed"
     And the text "Transcribed" is shown
+
+  Scenario: An empty label still leaves the glyph named
+    Given the ActivityIndicator with:
+      """
+      { "props": { "state": "ok", "label": "" } }
+      """
+    Then there is an img named "Done"

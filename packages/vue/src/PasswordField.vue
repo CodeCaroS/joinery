@@ -25,10 +25,10 @@ const said = ref("");
 const input = ref(null);
 const described = computed(() => [props.hint && `${props.id}-hint`, props.error && `${props.id}-error`].filter(Boolean).join(" ") || undefined);
 function show(next) { visible.value = next; said.value = next ? t.value.shown : t.value.hidden; emit("toggle", next); }
-const hide = () => { if (visible.value) show(false); };
-let form = null;
-onMounted(() => { form = input.value?.form; form?.addEventListener("submit", hide); });
-onBeforeUnmount(() => form?.removeEventListener("submit", hide));
+// Sending the form hides the password again; the document finds the form whenever the field is put into one.
+const hide = event => { if (visible.value && event.target.contains(input.value)) show(false); };
+onMounted(() => document.addEventListener("submit", hide, true));
+onBeforeUnmount(() => document.removeEventListener("submit", hide, true));
 </script>
 
 <template>
@@ -42,7 +42,7 @@ onBeforeUnmount(() => form?.removeEventListener("submit", hide));
         @input="emit('update:modelValue', $event.target.value)" />
       <button type="button" class="jn-field__action jn-password__toggle" :aria-controls="id"
         :aria-label="visible ? t.hideName : t.showName" @click="show(!visible)">
-        <span>{{ visible ? t.hide : t.show }}</span>
+        <span>{{ visible ? t.hide : t.show }}</span><span aria-hidden="true">{{ visible ? t.show : t.hide }}</span>
       </button>
     </div>
     <span class="jn-sr" role="status">{{ said }}</span>
