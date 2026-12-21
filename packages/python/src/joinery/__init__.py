@@ -22,13 +22,17 @@ from jinja2 import ChoiceLoader, Environment, PackageLoader, select_autoescape
 
 from . import helpers
 
-__all__ = ["TEMPLATES", "STATIC", "GLOBALS", "THEMES", "environment", "loader", "setup"]
+__all__ = ["TEMPLATES", "STATIC", "GLOBALS", "THEMES", "ICONS", "ICON_CREDIT", "environment", "loader", "setup"]
 
 TEMPLATES = Path(__file__).parent / "templates"
 STATIC = Path(__file__).parent / "static"
 # The built-in themes, [{"value", "label"}], the first is the default; written by npm run build
 # from tokens/themes/. ThemeSwitch offers them unless you pass your own list.
 THEMES = json.loads((Path(__file__).parent / "themes.json").read_text(encoding="utf-8"))
+# The recommended icons, {name: [path data]}, and the credit their license (CC BY 4.0) asks for;
+# written by npm run icons. The Icon macro draws them.
+_ICONS = json.loads((Path(__file__).parent / "icons.json").read_text(encoding="utf-8"))
+ICONS, ICON_CREDIT = _ICONS["icons"], _ICONS["credit"]
 
 GLOBALS = {
     "jn_attrs": helpers.attrs,
@@ -51,6 +55,7 @@ GLOBALS = {
     "jn_more_text": helpers.more_text,
     "jn_json": helpers.json_compact,
     "jn_themes": THEMES,
+    "jn_icons": ICONS,
 }
 
 

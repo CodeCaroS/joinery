@@ -372,6 +372,8 @@ export const steps = [
     expect(badge.classList.contains("jn-badge--dot")).toBe(true);
     expect(badge.textContent).toBe(spoken);
   }],
+  [/^the icon is hidden from screen readers$/, async w => { expect(w.mounted.target.querySelector("svg.jn-icon")?.getAttribute("aria-hidden")).toBe("true"); }],
+  [/^the icon is not drawn$/, async w => { expect(w.mounted.target.querySelector("svg")).toBe(null); }],
   [/^there is no badge$/, async w => { expect(w.mounted.target.querySelector(".jn-badge")).toBe(null); }],
   [/^the clipboard holds "(.*)"$/, async (w, text) => { await expect.poll(() => w.clipboard).toBe(text); }],
   [/^the last status reads "(.*)"$/, async (w, text) => {

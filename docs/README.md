@@ -59,6 +59,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [FilterBar](elements/filter-bar.md) | Search, filters and sort above a list, with one politely announced line for the result count. Optionally sticky. |
 | [FilterChips](elements/filter-chips.md) | Toggle buttons that narrow a list, one per option, with an optional count. Square-cornered, and a pressed chip carries a check mark. |
 | [HoldButton](elements/hold-button.md) | A danger button that only fires after being held. The fill shows how long is left; letting go early cancels. |
+| [Icon](elements/icon.md) | One of 38 recommended icons (Solar, Linear style), drawn with the text color, sized in em and stroked like the text beside it. Decoration next to words, a named image when it stands alone. |
 | [ListGroup](elements/list-group.md) | A heading with the number of items, the rows under it, and a link to all of them when only some are shown. |
 | [ListRow](elements/list-row.md) | One item of a queue-like list: its state as a word, the title, where it comes from, progress while it runs, an error and a hint, and its actions. |
 | [ListSummary](elements/list-summary.md) | One line of counts for a whole list, with an optional note such as the time left. |
@@ -352,3 +353,5 @@ Kinds: **standard** and **docs** are primary sources; **article** is a practitio
 | apple-heif | docs | [Apple Support: Using HEIF or HEVC media on Apple devices](https://support.apple.com/en-us/116944) |
 | w3c-css-scroll-snap | standard | [W3C CSS Scroll Snap Module Level 1](https://www.w3.org/TR/css-scroll-snap-1/) |
 | govuk-button | docs | [GOV.UK Design System: Button (write button text in sentence case, describing the action it performs)](https://design-system.service.gov.uk/components/button/) |
+| solar-icons | docs | [Solar icon set by 480 Design, Linear style (CC BY 4.0; the data comes from the @iconify-json/solar package)](https://github.com/480-Design/Solar-Icon-Set) |
+| cc-by-4 | standard | [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) |

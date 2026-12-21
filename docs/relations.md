@@ -55,6 +55,7 @@ flowchart LR
     filter_bar[FilterBar]
     filter_chips[FilterChips]
     hold_button[HoldButton]
+    icon[Icon]
     list_group[ListGroup]
     list_row[ListRow]
     list_summary[ListSummary]
@@ -186,6 +187,8 @@ flowchart LR
   hold_button -- extends --> button
   hold_button -- implements --> hold_to_confirm
   hold_button -- alternative-to --> dialog
+  icon -- pairs-with --> button
+  icon -- pairs-with --> nav_rail
   list_group -- contains --> list_row
   list_group -- pairs-with --> list_summary
   list_group -- alternative-to --> load_more
@@ -676,6 +679,8 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [HoldButton](elements/hold-button.md) | extends | [Button](elements/button.md) | Uses the danger variant of Button and adds the hold behavior. |
 | [HoldButton](elements/hold-button.md) | implements | [Hold to confirm](elements/hold-to-confirm.md) |  |
 | [HoldButton](elements/hold-button.md) | alternative-to | [Dialog](elements/dialog.md) | A confirmation dialog interrupts everyone who triggers the action; holding only asks for a deliberate gesture. Use the dialog when the user must read something before deciding. |
+| [Icon](elements/icon.md) | pairs-with | [Button](elements/button.md) | An icon beside the label, or alone in an icon-only button that carries the name. |
+| [Icon](elements/icon.md) | pairs-with | [NavRail](elements/nav-rail.md) | Destination icons, bold on the current item. |
 | [ListGroup](elements/list-group.md) | contains | [ListRow](elements/list-row.md) | The rows of the group. |
 | [ListGroup](elements/list-group.md) | pairs-with | [ListSummary](elements/list-summary.md) | The summary above all groups, the counts per group in the headings. |
 | [ListGroup](elements/list-group.md) | alternative-to | [LoadMore](elements/load-more.md) | LoadMore extends the list in place, the link leads to a page with all of it. |
@@ -798,6 +803,7 @@ Which component uses which foundation, and through how many tokens.
 | [FilterBar](elements/filter-bar.md) |  |  | 2 |  |  |  |  |  |  |  |  |  |  | 3 |  | 1 |
 | [FilterChips](elements/filter-chips.md) |  |  | 5 |  |  |  |  |  |  | 4 | 2 |  | 5 | 3 |  | 4 |
 | [HoldButton](elements/hold-button.md) |  |  | 4 |  |  |  |  |  |  | 5 | 1 |  | 5 | 3 |  | 3 |
+| [Icon](elements/icon.md) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | [ListGroup](elements/list-group.md) |  |  | 2 |  |  |  |  |  |  |  |  |  | 1 | 3 |  | 2 |
 | [ListRow](elements/list-row.md) |  |  | 3 |  |  |  |  |  |  |  |  |  |  | 3 |  | 2 |
 | [ListSummary](elements/list-summary.md) |  |  | 2 |  |  |  |  |  |  |  |  |  |  | 2 |  | 2 |

@@ -90,9 +90,9 @@ Icons sit in the line of text: size in em, stroke width matched to the weight of
 
 | Token | Value | Used by | Description |
 |---|---|---|---|
-| `--jn-icon-size` | `1.25em` | [Icons](elements/icons.md), [ActivityIndicator](elements/activity-indicator.md), [BottomBar](elements/bottom-bar.md), [NavRail](elements/nav-rail.md) |  |
-| `--jn-icon-stroke` | `1.5px` | [Icons](elements/icons.md) | Next to regular text. |
-| `--jn-icon-stroke-bold` | `2px` | [Icons](elements/icons.md), [ActivityIndicator](elements/activity-indicator.md) | Next to bold text and on the current item. |
+| `--jn-icon-size` | `1.25em` | [Icons](elements/icons.md), [ActivityIndicator](elements/activity-indicator.md), [BottomBar](elements/bottom-bar.md), [Icon](elements/icon.md), [NavRail](elements/nav-rail.md) |  |
+| `--jn-icon-stroke` | `1.5px` | [Icons](elements/icons.md), [Icon](elements/icon.md) | Next to regular text. |
+| `--jn-icon-stroke-bold` | `2px` | [Icons](elements/icons.md), [ActivityIndicator](elements/activity-indicator.md), [Icon](elements/icon.md) | Next to bold text and on the current item. |
 
 ## size
 

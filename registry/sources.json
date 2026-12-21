@@ -1138,5 +1138,15 @@
     "kind": "docs",
     "title": "GOV.UK Design System: Button (write button text in sentence case, describing the action it performs)",
     "url": "https://design-system.service.gov.uk/components/button/"
+  },
+  "solar-icons": {
+    "kind": "docs",
+    "title": "Solar icon set by 480 Design, Linear style (CC BY 4.0; the data comes from the @iconify-json/solar package)",
+    "url": "https://github.com/480-Design/Solar-Icon-Set"
+  },
+  "cc-by-4": {
+    "kind": "standard",
+    "title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
   }
 }

@@ -238,6 +238,10 @@ def profile(request: Request):
 
 Copy `app.css` from the React quickstart to `static/app.css`, run `.venv/bin/uvicorn app:app`, and open http://127.0.0.1:8000. `auto.js` wires every component on the page; the inline module script listens to the `joinery:<event>` events. Under a strict Content Security Policy, move that script to a file.
 
+## Icons
+
+`Icon` draws one of 38 recommended icons (`<Icon name="search" label="Search" />`, `{{ Icon("copy") }}` in Jinja); the list is on the [Icon page](docs/elements/icon.md). They come from Solar by 480 Design, Linear style, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): if your product shows them, credit "Icons: Solar by 480 Design, CC BY 4.0" somewhere people can find it, such as an about or licenses page. The text is exported as `ICON_CREDIT` (`@codecaros/joinery-core/behaviors/icon-paths.js`, `joinery.ICON_CREDIT` in Python). Other icons work too: any stroked 24px `svg` with the class `jn-icon` gets the same size and stroke.
+
 ## Compatibility
 
 | Tool | Supported | Tested in CI |
