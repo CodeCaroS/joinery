@@ -63,6 +63,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [Mark](elements/mark.md) | The highlighter. Marks the one thing on a screen a reader must not miss. |
 | [Menu](elements/menu.md) | A button that opens a list of actions (APG menu button) with groups, separators, shortcuts and destructive items; the same list as a context menu on a right click or a long press. |
 | [NavRail](elements/nav-rail.md) | A narrow vertical column of three to seven top-level destinations, each with a visible label. |
+| [NumberField](elements/number-field.md) | A labelled number input between − and + buttons, with min, max, step and an optional unit in the frame. |
 | [Pagination](elements/pagination.md) | Previous, numbered pages with gaps, next. Links when pages have URLs, buttons otherwise. |
 | [Popover](elements/popover.md) | A button and a non-modal layer on the native Popover API. The page stays usable; Escape or a click beside it closes it. |
 | [ProgressLine](elements/progress-line.md) | A thin bar for progress. With a value it fills; without one it runs. |
@@ -321,7 +322,7 @@ Kinds: **standard** and **docs** are primary sources; **article** is a practitio
 | govuk-validation | docs | [GOV.UK Design System: Recover from validation errors (when to validate, keep answers, "Error:" in the title, turn off HTML5 validation)](https://design-system.service.gov.uk/patterns/validation/) |
 | govuk-error-message | docs | [GOV.UK Design System: Error message (wording, words from the label, hidden "Error:" prefix)](https://design-system.service.gov.uk/components/error-message/) |
 | css-transitions-reversing | standard | [W3C CSS Transitions Level 1: Faster reversing of interrupted transitions](https://www.w3.org/TR/css-transitions-1/#reversing) |
-| govuk-text-input | docs | [GOV.UK Design System: Text input (appropriately-sized inputs, fixed widths in characters)](https://design-system.service.gov.uk/components/text-input/) |
+| govuk-text-input | docs | [GOV.UK Design System: Text input (appropriately-sized inputs, fixed widths in characters, prefixes and suffixes, asking for numbers)](https://design-system.service.gov.uk/components/text-input/) |
 | baymard-field-width | article | [Baymard Institute: Form field usability, matching user expectations (field width as a hint to the expected input)](https://baymard.com/blog/form-field-usability-matching-user-expectations) |
 | apg-radio | standard | [WAI-ARIA Authoring Practices: Radio Group pattern (Tab to the checked radio, arrow keys move and select)](https://www.w3.org/WAI/ARIA/apg/patterns/radio/) |
 | govuk-radios | docs | [GOV.UK Design System: Radios (legend as the question, hint and error under the legend, vertical by default)](https://design-system.service.gov.uk/components/radios/) |
@@ -330,3 +331,5 @@ Kinds: **standard** and **docs** are primary sources; **article** is a practitio
 | mdn-logical-properties | docs | [MDN: CSS logical properties and values (inline and block instead of left, right, top, bottom)](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values) |
 | every-layout | article | [Every Layout (Pickering, Bell): the Stack, Cluster, Grid and Center primitives](https://every-layout.dev/layouts/) |
 | wai-images-decorative | docs | [W3C WAI Images tutorial: decorative images (empty alt when the text beside the image says the same)](https://www.w3.org/WAI/tutorials/images/decorative/) |
+| apg-spinbutton | docs | [WAI-ARIA Authoring Practices: Spinbutton pattern (arrow keys step the value, increase and decrease buttons optional)](https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/) |
+| mdn-scrollbar-gutter | docs | [MDN: scrollbar-gutter (reserve space for the scrollbar to avoid layout shifts)](https://developer.mozilla.org/en-US/docs/Web/CSS/scrollbar-gutter) |

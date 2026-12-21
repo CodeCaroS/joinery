@@ -149,6 +149,7 @@ Feature: RangeSlider
 
 ## Relations
 
+- is an alternative to [NumberField](number-field.md): RangeSlider for a rough value; a number field for the exact one, often beside it.
 - pairs with [TextField](text-field.md): Number fields next to it for exact values.
 - is an alternative to [SegmentedControl](segmented-control.md): SegmentedControl for a few fixed choices.
 - pairs with [FilterBar](filter-bar.md): As a price or duration filter.

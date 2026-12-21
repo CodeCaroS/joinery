@@ -136,7 +136,7 @@ Feature: Select
 - extends [TextField](text-field.md): Same frame, label, hint and error; a native select instead of an input.
 - is an alternative to [SegmentedControl](segmented-control.md): SegmentedControl keeps two to five options visible; Select folds more away.
 - uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-paper`, `--jn-color-ink`, `--jn-color-error`
+- uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-paper`, `--jn-color-ink`, `--jn-color-error`, `--jn-color-soft`
 - uses foundation [Motion](motion.md) via `--jn-motion-slow`, `--jn-motion-ease`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`, `--jn-radius-s`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`
@@ -172,11 +172,12 @@ Feature: Select
 | `--jn-motion-slow` | `400ms` |
 | `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
 | `--jn-radius-s` | `3px` |
+| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
 | `--jn-space-4` | `24px` |
 
 ## Sources
 
 - <a id="source-wcag-labels"></a>**wcag-labels** (standard): [WCAG 2.2 SC 3.3.2 Labels or Instructions](https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html)
 - <a id="source-mdn-select"></a>**mdn-select** (docs): [MDN: <select> element, accessibility and styling](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/select)
-- <a id="source-govuk-text-input"></a>**govuk-text-input** (docs): [GOV.UK Design System: Text input (appropriately-sized inputs, fixed widths in characters)](https://design-system.service.gov.uk/components/text-input/)
+- <a id="source-govuk-text-input"></a>**govuk-text-input** (docs): [GOV.UK Design System: Text input (appropriately-sized inputs, fixed widths in characters, prefixes and suffixes, asking for numbers)](https://design-system.service.gov.uk/components/text-input/)
 - <a id="source-baymard-field-width"></a>**baymard-field-width** (article): [Baymard Institute: Form field usability, matching user expectations (field width as a hint to the expected input)](https://baymard.com/blog/form-field-usability-matching-user-expectations)

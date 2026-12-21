@@ -31,6 +31,7 @@ import { keepFocusIn } from "./pages.js";
 import { createErrorSummary } from "./error-summary.js";
 import { tabFromKey, showTab } from "./tabs.js";
 import { imageFailed } from "./avatar.js";
+import { stepValue, atLimit, readNumber } from "./number.js";
 
 const emit = (el, name, detail) => el.dispatchEvent(new CustomEvent(`joinery:${name}`, { bubbles: true, detail }));
 const num = (value, fallback) => (value === undefined || value === "" || Number.isNaN(Number(value)) ? fallback : Number(value));
@@ -148,6 +149,35 @@ const ENHANCERS = {
   },
 
   ".jn-check__input": (el, c) => { on(el, "change", () => emit(el, "change", el.checked), c); },
+  // Number field: − and + step within min and max, the new value is said in the status; joinery:change with a
+  // number, or null when the input is empty.
+  ".jn-number": (el, c) => {
+    const input = el.querySelector(".jn-number__input");
+    const buttons = [...el.querySelectorAll(".jn-number__step")];
+    const status = el.querySelector('[role="status"]');
+    const unit = el.querySelector(".jn-field__affix")?.textContent;
+    const limits = () => ({ min: input.min, max: input.max, step: input.step });
+    const mark = () => buttons.forEach((b, i) => {
+      if (atLimit(readNumber(input), i === 0 ? -1 : 1, limits())) b.setAttribute("aria-disabled", "true");
+      else b.removeAttribute("aria-disabled");
+    });
+    on(el, "click", event => {
+      const i = buttons.indexOf(event.target.closest(".jn-number__step"));
+      if (i < 0) return;
+      const direction = i === 0 ? -1 : 1;
+      if (atLimit(readNumber(input), direction, limits())) return;
+      const next = stepValue(readNumber(input), direction, limits());
+      input.value = String(next);
+      if (status) status.textContent = unit ? `${next} ${unit}` : String(next);
+      mark();
+      emit(el, "change", next);
+    }, c);
+    on(input, "input", () => { mark(); emit(el, "change", readNumber(input)); }, c);
+    return {
+      get: key => (key === "value" ? readNumber(input) : undefined),
+      set: (key, value) => { if (key === "value") { input.value = value ?? ""; mark(); } },
+    };
+  },
   // Avatar: a picture that is missing or fails to load is hidden, so the initials under it show.
   ".jn-avatar__img": (el, c) => {
     if (imageFailed(el)) el.hidden = true;

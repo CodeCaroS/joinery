@@ -318,6 +318,12 @@
         {
           "text": "Put class=\"jn-root\" on <body> (or on the part of the page joinery owns).",
           "sources": []
+        },
+        {
+          "text": "When joinery owns the page (jn-root on <body>), the root reserves the scrollbar's room with scrollbar-gutter: stable, so content does not shift sideways when the page starts to scroll.",
+          "sources": [
+            "mdn-scrollbar-gutter"
+          ]
         }
       ],
       "file": "registry/foundations/base.json",
@@ -3687,9 +3693,9 @@
         "motion-slow",
         "motion-ease",
         "radius-s",
+        "color-soft",
         "color-edge",
         "color-raised",
-        "color-soft",
         "size-line",
         "color-accent",
         "size-target-min",
@@ -7023,6 +7029,243 @@
       ]
     },
     {
+      "id": "number-field",
+      "kind": "component",
+      "name": "NumberField",
+      "status": "stable",
+      "state": "controlled",
+      "model": "value",
+      "summary": "A labelled number input between − and + buttons, with min, max, step and an optional unit in the frame.",
+      "whenToUse": "Amounts people count up or down: quantity, guests, servings, a weight or a duration, where typing and stepping both make sense.",
+      "whenNotToUse": "Numbers that are really codes (card number, postcode, one-time code): use a TextField with inputmode=numeric. A rough value on a scale: RangeSlider.",
+      "css": [
+        "components/text-field.css",
+        "components/number-field.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-number",
+          "role": "Wrapper, a jn-field. jn-field--xs, --s (default), --m or none narrows the input."
+        },
+        {
+          "part": "jn-field__label",
+          "role": "Visible <label> for the input."
+        },
+        {
+          "part": "jn-field__group",
+          "role": "The frame: − button, input, unit, + button."
+        },
+        {
+          "part": "jn-number__step",
+          "role": "− and + buttons, named \"Decrease …\" / \"Increase …\", out of the tab order, aria-disabled at min or max."
+        },
+        {
+          "part": "jn-number__input",
+          "role": "<input type=number> (also jn-field__control). Other attributes go here."
+        },
+        {
+          "part": "jn-field__affix",
+          "role": "The unit, linked with aria-describedby."
+        },
+        {
+          "part": "jn-sr",
+          "role": "Status that says the new value after a button press."
+        },
+        {
+          "part": "jn-field__hint",
+          "role": "Help text, linked with aria-describedby."
+        },
+        {
+          "part": "jn-field__error",
+          "role": "Error text, linked with aria-describedby; the input gets aria-invalid."
+        }
+      ],
+      "attributes": "jn-number__input",
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Required. Ties label, unit, hint, error and the buttons to the input."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Visible label; also completes the buttons' names."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "description": "Optional help below the field."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "description": "Optional error. Says what to do, not only what is wrong."
+        },
+        {
+          "name": "value",
+          "type": "number | null",
+          "description": "The number; empty when not set, and null after the field is cleared. React: value + onChange, Vue: v-model, Svelte: bind:value."
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "description": "Lowest value; the − button stops here."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "description": "Highest value; the + button stops here."
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "default": "1",
+          "description": "Step of the buttons and arrow keys, counted from min (or 0)."
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "description": "Optional unit in the frame after the input (\"kg\", \"min\"), read with it as its description."
+        },
+        {
+          "name": "width",
+          "type": "\"xs\" | \"s\" | \"m\" | \"full\"",
+          "default": "\"s\"",
+          "description": "Width of the input, as in TextField."
+        },
+        {
+          "name": "decreaseLabel",
+          "type": "string",
+          "default": "\"Decrease {label}\"",
+          "description": "Name of the − button; {label} is replaced by the label."
+        },
+        {
+          "name": "increaseLabel",
+          "type": "string",
+          "default": "\"Increase {label}\"",
+          "description": "Name of the + button; {label} is replaced by the label."
+        }
+      ],
+      "events": [
+        {
+          "name": "change",
+          "description": "The value changed by typing or a button; carries the number or null. React: onChange, Vue: update:modelValue, Svelte: onchange, vanilla: joinery:change."
+        }
+      ],
+      "states": [
+        "hover",
+        "focus-visible",
+        "aria-invalid",
+        "aria-disabled"
+      ],
+      "a11y": [
+        "A native type=number input: role spinbutton, Up and Down arrows step it, the browser checks min, max and step.",
+        "The − and + buttons have names (\"Decrease Guests\") and are left out of the tab order, since the arrow keys do the same; touch and screen reader users can still press them.",
+        "After a press the new value is said in a status, because focus stays on the button.",
+        "At min or max the button is aria-disabled, so it stays findable and says why nothing happens.",
+        "The buttons are at least the minimum target size; the unit is read with the input."
+      ],
+      "rules": [
+        {
+          "text": "Use a number field for amounts that are counted or measured. Numbers that are codes keep a text input with inputmode=numeric: type=number drops leading zeros and rounds long numbers.",
+          "sources": [
+            "govuk-text-input"
+          ]
+        },
+        {
+          "text": "Arrow keys step the focused input; the − and + buttons are for pointer and touch and can stay out of the tab order.",
+          "sources": [
+            "apg-spinbutton"
+          ]
+        },
+        {
+          "text": "The − and + buttons are at least 44 by 44 CSS px, larger than the browser's own spinners.",
+          "sources": [
+            "wcag-target-aaa"
+          ]
+        },
+        {
+          "text": "A button that cannot act at min or max is marked with aria-disabled rather than disabled, so it keeps focus and stays announced.",
+          "sources": [
+            "mdn-aria-disabled"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "alternative-to",
+          "target": "range-slider",
+          "note": "RangeSlider for a rough value; a number field for the exact one, often beside it."
+        },
+        {
+          "type": "alternative-to",
+          "target": "text-field",
+          "note": "TextField with inputmode=numeric for codes and long numbers."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Guests",
+          "props": {
+            "id": "guests",
+            "label": "Guests",
+            "value": 2,
+            "min": 1,
+            "max": 12,
+            "width": "xs"
+          },
+          "html": "<div class=\"jn-field jn-number jn-field--xs\"><label class=\"jn-field__label\" for=\"guests\">Guests</label><div class=\"jn-field__group\"><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"guests\" aria-label=\"Decrease Guests\">−</button><input type=\"number\" id=\"guests\" class=\"jn-field__control jn-number__input\" inputMode=\"decimal\" min=\"1\" max=\"12\" step=\"1\" value=\"2\"/><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"guests\" aria-label=\"Increase Guests\">+</button></div><span class=\"jn-sr\" role=\"status\"></span></div>"
+        },
+        {
+          "name": "Weight with a unit and a hint",
+          "props": {
+            "id": "weight",
+            "label": "Weight",
+            "value": 2.5,
+            "min": 0,
+            "step": 0.5,
+            "unit": "kg",
+            "hint": "In steps of half a kilo."
+          },
+          "html": "<div class=\"jn-field jn-number jn-field--s\"><label class=\"jn-field__label\" for=\"weight\">Weight</label><div class=\"jn-field__group\"><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"weight\" aria-label=\"Decrease Weight\">−</button><input type=\"number\" id=\"weight\" class=\"jn-field__control jn-number__input\" inputMode=\"decimal\" min=\"0\" step=\"0.5\" aria-describedby=\"weight-unit weight-hint\" value=\"2.5\"/><span class=\"jn-field__affix\" id=\"weight-unit\">kg</span><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"weight\" aria-label=\"Increase Weight\">+</button></div><span class=\"jn-sr\" role=\"status\"></span><p class=\"jn-field__hint\" id=\"weight-hint\">In steps of half a kilo.</p></div>"
+        },
+        {
+          "name": "Empty with an error",
+          "props": {
+            "id": "minutes",
+            "label": "Duration",
+            "min": 5,
+            "max": 240,
+            "step": 5,
+            "unit": "min",
+            "error": "Enter a duration between 5 and 240 minutes."
+          },
+          "html": "<div class=\"jn-field jn-number jn-field--s\"><label class=\"jn-field__label\" for=\"minutes\">Duration</label><div class=\"jn-field__group\"><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"minutes\" aria-label=\"Decrease Duration\">−</button><input type=\"number\" id=\"minutes\" class=\"jn-field__control jn-number__input\" inputMode=\"decimal\" min=\"5\" max=\"240\" step=\"5\" aria-describedby=\"minutes-unit minutes-error\" aria-invalid=\"true\" value=\"\"/><span class=\"jn-field__affix\" id=\"minutes-unit\">min</span><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"minutes\" aria-label=\"Increase Duration\">+</button></div><span class=\"jn-sr\" role=\"status\"></span><p class=\"jn-field__error\" id=\"minutes-error\">Enter a duration between 5 and 240 minutes.</p></div>"
+        }
+      ],
+      "file": "registry/components/number-field.json",
+      "tokens": [
+        "space-1",
+        "weight-bold",
+        "size-target",
+        "space-2",
+        "space-3",
+        "text-m",
+        "color-quiet",
+        "radius-m",
+        "color-paper",
+        "color-ink",
+        "color-error",
+        "text-s",
+        "motion-slow",
+        "motion-ease",
+        "radius-s",
+        "color-soft",
+        "text-l"
+      ]
+    },
+    {
       "id": "pagination",
       "kind": "component",
       "name": "Pagination",
@@ -8125,6 +8368,7 @@
         "motion-slow",
         "motion-ease",
         "radius-s",
+        "color-soft",
         "space-4"
       ]
     },
@@ -9320,8 +9564,16 @@
           "role": "Visible <label>. Never replaced by a placeholder."
         },
         {
+          "part": "jn-field__group",
+          "role": "Only with prefix or suffix: a row that holds the affixes and the control in one frame."
+        },
+        {
           "part": "jn-field__control",
           "role": "<input> or <textarea>. Other attributes go here."
+        },
+        {
+          "part": "jn-field__affix",
+          "role": "Prefix or suffix text (€, https://, kg), linked with aria-describedby. Text, never a control."
         },
         {
           "part": "jn-field__hint",
@@ -9367,6 +9619,16 @@
           "description": "Width that hints at the expected input: xs about 5 characters (CVC, postcode), s about 10 (date, phone), m about 20 (city, name). Set in ch, never wider than the field."
         },
         {
+          "name": "prefix",
+          "type": "string",
+          "description": "Optional text in the frame before the input, such as \"€\" or \"https://\". Read with the input as its description. Not with multiline."
+        },
+        {
+          "name": "suffix",
+          "type": "string",
+          "description": "Optional text in the frame after the input, such as \"kg\" or \"%\". Read with the input as its description. Not with multiline."
+        },
+        {
           "name": "value",
           "type": "string",
           "description": "React: value + onChange, Vue: v-model, Svelte: bind:value."
@@ -9381,7 +9643,8 @@
         "Label is a real <label for>.",
         "Hint and error are read with the control via aria-describedby.",
         "Font size at least 16px.",
-        "type=\"color\" shows the native picker as a swatch exactly as high as a text field, so fields in a row line up."
+        "type=\"color\" shows the native picker as a swatch exactly as high as a text field, so fields in a row line up.",
+        "A prefix or suffix is read after the label as the input's description, so \"Price\" is heard with \"€\"."
       ],
       "rules": [
         {
@@ -9419,6 +9682,12 @@
           "sources": [
             "govuk-text-input",
             "baymard-field-width"
+          ]
+        },
+        {
+          "text": "A prefix or suffix shows a unit or symbol people already know (€, kg, https://). The label still names the field on its own; the affix is a short reminder, never the only place a unit is stated in words.",
+          "sources": [
+            "govuk-text-input"
           ]
         }
       ],
@@ -9492,6 +9761,29 @@
             "width": "m"
           },
           "html": "<div class=\"jn-field jn-field--m\"><label class=\"jn-field__label\" for=\"city\">City</label><input autocomplete=\"address-level2\" id=\"city\" class=\"jn-field__control\"/></div>"
+        },
+        {
+          "name": "Price with a currency prefix",
+          "props": {
+            "id": "price",
+            "label": "Price",
+            "inputmode": "decimal",
+            "width": "s",
+            "prefix": "€"
+          },
+          "html": "<div class=\"jn-field jn-field--s\"><label class=\"jn-field__label\" for=\"price\">Price</label><div class=\"jn-field__group\"><span class=\"jn-field__affix\" id=\"price-prefix\">€</span><input inputmode=\"decimal\" id=\"price\" class=\"jn-field__control\" aria-describedby=\"price-prefix\"/></div></div>"
+        },
+        {
+          "name": "Weight with a unit suffix",
+          "props": {
+            "id": "weight",
+            "label": "Weight",
+            "inputmode": "decimal",
+            "width": "xs",
+            "suffix": "kg",
+            "hint": "Rounded to one decimal."
+          },
+          "html": "<div class=\"jn-field jn-field--xs\"><label class=\"jn-field__label\" for=\"weight\">Weight</label><div class=\"jn-field__group\"><input inputmode=\"decimal\" id=\"weight\" class=\"jn-field__control\" aria-describedby=\"weight-suffix weight-hint\"/><span class=\"jn-field__affix\" id=\"weight-suffix\">kg</span></div><p class=\"jn-field__hint\" id=\"weight-hint\">Rounded to one decimal.</p></div>"
         }
       ],
       "file": "registry/components/text-field.json",
@@ -9510,7 +9802,8 @@
         "text-s",
         "motion-slow",
         "motion-ease",
-        "radius-s"
+        "radius-s",
+        "color-soft"
       ]
     },
     {
@@ -12932,14 +13225,14 @@
       "from": "combobox",
       "to": "color",
       "type": "uses-foundation",
-      "note": "color-quiet, color-paper, color-ink, color-error, color-edge, color-raised, color-soft, color-accent",
+      "note": "color-quiet, color-paper, color-ink, color-error, color-soft, color-edge, color-raised, color-accent",
       "declared": false
     },
     {
       "from": "color",
       "to": "combobox",
       "type": "used-by",
-      "note": "color-quiet, color-paper, color-ink, color-error, color-edge, color-raised, color-soft, color-accent",
+      "note": "color-quiet, color-paper, color-ink, color-error, color-soft, color-edge, color-raised, color-accent",
       "declared": false
     },
     {
@@ -15351,6 +15644,132 @@
       "declared": false
     },
     {
+      "from": "number-field",
+      "to": "range-slider",
+      "type": "alternative-to",
+      "note": "RangeSlider for a rough value; a number field for the exact one, often beside it.",
+      "declared": true
+    },
+    {
+      "from": "range-slider",
+      "to": "number-field",
+      "type": "alternative-to",
+      "note": "RangeSlider for a rough value; a number field for the exact one, often beside it.",
+      "declared": false
+    },
+    {
+      "from": "number-field",
+      "to": "text-field",
+      "type": "alternative-to",
+      "note": "TextField with inputmode=numeric for codes and long numbers.",
+      "declared": true
+    },
+    {
+      "from": "text-field",
+      "to": "number-field",
+      "type": "alternative-to",
+      "note": "TextField with inputmode=numeric for codes and long numbers.",
+      "declared": false
+    },
+    {
+      "from": "number-field",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "number-field",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "number-field",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-quiet, color-paper, color-ink, color-error, color-soft",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "number-field",
+      "type": "used-by",
+      "note": "color-quiet, color-paper, color-ink, color-error, color-soft",
+      "declared": false
+    },
+    {
+      "from": "number-field",
+      "to": "motion",
+      "type": "uses-foundation",
+      "note": "motion-slow, motion-ease",
+      "declared": false
+    },
+    {
+      "from": "motion",
+      "to": "number-field",
+      "type": "used-by",
+      "note": "motion-slow, motion-ease",
+      "declared": false
+    },
+    {
+      "from": "number-field",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-m, radius-s",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "number-field",
+      "type": "used-by",
+      "note": "radius-m, radius-s",
+      "declared": false
+    },
+    {
+      "from": "number-field",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-target",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "number-field",
+      "type": "used-by",
+      "note": "size-target",
+      "declared": false
+    },
+    {
+      "from": "number-field",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-1, space-2, space-3",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "number-field",
+      "type": "used-by",
+      "note": "space-1, space-2, space-3",
+      "declared": false
+    },
+    {
+      "from": "number-field",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "weight-bold, text-m, text-s, text-l",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "number-field",
+      "type": "used-by",
+      "note": "weight-bold, text-m, text-s, text-l",
+      "declared": false
+    },
+    {
       "from": "pagination",
       "to": "long-lists",
       "type": "implements",
@@ -16068,14 +16487,14 @@
       "from": "select",
       "to": "color",
       "type": "uses-foundation",
-      "note": "color-quiet, color-paper, color-ink, color-error",
+      "note": "color-quiet, color-paper, color-ink, color-error, color-soft",
       "declared": false
     },
     {
       "from": "color",
       "to": "select",
       "type": "used-by",
-      "note": "color-quiet, color-paper, color-ink, color-error",
+      "note": "color-quiet, color-paper, color-ink, color-error, color-soft",
       "declared": false
     },
     {
@@ -16950,14 +17369,14 @@
       "from": "text-field",
       "to": "color",
       "type": "uses-foundation",
-      "note": "color-quiet, color-paper, color-ink, color-error",
+      "note": "color-quiet, color-paper, color-ink, color-error, color-soft",
       "declared": false
     },
     {
       "from": "color",
       "to": "text-field",
       "type": "used-by",
-      "note": "color-quiet, color-paper, color-ink, color-error",
+      "note": "color-quiet, color-paper, color-ink, color-error, color-soft",
       "declared": false
     },
     {
@@ -19905,7 +20324,7 @@
     },
     "govuk-text-input": {
       "kind": "docs",
-      "title": "GOV.UK Design System: Text input (appropriately-sized inputs, fixed widths in characters)",
+      "title": "GOV.UK Design System: Text input (appropriately-sized inputs, fixed widths in characters, prefixes and suffixes, asking for numbers)",
       "url": "https://design-system.service.gov.uk/components/text-input/"
     },
     "baymard-field-width": {
@@ -19947,6 +20366,16 @@
       "kind": "docs",
       "title": "W3C WAI Images tutorial: decorative images (empty alt when the text beside the image says the same)",
       "url": "https://www.w3.org/WAI/tutorials/images/decorative/"
+    },
+    "apg-spinbutton": {
+      "kind": "docs",
+      "title": "WAI-ARIA Authoring Practices: Spinbutton pattern (arrow keys step the value, increase and decrease buttons optional)",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/"
+    },
+    "mdn-scrollbar-gutter": {
+      "kind": "docs",
+      "title": "MDN: scrollbar-gutter (reserve space for the scrollbar to avoid layout shifts)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/scrollbar-gutter"
     }
   }
 }

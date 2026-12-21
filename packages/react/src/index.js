@@ -53,3 +53,4 @@ export { ListSummary } from "./ListSummary.jsx";
 export { Timeline } from "./Timeline.jsx";
 export { Avatar } from "./Avatar.jsx";
 export { AvatarGroup } from "./AvatarGroup.jsx";
+export { NumberField } from "./NumberField.jsx";

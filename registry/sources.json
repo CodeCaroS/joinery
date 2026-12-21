@@ -1016,7 +1016,7 @@
   },
   "govuk-text-input": {
     "kind": "docs",
-    "title": "GOV.UK Design System: Text input (appropriately-sized inputs, fixed widths in characters)",
+    "title": "GOV.UK Design System: Text input (appropriately-sized inputs, fixed widths in characters, prefixes and suffixes, asking for numbers)",
     "url": "https://design-system.service.gov.uk/components/text-input/"
   },
   "baymard-field-width": {
@@ -1058,5 +1058,15 @@
     "kind": "docs",
     "title": "W3C WAI Images tutorial: decorative images (empty alt when the text beside the image says the same)",
     "url": "https://www.w3.org/WAI/tutorials/images/decorative/"
+  },
+  "apg-spinbutton": {
+    "kind": "docs",
+    "title": "WAI-ARIA Authoring Practices: Spinbutton pattern (arrow keys step the value, increase and decrease buttons optional)",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/"
+  },
+  "mdn-scrollbar-gutter": {
+    "kind": "docs",
+    "title": "MDN: scrollbar-gutter (reserve space for the scrollbar to avoid layout shifts)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/scrollbar-gutter"
   }
 }

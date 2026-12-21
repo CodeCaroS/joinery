@@ -21,8 +21,16 @@
       "role": "Visible <label>. Never replaced by a placeholder."
     },
     {
+      "part": "jn-field__group",
+      "role": "Only with prefix or suffix: a row that holds the affixes and the control in one frame."
+    },
+    {
       "part": "jn-field__control",
       "role": "<input> or <textarea>. Other attributes go here."
+    },
+    {
+      "part": "jn-field__affix",
+      "role": "Prefix or suffix text (€, https://, kg), linked with aria-describedby. Text, never a control."
     },
     {
       "part": "jn-field__hint",
@@ -68,6 +76,16 @@
       "description": "Width that hints at the expected input: xs about 5 characters (CVC, postcode), s about 10 (date, phone), m about 20 (city, name). Set in ch, never wider than the field."
     },
     {
+      "name": "prefix",
+      "type": "string",
+      "description": "Optional text in the frame before the input, such as \"€\" or \"https://\". Read with the input as its description. Not with multiline."
+    },
+    {
+      "name": "suffix",
+      "type": "string",
+      "description": "Optional text in the frame after the input, such as \"kg\" or \"%\". Read with the input as its description. Not with multiline."
+    },
+    {
       "name": "value",
       "type": "string",
       "description": "React: value + onChange, Vue: v-model, Svelte: bind:value."
@@ -82,7 +100,8 @@
     "Label is a real <label for>.",
     "Hint and error are read with the control via aria-describedby.",
     "Font size at least 16px.",
-    "type=\"color\" shows the native picker as a swatch exactly as high as a text field, so fields in a row line up."
+    "type=\"color\" shows the native picker as a swatch exactly as high as a text field, so fields in a row line up.",
+    "A prefix or suffix is read after the label as the input's description, so \"Price\" is heard with \"€\"."
   ],
   "rules": [
     {
@@ -120,6 +139,12 @@
       "sources": [
         "govuk-text-input",
         "baymard-field-width"
+      ]
+    },
+    {
+      "text": "A prefix or suffix shows a unit or symbol people already know (€, kg, https://). The label still names the field on its own; the affix is a short reminder, never the only place a unit is stated in words.",
+      "sources": [
+        "govuk-text-input"
       ]
     }
   ],
@@ -193,6 +218,29 @@
         "width": "m"
       },
       "html": "<div class=\"jn-field jn-field--m\"><label class=\"jn-field__label\" for=\"city\">City</label><input autocomplete=\"address-level2\" id=\"city\" class=\"jn-field__control\"/></div>"
+    },
+    {
+      "name": "Price with a currency prefix",
+      "props": {
+        "id": "price",
+        "label": "Price",
+        "inputmode": "decimal",
+        "width": "s",
+        "prefix": "€"
+      },
+      "html": "<div class=\"jn-field jn-field--s\"><label class=\"jn-field__label\" for=\"price\">Price</label><div class=\"jn-field__group\"><span class=\"jn-field__affix\" id=\"price-prefix\">€</span><input inputmode=\"decimal\" id=\"price\" class=\"jn-field__control\" aria-describedby=\"price-prefix\"/></div></div>"
+    },
+    {
+      "name": "Weight with a unit suffix",
+      "props": {
+        "id": "weight",
+        "label": "Weight",
+        "inputmode": "decimal",
+        "width": "xs",
+        "suffix": "kg",
+        "hint": "Rounded to one decimal."
+      },
+      "html": "<div class=\"jn-field jn-field--xs\"><label class=\"jn-field__label\" for=\"weight\">Weight</label><div class=\"jn-field__group\"><input inputmode=\"decimal\" id=\"weight\" class=\"jn-field__control\" aria-describedby=\"weight-suffix weight-hint\"/><span class=\"jn-field__affix\" id=\"weight-suffix\">kg</span></div><p class=\"jn-field__hint\" id=\"weight-hint\">Rounded to one decimal.</p></div>"
     }
   ]
 }

@@ -75,6 +75,8 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 - decorative: when the name stands right beside the avatar, the avatar is hidden from screen readers.
 - Initials are ink on the soft surface, checked for contrast in every theme.
 
+What a screen reader announces for each example: [screen-reader/avatar.md](../screen-reader/avatar.md).
+
 ## Rules
 
 - Every image has a text alternative; an image whose meaning is already in the text beside it gets empty alt. ([wcag-non-text-content](#source-wcag-non-text-content), [wai-images-decorative](#source-wai-images-decorative))

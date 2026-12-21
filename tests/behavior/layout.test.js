@@ -52,3 +52,23 @@ test("a container is centered and never wider than its maximum", async () => {
   expect(Math.round(r.left)).toBe(Math.round(document.documentElement.clientWidth - r.right));
   expect(r.width).toBeLessThanOrEqual(72 * 16);
 });
+
+// #159: a page that becomes long enough to scroll keeps its width; the scrollbar's room is reserved.
+test("the layout does not move when the page starts to scroll", async () => {
+  await page.viewport(800, 600);
+  document.body.classList.add("jn-root");
+  try {
+    expect(getComputedStyle(document.documentElement).scrollbarGutter).toBe("stable");
+    box = document.createElement("div");
+    document.body.append(box);
+    const before = document.documentElement.clientWidth;
+    box.style.blockSize = "3000px";
+    expect(document.documentElement.clientWidth).toBe(before);
+  } finally {
+    document.body.classList.remove("jn-root");
+  }
+});
+
+test("without jn-root on the body joinery leaves the page's scrollbar alone", () => {
+  expect(getComputedStyle(document.documentElement).scrollbarGutter).toBe("auto");
+});

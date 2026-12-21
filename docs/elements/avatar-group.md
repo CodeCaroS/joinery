@@ -61,6 +61,8 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 - A named group: screen readers hear the label, every shown person's name, then "3 more".
 - +n is never the only way to reach the full list: link the group to it where people need every name.
 
+What a screen reader announces for each example: [screen-reader/avatar-group.md](../screen-reader/avatar-group.md).
+
 ## Rules
 
 - Show a few faces and a count, not every face: the count says how many, the faces say who matters most. (*no source: own assessment*)

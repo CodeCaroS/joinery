@@ -1,7 +1,7 @@
 ---
 version: "alpha"
 name: "joinery contrast"
-description: "joinery 0.39.1, theme contrast: For low vision: pure black and white, text at 7:1 or more, a marker with a black edge as second signal, and a typeface made for legibility (Atkinson Hyperlegible if installed, else Verdana)."
+description: "joinery 0.40.0, theme contrast: For low vision: pure black and white, text at 7:1 or more, a marker with a black edge as second signal, and a typeface made for legibility (Atkinson Hyperlegible if installed, else Verdana)."
 colors:
   primary: "#000000"
   tertiary: "#00e5ff"
@@ -287,6 +287,7 @@ Use these instead of writing your own. Each has the same props in React, Vue, Sv
 - **Mark**: The highlighter. Marks the one thing on a screen a reader must not miss. Use: A finding, a match, the word that changed. In unsaid: text that was shown on screen but never said. Not: Emphasis in running text (use <strong>), decoration, or several things at once: if everything is marked, nothing is.
 - **Menu**: A button that opens a list of actions (APG menu button) with groups, separators, shortcuts and destructive items; the same list as a context menu on a right click or a long press. Use: A few actions on one thing that don't need room on the screen all the time: rename, duplicate, delete, export. Not: Picking a value that stays shown (Select), searching and running many commands (CommandMenu), site navigation (AppBar, NavRail), or the only way to reach an action (a context menu is hidden).
 - **NavRail**: A narrow vertical column of three to seven top-level destinations, each with a visible label. Use: Apps with a handful of main sections on tablet and desktop widths. Not: More than seven destinations or deep trees: use a full sidebar with at most two levels. Phones: use a bottom bar in the thumb zone.
+- **NumberField**: A labelled number input between − and + buttons, with min, max, step and an optional unit in the frame. Use: Amounts people count up or down: quantity, guests, servings, a weight or a duration, where typing and stepping both make sense. Not: Numbers that are really codes (card number, postcode, one-time code): use a TextField with inputmode=numeric. A rough value on a scale: RangeSlider.
 - **Pagination**: Previous, numbered pages with gaps, next. Links when pages have URLs, buttons otherwise. Use: Lists people search or compare in, where jumping to a page or coming back to one matters (offset pagination). Not: Feeds whose items change between loads: offsets shift and show doubles; use LoadMore with a cursor.
 - **Popover**: A button and a non-modal layer on the native Popover API. The page stays usable; Escape or a click beside it closes it. Use: Menus, a few options, hints and small forms, when the rest of the page should stay usable. Not: A decision the user must make before going on (ConfirmDialog or Dialog), long content, or a hint on hover and focus (Tooltip).
 - **ProgressLine**: A thin bar for progress. With a value it fills; without one it runs. Use: Loading and long jobs. Prefer it to a spinner: it takes less space and doesn't shift the layout. Not: Waits under about a second: show the old content instead and replace it when the new one arrives.

@@ -48,3 +48,12 @@ Feature: TextField
       { "props": { "id": "city", "label": "City", "width": "m", "value": "" } }
       """
     Then the textbox "City" fits in the window
+
+  Scenario: A prefix is read with the field and typing still works
+    Given the TextField with:
+      """
+      { "props": { "id": "price", "label": "Price", "prefix": "€", "hint": "Without cents.", "value": "" } }
+      """
+    Then the textbox "Price" is described by "€ Without cents."
+    When I type "12" into the textbox "Price"
+    Then the app's "value" is "12"

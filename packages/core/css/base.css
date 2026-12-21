@@ -6,6 +6,9 @@
   background: var(--jn-color-paper);
   color: var(--jn-color-ink);
 }
+/* The scrollbar's room is always kept, so the page does not jump sideways when it grows long enough to scroll
+   (classic scrollbars; overlay scrollbars take no room). Set on the root only when joinery owns the page. */
+:root:has(> body.jn-root) { scrollbar-gutter: stable; }
 .jn-root *, .jn-root *::before, .jn-root *::after { box-sizing: border-box; }
 .jn-root [hidden] { display: none !important; }
 .jn-root :focus-visible { outline: var(--jn-focus-width) solid var(--jn-color-ink); outline-offset: var(--jn-focus-offset); }

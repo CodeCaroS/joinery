@@ -78,6 +78,26 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 <div class="jn-field jn-field--m"><label class="jn-field__label" for="city">City</label><input autocomplete="address-level2" id="city" class="jn-field__control"/></div>
 ```
 
+### Price with a currency prefix
+
+```json
+{"props":{"id":"price","label":"Price","inputmode":"decimal","width":"s","prefix":"€"}}
+```
+
+```html
+<div class="jn-field jn-field--s"><label class="jn-field__label" for="price">Price</label><div class="jn-field__group"><span class="jn-field__affix" id="price-prefix">€</span><input inputmode="decimal" id="price" class="jn-field__control" aria-describedby="price-prefix"/></div></div>
+```
+
+### Weight with a unit suffix
+
+```json
+{"props":{"id":"weight","label":"Weight","inputmode":"decimal","width":"xs","suffix":"kg","hint":"Rounded to one decimal."}}
+```
+
+```html
+<div class="jn-field jn-field--xs"><label class="jn-field__label" for="weight">Weight</label><div class="jn-field__group"><input inputmode="decimal" id="weight" class="jn-field__control" aria-describedby="weight-suffix weight-hint"/><span class="jn-field__affix" id="weight-suffix">kg</span></div><p class="jn-field__hint" id="weight-hint">Rounded to one decimal.</p></div>
+```
+
 ## Import
 
 | Framework | Import |
@@ -100,6 +120,8 @@ Source files: [react](../../packages/react/src/TextField.jsx), [vue](../../packa
 | error | `string` |  | Optional error. Says what to do, not only what is wrong. |
 | multiline | `boolean` | `false` | Renders a textarea. |
 | width | `"xs" | "s" | "m" | "full"` | `"full"` | Width that hints at the expected input: xs about 5 characters (CVC, postcode), s about 10 (date, phone), m about 20 (city, name). Set in ch, never wider than the field. |
+| prefix | `string` |  | Optional text in the frame before the input, such as "€" or "https://". Read with the input as its description. Not with multiline. |
+| suffix | `string` |  | Optional text in the frame after the input, such as "kg" or "%". Read with the input as its description. Not with multiline. |
 | value | `string` |  | React: value + onChange, Vue: v-model, Svelte: bind:value. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-field__control`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
@@ -118,6 +140,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 - Hint and error are read with the control via aria-describedby.
 - Font size at least 16px.
 - type="color" shows the native picker as a swatch exactly as high as a text field, so fields in a row line up.
+- A prefix or suffix is read after the label as the input's description, so "Price" is heard with "€".
 
 What a screen reader announces for each example: [screen-reader/text-field.md](../screen-reader/text-field.md).
 
@@ -129,6 +152,7 @@ What a screen reader announces for each example: [screen-reader/text-field.md](.
 - The control's border reaches 3:1 against the page, so the field can be found without its label. ([wcag-non-text](#source-wcag-non-text))
 - For a one-time code use type=text with inputmode=numeric and autocomplete=one-time-code: the phone offers the code, and leading zeros survive. ([webdev-sms-otp](#source-webdev-sms-otp))
 - A field's width hints at the length of the expected input: a postcode or CVC field as wide as a street field suggests the wrong input. Steps are set in characters, so they follow the font size and zoom; long or unknown input keeps the full width. ([govuk-text-input](#source-govuk-text-input), [baymard-field-width](#source-baymard-field-width))
+- A prefix or suffix shows a unit or symbol people already know (€, kg, https://). The label still names the field on its own; the affix is a short reminder, never the only place a unit is stated in words. ([govuk-text-input](#source-govuk-text-input))
 
 ## Behavior
 
@@ -185,6 +209,15 @@ Feature: TextField
       { "props": { "id": "city", "label": "City", "width": "m", "value": "" } }
       """
     Then the textbox "City" fits in the window
+
+  Scenario: A prefix is read with the field and typing still works
+    Given the TextField with:
+      """
+      { "props": { "id": "price", "label": "Price", "prefix": "€", "hint": "Without cents.", "value": "" } }
+      """
+    Then the textbox "Price" is described by "€ Without cents."
+    When I type "12" into the textbox "Price"
+    Then the app's "value" is "12"
 ```
 
 ## Relations
@@ -193,6 +226,7 @@ Feature: TextField
 - is extended by [Combobox](combobox.md): The same frame, label, hint and error.
 - pairs with [ErrorSummary](error-summary.md): Each link leads to a TextField whose error says the same words.
 - is used inside [FilterBar](filter-bar.md): Search, with a visible label.
+- is an alternative to [NumberField](number-field.md): TextField with inputmode=numeric for codes and long numbers.
 - pairs with [RangeSlider](range-slider.md): Number fields next to it for exact values.
 - is extended by [Select](select.md): Same frame, label, hint and error; a native select instead of an input.
 - pairs with [Button](button.md): The submit button sits below the last field, left aligned with it.
@@ -200,7 +234,7 @@ Feature: TextField
 - is constrained by [Date input](date-input.md): type=date with min and max.
 - is constrained by [Forms](forms.md): Errors after submit with text, aria-invalid and an optional shake; one-time codes with the right input attributes.
 - uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-paper`, `--jn-color-ink`, `--jn-color-error`
+- uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-paper`, `--jn-color-ink`, `--jn-color-error`, `--jn-color-soft`
 - uses foundation [Motion](motion.md) via `--jn-motion-slow`, `--jn-motion-ease`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`, `--jn-radius-s`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`
@@ -213,7 +247,9 @@ Feature: TextField
 |---|---|
 | `.jn-field` | Wrapper, a one-column grid. jn-field--xs, --s or --m narrows the control. |
 | `.jn-field__label` | Visible <label>. Never replaced by a placeholder. |
+| `.jn-field__group` | Only with prefix or suffix: a row that holds the affixes and the control in one frame. |
 | `.jn-field__control` | <input> or <textarea>. Other attributes go here. |
+| `.jn-field__affix` | Prefix or suffix text (€, https://, kg), linked with aria-describedby. Text, never a control. |
 | `.jn-field__hint` | Help text, linked with aria-describedby. |
 | `.jn-field__error` | Error text, linked with aria-describedby; the control gets aria-invalid. |
 
@@ -236,6 +272,7 @@ Feature: TextField
 | `--jn-motion-slow` | `400ms` |
 | `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
 | `--jn-radius-s` | `3px` |
+| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
 
 ## Sources
 
@@ -244,5 +281,5 @@ Feature: TextField
 - <a id="source-lead-ania-kubow"></a>**lead-ania-kubow** (lead): [Ania Kubow's CSS videos (@aniakubow): light-dark(), details name, dialog, accent-color, 16 px inputs on iOS, prefers-reduced-motion](https://www.tiktok.com/@aniakubow)
 - <a id="source-wcag-non-text"></a>**wcag-non-text** (standard): [WCAG 2.2 SC 1.4.11 Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
 - <a id="source-webdev-sms-otp"></a>**webdev-sms-otp** (docs): [web.dev: SMS OTP form best practices](https://web.dev/articles/sms-otp-form)
-- <a id="source-govuk-text-input"></a>**govuk-text-input** (docs): [GOV.UK Design System: Text input (appropriately-sized inputs, fixed widths in characters)](https://design-system.service.gov.uk/components/text-input/)
+- <a id="source-govuk-text-input"></a>**govuk-text-input** (docs): [GOV.UK Design System: Text input (appropriately-sized inputs, fixed widths in characters, prefixes and suffixes, asking for numbers)](https://design-system.service.gov.uk/components/text-input/)
 - <a id="source-baymard-field-width"></a>**baymard-field-width** (article): [Baymard Institute: Form field usability, matching user expectations (field width as a hint to the expected input)](https://baymard.com/blog/form-field-usability-matching-user-expectations)

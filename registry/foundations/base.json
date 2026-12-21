@@ -11,6 +11,12 @@
     {
       "text": "Put class=\"jn-root\" on <body> (or on the part of the page joinery owns).",
       "sources": []
+    },
+    {
+      "text": "When joinery owns the page (jn-root on <body>), the root reserves the scrollbar's room with scrollbar-gutter: stable, so content does not shift sideways when the page starts to scroll.",
+      "sources": [
+        "mdn-scrollbar-gutter"
+      ]
     }
   ]
 }
