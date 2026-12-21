@@ -18,6 +18,7 @@ joinery is four npm packages under the `@codecaros` scope and one Python package
    ```sh
    npm run set-version -- <next-version>
    npm install
+   npm run docs && npm run screenshots   # README pictures from the current gallery
    ```
 2. Merge the PR once CI is green.
 3. On GitHub, publish a release with the tag `v<next-version>` on main. The [Release workflow](.github/workflows/release.yml) checks that the tag matches the version, runs everything CI runs, and runs `npm publish --workspaces`. A second job then builds the Python package and uploads it to PyPI.

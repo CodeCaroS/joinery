@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.39.1
+
+Docs fixes (closes #156 and closes #157).
+
+- README: the screenshots were from 0.3.0. New light and dark pictures of the current gallery, taken by `npm run screenshots` (`scripts/screenshots.mjs`); the release steps name it.
+- Elements page: the kind filter now sits level with the search input instead of its hint, and is as tall as the input; a site test keeps it there. On phones it moves below the hint.
+
 ## 0.39.0
 
 Screen reader tests (closes #133).

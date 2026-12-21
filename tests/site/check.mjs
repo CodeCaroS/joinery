@@ -98,6 +98,17 @@ for (const page of [...pages, ...compare]) {
     await context.close();
   }
 }
+
+// Elements page: the kind filter sits on the search input's row and is as tall as it (#156); on a phone it
+// goes below the hint.
+for (const [width, beside] of [[1280, true], [360, false]]) {
+  const tab = await browser.newPage({ viewport: { width, height: 800 } });
+  await tab.goto(base + "index.html", { waitUntil: "load" });
+  const [input, filter, hint] = await Promise.all(["#q", "[data-kind-filter]", "#q-hint"].map(s => tab.$eval(s, e => e.getBoundingClientRect().toJSON())));
+  if (beside && (Math.abs(input.top - filter.top) > 1 || Math.abs(input.height - filter.height) > 1)) problems.push(`index.html ${width}px: kind filter not level with the search input`);
+  if (!beside && filter.top < hint.bottom) problems.push(`index.html ${width}px: kind filter not below the hint`);
+  await tab.close();
+}
 await browser.close();
 server.close();
 console.log(`site check: ${pages.length} pages, ${runs} axe runs`);

@@ -61,9 +61,19 @@ section { scroll-margin-top: var(--jn-space-3); }
 .site-gtable td { border: 1px solid var(--jn-color-line); padding: 2px var(--jn-space-2); }
 
 /* Index: a register, one ink rule per kind, entries as a dense two-column list. */
-.site-filter { display: flex; flex-wrap: wrap; align-items: end; gap: var(--jn-space-3); }
-.site-filter .jn-field { flex: 1 1 16rem; margin: 0; }
-.site-filter [data-count] { flex-basis: 100%; margin: 0; }
+/* The kind filter sits on the search input's row, not on its hint: the field's parts join the form's grid
+   (label / input + filter / hint / count, the filter only beside the input) and the filter is as tall as the input. One column on phones. */
+.site-filter { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--jn-space-1) var(--jn-space-3); align-items: center; }
+.site-filter .jn-field { display: contents; }
+.site-filter .jn-field__label { grid-column: 1; }
+.site-filter .jn-field__control { grid-column: 1; grid-row: 2; }
+.site-filter .jn-field__hint { grid-column: 1; grid-row: 3; }
+.site-filter [data-kind-filter] { grid-column: 2; grid-row: 2; min-height: var(--jn-size-target); }
+.site-filter [data-count] { grid-column: 1 / -1; margin: var(--jn-space-2) 0 0; }
+@media (max-width: 40rem) {
+  .site-filter { grid-template-columns: minmax(0, 1fr); }
+  .site-filter .jn-field__control, .site-filter .jn-field__hint, .site-filter [data-kind-filter] { grid-column: 1; grid-row: auto; }
+}
 .site-count { color: var(--jn-color-quiet); font-weight: var(--jn-weight-regular); }
 .site-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 0 var(--jn-space-5); }
 .site-list li { padding: var(--jn-space-2) 0 var(--jn-space-3); border-bottom: 1px solid var(--jn-color-line); }

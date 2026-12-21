@@ -4,7 +4,9 @@
 
 A design system you can come back to: every element, every rule and every relation between elements written down as data, with the same components in four integrations: **React**, **Vue** and **Svelte** (the three JavaScript frameworks) and **Jinja** for Python. All four render the same HTML on one shared core of tokens, CSS and behaviors.
 
-![Gallery of all joinery components, plain theme, light](docs/screenshots/gallery-plain-light.png)
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/gallery-plain-dark.png"><img src="docs/screenshots/gallery-plain-light.png" alt="The top of the joinery gallery in the plain theme: theme and scheme switches, then ActiveFilters, AppBar, Badge, BottomBar, BottomSheet and Breadcrumbs with their examples."></picture>
+
+<sub>Taken from `docs/gallery.html` with `npm run screenshots`.</sub>
 
 ## What is in it
 
