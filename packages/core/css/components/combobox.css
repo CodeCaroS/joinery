@@ -11,7 +11,7 @@
   border: 1px solid var(--jn-color-edge); border-radius: var(--jn-radius-m);
   background: var(--jn-color-raised); color: var(--jn-color-ink);
 }
-.jn-combobox__list { list-style: none; margin: 0; padding: 0; max-height: min(16rem, 45svh); overflow-y: auto; overscroll-behavior: contain; }
+.jn-combobox__list { list-style: none; margin: 0; padding: 0; max-height: min(16rem, 45svh); overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; /* no sideways jump when the list starts or stops scrolling */ }
 .jn-combobox__option {
   display: flex; align-items: center; gap: var(--jn-space-2);
   min-height: var(--jn-size-target); padding: var(--jn-space-2) var(--jn-space-3); cursor: pointer;

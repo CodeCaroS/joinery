@@ -8,7 +8,7 @@
 .jn-menu--context > .jn-menu__area { display: block; -webkit-touch-callout: none; }
 .jn-menu__list {
   box-sizing: border-box; min-width: 12rem; max-width: min(20rem, calc(100vw - 2 * var(--jn-space-3)));
-  max-height: min(24rem, 70svh); overflow-y: auto; overscroll-behavior: contain;
+  max-height: min(24rem, 70svh); overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; /* no sideways jump when the list starts or stops scrolling */
   padding: var(--jn-space-1); border: 1px solid var(--jn-color-edge); border-radius: var(--jn-radius-m);
   background: var(--jn-color-raised); background-clip: padding-box; color: var(--jn-color-ink);
   transition: opacity var(--jn-motion-fast) var(--jn-motion-ease),

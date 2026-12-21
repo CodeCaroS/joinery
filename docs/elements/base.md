@@ -9,7 +9,7 @@ The few page-wide rules every component relies on: font, background, box sizing,
 ## Rules
 
 - Put class="jn-root" on <body> (or on the part of the page joinery owns). (*no source: own assessment*)
-- When joinery owns the page (jn-root on <body>), the root reserves the scrollbar's room with scrollbar-gutter: stable, so content does not shift sideways when the page starts to scroll. ([mdn-scrollbar-gutter](#source-mdn-scrollbar-gutter))
+- When joinery owns the page (jn-root on <body>), the root reserves the scrollbar's room with scrollbar-gutter: stable, so content does not shift sideways when the page starts to scroll. With jn-root on an inner element joinery leaves the page alone: add html { scrollbar-gutter: stable } yourself. Scroll areas inside components (lists, menus, drawer, bottom sheet, dialog) reserve their own gutter. ([mdn-scrollbar-gutter](#source-mdn-scrollbar-gutter))
 
 ## Relations
 

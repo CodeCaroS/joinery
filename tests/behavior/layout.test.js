@@ -114,3 +114,14 @@ test("a quiet button's label keeps its underline", () => {
   document.body.append(box);
   expect(getComputedStyle(box.querySelector(".jn-button__label")).textDecorationLine).toBe("underline");
 });
+
+// #169: scroll areas inside components keep their width when they start or stop scrolling.
+test.each([".jn-combobox__list", ".jn-command__list", ".jn-menu__list", ".jn-dialog.jn-drawer", ".jn-dialog.jn-sheet", ".jn-dialog"])("%s reserves its scrollbar gutter", selector => {
+  box = document.createElement("div");
+  const [first, ...rest] = selector.slice(1).split(".");
+  const el = document.createElement(selector.includes("dialog") ? "dialog" : "div");
+  el.className = [first, ...rest].join(" ");
+  box.append(el);
+  document.body.append(box);
+  expect(getComputedStyle(el).scrollbarGutter).toBe("stable");
+});

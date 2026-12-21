@@ -5,7 +5,7 @@
   box-sizing: border-box; width: min(40rem, 100%); max-width: none; max-height: 85dvh;
   margin: auto auto 0; padding: 0 var(--jn-space-4) calc(var(--jn-space-4) + env(safe-area-inset-bottom));
   border-bottom: 0; border-radius: var(--jn-radius-l) var(--jn-radius-l) 0 0;
-  overflow-y: auto; overscroll-behavior: contain;
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; /* no sideways jump when the list starts or stops scrolling */
   scale: none;
   transition: translate var(--jn-motion-slow) var(--jn-motion-ease), opacity var(--jn-motion-fast) var(--jn-motion-ease),
     overlay var(--jn-motion-slow) allow-discrete, display var(--jn-motion-slow) allow-discrete;
