@@ -1,0 +1,13 @@
+{#- Activity indicator: a small glyph that says whether something is waiting, running, done or failed. Each
+    state has its own shape and a name. label shows the name as text; without it the glyph is an image named
+    from names. It announces nothing itself: use StatusMessage for changes, aria-busy on the working region.
+    The paths are the ones in behaviors/activity.js. -#}
+{%- macro ActivityIndicator(state="neutral", label=none, names=none, class_=none) -%}
+{%- set glyphs = {"neutral": "M3 8a5 5 0 1 0 10 0a5 5 0 1 0 -10 0", "running": "M1.5 8a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0M6.5 8a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0M11.5 8a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0", "ok": "M3 8.5l3.25 3.25l6.75 -7.5", "failed": "M4 4l8 8M12 4l-8 8"} -%}
+{%- set all = dict({"neutral": "Waiting", "running": "Running", "ok": "Done", "failed": "Failed"}, **(names or {})) -%}
+{%- set name = label if label is not none else all.get(state, all["neutral"]) -%}
+<span{{ jn_attrs(kwargs, {"class": jn_cx("jn-activity", "jn-activity--" ~ state, class_), "role": none if label is not none else "img", "aria-label": none if label is not none else name}) }}>
+<svg class="jn-activity__glyph" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="{{ glyphs.get(state, glyphs["neutral"]) }}"></path></svg>
+{%- if label is not none %}<span class="jn-activity__label">{{ label }}</span>{% endif -%}
+</span>
+{%- endmacro %}

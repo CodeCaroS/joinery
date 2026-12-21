@@ -8,6 +8,7 @@
 @import "./icons.css";
 @import "./layout.css";
 @import "./forced-colors.css";
+@import "./components/activity-indicator.css";
 @import "./components/active-filters.css";
 @import "./components/app-bar.css";
 @import "./components/avatar.css";

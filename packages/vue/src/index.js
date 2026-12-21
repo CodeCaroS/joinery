@@ -55,3 +55,4 @@ export { default as Avatar } from "./Avatar.vue";
 export { default as AvatarGroup } from "./AvatarGroup.vue";
 export { default as NumberField } from "./NumberField.vue";
 export { default as PasswordField } from "./PasswordField.vue";
+export { default as ActivityIndicator } from "./ActivityIndicator.vue";

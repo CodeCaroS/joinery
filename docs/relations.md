@@ -27,6 +27,7 @@ flowchart LR
   end
   subgraph components
     active_filters[ActiveFilters]
+    activity_indicator[ActivityIndicator]
     app_bar[AppBar]
     avatar_group[AvatarGroup]
     avatar[Avatar]
@@ -125,6 +126,9 @@ flowchart LR
   security -- constrains --> progress_line
   security -- constrains --> hold_button
   active_filters -- pairs-with --> filter_chips
+  activity_indicator -- alternative-to --> status_tag
+  activity_indicator -- pairs-with --> list_row
+  activity_indicator -- pairs-with --> status_message
   app_bar -- contains --> skip_link
   app_bar -- pairs-with --> theme_switch
   app_bar -- alternative-to --> nav_rail
@@ -271,6 +275,10 @@ flowchart LR
   active_filters -.-> sizing
   active_filters -.-> space
   active_filters -.-> typography
+  activity_indicator -.-> color
+  activity_indicator -.-> motion
+  activity_indicator -.-> space
+  activity_indicator -.-> typography
   app_bar -.-> color
   app_bar -.-> radius
   app_bar -.-> sizing
@@ -598,6 +606,9 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [Security](elements/security.md) | constrains | [ProgressLine](elements/progress-line.md) | Value through the CSSOM and attr(), no style attribute. |
 | [Security](elements/security.md) | constrains | [HoldButton](elements/hold-button.md) | Duration through the CSSOM. |
 | [ActiveFilters](elements/active-filters.md) | pairs-with | [FilterChips](elements/filter-chips.md) | FilterChips set filters; ActiveFilters shows and removes them. |
+| [ActivityIndicator](elements/activity-indicator.md) | alternative-to | [StatusTag](elements/status-tag.md) | StatusTag when there is room for the word in a frame. |
+| [ActivityIndicator](elements/activity-indicator.md) | pairs-with | [ListRow](elements/list-row.md) | At the start or end of a row in a queue. |
+| [ActivityIndicator](elements/activity-indicator.md) | pairs-with | [StatusMessage](elements/status-message.md) | StatusMessage says the change once. |
 | [AppBar](elements/app-bar.md) | contains | [SkipLink](elements/skip-link.md) | The skip link comes first in the header. |
 | [AppBar](elements/app-bar.md) | pairs-with | [ThemeSwitch](elements/theme-switch.md) | Usually at the end of the bar. |
 | [AppBar](elements/app-bar.md) | alternative-to | [NavRail](elements/nav-rail.md) | The rail for many destinations or app-like layouts, the bar for a few. |
@@ -746,6 +757,7 @@ Which component uses which foundation, and through how many tokens.
 | Component | Accessibility | Anti-patterns | Color | Elevation and surfaces | Focus | Icons | Keyboard and access | Layout and viewport | Motion | Radius | Security | Sizing | Space | Typography |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | [ActiveFilters](elements/active-filters.md) |  |  | 5 |  |  |  |  |  | 4 | 2 |  | 4 | 3 | 4 |
+| [ActivityIndicator](elements/activity-indicator.md) |  |  | 4 |  |  |  |  |  | 1 |  |  |  | 1 | 1 |
 | [AppBar](elements/app-bar.md) |  |  | 5 |  |  |  |  |  |  | 1 |  | 1 | 4 | 3 |
 | [AvatarGroup](elements/avatar-group.md) |  |  | 5 |  |  |  |  |  |  | 2 |  | 2 | 1 | 4 |
 | [Avatar](elements/avatar.md) |  |  | 2 |  |  |  |  |  |  | 2 |  | 2 |  | 4 |

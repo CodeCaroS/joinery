@@ -99,6 +99,7 @@ Feature: StatusTag
 ## Relations
 
 - is constrained by [Anti-patterns](anti-patterns.md): The only tag in joinery: for a changing state, in normal case.
+- is an alternative to [ActivityIndicator](activity-indicator.md): StatusTag when there is room for the word in a frame.
 - is an alternative to [Badge](badge.md): StatusTag names a state that changes; Badge counts things.
 - is used inside [FileUpload](file-upload.md): The file's state as a word.
 - is used inside [ListRow](list-row.md): Same classes as StatusTag for the state.

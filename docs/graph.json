@@ -1042,6 +1042,10 @@
             {
               "file": "surfaces.css",
               "reason": "masked edges, driven by scrolling, not by time"
+            },
+            {
+              "file": "components/activity-indicator.css",
+              "reason": "running dots, a loop"
             }
           ]
         },
@@ -1575,6 +1579,136 @@
         "leading-tight",
         "color-quiet",
         "radius-s"
+      ]
+    },
+    {
+      "id": "activity-indicator",
+      "kind": "component",
+      "name": "ActivityIndicator",
+      "status": "stable",
+      "state": "none",
+      "summary": "A small glyph for waiting, running, done or failed, each with its own shape and a name.",
+      "whenToUse": "The state of one item in a list row, a queue or a status line, where a StatusTag would be too wide.",
+      "whenNotToUse": "Progress of a known length (ProgressLine), a page that is loading (Skeleton), or a message the user must read (StatusMessage).",
+      "css": [
+        "components/activity-indicator.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-activity",
+          "role": "Wrapper; role=img named after the state unless a visible label is shown. jn-activity--neutral, --running, --ok or --failed."
+        },
+        {
+          "part": "jn-activity__glyph",
+          "role": "The SVG glyph: ring, three dots, check or cross. aria-hidden."
+        },
+        {
+          "part": "jn-activity__label",
+          "role": "Optional visible name beside the glyph."
+        }
+      ],
+      "attributes": "jn-activity",
+      "props": [
+        {
+          "name": "state",
+          "type": "\"neutral\" | \"running\" | \"ok\" | \"failed\"",
+          "default": "\"neutral\"",
+          "description": "The state, with StatusTag's names: waiting, running, done, failed."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Optional visible name; then the glyph is decoration and the text is read."
+        },
+        {
+          "name": "names",
+          "type": "{ neutral, running, ok, failed }",
+          "description": "Names read when no label is shown (ACTIVITY_NAMES by default: Waiting, Running, Done, Failed)."
+        }
+      ],
+      "states": [],
+      "a11y": [
+        "Never color alone: each state has its own shape (ring, dots, check, cross) and a name.",
+        "Without a visible label the glyph is role=img with the state's name; with one, the glyph is hidden and the text is read.",
+        "It does not announce changes. Say a change once with StatusMessage and set aria-busy on the region that is working.",
+        "Under prefers-reduced-motion the running dots stand still.",
+        "Sized in em like icons, drawn in currentColor, so it follows zoom and forced colors."
+      ],
+      "rules": [
+        {
+          "text": "Four states are enough to tell apart at text size; more glyphs than that need words instead.",
+          "sources": [
+            "wcag-use-of-color"
+          ]
+        },
+        {
+          "text": "A state change that matters is announced once through a status message, not by the glyph.",
+          "sources": [
+            "wcag-status-messages"
+          ]
+        },
+        {
+          "text": "Running is a still frame under reduced motion.",
+          "sources": [
+            "wcag-motion"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "alternative-to",
+          "target": "status-tag",
+          "note": "StatusTag when there is room for the word in a frame."
+        },
+        {
+          "type": "pairs-with",
+          "target": "list-row",
+          "note": "At the start or end of a row in a queue."
+        },
+        {
+          "type": "pairs-with",
+          "target": "status-message",
+          "note": "StatusMessage says the change once."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Running, named only",
+          "props": {
+            "state": "running"
+          },
+          "html": "<span class=\"jn-activity jn-activity--running\" role=\"img\" aria-label=\"Running\"><svg class=\"jn-activity__glyph\" viewBox=\"0 0 16 16\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M1.5 8a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0M6.5 8a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0M11.5 8a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0\"></path></svg></span>"
+        },
+        {
+          "name": "Done with a label",
+          "props": {
+            "state": "ok",
+            "label": "Transcribed"
+          },
+          "html": "<span class=\"jn-activity jn-activity--ok\"><svg class=\"jn-activity__glyph\" viewBox=\"0 0 16 16\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3 8.5l3.25 3.25l6.75 -7.5\"></path></svg><span class=\"jn-activity__label\">Transcribed</span></span>"
+        },
+        {
+          "name": "Failed in German",
+          "props": {
+            "state": "failed",
+            "names": {
+              "failed": "Fehlgeschlagen"
+            }
+          },
+          "html": "<span class=\"jn-activity jn-activity--failed\" role=\"img\" aria-label=\"Fehlgeschlagen\"><svg class=\"jn-activity__glyph\" viewBox=\"0 0 16 16\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 4l8 8M12 4l-8 8\"></path></svg></span>"
+        }
+      ],
+      "file": "registry/components/activity-indicator.json",
+      "tokens": [
+        "space-1",
+        "color-quiet",
+        "icon-size",
+        "icon-stroke-bold",
+        "text-s",
+        "color-ink",
+        "color-ok",
+        "color-error",
+        "motion-loop"
       ]
     },
     {
@@ -12189,6 +12323,118 @@
       "to": "active-filters",
       "type": "used-by",
       "note": "weight-bold, weight-regular, text-s, leading-tight",
+      "declared": false
+    },
+    {
+      "from": "activity-indicator",
+      "to": "status-tag",
+      "type": "alternative-to",
+      "note": "StatusTag when there is room for the word in a frame.",
+      "declared": true
+    },
+    {
+      "from": "status-tag",
+      "to": "activity-indicator",
+      "type": "alternative-to",
+      "note": "StatusTag when there is room for the word in a frame.",
+      "declared": false
+    },
+    {
+      "from": "activity-indicator",
+      "to": "list-row",
+      "type": "pairs-with",
+      "note": "At the start or end of a row in a queue.",
+      "declared": true
+    },
+    {
+      "from": "list-row",
+      "to": "activity-indicator",
+      "type": "pairs-with",
+      "note": "At the start or end of a row in a queue.",
+      "declared": false
+    },
+    {
+      "from": "activity-indicator",
+      "to": "status-message",
+      "type": "pairs-with",
+      "note": "StatusMessage says the change once.",
+      "declared": true
+    },
+    {
+      "from": "status-message",
+      "to": "activity-indicator",
+      "type": "pairs-with",
+      "note": "StatusMessage says the change once.",
+      "declared": false
+    },
+    {
+      "from": "activity-indicator",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "activity-indicator",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "activity-indicator",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-quiet, color-ink, color-ok, color-error",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "activity-indicator",
+      "type": "used-by",
+      "note": "color-quiet, color-ink, color-ok, color-error",
+      "declared": false
+    },
+    {
+      "from": "activity-indicator",
+      "to": "motion",
+      "type": "uses-foundation",
+      "note": "motion-loop",
+      "declared": false
+    },
+    {
+      "from": "motion",
+      "to": "activity-indicator",
+      "type": "used-by",
+      "note": "motion-loop",
+      "declared": false
+    },
+    {
+      "from": "activity-indicator",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-1",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "activity-indicator",
+      "type": "used-by",
+      "note": "space-1",
+      "declared": false
+    },
+    {
+      "from": "activity-indicator",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "text-s",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "activity-indicator",
+      "type": "used-by",
+      "note": "text-s",
       "declared": false
     },
     {

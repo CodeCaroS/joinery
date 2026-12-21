@@ -31,6 +31,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | Element | Summary |
 |---|---|
 | [ActiveFilters](elements/active-filters.md) | What narrows the list right now: one input chip per filter with its own remove button, and "Clear filters". |
+| [ActivityIndicator](elements/activity-indicator.md) | A small glyph for waiting, running, done or failed, each with its own shape and a name. |
 | [AppBar](elements/app-bar.md) | The page header: a skip link, the name linking home, the main navigation with the current page marked, and room for tools such as the ThemeSwitch. |
 | [AvatarGroup](elements/avatar-group.md) | The first few people of a list as avatars, then +n for the rest. |
 | [Avatar](elements/avatar.md) | A person's picture, or their initials when there is no picture or it fails to load. |

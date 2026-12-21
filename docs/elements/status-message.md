@@ -125,6 +125,7 @@ Feature: StatusMessage
 
 ## Relations
 
+- pairs with [ActivityIndicator](activity-indicator.md): StatusMessage says the change once.
 - is an alternative to [ErrorSummary](error-summary.md): ErrorSummary for answers that failed the check; StatusMessage for a failure that is not about the answers, next to its cause.
 - pairs with [ListSummary](list-summary.md): The summary shows the state, the message announces a result.
 - is an alternative to [Toast](toast.md): StatusMessage stays next to its cause; Toast is a passing note.
