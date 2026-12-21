@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.42.0
+
+Fixes from the critic's whole-repo review (closes #165, #166, #167, #168, #169, #170).
+
+- enhance.js and auto.js: components taken out of the page are destroyed, so their listeners (some on document) go with them; a moved component stays wired. Behavior scenarios now count NumberField's change events in every integration.
+- Right to left: a context menu opens at the pointer, view transitions slide toward the reading direction, and the drawer keeps clear of the right-hand safe area.
+- Keyboard: a context-menu area is focusable (role=group, named by the menu's label) and opens with Shift+F10 or the context-menu key; Table sorting has a keyboard scenario.
+- Disabled and read-only: fields, checkboxes, radios and sliders get a disabled look; the faded look is one token, `--jn-opacity-disabled`; no hover on disabled fields; GrayText in forced colors; read-only fields sit on the soft surface.
+- Scrollbar gutter: lists, menus, drawer, bottom sheet and dialog reserve their own; with jn-root on an inner element, add `html { scrollbar-gutter: stable }` yourself.
+- Svelte peer range is `^5.16.0` (class lists as arrays need it). Parity keeps dropping whitespace between tags, now with the reason written down.
+
 ## 0.41.0
 
 Password field, clear button, activity glyph, toast stack, button icons, dark paper (closes #84, #129, #136, #160, #163).
