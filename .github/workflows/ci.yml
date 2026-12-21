@@ -3,11 +3,15 @@ on:
   push:
     branches: [main]
   pull_request:
+    # labeled and unlabeled: the visual job reads the label "visual change".
+    types: [opened, synchronize, reopened, labeled, unlabeled]
 # The token can only read: CI checks, it never writes to the repository.
 permissions:
   contents: read
 jobs:
   verify:
+    # Adding or removing a label only matters to the visual job.
+    if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
     runs-on: ubuntu-latest
     steps:
       # Actions are pinned to full commit SHAs (a tag can be moved); Dependabot keeps them current.
@@ -31,3 +35,38 @@ jobs:
       # Builds tokens and docs, checks the registry, runs all tests, builds the docs site and runs
       # axe-core, link, skip-link and CSP checks on it, and fails if generated files were not committed.
       - run: npm run verify
+  # Visual regression (#100): every example preview of the base branch and of this pull request, in every
+  # theme, light and dark, photographed in the same run and compared pixel by pixel. Fails on a change
+  # unless the pull request carries the label "visual change"; before, after and diff pictures are in the
+  # "visual-report" artifact and the list is in the job summary.
+  visual:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: npm run site
+      # The base branch in its own folder, built with its own lockfile.
+      - run: git worktree add ../base "$BASE_SHA" && cd ../base && npm ci --ignore-scripts && npm run site
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      - run: node scripts/visual-compare.mjs ../base/site site visual-report
+        env:
+          VISUAL_CHANGE: ${{ contains(github.event.pull_request.labels.*.name, 'visual change') && '1' || '0' }}
+      - if: always()
+        run: cat visual-report/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: visual-report
+          path: visual-report/
+          if-no-files-found: ignore
