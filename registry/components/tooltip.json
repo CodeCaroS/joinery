@@ -26,6 +26,7 @@
       "role": "The shortcut, formatted per platform; the trigger gets aria-keyshortcuts."
     }
   ],
+  "attributes": "jn-tooltip",
   "props": [
     {
       "name": "id",

@@ -33,6 +33,7 @@
       "role": "The safe outcome first (secondary Button, focused on open), the risky one last (danger Button)."
     }
   ],
+  "attributes": "jn-dialog",
   "props": [
     {
       "name": "id",

@@ -29,7 +29,7 @@
 .jn-combobox__chosen:empty { display: none; }
 .jn-combobox__chip {
   display: inline-flex; align-items: center; gap: var(--jn-space-1);
-  min-height: var(--jn-size-target-min); padding: 2px var(--jn-space-2);
+  min-height: var(--jn-size-target-min); padding: 2px var(--jn-space-2); /* 2px nudge: a wrapped label keeps air above and below */
   font: inherit; font-size: var(--jn-text-s); line-height: var(--jn-leading-tight);
   color: var(--jn-color-paper); background: var(--jn-color-ink);
   border: 1px solid var(--jn-color-ink); border-radius: var(--jn-radius-s); cursor: pointer;

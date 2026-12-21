@@ -28,6 +28,7 @@
       "role": "Button that takes the action back; a 44px target."
     }
   ],
+  "attributes": "jn-toast",
   "props": [
     {
       "name": "open",

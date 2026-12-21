@@ -43,6 +43,7 @@
       "role": "A small quiet Button, \"Show n more\" / \"Show fewer\", aria-expanded."
     }
   ],
+  "attributes": "jn-chips",
   "props": [
     {
       "name": "id",

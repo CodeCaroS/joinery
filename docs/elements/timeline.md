@@ -2,7 +2,7 @@
 
 # Timeline
 
-Component · stable · id `timeline`
+Component · [stable](../README.md#status) · id `timeline`
 
 Parallel lanes on one time axis, for example what a video says and what it only shows. Every event is a button that jumps to its start; overlapping events stack.
 
@@ -13,6 +13,30 @@ Comparing a few tracks of timed events against each other: transcript and on-scr
 ## When not to use
 
 One track only, read from top to bottom (use a list of ListRows or a plain list with times); exact durations people compare as numbers (use a table).
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Said and shown
+
+```json
+{"props":{"label":"Said and shown","duration":60,"lanes":[{"label":"Said","events":[{"start":0,"end":12,"text":"Hello and welcome"},{"start":12,"end":30,"text":"Three tools for tables"},{"start":30,"end":55,"text":"How to start"}]},{"label":"Shown","tone":"marker","events":[{"start":5,"end":15,"text":"Price list"},{"start":10,"end":20,"text":"Only today"},{"start":41,"end":42,"text":"Link in bio"}]}]}}
+```
+
+```html
+<section class="jn-timeline" aria-label="Said and shown"><div class="jn-timeline__lane"><p class="jn-timeline__name"><span class="jn-timeline__swatch" aria-hidden="true"></span>Said</p><ul class="jn-timeline__track" aria-label="Said" data-rows="1"><li class="jn-timeline__event" data-at="0" data-span="0.2" data-row="0"><button type="button" class="jn-timeline__block" data-start="0"><span class="jn-sr">0:00 to 0:12: </span>Hello and welcome</button></li><li class="jn-timeline__event" data-at="0.2" data-span="0.3" data-row="0"><button type="button" class="jn-timeline__block" data-start="12"><span class="jn-sr">0:12 to 0:30: </span>Three tools for tables</button></li><li class="jn-timeline__event" data-at="0.5" data-span="0.4167" data-row="0"><button type="button" class="jn-timeline__block" data-start="30"><span class="jn-sr">0:30 to 0:55: </span>How to start</button></li></ul></div><div class="jn-timeline__lane"><p class="jn-timeline__name"><span class="jn-timeline__swatch jn-timeline__swatch--marker" aria-hidden="true"></span>Shown</p><ul class="jn-timeline__track" aria-label="Shown" data-rows="2"><li class="jn-timeline__event" data-at="0.0833" data-span="0.1667" data-row="0"><button type="button" class="jn-timeline__block jn-timeline__block--marker" data-start="5"><span class="jn-sr">0:05 to 0:15: </span>Price list</button></li><li class="jn-timeline__event" data-at="0.1667" data-span="0.1667" data-row="1"><button type="button" class="jn-timeline__block jn-timeline__block--marker" data-start="10"><span class="jn-sr">0:10 to 0:20: </span>Only today</button></li><li class="jn-timeline__event" data-at="0.6833" data-span="0.0167" data-row="0"><button type="button" class="jn-timeline__block jn-timeline__block--marker" data-start="41"><span class="jn-sr">0:41 to 0:42: </span>Link in bio</button></li></ul></div><div class="jn-timeline__axis" aria-hidden="true"><span class="jn-timeline__tick" data-at="0">0:00</span><span class="jn-timeline__tick" data-at="0.1667">0:10</span><span class="jn-timeline__tick" data-at="0.3333">0:20</span><span class="jn-timeline__tick" data-at="0.5">0:30</span><span class="jn-timeline__tick" data-at="0.6667">0:40</span><span class="jn-timeline__tick" data-at="0.8333">0:50</span><span class="jn-timeline__tick" data-at="1">1:00</span></div></section>
+```
+
+### One lane, an hour long
+
+```json
+{"props":{"label":"Chapters","duration":3725,"lanes":[{"label":"Chapters","events":[{"start":0,"end":600,"text":"Intro"},{"start":600,"end":2400,"text":"Formulas"},{"start":2400,"end":3725,"text":"Questions"}]}]}}
+```
+
+```html
+<section class="jn-timeline" aria-label="Chapters"><div class="jn-timeline__lane"><p class="jn-timeline__name"><span class="jn-timeline__swatch" aria-hidden="true"></span>Chapters</p><ul class="jn-timeline__track" aria-label="Chapters" data-rows="1"><li class="jn-timeline__event" data-at="0" data-span="0.1611" data-row="0"><button type="button" class="jn-timeline__block" data-start="0"><span class="jn-sr">0:00 to 10:00: </span>Intro</button></li><li class="jn-timeline__event" data-at="0.1611" data-span="0.4832" data-row="0"><button type="button" class="jn-timeline__block" data-start="600"><span class="jn-sr">10:00 to 40:00: </span>Formulas</button></li><li class="jn-timeline__event" data-at="0.6443" data-span="0.3557" data-row="0"><button type="button" class="jn-timeline__block" data-start="2400"><span class="jn-sr">40:00 to 1:02:05: </span>Questions</button></li></ul></div><div class="jn-timeline__axis" aria-hidden="true"><span class="jn-timeline__tick" data-at="0">0:00</span><span class="jn-timeline__tick" data-at="0.1611">10:00</span><span class="jn-timeline__tick" data-at="0.3221">20:00</span><span class="jn-timeline__tick" data-at="0.4832">30:00</span><span class="jn-timeline__tick" data-at="0.6443">40:00</span><span class="jn-timeline__tick" data-at="0.8054">50:00</span><span class="jn-timeline__tick" data-at="0.9664">1:00:00</span></div></section>
+```
 
 ## Import
 
@@ -26,21 +50,6 @@ One track only, read from top to bottom (use a list of ListRows or a plain list 
 
 Source files: [react](../../packages/react/src/Timeline.jsx), [vue](../../packages/vue/src/Timeline.vue), [svelte](../../packages/svelte/src/Timeline.svelte), [components/timeline.css](../../packages/core/css/components/timeline.css).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-timeline` | <section> named by label; the lanes, then the axis. |
-| `.jn-timeline__lane` | One lane: its name on the left, its track on the right. |
-| `.jn-timeline__name` | The lane's name with its swatch; this is the legend. |
-| `.jn-timeline__swatch` | Sample of the lane's blocks; --marker is filled with the marker color and has a dashed edge, so lanes differ in more than color. |
-| `.jn-timeline__track` | <ul> named after the lane; as many rows high as events overlap. |
-| `.jn-timeline__event` | <li> placed by its start (--jn-at), length (--jn-span) and row (--jn-row). |
-| `.jn-timeline__block` | The event's button: its time range for screen readers, then its text, cut with an ellipsis when it does not fit. --marker for the marker lane. |
-| `.jn-timeline__axis` | Time labels under the tracks; hidden from screen readers, since every block says its own time. |
-| `.jn-timeline__tick` | One time label, in tabular figures. |
-| `.jn-sr` | The block's time range ("0:12 to 0:15"), read before its text. |
-
 ## Props
 
 | Name | Type | Default | Description |
@@ -49,6 +58,8 @@ Source files: [react](../../packages/react/src/Timeline.jsx), [vue](../../packag
 | duration | `number` |  | Length of the axis in seconds. |
 | lanes | `{ label: string, tone?: "plain" | "marker", events: { start: number, end: number, text: string }[] }[]` |  | The lanes from top to bottom; times in seconds. Events may come in any order. |
 | rangeLabel | `string` | `"{start} to {end}"` | How each event's span is worded for screen readers; {start} and {end} are the times. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-timeline`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
@@ -73,45 +84,6 @@ Source files: [react](../../packages/react/src/Timeline.jsx), [vue](../../packag
 - Keep every block at least the minimum target size, also for very short events. ([wcag-target-aa](#source-wcag-target-aa))
 - Make every event reachable and usable with the keyboard. ([wcag-keyboard](#source-wcag-keyboard))
 - Set times in tabular figures, so labels on the axis do not jump in width. ([mdn-font-variant-numeric](#source-mdn-font-variant-numeric))
-
-## Relations
-
-- pairs with [Mark](mark.md): The marker lane uses the same highlighter color as Mark.
-- is an alternative to [ListRow](list-row.md): A list when the order matters more than how events overlap in time.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-soft`, `--jn-color-marker`, `--jn-color-line`, `--jn-color-marker-text`, `--jn-color-quiet`
-- uses foundation [Radius](radius.md) via `--jn-radius-s`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target-min`, `--jn-size-border`
-- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-1`
-- uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-size-target-min` | `24px` |
-| `--jn-space-2` | `8px` |
-| `--jn-space-3` | `16px` |
-| `--jn-text-s` | `0.875rem` |
-| `--jn-weight-bold` | `700` |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
-| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
-| `--jn-color-marker` | plain #ffe14d / #ffe14d, blue #a8dadc / #a8dadc, contrast #00e5ff / #00e5ff, csv #fca311 / #fca311, pencil #ffc9bd / #ffc9bd |
-| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2b2b2b, pencil #e1e2e5 / #33363c |
-| `--jn-space-1` | `4px` |
-| `--jn-radius-s` | `3px` |
-| `--jn-color-marker-text` | plain #111111 / #111111, blue #1d3557 / #1d3557, contrast #000000 / #000000, csv #14213d / #000000, pencil #24262b / #24262b |
-| `--jn-size-border` | `2px` |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
-
-Component variables (set by the component, not tokens):
-
-- `--jn-row-height`: Height of one row of blocks; the minimum target size by default.
-- `--jn-timeline-label`: Width of the lane name column.
-- `--jn-at`: An event's or tick's start as a share of the duration (0 to 1), set from data-at.
-- `--jn-span`: An event's length as a share of the duration, set from data-span.
-- `--jn-row`: The row an event sits in (0 is the top), set from data-row.
-- `--jn-rows`: Number of rows in a track, set from data-rows.
 
 ## Behavior
 
@@ -164,29 +136,59 @@ Feature: Timeline
     Then no two time labels overlap
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- pairs with [Mark](mark.md): The marker lane uses the same highlighter color as Mark.
+- is an alternative to [ListRow](list-row.md): A list when the order matters more than how events overlap in time.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-soft`, `--jn-color-marker`, `--jn-color-line`, `--jn-color-marker-text`, `--jn-color-quiet`
+- uses foundation [Radius](radius.md) via `--jn-radius-s`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target-min`, `--jn-size-border`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-1`
+- uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`
 
-### Said and shown
+## Anatomy
 
-```json
-{"props":{"label":"Said and shown","duration":60,"lanes":[{"label":"Said","events":[{"start":0,"end":12,"text":"Hello and welcome"},{"start":12,"end":30,"text":"Three tools for tables"},{"start":30,"end":55,"text":"How to start"}]},{"label":"Shown","tone":"marker","events":[{"start":5,"end":15,"text":"Price list"},{"start":10,"end":20,"text":"Only today"},{"start":41,"end":42,"text":"Link in bio"}]}]}}
-```
+| Part | Role |
+|---|---|
+| `.jn-timeline` | <section> named by label; the lanes, then the axis. |
+| `.jn-timeline__lane` | One lane: its name on the left, its track on the right. |
+| `.jn-timeline__name` | The lane's name with its swatch; this is the legend. |
+| `.jn-timeline__swatch` | Sample of the lane's blocks; --marker is filled with the marker color and has a dashed edge, so lanes differ in more than color. |
+| `.jn-timeline__track` | <ul> named after the lane; as many rows high as events overlap. |
+| `.jn-timeline__event` | <li> placed by its start (--jn-at), length (--jn-span) and row (--jn-row). |
+| `.jn-timeline__block` | The event's button: its time range for screen readers, then its text, cut with an ellipsis when it does not fit. --marker for the marker lane. |
+| `.jn-timeline__axis` | Time labels under the tracks; hidden from screen readers, since every block says its own time. |
+| `.jn-timeline__tick` | One time label, in tabular figures. |
+| `.jn-sr` | The block's time range ("0:12 to 0:15"), read before its text. |
 
-```html
-<section class="jn-timeline" aria-label="Said and shown"><div class="jn-timeline__lane"><p class="jn-timeline__name"><span class="jn-timeline__swatch" aria-hidden="true"></span>Said</p><ul class="jn-timeline__track" aria-label="Said" data-rows="1"><li class="jn-timeline__event" data-at="0" data-span="0.2" data-row="0"><button type="button" class="jn-timeline__block" data-start="0"><span class="jn-sr">0:00 to 0:12: </span>Hello and welcome</button></li><li class="jn-timeline__event" data-at="0.2" data-span="0.3" data-row="0"><button type="button" class="jn-timeline__block" data-start="12"><span class="jn-sr">0:12 to 0:30: </span>Three tools for tables</button></li><li class="jn-timeline__event" data-at="0.5" data-span="0.4167" data-row="0"><button type="button" class="jn-timeline__block" data-start="30"><span class="jn-sr">0:30 to 0:55: </span>How to start</button></li></ul></div><div class="jn-timeline__lane"><p class="jn-timeline__name"><span class="jn-timeline__swatch jn-timeline__swatch--marker" aria-hidden="true"></span>Shown</p><ul class="jn-timeline__track" aria-label="Shown" data-rows="2"><li class="jn-timeline__event" data-at="0.0833" data-span="0.1667" data-row="0"><button type="button" class="jn-timeline__block jn-timeline__block--marker" data-start="5"><span class="jn-sr">0:05 to 0:15: </span>Price list</button></li><li class="jn-timeline__event" data-at="0.1667" data-span="0.1667" data-row="1"><button type="button" class="jn-timeline__block jn-timeline__block--marker" data-start="10"><span class="jn-sr">0:10 to 0:20: </span>Only today</button></li><li class="jn-timeline__event" data-at="0.6833" data-span="0.0167" data-row="0"><button type="button" class="jn-timeline__block jn-timeline__block--marker" data-start="41"><span class="jn-sr">0:41 to 0:42: </span>Link in bio</button></li></ul></div><div class="jn-timeline__axis" aria-hidden="true"><span class="jn-timeline__tick" data-at="0">0:00</span><span class="jn-timeline__tick" data-at="0.1667">0:10</span><span class="jn-timeline__tick" data-at="0.3333">0:20</span><span class="jn-timeline__tick" data-at="0.5">0:30</span><span class="jn-timeline__tick" data-at="0.6667">0:40</span><span class="jn-timeline__tick" data-at="0.8333">0:50</span><span class="jn-timeline__tick" data-at="1">1:00</span></div></section>
-```
+## Tokens
 
-### One lane, an hour long
+| Token | Value |
+|---|---|
+| `--jn-size-target-min` | `24px` |
+| `--jn-space-2` | `8px` |
+| `--jn-space-3` | `16px` |
+| `--jn-text-s` | `0.875rem` |
+| `--jn-weight-bold` | `700` |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
+| `--jn-color-marker` | plain #ffe14d / #ffe14d, blue #a8dadc / #a8dadc, contrast #00e5ff / #00e5ff, csv #fca311 / #fca311, pencil #ffc9bd / #ffc9bd |
+| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2b2b2b, pencil #e1e2e5 / #33363c |
+| `--jn-space-1` | `4px` |
+| `--jn-radius-s` | `3px` |
+| `--jn-color-marker-text` | plain #111111 / #111111, blue #1d3557 / #1d3557, contrast #000000 / #000000, csv #14213d / #000000, pencil #24262b / #24262b |
+| `--jn-size-border` | `2px` |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
 
-```json
-{"props":{"label":"Chapters","duration":3725,"lanes":[{"label":"Chapters","events":[{"start":0,"end":600,"text":"Intro"},{"start":600,"end":2400,"text":"Formulas"},{"start":2400,"end":3725,"text":"Questions"}]}]}}
-```
+Component variables (set by the component, not tokens):
 
-```html
-<section class="jn-timeline" aria-label="Chapters"><div class="jn-timeline__lane"><p class="jn-timeline__name"><span class="jn-timeline__swatch" aria-hidden="true"></span>Chapters</p><ul class="jn-timeline__track" aria-label="Chapters" data-rows="1"><li class="jn-timeline__event" data-at="0" data-span="0.1611" data-row="0"><button type="button" class="jn-timeline__block" data-start="0"><span class="jn-sr">0:00 to 10:00: </span>Intro</button></li><li class="jn-timeline__event" data-at="0.1611" data-span="0.4832" data-row="0"><button type="button" class="jn-timeline__block" data-start="600"><span class="jn-sr">10:00 to 40:00: </span>Formulas</button></li><li class="jn-timeline__event" data-at="0.6443" data-span="0.3557" data-row="0"><button type="button" class="jn-timeline__block" data-start="2400"><span class="jn-sr">40:00 to 1:02:05: </span>Questions</button></li></ul></div><div class="jn-timeline__axis" aria-hidden="true"><span class="jn-timeline__tick" data-at="0">0:00</span><span class="jn-timeline__tick" data-at="0.1611">10:00</span><span class="jn-timeline__tick" data-at="0.3221">20:00</span><span class="jn-timeline__tick" data-at="0.4832">30:00</span><span class="jn-timeline__tick" data-at="0.6443">40:00</span><span class="jn-timeline__tick" data-at="0.8054">50:00</span><span class="jn-timeline__tick" data-at="0.9664">1:00:00</span></div></section>
-```
+- `--jn-row-height`: Height of one row of blocks; the minimum target size by default.
+- `--jn-timeline-label`: Width of the lane name column.
+- `--jn-at`: An event's or tick's start as a share of the duration (0 to 1), set from data-at.
+- `--jn-span`: An event's length as a share of the duration, set from data-span.
+- `--jn-row`: The row an event sits in (0 is the top), set from data-row.
+- `--jn-rows`: Number of rows in a track, set from data-rows.
 
 ## Sources
 

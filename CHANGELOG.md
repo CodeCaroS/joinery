@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.38.0
+
+Tabs, RadioGroup, field widths, token-only checks and clearer component pages (closes #86, #87, #94, #95, #111).
+
+### Added
+
+- `Tabs` after the WAI-ARIA APG tabs pattern: tablist, tabs with `aria-selected` and `aria-controls`, panels labelled by their tab, roving tabindex, ArrowLeft/ArrowRight (swapped in right-to-left), Home and End, automatic or `activation="manual"`. Every panel stays in the page, hidden when not selected. Rich panels through `panel` (React function, Vue scoped slot, Svelte snippet, Jinja macro). Keyboard logic shared in `behaviors/tabs.js`; in forced colors the selected tab keeps a Highlight underline.
+- `RadioGroup`: a fieldset whose legend asks the question, native radios (the browser's arrow keys), hint and error under the legend describing the group, 24 px targets. The first radio carries the group's id, so an ErrorSummary link lands on it.
+- `width` on TextField and Select: `"xs"` (about 5 characters), `"s"` (10), `"m"` (20) or `"full"` (default). Set in `ch`, never wider than the field; after GOV.UK's text input widths and Baymard's research on field length.
+- Typography, Space and Elevation checks: `font-size` only from `--jn-text-*` (or `inherit`, `1em`, the field's `max(var(--jn-text-m), 1em)`), spacing only from `--jn-space-*` (1–2px nudges allowed), `box-shadow` only `--jn-shadow-*`, `none` or an inset line; at most two shadow tokens. The Typography page counts the font sizes the CSS uses (4 of 4).
+- Token `--jn-shadow-raised` (DTCG type `shadow` in the token export).
+- Registry field `attributes`: the part that receives other attributes, shown on every component page and checked for every component in all four integrations by `parity.test.js`.
+- Status definitions (stable, planned, deprecated) in the docs index and on the site; every page links its status there.
+- CONTRIBUTING.md: setup, the smaller test loops, how to add a component, issue, PR and label rules.
+
+### Changed
+
+- Component pages (docs and site) put usage first: when to use, examples, import, props (with where other attributes go), events and state, then accessibility, rules and behavior, then relations, anatomy, tokens and sources.
+
+### Breaking (visible)
+
+- Dialog and UndoToast share one shadow, `--jn-shadow-raised` (0 16px 48px, black at 18 %). UndoToast's shadow is larger than before, and in dark mode the shadow is dark instead of a light glow from the ink color. Migration: none needed.
+- ListRow's state tag uses `margin-block-start` instead of `margin-top` (no visible change in left-to-right).
+
 ## 0.37.0
 
 Primary sources everywhere, Enter that belongs to an input method, and an error summary for forms (closes #145, #146, #147).

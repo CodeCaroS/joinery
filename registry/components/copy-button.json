@@ -26,6 +26,7 @@
       "role": "role=status beside the button: \"Copied\" for two seconds, or how to copy by hand."
     }
   ],
+  "attributes": "jn-copy",
   "props": [
     {
       "name": "value",

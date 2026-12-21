@@ -1013,5 +1013,35 @@
     "kind": "standard",
     "title": "W3C CSS Transitions Level 1: Faster reversing of interrupted transitions",
     "url": "https://www.w3.org/TR/css-transitions-1/#reversing"
+  },
+  "govuk-text-input": {
+    "kind": "docs",
+    "title": "GOV.UK Design System: Text input (appropriately-sized inputs, fixed widths in characters)",
+    "url": "https://design-system.service.gov.uk/components/text-input/"
+  },
+  "baymard-field-width": {
+    "kind": "article",
+    "title": "Baymard Institute: Form field usability, matching user expectations (field width as a hint to the expected input)",
+    "url": "https://baymard.com/blog/form-field-usability-matching-user-expectations"
+  },
+  "apg-radio": {
+    "kind": "standard",
+    "title": "WAI-ARIA Authoring Practices: Radio Group pattern (Tab to the checked radio, arrow keys move and select)",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/radio/"
+  },
+  "govuk-radios": {
+    "kind": "docs",
+    "title": "GOV.UK Design System: Radios (legend as the question, hint and error under the legend, vertical by default)",
+    "url": "https://design-system.service.gov.uk/components/radios/"
+  },
+  "apg-tabs": {
+    "kind": "standard",
+    "title": "WAI-ARIA Authoring Practices: Tabs pattern (tablist, tab, tabpanel, roving tabindex, automatic or manual activation)",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/"
+  },
+  "nng-tabs": {
+    "kind": "docs",
+    "title": "Nielsen Norman Group: Tabs, Used Right (switching views of related content, not for steps or navigation)",
+    "url": "https://www.nngroup.com/articles/tabs-used-right/"
   }
 }

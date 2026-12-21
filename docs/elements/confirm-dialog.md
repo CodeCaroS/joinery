@@ -2,7 +2,7 @@
 
 # ConfirmDialog
 
-Component · stable · id `confirm-dialog`
+Component · [stable](../README.md#status) · id `confirm-dialog`
 
 A Dialog that asks before a rare, serious action: it names the consequence, and both buttons name an outcome.
 
@@ -13,6 +13,20 @@ Before an action that cannot be undone or costs something (work lost, money spen
 ## When not to use
 
 Routine or easily undone actions: do them at once and offer Undo. Cancelling a task. A rare destructive action on a single button can be a HoldButton instead.
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Delete a file (closed, as rendered on the server)
+
+```json
+{"props":{"id":"delete","title":"Delete notes.txt?","confirmLabel":"Delete file","cancelLabel":"Keep file"},"text":"It is removed for good and cannot be restored."}
+```
+
+```html
+<dialog id="delete" class="jn-dialog jn-confirm" aria-labelledby="delete-title"><h2 class="jn-dialog__title" id="delete-title">Delete notes.txt?</h2><div class="jn-dialog__body">It is removed for good and cannot be restored.</div><div class="jn-dialog__actions"><button type="button" class="jn-button jn-button--secondary"><span class="jn-button__label">Keep file</span></button><button type="button" class="jn-button jn-button--danger"><span class="jn-button__label">Delete file</span></button></div></dialog>
+```
 
 ## Import
 
@@ -26,16 +40,6 @@ Routine or easily undone actions: do them at once and offer Undo. Cancelling a t
 
 Source files: [react](../../packages/react/src/ConfirmDialog.jsx), [vue](../../packages/vue/src/ConfirmDialog.vue), [svelte](../../packages/svelte/src/ConfirmDialog.svelte), [components/dialog.css](../../packages/core/css/components/dialog.css), [components/confirm-dialog.css](../../packages/core/css/components/confirm-dialog.css).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-dialog` | The native <dialog> from Dialog. |
-| `.jn-confirm` | The Dialog (class jn-dialog jn-confirm), slightly narrower. |
-| `.jn-dialog__title` | The question, naming the thing: "Delete notes.txt?". |
-| `.jn-dialog__body` | The consequence in plain words. Extra detail goes in a Disclosure, not in more text. |
-| `.jn-dialog__actions` | The safe outcome first (secondary Button, focused on open), the risky one last (danger Button). |
-
 ## Props
 
 | Name | Type | Default | Description |
@@ -46,6 +50,8 @@ Source files: [react](../../packages/react/src/ConfirmDialog.jsx), [vue](../../p
 | confirmLabel | `string` |  | The risky outcome as a verb and an object: "Delete file". Add "anyway" when there is a reason not to. |
 | cancelLabel | `string` |  | The safe outcome: "Keep file". Never "Cancel". |
 | children / default slot | `content` |  | The consequence. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-dialog`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
@@ -82,43 +88,6 @@ Source files: [react](../../packages/react/src/ConfirmDialog.jsx), [vue](../../p
 - No default on the risky answer: the safe one comes first and takes the focus. ([nng-confirmation](#source-nng-confirmation))
 - Offer Undo even after confirming: mistakes happen anyway. ([nng-confirmation](#source-nng-confirmation))
 - A modal is worth its interruption only for critical, irreversible errors or input the task cannot go on without; not for newsletters or in a checkout. ([nng-modal](#source-nng-modal))
-
-## Relations
-
-- extends [Dialog](dialog.md): Same element and classes; adds the two outcome buttons and the confirm and cancel events.
-- contains [Button](button.md): A secondary Button for the safe outcome, a danger Button for the risky one.
-- is an alternative to [HoldButton](hold-button.md): HoldButton when one rare destructive button needs friction without a dialog; ConfirmDialog when the consequence needs words.
-- is an alternative to [Undo instead of asking](undo.md): Undo instead of asking for anything frequent or reversible; keep Undo after a confirmation too.
-- is an alternative to [UndoToast](undo-toast.md): Undo for reversible actions, asking for irreversible ones.
-- is constrained by [Dark patterns](dark-patterns.md): Outcome labels name the action, not a guilt trip.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-edge`, `--jn-color-raised`, `--jn-color-ink`, `--jn-color-paper`
-- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-enter`
-- uses foundation [Radius](radius.md) via `--jn-radius-l`
-- uses foundation [Sizing](sizing.md) via `--jn-size-blur`
-- uses foundation [Space](space.md) via `--jn-space-3`, `--jn-space-4`, `--jn-space-6`, `--jn-space-2`, `--jn-space-5`
-- uses foundation [Typography](typography.md) via `--jn-text-l`, `--jn-leading-tight`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-space-3` | `16px` |
-| `--jn-space-4` | `24px` |
-| `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, pencil #24262b1f / #ecedf01f |
-| `--jn-radius-l` | `8px` |
-| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2e3033, contrast #ffffff / #1f1f1f, csv #ffffff / #1f1f1f, pencil #ffffff / #2d2f34 |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
-| `--jn-space-6` | `48px` |
-| `--jn-motion-fast` | `120ms` |
-| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
-| `--jn-motion-enter` | `0.97` |
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
-| `--jn-size-blur` | `6px` |
-| `--jn-space-2` | `8px` |
-| `--jn-text-l` | `1.375rem` |
-| `--jn-leading-tight` | `1.1` |
-| `--jn-space-5` | `32px` |
 
 ## Behavior
 
@@ -171,19 +140,52 @@ Feature: ConfirmDialog
     Then the button "Open" outside it is focused again
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- extends [Dialog](dialog.md): Same element and classes; adds the two outcome buttons and the confirm and cancel events.
+- contains [Button](button.md): A secondary Button for the safe outcome, a danger Button for the risky one.
+- is an alternative to [HoldButton](hold-button.md): HoldButton when one rare destructive button needs friction without a dialog; ConfirmDialog when the consequence needs words.
+- is an alternative to [Undo instead of asking](undo.md): Undo instead of asking for anything frequent or reversible; keep Undo after a confirmation too.
+- is an alternative to [UndoToast](undo-toast.md): Undo for reversible actions, asking for irreversible ones.
+- is constrained by [Dark patterns](dark-patterns.md): Outcome labels name the action, not a guilt trip.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-edge`, `--jn-color-raised`, `--jn-color-ink`, `--jn-color-paper`
+- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-enter`
+- uses foundation [Radius](radius.md) via `--jn-radius-l`
+- uses foundation [Sizing](sizing.md) via `--jn-size-blur`
+- uses foundation [Space](space.md) via `--jn-space-3`, `--jn-space-4`, `--jn-space-2`, `--jn-space-5`
+- uses foundation [Typography](typography.md) via `--jn-text-l`, `--jn-leading-tight`
 
-### Delete a file (closed, as rendered on the server)
+## Anatomy
 
-```json
-{"props":{"id":"delete","title":"Delete notes.txt?","confirmLabel":"Delete file","cancelLabel":"Keep file"},"text":"It is removed for good and cannot be restored."}
-```
+| Part | Role |
+|---|---|
+| `.jn-dialog` | The native <dialog> from Dialog. |
+| `.jn-confirm` | The Dialog (class jn-dialog jn-confirm), slightly narrower. |
+| `.jn-dialog__title` | The question, naming the thing: "Delete notes.txt?". |
+| `.jn-dialog__body` | The consequence in plain words. Extra detail goes in a Disclosure, not in more text. |
+| `.jn-dialog__actions` | The safe outcome first (secondary Button, focused on open), the risky one last (danger Button). |
 
-```html
-<dialog id="delete" class="jn-dialog jn-confirm" aria-labelledby="delete-title"><h2 class="jn-dialog__title" id="delete-title">Delete notes.txt?</h2><div class="jn-dialog__body">It is removed for good and cannot be restored.</div><div class="jn-dialog__actions"><button type="button" class="jn-button jn-button--secondary"><span class="jn-button__label">Keep file</span></button><button type="button" class="jn-button jn-button--danger"><span class="jn-button__label">Delete file</span></button></div></dialog>
-```
+## Tokens
+
+| Token | Value |
+|---|---|
+| `--jn-space-3` | `16px` |
+| `--jn-space-4` | `24px` |
+| `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, pencil #24262b1f / #ecedf01f |
+| `--jn-radius-l` | `8px` |
+| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2e3033, contrast #ffffff / #1f1f1f, csv #ffffff / #1f1f1f, pencil #ffffff / #2d2f34 |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-shadow-raised` | `0 16px 48px 0 #0000002e` |
+| `--jn-motion-fast` | `120ms` |
+| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
+| `--jn-motion-enter` | `0.97` |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
+| `--jn-size-blur` | `6px` |
+| `--jn-space-2` | `8px` |
+| `--jn-text-l` | `1.375rem` |
+| `--jn-leading-tight` | `1.1` |
+| `--jn-space-5` | `32px` |
 
 ## Sources
 

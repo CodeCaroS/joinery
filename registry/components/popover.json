@@ -26,6 +26,7 @@
       "role": "<div popover=\"auto\">, in the top layer while open. Has no role of its own: give its content one."
     }
   ],
+  "attributes": "jn-popover",
   "props": [
     {
       "name": "id",

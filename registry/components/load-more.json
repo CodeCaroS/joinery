@@ -25,6 +25,7 @@
       "role": "The Button: \"Show 20 more\", loading while the batch comes."
     }
   ],
+  "attributes": "jn-more",
   "props": [
     {
       "name": "shown",

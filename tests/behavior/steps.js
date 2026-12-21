@@ -47,6 +47,10 @@ export const steps = [
     Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
     w.cleanup = [...(w.cleanup ?? []), () => delete navigator.clipboard];
   }],
+  [/^the page runs right to left$/, async w => {
+    document.documentElement.dir = "rtl";
+    w.cleanup = [...(w.cleanup ?? []), () => document.documentElement.removeAttribute("dir")];
+  }],
   [/^the window is (\d+) px wide$/, async (w, px) => { await page.viewport(Number(px), 896); w.resized = true; }],
   [/^the app sets "(\w+)" to (.+)$/, async (w, key, json) => { await w.mounted.set(key, JSON.parse(json)); }],
   // The app answers by showing no filters: a framework re-renders with items [], a server page comes
@@ -224,6 +228,13 @@ export const steps = [
     await expect.element(page.getByRole("textbox", { name: label, exact: true })).toHaveFocus();
   }],
   [/^the (\w+) "(.+)" is focused$/, async (w, role, name) => { await expect.element(byRole(w, role, name)).toHaveFocus(); }],
+  // A tab's panel is in the DOM but hidden, so a framework did not unmount it.
+  [/^the page keeps the panel of "(.+)", hidden$/, async (w, name) => {
+    const panel = document.getElementById(el(w, "tab", name).getAttribute("aria-controls"));
+    expect(panel).not.toBe(null);
+    expect(panel.hidden).toBe(true);
+  }],
+  [/^the (\w+) "(.+)" is not focused$/, async (w, role, name) => { await expect.element(byRole(w, role, name)).not.toHaveFocus(); }],
   [/^the (\w+) "(.+)" can be reached with Tab$/, async (w, role, name) => { expect(el(w, role, name).tabIndex).toBeGreaterThanOrEqual(0); }],
   [/^the (\w+) "(.+)" is at least (\d+) px high$/, async (w, role, name, px) => {
     expect(el(w, role, name).getBoundingClientRect().height).toBeGreaterThanOrEqual(Number(px));
@@ -241,8 +252,16 @@ export const steps = [
     expect(s.querySelectorAll(".jn-skeleton__line")).toHaveLength(Number(n));
     expect(s.querySelectorAll(".jn-skeleton__media")).toHaveLength(media ? 1 : 0);
   }],
-  [/^the checkbox "(.+)" is (not )?checked$/, async (w, name, not) => {
-    await expect.poll(() => el(w, "checkbox", name).checked).toBe(!not);
+  [/^the (checkbox|radio) "(.+)" is (not )?checked$/, async (w, role, name, not) => {
+    await expect.poll(() => el(w, role, name).checked).toBe(!not);
+  }],
+  [/^the (\w+) "(.+)" is at most (\d+) px wide$/, async (w, role, name, px) => {
+    expect(el(w, role, name).getBoundingClientRect().width).toBeLessThanOrEqual(Number(px));
+  }],
+  [/^the (\w+) "(.+)" fits in the window$/, async (w, role, name) => {
+    const box = el(w, role, name).getBoundingClientRect();
+    expect(box.left).toBeGreaterThanOrEqual(0);
+    expect(box.right).toBeLessThanOrEqual(document.documentElement.clientWidth);
   }],
   [/^the (\w+) "(.+)" is as wide as the (\w+) "(.+)"$/, async (w, r1, n1, r2, n2) => {
     expect(Math.round(el(w, r1, n1).getBoundingClientRect().width)).toBe(Math.round(el(w, r2, n2).getBoundingClientRect().width));

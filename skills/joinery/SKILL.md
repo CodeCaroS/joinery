@@ -28,6 +28,9 @@ joinery has already made the visual decisions. Your job is to pick the right com
 | Pick one of more than five | **Select**; **Combobox** when people type to find | a custom dropdown |
 | An on/off setting that applies at once | **ToggleSwitch** | a Checkbox |
 | A yes/no choice sent with a form, or consent | **Checkbox** | a ToggleSwitch |
+| One answer out of two to five, sent with a form | **RadioGroup** | a Select (hides the options) or a SegmentedControl |
+| Short input such as a postcode, CVC or date | **TextField** with `width` `"xs"` or `"s"` | a full-width field |
+| Several views of related content on one page | **Tabs** | tabs for steps (Stepper) or for navigation (links) |
 | Data compared across rows | **Table** | a grid of Cards |
 | A queue or a feed of items | **ListGroup** with **ListRow**, **ListSummary** above | a Table |
 | A collection with pictures | **Card** | |

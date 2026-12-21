@@ -3,6 +3,7 @@ import { describe, expect, test } from "vitest";
 import { uploadSummary } from "@codecaros/joinery-core/behaviors/upload.js";
 import { folded } from "@codecaros/joinery-core/behaviors/chips.js";
 import { layoutTimeline } from "@codecaros/joinery-core/behaviors/timeline.js";
+import { nextTab } from "@codecaros/joinery-core/behaviors/tabs.js";
 
 describe("uploadSummary", () => {
   test("says nothing without files", () => expect(uploadSummary([])).toBe(""));
@@ -30,5 +31,20 @@ describe("layoutTimeline rangeLabel", () => {
   test("fills every placeholder and leaves $ patterns alone", () => {
     const [lane] = layoutTimeline({ duration: 120, lanes, rangeLabel: "$& {start}–{end} ({start})" }).lanes;
     expect(lane.events[0].label).toBe("$& 0:00–1:05 (0:00)");
+  });
+});
+
+describe("tabs: nextTab", () => {
+  test("arrows wrap, Home and End jump, other keys do not move", () => {
+    expect(nextTab("ArrowRight", 2, 3)).toBe(0);
+    expect(nextTab("ArrowLeft", 0, 3)).toBe(2);
+    expect(nextTab("Home", 2, 3)).toBe(0);
+    expect(nextTab("End", 0, 3)).toBe(2);
+    expect(nextTab("ArrowDown", 0, 3)).toBe(-1);
+    expect(nextTab("ArrowRight", 0, 0)).toBe(-1);
+  });
+  test("right-to-left swaps the arrows", () => {
+    expect(nextTab("ArrowLeft", 0, 3, true)).toBe(1);
+    expect(nextTab("ArrowRight", 0, 3, true)).toBe(2);
   });
 });

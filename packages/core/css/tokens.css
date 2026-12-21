@@ -39,6 +39,7 @@
   --jn-size-blur: 6px;
   --jn-focus-width: 3px;
   --jn-focus-offset: 2px;
+  --jn-shadow-raised: 0 16px 48px 0 #0000002e;
   --jn-motion-fast: 120ms;
   --jn-motion-slow: 400ms;
   --jn-motion-ease: cubic-bezier(.2, 0, 0, 1);

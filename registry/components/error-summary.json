@@ -36,6 +36,7 @@
       "role": "Links to the field's id, in the same words as the message at the field. A click focuses the field and scrolls its label or legend into view."
     }
   ],
+  "attributes": "jn-error-summary",
   "props": [
     {
       "name": "id",

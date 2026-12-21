@@ -29,6 +29,7 @@ import { fill, focusWhenEmpty, folded, toggleValue, refocusAfterRemove, watchSti
 import { nextDirection, sortRows } from "./table.js";
 import { keepFocusIn } from "./pages.js";
 import { createErrorSummary } from "./error-summary.js";
+import { tabFromKey, showTab } from "./tabs.js";
 
 const emit = (el, name, detail) => el.dispatchEvent(new CustomEvent(`joinery:${name}`, { bubbles: true, detail }));
 const num = (value, fallback) => (value === undefined || value === "" || Number.isNaN(Number(value)) ? fallback : Number(value));
@@ -146,6 +147,25 @@ const ENHANCERS = {
   },
 
   ".jn-check__input": (el, c) => { on(el, "change", () => emit(el, "change", el.checked), c); },
+  // Tabs: a click or (automatic activation) an arrow key selects; the panels are shown and hidden in place.
+  ".jn-tabs": (el, c) => {
+    const list = el.querySelector(".jn-tabs__list");
+    if (!list) return;
+    const select = tab => {
+      if (tab.getAttribute("aria-selected") === "true") return;
+      showTab(el, tab.dataset.value);
+      emit(el, "change", tab.dataset.value);
+    };
+    on(list, "click", event => { const tab = event.target.closest('[role="tab"]'); if (tab) select(tab); }, c);
+    on(list, "keydown", event => {
+      const tab = tabFromKey(event, list);
+      if (!tab) return;
+      tab.focus();
+      if (el.dataset.activation !== "manual") select(tab);
+    }, c);
+  },
+  // RadioGroup: the browser moves the choice (click, arrow keys); the group reports the chosen value.
+  ".jn-radios": (el, c) => { on(el, "change", event => { if (event.target.matches(".jn-radios__input")) emit(el, "change", event.target.value); }, c); },
   ".jn-field__control:not(.jn-combobox__input)": (el, c) => { on(el, "input", () => emit(el, "change", el.value), c); },
 
   ".jn-progress": el => {

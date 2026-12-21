@@ -52,6 +52,7 @@
       "role": "The block's time range (\"0:12 to 0:15\"), read before its text."
     }
   ],
+  "attributes": "jn-timeline",
   "props": [
     {
       "name": "label",

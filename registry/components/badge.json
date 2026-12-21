@@ -25,6 +25,7 @@
       "role": "The full count and label (\"250 unread\"), read as part of the element's name."
     }
   ],
+  "attributes": "jn-badge",
   "props": [
     {
       "name": "count",

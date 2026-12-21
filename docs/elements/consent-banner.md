@@ -2,7 +2,7 @@
 
 # ConsentBanner
 
-Component · stable · id `consent-banner`
+Component · [stable](../README.md#status) · id `consent-banner`
 
 Asks before anything that tracks or stores on the device runs. Reject all and Accept all are equal buttons side by side; Choose shows one unchecked box per purpose.
 
@@ -13,6 +13,20 @@ Only when something not strictly necessary stores or reads information on the de
 ## When not to use
 
 Strictly necessary storage (a session, the chosen theme) needs no banner. Best of all: no tracking, no banner.
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Two purposes
+
+```json
+{"props":{"id":"consent","title":"Cookies on joinery docs","text":"We count visits and can show embedded videos. Both are off until you agree.","purposes":[{"id":"stats","label":"Count visits to improve the docs","hint":"Anonymous page counts, kept for 13 months."},{"id":"video","label":"Show embedded videos","hint":"Loads players from the video host, which sets its own cookies."}],"privacyHref":"/privacy"}}
+```
+
+```html
+<section class="jn-consent" aria-labelledby="consent-title" data-save-label="Save choice"><h2 class="jn-consent__title" id="consent-title">Cookies on joinery docs</h2><p class="jn-consent__text">We count visits and can show embedded videos. Both are off until you agree. <a class="jn-consent__link" href="/privacy">Privacy policy</a></p><ul class="jn-consent__purposes" aria-label="Purposes" hidden=""><li><div class="jn-check"><input type="checkbox" id="consent-stats" class="jn-check__input" aria-describedby="consent-stats-hint"/><label class="jn-check__label" for="consent-stats">Count visits to improve the docs</label><p class="jn-check__hint" id="consent-stats-hint">Anonymous page counts, kept for 13 months.</p></div></li><li><div class="jn-check"><input type="checkbox" id="consent-video" class="jn-check__input" aria-describedby="consent-video-hint"/><label class="jn-check__label" for="consent-video">Show embedded videos</label><p class="jn-check__hint" id="consent-video-hint">Loads players from the video host, which sets its own cookies.</p></div></li></ul><div class="jn-consent__actions"><button type="button" class="jn-button jn-button--secondary"><span class="jn-button__label">Reject all</span></button><button type="button" class="jn-button jn-button--secondary"><span class="jn-button__label">Accept all</span></button><button type="button" class="jn-button jn-button--quiet"><span class="jn-button__label">Choose</span></button></div></section>
+```
 
 ## Import
 
@@ -26,17 +40,6 @@ Strictly necessary storage (a session, the chosen theme) needs no banner. Best o
 
 Source files: [react](../../packages/react/src/ConsentBanner.jsx), [vue](../../packages/vue/src/ConsentBanner.vue), [svelte](../../packages/svelte/src/ConsentBanner.svelte), [components/consent-banner.css](../../packages/core/css/components/consent-banner.css).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-consent` | <section> named by its title, in the page flow, on the raised surface. |
-| `.jn-consent__title` | <h2>: what is asked. |
-| `.jn-consent__text` | What happens with which data, and the link to the privacy policy. |
-| `.jn-consent__link` | Link to the privacy policy, through safeHref(). |
-| `.jn-consent__purposes` | After Choose: one Checkbox per purpose, all unchecked. |
-| `.jn-consent__actions` | Reject all and Accept all, same variant and width; then Choose or Save choice. |
-
 ## Props
 
 | Name | Type | Default | Description |
@@ -47,6 +50,8 @@ Source files: [react](../../packages/react/src/ConsentBanner.jsx), [vue](../../p
 | purposes | `{ id, label, hint? }[]` |  | One per purpose; without purposes there is no Choose. |
 | privacyHref | `string` |  | Link to the privacy policy. |
 | texts | `object` |  | Overrides the button words. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-consent`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
@@ -72,31 +77,6 @@ Source files: [react](../../packages/react/src/ConsentBanner.jsx), [vue](../../p
 - No pre-ticked boxes: consent is an active act, one box per purpose. ([eugh-planet49](#source-eugh-planet49), [uwg-7](#source-uwg-7))
 - Nothing that tracks loads before the decision; withdrawing must be as easy as consenting, so the choice can be reopened from every page (a footer link). ([gdpr-art7](#source-gdpr-art7), [dsk-webtracking](#source-dsk-webtracking))
 - The banner does not cover the imprint or the privacy policy: it sits in the page, not as a modal over it. ([dsk-webtracking](#source-dsk-webtracking))
-
-## Relations
-
-- implements [Dark patterns](dark-patterns.md): Equal choices, no pre-ticked boxes.
-- contains [Checkbox](checkbox.md)
-- contains [Button](button.md)
-- pairs with [Footer](footer.md): The footer link reopens the choice.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-edge`, `--jn-color-raised`
-- uses foundation [Radius](radius.md) via `--jn-radius-l`
-- uses foundation [Space](space.md) via `--jn-space-3`, `--jn-space-4`, `--jn-space-2`
-- uses foundation [Typography](typography.md) via `--jn-text-l`, `--jn-leading-tight`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-space-3` | `16px` |
-| `--jn-space-4` | `24px` |
-| `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, pencil #24262b1f / #ecedf01f |
-| `--jn-radius-l` | `8px` |
-| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2e3033, contrast #ffffff / #1f1f1f, csv #ffffff / #1f1f1f, pencil #ffffff / #2d2f34 |
-| `--jn-text-l` | `1.375rem` |
-| `--jn-leading-tight` | `1.1` |
-| `--jn-space-2` | `8px` |
 
 ## Behavior
 
@@ -145,19 +125,41 @@ Feature: ConsentBanner
     Then the button "Save choice" is focused
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- implements [Dark patterns](dark-patterns.md): Equal choices, no pre-ticked boxes.
+- contains [Checkbox](checkbox.md)
+- contains [Button](button.md)
+- pairs with [Footer](footer.md): The footer link reopens the choice.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-edge`, `--jn-color-raised`
+- uses foundation [Radius](radius.md) via `--jn-radius-l`
+- uses foundation [Space](space.md) via `--jn-space-3`, `--jn-space-4`, `--jn-space-2`
+- uses foundation [Typography](typography.md) via `--jn-text-l`, `--jn-leading-tight`
 
-### Two purposes
+## Anatomy
 
-```json
-{"props":{"id":"consent","title":"Cookies on joinery docs","text":"We count visits and can show embedded videos. Both are off until you agree.","purposes":[{"id":"stats","label":"Count visits to improve the docs","hint":"Anonymous page counts, kept for 13 months."},{"id":"video","label":"Show embedded videos","hint":"Loads players from the video host, which sets its own cookies."}],"privacyHref":"/privacy"}}
-```
+| Part | Role |
+|---|---|
+| `.jn-consent` | <section> named by its title, in the page flow, on the raised surface. |
+| `.jn-consent__title` | <h2>: what is asked. |
+| `.jn-consent__text` | What happens with which data, and the link to the privacy policy. |
+| `.jn-consent__link` | Link to the privacy policy, through safeHref(). |
+| `.jn-consent__purposes` | After Choose: one Checkbox per purpose, all unchecked. |
+| `.jn-consent__actions` | Reject all and Accept all, same variant and width; then Choose or Save choice. |
 
-```html
-<section class="jn-consent" aria-labelledby="consent-title" data-save-label="Save choice"><h2 class="jn-consent__title" id="consent-title">Cookies on joinery docs</h2><p class="jn-consent__text">We count visits and can show embedded videos. Both are off until you agree. <a class="jn-consent__link" href="/privacy">Privacy policy</a></p><ul class="jn-consent__purposes" aria-label="Purposes" hidden=""><li><div class="jn-check"><input type="checkbox" id="consent-stats" class="jn-check__input" aria-describedby="consent-stats-hint"/><label class="jn-check__label" for="consent-stats">Count visits to improve the docs</label><p class="jn-check__hint" id="consent-stats-hint">Anonymous page counts, kept for 13 months.</p></div></li><li><div class="jn-check"><input type="checkbox" id="consent-video" class="jn-check__input" aria-describedby="consent-video-hint"/><label class="jn-check__label" for="consent-video">Show embedded videos</label><p class="jn-check__hint" id="consent-video-hint">Loads players from the video host, which sets its own cookies.</p></div></li></ul><div class="jn-consent__actions"><button type="button" class="jn-button jn-button--secondary"><span class="jn-button__label">Reject all</span></button><button type="button" class="jn-button jn-button--secondary"><span class="jn-button__label">Accept all</span></button><button type="button" class="jn-button jn-button--quiet"><span class="jn-button__label">Choose</span></button></div></section>
-```
+## Tokens
+
+| Token | Value |
+|---|---|
+| `--jn-space-3` | `16px` |
+| `--jn-space-4` | `24px` |
+| `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, pencil #24262b1f / #ecedf01f |
+| `--jn-radius-l` | `8px` |
+| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2e3033, contrast #ffffff / #1f1f1f, csv #ffffff / #1f1f1f, pencil #ffffff / #2d2f34 |
+| `--jn-text-l` | `1.375rem` |
+| `--jn-leading-tight` | `1.1` |
+| `--jn-space-2` | `8px` |
 
 ## Sources
 

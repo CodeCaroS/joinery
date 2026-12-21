@@ -2,7 +2,7 @@
 
 # Drawer
 
-Component · stable · id `drawer`
+Component · [stable](../README.md#status) · id `drawer`
 
 A modal navigation drawer on <dialog>, sliding in from the inline start edge. A click beside it, Escape or its close button closes it.
 
@@ -13,6 +13,20 @@ Many destinations, or areas used rarely, that need not be visible all the time.
 ## When not to use
 
 The two or three most important destinations: they belong in a NavRail or BottomBar, visible. A drawer that stays open beside the content is a layout column with a NavRail, not this.
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Closed (as rendered on the server)
+
+```json
+{"props":{"id":"menu","title":"Menu","items":[{"href":"/queue","label":"Queue"},{"href":"/library","label":"Library","current":true},{"href":"/found","label":"Found"},{"href":"/settings","label":"Settings"}]}}
+```
+
+```html
+<dialog id="menu" class="jn-dialog jn-drawer" aria-labelledby="menu-title" closedby="any"><div class="jn-drawer__bar"><h2 class="jn-dialog__title" id="menu-title">Menu</h2><button type="button" class="jn-drawer__close" aria-label="Close"><span aria-hidden="true">✕</span></button></div><nav class="jn-drawer__nav" aria-labelledby="menu-title"><ul class="jn-drawer__list"><li><a class="jn-drawer__item" href="/queue">Queue</a></li><li><a class="jn-drawer__item" href="/library" aria-current="page">Library</a></li><li><a class="jn-drawer__item" href="/found">Found</a></li><li><a class="jn-drawer__item" href="/settings">Settings</a></li></ul></nav></dialog>
+```
 
 ## Import
 
@@ -26,20 +40,6 @@ The two or three most important destinations: they belong in a NavRail or Bottom
 
 Source files: [react](../../packages/react/src/Drawer.jsx), [vue](../../packages/vue/src/Drawer.vue), [svelte](../../packages/svelte/src/Drawer.svelte), [components/dialog.css](../../packages/core/css/components/dialog.css), [components/drawer.css](../../packages/core/css/components/drawer.css).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-dialog` | The native <dialog> (class jn-dialog jn-drawer), opened with showModal(), closedby="any". |
-| `.jn-drawer` | Full height at the inline start edge, at most 20rem wide, leaving a touch target of page beside it; scrolls inside. |
-| `.jn-drawer__bar` | Sticky top row with the title and the close button. |
-| `.jn-dialog__title` | <h2>, names the dialog and the navigation. |
-| `.jn-drawer__close` | A visible close button, named by closeLabel. |
-| `.jn-drawer__nav` | <nav> labelled by the title. |
-| `.jn-drawer__list` | <ul> of destinations. |
-| `.jn-drawer__item` | <a> per destination; aria-current="page" on the current one, with a fill and a bar. |
-| `.jn-drawer__footer` | Optional content below the list, e.g. account and settings. |
-
 ## Props
 
 | Name | Type | Default | Description |
@@ -50,6 +50,8 @@ Source files: [react](../../packages/react/src/Drawer.jsx), [vue](../../packages
 | open | `boolean` | `false` | Opens with showModal(), closes with close(). |
 | closeLabel | `string` | `"Close"` | Accessible name of the close button. |
 | children / default slot | `content` |  | Below the list, e.g. account and settings. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-dialog`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
@@ -75,51 +77,6 @@ Source files: [react](../../packages/react/src/Drawer.jsx), [vue](../../packages
 - A modal drawer behaves like a modal dialog: focus in, Escape closes, focus back to the button that opened it. ([apg-dialog](#source-apg-dialog), [android-navigation-drawer](#source-android-navigation-drawer), [nng-modal](#source-nng-modal))
 - For many or rarely used destinations; what is in a drawer is hidden, so the top destinations stay visible. ([nng-hamburger](#source-nng-hamburger), [android-navigation-drawer](#source-android-navigation-drawer))
 - A click beside it closes it (closedby="any"); where that is not supported, the close button and Escape still do. ([mdn-closedby](#source-mdn-closedby), [mdn-dialog](#source-mdn-dialog))
-
-## Relations
-
-- extends [Dialog](dialog.md): Same native modal; slides in from the side instead of scaling in, adds a close button and a navigation list.
-- is an alternative to [NavRail](nav-rail.md): NavRail keeps three to seven destinations visible; Drawer holds many, hidden.
-- is an alternative to [BottomSheet](bottom-sheet.md): BottomSheet is for short tasks and actions; Drawer for navigation.
-- is constrained by [Hamburger menu](hamburger-menu.md): What sits in the drawer is hidden: the top two or three destinations stay visible outside it.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-edge`, `--jn-color-raised`, `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`, `--jn-color-quiet`, `--jn-color-accent`, `--jn-color-line`
-- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-enter`, `--jn-motion-slow`
-- uses foundation [Radius](radius.md) via `--jn-radius-l`, `--jn-radius-m`, `--jn-radius-round`
-- uses foundation [Sizing](sizing.md) via `--jn-size-blur`, `--jn-size-target`, `--jn-size-mark`
-- uses foundation [Space](space.md) via `--jn-space-3`, `--jn-space-4`, `--jn-space-6`, `--jn-space-2`, `--jn-space-5`
-- uses foundation [Typography](typography.md) via `--jn-text-l`, `--jn-leading-tight`, `--jn-weight-bold`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-space-3` | `16px` |
-| `--jn-space-4` | `24px` |
-| `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, pencil #24262b1f / #ecedf01f |
-| `--jn-radius-l` | `8px` |
-| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2e3033, contrast #ffffff / #1f1f1f, csv #ffffff / #1f1f1f, pencil #ffffff / #2d2f34 |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
-| `--jn-space-6` | `48px` |
-| `--jn-motion-fast` | `120ms` |
-| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
-| `--jn-motion-enter` | `0.97` |
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
-| `--jn-size-blur` | `6px` |
-| `--jn-space-2` | `8px` |
-| `--jn-text-l` | `1.375rem` |
-| `--jn-leading-tight` | `1.1` |
-| `--jn-space-5` | `32px` |
-| `--jn-size-target` | `44px` |
-| `--jn-motion-slow` | `400ms` |
-| `--jn-radius-m` | `6px` |
-| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
-| `--jn-weight-bold` | `700` |
-| `--jn-size-mark` | `3px` |
-| `--jn-radius-round` | `999px` |
-| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
-| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2b2b2b, pencil #e1e2e5 / #33363c |
 
 ## Behavior
 
@@ -176,19 +133,64 @@ Feature: Drawer
     Then the dialog is open
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- extends [Dialog](dialog.md): Same native modal; slides in from the side instead of scaling in, adds a close button and a navigation list.
+- is an alternative to [NavRail](nav-rail.md): NavRail keeps three to seven destinations visible; Drawer holds many, hidden.
+- is an alternative to [BottomSheet](bottom-sheet.md): BottomSheet is for short tasks and actions; Drawer for navigation.
+- is constrained by [Hamburger menu](hamburger-menu.md): What sits in the drawer is hidden: the top two or three destinations stay visible outside it.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-edge`, `--jn-color-raised`, `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`, `--jn-color-quiet`, `--jn-color-accent`, `--jn-color-line`
+- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-enter`, `--jn-motion-slow`
+- uses foundation [Radius](radius.md) via `--jn-radius-l`, `--jn-radius-m`, `--jn-radius-round`
+- uses foundation [Sizing](sizing.md) via `--jn-size-blur`, `--jn-size-target`, `--jn-size-mark`
+- uses foundation [Space](space.md) via `--jn-space-3`, `--jn-space-4`, `--jn-space-2`, `--jn-space-5`
+- uses foundation [Typography](typography.md) via `--jn-text-l`, `--jn-leading-tight`, `--jn-weight-bold`
 
-### Closed (as rendered on the server)
+## Anatomy
 
-```json
-{"props":{"id":"menu","title":"Menu","items":[{"href":"/queue","label":"Queue"},{"href":"/library","label":"Library","current":true},{"href":"/found","label":"Found"},{"href":"/settings","label":"Settings"}]}}
-```
+| Part | Role |
+|---|---|
+| `.jn-dialog` | The native <dialog> (class jn-dialog jn-drawer), opened with showModal(), closedby="any". |
+| `.jn-drawer` | Full height at the inline start edge, at most 20rem wide, leaving a touch target of page beside it; scrolls inside. |
+| `.jn-drawer__bar` | Sticky top row with the title and the close button. |
+| `.jn-dialog__title` | <h2>, names the dialog and the navigation. |
+| `.jn-drawer__close` | A visible close button, named by closeLabel. |
+| `.jn-drawer__nav` | <nav> labelled by the title. |
+| `.jn-drawer__list` | <ul> of destinations. |
+| `.jn-drawer__item` | <a> per destination; aria-current="page" on the current one, with a fill and a bar. |
+| `.jn-drawer__footer` | Optional content below the list, e.g. account and settings. |
 
-```html
-<dialog id="menu" class="jn-dialog jn-drawer" aria-labelledby="menu-title" closedby="any"><div class="jn-drawer__bar"><h2 class="jn-dialog__title" id="menu-title">Menu</h2><button type="button" class="jn-drawer__close" aria-label="Close"><span aria-hidden="true">✕</span></button></div><nav class="jn-drawer__nav" aria-labelledby="menu-title"><ul class="jn-drawer__list"><li><a class="jn-drawer__item" href="/queue">Queue</a></li><li><a class="jn-drawer__item" href="/library" aria-current="page">Library</a></li><li><a class="jn-drawer__item" href="/found">Found</a></li><li><a class="jn-drawer__item" href="/settings">Settings</a></li></ul></nav></dialog>
-```
+## Tokens
+
+| Token | Value |
+|---|---|
+| `--jn-space-3` | `16px` |
+| `--jn-space-4` | `24px` |
+| `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, pencil #24262b1f / #ecedf01f |
+| `--jn-radius-l` | `8px` |
+| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2e3033, contrast #ffffff / #1f1f1f, csv #ffffff / #1f1f1f, pencil #ffffff / #2d2f34 |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-shadow-raised` | `0 16px 48px 0 #0000002e` |
+| `--jn-motion-fast` | `120ms` |
+| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
+| `--jn-motion-enter` | `0.97` |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
+| `--jn-size-blur` | `6px` |
+| `--jn-space-2` | `8px` |
+| `--jn-text-l` | `1.375rem` |
+| `--jn-leading-tight` | `1.1` |
+| `--jn-space-5` | `32px` |
+| `--jn-size-target` | `44px` |
+| `--jn-motion-slow` | `400ms` |
+| `--jn-radius-m` | `6px` |
+| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
+| `--jn-weight-bold` | `700` |
+| `--jn-size-mark` | `3px` |
+| `--jn-radius-round` | `999px` |
+| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
+| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2b2b2b, pencil #e1e2e5 / #33363c |
 
 ## Sources
 

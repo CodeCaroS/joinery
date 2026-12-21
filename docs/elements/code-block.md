@@ -2,7 +2,7 @@
 
 # CodeBlock
 
-Component · stable · id `code-block`
+Component · [stable](../README.md#status) · id `code-block`
 
 Shown code with its name and a copy button in a bar on top, as one box: highlighted by language, line by line with optional line numbers, always the full width, scrolling inside the box.
 
@@ -13,6 +13,66 @@ Code people read or paste: snippets in docs, generated CSS, a command to run.
 ## When not to use
 
 A short value in running text (use <code>), or a single value to copy without reading it (use CopyButton).
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### HTML snippet
+
+```json
+{"props":{"label":"HTML","language":"html","code":"<p class=\"jn-hint\">Saved</p>"}}
+```
+
+```html
+<div class="jn-code"><div class="jn-code__bar"><p class="jn-code__label">HTML</p><span class="jn-copy"><button type="button" class="jn-button jn-button--secondary jn-button--small jn-copy__button" data-value="&lt;p class=&quot;jn-hint&quot;&gt;Saved&lt;/p&gt;"><span class="jn-button__label">Copy HTML</span></button><span class="jn-copy__status" role="status"></span></span></div><pre class="jn-code__body" tabindex="0" role="region" aria-label="HTML"><code class="language-html"><span class="jn-code__line"><span class="jn-code__meta">&lt;</span><span class="jn-code__tag">p</span> <span class="jn-code__attr">class</span>=<span class="jn-code__string">&quot;jn-hint&quot;</span><span class="jn-code__meta">&gt;</span>Saved<span class="jn-code__meta">&lt;/</span><span class="jn-code__tag">p</span><span class="jn-code__meta">&gt;</span></span></code></pre></div>
+```
+
+### TypeScript with line numbers
+
+```json
+{"props":{"label":"TypeScript","language":"ts","lineNumbers":true,"code":"import { createTheme } from \"@codecaros/joinery-core/behaviors/create-theme.js\";\n\n// One accent in, a whole theme out\nconst theme = createTheme({ name: \"harbor\", accent: \"#0b6e99\" });\nexport const ready: boolean = theme.colors.ink.length === 2;"}}
+```
+
+```html
+<div class="jn-code jn-code--numbered"><div class="jn-code__bar"><p class="jn-code__label">TypeScript</p><span class="jn-copy"><button type="button" class="jn-button jn-button--secondary jn-button--small jn-copy__button" data-value="import { createTheme } from &quot;@codecaros/joinery-core/behaviors/create-theme.js&quot;;
+
+// One accent in, a whole theme out
+const theme = createTheme({ name: &quot;harbor&quot;, accent: &quot;#0b6e99&quot; });
+export const ready: boolean = theme.colors.ink.length === 2;"><span class="jn-button__label">Copy TypeScript</span></button><span class="jn-copy__status" role="status"></span></span></div><pre class="jn-code__body" tabindex="0" role="region" aria-label="TypeScript"><code class="language-ts"><span class="jn-code__line"><span class="jn-code__keyword">import</span> { createTheme } <span class="jn-code__keyword">from</span> <span class="jn-code__string">&quot;@codecaros/joinery-core/behaviors/create-theme.js&quot;</span>;</span>
+<span class="jn-code__line"></span>
+<span class="jn-code__line"><span class="jn-code__comment">// One accent in, a whole theme out</span></span>
+<span class="jn-code__line"><span class="jn-code__keyword">const</span> theme = createTheme({ name: <span class="jn-code__string">&quot;harbor&quot;</span>, accent: <span class="jn-code__string">&quot;#0b6e99&quot;</span> });</span>
+<span class="jn-code__line"><span class="jn-code__keyword">export</span> <span class="jn-code__keyword">const</span> ready: <span class="jn-code__keyword">boolean</span> = theme.colors.ink.length === <span class="jn-code__literal">2</span>;</span></code></pre></div>
+```
+
+### PHP
+
+```json
+{"props":{"label":"PHP","language":"php","code":"<?php\n$items = ['csv' => 12, 'pdf' => 3];\nforeach ($items as $type => $count) {\n    echo \"{$type}: {$count}\\n\"; # one line each\n}"}}
+```
+
+```html
+<div class="jn-code"><div class="jn-code__bar"><p class="jn-code__label">PHP</p><span class="jn-copy"><button type="button" class="jn-button jn-button--secondary jn-button--small jn-copy__button" data-value="&lt;?php
+$items = [&#x27;csv&#x27; =&gt; 12, &#x27;pdf&#x27; =&gt; 3];
+foreach ($items as $type =&gt; $count) {
+    echo &quot;{$type}: {$count}\n&quot;; # one line each
+}"><span class="jn-button__label">Copy PHP</span></button><span class="jn-copy__status" role="status"></span></span></div><pre class="jn-code__body" tabindex="0" role="region" aria-label="PHP"><code class="language-php"><span class="jn-code__line"><span class="jn-code__meta">&lt;?php</span></span>
+<span class="jn-code__line"><span class="jn-code__variable">$items</span> = [<span class="jn-code__string">&#x27;csv&#x27;</span> =&gt; <span class="jn-code__literal">12</span>, <span class="jn-code__string">&#x27;pdf&#x27;</span> =&gt; <span class="jn-code__literal">3</span>];</span>
+<span class="jn-code__line"><span class="jn-code__keyword">foreach</span> (<span class="jn-code__variable">$items</span> <span class="jn-code__keyword">as</span> <span class="jn-code__variable">$type</span> =&gt; <span class="jn-code__variable">$count</span>) {</span>
+<span class="jn-code__line">    <span class="jn-code__keyword">echo</span> <span class="jn-code__string">&quot;{$type}: {$count}\n&quot;</span>; <span class="jn-code__comment"># one line each</span></span>
+<span class="jn-code__line">}</span></code></pre></div>
+```
+
+### Wrapping a long line
+
+```json
+{"props":{"label":"Command","copyLabel":"Copy command","code":"npm run theme -- new harbor --accent '#0b6e99' && npm run build && npm run site","wrap":true,"language":"bash"}}
+```
+
+```html
+<div class="jn-code jn-code--wrap"><div class="jn-code__bar"><p class="jn-code__label">Command</p><span class="jn-copy"><button type="button" class="jn-button jn-button--secondary jn-button--small jn-copy__button" data-value="npm run theme -- new harbor --accent &#x27;#0b6e99&#x27; &amp;&amp; npm run build &amp;&amp; npm run site"><span class="jn-button__label">Copy command</span></button><span class="jn-copy__status" role="status"></span></span></div><pre class="jn-code__body" tabindex="0" role="region" aria-label="Command"><code class="language-bash"><span class="jn-code__line">npm run theme -- new harbor <span class="jn-code__attr">--accent</span> <span class="jn-code__string">&#x27;#0b6e99&#x27;</span> &amp;&amp; npm run build &amp;&amp; npm run site</span></code></pre></div>
+```
 
 ## Import
 
@@ -26,27 +86,6 @@ A short value in running text (use <code>), or a single value to copy without re
 
 Source files: [react](../../packages/react/src/CodeBlock.jsx), [vue](../../packages/vue/src/CodeBlock.vue), [svelte](../../packages/svelte/src/CodeBlock.svelte), [components/button.css](../../packages/core/css/components/button.css), [components/copy-button.css](../../packages/core/css/components/copy-button.css), [components/code-block.css](../../packages/core/css/components/code-block.css), [behavior](../../packages/core/behaviors/copy.js).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-code` | The box: border, soft background, the bar on top and the code below. |
-| `.jn-code--wrap` | Long lines wrap instead of scrolling sideways (prose-like code, narrow places). |
-| `.jn-code--numbered` | Shows a number before every line (lineNumbers): generated content with empty alternative text, so it is neither selected, copied nor read. |
-| `.jn-code__bar` | One line at least 44 px high: the label at the start, the CopyButton at the end; wraps when narrow. |
-| `.jn-code__label` | The visible name of the code, e.g. the language. |
-| `.jn-copy` | The CopyButton at the end of the bar; its status shows before the button, so the button never moves. |
-| `.jn-code__body` | The <pre>, named by the label and focusable, so keyboards can scroll it. |
-| `.jn-code__line` | One line of code; lines are separated by real line breaks, so copying a selection keeps them. |
-| `.jn-code__comment` | Comments, in quiet. |
-| `.jn-code__keyword` | Keywords, in code-keyword. |
-| `.jn-code__tag` | Tag and component names, in code-keyword. |
-| `.jn-code__meta` | Delimiters: < and >, <?php, {{ }}, {% %}, decorators, doctype; in code-keyword. |
-| `.jn-code__string` | Strings and attribute values, in code-string. |
-| `.jn-code__literal` | Numbers, true/false/null, colors and lengths, in code-literal. |
-| `.jn-code__attr` | Attribute, property and key names, in code-literal. |
-| `.jn-code__variable` | Variables ($name, --custom-property), in code-literal. |
-
 ## Props
 
 | Name | Type | Default | Description |
@@ -58,6 +97,8 @@ Source files: [react](../../packages/react/src/CodeBlock.jsx), [vue](../../packa
 | copyLabel | `string` | `"Copy " + label` | The copy button's label; it names what it copies, so several blocks on one page stay apart. |
 | texts | `{ copied, failed }` |  | Overrides the CopyButton's status texts. |
 | wrap | `boolean` | `false` | Wrap long lines instead of scrolling. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-code`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
@@ -84,50 +125,6 @@ Source files: [react](../../packages/react/src/CodeBlock.jsx), [vue](../../packa
 - Keep whitespace with <pre> and put the code in <code>; long lines scroll inside the box, so the page itself never scrolls sideways. ([mdn-pre](#source-mdn-pre), [wcag-reflow](#source-wcag-reflow))
 - Copying can be refused; then the status says how to copy by hand. ([mdn-clipboard-writetext](#source-mdn-clipboard-writetext))
 - Color in code is a reading aid: every color reaches 4.5:1 against the code background, and nothing depends on telling the colors apart. ([wcag-contrast](#source-wcag-contrast), [wcag-use-of-color](#source-wcag-use-of-color))
-
-## Relations
-
-- contains [CopyButton](copy-button.md): The copy action is a small CopyButton.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`, `--jn-color-error`, `--jn-color-quiet`, `--jn-color-line`, `--jn-color-code-keyword`, `--jn-color-code-string`, `--jn-color-code-literal`
-- uses foundation [Focus](focus.md) via `--jn-focus-width`
-- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`, `--jn-motion-press`
-- uses foundation [Radius](radius.md) via `--jn-radius-m`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-border`, `--jn-size-target-min`, `--jn-size-line`
-- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-1`
-- uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-weight-regular`, `--jn-text-s`, `--jn-weight-heavy`, `--jn-leading-body`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-space-2` | `8px` |
-| `--jn-size-target` | `44px` |
-| `--jn-space-3` | `16px` |
-| `--jn-weight-bold` | `700` |
-| `--jn-size-border` | `2px` |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
-| `--jn-radius-m` | `6px` |
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
-| `--jn-motion-fast` | `120ms` |
-| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
-| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
-| `--jn-weight-regular` | `400` |
-| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
-| `--jn-size-target-min` | `24px` |
-| `--jn-space-1` | `4px` |
-| `--jn-text-s` | `0.875rem` |
-| `--jn-size-line` | `4px` |
-| `--jn-motion-slow` | `400ms` |
-| `--jn-motion-press` | `0.97` |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
-| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2b2b2b, pencil #e1e2e5 / #33363c |
-| `--jn-weight-heavy` | `800` |
-| `--jn-leading-body` | `1.55` |
-| `--jn-focus-width` | `3px` |
-| `--jn-color-code-keyword` | plain #444da4 / #aab9ff, blue #444da4 / #aab9ff, contrast #353b91 / #bfcbff, csv #444da4 / #aab9ff, pencil #444da4 / #aab9ff |
-| `--jn-color-code-string` | plain #006a3a / #81d39f, blue #006a3a / #81d39f, contrast #00572f / #98e2b1, csv #006a3a / #81d39f, pencil #006a3a / #81d39f |
-| `--jn-color-code-literal` | plain #8b3f00 / #f7a97c, blue #8b3f00 / #f7a97c, contrast #733200 / #ffbd98, csv #8b3f00 / #f7a97c, pencil #8b3f00 / #f7a97c |
 
 ## Behavior
 
@@ -217,65 +214,70 @@ Feature: CodeBlock
     Then the region "HTML" is focused
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- contains [CopyButton](copy-button.md): The copy action is a small CopyButton.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`, `--jn-color-error`, `--jn-color-quiet`, `--jn-color-line`, `--jn-color-code-keyword`, `--jn-color-code-string`, `--jn-color-code-literal`
+- uses foundation [Focus](focus.md) via `--jn-focus-width`
+- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`, `--jn-motion-press`
+- uses foundation [Radius](radius.md) via `--jn-radius-m`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-border`, `--jn-size-target-min`, `--jn-size-line`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-1`
+- uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-weight-regular`, `--jn-text-s`, `--jn-weight-heavy`, `--jn-leading-body`
 
-### HTML snippet
+## Anatomy
 
-```json
-{"props":{"label":"HTML","language":"html","code":"<p class=\"jn-hint\">Saved</p>"}}
-```
+| Part | Role |
+|---|---|
+| `.jn-code` | The box: border, soft background, the bar on top and the code below. |
+| `.jn-code--wrap` | Long lines wrap instead of scrolling sideways (prose-like code, narrow places). |
+| `.jn-code--numbered` | Shows a number before every line (lineNumbers): generated content with empty alternative text, so it is neither selected, copied nor read. |
+| `.jn-code__bar` | One line at least 44 px high: the label at the start, the CopyButton at the end; wraps when narrow. |
+| `.jn-code__label` | The visible name of the code, e.g. the language. |
+| `.jn-copy` | The CopyButton at the end of the bar; its status shows before the button, so the button never moves. |
+| `.jn-code__body` | The <pre>, named by the label and focusable, so keyboards can scroll it. |
+| `.jn-code__line` | One line of code; lines are separated by real line breaks, so copying a selection keeps them. |
+| `.jn-code__comment` | Comments, in quiet. |
+| `.jn-code__keyword` | Keywords, in code-keyword. |
+| `.jn-code__tag` | Tag and component names, in code-keyword. |
+| `.jn-code__meta` | Delimiters: < and >, <?php, {{ }}, {% %}, decorators, doctype; in code-keyword. |
+| `.jn-code__string` | Strings and attribute values, in code-string. |
+| `.jn-code__literal` | Numbers, true/false/null, colors and lengths, in code-literal. |
+| `.jn-code__attr` | Attribute, property and key names, in code-literal. |
+| `.jn-code__variable` | Variables ($name, --custom-property), in code-literal. |
 
-```html
-<div class="jn-code"><div class="jn-code__bar"><p class="jn-code__label">HTML</p><span class="jn-copy"><button type="button" class="jn-button jn-button--secondary jn-button--small jn-copy__button" data-value="&lt;p class=&quot;jn-hint&quot;&gt;Saved&lt;/p&gt;"><span class="jn-button__label">Copy HTML</span></button><span class="jn-copy__status" role="status"></span></span></div><pre class="jn-code__body" tabindex="0" role="region" aria-label="HTML"><code class="language-html"><span class="jn-code__line"><span class="jn-code__meta">&lt;</span><span class="jn-code__tag">p</span> <span class="jn-code__attr">class</span>=<span class="jn-code__string">&quot;jn-hint&quot;</span><span class="jn-code__meta">&gt;</span>Saved<span class="jn-code__meta">&lt;/</span><span class="jn-code__tag">p</span><span class="jn-code__meta">&gt;</span></span></code></pre></div>
-```
+## Tokens
 
-### TypeScript with line numbers
-
-```json
-{"props":{"label":"TypeScript","language":"ts","lineNumbers":true,"code":"import { createTheme } from \"@codecaros/joinery-core/behaviors/create-theme.js\";\n\n// One accent in, a whole theme out\nconst theme = createTheme({ name: \"harbor\", accent: \"#0b6e99\" });\nexport const ready: boolean = theme.colors.ink.length === 2;"}}
-```
-
-```html
-<div class="jn-code jn-code--numbered"><div class="jn-code__bar"><p class="jn-code__label">TypeScript</p><span class="jn-copy"><button type="button" class="jn-button jn-button--secondary jn-button--small jn-copy__button" data-value="import { createTheme } from &quot;@codecaros/joinery-core/behaviors/create-theme.js&quot;;
-
-// One accent in, a whole theme out
-const theme = createTheme({ name: &quot;harbor&quot;, accent: &quot;#0b6e99&quot; });
-export const ready: boolean = theme.colors.ink.length === 2;"><span class="jn-button__label">Copy TypeScript</span></button><span class="jn-copy__status" role="status"></span></span></div><pre class="jn-code__body" tabindex="0" role="region" aria-label="TypeScript"><code class="language-ts"><span class="jn-code__line"><span class="jn-code__keyword">import</span> { createTheme } <span class="jn-code__keyword">from</span> <span class="jn-code__string">&quot;@codecaros/joinery-core/behaviors/create-theme.js&quot;</span>;</span>
-<span class="jn-code__line"></span>
-<span class="jn-code__line"><span class="jn-code__comment">// One accent in, a whole theme out</span></span>
-<span class="jn-code__line"><span class="jn-code__keyword">const</span> theme = createTheme({ name: <span class="jn-code__string">&quot;harbor&quot;</span>, accent: <span class="jn-code__string">&quot;#0b6e99&quot;</span> });</span>
-<span class="jn-code__line"><span class="jn-code__keyword">export</span> <span class="jn-code__keyword">const</span> ready: <span class="jn-code__keyword">boolean</span> = theme.colors.ink.length === <span class="jn-code__literal">2</span>;</span></code></pre></div>
-```
-
-### PHP
-
-```json
-{"props":{"label":"PHP","language":"php","code":"<?php\n$items = ['csv' => 12, 'pdf' => 3];\nforeach ($items as $type => $count) {\n    echo \"{$type}: {$count}\\n\"; # one line each\n}"}}
-```
-
-```html
-<div class="jn-code"><div class="jn-code__bar"><p class="jn-code__label">PHP</p><span class="jn-copy"><button type="button" class="jn-button jn-button--secondary jn-button--small jn-copy__button" data-value="&lt;?php
-$items = [&#x27;csv&#x27; =&gt; 12, &#x27;pdf&#x27; =&gt; 3];
-foreach ($items as $type =&gt; $count) {
-    echo &quot;{$type}: {$count}\n&quot;; # one line each
-}"><span class="jn-button__label">Copy PHP</span></button><span class="jn-copy__status" role="status"></span></span></div><pre class="jn-code__body" tabindex="0" role="region" aria-label="PHP"><code class="language-php"><span class="jn-code__line"><span class="jn-code__meta">&lt;?php</span></span>
-<span class="jn-code__line"><span class="jn-code__variable">$items</span> = [<span class="jn-code__string">&#x27;csv&#x27;</span> =&gt; <span class="jn-code__literal">12</span>, <span class="jn-code__string">&#x27;pdf&#x27;</span> =&gt; <span class="jn-code__literal">3</span>];</span>
-<span class="jn-code__line"><span class="jn-code__keyword">foreach</span> (<span class="jn-code__variable">$items</span> <span class="jn-code__keyword">as</span> <span class="jn-code__variable">$type</span> =&gt; <span class="jn-code__variable">$count</span>) {</span>
-<span class="jn-code__line">    <span class="jn-code__keyword">echo</span> <span class="jn-code__string">&quot;{$type}: {$count}\n&quot;</span>; <span class="jn-code__comment"># one line each</span></span>
-<span class="jn-code__line">}</span></code></pre></div>
-```
-
-### Wrapping a long line
-
-```json
-{"props":{"label":"Command","copyLabel":"Copy command","code":"npm run theme -- new harbor --accent '#0b6e99' && npm run build && npm run site","wrap":true,"language":"bash"}}
-```
-
-```html
-<div class="jn-code jn-code--wrap"><div class="jn-code__bar"><p class="jn-code__label">Command</p><span class="jn-copy"><button type="button" class="jn-button jn-button--secondary jn-button--small jn-copy__button" data-value="npm run theme -- new harbor --accent &#x27;#0b6e99&#x27; &amp;&amp; npm run build &amp;&amp; npm run site"><span class="jn-button__label">Copy command</span></button><span class="jn-copy__status" role="status"></span></span></div><pre class="jn-code__body" tabindex="0" role="region" aria-label="Command"><code class="language-bash"><span class="jn-code__line">npm run theme -- new harbor <span class="jn-code__attr">--accent</span> <span class="jn-code__string">&#x27;#0b6e99&#x27;</span> &amp;&amp; npm run build &amp;&amp; npm run site</span></code></pre></div>
-```
+| Token | Value |
+|---|---|
+| `--jn-space-2` | `8px` |
+| `--jn-size-target` | `44px` |
+| `--jn-space-3` | `16px` |
+| `--jn-weight-bold` | `700` |
+| `--jn-size-border` | `2px` |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-radius-m` | `6px` |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
+| `--jn-motion-fast` | `120ms` |
+| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
+| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
+| `--jn-weight-regular` | `400` |
+| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
+| `--jn-size-target-min` | `24px` |
+| `--jn-space-1` | `4px` |
+| `--jn-text-s` | `0.875rem` |
+| `--jn-size-line` | `4px` |
+| `--jn-motion-slow` | `400ms` |
+| `--jn-motion-press` | `0.97` |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
+| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2b2b2b, pencil #e1e2e5 / #33363c |
+| `--jn-weight-heavy` | `800` |
+| `--jn-leading-body` | `1.55` |
+| `--jn-focus-width` | `3px` |
+| `--jn-color-code-keyword` | plain #444da4 / #aab9ff, blue #444da4 / #aab9ff, contrast #353b91 / #bfcbff, csv #444da4 / #aab9ff, pencil #444da4 / #aab9ff |
+| `--jn-color-code-string` | plain #006a3a / #81d39f, blue #006a3a / #81d39f, contrast #00572f / #98e2b1, csv #006a3a / #81d39f, pencil #006a3a / #81d39f |
+| `--jn-color-code-literal` | plain #8b3f00 / #f7a97c, blue #8b3f00 / #f7a97c, contrast #733200 / #ffbd98, csv #8b3f00 / #f7a97c, pencil #8b3f00 / #f7a97c |
 
 ## Sources
 

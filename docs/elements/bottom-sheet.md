@@ -2,7 +2,7 @@
 
 # BottomSheet
 
-Component · stable · id `bottom-sheet`
+Component · [stable](../README.md#status) · id `bottom-sheet`
 
 A modal Dialog anchored to the bottom edge, for short tasks on phones. Slides up, can be swiped down, always has a close button.
 
@@ -13,6 +13,20 @@ Short, temporary context on small screens: a few options or details about the th
 ## When not to use
 
 Long or complex content, a replacement for a page (product details), or a sheet on top of a sheet. On wide screens a Dialog is usually clearer.
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Closed (as rendered on the server)
+
+```json
+{"props":{"id":"share","title":"Share video"},"text":"Copy the link or send it to the queue."}
+```
+
+```html
+<dialog id="share" class="jn-dialog jn-sheet" aria-labelledby="share-title"><div class="jn-sheet__bar"><span class="jn-sheet__grabber" aria-hidden="true"></span><h2 class="jn-dialog__title" id="share-title">Share video</h2><button type="button" class="jn-sheet__close" aria-label="Close"><span aria-hidden="true">✕</span></button></div><div class="jn-dialog__body">Copy the link or send it to the queue.</div></dialog>
+```
 
 ## Import
 
@@ -26,18 +40,6 @@ Long or complex content, a replacement for a page (product details), or a sheet 
 
 Source files: [react](../../packages/react/src/BottomSheet.jsx), [vue](../../packages/vue/src/BottomSheet.vue), [svelte](../../packages/svelte/src/BottomSheet.svelte), [components/dialog.css](../../packages/core/css/components/dialog.css), [components/bottom-sheet.css](../../packages/core/css/components/bottom-sheet.css), [behavior](../../packages/core/behaviors/sheet.js).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-dialog` | The native <dialog> (class jn-dialog jn-sheet), opened with showModal(). |
-| `.jn-sheet` | Full width up to 40rem, at the bottom, at most 85% of the dynamic viewport height; scrolls inside with overscroll contained. |
-| `.jn-sheet__bar` | Sticky top bar: the drag handle. data-dragging on the sheet while it is dragged. |
-| `.jn-sheet__grabber` | The visible handle; decorative. |
-| `.jn-dialog__title` | <h2>, names the sheet. |
-| `.jn-sheet__close` | A visible close button, named by closeLabel. |
-| `.jn-dialog__body` | Content. |
-
 ## Props
 
 | Name | Type | Default | Description |
@@ -47,6 +49,8 @@ Source files: [react](../../packages/react/src/BottomSheet.jsx), [vue](../../pac
 | open | `boolean` | `false` | Opens with showModal(), closes with close(). |
 | closeLabel | `string` | `"Close"` | Accessible name of the close button. |
 | children / default slot | `content` |  | Short content or a few actions. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-dialog`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
@@ -75,49 +79,6 @@ Source files: [react](../../packages/react/src/BottomSheet.jsx), [vue](../../pac
 - The spring back is a CSS transition: it does not carry the finger's speed the way a native velocity spring does. ([chrome-natural-interactions](#source-chrome-natural-interactions))
 - The web has no predictive back preview; Android's back gesture is native-only. ([android-predictive-back](#source-android-predictive-back))
 - That a sheet at the bottom is easier to reach does not hold in general. ([nng-bottom-sheet](#source-nng-bottom-sheet))
-
-## Relations
-
-- is constrained by [Elevation and surfaces](elevation.md): Raised surface, bar on the same surface.
-- is constrained by [Layout and viewport](layout.md): dvh height, safe area, contained scrolling.
-- extends [Dialog](dialog.md): Same native modal; slides up from the bottom instead of scaling in, adds a drag bar and a close button.
-- implements [Thumb zone](thumb-zone.md): Its actions sit low on small screens; check the thumb zone rules before relying on that.
-- is an alternative to [Drawer](drawer.md): BottomSheet is for short tasks and actions; Drawer for navigation.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-edge`, `--jn-color-raised`, `--jn-color-ink`, `--jn-color-paper`, `--jn-color-line`, `--jn-color-soft`
-- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-enter`, `--jn-motion-slow`
-- uses foundation [Radius](radius.md) via `--jn-radius-l`, `--jn-radius-round`, `--jn-radius-m`
-- uses foundation [Sizing](sizing.md) via `--jn-size-blur`, `--jn-size-target`
-- uses foundation [Space](space.md) via `--jn-space-3`, `--jn-space-4`, `--jn-space-6`, `--jn-space-2`, `--jn-space-5`, `--jn-space-1`
-- uses foundation [Typography](typography.md) via `--jn-text-l`, `--jn-leading-tight`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-space-3` | `16px` |
-| `--jn-space-4` | `24px` |
-| `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, pencil #24262b1f / #ecedf01f |
-| `--jn-radius-l` | `8px` |
-| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2e3033, contrast #ffffff / #1f1f1f, csv #ffffff / #1f1f1f, pencil #ffffff / #2d2f34 |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
-| `--jn-space-6` | `48px` |
-| `--jn-motion-fast` | `120ms` |
-| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
-| `--jn-motion-enter` | `0.97` |
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
-| `--jn-size-blur` | `6px` |
-| `--jn-space-2` | `8px` |
-| `--jn-text-l` | `1.375rem` |
-| `--jn-leading-tight` | `1.1` |
-| `--jn-space-5` | `32px` |
-| `--jn-motion-slow` | `400ms` |
-| `--jn-space-1` | `4px` |
-| `--jn-radius-round` | `999px` |
-| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2b2b2b, pencil #e1e2e5 / #33363c |
-| `--jn-size-target` | `44px` |
-| `--jn-radius-m` | `6px` |
-| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
 
 ## Behavior
 
@@ -184,19 +145,61 @@ Feature: BottomSheet
     Then the dialog is open
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- is constrained by [Elevation and surfaces](elevation.md): Raised surface, bar on the same surface.
+- is constrained by [Layout and viewport](layout.md): dvh height, safe area, contained scrolling.
+- extends [Dialog](dialog.md): Same native modal; slides up from the bottom instead of scaling in, adds a drag bar and a close button.
+- implements [Thumb zone](thumb-zone.md): Its actions sit low on small screens; check the thumb zone rules before relying on that.
+- is an alternative to [Drawer](drawer.md): BottomSheet is for short tasks and actions; Drawer for navigation.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-edge`, `--jn-color-raised`, `--jn-color-ink`, `--jn-color-paper`, `--jn-color-line`, `--jn-color-soft`
+- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-enter`, `--jn-motion-slow`
+- uses foundation [Radius](radius.md) via `--jn-radius-l`, `--jn-radius-round`, `--jn-radius-m`
+- uses foundation [Sizing](sizing.md) via `--jn-size-blur`, `--jn-size-target`
+- uses foundation [Space](space.md) via `--jn-space-3`, `--jn-space-4`, `--jn-space-2`, `--jn-space-5`, `--jn-space-6`, `--jn-space-1`
+- uses foundation [Typography](typography.md) via `--jn-text-l`, `--jn-leading-tight`
 
-### Closed (as rendered on the server)
+## Anatomy
 
-```json
-{"props":{"id":"share","title":"Share video"},"text":"Copy the link or send it to the queue."}
-```
+| Part | Role |
+|---|---|
+| `.jn-dialog` | The native <dialog> (class jn-dialog jn-sheet), opened with showModal(). |
+| `.jn-sheet` | Full width up to 40rem, at the bottom, at most 85% of the dynamic viewport height; scrolls inside with overscroll contained. |
+| `.jn-sheet__bar` | Sticky top bar: the drag handle. data-dragging on the sheet while it is dragged. |
+| `.jn-sheet__grabber` | The visible handle; decorative. |
+| `.jn-dialog__title` | <h2>, names the sheet. |
+| `.jn-sheet__close` | A visible close button, named by closeLabel. |
+| `.jn-dialog__body` | Content. |
 
-```html
-<dialog id="share" class="jn-dialog jn-sheet" aria-labelledby="share-title"><div class="jn-sheet__bar"><span class="jn-sheet__grabber" aria-hidden="true"></span><h2 class="jn-dialog__title" id="share-title">Share video</h2><button type="button" class="jn-sheet__close" aria-label="Close"><span aria-hidden="true">✕</span></button></div><div class="jn-dialog__body">Copy the link or send it to the queue.</div></dialog>
-```
+## Tokens
+
+| Token | Value |
+|---|---|
+| `--jn-space-3` | `16px` |
+| `--jn-space-4` | `24px` |
+| `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, pencil #24262b1f / #ecedf01f |
+| `--jn-radius-l` | `8px` |
+| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2e3033, contrast #ffffff / #1f1f1f, csv #ffffff / #1f1f1f, pencil #ffffff / #2d2f34 |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-shadow-raised` | `0 16px 48px 0 #0000002e` |
+| `--jn-motion-fast` | `120ms` |
+| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
+| `--jn-motion-enter` | `0.97` |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
+| `--jn-size-blur` | `6px` |
+| `--jn-space-2` | `8px` |
+| `--jn-text-l` | `1.375rem` |
+| `--jn-leading-tight` | `1.1` |
+| `--jn-space-5` | `32px` |
+| `--jn-motion-slow` | `400ms` |
+| `--jn-space-6` | `48px` |
+| `--jn-space-1` | `4px` |
+| `--jn-radius-round` | `999px` |
+| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2b2b2b, pencil #e1e2e5 / #33363c |
+| `--jn-size-target` | `44px` |
+| `--jn-radius-m` | `6px` |
+| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
 
 ## Sources
 

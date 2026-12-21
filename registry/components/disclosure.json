@@ -24,6 +24,7 @@
       "role": "The content."
     }
   ],
+  "attributes": "jn-disclosure",
   "props": [
     {
       "name": "summary",

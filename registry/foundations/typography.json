@@ -56,5 +56,23 @@
   ],
   "css": [
     "base.css"
+  ],
+  "checks": [
+    {
+      "id": "font-size-token",
+      "number": 1,
+      "text": "Font sizes outside the type scale",
+      "status": "never",
+      "reason": "font-size is a --jn-text-* token, inherit or 1em. Fields use max(var(--jn-text-m), 1em) so they never drop below 16px.",
+      "css": "font-size\\s*:(?!\\s*(var\\(--jn-text-[a-z0-9]+\\)\\s*([;}!]|$)|inherit\\b|1em\\b|max\\(var\\(--jn-text-[a-z0-9]+\\),\\s*1em\\)))"
+    },
+    {
+      "id": "font-shorthand-size",
+      "number": 2,
+      "text": "A raw size in the font shorthand",
+      "status": "never",
+      "reason": "The font shorthand takes inherit or a --jn-text-* token, like font-size.",
+      "css": "(^|[;{\\s])font\\s*:[^;}]*((?<![\\w.#-])\\d*\\.?\\d+(px|rem|em|pt|%)(?![\\w-])|\\b(xx-small|x-small|small|medium|large|x-large|xx-large|xxx-large|smaller|larger)\\b)"
+    }
   ]
 }

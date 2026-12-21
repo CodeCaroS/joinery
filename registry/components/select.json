@@ -33,6 +33,7 @@
       "role": "Optional error, referenced by aria-describedby; sets aria-invalid."
     }
   ],
+  "attributes": "jn-select",
   "props": [
     {
       "name": "id",
@@ -63,6 +64,12 @@
       "name": "error",
       "type": "string",
       "description": "Error below the control."
+    },
+    {
+      "name": "width",
+      "type": "\"xs\" | \"s\" | \"m\" | \"full\"",
+      "default": "\"full\"",
+      "description": "Width that hints at the expected input: xs about 5 characters (CVC, postcode), s about 10 (date, phone), m about 20 (city, name). Set in ch, never wider than the field."
     }
   ],
   "events": [
@@ -92,6 +99,13 @@
       "text": "Keep the native select: custom listboxes have to rebuild keyboard, type-ahead and mobile pickers.",
       "sources": [
         "mdn-select"
+      ]
+    },
+    {
+      "text": "A field's width hints at the length of the expected input: a postcode or CVC field as wide as a street field suggests the wrong input. Steps are set in characters, so they follow the font size and zoom; long or unknown input keeps the full width.",
+      "sources": [
+        "govuk-text-input",
+        "baymard-field-width"
       ]
     }
   ],
@@ -130,6 +144,25 @@
         ]
       },
       "html": "<div class=\"jn-field\"><label class=\"jn-field__label\" for=\"sort\">Sort by</label><select id=\"sort\" class=\"jn-field__control jn-select\"><option value=\"new\" selected=\"\">Newest first</option><option value=\"old\">Oldest first</option><option value=\"long\">Longest first</option></select></div>"
+    },
+    {
+      "name": "Short select for a month",
+      "props": {
+        "id": "month",
+        "label": "Month",
+        "width": "s",
+        "options": [
+          {
+            "value": "01",
+            "label": "January"
+          },
+          {
+            "value": "02",
+            "label": "February"
+          }
+        ]
+      },
+      "html": "<div class=\"jn-field jn-field--s\"><label class=\"jn-field__label\" for=\"month\">Month</label><select id=\"month\" class=\"jn-field__control jn-select\"><option value=\"01\">January</option><option value=\"02\">February</option></select></div>"
     }
   ]
 }

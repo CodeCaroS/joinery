@@ -31,6 +31,7 @@
       "role": "A small quiet Button that removes all."
     }
   ],
+  "attributes": "jn-active-filters",
   "props": [
     {
       "name": "id",

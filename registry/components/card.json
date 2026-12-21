@@ -60,6 +60,7 @@
       "role": "\"Duration\", for screen readers."
     }
   ],
+  "attributes": "jn-card",
   "props": [
     {
       "name": "id",

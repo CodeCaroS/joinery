@@ -60,6 +60,7 @@
       "role": "Retry (failed files) and Remove (with removable), named with the file."
     }
   ],
+  "attributes": "jn-upload",
   "props": [
     {
       "name": "label",

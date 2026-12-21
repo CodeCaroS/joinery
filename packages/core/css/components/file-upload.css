@@ -10,6 +10,7 @@
 .jn-upload__zone:hover { border-color: var(--jn-color-ink); }
 .jn-upload__zone:has(:focus-visible) { outline: var(--jn-focus-width) solid var(--jn-color-ink); outline-offset: var(--jn-focus-offset); }
 .jn-upload__zone[data-dragging] { border-style: solid; border-color: var(--jn-color-accent); background: var(--jn-color-soft); }
+/* Visually hidden like .jn-sr (1px box, so it stays focusable and in the accessibility tree). */
 .jn-upload__input { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .jn-upload__label { font-weight: var(--jn-weight-bold); text-decoration: underline; text-underline-offset: 3px; }
 .jn-upload__hint { font-size: var(--jn-text-s); color: var(--jn-color-quiet); }

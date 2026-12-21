@@ -28,6 +28,7 @@
       "role": "A last remark, e.g. the time left."
     }
   ],
+  "attributes": "jn-summary",
   "props": [
     {
       "name": "items",

@@ -64,6 +64,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [Pagination](elements/pagination.md) | Previous, numbered pages with gaps, next. Links when pages have URLs, buttons otherwise. |
 | [Popover](elements/popover.md) | A button and a non-modal layer on the native Popover API. The page stays usable; Escape or a click beside it closes it. |
 | [ProgressLine](elements/progress-line.md) | A thin bar for progress. With a value it fills; without one it runs. |
+| [RadioGroup](elements/radio-group.md) | A fieldset with a legend and native radio buttons: one choice out of a few, sent with a form. |
 | [RangeSlider](elements/range-slider.md) | Pick a rough value or a from-to range on one track: native range inputs, two thumbs that cannot pass each other, the values written out below. |
 | [SegmentedControl](elements/segmented-control.md) | Two to five mutually exclusive options, all visible, one pressed. |
 | [Select](elements/select.md) | A native <select> with a visible label, hint and error, in the TextField frame. |
@@ -74,6 +75,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [StatusTag](elements/status-tag.md) | A short state word in a thin frame: queued, running, failed, done. |
 | [Stepper](elements/stepper.md) | The steps of a wizard and where you are: a count line in words, then the steps in order, done ones checked, the current one marked. |
 | [Table](elements/table.md) | A real table for data people compare across rows: caption, header cells with scope, numbers right-aligned in tabular figures, optional sorting from the header, and a scrolling region on narrow screens. |
+| [Tabs](elements/tabs.md) | Panels of one page under a row of tabs; one panel is shown, the others wait in place. |
 | [TextField](elements/text-field.md) | A labelled input or textarea with an optional hint and error below. |
 | [ThemeSwitch](elements/theme-switch.md) | Light, dark or the system's setting, and the theme: applied to the page at once and remembered. |
 | [Timeline](elements/timeline.md) | Parallel lanes on one time axis, for example what a video says and what it only shows. Every event is a button that jumps to its start; overlapping events stack. |
@@ -101,6 +103,12 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [Optimistic updates](elements/optimistic-updates.md) | Show the expected result at once, before the server answers, and take it back if the request fails. |
 | [Thumb zone](elements/thumb-zone.md) | On phones held in one hand, some areas are easy to reach and others need a stretch or a change of grip. The grip changes all the time, and touches are most accurate towards the middle of the screen. |
 | [Undo instead of asking](elements/undo.md) | Do the action at once and offer to take it back, instead of asking first. Asking only works for actions that cannot be undone. |
+
+## Status
+
+- **stable**: built in all four integrations and tested; its props, events and HTML change only with a CHANGELOG entry (under Breaking while joinery is 0.x, raising the minor version).
+- **planned**: described in the registry, not built yet; the API may still change.
+- **deprecated**: still works for at least one more minor release; the page names its replacement.
 
 ## Sources
 
@@ -311,3 +319,9 @@ Kinds: **standard** and **docs** are primary sources; **article** is a practitio
 | govuk-validation | docs | [GOV.UK Design System: Recover from validation errors (when to validate, keep answers, "Error:" in the title, turn off HTML5 validation)](https://design-system.service.gov.uk/patterns/validation/) |
 | govuk-error-message | docs | [GOV.UK Design System: Error message (wording, words from the label, hidden "Error:" prefix)](https://design-system.service.gov.uk/components/error-message/) |
 | css-transitions-reversing | standard | [W3C CSS Transitions Level 1: Faster reversing of interrupted transitions](https://www.w3.org/TR/css-transitions-1/#reversing) |
+| govuk-text-input | docs | [GOV.UK Design System: Text input (appropriately-sized inputs, fixed widths in characters)](https://design-system.service.gov.uk/components/text-input/) |
+| baymard-field-width | article | [Baymard Institute: Form field usability, matching user expectations (field width as a hint to the expected input)](https://baymard.com/blog/form-field-usability-matching-user-expectations) |
+| apg-radio | standard | [WAI-ARIA Authoring Practices: Radio Group pattern (Tab to the checked radio, arrow keys move and select)](https://www.w3.org/WAI/ARIA/apg/patterns/radio/) |
+| govuk-radios | docs | [GOV.UK Design System: Radios (legend as the question, hint and error under the legend, vertical by default)](https://design-system.service.gov.uk/components/radios/) |
+| apg-tabs | standard | [WAI-ARIA Authoring Practices: Tabs pattern (tablist, tab, tabpanel, roving tabindex, automatic or manual activation)](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) |
+| nng-tabs | docs | [Nielsen Norman Group: Tabs, Used Right (switching views of related content, not for steps or navigation)](https://www.nngroup.com/articles/tabs-used-right/) |

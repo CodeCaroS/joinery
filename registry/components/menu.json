@@ -62,6 +62,7 @@
       "role": "role=separator: a thin line between items."
     }
   ],
+  "attributes": "jn-menu",
   "props": [
     {
       "name": "id",

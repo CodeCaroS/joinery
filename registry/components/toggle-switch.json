@@ -29,6 +29,7 @@
       "role": "Decorative: left when off, right when on (mirrored in right-to-left)."
     }
   ],
+  "attributes": "jn-switch",
   "props": [
     {
       "name": "label",

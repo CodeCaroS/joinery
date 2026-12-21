@@ -2,7 +2,7 @@
 
 # Badge
 
-Component · stable · id `badge`
+Component · [stable](../README.md#status) · id `badge`
 
 A count or a dot inside another element, e.g. unread messages on a navigation item. The number is capped on screen; the full count is read as part of the element's name.
 
@@ -13,6 +13,40 @@ Something needs attention, but not right now: new messages, updates, open tasks 
 ## When not to use
 
 Urgent errors that need an answer (show a message inline), status of a running job (StatusTag), or on many elements at once: people stop noticing.
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Count
+
+```json
+{"props":{"count":3,"label":"unread"}}
+```
+
+```html
+<span class="jn-badge"><span aria-hidden="true">3</span><span class="jn-sr">3 unread</span></span>
+```
+
+### Capped
+
+```json
+{"props":{"count":250,"label":"unread"}}
+```
+
+```html
+<span class="jn-badge"><span aria-hidden="true">99+</span><span class="jn-sr">250 unread</span></span>
+```
+
+### Dot
+
+```json
+{"props":{"dot":true,"label":"new"}}
+```
+
+```html
+<span class="jn-badge jn-badge--dot"><span class="jn-sr">new</span></span>
+```
 
 ## Import
 
@@ -26,14 +60,6 @@ Urgent errors that need an answer (show a message inline), status of a running j
 
 Source files: [react](../../packages/react/src/Badge.jsx), [vue](../../packages/vue/src/Badge.vue), [svelte](../../packages/svelte/src/Badge.svelte), [components/badge.css](../../packages/core/css/components/badge.css), [behavior](../../packages/core/behaviors/badge.js).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-badge` | <span> inside the element it counts for. Holds the capped number, aria-hidden, and the spoken text. |
-| `.jn-badge--dot` | Something new without a number: an 8 px dot. |
-| `.jn-sr` | The full count and label ("250 unread"), read as part of the element's name. |
-
 ## Props
 
 | Name | Type | Default | Description |
@@ -42,6 +68,8 @@ Source files: [react](../../packages/react/src/Badge.jsx), [vue](../../packages/
 | max | `number` | `99` | Highest number shown; above it the badge shows "99+". |
 | label | `string` |  | What the count means, read after it: "unread". For a dot, what is new: "new". |
 | dot | `boolean` | `false` | With no count: show a dot instead of nothing. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-badge`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## State
 
@@ -64,30 +92,6 @@ Source files: [react](../../packages/react/src/Badge.jsx), [vue](../../packages/
 - The count belongs in the element's accessible name, not only on screen. ([wcag-name-role-value](#source-wcag-name-role-value), [android-badges](#source-android-badges))
 - Not for urgent errors and not on many elements at once. ([android-badges](#source-android-badges))
 - Not a pill: the smallest radius, or a round dot. ([ai-slop-list](#source-ai-slop-list))
-
-## Relations
-
-- pairs with [NavRail](nav-rail.md): A count on a destination, inside the item's label.
-- is an alternative to [StatusTag](status-tag.md): StatusTag names a state that changes; Badge counts things.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-on-accent`, `--jn-color-accent`
-- uses foundation [Radius](radius.md) via `--jn-radius-s`, `--jn-radius-round`
-- uses foundation [Sizing](sizing.md) via `--jn-size-dot`
-- uses foundation [Space](space.md) via `--jn-space-1`
-- uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-space-1` | `4px` |
-| `--jn-text-s` | `0.875rem` |
-| `--jn-weight-bold` | `700` |
-| `--jn-color-on-accent` | plain #ffffff / #121212, blue #ffffff / #ffffff, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
-| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
-| `--jn-radius-s` | `3px` |
-| `--jn-size-dot` | `8px` |
-| `--jn-radius-round` | `999px` |
 
 ## Behavior
 
@@ -134,39 +138,37 @@ Feature: Badge
     Then the badge is a dot that reads "new"
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- pairs with [NavRail](nav-rail.md): A count on a destination, inside the item's label.
+- is an alternative to [StatusTag](status-tag.md): StatusTag names a state that changes; Badge counts things.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-on-accent`, `--jn-color-accent`
+- uses foundation [Radius](radius.md) via `--jn-radius-s`, `--jn-radius-round`
+- uses foundation [Sizing](sizing.md) via `--jn-size-dot`
+- uses foundation [Space](space.md) via `--jn-space-1`
+- uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`
 
-### Count
+## Anatomy
 
-```json
-{"props":{"count":3,"label":"unread"}}
-```
+| Part | Role |
+|---|---|
+| `.jn-badge` | <span> inside the element it counts for. Holds the capped number, aria-hidden, and the spoken text. |
+| `.jn-badge--dot` | Something new without a number: an 8 px dot. |
+| `.jn-sr` | The full count and label ("250 unread"), read as part of the element's name. |
 
-```html
-<span class="jn-badge"><span aria-hidden="true">3</span><span class="jn-sr">3 unread</span></span>
-```
+## Tokens
 
-### Capped
-
-```json
-{"props":{"count":250,"label":"unread"}}
-```
-
-```html
-<span class="jn-badge"><span aria-hidden="true">99+</span><span class="jn-sr">250 unread</span></span>
-```
-
-### Dot
-
-```json
-{"props":{"dot":true,"label":"new"}}
-```
-
-```html
-<span class="jn-badge jn-badge--dot"><span class="jn-sr">new</span></span>
-```
+| Token | Value |
+|---|---|
+| `--jn-space-1` | `4px` |
+| `--jn-text-s` | `0.875rem` |
+| `--jn-weight-bold` | `700` |
+| `--jn-color-on-accent` | plain #ffffff / #121212, blue #ffffff / #ffffff, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
+| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
+| `--jn-radius-s` | `3px` |
+| `--jn-size-dot` | `8px` |
+| `--jn-radius-round` | `999px` |
 
 ## Sources
 

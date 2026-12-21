@@ -2,7 +2,7 @@
 
 # Tooltip
 
-Component · stable · id `tooltip`
+Component · [stable](../README.md#status) · id `tooltip`
 
 A short label above its trigger, with the shortcut if there is one. The first waits, the following ones come at once.
 
@@ -13,6 +13,20 @@ Naming an icon-only button, or showing the shortcut of a toolbar action.
 ## When not to use
 
 Anything the user needs to finish the task: touch screens have no hover. Long text, links or buttons inside: use a Disclosure or a Dialog.
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Around a button, with a shortcut
+
+```json
+{"props":{"id":"copy-tip","text":"Copy link","shortcut":"Mod+C","apple":false}}
+```
+
+```html
+<span class="jn-tooltip"><button type="button">Copy</button><span class="jn-tooltip__bubble" id="copy-tip" role="tooltip" data-keyshortcuts="Control+C">Copy link<kbd class="jn-kbd" aria-hidden="true">Ctrl+C</kbd></span></span>
+```
 
 ## Import
 
@@ -26,14 +40,6 @@ Anything the user needs to finish the task: touch screens have no hover. Long te
 
 Source files: [react](../../packages/react/src/Tooltip.jsx), [vue](../../packages/vue/src/Tooltip.vue), [svelte](../../packages/svelte/src/Tooltip.svelte), [keyboard.css](../../packages/core/css/keyboard.css), [components/tooltip.css](../../packages/core/css/components/tooltip.css), [behavior](../../packages/core/behaviors/tooltip.js).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-tooltip` | Wrapper around exactly one focusable trigger. data-open while shown, data-instant when it skipped the delay. |
-| `.jn-tooltip__bubble` | role=tooltip; the trigger's aria-describedby points at it. Never focusable, never holds controls. |
-| `.jn-kbd` | The shortcut, formatted per platform; the trigger gets aria-keyshortcuts. |
-
 ## Props
 
 | Name | Type | Default | Description |
@@ -45,6 +51,8 @@ Source files: [react](../../packages/react/src/Tooltip.jsx), [vue](../../package
 | delay | `number (ms)` | `700` | Wait before the first tooltip on hover. |
 | skip | `number (ms)` | `300` | How long after one closes the next comes without delay and animation. |
 | children / default slot | `content` |  | The trigger: one button or link. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-tooltip`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## State
 
@@ -68,35 +76,6 @@ Source files: [react](../../packages/react/src/Tooltip.jsx), [vue](../../package
 - It enters from --jn-motion-enter with a fade, like every appearing surface. ([kowalski-animation-tips](#source-kowalski-animation-tips), [chrome-top-layer](#source-chrome-top-layer))
 - Show the shortcut in the tooltip, also on keyboard focus, not only on hover. ([nng-accelerators](#source-nng-accelerators))
 - Never the only place for essential information: on touch it only appears on a long press, which few people try. ([cognite-kbd](#source-cognite-kbd))
-
-## Relations
-
-- is an alternative to [Popover](popover.md): Tooltip describes on hover and focus; Popover opens on click and can hold controls.
-- pairs with [Button](button.md): Mostly around a quiet or icon-only Button.
-- pairs with [CommandMenu](command-menu.md): Both teach shortcuts: the tooltip where the action lives, the menu for all of them.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-paper`
-- uses foundation [Motion](motion.md) via `--jn-motion-enter`, `--jn-motion-fast`, `--jn-motion-ease`
-- uses foundation [Radius](radius.md) via `--jn-radius-s`
-- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`
-- uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`, `--jn-leading-tight`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-text-s` | `0.875rem` |
-| `--jn-weight-bold` | `700` |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
-| `--jn-space-2` | `8px` |
-| `--jn-space-1` | `4px` |
-| `--jn-leading-tight` | `1.1` |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
-| `--jn-radius-s` | `3px` |
-| `--jn-motion-enter` | `0.97` |
-| `--jn-motion-fast` | `120ms` |
-| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
 
 ## Behavior
 
@@ -155,19 +134,42 @@ Feature: Tooltip
     Then the tooltip is hidden
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- is an alternative to [Popover](popover.md): Tooltip describes on hover and focus; Popover opens on click and can hold controls.
+- pairs with [Button](button.md): Mostly around a quiet or icon-only Button.
+- pairs with [CommandMenu](command-menu.md): Both teach shortcuts: the tooltip where the action lives, the menu for all of them.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-paper`
+- uses foundation [Motion](motion.md) via `--jn-motion-enter`, `--jn-motion-fast`, `--jn-motion-ease`
+- uses foundation [Radius](radius.md) via `--jn-radius-s`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`
+- uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`, `--jn-leading-tight`
 
-### Around a button, with a shortcut
+## Anatomy
 
-```json
-{"props":{"id":"copy-tip","text":"Copy link","shortcut":"Mod+C","apple":false}}
-```
+| Part | Role |
+|---|---|
+| `.jn-tooltip` | Wrapper around exactly one focusable trigger. data-open while shown, data-instant when it skipped the delay. |
+| `.jn-tooltip__bubble` | role=tooltip; the trigger's aria-describedby points at it. Never focusable, never holds controls. |
+| `.jn-kbd` | The shortcut, formatted per platform; the trigger gets aria-keyshortcuts. |
 
-```html
-<span class="jn-tooltip"><button type="button">Copy</button><span class="jn-tooltip__bubble" id="copy-tip" role="tooltip" data-keyshortcuts="Control+C">Copy link<kbd class="jn-kbd" aria-hidden="true">Ctrl+C</kbd></span></span>
-```
+## Tokens
+
+| Token | Value |
+|---|---|
+| `--jn-text-s` | `0.875rem` |
+| `--jn-weight-bold` | `700` |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
+| `--jn-space-2` | `8px` |
+| `--jn-space-1` | `4px` |
+| `--jn-leading-tight` | `1.1` |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
+| `--jn-radius-s` | `3px` |
+| `--jn-motion-enter` | `0.97` |
+| `--jn-motion-fast` | `120ms` |
+| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
 
 ## Sources
 

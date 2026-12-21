@@ -21,6 +21,7 @@
       "role": "A toggle button with aria-pressed."
     }
   ],
+  "attributes": "jn-segmented",
   "props": [
     {
       "name": "label",

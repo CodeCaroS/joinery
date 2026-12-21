@@ -18,6 +18,7 @@
 @import "./components/range-slider.css";
 @import "./components/button.css";
 @import "./components/checkbox.css";
+@import "./components/radio-group.css";
 @import "./components/card.css";
 @import "./components/command-menu.css";
 @import "./components/combobox.css";
@@ -26,6 +27,7 @@
 @import "./components/copy-button.css";
 @import "./components/code-block.css";
 @import "./components/table.css";
+@import "./components/tabs.css";
 @import "./components/dialog.css";
 @import "./components/disclosure.css";
 @import "./components/drawer.css";

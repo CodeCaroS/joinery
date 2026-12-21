@@ -2,7 +2,7 @@
 
 # FilterChips
 
-Component · stable · id `filter-chips`
+Component · [stable](../README.md#status) · id `filter-chips`
 
 Toggle buttons that narrow a list, one per option, with an optional count. Square-cornered, and a pressed chip carries a check mark.
 
@@ -13,6 +13,20 @@ Narrowing a collection by tags or categories, several at once, with the choice v
 ## When not to use
 
 One choice out of a few (SegmentedControl or Select), main actions (Button), status (StatusTag) or decoration (anti-pattern 1).
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Tags with counts, folded
+
+```json
+{"props":{"id":"tags","label":"Tags","value":["css"],"visible":3,"options":[{"value":"css","label":"CSS","count":12},{"value":"git","label":"Git","count":7},{"value":"ai","label":"AI","count":31},{"value":"a11y","label":"Accessibility","count":4},{"value":"sql","label":"SQL","count":2}]}}
+```
+
+```html
+<div class="jn-chips" role="group" aria-labelledby="tags-label" data-visible="3"><span class="jn-chips__label" id="tags-label">Tags</span><ul class="jn-chips__list" id="tags-list"><li><button type="button" class="jn-chip" aria-pressed="true" data-value="css"><span class="jn-chip__label">CSS</span><span class="jn-chip__count">12</span></button></li><li><button type="button" class="jn-chip" aria-pressed="false" data-value="git"><span class="jn-chip__label">Git</span><span class="jn-chip__count">7</span></button></li><li><button type="button" class="jn-chip" aria-pressed="false" data-value="ai"><span class="jn-chip__label">AI</span><span class="jn-chip__count">31</span></button></li><li hidden=""><button type="button" class="jn-chip" aria-pressed="false" data-value="a11y"><span class="jn-chip__label">Accessibility</span><span class="jn-chip__count">4</span></button></li><li hidden=""><button type="button" class="jn-chip" aria-pressed="false" data-value="sql"><span class="jn-chip__label">SQL</span><span class="jn-chip__count">2</span></button></li></ul><button type="button" class="jn-button jn-button--quiet jn-button--small jn-chips__more" aria-expanded="false" aria-controls="tags-list" data-more="Show {n} more" data-less="Show fewer"><span class="jn-button__label">Show 2 more</span></button></div>
+```
 
 ## Import
 
@@ -26,18 +40,6 @@ One choice out of a few (SegmentedControl or Select), main actions (Button), sta
 
 Source files: [react](../../packages/react/src/FilterChips.jsx), [vue](../../packages/vue/src/FilterChips.vue), [svelte](../../packages/svelte/src/FilterChips.svelte), [components/button.css](../../packages/core/css/components/button.css), [components/filter-chips.css](../../packages/core/css/components/filter-chips.css), [behavior](../../packages/core/behaviors/chips.js).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-chips` | role=group, labelled by its label; data-visible when it folds. |
-| `.jn-chips__label` | The group's visible name. |
-| `.jn-chips__list` | <ul> of chips; folded ones are hidden. |
-| `.jn-chip` | <button aria-pressed>, filled with a check mark when pressed. |
-| `.jn-chip__label` | The option's name. |
-| `.jn-chip__count` | Optional number of items, part of the button's name. |
-| `.jn-chips__more` | A small quiet Button, "Show n more" / "Show fewer", aria-expanded. |
-
 ## Props
 
 | Name | Type | Default | Description |
@@ -48,6 +50,8 @@ Source files: [react](../../packages/react/src/FilterChips.jsx), [vue](../../pac
 | value | `string[]` | `[]` | Chosen values. React: value + onChange(values), Vue: v-model, Svelte: bind:value. |
 | visible | `number` | `all` | How many show before the rest fold behind "Show n more". Chosen chips always show. |
 | texts | `{ more, less }` |  | "Show {n} more" and "Show fewer" by default. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-chips`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
@@ -73,48 +77,6 @@ Source files: [react](../../packages/react/src/FilterChips.jsx), [vue](../../pac
 - Filter chips are toggles: they need a pressed state for screen readers (aria-pressed). ([apg-button](#source-apg-button), [android-chip](#source-android-chip))
 - Not for main actions or status, and never pill-shaped. ([android-chip](#source-android-chip), [ai-slop-list](#source-ai-slop-list))
 - State is not told by color alone: pressed chips are filled and carry a check mark. ([wcag-use-of-color](#source-wcag-use-of-color))
-
-## Relations
-
-- pairs with [ActiveFilters](active-filters.md): FilterChips set filters; ActiveFilters shows and removes them.
-- is an alternative to [Combobox](combobox.md): FilterChips show every option at once; Combobox searches many and shows the chosen ones as chips.
-- is used inside [FilterBar](filter-bar.md): Tags and categories.
-- is an alternative to [SegmentedControl](segmented-control.md): SegmentedControl for one choice of a few; FilterChips for several at once.
-- is an alternative to [Checkbox](checkbox.md): Checkboxes in a form; chips above a list that changes as you press.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`, `--jn-color-error`, `--jn-color-quiet`
-- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`, `--jn-motion-press`
-- uses foundation [Radius](radius.md) via `--jn-radius-m`, `--jn-radius-s`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-border`, `--jn-size-target-min`, `--jn-size-line`
-- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-1`
-- uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-weight-regular`, `--jn-text-s`, `--jn-leading-tight`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-space-2` | `8px` |
-| `--jn-size-target` | `44px` |
-| `--jn-space-3` | `16px` |
-| `--jn-weight-bold` | `700` |
-| `--jn-size-border` | `2px` |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
-| `--jn-radius-m` | `6px` |
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
-| `--jn-motion-fast` | `120ms` |
-| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
-| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
-| `--jn-weight-regular` | `400` |
-| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
-| `--jn-size-target-min` | `24px` |
-| `--jn-space-1` | `4px` |
-| `--jn-text-s` | `0.875rem` |
-| `--jn-size-line` | `4px` |
-| `--jn-motion-slow` | `400ms` |
-| `--jn-motion-press` | `0.97` |
-| `--jn-leading-tight` | `1.1` |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
-| `--jn-radius-s` | `3px` |
 
 ## Behavior
 
@@ -178,19 +140,59 @@ Feature: FilterChips
     And there is a button named "Show 2 more"
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- pairs with [ActiveFilters](active-filters.md): FilterChips set filters; ActiveFilters shows and removes them.
+- is an alternative to [Combobox](combobox.md): FilterChips show every option at once; Combobox searches many and shows the chosen ones as chips.
+- is used inside [FilterBar](filter-bar.md): Tags and categories.
+- is an alternative to [SegmentedControl](segmented-control.md): SegmentedControl for one choice of a few; FilterChips for several at once.
+- is an alternative to [Checkbox](checkbox.md): Checkboxes in a form; chips above a list that changes as you press.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`, `--jn-color-error`, `--jn-color-quiet`
+- uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`, `--jn-motion-press`
+- uses foundation [Radius](radius.md) via `--jn-radius-m`, `--jn-radius-s`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-border`, `--jn-size-target-min`, `--jn-size-line`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-1`
+- uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-weight-regular`, `--jn-text-s`, `--jn-leading-tight`
 
-### Tags with counts, folded
+## Anatomy
 
-```json
-{"props":{"id":"tags","label":"Tags","value":["css"],"visible":3,"options":[{"value":"css","label":"CSS","count":12},{"value":"git","label":"Git","count":7},{"value":"ai","label":"AI","count":31},{"value":"a11y","label":"Accessibility","count":4},{"value":"sql","label":"SQL","count":2}]}}
-```
+| Part | Role |
+|---|---|
+| `.jn-chips` | role=group, labelled by its label; data-visible when it folds. |
+| `.jn-chips__label` | The group's visible name. |
+| `.jn-chips__list` | <ul> of chips; folded ones are hidden. |
+| `.jn-chip` | <button aria-pressed>, filled with a check mark when pressed. |
+| `.jn-chip__label` | The option's name. |
+| `.jn-chip__count` | Optional number of items, part of the button's name. |
+| `.jn-chips__more` | A small quiet Button, "Show n more" / "Show fewer", aria-expanded. |
 
-```html
-<div class="jn-chips" role="group" aria-labelledby="tags-label" data-visible="3"><span class="jn-chips__label" id="tags-label">Tags</span><ul class="jn-chips__list" id="tags-list"><li><button type="button" class="jn-chip" aria-pressed="true" data-value="css"><span class="jn-chip__label">CSS</span><span class="jn-chip__count">12</span></button></li><li><button type="button" class="jn-chip" aria-pressed="false" data-value="git"><span class="jn-chip__label">Git</span><span class="jn-chip__count">7</span></button></li><li><button type="button" class="jn-chip" aria-pressed="false" data-value="ai"><span class="jn-chip__label">AI</span><span class="jn-chip__count">31</span></button></li><li hidden=""><button type="button" class="jn-chip" aria-pressed="false" data-value="a11y"><span class="jn-chip__label">Accessibility</span><span class="jn-chip__count">4</span></button></li><li hidden=""><button type="button" class="jn-chip" aria-pressed="false" data-value="sql"><span class="jn-chip__label">SQL</span><span class="jn-chip__count">2</span></button></li></ul><button type="button" class="jn-button jn-button--quiet jn-button--small jn-chips__more" aria-expanded="false" aria-controls="tags-list" data-more="Show {n} more" data-less="Show fewer"><span class="jn-button__label">Show 2 more</span></button></div>
-```
+## Tokens
+
+| Token | Value |
+|---|---|
+| `--jn-space-2` | `8px` |
+| `--jn-size-target` | `44px` |
+| `--jn-space-3` | `16px` |
+| `--jn-weight-bold` | `700` |
+| `--jn-size-border` | `2px` |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-radius-m` | `6px` |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
+| `--jn-motion-fast` | `120ms` |
+| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
+| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
+| `--jn-weight-regular` | `400` |
+| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
+| `--jn-size-target-min` | `24px` |
+| `--jn-space-1` | `4px` |
+| `--jn-text-s` | `0.875rem` |
+| `--jn-size-line` | `4px` |
+| `--jn-motion-slow` | `400ms` |
+| `--jn-motion-press` | `0.97` |
+| `--jn-leading-tight` | `1.1` |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
+| `--jn-radius-s` | `3px` |
 
 ## Sources
 

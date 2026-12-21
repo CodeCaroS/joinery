@@ -53,6 +53,7 @@
       "role": "The row's buttons (children / default slot); under the text in narrow windows."
     }
   ],
+  "attributes": "jn-row",
   "props": [
     {
       "name": "state",

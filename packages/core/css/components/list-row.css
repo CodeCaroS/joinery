@@ -5,7 +5,7 @@
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: var(--jn-space-1) var(--jn-space-3);
   padding-block: var(--jn-space-3); border-bottom: 1px solid var(--jn-color-line); list-style: none;
 }
-.jn-row__state { margin-top: 2px; white-space: nowrap; }
+.jn-row__state { margin-block-start: 2px; white-space: nowrap; } /* 2px nudge: the tag lines up with the title's first line */
 .jn-row__body { min-width: 0; display: grid; gap: var(--jn-space-1); }
 .jn-row__body > p { margin: 0; }
 .jn-row__title { font-weight: var(--jn-weight-bold); overflow-wrap: anywhere; }

@@ -2,7 +2,7 @@
 
 # Mark
 
-Component · stable · id `mark`
+Component · [stable](../README.md#status) · id `mark`
 
 The highlighter. Marks the one thing on a screen a reader must not miss.
 
@@ -13,6 +13,20 @@ A finding, a match, the word that changed. In unsaid: text that was shown on scr
 ## When not to use
 
 Emphasis in running text (use <strong>), decoration, or several things at once: if everything is marked, nothing is.
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Finding
+
+```json
+{"props":{},"text":"only shown"}
+```
+
+```html
+<mark class="jn-mark">only shown</mark>
+```
 
 ## Import
 
@@ -26,17 +40,13 @@ Emphasis in running text (use <strong>), decoration, or several things at once: 
 
 Source files: [react](../../packages/react/src/Mark.jsx), [vue](../../packages/vue/src/Mark.vue), [svelte](../../packages/svelte/src/Mark.svelte), [components/mark.css](../../packages/core/css/components/mark.css).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-mark` | A <mark> element with the marker color. In blue it also gets a red left edge. |
-
 ## Props
 
 | Name | Type | Default | Description |
 |---|---|---|---|
 | children / default slot | `content` |  | The marked text. |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-mark`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## State
 
@@ -51,25 +61,6 @@ Source files: [react](../../packages/react/src/Mark.jsx), [vue](../../packages/v
 
 - The marker is the plain theme's only accent and means one thing per product. ([unsaid-ui](#source-unsaid-ui))
 - In blue the powder blue alone is too weak behind text, so a red edge is the second signal. ([unsaid-ui](#source-unsaid-ui), [wcag-use-of-color](#source-wcag-use-of-color))
-
-## Relations
-
-- pairs with [StatTile](stat-tile.md): A flagged tile uses the marker color as its bottom edge: the same meaning as Mark, so never flag a tile and mark text on the same screen for different reasons.
-- pairs with [Timeline](timeline.md): The marker lane uses the same highlighter color as Mark.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-marker`, `--jn-color-marker-text`, `--jn-color-marker-edge`
-- uses foundation [Radius](radius.md) via `--jn-radius-s`
-- uses foundation [Sizing](sizing.md) via `--jn-size-mark`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-color-marker` | plain #ffe14d / #ffe14d, blue #a8dadc / #a8dadc, contrast #00e5ff / #00e5ff, csv #fca311 / #fca311, pencil #ffc9bd / #ffc9bd |
-| `--jn-color-marker-text` | plain #111111 / #111111, blue #1d3557 / #1d3557, contrast #000000 / #000000, csv #14213d / #000000, pencil #24262b / #24262b |
-| `--jn-radius-s` | `3px` |
-| `--jn-size-mark` | `3px` |
-| `--jn-color-marker-edge` | plain transparent / transparent, blue #e63946 / #e63946, contrast #000000 / #ffffff, csv transparent / transparent, pencil transparent / transparent |
 
 ## Behavior
 
@@ -88,19 +79,30 @@ Feature: Mark
     Then the text "only shown" is marked
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- pairs with [StatTile](stat-tile.md): A flagged tile uses the marker color as its bottom edge: the same meaning as Mark, so never flag a tile and mark text on the same screen for different reasons.
+- pairs with [Timeline](timeline.md): The marker lane uses the same highlighter color as Mark.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Color](color.md) via `--jn-color-marker`, `--jn-color-marker-text`, `--jn-color-marker-edge`
+- uses foundation [Radius](radius.md) via `--jn-radius-s`
+- uses foundation [Sizing](sizing.md) via `--jn-size-mark`
 
-### Finding
+## Anatomy
 
-```json
-{"props":{},"text":"only shown"}
-```
+| Part | Role |
+|---|---|
+| `.jn-mark` | A <mark> element with the marker color. In blue it also gets a red left edge. |
 
-```html
-<mark class="jn-mark">only shown</mark>
-```
+## Tokens
+
+| Token | Value |
+|---|---|
+| `--jn-color-marker` | plain #ffe14d / #ffe14d, blue #a8dadc / #a8dadc, contrast #00e5ff / #00e5ff, csv #fca311 / #fca311, pencil #ffc9bd / #ffc9bd |
+| `--jn-color-marker-text` | plain #111111 / #111111, blue #1d3557 / #1d3557, contrast #000000 / #000000, csv #14213d / #000000, pencil #24262b / #24262b |
+| `--jn-radius-s` | `3px` |
+| `--jn-size-mark` | `3px` |
+| `--jn-color-marker-edge` | plain transparent / transparent, blue #e63946 / #e63946, contrast #000000 / #ffffff, csv transparent / transparent, pencil transparent / transparent |
 
 ## Sources
 

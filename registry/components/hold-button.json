@@ -30,6 +30,7 @@
       "role": "Hidden instruction: press and hold to confirm."
     }
   ],
+  "attributes": "jn-hold",
   "props": [
     {
       "name": "duration",

@@ -1,5 +1,5 @@
 // Fails when the documentation and the code disagree. Run with `npm run check`.
-import { loadRegistry, FRAMEWORKS, exists, tokensUsedIn, CSS_DIR, read_, STATE_MEANING } from "./registry-lib.mjs";
+import { loadRegistry, FRAMEWORKS, exists, tokensUsedIn, CSS_DIR, read_, STATE_MEANING, STATUS_MEANING } from "./registry-lib.mjs";
 import { splitTop } from "./api-lib.mjs";
 import { readdirSync } from "node:fs";
 import { parseFeature } from "./gherkin-lib.mjs";
@@ -44,6 +44,9 @@ for (const el of elements) {
       if (!el[key] || (Array.isArray(el[key]) && !el[key].length)) err(el, `component needs ${key}`);
     }
     if (!el.css?.length) err(el, "component needs at least one CSS file");
+    if (!STATUS_MEANING[el.status]) err(el, `status must be one of ${Object.keys(STATUS_MEANING).join(", ")}`);
+    // Where other attributes go (React ...rest, Vue $attrs, Svelte ...rest, Jinja keyword arguments); tests/parity.test.js checks it.
+    if (!el.anatomy?.some(p => p.part === el.attributes)) err(el, `attributes must name the anatomy part that receives other attributes, got "${el.attributes}"`);
     if (!STATE_MEANING[el.state]) err(el, `state must be one of ${Object.keys(STATE_MEANING).join(", ")}`);
     if (["controlled", "both"].includes(el.state) && !el.events?.length && !el.model) err(el, `a ${el.state} component needs an event or a model`);
     // Python: one Jinja template per component, named by id, defining a macro named like the component.
@@ -147,6 +150,10 @@ for (const el of elements.filter(e => e.kind === "component")) for (const ex of 
     if (/\.\s*$/.test(m[2])) err(el, `example "${ex.name}": <${m[1]}> "${m[2]}" ends with a period`);
   }
 }
+
+// Elevation: at most two shadow strengths (Space, Typography and Elevation checks keep the CSS on the tokens).
+const shadows = tokens.filter(t => t.group === "shadow");
+if (shadows.length > 2) err(byId.get("elevation"), `${shadows.length} shadow tokens (${shadows.map(t => t.var).join(", ")}); at most two strengths`);
 
 // Each relation is declared on one side only: the reverse is generated.
 const declared = new Set();

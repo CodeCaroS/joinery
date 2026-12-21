@@ -6,6 +6,17 @@ Foundation · id `typography`
 
 The system sans at four sizes in rem and four weights. Hierarchy comes from weight and size, not from a second typeface. Text survives zoom and the reader's own spacing.
 
+Font sizes the CSS uses: **4** (`--jn-text-s`, `--jn-text-m`, `--jn-text-l`, `--jn-text-xl`), the scale has 4. Counted from every `font-size` and `font` in the CSS by build-docs; the Typography checks keep the count from growing past the scale.
+
+## Checklist
+
+**never**: joinery does not do this. **limited**: only where the reason says. **Checked**: `npm run check` finds it automatically.
+
+| # | Check | Status | Why | Checked |
+|---|---|---|---|---|
+| 1 | Font sizes outside the type scale | never | font-size is a --jn-text-* token, inherit or 1em. Fields use max(var(--jn-text-m), 1em) so they never drop below 16px. | yes, in CSS |
+| 2 | A raw size in the font shorthand | never | The font shorthand takes inherit or a --jn-text-* token, like font-size. | yes, in CSS |
+
 ## Rules
 
 - No serif display face. Headings are heavy system sans in the font's own letter spacing. ([unsaid-ui](#source-unsaid-ui))
@@ -18,7 +29,7 @@ The system sans at four sizes in rem and four weights. Hierarchy comes from weig
 
 ## Relations
 
-- used by [ActiveFilters](active-filters.md), [AppBar](app-bar.md), [Badge](badge.md), [BottomBar](bottom-bar.md), [BottomSheet](bottom-sheet.md), [Breadcrumbs](breadcrumbs.md), [Button](button.md), [Card](card.md), [Checkbox](checkbox.md), [CodeBlock](code-block.md), [Combobox](combobox.md), [CommandMenu](command-menu.md), [ConfirmDialog](confirm-dialog.md), [ConsentBanner](consent-banner.md), [CopyButton](copy-button.md), [Dialog](dialog.md), [Disclosure](disclosure.md), [Drawer](drawer.md), [EmptyState](empty-state.md), [ErrorSummary](error-summary.md), [FileUpload](file-upload.md), [FilterBar](filter-bar.md), [FilterChips](filter-chips.md), [HoldButton](hold-button.md), [ListGroup](list-group.md), [ListRow](list-row.md), [ListSummary](list-summary.md), [LoadMore](load-more.md), [Menu](menu.md), [NavRail](nav-rail.md), [Pagination](pagination.md), [Popover](popover.md), [RangeSlider](range-slider.md), [SegmentedControl](segmented-control.md), [Select](select.md), [SkipLink](skip-link.md), [StatTile](stat-tile.md), [StatusMessage](status-message.md), [StatusTag](status-tag.md), [Stepper](stepper.md), [Table](table.md), [TextField](text-field.md), [Timeline](timeline.md), [Toast](toast.md), [Tooltip](tooltip.md), [UndoToast](undo-toast.md)
+- used by [ActiveFilters](active-filters.md), [AppBar](app-bar.md), [Badge](badge.md), [BottomBar](bottom-bar.md), [BottomSheet](bottom-sheet.md), [Breadcrumbs](breadcrumbs.md), [Button](button.md), [Card](card.md), [Checkbox](checkbox.md), [CodeBlock](code-block.md), [Combobox](combobox.md), [CommandMenu](command-menu.md), [ConfirmDialog](confirm-dialog.md), [ConsentBanner](consent-banner.md), [CopyButton](copy-button.md), [Dialog](dialog.md), [Disclosure](disclosure.md), [Drawer](drawer.md), [EmptyState](empty-state.md), [ErrorSummary](error-summary.md), [FileUpload](file-upload.md), [FilterBar](filter-bar.md), [FilterChips](filter-chips.md), [HoldButton](hold-button.md), [ListGroup](list-group.md), [ListRow](list-row.md), [ListSummary](list-summary.md), [LoadMore](load-more.md), [Menu](menu.md), [NavRail](nav-rail.md), [Pagination](pagination.md), [Popover](popover.md), [RadioGroup](radio-group.md), [RangeSlider](range-slider.md), [SegmentedControl](segmented-control.md), [Select](select.md), [SkipLink](skip-link.md), [StatTile](stat-tile.md), [StatusMessage](status-message.md), [StatusTag](status-tag.md), [Stepper](stepper.md), [Table](table.md), [Tabs](tabs.md), [TextField](text-field.md), [Timeline](timeline.md), [Toast](toast.md), [Tooltip](tooltip.md), [UndoToast](undo-toast.md)
 
 ## Tokens
 

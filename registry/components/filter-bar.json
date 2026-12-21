@@ -25,6 +25,7 @@
       "role": "role=status: \"24 of 130 videos\", announced when it changes."
     }
   ],
+  "attributes": "jn-filterbar",
   "props": [
     {
       "name": "label",

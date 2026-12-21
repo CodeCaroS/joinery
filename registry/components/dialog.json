@@ -28,6 +28,7 @@
       "role": "Footer with buttons, primary action last."
     }
   ],
+  "attributes": "jn-dialog",
   "props": [
     {
       "name": "id",

@@ -1,11 +1,11 @@
 <script>
   // Text field with a visible label. id is required: it ties label, hint and error to the control.
   // multiline renders a textarea. bind:value holds the text. Other attributes go to the control.
-  let { id, label, hint, error, multiline = false, value = $bindable(), class: className, ...rest } = $props();
+  let { id, label, hint, error, multiline = false, width = "full", value = $bindable(), class: className, ...rest } = $props();
   const described = $derived([hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(" ") || undefined);
 </script>
 
-<div class={["jn-field", className]}>
+<div class={["jn-field", width !== "full" && `jn-field--${width}`, className]}>
   <label class="jn-field__label" for={id}>{label}</label>
   {#if multiline}
     <textarea {...rest} {id} class="jn-field__control" bind:value aria-describedby={described}

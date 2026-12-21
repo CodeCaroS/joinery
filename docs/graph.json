@@ -84,7 +84,9 @@
         }
       ],
       "file": "registry/foundations/accessibility.json",
-      "tokens": []
+      "tokens": [
+        "size-line"
+      ]
     },
     {
       "id": "anti-patterns",
@@ -166,7 +168,7 @@
             },
             {
               "file": "components/dialog.css",
-              "reason": "backdrop and shadow derive from paper and ink"
+              "reason": "the backdrop derives from paper"
             },
             {
               "file": "components/undo-toast.css",
@@ -398,7 +400,9 @@
       "kind": "foundation",
       "name": "Elevation and surfaces",
       "summary": "Two levels: paper for the page, raised for what floats above it (Dialog, BottomSheet, CommandMenu). In light mode a shadow lifts the raised surface; in dark mode it is lighter instead. Edges are semi-transparent, nested corners concentric, and scroll areas fade only where there is more.",
-      "tokenGroups": [],
+      "tokenGroups": [
+        "shadow"
+      ],
       "css": [
         "surfaces.css"
       ],
@@ -415,6 +419,10 @@
           "sources": [
             "atlassian-elevation"
           ]
+        },
+        {
+          "text": "One shadow token, --jn-shadow-raised, for every raised surface that casts one, never stacked or made heavier for emphasis. At most two shadow strengths (own assessment: joinery has two levels, paper and raised).",
+          "sources": []
         },
         {
           "text": "Raised surfaces have a semi-transparent edge (--jn-color-edge) instead of a solid line, with background-clip: padding-box so their own background does not show through it.",
@@ -463,6 +471,16 @@
         {
           "name": "fade-end",
           "description": "Length of the fade at the bottom; 0 when scrolled to the end."
+        }
+      ],
+      "checks": [
+        {
+          "id": "raw-shadow",
+          "number": 1,
+          "text": "Shadows that are not the elevation token",
+          "status": "never",
+          "reason": "box-shadow is var(--jn-shadow-*), none, or an inset line without blur in a token color that marks the current item. No text-shadow or drop-shadow. Heavy or stacked shadows make a surface look cheap.",
+          "css": "box-shadow\\s*:(?!\\s*(none\\b|var\\(--jn-shadow-[a-z]+\\)\\s*([;}!]|$)|inset\\s+(0|var\\([^()]+\\)|calc\\((?:[^()]|\\([^()]*\\))*\\))\\s+(0|var\\([^()]+\\)|calc\\((?:[^()]|\\([^()]*\\))*\\))\\s+var\\(--jn-color-[a-z-]+\\)\\s*([;}!]|$)))|text-shadow\\s*:(?!\\s*none)|drop-shadow\\("
         }
       ],
       "file": "registry/foundations/elevation.json",
@@ -1229,6 +1247,30 @@
           ]
         }
       ],
+      "checks": [
+        {
+          "id": "raw-spacing",
+          "number": 1,
+          "text": "Spacing outside the scale",
+          "status": "never",
+          "reason": "gap, margin, padding and inset take --jn-space-* tokens (or calc() of them), 0 or auto. Raw lengths of 1 or 2px are allowed as optical nudges and border compensation; a comment says why (Review).",
+          "css": "(^|[;{\\s])(gap|row-gap|column-gap|margin|padding|inset)(-[a-z-]+)?\\s*:[^;}]*(?<![\\w.#-])-?(?!(0|1|2)px\\b)\\d*\\.?\\d+(px|rem|em|ch|ex|lh|vw|vh|vi|vb|vmin|vmax)(?![\\w-])",
+          "allow": [
+            {
+              "file": "components/mark.css",
+              "reason": "the marker hugs the glyphs, so its padding is in em of the marked text"
+            },
+            {
+              "file": "components/disclosure.css",
+              "reason": "the label starts after the chevron, which is .5em wide"
+            },
+            {
+              "file": "components/command-menu.css",
+              "reason": "the palette sits 12svh from the top of the screen, a share of the viewport, not a distance between elements"
+            }
+          ]
+        }
+      ],
       "file": "registry/foundations/space.json",
       "tokens": [
         "space-1",
@@ -1298,6 +1340,24 @@
       "css": [
         "base.css"
       ],
+      "checks": [
+        {
+          "id": "font-size-token",
+          "number": 1,
+          "text": "Font sizes outside the type scale",
+          "status": "never",
+          "reason": "font-size is a --jn-text-* token, inherit or 1em. Fields use max(var(--jn-text-m), 1em) so they never drop below 16px.",
+          "css": "font-size\\s*:(?!\\s*(var\\(--jn-text-[a-z0-9]+\\)\\s*([;}!]|$)|inherit\\b|1em\\b|max\\(var\\(--jn-text-[a-z0-9]+\\),\\s*1em\\)))"
+        },
+        {
+          "id": "font-shorthand-size",
+          "number": 2,
+          "text": "A raw size in the font shorthand",
+          "status": "never",
+          "reason": "The font shorthand takes inherit or a --jn-text-* token, like font-size.",
+          "css": "(^|[;{\\s])font\\s*:[^;}]*((?<![\\w.#-])\\d*\\.?\\d+(px|rem|em|pt|%)(?![\\w-])|\\b(xx-small|x-small|small|medium|large|x-large|xx-large|xxx-large|smaller|larger)\\b)"
+        }
+      ],
       "file": "registry/foundations/typography.json",
       "tokens": [
         "text-m",
@@ -1343,6 +1403,7 @@
           "role": "A small quiet Button that removes all."
         }
       ],
+      "attributes": "jn-active-filters",
       "props": [
         {
           "name": "id",
@@ -1496,6 +1557,7 @@
           "role": "The caller's tools (children / default slot), at the end of the line."
         }
       ],
+      "attributes": "jn-appbar",
       "props": [
         {
           "name": "title",
@@ -1677,6 +1739,7 @@
           "role": "The full count and label (\"250 unread\"), read as part of the element's name."
         }
       ],
+      "attributes": "jn-badge",
       "props": [
         {
           "name": "count",
@@ -1830,6 +1893,7 @@
           "role": "Always visible text."
         }
       ],
+      "attributes": "jn-bar",
       "props": [
         {
           "name": "label",
@@ -1986,6 +2050,7 @@
           "role": "Content."
         }
       ],
+      "attributes": "jn-dialog",
       "props": [
         {
           "name": "id",
@@ -2106,7 +2171,7 @@
         "radius-l",
         "color-raised",
         "color-ink",
-        "space-6",
+        "shadow-raised",
         "motion-fast",
         "motion-ease",
         "motion-enter",
@@ -2117,6 +2182,7 @@
         "leading-tight",
         "space-5",
         "motion-slow",
+        "space-6",
         "space-1",
         "radius-round",
         "color-line",
@@ -2160,6 +2226,7 @@
           "role": "The current page: text with aria-current=page, not a link."
         }
       ],
+      "attributes": "jn-crumbs",
       "props": [
         {
           "name": "label",
@@ -2275,6 +2342,7 @@
           "role": "The text. Stays in place while loading so the width doesn't change."
         }
       ],
+      "attributes": "jn-button",
       "props": [
         {
           "name": "variant",
@@ -2489,6 +2557,7 @@
           "role": "\"Duration\", for screen readers."
         }
       ],
+      "attributes": "jn-card",
       "props": [
         {
           "name": "id",
@@ -2679,6 +2748,7 @@
           "role": "Error text, linked with aria-describedby; the input gets aria-invalid."
         }
       ],
+      "attributes": "jn-check__input",
       "props": [
         {
           "name": "id",
@@ -2862,6 +2932,7 @@
           "role": "Variables ($name, --custom-property), in code-literal."
         }
       ],
+      "attributes": "jn-code",
       "props": [
         {
           "name": "code",
@@ -3090,6 +3161,7 @@
           "role": "role=status, only for screen readers: the number of results, no results, or loading."
         }
       ],
+      "attributes": "jn-combobox__input",
       "props": [
         {
           "name": "id",
@@ -3383,6 +3455,7 @@
           "role": "Names the main action and its key: Run ↩."
         }
       ],
+      "attributes": "jn-dialog",
       "props": [
         {
           "name": "id",
@@ -3541,7 +3614,7 @@
         "radius-l",
         "color-raised",
         "color-ink",
-        "space-6",
+        "shadow-raised",
         "motion-fast",
         "motion-ease",
         "motion-enter",
@@ -3597,6 +3670,7 @@
           "role": "The safe outcome first (secondary Button, focused on open), the risky one last (danger Button)."
         }
       ],
+      "attributes": "jn-dialog",
       "props": [
         {
           "name": "id",
@@ -3742,7 +3816,7 @@
         "radius-l",
         "color-raised",
         "color-ink",
-        "space-6",
+        "shadow-raised",
         "motion-fast",
         "motion-ease",
         "motion-enter",
@@ -3792,6 +3866,7 @@
           "role": "Reject all and Accept all, same variant and width; then Choose or Save choice."
         }
       ],
+      "attributes": "jn-consent",
       "props": [
         {
           "name": "id",
@@ -3958,6 +4033,7 @@
           "role": "role=status beside the button: \"Copied\" for two seconds, or how to copy by hand."
         }
       ],
+      "attributes": "jn-copy",
       "props": [
         {
           "name": "value",
@@ -4087,6 +4163,7 @@
           "role": "Footer with buttons, primary action last."
         }
       ],
+      "attributes": "jn-dialog",
       "props": [
         {
           "name": "id",
@@ -4173,7 +4250,7 @@
         "radius-l",
         "color-raised",
         "color-ink",
-        "space-6",
+        "shadow-raised",
         "motion-fast",
         "motion-ease",
         "motion-enter",
@@ -4211,6 +4288,7 @@
           "role": "The content."
         }
       ],
+      "attributes": "jn-disclosure",
       "props": [
         {
           "name": "summary",
@@ -4344,6 +4422,7 @@
           "role": "Optional content below the list, e.g. account and settings."
         }
       ],
+      "attributes": "jn-dialog",
       "props": [
         {
           "name": "id",
@@ -4477,7 +4556,7 @@
         "radius-l",
         "color-raised",
         "color-ink",
-        "space-6",
+        "shadow-raised",
         "motion-fast",
         "motion-ease",
         "motion-enter",
@@ -4529,6 +4608,7 @@
           "role": "At most one primary Button, optionally a quiet link to learn more."
         }
       ],
+      "attributes": "jn-empty",
       "props": [
         {
           "name": "title",
@@ -4655,6 +4735,7 @@
           "role": "Links to the field's id, in the same words as the message at the field. A click focuses the field and scrolls its label or legend into view."
         }
       ],
+      "attributes": "jn-error-summary",
       "props": [
         {
           "name": "id",
@@ -4836,6 +4917,7 @@
           "role": "Retry (failed files) and Remove (with removable), named with the file."
         }
       ],
+      "attributes": "jn-upload",
       "props": [
         {
           "name": "label",
@@ -5084,6 +5166,7 @@
           "role": "role=status: \"24 of 130 videos\", announced when it changes."
         }
       ],
+      "attributes": "jn-filterbar",
       "props": [
         {
           "name": "label",
@@ -5230,6 +5313,7 @@
           "role": "A small quiet Button, \"Show n more\" / \"Show fewer\", aria-expanded."
         }
       ],
+      "attributes": "jn-chips",
       "props": [
         {
           "name": "id",
@@ -5420,6 +5504,7 @@
           "role": "Hidden instruction: press and hold to confirm."
         }
       ],
+      "attributes": "jn-hold",
       "props": [
         {
           "name": "duration",
@@ -5566,6 +5651,7 @@
           "role": "Link to the whole group, with the count: \"Show all 24\"."
         }
       ],
+      "attributes": "jn-group",
       "props": [
         {
           "name": "title",
@@ -5729,6 +5815,7 @@
           "role": "The row's buttons (children / default slot); under the text in narrow windows."
         }
       ],
+      "attributes": "jn-row",
       "props": [
         {
           "name": "state",
@@ -5924,6 +6011,7 @@
           "role": "A last remark, e.g. the time left."
         }
       ],
+      "attributes": "jn-summary",
       "props": [
         {
           "name": "items",
@@ -6023,6 +6111,7 @@
           "role": "The Button: \"Show 20 more\", loading while the batch comes."
         }
       ],
+      "attributes": "jn-more",
       "props": [
         {
           "name": "shown",
@@ -6170,6 +6259,7 @@
           "role": "A <mark> element with the marker color. In blue it also gets a red left edge."
         }
       ],
+      "attributes": "jn-mark",
       "props": [
         {
           "name": "children / default slot",
@@ -6279,6 +6369,7 @@
           "role": "role=separator: a thin line between items."
         }
       ],
+      "attributes": "jn-menu",
       "props": [
         {
           "name": "id",
@@ -6540,6 +6631,7 @@
           "role": "Always visible text."
         }
       ],
+      "attributes": "jn-rail",
       "props": [
         {
           "name": "label",
@@ -6668,6 +6760,7 @@
           "role": "\"…\" where pages are left out; hidden from screen readers."
         }
       ],
+      "attributes": "jn-pagination",
       "props": [
         {
           "name": "page",
@@ -6805,6 +6898,7 @@
           "role": "<div popover=\"auto\">, in the top layer while open. Has no role of its own: give its content one."
         }
       ],
+      "attributes": "jn-popover",
       "props": [
         {
           "name": "id",
@@ -6952,6 +7046,7 @@
           "role": "Width from --jn-progress."
         }
       ],
+      "attributes": "jn-progress",
       "props": [
         {
           "name": "label",
@@ -7016,6 +7111,219 @@
       ]
     },
     {
+      "id": "radio-group",
+      "kind": "component",
+      "name": "RadioGroup",
+      "status": "stable",
+      "state": "both",
+      "summary": "A fieldset with a legend and native radio buttons: one choice out of a few, sent with a form.",
+      "whenToUse": "One answer out of two to about five options that all stay visible, in a form that is sent later: delivery, a plan, a yes/no question that needs an answer.",
+      "whenNotToUse": "More than about five options: Select. Switching a view or a setting that applies at once: SegmentedControl. Several answers at once: one Checkbox each.",
+      "css": [
+        "components/radio-group.css"
+      ],
+      "model": "value",
+      "anatomy": [
+        {
+          "part": "jn-radios",
+          "role": "<fieldset>: groups the radios; hint and error describe it with aria-describedby. Other attributes go here, e.g. disabled for the whole group."
+        },
+        {
+          "part": "jn-radios__legend",
+          "role": "<legend>: the question, read as the group's name."
+        },
+        {
+          "part": "jn-radios__hint",
+          "role": "Optional help under the legend."
+        },
+        {
+          "part": "jn-radios__error",
+          "role": "Error text under the legend, before the options, so it is read before the choice."
+        },
+        {
+          "part": "jn-radios__option",
+          "role": "Row: radio, then its label."
+        },
+        {
+          "part": "jn-radios__input",
+          "role": "Native <input type=\"radio\">, 24px, name = the group's id. The first one carries the id itself, so an ErrorSummary link lands on it."
+        },
+        {
+          "part": "jn-radios__label",
+          "role": "<label for>: part of the target."
+        }
+      ],
+      "attributes": "jn-radios",
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Required. The radios' name and the first radio's id; the others get id-value. Ties hint and error to the group. Option values become part of ids: keep them id-safe."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "The legend: the question, e.g. \"Delivery\"."
+        },
+        {
+          "name": "options",
+          "type": "{ value, label }[]",
+          "description": "The choices, in a sensible order (not alphabetical by default)."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "description": "The checked option; none for a question that needs an active answer. React: value + onChange, Vue: v-model, Svelte: bind:value."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "description": "Optional help under the legend."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "description": "Error text. Says what to choose, e.g. \"Choose how you want it delivered\"."
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "default": "false",
+          "description": "Sets required on every radio: a fieldset cannot be required, a radio group can."
+        }
+      ],
+      "events": [
+        {
+          "name": "change",
+          "description": "With the chosen value. React: onChange, Vue: update:modelValue, Svelte: onchange."
+        }
+      ],
+      "states": [
+        "unchecked",
+        "checked",
+        "invalid"
+      ],
+      "a11y": [
+        "A fieldset and legend: screen readers read the question with every radio.",
+        "Native radios: Tab reaches the checked radio (or the first), the arrow keys move and select, Space selects. The browser does this, nothing is scripted.",
+        "Hint and error describe the group; the error is text, never only a red edge.",
+        "Each radio is 24px and its label is part of the target."
+      ],
+      "rules": [
+        {
+          "text": "Group the radios in a fieldset whose legend asks the question.",
+          "sources": [
+            "wcag-info-relationships",
+            "govuk-radios"
+          ]
+        },
+        {
+          "text": "Radios for one choice out of a few options that stay visible; a dropdown for many, because it hides them.",
+          "sources": [
+            "nng-checkboxes",
+            "nng-dropdowns"
+          ]
+        },
+        {
+          "text": "Native radio keys: Tab into the group lands on the checked radio, the arrow keys move and select.",
+          "sources": [
+            "apg-radio"
+          ]
+        },
+        {
+          "text": "Stack the options vertically, one per line: easier to scan and to tap.",
+          "sources": [
+            "govuk-radios"
+          ]
+        },
+        {
+          "text": "The error says what to choose, in words next to the question.",
+          "sources": [
+            "wcag-error-id"
+          ]
+        },
+        {
+          "text": "Each radio and its label reach at least 24 by 24 px.",
+          "sources": [
+            "wcag-target-aa"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "alternative-to",
+          "target": "select",
+          "note": "Radios up to about five options, Select for more."
+        },
+        {
+          "type": "alternative-to",
+          "target": "segmented-control",
+          "note": "Radios in a form that is sent later, SegmentedControl for a view or setting that applies at once."
+        },
+        {
+          "type": "pairs-with",
+          "target": "checkbox",
+          "note": "Same box size, label and hint/error structure: one choice versus several."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Delivery, one preselected",
+          "props": {
+            "id": "delivery",
+            "label": "Delivery",
+            "value": "standard",
+            "options": [
+              {
+                "value": "standard",
+                "label": "Standard, 3 to 5 days"
+              },
+              {
+                "value": "express",
+                "label": "Express, next day"
+              },
+              {
+                "value": "pickup",
+                "label": "Pick up in the shop"
+              }
+            ]
+          },
+          "html": "<fieldset class=\"jn-radios\"><legend class=\"jn-radios__legend\">Delivery</legend><div class=\"jn-radios__option\"><input type=\"radio\" class=\"jn-radios__input\" id=\"delivery\" name=\"delivery\" checked=\"\" value=\"standard\"/><label class=\"jn-radios__label\" for=\"delivery\">Standard, 3 to 5 days</label></div><div class=\"jn-radios__option\"><input type=\"radio\" class=\"jn-radios__input\" id=\"delivery-express\" name=\"delivery\" value=\"express\"/><label class=\"jn-radios__label\" for=\"delivery-express\">Express, next day</label></div><div class=\"jn-radios__option\"><input type=\"radio\" class=\"jn-radios__input\" id=\"delivery-pickup\" name=\"delivery\" value=\"pickup\"/><label class=\"jn-radios__label\" for=\"delivery-pickup\">Pick up in the shop</label></div></fieldset>"
+        },
+        {
+          "name": "Question with a hint and an error",
+          "props": {
+            "id": "contact",
+            "label": "How should we contact you?",
+            "hint": "We only use it for this order.",
+            "error": "Choose how we should contact you.",
+            "options": [
+              {
+                "value": "email",
+                "label": "E-mail"
+              },
+              {
+                "value": "phone",
+                "label": "Phone"
+              }
+            ]
+          },
+          "html": "<fieldset class=\"jn-radios\" aria-describedby=\"contact-hint contact-error\"><legend class=\"jn-radios__legend\">How should we contact you?</legend><p class=\"jn-radios__hint\" id=\"contact-hint\">We only use it for this order.</p><p class=\"jn-radios__error\" id=\"contact-error\">Choose how we should contact you.</p><div class=\"jn-radios__option\"><input type=\"radio\" class=\"jn-radios__input\" id=\"contact\" name=\"contact\" value=\"email\"/><label class=\"jn-radios__label\" for=\"contact\">E-mail</label></div><div class=\"jn-radios__option\"><input type=\"radio\" class=\"jn-radios__input\" id=\"contact-phone\" name=\"contact\" value=\"phone\"/><label class=\"jn-radios__label\" for=\"contact-phone\">Phone</label></div></fieldset>"
+        }
+      ],
+      "file": "registry/components/radio-group.json",
+      "tokens": [
+        "space-2",
+        "space-1",
+        "weight-bold",
+        "text-s",
+        "color-quiet",
+        "color-error",
+        "size-target-min",
+        "color-accent"
+      ]
+    },
+    {
       "id": "range-slider",
       "kind": "component",
       "name": "RangeSlider",
@@ -7050,6 +7358,7 @@
           "role": "The values in words (\"20 € to 80 €\"); hidden from screen readers, which hear each thumb's own value."
         }
       ],
+      "attributes": "jn-range",
       "props": [
         {
           "name": "label",
@@ -7254,6 +7563,7 @@
           "role": "A toggle button with aria-pressed."
         }
       ],
+      "attributes": "jn-segmented",
       "props": [
         {
           "name": "label",
@@ -7372,6 +7682,7 @@
           "role": "Optional error, referenced by aria-describedby; sets aria-invalid."
         }
       ],
+      "attributes": "jn-select",
       "props": [
         {
           "name": "id",
@@ -7402,6 +7713,12 @@
           "name": "error",
           "type": "string",
           "description": "Error below the control."
+        },
+        {
+          "name": "width",
+          "type": "\"xs\" | \"s\" | \"m\" | \"full\"",
+          "default": "\"full\"",
+          "description": "Width that hints at the expected input: xs about 5 characters (CVC, postcode), s about 10 (date, phone), m about 20 (city, name). Set in ch, never wider than the field."
         }
       ],
       "events": [
@@ -7431,6 +7748,13 @@
           "text": "Keep the native select: custom listboxes have to rebuild keyboard, type-ahead and mobile pickers.",
           "sources": [
             "mdn-select"
+          ]
+        },
+        {
+          "text": "A field's width hints at the length of the expected input: a postcode or CVC field as wide as a street field suggests the wrong input. Steps are set in characters, so they follow the font size and zoom; long or unknown input keeps the full width.",
+          "sources": [
+            "govuk-text-input",
+            "baymard-field-width"
           ]
         }
       ],
@@ -7469,6 +7793,25 @@
             ]
           },
           "html": "<div class=\"jn-field\"><label class=\"jn-field__label\" for=\"sort\">Sort by</label><select id=\"sort\" class=\"jn-field__control jn-select\"><option value=\"new\" selected=\"\">Newest first</option><option value=\"old\">Oldest first</option><option value=\"long\">Longest first</option></select></div>"
+        },
+        {
+          "name": "Short select for a month",
+          "props": {
+            "id": "month",
+            "label": "Month",
+            "width": "s",
+            "options": [
+              {
+                "value": "01",
+                "label": "January"
+              },
+              {
+                "value": "02",
+                "label": "February"
+              }
+            ]
+          },
+          "html": "<div class=\"jn-field jn-field--s\"><label class=\"jn-field__label\" for=\"month\">Month</label><select id=\"month\" class=\"jn-field__control jn-select\"><option value=\"01\">January</option><option value=\"02\">February</option></select></div>"
         }
       ],
       "file": "registry/components/select.json",
@@ -7487,7 +7830,8 @@
         "text-s",
         "motion-slow",
         "motion-ease",
-        "radius-s"
+        "radius-s",
+        "space-4"
       ]
     },
     {
@@ -7516,6 +7860,7 @@
           "role": "One line of text; the last of several is shorter."
         }
       ],
+      "attributes": "jn-skeleton",
       "props": [
         {
           "name": "lines",
@@ -7611,6 +7956,7 @@
           "role": "A link to the id of the main content; off-screen until focused, then shown at the top start corner."
         }
       ],
+      "attributes": "jn-skip",
       "props": [
         {
           "name": "target",
@@ -7706,6 +8052,7 @@
           "role": "Compared with what: last week, the goal, the average."
         }
       ],
+      "attributes": "jn-stat",
       "props": [
         {
           "name": "label",
@@ -7819,6 +8166,7 @@
           "role": "The message."
         }
       ],
+      "attributes": "jn-message",
       "props": [
         {
           "name": "tone",
@@ -7925,6 +8273,7 @@
           "role": "The tag. Running adds a pulsing dot before the word."
         }
       ],
+      "attributes": "jn-status",
       "props": [
         {
           "name": "state",
@@ -8058,6 +8407,7 @@
           "role": "\" (done)\" after the name of a done step."
         }
       ],
+      "attributes": "jn-stepper",
       "props": [
         {
           "name": "steps",
@@ -8260,6 +8610,7 @@
           "role": "A number, right-aligned in tabular figures, so digits line up."
         }
       ],
+      "attributes": "jn-table",
       "props": [
         {
           "name": "id",
@@ -8455,6 +8806,204 @@
       ]
     },
     {
+      "id": "tabs",
+      "kind": "component",
+      "name": "Tabs",
+      "status": "stable",
+      "state": "both",
+      "summary": "Panels of one page under a row of tabs; one panel is shown, the others wait in place.",
+      "whenToUse": "Two to about six views of related content on one page that people switch between and rarely need side by side: profile, security and billing settings; code in three languages.",
+      "whenNotToUse": "Steps in a flow (Stepper), filtering one list (FilterChips or SegmentedControl), navigating to other pages (links with aria-current, NavRail or AppBar), or content people compare at once (show it together). A single section that opens and closes: Disclosure.",
+      "css": [
+        "components/tabs.css"
+      ],
+      "behavior": "packages/core/behaviors/tabs.js",
+      "model": "value",
+      "anatomy": [
+        {
+          "part": "jn-tabs",
+          "role": "Wrapper. Other attributes go here; data-activation=\"manual\" for manual activation."
+        },
+        {
+          "part": "jn-tabs__list",
+          "role": "role=tablist with aria-label; the arrow keys move between its tabs."
+        },
+        {
+          "part": "jn-tabs__tab",
+          "role": "<button role=tab> with aria-selected and aria-controls; only the selected one has tabindex=0."
+        },
+        {
+          "part": "jn-tabs__panel",
+          "role": "role=tabpanel, labelled by its tab, tabindex=0 so Tab reaches it; hidden when not selected."
+        }
+      ],
+      "attributes": "jn-tabs",
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Required. Prefixes the ids: id-tab-value and id-panel-value."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Names the tab list for screen readers, e.g. \"Account\"."
+        },
+        {
+          "name": "tabs",
+          "type": "{ value, label, content }[]",
+          "description": "The tabs. content is the panel's text; panel renders richer content. Values become part of ids: keep them id-safe (letters, digits, dashes)."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "description": "The selected tab; the first one when left out or not among the tabs. React: value + onChange, Vue: v-model, Svelte: bind:value."
+        },
+        {
+          "name": "activation",
+          "type": "\"automatic\" | \"manual\"",
+          "default": "\"automatic\"",
+          "description": "automatic: the arrow keys select as they move. manual: they only move focus, Enter or Space selects; for panels that are slow to show."
+        },
+        {
+          "name": "panel",
+          "type": "(tab) => content",
+          "description": "Optional, renders a panel from its tab. React: a function prop, Vue: the scoped slot panel ({ tab }), Svelte: a snippet, Jinja: a macro that takes the tab."
+        }
+      ],
+      "events": [
+        {
+          "name": "change",
+          "description": "With the value of the newly selected tab. React: onChange, Vue: update:modelValue, Svelte: onchange."
+        }
+      ],
+      "states": [
+        "aria-selected",
+        "hover",
+        "focus-visible",
+        "hidden"
+      ],
+      "a11y": [
+        "The APG tabs pattern: tablist, tab with aria-selected and aria-controls, tabpanel labelled by its tab.",
+        "Roving tabindex: Tab enters the list on the selected tab and the next Tab goes to the panel. ArrowLeft and ArrowRight move and wrap (swapped in right-to-left), Home and End jump.",
+        "The selected tab is bold and underlined, not only colored; in forced colors the underline is a Highlight border.",
+        "Every panel stays in the page (hidden when not selected), so form input in it survives a switch."
+      ],
+      "rules": [
+        {
+          "text": "Tabs follow the APG pattern: role=tablist, tab and tabpanel, aria-selected on the chosen tab, aria-controls to its panel, and only the selected tab in the Tab order.",
+          "sources": [
+            "apg-tabs"
+          ]
+        },
+        {
+          "text": "Automatic activation when a panel shows at once; manual activation (Enter or Space) when showing it takes noticeable time.",
+          "sources": [
+            "apg-tabs"
+          ]
+        },
+        {
+          "text": "Tabs switch between related views of one page. They are not steps in a process, not page navigation and not for content people need to compare.",
+          "sources": [
+            "nng-tabs"
+          ]
+        },
+        {
+          "text": "The selected tab stands out by more than color: bold and an underline that connects it to its panel.",
+          "sources": [
+            "nng-tabs",
+            "wcag-use-of-color"
+          ]
+        },
+        {
+          "text": "One row of short labels. On a narrow screen the row wraps instead of scrolling sideways.",
+          "sources": [
+            "wcag-reflow"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "alternative-to",
+          "target": "segmented-control",
+          "note": "Tabs switch panels of content; SegmentedControl switches a view or setting of the same content."
+        },
+        {
+          "type": "alternative-to",
+          "target": "disclosure",
+          "note": "Disclosure shows or hides one section in the flow; Tabs show one of several panels in the same place."
+        },
+        {
+          "type": "alternative-to",
+          "target": "stepper",
+          "note": "Stepper for steps in an order, Tabs for views in no order."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Account settings",
+          "props": {
+            "id": "account",
+            "label": "Account",
+            "tabs": [
+              {
+                "value": "profile",
+                "label": "Profile",
+                "content": "Name, picture and the e-mail address others see."
+              },
+              {
+                "value": "security",
+                "label": "Security",
+                "content": "Password and two-step sign-in."
+              },
+              {
+                "value": "billing",
+                "label": "Billing",
+                "content": "Plan, invoices and payment method."
+              }
+            ]
+          },
+          "html": "<div class=\"jn-tabs\"><div class=\"jn-tabs__list\" role=\"tablist\" aria-label=\"Account\"><button type=\"button\" role=\"tab\" class=\"jn-tabs__tab\" id=\"account-tab-profile\" data-value=\"profile\" aria-selected=\"true\" aria-controls=\"account-panel-profile\" tabindex=\"0\">Profile</button><button type=\"button\" role=\"tab\" class=\"jn-tabs__tab\" id=\"account-tab-security\" data-value=\"security\" aria-selected=\"false\" aria-controls=\"account-panel-security\" tabindex=\"-1\">Security</button><button type=\"button\" role=\"tab\" class=\"jn-tabs__tab\" id=\"account-tab-billing\" data-value=\"billing\" aria-selected=\"false\" aria-controls=\"account-panel-billing\" tabindex=\"-1\">Billing</button></div><div class=\"jn-tabs__panel\" role=\"tabpanel\" id=\"account-panel-profile\" aria-labelledby=\"account-tab-profile\" tabindex=\"0\">Name, picture and the e-mail address others see.</div><div class=\"jn-tabs__panel\" role=\"tabpanel\" id=\"account-panel-security\" aria-labelledby=\"account-tab-security\" tabindex=\"0\" hidden=\"\">Password and two-step sign-in.</div><div class=\"jn-tabs__panel\" role=\"tabpanel\" id=\"account-panel-billing\" aria-labelledby=\"account-tab-billing\" tabindex=\"0\" hidden=\"\">Plan, invoices and payment method.</div></div>"
+        },
+        {
+          "name": "Manual activation, second tab selected",
+          "props": {
+            "id": "code",
+            "label": "Example code",
+            "value": "vue",
+            "activation": "manual",
+            "tabs": [
+              {
+                "value": "react",
+                "label": "React",
+                "content": "import { Tabs } from \"@codecaros/joinery-react\""
+              },
+              {
+                "value": "vue",
+                "label": "Vue",
+                "content": "import { Tabs } from \"@codecaros/joinery-vue\""
+              }
+            ]
+          },
+          "html": "<div class=\"jn-tabs\" data-activation=\"manual\"><div class=\"jn-tabs__list\" role=\"tablist\" aria-label=\"Example code\"><button type=\"button\" role=\"tab\" class=\"jn-tabs__tab\" id=\"code-tab-react\" data-value=\"react\" aria-selected=\"false\" aria-controls=\"code-panel-react\" tabindex=\"-1\">React</button><button type=\"button\" role=\"tab\" class=\"jn-tabs__tab\" id=\"code-tab-vue\" data-value=\"vue\" aria-selected=\"true\" aria-controls=\"code-panel-vue\" tabindex=\"0\">Vue</button></div><div class=\"jn-tabs__panel\" role=\"tabpanel\" id=\"code-panel-react\" aria-labelledby=\"code-tab-react\" tabindex=\"0\" hidden=\"\">import { Tabs } from &quot;@codecaros/joinery-react&quot;</div><div class=\"jn-tabs__panel\" role=\"tabpanel\" id=\"code-panel-vue\" aria-labelledby=\"code-tab-vue\" tabindex=\"0\">import { Tabs } from &quot;@codecaros/joinery-vue&quot;</div></div>"
+        }
+      ],
+      "file": "registry/components/tabs.json",
+      "tokens": [
+        "space-3",
+        "space-1",
+        "color-line",
+        "size-target",
+        "color-quiet",
+        "radius-m",
+        "color-ink",
+        "color-soft",
+        "weight-bold",
+        "size-line",
+        "color-accent"
+      ]
+    },
+    {
       "id": "text-field",
       "kind": "component",
       "name": "TextField",
@@ -8470,7 +9019,7 @@
       "anatomy": [
         {
           "part": "jn-field",
-          "role": "Wrapper, a one-column grid."
+          "role": "Wrapper, a one-column grid. jn-field--xs, --s or --m narrows the control."
         },
         {
           "part": "jn-field__label",
@@ -8489,6 +9038,7 @@
           "role": "Error text, linked with aria-describedby; the control gets aria-invalid."
         }
       ],
+      "attributes": "jn-field__control",
       "props": [
         {
           "name": "id",
@@ -8515,6 +9065,12 @@
           "type": "boolean",
           "default": "false",
           "description": "Renders a textarea."
+        },
+        {
+          "name": "width",
+          "type": "\"xs\" | \"s\" | \"m\" | \"full\"",
+          "default": "\"full\"",
+          "description": "Width that hints at the expected input: xs about 5 characters (CVC, postcode), s about 10 (date, phone), m about 20 (city, name). Set in ch, never wider than the field."
         },
         {
           "name": "value",
@@ -8562,6 +9118,13 @@
           "text": "For a one-time code use type=text with inputmode=numeric and autocomplete=one-time-code: the phone offers the code, and leading zeros survive.",
           "sources": [
             "webdev-sms-otp"
+          ]
+        },
+        {
+          "text": "A field's width hints at the length of the expected input: a postcode or CVC field as wide as a street field suggests the wrong input. Steps are set in characters, so they follow the font size and zoom; long or unknown input keeps the full width.",
+          "sources": [
+            "govuk-text-input",
+            "baymard-field-width"
           ]
         }
       ],
@@ -8614,6 +9177,27 @@
             "hint": "Within the next year."
           },
           "html": "<div class=\"jn-field\"><label class=\"jn-field__label\" for=\"publish\">Publish on</label><input type=\"date\" min=\"2026-12-19\" max=\"2027-12-31\" id=\"publish\" class=\"jn-field__control\" aria-describedby=\"publish-hint\"/><p class=\"jn-field__hint\" id=\"publish-hint\">Within the next year.</p></div>"
+        },
+        {
+          "name": "Short field for a code",
+          "props": {
+            "id": "cvc",
+            "label": "Security code",
+            "inputmode": "numeric",
+            "autocomplete": "cc-csc",
+            "width": "xs"
+          },
+          "html": "<div class=\"jn-field jn-field--xs\"><label class=\"jn-field__label\" for=\"cvc\">Security code</label><input inputmode=\"numeric\" autocomplete=\"cc-csc\" id=\"cvc\" class=\"jn-field__control\"/></div>"
+        },
+        {
+          "name": "Medium field for a city",
+          "props": {
+            "id": "city",
+            "label": "City",
+            "autocomplete": "address-level2",
+            "width": "m"
+          },
+          "html": "<div class=\"jn-field jn-field--m\"><label class=\"jn-field__label\" for=\"city\">City</label><input autocomplete=\"address-level2\" id=\"city\" class=\"jn-field__control\"/></div>"
         }
       ],
       "file": "registry/components/text-field.json",
@@ -8653,6 +9237,7 @@
           "role": "Holds a SegmentedControl named \"Color mode\" (Light, Dark, System) and one named \"Theme\" when there is more than one theme."
         }
       ],
+      "attributes": "jn-theme-switch",
       "props": [
         {
           "name": "themes",
@@ -8810,6 +9395,7 @@
           "role": "The block's time range (\"0:12 to 0:15\"), read before its text."
         }
       ],
+      "attributes": "jn-timeline",
       "props": [
         {
           "name": "label",
@@ -9045,6 +9631,7 @@
           "role": "The message."
         }
       ],
+      "attributes": "jn-toast",
       "props": [
         {
           "name": "open",
@@ -9119,15 +9706,15 @@
         "radius-l",
         "color-ink",
         "color-paper",
-        "space-2",
-        "space-5",
+        "shadow-raised",
         "motion-fast",
         "motion-ease",
         "motion-slow",
         "size-target",
         "weight-bold",
         "radius-m",
-        "focus-width"
+        "focus-width",
+        "space-2"
       ]
     },
     {
@@ -9161,6 +9748,7 @@
           "role": "Decorative: left when off, right when on (mirrored in right-to-left)."
         }
       ],
+      "attributes": "jn-switch",
       "props": [
         {
           "name": "label",
@@ -9307,6 +9895,7 @@
           "role": "The shortcut, formatted per platform; the trigger gets aria-keyshortcuts."
         }
       ],
+      "attributes": "jn-tooltip",
       "props": [
         {
           "name": "id",
@@ -9464,6 +10053,7 @@
           "role": "Button that takes the action back; a 44px target."
         }
       ],
+      "attributes": "jn-toast",
       "props": [
         {
           "name": "open",
@@ -9575,8 +10165,7 @@
         "radius-l",
         "color-ink",
         "color-paper",
-        "space-2",
-        "space-5",
+        "shadow-raised",
         "motion-fast",
         "motion-ease",
         "motion-slow",
@@ -11265,14 +11854,14 @@
       "from": "bottom-sheet",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-3, space-4, space-6, space-2, space-5, space-1",
+      "note": "space-3, space-4, space-2, space-5, space-6, space-1",
       "declared": false
     },
     {
       "from": "space",
       "to": "bottom-sheet",
       "type": "used-by",
-      "note": "space-3, space-4, space-6, space-2, space-5, space-1",
+      "note": "space-3, space-4, space-2, space-5, space-6, space-1",
       "declared": false
     },
     {
@@ -12063,14 +12652,14 @@
       "from": "command-menu",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-3, space-4, space-6, space-2, space-5",
+      "note": "space-3, space-4, space-2, space-5",
       "declared": false
     },
     {
       "from": "space",
       "to": "command-menu",
       "type": "used-by",
-      "note": "space-3, space-4, space-6, space-2, space-5",
+      "note": "space-3, space-4, space-2, space-5",
       "declared": false
     },
     {
@@ -12217,14 +12806,14 @@
       "from": "confirm-dialog",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-3, space-4, space-6, space-2, space-5",
+      "note": "space-3, space-4, space-2, space-5",
       "declared": false
     },
     {
       "from": "space",
       "to": "confirm-dialog",
       "type": "used-by",
-      "note": "space-3, space-4, space-6, space-2, space-5",
+      "note": "space-3, space-4, space-2, space-5",
       "declared": false
     },
     {
@@ -12567,14 +13156,14 @@
       "from": "dialog",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-3, space-4, space-6, space-2, space-5",
+      "note": "space-3, space-4, space-2, space-5",
       "declared": false
     },
     {
       "from": "space",
       "to": "dialog",
       "type": "used-by",
-      "note": "space-3, space-4, space-6, space-2, space-5",
+      "note": "space-3, space-4, space-2, space-5",
       "declared": false
     },
     {
@@ -12791,14 +13380,14 @@
       "from": "drawer",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-3, space-4, space-6, space-2, space-5",
+      "note": "space-3, space-4, space-2, space-5",
       "declared": false
     },
     {
       "from": "space",
       "to": "drawer",
       "type": "used-by",
-      "note": "space-3, space-4, space-6, space-2, space-5",
+      "note": "space-3, space-4, space-2, space-5",
       "declared": false
     },
     {
@@ -14608,6 +15197,118 @@
       "declared": false
     },
     {
+      "from": "radio-group",
+      "to": "select",
+      "type": "alternative-to",
+      "note": "Radios up to about five options, Select for more.",
+      "declared": true
+    },
+    {
+      "from": "select",
+      "to": "radio-group",
+      "type": "alternative-to",
+      "note": "Radios up to about five options, Select for more.",
+      "declared": false
+    },
+    {
+      "from": "radio-group",
+      "to": "segmented-control",
+      "type": "alternative-to",
+      "note": "Radios in a form that is sent later, SegmentedControl for a view or setting that applies at once.",
+      "declared": true
+    },
+    {
+      "from": "segmented-control",
+      "to": "radio-group",
+      "type": "alternative-to",
+      "note": "Radios in a form that is sent later, SegmentedControl for a view or setting that applies at once.",
+      "declared": false
+    },
+    {
+      "from": "radio-group",
+      "to": "checkbox",
+      "type": "pairs-with",
+      "note": "Same box size, label and hint/error structure: one choice versus several.",
+      "declared": true
+    },
+    {
+      "from": "checkbox",
+      "to": "radio-group",
+      "type": "pairs-with",
+      "note": "Same box size, label and hint/error structure: one choice versus several.",
+      "declared": false
+    },
+    {
+      "from": "radio-group",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "radio-group",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "radio-group",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-quiet, color-error, color-accent",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "radio-group",
+      "type": "used-by",
+      "note": "color-quiet, color-error, color-accent",
+      "declared": false
+    },
+    {
+      "from": "radio-group",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-target-min",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "radio-group",
+      "type": "used-by",
+      "note": "size-target-min",
+      "declared": false
+    },
+    {
+      "from": "radio-group",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-2, space-1",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "radio-group",
+      "type": "used-by",
+      "note": "space-2, space-1",
+      "declared": false
+    },
+    {
+      "from": "radio-group",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "weight-bold, text-s",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "radio-group",
+      "type": "used-by",
+      "note": "weight-bold, text-s",
+      "declared": false
+    },
+    {
       "from": "range-slider",
       "to": "text-field",
       "type": "pairs-with",
@@ -14947,14 +15648,14 @@
       "from": "select",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-1, space-2, space-3",
+      "note": "space-1, space-2, space-3, space-4",
       "declared": false
     },
     {
       "from": "space",
       "to": "select",
       "type": "used-by",
-      "note": "space-1, space-2, space-3",
+      "note": "space-1, space-2, space-3, space-4",
       "declared": false
     },
     {
@@ -15616,6 +16317,132 @@
       "declared": false
     },
     {
+      "from": "tabs",
+      "to": "segmented-control",
+      "type": "alternative-to",
+      "note": "Tabs switch panels of content; SegmentedControl switches a view or setting of the same content.",
+      "declared": true
+    },
+    {
+      "from": "segmented-control",
+      "to": "tabs",
+      "type": "alternative-to",
+      "note": "Tabs switch panels of content; SegmentedControl switches a view or setting of the same content.",
+      "declared": false
+    },
+    {
+      "from": "tabs",
+      "to": "disclosure",
+      "type": "alternative-to",
+      "note": "Disclosure shows or hides one section in the flow; Tabs show one of several panels in the same place.",
+      "declared": true
+    },
+    {
+      "from": "disclosure",
+      "to": "tabs",
+      "type": "alternative-to",
+      "note": "Disclosure shows or hides one section in the flow; Tabs show one of several panels in the same place.",
+      "declared": false
+    },
+    {
+      "from": "tabs",
+      "to": "stepper",
+      "type": "alternative-to",
+      "note": "Stepper for steps in an order, Tabs for views in no order.",
+      "declared": true
+    },
+    {
+      "from": "stepper",
+      "to": "tabs",
+      "type": "alternative-to",
+      "note": "Stepper for steps in an order, Tabs for views in no order.",
+      "declared": false
+    },
+    {
+      "from": "tabs",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "tabs",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "tabs",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-line, color-quiet, color-ink, color-soft, color-accent",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "tabs",
+      "type": "used-by",
+      "note": "color-line, color-quiet, color-ink, color-soft, color-accent",
+      "declared": false
+    },
+    {
+      "from": "tabs",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-m",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "tabs",
+      "type": "used-by",
+      "note": "radius-m",
+      "declared": false
+    },
+    {
+      "from": "tabs",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-target, size-line",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "tabs",
+      "type": "used-by",
+      "note": "size-target, size-line",
+      "declared": false
+    },
+    {
+      "from": "tabs",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-3, space-1",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "tabs",
+      "type": "used-by",
+      "note": "space-3, space-1",
+      "declared": false
+    },
+    {
+      "from": "tabs",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "weight-bold",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "tabs",
+      "type": "used-by",
+      "note": "weight-bold",
+      "declared": false
+    },
+    {
       "from": "text-field",
       "to": "button",
       "type": "pairs-with",
@@ -15983,14 +16810,14 @@
       "from": "toast",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-4, space-3, space-1, space-2, space-5",
+      "note": "space-4, space-3, space-1, space-2",
       "declared": false
     },
     {
       "from": "space",
       "to": "toast",
       "type": "used-by",
-      "note": "space-4, space-3, space-1, space-2, space-5",
+      "note": "space-4, space-3, space-1, space-2",
       "declared": false
     },
     {
@@ -16375,14 +17202,14 @@
       "from": "undo-toast",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-4, space-3, space-1, space-2, space-5",
+      "note": "space-4, space-3, space-1",
       "declared": false
     },
     {
       "from": "space",
       "to": "undo-toast",
       "type": "used-by",
-      "note": "space-4, space-3, space-1, space-2, space-5",
+      "note": "space-4, space-3, space-1",
       "declared": false
     },
     {
@@ -17529,6 +18356,13 @@
       "value": "2px"
     },
     {
+      "name": "shadow-raised",
+      "group": "shadow",
+      "var": "--jn-shadow-raised",
+      "description": "",
+      "value": "0 16px 48px 0 #0000002e"
+    },
+    {
       "name": "motion-fast",
       "group": "motion",
       "var": "--jn-motion-fast",
@@ -18592,6 +19426,36 @@
       "kind": "standard",
       "title": "W3C CSS Transitions Level 1: Faster reversing of interrupted transitions",
       "url": "https://www.w3.org/TR/css-transitions-1/#reversing"
+    },
+    "govuk-text-input": {
+      "kind": "docs",
+      "title": "GOV.UK Design System: Text input (appropriately-sized inputs, fixed widths in characters)",
+      "url": "https://design-system.service.gov.uk/components/text-input/"
+    },
+    "baymard-field-width": {
+      "kind": "article",
+      "title": "Baymard Institute: Form field usability, matching user expectations (field width as a hint to the expected input)",
+      "url": "https://baymard.com/blog/form-field-usability-matching-user-expectations"
+    },
+    "apg-radio": {
+      "kind": "standard",
+      "title": "WAI-ARIA Authoring Practices: Radio Group pattern (Tab to the checked radio, arrow keys move and select)",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/radio/"
+    },
+    "govuk-radios": {
+      "kind": "docs",
+      "title": "GOV.UK Design System: Radios (legend as the question, hint and error under the legend, vertical by default)",
+      "url": "https://design-system.service.gov.uk/components/radios/"
+    },
+    "apg-tabs": {
+      "kind": "standard",
+      "title": "WAI-ARIA Authoring Practices: Tabs pattern (tablist, tab, tabpanel, roving tabindex, automatic or manual activation)",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/"
+    },
+    "nng-tabs": {
+      "kind": "docs",
+      "title": "Nielsen Norman Group: Tabs, Used Right (switching views of related content, not for steps or navigation)",
+      "url": "https://www.nngroup.com/articles/tabs-used-right/"
     }
   }
 }

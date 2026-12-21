@@ -35,4 +35,6 @@
   /* Placeholders stay visible as placeholders. */
   .jn-skeleton__media, .jn-skeleton__line { forced-color-adjust: none; background: GrayText; }
   .jn-upload__zone[data-dragging] { border-color: Highlight; }
+  /* The selected tab: its accent underline is a shadow, which forced colors drop, so a real border. */
+  .jn-tabs__tab[aria-selected="true"] { border-block-end: var(--jn-size-line) solid Highlight; }
 }

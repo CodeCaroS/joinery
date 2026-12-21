@@ -19,6 +19,12 @@ WCAG 2.2 AA is the floor. Each criterion that can be tested is tested on every e
 - Motion respects prefers-reduced-motion in every file that moves (see Motion), and the undo window pauses on hover and focus. ([wcag-motion](#source-wcag-motion), [wcag-timing](#source-wcag-timing))
 - Tools find only part of the problems. Before a release, one pass with a screen reader (VoiceOver or NVDA) through the gallery is still needed; what it finds becomes a scenario. ([wai-eval-tools](#source-wai-eval-tools))
 
+## Tokens
+
+| Token | Value |
+|---|---|
+| `--jn-size-line` | `4px` |
+
 ## Sources
 
 - <a id="source-axe-core-rules"></a>**axe-core-rules** (docs): [Deque axe-core: rule descriptions](https://github.com/dequelabs/axe-core/blob/develop/doc/rule-descriptions.md)

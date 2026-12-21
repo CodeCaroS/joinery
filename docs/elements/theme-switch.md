@@ -2,7 +2,7 @@
 
 # ThemeSwitch
 
-Component · stable · id `theme-switch`
+Component · [stable](../README.md#status) · id `theme-switch`
 
 Light, dark or the system's setting, and the theme: applied to the page at once and remembered.
 
@@ -13,6 +13,30 @@ Once per product, in the settings or the footer, wherever someone looks for how 
 ## When not to use
 
 Per screen or per section. Color mode is a setting of the whole app, not of a view.
+
+## Examples
+
+Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+
+### Mode and theme
+
+```json
+{"props":{}}
+```
+
+```html
+<div class="jn-theme-switch"><div class="jn-segmented" role="group" aria-label="Color mode"><button type="button" class="jn-segmented__option" data-value="light" aria-pressed="false">Light</button><button type="button" class="jn-segmented__option" data-value="dark" aria-pressed="false">Dark</button><button type="button" class="jn-segmented__option" data-value="system" aria-pressed="true">System</button></div><div class="jn-segmented" role="group" aria-label="Theme"><button type="button" class="jn-segmented__option" data-value="plain" aria-pressed="true">plain</button><button type="button" class="jn-segmented__option" data-value="blue" aria-pressed="false">blue</button><button type="button" class="jn-segmented__option" data-value="contrast" aria-pressed="false">contrast</button><button type="button" class="jn-segmented__option" data-value="csv" aria-pressed="false">csv</button><button type="button" class="jn-segmented__option" data-value="pencil" aria-pressed="false">pencil</button></div></div>
+```
+
+### One theme, mode only
+
+```json
+{"props":{"themes":[{"value":"plain","label":"plain"}]}}
+```
+
+```html
+<div class="jn-theme-switch"><div class="jn-segmented" role="group" aria-label="Color mode"><button type="button" class="jn-segmented__option" data-value="light" aria-pressed="false">Light</button><button type="button" class="jn-segmented__option" data-value="dark" aria-pressed="false">Dark</button><button type="button" class="jn-segmented__option" data-value="system" aria-pressed="true">System</button></div></div>
+```
 
 ## Import
 
@@ -26,12 +50,6 @@ Per screen or per section. Color mode is a setting of the whole app, not of a vi
 
 Source files: [react](../../packages/react/src/ThemeSwitch.jsx), [vue](../../packages/vue/src/ThemeSwitch.vue), [svelte](../../packages/svelte/src/ThemeSwitch.svelte), [components/theme-switch.css](../../packages/core/css/components/theme-switch.css).
 
-## Anatomy
-
-| Part | Role |
-|---|---|
-| `.jn-theme-switch` | Holds a SegmentedControl named "Color mode" (Light, Dark, System) and one named "Theme" when there is more than one theme. |
-
 ## Props
 
 | Name | Type | Default | Description |
@@ -39,6 +57,8 @@ Source files: [react](../../packages/react/src/ThemeSwitch.jsx), [vue](../../pac
 | themes | `{ value, label }[]` |  | The themes, the first is the default. Default: every built-in theme (THEMES, generated from tokens/themes/). With one theme the theme choice is not shown. |
 | labels | `{ scheme, light, dark, system, theme }` |  | The visible words, for other languages. Defaults: Color mode, Light, Dark, System, Theme. |
 | storageKey | `string` | `"joinery-theme"` | The localStorage key. Default joinery-theme; theme-boot.js reads the same key (data-key on its script tag). |
+
+Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-theme-switch`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
@@ -65,19 +85,6 @@ Source files: [react](../../packages/react/src/ThemeSwitch.jsx), [vue](../../pac
 - Stored values are checked against the known modes and themes on read; anything else is ignored, never written into the page. ([owasp-xss](#source-owasp-xss))
 - Blocked or full storage only means the choice isn't remembered; the switch keeps working. ([mdn-local-storage](#source-mdn-local-storage))
 - Both themes reach the contrast minimums in light and dark, so every combination the switch offers is readable. ([wcag-contrast](#source-wcag-contrast))
-
-## Relations
-
-- pairs with [AppBar](app-bar.md): Usually at the end of the bar.
-- contains [SegmentedControl](segmented-control.md): One for the color mode, one for the theme.
-- uses foundation [Base](base.md) via its base styles
-- uses foundation [Space](space.md) via `--jn-space-2`
-
-## Tokens
-
-| Token | Value |
-|---|---|
-| `--jn-space-2` | `8px` |
 
 ## Behavior
 
@@ -158,29 +165,24 @@ Feature: ThemeSwitch
     Then "my-app-theme" is stored as {"theme": "plain", "scheme": "dark"}
 ```
 
-## Examples
+## Relations
 
-Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
+- pairs with [AppBar](app-bar.md): Usually at the end of the bar.
+- contains [SegmentedControl](segmented-control.md): One for the color mode, one for the theme.
+- uses foundation [Base](base.md) via its base styles
+- uses foundation [Space](space.md) via `--jn-space-2`
 
-### Mode and theme
+## Anatomy
 
-```json
-{"props":{}}
-```
+| Part | Role |
+|---|---|
+| `.jn-theme-switch` | Holds a SegmentedControl named "Color mode" (Light, Dark, System) and one named "Theme" when there is more than one theme. |
 
-```html
-<div class="jn-theme-switch"><div class="jn-segmented" role="group" aria-label="Color mode"><button type="button" class="jn-segmented__option" data-value="light" aria-pressed="false">Light</button><button type="button" class="jn-segmented__option" data-value="dark" aria-pressed="false">Dark</button><button type="button" class="jn-segmented__option" data-value="system" aria-pressed="true">System</button></div><div class="jn-segmented" role="group" aria-label="Theme"><button type="button" class="jn-segmented__option" data-value="plain" aria-pressed="true">plain</button><button type="button" class="jn-segmented__option" data-value="blue" aria-pressed="false">blue</button><button type="button" class="jn-segmented__option" data-value="contrast" aria-pressed="false">contrast</button><button type="button" class="jn-segmented__option" data-value="csv" aria-pressed="false">csv</button><button type="button" class="jn-segmented__option" data-value="pencil" aria-pressed="false">pencil</button></div></div>
-```
+## Tokens
 
-### One theme, mode only
-
-```json
-{"props":{"themes":[{"value":"plain","label":"plain"}]}}
-```
-
-```html
-<div class="jn-theme-switch"><div class="jn-segmented" role="group" aria-label="Color mode"><button type="button" class="jn-segmented__option" data-value="light" aria-pressed="false">Light</button><button type="button" class="jn-segmented__option" data-value="dark" aria-pressed="false">Dark</button><button type="button" class="jn-segmented__option" data-value="system" aria-pressed="true">System</button></div></div>
-```
+| Token | Value |
+|---|---|
+| `--jn-space-2` | `8px` |
 
 ## Sources
 

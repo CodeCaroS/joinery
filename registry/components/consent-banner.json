@@ -36,6 +36,7 @@
       "role": "Reject all and Accept all, same variant and width; then Choose or Save choice."
     }
   ],
+  "attributes": "jn-consent",
   "props": [
     {
       "name": "id",

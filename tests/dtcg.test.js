@@ -49,6 +49,10 @@ describe("convert", () => {
     expect(convert("cubicBezier", "cubic-bezier(.2, 0, 0, 1)")).toEqual([0.2, 0, 0, 1]);
     expect(convert("fontFamily", 'system-ui, "Segoe UI", sans-serif')).toEqual(["system-ui", "Segoe UI", "sans-serif"]);
     expect(convert("fontWeight", "700")).toBe(700);
+    expect(convert("shadow", "0 16px 48px 0 #0000002e")).toEqual({
+      color: { colorSpace: "srgb", components: [0, 0, 0], hex: "#000000", alpha: 0.1804 },
+      offsetX: { value: 0, unit: "px" }, offsetY: { value: 16, unit: "px" }, blur: { value: 48, unit: "px" }, spread: { value: 0, unit: "px" },
+    });
     expect(color("#0000001f")).toEqual({ colorSpace: "srgb", components: [0, 0, 0], hex: "#000000", alpha: 0.1216 });
     expect(color("#fff")).toEqual({ colorSpace: "srgb", components: [1, 1, 1], hex: "#ffffff" });
   });
@@ -57,6 +61,7 @@ describe("convert", () => {
     expect(() => convert("duration", "fast")).toThrow();
     expect(() => convert("cubicBezier", "cubic-bezier(2, 0, 0, 1)")).toThrow();
     expect(() => color("red")).toThrow();
+    expect(() => convert("shadow", "0 4px 8px red")).toThrow();
   });
   test("the validator catches a wrong value", () => {
     expect(problems({ a: { $type: "dimension", $value: "4px" } })).toHaveLength(1);
