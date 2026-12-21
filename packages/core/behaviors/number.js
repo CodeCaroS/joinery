@@ -21,12 +21,23 @@ export function stepValue(value, direction, { min, max, step = 1 } = {}) {
   return Number(next.toFixed(Math.max(decimals(s), decimals(base))));
 }
 
-/** True when a press in this direction would not change the value. */
-export const atLimit = (value, direction, { min, max } = {}) =>
-  given(value) && (direction < 0 ? given(min) && Number(value) <= Number(min) : given(max) && Number(value) >= Number(max));
+/** True when a press in this direction would not change the value, or the field is disabled or read-only (locked). */
+export const atLimit = (value, direction, { min, max, locked = false } = {}) => Boolean(locked) ||
+  (given(value) && (direction < 0 ? given(min) && Number(value) <= Number(min) : given(max) && Number(value) >= Number(max)));
+
+/** What the status says after a press: "3 kg". The same text twice in a row gets a trailing no-break space,
+    so the status changes and is said again. */
+export function saidText(value, unit, previous = "") {
+  const text = unit ? `${value} ${unit}` : String(value);
+  return previous === text ? `${text}\u00a0` : text;
+}
+
+/** The phone keyboard: the decimal pad when only zero and up are allowed; none (the full keyboard, which has
+    a minus) when the field takes negative numbers. */
+export const numberInputMode = min => (given(min) && Number(min) >= 0 ? "decimal" : undefined);
 
 /** The input's number, or null when it is empty or not a number. */
 export const readNumber = input => (input.value === "" || Number.isNaN(input.valueAsNumber) ? null : input.valueAsNumber);
 
 /** "Decrease {label}" -> "Decrease Weight". */
-export const stepLabel = (template, label) => String(template).replace("{label}", label);
+export const stepLabel = (template, label) => String(template).replaceAll("{label}", label);

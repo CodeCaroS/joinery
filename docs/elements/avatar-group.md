@@ -94,6 +94,21 @@ Feature: AvatarGroup
       """
     Then there is no img named "1 more"
     And there is an img named "Grace Hopper"
+
+  Scenario: Two people with the same name are both shown
+    Given the AvatarGroup with:
+      """
+      { "props": { "label": "Reviewers", "people": [ { "name": "Alex Kim" }, { "name": "Alex Kim" } ] } }
+      """
+    Then there is a group named "Reviewers"
+    And there is no img named "1 more"
+
+  Scenario: An empty list shows no empty group
+    Given the AvatarGroup with:
+      """
+      { "props": { "label": "Reviewers", "people": [] } }
+      """
+    Then there is no group named "Reviewers"
 ```
 
 ## Relations

@@ -16,8 +16,8 @@ const hidden = computed(() => props.people.length - shown.value.length);
 </script>
 
 <template>
-  <div class="jn-avatars" role="group" :aria-label="label">
-    <Avatar v-for="p in shown" :key="p.name" :name="p.name" :src="p.src" :size="size" />
+  <div v-if="people?.length" class="jn-avatars" role="group" :aria-label="label">
+    <Avatar v-for="(p, i) in shown" :key="i" :name="p.name" :src="p.src" :size="size" />
     <span v-if="hidden > 0" :class="['jn-avatar', 'jn-avatars__more', size !== 'm' && `jn-avatar--${size}`]" role="img"
       :aria-label="fillMore(moreText, hidden)"><span aria-hidden="true">+{{ hidden }}</span></span>
   </div>

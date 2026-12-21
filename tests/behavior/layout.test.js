@@ -72,3 +72,13 @@ test("the layout does not move when the page starts to scroll", async () => {
 test("without jn-root on the body joinery leaves the page's scrollbar alone", () => {
   expect(getComputedStyle(document.documentElement).scrollbarGutter).toBe("auto");
 });
+
+test("a primitive inside a wider gap keeps its own default gap", () => {
+  box = document.createElement("div");
+  box.className = "jn-stack jn-gap-6";
+  const inner = document.createElement("div");
+  inner.className = "jn-cluster";
+  box.append(inner);
+  document.body.append(box);
+  expect(getComputedStyle(inner).columnGap).toBe(space(2));
+});

@@ -3,8 +3,9 @@
 // Typing is allowed and checked by the browser against min, max and step; the buttons step and stay within
 // them. unit ("kg") sits in the frame and is read with the input. The buttons are out of the tab order
 // (arrow keys step the focused input) and named from decreaseLabel / increaseLabel ("{label}" is replaced).
+// disabled or readonly also stops the buttons.
 import { computed, ref, useAttrs } from "vue";
-import { stepValue, atLimit, readNumber, stepLabel } from "@codecaros/joinery-core/behaviors/number.js";
+import { stepValue, atLimit, readNumber, stepLabel, saidText, numberInputMode } from "@codecaros/joinery-core/behaviors/number.js";
 defineOptions({ inheritAttrs: false });
 const props = defineProps({
   id: { type: String, required: true },
@@ -26,11 +27,13 @@ const controlAttrs = computed(() => { const { class: _, ...rest } = attrs; retur
 const said = ref("");
 const described = computed(() =>
   [props.unit && `${props.id}-unit`, props.hint && `${props.id}-hint`, props.error && `${props.id}-error`].filter(Boolean).join(" ") || undefined);
-const limit = direction => atLimit(props.modelValue, direction, props);
+const on = v => v !== undefined && v !== false;
+const locked = computed(() => on(attrs.disabled) || on(attrs.readonly));
+const limit = direction => atLimit(props.modelValue, direction, { min: props.min, max: props.max, locked: locked.value });
 function press(direction) {
   if (limit(direction)) return;
   const next = stepValue(props.modelValue, direction, props);
-  said.value = props.unit ? `${next} ${props.unit}` : String(next);
+  said.value = saidText(next, props.unit, said.value);
   emit("update:modelValue", next);
 }
 </script>
@@ -41,7 +44,7 @@ function press(direction) {
     <div class="jn-field__group">
       <button type="button" class="jn-number__step" tabindex="-1" :aria-controls="id" :aria-label="stepLabel(decreaseLabel, label)"
         :aria-disabled="limit(-1) ? 'true' : undefined" @click="press(-1)">−</button>
-      <input v-bind="controlAttrs" type="number" :id="id" class="jn-field__control jn-number__input" inputmode="decimal"
+      <input v-bind="controlAttrs" type="number" :id="id" class="jn-field__control jn-number__input" :inputmode="numberInputMode(min)"
         :min="min" :max="max" :step="step" :value="modelValue ?? ''" :aria-describedby="described"
         :aria-invalid="error ? 'true' : undefined" @input="emit('update:modelValue', readNumber($event.target))" />
       <span v-if="unit" class="jn-field__affix" :id="`${id}-unit`">{{ unit }}</span>

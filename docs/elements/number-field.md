@@ -163,6 +163,25 @@ Feature: NumberField
     Then the spinbutton "Weight" is described by "kg"
     And the button "Decrease Weight" has "tabindex" set to "-1"
     And the button "Decrease Weight" is at least 44 px high
+
+  Scenario: A disabled field cannot be stepped
+    Given the NumberField with:
+      """
+      { "props": { "id": "guests", "label": "Guests", "value": 2, "min": 1, "max": 12, "disabled": true } }
+      """
+    Then the button "Increase Guests" has "aria-disabled" set to "true"
+    When I click the button "Increase Guests"
+    Then the app's "value" is 2
+
+  Scenario: The same value pressed again is said again
+    Given the NumberField with:
+      """
+      { "props": { "id": "guests", "label": "Guests", "value": 2, "min": 1, "max": 12 } }
+      """
+    When I click the button "Increase Guests"
+    And I click the button "Decrease Guests"
+    And I click the button "Increase Guests"
+    Then the status reads "3"
 ```
 
 ## Relations

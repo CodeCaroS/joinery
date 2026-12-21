@@ -31,7 +31,7 @@ import { keepFocusIn } from "./pages.js";
 import { createErrorSummary } from "./error-summary.js";
 import { tabFromKey, showTab } from "./tabs.js";
 import { imageFailed } from "./avatar.js";
-import { stepValue, atLimit, readNumber } from "./number.js";
+import { stepValue, atLimit, readNumber, saidText } from "./number.js";
 
 const emit = (el, name, detail) => el.dispatchEvent(new CustomEvent(`joinery:${name}`, { bubbles: true, detail }));
 const num = (value, fallback) => (value === undefined || value === "" || Number.isNaN(Number(value)) ? fallback : Number(value));
@@ -156,7 +156,7 @@ const ENHANCERS = {
     const buttons = [...el.querySelectorAll(".jn-number__step")];
     const status = el.querySelector('[role="status"]');
     const unit = el.querySelector(".jn-field__affix")?.textContent;
-    const limits = () => ({ min: input.min, max: input.max, step: input.step });
+    const limits = () => ({ min: input.min, max: input.max, step: input.step, locked: input.disabled || input.readOnly });
     const mark = () => buttons.forEach((b, i) => {
       if (atLimit(readNumber(input), i === 0 ? -1 : 1, limits())) b.setAttribute("aria-disabled", "true");
       else b.removeAttribute("aria-disabled");
@@ -168,11 +168,17 @@ const ENHANCERS = {
       if (atLimit(readNumber(input), direction, limits())) return;
       const next = stepValue(readNumber(input), direction, limits());
       input.value = String(next);
-      if (status) status.textContent = unit ? `${next} ${unit}` : String(next);
+      if (status) status.textContent = saidText(next, unit, status.textContent);
       mark();
+      // Form code listening for input and change hears a press as it hears typing.
+      stepping = true;
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+      stepping = false;
       emit(el, "change", next);
     }, c);
-    on(input, "input", () => { mark(); emit(el, "change", readNumber(input)); }, c);
+    let stepping = false;
+    on(input, "input", () => { mark(); if (!stepping) emit(el, "change", readNumber(input)); }, c);
     return {
       get: key => (key === "value" ? readNumber(input) : undefined),
       set: (key, value) => { if (key === "value") { input.value = value ?? ""; mark(); } },

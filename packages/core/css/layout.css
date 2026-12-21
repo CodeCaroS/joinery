@@ -6,6 +6,9 @@
 /* Layout primitives (#117): stack, cluster, grid and container. Their gaps come only from the space scale,
    so apps need no ad-hoc flex or grid CSS. The default gap is --jn-space-3; .jn-gap-1 to .jn-gap-6 pick
    another step. They carry no look of their own. */
+/* Gap and grid minimum do not inherit: a primitive nested in .jn-gap-6 or .jn-grid--l keeps its own default. */
+@property --jn-gap { syntax: "*"; inherits: false; }
+@property --jn-grid-min { syntax: "*"; inherits: false; }
 .jn-stack { display: flex; flex-direction: column; gap: var(--jn-gap, var(--jn-space-3)); }
 .jn-stack > * { margin-block: 0; }
 .jn-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--jn-gap, var(--jn-space-2)); }
@@ -16,7 +19,8 @@
 }
 .jn-grid--s { --jn-grid-min: 10rem; }
 .jn-grid--l { --jn-grid-min: 22rem; }
-/* Container: centered, at most a comfortable page width, with side padding from the scale. */
+/* Container: centered, at most a comfortable page width, with side padding from the scale. The widths are
+   layout measures in rem, not spacing, so they follow the reader's font size. */
 .jn-container { box-sizing: border-box; inline-size: 100%; max-inline-size: 72rem; margin-inline: auto; padding-inline: var(--jn-space-3); }
 .jn-container--narrow { max-inline-size: 42rem; }
 .jn-gap-1 { --jn-gap: var(--jn-space-1); }

@@ -1,8 +1,8 @@
 /* Number field: a TextField frame (label, hint, error, jn-field__group) with − and + buttons at its ends.
    The buttons are as high as the control and at least the minimum target wide. */
 .jn-number__input { text-align: end; font-variant-numeric: tabular-nums; }
-/* The frame is as wide as its parts, so the + button sits right after the input, never at the far edge. */
-.jn-number .jn-field__group { inline-size: fit-content; max-inline-size: 100%; }
+/* A narrowed field (any jn-field-- width step) is as wide as its parts, so the + button sits right after the input, never at the far edge. */
+.jn-number[class*="jn-field--"] .jn-field__group { inline-size: fit-content; max-inline-size: 100%; }
 /* The native spinners are tiny targets; the buttons replace them. Arrow keys still step the input. */
 .jn-number__input::-webkit-inner-spin-button,
 .jn-number__input::-webkit-outer-spin-button { appearance: none; margin: 0; }
@@ -15,5 +15,6 @@
   cursor: pointer; touch-action: manipulation;
 }
 .jn-number__step:hover { background: var(--jn-color-paper); }
-.jn-number__step[aria-disabled="true"] { color: var(--jn-color-quiet); cursor: not-allowed; }
+/* At min or max, or when the field is disabled: faded like every aria-disabled button. */
+.jn-number__step[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
 .jn-number__step[aria-disabled="true"]:hover { background: var(--jn-color-soft); }

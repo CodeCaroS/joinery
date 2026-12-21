@@ -31,6 +31,7 @@ joinery has already made the visual decisions. Your job is to pick the right com
 | One answer out of two to five, sent with a form | **RadioGroup** | a Select (hides the options) or a SegmentedControl |
 | Short input such as a postcode, CVC or date | **TextField** with `width` `"xs"` or `"s"` | a full-width field |
 | Several views of related content on one page | **Tabs** | tabs for steps (Stepper) or for navigation (links) |
+| An amount people count up or down (guests, weight) | **NumberField** (− and +, unit, min and max); TextField `prefix`/`suffix` for "€" or "https://" | type=number for codes or card numbers |
 | Show who a person is, or who is involved | **Avatar**, **AvatarGroup** (+n for the rest) | a round photo without a name |
 | Arrange components on a page | `.jn-stack`, `.jn-cluster`, `.jn-grid`, `.jn-container` with `.jn-gap-1` to `.jn-gap-6` | your own flex or grid CSS with raw gaps |
 | Data compared across rows | **Table** | a grid of Cards |

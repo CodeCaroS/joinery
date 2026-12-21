@@ -8,8 +8,10 @@
   const hidden = $derived(people.length - shown.length);
 </script>
 
+{#if people?.length}
 <div {...rest} class={["jn-avatars", className]} role="group" aria-label={label}>
-  {#each shown as p (p.name)}<Avatar name={p.name} src={p.src} {size} />{/each}
+  {#each shown as p, i (i)}<Avatar name={p.name} src={p.src} {size} />{/each}
   {#if hidden > 0}<span class={["jn-avatar", "jn-avatars__more", size !== "m" && `jn-avatar--${size}`]} role="img"
     aria-label={fillMore(moreText, hidden)}><span aria-hidden="true">+{hidden}</span></span>{/if}
 </div>
+{/if}

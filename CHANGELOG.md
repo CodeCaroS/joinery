@@ -5,10 +5,12 @@
 Avatars, layout primitives, number field and input group, right to left, Windows paths, no layout jump from the scrollbar (closes #99, #115, #116, #117, #155, #159).
 
 - New components: Avatar and AvatarGroup (initials when the picture is missing or fails, one name per person, "+n more"), NumberField (type=number between − and + buttons that stay within min and max, unit in the frame, the new value said in a status, arrow keys for keyboard users).
+- AvatarGroup renders nothing for an empty list and keys people by position, so two people with the same name work; the "+n" tile grows instead of clipping.
+- Layout primitives' `--jn-gap` and `--jn-grid-min` no longer inherit, so nested primitives keep their own defaults.
 - TextField: `prefix` and `suffix` ("€", "https://", "kg") in the field's frame, read with the input. Inline buttons in the frame follow in #160.
 - Layout primitives in `layout.css`: `jn-stack`, `jn-cluster`, `jn-grid` (collapses to one column on a phone), `jn-container`, gap classes `jn-gap-1` to `jn-gap-6`.
 - Right to left: a `physical-sides` check forbids left/right in component CSS outside two allowed files; the reflow test also runs right to left, and mirror checks cover ProgressLine, ToggleSwitch, Breadcrumbs, Timeline and Tabs.
-- Base: with `jn-root` on `<body>`, the root keeps the scrollbar's room (`scrollbar-gutter: stable`), so the page no longer jumps sideways when it starts to scroll.
+- Base: with `jn-root` on `<body>`, the root keeps the scrollbar's room (`scrollbar-gutter: stable`), so the page no longer jumps sideways when it starts to scroll. With classic scrollbars a short page is a scrollbar narrower; opt out with `html { scrollbar-gutter: auto }`.
 - Windows: build and test scripts use `fileURLToPath` instead of `URL.pathname`; a portability test keeps it so.
 
 ## 0.39.1
