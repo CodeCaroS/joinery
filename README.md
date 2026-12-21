@@ -26,7 +26,17 @@ A design system you can come back to: every element, every rule and every relati
 <!-- elements:start -->
 **Foundations (17):** Accessibility, Anti-patterns, Base, Color, Copy, Elevation and surfaces, Focus, Icons, Keyboard and access, Layout and viewport, Motion, Radius, Security, Sizing, Space, States, Typography.
 
-**Components (76):** Accordion, ActiveFilters, ActivityIndicator, AppBar, AspectRatio, AvatarGroup, Avatar, Badge, BarChart, BottomBar, BottomSheet, Breadcrumbs, Button, Calendar, Card, ChatComposer, ChatLog, Checkbox, CodeBlock, Combobox, CommandMenu, ConfirmDialog, ConsentBanner, CopyButton, Dialog, Disclosure, Drawer, EmptyState, ErrorSummary, FileUpload, FilterBar, FilterChips, HoldButton, Icon, ImageGrid, Kbd, LineChart, ListGroup, ListRow, ListSummary, LoadMore, Mark, Menu, NavRail, NumberField, Pagination, PasswordField, Popover, ProgressLine, RadioGroup, RangeSlider, Rating, SegmentedControl, Select, Separator, Skeleton, SkipLink, Sparkline, SplitPanels, StatTile, StatusMessage, StatusTag, Stepper, Table, Tabs, TextField, ThemeSwitch, Timeline, ToastStack, Toast, ToggleGroup, ToggleSwitch, Tooltip, TreeView, UndoToast, YearHeatmap.
+**Components (78):**
+
+- Actions: Button, CommandMenu, CopyButton, HoldButton, LoadMore, Menu
+- Forms: Autocomplete, Calendar, ChatComposer, Checkbox, Combobox, ErrorSummary, FileUpload, NumberField, PasswordField, RadioGroup, RangeSlider, Rating, Select, TextField, ToggleSwitch
+- Choosing: ActiveFilters, FilterBar, FilterChips, SegmentedControl, ThemeSwitch, ToggleGroup
+- Navigation: AppBar, BottomBar, Breadcrumbs, NavRail, Pagination, SkipLink, Stepper, Tabs, TreeView
+- Feedback: ActivityIndicator, Badge, ConsentBanner, EmptyState, ProgressLine, Skeleton, StatusMessage, StatusTag, ToastStack, Toast, UndoToast
+- Overlays: BottomSheet, ConfirmDialog, Dialog, Drawer, Popover, Tooltip
+- Content and data: Accordion, AvatarGroup, Avatar, Card, ChatLog, CodeBlock, Disclosure, Icon, ImageGrid, Kbd, ListGroup, ListRow, ListSummary, Mark, StatTile, Table, Timeline
+- Charts: BarChart, Heatmap, LineChart, Sparkline, YearHeatmap
+- Layout: AspectRatio, Separator, SplitPanels
 
 **Patterns (17):** Agent bridge, Carousel, Dark patterns, Date input, Footer, Forms, Hamburger menu, Hold to confirm, Instant feedback, Landing page, Long lists, Mega menu, Navigation rail, One primary action, Optimistic updates, Thumb zone, Undo instead of asking.
 

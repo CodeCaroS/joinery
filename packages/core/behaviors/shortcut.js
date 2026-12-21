@@ -6,7 +6,7 @@
 // A shortcut without a modifier (a single character) never fires while the user types in a field,
 // and should be switchable off by the app (WCAG 2.1.4).
 const MODIFIERS = ["Mod", "Ctrl", "Alt", "Shift"];
-const MAC_SIGNS = { Mod: "⌘", Ctrl: "⌃", Alt: "⌥", Shift: "⇧", Enter: "↩", Escape: "Esc" };
+const MAC_SIGNS = { Mod: "⌘", Ctrl: "⌃", Alt: "⌥", Shift: "⇧", Enter: "↩\uFE0E", Escape: "Esc" };
 const OTHER_NAMES = { Mod: "Ctrl", Escape: "Esc" };
 
 export const isApple = (nav = globalThis.navigator) =>

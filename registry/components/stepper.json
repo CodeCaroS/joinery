@@ -1,6 +1,7 @@
 {
   "id": "stepper",
   "kind": "component",
+  "group": "Navigation",
   "name": "Stepper",
   "status": "stable",
   "state": "none",

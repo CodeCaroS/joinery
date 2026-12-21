@@ -1,6 +1,7 @@
 {
   "id": "skip-link",
   "kind": "component",
+  "group": "Navigation",
   "name": "SkipLink",
   "status": "stable",
   "state": "none",

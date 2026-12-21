@@ -121,6 +121,10 @@
           "reason": "indeterminate line, a loop"
         },
         {
+          "file": "components/skeleton.css",
+          "reason": "loading pulse, a loop of three rounds"
+        },
+        {
           "file": "components/status-tag.css",
           "reason": "running dot, a loop"
         },

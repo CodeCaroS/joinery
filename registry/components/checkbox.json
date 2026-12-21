@@ -1,6 +1,7 @@
 {
   "id": "checkbox",
   "kind": "component",
+  "group": "Forms",
   "name": "Checkbox",
   "status": "stable",
   "state": "controlled",

@@ -1,6 +1,7 @@
 {
   "id": "activity-indicator",
   "kind": "component",
+  "group": "Feedback",
   "name": "ActivityIndicator",
   "status": "stable",
   "state": "none",

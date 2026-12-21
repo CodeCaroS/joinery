@@ -1,0 +1,25 @@
+{#- Heatmap: a table of cells whose level shows as a dot that grows with it; each cell is a button named with
+    its row, column and level ("12 March 2026: Read"). Without a preset, rows and columns are free labels and
+    values are keyed "row/column"; a preset (year, month, week, day, years) lays out time, see heatmap.js.
+    enhance.js adds the arrow keys, reports joinery:select with the key of the cell clicked and scrolls to the
+    current cell. -#}
+{%- macro Heatmap(label, preset=none, values=none, levels=["Nothing", "Done"], current=none, year=none, month=none, date=none, fromYear=none, toYear=none, start=none, end=none, rows=none, columns=none, weekStart=1, monthNames=none, dayNames=none, class_=none) -%}
+{%- set values = values or {} -%}
+{%- set levels = levels or ["Nothing", "Done"] -%}
+{%- set layout = jn_heatmap_layout(preset, label, year, month, date, fromYear, toYear, start, end, rows or [], columns or [], weekStart, monthNames, dayNames) -%}
+{%- set stop = jn_heatmap_stop(layout, current) -%}
+<div{{ jn_attrs(kwargs, {"class": jn_cx("jn-heatmap", class_), "data-steps": levels|length}) }}><div class="jn-heatmap__scroll"><table role="grid" class="jn-heatmap__grid" data-nav="{{ layout.nav }}" data-week-start="{{ weekStart }}"><caption class="jn-heatmap__caption"><span class="jn-heatmap__title">{{ layout.caption }}</span></caption><thead><tr><td class="jn-heatmap__corner"></td>{% for h in layout.head %}<th scope="col" colspan="{{ h.span }}" class="jn-heatmap__column">{{ h.label }}</th>{% endfor %}</tr></thead><tbody>
+{%- for row in layout.rows -%}
+<tr><th scope="row" class="jn-heatmap__row">{{ row.label }}</th>
+{%- for cell in row.cells -%}
+<td class="jn-heatmap__slot">
+{%- if cell -%}
+{%- set lv = jn_heatmap_level(values.get(cell.key), levels|length) -%}
+<button type="button" class="jn-heatmap__cell" data-key="{{ cell.key }}" data-level="{{ lv }}" tabindex="{{ 0 if cell.key == stop else -1 }}" aria-label="{{ cell.label }}: {{ levels[lv] }}"{% if cell.key == current %} aria-current="{{ layout.current }}"{% endif %}><span class="jn-heatmap__dot" aria-hidden="true"></span></button>
+{%- endif -%}
+</td>
+{%- endfor -%}
+</tr>
+{%- endfor -%}
+</tbody></table></div><ul class="jn-heatmap__legend">{% for name in levels %}<li class="jn-heatmap__key"><span class="jn-heatmap__swatch" data-level="{{ loop.index0 }}" aria-hidden="true"><span class="jn-heatmap__dot"></span></span>{{ name }}</li>{% endfor %}</ul></div>
+{%- endmacro %}

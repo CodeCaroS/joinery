@@ -17,7 +17,7 @@
 {#if errors.length}
   <div {...rest} bind:this={root} {id} class={["jn-error-summary", className]} role="group" aria-labelledby="{id}-title" tabindex="-1">
     <div class="jn-error-summary__body" role="alert">
-    <h2 class="jn-error-summary__title" id="{id}-title"><span class="jn-error-summary__icon" aria-hidden="true">!</span>{title}</h2>
+    <h2 class="jn-error-summary__title" id="{id}-title"><span class="jn-error-summary__icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><rect x="7" y="3" width="2" height="6.5" rx="1"></rect><circle cx="8" cy="11.75" r="1.25"></circle></svg></span>{title}</h2>
     <ul class="jn-error-summary__list">
       {#each errors as error, i (`${i}-${error.field}`)}
         <li><a class="jn-error-summary__link" href={fieldHref(error.field)}>{error.text}</a></li>

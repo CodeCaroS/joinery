@@ -1,6 +1,7 @@
 {
   "id": "drawer",
   "kind": "component",
+  "group": "Overlays",
   "name": "Drawer",
   "status": "stable",
   "state": "controlled",

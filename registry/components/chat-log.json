@@ -1,6 +1,7 @@
 {
   "id": "chat-log",
   "kind": "component",
+  "group": "Content and data",
   "name": "ChatLog",
   "status": "stable",
   "state": "none",

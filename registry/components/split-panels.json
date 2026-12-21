@@ -1,6 +1,7 @@
 {
   "id": "split-panels",
   "kind": "component",
+  "group": "Layout",
   "name": "SplitPanels",
   "status": "stable",
   "state": "own",

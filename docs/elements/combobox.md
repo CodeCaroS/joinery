@@ -261,6 +261,7 @@ Feature: Combobox
 
 ## Relations
 
+- is extended by [Autocomplete](autocomplete.md): The same field and list, in free-text mode: the text is the value, the list only suggests.
 - extends [TextField](text-field.md): The same frame, label, hint and error.
 - is an alternative to [Select](select.md): Select for a few known options; Combobox when there are many or the app looks them up.
 - is an alternative to [FilterChips](filter-chips.md): FilterChips show every option at once; Combobox searches many and shows the chosen ones as chips.

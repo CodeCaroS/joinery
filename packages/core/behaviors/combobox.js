@@ -11,10 +11,16 @@
 // new array. A chip's button or Backspace in the empty field removes one, and the status line says so.
 // value is controlled: the app renders the chips (and the chosen value) from what onChange reports.
 // Emptying the field and leaving it clears a single choice (onChange gets "").
+// Free text (data-free, Autocomplete): the text is the value and the options are only suggestions. onChange
+// gets the text as it is typed and the suggestion taken; Escape closes the list and keeps the text (and
+// clears it when the list is already closed); leaving the field keeps it; the part of each suggestion that
+// matches is marked (highlight-matches.js); Enter without an active suggestion submits the form as usual.
 import { fill } from "./chips.js";
+import { highlightMatches } from "./highlight-matches.js";
 import { isComposing } from "./keys.js";
 
 export const COMBOBOX_TEXTS = { results: "{count} results", one: "1 result", none: "No results", loading: "Loading…", remove: "Remove {label}", removed: "{label} removed" };
+export const AUTOCOMPLETE_TEXTS = { results: "{count} suggestions", one: "1 suggestion", none: "No suggestions", loading: "Loading…" };
 
 // Indexes of the options whose label contains the query (case and accents ignored), in their order.
 const fold = text => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
@@ -38,6 +44,8 @@ export function createCombobox(root, { onChange = () => {}, onSearch = () => {} 
   const note = root.querySelector(".jn-combobox__note");
   if (!input || !list) return { refresh() {}, destroy() {} };
   const multiple = root.hasAttribute("data-multiple");
+  const free = root.hasAttribute("data-free");
+  let marked = null;
   const d = root.dataset;
   const texts = () => ({ results: d.textResults ?? COMBOBOX_TEXTS.results, one: d.textOne ?? COMBOBOX_TEXTS.one,
     none: d.textNone ?? COMBOBOX_TEXTS.none, loading: d.textLoading ?? COMBOBOX_TEXTS.loading,
@@ -55,16 +63,20 @@ export function createCombobox(root, { onChange = () => {}, onSearch = () => {} 
   const filter = () => {
     const all = options();
     // With one choice the field shows the chosen label: until the user types, all options are shown.
-    const query = !multiple && input.value === chosenLabel() ? "" : input.value;
+    const query = !free && !multiple && input.value === chosenLabel() ? "" : input.value;
     const keep = new Set(root.dataset.filter === "off" ? all.map((_, i) => i) : matchOptions(all.map(label), query));
     all.forEach((o, i) => { o.hidden = !keep.has(i); });
     if (active && active.hidden) setActive(null);
+    // Free text: the typed part of each suggestion is shown quieter, so what the suggestion adds stands out.
+    if (free) { marked?.clear(); marked = open ? highlightMatches(list, query, { name: "jn-typed", fold: true }) : null; }
   };
   const report = () => {
     const count = shown().length;
     const text = said ?? (open ? statusText(count, { loading: loading(), texts: texts() }) : "");
     if (status && status.textContent !== text) status.textContent = text;
     if (note) { note.textContent = loading() ? texts().loading : count ? "" : texts().none; note.hidden = !open || !note.textContent; }
+    // Free text: the list is out of sight while no suggestion matches (autocomplete.css), so it is not expanded either.
+    if (free) input.setAttribute("aria-expanded", String(open && (count > 0 || loading())));
   };
   const marks = () => {
     const values = chosen();
@@ -89,6 +101,7 @@ export function createCombobox(root, { onChange = () => {}, onSearch = () => {} 
   const hide = () => {
     if (!open) return;
     open = false; popup.hidden = true; input.setAttribute("aria-expanded", "false");
+    marked?.clear(); marked = null;
     setActive(null); report();
   };
   // Text the script puts in the field is a new search too, so an app that loads results stays in step.
@@ -118,6 +131,12 @@ export function createCombobox(root, { onChange = () => {}, onSearch = () => {} 
       filter(); report();
       onChange(next);
       queueMicrotask(marks);
+    } else if (free) {
+      // Through setText, so an app that loads suggestions on onSearch loads them for the text taken.
+      setText(label(option));
+      root.dataset.value = input.value;
+      hide();
+      onChange(input.value);
     } else {
       root.dataset.value = value;
       root.dataset.label = label(option);
@@ -130,9 +149,11 @@ export function createCombobox(root, { onChange = () => {}, onSearch = () => {} 
   on(input, "input", () => {
     said = null;
     show(); filter();
-    const first = input.value.trim() ? shown()[0] ?? null : null;
+    // Free text: no suggestion becomes active by itself, so Enter keeps what was typed.
+    const first = !free && input.value.trim() ? shown()[0] ?? null : null;
     setActive(first); report();
     onSearch(input.value);
+    if (free) { root.dataset.value = input.value; onChange(input.value); }
   });
   on(input, "click", () => { if (!open) show(); });
   on(input, "keydown", event => {
@@ -144,8 +165,10 @@ export function createCombobox(root, { onChange = () => {}, onSearch = () => {} 
     } else if (event.key === "Enter") {
       if (open && active) { event.preventDefault(); pick(active); }
     } else if (event.key === "Escape") {
-      if (open) { event.preventDefault(); hide(); if (!multiple) setText(chosenLabel()); }
-      else if (input.value) { event.preventDefault(); setText(""); }
+      // A free-text list with no suggestion is out of sight: the first Escape already clears the text.
+      const seen = open && (!free || shown().length > 0 || loading());
+      if (seen) { event.preventDefault(); hide(); if (!multiple && !free) setText(chosenLabel()); }
+      else if (input.value) { event.preventDefault(); hide(); setText(""); if (free) { root.dataset.value = ""; onChange(""); } }
     } else if (event.key === "Backspace" && multiple && !input.value) {
       const values = chosen();
       if (values.length) remove(values.at(-1));
@@ -163,7 +186,7 @@ export function createCombobox(root, { onChange = () => {}, onSearch = () => {} 
   on(root, "focusout", event => {
     if (root.contains(event.relatedTarget)) return;
     hide();
-    if (multiple) return;
+    if (multiple || free) return;
     // An emptied field clears an optional choice; any other text goes back to the chosen label.
     if (!input.value.trim() && root.dataset.value) {
       root.dataset.value = ""; delete root.dataset.label;
@@ -178,10 +201,11 @@ export function createCombobox(root, { onChange = () => {}, onSearch = () => {} 
       if (active && (!active.isConnected || !list.contains(active))) setActive(null);
       if (open) filter(); else options().forEach(o => { o.hidden = false; });
       if (active) input.setAttribute("aria-activedescendant", active.id);
-      if (open && !active && input.value.trim()) setActive(shown()[0] ?? null);
+      if (open && !active && input.value.trim() && !free) setActive(shown()[0] ?? null);
       marks(); report();
-      if (!multiple && document.activeElement !== input) input.value = chosenLabel();
+      if (free) { if (document.activeElement !== input) input.value = root.dataset.value ?? ""; }
+      else if (!multiple && document.activeElement !== input) input.value = chosenLabel();
     },
-    destroy() { for (const [el, type, fn, opts] of listeners) el.removeEventListener(type, fn, opts); },
+    destroy() { marked?.clear(); for (const [el, type, fn, opts] of listeners) el.removeEventListener(type, fn, opts); },
   };
 }

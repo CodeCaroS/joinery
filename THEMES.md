@@ -1,15 +1,15 @@
 # Themes
 
-A theme sets joinery's colors (light and dark) and, if it wants, its font. Everything else (space, size,
-radius, motion) stays the same, so every component works in every theme. joinery ships five:
+A theme sets joinery's colors (light and dark) and, if it wants, its font and its corners. Everything else
+(space, size, motion) stays the same, so every component works in every theme. joinery ships five:
 
 | Theme | Character |
 |---|---|
 | `plain` (default) | Black and white with one yellow highlighter. |
 | `blue` | Navy, powder blue and a red underline on a white or neutral dark page. |
-| `contrast` | For low vision: black and white, text at 7:1 or more, a marker with an edge, Atkinson Hyperlegible or Verdana. |
+| `contrast` | For low vision: black and white, text at 7:1 or more, a marker with an edge, Atkinson Hyperlegible or Verdana, sharp corners. |
 | `csv` | The CSV & Co. brand: navy ink, amber marker, Archivo where installed. |
-| `pencil` | Graphite and the salmon red of a carpenter's pencil mark, rounded system font. |
+| `pencil` | Graphite and the salmon red of a carpenter's pencil mark, rounded system font, round corners. |
 
 [docs/themes.md](docs/themes.md) lists every color of every theme.
 
@@ -41,7 +41,8 @@ npm run build
 `new` derives every color from the one accent in OKLCH, with even lightness steps, and moves colors
 lighter or darker until each pair joinery promises reaches its contrast (4.5:1 for text, 3:1 for
 controls). Options: `--marker "#ffd6a8"` for an own highlighter color, `--font "Inter, system-ui,
-sans-serif"`, `--label`, `--description`, `--force` to replace a file.
+sans-serif"`, `--corners sharp|slight|round` (one set for the whole theme: sharp 0, slight 3/6/8px, the
+default, round 6/12/16px; dots and thin lines stay round), `--label`, `--description`, `--force` to replace a file.
 
 The result is `tokens/themes/shop.json`. Change single colors there if you like: `npm run build` checks
 every theme again and stops on a color pair below its contrast, an unknown color name, or a font stack

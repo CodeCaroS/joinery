@@ -1,6 +1,7 @@
 {
   "id": "toast-stack",
   "kind": "component",
+  "group": "Feedback",
   "name": "ToastStack",
   "status": "stable",
   "state": "controlled",

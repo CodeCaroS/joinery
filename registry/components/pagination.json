@@ -1,6 +1,7 @@
 {
   "id": "pagination",
   "kind": "component",
+  "group": "Navigation",
   "name": "Pagination",
   "status": "stable",
   "state": "controlled",

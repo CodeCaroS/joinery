@@ -1,0 +1,30 @@
+{#- Autocomplete: a text field that suggests completions (places, earlier searches) while people may keep
+    their own text. suggestions: strings; value: the text. joinery.js filters and marks the suggestions,
+    moves the active one, says how many there are and sends joinery:change with the text. texts: {results,
+    one, none, loading}. -#}
+{%- macro Autocomplete(id, label, suggestions=[], value="", filter=true, loading=false, hint=none, error=none,
+  placeholder=none, texts=none, class_=none) -%}
+{%- set t = {"results": "{count} suggestions", "one": "1 suggestion", "none": "No suggestions", "loading": "Loading…"} -%}
+{%- if texts %}{% set t = dict(t, **texts) %}{% endif -%}
+{%- set described = [id ~ "-hint" if hint else none, id ~ "-error" if error else none] | select | join(" ") -%}
+<div{{ jn_attrs({"class": jn_cx("jn-field", "jn-combobox", "jn-autocomplete", class_), "data-free": "", "data-value": value or "",
+  "data-filter": none if filter else "off", "data-text-results": t.results, "data-text-one": t.one, "data-text-none": t.none, "data-text-loading": t.loading}) }}>
+<label class="jn-field__label" id="{{ id }}-label" for="{{ id }}">{{ label }}</label>
+<div class="jn-combobox__box">
+<input{{ jn_attrs(kwargs, {"id": id, "class": "jn-field__control jn-combobox__input", "type": "text", "role": "combobox", "aria-expanded": "false",
+  "aria-controls": id ~ "-list", "aria-autocomplete": "list", "autocomplete": "off", "placeholder": placeholder, "value": value or "",
+  "aria-describedby": described or none, "aria-invalid": "true" if error else none}) }}>
+<div class="jn-combobox__popup" hidden>
+<ul{{ jn_attrs({"id": id ~ "-list", "class": "jn-combobox__list", "role": "listbox", "aria-labelledby": id ~ "-label", "aria-busy": "true" if loading else none}) }}>
+{%- for s in suggestions -%}
+<li{{ jn_attrs({"id": id ~ "-opt-" ~ loop.index0, "class": "jn-combobox__option", "role": "option", "data-value": s, "aria-selected": "false"}) }}>{{ s }}</li>
+{%- endfor -%}
+</ul>
+<p class="jn-combobox__note" aria-hidden="true" hidden></p>
+</div>
+</div>
+<p class="jn-combobox__status jn-sr" role="status"></p>
+{%- if hint %}<p class="jn-field__hint" id="{{ id }}-hint">{{ hint }}</p>{% endif -%}
+{%- if error %}<p class="jn-field__error" id="{{ id }}-error">{{ error }}</p>{% endif -%}
+</div>
+{%- endmacro %}

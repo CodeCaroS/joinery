@@ -1,6 +1,7 @@
 {
   "id": "toast",
   "kind": "component",
+  "group": "Feedback",
   "name": "Toast",
   "status": "stable",
   "state": "controlled",

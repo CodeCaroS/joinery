@@ -1,6 +1,7 @@
 {
   "id": "hold-button",
   "kind": "component",
+  "group": "Actions",
   "name": "HoldButton",
   "status": "stable",
   "state": "own",

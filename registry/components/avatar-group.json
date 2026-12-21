@@ -1,6 +1,7 @@
 {
   "id": "avatar-group",
   "kind": "component",
+  "group": "Content and data",
   "name": "AvatarGroup",
   "status": "stable",
   "state": "none",

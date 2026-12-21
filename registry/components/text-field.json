@@ -1,6 +1,7 @@
 {
   "id": "text-field",
   "kind": "component",
+  "group": "Forms",
   "name": "TextField",
   "status": "stable",
   "state": "controlled",
@@ -204,6 +205,10 @@
       "sources": [
         "w3c-personal-names"
       ]
+    },
+    {
+      "text": "Read-only shows the value in full ink on the soft surface, without the field's edge: it reads as a value to select and copy, not as a field to type in, and not faded like disabled.",
+      "sources": []
     }
   ],
   "relations": [

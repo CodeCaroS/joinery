@@ -1,6 +1,7 @@
 {
   "id": "empty-state",
   "kind": "component",
+  "group": "Feedback",
   "name": "EmptyState",
   "status": "stable",
   "state": "none",

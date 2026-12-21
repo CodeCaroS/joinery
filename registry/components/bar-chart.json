@@ -1,6 +1,7 @@
 {
   "id": "bar-chart",
   "kind": "component",
+  "group": "Charts",
   "name": "BarChart",
   "status": "stable",
   "state": "none",

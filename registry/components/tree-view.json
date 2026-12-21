@@ -1,6 +1,7 @@
 {
   "id": "tree-view",
   "kind": "component",
+  "group": "Navigation",
   "name": "TreeView",
   "status": "stable",
   "state": "both",

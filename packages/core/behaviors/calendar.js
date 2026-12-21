@@ -1,4 +1,4 @@
-// Calendar math and keys shared by YearHeatmap and Calendar in React, Vue, Svelte and enhance.js (Jinja);
+// Calendar math and keys shared by Heatmap (its year and month presets) and Calendar in React, Vue, Svelte and enhance.js (Jinja);
 // packages/python/src/joinery/helpers.py has the same layout functions for the macros. Dates are ISO
 // strings ("2026-03-12") and are computed in UTC, so the time zone of the browser or server never moves a
 // day. Names default to English; pass monthNames and dayNames for another language (the same list on the
@@ -28,7 +28,7 @@ export const dayLabel = (date, monthNames = MONTH_NAMES) => { const [y, m, d] = 
 export const weekdayOrder = (weekStart = 1, dayNames = DAY_NAMES) => Array.from({ length: 7 }, (_, i) => dayNames[(weekStart + i) % 7]);
 
 /**
- * A year as week columns (YearHeatmap): weeks is a list of 7-day columns starting on weekStart, with null
+ * A year as week columns (Heatmap preset year): weeks is a list of 7-day columns starting on weekStart, with null
  * for days outside the year; months is [{ month (1-12), span }] for the header, one entry per month, spanning
  * the columns whose first day in the year falls in that month. start and end narrow it to part of the year.
  */
@@ -66,7 +66,7 @@ export function monthWeeks(month, weekStart = 1) {
 
 /**
  * The day a key moves to from date, or null. layout "rows" (Calendar: a week per row) or "columns"
- * (YearHeatmap: a week per column). Arrows move by a day and a week (sides swapped right to left), Home
+ * (Heatmap preset year: a week per column). Arrows move by a day and a week (sides swapped right to left), Home
  * and End to the start and end of the week, PageUp and PageDown by a month (with Shift by a year).
  */
 export function dayFromKey(key, date, { layout = "rows", rtl = false, shift = false, weekStart = 1 } = {}) {

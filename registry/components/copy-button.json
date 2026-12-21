@@ -1,6 +1,7 @@
 {
   "id": "copy-button",
   "kind": "component",
+  "group": "Actions",
   "name": "CopyButton",
   "status": "stable",
   "state": "own",

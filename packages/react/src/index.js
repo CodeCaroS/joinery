@@ -1,4 +1,6 @@
 export { Button } from "./Button.jsx";
+export { Autocomplete } from "./Autocomplete.jsx";
+export { Heatmap } from "./Heatmap.jsx";
 export { HoldButton } from "./HoldButton.jsx";
 export { Mark } from "./Mark.jsx";
 export { StatusTag } from "./StatusTag.jsx";

@@ -1,6 +1,7 @@
 {
   "id": "progress-line",
   "kind": "component",
+  "group": "Feedback",
   "name": "ProgressLine",
   "status": "stable",
   "state": "none",

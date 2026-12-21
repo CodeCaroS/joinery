@@ -3,7 +3,7 @@
 // break a contrast promise (CONTRAST_PAIRS) stops the build.
 import { writeFileSync } from "node:fs";
 import { loadTokens, loadThemes, flatten } from "./tokens-lib.mjs";
-import { themeCss, contrastFailures, COLOR_NAMES, NAME_PATTERN } from "../packages/core/behaviors/create-theme.js";
+import { themeCss, contrastFailures, COLOR_NAMES, NAME_PATTERN, CORNERS } from "../packages/core/behaviors/create-theme.js";
 import { GRAMMARS, ALIASES } from "../packages/core/behaviors/highlight-grammars.js";
 
 const themes = loadThemes();
@@ -17,6 +17,7 @@ for (const t of themes) {
   if (t.font !== undefined && (/(^|,)\s*(serif|monospace|cursive|fantasy)\s*(,|$)/i.test(t.font) || /instrument serif|mono\b/i.test(t.font) || !/(sans-serif|system-ui)\s*$/i.test(t.font))) {
     errors.push(`${t.file}: font must be a sans stack ending in sans-serif or system-ui, without serif or monospace faces`);
   }
+  if (t.corners !== undefined && !CORNERS[t.corners]) errors.push(`${t.file}: corners must be one of ${Object.keys(CORNERS).join(", ")}`);
   if (errors.length) continue;
   for (const [i, scheme] of [[0, "light"], [1, "dark"]]) {
     for (const f of contrastFailures(Object.fromEntries(COLOR_NAMES.map(k => [k, t.colors[k][i]])))) {

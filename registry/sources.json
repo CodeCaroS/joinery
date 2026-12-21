@@ -1318,5 +1318,10 @@
     "kind": "docs",
     "title": "MDN: field-sizing",
     "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/field-sizing"
+  },
+  "nng-search-suggestions": {
+    "kind": "docs",
+    "title": "Nielsen Norman Group: Site Search Suggestions (mark what differs from the typed text, let people keep their own query)",
+    "url": "https://www.nngroup.com/articles/site-search-suggestions/"
   }
 }

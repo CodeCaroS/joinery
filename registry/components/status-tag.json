@@ -1,6 +1,7 @@
 {
   "id": "status-tag",
   "kind": "component",
+  "group": "Feedback",
   "name": "StatusTag",
   "status": "stable",
   "state": "none",

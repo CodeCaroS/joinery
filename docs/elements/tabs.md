@@ -92,7 +92,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 - The APG tabs pattern: tablist, tab with aria-selected and aria-controls, tabpanel labelled by its tab.
 - Roving tabindex: Tab enters the list on the selected tab and the next Tab goes to the panel. ArrowLeft and ArrowRight move and wrap (swapped in right-to-left), Home and End jump.
-- The selected tab is bold and underlined, not only colored; in forced colors the underline is a Highlight border.
+- The selected tab is underlined, not only colored; in forced colors the underline is a Highlight border.
 - Every panel stays in the page (hidden when not selected), so form input in it survives a switch.
 
 What a screen reader announces for each example: [screen-reader/tabs.md](../screen-reader/tabs.md).
@@ -102,7 +102,7 @@ What a screen reader announces for each example: [screen-reader/tabs.md](../scre
 - Tabs follow the APG pattern: role=tablist, tab and tabpanel, aria-selected on the chosen tab, aria-controls to its panel, and only the selected tab in the Tab order. ([apg-tabs](#source-apg-tabs))
 - Automatic activation when a panel shows at once; manual activation (Enter or Space) when showing it takes noticeable time. ([apg-tabs](#source-apg-tabs))
 - Tabs switch between related views of one page. They are not steps in a process, not page navigation and not for content people need to compare. ([nng-tabs](#source-nng-tabs))
-- The selected tab stands out by more than color: bold and an underline that connects it to its panel. ([nng-tabs](#source-nng-tabs), [wcag-use-of-color](#source-wcag-use-of-color))
+- The selected tab stands out by more than color: an underline that connects it to its panel. It keeps the regular weight, so switching never changes the tab's width and the row stays still. ([nng-tabs](#source-nng-tabs), [wcag-use-of-color](#source-wcag-use-of-color))
 - One row of short labels. On a narrow screen the row wraps instead of scrolling sideways. ([wcag-reflow](#source-wcag-reflow))
 
 ## Behavior
@@ -204,7 +204,6 @@ Feature: Tabs
 - uses foundation [Radius](radius.md) via `--jn-radius-m`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-line`
 - uses foundation [Space](space.md) via `--jn-space-3`, `--jn-space-1`
-- uses foundation [Typography](typography.md) via `--jn-weight-bold`
 
 ## Anatomy
 
@@ -227,7 +226,6 @@ Feature: Tabs
 | `--jn-radius-m` | `6px` |
 | `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
 | `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #131b2e, pencil #f5f5f6 / #1c1d21 |
-| `--jn-weight-bold` | `700` |
 | `--jn-size-line` | `4px` |
 | `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
 

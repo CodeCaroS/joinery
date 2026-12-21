@@ -1,6 +1,7 @@
 {
   "id": "table",
   "kind": "component",
+  "group": "Content and data",
   "name": "Table",
   "status": "stable",
   "state": "own",

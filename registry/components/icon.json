@@ -1,6 +1,7 @@
 {
   "id": "icon",
   "kind": "component",
+  "group": "Content and data",
   "name": "Icon",
   "status": "stable",
   "state": "none",

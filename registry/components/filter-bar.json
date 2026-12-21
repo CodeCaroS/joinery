@@ -1,6 +1,7 @@
 {
   "id": "filter-bar",
   "kind": "component",
+  "group": "Choosing",
   "name": "FilterBar",
   "status": "stable",
   "state": "none",

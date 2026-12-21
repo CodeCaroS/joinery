@@ -1,6 +1,7 @@
 {
   "id": "undo-toast",
   "kind": "component",
+  "group": "Feedback",
   "name": "UndoToast",
   "status": "stable",
   "state": "controlled",

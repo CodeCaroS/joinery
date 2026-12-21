@@ -1,6 +1,7 @@
 {
   "id": "list-group",
   "kind": "component",
+  "group": "Content and data",
   "name": "ListGroup",
   "status": "stable",
   "state": "none",

@@ -45,6 +45,16 @@ describe("createTheme", () => {
     expect(() => themeCss({ ...theme, colors: { ...theme.colors, ink: ["red;}", "#000000"] } })).toThrow();
     expect(() => createTheme({ name: "Bad Name", accent: "#000000" })).toThrow();
   });
+  test("a theme's corners set s, m and l together and nothing else (#83)", () => {
+    const sharp = themeCss(createTheme({ name: "shop", accent: "#e63946", corners: "sharp" }));
+    expect(sharp).toContain("--jn-radius-s: 0px;");
+    expect(sharp).toContain("--jn-radius-l: 0px;");
+    expect(sharp).not.toContain("radius-round");
+    expect(themeCss(createTheme({ name: "shop", accent: "#e63946", corners: "round" }))).toContain("--jn-radius-m: 12px;");
+    expect(themeCss(createTheme({ name: "shop", accent: "#e63946" }))).not.toContain("radius");
+    expect(() => createTheme({ name: "shop", accent: "#e63946", corners: "pill" })).toThrow();
+    expect(() => themeCss({ ...createTheme({ name: "shop", accent: "#e63946" }), corners: "x; } body {" })).toThrow();
+  });
 });
 
 // The scrim floor under text on photos: 74 % of --jn-photo-scrim over the brightest photo (white) must

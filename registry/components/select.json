@@ -1,6 +1,7 @@
 {
   "id": "select",
   "kind": "component",
+  "group": "Forms",
   "name": "Select",
   "status": "stable",
   "state": "controlled",

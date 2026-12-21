@@ -1,6 +1,7 @@
 {
   "id": "bottom-bar",
   "kind": "component",
+  "group": "Navigation",
   "name": "BottomBar",
   "status": "stable",
   "state": "none",

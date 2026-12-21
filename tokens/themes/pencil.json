@@ -3,6 +3,7 @@
   "label": "pencil",
   "description": "Graphite on white and the salmon red of a carpenter's pencil mark, the mark on the workpiece that joinery is named after. Rounded system font where there is one.",
   "font": "ui-rounded, \"SF Pro Rounded\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "corners": "round",
   "colors": {
     "paper": [
       "#ffffff",

@@ -139,19 +139,32 @@ function scheme(accent, dark, overrides) {
 }
 
 /**
- * A full theme from one accent: { name, label, description, font, colors: { token: [light, dark] } }.
- * marker: an own highlighter color (default: a light tint of the accent). font: a font stack.
+ * Corners a theme may choose (#83): one set for the whole theme, so every control, surface and mark keeps the
+ * same relation (marks s, controls m, surfaces l). slight is the default tokens.json carries; round stays for
+ * dots and thin lines in every set. The focus ring follows the corners by itself (outline follows border-radius).
  */
-export function createTheme({ name, label = name, accent, marker, font, description = "" }) {
+export const CORNERS = {
+  sharp: { s: "0px", m: "0px", l: "0px" },
+  slight: { s: "3px", m: "6px", l: "8px" },
+  round: { s: "6px", m: "12px", l: "16px" },
+};
+
+/**
+ * A full theme from one accent: { name, label, description, font, corners, colors: { token: [light, dark] } }.
+ * marker: an own highlighter color (default: a light tint of the accent). font: a font stack. corners: a key
+ * of CORNERS (default: the tokens' own, slight).
+ */
+export function createTheme({ name, label = name, accent, marker, font, corners, description = "" }) {
   if (!NAME_PATTERN.test(name ?? "")) throw new Error(`theme name must be lowercase letters, digits and dashes: ${name}`);
+  if (corners !== undefined && !CORNERS[corners]) throw new Error(`corners must be one of ${Object.keys(CORNERS).join(", ")}`);
   const base = hexToOklch(accent);
   const extra = marker ? { marker } : {};
   const light = scheme(base, false, extra), dark = scheme(base, true, extra);
   const colors = Object.fromEntries(COLOR_NAMES.map(k => [k, [light[k], dark[k]]]));
-  return { name, label, description, ...(font ? { font } : {}), colors };
+  return { name, label, description, ...(font ? { font } : {}), ...(corners ? { corners } : {}), colors };
 }
 
-/** The CSS for one theme: a [data-theme] block with light-dark() pairs, and the font if it has one. */
+/** The CSS for one theme: a [data-theme] block with light-dark() pairs, and the font and corners if it has them. */
 export function themeCss(theme, { selector = `:root[data-theme="${theme.name}"]`, prefix = "jn" } = {}) {
   if (!NAME_PATTERN.test(theme.name)) throw new Error(`bad theme name: ${theme.name}`);
   const safe = v => { if (!/^(#[0-9a-f]{6}([0-9a-f]{2})?|transparent)$/i.test(v)) throw new Error(`not a color: ${v}`); return v; };
@@ -159,6 +172,11 @@ export function themeCss(theme, { selector = `:root[data-theme="${theme.name}"]`
   if (theme.font) {
     if (/[;{}<>\\]/.test(theme.font)) throw new Error("font stack must not contain ; { } < > or \\");
     lines.push(`  --${prefix}-font-sans: ${theme.font};`);
+  }
+  if (theme.corners) {
+    const set = CORNERS[theme.corners];
+    if (!set) throw new Error(`corners must be one of ${Object.keys(CORNERS).join(", ")}`);
+    for (const k of ["s", "m", "l"]) lines.push(`  --${prefix}-radius-${k}: ${set[k]};`);
   }
   return `${selector} {\n${lines.join("\n")}\n}\n`;
 }

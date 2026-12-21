@@ -1,4 +1,6 @@
 export { default as Button } from "./Button.vue";
+export { default as Autocomplete } from "./Autocomplete.vue";
+export { default as Heatmap } from "./Heatmap.vue";
 export { default as HoldButton } from "./HoldButton.vue";
 export { default as Mark } from "./Mark.vue";
 export { default as StatusTag } from "./StatusTag.vue";

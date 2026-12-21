@@ -1,6 +1,7 @@
 {
   "id": "badge",
   "kind": "component",
+  "group": "Feedback",
   "name": "Badge",
   "status": "stable",
   "state": "none",

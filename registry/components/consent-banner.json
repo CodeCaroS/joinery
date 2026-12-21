@@ -1,6 +1,7 @@
 {
   "id": "consent-banner",
   "kind": "component",
+  "group": "Feedback",
   "name": "ConsentBanner",
   "status": "stable",
   "state": "own",

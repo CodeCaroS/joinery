@@ -1,7 +1,7 @@
 // Generates docs/ from the registry, the tokens and the CSS. Never edit docs/ by hand: change
 // registry/*.json, tokens/tokens.json or the CSS and run `npm run docs`.
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
-import { loadRegistry, FRAMEWORKS, CSS_DIR, exists, read_, STATE_MEANING, STATUS_MEANING } from "./registry-lib.mjs";
+import { loadRegistry, FRAMEWORKS, CSS_DIR, exists, read_, STATE_MEANING, STATUS_MEANING, COMPONENT_GROUPS } from "./registry-lib.mjs";
 import { groupDescriptions, loadTokens, loadThemes } from "./tokens-lib.mjs";
 import { designMd } from "./design-md.mjs";
 import { dtcg } from "./dtcg.mjs";
@@ -171,16 +171,20 @@ writeFileSync(new URL("tokens.md", out), header + T.join("\n"));
 // Themes page: every theme with its font and the colors that carry its character.
 const TH = ["# Themes", "", "Generated from `tokens/themes/*.json`. Every theme passes the same contrast checks in light and dark; a theme that fails does not build. Make your own with `npm run theme -- new <name> --accent <#rrggbb>` (see [THEMES.md](../THEMES.md)).", ""];
 for (const th of themes) {
-  TH.push(`## ${th.name}${th === themes[0] ? " (default)" : ""}`, "", th.description, "", `Font: ${th.font ? `\`${th.font}\`` : "the default system stack"}`, "",
+  TH.push(`## ${th.name}${th === themes[0] ? " (default)" : ""}`, "", th.description, "", `Font: ${th.font ? `\`${th.font}\`` : "the default system stack"} · Corners: ${th.corners ?? "slight"}`, "",
     "| Color | Light | Dark |", "|---|---|---|", ...["paper", "ink", "quiet", "accent", "marker", "marker-edge", "error", "ok"].map(k => `| ${k} | \`${th.colors[k][0]}\` | \`${th.colors[k][1]}\` |`), "");
 }
 writeFileSync(new URL("themes.md", out), header + TH.join("\n"));
 
 // Index.
 const I = ["# joinery docs", "", "Browse these docs with live previews at **[codecaros.github.io/joinery](https://codecaros.github.io/joinery/)**.", "", "Generated from the registry. Start with [relations](relations.md) for the map, or pick an element.", ""];
+const row = e => `| ${link(e.id, "root")}${e.status === "planned" ? " (planned)" : ""} | ${e.summary} |`;
 for (const kind of ["foundation", "component", "pattern"]) {
-  I.push(`## ${KIND_LABEL[kind]}s`, "", "| Element | Summary |", "|---|---|",
-    ...elements.filter(e => e.kind === kind).map(e => `| ${link(e.id, "root")}${e.status === "planned" ? " (planned)" : ""} | ${e.summary} |`), "");
+  I.push(`## ${KIND_LABEL[kind]}s`, "");
+  if (kind === "component") {
+    // Components under the group of what they are for (#198).
+    for (const g of COMPONENT_GROUPS) I.push(`### ${g}`, "", "| Element | Summary |", "|---|---|", ...comps.filter(e => e.group === g).map(row), "");
+  } else I.push("| Element | Summary |", "|---|---|", ...elements.filter(e => e.kind === kind).map(row), "");
 }
 I.push("## Status", "", ...Object.entries(STATUS_MEANING).map(([k, v]) => `- **${k}**: ${v}.`), "");
 I.push("## Sources", "", "Kinds: **standard** and **docs** are primary sources; **article** is a practitioner's article or a summary of other sources; **product** is our own shipped work; **lead** is a short video or image that pointed at an idea and was not verified.", "",
@@ -192,8 +196,10 @@ writeFileSync(new URL("README.md", out), header + I.join("\n"));
   const readme = new URL("../README.md", import.meta.url);
   const text = read_("README.md");
   const names = kind => elements.filter(e => e.kind === kind && e.status !== "planned").map(e => e.name);
-  const list = ["foundation", "component", "pattern"].map(kind =>
-    `**${KIND_LABEL[kind]}s (${names(kind).length}):** ${names(kind).join(", ")}.`).join("\n\n");
+  const shown = e => e.status !== "planned";
+  const list = ["foundation", "component", "pattern"].map(kind => kind === "component"
+    ? `**Components (${names(kind).length}):**\n\n${COMPONENT_GROUPS.map(g => `- ${g}: ${comps.filter(e => e.group === g && shown(e)).map(e => e.name).join(", ")}`).join("\n")}`
+    : `**${KIND_LABEL[kind]}s (${names(kind).length}):** ${names(kind).join(", ")}.`).join("\n\n");
   const next = text.replace(/<!-- elements:start -->[\s\S]*?<!-- elements:end -->/,
     `<!-- elements:start -->\n${list}\n\nEach has a page with live previews on [the docs site](https://codecaros.github.io/joinery/).\n<!-- elements:end -->`);
   if (next !== text) writeFileSync(readme, next);
@@ -228,11 +234,11 @@ writeFileSync(new URL("graph.json", out), JSON.stringify(graph, null, 2) + "\n")
 
 // Visual gallery of every example.
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const cards = comps.map(c => `<section class="g-item" id="${c.id}">
-  <h2>${c.name} <a class="g-doc" href="elements/${c.id}.md">docs</a></h2>
+const cards = COMPONENT_GROUPS.flatMap(g => [`<h2 class="g-group">${g}</h2>`, ...comps.filter(c => c.group === g).map(c => `<section class="g-item" id="${c.id}">
+  <h3>${c.name} <a class="g-doc" href="elements/${c.id}.md">docs</a></h3>
   <p class="g-sum">${esc(c.summary)}</p>
   ${c.examples.map(ex => `<figure><div class="g-demo">${c.id === "dialog" ? ex.html.replace("<dialog ", "<dialog open ") : c.parent ? `<${c.parent} class="g-plain">${ex.html}</${c.parent}>` : ex.context ? ex.context.replace("{example}", ex.html) : ex.html}</div><figcaption>${esc(ex.name)}</figcaption></figure>`).join("\n  ")}
-</section>`).join("\n");
+</section>`)]).join("\n");
 const gallery = `<!DOCTYPE html>
 <!-- Generated by scripts/build-docs.mjs. Do not edit. -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -246,7 +252,8 @@ const gallery = `<!DOCTYPE html>
   header .jn-segmented:first-of-type { margin-left: auto; }
   .g-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--jn-space-3); margin-top: var(--jn-space-4); }
   .g-item { border-top: 2px solid var(--jn-color-ink); padding-top: var(--jn-space-2); }
-  .g-item h2 { font-size: var(--jn-text-m); margin: 0; display: flex; gap: var(--jn-space-2); align-items: baseline; }
+  .g-group { grid-column: 1 / -1; margin: var(--jn-space-4) 0 0; font-size: var(--jn-text-l); }
+  .g-item h3 { font-size: var(--jn-text-m); margin: 0; display: flex; gap: var(--jn-space-2); align-items: baseline; }
   .g-doc { font-size: var(--jn-text-s); font-weight: var(--jn-weight-regular); color: var(--jn-color-quiet); }
   .g-sum { margin: var(--jn-space-1) 0 var(--jn-space-3); color: var(--jn-color-quiet); font-size: var(--jn-text-s); }
   figure { margin: 0 0 var(--jn-space-3); }

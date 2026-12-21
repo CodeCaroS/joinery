@@ -1,6 +1,7 @@
 {
   "id": "aspect-ratio",
   "kind": "component",
+  "group": "Layout",
   "name": "AspectRatio",
   "status": "stable",
   "state": "none",

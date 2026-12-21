@@ -1,6 +1,7 @@
 {
   "id": "file-upload",
   "kind": "component",
+  "group": "Forms",
   "name": "FileUpload",
   "status": "stable",
   "state": "controlled",

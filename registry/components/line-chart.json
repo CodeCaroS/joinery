@@ -1,10 +1,11 @@
 {
   "id": "line-chart",
   "kind": "component",
+  "group": "Charts",
   "name": "LineChart",
   "status": "stable",
   "state": "none",
-  "summary": "One line over time, with its range and its first and last label written at the edges, a summary in words, and the values in a table behind \"Show data\".",
+  "summary": "One line over time, with its range and its first and last label written at the edges, a summary in words, and the values in a table behind \"Show data\". Its points can be picked one at a time, with a tooltip that gives the label and the exact value.",
   "whenToUse": "Showing how one measure changed over time: saves per week, minutes watched per day.",
   "whenNotToUse": "Comparing categories (BarChart), two or three numbers (say them in a sentence or StatTiles), or several lines at once (not covered yet: each line would need its own direct label).",
   "css": [
@@ -55,6 +56,22 @@
     {
       "part": "jn-chart__end",
       "role": "The last label."
+    },
+    {
+      "part": "jn-chart__track",
+      "role": "role=slider over the line, one Tab stop: arrow keys, Home and End, pointing or tapping pick a point; aria-valuetext reads its label and value (\"Week 6: 41 saves\")."
+    },
+    {
+      "part": "jn-chart__guide",
+      "role": "<line> in the SVG: a dashed upright line through the picked point."
+    },
+    {
+      "part": "jn-chart__dot",
+      "role": "<line> of length 0 with round caps: the picked point as a dot that stays round."
+    },
+    {
+      "part": "jn-chart__tip",
+      "role": "The tooltip above the plot with the picked point's label and value; aria-hidden, since the slider reads the same."
     },
     {
       "part": "jn-chart__data",
@@ -118,13 +135,16 @@
   ],
   "states": [
     "data hidden",
-    "data shown"
+    "data shown",
+    "point picked"
   ],
   "a11y": [
-    "The picture is aria-hidden; the title, the summary and the table say everything it shows (WCAG 1.1.1, the complex-image approach).",
+    "The drawing is aria-hidden; the title, the summary and the table say everything it shows (WCAG 1.1.1, the complex-image approach).",
+    "The track is a slider (APG): one Tab stop, ArrowLeft and ArrowRight (or Down and Up) move a point, Home and End to the ends, and its value text reads the point's label and value. Escape hides the tooltip.",
+    "The tooltip appears on hover, focus and tap, stays while the pointer is over the line, sits above the plot so it never covers the point (WCAG 1.4.13) and never holds anything the table lacks.",
     "The table is a real table with row and column headers, behind a native <details> that works by keyboard.",
     "One line in the accent, its range written as text: no meaning in color (WCAG 1.4.1), and the line keeps 3:1 against the paper.",
-    "In forced colors the line is drawn in CanvasText."
+    "In forced colors the line and the dot are drawn in CanvasText, the tooltip in system colors."
   ],
   "rules": [
     {
@@ -155,6 +175,13 @@
       "text": "The line keeps its width however the box stretches.",
       "sources": [
         "mdn-vector-effect"
+      ]
+    },
+    {
+      "text": "Exact values on demand: pointing, tapping or the arrow keys show one point's label and value in a tooltip that never covers the line and stays while hovered; the table still holds them all.",
+      "sources": [
+        "wcag-content-on-hover",
+        "apg-slider"
       ]
     }
   ],
@@ -202,17 +229,23 @@
           }
         ]
       },
-      "html": "<figure class=\"jn-chart jn-chart--line\"><figcaption class=\"jn-chart__title\">Videos saved per week</figcaption><p class=\"jn-chart__summary\">Saving doubled over six weeks, from 12 to 26 a week.</p><div class=\"jn-chart__plot\" aria-hidden=\"true\"><span class=\"jn-chart__top\">26 videos</span><svg class=\"jn-chart__svg\" viewBox=\"0 0 100 40\" preserveAspectRatio=\"none\" focusable=\"false\"><polyline class=\"jn-chart__line\" points=\"0,40 20,31.4286 40,34.2857 60,20 80,8.5714 100,0\"></polyline></svg><span class=\"jn-chart__bottom\">12 videos</span><span class=\"jn-chart__start\">1 Nov</span><span class=\"jn-chart__end\">6 Dec</span></div><details class=\"jn-chart__data\"><summary>Show data</summary><table class=\"jn-chart__table\"><thead><tr><th scope=\"col\">Week</th><th scope=\"col\">Saved</th></tr></thead><tbody><tr><th scope=\"row\">1 Nov</th><td>12 videos</td></tr><tr><th scope=\"row\">8 Nov</th><td>15 videos</td></tr><tr><th scope=\"row\">15 Nov</th><td>14 videos</td></tr><tr><th scope=\"row\">22 Nov</th><td>19 videos</td></tr><tr><th scope=\"row\">29 Nov</th><td>23 videos</td></tr><tr><th scope=\"row\">6 Dec</th><td>26 videos</td></tr></tbody></table></details></figure>"
+      "html": "<figure class=\"jn-chart jn-chart--line\"><figcaption class=\"jn-chart__title\">Videos saved per week</figcaption><p class=\"jn-chart__summary\">Saving doubled over six weeks, from 12 to 26 a week.</p><div class=\"jn-chart__plot\"><span class=\"jn-chart__top\" aria-hidden=\"true\">26 videos</span><svg class=\"jn-chart__svg\" viewBox=\"0 0 100 40\" preserveAspectRatio=\"none\" focusable=\"false\" aria-hidden=\"true\"><polyline class=\"jn-chart__line\" points=\"0,40 20,31.4286 40,34.2857 60,20 80,8.5714 100,0\"></polyline><line class=\"jn-chart__guide\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"40\"></line><line class=\"jn-chart__dot\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"0\"></line></svg><span class=\"jn-chart__bottom\" aria-hidden=\"true\">12 videos</span><span class=\"jn-chart__start\" aria-hidden=\"true\">1 Nov</span><span class=\"jn-chart__end\" aria-hidden=\"true\">6 Dec</span><div class=\"jn-chart__track\" role=\"slider\" tabindex=\"0\" aria-label=\"Videos saved per week\" aria-valuemin=\"0\" aria-valuemax=\"5\" aria-valuenow=\"5\" aria-valuetext=\"6 Dec: 26 videos\"></div><span class=\"jn-chart__tip\" aria-hidden=\"true\"></span></div><details class=\"jn-chart__data\"><summary>Show data</summary><table class=\"jn-chart__table\"><thead><tr><th scope=\"col\">Week</th><th scope=\"col\">Saved</th></tr></thead><tbody><tr><th scope=\"row\">1 Nov</th><td>12 videos</td></tr><tr><th scope=\"row\">8 Nov</th><td>15 videos</td></tr><tr><th scope=\"row\">15 Nov</th><td>14 videos</td></tr><tr><th scope=\"row\">22 Nov</th><td>19 videos</td></tr><tr><th scope=\"row\">29 Nov</th><td>23 videos</td></tr><tr><th scope=\"row\">6 Dec</th><td>26 videos</td></tr></tbody></table></details></figure>"
     }
   ],
   "interaction": {
     "default": "the line with its range; \"Show data\" below it, closed",
-    "hover": "n/a: the browser's own open and closed marker and the pointer cursor show it can be pressed",
-    "focus": "the shared focus ring on \"Show data\"",
-    "active": "n/a: details opens at once",
+    "hover": "over the line: the nearest point gets a guide line, a dot and its tooltip (pointer devices only)",
+    "focus": "the shared focus ring on the line's track (the last point shown) and on \"Show data\"",
+    "active": "a tap picks the nearest point and shows its tooltip until a tap elsewhere",
     "disabled": "n/a: the data is always available",
     "loading": "n/a: draw the chart once the data is there, with a Skeleton before",
     "error": "n/a: show a StatusMessage instead of an empty chart",
     "success": "n/a: nothing is submitted"
-  }
+  },
+  "cssVars": [
+    {
+      "name": "chart-x",
+      "description": "Where the picked point is, 0 to 100 along the line; set by chart.js, places the tooltip."
+    }
+  ]
 }

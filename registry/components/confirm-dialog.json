@@ -1,6 +1,7 @@
 {
   "id": "confirm-dialog",
   "kind": "component",
+  "group": "Overlays",
   "name": "ConfirmDialog",
   "status": "stable",
   "state": "controlled",

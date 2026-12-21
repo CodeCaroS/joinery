@@ -78,7 +78,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 ## Accessibility
 
 - Toggle buttons with aria-pressed, as in the APG button pattern.
-- The pressed option is also bold, not only filled.
+- The pressed option is filled: a change of lightness, not only of hue, and a Highlight fill in forced colors. It keeps the regular weight, so the options never change width when the choice moves.
 
 What a screen reader announces for each example: [screen-reader/segmented-control.md](../screen-reader/segmented-control.md).
 
@@ -145,7 +145,7 @@ Feature: SegmentedControl
 - uses foundation [Radius](radius.md) via `--jn-radius-m`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target-min`
 - uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-3`
-- uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`
+- uses foundation [Typography](typography.md) via `--jn-text-s`
 
 ## Anatomy
 
@@ -170,7 +170,6 @@ Feature: SegmentedControl
 | `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
 | `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
 | `--jn-color-on-accent` | plain #ffffff / #121212, blue #ffffff / #ffffff, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
-| `--jn-weight-bold` | `700` |
 | `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #131b2e, pencil #f5f5f6 / #1c1d21 |
 | `--jn-motion-press` | `0.97` |
 

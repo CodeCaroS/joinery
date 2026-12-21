@@ -55,12 +55,12 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 ## States
 
-`static`
+`static`, `pulsing (the first seconds, motion allowed)`
 
 ## Accessibility
 
 - Hidden from screen readers; the loading region says aria-busy=true and the content arrives as itself.
-- No animation, so nothing to switch off under reduced motion.
+- A slow pulse of the blocks' lightness, two rounds of about 3 seconds in all, then still (WCAG 2.2.2 needs no pause button below 5 seconds); none at all under reduced motion.
 
 What a screen reader announces for each example: [screen-reader/skeleton.md](../screen-reader/skeleton.md).
 
@@ -68,7 +68,7 @@ What a screen reader announces for each example: [screen-reader/skeleton.md](../
 
 - Under one second show nothing; up to about ten seconds a skeleton for a whole page; longer, a progress indicator with a value; uploads, downloads and conversions always a progress bar. ([nng-skeleton](#source-nng-skeleton))
 - Mirror the real structure (lines, image block); a frame alone (header and footer only) is not a skeleton. ([nng-skeleton](#source-nng-skeleton))
-- Static, not shimmering: animation can distract and cause accessibility problems. ([nng-skeleton](#source-nng-skeleton))
+- A slow pulse in place, no shimmer sweeping across: it shows that something is coming without pulling the eye. It stops after about 3 seconds, well within 5, so nothing moves for long, and never runs under reduced motion. ([nng-skeleton](#source-nng-skeleton), [wcag-pause-stop-hide](#source-wcag-pause-stop-hide))
 - Only for the first load: on reload keep the last content and show the line (Instant feedback). A skeleton does not replace making it faster. ([lead-raycast](#source-lead-raycast), [nng-skeleton](#source-nng-skeleton))
 
 ## Behavior
@@ -94,6 +94,7 @@ Feature: Skeleton
 - implements [Instant feedback](instant-feedback.md)
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-soft`
+- uses foundation [Motion](motion.md) via `--jn-motion-loop`, `--jn-motion-slow`, `--jn-motion-ease`
 - uses foundation [Radius](radius.md) via `--jn-radius-l`, `--jn-radius-s`
 - uses foundation [Space](space.md) via `--jn-space-2`
 
@@ -113,8 +114,13 @@ Feature: Skeleton
 | `--jn-radius-l` | `8px` |
 | `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #131b2e, pencil #f5f5f6 / #1c1d21 |
 | `--jn-radius-s` | `3px` |
+| `--jn-motion-loop` | `1200ms` |
+| `--jn-motion-slow` | `400ms` |
+| `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
+| `--jn-opacity-disabled` | `0.45` |
 
 ## Sources
 
 - <a id="source-nng-skeleton"></a>**nng-skeleton** (docs): [Nielsen Norman Group: Skeleton Screens 101 (progress bars for uploads and long waits)](https://www.nngroup.com/articles/skeleton-screens/)
+- <a id="source-wcag-pause-stop-hide"></a>**wcag-pause-stop-hide** (standard): [WCAG 2.2, 2.2.2 Pause, Stop, Hide (A)](https://www.w3.org/TR/WCAG22/#pause-stop-hide)
 - <a id="source-lead-raycast"></a>**lead-raycast** (lead): [Video: why Raycast feels instant (stale results first, a thin line instead of a spinner, blur instead of darken)](https://vm.tiktok.com/YG7nRhjbn/)

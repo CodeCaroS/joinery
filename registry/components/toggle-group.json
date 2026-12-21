@@ -1,6 +1,7 @@
 {
   "id": "toggle-group",
   "kind": "component",
+  "group": "Choosing",
   "name": "ToggleGroup",
   "status": "stable",
   "state": "controlled",

@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.48.0
+
+Heatmap with presets and a free matrix, Autocomplete, a pulsing Skeleton, tooltips in the line chart, components grouped in the docs, theme corners and a calmer ErrorSummary (closes #83, #197, #198, #200, #201, #202, #203, #204, #205, #206, #207, #208).
+
+Breaking, and how to move:
+
+- YearHeatmap is deprecated and stays until 0.49: use `<Heatmap preset="year" current={today}>` (Jinja: `Heatmap(label, preset="year", current=today, year=...)`). YearHeatmap still works and draws that Heatmap. Its markup changed with it: cells carry `data-key` instead of `data-date`, the header cells are `.jn-heatmap__column` (was `__month`) and the row labels `.jn-heatmap__row` (was `__weekday`), and the caption text sits in `span.jn-heatmap__title`. Selectors and tests that read these move to the new names.
+- `css/components/year-heatmap.css` is now `css/components/heatmap.css`; import that file instead (`joinery.css` already does).
+- enhance.js: `joinery:select` on a heatmap gets the cell's key (for the year and month presets still the day as `YYYY-MM-DD`).
+- LineChart: the plot is no longer `aria-hidden` as a whole; it holds a slider (`.jn-chart__track`, role slider) that reads each point, plus a guide line, a dot and a tooltip. CSS that hid or targeted the plot's children checks the new parts.
+- Tabs and SegmentedControl: the selected option is no longer bold (the width no longer jumps); the bar and the surface show it.
+- ErrorSummary: a soft surface with an error bar at the start edge and an error icon, text in ink. Screenshots of it change.
+- Themes: `contrast` has sharp corners and `pencil` round ones (`corners` in a theme: `sharp`, `slight`, `round`). Screenshots of those themes change.
+- Kbd and the CommandMenu footer write ↩ with a text-style selector (U+FE0E), so it is not drawn as an emoji on an iPhone; tests that compare the text add it.
+- Registry: every component needs a `group` (Actions, Forms, Choosing, Navigation, Feedback, Overlays, Content and data, Charts, Layout); check-registry fails without one.
+
+- Heatmap: a table of cells whose level is a dot that grows with it. Presets lay out time: `year` (weekdays × weeks), `month` (a calendar page), `week` (days × hours), `day` (hours × quarter hours) and `years` (years × months), counting leap years and month lengths in UTC; without a preset, rows and columns are free labels and keys are `row/column`. One Tab stop, arrow keys by date or by cell; Home, End, PageUp and PageDown stop at the nearest shown day; a focused cell is never hidden under the sticky row labels. `--jn-heatmap-ground` sets the surface behind the labels inside a Card or Dialog.
+- Autocomplete: a text field with suggestions that keeps any text typed (places, earlier searches). The typed part of each suggestion is quieter, so what it adds stands out; accents are ignored when filtering and marking. While nothing matches, the list is hidden and not expanded, and Escape clears at once.
+- Skeleton: the blocks pulse twice (about 3 seconds), then stay still; nothing moves under reduced motion.
+- LineChart: hover, tap or arrow keys show the exact value and label of each point in a tooltip; Escape hides it.
+- Docs: components are grouped in the site menu, the docs index, the README and the gallery. Skip link, empty StatusMessage and closed Toast examples have a button that shows them.
+- Table: the sort arrow is no longer an emoji on an iPhone.
+- TextField: date and time fields no longer overflow on an iPhone; a read-only field shows as a value on the soft surface, without the field's edge (an error keeps its red edge).
+- `highlightMatches(container, query, { fold: true })` ignores accents as well as case.
+- Development: the screen-reader tests' `plist` dependency is lifted to 5.2 through an npm override (advisory GHSA-rwwr-mcmf-whxp, published today); nothing shipped uses it.
+
 ## 0.47.0
 
 Accordion, pictures in fixed ratios, ratings, a tree, two panes to resize, a chat, and today's ring in the Calendar (closes #179, #180, #181, #182, #183, #184, #187, #188, #189, #190, #191, #192, #193, #194, #195, #196, #199).

@@ -1,6 +1,7 @@
 {
   "id": "list-summary",
   "kind": "component",
+  "group": "Content and data",
   "name": "ListSummary",
   "status": "stable",
   "state": "none",

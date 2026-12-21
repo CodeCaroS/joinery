@@ -1,6 +1,7 @@
 {
   "id": "separator",
   "kind": "component",
+  "group": "Layout",
   "name": "Separator",
   "status": "stable",
   "state": "none",
@@ -84,7 +85,8 @@
       "name": "Between two groups",
       "shows": "A thin decorative line between two groups, ignored by screen readers.",
       "props": {},
-      "html": "<div class=\"jn-separator\" role=\"none\"></div>"
+      "html": "<div class=\"jn-separator\" role=\"none\"></div>",
+      "context": "<p>Notifications by e-mail</p>{example}<p>Notifications on this device</p>"
     },
     {
       "name": "Upright, between controls",
@@ -93,7 +95,8 @@
         "decorative": false,
         "vertical": true
       },
-      "html": "<div class=\"jn-separator jn-separator--vertical\" role=\"separator\" aria-orientation=\"vertical\"></div>"
+      "html": "<div class=\"jn-separator jn-separator--vertical\" role=\"separator\" aria-orientation=\"vertical\"></div>",
+      "context": "<div class=\"pv-row\"><button type=\"button\" class=\"jn-button jn-button--secondary\"><span class=\"jn-button__label\">Bold</span></button><button type=\"button\" class=\"jn-button jn-button--secondary\"><span class=\"jn-button__label\">Italic</span></button>{example}<button type=\"button\" class=\"jn-button jn-button--secondary\"><span class=\"jn-button__label\">Link</span></button></div>"
     }
   ]
 }

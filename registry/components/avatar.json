@@ -1,6 +1,7 @@
 {
   "id": "avatar",
   "kind": "component",
+  "group": "Content and data",
   "name": "Avatar",
   "status": "stable",
   "state": "own",

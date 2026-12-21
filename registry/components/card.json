@@ -1,6 +1,7 @@
 {
   "id": "card",
   "kind": "component",
+  "group": "Content and data",
   "name": "Card",
   "status": "stable",
   "state": "none",

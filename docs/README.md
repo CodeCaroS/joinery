@@ -30,84 +30,128 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 
 ## Components
 
+### Actions
+
 | Element | Summary |
 |---|---|
-| [Accordion](elements/accordion.md) | A stack of Disclosures with one shared line between them; several can be open at once, or only one when it has a name. |
-| [ActiveFilters](elements/active-filters.md) | What narrows the list right now: one input chip per filter with its own remove button, and "Clear filters". |
-| [ActivityIndicator](elements/activity-indicator.md) | A small glyph for waiting, running, done or failed, each with its own shape and a name. |
-| [AppBar](elements/app-bar.md) | The page header: a skip link, the name linking home, the main navigation with the current page marked, and room for tools such as the ThemeSwitch. |
-| [AspectRatio](elements/aspect-ratio.md) | A box that keeps one ratio, such as 16:9, while its width changes; the picture or video inside fills it and is cropped, never stretched. |
-| [AvatarGroup](elements/avatar-group.md) | The first few people of a list as avatars, then +n for the rest. |
-| [Avatar](elements/avatar.md) | A person's picture, or their initials when there is no picture or it fails to load. |
-| [Badge](elements/badge.md) | A count or a dot inside another element, e.g. unread messages on a navigation item. The number is capped on screen; the full count is read as part of the element's name. |
-| [BarChart](elements/bar-chart.md) | Horizontal bars from zero, with the label and the value written beside each bar, so the chart reads as a list without the picture. |
-| [BottomBar](elements/bottom-bar.md) | Three to five top-level destinations in a bar at the bottom of compact windows, each with a visible label. |
-| [BottomSheet](elements/bottom-sheet.md) | A modal Dialog anchored to the bottom edge, for short tasks on phones. Slides up, can be swiped down, always has a close button. |
-| [Breadcrumbs](elements/breadcrumbs.md) | The path from home to the current page in the hierarchy, as a line of links ending in the current page as text. |
 | [Button](elements/button.md) | Starts an action. Four variants: primary, secondary, quiet and danger. |
-| [Calendar](elements/calendar.md) | One month of days to choose one: the chosen day filled, today ringed, days that carry something with a dot, days that can't be chosen faded and struck through. |
-| [Card](elements/card.md) | One item of a collection with its picture, title, meta line and a few actions. The title is the link and covers the card; actions stay usable above it. |
-| [ChatComposer](elements/chat-composer.md) | The field to write the next message and its send button; with a keyboard Enter sends and Shift+Enter adds a line, and the field grows with the text where the browser can. |
-| [ChatLog](elements/chat-log.md) | The messages of a conversation, oldest first, in a log region; own messages at the end side on the soft surface, every message named by its author. |
-| [Checkbox](elements/checkbox.md) | A native checkbox with its label beside it, for choices sent with a form and for consent. |
-| [CodeBlock](elements/code-block.md) | Shown code with its name and a copy button in a bar on top, as one box: highlighted by language, line by line with optional line numbers, always the full width, scrolling inside the box. |
-| [Combobox](elements/combobox.md) | A text field that filters a list of options as you type (APG combobox with a listbox popup). One choice or several as chips, a status line with the number of results, and options the app loads itself. |
 | [CommandMenu](elements/command-menu.md) | A searchable list of commands in a modal: type to filter, arrows to move, Enter to run. Each entry shows its shortcut. |
-| [ConfirmDialog](elements/confirm-dialog.md) | A Dialog that asks before a rare, serious action: it names the consequence, and both buttons name an outcome. |
-| [ConsentBanner](elements/consent-banner.md) | Asks before anything that tracks or stores on the device runs. Reject all and Accept all are equal buttons side by side; Choose shows one unchecked box per purpose. |
 | [CopyButton](elements/copy-button.md) | A Button that puts a value on the clipboard and says so beside it, shown and announced; if the browser refuses, it says how to copy by hand. |
-| [Dialog](elements/dialog.md) | A modal on native <dialog>. The page behind is blurred, not darkened. |
-| [Disclosure](elements/disclosure.md) | Native details and summary: a heading that opens the content below it. |
-| [Drawer](elements/drawer.md) | A modal navigation drawer on <dialog>, sliding in from the inline start edge. A click beside it, Escape or its close button closes it. |
-| [EmptyState](elements/empty-state.md) | What stands in an empty place: what is missing, why, and one way to fill it. |
+| [HoldButton](elements/hold-button.md) | A danger button that only fires after being held. The fill shows how long is left; letting go early cancels. |
+| [LoadMore](elements/load-more.md) | How many items are shown, and a button for the next batch. Works with or without a known total. |
+| [Menu](elements/menu.md) | A button that opens a list of actions (APG menu button) with groups, separators, shortcuts and destructive items; the same list as a context menu on a right click or a long press. |
+
+### Forms
+
+| Element | Summary |
+|---|---|
+| [Autocomplete](elements/autocomplete.md) | A text field that suggests completions while people type, and lets them keep their own text: places, earlier searches, tags. The typed part of each suggestion is quieter, so what it adds stands out. |
+| [Calendar](elements/calendar.md) | One month of days to choose one: the chosen day filled, today ringed, days that carry something with a dot, days that can't be chosen faded and struck through. |
+| [ChatComposer](elements/chat-composer.md) | The field to write the next message and its send button; with a keyboard Enter sends and Shift+Enter adds a line, and the field grows with the text where the browser can. |
+| [Checkbox](elements/checkbox.md) | A native checkbox with its label beside it, for choices sent with a form and for consent. |
+| [Combobox](elements/combobox.md) | A text field that filters a list of options as you type (APG combobox with a listbox popup). One choice or several as chips, a status line with the number of results, and options the app loads itself. |
 | [ErrorSummary](elements/error-summary.md) | After a failed submit, every problem of the form as a link to its field, at the top of the page. It takes focus when it appears. |
 | [FileUpload](elements/file-upload.md) | A drop zone that is also the file button, and one row per file with its own state, progress and error. |
-| [FilterBar](elements/filter-bar.md) | Search, filters and sort above a list, with one politely announced line for the result count. Optionally sticky. |
-| [FilterChips](elements/filter-chips.md) | Toggle buttons that narrow a list, one per option, with an optional count. Square-cornered, and a pressed chip carries a check mark. |
-| [HoldButton](elements/hold-button.md) | A danger button that only fires after being held. The fill shows how long is left; letting go early cancels. |
-| [Icon](elements/icon.md) | One of 38 recommended icons (Solar, Linear style), drawn with the text color, sized in em and stroked like the text beside it. Decoration next to words, a named image when it stands alone. |
-| [ImageGrid](elements/image-grid.md) | Pictures in even rows, all cropped to one ratio, with an optional caption under each; as many columns as fit. |
-| [Kbd](elements/kbd.md) | A keyboard shortcut in running text, each key a compact keycap with the platform's sign (⌘ K on a Mac, Ctrl Shift K elsewhere), read out in words. |
-| [LineChart](elements/line-chart.md) | One line over time, with its range and its first and last label written at the edges, a summary in words, and the values in a table behind "Show data". |
-| [ListGroup](elements/list-group.md) | A heading with the number of items, the rows under it, and a link to all of them when only some are shown. |
-| [ListRow](elements/list-row.md) | One item of a queue-like list: its state as a word, the title, where it comes from, progress while it runs, an error and a hint, and its actions. |
-| [ListSummary](elements/list-summary.md) | One line of counts for a whole list, with an optional note such as the time left. |
-| [LoadMore](elements/load-more.md) | How many items are shown, and a button for the next batch. Works with or without a known total. |
-| [Mark](elements/mark.md) | The highlighter. Marks the one thing on a screen a reader must not miss. |
-| [Menu](elements/menu.md) | A button that opens a list of actions (APG menu button) with groups, separators, shortcuts and destructive items; the same list as a context menu on a right click or a long press. |
-| [NavRail](elements/nav-rail.md) | A narrow vertical column of three to seven top-level destinations, each with a visible label. |
 | [NumberField](elements/number-field.md) | A labelled number input between − and + buttons, with min, max, step and an optional unit in the frame. |
-| [Pagination](elements/pagination.md) | Previous, numbered pages with gaps, next. Links when pages have URLs, buttons otherwise. |
 | [PasswordField](elements/password-field.md) | A labelled password input with a Show / Hide button that reveals the password as plain text and back. |
-| [Popover](elements/popover.md) | A button and a non-modal layer on the native Popover API. The page stays usable; Escape or a click beside it closes it. |
-| [ProgressLine](elements/progress-line.md) | A thin bar for progress. With a value it fills; without one it runs. |
 | [RadioGroup](elements/radio-group.md) | A fieldset with a legend and native radio buttons: one choice out of a few, sent with a form. |
 | [RangeSlider](elements/range-slider.md) | Pick a rough value or a from-to range on one track: native range inputs, two thumbs that cannot pass each other, the values written out below. |
 | [Rating](elements/rating.md) | Stars to give a rating, as a group of radios with a number under each star, or a row of stars that shows one and is read as "4 of 5". |
-| [SegmentedControl](elements/segmented-control.md) | Two to five mutually exclusive options, all visible, one pressed. |
 | [Select](elements/select.md) | A native <select> with a visible label, hint and error, in the TextField frame. |
-| [Separator](elements/separator.md) | A thin line between groups: decorative by default, a real separator when it divides groups that belong together, as in a toolbar or menu. |
-| [Skeleton](elements/skeleton.md) | Static grey blocks in the shape of the content to come, for the first load of a page or list whose layout is known. |
+| [TextField](elements/text-field.md) | A labelled input or textarea with an optional hint and error below. |
+| [ToggleSwitch](elements/toggle-switch.md) | An on/off switch for a setting that applies at once. The label says what is on. |
+
+### Choosing
+
+| Element | Summary |
+|---|---|
+| [ActiveFilters](elements/active-filters.md) | What narrows the list right now: one input chip per filter with its own remove button, and "Clear filters". |
+| [FilterBar](elements/filter-bar.md) | Search, filters and sort above a list, with one politely announced line for the result count. Optionally sticky. |
+| [FilterChips](elements/filter-chips.md) | Toggle buttons that narrow a list, one per option, with an optional count. Square-cornered, and a pressed chip carries a check mark. |
+| [SegmentedControl](elements/segmented-control.md) | Two to five mutually exclusive options, all visible, one pressed. |
+| [ThemeSwitch](elements/theme-switch.md) | Light, dark or the system's setting, and the theme: applied to the page at once and remembered. |
+| [ToggleGroup](elements/toggle-group.md) | A toolbar of toggle buttons that are each on or off, like Bold, Italic and Underline. One Tab stop; the arrow keys move between the buttons. |
+
+### Navigation
+
+| Element | Summary |
+|---|---|
+| [AppBar](elements/app-bar.md) | The page header: a skip link, the name linking home, the main navigation with the current page marked, and room for tools such as the ThemeSwitch. |
+| [BottomBar](elements/bottom-bar.md) | Three to five top-level destinations in a bar at the bottom of compact windows, each with a visible label. |
+| [Breadcrumbs](elements/breadcrumbs.md) | The path from home to the current page in the hierarchy, as a line of links ending in the current page as text. |
+| [NavRail](elements/nav-rail.md) | A narrow vertical column of three to seven top-level destinations, each with a visible label. |
+| [Pagination](elements/pagination.md) | Previous, numbered pages with gaps, next. Links when pages have URLs, buttons otherwise. |
 | [SkipLink](elements/skip-link.md) | The first link on a page: hidden until a keyboard reaches it, then it jumps past the header to the main content. |
-| [Sparkline](elements/sparkline.md) | A word-sized line beside a number that shows the trend and nothing else; its label says the trend in words. |
-| [SplitPanels](elements/split-panels.md) | Two panes side by side with a separator people move with the pointer or the arrow keys; below 40rem they stack. |
-| [StatTile](elements/stat-tile.md) | One number with its label and a comparison, without a box around it. Only the outlier is flagged. |
+| [Stepper](elements/stepper.md) | The steps of a wizard and where you are: a count line in words, then the steps in order, done ones checked, the current one marked. |
+| [Tabs](elements/tabs.md) | Panels of one page under a row of tabs; one panel is shown, the others wait in place. |
+| [TreeView](elements/tree-view.md) | Nested items that open and close, one of them selected, such as folders; one Tab stop and the arrow keys of a file tree. |
+
+### Feedback
+
+| Element | Summary |
+|---|---|
+| [ActivityIndicator](elements/activity-indicator.md) | A small glyph for waiting, running, done or failed, each with its own shape and a name. |
+| [Badge](elements/badge.md) | A count or a dot inside another element, e.g. unread messages on a navigation item. The number is capped on screen; the full count is read as part of the element's name. |
+| [ConsentBanner](elements/consent-banner.md) | Asks before anything that tracks or stores on the device runs. Reject all and Accept all are equal buttons side by side; Choose shows one unchecked box per purpose. |
+| [EmptyState](elements/empty-state.md) | What stands in an empty place: what is missing, why, and one way to fill it. |
+| [ProgressLine](elements/progress-line.md) | A thin bar for progress. With a value it fills; without one it runs. |
+| [Skeleton](elements/skeleton.md) | Static grey blocks in the shape of the content to come, for the first load of a page or list whose layout is known. |
 | [StatusMessage](elements/status-message.md) | A line next to what it is about, announced when its text changes: a result, or an error that needs action. |
 | [StatusTag](elements/status-tag.md) | A short state word in a thin frame: queued, running, failed, done. |
-| [Stepper](elements/stepper.md) | The steps of a wizard and where you are: a count line in words, then the steps in order, done ones checked, the current one marked. |
-| [Table](elements/table.md) | A real table for data people compare across rows: caption, header cells with scope, numbers right-aligned in tabular figures, optional sorting from the header, and a scrolling region on narrow screens. |
-| [Tabs](elements/tabs.md) | Panels of one page under a row of tabs; one panel is shown, the others wait in place. |
-| [TextField](elements/text-field.md) | A labelled input or textarea with an optional hint and error below. |
-| [ThemeSwitch](elements/theme-switch.md) | Light, dark or the system's setting, and the theme: applied to the page at once and remembered. |
-| [Timeline](elements/timeline.md) | Parallel lanes on one time axis, for example what a video says and what it only shows. Every event is a button that jumps to its start; overlapping events stack. |
 | [ToastStack](elements/toast-stack.md) | Several short confirmations at once: at most three shown, the rest waiting, each with its own countdown. |
 | [Toast](elements/toast.md) | A short confirmation that needs no answer ("Copied", "Saved"): the UndoToast's box without Undo. |
-| [ToggleGroup](elements/toggle-group.md) | A toolbar of toggle buttons that are each on or off, like Bold, Italic and Underline. One Tab stop; the arrow keys move between the buttons. |
-| [ToggleSwitch](elements/toggle-switch.md) | An on/off switch for a setting that applies at once. The label says what is on. |
-| [Tooltip](elements/tooltip.md) | A short label above its trigger, with the shortcut if there is one. The first waits, the following ones come at once. |
-| [TreeView](elements/tree-view.md) | Nested items that open and close, one of them selected, such as folders; one Tab stop and the arrow keys of a file tree. |
 | [UndoToast](elements/undo-toast.md) | A short message that an action has happened, with an Undo button for a few seconds. The action is already done; Undo takes it back. |
-| [YearHeatmap](elements/year-heatmap.md) | A whole year of days, a week per column, for habits and streaks. Each day shows its level as a dot that grows with it and is a button named with the date and the level. |
+
+### Overlays
+
+| Element | Summary |
+|---|---|
+| [BottomSheet](elements/bottom-sheet.md) | A modal Dialog anchored to the bottom edge, for short tasks on phones. Slides up, can be swiped down, always has a close button. |
+| [ConfirmDialog](elements/confirm-dialog.md) | A Dialog that asks before a rare, serious action: it names the consequence, and both buttons name an outcome. |
+| [Dialog](elements/dialog.md) | A modal on native <dialog>. The page behind is blurred, not darkened. |
+| [Drawer](elements/drawer.md) | A modal navigation drawer on <dialog>, sliding in from the inline start edge. A click beside it, Escape or its close button closes it. |
+| [Popover](elements/popover.md) | A button and a non-modal layer on the native Popover API. The page stays usable; Escape or a click beside it closes it. |
+| [Tooltip](elements/tooltip.md) | A short label above its trigger, with the shortcut if there is one. The first waits, the following ones come at once. |
+
+### Content and data
+
+| Element | Summary |
+|---|---|
+| [Accordion](elements/accordion.md) | A stack of Disclosures with one shared line between them; several can be open at once, or only one when it has a name. |
+| [AvatarGroup](elements/avatar-group.md) | The first few people of a list as avatars, then +n for the rest. |
+| [Avatar](elements/avatar.md) | A person's picture, or their initials when there is no picture or it fails to load. |
+| [Card](elements/card.md) | One item of a collection with its picture, title, meta line and a few actions. The title is the link and covers the card; actions stay usable above it. |
+| [ChatLog](elements/chat-log.md) | The messages of a conversation, oldest first, in a log region; own messages at the end side on the soft surface, every message named by its author. |
+| [CodeBlock](elements/code-block.md) | Shown code with its name and a copy button in a bar on top, as one box: highlighted by language, line by line with optional line numbers, always the full width, scrolling inside the box. |
+| [Disclosure](elements/disclosure.md) | Native details and summary: a heading that opens the content below it. |
+| [Icon](elements/icon.md) | One of 38 recommended icons (Solar, Linear style), drawn with the text color, sized in em and stroked like the text beside it. Decoration next to words, a named image when it stands alone. |
+| [ImageGrid](elements/image-grid.md) | Pictures in even rows, all cropped to one ratio, with an optional caption under each; as many columns as fit. |
+| [Kbd](elements/kbd.md) | A keyboard shortcut in running text, each key a compact keycap with the platform's sign (⌘ K on a Mac, Ctrl Shift K elsewhere), read out in words. |
+| [ListGroup](elements/list-group.md) | A heading with the number of items, the rows under it, and a link to all of them when only some are shown. |
+| [ListRow](elements/list-row.md) | One item of a queue-like list: its state as a word, the title, where it comes from, progress while it runs, an error and a hint, and its actions. |
+| [ListSummary](elements/list-summary.md) | One line of counts for a whole list, with an optional note such as the time left. |
+| [Mark](elements/mark.md) | The highlighter. Marks the one thing on a screen a reader must not miss. |
+| [StatTile](elements/stat-tile.md) | One number with its label and a comparison, without a box around it. Only the outlier is flagged. |
+| [Table](elements/table.md) | A real table for data people compare across rows: caption, header cells with scope, numbers right-aligned in tabular figures, optional sorting from the header, and a scrolling region on narrow screens. |
+| [Timeline](elements/timeline.md) | Parallel lanes on one time axis, for example what a video says and what it only shows. Every event is a button that jumps to its start; overlapping events stack. |
+
+### Charts
+
+| Element | Summary |
+|---|---|
+| [BarChart](elements/bar-chart.md) | Horizontal bars from zero, with the label and the value written beside each bar, so the chart reads as a list without the picture. |
+| [Heatmap](elements/heatmap.md) | A table of cells whose level shows as a dot that grows with it: free rows and columns, or a preset that lays out time (a year, a month, a week of hours, a day, several years). Each cell is a button named with its row, column and level. |
+| [LineChart](elements/line-chart.md) | One line over time, with its range and its first and last label written at the edges, a summary in words, and the values in a table behind "Show data". Its points can be picked one at a time, with a tooltip that gives the label and the exact value. |
+| [Sparkline](elements/sparkline.md) | A word-sized line beside a number that shows the trend and nothing else; its label says the trend in words. |
+| [YearHeatmap](elements/year-heatmap.md) | Deprecated: use Heatmap with preset "year" and current. YearHeatmap draws that same Heatmap, with today as its current day, and stays until 0.49. |
+
+### Layout
+
+| Element | Summary |
+|---|---|
+| [AspectRatio](elements/aspect-ratio.md) | A box that keeps one ratio, such as 16:9, while its width changes; the picture or video inside fills it and is cropped, never stretched. |
+| [Separator](elements/separator.md) | A thin line between groups: decorative by default, a real separator when it divides groups that belong together, as in a toolbar or menu. |
+| [SplitPanels](elements/split-panels.md) | Two panes side by side with a separator people move with the pointer or the arrow keys; below 40rem they stack. |
 
 ## Patterns
 
@@ -408,3 +452,4 @@ Kinds: **standard** and **docs** are primary sources; **article** is a practitio
 | mdn-aspect-ratio | docs | [MDN: aspect-ratio](https://developer.mozilla.org/en-US/docs/Web/CSS/aspect-ratio) |
 | mdn-img-loading | docs | [MDN: img, the loading attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img#loading) |
 | mdn-field-sizing | docs | [MDN: field-sizing](https://developer.mozilla.org/en-US/docs/Web/CSS/field-sizing) |
+| nng-search-suggestions | docs | [Nielsen Norman Group: Site Search Suggestions (mark what differs from the typed text, let people keep their own query)](https://www.nngroup.com/articles/site-search-suggestions/) |

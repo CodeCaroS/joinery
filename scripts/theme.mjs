@@ -1,6 +1,6 @@
 // Custom themes from one accent color.
 //
-//   npm run theme -- new <name> --accent "#e63946" [--marker "#ffd6a8"] [--font "Inter, system-ui, sans-serif"]
+//   npm run theme -- new <name> --accent "#e63946" [--marker "#ffd6a8"] [--font "Inter, system-ui, sans-serif"] [--corners sharp|slight|round]
 //                   [--label <text>] [--description <text>] [--force]
 //     writes tokens/themes/<name>.json; `npm run build` then adds it to tokens.css, the ThemeSwitch and the docs.
 //   npm run theme -- css <name>                      prints the CSS block of a theme in tokens/themes/
@@ -13,12 +13,12 @@ import { loadThemes } from "./tokens-lib.mjs";
 
 const { positionals, values } = parseArgs({
   allowPositionals: true,
-  options: { accent: { type: "string" }, marker: { type: "string" }, font: { type: "string" }, label: { type: "string" },
+  options: { accent: { type: "string" }, marker: { type: "string" }, font: { type: "string" }, corners: { type: "string" }, label: { type: "string" },
     description: { type: "string" }, force: { type: "boolean" } },
 });
 const [command, name] = positionals;
 const fail = message => { console.error(`theme: ${message}`); process.exit(1); };
-const make = n => createTheme({ name: n, accent: values.accent, marker: values.marker, font: values.font, label: values.label,
+const make = n => createTheme({ name: n, accent: values.accent, marker: values.marker, font: values.font, corners: values.corners, label: values.label,
   description: values.description ?? `Made with npm run theme from the accent ${values.accent}.` });
 
 if (command === "new") {

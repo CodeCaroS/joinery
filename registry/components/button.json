@@ -1,6 +1,7 @@
 {
   "id": "button",
   "kind": "component",
+  "group": "Actions",
   "name": "Button",
   "status": "stable",
   "state": "none",
