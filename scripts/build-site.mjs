@@ -246,6 +246,7 @@ ${S.map(([id, h, html]) => `<section aria-labelledby="${id}"><h2 id="${id}">${es
     // Example pictures point at an app's own files. /photos/<name>.svg are the docs' sample pictures
     // (scripts/site/samples); any other picture gets a plain stand-in of the same shape.
     html = html.replace(/(<img\b[^>]*?\ssrc=")\/photos\/([\w-]+\.svg)"/g, "$1../assets/samples/$2\"");
+    html = html.replace(/(<link\b[^>]*?\shref=")\/photos\/([\w-]+\.svg)"/g, "$1../assets/samples/$2\""); // React's image preload
     html = html.replace(/(<img\b[^>]*?\ssrc=")(?!data:|\.\.\/assets\/samples\/)[^"]*"/g, `$1${PLACEHOLDER}"`);
     writeFileSync(new URL(`examples/${el.id}-${i + 1}.html`, out), `${head({ title: `${el.name}: ${ex.name} · joinery preview`, depth: 1, extra: '<link rel="stylesheet" href="../assets/preview.css">' })}
 <script type="module" src="../assets/joinery/behaviors/auto.js"></script>
