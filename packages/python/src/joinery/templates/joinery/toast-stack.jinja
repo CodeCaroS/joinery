@@ -1,0 +1,8 @@
+{#- Toast stack: several short confirmations at once. toasts is a list of {id, message}, oldest first; the first
+    max (3) show, the rest wait hidden. behaviors/enhance.js runs a countdown per shown toast, removes it when
+    the time is up, shows the next waiting one and sends joinery:expire with its id. Never for errors. -#}
+{%- macro ToastStack(toasts=[], max=3, duration=4000, class_=none) -%}
+<div{{ jn_attrs(kwargs, {"class": jn_cx("jn-toast", "jn-toast--plain", "jn-toasts", class_), "role": "status", "data-duration": duration, "data-max": max}) }}>
+{%- for t in toasts %}<div{{ jn_attrs({"class": "jn-toast__box", "data-id": t.id, "hidden": loop.index0 >= max}) }}><p class="jn-toast__message">{{ t.message }}</p></div>{% endfor -%}
+</div>
+{%- endmacro %}

@@ -113,6 +113,7 @@ Feature: Toast
 ## Relations
 
 - is an alternative to [StatusMessage](status-message.md): StatusMessage stays next to its cause; Toast is a passing note.
+- is an alternative to [ToastStack](toast-stack.md): Toast for a single confirmation.
 - is an alternative to [UndoToast](undo-toast.md): UndoToast when the action can be taken back; Toast when there is nothing to undo.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-paper`

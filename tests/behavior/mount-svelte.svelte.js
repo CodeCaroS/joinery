@@ -2,7 +2,7 @@
 // (value, open) and the test's changes both flow through it.
 import { createRawSnippet, mount, unmount, flushSync } from "svelte";
 import * as Svelte from "@codecaros/joinery-svelte";
-import { decisions, childHtml } from "./mount.js";
+import { decisions, childHtml, ended } from "./mount.js";
 
 export function mountSvelte(name, { props, text, child }, record, target) {
   const state = $state({ ...props });
@@ -11,7 +11,7 @@ export function mountSvelte(name, { props, text, child }, record, target) {
     onconfirm: () => { if ("open" in state) state.open = false; record("confirm"); },
     onchange: value => record("change", value),
     onclose: () => { state.open = false; record("close"); },
-    ...Object.fromEntries(Object.entries(decisions(record, () => { state.open = false; })).map(([k, v]) => [k.toLowerCase(), v])),
+    ...Object.fromEntries(Object.entries(decisions(record, id => { Object.assign(state, ended(state, id)); })).map(([k, v]) => [k.toLowerCase(), v])),
   };
   const all = new Proxy(state, {
     get: (t, k) => (k === "children" && child ? createRawSnippet(() => ({ render: () => childHtml(child) }))

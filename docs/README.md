@@ -84,6 +84,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [TextField](elements/text-field.md) | A labelled input or textarea with an optional hint and error below. |
 | [ThemeSwitch](elements/theme-switch.md) | Light, dark or the system's setting, and the theme: applied to the page at once and remembered. |
 | [Timeline](elements/timeline.md) | Parallel lanes on one time axis, for example what a video says and what it only shows. Every event is a button that jumps to its start; overlapping events stack. |
+| [ToastStack](elements/toast-stack.md) | Several short confirmations at once: at most three shown, the rest waiting, each with its own countdown. |
 | [Toast](elements/toast.md) | A short confirmation that needs no answer ("Copied", "Saved"): the UndoToast's box without Undo. |
 | [ToggleSwitch](elements/toggle-switch.md) | An on/off switch for a setting that applies at once. The label says what is on. |
 | [Tooltip](elements/tooltip.md) | A short label above its trigger, with the shortcut if there is one. The first waits, the following ones come at once. |

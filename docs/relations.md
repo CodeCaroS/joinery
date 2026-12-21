@@ -80,6 +80,7 @@ flowchart LR
     text_field[TextField]
     theme_switch[ThemeSwitch]
     timeline[Timeline]
+    toast_stack[ToastStack]
     toast[Toast]
     toggle_switch[ToggleSwitch]
     tooltip[Tooltip]
@@ -230,6 +231,8 @@ flowchart LR
   theme_switch -- contains --> segmented_control
   timeline -- pairs-with --> mark
   timeline -- alternative-to --> list_row
+  toast_stack -- alternative-to --> toast
+  toast_stack -- alternative-to --> status_message
   toast -- alternative-to --> undo_toast
   toggle_switch -- alternative-to --> segmented_control
   toggle_switch -- pairs-with --> text_field
@@ -538,6 +541,13 @@ flowchart LR
   timeline -.-> sizing
   timeline -.-> space
   timeline -.-> typography
+  toast_stack -.-> color
+  toast_stack -.-> focus
+  toast_stack -.-> motion
+  toast_stack -.-> radius
+  toast_stack -.-> sizing
+  toast_stack -.-> space
+  toast_stack -.-> typography
   toast -.-> color
   toast -.-> focus
   toast -.-> motion
@@ -710,6 +720,8 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [ThemeSwitch](elements/theme-switch.md) | contains | [SegmentedControl](elements/segmented-control.md) | One for the color mode, one for the theme. |
 | [Timeline](elements/timeline.md) | pairs-with | [Mark](elements/mark.md) | The marker lane uses the same highlighter color as Mark. |
 | [Timeline](elements/timeline.md) | alternative-to | [ListRow](elements/list-row.md) | A list when the order matters more than how events overlap in time. |
+| [ToastStack](elements/toast-stack.md) | alternative-to | [Toast](elements/toast.md) | Toast for a single confirmation. |
+| [ToastStack](elements/toast-stack.md) | alternative-to | [StatusMessage](elements/status-message.md) | StatusMessage for errors and anything that must stay. |
 | [Toast](elements/toast.md) | alternative-to | [UndoToast](elements/undo-toast.md) | UndoToast when the action can be taken back; Toast when there is nothing to undo. |
 | [ToggleSwitch](elements/toggle-switch.md) | alternative-to | [SegmentedControl](elements/segmented-control.md) | SegmentedControl when both states need a name of their own (plain / blue); a switch for on and off. |
 | [ToggleSwitch](elements/toggle-switch.md) | pairs-with | [TextField](elements/text-field.md) | In settings: switches act at once, text fields often need Save; keep the two groups apart. |
@@ -810,6 +822,7 @@ Which component uses which foundation, and through how many tokens.
 | [TextField](elements/text-field.md) |  |  | 5 |  |  |  |  |  | 2 | 2 |  | 1 | 3 | 4 |
 | [ThemeSwitch](elements/theme-switch.md) |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
 | [Timeline](elements/timeline.md) |  |  | 6 |  |  |  |  |  |  | 1 |  | 2 | 3 | 2 |
+| [ToastStack](elements/toast-stack.md) |  |  | 2 |  | 1 |  |  |  | 3 | 2 |  | 1 | 4 | 1 |
 | [Toast](elements/toast.md) |  |  | 2 |  | 1 |  |  |  | 3 | 2 |  | 1 | 4 | 1 |
 | [ToggleSwitch](elements/toggle-switch.md) |  |  | 4 |  |  |  |  |  | 2 | 1 |  | 2 | 3 |  |
 | [Tooltip](elements/tooltip.md) |  |  | 3 |  |  |  |  |  | 3 | 1 |  |  | 2 | 3 |

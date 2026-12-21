@@ -1,0 +1,134 @@
+{
+  "id": "toast-stack",
+  "kind": "component",
+  "name": "ToastStack",
+  "status": "stable",
+  "state": "controlled",
+  "summary": "Several short confirmations at once: at most three shown, the rest waiting, each with its own countdown.",
+  "whenToUse": "Confirmations that can pile up quickly (\"Saved\", \"Copied\", \"Moved to archive\") from several actions in a row.",
+  "whenNotToUse": "Errors or anything the user must act on (StatusMessage or the field's error), or a single confirmation (Toast).",
+  "css": [
+    "components/undo-toast.css",
+    "components/toast.css",
+    "components/toast-stack.css"
+  ],
+  "anatomy": [
+    {
+      "part": "jn-toasts",
+      "role": "The live region (role=status, also jn-toast jn-toast--plain), always rendered and fixed low in the middle."
+    },
+    {
+      "part": "jn-toast__box",
+      "role": "One toast, with data-id; hidden while it waits."
+    },
+    {
+      "part": "jn-toast__message",
+      "role": "The confirmation text."
+    }
+  ],
+  "attributes": "jn-toasts",
+  "props": [
+    {
+      "name": "toasts",
+      "type": "{ id, message }[]",
+      "default": "[]",
+      "description": "The app's list, oldest first. React: toasts + onExpire, Vue: toasts + expire, Svelte: toasts + onexpire."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "default": "3",
+      "description": "How many show at once; later ones wait."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "4000",
+      "description": "Milliseconds each toast stays once shown, paused while the pointer or focus is on it."
+    }
+  ],
+  "events": [
+    {
+      "name": "expire",
+      "description": "A toast's time is up; carries its id. Take it out of toasts. React: onExpire, Vue: expire, Svelte: onexpire, vanilla: joinery:expire (enhance.js removes it itself)."
+    }
+  ],
+  "states": [],
+  "a11y": [
+    "One live region for all toasts: each is announced once, when it appears, without moving focus.",
+    "Each countdown stops while the pointer rests on its toast, while focus is in it and while the page is hidden.",
+    "Waiting toasts are hidden, so they are not read before they show."
+  ],
+  "rules": [
+    {
+      "text": "A status message is announced without moving focus.",
+      "sources": [
+        "wcag-status-messages"
+      ]
+    },
+    {
+      "text": "What disappears on a timer holds nothing the user needs to act on, and its time can be held by resting on it.",
+      "sources": [
+        "wcag-timing"
+      ]
+    },
+    {
+      "text": "At most three toasts at once: more covers the content behind them and is not read anyway. Own assessment; the count is set with max.",
+      "sources": []
+    }
+  ],
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "toast",
+      "note": "Toast for a single confirmation."
+    },
+    {
+      "type": "alternative-to",
+      "target": "status-message",
+      "note": "StatusMessage for errors and anything that must stay."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Two confirmations",
+      "props": {
+        "toasts": [
+          {
+            "id": "1",
+            "message": "Saved"
+          },
+          {
+            "id": "2",
+            "message": "Copied"
+          }
+        ]
+      },
+      "html": "<div class=\"jn-toast jn-toast--plain jn-toasts\" role=\"status\" data-duration=\"4000\" data-max=\"3\"><div class=\"jn-toast__box\" data-id=\"1\"><p class=\"jn-toast__message\">Saved</p></div><div class=\"jn-toast__box\" data-id=\"2\"><p class=\"jn-toast__message\">Copied</p></div></div>"
+    },
+    {
+      "name": "Four, one waiting",
+      "props": {
+        "toasts": [
+          {
+            "id": "a",
+            "message": "Moved to archive"
+          },
+          {
+            "id": "b",
+            "message": "Moved to archive"
+          },
+          {
+            "id": "c",
+            "message": "Moved to archive"
+          },
+          {
+            "id": "d",
+            "message": "Moved to archive"
+          }
+        ]
+      },
+      "html": "<div class=\"jn-toast jn-toast--plain jn-toasts\" role=\"status\" data-duration=\"4000\" data-max=\"3\"><div class=\"jn-toast__box\" data-id=\"a\"><p class=\"jn-toast__message\">Moved to archive</p></div><div class=\"jn-toast__box\" data-id=\"b\"><p class=\"jn-toast__message\">Moved to archive</p></div><div class=\"jn-toast__box\" data-id=\"c\"><p class=\"jn-toast__message\">Moved to archive</p></div><div class=\"jn-toast__box\" data-id=\"d\" hidden=\"\"><p class=\"jn-toast__message\">Moved to archive</p></div></div>"
+    }
+  ]
+}

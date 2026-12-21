@@ -235,7 +235,7 @@ const ENHANCERS = {
   },
   // RadioGroup: the browser moves the choice (click, arrow keys); the group reports the chosen value.
   ".jn-radios": (el, c) => { on(el, "change", event => { if (event.target.matches(".jn-radios__input")) emit(el, "change", event.target.value); }, c); },
-  ".jn-field__control:not(.jn-combobox__input)": (el, c) => { on(el, "input", () => emit(el, "change", el.value), c); },
+  ".jn-field__control:not(.jn-combobox__input, .jn-number__input)": (el, c) => { on(el, "input", () => emit(el, "change", el.value), c); },
 
   ".jn-progress": el => {
     const apply = () => {
@@ -479,7 +479,40 @@ const ENHANCERS = {
   },
 
   // UndoToast, and Toast (jn-toast--plain): the same box without Undo.
+  // Toast stack: one countdown per shown toast; when it ends the toast goes, the next waiting one shows and
+  // joinery:expire carries the id. set("toasts", [{ id, message }]) adds the ones not there yet.
+  ".jn-toasts": (el, c) => {
+    const duration = num(el.dataset.duration, 4000), max = num(el.dataset.max, 3);
+    const running = new Map();
+    const boxes = () => [...el.querySelectorAll(":scope > .jn-toast__box")];
+    const sync = () => {
+      for (const [i, box] of boxes().entries()) {
+        box.hidden = i >= max;
+        if (!box.hidden && !running.has(box)) running.set(box, createCountdown(box, duration, () => {
+          running.delete(box); box.remove(); emit(el, "expire", box.dataset.id); sync();
+        }));
+      }
+    };
+    sync();
+    c.push(() => { for (const countdown of running.values()) countdown.stop(); running.clear(); });
+    return {
+      get: key => (key === "toasts" ? boxes().map(b => ({ id: b.dataset.id, message: b.textContent })) : undefined),
+      set: (key, value) => {
+        if (key !== "toasts") return;
+        const have = new Set(boxes().map(b => b.dataset.id));
+        for (const t of value ?? []) {
+          if (have.has(String(t.id))) continue;
+          const box = Object.assign(document.createElement("div"), { className: "jn-toast__box", hidden: true });
+          box.dataset.id = t.id;
+          box.append(Object.assign(document.createElement("p"), { className: "jn-toast__message", textContent: t.message }));
+          el.append(box);
+        }
+        sync();
+      },
+    };
+  },
   ".jn-toast": (el, c) => {
+    if (el.classList.contains("jn-toasts")) return;
     const plain = el.classList.contains("jn-toast--plain");
     const duration = num(el.dataset.duration, plain ? 4000 : UNDO_DURATION);
     let countdown = null;
@@ -598,7 +631,15 @@ export function enhance(root = document) {
       const cleanups = [];
       const api = wire(el, cleanups) ?? {};
       const previous = el.joinery;
-      controller(el, api, cleanups);
+      const mine = controller(el, api, cleanups);
+      // A second enhancer on the same element adds to the first instead of replacing its get, set and destroy.
+      if (previous) {
+        el.joinery = {
+          get: key => mine.get(key) ?? previous.get(key),
+          set: (key, value) => { previous.set(key, value); mine.set(key, value); },
+          destroy: () => { mine.destroy(); previous.destroy(); delete el.joinery; },
+        };
+      }
       el.joinery.wired = [...(previous?.wired ?? []), selector];
       done.push(el);
     }

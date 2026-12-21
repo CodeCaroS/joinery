@@ -277,6 +277,11 @@ export const steps = [
   }],
   [/^I note the width of the (\w+) "(.+)"$/, async (w, role, name) => { w.width = Math.round(el(w, role, name).getBoundingClientRect().width); }],
   [/^there is an? (\w+) named "(.+)"$/, async (w, role, name) => { await expect.element(byRole(w, role, name)).toBeInTheDocument(); }],
+  // ToastStack: a toast is shown, waiting (in the list but hidden) or gone.
+  [/^the toast "(.+)" is (shown|waiting|gone)$/, async (w, text, how) => {
+    const find = () => [...w.mounted.target.querySelectorAll(".jn-toast__box")].find(b => b.textContent.trim() === text);
+    await expect.poll(() => { const b = find(); return !b ? "gone" : b.hidden ? "waiting" : "shown"; }).toBe(how);
+  }],
   [/^the text "(.+)" is shown$/, async (w, text) => { expect(w.mounted.target.textContent).toContain(text); }],
   [/^the text "(.+)" is marked$/, async (w, text) => {
     expect([...w.mounted.target.querySelectorAll("mark")].map(m => m.textContent.trim())).toContain(text);

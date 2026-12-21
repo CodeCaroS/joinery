@@ -1,7 +1,7 @@
 ---
 version: "alpha"
 name: "joinery csv"
-description: "joinery 0.40.0, theme csv: The CSV & Co. brand: navy ink, amber marker, Archivo where it is installed. Dark amber #a65f00 carries small accents on white."
+description: "joinery 0.41.0, theme csv: The CSV & Co. brand: navy ink, amber marker, Archivo where it is installed. Dark amber #a65f00 carries small accents on white."
 colors:
   primary: "#14213d"
   tertiary: "#fca311"
@@ -309,6 +309,7 @@ Use these instead of writing your own. Each has the same props in React, Vue, Sv
 - **TextField**: A labelled input or textarea with an optional hint and error below. Use: Any free text entry. Not: Choosing from known values (segmented control, select, radios).
 - **ThemeSwitch**: Light, dark or the system's setting, and the theme: applied to the page at once and remembered. Use: Once per product, in the settings or the footer, wherever someone looks for how the app looks. Not: Per screen or per section. Color mode is a setting of the whole app, not of a view.
 - **Timeline**: Parallel lanes on one time axis, for example what a video says and what it only shows. Every event is a button that jumps to its start; overlapping events stack. Use: Comparing a few tracks of timed events against each other: transcript and on-screen text, speakers, chapters next to markers. Not: One track only, read from top to bottom (use a list of ListRows or a plain list with times); exact durations people compare as numbers (use a table).
+- **ToastStack**: Several short confirmations at once: at most three shown, the rest waiting, each with its own countdown. Use: Confirmations that can pile up quickly ("Saved", "Copied", "Moved to archive") from several actions in a row. Not: Errors or anything the user must act on (StatusMessage or the field's error), or a single confirmation (Toast).
 - **Toast**: A short confirmation that needs no answer ("Copied", "Saved"): the UndoToast's box without Undo. Use: Confirming an action whose result is not visible where the user is, when nothing can or needs to be undone. Not: Errors or anything the user must act on (StatusMessage next to the cause), anything that can be undone (UndoToast), or a result that is already visible on screen.
 - **ToggleSwitch**: An on/off switch for a setting that applies at once. The label says what is on. Use: Settings with two opposite states that take effect immediately, without Save. Not: Choices sent later with a form: use a checkbox. More than two options: SegmentedControl or radio buttons.
 - **Tooltip**: A short label above its trigger, with the shortcut if there is one. The first waits, the following ones come at once. Use: Naming an icon-only button, or showing the shortcut of a toolbar action. Not: Anything the user needs to finish the task: touch screens have no hover. Long text, links or buttons inside: use a Disclosure or a Dialog.

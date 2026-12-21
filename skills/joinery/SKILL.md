@@ -32,6 +32,9 @@ joinery has already made the visual decisions. Your job is to pick the right com
 | Short input such as a postcode, CVC or date | **TextField** with `width` `"xs"` or `"s"` | a full-width field |
 | Several views of related content on one page | **Tabs** | tabs for steps (Stepper) or for navigation (links) |
 | An amount people count up or down (guests, weight) | **NumberField** (− and +, unit, min and max); TextField `prefix`/`suffix` for "€" or "https://" | type=number for codes or card numbers |
+| Sign in or choose a password | **PasswordField** (Show / Hide, autocomplete current-password or new-password) | a TextField with type=password and no way to check it |
+| The state of one item in a queue or row | **ActivityIndicator** (waiting, running, done, failed) | a colored dot alone |
+| Several confirmations in a row | **ToastStack** (at most three, the rest wait) | stacking Toasts by hand, or errors in toasts |
 | Show who a person is, or who is involved | **Avatar**, **AvatarGroup** (+n for the rest) | a round photo without a name |
 | Arrange components on a page | `.jn-stack`, `.jn-cluster`, `.jn-grid`, `.jn-container` with `.jn-gap-1` to `.jn-gap-6` | your own flex or grid CSS with raw gaps |
 | Data compared across rows | **Table** | a grid of Cards |

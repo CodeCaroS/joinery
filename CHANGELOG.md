@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.41.0
+
+Password field, clear button, activity glyph, toast stack, button icons, dark paper (closes #84, #129, #136, #160, #163).
+
+- New components: PasswordField (Show / Hide button whose text and name change together, a status says whether the password is visible, hidden again on submit, autocomplete current-password or new-password), ActivityIndicator (waiting, running, done, failed: ring, dots, check, cross, each named), ToastStack (several confirmations, at most three shown, the rest waiting, one countdown each).
+- TextField: `clearLabel` ("Clear {label}") adds a clear button in the frame, shown while there is text; it empties the field as typing would and puts focus back. To copy a value, put a CopyButton beside a read-only field.
+- Button: an icon and its text inside the label stay in one row with the button's gap (#163).
+- Themes: the csv theme's dark paper is a navy near-black instead of #000000; a test keeps every theme but contrast off pure black.
+- Icons: `jn-icon--optical` moves an asymmetric glyph (play, send) an eighth of its size toward its open side, mirrored right to left.
+- enhance.js: NumberField no longer sends joinery:change twice per change; a second enhancer on the same element adds to the first one's get, set and destroy instead of replacing them (part of #165).
+
 ## 0.40.0
 
 Avatars, layout primitives, number field and input group, right to left, Windows paths, no layout jump from the scrollbar (closes #99, #115, #116, #117, #155, #159).
