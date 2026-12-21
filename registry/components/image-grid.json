@@ -1,0 +1,163 @@
+{
+  "id": "image-grid",
+  "kind": "component",
+  "name": "ImageGrid",
+  "status": "stable",
+  "state": "none",
+  "summary": "Pictures in even rows, all cropped to one ratio, with an optional caption under each; as many columns as fit.",
+  "whenToUse": "A set of pictures people scan and compare: photos from a trip, products, the frames of a video.",
+  "whenNotToUse": "One picture (AspectRatio), pictures whose whole content matters (show them uncropped), or a slideshow (a carousel hides most pictures).",
+  "css": [
+    "components/aspect-ratio.css",
+    "components/image-grid.css"
+  ],
+  "anatomy": [
+    {
+      "part": "jn-image-grid",
+      "role": "<ul role=list> named by label; columns of about 10rem, as many as fit."
+    },
+    {
+      "part": "jn-image-grid__item",
+      "role": "A <figure>: the picture in an AspectRatio box, then its caption."
+    },
+    {
+      "part": "jn-ratio",
+      "role": "The AspectRatio box that crops every picture to the grid's ratio."
+    },
+    {
+      "part": "jn-ratio--4-3",
+      "role": "The grid's ratio as a class."
+    },
+    {
+      "part": "jn-image-grid__caption",
+      "role": "<figcaption> in small quiet text, under the picture."
+    }
+  ],
+  "attributes": "jn-image-grid",
+  "props": [
+    {
+      "name": "items",
+      "type": "{ src, alt, caption? }[]",
+      "description": "The pictures; alt says what each shows. Nothing is rendered when empty."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": "Names the list for screen readers, e.g. \"Photos from the trip\"."
+    },
+    {
+      "name": "ratio",
+      "type": "AspectRatio ratio",
+      "default": "\"4/3\"",
+      "description": "The ratio every picture is cropped to."
+    },
+    {
+      "name": "eager",
+      "type": "number",
+      "default": "0",
+      "description": "How many pictures from the start load at once, for a grid at the top of the page; the rest load lazily."
+    }
+  ],
+  "events": [],
+  "states": [
+    "empty"
+  ],
+  "a11y": [
+    "A named list, so screen readers say how many pictures there are.",
+    "Each picture has its alt text; alt=\"\" only when the caption already says everything it shows.",
+    "Pictures load lazily (loading=lazy) unless eager says the first ones are on the first screen, and decode off the main thread; the boxes hold their space meanwhile."
+  ],
+  "rules": [
+    {
+      "text": "Every picture that says something has a text alternative; a caption that repeats it makes the alt empty instead of saying it twice.",
+      "sources": [
+        "wcag-non-text-content"
+      ]
+    },
+    {
+      "text": "Pictures below the first screen load lazily; those at the top of the page load at once (eager), as lazy loading would delay them.",
+      "sources": [
+        "mdn-img-loading"
+      ]
+    },
+    {
+      "text": "Reserve each picture's box before it loads, so the grid does not jump.",
+      "sources": [
+        "mdn-aspect-ratio"
+      ]
+    },
+    {
+      "text": "The grid reflows to one column at 320 px without scrolling sideways.",
+      "sources": [
+        "wcag-reflow"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "contains",
+      "target": "aspect-ratio",
+      "note": "Every picture sits in an AspectRatio box of the grid's ratio."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Trip",
+      "shows": "Four landscape pictures cropped to 4:3 in even rows, each with a short caption under it.",
+      "props": {
+        "label": "Photos from the trip",
+        "items": [
+          {
+            "src": "/photos/dunes.svg",
+            "alt": "Sand dunes under an orange sun",
+            "caption": "Day 1, the dunes"
+          },
+          {
+            "src": "/photos/harbor.svg",
+            "alt": "A harbor with sheds and a sailboat",
+            "caption": "Day 2, the harbor"
+          },
+          {
+            "src": "/photos/forest.svg",
+            "alt": "Pine trees on a forest floor",
+            "caption": "Day 3, the forest"
+          },
+          {
+            "src": "/photos/city.svg",
+            "alt": "A city skyline at night with lit windows",
+            "caption": "Day 4, the city"
+          }
+        ]
+      },
+      "html": "<ul class=\"jn-image-grid\" role=\"list\" aria-label=\"Photos from the trip\"><li><figure class=\"jn-image-grid__item\"><div class=\"jn-ratio jn-ratio--4-3\"><img src=\"/photos/dunes.svg\" alt=\"Sand dunes under an orange sun\" loading=\"lazy\" decoding=\"async\"/></div><figcaption class=\"jn-image-grid__caption\">Day 1, the dunes</figcaption></figure></li><li><figure class=\"jn-image-grid__item\"><div class=\"jn-ratio jn-ratio--4-3\"><img src=\"/photos/harbor.svg\" alt=\"A harbor with sheds and a sailboat\" loading=\"lazy\" decoding=\"async\"/></div><figcaption class=\"jn-image-grid__caption\">Day 2, the harbor</figcaption></figure></li><li><figure class=\"jn-image-grid__item\"><div class=\"jn-ratio jn-ratio--4-3\"><img src=\"/photos/forest.svg\" alt=\"Pine trees on a forest floor\" loading=\"lazy\" decoding=\"async\"/></div><figcaption class=\"jn-image-grid__caption\">Day 3, the forest</figcaption></figure></li><li><figure class=\"jn-image-grid__item\"><div class=\"jn-ratio jn-ratio--4-3\"><img src=\"/photos/city.svg\" alt=\"A city skyline at night with lit windows\" loading=\"lazy\" decoding=\"async\"/></div><figcaption class=\"jn-image-grid__caption\">Day 4, the city</figcaption></figure></li></ul>"
+    },
+    {
+      "name": "Square",
+      "shows": "The same pictures as squares without captions, two columns on a phone.",
+      "props": {
+        "label": "Photos",
+        "ratio": "1/1",
+        "items": [
+          {
+            "src": "/photos/dunes.svg",
+            "alt": "Sand dunes under an orange sun"
+          },
+          {
+            "src": "/photos/harbor.svg",
+            "alt": "A harbor with sheds and a sailboat"
+          },
+          {
+            "src": "/photos/forest.svg",
+            "alt": "Pine trees on a forest floor"
+          },
+          {
+            "src": "/photos/city.svg",
+            "alt": "A city skyline at night with lit windows"
+          }
+        ]
+      },
+      "viewport": "phone",
+      "html": "<ul class=\"jn-image-grid\" role=\"list\" aria-label=\"Photos\"><li><figure class=\"jn-image-grid__item\"><div class=\"jn-ratio jn-ratio--1-1\"><img src=\"/photos/dunes.svg\" alt=\"Sand dunes under an orange sun\" loading=\"lazy\" decoding=\"async\"/></div></figure></li><li><figure class=\"jn-image-grid__item\"><div class=\"jn-ratio jn-ratio--1-1\"><img src=\"/photos/harbor.svg\" alt=\"A harbor with sheds and a sailboat\" loading=\"lazy\" decoding=\"async\"/></div></figure></li><li><figure class=\"jn-image-grid__item\"><div class=\"jn-ratio jn-ratio--1-1\"><img src=\"/photos/forest.svg\" alt=\"Pine trees on a forest floor\" loading=\"lazy\" decoding=\"async\"/></div></figure></li><li><figure class=\"jn-image-grid__item\"><div class=\"jn-ratio jn-ratio--1-1\"><img src=\"/photos/city.svg\" alt=\"A city skyline at night with lit windows\" loading=\"lazy\" decoding=\"async\"/></div></figure></li></ul>"
+    }
+  ]
+}

@@ -165,10 +165,10 @@ Feature: ConfirmDialog
 - pairs with [Agent bridge](agent-bridge.md): confirm() can open a ConfirmDialog for actions marked data-agent-confirm.
 - is constrained by [Dark patterns](dark-patterns.md): Outcome labels name the action, not a guilt trip.
 - uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-edge`, `--jn-color-raised`, `--jn-color-ink`, `--jn-color-paper`
+- uses foundation [Color](color.md) via `--jn-color-edge`, `--jn-color-raised`, `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-enter`
-- uses foundation [Radius](radius.md) via `--jn-radius-l`
-- uses foundation [Sizing](sizing.md) via `--jn-size-blur`
+- uses foundation [Radius](radius.md) via `--jn-radius-l`, `--jn-radius-m`
+- uses foundation [Sizing](sizing.md) via `--jn-size-blur`, `--jn-size-target`
 - uses foundation [Space](space.md) via `--jn-space-3`, `--jn-space-4`, `--jn-space-2`, `--jn-space-5`
 - uses foundation [Typography](typography.md) via `--jn-text-l`, `--jn-leading-tight`
 
@@ -201,6 +201,9 @@ Feature: ConfirmDialog
 | `--jn-space-2` | `8px` |
 | `--jn-text-l` | `1.375rem` |
 | `--jn-leading-tight` | `1.1` |
+| `--jn-size-target` | `44px` |
+| `--jn-radius-m` | `6px` |
+| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #131b2e, pencil #f5f5f6 / #1c1d21 |
 | `--jn-space-5` | `32px` |
 
 ## Sources

@@ -51,6 +51,7 @@
       "checkedIn": "component CSS",
       "allow": [
         { "file": "components/text-field.css", "selector": ".jn-field__control", "reason": "pressing a text field places the caret; focus takes over" },
+        { "file": "components/chat-composer.css", "selector": ".jn-composer__input", "reason": "pressing a text field places the caret; focus takes over" },
         { "file": "components/table.css", "selector": "tr", "reason": "a row is not a control; its sort buttons and links carry their own states" }
       ]
     },

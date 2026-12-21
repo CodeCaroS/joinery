@@ -1,0 +1,20 @@
+{#- Rating: stars as a radio group to give a rating, or (readOnly) a row of stars read as "4 of 5". id names
+    the group; label is the question; each star has its number written under it; value is the chosen
+    number. readOnly: value may have decimals; text sets the words, with {value} and {max}. -#}
+{%- macro Rating(id=none, label=none, value=none, max=5, readOnly=false, text="{value} of {max}", class_=none) -%}
+{%- if readOnly -%}
+{%- set filled = jn_rating_filled(value, max) -%}
+<span{{ jn_attrs(kwargs, {"class": jn_cx("jn-rating", "jn-rating--display", class_), "role": "img", "aria-label": jn_rating_text(value, max, text)}) }}>
+{%- for n in jn_rating_steps(max) %}<span class="{{ jn_cx('jn-rating__star', 'jn-rating__star--on' if n <= filled else none) }}" aria-hidden="true"></span>{% endfor -%}
+</span>
+{%- else -%}
+<fieldset{{ jn_attrs(kwargs, {"class": jn_cx("jn-rating", class_)}) }}>
+<legend class="jn-rating__legend">{{ label }}</legend>
+<div class="jn-rating__options">
+{%- for n in jn_rating_steps(max) -%}
+<label class="jn-rating__option"><input{{ jn_attrs({"type": "radio", "class": "jn-rating__input", "id": id if n == 1 else id ~ "-" ~ n, "name": id, "value": n, "checked": n == value}) }}><span class="jn-rating__star" aria-hidden="true"></span><span class="jn-rating__number">{{ n }}</span></label>
+{%- endfor -%}
+</div>
+</fieldset>
+{%- endif -%}
+{%- endmacro %}

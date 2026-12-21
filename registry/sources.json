@@ -1288,5 +1288,35 @@
     "kind": "standard",
     "title": "W3C Design Tokens Community Group: Format module (aliases let semantic tokens refer to base values)",
     "url": "https://www.designtokens.org/tr/drafts/format/"
+  },
+  "apg-treeview": {
+    "kind": "standard",
+    "title": "WAI-ARIA Authoring Practices: Tree View pattern",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/treeview/"
+  },
+  "apg-windowsplitter": {
+    "kind": "standard",
+    "title": "WAI-ARIA Authoring Practices: Window Splitter pattern",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/"
+  },
+  "aria-log": {
+    "kind": "standard",
+    "title": "WAI-ARIA 1.2: log role",
+    "url": "https://www.w3.org/TR/wai-aria-1.2/#log"
+  },
+  "mdn-aspect-ratio": {
+    "kind": "docs",
+    "title": "MDN: aspect-ratio",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/aspect-ratio"
+  },
+  "mdn-img-loading": {
+    "kind": "docs",
+    "title": "MDN: img, the loading attribute",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img#loading"
+  },
+  "mdn-field-sizing": {
+    "kind": "docs",
+    "title": "MDN: field-sizing",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/field-sizing"
   }
 }

@@ -4,7 +4,7 @@
 
 Component · [stable](../README.md#status) · id `kbd`
 
-A keyboard shortcut in running text, shown with the platform's signs (⌘K on a Mac, Ctrl+K elsewhere) and read out in words.
+A keyboard shortcut in running text, each key a compact keycap with the platform's sign (⌘ K on a Mac, Ctrl Shift K elsewhere), read out in words.
 
 ## When to use
 
@@ -25,7 +25,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<kbd class="jn-kbd"><span aria-hidden="true">⌘K</span><span class="jn-sr">Command K</span></kbd>
+<kbd class="jn-kbd"><span class="jn-kbd__keys" aria-hidden="true"><span class="jn-kbd__key">⌘</span><span class="jn-kbd__key">K</span></span><span class="jn-sr">Command K</span></kbd>
 ```
 
 ### Elsewhere
@@ -35,7 +35,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<kbd class="jn-kbd"><span aria-hidden="true">Ctrl+Shift+K</span><span class="jn-sr">Control Shift K</span></kbd>
+<kbd class="jn-kbd"><span class="jn-kbd__keys" aria-hidden="true"><span class="jn-kbd__key">Ctrl</span><span class="jn-kbd__key">Shift</span><span class="jn-kbd__key">K</span></span><span class="jn-sr">Control Shift K</span></kbd>
 ```
 
 ## Import
@@ -87,21 +87,21 @@ Written in Gherkin in [kbd.feature](../../registry/components/kbd.feature). `tes
 
 ```gherkin
 Feature: Kbd
-  A shortcut in running text: the platform's signs for the eye, the keys in words for screen readers.
+  A shortcut in running text: each key a keycap with the platform's sign for the eye, the keys in words for screen readers.
 
   Scenario: On a Mac the signs are shown and the keys are read in words
     Given the Kbd with:
       """
       { "props": { "shortcut": "Mod+Shift+K", "apple": true } }
       """
-    Then the shortcut shows "⌘⇧K" and reads "Command Shift K"
+    Then the shortcut shows "⌘ ⇧ K" and reads "Command Shift K"
 
   Scenario: Elsewhere the names are shown
     Given the Kbd with:
       """
       { "props": { "shortcut": "Mod+K", "apple": false } }
       """
-    Then the shortcut shows "Ctrl+K" and reads "Control K"
+    Then the shortcut shows "Ctrl K" and reads "Control K"
 ```
 
 ## Relations
@@ -109,7 +109,10 @@ Feature: Kbd
 - pairs with [Tooltip](tooltip.md): Tooltip shows the same signs next to its trigger.
 - pairs with [CommandMenu](command-menu.md): "Press Ctrl+K" in an empty state points to the command menu.
 - uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-quiet`
+- uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-raised`, `--jn-color-edge`
+- uses foundation [Radius](radius.md) via `--jn-radius-s`
+- uses foundation [Sizing](sizing.md) via `--jn-size-border`
+- uses foundation [Space](space.md) via `--jn-space-1`
 - uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`
 
 ## Anatomy
@@ -117,6 +120,8 @@ Feature: Kbd
 | Part | Role |
 |---|---|
 | `.jn-kbd` | <kbd> holding the shortcut twice: the signs for the eye (aria-hidden) and the keys in words for screen readers. |
+| `.jn-kbd__keys` | The keys as drawn, hidden from screen readers. |
+| `.jn-kbd__key` | One key as a compact keycap: a thin edge with a thicker bottom, on the raised surface. |
 | `.jn-sr` | The keys in words, e.g. "Command Shift K". |
 
 ## Tokens
@@ -126,6 +131,12 @@ Feature: Kbd
 | `--jn-text-s` | `0.875rem` |
 | `--jn-weight-bold` | `700` |
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
+| `--jn-space-1` | `4px` |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2e3033, contrast #ffffff / #1f1f1f, csv #ffffff / #1b2439, pencil #ffffff / #2d2f34 |
+| `--jn-size-border` | `2px` |
+| `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, pencil #24262b1f / #ecedf01f |
+| `--jn-radius-s` | `3px` |
 
 ## Sources
 

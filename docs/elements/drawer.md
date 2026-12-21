@@ -195,11 +195,11 @@ Feature: Drawer
 | `--jn-space-2` | `8px` |
 | `--jn-text-l` | `1.375rem` |
 | `--jn-leading-tight` | `1.1` |
-| `--jn-space-5` | `32px` |
 | `--jn-size-target` | `44px` |
-| `--jn-motion-slow` | `400ms` |
 | `--jn-radius-m` | `6px` |
 | `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #131b2e, pencil #f5f5f6 / #1c1d21 |
+| `--jn-space-5` | `32px` |
+| `--jn-motion-slow` | `400ms` |
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
 | `--jn-weight-bold` | `700` |
 | `--jn-size-mark` | `3px` |

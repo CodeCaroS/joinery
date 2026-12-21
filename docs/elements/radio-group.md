@@ -174,11 +174,12 @@ Feature: RadioGroup
 - is an alternative to [Select](select.md): Radios up to about five options, Select for more.
 - is an alternative to [SegmentedControl](segmented-control.md): Radios in a form that is sent later, SegmentedControl for a view or setting that applies at once.
 - pairs with [Checkbox](checkbox.md): Same box size, label and hint/error structure: one choice versus several.
+- is an alternative to [Rating](rating.md): RadioGroup lists choices with words; Rating is a short scale of stars.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-error`, `--jn-color-accent`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target-min`
 - uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`
-- uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-text-s`
+- uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-text-s`, `--jn-text-m`, `--jn-leading-body`
 
 ## Anatomy
 
@@ -204,6 +205,8 @@ Feature: RadioGroup
 | `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
 | `--jn-size-target-min` | `24px` |
 | `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
+| `--jn-text-m` | `1rem` |
+| `--jn-leading-body` | `1.55` |
 | `--jn-opacity-disabled` | `0.45` |
 
 ## Sources

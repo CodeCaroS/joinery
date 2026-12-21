@@ -1,0 +1,28 @@
+import { useRef } from "react";
+import { messageToSend, sendsOnKey } from "@codecaros/joinery-core/behaviors/composer.js";
+import { cx } from "./cx.js";
+
+/**
+ * ChatComposer: the field to write a message and its send button. id is the field's id; label names it
+ * ("Message to Ana", read by screen readers; the conversation shows what it is for). With a keyboard Enter sends and Shift+Enter adds a line (on touch
+ * screens Enter adds a line and the button sends); onSend(text) gets the trimmed text, then the field empties and keeps the focus,
+ * so the next message can follow at once. Empty messages are not sent. sendLabel names the button.
+ */
+export function ChatComposer({ id, label, sendLabel = "Send", name = "message", onSend, className, ...rest }) {
+  const field = useRef(null);
+  const send = () => {
+    const text = messageToSend(field.current.value);
+    if (text === null) return;
+    onSend?.(text);
+    field.current.value = "";
+    field.current.focus();
+  };
+  return (
+    <form method="post" {...rest} className={cx("jn-composer", className)} onSubmit={event => { event.preventDefault(); send(); }}>
+      <label className="jn-sr" htmlFor={id}>{label}</label>
+      <textarea ref={field} className="jn-composer__input" id={id} name={name} rows={1}
+        onKeyDown={event => { if (sendsOnKey(event)) { event.preventDefault(); send(); } }}></textarea>
+      <button type="submit" className="jn-button jn-button--primary jn-composer__send"><span className="jn-button__label">{sendLabel}</span></button>
+    </form>
+  );
+}

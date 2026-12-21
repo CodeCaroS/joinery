@@ -1,0 +1,12 @@
+{#- ChatLog: the messages of a conversation, oldest first, in a log region that announces new messages
+    politely. label names it. messages: [{id, author, text, time, datetime?, own?, attachments?: [{name,
+    href, size?}]}]. Own messages sit at the end side on the soft surface; every message names its author. -#}
+{%- macro ChatLog(label, messages, class_=none) -%}
+<div{{ jn_attrs(kwargs, {"class": jn_cx("jn-chat", class_), "role": "log", "aria-label": label}) }}><ol class="jn-chat__list" role="list">
+{%- for m in messages -%}
+<li class="{{ jn_cx('jn-chat__message', 'jn-chat__message--own' if m.own else none) }}"><p class="jn-chat__meta"><span class="jn-chat__author">{{ m.author }}</span> <time{{ jn_attrs({"class": "jn-chat__time", "datetime": m.datetime if m.datetime is defined else none}) }}>{{ m.time }}</time></p><p class="jn-chat__bubble">{{ m.text }}</p>
+{%- if m.attachments %}<ul class="jn-chat__attachments" role="list">{% for a in m.attachments %}<li><a{{ jn_attrs({"class": "jn-chat__attachment", "href": jn_safe_href(a.href)}) }}>{{ a.name }}{% if a.size %}<span class="jn-chat__size">{{ a.size }}</span>{% endif %}</a></li>{% endfor %}</ul>{% endif -%}
+</li>
+{%- endfor -%}
+</ol></div>
+{%- endmacro %}

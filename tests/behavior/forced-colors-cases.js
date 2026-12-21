@@ -12,5 +12,7 @@ export const CASES = {
   fieldOff: ["TextField", { props: { id: "fc-name", label: "Name", value: "Ada", disabled: true } }],
   calendar: ["Calendar", { props: { value: "2026-03-12", today: "2026-03-13" } }],
   heatmap: ["YearHeatmap", { props: { year: 2026, label: "Reading", values: { "2026-03-02": 1 }, today: "2026-03-13", start: "2026-03-01", end: "2026-03-08" } }],
+  tree: ["TreeView", { props: { id: "fc-tree", label: "Folders", value: "notes", items: [{ value: "inbox", label: "Inbox" }, { value: "notes", label: "Notes" }] } }],
+  rating: ["Rating", { props: { id: "fc-rating", label: "Rate", value: 2, max: 3 } }],
   toast: ["UndoToast", { props: { open: true, message: "Moved 3 videos" } }],
 };

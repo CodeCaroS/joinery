@@ -1,4 +1,4 @@
-import { formatShortcut, speakShortcut, isApple } from "@codecaros/joinery-core/behaviors/shortcut.js";
+import { shortcutKeys, speakShortcut, isApple } from "@codecaros/joinery-core/behaviors/shortcut.js";
 import { cx } from "./cx.js";
 
 /**
@@ -11,7 +11,7 @@ export function Kbd({ shortcut, apple, className, ...rest }) {
   const mac = apple ?? isApple();
   return (
     <kbd {...rest} className={cx("jn-kbd", className)}>
-      <span aria-hidden="true">{formatShortcut(shortcut, { apple: mac })}</span>
+      <span className="jn-kbd__keys" aria-hidden="true">{shortcutKeys(shortcut, { apple: mac }).map((k, i) => <span key={i} className="jn-kbd__key">{k}</span>)}</span>
       <span className="jn-sr">{speakShortcut(shortcut, { apple: mac })}</span>
     </kbd>
   );

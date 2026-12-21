@@ -1,0 +1,7 @@
+{#- ChatComposer: the field to write a message and its send button. id is the field's id; label names it for
+    screen readers. joinery.js sends on Enter (Shift+Enter adds a line), reports "send" with the trimmed text,
+    empties the field and keeps the focus. Without script the form is posted as usual (method post, so
+    the message never lands in the address bar; the field's name is name, "message" by default; pass action). -#}
+{%- macro ChatComposer(id, label, sendLabel="Send", name="message", class_=none) -%}
+<form{{ jn_attrs(kwargs, {"method": "post", "class": jn_cx("jn-composer", class_)}) }}><label class="jn-sr" for="{{ id }}">{{ label }}</label><textarea class="jn-composer__input" id="{{ id }}" name="{{ name }}" rows="1"></textarea><button type="submit" class="jn-button jn-button--primary jn-composer__send"><span class="jn-button__label">{{ sendLabel }}</span></button></form>
+{%- endmacro %}

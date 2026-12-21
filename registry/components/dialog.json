@@ -16,8 +16,16 @@
       "role": "<dialog>, opened with showModal() so focus is trapped and Escape closes it."
     },
     {
+      "part": "jn-dialog__bar",
+      "role": "The title and the close button in one row."
+    },
+    {
       "part": "jn-dialog__title",
       "role": "<h2>, referenced by aria-labelledby."
+    },
+    {
+      "part": "jn-dialog__close",
+      "role": "A visible close button (✕) named by closeLabel; always there, as touch screens have no Escape key."
     },
     {
       "part": "jn-dialog__body",
@@ -47,9 +55,15 @@
       "description": "Opens with showModal(), closes with close()."
     },
     {
+      "name": "closeLabel",
+      "type": "string",
+      "default": "\"Close\"",
+      "description": "Accessible name of the close button (✕). null leaves the button out: only for dialogs whose own actions include a way out, such as ConfirmDialog's Cancel."
+    },
+    {
       "name": "actions",
       "type": "content",
-      "description": "React: actions prop, Vue: #actions slot, Svelte: actions snippet. Always give at least one button that closes the dialog: on touch there is no Escape key."
+      "description": "React: actions prop, Vue: #actions slot, Svelte: actions snippet, Jinja: HTML. The decisions the dialog asks for, primary last; the close button is always there besides."
     }
   ],
   "events": [
@@ -64,9 +78,9 @@
   ],
   "interaction": {
     "default": "modal dialog with a title, content and actions",
-    "hover": "n/a: its actions are Buttons, which carry their own eight states",
+    "hover": "the close button on the soft surface (only with a pointer that hovers); actions are Buttons with their own states",
     "focus": "the shared focus ring: a 3px ink outline on :focus-visible; focus moves in when it opens and back when it closes",
-    "active": "n/a: its actions are Buttons, which carry their own eight states",
+    "active": "the close button on the soft surface; actions are Buttons with their own states",
     "disabled": "n/a: a dialog is open or closed",
     "loading": "n/a: the content shows its own loading",
     "error": "n/a: an ErrorSummary or field errors inside",
@@ -75,7 +89,8 @@
   "a11y": [
     "showModal() makes the rest of the page inert and traps focus.",
     "Labelled by its title.",
-    "Without backdrop blur under prefers-reduced-transparency."
+    "Without backdrop blur under prefers-reduced-transparency.",
+    "A visible close button is always there: on touch screens there is no Escape key, and people look for it top right."
   ],
   "rules": [
     {
@@ -97,6 +112,12 @@
       "sources": [
         "lead-raycast"
       ]
+    },
+    {
+      "text": "A modal has a visible way to close it besides its actions, such as a close button in its corner.",
+      "sources": [
+        "nng-modal"
+      ]
     }
   ],
   "relations": [
@@ -109,13 +130,13 @@
   "examples": [
     {
       "name": "Closed (as rendered on the server)",
-      "shows": "A modal dialog asking Remove 3 items?, shown closed; when opened, the page behind is blurred rather than darkened.",
+      "shows": "A modal dialog asking Remove 3 items? with a close button in its corner, shown closed; when opened, the page behind is blurred rather than darkened.",
       "props": {
         "id": "confirm",
         "title": "Remove 3 items?"
       },
       "text": "They are removed from the queue.",
-      "html": "<dialog id=\"confirm\" class=\"jn-dialog\" aria-labelledby=\"confirm-title\"><h2 class=\"jn-dialog__title\" id=\"confirm-title\">Remove 3 items?</h2><div class=\"jn-dialog__body\">They are removed from the queue.</div></dialog>"
+      "html": "<dialog id=\"confirm\" class=\"jn-dialog\" aria-labelledby=\"confirm-title\"><div class=\"jn-dialog__bar\"><h2 class=\"jn-dialog__title\" id=\"confirm-title\">Remove 3 items?</h2><button type=\"button\" class=\"jn-dialog__close\" aria-label=\"Close\"><span aria-hidden=\"true\">✕</span></button></div><div class=\"jn-dialog__body\">They are removed from the queue.</div></dialog>"
     }
   ]
 }

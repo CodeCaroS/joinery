@@ -14,7 +14,7 @@ export function ConfirmDialog({ id, title, open = false, confirmLabel, cancelLab
   const decided = useRef(false);
   const choose = fn => { decided.current = true; fn?.(); };
   return (
-    <Dialog {...rest} id={id} title={title} open={open} className={cx("jn-confirm", className)}
+    <Dialog {...rest} id={id} title={title} open={open} closeLabel={null} className={cx("jn-confirm", className)}
       onClose={() => { if (!decided.current) onCancel?.(); decided.current = false; }}
       actions={<>
         <Button variant="secondary" onClick={() => choose(onCancel)}>{cancelLabel}</Button>

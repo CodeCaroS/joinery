@@ -60,3 +60,71 @@ describe("avatar", () => {
   });
   test("moreText fills in the count", () => expect(moreText("{n} more", 3)).toBe("3 more"));
 });
+
+describe("rating", async () => {
+  const { ratingSteps, ratingFilled, ratingText } = await import("@codecaros/joinery-core/behaviors/rating.js");
+  test("steps run from 1 to max", () => expect(ratingSteps(3)).toEqual([1, 2, 3]));
+  test("a shown value fills the nearest whole star, within the scale", () => {
+    expect(ratingFilled(4.3)).toBe(4);
+    expect(ratingFilled(4.5)).toBe(5);
+    expect(ratingFilled(9)).toBe(5);
+    expect(ratingFilled(undefined)).toBe(0);
+  });
+  test("the words keep the decimals", () => expect(ratingText(4.3, 5, "{value} von {max}")).toBe("4.3 von 5"));
+});
+
+describe("ratioClass", async () => {
+  const { ratioClass } = await import("@codecaros/joinery-core/behaviors/ratio.js");
+  test("a known ratio becomes its class", () => expect(ratioClass("4/3")).toBe("4-3"));
+  test("an unknown ratio falls back", () => {
+    expect(ratioClass("5/4")).toBe("16-9");
+    expect(ratioClass("5/4", "1/1")).toBe("1-1");
+  });
+});
+
+describe("tree: treeTabStop and initialExpanded", async () => {
+  const { treeTabStop, initialExpanded } = await import("@codecaros/joinery-core/behaviors/tree.js");
+  const items = [{ value: "a" }, { value: "b", expanded: true, children: [{ value: "c" }] }, { value: "d", children: [{ value: "e" }] }];
+  test("items with expanded start open", () => expect([...initialExpanded(items)]).toEqual(["b"]));
+  test("the focused item holds the Tab stop, else the selected one, else the first shown", () => {
+    const open = initialExpanded(items);
+    expect(treeTabStop(items, open, "c", "a")).toBe("c");
+    expect(treeTabStop(items, open, undefined, "c")).toBe("c");
+    expect(treeTabStop(items, open, undefined, "e")).toBe("a");
+  });
+});
+
+describe("split: splitFromKey", async () => {
+  const { splitFromKey } = await import("@codecaros/joinery-core/behaviors/split.js");
+  test("arrows move by step within min and max", () => {
+    expect(splitFromKey("ArrowRight", 50)).toBe(55);
+    expect(splitFromKey("ArrowLeft", 22)).toBe(20);
+    expect(splitFromKey("ArrowLeft", 50, { rtl: true })).toBe(55);
+  });
+  test("Enter goes to min, and from min back to where it was", () => {
+    expect(splitFromKey("Enter", 60)).toBe(20);
+    expect(splitFromKey("Enter", 20, { restore: 60 })).toBe(60);
+  });
+  test("other keys do nothing", () => expect(splitFromKey("a", 50)).toBe(null));
+});
+
+describe("composer", async () => {
+  const { messageToSend, sendsOnKey } = await import("@codecaros/joinery-core/behaviors/composer.js");
+  test("sends trimmed text, never an empty message", () => {
+    expect(messageToSend("  hi  ")).toBe("hi");
+    expect(messageToSend(" \n ")).toBe(null);
+  });
+  test("Enter sends; Shift+Enter and composing do not", () => {
+    expect(sendsOnKey({ key: "Enter" })).toBe(true);
+    expect(sendsOnKey({ key: "Enter", shiftKey: true })).toBe(false);
+    expect(sendsOnKey({ key: "Enter", isComposing: true })).toBe(false);
+  });
+});
+
+describe("shortcutKeys", async () => {
+  const { shortcutKeys } = await import("@codecaros/joinery-core/behaviors/shortcut.js");
+  test("one entry per key, with the platform's signs", () => {
+    expect(shortcutKeys("Mod+Shift+K", { apple: true })).toEqual(["⌘", "⇧", "K"]);
+    expect(shortcutKeys("Mod+Shift+K", { apple: false })).toEqual(["Ctrl", "Shift", "K"]);
+  });
+});

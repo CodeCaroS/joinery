@@ -26,6 +26,12 @@ export function formatShortcut(shortcut, { apple = isApple() } = {}) {
   return apple ? [...modifiers, key].map(name).join("") : [...modifiers, key].map(name).join("+");
 }
 
+/** The keys one by one, as Kbd draws them as keycaps: ["⌘", "K"] on a Mac, ["Ctrl", "Shift", "K"] elsewhere. */
+export function shortcutKeys(shortcut, { apple = isApple() } = {}) {
+  const { modifiers, key } = parseShortcut(shortcut);
+  return [...modifiers, key].map(k => (apple ? MAC_SIGNS[k] : OTHER_NAMES[k]) ?? (k.length === 1 ? k.toUpperCase() : k));
+}
+
 export function ariaKeyShortcuts(shortcut, { apple = isApple() } = {}) {
   const { modifiers, key } = parseShortcut(shortcut);
   const aria = { Mod: apple ? "Meta" : "Control", Ctrl: "Control", Alt: "Alt", Shift: "Shift" };

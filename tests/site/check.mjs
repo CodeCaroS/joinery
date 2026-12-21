@@ -71,8 +71,10 @@ for (const page of [...pages, ...compare]) {
       const where = frame === tab.mainFrame() ? "" : ` [${frame.url().split("/").pop()}]`;
       // In a preview, a card's h3 has no h2 above it: its level belongs to the page that uses it.
       const rules = frame === tab.mainFrame() ? {} : { "heading-order": { enabled: false } };
+      // A tree item with a group inside is named by its own label (APG treeview); its visible text also holds
+      // the items below it, which axe's label-content-name-mismatch reads as a mismatch (as in a11y.test.js).
       const found = await frame.evaluate(async rules => (await window.axe.run(document, {
-        rules,
+        rules: document.querySelector("[role=tree]") ? { ...rules, "label-content-name-mismatch": { enabled: false } } : rules,
         runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] },
         resultTypes: ["violations"], iframes: false,
       })).violations.map(v => `${v.id}: ${v.nodes.slice(0, 3).map(n => n.target.join(" ")).join(" | ")}`), rules).catch(e => [`axe failed: ${e.message}`]);

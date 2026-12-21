@@ -6,12 +6,12 @@
 // value in event.detail, e.g. joinery:confirm (HoldButton, ConfirmDialog), joinery:change (pressed option,
 // switch, checkbox, text, page, theme, the day chosen in a Calendar), joinery:month (the month a Calendar shows, "2026-03"), joinery:close, joinery:cancel, joinery:run (command id),
 // joinery:add (File objects), joinery:retry / joinery:remove (file id), joinery:more, joinery:undo,
-// joinery:expire, joinery:decide (ids agreed to), joinery:change also for RangeSlider (number or [low, high]), joinery:copy (the value copied), joinery:clear (ActiveFilters), joinery:sort ({ key, direction }, Table), joinery:select (the item's value, Menu; the day, YearHeatmap), joinery:search (the text typed in a Combobox), joinery:toggle (open or not, Disclosure), joinery:click (a Button that is not disabled or busy).
+// joinery:expire, joinery:decide (ids agreed to), joinery:change also for RangeSlider (number or [low, high]), joinery:copy (the value copied), joinery:clear (ActiveFilters), joinery:sort ({ key, direction }, Table), joinery:select (the item's value, Menu; the day, YearHeatmap), joinery:search (the text typed in a Combobox), joinery:toggle (open or not, Disclosure and each panel of an Accordion; { value, open } for a TreeView branch), joinery:send (the text, ChatComposer), joinery:change also for Rating (number), TreeView (value) and SplitPanels (share in percent), joinery:click (a Button that is not disabled or busy).
 //
 // What the app can change: every enhanced element has element.joinery = { get(key), set(key, value),
 // destroy() }, for the state a framework would hold: "open" (Dialog, ConfirmDialog, BottomSheet,
 // CommandMenu, UndoToast, Drawer, Popover), "value" (ProgressLine), "loading" and "options" (Combobox), "loading" and "disabled" (Button), "value", "today", "min", "max", "marked"
-// and "disabled" (Calendar).
+// and "disabled" (Calendar), "value" (SplitPanels; TreeView reads it).
 import { createHold, HOLD_KEYS, pointerOutside } from "./hold.js";
 import { createTooltip } from "./tooltip.js";
 import { createSheetDrag } from "./sheet.js";
@@ -32,6 +32,9 @@ import { keepFocusIn } from "./pages.js";
 import { createErrorSummary } from "./error-summary.js";
 import { tabFromKey, showTab } from "./tabs.js";
 import { toggleItemFromKey, moveTabStop } from "./toggle-group.js";
+import { treeAction, applyTree } from "./tree.js";
+import { createSplit } from "./split.js";
+import { messageToSend, sendsOnKey } from "./composer.js";
 import { imageFailed } from "./avatar.js";
 import { stepValue, atLimit, readNumber, saidText } from "./number.js";
 import { clearInput, PASSWORD_TEXTS } from "./field.js";
@@ -146,6 +149,46 @@ const ENHANCERS = {
       get: key => (key === "value" ? pressed() : undefined),
       set: (key, value) => { if (key === "value") for (const i of items()) i.setAttribute("aria-pressed", String((value ?? []).includes(i.dataset.value))); },
     };
+  },
+
+  // TreeView: the arrow keys move, open and close; Enter, Space or a click selects (a click also toggles).
+  ".jn-tree": (el, c) => {
+    const act = a => {
+      applyTree(el, a);
+      if (a.open || a.close) emit(el, "toggle", { value: (a.open ?? a.close).dataset.value, open: !!a.open });
+      if (a.select && a.select.dataset.value !== el.dataset.selected) { el.dataset.selected = a.select.dataset.value; emit(el, "change", a.select.dataset.value); }
+    };
+    el.dataset.selected = el.querySelector('[role="treeitem"][aria-selected="true"]')?.dataset.value ?? "";
+    on(el, "keydown", event => { const a = treeAction(event, el); if (a) act(a); }, c);
+    on(el, "click", event => {
+      // A click counts on an item's own row, not on the indent of its children.
+      const item = event.target.closest(".jn-tree__label")?.parentElement;
+      if (!item?.matches('[role="treeitem"]')) return;
+      act({ select: item, focus: item });
+      if (item.hasAttribute("aria-expanded")) act(item.getAttribute("aria-expanded") === "true" ? { close: item } : { open: item });
+    }, c);
+    on(el, "focusin", event => { const item = event.target.closest('[role="treeitem"]'); if (item) for (const i of el.querySelectorAll('[role="treeitem"]')) i.tabIndex = i === item ? 0 : -1; }, c);
+    return {
+      get: key => (key === "value" ? el.dataset.selected || undefined : undefined),
+      set: (key, value) => {
+        if (key !== "value") return;
+        const item = [...el.querySelectorAll('[role="treeitem"]')].find(i => i.dataset.value === value);
+        if (!item) return;
+        el.dataset.selected = value;
+        for (const i of el.querySelectorAll('[role="treeitem"]')) i.setAttribute("aria-selected", String(i === item));
+        // Opens the branches above it, so the selected item can be seen and holds the Tab stop.
+        for (let p = item.parentElement.closest('[role="treeitem"]'); p; p = p.parentElement.closest('[role="treeitem"]')) applyTree(el, { open: p });
+        if (!el.contains(document.activeElement)) for (const i of el.querySelectorAll('[role="treeitem"]')) i.tabIndex = i === item ? 0 : -1;
+      },
+    };
+  },
+
+  // SplitPanels: the separator moves with the pointer and the keyboard; each new share is reported.
+  ".jn-split": (el, c) => {
+    const split = createSplit(el, { onChange: v => emit(el, "change", v) });
+    c.push(() => split.destroy());
+    const sep = el.querySelector(":scope > .jn-split__separator");
+    return { get: key => (key === "value" ? Number(sep?.getAttribute("aria-valuenow")) : undefined), set: (key, v) => { if (key === "value") split.set(v); } };
   },
 
   // Table: a sortable header sorts the rows in place (by cell text, numbers for numeric columns).
@@ -263,6 +306,20 @@ const ENHANCERS = {
     }, c);
   },
   // RadioGroup: the browser moves the choice (click, arrow keys); the group reports the chosen value.
+  ".jn-rating:not(.jn-rating--display)": (el, c) => { on(el, "change", event => { if (event.target.matches(".jn-rating__input")) emit(el, "change", Number(event.target.value)); }, c); },
+  // ChatComposer: Enter (or the button) sends the trimmed text; the field empties and keeps the focus.
+  ".jn-composer": (el, c) => {
+    const field = el.querySelector(".jn-composer__input");
+    const send = () => {
+      const text = messageToSend(field.value);
+      if (text === null) return;
+      emit(el, "send", text);
+      field.value = "";
+      field.focus();
+    };
+    on(el, "submit", event => { event.preventDefault(); send(); }, c);
+    on(field, "keydown", event => { if (sendsOnKey(event)) { event.preventDefault(); send(); } }, c);
+  },
   ".jn-radios": (el, c) => { on(el, "change", event => { if (event.target.matches(".jn-radios__input")) emit(el, "change", event.target.value); }, c); },
   ".jn-field__control:not(.jn-combobox__input, .jn-number__input)": (el, c) => { on(el, "input", () => emit(el, "change", el.value), c); },
 
@@ -289,7 +346,11 @@ const ENHANCERS = {
     c.push(() => tip.destroy());
   },
 
-  "dialog.jn-dialog:not(.jn-confirm):not(.jn-sheet):not(.jn-command):not(.jn-drawer)": (el, c) => modal(el, c),
+  "dialog.jn-dialog:not(.jn-confirm):not(.jn-sheet):not(.jn-command):not(.jn-drawer)": (el, c) => {
+    const close = el.querySelector(":scope > .jn-dialog__bar > .jn-dialog__close");
+    if (close) on(close, "click", () => el.close(), c);
+    return modal(el, c);
+  },
 
   ".jn-confirm": (el, c) => {
     let decided = false;
@@ -372,7 +433,14 @@ const ENHANCERS = {
   },
 
   // Disclosure: the browser opens and closes it; joinery:toggle says the new state.
-  ".jn-disclosure": (el, c) => { on(el, "toggle", () => emit(el, "toggle", el.open), c); },
+  // A Disclosure reports true or false; a panel of an Accordion reports { index, open } from the Accordion, as the frameworks do.
+  ".jn-disclosure": (el, c) => {
+    const group = el.parentElement?.matches(".jn-accordion") ? el.parentElement : null; // its own panel, not a Disclosure inside one
+    on(el, "toggle", () => {
+      if (group) emit(group, "toggle", { index: [...group.querySelectorAll(":scope > .jn-disclosure")].indexOf(el), open: el.open });
+      else emit(el, "toggle", el.open);
+    }, c);
+  },
 
   // Menu: keyboard, typeahead and the context-menu position; joinery:select with the item's data-value.
   ".jn-menu": (el, c) => {

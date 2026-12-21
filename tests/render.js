@@ -9,19 +9,21 @@ import * as React from "@codecaros/joinery-react";
 import * as Vue from "@codecaros/joinery-vue";
 import * as Svelte from "@codecaros/joinery-svelte";
 
-// An example's child is either text or one element, e.g. { "tag": "button", "text": "Copy" } for a Tooltip trigger.
-const attrs = child => (child.tag === "button" ? { type: "button" } : {});
-export const childHtml = child => `<${child.tag}${child.tag === "button" ? ' type="button"' : ""}>${escape(child.text)}</${child.tag}>`;
-const escape = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+// An example's child is either text or one element, e.g. { "tag": "button", "text": "Copy" } for a Tooltip
+// trigger, or { "tag": "img", "attrs": { "src": "...", "alt": "..." } } for the picture in an AspectRatio.
+const attrs = child => ({ ...(child.tag === "button" ? { type: "button" } : {}), ...child.attrs });
+const escape = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const VOID = new Set(["img", "input", "br", "hr"]);
+export const childHtml = child => `<${child.tag}${Object.entries(attrs(child)).map(([k, v]) => ` ${k}="${escape(v)}"`).join("")}>${VOID.has(child.tag) ? "" : `${escape(child.text ?? "")}</${child.tag}>`}`;
 
 // The renderers for one set of packages: the sources by default, or the built ones (tests/packages.test.js).
 export const makeRenderers = ({ React, Vue, Svelte }) => ({
   react: async (el, ex) => renderToStaticMarkup(createElement(React[el.name], ex.props,
-    ex.child ? createElement(ex.child.tag, attrs(ex.child), ex.child.text) : ex.text)),
+    ex.child ? createElement(ex.child.tag, attrs(ex.child), ex.child.text ?? undefined) : ex.text)),
   vue: async (el, ex) => {
     const props = { ...ex.props };
     if (el.model && el.model in props) { props.modelValue = props[el.model]; delete props[el.model]; }
-    const slot = ex.child ? () => h(ex.child.tag, attrs(ex.child), ex.child.text) : ex.text ? () => ex.text : null;
+    const slot = ex.child ? () => h(ex.child.tag, attrs(ex.child), ex.child.text ?? undefined) : ex.text ? () => ex.text : null;
     const app = createSSRApp({ render: () => h(Vue[el.name], props, slot ? { default: slot } : undefined) });
     return renderToString(app);
   },

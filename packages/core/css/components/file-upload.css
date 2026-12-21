@@ -26,5 +26,14 @@
 .jn-upload__meta { font-size: var(--jn-text-s); color: var(--jn-color-quiet); }
 .jn-upload__file > [role="progressbar"] { grid-column: 1 / -1; }
 .jn-upload__error { grid-column: 1 / -1; margin: 0; font-size: var(--jn-text-s); color: var(--jn-color-error); }
-.jn-upload__actions { grid-column: 1 / -1; display: flex; gap: var(--jn-space-2); }
+.jn-upload__actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--jn-space-2); }
+/* A failed file: the reason and Retry share one row, Retry at the end under the status tag. The quiet
+   buttons keep their 44px target but drop their side padding and give back their height, so the row stays as compact as the others
+   and the words line up with the edges. */
+.jn-upload__error + .jn-upload__actions { grid-column: 2; justify-self: end; }
+.jn-upload__actions > * {
+  margin-block: calc((var(--jn-size-target) - var(--jn-text-s) * var(--jn-leading-body)) / -2);
+  padding-inline: 0;
+}
+.jn-upload__error:has(+ .jn-upload__actions) { grid-column: 1; }
 @media (prefers-reduced-motion: reduce) { .jn-upload__zone { transition: none; } }

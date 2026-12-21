@@ -1,0 +1,167 @@
+{
+  "id": "tree-view",
+  "kind": "component",
+  "name": "TreeView",
+  "status": "stable",
+  "state": "both",
+  "summary": "Nested items that open and close, one of them selected, such as folders; one Tab stop and the arrow keys of a file tree.",
+  "whenToUse": "Choosing one item inside an app from a hierarchy people know: folders, categories, the outline of a document.",
+  "whenNotToUse": "Site navigation (nested lists of links), two levels or less (ListGroup or Accordion), or choosing several (Checkboxes).",
+  "css": [
+    "components/tree-view.css"
+  ],
+  "model": "value",
+  "anatomy": [
+    {
+      "part": "jn-tree",
+      "role": "<ul role=tree> named by label; one Tab stop (roving tabindex)."
+    },
+    {
+      "part": "jn-tree__item",
+      "role": "<li role=treeitem> with aria-selected, aria-expanded on items with children, named by its label."
+    },
+    {
+      "part": "jn-tree__label",
+      "role": "The item's own row: 44 px high, with a chevron on items with children."
+    },
+    {
+      "part": "jn-tree__group",
+      "role": "<ul role=group>: the children, hidden while the item is closed."
+    }
+  ],
+  "attributes": "jn-tree",
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "description": "Prefixes the item ids (<id>-<value>)."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": "Names the tree, e.g. \"Folders\"."
+    },
+    {
+      "name": "items",
+      "type": "{ value, label, children?, expanded? }[]",
+      "description": "The items; values become part of ids, so keep them id-safe. expanded starts an item open."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "description": "The selected item. React: value + onChange, Vue: v-model, Svelte: bind:value."
+    }
+  ],
+  "events": [
+    {
+      "name": "change",
+      "description": "With the newly selected value. React: onChange, Vue: update:modelValue, Svelte: onchange (or bind:value), joinery.js: joinery:change."
+    },
+    {
+      "name": "toggle",
+      "description": "An item opened or closed, with { value, open }. React: onToggle, Vue: @toggle, Svelte: ontoggle, joinery.js: joinery:toggle."
+    }
+  ],
+  "states": [
+    "aria-selected",
+    "aria-expanded",
+    "roving tabindex"
+  ],
+  "interaction": {
+    "default": "rows with chevrons on items that have children, the selected row on the soft surface with an accent bar",
+    "hover": "the row on the soft surface (only with a pointer that hovers)",
+    "focus": "the shared focus ring around the focused item's own row",
+    "active": "the row on the soft surface",
+    "disabled": "n/a: leave out what cannot be chosen",
+    "loading": "n/a: give the tree its items when they are there; show an ActivityIndicator meanwhile",
+    "error": "n/a: nothing can fail",
+    "success": "n/a: selected is the state"
+  },
+  "a11y": [
+    "The APG tree: Tab enters on the selected item and leaves the tree; ArrowDown and ArrowUp move through the visible items, Home and End jump to the ends.",
+    "ArrowRight opens a closed item or moves into an open one; ArrowLeft closes an open item or moves to its parent (swapped in right to left).",
+    "Enter and Space select; typing a letter moves to the next item starting with it.",
+    "Selected is shown twice, the soft surface and an accent bar on the start edge, not color alone; in forced colors the bar is Highlight."
+  ],
+  "rules": [
+    {
+      "text": "A tree is one Tab stop; the arrow keys move, open and close, Enter or Space selects.",
+      "sources": [
+        "apg-treeview"
+      ]
+    },
+    {
+      "text": "Items with children say whether they are open (aria-expanded); the selected item carries aria-selected.",
+      "sources": [
+        "apg-treeview",
+        "wcag-name-role-value"
+      ]
+    },
+    {
+      "text": "State is not shown by color alone.",
+      "sources": [
+        "wcag-use-of-color"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "accordion",
+      "note": "For two levels of content to read, an Accordion is simpler than a tree to choose from."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Folders",
+      "shows": "A folder tree with Projects open and its Notes folder selected; arrows move, open and close, and Enter selects.",
+      "props": {
+        "id": "folders",
+        "label": "Folders",
+        "value": "notes",
+        "items": [
+          {
+            "value": "inbox",
+            "label": "Inbox"
+          },
+          {
+            "value": "projects",
+            "label": "Projects",
+            "expanded": true,
+            "children": [
+              {
+                "value": "notes",
+                "label": "Notes"
+              },
+              {
+                "value": "designs",
+                "label": "Designs",
+                "children": [
+                  {
+                    "value": "logos",
+                    "label": "Logos"
+                  },
+                  {
+                    "value": "icons",
+                    "label": "Icons"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "archive",
+            "label": "Archive",
+            "children": [
+              {
+                "value": "archive-2025",
+                "label": "2025"
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<ul class=\"jn-tree\" role=\"tree\" aria-label=\"Folders\"><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-inbox\" data-value=\"inbox\" aria-labelledby=\"folders-inbox-label\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"jn-tree__label\" id=\"folders-inbox-label\">Inbox</span></li><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-projects\" data-value=\"projects\" aria-labelledby=\"folders-projects-label\" aria-expanded=\"true\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"jn-tree__label\" id=\"folders-projects-label\">Projects</span><ul class=\"jn-tree__group\" role=\"group\"><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-notes\" data-value=\"notes\" aria-labelledby=\"folders-notes-label\" aria-selected=\"true\" tabindex=\"0\"><span class=\"jn-tree__label\" id=\"folders-notes-label\">Notes</span></li><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-designs\" data-value=\"designs\" aria-labelledby=\"folders-designs-label\" aria-expanded=\"false\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"jn-tree__label\" id=\"folders-designs-label\">Designs</span><ul class=\"jn-tree__group\" role=\"group\" hidden=\"\"><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-logos\" data-value=\"logos\" aria-labelledby=\"folders-logos-label\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"jn-tree__label\" id=\"folders-logos-label\">Logos</span></li><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-icons\" data-value=\"icons\" aria-labelledby=\"folders-icons-label\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"jn-tree__label\" id=\"folders-icons-label\">Icons</span></li></ul></li></ul></li><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-archive\" data-value=\"archive\" aria-labelledby=\"folders-archive-label\" aria-expanded=\"false\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"jn-tree__label\" id=\"folders-archive-label\">Archive</span><ul class=\"jn-tree__group\" role=\"group\" hidden=\"\"><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-archive-2025\" data-value=\"archive-2025\" aria-labelledby=\"folders-archive-2025-label\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"jn-tree__label\" id=\"folders-archive-2025-label\">2025</span></li></ul></li></ul>"
+    }
+  ]
+}

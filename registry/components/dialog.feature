@@ -22,6 +22,13 @@ Feature: Dialog
     And "close" is reported 1 time
     And the app's "open" is false
 
+  Scenario: The close button closes it and reports close
+    When the app sets "open" to true
+    And I click the button "Close"
+    Then the dialog is closed
+    And "close" is reported 1 time
+    And the app's "open" is false
+
   Scenario: The app closes it
     When the app sets "open" to true
     And the app sets "open" to false

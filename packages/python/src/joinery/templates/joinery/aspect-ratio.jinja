@@ -1,0 +1,5 @@
+{#- AspectRatio: a box that keeps its ratio as its width changes. ratio: "1/1", "4/3", "3/2", "16/9"
+    (default), "3/4" or "9/16". The caller's image or video fills the box and is cropped, never stretched. -#}
+{%- macro AspectRatio(ratio="16/9", class_=none) -%}
+<div{{ jn_attrs(kwargs, {"class": jn_cx("jn-ratio", "jn-ratio--" ~ jn_ratio_class(ratio), class_)}) }}>{{ caller() if caller else "" }}</div>
+{%- endmacro %}

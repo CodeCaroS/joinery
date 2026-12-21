@@ -10,7 +10,9 @@
   width: var(--jn-size-target-min); height: var(--jn-size-target-min); margin: 0;
   accent-color: var(--jn-color-accent); cursor: pointer;
 }
-.jn-radios__label { padding-block: 2px; cursor: pointer; } /* 2px nudge: the first line sits centered on the 24px circle */
+.jn-radios__label { cursor: pointer; }
+/* The circle sits centered on the label's first line at every text size: half the difference between the line and the circle. */
+.jn-radios__input { margin-block-start: calc((var(--jn-text-m) * var(--jn-leading-body) - var(--jn-size-target-min)) / 2); }
 /* Disabled: one radio, or the whole fieldset (disabled on the fieldset disables every radio in it). */
 .jn-radios__option:has(.jn-radios__input:disabled) { opacity: var(--jn-opacity-disabled); }
 .jn-radios:disabled .jn-radios__option { opacity: 1; }

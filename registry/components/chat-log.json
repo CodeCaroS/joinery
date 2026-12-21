@@ -1,0 +1,187 @@
+{
+  "id": "chat-log",
+  "kind": "component",
+  "name": "ChatLog",
+  "status": "stable",
+  "state": "none",
+  "summary": "The messages of a conversation, oldest first, in a log region; own messages at the end side on the soft surface, every message named by its author.",
+  "whenToUse": "A conversation between people, or with an assistant, where new messages arrive at the end.",
+  "whenNotToUse": "A feed people scroll for news (a list of cards), notifications (ToastStack), or a history of changes (Timeline).",
+  "css": [
+    "components/chat-log.css"
+  ],
+  "anatomy": [
+    {
+      "part": "jn-chat",
+      "role": "role=log named by label: screen readers announce new messages politely."
+    },
+    {
+      "part": "jn-chat__list",
+      "role": "<ol role=list>: the messages in order."
+    },
+    {
+      "part": "jn-chat__message",
+      "role": "<li>: author and time, the text, attachments."
+    },
+    {
+      "part": "jn-chat__message--own",
+      "role": "A message of the person using the app: at the end side, on the soft surface."
+    },
+    {
+      "part": "jn-chat__meta",
+      "role": "The author in bold and the time, in small text."
+    },
+    {
+      "part": "jn-chat__author",
+      "role": "Who wrote it; own messages say so too (\"You\")."
+    },
+    {
+      "part": "jn-chat__time",
+      "role": "<time> with a datetime attribute."
+    },
+    {
+      "part": "jn-chat__bubble",
+      "role": "The text; line breaks are kept, long words wrap."
+    },
+    {
+      "part": "jn-chat__attachments",
+      "role": "<ul role=list> of the files sent with the message."
+    },
+    {
+      "part": "jn-chat__attachment",
+      "role": "A link to the file, 44 px high; the href passes safeHref."
+    },
+    {
+      "part": "jn-chat__size",
+      "role": "The file's size in quiet text."
+    }
+  ],
+  "attributes": "jn-chat",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "description": "Names the log, e.g. \"Chat with Ana\"."
+    },
+    {
+      "name": "messages",
+      "type": "{ id, author, text, time, datetime?, own?, attachments?: { name, href, size? }[] }[]",
+      "description": "Oldest first; time is the text shown, datetime the machine-readable moment."
+    }
+  ],
+  "events": [],
+  "states": [
+    "empty"
+  ],
+  "interaction": {
+    "default": "messages in a column; others on paper with a line at the start side, own on the soft surface at the end side",
+    "hover": "n/a: only the attachment links react, as links do",
+    "focus": "the shared focus ring on attachment links",
+    "active": "n/a: messages are text, not controls",
+    "disabled": "n/a: nothing to switch off",
+    "loading": "n/a: show an ActivityIndicator above the log while older messages load",
+    "error": "n/a: report a message that failed to send with a StatusMessage under the composer",
+    "success": "n/a: a sent message is simply in the log"
+  },
+  "a11y": [
+    "role=log: messages added at the end are announced politely, without moving focus.",
+    "Every message names its author in text, so own and others differ by more than side and color (WCAG 1.4.1).",
+    "The time is a <time> element with a datetime attribute."
+  ],
+  "rules": [
+    {
+      "text": "A region where new entries arrive in order, such as a chat, is a log: a polite live region.",
+      "sources": [
+        "aria-log",
+        "mdn-live-regions"
+      ]
+    },
+    {
+      "text": "Who wrote a message is said in text, not by color or position alone.",
+      "sources": [
+        "wcag-use-of-color",
+        "wcag-info-relationships"
+      ]
+    },
+    {
+      "text": "Links to attachments say the file's name.",
+      "sources": [
+        "wcag-link-purpose"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "pairs-with",
+      "target": "chat-composer",
+      "note": "The field below the log where the next message is written."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Conversation",
+      "shows": "A short conversation where Ana's messages sit at the start and your own at the end, one with a file attached.",
+      "props": {
+        "label": "Chat with Ana",
+        "messages": [
+          {
+            "id": "m1",
+            "author": "Ana",
+            "text": "Did you sort the photos from the trip?",
+            "time": "14:02",
+            "datetime": "2026-12-21T14:02"
+          },
+          {
+            "id": "m2",
+            "author": "You",
+            "own": true,
+            "text": "Yes, the best ones are in the shared folder.",
+            "time": "14:05",
+            "datetime": "2026-12-21T14:05",
+            "attachments": [
+              {
+                "name": "trip-favorites.zip",
+                "href": "#trip-favorites",
+                "size": "24 MB"
+              }
+            ]
+          },
+          {
+            "id": "m3",
+            "author": "Ana",
+            "text": "Perfect, thank you!\nI'll pick the cover tonight.",
+            "time": "14:06",
+            "datetime": "2026-12-21T14:06"
+          }
+        ]
+      },
+      "html": "<div class=\"jn-chat\" role=\"log\" aria-label=\"Chat with Ana\"><ol class=\"jn-chat__list\" role=\"list\"><li class=\"jn-chat__message\"><p class=\"jn-chat__meta\"><span class=\"jn-chat__author\">Ana</span> <time class=\"jn-chat__time\" dateTime=\"2026-12-21T14:02\">14:02</time></p><p class=\"jn-chat__bubble\">Did you sort the photos from the trip?</p></li><li class=\"jn-chat__message jn-chat__message--own\"><p class=\"jn-chat__meta\"><span class=\"jn-chat__author\">You</span> <time class=\"jn-chat__time\" dateTime=\"2026-12-21T14:05\">14:05</time></p><p class=\"jn-chat__bubble\">Yes, the best ones are in the shared folder.</p><ul class=\"jn-chat__attachments\" role=\"list\"><li><a class=\"jn-chat__attachment\" href=\"#trip-favorites\">trip-favorites.zip<span class=\"jn-chat__size\">24 MB</span></a></li></ul></li><li class=\"jn-chat__message\"><p class=\"jn-chat__meta\"><span class=\"jn-chat__author\">Ana</span> <time class=\"jn-chat__time\" dateTime=\"2026-12-21T14:06\">14:06</time></p><p class=\"jn-chat__bubble\">Perfect, thank you!\nI&#x27;ll pick the cover tonight.</p></li></ol></div>"
+    },
+    {
+      "name": "Phone",
+      "shows": "The same conversation on a phone, where long messages wrap within the narrow column.",
+      "props": {
+        "label": "Chat with Ana",
+        "messages": [
+          {
+            "id": "m1",
+            "author": "Ana",
+            "text": "Did you sort the photos from the trip?",
+            "time": "14:02",
+            "datetime": "2026-12-21T14:02"
+          },
+          {
+            "id": "m2",
+            "author": "You",
+            "own": true,
+            "text": "Yes, the best ones are in the shared folder.",
+            "time": "14:05",
+            "datetime": "2026-12-21T14:05"
+          }
+        ]
+      },
+      "viewport": "phone",
+      "html": "<div class=\"jn-chat\" role=\"log\" aria-label=\"Chat with Ana\"><ol class=\"jn-chat__list\" role=\"list\"><li class=\"jn-chat__message\"><p class=\"jn-chat__meta\"><span class=\"jn-chat__author\">Ana</span> <time class=\"jn-chat__time\" dateTime=\"2026-12-21T14:02\">14:02</time></p><p class=\"jn-chat__bubble\">Did you sort the photos from the trip?</p></li><li class=\"jn-chat__message jn-chat__message--own\"><p class=\"jn-chat__meta\"><span class=\"jn-chat__author\">You</span> <time class=\"jn-chat__time\" dateTime=\"2026-12-21T14:05\">14:05</time></p><p class=\"jn-chat__bubble\">Yes, the best ones are in the shared folder.</p></li></ol></div>"
+    }
+  ]
+}

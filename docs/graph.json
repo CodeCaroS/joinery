@@ -969,7 +969,13 @@
       "tokens": [
         "text-s",
         "weight-bold",
-        "color-quiet"
+        "color-quiet",
+        "space-1",
+        "color-ink",
+        "color-raised",
+        "size-border",
+        "color-edge",
+        "radius-s"
       ]
     },
     {
@@ -1635,6 +1641,11 @@
               "reason": "pressing a text field places the caret; focus takes over"
             },
             {
+              "file": "components/chat-composer.css",
+              "selector": ".jn-composer__input",
+              "reason": "pressing a text field places the caret; focus takes over"
+            },
+            {
               "file": "components/table.css",
               "selector": "tr",
               "reason": "a row is not a control; its sort buttons and links carry their own states"
@@ -1744,6 +1755,172 @@
         "focus-width",
         "focus-offset",
         "color-quiet"
+      ]
+    },
+    {
+      "id": "accordion",
+      "kind": "component",
+      "name": "Accordion",
+      "status": "stable",
+      "state": "own",
+      "summary": "A stack of Disclosures with one shared line between them; several can be open at once, or only one when it has a name.",
+      "whenToUse": "A long page where people need only a few of many sections: FAQs, product details, settings groups, long content on phones.",
+      "whenNotToUse": "Content most people read nearly all of, two or three short sections (show them), or steps in order (Stepper).",
+      "css": [
+        "components/disclosure.css",
+        "components/accordion.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-accordion",
+          "role": "The group; draws the outer line so two lines never double up."
+        },
+        {
+          "part": "jn-disclosure",
+          "role": "Each panel: a native <details>; with a name they share it, so opening one closes the others."
+        },
+        {
+          "part": "jn-disclosure__summary",
+          "role": "The <summary>: the panel's heading, with a chevron that turns."
+        },
+        {
+          "part": "jn-disclosure__body",
+          "role": "The panel's content."
+        }
+      ],
+      "attributes": "jn-accordion",
+      "props": [
+        {
+          "name": "items",
+          "type": "{ summary, content?, open? }[]",
+          "description": "The panels in order; content is the panel's text, open starts it open."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Makes it exclusive: only one panel open at a time (the HTML name attribute on details). Unique on the page."
+        },
+        {
+          "name": "panel",
+          "type": "(item) => content",
+          "description": "Richer panel content. React: a function, Vue: the scoped slot panel, Svelte: a snippet, Jinja: a macro."
+        }
+      ],
+      "events": [
+        {
+          "name": "toggle",
+          "description": "A panel opened or closed, with { index, open }. React: onToggle, Vue: @toggle, Svelte: ontoggle, joinery.js: joinery:toggle on the Accordion."
+        }
+      ],
+      "states": [
+        "open",
+        "closed"
+      ],
+      "interaction": {
+        "default": "summaries with chevrons between thin lines, panels closed unless open is set",
+        "hover": "n/a: each summary is a whole row; the pointer cursor shows it",
+        "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
+        "active": "n/a: the chevron turns as the panel opens",
+        "disabled": "n/a: show the content instead",
+        "loading": "n/a: nothing is fetched",
+        "error": "n/a: nothing can fail",
+        "success": "n/a: nothing to confirm"
+      },
+      "a11y": [
+        "Native details and summary: Tab reaches each summary, Enter and Space open and close, and screen readers say expanded or collapsed.",
+        "The browser's find in page (Ctrl+F) opens a closed panel that holds the match.",
+        "An exclusive accordion uses the name attribute, no script; browsers without it let several panels open, which still works."
+      ],
+      "rules": [
+        {
+          "text": "Allow several panels open at once by default; an exclusive accordion is for content where only one panel makes sense at a time.",
+          "sources": [
+            "nng-accordions"
+          ]
+        },
+        {
+          "text": "Each summary says exactly what its panel holds, and looks expandable (a chevron).",
+          "sources": [
+            "nng-accordions"
+          ]
+        },
+        {
+          "text": "An exclusive accordion is details elements that share a name; it needs no JavaScript.",
+          "sources": [
+            "mdn-details"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "contains",
+          "target": "disclosure",
+          "note": "Every panel is a Disclosure."
+        },
+        {
+          "type": "alternative-to",
+          "target": "tabs",
+          "note": "Tabs show one section at a time side by side; an Accordion stacks them and fits phones."
+        }
+      ],
+      "examples": [
+        {
+          "name": "FAQ",
+          "shows": "Three questions stacked between thin lines; the first is open, and several can be open at once.",
+          "props": {
+            "items": [
+              {
+                "summary": "Which files can I add?",
+                "content": "Videos, photos and screenshots up to 2 GB each.",
+                "open": true
+              },
+              {
+                "summary": "Does it work without internet?",
+                "content": "Yes, once the models are downloaded everything runs on your computer."
+              },
+              {
+                "summary": "Where are my notes kept?",
+                "content": "In a folder you choose, as plain Markdown files."
+              }
+            ]
+          },
+          "html": "<div class=\"jn-accordion\"><details class=\"jn-disclosure\" open=\"\"><summary class=\"jn-disclosure__summary\">Which files can I add?</summary><div class=\"jn-disclosure__body\">Videos, photos and screenshots up to 2 GB each.</div></details><details class=\"jn-disclosure\"><summary class=\"jn-disclosure__summary\">Does it work without internet?</summary><div class=\"jn-disclosure__body\">Yes, once the models are downloaded everything runs on your computer.</div></details><details class=\"jn-disclosure\"><summary class=\"jn-disclosure__summary\">Where are my notes kept?</summary><div class=\"jn-disclosure__body\">In a folder you choose, as plain Markdown files.</div></details></div>"
+        },
+        {
+          "name": "Exclusive",
+          "shows": "An exclusive accordion where opening one step closes the one that was open.",
+          "props": {
+            "name": "setup-steps",
+            "items": [
+              {
+                "summary": "1. Install",
+                "content": "Download the installer and run it.",
+                "open": true
+              },
+              {
+                "summary": "2. Connect",
+                "content": "Sign in and choose the folder to watch."
+              },
+              {
+                "summary": "3. Sort",
+                "content": "Pick the first files to sort."
+              }
+            ]
+          },
+          "viewport": "phone",
+          "html": "<div class=\"jn-accordion\"><details class=\"jn-disclosure\" name=\"setup-steps\" open=\"\"><summary class=\"jn-disclosure__summary\">1. Install</summary><div class=\"jn-disclosure__body\">Download the installer and run it.</div></details><details class=\"jn-disclosure\" name=\"setup-steps\"><summary class=\"jn-disclosure__summary\">2. Connect</summary><div class=\"jn-disclosure__body\">Sign in and choose the folder to watch.</div></details><details class=\"jn-disclosure\" name=\"setup-steps\"><summary class=\"jn-disclosure__summary\">3. Sort</summary><div class=\"jn-disclosure__body\">Pick the first files to sort.</div></details></div>"
+        }
+      ],
+      "file": "registry/components/accordion.json",
+      "tokens": [
+        "color-line",
+        "space-2",
+        "size-target",
+        "weight-bold",
+        "size-border",
+        "motion-fast",
+        "motion-ease",
+        "space-3"
       ]
     },
     {
@@ -2244,6 +2421,108 @@
         "color-soft",
         "weight-bold",
         "color-accent"
+      ]
+    },
+    {
+      "id": "aspect-ratio",
+      "kind": "component",
+      "name": "AspectRatio",
+      "status": "stable",
+      "state": "none",
+      "summary": "A box that keeps one ratio, such as 16:9, while its width changes; the picture or video inside fills it and is cropped, never stretched.",
+      "whenToUse": "Pictures, videos and embeds whose box must exist before they load, so the page does not jump; a row of pictures that should line up.",
+      "whenNotToUse": "Pictures that must be shown whole (a diagram, a screenshot people read): give the img its width and height instead, so nothing is cropped.",
+      "css": [
+        "components/aspect-ratio.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-ratio",
+          "role": "The box: soft surface while the picture loads, rounded corners, overflow hidden."
+        },
+        {
+          "part": "jn-ratio--16-9",
+          "role": "The ratio as a class (1-1, 4-3, 3-2, 16-9, 3-4, 9-16): no style attribute, so a strict CSP holds."
+        }
+      ],
+      "attributes": "jn-ratio",
+      "props": [
+        {
+          "name": "ratio",
+          "type": "\"1/1\" | \"4/3\" | \"3/2\" | \"16/9\" | \"3/4\" | \"9/16\"",
+          "default": "\"16/9\"",
+          "description": "Width to height; an unknown ratio falls back to 16/9."
+        },
+        {
+          "name": "children / slot",
+          "type": "content",
+          "description": "The picture, video or iframe; it fills the box (object-fit: cover)."
+        }
+      ],
+      "events": [],
+      "states": [],
+      "a11y": [
+        "The box adds no role; the picture inside carries its own alt text.",
+        "Cropping can cut off what a picture shows: put the important part in the middle, or use a ratio that fits."
+      ],
+      "rules": [
+        {
+          "text": "Reserve the space of media before it loads (aspect-ratio), so content below does not move.",
+          "sources": [
+            "mdn-aspect-ratio"
+          ]
+        },
+        {
+          "text": "Crop with object-fit: cover; never stretch a picture to a box of another ratio.",
+          "sources": [
+            "mdn-object-fit"
+          ]
+        },
+        {
+          "text": "Every picture that says something has a text alternative.",
+          "sources": [
+            "wcag-non-text-content"
+          ]
+        }
+      ],
+      "relations": [],
+      "examples": [
+        {
+          "name": "Wide",
+          "shows": "A 16:9 box with a city picture that keeps its shape as the frame narrows.",
+          "props": {
+            "ratio": "16/9"
+          },
+          "child": {
+            "tag": "img",
+            "attrs": {
+              "src": "/photos/city.svg",
+              "alt": "A city skyline at night with lit windows"
+            }
+          },
+          "html": "<link rel=\"preload\" as=\"image\" href=\"/photos/city.svg\"/><div class=\"jn-ratio jn-ratio--16-9\"><img src=\"/photos/city.svg\" alt=\"A city skyline at night with lit windows\"/></div>"
+        },
+        {
+          "name": "Square",
+          "shows": "A square box that crops a wide harbor picture from both sides instead of stretching it.",
+          "props": {
+            "ratio": "1/1"
+          },
+          "child": {
+            "tag": "img",
+            "attrs": {
+              "src": "/photos/harbor.svg",
+              "alt": "A harbor with sheds and a sailboat"
+            }
+          },
+          "viewport": "phone",
+          "html": "<link rel=\"preload\" as=\"image\" href=\"/photos/harbor.svg\"/><div class=\"jn-ratio jn-ratio--1-1\"><img src=\"/photos/harbor.svg\" alt=\"A harbor with sheds and a sailboat\"/></div>"
+        }
+      ],
+      "file": "registry/components/aspect-ratio.json",
+      "tokens": [
+        "radius-m",
+        "color-soft"
       ]
     },
     {
@@ -3170,15 +3449,15 @@
         "space-2",
         "text-l",
         "leading-tight",
+        "size-target",
+        "radius-m",
+        "color-soft",
         "space-5",
         "motion-slow",
         "space-6",
         "space-1",
         "radius-round",
-        "color-line",
-        "size-target",
-        "radius-m",
-        "color-soft"
+        "color-line"
       ]
     },
     {
@@ -4018,6 +4297,363 @@
       ]
     },
     {
+      "id": "chat-composer",
+      "kind": "component",
+      "name": "ChatComposer",
+      "status": "stable",
+      "state": "own",
+      "summary": "The field to write the next message and its send button; with a keyboard Enter sends and Shift+Enter adds a line, and the field grows with the text where the browser can.",
+      "whenToUse": "Below a ChatLog, for writing messages to people or an assistant.",
+      "whenNotToUse": "Longer text that is written once and reviewed (a TextField with a textarea and a submit button), or search (Combobox).",
+      "css": [
+        "components/chat-composer.css",
+        "components/button.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-composer",
+          "role": "A <form method=post>: field and button in a row, the button at the bottom. Without script it posts, so a message never lands in the address bar."
+        },
+        {
+          "part": "jn-composer__input",
+          "role": "<textarea> with a visually hidden label; grows with its text up to six lines where field-sizing: content is supported (Chrome, Safari), elsewhere it scrolls."
+        },
+        {
+          "part": "jn-composer__send",
+          "role": "The send button: a primary Button (jn-button jn-button--primary)."
+        },
+        {
+          "part": "jn-button",
+          "role": "The Button the send button is made of."
+        },
+        {
+          "part": "jn-button__label",
+          "role": "Its label."
+        }
+      ],
+      "attributes": "jn-composer",
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "The field's id."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Names the field for screen readers, e.g. \"Message to Ana\"."
+        },
+        {
+          "name": "sendLabel",
+          "type": "string",
+          "default": "\"Send\"",
+          "description": "The button's label."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "default": "\"message\"",
+          "description": "The field's name, for a form sent without script."
+        }
+      ],
+      "events": [
+        {
+          "name": "send",
+          "description": "With the trimmed text; then the field empties and keeps the focus. Empty messages are not sent. React: onSend, Vue: @send, Svelte: onsend, joinery.js: joinery:send."
+        }
+      ],
+      "states": [
+        "empty",
+        "writing"
+      ],
+      "interaction": {
+        "default": "a one-line field with a quiet border and the primary send button beside it",
+        "hover": "the field's border in ink; the button as Button (only with a pointer that hovers)",
+        "focus": "the shared focus ring on the field and on the button",
+        "active": "the button as Button: slightly smaller when motion is allowed",
+        "disabled": "n/a: while offline, say so in a StatusMessage and keep the text people wrote",
+        "loading": "n/a: the message appears in the log at once; mark it there while it is being sent",
+        "error": "n/a: a message that failed to send is marked in the log with a way to retry",
+        "success": "n/a: the message in the log is the confirmation"
+      },
+      "a11y": [
+        "The field has a label, read by screen readers; it is visually hidden, as the conversation and the Send button show what the field is for.",
+        "With a keyboard, Enter sends and Shift+Enter adds a line; on touch screens, whose keyboards have no Shift, Enter adds a line and the Send button sends.",
+        "Nothing is sent while an input method is composing (Japanese, Chinese, Korean).",
+        "After sending, the focus stays in the field, so the next message can follow at once.",
+        "The field never goes below 16 px text, so iOS does not zoom in."
+      ],
+      "rules": [
+        {
+          "text": "Every field has an accessible name; here a label screen readers read, as the conversation and the Send button make the purpose visible.",
+          "sources": [
+            "wcag-name-role-value"
+          ]
+        },
+        {
+          "text": "Enter must not act while an input method is composing.",
+          "sources": [
+            "w3c-uievents-composition",
+            "mdn-iscomposing"
+          ]
+        },
+        {
+          "text": "A field that grows with its text uses field-sizing: content instead of script; where it is not supported the field scrolls, which still works.",
+          "sources": [
+            "mdn-field-sizing"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "contains",
+          "target": "button",
+          "note": "The send button is a primary Button."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Message",
+          "shows": "A message field with a Send button; with a keyboard Enter sends and Shift+Enter adds a line, and the field grows with the text.",
+          "props": {
+            "id": "message-ana",
+            "label": "Message to Ana"
+          },
+          "html": "<form class=\"jn-composer\" method=\"post\"><label class=\"jn-sr\" for=\"message-ana\">Message to Ana</label><textarea class=\"jn-composer__input\" id=\"message-ana\" name=\"message\" rows=\"1\"></textarea><button type=\"submit\" class=\"jn-button jn-button--primary jn-composer__send\"><span class=\"jn-button__label\">Send</span></button></form>"
+        }
+      ],
+      "file": "registry/components/chat-composer.json",
+      "tokens": [
+        "space-2",
+        "size-target",
+        "text-m",
+        "leading-body",
+        "size-border",
+        "space-3",
+        "color-quiet",
+        "radius-m",
+        "color-paper",
+        "color-ink",
+        "weight-bold",
+        "motion-fast",
+        "motion-ease",
+        "color-soft",
+        "weight-regular",
+        "color-error",
+        "size-mark",
+        "size-target-min",
+        "space-1",
+        "text-s",
+        "opacity-disabled",
+        "size-line",
+        "motion-slow",
+        "motion-press"
+      ]
+    },
+    {
+      "id": "chat-log",
+      "kind": "component",
+      "name": "ChatLog",
+      "status": "stable",
+      "state": "none",
+      "summary": "The messages of a conversation, oldest first, in a log region; own messages at the end side on the soft surface, every message named by its author.",
+      "whenToUse": "A conversation between people, or with an assistant, where new messages arrive at the end.",
+      "whenNotToUse": "A feed people scroll for news (a list of cards), notifications (ToastStack), or a history of changes (Timeline).",
+      "css": [
+        "components/chat-log.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-chat",
+          "role": "role=log named by label: screen readers announce new messages politely."
+        },
+        {
+          "part": "jn-chat__list",
+          "role": "<ol role=list>: the messages in order."
+        },
+        {
+          "part": "jn-chat__message",
+          "role": "<li>: author and time, the text, attachments."
+        },
+        {
+          "part": "jn-chat__message--own",
+          "role": "A message of the person using the app: at the end side, on the soft surface."
+        },
+        {
+          "part": "jn-chat__meta",
+          "role": "The author in bold and the time, in small text."
+        },
+        {
+          "part": "jn-chat__author",
+          "role": "Who wrote it; own messages say so too (\"You\")."
+        },
+        {
+          "part": "jn-chat__time",
+          "role": "<time> with a datetime attribute."
+        },
+        {
+          "part": "jn-chat__bubble",
+          "role": "The text; line breaks are kept, long words wrap."
+        },
+        {
+          "part": "jn-chat__attachments",
+          "role": "<ul role=list> of the files sent with the message."
+        },
+        {
+          "part": "jn-chat__attachment",
+          "role": "A link to the file, 44 px high; the href passes safeHref."
+        },
+        {
+          "part": "jn-chat__size",
+          "role": "The file's size in quiet text."
+        }
+      ],
+      "attributes": "jn-chat",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Names the log, e.g. \"Chat with Ana\"."
+        },
+        {
+          "name": "messages",
+          "type": "{ id, author, text, time, datetime?, own?, attachments?: { name, href, size? }[] }[]",
+          "description": "Oldest first; time is the text shown, datetime the machine-readable moment."
+        }
+      ],
+      "events": [],
+      "states": [
+        "empty"
+      ],
+      "interaction": {
+        "default": "messages in a column; others on paper with a line at the start side, own on the soft surface at the end side",
+        "hover": "n/a: only the attachment links react, as links do",
+        "focus": "the shared focus ring on attachment links",
+        "active": "n/a: messages are text, not controls",
+        "disabled": "n/a: nothing to switch off",
+        "loading": "n/a: show an ActivityIndicator above the log while older messages load",
+        "error": "n/a: report a message that failed to send with a StatusMessage under the composer",
+        "success": "n/a: a sent message is simply in the log"
+      },
+      "a11y": [
+        "role=log: messages added at the end are announced politely, without moving focus.",
+        "Every message names its author in text, so own and others differ by more than side and color (WCAG 1.4.1).",
+        "The time is a <time> element with a datetime attribute."
+      ],
+      "rules": [
+        {
+          "text": "A region where new entries arrive in order, such as a chat, is a log: a polite live region.",
+          "sources": [
+            "aria-log",
+            "mdn-live-regions"
+          ]
+        },
+        {
+          "text": "Who wrote a message is said in text, not by color or position alone.",
+          "sources": [
+            "wcag-use-of-color",
+            "wcag-info-relationships"
+          ]
+        },
+        {
+          "text": "Links to attachments say the file's name.",
+          "sources": [
+            "wcag-link-purpose"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "pairs-with",
+          "target": "chat-composer",
+          "note": "The field below the log where the next message is written."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Conversation",
+          "shows": "A short conversation where Ana's messages sit at the start and your own at the end, one with a file attached.",
+          "props": {
+            "label": "Chat with Ana",
+            "messages": [
+              {
+                "id": "m1",
+                "author": "Ana",
+                "text": "Did you sort the photos from the trip?",
+                "time": "14:02",
+                "datetime": "2026-12-21T14:02"
+              },
+              {
+                "id": "m2",
+                "author": "You",
+                "own": true,
+                "text": "Yes, the best ones are in the shared folder.",
+                "time": "14:05",
+                "datetime": "2026-12-21T14:05",
+                "attachments": [
+                  {
+                    "name": "trip-favorites.zip",
+                    "href": "#trip-favorites",
+                    "size": "24 MB"
+                  }
+                ]
+              },
+              {
+                "id": "m3",
+                "author": "Ana",
+                "text": "Perfect, thank you!\nI'll pick the cover tonight.",
+                "time": "14:06",
+                "datetime": "2026-12-21T14:06"
+              }
+            ]
+          },
+          "html": "<div class=\"jn-chat\" role=\"log\" aria-label=\"Chat with Ana\"><ol class=\"jn-chat__list\" role=\"list\"><li class=\"jn-chat__message\"><p class=\"jn-chat__meta\"><span class=\"jn-chat__author\">Ana</span> <time class=\"jn-chat__time\" dateTime=\"2026-12-21T14:02\">14:02</time></p><p class=\"jn-chat__bubble\">Did you sort the photos from the trip?</p></li><li class=\"jn-chat__message jn-chat__message--own\"><p class=\"jn-chat__meta\"><span class=\"jn-chat__author\">You</span> <time class=\"jn-chat__time\" dateTime=\"2026-12-21T14:05\">14:05</time></p><p class=\"jn-chat__bubble\">Yes, the best ones are in the shared folder.</p><ul class=\"jn-chat__attachments\" role=\"list\"><li><a class=\"jn-chat__attachment\" href=\"#trip-favorites\">trip-favorites.zip<span class=\"jn-chat__size\">24 MB</span></a></li></ul></li><li class=\"jn-chat__message\"><p class=\"jn-chat__meta\"><span class=\"jn-chat__author\">Ana</span> <time class=\"jn-chat__time\" dateTime=\"2026-12-21T14:06\">14:06</time></p><p class=\"jn-chat__bubble\">Perfect, thank you!\nI&#x27;ll pick the cover tonight.</p></li></ol></div>"
+        },
+        {
+          "name": "Phone",
+          "shows": "The same conversation on a phone, where long messages wrap within the narrow column.",
+          "props": {
+            "label": "Chat with Ana",
+            "messages": [
+              {
+                "id": "m1",
+                "author": "Ana",
+                "text": "Did you sort the photos from the trip?",
+                "time": "14:02",
+                "datetime": "2026-12-21T14:02"
+              },
+              {
+                "id": "m2",
+                "author": "You",
+                "own": true,
+                "text": "Yes, the best ones are in the shared folder.",
+                "time": "14:05",
+                "datetime": "2026-12-21T14:05"
+              }
+            ]
+          },
+          "viewport": "phone",
+          "html": "<div class=\"jn-chat\" role=\"log\" aria-label=\"Chat with Ana\"><ol class=\"jn-chat__list\" role=\"list\"><li class=\"jn-chat__message\"><p class=\"jn-chat__meta\"><span class=\"jn-chat__author\">Ana</span> <time class=\"jn-chat__time\" dateTime=\"2026-12-21T14:02\">14:02</time></p><p class=\"jn-chat__bubble\">Did you sort the photos from the trip?</p></li><li class=\"jn-chat__message jn-chat__message--own\"><p class=\"jn-chat__meta\"><span class=\"jn-chat__author\">You</span> <time class=\"jn-chat__time\" dateTime=\"2026-12-21T14:05\">14:05</time></p><p class=\"jn-chat__bubble\">Yes, the best ones are in the shared folder.</p></li></ol></div>"
+        }
+      ],
+      "file": "registry/components/chat-log.json",
+      "tokens": [
+        "space-3",
+        "space-1",
+        "text-s",
+        "color-quiet",
+        "weight-bold",
+        "color-ink",
+        "space-2",
+        "size-border",
+        "color-line",
+        "radius-l",
+        "color-paper",
+        "color-soft",
+        "size-target"
+      ]
+    },
+    {
       "id": "checkbox",
       "kind": "component",
       "name": "Checkbox",
@@ -4161,6 +4797,8 @@
         "space-2",
         "size-target-min",
         "color-accent",
+        "text-m",
+        "leading-body",
         "text-s",
         "color-quiet",
         "weight-bold",
@@ -4982,14 +5620,18 @@
         "space-2",
         "text-l",
         "leading-tight",
+        "size-target",
+        "radius-m",
+        "color-soft",
         "space-5",
         "text-s",
         "weight-bold",
         "color-quiet",
-        "size-target",
+        "space-1",
+        "size-border",
+        "radius-s",
         "color-line",
         "focus-width",
-        "color-soft",
         "size-line",
         "color-accent"
       ]
@@ -5195,6 +5837,9 @@
         "space-2",
         "text-l",
         "leading-tight",
+        "size-target",
+        "radius-m",
+        "color-soft",
         "space-5"
       ]
     },
@@ -5545,8 +6190,16 @@
           "role": "<dialog>, opened with showModal() so focus is trapped and Escape closes it."
         },
         {
+          "part": "jn-dialog__bar",
+          "role": "The title and the close button in one row."
+        },
+        {
           "part": "jn-dialog__title",
           "role": "<h2>, referenced by aria-labelledby."
+        },
+        {
+          "part": "jn-dialog__close",
+          "role": "A visible close button (✕) named by closeLabel; always there, as touch screens have no Escape key."
         },
         {
           "part": "jn-dialog__body",
@@ -5576,9 +6229,15 @@
           "description": "Opens with showModal(), closes with close()."
         },
         {
+          "name": "closeLabel",
+          "type": "string",
+          "default": "\"Close\"",
+          "description": "Accessible name of the close button (✕). null leaves the button out: only for dialogs whose own actions include a way out, such as ConfirmDialog's Cancel."
+        },
+        {
           "name": "actions",
           "type": "content",
-          "description": "React: actions prop, Vue: #actions slot, Svelte: actions snippet. Always give at least one button that closes the dialog: on touch there is no Escape key."
+          "description": "React: actions prop, Vue: #actions slot, Svelte: actions snippet, Jinja: HTML. The decisions the dialog asks for, primary last; the close button is always there besides."
         }
       ],
       "events": [
@@ -5593,9 +6252,9 @@
       ],
       "interaction": {
         "default": "modal dialog with a title, content and actions",
-        "hover": "n/a: its actions are Buttons, which carry their own eight states",
+        "hover": "the close button on the soft surface (only with a pointer that hovers); actions are Buttons with their own states",
         "focus": "the shared focus ring: a 3px ink outline on :focus-visible; focus moves in when it opens and back when it closes",
-        "active": "n/a: its actions are Buttons, which carry their own eight states",
+        "active": "the close button on the soft surface; actions are Buttons with their own states",
         "disabled": "n/a: a dialog is open or closed",
         "loading": "n/a: the content shows its own loading",
         "error": "n/a: an ErrorSummary or field errors inside",
@@ -5604,7 +6263,8 @@
       "a11y": [
         "showModal() makes the rest of the page inert and traps focus.",
         "Labelled by its title.",
-        "Without backdrop blur under prefers-reduced-transparency."
+        "Without backdrop blur under prefers-reduced-transparency.",
+        "A visible close button is always there: on touch screens there is no Escape key, and people look for it top right."
       ],
       "rules": [
         {
@@ -5626,6 +6286,12 @@
           "sources": [
             "lead-raycast"
           ]
+        },
+        {
+          "text": "A modal has a visible way to close it besides its actions, such as a close button in its corner.",
+          "sources": [
+            "nng-modal"
+          ]
         }
       ],
       "relations": [
@@ -5638,13 +6304,13 @@
       "examples": [
         {
           "name": "Closed (as rendered on the server)",
-          "shows": "A modal dialog asking Remove 3 items?, shown closed; when opened, the page behind is blurred rather than darkened.",
+          "shows": "A modal dialog asking Remove 3 items? with a close button in its corner, shown closed; when opened, the page behind is blurred rather than darkened.",
           "props": {
             "id": "confirm",
             "title": "Remove 3 items?"
           },
           "text": "They are removed from the queue.",
-          "html": "<dialog id=\"confirm\" class=\"jn-dialog\" aria-labelledby=\"confirm-title\"><h2 class=\"jn-dialog__title\" id=\"confirm-title\">Remove 3 items?</h2><div class=\"jn-dialog__body\">They are removed from the queue.</div></dialog>"
+          "html": "<dialog id=\"confirm\" class=\"jn-dialog\" aria-labelledby=\"confirm-title\"><div class=\"jn-dialog__bar\"><h2 class=\"jn-dialog__title\" id=\"confirm-title\">Remove 3 items?</h2><button type=\"button\" class=\"jn-dialog__close\" aria-label=\"Close\"><span aria-hidden=\"true\">✕</span></button></div><div class=\"jn-dialog__body\">They are removed from the queue.</div></dialog>"
         }
       ],
       "file": "registry/components/dialog.json",
@@ -5664,6 +6330,9 @@
         "space-2",
         "text-l",
         "leading-tight",
+        "size-target",
+        "radius-m",
+        "color-soft",
         "space-5"
       ]
     },
@@ -5992,11 +6661,11 @@
         "space-2",
         "text-l",
         "leading-tight",
-        "space-5",
         "size-target",
-        "motion-slow",
         "radius-m",
         "color-soft",
+        "space-5",
+        "motion-slow",
         "color-quiet",
         "weight-bold",
         "size-mark",
@@ -7194,11 +7863,12 @@
       "examples": [
         {
           "name": "Beside a label",
-          "shows": "The copy icon next to a text label: decorative, hidden from screen readers, and sized and stroked like the text beside it.",
+          "shows": "The copy icon beside the label Copy link in a button: decorative, hidden from screen readers, and sized and stroked like the text beside it.",
           "props": {
             "name": "copy"
           },
-          "html": "<svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M12 22H15C17.8284 22 19.2426 22 20.1213 21.1213C21 20.2426 21 18.8284 21 16V11C21 8.17157 21 6.75736 20.1213 5.87868C19.2426 5 17.8284 5 15 5H12C9.17157 5 7.75736 5 6.87868 5.87868C6 6.75736 6 8.17157 6 11V16C6 18.8284 6 20.2426 6.87868 21.1213C7.75736 22 9.17157 22 12 22Z\"></path><path d=\"M6 19C4.34315 19 3 17.6569 3 16V10C3 6.22876 3 4.34315 4.17157 3.17157C5.34315 2 7.22876 2 11 2H15C16.6569 2 18 3.34315 18 5\"></path></svg>"
+          "html": "<svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M12 22H15C17.8284 22 19.2426 22 20.1213 21.1213C21 20.2426 21 18.8284 21 16V11C21 8.17157 21 6.75736 20.1213 5.87868C19.2426 5 17.8284 5 15 5H12C9.17157 5 7.75736 5 6.87868 5.87868C6 6.75736 6 8.17157 6 11V16C6 18.8284 6 20.2426 6.87868 21.1213C7.75736 22 9.17157 22 12 22Z\"></path><path d=\"M6 19C4.34315 19 3 17.6569 3 16V10C3 6.22876 3 4.34315 4.17157 3.17157C5.34315 2 7.22876 2 11 2H15C16.6569 2 18 3.34315 18 5\"></path></svg>",
+          "context": "<button type=\"button\" class=\"jn-button jn-button--secondary\">{example}<span class=\"jn-button__label\">Copy link</span></button>"
         },
         {
           "name": "Standing alone, named",
@@ -7228,12 +7898,184 @@
       ]
     },
     {
+      "id": "image-grid",
+      "kind": "component",
+      "name": "ImageGrid",
+      "status": "stable",
+      "state": "none",
+      "summary": "Pictures in even rows, all cropped to one ratio, with an optional caption under each; as many columns as fit.",
+      "whenToUse": "A set of pictures people scan and compare: photos from a trip, products, the frames of a video.",
+      "whenNotToUse": "One picture (AspectRatio), pictures whose whole content matters (show them uncropped), or a slideshow (a carousel hides most pictures).",
+      "css": [
+        "components/aspect-ratio.css",
+        "components/image-grid.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-image-grid",
+          "role": "<ul role=list> named by label; columns of about 10rem, as many as fit."
+        },
+        {
+          "part": "jn-image-grid__item",
+          "role": "A <figure>: the picture in an AspectRatio box, then its caption."
+        },
+        {
+          "part": "jn-ratio",
+          "role": "The AspectRatio box that crops every picture to the grid's ratio."
+        },
+        {
+          "part": "jn-ratio--4-3",
+          "role": "The grid's ratio as a class."
+        },
+        {
+          "part": "jn-image-grid__caption",
+          "role": "<figcaption> in small quiet text, under the picture."
+        }
+      ],
+      "attributes": "jn-image-grid",
+      "props": [
+        {
+          "name": "items",
+          "type": "{ src, alt, caption? }[]",
+          "description": "The pictures; alt says what each shows. Nothing is rendered when empty."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Names the list for screen readers, e.g. \"Photos from the trip\"."
+        },
+        {
+          "name": "ratio",
+          "type": "AspectRatio ratio",
+          "default": "\"4/3\"",
+          "description": "The ratio every picture is cropped to."
+        },
+        {
+          "name": "eager",
+          "type": "number",
+          "default": "0",
+          "description": "How many pictures from the start load at once, for a grid at the top of the page; the rest load lazily."
+        }
+      ],
+      "events": [],
+      "states": [
+        "empty"
+      ],
+      "a11y": [
+        "A named list, so screen readers say how many pictures there are.",
+        "Each picture has its alt text; alt=\"\" only when the caption already says everything it shows.",
+        "Pictures load lazily (loading=lazy) unless eager says the first ones are on the first screen, and decode off the main thread; the boxes hold their space meanwhile."
+      ],
+      "rules": [
+        {
+          "text": "Every picture that says something has a text alternative; a caption that repeats it makes the alt empty instead of saying it twice.",
+          "sources": [
+            "wcag-non-text-content"
+          ]
+        },
+        {
+          "text": "Pictures below the first screen load lazily; those at the top of the page load at once (eager), as lazy loading would delay them.",
+          "sources": [
+            "mdn-img-loading"
+          ]
+        },
+        {
+          "text": "Reserve each picture's box before it loads, so the grid does not jump.",
+          "sources": [
+            "mdn-aspect-ratio"
+          ]
+        },
+        {
+          "text": "The grid reflows to one column at 320 px without scrolling sideways.",
+          "sources": [
+            "wcag-reflow"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "contains",
+          "target": "aspect-ratio",
+          "note": "Every picture sits in an AspectRatio box of the grid's ratio."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Trip",
+          "shows": "Four landscape pictures cropped to 4:3 in even rows, each with a short caption under it.",
+          "props": {
+            "label": "Photos from the trip",
+            "items": [
+              {
+                "src": "/photos/dunes.svg",
+                "alt": "Sand dunes under an orange sun",
+                "caption": "Day 1, the dunes"
+              },
+              {
+                "src": "/photos/harbor.svg",
+                "alt": "A harbor with sheds and a sailboat",
+                "caption": "Day 2, the harbor"
+              },
+              {
+                "src": "/photos/forest.svg",
+                "alt": "Pine trees on a forest floor",
+                "caption": "Day 3, the forest"
+              },
+              {
+                "src": "/photos/city.svg",
+                "alt": "A city skyline at night with lit windows",
+                "caption": "Day 4, the city"
+              }
+            ]
+          },
+          "html": "<ul class=\"jn-image-grid\" role=\"list\" aria-label=\"Photos from the trip\"><li><figure class=\"jn-image-grid__item\"><div class=\"jn-ratio jn-ratio--4-3\"><img src=\"/photos/dunes.svg\" alt=\"Sand dunes under an orange sun\" loading=\"lazy\" decoding=\"async\"/></div><figcaption class=\"jn-image-grid__caption\">Day 1, the dunes</figcaption></figure></li><li><figure class=\"jn-image-grid__item\"><div class=\"jn-ratio jn-ratio--4-3\"><img src=\"/photos/harbor.svg\" alt=\"A harbor with sheds and a sailboat\" loading=\"lazy\" decoding=\"async\"/></div><figcaption class=\"jn-image-grid__caption\">Day 2, the harbor</figcaption></figure></li><li><figure class=\"jn-image-grid__item\"><div class=\"jn-ratio jn-ratio--4-3\"><img src=\"/photos/forest.svg\" alt=\"Pine trees on a forest floor\" loading=\"lazy\" decoding=\"async\"/></div><figcaption class=\"jn-image-grid__caption\">Day 3, the forest</figcaption></figure></li><li><figure class=\"jn-image-grid__item\"><div class=\"jn-ratio jn-ratio--4-3\"><img src=\"/photos/city.svg\" alt=\"A city skyline at night with lit windows\" loading=\"lazy\" decoding=\"async\"/></div><figcaption class=\"jn-image-grid__caption\">Day 4, the city</figcaption></figure></li></ul>"
+        },
+        {
+          "name": "Square",
+          "shows": "The same pictures as squares without captions, two columns on a phone.",
+          "props": {
+            "label": "Photos",
+            "ratio": "1/1",
+            "items": [
+              {
+                "src": "/photos/dunes.svg",
+                "alt": "Sand dunes under an orange sun"
+              },
+              {
+                "src": "/photos/harbor.svg",
+                "alt": "A harbor with sheds and a sailboat"
+              },
+              {
+                "src": "/photos/forest.svg",
+                "alt": "Pine trees on a forest floor"
+              },
+              {
+                "src": "/photos/city.svg",
+                "alt": "A city skyline at night with lit windows"
+              }
+            ]
+          },
+          "viewport": "phone",
+          "html": "<ul class=\"jn-image-grid\" role=\"list\" aria-label=\"Photos\"><li><figure class=\"jn-image-grid__item\"><div class=\"jn-ratio jn-ratio--1-1\"><img src=\"/photos/dunes.svg\" alt=\"Sand dunes under an orange sun\" loading=\"lazy\" decoding=\"async\"/></div></figure></li><li><figure class=\"jn-image-grid__item\"><div class=\"jn-ratio jn-ratio--1-1\"><img src=\"/photos/harbor.svg\" alt=\"A harbor with sheds and a sailboat\" loading=\"lazy\" decoding=\"async\"/></div></figure></li><li><figure class=\"jn-image-grid__item\"><div class=\"jn-ratio jn-ratio--1-1\"><img src=\"/photos/forest.svg\" alt=\"Pine trees on a forest floor\" loading=\"lazy\" decoding=\"async\"/></div></figure></li><li><figure class=\"jn-image-grid__item\"><div class=\"jn-ratio jn-ratio--1-1\"><img src=\"/photos/city.svg\" alt=\"A city skyline at night with lit windows\" loading=\"lazy\" decoding=\"async\"/></div></figure></li></ul>"
+        }
+      ],
+      "file": "registry/components/image-grid.json",
+      "tokens": [
+        "radius-m",
+        "color-soft",
+        "space-3",
+        "space-1",
+        "text-s",
+        "color-quiet"
+      ]
+    },
+    {
       "id": "kbd",
       "kind": "component",
       "name": "Kbd",
       "status": "stable",
       "state": "none",
-      "summary": "A keyboard shortcut in running text, shown with the platform's signs (⌘K on a Mac, Ctrl+K elsewhere) and read out in words.",
+      "summary": "A keyboard shortcut in running text, each key a compact keycap with the platform's sign (⌘ K on a Mac, Ctrl Shift K elsewhere), read out in words.",
       "whenToUse": "Help text, empty states and onboarding that name a shortcut: \"Press Ctrl+K to search\".",
       "whenNotToUse": "Next to the control the shortcut triggers: Menu, CommandMenu and Tooltip show the hint themselves and announce it through aria-keyshortcuts. Not as the only way to an action.",
       "css": [
@@ -7243,6 +8085,14 @@
         {
           "part": "jn-kbd",
           "role": "<kbd> holding the shortcut twice: the signs for the eye (aria-hidden) and the keys in words for screen readers."
+        },
+        {
+          "part": "jn-kbd__keys",
+          "role": "The keys as drawn, hidden from screen readers."
+        },
+        {
+          "part": "jn-kbd__key",
+          "role": "One key as a compact keycap: a thin edge with a thicker bottom, on the raised surface."
         },
         {
           "part": "jn-sr",
@@ -7311,28 +8161,34 @@
       "examples": [
         {
           "name": "On a Mac",
-          "shows": "The shortcut Mod+K on a Mac, drawn as the command sign and K and read out as Command K.",
+          "shows": "The shortcut Mod+K on a Mac, drawn as the keycaps ⌘ and K and read out as Command K.",
           "props": {
             "shortcut": "Mod+K",
             "apple": true
           },
-          "html": "<kbd class=\"jn-kbd\"><span aria-hidden=\"true\">⌘K</span><span class=\"jn-sr\">Command K</span></kbd>"
+          "html": "<kbd class=\"jn-kbd\"><span class=\"jn-kbd__keys\" aria-hidden=\"true\"><span class=\"jn-kbd__key\">⌘</span><span class=\"jn-kbd__key\">K</span></span><span class=\"jn-sr\">Command K</span></kbd>"
         },
         {
           "name": "Elsewhere",
-          "shows": "The shortcut Mod+Shift+K outside Apple systems, shown as Ctrl+Shift+K and read as Control Shift K.",
+          "shows": "The shortcut Mod+Shift+K outside Apple systems, drawn as the keycaps Ctrl, Shift and K and read as Control Shift K.",
           "props": {
             "shortcut": "Mod+Shift+K",
             "apple": false
           },
-          "html": "<kbd class=\"jn-kbd\"><span aria-hidden=\"true\">Ctrl+Shift+K</span><span class=\"jn-sr\">Control Shift K</span></kbd>"
+          "html": "<kbd class=\"jn-kbd\"><span class=\"jn-kbd__keys\" aria-hidden=\"true\"><span class=\"jn-kbd__key\">Ctrl</span><span class=\"jn-kbd__key\">Shift</span><span class=\"jn-kbd__key\">K</span></span><span class=\"jn-sr\">Control Shift K</span></kbd>"
         }
       ],
       "file": "registry/components/kbd.json",
       "tokens": [
         "text-s",
         "weight-bold",
-        "color-quiet"
+        "color-quiet",
+        "space-1",
+        "color-ink",
+        "color-raised",
+        "size-border",
+        "color-edge",
+        "radius-s"
       ]
     },
     {
@@ -9827,6 +10683,8 @@
         "color-error",
         "size-target-min",
         "color-accent",
+        "text-m",
+        "leading-body",
         "opacity-disabled"
       ]
     },
@@ -10058,6 +10916,189 @@
         "text-s",
         "color-quiet",
         "opacity-disabled"
+      ]
+    },
+    {
+      "id": "rating",
+      "kind": "component",
+      "name": "Rating",
+      "status": "stable",
+      "state": "both",
+      "summary": "Stars to give a rating, as a group of radios with a number under each star, or a row of stars that shows one and is read as \"4 of 5\".",
+      "whenToUse": "Asking for or showing a judgment on a short scale: a recipe, a product, how helpful a page was.",
+      "whenNotToUse": "Exact numbers (show the number), more than ten steps (RangeSlider or NumberField), or a yes or no (two buttons).",
+      "css": [
+        "components/rating.css"
+      ],
+      "model": "value",
+      "anatomy": [
+        {
+          "part": "jn-rating",
+          "role": "As input a <fieldset>, its legend the question; as display a <span role=img> whose aria-label is the rating in words."
+        },
+        {
+          "part": "jn-rating--display",
+          "role": "The read-only look: stars only, read as one picture."
+        },
+        {
+          "part": "jn-rating__legend",
+          "role": "The question, e.g. \"Rate this recipe\"."
+        },
+        {
+          "part": "jn-rating__options",
+          "role": "The stars in a row; they wrap on narrow screens."
+        },
+        {
+          "part": "jn-rating__option",
+          "role": "A <label>: 44 px target with the star and its number."
+        },
+        {
+          "part": "jn-rating__input",
+          "role": "The radio, drawn by the star; it keeps keyboard and screen reader support."
+        },
+        {
+          "part": "jn-rating__star",
+          "role": "The star glyph: an outline when empty, filled up to the chosen one."
+        },
+        {
+          "part": "jn-rating__star--on",
+          "role": "A filled star in the display."
+        },
+        {
+          "part": "jn-rating__number",
+          "role": "The star's number under it, so every choice has a visible name."
+        }
+      ],
+      "attributes": "jn-rating",
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "The radios' name and the first radio's id (for a label or error summary link)."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "The question, shown as the legend."
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "description": "The chosen number; in the display it may have decimals. React: value + onChange, Vue: v-model, Svelte: bind:value."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "default": "5",
+          "description": "How many stars."
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean",
+          "default": "false",
+          "description": "Shows the rating instead of asking for one."
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "default": "\"{value} of {max}\"",
+          "description": "The words the display is read as, with {value} and {max}."
+        }
+      ],
+      "events": [
+        {
+          "name": "change",
+          "description": "With the chosen number. React: onChange, Vue: update:modelValue, Svelte: onchange (or bind:value), joinery.js: joinery:change."
+        }
+      ],
+      "states": [
+        "empty",
+        "chosen",
+        "read-only"
+      ],
+      "interaction": {
+        "default": "outlined stars with their numbers under them",
+        "hover": "the star's target on the soft surface (only with a pointer that hovers)",
+        "focus": "the shared focus ring around the focused star's target",
+        "active": "the star's target on the soft surface",
+        "disabled": "n/a: show the rating read-only instead",
+        "loading": "n/a: nothing is fetched",
+        "error": "n/a: an unanswered required rating is reported by the form's ErrorSummary",
+        "success": "n/a: the filled stars are the state"
+      },
+      "a11y": [
+        "A radio group in a fieldset: Tab reaches it once, the arrow keys choose, and screen readers say \"3, radio button, 3 of 5, Rate this recipe\".",
+        "Every star has its number written under it, so the choice has a visible name and voice control can say \"click 4\".",
+        "Filled and empty stars differ in shape, not only in color (WCAG 1.4.1), so the rating holds in forced colors.",
+        "The display is one picture with the rating in words, instead of five stars read one by one."
+      ],
+      "rules": [
+        {
+          "text": "Choosing one value from a short scale is a radio group: one Tab stop, the arrow keys move and choose.",
+          "sources": [
+            "apg-radio"
+          ]
+        },
+        {
+          "text": "The group has a visible question as its legend.",
+          "sources": [
+            "wcag-labels",
+            "wcag-info-relationships"
+          ]
+        },
+        {
+          "text": "State is not shown by color alone.",
+          "sources": [
+            "wcag-use-of-color"
+          ]
+        },
+        {
+          "text": "Stars shown as a picture have a text alternative that says the rating.",
+          "sources": [
+            "wcag-non-text-content"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "alternative-to",
+          "target": "radio-group",
+          "note": "RadioGroup lists choices with words; Rating is a short scale of stars."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Ask",
+          "shows": "Five stars to rate a recipe, the first three filled because 3 is chosen.",
+          "props": {
+            "id": "recipe-rating",
+            "label": "Rate this recipe",
+            "value": 3
+          },
+          "html": "<fieldset class=\"jn-rating\"><legend class=\"jn-rating__legend\">Rate this recipe</legend><div class=\"jn-rating__options\"><label class=\"jn-rating__option\"><input type=\"radio\" class=\"jn-rating__input\" id=\"recipe-rating\" name=\"recipe-rating\" value=\"1\"/><span class=\"jn-rating__star\" aria-hidden=\"true\"></span><span class=\"jn-rating__number\">1</span></label><label class=\"jn-rating__option\"><input type=\"radio\" class=\"jn-rating__input\" id=\"recipe-rating-2\" name=\"recipe-rating\" value=\"2\"/><span class=\"jn-rating__star\" aria-hidden=\"true\"></span><span class=\"jn-rating__number\">2</span></label><label class=\"jn-rating__option\"><input type=\"radio\" class=\"jn-rating__input\" id=\"recipe-rating-3\" name=\"recipe-rating\" checked=\"\" value=\"3\"/><span class=\"jn-rating__star\" aria-hidden=\"true\"></span><span class=\"jn-rating__number\">3</span></label><label class=\"jn-rating__option\"><input type=\"radio\" class=\"jn-rating__input\" id=\"recipe-rating-4\" name=\"recipe-rating\" value=\"4\"/><span class=\"jn-rating__star\" aria-hidden=\"true\"></span><span class=\"jn-rating__number\">4</span></label><label class=\"jn-rating__option\"><input type=\"radio\" class=\"jn-rating__input\" id=\"recipe-rating-5\" name=\"recipe-rating\" value=\"5\"/><span class=\"jn-rating__star\" aria-hidden=\"true\"></span><span class=\"jn-rating__number\">5</span></label></div></fieldset>"
+        },
+        {
+          "name": "Show",
+          "shows": "A read-only rating of 4.3 shown as four filled stars and one empty, and read as 4.3 of 5.",
+          "props": {
+            "readOnly": true,
+            "value": 4.3
+          },
+          "html": "<span class=\"jn-rating jn-rating--display\" role=\"img\" aria-label=\"4.3 of 5\"><span class=\"jn-rating__star jn-rating__star--on\" aria-hidden=\"true\"></span><span class=\"jn-rating__star jn-rating__star--on\" aria-hidden=\"true\"></span><span class=\"jn-rating__star jn-rating__star--on\" aria-hidden=\"true\"></span><span class=\"jn-rating__star jn-rating__star--on\" aria-hidden=\"true\"></span><span class=\"jn-rating__star\" aria-hidden=\"true\"></span></span>"
+        }
+      ],
+      "file": "registry/components/rating.json",
+      "tokens": [
+        "space-1",
+        "weight-bold",
+        "size-target",
+        "radius-m",
+        "focus-width",
+        "color-ink",
+        "color-soft",
+        "text-l",
+        "color-quiet",
+        "text-s"
       ]
     },
     {
@@ -10780,6 +11821,167 @@
       "file": "registry/components/sparkline.json",
       "tokens": [
         "color-accent"
+      ]
+    },
+    {
+      "id": "split-panels",
+      "kind": "component",
+      "name": "SplitPanels",
+      "status": "stable",
+      "state": "own",
+      "summary": "Two panes side by side with a separator people move with the pointer or the arrow keys; below 40rem they stack.",
+      "whenToUse": "A list and its details, or source and preview, where people want to choose how much room each side gets.",
+      "whenNotToUse": "Phones and narrow containers (the panes stack anyway), or a fixed layout nobody needs to change (use a grid).",
+      "css": [
+        "components/split-panels.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-split",
+          "role": "The container: a grid whose first column is --jn-split wide, set through the CSSOM."
+        },
+        {
+          "part": "jn-split__pane",
+          "role": "A pane, scrolling on its own; the first one has the id the separator controls."
+        },
+        {
+          "part": "jn-split__separator",
+          "role": "role=separator, focusable, aria-orientation=vertical, with aria-valuenow, -min and -max in percent and aria-valuetext (\"40%\"); a thin line in a 24 px target."
+        }
+      ],
+      "attributes": "jn-split",
+      "cssVars": [
+        {
+          "name": "split",
+          "description": "The first pane's share of the width; set by the script from value."
+        }
+      ],
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Prefixes the pane ids (<id>-start and <id>-end)."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Names the separator, e.g. \"Resize the list\"."
+        },
+        {
+          "name": "start",
+          "type": "content",
+          "description": "The first pane's content (Jinja: HTML)."
+        },
+        {
+          "name": "end",
+          "type": "content",
+          "description": "The second pane's content (Jinja: HTML)."
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "default": "50",
+          "description": "The first pane's share in percent at the start."
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "default": "20",
+          "description": "The smallest share."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "default": "80",
+          "description": "The largest share."
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "default": "5",
+          "description": "How far one arrow key moves the separator, in percent."
+        }
+      ],
+      "events": [
+        {
+          "name": "change",
+          "description": "With the new share in percent. React: onChange, Vue: @change, Svelte: onchange, joinery.js: joinery:change."
+        }
+      ],
+      "states": [
+        "aria-valuenow",
+        "stacked"
+      ],
+      "interaction": {
+        "default": "a thin line between the panes",
+        "hover": "the line in ink and a resize cursor (only with a pointer that hovers)",
+        "focus": "the shared focus ring around the separator's target",
+        "active": "the line in ink while it is dragged",
+        "disabled": "n/a: use a fixed grid when the share must not change",
+        "loading": "n/a: nothing is fetched",
+        "error": "n/a: nothing can fail",
+        "success": "n/a: the new share is the state"
+      },
+      "a11y": [
+        "The APG window splitter: the separator is focusable, ArrowLeft and ArrowRight move it by step (swapped in right to left), Home and End to min and max.",
+        "Enter shrinks the first pane to min and Enter again puts it back, as the APG pattern describes. A click on the separator without dragging does the same, so a pointer that cannot drag can still make room; finer positions without dragging need the keyboard.",
+        "Screen readers say the separator's name and the first pane's share (aria-valuetext \"40%\")."
+      ],
+      "rules": [
+        {
+          "text": "A movable splitter is a focusable separator with a value; the arrow keys move it.",
+          "sources": [
+            "apg-windowsplitter"
+          ]
+        },
+        {
+          "text": "Offer a way to change the split without dragging: the keyboard for any position, a click to shrink and restore.",
+          "sources": [
+            "wcag-dragging"
+          ]
+        },
+        {
+          "text": "At 320 px the panes stack instead of scrolling sideways.",
+          "sources": [
+            "wcag-reflow"
+          ]
+        }
+      ],
+      "relations": [],
+      "examples": [
+        {
+          "name": "List and details",
+          "shows": "A list of messages beside the open message, with a separator that moves with the pointer or the arrow keys.",
+          "props": {
+            "id": "mail",
+            "label": "Resize the message list",
+            "start": "Inbox: 3 new messages",
+            "end": "Ana: The photos from the trip are in the shared folder.",
+            "value": 40
+          },
+          "html": "<div class=\"jn-split\" data-step=\"5\"><div class=\"jn-split__pane\" id=\"mail-start\">Inbox: 3 new messages</div><div class=\"jn-split__separator\" role=\"separator\" tabindex=\"0\" aria-label=\"Resize the message list\" aria-orientation=\"vertical\" aria-controls=\"mail-start\" aria-valuenow=\"40\" aria-valuetext=\"40%\" aria-valuemin=\"20\" aria-valuemax=\"80\"></div><div class=\"jn-split__pane\" id=\"mail-end\">Ana: The photos from the trip are in the shared folder.</div></div>"
+        },
+        {
+          "name": "Stacked",
+          "shows": "The same two panes stacked on a phone, where there is no room to share and the separator is gone.",
+          "props": {
+            "id": "mail-phone",
+            "label": "Resize the message list",
+            "start": "Inbox: 3 new messages",
+            "end": "Ana: The photos from the trip are in the shared folder."
+          },
+          "viewport": "phone",
+          "html": "<div class=\"jn-split\" data-step=\"5\"><div class=\"jn-split__pane\" id=\"mail-phone-start\">Inbox: 3 new messages</div><div class=\"jn-split__separator\" role=\"separator\" tabindex=\"0\" aria-label=\"Resize the message list\" aria-orientation=\"vertical\" aria-controls=\"mail-phone-start\" aria-valuenow=\"50\" aria-valuetext=\"50%\" aria-valuemin=\"20\" aria-valuemax=\"80\"></div><div class=\"jn-split__pane\" id=\"mail-phone-end\">Ana: The photos from the trip are in the shared folder.</div></div>"
+        }
+      ],
+      "file": "registry/components/split-panels.json",
+      "tokens": [
+        "size-target-min",
+        "space-2",
+        "radius-s",
+        "color-line",
+        "color-ink",
+        "focus-width"
       ]
     },
     {
@@ -13474,15 +14676,200 @@
         "text-s",
         "weight-bold",
         "color-quiet",
-        "space-2",
         "space-1",
-        "leading-tight",
         "color-ink",
-        "color-paper",
+        "color-raised",
+        "size-border",
+        "color-edge",
         "radius-s",
+        "space-2",
+        "leading-tight",
+        "color-paper",
         "motion-enter",
         "motion-fast",
         "motion-ease"
+      ]
+    },
+    {
+      "id": "tree-view",
+      "kind": "component",
+      "name": "TreeView",
+      "status": "stable",
+      "state": "both",
+      "summary": "Nested items that open and close, one of them selected, such as folders; one Tab stop and the arrow keys of a file tree.",
+      "whenToUse": "Choosing one item inside an app from a hierarchy people know: folders, categories, the outline of a document.",
+      "whenNotToUse": "Site navigation (nested lists of links), two levels or less (ListGroup or Accordion), or choosing several (Checkboxes).",
+      "css": [
+        "components/tree-view.css"
+      ],
+      "model": "value",
+      "anatomy": [
+        {
+          "part": "jn-tree",
+          "role": "<ul role=tree> named by label; one Tab stop (roving tabindex)."
+        },
+        {
+          "part": "jn-tree__item",
+          "role": "<li role=treeitem> with aria-selected, aria-expanded on items with children, named by its label."
+        },
+        {
+          "part": "jn-tree__label",
+          "role": "The item's own row: 44 px high, with a chevron on items with children."
+        },
+        {
+          "part": "jn-tree__group",
+          "role": "<ul role=group>: the children, hidden while the item is closed."
+        }
+      ],
+      "attributes": "jn-tree",
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Prefixes the item ids (<id>-<value>)."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Names the tree, e.g. \"Folders\"."
+        },
+        {
+          "name": "items",
+          "type": "{ value, label, children?, expanded? }[]",
+          "description": "The items; values become part of ids, so keep them id-safe. expanded starts an item open."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "description": "The selected item. React: value + onChange, Vue: v-model, Svelte: bind:value."
+        }
+      ],
+      "events": [
+        {
+          "name": "change",
+          "description": "With the newly selected value. React: onChange, Vue: update:modelValue, Svelte: onchange (or bind:value), joinery.js: joinery:change."
+        },
+        {
+          "name": "toggle",
+          "description": "An item opened or closed, with { value, open }. React: onToggle, Vue: @toggle, Svelte: ontoggle, joinery.js: joinery:toggle."
+        }
+      ],
+      "states": [
+        "aria-selected",
+        "aria-expanded",
+        "roving tabindex"
+      ],
+      "interaction": {
+        "default": "rows with chevrons on items that have children, the selected row on the soft surface with an accent bar",
+        "hover": "the row on the soft surface (only with a pointer that hovers)",
+        "focus": "the shared focus ring around the focused item's own row",
+        "active": "the row on the soft surface",
+        "disabled": "n/a: leave out what cannot be chosen",
+        "loading": "n/a: give the tree its items when they are there; show an ActivityIndicator meanwhile",
+        "error": "n/a: nothing can fail",
+        "success": "n/a: selected is the state"
+      },
+      "a11y": [
+        "The APG tree: Tab enters on the selected item and leaves the tree; ArrowDown and ArrowUp move through the visible items, Home and End jump to the ends.",
+        "ArrowRight opens a closed item or moves into an open one; ArrowLeft closes an open item or moves to its parent (swapped in right to left).",
+        "Enter and Space select; typing a letter moves to the next item starting with it.",
+        "Selected is shown twice, the soft surface and an accent bar on the start edge, not color alone; in forced colors the bar is Highlight."
+      ],
+      "rules": [
+        {
+          "text": "A tree is one Tab stop; the arrow keys move, open and close, Enter or Space selects.",
+          "sources": [
+            "apg-treeview"
+          ]
+        },
+        {
+          "text": "Items with children say whether they are open (aria-expanded); the selected item carries aria-selected.",
+          "sources": [
+            "apg-treeview",
+            "wcag-name-role-value"
+          ]
+        },
+        {
+          "text": "State is not shown by color alone.",
+          "sources": [
+            "wcag-use-of-color"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "alternative-to",
+          "target": "accordion",
+          "note": "For two levels of content to read, an Accordion is simpler than a tree to choose from."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Folders",
+          "shows": "A folder tree with Projects open and its Notes folder selected; arrows move, open and close, and Enter selects.",
+          "props": {
+            "id": "folders",
+            "label": "Folders",
+            "value": "notes",
+            "items": [
+              {
+                "value": "inbox",
+                "label": "Inbox"
+              },
+              {
+                "value": "projects",
+                "label": "Projects",
+                "expanded": true,
+                "children": [
+                  {
+                    "value": "notes",
+                    "label": "Notes"
+                  },
+                  {
+                    "value": "designs",
+                    "label": "Designs",
+                    "children": [
+                      {
+                        "value": "logos",
+                        "label": "Logos"
+                      },
+                      {
+                        "value": "icons",
+                        "label": "Icons"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "value": "archive",
+                "label": "Archive",
+                "children": [
+                  {
+                    "value": "archive-2025",
+                    "label": "2025"
+                  }
+                ]
+              }
+            ]
+          },
+          "html": "<ul class=\"jn-tree\" role=\"tree\" aria-label=\"Folders\"><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-inbox\" data-value=\"inbox\" aria-labelledby=\"folders-inbox-label\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"jn-tree__label\" id=\"folders-inbox-label\">Inbox</span></li><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-projects\" data-value=\"projects\" aria-labelledby=\"folders-projects-label\" aria-expanded=\"true\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"jn-tree__label\" id=\"folders-projects-label\">Projects</span><ul class=\"jn-tree__group\" role=\"group\"><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-notes\" data-value=\"notes\" aria-labelledby=\"folders-notes-label\" aria-selected=\"true\" tabindex=\"0\"><span class=\"jn-tree__label\" id=\"folders-notes-label\">Notes</span></li><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-designs\" data-value=\"designs\" aria-labelledby=\"folders-designs-label\" aria-expanded=\"false\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"jn-tree__label\" id=\"folders-designs-label\">Designs</span><ul class=\"jn-tree__group\" role=\"group\" hidden=\"\"><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-logos\" data-value=\"logos\" aria-labelledby=\"folders-logos-label\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"jn-tree__label\" id=\"folders-logos-label\">Logos</span></li><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-icons\" data-value=\"icons\" aria-labelledby=\"folders-icons-label\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"jn-tree__label\" id=\"folders-icons-label\">Icons</span></li></ul></li></ul></li><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-archive\" data-value=\"archive\" aria-labelledby=\"folders-archive-label\" aria-expanded=\"false\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"jn-tree__label\" id=\"folders-archive-label\">Archive</span><ul class=\"jn-tree__group\" role=\"group\" hidden=\"\"><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-archive-2025\" data-value=\"archive-2025\" aria-labelledby=\"folders-archive-2025-label\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"jn-tree__label\" id=\"folders-archive-2025-label\">2025</span></li></ul></li></ul>"
+        }
+      ],
+      "file": "registry/components/tree-view.json",
+      "tokens": [
+        "space-4",
+        "focus-width",
+        "space-2",
+        "size-target",
+        "size-mark",
+        "radius-m",
+        "color-ink",
+        "color-soft",
+        "size-border",
+        "motion-fast",
+        "motion-ease",
+        "color-accent"
       ]
     },
     {
@@ -15152,6 +16539,118 @@
       "declared": false
     },
     {
+      "from": "accordion",
+      "to": "disclosure",
+      "type": "contains",
+      "note": "Every panel is a Disclosure.",
+      "declared": true
+    },
+    {
+      "from": "disclosure",
+      "to": "accordion",
+      "type": "contained-in",
+      "note": "Every panel is a Disclosure.",
+      "declared": false
+    },
+    {
+      "from": "accordion",
+      "to": "tabs",
+      "type": "alternative-to",
+      "note": "Tabs show one section at a time side by side; an Accordion stacks them and fits phones.",
+      "declared": true
+    },
+    {
+      "from": "tabs",
+      "to": "accordion",
+      "type": "alternative-to",
+      "note": "Tabs show one section at a time side by side; an Accordion stacks them and fits phones.",
+      "declared": false
+    },
+    {
+      "from": "accordion",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "accordion",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "accordion",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-line",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "accordion",
+      "type": "used-by",
+      "note": "color-line",
+      "declared": false
+    },
+    {
+      "from": "accordion",
+      "to": "motion",
+      "type": "uses-foundation",
+      "note": "motion-fast, motion-ease",
+      "declared": false
+    },
+    {
+      "from": "motion",
+      "to": "accordion",
+      "type": "used-by",
+      "note": "motion-fast, motion-ease",
+      "declared": false
+    },
+    {
+      "from": "accordion",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-target, size-border",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "accordion",
+      "type": "used-by",
+      "note": "size-target, size-border",
+      "declared": false
+    },
+    {
+      "from": "accordion",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-2, space-3",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "accordion",
+      "type": "used-by",
+      "note": "space-2, space-3",
+      "declared": false
+    },
+    {
+      "from": "accordion",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "weight-bold",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "accordion",
+      "type": "used-by",
+      "note": "weight-bold",
+      "declared": false
+    },
+    {
       "from": "active-filters",
       "to": "filter-chips",
       "type": "pairs-with",
@@ -15499,6 +16998,48 @@
       "to": "app-bar",
       "type": "used-by",
       "note": "text-l, weight-heavy, weight-bold",
+      "declared": false
+    },
+    {
+      "from": "aspect-ratio",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "aspect-ratio",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "aspect-ratio",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-soft",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "aspect-ratio",
+      "type": "used-by",
+      "note": "color-soft",
+      "declared": false
+    },
+    {
+      "from": "aspect-ratio",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-m",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "aspect-ratio",
+      "type": "used-by",
+      "note": "radius-m",
       "declared": false
     },
     {
@@ -16079,14 +17620,14 @@
       "from": "bottom-sheet",
       "to": "color",
       "type": "uses-foundation",
-      "note": "color-edge, color-raised, color-ink, color-paper, color-line, color-soft",
+      "note": "color-edge, color-raised, color-ink, color-paper, color-soft, color-line",
       "declared": false
     },
     {
       "from": "color",
       "to": "bottom-sheet",
       "type": "used-by",
-      "note": "color-edge, color-raised, color-ink, color-paper, color-line, color-soft",
+      "note": "color-edge, color-raised, color-ink, color-paper, color-soft, color-line",
       "declared": false
     },
     {
@@ -16107,14 +17648,14 @@
       "from": "bottom-sheet",
       "to": "radius",
       "type": "uses-foundation",
-      "note": "radius-l, radius-round, radius-m",
+      "note": "radius-l, radius-m, radius-round",
       "declared": false
     },
     {
       "from": "radius",
       "to": "bottom-sheet",
       "type": "used-by",
-      "note": "radius-l, radius-round, radius-m",
+      "note": "radius-l, radius-m, radius-round",
       "declared": false
     },
     {
@@ -16594,6 +18135,216 @@
       "declared": false
     },
     {
+      "from": "chat-composer",
+      "to": "button",
+      "type": "contains",
+      "note": "The send button is a primary Button.",
+      "declared": true
+    },
+    {
+      "from": "button",
+      "to": "chat-composer",
+      "type": "contained-in",
+      "note": "The send button is a primary Button.",
+      "declared": false
+    },
+    {
+      "from": "chat-composer",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "chat-composer",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "chat-composer",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-quiet, color-paper, color-ink, color-soft, color-error",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "chat-composer",
+      "type": "used-by",
+      "note": "color-quiet, color-paper, color-ink, color-soft, color-error",
+      "declared": false
+    },
+    {
+      "from": "chat-composer",
+      "to": "motion",
+      "type": "uses-foundation",
+      "note": "motion-fast, motion-ease, motion-slow, motion-press",
+      "declared": false
+    },
+    {
+      "from": "motion",
+      "to": "chat-composer",
+      "type": "used-by",
+      "note": "motion-fast, motion-ease, motion-slow, motion-press",
+      "declared": false
+    },
+    {
+      "from": "chat-composer",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-m",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "chat-composer",
+      "type": "used-by",
+      "note": "radius-m",
+      "declared": false
+    },
+    {
+      "from": "chat-composer",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-target, size-border, size-mark, size-target-min, size-line",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "chat-composer",
+      "type": "used-by",
+      "note": "size-target, size-border, size-mark, size-target-min, size-line",
+      "declared": false
+    },
+    {
+      "from": "chat-composer",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-2, space-3, space-1",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "chat-composer",
+      "type": "used-by",
+      "note": "space-2, space-3, space-1",
+      "declared": false
+    },
+    {
+      "from": "chat-composer",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "text-m, leading-body, weight-bold, weight-regular, text-s",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "chat-composer",
+      "type": "used-by",
+      "note": "text-m, leading-body, weight-bold, weight-regular, text-s",
+      "declared": false
+    },
+    {
+      "from": "chat-log",
+      "to": "chat-composer",
+      "type": "pairs-with",
+      "note": "The field below the log where the next message is written.",
+      "declared": true
+    },
+    {
+      "from": "chat-composer",
+      "to": "chat-log",
+      "type": "pairs-with",
+      "note": "The field below the log where the next message is written.",
+      "declared": false
+    },
+    {
+      "from": "chat-log",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "chat-log",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "chat-log",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-quiet, color-ink, color-line, color-paper, color-soft",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "chat-log",
+      "type": "used-by",
+      "note": "color-quiet, color-ink, color-line, color-paper, color-soft",
+      "declared": false
+    },
+    {
+      "from": "chat-log",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-l",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "chat-log",
+      "type": "used-by",
+      "note": "radius-l",
+      "declared": false
+    },
+    {
+      "from": "chat-log",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-border, size-target",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "chat-log",
+      "type": "used-by",
+      "note": "size-border, size-target",
+      "declared": false
+    },
+    {
+      "from": "chat-log",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-3, space-1, space-2",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "chat-log",
+      "type": "used-by",
+      "note": "space-3, space-1, space-2",
+      "declared": false
+    },
+    {
+      "from": "chat-log",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "text-s, weight-bold",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "chat-log",
+      "type": "used-by",
+      "note": "text-s, weight-bold",
+      "declared": false
+    },
+    {
       "from": "checkbox",
       "to": "toggle-switch",
       "type": "alternative-to",
@@ -16681,14 +18432,14 @@
       "from": "checkbox",
       "to": "typography",
       "type": "uses-foundation",
-      "note": "text-s, weight-bold",
+      "note": "text-m, leading-body, text-s, weight-bold",
       "declared": false
     },
     {
       "from": "typography",
       "to": "checkbox",
       "type": "used-by",
-      "note": "text-s, weight-bold",
+      "note": "text-m, leading-body, text-s, weight-bold",
       "declared": false
     },
     {
@@ -17003,14 +18754,14 @@
       "from": "command-menu",
       "to": "color",
       "type": "uses-foundation",
-      "note": "color-edge, color-raised, color-ink, color-paper, color-quiet, color-line, color-soft, color-accent",
+      "note": "color-edge, color-raised, color-ink, color-paper, color-soft, color-quiet, color-line, color-accent",
       "declared": false
     },
     {
       "from": "color",
       "to": "command-menu",
       "type": "used-by",
-      "note": "color-edge, color-raised, color-ink, color-paper, color-quiet, color-line, color-soft, color-accent",
+      "note": "color-edge, color-raised, color-ink, color-paper, color-soft, color-quiet, color-line, color-accent",
       "declared": false
     },
     {
@@ -17045,42 +18796,42 @@
       "from": "command-menu",
       "to": "radius",
       "type": "uses-foundation",
-      "note": "radius-l",
+      "note": "radius-l, radius-m, radius-s",
       "declared": false
     },
     {
       "from": "radius",
       "to": "command-menu",
       "type": "used-by",
-      "note": "radius-l",
+      "note": "radius-l, radius-m, radius-s",
       "declared": false
     },
     {
       "from": "command-menu",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-blur, size-target, size-line",
+      "note": "size-blur, size-target, size-border, size-line",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "command-menu",
       "type": "used-by",
-      "note": "size-blur, size-target, size-line",
+      "note": "size-blur, size-target, size-border, size-line",
       "declared": false
     },
     {
       "from": "command-menu",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-3, space-4, space-2, space-5",
+      "note": "space-3, space-4, space-2, space-5, space-1",
       "declared": false
     },
     {
       "from": "space",
       "to": "command-menu",
       "type": "used-by",
-      "note": "space-3, space-4, space-2, space-5",
+      "note": "space-3, space-4, space-2, space-5, space-1",
       "declared": false
     },
     {
@@ -17171,14 +18922,14 @@
       "from": "confirm-dialog",
       "to": "color",
       "type": "uses-foundation",
-      "note": "color-edge, color-raised, color-ink, color-paper",
+      "note": "color-edge, color-raised, color-ink, color-paper, color-soft",
       "declared": false
     },
     {
       "from": "color",
       "to": "confirm-dialog",
       "type": "used-by",
-      "note": "color-edge, color-raised, color-ink, color-paper",
+      "note": "color-edge, color-raised, color-ink, color-paper, color-soft",
       "declared": false
     },
     {
@@ -17199,28 +18950,28 @@
       "from": "confirm-dialog",
       "to": "radius",
       "type": "uses-foundation",
-      "note": "radius-l",
+      "note": "radius-l, radius-m",
       "declared": false
     },
     {
       "from": "radius",
       "to": "confirm-dialog",
       "type": "used-by",
-      "note": "radius-l",
+      "note": "radius-l, radius-m",
       "declared": false
     },
     {
       "from": "confirm-dialog",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-blur",
+      "note": "size-blur, size-target",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "confirm-dialog",
       "type": "used-by",
-      "note": "size-blur",
+      "note": "size-blur, size-target",
       "declared": false
     },
     {
@@ -17521,14 +19272,14 @@
       "from": "dialog",
       "to": "color",
       "type": "uses-foundation",
-      "note": "color-edge, color-raised, color-ink, color-paper",
+      "note": "color-edge, color-raised, color-ink, color-paper, color-soft",
       "declared": false
     },
     {
       "from": "color",
       "to": "dialog",
       "type": "used-by",
-      "note": "color-edge, color-raised, color-ink, color-paper",
+      "note": "color-edge, color-raised, color-ink, color-paper, color-soft",
       "declared": false
     },
     {
@@ -17549,28 +19300,28 @@
       "from": "dialog",
       "to": "radius",
       "type": "uses-foundation",
-      "note": "radius-l",
+      "note": "radius-l, radius-m",
       "declared": false
     },
     {
       "from": "radius",
       "to": "dialog",
       "type": "used-by",
-      "note": "radius-l",
+      "note": "radius-l, radius-m",
       "declared": false
     },
     {
       "from": "dialog",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-blur",
+      "note": "size-blur, size-target",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "dialog",
       "type": "used-by",
-      "note": "size-blur",
+      "note": "size-blur, size-target",
       "declared": false
     },
     {
@@ -18624,6 +20375,90 @@
       "declared": false
     },
     {
+      "from": "image-grid",
+      "to": "aspect-ratio",
+      "type": "contains",
+      "note": "Every picture sits in an AspectRatio box of the grid's ratio.",
+      "declared": true
+    },
+    {
+      "from": "aspect-ratio",
+      "to": "image-grid",
+      "type": "contained-in",
+      "note": "Every picture sits in an AspectRatio box of the grid's ratio.",
+      "declared": false
+    },
+    {
+      "from": "image-grid",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "image-grid",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "image-grid",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-soft, color-quiet",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "image-grid",
+      "type": "used-by",
+      "note": "color-soft, color-quiet",
+      "declared": false
+    },
+    {
+      "from": "image-grid",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-m",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "image-grid",
+      "type": "used-by",
+      "note": "radius-m",
+      "declared": false
+    },
+    {
+      "from": "image-grid",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-3, space-1",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "image-grid",
+      "type": "used-by",
+      "note": "space-3, space-1",
+      "declared": false
+    },
+    {
+      "from": "image-grid",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "text-s",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "image-grid",
+      "type": "used-by",
+      "note": "text-s",
+      "declared": false
+    },
+    {
       "from": "kbd",
       "to": "tooltip",
       "type": "pairs-with",
@@ -18669,14 +20504,56 @@
       "from": "kbd",
       "to": "color",
       "type": "uses-foundation",
-      "note": "color-quiet",
+      "note": "color-quiet, color-ink, color-raised, color-edge",
       "declared": false
     },
     {
       "from": "color",
       "to": "kbd",
       "type": "used-by",
-      "note": "color-quiet",
+      "note": "color-quiet, color-ink, color-raised, color-edge",
+      "declared": false
+    },
+    {
+      "from": "kbd",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-s",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "kbd",
+      "type": "used-by",
+      "note": "radius-s",
+      "declared": false
+    },
+    {
+      "from": "kbd",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-border",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "kbd",
+      "type": "used-by",
+      "note": "size-border",
+      "declared": false
+    },
+    {
+      "from": "kbd",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-1",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "kbd",
+      "type": "used-by",
+      "note": "space-1",
       "declared": false
     },
     {
@@ -20167,14 +22044,14 @@
       "from": "radio-group",
       "to": "typography",
       "type": "uses-foundation",
-      "note": "weight-bold, text-s",
+      "note": "weight-bold, text-s, text-m, leading-body",
       "declared": false
     },
     {
       "from": "typography",
       "to": "radio-group",
       "type": "used-by",
-      "note": "weight-bold, text-s",
+      "note": "weight-bold, text-s, text-m, leading-body",
       "declared": false
     },
     {
@@ -20315,6 +22192,118 @@
       "to": "range-slider",
       "type": "used-by",
       "note": "weight-bold, text-s",
+      "declared": false
+    },
+    {
+      "from": "rating",
+      "to": "radio-group",
+      "type": "alternative-to",
+      "note": "RadioGroup lists choices with words; Rating is a short scale of stars.",
+      "declared": true
+    },
+    {
+      "from": "radio-group",
+      "to": "rating",
+      "type": "alternative-to",
+      "note": "RadioGroup lists choices with words; Rating is a short scale of stars.",
+      "declared": false
+    },
+    {
+      "from": "rating",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "rating",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "rating",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-ink, color-soft, color-quiet",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "rating",
+      "type": "used-by",
+      "note": "color-ink, color-soft, color-quiet",
+      "declared": false
+    },
+    {
+      "from": "rating",
+      "to": "focus",
+      "type": "uses-foundation",
+      "note": "focus-width",
+      "declared": false
+    },
+    {
+      "from": "focus",
+      "to": "rating",
+      "type": "used-by",
+      "note": "focus-width",
+      "declared": false
+    },
+    {
+      "from": "rating",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-m",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "rating",
+      "type": "used-by",
+      "note": "radius-m",
+      "declared": false
+    },
+    {
+      "from": "rating",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-target",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "rating",
+      "type": "used-by",
+      "note": "size-target",
+      "declared": false
+    },
+    {
+      "from": "rating",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-1",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "rating",
+      "type": "used-by",
+      "note": "space-1",
+      "declared": false
+    },
+    {
+      "from": "rating",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "weight-bold, text-l, text-s",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "rating",
+      "type": "used-by",
+      "note": "weight-bold, text-l, text-s",
       "declared": false
     },
     {
@@ -20791,6 +22780,90 @@
       "to": "sparkline",
       "type": "used-by",
       "note": "color-accent",
+      "declared": false
+    },
+    {
+      "from": "split-panels",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "split-panels",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "split-panels",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-line, color-ink",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "split-panels",
+      "type": "used-by",
+      "note": "color-line, color-ink",
+      "declared": false
+    },
+    {
+      "from": "split-panels",
+      "to": "focus",
+      "type": "uses-foundation",
+      "note": "focus-width",
+      "declared": false
+    },
+    {
+      "from": "focus",
+      "to": "split-panels",
+      "type": "used-by",
+      "note": "focus-width",
+      "declared": false
+    },
+    {
+      "from": "split-panels",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-s",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "split-panels",
+      "type": "used-by",
+      "note": "radius-s",
+      "declared": false
+    },
+    {
+      "from": "split-panels",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-target-min",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "split-panels",
+      "type": "used-by",
+      "note": "size-target-min",
+      "declared": false
+    },
+    {
+      "from": "split-panels",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-2",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "split-panels",
+      "type": "used-by",
+      "note": "space-2",
       "declared": false
     },
     {
@@ -22267,14 +24340,14 @@
       "from": "tooltip",
       "to": "color",
       "type": "uses-foundation",
-      "note": "color-quiet, color-ink, color-paper",
+      "note": "color-quiet, color-ink, color-raised, color-edge, color-paper",
       "declared": false
     },
     {
       "from": "color",
       "to": "tooltip",
       "type": "used-by",
-      "note": "color-quiet, color-ink, color-paper",
+      "note": "color-quiet, color-ink, color-raised, color-edge, color-paper",
       "declared": false
     },
     {
@@ -22307,16 +24380,30 @@
     },
     {
       "from": "tooltip",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-border",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "tooltip",
+      "type": "used-by",
+      "note": "size-border",
+      "declared": false
+    },
+    {
+      "from": "tooltip",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-2, space-1",
+      "note": "space-1, space-2",
       "declared": false
     },
     {
       "from": "space",
       "to": "tooltip",
       "type": "used-by",
-      "note": "space-2, space-1",
+      "note": "space-1, space-2",
       "declared": false
     },
     {
@@ -22331,6 +24418,118 @@
       "to": "tooltip",
       "type": "used-by",
       "note": "text-s, weight-bold, leading-tight",
+      "declared": false
+    },
+    {
+      "from": "tree-view",
+      "to": "accordion",
+      "type": "alternative-to",
+      "note": "For two levels of content to read, an Accordion is simpler than a tree to choose from.",
+      "declared": true
+    },
+    {
+      "from": "accordion",
+      "to": "tree-view",
+      "type": "alternative-to",
+      "note": "For two levels of content to read, an Accordion is simpler than a tree to choose from.",
+      "declared": false
+    },
+    {
+      "from": "tree-view",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "tree-view",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "tree-view",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-ink, color-soft, color-accent",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "tree-view",
+      "type": "used-by",
+      "note": "color-ink, color-soft, color-accent",
+      "declared": false
+    },
+    {
+      "from": "tree-view",
+      "to": "focus",
+      "type": "uses-foundation",
+      "note": "focus-width",
+      "declared": false
+    },
+    {
+      "from": "focus",
+      "to": "tree-view",
+      "type": "used-by",
+      "note": "focus-width",
+      "declared": false
+    },
+    {
+      "from": "tree-view",
+      "to": "motion",
+      "type": "uses-foundation",
+      "note": "motion-fast, motion-ease",
+      "declared": false
+    },
+    {
+      "from": "motion",
+      "to": "tree-view",
+      "type": "used-by",
+      "note": "motion-fast, motion-ease",
+      "declared": false
+    },
+    {
+      "from": "tree-view",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-m",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "tree-view",
+      "type": "used-by",
+      "note": "radius-m",
+      "declared": false
+    },
+    {
+      "from": "tree-view",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-target, size-mark, size-border",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "tree-view",
+      "type": "used-by",
+      "note": "size-target, size-mark, size-border",
+      "declared": false
+    },
+    {
+      "from": "tree-view",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-4, space-2",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "tree-view",
+      "type": "used-by",
+      "note": "space-4, space-2",
       "declared": false
     },
     {
@@ -25193,6 +27392,36 @@
       "kind": "standard",
       "title": "W3C Design Tokens Community Group: Format module (aliases let semantic tokens refer to base values)",
       "url": "https://www.designtokens.org/tr/drafts/format/"
+    },
+    "apg-treeview": {
+      "kind": "standard",
+      "title": "WAI-ARIA Authoring Practices: Tree View pattern",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/treeview/"
+    },
+    "apg-windowsplitter": {
+      "kind": "standard",
+      "title": "WAI-ARIA Authoring Practices: Window Splitter pattern",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/"
+    },
+    "aria-log": {
+      "kind": "standard",
+      "title": "WAI-ARIA 1.2: log role",
+      "url": "https://www.w3.org/TR/wai-aria-1.2/#log"
+    },
+    "mdn-aspect-ratio": {
+      "kind": "docs",
+      "title": "MDN: aspect-ratio",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/aspect-ratio"
+    },
+    "mdn-img-loading": {
+      "kind": "docs",
+      "title": "MDN: img, the loading attribute",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img#loading"
+    },
+    "mdn-field-sizing": {
+      "kind": "docs",
+      "title": "MDN: field-sizing",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/field-sizing"
     }
   }
 }

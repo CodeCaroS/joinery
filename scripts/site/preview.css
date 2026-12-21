@@ -1,3 +1,11 @@
 /* A preview page: the example alone, with room around it. Dialogs are shown in place. */
 .pv { padding: var(--jn-space-4) var(--jn-space-3); min-height: 8rem; }
 .pv > dialog[open] { position: static; inset: auto; margin: 0; max-width: 100%; transform: none; }
+
+/* Where an example link would lead (preview.js), instead of a page that doesn't exist here. */
+/* While empty it stays in the page (a live region that appears with its first text is often not read),
+   only out of sight. */
+.preview-note:empty { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+.preview-note { margin-block: var(--jn-space-3) 0; padding-inline: var(--jn-space-3); font-size: var(--jn-text-s); color: var(--jn-color-quiet); }
+.preview-again { margin-block: var(--jn-space-2) 0; padding-inline: var(--jn-space-3); }
+.preview-again[hidden] { display: none; }

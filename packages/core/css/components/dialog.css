@@ -18,6 +18,18 @@
 .jn-dialog:not([open])::backdrop { opacity: 0; }
 @starting-style { .jn-dialog[open]::backdrop { opacity: 0; } }
 .jn-dialog__title { margin: 0 0 var(--jn-space-2); font-size: var(--jn-text-l); line-height: var(--jn-leading-tight); }
+/* Title and close button in one row; the button sits at the end, its 44px target reaching into the padding
+   so the title keeps its place. */
+.jn-dialog__bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: var(--jn-space-2); margin-block-end: var(--jn-space-2); }
+.jn-dialog__bar .jn-dialog__title { margin: 0; align-self: center; }
+.jn-dialog__close {
+  display: inline-grid; place-items: center; min-width: var(--jn-size-target); min-height: var(--jn-size-target);
+  margin: calc(var(--jn-space-2) * -1); padding: 0; font: inherit; font-size: var(--jn-text-l); line-height: 1;
+  color: inherit; background: transparent; border: 0; border-radius: var(--jn-radius-m); cursor: pointer;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+@media (hover: hover) { .jn-dialog__close:hover { background: var(--jn-color-soft); } }
+.jn-dialog__close:active { background: var(--jn-color-soft); }
 .jn-dialog__body > :first-child { margin-top: 0; }
 .jn-dialog__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--jn-space-2); margin-top: var(--jn-space-5); }
 @media (prefers-reduced-transparency: reduce) { .jn-dialog::backdrop { backdrop-filter: none; background: var(--jn-color-paper); opacity: .85; } }

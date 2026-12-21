@@ -1,0 +1,15 @@
+{#- TreeView (APG tree pattern): nested items that open and close, one of them selected. id prefixes the item
+    ids; label names the tree. items: [{value, label, children?, expanded?}]; value is the selected item.
+    joinery.js moves, opens, closes and selects, and reports "change" and "toggle". -#}
+{%- macro TreeView(id, label, items, value=none, class_=none) -%}
+{%- set stop = jn_tree_tab_stop(items, value) -%}
+<ul{{ jn_attrs(kwargs, {"class": jn_cx("jn-tree", class_), "role": "tree", "aria-label": label}) }}>
+{%- for item in items recursive -%}
+{%- set parent = item.children is defined and item.children -%}
+{%- set open = parent and item.expanded is defined and item.expanded -%}
+<li{{ jn_attrs({"class": "jn-tree__item", "role": "treeitem", "id": id ~ "-" ~ item.value, "data-value": item.value, "aria-labelledby": id ~ "-" ~ item.value ~ "-label", "aria-expanded": ("true" if open else "false") if parent else none, "aria-selected": "true" if item.value == value else "false", "tabindex": 0 if item.value == stop else -1}) }}><span class="jn-tree__label" id="{{ id }}-{{ item.value }}-label">{{ item.label }}</span>
+{%- if parent %}<ul{{ jn_attrs({"class": "jn-tree__group", "role": "group", "hidden": not open}) }}>{{ loop(item.children) }}</ul>{% endif -%}
+</li>
+{%- endfor -%}
+</ul>
+{%- endmacro %}

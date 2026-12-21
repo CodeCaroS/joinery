@@ -11,7 +11,7 @@
   function closed() { if (!decided) oncancel?.(); decided = false; }
 </script>
 
-<Dialog {...rest} {id} {title} {open} class={className ? `jn-confirm ${className}` : "jn-confirm"} onclose={closed}>
+<Dialog {...rest} {id} {title} {open} closeLabel={null} class={className ? `jn-confirm ${className}` : "jn-confirm"} onclose={closed}>
   {#snippet actions()}<Button variant="secondary" onclick={() => choose(oncancel)}>{cancelLabel}</Button><Button variant="danger" onclick={() => choose(onconfirm)}>{confirmLabel}</Button>{/snippet}
   {@render children?.()}
 </Dialog>
