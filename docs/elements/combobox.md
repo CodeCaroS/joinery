@@ -257,7 +257,7 @@ Feature: Combobox
 - uses foundation [Radius](radius.md) via `--jn-radius-m`, `--jn-radius-s`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-line`, `--jn-size-target-min`
 - uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-2`, `--jn-space-3`
-- uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-text-m`, `--jn-text-s`, `--jn-leading-tight`
+- uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-text-m`, `--jn-text-s`, `--jn-text-l`, `--jn-leading-tight`
 
 ## Anatomy
 
@@ -295,6 +295,7 @@ Feature: Combobox
 | `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
 | `--jn-radius-s` | `3px` |
 | `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #111111, pencil #f5f5f6 / #1c1d21 |
+| `--jn-text-l` | `1.375rem` |
 | `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, pencil #24262b1f / #ecedf01f |
 | `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2e3033, contrast #ffffff / #1f1f1f, csv #ffffff / #1f1f1f, pencil #ffffff / #2d2f34 |
 | `--jn-size-line` | `4px` |

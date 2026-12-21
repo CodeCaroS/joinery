@@ -32,6 +32,7 @@ import { createErrorSummary } from "./error-summary.js";
 import { tabFromKey, showTab } from "./tabs.js";
 import { imageFailed } from "./avatar.js";
 import { stepValue, atLimit, readNumber, saidText } from "./number.js";
+import { clearInput, PASSWORD_TEXTS } from "./field.js";
 
 const emit = (el, name, detail) => el.dispatchEvent(new CustomEvent(`joinery:${name}`, { bubbles: true, detail }));
 const num = (value, fallback) => (value === undefined || value === "" || Number.isNaN(Number(value)) ? fallback : Number(value));
@@ -185,6 +186,32 @@ const ENHANCERS = {
     };
   },
   // Avatar: a picture that is missing or fails to load is hidden, so the initials under it show.
+  // TextField's clear button: shown while the field has text; a press empties it as typing would.
+  ".jn-field__clear": (el, c) => {
+    const input = el.closest(".jn-field__group")?.querySelector(".jn-field__control");
+    if (!input) return;
+    const sync = () => { el.hidden = !input.value; };
+    sync();
+    on(input, "input", sync, c);
+    on(el, "click", () => clearInput(input), c);
+  },
+  // PasswordField: the toggle shows and hides the password, says so once, and hides it again on submit.
+  ".jn-password": (el, c) => {
+    const input = el.querySelector(".jn-password__input");
+    const toggle = el.querySelector(".jn-password__toggle");
+    const status = el.querySelector('[role="status"]');
+    if (!input || !toggle) return;
+    const t = { ...PASSWORD_TEXTS, ...JSON.parse(el.dataset.texts || "{}") };
+    const show = visible => {
+      input.type = visible ? "text" : "password";
+      toggle.firstElementChild.textContent = visible ? t.hide : t.show;
+      toggle.setAttribute("aria-label", visible ? t.hideName : t.showName);
+      if (status) status.textContent = visible ? t.shown : t.hidden;
+      emit(el, "toggle", visible);
+    };
+    on(toggle, "click", () => show(input.type === "password"), c);
+    if (input.form) on(input.form, "submit", () => { if (input.type === "text") show(false); }, c);
+  },
   ".jn-avatar__img": (el, c) => {
     if (imageFailed(el)) el.hidden = true;
     on(el, "error", () => { el.hidden = true; }, c);

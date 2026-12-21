@@ -53,3 +53,19 @@ textarea.jn-field__control { min-height: calc(var(--jn-size-target) * 2.2); resi
 .jn-field__group > .jn-field__control ~ * { border-inline-start: 0; }
 /* The focus ring of one part is drawn over its neighbours, not under them. */
 .jn-field__group > :focus-visible { position: relative; z-index: 1; }
+
+/* Buttons in the frame: TextField's clear button and PasswordField's Show / Hide. Real buttons in the tab
+   order after the input, at least the target size, in the frame's colors. A hidden clear button gives the
+   input its outer corner and border back. */
+.jn-field__clear, .jn-field__action {
+  flex: none; min-inline-size: var(--jn-size-target); min-block-size: var(--jn-size-target);
+  padding: 0 var(--jn-space-3);
+  font: inherit; font-weight: var(--jn-weight-bold);
+  border: 1px solid var(--jn-color-quiet); background: var(--jn-color-paper); color: var(--jn-color-ink);
+  cursor: pointer;
+}
+.jn-field__clear { font-size: var(--jn-text-l); line-height: 1; padding: 0; }
+.jn-field__clear:hover, .jn-field__action:hover { background: var(--jn-color-soft); }
+.jn-field__group > .jn-field__control:has(+ [hidden]:last-child) {
+  border-start-end-radius: var(--jn-radius-m); border-end-end-radius: var(--jn-radius-m);
+}

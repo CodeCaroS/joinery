@@ -33,6 +33,14 @@
       "role": "Prefix or suffix text (€, https://, kg), linked with aria-describedby. Text, never a control."
     },
     {
+      "part": "jn-field__clear",
+      "role": "Only with clearLabel: a button at the end of the frame that empties the field; hidden while it is empty."
+    },
+    {
+      "part": "jn-field__action",
+      "role": "A labelled button at the end of the frame, such as PasswordField's Show / Hide; styled like the clear button."
+    },
+    {
       "part": "jn-field__hint",
       "role": "Help text, linked with aria-describedby."
     },
@@ -86,6 +94,11 @@
       "description": "Optional text in the frame after the input, such as \"kg\" or \"%\". Read with the input as its description. Not with multiline."
     },
     {
+      "name": "clearLabel",
+      "type": "string",
+      "description": "Optional name of a clear button in the frame, such as \"Clear {label}\" ({label} is replaced). Shown while there is text; empties the field as typing would and puts focus back. Not with multiline."
+    },
+    {
       "name": "value",
       "type": "string",
       "description": "React: value + onChange, Vue: v-model, Svelte: bind:value."
@@ -101,7 +114,8 @@
     "Hint and error are read with the control via aria-describedby.",
     "Font size at least 16px.",
     "type=\"color\" shows the native picker as a swatch exactly as high as a text field, so fields in a row line up.",
-    "A prefix or suffix is read after the label as the input's description, so \"Price\" is heard with \"€\"."
+    "A prefix or suffix is read after the label as the input's description, so \"Price\" is heard with \"€\".",
+    "The clear button is a real button after the input in the tab order, named from the field (\"Clear Search\"); clearing puts focus back in the input."
   ],
   "rules": [
     {
@@ -146,6 +160,13 @@
       "sources": [
         "govuk-text-input"
       ]
+    },
+    {
+      "text": "An action inside a field (clear, show password) is a real button with a name, in the tab order after the input and at least the target size; it never replaces the label. To copy a value, put a CopyButton beside a read-only field.",
+      "sources": [
+        "wcag-target-aaa",
+        "govuk-password-input"
+      ]
     }
   ],
   "relations": [
@@ -153,6 +174,11 @@
       "type": "pairs-with",
       "target": "button",
       "note": "The submit button sits below the last field, left aligned with it."
+    },
+    {
+      "type": "pairs-with",
+      "target": "copy-button",
+      "note": "A CopyButton beside a read-only field copies its value."
     }
   ],
   "examples": [
@@ -241,6 +267,17 @@
         "hint": "Rounded to one decimal."
       },
       "html": "<div class=\"jn-field jn-field--xs\"><label class=\"jn-field__label\" for=\"weight\">Weight</label><div class=\"jn-field__group\"><input inputmode=\"decimal\" id=\"weight\" class=\"jn-field__control\" aria-describedby=\"weight-suffix weight-hint\"/><span class=\"jn-field__affix\" id=\"weight-suffix\">kg</span></div><p class=\"jn-field__hint\" id=\"weight-hint\">Rounded to one decimal.</p></div>"
+    },
+    {
+      "name": "Search with a clear button",
+      "props": {
+        "id": "q",
+        "label": "Search",
+        "type": "search",
+        "clearLabel": "Clear {label}",
+        "value": "chairs"
+      },
+      "html": "<div class=\"jn-field\"><label class=\"jn-field__label\" for=\"q\">Search</label><div class=\"jn-field__group\"><input type=\"search\" id=\"q\" class=\"jn-field__control\" value=\"chairs\"/><button type=\"button\" class=\"jn-field__clear\" aria-controls=\"q\" aria-label=\"Clear Search\"><span aria-hidden=\"true\">×</span></button></div></div>"
     }
   ]
 }

@@ -3694,6 +3694,7 @@
         "motion-ease",
         "radius-s",
         "color-soft",
+        "text-l",
         "color-edge",
         "color-raised",
         "size-line",
@@ -7408,6 +7409,184 @@
       ]
     },
     {
+      "id": "password-field",
+      "kind": "component",
+      "name": "PasswordField",
+      "status": "stable",
+      "state": "controlled",
+      "model": "value",
+      "summary": "A labelled password input with a Show / Hide button that reveals the password as plain text and back.",
+      "whenToUse": "Signing in and choosing a password.",
+      "whenNotToUse": "One-time codes (TextField with autocomplete=one-time-code) or other secrets that are pasted, not typed.",
+      "css": [
+        "components/text-field.css",
+        "components/password-field.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-password",
+          "role": "Wrapper, a jn-field. Carries data-texts when texts are overridden."
+        },
+        {
+          "part": "jn-field__label",
+          "role": "Visible <label> for the input."
+        },
+        {
+          "part": "jn-field__group",
+          "role": "The frame: input and toggle."
+        },
+        {
+          "part": "jn-password__input",
+          "role": "<input type=password> (text while shown), also jn-field__control. Other attributes go here."
+        },
+        {
+          "part": "jn-password__toggle",
+          "role": "Show / Hide button (also jn-field__action), named \"Show password\" or \"Hide password\"."
+        },
+        {
+          "part": "jn-sr",
+          "role": "Status that says \"Your password is visible\" or \"… hidden\" after a press."
+        },
+        {
+          "part": "jn-field__hint",
+          "role": "Help text, linked with aria-describedby."
+        },
+        {
+          "part": "jn-field__error",
+          "role": "Error text, linked with aria-describedby; the input gets aria-invalid."
+        }
+      ],
+      "attributes": "jn-password__input",
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Required. Ties label, hint, error and the toggle to the input."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Visible label, such as \"Password\" or \"New password\"."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "description": "Optional help below the field, such as the password rules."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "description": "Optional error. Says what to do, not only what is wrong."
+        },
+        {
+          "name": "autocomplete",
+          "type": "\"current-password\" | \"new-password\"",
+          "default": "\"current-password\"",
+          "description": "current-password to sign in, new-password when choosing one: password managers fill or suggest."
+        },
+        {
+          "name": "width",
+          "type": "\"xs\" | \"s\" | \"m\" | \"full\"",
+          "default": "\"full\"",
+          "description": "Width, as in TextField."
+        },
+        {
+          "name": "texts",
+          "type": "{ show, hide, showName, hideName, shown, hidden }",
+          "description": "Overrides the toggle's texts and the status (defaults in PASSWORD_TEXTS)."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "description": "The password. React: value + onChange, Vue: v-model, Svelte: bind:value. Jinja never writes it into the page."
+        }
+      ],
+      "events": [
+        {
+          "name": "toggle",
+          "description": "The password was shown (true) or hidden (false). React: onToggle, Vue: toggle, Svelte: ontoggle, vanilla: joinery:toggle."
+        }
+      ],
+      "states": [
+        "hover",
+        "focus-visible",
+        "aria-invalid"
+      ],
+      "a11y": [
+        "The toggle is a real button after the input in the tab order; its visible text and its name change together (Show / Show password, Hide / Hide password).",
+        "After a press a status says whether the password is visible, because the input itself does not announce the change.",
+        "The password is hidden again when the form is sent, so it is not left on screen or kept in the browser as plain text.",
+        "spellcheck and autocapitalize are off, so the password is not sent to a spell checker or changed by the phone."
+      ],
+      "rules": [
+        {
+          "text": "Offer a Show button on password fields; hide the password again when the form is submitted.",
+          "sources": [
+            "govuk-password-input"
+          ]
+        },
+        {
+          "text": "Set autocomplete to current-password when signing in and new-password when choosing one, so password managers can fill or suggest.",
+          "sources": [
+            "whatwg-autofill"
+          ]
+        },
+        {
+          "text": "Never block pasting into a password field: it breaks password managers.",
+          "sources": [
+            "govuk-password-input"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "alternative-to",
+          "target": "text-field",
+          "note": "TextField for everything that is not a password."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Sign in",
+          "props": {
+            "id": "password",
+            "label": "Password"
+          },
+          "html": "<div class=\"jn-field jn-password\"><label class=\"jn-field__label\" for=\"password\">Password</label><div class=\"jn-field__group\"><input type=\"password\" id=\"password\" class=\"jn-field__control jn-password__input\" autoComplete=\"current-password\" spellCheck=\"false\" autoCapitalize=\"none\"/><button type=\"button\" class=\"jn-field__action jn-password__toggle\" aria-controls=\"password\" aria-label=\"Show password\"><span>Show</span></button></div><span class=\"jn-sr\" role=\"status\"></span></div>"
+        },
+        {
+          "name": "New password with rules",
+          "props": {
+            "id": "new-password",
+            "label": "New password",
+            "autocomplete": "new-password",
+            "hint": "At least 12 characters."
+          },
+          "html": "<div class=\"jn-field jn-password\"><label class=\"jn-field__label\" for=\"new-password\">New password</label><div class=\"jn-field__group\"><input type=\"password\" id=\"new-password\" class=\"jn-field__control jn-password__input\" autoComplete=\"new-password\" spellCheck=\"false\" autoCapitalize=\"none\" aria-describedby=\"new-password-hint\"/><button type=\"button\" class=\"jn-field__action jn-password__toggle\" aria-controls=\"new-password\" aria-label=\"Show password\"><span>Show</span></button></div><span class=\"jn-sr\" role=\"status\"></span><p class=\"jn-field__hint\" id=\"new-password-hint\">At least 12 characters.</p></div>"
+        }
+      ],
+      "file": "registry/components/password-field.json",
+      "tokens": [
+        "space-1",
+        "weight-bold",
+        "size-target",
+        "space-2",
+        "space-3",
+        "text-m",
+        "color-quiet",
+        "radius-m",
+        "color-paper",
+        "color-ink",
+        "color-error",
+        "text-s",
+        "motion-slow",
+        "motion-ease",
+        "radius-s",
+        "color-soft",
+        "text-l"
+      ]
+    },
+    {
       "id": "popover",
       "kind": "component",
       "name": "Popover",
@@ -8369,6 +8548,7 @@
         "motion-ease",
         "radius-s",
         "color-soft",
+        "text-l",
         "space-4"
       ]
     },
@@ -9576,6 +9756,14 @@
           "role": "Prefix or suffix text (€, https://, kg), linked with aria-describedby. Text, never a control."
         },
         {
+          "part": "jn-field__clear",
+          "role": "Only with clearLabel: a button at the end of the frame that empties the field; hidden while it is empty."
+        },
+        {
+          "part": "jn-field__action",
+          "role": "A labelled button at the end of the frame, such as PasswordField's Show / Hide; styled like the clear button."
+        },
+        {
           "part": "jn-field__hint",
           "role": "Help text, linked with aria-describedby."
         },
@@ -9629,6 +9817,11 @@
           "description": "Optional text in the frame after the input, such as \"kg\" or \"%\". Read with the input as its description. Not with multiline."
         },
         {
+          "name": "clearLabel",
+          "type": "string",
+          "description": "Optional name of a clear button in the frame, such as \"Clear {label}\" ({label} is replaced). Shown while there is text; empties the field as typing would and puts focus back. Not with multiline."
+        },
+        {
           "name": "value",
           "type": "string",
           "description": "React: value + onChange, Vue: v-model, Svelte: bind:value."
@@ -9644,7 +9837,8 @@
         "Hint and error are read with the control via aria-describedby.",
         "Font size at least 16px.",
         "type=\"color\" shows the native picker as a swatch exactly as high as a text field, so fields in a row line up.",
-        "A prefix or suffix is read after the label as the input's description, so \"Price\" is heard with \"€\"."
+        "A prefix or suffix is read after the label as the input's description, so \"Price\" is heard with \"€\".",
+        "The clear button is a real button after the input in the tab order, named from the field (\"Clear Search\"); clearing puts focus back in the input."
       ],
       "rules": [
         {
@@ -9689,6 +9883,13 @@
           "sources": [
             "govuk-text-input"
           ]
+        },
+        {
+          "text": "An action inside a field (clear, show password) is a real button with a name, in the tab order after the input and at least the target size; it never replaces the label. To copy a value, put a CopyButton beside a read-only field.",
+          "sources": [
+            "wcag-target-aaa",
+            "govuk-password-input"
+          ]
         }
       ],
       "relations": [
@@ -9696,6 +9897,11 @@
           "type": "pairs-with",
           "target": "button",
           "note": "The submit button sits below the last field, left aligned with it."
+        },
+        {
+          "type": "pairs-with",
+          "target": "copy-button",
+          "note": "A CopyButton beside a read-only field copies its value."
         }
       ],
       "examples": [
@@ -9784,6 +9990,17 @@
             "hint": "Rounded to one decimal."
           },
           "html": "<div class=\"jn-field jn-field--xs\"><label class=\"jn-field__label\" for=\"weight\">Weight</label><div class=\"jn-field__group\"><input inputmode=\"decimal\" id=\"weight\" class=\"jn-field__control\" aria-describedby=\"weight-suffix weight-hint\"/><span class=\"jn-field__affix\" id=\"weight-suffix\">kg</span></div><p class=\"jn-field__hint\" id=\"weight-hint\">Rounded to one decimal.</p></div>"
+        },
+        {
+          "name": "Search with a clear button",
+          "props": {
+            "id": "q",
+            "label": "Search",
+            "type": "search",
+            "clearLabel": "Clear {label}",
+            "value": "chairs"
+          },
+          "html": "<div class=\"jn-field\"><label class=\"jn-field__label\" for=\"q\">Search</label><div class=\"jn-field__group\"><input type=\"search\" id=\"q\" class=\"jn-field__control\" value=\"chairs\"/><button type=\"button\" class=\"jn-field__clear\" aria-controls=\"q\" aria-label=\"Clear Search\"><span aria-hidden=\"true\">×</span></button></div></div>"
         }
       ],
       "file": "registry/components/text-field.json",
@@ -9803,7 +10020,8 @@
         "motion-slow",
         "motion-ease",
         "radius-s",
-        "color-soft"
+        "color-soft",
+        "text-l"
       ]
     },
     {
@@ -13295,14 +13513,14 @@
       "from": "combobox",
       "to": "typography",
       "type": "uses-foundation",
-      "note": "weight-bold, text-m, text-s, leading-tight",
+      "note": "weight-bold, text-m, text-s, text-l, leading-tight",
       "declared": false
     },
     {
       "from": "typography",
       "to": "combobox",
       "type": "used-by",
-      "note": "weight-bold, text-m, text-s, leading-tight",
+      "note": "weight-bold, text-m, text-s, text-l, leading-tight",
       "declared": false
     },
     {
@@ -15882,6 +16100,118 @@
       "declared": false
     },
     {
+      "from": "password-field",
+      "to": "text-field",
+      "type": "alternative-to",
+      "note": "TextField for everything that is not a password.",
+      "declared": true
+    },
+    {
+      "from": "text-field",
+      "to": "password-field",
+      "type": "alternative-to",
+      "note": "TextField for everything that is not a password.",
+      "declared": false
+    },
+    {
+      "from": "password-field",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "password-field",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "password-field",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-quiet, color-paper, color-ink, color-error, color-soft",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "password-field",
+      "type": "used-by",
+      "note": "color-quiet, color-paper, color-ink, color-error, color-soft",
+      "declared": false
+    },
+    {
+      "from": "password-field",
+      "to": "motion",
+      "type": "uses-foundation",
+      "note": "motion-slow, motion-ease",
+      "declared": false
+    },
+    {
+      "from": "motion",
+      "to": "password-field",
+      "type": "used-by",
+      "note": "motion-slow, motion-ease",
+      "declared": false
+    },
+    {
+      "from": "password-field",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-m, radius-s",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "password-field",
+      "type": "used-by",
+      "note": "radius-m, radius-s",
+      "declared": false
+    },
+    {
+      "from": "password-field",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-target",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "password-field",
+      "type": "used-by",
+      "note": "size-target",
+      "declared": false
+    },
+    {
+      "from": "password-field",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-1, space-2, space-3",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "password-field",
+      "type": "used-by",
+      "note": "space-1, space-2, space-3",
+      "declared": false
+    },
+    {
+      "from": "password-field",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "weight-bold, text-m, text-s, text-l",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "password-field",
+      "type": "used-by",
+      "note": "weight-bold, text-m, text-s, text-l",
+      "declared": false
+    },
+    {
       "from": "popover",
       "to": "button",
       "type": "contains",
@@ -16557,14 +16887,14 @@
       "from": "select",
       "to": "typography",
       "type": "uses-foundation",
-      "note": "weight-bold, text-m, text-s",
+      "note": "weight-bold, text-m, text-s, text-l",
       "declared": false
     },
     {
       "from": "typography",
       "to": "select",
       "type": "used-by",
-      "note": "weight-bold, text-m, text-s",
+      "note": "weight-bold, text-m, text-s, text-l",
       "declared": false
     },
     {
@@ -17353,6 +17683,20 @@
     },
     {
       "from": "text-field",
+      "to": "copy-button",
+      "type": "pairs-with",
+      "note": "A CopyButton beside a read-only field copies its value.",
+      "declared": true
+    },
+    {
+      "from": "copy-button",
+      "to": "text-field",
+      "type": "pairs-with",
+      "note": "A CopyButton beside a read-only field copies its value.",
+      "declared": false
+    },
+    {
+      "from": "text-field",
       "to": "base",
       "type": "uses-foundation",
       "note": "",
@@ -17439,14 +17783,14 @@
       "from": "text-field",
       "to": "typography",
       "type": "uses-foundation",
-      "note": "weight-bold, text-m, text-s",
+      "note": "weight-bold, text-m, text-s, text-l",
       "declared": false
     },
     {
       "from": "typography",
       "to": "text-field",
       "type": "used-by",
-      "note": "weight-bold, text-m, text-s",
+      "note": "weight-bold, text-m, text-s, text-l",
       "declared": false
     },
     {
@@ -20376,6 +20720,16 @@
       "kind": "docs",
       "title": "MDN: scrollbar-gutter (reserve space for the scrollbar to avoid layout shifts)",
       "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/scrollbar-gutter"
+    },
+    "govuk-password-input": {
+      "kind": "docs",
+      "title": "GOV.UK Design System: Password input (Show / Hide button, announce the change, hide again on submit, autocomplete)",
+      "url": "https://design-system.service.gov.uk/components/password-input/"
+    },
+    "whatwg-autofill": {
+      "kind": "standard",
+      "title": "HTML Standard: Autofill (autocomplete tokens such as current-password and new-password)",
+      "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofill"
     }
   }
 }

@@ -1,7 +1,8 @@
 {#- Text field with a visible label. id ties label, hint and error to the control; multiline renders a
-    textarea. Other attributes (type, autocomplete, min ...) go to the control. -#}
-{%- macro TextField(id, label, hint=none, error=none, multiline=false, width="full", prefix=none, suffix=none, value=none, class_=none) -%}
-{%- set affixed = not multiline and (prefix or suffix) -%}
+    textarea. Other attributes (type, autocomplete, min ...) go to the control. clearLabel ("Clear {label}")
+    adds a clear button in the frame, shown while there is text (behaviors/enhance.js keeps it so). -#}
+{%- macro TextField(id, label, hint=none, error=none, multiline=false, width="full", prefix=none, suffix=none, clearLabel=none, value=none, class_=none) -%}
+{%- set affixed = not multiline and (prefix or suffix or clearLabel) -%}
 {%- set described = [id ~ "-prefix" if affixed and prefix, id ~ "-suffix" if affixed and suffix, id ~ "-hint" if hint, id ~ "-error" if error] | select | join(" ") -%}
 {%- set control = {"id": id, "class": "jn-field__control", "aria-describedby": described or none, "aria-invalid": "true" if error else none} -%}
 <div class="{{ jn_cx('jn-field', 'jn-field--' ~ width if width != 'full', class_) }}">
@@ -13,6 +14,7 @@
 {%- if prefix %}<span class="jn-field__affix" id="{{ id }}-prefix">{{ prefix }}</span>{% endif -%}
 <input{{ jn_attrs(kwargs, control, {"value": value}) }}>
 {%- if suffix %}<span class="jn-field__affix" id="{{ id }}-suffix">{{ suffix }}</span>{% endif -%}
+{%- if clearLabel %}<button{{ jn_attrs({"type": "button", "class": "jn-field__clear", "aria-controls": id, "aria-label": clearLabel.replace("{label}", label), "hidden": not value}) }}><span aria-hidden="true">×</span></button>{% endif -%}
 </div>
 {%- else -%}
 <input{{ jn_attrs(kwargs, control, {"value": value}) }}>

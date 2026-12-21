@@ -122,6 +122,7 @@ Feature: CopyButton
 
 - is used inside [CodeBlock](code-block.md): The copy action is a small CopyButton.
 - contains [Button](button.md): The trigger is a Button.
+- pairs with [TextField](text-field.md): A CopyButton beside a read-only field copies its value.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`, `--jn-color-error`, `--jn-color-quiet`
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`, `--jn-motion-press`

@@ -65,6 +65,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [NavRail](elements/nav-rail.md) | A narrow vertical column of three to seven top-level destinations, each with a visible label. |
 | [NumberField](elements/number-field.md) | A labelled number input between − and + buttons, with min, max, step and an optional unit in the frame. |
 | [Pagination](elements/pagination.md) | Previous, numbered pages with gaps, next. Links when pages have URLs, buttons otherwise. |
+| [PasswordField](elements/password-field.md) | A labelled password input with a Show / Hide button that reveals the password as plain text and back. |
 | [Popover](elements/popover.md) | A button and a non-modal layer on the native Popover API. The page stays usable; Escape or a click beside it closes it. |
 | [ProgressLine](elements/progress-line.md) | A thin bar for progress. With a value it fills; without one it runs. |
 | [RadioGroup](elements/radio-group.md) | A fieldset with a legend and native radio buttons: one choice out of a few, sent with a form. |
@@ -333,3 +334,5 @@ Kinds: **standard** and **docs** are primary sources; **article** is a practitio
 | wai-images-decorative | docs | [W3C WAI Images tutorial: decorative images (empty alt when the text beside the image says the same)](https://www.w3.org/WAI/tutorials/images/decorative/) |
 | apg-spinbutton | docs | [WAI-ARIA Authoring Practices: Spinbutton pattern (arrow keys step the value, increase and decrease buttons optional)](https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/) |
 | mdn-scrollbar-gutter | docs | [MDN: scrollbar-gutter (reserve space for the scrollbar to avoid layout shifts)](https://developer.mozilla.org/en-US/docs/Web/CSS/scrollbar-gutter) |
+| govuk-password-input | docs | [GOV.UK Design System: Password input (Show / Hide button, announce the change, hide again on submit, autocomplete)](https://design-system.service.gov.uk/components/password-input/) |
+| whatwg-autofill | standard | [HTML Standard: Autofill (autocomplete tokens such as current-password and new-password)](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofill) |

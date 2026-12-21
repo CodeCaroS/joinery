@@ -61,6 +61,7 @@ flowchart LR
     nav_rail[NavRail]
     number_field[NumberField]
     pagination[Pagination]
+    password_field[PasswordField]
     popover[Popover]
     progress_line[ProgressLine]
     radio_group[RadioGroup]
@@ -196,6 +197,7 @@ flowchart LR
   number_field -- alternative-to --> text_field
   pagination -- implements --> long_lists
   pagination -- alternative-to --> load_more
+  password_field -- alternative-to --> text_field
   popover -- contains --> button
   popover -- alternative-to --> dialog
   popover -- alternative-to --> tooltip
@@ -220,6 +222,7 @@ flowchart LR
   tabs -- alternative-to --> disclosure
   tabs -- alternative-to --> stepper
   text_field -- pairs-with --> button
+  text_field -- pairs-with --> copy_button
   theme_switch -- contains --> segmented_control
   timeline -- pairs-with --> mark
   timeline -- alternative-to --> list_row
@@ -442,6 +445,12 @@ flowchart LR
   pagination -.-> sizing
   pagination -.-> space
   pagination -.-> typography
+  password_field -.-> color
+  password_field -.-> motion
+  password_field -.-> radius
+  password_field -.-> sizing
+  password_field -.-> space
+  password_field -.-> typography
   popover -.-> color
   popover -.-> motion
   popover -.-> radius
@@ -661,6 +670,7 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [NumberField](elements/number-field.md) | alternative-to | [TextField](elements/text-field.md) | TextField with inputmode=numeric for codes and long numbers. |
 | [Pagination](elements/pagination.md) | implements | [Long lists](elements/long-lists.md) | The numbered-pages way. |
 | [Pagination](elements/pagination.md) | alternative-to | [LoadMore](elements/load-more.md) | Pages to find and compare; LoadMore to keep reading. |
+| [PasswordField](elements/password-field.md) | alternative-to | [TextField](elements/text-field.md) | TextField for everything that is not a password. |
 | [Popover](elements/popover.md) | contains | [Button](elements/button.md) | The trigger is a Button with popovertarget. |
 | [Popover](elements/popover.md) | alternative-to | [Dialog](elements/dialog.md) | Dialog blocks the page for a decision; Popover leaves it usable. |
 | [Popover](elements/popover.md) | alternative-to | [Tooltip](elements/tooltip.md) | Tooltip describes on hover and focus; Popover opens on click and can hold controls. |
@@ -685,6 +695,7 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [Tabs](elements/tabs.md) | alternative-to | [Disclosure](elements/disclosure.md) | Disclosure shows or hides one section in the flow; Tabs show one of several panels in the same place. |
 | [Tabs](elements/tabs.md) | alternative-to | [Stepper](elements/stepper.md) | Stepper for steps in an order, Tabs for views in no order. |
 | [TextField](elements/text-field.md) | pairs-with | [Button](elements/button.md) | The submit button sits below the last field, left aligned with it. |
+| [TextField](elements/text-field.md) | pairs-with | [CopyButton](elements/copy-button.md) | A CopyButton beside a read-only field copies its value. |
 | [ThemeSwitch](elements/theme-switch.md) | contains | [SegmentedControl](elements/segmented-control.md) | One for the color mode, one for the theme. |
 | [Timeline](elements/timeline.md) | pairs-with | [Mark](elements/mark.md) | The marker lane uses the same highlighter color as Mark. |
 | [Timeline](elements/timeline.md) | alternative-to | [ListRow](elements/list-row.md) | A list when the order matters more than how events overlap in time. |
@@ -746,7 +757,7 @@ Which component uses which foundation, and through how many tokens.
 | [Card](elements/card.md) |  |  | 4 |  | 2 |  |  |  |  | 2 |  |  | 4 | 4 |
 | [Checkbox](elements/checkbox.md) |  |  | 3 |  |  |  |  |  |  |  |  | 1 | 2 | 2 |
 | [CodeBlock](elements/code-block.md) |  |  | 9 |  | 1 |  |  |  | 4 | 1 |  | 4 | 3 | 5 |
-| [Combobox](elements/combobox.md) |  |  | 8 |  |  |  |  |  | 2 | 2 |  | 3 | 3 | 4 |
+| [Combobox](elements/combobox.md) |  |  | 8 |  |  |  |  |  | 2 | 2 |  | 3 | 3 | 5 |
 | [CommandMenu](elements/command-menu.md) |  |  | 8 |  | 1 |  |  |  | 3 | 1 |  | 3 | 4 | 4 |
 | [ConfirmDialog](elements/confirm-dialog.md) |  |  | 4 |  |  |  |  |  | 3 | 1 |  | 1 | 4 | 2 |
 | [ConsentBanner](elements/consent-banner.md) |  |  | 2 |  |  |  |  |  |  | 1 |  |  | 3 | 2 |
@@ -769,12 +780,13 @@ Which component uses which foundation, and through how many tokens.
 | [NavRail](elements/nav-rail.md) |  |  | 4 |  |  |  |  |  |  | 2 |  | 3 | 2 | 3 |
 | [NumberField](elements/number-field.md) |  |  | 5 |  |  |  |  |  | 2 | 2 |  | 1 | 3 | 4 |
 | [Pagination](elements/pagination.md) |  |  | 3 |  |  |  |  |  |  | 1 |  | 2 | 2 | 1 |
+| [PasswordField](elements/password-field.md) |  |  | 5 |  |  |  |  |  | 2 | 2 |  | 1 | 3 | 4 |
 | [Popover](elements/popover.md) |  |  | 6 |  |  |  |  |  | 4 | 1 |  | 4 | 3 | 3 |
 | [ProgressLine](elements/progress-line.md) |  |  | 2 |  |  |  |  |  | 3 | 1 |  | 1 |  |  |
 | [RadioGroup](elements/radio-group.md) |  |  | 3 |  |  |  |  |  |  |  |  | 1 | 2 | 2 |
 | [RangeSlider](elements/range-slider.md) |  |  | 5 |  | 2 |  |  |  |  | 1 |  | 2 | 1 | 2 |
 | [SegmentedControl](elements/segmented-control.md) |  |  | 5 |  |  |  |  |  | 3 | 1 |  | 1 | 2 | 2 |
-| [Select](elements/select.md) |  |  | 5 |  |  |  |  |  | 2 | 2 |  | 1 | 4 | 3 |
+| [Select](elements/select.md) |  |  | 5 |  |  |  |  |  | 2 | 2 |  | 1 | 4 | 4 |
 | [Skeleton](elements/skeleton.md) |  |  | 1 |  |  |  |  |  |  | 2 |  |  | 1 |  |
 | [SkipLink](elements/skip-link.md) |  |  | 2 |  |  |  |  |  |  | 1 |  |  | 3 | 1 |
 | [StatTile](elements/stat-tile.md) |  |  | 2 |  |  |  |  |  |  |  |  | 1 | 2 | 4 |
@@ -783,7 +795,7 @@ Which component uses which foundation, and through how many tokens.
 | [Stepper](elements/stepper.md) |  |  | 3 |  |  |  |  |  |  | 1 |  | 1 | 2 | 2 |
 | [Table](elements/table.md) |  |  | 4 |  |  |  |  |  |  |  |  | 1 | 3 | 3 |
 | [Tabs](elements/tabs.md) |  |  | 5 |  |  |  |  |  |  | 1 |  | 2 | 2 | 1 |
-| [TextField](elements/text-field.md) |  |  | 5 |  |  |  |  |  | 2 | 2 |  | 1 | 3 | 3 |
+| [TextField](elements/text-field.md) |  |  | 5 |  |  |  |  |  | 2 | 2 |  | 1 | 3 | 4 |
 | [ThemeSwitch](elements/theme-switch.md) |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
 | [Timeline](elements/timeline.md) |  |  | 6 |  |  |  |  |  |  | 1 |  | 2 | 3 | 2 |
 | [Toast](elements/toast.md) |  |  | 2 |  | 1 |  |  |  | 3 | 2 |  | 1 | 4 | 1 |

@@ -358,3 +358,10 @@ def initials(name):
 def more_text(text, n):
     """"{n} more" with n filled in."""
     return str(text).replace("{n}", str(n))
+
+
+def json_compact(value):
+    """JSON as JavaScript's JSON.stringify writes it: no spaces, non-ASCII kept, so server and client HTML match."""
+    import json
+
+    return json.dumps(value, separators=(",", ":"), ensure_ascii=False)
