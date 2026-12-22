@@ -4,6 +4,7 @@ import { uploadSummary } from "@codecaros/joinery-core/behaviors/upload.js";
 import { folded } from "@codecaros/joinery-core/behaviors/chips.js";
 import { layoutTimeline } from "@codecaros/joinery-core/behaviors/timeline.js";
 import { nextTab } from "@codecaros/joinery-core/behaviors/tabs.js";
+import { itemsInView, stepTo } from "@codecaros/joinery-core/behaviors/scroll-row.js";
 import { initials, moreText } from "@codecaros/joinery-core/behaviors/avatar.js";
 
 describe("uploadSummary", () => {
@@ -130,5 +131,19 @@ describe("shortcutKeys", async () => {
   test("one entry per key, with the platform's signs", () => {
     expect(shortcutKeys("Mod+Shift+K", { apple: true })).toEqual(["⌘", "⇧", "K"]);
     expect(shortcutKeys("Mod+Shift+K", { apple: false })).toEqual(["Ctrl", "Shift", "K"]);
+  });
+});
+
+describe("ScrollRow", () => {
+  const items = [0, 1, 2, 3].map(i => ({ start: i * 300, end: i * 300 + 288 }));
+  const at = left => items.map(r => ({ start: r.start - left, end: r.end - left }));
+  test("counts the items fully in view", () => expect(itemsInView(at(0), { start: 0, end: 600 })).toEqual({ from: 0, to: 1 }));
+  test("counts the last one at the end", () => expect(itemsInView(at(588), { start: 0, end: 600 })).toEqual({ from: 2, to: 3 }));
+  test("takes the one that shows most when none fits", () => expect(itemsInView(at(200), { start: 0, end: 250 })).toEqual({ from: 1, to: 1 }));
+  test("moves by what is in view and stops at the ends", () => {
+    expect(stepTo({ from: 0, to: 1 }, 1, 4)).toBe(2);
+    expect(stepTo({ from: 2, to: 3 }, 1, 4)).toBe(3);
+    expect(stepTo({ from: 2, to: 3 }, -1, 4)).toBe(0);
+    expect(stepTo({ from: 1, to: 2 }, -1, 4)).toBe(0);
   });
 });

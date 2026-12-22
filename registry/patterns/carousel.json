@@ -2,7 +2,7 @@
   "id": "carousel",
   "kind": "pattern",
   "name": "Carousel",
-  "summary": "Several items shown one after another in the same place. joinery offers no carousel: a static hero or a visible list does the job better. These rules are for when one is required anyway.",
+  "summary": "Several items shown one after another in the same place. A static hero or a visible list usually does the job better; for a group of cards on a phone there is ScrollRow, which follows these rules and never moves by itself.",
   "rules": [
     {
       "text": "First try a single static image or a static carousel; many people scroll past large images, and someone who sees only one slide gets a wrong picture of the whole.",

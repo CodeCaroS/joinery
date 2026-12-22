@@ -30,7 +30,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [Accessibility](elements/accessibility.md) | WCAG 2.2 AA is the floor. Each criterion that can be tested is tested on every example in React, Vue, Svelte and Jinja; the rest is written down as a rule here. |
 | [Anti-patterns](elements/anti-patterns.md) | What joinery deliberately does not do, after the list of 20 AI design slop indicators. Each indicator is marked never or limited, with the reason; the ones that can be seen in CSS are checked automatically like a lint rule. |
 | [Base](elements/base.md) | The few page-wide rules every component relies on: font, background, box sizing, focus ring, screen-reader-only text. Scoped to .jn-root so joinery can live inside an existing page. |
-| [Color](elements/color.md) | Five built-in themes (plain, blue, contrast, csv, pencil) and your own, each with a light and a dark side. The page stays white or neutral dark; color is spent on meaning, not decoration. |
+| [Color](elements/color.md) | Six built-in themes (plain, blue, contrast, csv, pencil, lunnoki) and your own, each with a light and a dark side. The page stays white or neutral dark; color is spent on meaning, not decoration. |
 | [Copy](elements/copy.md) | Plain words that say a fact: no filler words that stand in for one, no stock lines, no template residue, and button labels that name the action and its object. |
 | [Density](elements/density.md) | One attribute, data-density="compact", makes everything inside it smaller: less space in and between components, lower controls with a mouse, the same text. |
 | [Elevation and surfaces](elements/elevation.md) | Two levels: paper for the page, raised for what floats above it (Dialog, ConfirmDialog, BottomSheet, Drawer, CommandMenu, Menu, Popover, the Combobox list) and for the ConsentBanner. In light mode a semi-transparent edge sets a raised surface apart, and dialogs and sheets also cast a shadow; in dark mode it is lighter. Edges are semi-transparent, nested corners concentric, and scroll areas fade only where there is more. |
@@ -139,17 +139,19 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [Accordion](elements/accordion.md) | A stack of Disclosures with one shared line between them; several can be open at once, or only one when it has a name. |
 | [AvatarGroup](elements/avatar-group.md) | The first few people of a list as avatars, then +n for the rest. |
 | [Avatar](elements/avatar.md) | A person's picture, or their initials when there is no picture or it fails to load. |
-| [Card](elements/card.md) | One item of a collection with its picture, title, meta line and a few actions. The title is the link and covers the card; actions stay usable above it. |
+| [Card](elements/card.md) | One item of a collection with its picture, title, meta line, an optional price and a few actions. The title is the link and covers the card; actions stay usable above it. |
 | [ChatLog](elements/chat-log.md) | The messages of a conversation, oldest first, in a log region; own messages at the end side on the soft surface, every message named by its author. |
 | [CodeBlock](elements/code-block.md) | Shown code with its name and a copy button in a bar on top, as one box: highlighted by language, line by line with optional line numbers, always the full width, scrolling inside the box. |
 | [Disclosure](elements/disclosure.md) | Native details and summary: a heading that opens the content below it. |
 | [Icon](elements/icon.md) | One of 38 recommended icons (Solar, Linear style), drawn with the text color, sized in em and stroked like the text beside it. Decoration next to words, a named image when it stands alone. |
 | [ImageGrid](elements/image-grid.md) | Pictures in even rows, all cropped to one ratio, with an optional caption under each; as many columns as fit. |
+| [ImageViewer](elements/image-viewer.md) | A small button that opens a picture large in a Dialog; on a phone the picture keeps a readable width and scrolls in its own region. |
 | [Kbd](elements/kbd.md) | A keyboard shortcut in running text, each key a compact keycap with the platform's sign (⌘ K on a Mac, Ctrl Shift K elsewhere), read out in words. |
 | [ListGroup](elements/list-group.md) | A heading with the number of items, the rows under it, and a link to all of them when only some are shown. |
 | [ListRow](elements/list-row.md) | One item of a queue-like list: its state as a word, the title, where it comes from, progress while it runs, an error and a hint, and its actions. |
 | [ListSummary](elements/list-summary.md) | One line of counts for a whole list, with an optional note such as the time left. |
 | [Mark](elements/mark.md) | The highlighter. Marks the one thing on a screen a reader must not miss. |
+| [ScrollRow](elements/scroll-row.md) | A titled row of cards that scrolls sideways and snaps, with two buttons and a count when not all of them fit. |
 | [StatTile](elements/stat-tile.md) | One number with its label and a comparison, without a box around it. Only the outlier is flagged. |
 | [Table](elements/table.md) | A real table for data people compare across rows: caption, header cells with scope, numbers right-aligned in tabular figures, optional sorting from the header, and a scrolling region on narrow screens. |
 | [Timeline](elements/timeline.md) | Parallel lanes on one time axis, for example what a video says and what it only shows. Every event is a button that jumps to its start; overlapping events stack. |
@@ -176,7 +178,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | Element | Summary |
 |---|---|
 | [Agent bridge](elements/agent-bridge.md) | Let an AI agent in the page read the controls a person could use, with their names and state, and work them through the same DOM, instead of clicking screenshots. createAgentBridge() in behaviors/agent.js. |
-| [Carousel](elements/carousel.md) | Several items shown one after another in the same place. joinery offers no carousel: a static hero or a visible list does the job better. These rules are for when one is required anyway. |
+| [Carousel](elements/carousel.md) | Several items shown one after another in the same place. A static hero or a visible list usually does the job better; for a group of cards on a phone there is ScrollRow, which follows these rules and never moves by itself. |
 | [Dark patterns](elements/dark-patterns.md) | Interfaces that push people into decisions they would not have made otherwise. joinery never builds them; for online platforms in the EU, Art. 25 DSA forbids deceptive or manipulative design. |
 | [Date input](elements/date-input.md) | Dates go into a native date field first. The Calendar component is for days near now where the calendar itself must show something (entries, blocked days, the week around a day). |
 | [Footer](elements/footer.md) | The area at the bottom of every page: a second chance for people who did not find what they wanted above, and the place people scroll to on purpose for contact, legal and company details. |
@@ -218,6 +220,7 @@ Kinds: **standard** and **docs** are primary sources; **article** is a practitio
 | wcag-name-role-value | standard | [WCAG 2.2, 4.1.2 Name, Role, Value](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html) |
 | wcag-info-relationships | standard | [WCAG 2.2, 1.3.1 Info and Relationships](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html) |
 | wcag-focus-visible | standard | [WCAG 2.2, 2.4.7 Focus Visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html) |
+| eu-price-indication | standard | [Directive 98/6/EC on price indications, Article 6a: price reductions](https://eur-lex.europa.eu/eli/dir/1998/6/2022-05-28/eng) |
 | wcag-dragging | standard | [WCAG 2.2, 2.5.7 Dragging Movements](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html) |
 | axe-core-rules | docs | [Deque axe-core: rule descriptions](https://github.com/dequelabs/axe-core/blob/develop/doc/rule-descriptions.md) |
 | mdn-forced-colors | docs | [MDN: forced-colors](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors) |

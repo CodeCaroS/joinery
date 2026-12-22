@@ -16,7 +16,7 @@ Feeds whose items change between loads: offsets shift and show doubles; use Load
 
 ## Or something else
 
-- [More items than fit](choose-more-items.md): compared with LoadMore, Infinite scroll, FilterBar
+- [More items than fit](choose-more-items.md): compared with LoadMore, Infinite scroll, ScrollRow, FilterBar
 
 ## Examples
 

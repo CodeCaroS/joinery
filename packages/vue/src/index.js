@@ -77,3 +77,5 @@ export { default as TreeView } from "./TreeView.vue";
 export { default as SplitPanels } from "./SplitPanels.vue";
 export { default as ChatLog } from "./ChatLog.vue";
 export { default as ChatComposer } from "./ChatComposer.vue";
+export { default as ImageViewer } from "./ImageViewer.vue";
+export { default as ScrollRow } from "./ScrollRow.vue";

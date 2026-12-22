@@ -16,7 +16,7 @@ A short list (show it all) or a single search field (a TextField is enough).
 
 ## Or something else
 
-- [More items than fit](choose-more-items.md): compared with Pagination, LoadMore, Infinite scroll
+- [More items than fit](choose-more-items.md): compared with Pagination, LoadMore, Infinite scroll, ScrollRow
 
 ## Examples
 

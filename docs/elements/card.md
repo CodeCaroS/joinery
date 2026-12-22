@@ -4,7 +4,7 @@
 
 Component · [stable](../README.md#status) · id `card`
 
-One item of a collection with its picture, title, meta line and a few actions. The title is the link and covers the card; actions stay usable above it.
+One item of a collection with its picture, title, meta line, an optional price and a few actions. The title is the link and covers the card; actions stay usable above it.
 
 ## When to use
 
@@ -52,6 +52,16 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 <article class="jn-card jn-card--square" aria-labelledby="p7-title"><div class="jn-card__media"><span class="jn-card__empty">Loading</span></div><h3 class="jn-card__title" id="p7-title">Black sand beach</h3><p class="jn-card__meta">Iceland, yesterday</p></article>
 ```
 
+### Product with a price
+
+```json
+{"props":{"id":"b1","title":"Small shop bundle","href":"/products/bundle","image":{"src":"/photos/harbor.svg"},"meta":"Excel and Google Sheets","price":"$29","comparePrice":"$46","compareLabel":"Separately"}}
+```
+
+```html
+<article class="jn-card" aria-labelledby="b1-title"><div class="jn-card__media"><img class="jn-card__image" src="/photos/harbor.svg" alt="" loading="lazy" decoding="async"/></div><h3 class="jn-card__title" id="b1-title"><a class="jn-card__link" href="/products/bundle">Small shop bundle</a></h3><p class="jn-card__meta">Excel and Google Sheets</p><p class="jn-card__price"><strong class="jn-card__amount">$29</strong><s class="jn-card__compare"><span class="jn-sr">Separately </span>$46</s></p></article>
+```
+
 ## Import
 
 | Framework | Import |
@@ -75,6 +85,9 @@ Source files: [react](../../packages/react/src/Card.jsx), [vue](../../packages/v
 | duration | `string` |  | "1:25", shown on the picture. |
 | durationLabel | `string` | `"Duration"` | Read before the duration. |
 | meta | `string` |  | One quiet line below the title. |
+| price | `string` |  | The price as people read it, currency included: "$12", "12 €". |
+| comparePrice | `string` |  | A second price, crossed out beside the first. Only shown with price. |
+| compareLabel | `string` | `"Before"` | Read before the crossed-out price. Say what it is: "Before", or "Separately" for a bundle. |
 | level | `number` | `3` | Heading level of the title. |
 | ratio | `"landscape" | "portrait" | "square"` | `"landscape"` | Picture ratio: 16:9, 3:4 or 1:1. |
 | emptyText | `string` | `"No preview"` | Shown without a picture. |
@@ -109,6 +122,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 - One link per card, named by the title: screen readers don't hear the whole card read as a link. An item without a page has no link.
 - The focus ring goes around the whole card, the area the link covers.
 - Body and actions sit above the link layer, so text stays selectable and buttons work.
+- The line through a comparePrice is not announced, so compareLabel says in a word what that price is.
 
 What a screen reader announces for each example: [screen-reader/card.md](../screen-reader/card.md).
 
@@ -122,6 +136,7 @@ No person has checked this component with a screen reader yet. The automated che
 - Make the title the link and stretch its click area over the card, instead of wrapping the card in a link. ([inclusive-cards](#source-inclusive-cards), [roselli-block-links](#source-roselli-block-links))
 - No border or box: the card sits on the page. ([ai-slop-list](#source-ai-slop-list))
 - Pictures keep their own proportions: the media box has a fixed aspect-ratio and the image fills it with object-fit: cover, so it is cropped, never stretched or squashed. ([mdn-object-fit](#source-mdn-object-fit))
+- A crossed-out price is one people could really pay, and its label says which: the price before, or the parts bought separately. The law may say more: in the EU a price reduction names the lowest price of the 30 days before it. ([eu-price-indication](#source-eu-price-indication))
 
 ## Behavior
 
@@ -163,6 +178,21 @@ Feature: Card
       """
     Then the card has 0 links
     And there is a heading named "Black sand beach"
+
+  Scenario: A crossed-out price is read with its label
+    Given the Card with:
+      """
+      { "props": { "id": "b1", "title": "Small shop bundle", "price": "$29", "comparePrice": "$46", "compareLabel": "Separately" } }
+      """
+    Then the text "$29" is shown
+    And the text "Separately $46" is shown
+
+  Scenario: Without a price nothing is compared
+    Given the Card with:
+      """
+      { "props": { "id": "b2", "title": "Free sample", "comparePrice": "$46" } }
+      """
+    Then the text "$46" is not shown
 ```
 
 ## Relations
@@ -170,13 +200,15 @@ Feature: Card
 - is constrained by [Security](security.md): safeHref() on every link from props.
 - contains [Button](button.md): Actions are small Buttons.
 - pairs with [FilterBar](filter-bar.md): A FilterBar above a jn-card-grid narrows the collection.
+- pairs with [ImageViewer](image-viewer.md): Among a card's actions.
 - is an alternative to [ListRow](list-row.md): Card when people pick by picture, ListRow when they watch states.
+- is used inside [ScrollRow](scroll-row.md): items are the props of Cards.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-soft`, `--jn-color-quiet`, `--jn-color-paper`, `--jn-color-ink`
 - uses foundation [Focus](focus.md) via `--jn-focus-width`, `--jn-focus-offset`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`, `--jn-radius-s`
 - uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`, `--jn-space-5`, `--jn-space-4`
-- uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`, `--jn-text-m`, `--jn-leading-tight`
+- uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`, `--jn-text-m`, `--jn-leading-tight`, `--jn-text-l`
 
 ## Anatomy
 
@@ -190,10 +222,13 @@ Feature: Card
 | `.jn-card__title` | The heading (level, default 3). |
 | `.jn-card__link` | The only link; its ::after covers the card so the picture opens it too. Left out when the item has no page: the title is then plain text. |
 | `.jn-card__meta` | One quiet line: channel, date, size. |
+| `.jn-card__price` | The price line of a product, after the meta line. |
+| `.jn-card__amount` | <strong>, the price itself in large tabular figures. |
+| `.jn-card__compare` | <s>, an earlier or separate price, quiet and crossed out, with compareLabel hidden before it. |
 | `.jn-card__body` | Optional content above the link layer, selectable. |
 | `.jn-card__actions` | A few small Buttons or a CopyButton, above the link layer. |
 | `.jn-card-grid` | <ul> that lays cards out in columns of at least 14rem; one <li> per card. |
-| `.jn-sr` | "Duration", for screen readers. |
+| `.jn-sr` | "Duration" and "Before", for screen readers. |
 
 ## Tokens
 
@@ -213,6 +248,7 @@ Feature: Card
 | `--jn-leading-tight` | `1.1` |
 | `--jn-focus-width` | `3px` |
 | `--jn-focus-offset` | `2px` |
+| `--jn-text-l` | `1.375rem` |
 | `--jn-space-5` | `32px` |
 | `--jn-space-4` | `24px` |
 
@@ -223,3 +259,4 @@ Feature: Card
 - <a id="source-roselli-block-links"></a>**roselli-block-links** (docs): [Adrian Roselli: Block Links, Cards, Clickable Regions, Rows, Etc.](https://adrianroselli.com/2020/02/block-links-cards-clickable-regions-etc.html)
 - <a id="source-ai-slop-list"></a>**ai-slop-list** (lead): "20 AI Design Slop Indicators (in under 30 seconds)": an opinion list shared as an image, author unknown, no reasons given
 - <a id="source-mdn-object-fit"></a>**mdn-object-fit** (docs): [MDN: object-fit (cover keeps the aspect ratio and clips the rest)](https://developer.mozilla.org/en-US/docs/Web/CSS/object-fit)
+- <a id="source-eu-price-indication"></a>**eu-price-indication** (standard): [Directive 98/6/EC on price indications, Article 6a: price reductions](https://eur-lex.europa.eu/eli/dir/1998/6/2022-05-28/eng)

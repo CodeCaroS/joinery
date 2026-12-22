@@ -8,7 +8,7 @@ Showing more items than fit: numbered pages, a load-more button or infinite scro
 
 ## Or something else
 
-- [More items than fit](choose-more-items.md): compared with Pagination, LoadMore, FilterBar
+- [More items than fit](choose-more-items.md): compared with Pagination, LoadMore, ScrollRow, FilterBar
 
 ## Rules
 

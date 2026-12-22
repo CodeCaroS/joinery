@@ -1,0 +1,153 @@
+{
+  "id": "image-viewer",
+  "kind": "component",
+  "group": "Content and data",
+  "name": "ImageViewer",
+  "status": "preview",
+  "state": "own",
+  "summary": "A small button that opens a picture large in a Dialog; on a phone the picture keeps a readable width and scrolls in its own region.",
+  "whenToUse": "A picture whose details matter and don't fit where it stands: a look inside a file or template, a plan, a large screenshot.",
+  "whenNotToUse": "Pictures that are readable as they are (ImageGrid, Card), or several pictures to go through one after another (show them in an ImageGrid). A picture people compare with the text belongs in the page.",
+  "css": [
+    "components/image-viewer.css"
+  ],
+  "anatomy": [
+    {
+      "part": "jn-image-viewer",
+      "role": "The container: a small secondary Button and the Dialog it opens."
+    },
+    {
+      "part": "jn-image-viewer__dialog",
+      "role": "The Dialog, up to 75rem wide."
+    },
+    {
+      "part": "jn-image-viewer__pan",
+      "role": "role=region, focusable and named by panLabel: the arrow keys scroll the picture."
+    },
+    {
+      "part": "jn-image-viewer__image",
+      "role": "<img> with its alt, as wide as the dialog and at least 48rem; loaded when the dialog opens."
+    }
+  ],
+  "attributes": "jn-image-viewer",
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "description": "Required; the id of the dialog, its title id is derived from it."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "description": "Names the dialog and, for screen readers, the button."
+    },
+    {
+      "name": "src",
+      "type": "string",
+      "description": "The large picture."
+    },
+    {
+      "name": "alt",
+      "type": "string",
+      "description": "What the picture shows. Required: it is the content of the dialog."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Enlarge picture\"",
+      "description": "The button's visible text."
+    },
+    {
+      "name": "panLabel",
+      "type": "string",
+      "default": "\"Picture\"",
+      "description": "Names the scrolling region."
+    },
+    {
+      "name": "closeLabel",
+      "type": "string",
+      "default": "\"Close\"",
+      "description": "Accessible name of the close button."
+    },
+    {
+      "name": "actions",
+      "type": "content",
+      "description": "The dialog's footer, for example a link to buy. React: actions prop, Vue: #actions slot, Svelte: actions snippet, Jinja: HTML."
+    }
+  ],
+  "states": [
+    "closed",
+    "open"
+  ],
+  "interaction": {
+    "default": "a small secondary Button",
+    "hover": "as Button; the close button as in Dialog",
+    "focus": "the shared focus ring, also around the scrolling region",
+    "active": "as Button",
+    "disabled": "n/a: without a picture leave the component out",
+    "loading": "n/a: the region is soft until the picture has loaded",
+    "error": "n/a: the browser shows the alt text",
+    "success": "n/a: nothing to confirm"
+  },
+  "a11y": [
+    "The button's name ends with the title, so several on one page can be told apart: \"Enlarge picture: Pricing calculator\".",
+    "The Dialog traps focus, closes with Escape and gives focus back to the button.",
+    "The scrolling region is a Tab stop with a name, so the arrow keys move the picture."
+  ],
+  "rules": [
+    {
+      "text": "A picture that needs its width to be readable scrolls inside its own region, never the page.",
+      "sources": [
+        "wcag-reflow"
+      ]
+    },
+    {
+      "text": "A region that scrolls can be reached and scrolled with the keyboard.",
+      "sources": [
+        "axe-scrollable-region-focusable"
+      ]
+    },
+    {
+      "text": "The large view is a modal dialog with a visible way to close it.",
+      "sources": [
+        "apg-dialog",
+        "nng-modal"
+      ]
+    },
+    {
+      "text": "Show the real thing: the large picture is of the file people get, not a drawing of it.",
+      "sources": []
+    }
+  ],
+  "relations": [
+    {
+      "type": "contains",
+      "target": "button",
+      "note": "Opens the picture."
+    },
+    {
+      "type": "contains",
+      "target": "dialog",
+      "note": "Shows it, with its close button and footer."
+    },
+    {
+      "type": "pairs-with",
+      "target": "card",
+      "note": "Among a card's actions."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Look inside a template",
+      "shows": "A small button that opens a large picture of a template, shown closed.",
+      "props": {
+        "id": "look-pricing",
+        "title": "Pricing calculator",
+        "src": "/photos/harbor.svg",
+        "alt": "The sheet with costs, fees and the suggested price",
+        "label": "Look inside"
+      },
+      "html": "<div class=\"jn-image-viewer\"><button aria-label=\"Look inside: Pricing calculator\" aria-haspopup=\"dialog\" type=\"button\" class=\"jn-button jn-button--secondary jn-button--small\"><span class=\"jn-button__label\">Look inside</span></button><dialog id=\"look-pricing\" class=\"jn-dialog jn-image-viewer__dialog\" aria-labelledby=\"look-pricing-title\"><div class=\"jn-dialog__bar\"><h2 class=\"jn-dialog__title\" id=\"look-pricing-title\">Pricing calculator</h2><button type=\"button\" class=\"jn-dialog__close\" aria-label=\"Close\"><span class=\"jn-glyph jn-glyph--close\" aria-hidden=\"true\"></span></button></div><div class=\"jn-dialog__body\"><div class=\"jn-image-viewer__pan\" role=\"region\" aria-label=\"Picture\" tabindex=\"0\"><img class=\"jn-image-viewer__image\" src=\"/photos/harbor.svg\" alt=\"The sheet with costs, fees and the suggested price\" loading=\"lazy\" decoding=\"async\"/></div></div></dialog></div>"
+    }
+  ]
+}

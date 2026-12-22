@@ -5,10 +5,11 @@ import { cx } from "./cx.js";
  * Card: one item of a collection. title links to href; the link covers the card, actions and children
  * stay usable above it. image: { src, alt? } (alt "" by default: the title names it); without one the card
  * shows emptyText. duration is shown on the picture ("1:25"). ratio: "landscape" | "portrait" | "square".
+ * price is shown large; comparePrice is crossed out beside it, with compareLabel read before it.
  * Without href the title is plain text: an item with no page of its own.
  * Put cards in <ul className="jn-card-grid"> with one <li> each.
  */
-export function Card({ id, title, href, image, duration, durationLabel = "Duration", meta, level = 3,
+export function Card({ id, title, href, image, duration, durationLabel = "Duration", meta, price, comparePrice, compareLabel = "Before", level = 3,
   ratio = "landscape", emptyText = "No preview", actions, className, children, ...rest }) {
   const Heading = `h${level}`;
   return (
@@ -20,6 +21,7 @@ export function Card({ id, title, href, image, duration, durationLabel = "Durati
       </div>
       <Heading className="jn-card__title" id={`${id}-title`}>{href ? <a className="jn-card__link" href={safeHref(href)}>{title}</a> : title}</Heading>
       {meta && <p className="jn-card__meta">{meta}</p>}
+      {price && <p className="jn-card__price"><strong className="jn-card__amount">{price}</strong>{comparePrice && <s className="jn-card__compare"><span className="jn-sr">{`${compareLabel} `}</span>{comparePrice}</s>}</p>}
       {children && <div className="jn-card__body">{children}</div>}
       {actions && <div className="jn-card__actions">{actions}</div>}
     </article>

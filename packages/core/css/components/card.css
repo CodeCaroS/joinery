@@ -29,6 +29,10 @@
 .jn-card__link:focus-visible { outline-color: transparent; }
 .jn-card__link:focus-visible::after { outline: var(--jn-focus-width) solid var(--jn-color-ink); outline-offset: var(--jn-focus-offset); }
 .jn-card__meta { margin: 0; font-size: var(--jn-text-s); color: var(--jn-color-quiet); }
+/* The price is the one large number of a product card; the crossed-out one beside it stays quiet. */
+.jn-card__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--jn-space-2); margin: 0; font-variant-numeric: tabular-nums; }
+.jn-card__amount { font-size: var(--jn-text-l); line-height: var(--jn-leading-tight); font-weight: var(--jn-weight-bold); }
+.jn-card__compare { color: var(--jn-color-quiet); }
 .jn-card__body, .jn-card__actions { position: relative; z-index: 1; }
 .jn-card__body > :first-child { margin-top: 0; }
 .jn-card__body > :last-child { margin-bottom: 0; }

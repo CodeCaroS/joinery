@@ -2,7 +2,7 @@
   "id": "color",
   "kind": "foundation",
   "name": "Color",
-  "summary": "Five built-in themes (plain, blue, contrast, csv, pencil) and your own, each with a light and a dark side. The page stays white or neutral dark; color is spent on meaning, not decoration.",
+  "summary": "Six built-in themes (plain, blue, contrast, csv, pencil, lunnoki) and your own, each with a light and a dark side. The page stays white or neutral dark; color is spent on meaning, not decoration.",
   "tokenGroups": [
     "color",
     "opacity"

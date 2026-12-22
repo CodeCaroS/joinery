@@ -4,7 +4,7 @@
 
 Pattern · id `carousel`
 
-Several items shown one after another in the same place. joinery offers no carousel: a static hero or a visible list does the job better. These rules are for when one is required anyway.
+Several items shown one after another in the same place. A static hero or a visible list usually does the job better; for a group of cards on a phone there is ScrollRow, which follows these rules and never moves by itself.
 
 ## Or something else
 
@@ -20,6 +20,7 @@ Several items shown one after another in the same place. joinery offers no carou
 
 ## Relations
 
+- is implemented by [ScrollRow](scroll-row.md): The static kind: no automatic movement.
 - constrains [Motion](motion.md): No movement without a pause control.
 
 ## Sources

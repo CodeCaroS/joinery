@@ -60,6 +60,11 @@
     "title": "WCAG 2.2, 2.4.7 Focus Visible",
     "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html"
   },
+  "eu-price-indication": {
+    "kind": "standard",
+    "title": "Directive 98/6/EC on price indications, Article 6a: price reductions",
+    "url": "https://eur-lex.europa.eu/eli/dir/1998/6/2022-05-28/eng"
+  },
   "wcag-dragging": {
     "kind": "standard",
     "title": "WCAG 2.2, 2.5.7 Dragging Movements",

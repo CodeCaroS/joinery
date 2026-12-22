@@ -12,6 +12,7 @@
     { "id": "upload", "prompt": "let people upload videos and see how far it is", "expect": [["file-upload"], ["progress-line", "activity-indicator", "status-tag", "file-upload"]], "avoid": ["skeleton"] },
     { "id": "landing", "prompt": "cool landing page for my note taking app", "expect": [["button"]], "avoid": ["carousel"] },
     { "id": "mobile", "prompt": "home screen of a recipe app for the phone, with navigation", "expect": [["bottom-bar"], ["card", "list-row"]], "avoid": [] },
-    { "id": "support", "prompt": "support chat window", "expect": [["chat-log"], ["chat-composer"]], "avoid": [] }
+    { "id": "support", "prompt": "support chat window", "expect": [["chat-log"], ["chat-composer"]], "avoid": [] },
+    { "id": "templates", "prompt": "shop page for my spreadsheet templates, a few groups of them, people should see up close what they get", "expect": [["card"], ["image-viewer", "dialog"]], "avoid": ["table"] }
   ]
 }
