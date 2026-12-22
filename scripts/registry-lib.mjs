@@ -5,7 +5,8 @@ import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { loadTokens, flatten } from "./tokens-lib.mjs";
 
 const root = new URL("../", import.meta.url);
-const read = path => readFileSync(new URL(path, root), "utf8");
+// Git on Windows can check files out with CRLF; everything here works with LF.
+const read = path => readFileSync(new URL(path, root), "utf8").replace(/\r\n/g, "\n");
 export const CSS_DIR = "packages/core/css/";
 export const FRAMEWORKS = {
   react: { dir: "packages/react/src/", ext: ".jsx" },
