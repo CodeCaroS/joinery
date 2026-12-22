@@ -40,6 +40,8 @@ A design system you can come back to: every element, every rule and every relati
 
 **Patterns (17):** Agent bridge, Carousel, Dark patterns, Date input, Footer, Forms, Hamburger menu, Hold to confirm, Instant feedback, Landing page, Long lists, Mega menu, Navigation rail, One primary action, Optimistic updates, Thumb zone, Undo instead of asking.
 
+**Choices (12):** A collection of things, Something on top of the page, Telling people what happened, A number, Before something is deleted, A list behind a button, More items than fit, One answer out of several, A long page in parts, Several answers at once, While people wait, Yes or no.
+
 Each has a page with live previews on [the docs site](https://codecaros.github.io/joinery/).
 <!-- elements:end -->
 

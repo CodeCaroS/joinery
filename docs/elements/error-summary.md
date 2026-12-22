@@ -14,6 +14,10 @@ A form was submitted and the check found at least one error, also a single one. 
 
 Errors while typing (don't show them yet), a failure that is not about the answers, such as a lost connection (StatusMessage), or a field's own message (TextField error).
 
+## Or something else
+
+- [Telling people what happened](choose-a-message.md): compared with StatusMessage, Toast, UndoToast, TextField, EmptyState
+
 ## Examples
 
 Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.

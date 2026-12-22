@@ -14,6 +14,10 @@ Settings with two opposite states that take effect immediately, without Save.
 
 Choices sent later with a form: use a checkbox. More than two options: SegmentedControl or radio buttons.
 
+## Or something else
+
+- [Yes or no](choose-yes-or-no.md): compared with Checkbox, RadioGroup
+
 ## Examples
 
 Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Your orders</title>
+  <link rel="stylesheet" href="joinery/css/joinery.css">
+</head>
+<body class="jn-root">
+  <main class="jn-container jn-stack jn-gap-4">
+    <h1>Your orders</h1>
+    <p>These are made-up sample orders, not your real ones</p>
+
+    <section class="jn-filterbar" aria-label="Filters">
+      <div class="jn-filterbar__controls">
+        <div class="jn-field">
+          <label class="jn-field__label" for="search">Search order number or item</label>
+          <input class="jn-field__control" id="search" type="search" autocomplete="off">
+        </div>
+        <div class="jn-field">
+          <label class="jn-field__label" for="status">Status</label>
+          <select class="jn-field__control jn-select" id="status">
+            <option value="">All statuses</option>
+            <option>Processing</option>
+            <option>Shipped</option>
+            <option>Delivered</option>
+            <option>Cancelled</option>
+          </select>
+        </div>
+        <div class="jn-field">
+          <label class="jn-field__label" for="year">Year</label>
+          <select class="jn-field__control jn-select" id="year">
+            <option value="">All years</option>
+          </select>
+        </div>
+        <div class="jn-field">
+          <label class="jn-field__label" for="size">Orders per page</label>
+          <select class="jn-field__control jn-select" id="size">
+            <option>25</option>
+            <option selected>50</option>
+            <option>100</option>
+            <option value="all">All</option>
+          </select>
+        </div>
+      </div>
+      <p class="jn-filterbar__result" id="result" role="status"></p>
+    </section>
+
+    <div class="jn-table jn-table--stack" id="orders" role="region" aria-labelledby="orders-caption" tabindex="0">
+      <table class="jn-table__table" role="table">
+        <caption class="jn-table__caption" id="orders-caption">Order history</caption>
+        <thead role="rowgroup">
+          <tr role="row">
+            <th class="jn-table__head" scope="col" role="columnheader"><button type="button" class="jn-table__sort" data-key="id">Order<span class="jn-table__arrow" aria-hidden="true"></span></button></th>
+            <th class="jn-table__head" scope="col" role="columnheader" aria-sort="descending"><button type="button" class="jn-table__sort" data-key="date">Date<span class="jn-table__arrow" aria-hidden="true"></span></button></th>
+            <th class="jn-table__head" scope="col" role="columnheader">Items</th>
+            <th class="jn-table__head" scope="col" role="columnheader"><button type="button" class="jn-table__sort" data-key="status">Status<span class="jn-table__arrow" aria-hidden="true"></span></button></th>
+            <th class="jn-table__head jn-table__head--numeric" scope="col" role="columnheader"><button type="button" class="jn-table__sort" data-key="total">Total<span class="jn-table__arrow" aria-hidden="true"></span></button></th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup" id="rows"></tbody>
+      </table>
+    </div>
+
+    <div class="jn-empty" id="empty" hidden>
+      <h2 class="jn-empty__title">No orders match</h2>
+      <p class="jn-empty__text">Try another search, status or year</p>
+      <div class="jn-empty__actions">
+        <button type="button" class="jn-button jn-button--secondary" id="clear"><span class="jn-button__label">Clear filters</span></button>
+      </div>
+    </div>
+
+    <nav class="jn-pagination" id="pages" aria-label="Pages">
+      <ul class="jn-pagination__list" id="page-list"></ul>
+    </nav>
+  </main>
+
+  <script type="module" src="joinery/behaviors/auto.js"></script>
+  <script type="module">
+    import { pageWindow } from "./joinery/behaviors/pages.js";
+    import { sortRows } from "./joinery/behaviors/table.js";
+
+    // Sample data. Replace this with your real orders, in the same shape:
+    // { id: "A-10001", date: "2026-12-01", items: "Desk lamp", status: "Delivered", total: 39.9 }
+    function sampleOrders(count) {
+      const products = ["Desk lamp", "Notebook set", "Wool blanket", "Coffee grinder", "Headphones", "Water bottle", "Backpack", "Plant pot", "Chef's knife", "Phone case", "Rain jacket", "Bookshelf"];
+      return Array.from({ length: count }, (_, i) => {
+        const age = count - 1 - i; // newer orders have higher numbers
+        const date = new Date(Date.UTC(2026, 11, 21) - age * 3 * 86400000).toISOString().slice(0, 10);
+        const more = i % 4;
+        return {
+          id: `A-${10001 + i}`,
+          date,
+          items: products[(i * 7) % products.length] + (more ? ` and ${more} more` : ""),
+          status: i % 23 === 5 ? "Cancelled" : age < 3 ? "Processing" : age < 6 ? "Shipped" : "Delivered",
+          total: ((i * 7919) % 24000 + 500) / 100,
+        };
+      });
+    }
+    const orders = sampleOrders(347);
+
+    const columns = { id: {}, date: {}, status: {}, total: { numeric: true } };
+    const money = new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" });
+    const day = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+    const $ = id => document.getElementById(id);
+    let sort = { key: "date", direction: "descending" };
+    let page = 1;
+
+    for (const year of [...new Set(orders.map(o => o.date.slice(0, 4)))].sort().reverse()) {
+      $("year").append(new Option(year));
+    }
+
+    function element(tag, className, text) {
+      const node = document.createElement(tag);
+      node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+
+    function row(order) {
+      const tr = document.createElement("tr");
+      tr.setAttribute("role", "row");
+      const cell = (label, content, modifier = "", tag = "td") => {
+        const td = element(tag, `jn-table__cell${modifier}`);
+        td.setAttribute("role", tag === "th" ? "rowheader" : "cell");
+        if (tag === "th") td.scope = "row";
+        else td.dataset.label = label;
+        td.append(content);
+        tr.append(td);
+      };
+      const tone = { Delivered: " jn-status--ok" }[order.status] ?? "";
+      cell("Order", order.id, " jn-table__cell--row", "th");
+      cell("Date", day.format(new Date(order.date)));
+      cell("Items", order.items);
+      cell("Status", element("span", `jn-status${tone}`, order.status));
+      cell("Total", money.format(order.total), " jn-table__cell--numeric");
+      return tr;
+    }
+
+    function pageButton(label, target, { current = false, disabled = false, name } = {}) {
+      const li = document.createElement("li");
+      const button = element("button", "jn-pagination__link", label);
+      button.type = "button";
+      button.dataset.page = target;
+      if (name) button.setAttribute("aria-label", name);
+      if (current) button.setAttribute("aria-current", "page");
+      if (disabled) button.setAttribute("aria-disabled", "true");
+      li.append(button);
+      return li;
+    }
+
+    function render() {
+      const query = $("search").value.trim().toLowerCase();
+      const status = $("status").value;
+      const year = $("year").value;
+      const found = sortRows(orders.filter(o =>
+        (!query || `${o.id} ${o.items}`.toLowerCase().includes(query)) &&
+        (!status || o.status === status) &&
+        (!year || o.date.startsWith(year))
+      ), { key: sort.key, ...columns[sort.key] }, sort.direction);
+
+      const size = $("size").value === "all" ? Math.max(found.length, 1) : Number($("size").value);
+      const count = Math.ceil(found.length / size);
+      page = Math.min(Math.max(page, 1), Math.max(count, 1));
+      const start = (page - 1) * size;
+      const shown = found.slice(start, start + size);
+
+      $("rows").replaceChildren(...shown.map(row));
+      $("orders").hidden = !found.length;
+      $("empty").hidden = !!found.length;
+      $("result").textContent = found.length
+        ? `Showing ${start + 1}–${start + shown.length} of ${found.length} orders` + (found.length < orders.length ? ` (${orders.length} in total)` : "")
+        : `0 of ${orders.length} orders`;
+
+      $("pages").hidden = count < 2;
+      $("page-list").replaceChildren(
+        pageButton("Previous", page - 1, { disabled: page === 1 }),
+        ...pageWindow(page, count).map(n => {
+          if (n !== "gap") return pageButton(String(n), n, { current: n === page, name: `Page ${n}` });
+          const gap = element("li", "jn-pagination__gap", "…");
+          gap.setAttribute("aria-hidden", "true");
+          return gap;
+        }),
+        pageButton("Next", page + 1, { disabled: page === count }),
+      );
+    }
+
+    const restart = () => { page = 1; render(); };
+    $("search").addEventListener("input", restart);
+    for (const id of ["status", "year", "size"]) $(id).addEventListener("change", restart);
+
+    $("clear").addEventListener("click", () => {
+      for (const id of ["search", "status", "year"]) $(id).value = "";
+      restart();
+      $("search").focus();
+    });
+
+    $("orders").addEventListener("joinery:sort", event => { sort = event.detail; restart(); });
+
+    $("pages").addEventListener("joinery:change", event => {
+      const last = $("page-list").querySelectorAll("button");
+      if (event.detail < 1 || event.detail > Number(last[last.length - 2].dataset.page)) return;
+      page = event.detail;
+      render();
+      $("page-list").querySelector('[aria-current="page"]').focus({ preventScroll: true });
+      $("orders").scrollIntoView({ block: "start" });
+    });
+
+    render();
+  </script>
+</body>
+</html>

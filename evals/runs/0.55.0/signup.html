@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create your account</title>
+  <link rel="stylesheet" href="joinery/css/joinery.css">
+  <script type="module" src="joinery/behaviors/auto.js"></script>
+</head>
+<body class="jn-root">
+  <main class="jn-container jn-container--narrow">
+    <div class="jn-stack jn-gap-5">
+      <h1>Create your account</h1>
+
+      <form id="signup" class="jn-stack jn-gap-5" method="post" novalidate>
+        <fieldset class="jn-radios" aria-describedby="plan-hint">
+          <legend class="jn-radios__legend">Plan</legend>
+          <p class="jn-radios__hint" id="plan-hint">Prices are per month. You can change your plan later.</p>
+          <div class="jn-radios__option">
+            <input class="jn-radios__input" type="radio" name="plan" id="plan-free" value="free" checked>
+            <label class="jn-radios__label" for="plan-free"><strong>Free, €0</strong><br>1 person, 3 projects</label>
+          </div>
+          <div class="jn-radios__option">
+            <input class="jn-radios__input" type="radio" name="plan" id="plan-plus" value="plus">
+            <label class="jn-radios__label" for="plan-plus"><strong>Plus, €8</strong><br>1 person, unlimited projects</label>
+          </div>
+          <div class="jn-radios__option">
+            <input class="jn-radios__input" type="radio" name="plan" id="plan-team" value="team">
+            <label class="jn-radios__label" for="plan-team"><strong>Team, €24</strong><br>Up to 10 people, unlimited projects</label>
+          </div>
+        </fieldset>
+
+        <div class="jn-field">
+          <label class="jn-field__label" for="name">Name</label>
+          <input class="jn-field__control" type="text" id="name" name="name" autocomplete="name">
+        </div>
+
+        <div class="jn-field">
+          <label class="jn-field__label" for="email">Email address</label>
+          <input class="jn-field__control" type="email" id="email" name="email" autocomplete="email" spellcheck="false">
+        </div>
+
+        <div class="jn-field jn-password">
+          <label class="jn-field__label" for="password">Password</label>
+          <div class="jn-field__group">
+            <input class="jn-field__control jn-password__input" type="password" id="password" name="password" autocomplete="new-password" spellcheck="false" autocapitalize="none" aria-describedby="password-hint">
+            <button class="jn-field__action jn-password__toggle" type="button" aria-controls="password" aria-label="Show password"><span>Show</span><span aria-hidden="true">Hide</span></button>
+          </div>
+          <span class="jn-sr" role="status"></span>
+          <p class="jn-field__hint" id="password-hint">At least 12 characters</p>
+        </div>
+
+        <div class="jn-cluster">
+          <button class="jn-button" type="submit">Create account</button>
+        </div>
+        <p class="jn-message jn-message--info" role="status" id="result"></p>
+      </form>
+    </div>
+  </main>
+
+  <script type="module">
+    const form = document.getElementById("signup");
+    const result = document.getElementById("result");
+    const title = document.title;
+
+    // Each check returns the message to show, or nothing when the answer is fine.
+    const checks = {
+      name: input => input.value.trim() ? "" : "Enter your name",
+      email: input => {
+        if (!input.value.trim()) return "Enter your email address";
+        return input.validity.valid ? "" : "Enter an email address like name@example.com";
+      },
+      password: input => input.value.length >= 12 ? "" : "Enter a password with at least 12 characters",
+    };
+
+    function setError(input, text) {
+      const field = input.closest(".jn-field");
+      const id = `${input.id}-error`;
+      document.getElementById(id)?.remove();
+      const described = (input.getAttribute("aria-describedby") || "").split(" ").filter(part => part && part !== id);
+      if (text) {
+        const message = document.createElement("p");
+        message.className = "jn-field__error";
+        message.id = id;
+        message.textContent = text;
+        field.append(message);
+        described.push(id);
+        input.setAttribute("aria-invalid", "true");
+      } else {
+        input.removeAttribute("aria-invalid");
+      }
+      if (described.length) input.setAttribute("aria-describedby", described.join(" "));
+      else input.removeAttribute("aria-describedby");
+    }
+
+    // A new element on every failed submit, so auto.js wires it and moves focus to it.
+    function showSummary(errors) {
+      const summary = document.createElement("div");
+      summary.id = "signup-errors";
+      summary.className = "jn-error-summary";
+      summary.setAttribute("role", "group");
+      summary.setAttribute("aria-labelledby", "signup-errors-title");
+      summary.tabIndex = -1;
+      summary.innerHTML = `<div class="jn-error-summary__body" role="alert"><h2 class="jn-error-summary__title" id="signup-errors-title"><span class="jn-error-summary__icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><rect x="7" y="3" width="2" height="6.5" rx="1"></rect><circle cx="8" cy="11.75" r="1.25"></circle></svg></span>There is a problem</h2><ul class="jn-error-summary__list"></ul></div>`;
+      for (const { field, text } of errors) {
+        const link = document.createElement("a");
+        link.className = "jn-error-summary__link";
+        link.href = `#${field}`;
+        link.textContent = text;
+        const item = document.createElement("li");
+        item.append(link);
+        summary.querySelector("ul").append(item);
+      }
+      document.querySelector("main > .jn-stack").prepend(summary);
+    }
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      result.textContent = "";
+      document.getElementById("signup-errors")?.remove();
+
+      const errors = [];
+      for (const [field, check] of Object.entries(checks)) {
+        const input = document.getElementById(field);
+        const text = check(input);
+        setError(input, text);
+        if (text) errors.push({ field, text });
+      }
+
+      document.title = errors.length ? `Error: ${title}` : title;
+      if (errors.length) showSummary(errors);
+      // No server yet: replace this with the real request.
+      else result.textContent = "Your details are complete. No account was created, because this page isn't connected to a server yet.";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Travel photos</title>
+  <link rel="stylesheet" href="joinery/css/joinery.css">
+  <script type="module" src="joinery/behaviors/auto.js"></script>
+</head>
+<body class="jn-root">
+  <header class="jn-appbar">
+    <a class="jn-skip" href="#main">Skip to content</a>
+    <a class="jn-appbar__home" href="index.html"><span class="jn-appbar__title">Travel photos</span></a>
+  </header>
+
+  <main id="main" class="jn-container jn-stack jn-gap-4">
+    <h1>Photo feed</h1>
+
+    <div class="jn-cluster jn-gap-3">
+      <button type="button" class="jn-button jn-button--primary" id="add"><span class="jn-button__label">Add photos</span></button>
+      <input type="file" id="files" accept="image/*" multiple hidden>
+      <span class="jn-sr" role="status" id="announce"></span>
+    </div>
+
+    <div class="jn-chips" role="group" aria-labelledby="places-label" id="places">
+      <span class="jn-chips__label" id="places-label">Places</span>
+      <ul class="jn-chips__list" id="places-list">
+        <li><button type="button" class="jn-chip" aria-pressed="false" value="Lisbon"><span class="jn-chip__label">Lisbon</span> <span class="jn-chip__count">4</span></button></li>
+        <li><button type="button" class="jn-chip" aria-pressed="false" value="Kyoto"><span class="jn-chip__label">Kyoto</span> <span class="jn-chip__count">4</span></button></li>
+        <li><button type="button" class="jn-chip" aria-pressed="false" value="Iceland"><span class="jn-chip__label">Iceland</span> <span class="jn-chip__count">4</span></button></li>
+      </ul>
+    </div>
+
+    <ul class="jn-card-grid" id="feed" aria-label="Photos"></ul>
+
+    <div class="jn-more">
+      <p class="jn-more__status" role="status" id="shown"></p>
+      <button type="button" class="jn-button jn-button--secondary" id="more"><span class="jn-button__label" id="more-label">Show more</span></button>
+    </div>
+  </main>
+
+  <script type="module">
+    // Sample photos. Replace this array with data from your app, and `image` with real photo URLs.
+    const photos = [
+      ["Lisbon", "Tram 28 climbing through Alfama", "Maya", "18 December", "city"],
+      ["Kyoto", "Morning at the Fushimi Inari gates", "Jonas", "14 December", "gate"],
+      ["Iceland", "Black sand beach near Vík", "Priya", "9 December", "sea"],
+      ["Lisbon", "Sunset from Miradouro da Graça", "Jonas", "2 December", "sea"],
+      ["Kyoto", "Bamboo path in Arashiyama", "Maya", "27 November", "forest"],
+      ["Iceland", "Skógafoss after the rain", "Sam", "21 November", "mountain"],
+      ["Lisbon", "Tiled fronts in Bairro Alto", "Priya", "15 November", "city"],
+      ["Kyoto", "Maples at Tōfuku-ji", "Sam", "8 November", "forest"],
+      ["Iceland", "Road to Snæfellsnes", "Maya", "30 October", "mountain"],
+      ["Lisbon", "Ferry across the Tagus", "Sam", "22 October", "sea"],
+      ["Kyoto", "Yasaka pagoda at dusk", "Priya", "12 October", "gate"],
+      ["Iceland", "Harbor houses in Húsavík", "Jonas", "3 October", "city"],
+    ].map(([place, title, author, date, scene]) => ({
+      place, title, meta: `${author} · ${place} · ${date}`, image: art(scene), alt: "",
+    }));
+
+    // Placeholder artwork, so the page works without image files. These are picture colors, not UI colors.
+    function art(scene) {
+      const shapes = {
+        city: ["#f2b880", "<path fill='#8c4a3c' d='M0 300V170h70v-50h60v80h50V90h80v110h60v-60h80v160z'/>"],
+        gate: ["#f6ddc3", "<path fill='#b8432f' d='M80 80h240v26H80zm30 45h180v16H110zm12-19h22v194h-22zm134 0h22v194h-22z'/>"],
+        sea: ["#f4a58a", "<circle cx='285' cy='135' r='45' fill='#fde3a0'/><path fill='#2f6073' d='M0 180h400v120H0z'/>"],
+        forest: ["#dce8c8", "<path stroke='#4f7a3a' stroke-width='18' d='M40 0v300M105 0v300M160 0v300M250 0v300M300 0v300M365 0v300'/>"],
+        mountain: ["#b9d3e6", "<path fill='#43586b' d='M0 300 130 90l70 100 60-70 140 180z'/>"],
+      };
+      const [sky, body] = shapes[scene];
+      return "data:image/svg+xml," + encodeURIComponent(
+        `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='xMidYMid slice'><path fill='${sky}' d='M0 0h400v300H0z'/>${body}</svg>`);
+    }
+
+    const $ = (id) => document.getElementById(id);
+    const step = 6;
+    let limit = step;
+    let nextId = 0;
+
+    function element(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text) node.textContent = text;
+      return node;
+    }
+
+    // Each card is built once, so its saved state survives filtering.
+    function card(photo) {
+      const id = `photo-${nextId++}`;
+      const item = element("li");
+      const article = element("article", "jn-card");
+      article.setAttribute("aria-labelledby", id);
+      article.tabIndex = -1;
+
+      const media = element("div", "jn-card__media");
+      const image = element("img", "jn-card__image");
+      image.src = photo.image;
+      image.alt = photo.alt; // empty for placeholders: the title says what the picture would show
+      image.loading = "lazy";
+      media.append(image);
+
+      const title = element("h2", "jn-card__title", photo.title);
+      title.id = id;
+
+      const actions = element("div", "jn-card__actions");
+      const save = element("button", "jn-button jn-button--secondary jn-button--small");
+      save.type = "button";
+      const label = element("span", "jn-button__label", "Save");
+      const context = element("span", "jn-sr", ` ${photo.title}`);
+      save.append(label, context);
+      save.addEventListener("click", () => {
+        const saved = label.textContent === "Save";
+        label.textContent = saved ? "Saved" : "Save";
+        $("announce").textContent = `${saved ? "Saved" : "Removed from saved"}: ${photo.title}`;
+      });
+      actions.append(save);
+
+      article.append(media, title, element("p", "jn-card__meta", photo.meta), actions);
+      item.append(article);
+      return item;
+    }
+
+    const entries = photos.map((photo) => ({ photo, node: card(photo) }));
+
+    function render() {
+      const chosen = [...$("places").querySelectorAll('[aria-pressed="true"]')].map((chip) => chip.value);
+      // Photos you just added have no place yet, so they show under every filter.
+      const matches = entries.filter(({ photo }) => !chosen.length || !photo.place || chosen.includes(photo.place));
+      const visible = matches.slice(0, limit);
+      $("feed").replaceChildren(...visible.map((entry) => entry.node));
+
+      const left = matches.length - visible.length;
+      $("shown").textContent = left ? `Showing ${visible.length} of ${matches.length}` : `All ${matches.length} shown`;
+      $("more").hidden = !left;
+      $("more-label").textContent = `Show ${Math.min(step, left)} more`;
+    }
+
+    // Wait a tick so the chip behavior has updated aria-pressed.
+    $("places").addEventListener("click", (event) => {
+      if (!event.target.closest(".jn-chip")) return;
+      setTimeout(() => { limit = step; render(); });
+    });
+
+    $("more").addEventListener("click", () => {
+      const before = $("feed").children.length;
+      limit += step;
+      render();
+      if ($("more").hidden) $("feed").children[before]?.firstElementChild.focus();
+    });
+
+    // Added photos are previews only: nothing is uploaded, and a reload removes them.
+    $("add").addEventListener("click", () => $("files").click());
+    $("files").addEventListener("change", () => {
+      const added = [...$("files").files].map((file) => {
+        const name = file.name.replace(/\.[^.]+$/, "");
+        const photo = { title: name, meta: "You · just added", image: URL.createObjectURL(file), alt: name };
+        return { photo, node: card(photo) };
+      });
+      if (!added.length) return;
+      entries.unshift(...added);
+      limit += added.length;
+      render();
+      $("announce").textContent = added.length === 1 ? "1 photo added" : `${added.length} photos added`;
+      $("files").value = "";
+    });
+
+    render();
+  </script>
+</body>
+</html>

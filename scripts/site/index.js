@@ -21,7 +21,7 @@ input.value = params.get("q") ?? "";
 const known = new Set(chips.map(c => c.dataset.value));
 const wanted = (params.get("group") ?? "").split(",");
 // Links from before the kinds became groups: ?kind=foundation.
-const kind = { foundation: ["foundations"], pattern: ["patterns"], component: [...known].filter(g => g !== "foundations" && g !== "patterns") }[params.get("kind")];
+const kind = { foundation: ["foundations"], pattern: ["patterns"], component: [...known].filter(g => !["foundations", "patterns", "choices"].includes(g)) }[params.get("kind")];
 let groups = new Set([...wanted, ...(wanted[0] ? [] : kind ?? [])].filter(g => known.has(g)));
 let said;
 

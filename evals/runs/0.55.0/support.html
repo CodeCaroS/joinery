@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support chat</title>
+  <link rel="stylesheet" href="joinery/css/joinery.css">
+  <script type="module" src="joinery/behaviors/auto.js"></script>
+</head>
+<body class="jn-root">
+  <main class="jn-container jn-container--narrow">
+    <div class="jn-stack jn-gap-4">
+      <header class="jn-stack jn-gap-2">
+        <h1>Support chat</h1>
+        <div class="jn-cluster">
+          <span class="jn-avatar" aria-hidden="true"><span class="jn-avatar__initials">SR</span></span>
+          <span>Sam Rivera, support team</span>
+        </div>
+        <p>This is a demo. Replies are automatic and your messages are not sent anywhere.</p>
+      </header>
+
+      <div class="jn-chat" role="log" aria-label="Chat with Sam Rivera">
+        <ol class="jn-chat__list" role="list" id="messages">
+          <li class="jn-chat__message">
+            <p class="jn-chat__meta"><span class="jn-chat__author">Sam</span> <time class="jn-chat__time" datetime="2026-12-22T09:12">09:12</time></p>
+            <p class="jn-chat__bubble">Hi, I'm Sam. What can I help you with?</p>
+          </li>
+          <li class="jn-chat__message jn-chat__message--own">
+            <p class="jn-chat__meta"><span class="jn-chat__author">You</span> <time class="jn-chat__time" datetime="2026-12-22T09:13">09:13</time></p>
+            <p class="jn-chat__bubble">My order hasn't arrived yet.</p>
+          </li>
+          <li class="jn-chat__message">
+            <p class="jn-chat__meta"><span class="jn-chat__author">Sam</span> <time class="jn-chat__time" datetime="2026-12-22T09:14">09:14</time></p>
+            <p class="jn-chat__bubble">Sorry about that. Could you send me your order number? You'll find it in your confirmation email.</p>
+          </li>
+        </ol>
+      </div>
+
+      <div role="status" id="typing"></div>
+      <p class="jn-message jn-message--error" role="status" id="problem"></p>
+
+      <form class="jn-composer" method="post" id="composer">
+        <label class="jn-sr" for="message">Message to Sam</label>
+        <span class="jn-sr" id="message-hint"><span class="jn-composer__keys">Enter sends, Shift+Enter adds a line</span><span class="jn-composer__touch">Enter adds a line, the button sends</span></span>
+        <textarea class="jn-composer__input" id="message" name="message" rows="1" aria-describedby="message-hint"></textarea>
+        <button type="submit" class="jn-button jn-button--primary jn-composer__send"><span class="jn-button__label">Send</span></button>
+      </form>
+    </div>
+  </main>
+
+  <script type="module">
+    const list = document.getElementById("messages");
+    const composer = document.getElementById("composer");
+    const field = document.getElementById("message");
+    const typing = document.getElementById("typing");
+    const problem = document.getElementById("problem");
+    let replyTimer;
+
+    const element = (tag, className, text) => {
+      const node = document.createElement(tag);
+      node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    };
+
+    function addMessage(author, text, own = false) {
+      const now = new Date();
+      const time = element("time", "jn-chat__time", now.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }));
+      time.dateTime = now.toISOString();
+      const meta = element("p", "jn-chat__meta");
+      meta.append(element("span", "jn-chat__author", author), " ", time);
+      const item = element("li", own ? "jn-chat__message jn-chat__message--own" : "jn-chat__message");
+      item.append(meta, element("p", "jn-chat__bubble", text));
+      list.append(item);
+    }
+
+    const showComposer = () => composer.scrollIntoView({ block: "end" });
+
+    // Placeholder for the real backend: replace this with your send and receive calls.
+    composer.addEventListener("joinery:send", event => {
+      if (!navigator.onLine) {
+        // The composer empties the field after this event, so put the text back afterwards.
+        queueMicrotask(() => { field.value = event.detail; });
+        problem.textContent = "You're offline. Your message is still in the field; send it again once you're connected.";
+        return;
+      }
+      problem.textContent = "";
+      addMessage("You", event.detail, true);
+
+      const indicator = element("span", "jn-activity jn-activity--running");
+      indicator.innerHTML = '<svg class="jn-activity__glyph" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.5 8a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0M6.5 8a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0M11.5 8a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0"></path></svg><span class="jn-activity__label">Sam is writing</span>';
+      typing.replaceChildren(indicator);
+      showComposer();
+
+      clearTimeout(replyTimer);
+      replyTimer = setTimeout(() => {
+        typing.replaceChildren();
+        addMessage("Sam", "Thanks, I've got your message. I'll look into it and reply here.");
+        showComposer();
+      }, 1500);
+    });
+
+    window.addEventListener("online", () => { problem.textContent = ""; });
+  </script>
+</body>
+</html>

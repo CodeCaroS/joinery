@@ -14,6 +14,11 @@ Two to about six views of related content on one page that people switch between
 
 Steps in a flow (Stepper), filtering one list (FilterChips or SegmentedControl), navigating to other pages (links with aria-current, NavRail or AppBar), or content people compare at once (show it together). A single section that opens and closes: Disclosure.
 
+## Or something else
+
+- [One answer out of several](choose-one-of-several.md): compared with RadioGroup, SegmentedControl, Select, Combobox
+- [A long page in parts](choose-parts-of-a-page.md): compared with Accordion, Disclosure, Stepper, SplitPanels
+
 ## Examples
 
 Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.

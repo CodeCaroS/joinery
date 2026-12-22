@@ -11,7 +11,7 @@ joinery has already made the visual decisions. Your job is to pick the right com
 
 1. Read `DESIGN.md` at the project root. If it is missing, copy it from `node_modules/@codecaros/joinery-core/design/<theme>/DESIGN.md` (Python: `joinery/static/design/<theme>/DESIGN.md` inside the installed `codecaros-joinery`) (`plain` unless the project sets another theme with `data-theme`). It overrides any palette, type scale or component look another skill would suggest.
 2. Check the mode. joinery serves **Operate** (apps, tools, forms, tables, settings) and **Read** (docs, long text). A **Persuade** page (landing page, campaign) needs its own art direction on top; say so to the person instead of stretching joinery into a marketing page.
-3. Import from the package that matches the stack: `@codecaros/joinery-react`, `@codecaros/joinery-vue`, `@codecaros/joinery-svelte`, or the Jinja macros from `codecaros-joinery` with `behaviors/auto.js`. Load `@codecaros/joinery-core/joinery.css` once.
+3. Import from the package that matches the stack: `@codecaros/joinery-react`, `@codecaros/joinery-vue`, `@codecaros/joinery-svelte`, or the Jinja macros from `codecaros-joinery` with `behaviors/auto.js`. Load `@codecaros/joinery-core/joinery.css` once and put `class="jn-root"` on `<body>`: without it the page has the browser's serif font and no joinery background. On `<main>`, `.jn-container` sets the page width and the space around it.
 
 ## Which component
 

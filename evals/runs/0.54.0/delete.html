@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects and account</title>
+  <link rel="stylesheet" href="joinery/css/joinery.css">
+  <script type="module" src="joinery/behaviors/auto.js"></script>
+</head>
+<body class="jn-root">
+  <main class="jn-container jn-container--narrow" style="padding-block: var(--jn-space-5)">
+    <div id="content" class="jn-stack jn-gap-6">
+      <h1>Projects and account</h1>
+
+      <section class="jn-stack" aria-labelledby="projects-title">
+        <h2 id="projects-title" tabindex="-1">Projects</h2>
+
+        <div class="jn-table jn-table--stack" id="projects" role="region" aria-labelledby="projects-title" tabindex="0">
+          <table class="jn-table__table" role="table" aria-labelledby="projects-title">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th class="jn-table__head" role="columnheader" scope="col">Project</th>
+                <th class="jn-table__head" role="columnheader" scope="col">Last edited</th>
+                <th class="jn-table__head" role="columnheader" scope="col"><span class="jn-sr">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row" data-project="website">
+                <th class="jn-table__cell jn-table__cell--row" role="rowheader" scope="row" id="name-website">Website redesign</th>
+                <td class="jn-table__cell" role="cell" data-label="Last edited"><time datetime="2026-12-18">18 Dec 2026</time></td>
+                <td class="jn-table__cell" role="cell">
+                  <button type="button" class="jn-button jn-button--secondary" data-delete aria-haspopup="dialog" aria-describedby="name-website"><span class="jn-button__label">Delete project</span></button>
+                </td>
+              </tr>
+              <tr role="row" data-project="app">
+                <th class="jn-table__cell jn-table__cell--row" role="rowheader" scope="row" id="name-app">Mobile app</th>
+                <td class="jn-table__cell" role="cell" data-label="Last edited"><time datetime="2026-12-09">9 Dec 2026</time></td>
+                <td class="jn-table__cell" role="cell">
+                  <button type="button" class="jn-button jn-button--secondary" data-delete aria-haspopup="dialog" aria-describedby="name-app"><span class="jn-button__label">Delete project</span></button>
+                </td>
+              </tr>
+              <tr role="row" data-project="report">
+                <th class="jn-table__cell jn-table__cell--row" role="rowheader" scope="row" id="name-report">Annual report</th>
+                <td class="jn-table__cell" role="cell" data-label="Last edited"><time datetime="2026-11-27">27 Nov 2026</time></td>
+                <td class="jn-table__cell" role="cell">
+                  <button type="button" class="jn-button jn-button--secondary" data-delete aria-haspopup="dialog" aria-describedby="name-report"><span class="jn-button__label">Delete project</span></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="jn-empty" id="no-projects" hidden>
+          <p class="jn-empty__title">No projects</p>
+          <p class="jn-empty__text">Projects you create show up here</p>
+        </div>
+
+        <p class="jn-message jn-message--ok" role="status" id="result"><span class="jn-message__icon jn-glyph jn-glyph--check" aria-hidden="true" hidden></span><span class="jn-message__text"></span></p>
+      </section>
+
+      <section class="jn-stack" aria-labelledby="account-title">
+        <h2 id="account-title">Delete account</h2>
+        <p>Deleting your account also deletes all your projects. This cannot be undone.</p>
+        <div class="jn-cluster">
+          <button type="button" class="jn-button jn-button--danger" id="delete-account" aria-haspopup="dialog"><span class="jn-button__label">Delete account</span></button>
+        </div>
+      </section>
+    </div>
+
+    <div class="jn-empty" id="account-deleted" hidden>
+      <h1 class="jn-empty__title" tabindex="-1">Account deleted</h1>
+      <p class="jn-empty__text">Your account and its projects are gone</p>
+    </div>
+  </main>
+
+  <dialog id="confirm-project" class="jn-dialog jn-confirm" aria-labelledby="confirm-project-title" aria-describedby="confirm-project-body">
+    <h2 class="jn-dialog__title" id="confirm-project-title">Delete project?</h2>
+    <div class="jn-dialog__body" id="confirm-project-body">The project and everything in it are deleted for good. This cannot be undone.</div>
+    <div class="jn-dialog__actions">
+      <button type="button" class="jn-button jn-button--secondary"><span class="jn-button__label">Keep project</span></button>
+      <button type="button" class="jn-button jn-button--danger"><span class="jn-button__label">Delete project</span></button>
+    </div>
+  </dialog>
+
+  <dialog id="confirm-account" class="jn-dialog jn-confirm" aria-labelledby="confirm-account-title" aria-describedby="confirm-account-body">
+    <h2 class="jn-dialog__title" id="confirm-account-title">Delete your account?</h2>
+    <div class="jn-dialog__body" id="confirm-account-body"></div>
+    <div class="jn-dialog__actions">
+      <button type="button" class="jn-button jn-button--secondary"><span class="jn-button__label">Keep account</span></button>
+      <button type="button" class="jn-button jn-button--danger"><span class="jn-button__label">Delete account</span></button>
+    </div>
+  </dialog>
+
+  <script type="module">
+    const byId = id => document.getElementById(id);
+    const projectDialog = byId("confirm-project");
+    const accountDialog = byId("confirm-account");
+    const rows = () => [...document.querySelectorAll("tr[data-project]")];
+    const nameOf = row => row.querySelector("th").textContent;
+    const say = text => {
+      byId("result").querySelector(".jn-message__icon").hidden = !text;
+      byId("result").querySelector(".jn-message__text").textContent = text;
+    };
+
+    let pending = null;     // the row the project dialog asks about
+    let focusAfter = null;  // where focus goes once a deleted row's button is gone
+
+    byId("projects").addEventListener("click", event => {
+      const button = event.target.closest("[data-delete]");
+      if (!button) return;
+      pending = button.closest("tr");
+      say("");
+      byId("confirm-project-title").textContent = `Delete ${nameOf(pending)}?`;
+      projectDialog.joinery.set("open", true);
+    });
+
+    projectDialog.addEventListener("joinery:confirm", () => {
+      // Demo only: send the delete request here, and remove the row only if it succeeds
+      const index = rows().indexOf(pending);
+      const name = nameOf(pending);
+      pending.remove();
+      const left = rows();
+      focusAfter = left.length
+        ? left[Math.min(index, left.length - 1)].querySelector("[data-delete]")
+        : byId("projects-title");
+      byId("projects").hidden = !left.length;
+      byId("no-projects").hidden = left.length > 0;
+      say(`Deleted ${name}`);
+    });
+
+    projectDialog.addEventListener("close", () => {
+      focusAfter?.focus();
+      focusAfter = null;
+    });
+
+    byId("delete-account").addEventListener("click", () => {
+      const count = rows().length;
+      const projects = count === 0 ? "Your account is" : count === 1 ? "Your account and 1 project are" : `Your account and all ${count} projects are`;
+      byId("confirm-account-body").textContent = `${projects} deleted for good. This cannot be undone.`;
+      accountDialog.joinery.set("open", true);
+    });
+
+    let accountGone = false;
+    accountDialog.addEventListener("joinery:confirm", () => {
+      // Demo only: send the delete request here, and show the result only if it succeeds
+      accountGone = true;
+      byId("content").hidden = true;
+      byId("account-deleted").hidden = false;
+    });
+    accountDialog.addEventListener("close", () => {
+      if (accountGone) byId("account-deleted").querySelector("h1").focus();
+    });
+  </script>
+</body>
+</html>

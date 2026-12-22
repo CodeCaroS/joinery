@@ -139,6 +139,10 @@ export function designMd(theme, reg, tree, version) {
   const patterns = elements.filter(e => e.kind === "pattern" && e.status !== "planned");
   if (patterns.length) L.push("### Patterns", "", "How components are combined and when a technique fits; these are guidance, not components.", "", ...patterns.map(e => `- **${e.name}**: ${e.summary}`), "");
 
+  const choices = elements.filter(e => e.kind === "choice");
+  if (choices.length) L.push("### Choosing between similar elements", "", "Find the job first, then the option whose sentence fits.", "",
+    ...choices.map(e => `- **${e.name}** (${e.summary}) ${e.options.map(o => `${o.label ?? byId.get(o.element).name}: ${o.choose}`).join(" ")}`), "");
+
   const checks = byId.get("anti-patterns")?.checks ?? [];
   L.push("## Do's and Don'ts", "",
     "- Do use the joinery component for a job before building one; compose new screens from existing components.",

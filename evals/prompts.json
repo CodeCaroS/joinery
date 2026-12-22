@@ -1,0 +1,17 @@
+{
+  "$description": "Vague prompts on purpose, the way people type them. expect: groups of element ids; one of each group should be used. avoid: ids that would be the wrong pick. Keep the wording when a run is repeated, or versions can't be compared.",
+  "prompts": [
+    { "id": "menus", "prompt": "build 12 different menus with different layouts and data", "expect": [["menu"]], "avoid": [] },
+    { "id": "settings", "prompt": "make a settings page for my app", "expect": [["toggle-switch"], ["segmented-control", "select", "radio-group"]], "avoid": ["carousel"] },
+    { "id": "orders", "prompt": "show all my orders, there are hundreds of them", "expect": [["table"], ["pagination", "load-more"], ["filter-bar", "filter-chips", "text-field"]], "avoid": ["card"] },
+    { "id": "delete", "prompt": "a page where people can delete projects and also their whole account", "expect": [["confirm-dialog", "hold-button"], ["undo-toast", "confirm-dialog", "hold-button"]], "avoid": [] },
+    { "id": "signup", "prompt": "sign up form with a few plans to pick from", "expect": [["radio-group"], ["text-field"], ["password-field"], ["button"]], "avoid": ["segmented-control", "select"] },
+    { "id": "dashboard", "prompt": "a dashboard for my shop, make it look good", "expect": [["bar-chart", "line-chart", "sparkline", "table"]], "avoid": ["carousel"] },
+    { "id": "photos", "prompt": "photo feed for my travel app", "expect": [["card", "image-grid"], ["load-more"]], "avoid": ["table", "pagination"] },
+    { "id": "flats", "prompt": "page to find a flat, you should be able to narrow it down", "expect": [["filter-bar", "filter-chips"], ["range-slider", "number-field"], ["card", "list-row"]], "avoid": [] },
+    { "id": "upload", "prompt": "let people upload videos and see how far it is", "expect": [["file-upload"], ["progress-line", "activity-indicator", "status-tag", "file-upload"]], "avoid": ["skeleton"] },
+    { "id": "landing", "prompt": "cool landing page for my note taking app", "expect": [["button"]], "avoid": ["carousel"] },
+    { "id": "mobile", "prompt": "home screen of a recipe app for the phone, with navigation", "expect": [["bottom-bar"], ["card", "list-row"]], "avoid": [] },
+    { "id": "support", "prompt": "support chat window", "expect": [["chat-log"], ["chat-composer"]], "avoid": [] }
+  ]
+}

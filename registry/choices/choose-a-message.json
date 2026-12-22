@@ -1,0 +1,45 @@
+{
+  "id": "choose-a-message",
+  "kind": "choice",
+  "name": "Telling people what happened",
+  "summary": "Something worked, failed or needs attention. What decides is where the user is looking and whether they must act.",
+  "options": [
+    {
+      "element": "status-message",
+      "choose": "A result or an error on this page, next to what caused it."
+    },
+    {
+      "element": "toast",
+      "choose": "A confirmation whose result is out of sight, that nobody has to act on."
+    },
+    {
+      "element": "undo-toast",
+      "choose": "A confirmation of something that can be undone."
+    },
+    {
+      "element": "error-summary",
+      "choose": "A form came back with errors: a list at the top, and each error also at its field."
+    },
+    {
+      "element": "text-field",
+      "choose": "One field's own error, in its error text."
+    },
+    {
+      "element": "empty-state",
+      "choose": "There is nothing to show yet, or the search found nothing."
+    }
+  ],
+  "rules": [
+    {
+      "text": "Say nothing when the result is already visible: the new row in the list is the message.",
+      "sources": []
+    },
+    {
+      "text": "An error stands next to where it happened and stays there, so people can read it while they fix the problem; never in a message that disappears by itself.",
+      "sources": [
+        "nng-modal",
+        "nng-error-messages"
+      ]
+    }
+  ]
+}

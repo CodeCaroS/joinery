@@ -14,6 +14,11 @@ Before an action that cannot be undone or costs something (work lost, money spen
 
 Routine or easily undone actions: do them at once and offer Undo. Cancelling a task. A rare destructive action on a single button can be a HoldButton instead.
 
+## Or something else
+
+- [Something on top of the page](choose-a-layer.md): compared with Popover, Dialog, BottomSheet, Drawer, Tooltip
+- [Before something is deleted](choose-before-deleting.md): compared with UndoToast, HoldButton
+
 ## Examples
 
 Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.

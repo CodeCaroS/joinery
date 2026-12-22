@@ -11,7 +11,7 @@
       ]
     },
     {
-      "text": "Not for goal-directed tasks where people find or compare items: they lose their position, the end and the comparison.",
+      "text": "Not for tasks with a goal, where people find or compare items: finding one again on a very long page is slow, and the scrollbar no longer says how much is left.",
       "sources": [
         "nng-infinite-scroll"
       ]

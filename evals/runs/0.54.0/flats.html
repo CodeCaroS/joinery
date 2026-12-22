@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Find a flat to rent</title>
+  <link rel="stylesheet" href="joinery/css/joinery.css">
+  <script type="module" src="joinery/behaviors/auto.js"></script>
+</head>
+<body class="jn-root">
+<main class="jn-container jn-stack jn-gap-4" style="padding-block: var(--jn-space-5)">
+  <div class="jn-stack jn-gap-2">
+    <h1>Find a flat to rent</h1>
+    <p>Sample listings, rent per month</p>
+  </div>
+
+  <noscript><p>Turn on JavaScript to see and filter the flats</p></noscript>
+
+  <section class="jn-filterbar" id="filters" aria-label="Filters">
+    <div class="jn-filterbar__controls">
+      <div class="jn-field">
+        <label class="jn-field__label" for="search">District or street</label>
+        <input type="search" id="search" class="jn-field__control" autocomplete="off">
+      </div>
+      <div class="jn-field">
+        <label class="jn-field__label" for="rent">Highest rent</label>
+        <select id="rent" class="jn-field__control jn-select">
+          <option value="">Any rent</option>
+          <option value="800">Up to €800</option>
+          <option value="1000">Up to €1,000</option>
+          <option value="1250">Up to €1,250</option>
+          <option value="1500">Up to €1,500</option>
+          <option value="2000">Up to €2,000</option>
+        </select>
+      </div>
+      <div class="jn-field">
+        <span class="jn-field__label" id="rooms-label">Rooms</span>
+        <div class="jn-segmented" id="rooms" role="group" aria-labelledby="rooms-label">
+          <button type="button" class="jn-segmented__option" data-value="" aria-pressed="true">Any</button>
+          <button type="button" class="jn-segmented__option" data-value="2" aria-pressed="false">2+</button>
+          <button type="button" class="jn-segmented__option" data-value="3" aria-pressed="false">3+</button>
+          <button type="button" class="jn-segmented__option" data-value="4" aria-pressed="false">4+</button>
+        </div>
+      </div>
+      <div class="jn-field">
+        <label class="jn-field__label" for="sort">Sort by</label>
+        <select id="sort" class="jn-field__control jn-select">
+          <option value="new">Newest first</option>
+          <option value="cheap">Lowest rent first</option>
+          <option value="large">Largest first</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="jn-cluster jn-gap-5">
+      <div class="jn-chips" id="district" role="group" aria-labelledby="district-label">
+        <span class="jn-chips__label" id="district-label">District</span>
+        <ul class="jn-chips__list"></ul>
+      </div>
+      <div class="jn-chips" id="must" role="group" aria-labelledby="must-label">
+        <span class="jn-chips__label" id="must-label">Must have</span>
+        <ul class="jn-chips__list"></ul>
+      </div>
+    </div>
+
+    <div id="active-wrap" hidden>
+      <div class="jn-active-filters" id="active" role="group" aria-labelledby="active-label">
+        <span class="jn-chips__label" id="active-label">Active filters</span>
+        <ul class="jn-chips__list"></ul>
+        <button type="button" class="jn-button jn-button--quiet jn-button--small jn-active-filters__clear"><span class="jn-button__label">Clear filters</span></button>
+      </div>
+    </div>
+
+    <p class="jn-filterbar__result" id="result" role="status"></p>
+  </section>
+
+  <h2 id="results-title" class="jn-sr" tabindex="-1">Flats</h2>
+  <ul class="jn-card-grid" id="list"></ul>
+
+  <div class="jn-empty" id="empty" hidden>
+    <p class="jn-empty__title">No flats match your filters</p>
+    <p class="jn-empty__text">Remove a filter or raise the highest rent to see more</p>
+    <div class="jn-empty__actions">
+      <button type="button" class="jn-button jn-button--primary" id="empty-clear"><span class="jn-button__label">Clear filters</span></button>
+    </div>
+  </div>
+</main>
+
+<script>
+(() => {
+  const DISTRICTS = ["Old Town", "Riverside", "Harbour", "Station Quarter", "Park Side"];
+  const FEATURES = { balcony: "Balcony", lift: "Lift", pets: "Pets allowed", furnished: "Furnished" };
+
+  // Sample data, newest first
+  const FLATS = [
+    ["Bright flat by the river", "Riverside", "Willow Quay", 1180, 2, 58, ["balcony", "lift"]],
+    ["Studio near the station", "Station Quarter", "Signal Street", 690, 1, 28, ["furnished", "lift"]],
+    ["Family flat facing the park", "Park Side", "Linden Avenue", 1690, 4, 104, ["balcony", "pets", "lift"]],
+    ["Top floor under the roof", "Old Town", "Baker’s Lane", 940, 2, 49, ["pets"]],
+    ["Loft in a former warehouse", "Harbour", "Rope Walk", 1450, 2, 82, ["lift", "pets"]],
+    ["Quiet rooms on the courtyard", "Old Town", "Chapel Court", 1090, 3, 67, ["balcony"]],
+    ["Furnished flat with water view", "Harbour", "Pier Road", 1320, 2, 55, ["furnished", "balcony", "lift"]],
+    ["Ground floor with small garden", "Park Side", "Orchard Row", 1240, 3, 76, ["pets"]],
+    ["Compact flat for one", "Riverside", "Ferry Street", 760, 1, 34, []],
+    ["Three rooms close to trains", "Station Quarter", "Depot Road", 1150, 3, 72, ["balcony", "pets"]],
+    ["Large flat in an old house", "Old Town", "Market Square", 2150, 5, 138, ["balcony", "furnished"]],
+    ["New build with lift and balcony", "Station Quarter", "Junction Way", 980, 2, 51, ["balcony", "lift"]],
+  ].map(([title, district, street, rent, rooms, size, features], i) =>
+    ({ id: `flat-${i + 1}`, age: i, title, district, street, rent, rooms, size, features }));
+
+  const $ = id => document.getElementById(id);
+  const euro = n => `€${n.toLocaleString("en-GB")}`;
+  const el = (tag, className, text) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+
+  function chips(groupId, options) {
+    $(groupId).querySelector("ul").append(...options.map(([value, label]) => {
+      const li = el("li"), button = el("button", "jn-chip");
+      button.type = "button";
+      button.dataset.value = value;
+      button.setAttribute("aria-pressed", "false");
+      button.append(el("span", "jn-chip__label", label), el("span", "jn-chip__count"));
+      li.append(button);
+      return li;
+    }));
+  }
+  chips("district", DISTRICTS.map(d => [d, d]));
+  chips("must", Object.entries(FEATURES));
+
+  const pressed = id => [...$(id).querySelectorAll('[aria-pressed="true"]')].map(b => b.dataset.value);
+  const press = (id, values) => {
+    for (const b of $(id).querySelectorAll("button[data-value]")) b.setAttribute("aria-pressed", String(values.includes(b.dataset.value)));
+  };
+
+  const read = () => ({
+    q: $("search").value,
+    rent: $("rent").value,
+    rooms: pressed("rooms")[0] || "",
+    district: pressed("district"),
+    must: pressed("must"),
+  });
+
+  function write(f) {
+    $("search").value = f.q;
+    $("rent").value = f.rent;
+    press("rooms", [f.rooms]);
+    press("district", f.district);
+    press("must", f.must);
+  }
+
+  const matches = (flat, f) =>
+    `${flat.district} ${flat.street}`.toLowerCase().includes(f.q.trim().toLowerCase()) &&
+    (!f.rent || flat.rent <= Number(f.rent)) &&
+    (!f.rooms || flat.rooms >= Number(f.rooms)) &&
+    (!f.district.length || f.district.includes(flat.district)) &&
+    f.must.every(m => flat.features.includes(m));
+
+  const ORDER = {
+    new: (a, b) => a.age - b.age,
+    cheap: (a, b) => a.rent - b.rent,
+    large: (a, b) => b.size - a.size,
+  };
+
+  function card(flat) {
+    const li = el("li"), article = el("article", "jn-card");
+    li.id = flat.id;
+    article.setAttribute("aria-labelledby", `${flat.id}-title`);
+    const media = el("div", "jn-card__media");
+    media.append(el("span", "jn-card__empty", "No photo yet"));
+    const title = el("h3", "jn-card__title"), link = el("a", "jn-card__link", flat.title);
+    title.id = `${flat.id}-title`;
+    link.href = `#${flat.id}`;
+    title.append(link);
+    const body = el("div", "jn-card__body jn-stack jn-gap-1");
+    const facts = el("p");
+    facts.append(el("strong", "", euro(flat.rent)), ` · ${flat.rooms} ${flat.rooms === 1 ? "room" : "rooms"} · ${flat.size} m²`);
+    body.append(facts);
+    if (flat.features.length) body.append(el("p", "jn-card__meta", flat.features.map(x => FEATURES[x]).join(" · ")));
+    article.append(media, title, el("p", "jn-card__meta", `${flat.district} · ${flat.street}`), body);
+    li.append(article);
+    return li;
+  }
+
+  function activeChip([id, label]) {
+    const li = el("li"), chip = el("span", "jn-chip jn-chip--input");
+    const remove = el("button", "jn-chip__remove"), glyph = el("span", "jn-glyph jn-glyph--close");
+    remove.type = "button";
+    remove.dataset.id = id;
+    remove.setAttribute("aria-label", `Remove ${label}`);
+    glyph.setAttribute("aria-hidden", "true");
+    remove.append(glyph);
+    chip.append(el("span", "jn-chip__label", label), remove);
+    li.append(chip);
+    return li;
+  }
+
+  function render() {
+    const f = read();
+    const found = FLATS.filter(x => matches(x, f)).sort(ORDER[$("sort").value]);
+    $("list").replaceChildren(...found.map(card));
+    $("list").hidden = !found.length;
+    $("empty").hidden = !!found.length;
+    $("result").textContent = `${found.length} of ${FLATS.length} flats`;
+
+    // Each chip says how many flats it would show with the other filters kept
+    for (const b of $("district").querySelectorAll("button")) {
+      b.querySelector(".jn-chip__count").textContent = FLATS.filter(x => matches(x, { ...f, district: [b.dataset.value] })).length;
+    }
+    for (const b of $("must").querySelectorAll("button")) {
+      b.querySelector(".jn-chip__count").textContent = FLATS.filter(x => matches(x, { ...f, must: [...f.must, b.dataset.value] })).length;
+    }
+
+    const active = [];
+    if (f.q.trim()) active.push(["q", `“${f.q.trim()}”`]);
+    if (f.rent) active.push(["rent", `Up to ${euro(Number(f.rent))}`]);
+    if (f.rooms) active.push(["rooms", `${f.rooms}+ rooms`]);
+    for (const d of f.district) active.push([`district:${d}`, d]);
+    for (const m of f.must) active.push([`must:${m}`, FEATURES[m]]);
+    $("active").querySelector("ul").replaceChildren(...active.map(activeChip));
+    $("active-wrap").hidden = !active.length;
+
+    // Keep the choice in the address, so it survives a reload and can be shared
+    const params = new URLSearchParams();
+    if (f.q) params.set("q", f.q);
+    if (f.rent) params.set("rent", f.rent);
+    if (f.rooms) params.set("rooms", f.rooms);
+    for (const d of f.district) params.append("district", d);
+    for (const m of f.must) params.append("must", m);
+    if ($("sort").value !== "new") params.set("sort", $("sort").value);
+    const query = params.toString();
+    history.replaceState(null, "", query ? `?${query}` : location.pathname);
+  }
+
+  const none = () => ({ q: "", rent: "", rooms: "", district: [], must: [] });
+  function clear() {
+    write(none());
+    render();
+    $("results-title").focus();
+  }
+
+  const params = new URLSearchParams(location.search);
+  const known = (select, value) => [...$(select).options].some(o => o.value === value);
+  write({
+    q: params.get("q") ?? "",
+    rent: known("rent", params.get("rent")) ? params.get("rent") : "",
+    rooms: ["2", "3", "4"].includes(params.get("rooms")) ? params.get("rooms") : "",
+    district: params.getAll("district"),
+    must: params.getAll("must").filter(m => Object.hasOwn(FEATURES, m)),
+  });
+  if (known("sort", params.get("sort"))) $("sort").value = params.get("sort");
+
+  // Fired by joinery's behaviors for the fields, the rooms control and the chips
+  $("filters").addEventListener("joinery:change", render);
+  $("active").addEventListener("joinery:remove", event => {
+    const [key, value] = event.detail.split(":");
+    const f = read();
+    if (value === undefined) f[key] = "";
+    else f[key] = f[key].filter(v => v !== value);
+    write(f);
+    render();
+    if ($("active-wrap").hidden) $("results-title").focus();
+  });
+  $("active").addEventListener("joinery:clear", clear);
+  $("empty-clear").addEventListener("click", clear);
+
+  render();
+})();
+</script>
+</body>
+</html>

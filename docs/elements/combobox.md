@@ -14,6 +14,11 @@ Choosing from many options people know by name (countries, people, tags), or fro
 
 A few known options (Select, a native select, or SegmentedControl); free text (TextField); running commands (CommandMenu); actions on a thing (Menu).
 
+## Or something else
+
+- [A list behind a button](choose-behind-a-button.md): compared with Menu, Select, CommandMenu, Popover
+- [One answer out of several](choose-one-of-several.md): compared with RadioGroup, SegmentedControl, Select, Tabs
+
 ## Examples
 
 Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.

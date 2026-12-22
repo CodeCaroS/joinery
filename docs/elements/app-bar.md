@@ -115,6 +115,7 @@ No person has checked this component with a screen reader yet. The automated che
 - The header is the banner landmark and the destinations sit in one named navigation landmark. ([apg-landmarks](#source-apg-landmarks))
 - Mark the current page with aria-current and more than color: weight and underline. ([wcag-use-of-color](#source-wcag-use-of-color), [wcag-name-role-value](#source-wcag-name-role-value))
 - Destinations are links, at least 44 px high, and wrap under the title in narrow windows instead of hiding behind a menu. ([wcag-target-aaa](#source-wcag-target-aaa), [wcag-reflow](#source-wcag-reflow))
+- Put the bar directly in the page for a line across the whole window, or inside a jn-container to line it up with the content. It keeps --jn-space-3 from the window's edges by itself; in a container the container does. (*no source: own assessment*)
 
 ## Behavior
 
@@ -218,6 +219,10 @@ Feature: AppBar
 | `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #131b2e, pencil #f5f5f6 / #1c1d21 |
 | `--jn-weight-bold` | `700` |
 | `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
+
+Component variables (set by the component, not tokens):
+
+- `--jn-bar-edge`: The AppBar's distance from the sides: --jn-space-3, and 0 inside .jn-container, which has its own.
 
 ## Sources
 

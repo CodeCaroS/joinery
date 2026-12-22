@@ -6,6 +6,10 @@ Pattern · id `carousel`
 
 Several items shown one after another in the same place. joinery offers no carousel: a static hero or a visible list does the job better. These rules are for when one is required anyway.
 
+## Or something else
+
+- [A collection of things](choose-a-collection.md): compared with Card, ImageGrid, Table, ListGroup
+
 ## Rules
 
 - First try a single static image or a static carousel; many people scroll past large images, and someone who sees only one slide gets a wrong picture of the whole. ([nng-carousels](#source-nng-carousels))

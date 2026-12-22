@@ -38,7 +38,7 @@
     },
     {
       "part": "jn-card__link",
-      "role": "The only link; its ::after covers the card so the picture opens it too."
+      "role": "The only link; its ::after covers the card so the picture opens it too. Left out when the item has no page: the title is then plain text."
     },
     {
       "part": "jn-card__meta",
@@ -76,7 +76,7 @@
     {
       "name": "href",
       "type": "string",
-      "description": "Where the card goes; passes safeHref."
+      "description": "Where the card goes; passes safeHref. Without it the title is plain text, for an item with no page of its own."
     },
     {
       "name": "image",
@@ -143,7 +143,7 @@
     "success": "n/a: nothing to confirm"
   },
   "a11y": [
-    "One link per card, named by the title: screen readers don't hear the whole card read as a link.",
+    "One link per card, named by the title: screen readers don't hear the whole card read as a link. An item without a page has no link.",
     "The focus ring goes around the whole card, the area the link covers.",
     "Body and actions sit above the link layer, so text stays selectable and buttons work."
   ],
@@ -213,6 +213,18 @@
         "meta": "@thehypekevin"
       },
       "html": "<article class=\"jn-card jn-card--portrait\" aria-labelledby=\"v43-title\"><div class=\"jn-card__media\"><span class=\"jn-card__empty\">No preview</span></div><h3 class=\"jn-card__title\" id=\"v43-title\"><a class=\"jn-card__link\" href=\"/result/43\">Five shortcuts for faster Git</a></h3><p class=\"jn-card__meta\">@thehypekevin</p></article>"
+    },
+    {
+      "name": "Without a page of its own",
+      "shows": "A card for a photo that has no page: the title is plain text and nothing on the card can be pressed.",
+      "props": {
+        "id": "p7",
+        "title": "Black sand beach",
+        "meta": "Iceland, yesterday",
+        "ratio": "square",
+        "emptyText": "Loading"
+      },
+      "html": "<article class=\"jn-card jn-card--square\" aria-labelledby=\"p7-title\"><div class=\"jn-card__media\"><span class=\"jn-card__empty\">Loading</span></div><h3 class=\"jn-card__title\" id=\"p7-title\">Black sand beach</h3><p class=\"jn-card__meta\">Iceland, yesterday</p></article>"
     }
   ]
 }

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head><!-- head --><title>Settings · My app</title><style></style></head>
+<body class="jn-root">
+  <header class="jn-appbar">
+    <a class="jn-skip" href="#main">Skip to content</a>
+    <a class="jn-appbar__home" href="#"><span class="jn-appbar__title">My app</span></a>
+    <nav class="jn-appbar__nav" aria-label="Main">
+      <ul class="jn-appbar__list">
+        <li><a class="jn-appbar__item" href="#">Home</a></li>
+        <li><a class="jn-appbar__item" href="#" aria-current="page">Settings</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="jn-container jn-container--narrow jn-stack jn-gap-6" tabindex="-1">
+    <h1>Settings</h1>
+
+    <section class="jn-stack" aria-labelledby="profile-title">
+      <h2 id="profile-title">Profile</h2>
+      <form id="profile-form" class="jn-stack" method="post" novalidate="">
+        <div class="jn-field jn-field--m">
+          <label class="jn-field__label" for="name">Name</label>
+          <input id="name" name="name" class="jn-field__control" autocomplete="name">
+        </div>
+        <div class="jn-field">
+          <label class="jn-field__label" for="email">Email address</label>
+          <input type="email" id="email" name="email" class="jn-field__control" autocomplete="email" spellcheck="false">
+        </div>
+        <div class="jn-cluster">
+          <button type="submit" class="jn-button jn-button--primary"><span class="jn-button__label">Save profile</span></button>
+        </div>
+        <p id="profile-status" class="jn-message jn-message--info" role="status"></p>
+      </form>
+    </section>
+
+    <section class="jn-stack" aria-labelledby="notifications-title">
+      <h2 id="notifications-title">Notifications</h2>
+      <div class="jn-stack jn-gap-2">
+        <button type="button" role="switch" class="jn-switch" aria-checked="true" data-setting="email-updates">
+          <span class="jn-switch__label">Email me about activity on my account</span>
+          <span class="jn-switch__track" aria-hidden="true"><span class="jn-switch__thumb"></span></span>
+        </button>
+        <button type="button" role="switch" class="jn-switch" aria-checked="false" data-setting="product-news">
+          <span class="jn-switch__label">Email me product news</span>
+          <span class="jn-switch__track" aria-hidden="true"><span class="jn-switch__thumb"></span></span>
+        </button>
+      </div>
+      <p id="notifications-status" class="jn-message jn-message--info" role="status"></p>
+    </section>
+
+    <section class="jn-stack" aria-labelledby="appearance-title">
+      <h2 id="appearance-title">Appearance</h2>
+      <div class="jn-theme-switch">
+        <div class="jn-segmented" role="group" aria-label="Color mode">
+          <button type="button" class="jn-segmented__option" data-value="light" aria-pressed="false">Light</button>
+          <button type="button" class="jn-segmented__option" data-value="dark" aria-pressed="false">Dark</button>
+          <button type="button" class="jn-segmented__option" data-value="system" aria-pressed="true">System</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="jn-stack" aria-labelledby="password-title">
+      <h2 id="password-title">Password</h2>
+      <form id="password-form" class="jn-stack" method="post" novalidate="">
+        <div class="jn-field jn-password">
+          <label class="jn-field__label" for="current-password">Current password</label>
+          <div class="jn-field__group">
+            <input type="password" id="current-password" name="current-password" class="jn-field__control jn-password__input" autocomplete="current-password" spellcheck="false" autocapitalize="none">
+            <button type="button" class="jn-field__action jn-password__toggle" aria-controls="current-password" aria-label="Show password"><span>Show</span><span aria-hidden="true">Hide</span></button>
+          </div>
+          <span class="jn-sr" role="status"></span>
+        </div>
+        <div class="jn-field jn-password">
+          <label class="jn-field__label" for="new-password">New password</label>
+          <div class="jn-field__group">
+            <input type="password" id="new-password" name="new-password" class="jn-field__control jn-password__input" autocomplete="new-password" spellcheck="false" autocapitalize="none" aria-describedby="new-password-hint">
+            <button type="button" class="jn-field__action jn-password__toggle" aria-controls="new-password" aria-label="Show password"><span>Show</span><span aria-hidden="true">Hide</span></button>
+          </div>
+          <span class="jn-sr" role="status"></span>
+          <p class="jn-field__hint" id="new-password-hint">At least 12 characters</p>
+        </div>
+        <div class="jn-cluster">
+          <button type="submit" class="jn-button jn-button--secondary"><span class="jn-button__label">Change password</span></button>
+        </div>
+        <p id="password-status" class="jn-message jn-message--info" role="status"></p>
+      </form>
+    </section>
+
+    <section class="jn-stack" aria-labelledby="delete-title">
+      <h2 id="delete-title">Delete account</h2>
+      <p>This permanently deletes your account and its data. It can't be undone.</p>
+      <div class="jn-cluster">
+        <button type="button" id="delete-account" class="jn-button jn-button--danger jn-hold" data-state="idle" data-duration="1500" style="--jn-hold-duration: 1500ms;"><span class="jn-hold__fill" aria-hidden="true"></span><span class="jn-button__label"><span class="jn-hold__ask">Confirm: </span>Delete account</span><span class="jn-sr">Press and hold to confirm, or press twice.</span></button>
+      </div>
+      <p id="delete-status" class="jn-message jn-message--info" role="status"></p>
+    </section>
+  </main>
+
+  <!-- A classic script, so the forms never submit natively once the page has loaded.
+       There is no server yet: profile and notifications are kept in this browser only.
+       Replace the marked places with calls to your backend. -->
+  
+
+
+<div class="jn-sr" role="status" data-announcer=""></div></body></html>

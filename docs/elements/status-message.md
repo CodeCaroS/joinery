@@ -14,6 +14,10 @@ Results of an action on this page ("Saved 3 videos"), and errors that need actio
 
 A field's own error (TextField error), a confirmation the user may miss without harm away from the action (Toast), or progress (ProgressLine).
 
+## Or something else
+
+- [Telling people what happened](choose-a-message.md): compared with Toast, UndoToast, ErrorSummary, TextField, EmptyState
+
 ## Examples
 
 Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.

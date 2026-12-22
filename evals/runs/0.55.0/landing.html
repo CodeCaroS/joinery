@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en" data-theme="pencil">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Margin: notes you can find again</title>
+  <meta name="description" content="Margin is a note-taking app. Write it down, then find it by any word you remember.">
+  <link rel="stylesheet" href="joinery/css/joinery.css">
+  <script type="module" src="joinery/behaviors/auto.js"></script>
+  <style>
+    /* Page art direction only: layout and display type on lp- classes, values from joinery tokens. */
+    body { margin: 0; }
+    .lp-page { padding-block: var(--jn-space-6); gap: calc(var(--jn-space-6) * 2); }
+    .lp-hero { display: grid; gap: var(--jn-space-6); align-items: center; }
+    @media (width >= 840px) { .lp-hero { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .lp-title {
+      margin: 0;
+      font-size: clamp(calc(var(--jn-text-xl) * 1.5), 7vw, calc(var(--jn-text-xl) * 2.5));
+      font-weight: var(--jn-weight-heavy);
+      line-height: var(--jn-leading-tight);
+    }
+    .lp-lead { margin: 0; font-size: var(--jn-text-l); color: var(--jn-color-quiet); }
+    .lp-demo {
+      padding: var(--jn-space-4);
+      border: 1px solid var(--jn-color-edge);
+      border-radius: var(--jn-radius-l);
+      background: var(--jn-color-raised);
+      box-shadow: var(--jn-shadow-raised);
+    }
+    .lp-notes { min-block-size: 18rem; }
+    .lp-note { padding-block-start: var(--jn-space-3); border-block-start: 1px solid var(--jn-color-line); }
+    .lp-note > * { margin: 0; }
+    .lp-note h3 { font-size: var(--jn-text-m); }
+    .lp-meta { font-size: var(--jn-text-s); color: var(--jn-color-quiet); }
+    .lp-heading { margin: 0; font-size: var(--jn-text-xl); }
+    section, h2 { scroll-margin-block-start: var(--jn-space-4); }
+  </style>
+</head>
+<body class="jn-root">
+  <header class="jn-appbar jn-container">
+    <a class="jn-skip" href="#main">Skip to content</a>
+    <a class="jn-appbar__home" href="./"><span class="jn-appbar__title">Margin</span></a>
+    <nav class="jn-appbar__nav" aria-label="Main">
+      <ul class="jn-appbar__list">
+        <li><a class="jn-appbar__item" href="#features">Features</a></li>
+        <li><a class="jn-appbar__item" href="#prices">Prices</a></li>
+        <li><a class="jn-appbar__item" href="#questions">Questions</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="jn-container jn-stack lp-page">
+    <section class="lp-hero" aria-labelledby="hero-title">
+      <div class="jn-stack jn-gap-4">
+        <h1 id="hero-title" class="lp-title">Write it down. Find it by any word</h1>
+        <p class="lp-lead jn-prose">Margin keeps your notes in one place. No folders to plan first: type a word you remember and the note is there.</p>
+        <div class="jn-cluster">
+          <a class="jn-button jn-button--primary" href="/signup"><span class="jn-button__label">Start writing for free</span></a>
+        </div>
+      </div>
+
+      <div class="lp-demo jn-stack" role="group" aria-label="Try the search on sample notes">
+        <div class="jn-field">
+          <label class="jn-field__label" for="search">Try it: search these notes</label>
+          <input class="jn-field__control" id="search" type="search" value="lemon" autocomplete="off" aria-describedby="count">
+          <p class="jn-field__hint" id="count" role="status"></p>
+        </div>
+        <ul class="jn-stack lp-notes" id="notes" role="list">
+          <li class="lp-note jn-stack jn-gap-1">
+            <h3>Dinner on Friday</h3>
+            <p>Roast chicken with lemon and thyme. Ask Sam to bring bread.</p>
+            <p class="lp-meta">Today</p>
+          </li>
+          <li class="lp-note jn-stack jn-gap-1">
+            <h3>Balcony plants</h3>
+            <p>The lemon tree wants more sun. Move it next to the door.</p>
+            <p class="lp-meta">Yesterday</p>
+          </li>
+          <li class="lp-note jn-stack jn-gap-1">
+            <h3>Talk outline</h3>
+            <p>Open with the story about the lost notebook, then three examples.</p>
+            <p class="lp-meta">Last week</p>
+          </li>
+          <li class="lp-note jn-stack jn-gap-1">
+            <h3>Books to borrow</h3>
+            <p>The one about maps, and the essays Robin mentioned at lunch.</p>
+            <p class="lp-meta">Last month</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="features" class="jn-stack jn-gap-4" aria-labelledby="features-title">
+      <h2 id="features-title" class="lp-heading">What you can do</h2>
+      <ul class="jn-grid jn-gap-5" role="list">
+        <li class="jn-stack jn-gap-1">
+          <h3>Start typing at once</h3>
+          <p>A new note opens ready to write. A title can wait, or never come.</p>
+        </li>
+        <li class="jn-stack jn-gap-1">
+          <h3>Search every word</h3>
+          <p>Results narrow as you type, with the matching words highlighted.</p>
+        </li>
+        <li class="jn-stack jn-gap-1">
+          <h3>Keep writing offline</h3>
+          <p>Notes save on your device and sync when you are back online.</p>
+        </li>
+        <li class="jn-stack jn-gap-1">
+          <h3>Take your notes with you</h3>
+          <p>Export everything as plain Markdown files whenever you like.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="prices" class="jn-stack" aria-labelledby="prices-title">
+      <h2 id="prices-title" class="lp-heading">Prices</h2>
+      <div class="jn-table" role="region" aria-labelledby="prices-caption" tabindex="0">
+        <table class="jn-table__table">
+          <caption class="jn-table__caption" id="prices-caption">Plans per month</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="jn-table__head">Plan</th>
+              <th scope="col" class="jn-table__head jn-table__head--numeric">Price (€)</th>
+              <th scope="col" class="jn-table__head jn-table__head--numeric">Devices</th>
+              <th scope="col" class="jn-table__head">Version history</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="jn-table__cell jn-table__cell--row">Free</th>
+              <td class="jn-table__cell jn-table__cell--numeric">0</td>
+              <td class="jn-table__cell jn-table__cell--numeric">2</td>
+              <td class="jn-table__cell">7 days</td>
+            </tr>
+            <tr>
+              <th scope="row" class="jn-table__cell jn-table__cell--row">Plus</th>
+              <td class="jn-table__cell jn-table__cell--numeric">4</td>
+              <td class="jn-table__cell jn-table__cell--numeric">10</td>
+              <td class="jn-table__cell">1 year</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="questions" class="jn-stack" aria-labelledby="questions-title">
+      <h2 id="questions-title" class="lp-heading">Questions</h2>
+      <div>
+        <details class="jn-disclosure">
+          <summary class="jn-disclosure__summary">Can I bring notes from another app?</summary>
+          <div class="jn-disclosure__body">Yes. Import Markdown or plain text files.</div>
+        </details>
+        <details class="jn-disclosure">
+          <summary class="jn-disclosure__summary">What happens if I stop paying for Plus?</summary>
+          <div class="jn-disclosure__body">Your notes stay. You go back to the limits of the Free plan.</div>
+        </details>
+        <details class="jn-disclosure">
+          <summary class="jn-disclosure__summary">Does it work without an internet connection?</summary>
+          <div class="jn-disclosure__body">Yes. You can read, write and search offline.</div>
+        </details>
+      </div>
+    </section>
+
+    <section class="jn-stack" aria-labelledby="start-title">
+      <h2 id="start-title" class="lp-heading">Put your next thought somewhere safe</h2>
+      <p>The Free plan is enough to see whether Margin suits you.</p>
+      <div class="jn-cluster">
+        <a class="jn-button jn-button--primary" href="/signup"><span class="jn-button__label">Start writing for free</span></a>
+      </div>
+    </section>
+
+    <footer class="jn-cluster jn-gap-4">
+      <a href="/contact">Contact</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { highlightMatches } from "./joinery/behaviors/highlight-matches.js";
+
+    const input = document.getElementById("search");
+    const list = document.getElementById("notes");
+    const count = document.getElementById("count");
+    let marks;
+
+    function search() {
+      const query = input.value.trim().toLowerCase();
+      let shown = 0;
+      for (const note of list.children) {
+        const text = note.querySelector("h3").textContent + " " + note.querySelector("p").textContent;
+        note.hidden = !text.toLowerCase().includes(query);
+        if (!note.hidden) shown++;
+      }
+      marks?.clear();
+      marks = highlightMatches(list, query);
+      count.textContent = shown === 0 ? "No notes found. Try “lemon” or “maps”"
+        : shown === 1 ? "1 note" : `${shown} notes`;
+    }
+
+    input.addEventListener("input", search);
+    search();
+  </script>
+</body>
+</html>

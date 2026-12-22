@@ -14,6 +14,10 @@ A long page where people need only a few of many sections: FAQs, product details
 
 Content most people read nearly all of, two or three short sections (show them), or steps in order (Stepper).
 
+## Or something else
+
+- [A long page in parts](choose-parts-of-a-page.md): compared with Tabs, Disclosure, Stepper, SplitPanels
+
 ## Examples
 
 Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.

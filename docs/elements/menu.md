@@ -14,6 +14,10 @@ A few actions on one thing that don't need room on the screen all the time: rena
 
 Picking a value that stays shown (Select), searching and running many commands (CommandMenu), site navigation (AppBar, NavRail), or the only way to reach an action (a context menu is hidden).
 
+## Or something else
+
+- [A list behind a button](choose-behind-a-button.md): compared with Select, Combobox, CommandMenu, Popover
+
 ## Examples
 
 Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
@@ -120,7 +124,7 @@ No person has checked this component with a screen reader yet. The automated che
 - A button with aria-haspopup=menu opens a role=menu of menuitems; Enter, Space and ArrowDown focus the first item, ArrowUp the last, Escape gives focus back to the button. ([apg-menu-button](#source-apg-menu-button), [apg-menu](#source-apg-menu))
 - Inside the menu, arrow keys wrap, Home and End jump, a printable character moves to the next item starting with it; groups use role=group and separators role=separator. ([apg-menu](#source-apg-menu))
 - Show unavailable items greyed instead of removing them, so the list keeps its shape. ([nng-dropdowns](#source-nng-dropdowns))
-- A context menu is hidden: every action in it must also be reachable another way. ([nng-contextual-menus](#source-nng-contextual-menus))
+- A context menu is hidden, and hidden actions are found less often: every action in it is also reachable another way, and the ones people need often are visible. ([nng-contextual-menus](#source-nng-contextual-menus))
 - Show the shortcut next to the item it triggers, written for the platform. ([primer-keybinding-hint](#source-primer-keybinding-hint), [dynatrace-shortcuts](#source-dynatrace-shortcuts))
 - Built on the native popover: light dismiss, the top layer and focus return come from the browser. ([mdn-popover-api](#source-mdn-popover-api))
 

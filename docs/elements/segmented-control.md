@@ -14,6 +14,11 @@ Switching a view or a setting that applies at once: theme, list or grid, day or 
 
 More than five options (use a select), or choices inside a form that is submitted later (use radio buttons).
 
+## Or something else
+
+- [A number](choose-a-number.md): compared with NumberField, RangeSlider, TextField
+- [One answer out of several](choose-one-of-several.md): compared with RadioGroup, Select, Combobox, Tabs
+
 ## Examples
 
 Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.

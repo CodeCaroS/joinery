@@ -14,6 +14,11 @@ One answer out of two to about five options that all stay visible, in a form tha
 
 More than about five options: Select. Switching a view or a setting that applies at once: SegmentedControl. Several answers at once: one Checkbox each.
 
+## Or something else
+
+- [One answer out of several](choose-one-of-several.md): compared with SegmentedControl, Select, Combobox, Tabs
+- [Yes or no](choose-yes-or-no.md): compared with ToggleSwitch, Checkbox
+
 ## Examples
 
 Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.

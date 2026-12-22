@@ -14,6 +14,10 @@ Many destinations, or areas used rarely, that need not be visible all the time.
 
 The two or three most important destinations: they belong in a NavRail or BottomBar, visible. A drawer that stays open beside the content is a layout column with a NavRail, not this.
 
+## Or something else
+
+- [Something on top of the page](choose-a-layer.md): compared with Popover, Dialog, ConfirmDialog, BottomSheet, Tooltip
+
 ## Examples
 
 Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.

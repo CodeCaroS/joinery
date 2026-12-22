@@ -14,6 +14,10 @@ Collections people scan by picture: videos, documents, products. Several in a jn
 
 Lists people read or compare line by line (ListRow or a table), a single item on its own page, or content that needs a box to stand out (it doesn't: space does that).
 
+## Or something else
+
+- [A collection of things](choose-a-collection.md): compared with ImageGrid, Table, ListGroup, Carousel
+
 ## Examples
 
 Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.
@@ -38,6 +42,16 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 <article class="jn-card jn-card--portrait" aria-labelledby="v43-title"><div class="jn-card__media"><span class="jn-card__empty">No preview</span></div><h3 class="jn-card__title" id="v43-title"><a class="jn-card__link" href="/result/43">Five shortcuts for faster Git</a></h3><p class="jn-card__meta">@thehypekevin</p></article>
 ```
 
+### Without a page of its own
+
+```json
+{"props":{"id":"p7","title":"Black sand beach","meta":"Iceland, yesterday","ratio":"square","emptyText":"Loading"}}
+```
+
+```html
+<article class="jn-card jn-card--square" aria-labelledby="p7-title"><div class="jn-card__media"><span class="jn-card__empty">Loading</span></div><h3 class="jn-card__title" id="p7-title">Black sand beach</h3><p class="jn-card__meta">Iceland, yesterday</p></article>
+```
+
 ## Import
 
 | Framework | Import |
@@ -56,7 +70,7 @@ Source files: [react](../../packages/react/src/Card.jsx), [vue](../../packages/v
 |---|---|---|---|
 | id | `string` |  | Required; the title id is derived from it. |
 | title | `string` |  | The item's name, the link text. |
-| href | `string` |  | Where the card goes; passes safeHref. |
+| href | `string` |  | Where the card goes; passes safeHref. Without it the title is plain text, for an item with no page of its own. |
 | image | `{ src, alt? }` |  | The picture; without it emptyText shows. |
 | duration | `string` |  | "1:25", shown on the picture. |
 | durationLabel | `string` | `"Duration"` | Read before the duration. |
@@ -92,7 +106,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 ## Accessibility
 
-- One link per card, named by the title: screen readers don't hear the whole card read as a link.
+- One link per card, named by the title: screen readers don't hear the whole card read as a link. An item without a page has no link.
 - The focus ring goes around the whole card, the area the link covers.
 - Body and actions sit above the link layer, so text stays selectable and buttons work.
 
@@ -141,6 +155,14 @@ Feature: Card
   Scenario: The card's one link is reached with Tab
     When I press Tab
     Then the link "Why CSS has no parent selector" is focused
+
+  Scenario: An item without a page has no link
+    Given the Card with:
+      """
+      { "props": { "id": "p7", "title": "Black sand beach", "meta": "Iceland, yesterday" } }
+      """
+    Then the card has 0 links
+    And there is a heading named "Black sand beach"
 ```
 
 ## Relations
@@ -166,7 +188,7 @@ Feature: Card
 | `.jn-card__empty` | "No preview" when there is no picture: a plain word, no pattern. |
 | `.jn-card__duration` | Duration on the picture, with a hidden "Duration" before it. |
 | `.jn-card__title` | The heading (level, default 3). |
-| `.jn-card__link` | The only link; its ::after covers the card so the picture opens it too. |
+| `.jn-card__link` | The only link; its ::after covers the card so the picture opens it too. Left out when the item has no page: the title is then plain text. |
 | `.jn-card__meta` | One quiet line: channel, date, size. |
 | `.jn-card__body` | Optional content above the link layer, selectable. |
 | `.jn-card__actions` | A few small Buttons or a CopyButton, above the link layer. |

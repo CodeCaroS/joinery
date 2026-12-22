@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Margin: notes you can find again</title>
+  <meta name="description" content="Margin is a note taking app for writing a thought down fast and finding it again by any word in it">
+  <link rel="stylesheet" href="joinery/css/joinery.css">
+  <style>
+    /* Art direction for this page only. It styles the page's own lp- wrappers, never joinery components. */
+    html { scroll-behavior: smooth; }
+    .lp-section { padding-block: calc(var(--jn-space-6) * 2); scroll-margin-block-start: var(--jn-space-4); }
+    .lp-hero { display: grid; gap: calc(var(--jn-space-6) * 1.5); align-items: center; }
+    .lp-title {
+      margin: 0; font-size: clamp(calc(var(--jn-text-xl) * 1.6), 9vw, calc(var(--jn-text-xl) * 3.2));
+      font-weight: var(--jn-weight-heavy); line-height: var(--jn-leading-tight);
+    }
+    .lp-lead { margin: 0; font-size: var(--jn-text-l); line-height: var(--jn-leading-heading); max-inline-size: 30ch; color: var(--jn-color-quiet); }
+    .lp-heading { margin: 0; font-size: calc(var(--jn-text-xl) * 1.4); font-weight: var(--jn-weight-heavy); line-height: var(--jn-leading-tight); }
+    .lp-subheading { margin: 0; font-size: var(--jn-text-l); }
+
+    /* The desk: three loose sheets */
+    .lp-desk { display: grid; padding: var(--jn-space-4) var(--jn-space-3); }
+    .lp-sheet {
+      grid-area: 1 / 1; inline-size: min(100%, 20rem); margin: 0; padding: var(--jn-space-4);
+      background: var(--jn-color-raised) padding-box; border: 1px solid var(--jn-color-edge);
+      border-radius: var(--jn-radius-l); box-shadow: var(--jn-shadow-raised);
+    }
+    .lp-sheet p { margin: 0; padding-block: var(--jn-space-2); border-block-end: 1px solid var(--jn-color-line); }
+    .lp-sheet p:first-child { font-weight: var(--jn-weight-heavy); font-size: var(--jn-text-l); }
+    .lp-sheet--a { justify-self: start; align-self: start; rotate: -6deg; }
+    .lp-sheet--b { justify-self: end; align-self: start; rotate: 5deg; margin-block-start: calc(var(--jn-space-6) * 3); }
+    .lp-sheet--c { justify-self: center; align-self: start; rotate: -1deg; margin-block-start: calc(var(--jn-space-6) * 6); }
+
+    /* The closing band takes the opposite color scheme, so every token inside flips with it */
+    .lp-flip { color-scheme: dark; background: var(--jn-color-paper); color: var(--jn-color-ink); }
+    @media (prefers-color-scheme: dark) { .lp-flip { color-scheme: light; } }
+
+    @media (width >= 840px) { .lp-hero { grid-template-columns: 6fr 5fr; } }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .lp-sheet { animation: lp-drop var(--jn-motion-slow) var(--jn-motion-ease) backwards; }
+      .lp-sheet--b { animation-delay: var(--jn-motion-fast); }
+      .lp-sheet--c { animation-delay: calc(var(--jn-motion-fast) * 2); }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @keyframes lp-drop { from { opacity: 0; translate: 0 calc(var(--jn-space-6) * -1); } }
+  </style>
+</head>
+<body class="jn-root">
+  <div class="jn-container">
+    <header class="jn-appbar">
+      <a class="jn-skip" href="#main">Skip to content</a>
+      <a class="jn-appbar__home" href="#main"><span class="jn-appbar__title">Margin</span></a>
+      <nav class="jn-appbar__nav" aria-label="Main">
+        <ul class="jn-appbar__list">
+          <li><a class="jn-appbar__item" href="#features">Features</a></li>
+          <li><a class="jn-appbar__item" href="#questions">Questions</a></li>
+        </ul>
+      </nav>
+      <div class="jn-appbar__end">
+        <a class="jn-button jn-button--secondary" href="#try">Try it</a>
+      </div>
+    </header>
+  </div>
+
+  <main id="main" tabindex="-1">
+    <section class="jn-container lp-section lp-hero" aria-labelledby="hero-title">
+      <div class="jn-stack jn-gap-5">
+        <h1 class="lp-title" id="hero-title">Write it down<br><mark class="jn-mark">Find it again</mark></h1>
+        <p class="lp-lead">Margin is a note taking app for the thought you have now and need next week</p>
+        <div class="jn-cluster jn-gap-3">
+          <a class="jn-button" href="#try">Write your first note</a>
+          <span>Right here, no account</span>
+        </div>
+      </div>
+
+      <div class="lp-desk" aria-label="Example notes" role="group">
+        <div class="lp-sheet lp-sheet--a">
+          <p>Saturday</p>
+          <p>Lemons, rye bread, coffee</p>
+          <p>Return the library books</p>
+        </div>
+        <div class="lp-sheet lp-sheet--b">
+          <p>Talk idea</p>
+          <p>Start with the mistake, not the fix</p>
+          <p>One story, three slides</p>
+        </div>
+        <div class="lp-sheet lp-sheet--c">
+          <p>Call with Sam</p>
+          <p>Ship the small version first</p>
+          <p>Check back on Friday</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="jn-container lp-section jn-stack jn-gap-6" id="try" aria-labelledby="try-title">
+      <div class="jn-stack jn-gap-2">
+        <h2 class="lp-heading" id="try-title">Try it now</h2>
+        <p>Add a note, then search for any word in it. This demo forgets everything when you reload</p>
+      </div>
+      <div class="jn-grid jn-grid--l jn-gap-6">
+        <form class="jn-stack" id="note-form" novalidate>
+          <div class="jn-field">
+            <label class="jn-field__label" for="note">New note</label>
+            <textarea class="jn-field__control" id="note" rows="5"></textarea>
+          </div>
+          <div class="jn-cluster">
+            <button class="jn-button jn-button--secondary" type="submit">Add note</button>
+            <p class="jn-message" role="status"><span class="jn-message__text" id="add-status"></span></p>
+          </div>
+        </form>
+
+        <div class="jn-stack">
+          <div class="jn-field">
+            <label class="jn-field__label" for="search">Search notes</label>
+            <input class="jn-field__control" id="search" type="search" autocomplete="off">
+          </div>
+          <p class="jn-message" role="status"><span class="jn-message__text" id="search-status">3 notes</span></p>
+          <ul class="jn-stack jn-gap-4" id="notes" role="list">
+            <li>Book the train before prices go up</li>
+            <li>Gift idea for Alex: a good bread knife</li>
+            <li>The best title is usually the second one</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="jn-container lp-section jn-stack jn-gap-6" id="features" aria-labelledby="features-title">
+      <h2 class="lp-heading" id="features-title">Less filing, more writing</h2>
+      <div class="jn-grid jn-gap-6">
+        <div class="jn-stack jn-gap-2">
+          <h3 class="lp-subheading">Start typing</h3>
+          <p>A new note is a blank page, with no folder or title to choose first</p>
+        </div>
+        <div class="jn-stack jn-gap-2">
+          <h3 class="lp-subheading">Search every word</h3>
+          <p>Type what you remember and see where it appears in your notes</p>
+        </div>
+        <div class="jn-stack jn-gap-2">
+          <h3 class="lp-subheading">Read in light or dark</h3>
+          <p>The page follows your device, so late notes don't glare</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="jn-container jn-container--narrow lp-section jn-stack jn-gap-5" id="questions" aria-labelledby="questions-title">
+      <h2 class="lp-heading" id="questions-title">Questions</h2>
+      <div>
+        <details class="jn-disclosure">
+          <summary class="jn-disclosure__summary">Do I need an account to try it?</summary>
+          <div class="jn-disclosure__body">No. The demo on this page works without one</div>
+        </details>
+        <details class="jn-disclosure">
+          <summary class="jn-disclosure__summary">Are my demo notes saved?</summary>
+          <div class="jn-disclosure__body">No. They stay on this page and are gone when you reload or close it</div>
+        </details>
+        <details class="jn-disclosure">
+          <summary class="jn-disclosure__summary">Do I have to organize my notes?</summary>
+          <div class="jn-disclosure__body">No. Write first, and search when you need something back</div>
+        </details>
+      </div>
+    </section>
+
+    <section class="lp-flip lp-section" aria-labelledby="end-title">
+      <div class="jn-container jn-stack jn-gap-5">
+        <h2 class="lp-title" id="end-title">What's on your mind?</h2>
+        <div class="jn-cluster">
+          <a class="jn-button" href="#try">Write your first note</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="jn-container">
+    <div class="jn-cluster jn-gap-4">
+      <p>© 2026 Margin</p>
+      <!-- Replace these with your real contact and legal pages -->
+      <a href="#">Contact</a>
+      <a href="#">Privacy</a>
+      <a href="#">Legal notice</a>
+    </div>
+  </footer>
+
+  <script type="module" src="joinery/behaviors/auto.js"></script>
+  <script type="module">
+    import { highlightMatches } from "./joinery/behaviors/highlight-matches.js";
+
+    const form = document.getElementById("note-form");
+    const note = document.getElementById("note");
+    const search = document.getElementById("search");
+    const list = document.getElementById("notes");
+    const addStatus = document.getElementById("add-status");
+    const searchStatus = document.getElementById("search-status");
+    let marks;
+
+    function filter() {
+      const query = search.value.trim();
+      const items = [...list.children];
+      marks?.clear();
+      for (const item of items) item.hidden = !item.textContent.toLowerCase().includes(query.toLowerCase());
+      marks = highlightMatches(list, query);
+      const shown = items.filter(item => !item.hidden).length;
+      searchStatus.textContent = !query ? `${items.length} notes`
+        : shown ? `${shown} of ${items.length} notes match`
+        : `No note contains “${query}”`;
+    }
+
+    search.addEventListener("input", filter);
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const text = note.value.trim();
+      if (!text) {
+        addStatus.textContent = "Write something first";
+        note.focus();
+        return;
+      }
+      const item = document.createElement("li");
+      item.textContent = text;
+      list.prepend(item);
+      note.value = "";
+      search.value = "";
+      filter();
+      addStatus.textContent = "Note added";
+    });
+  </script>
+</body>
+</html>

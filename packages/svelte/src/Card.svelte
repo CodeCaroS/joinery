@@ -12,7 +12,7 @@
     {#if image}<img class="jn-card__image" src={image.src} alt={image.alt ?? ""} loading="lazy" decoding="async" />{:else}<span class="jn-card__empty">{emptyText}</span>{/if}
     {#if duration}<span class="jn-card__duration"><span class="jn-sr">{`${durationLabel} `}</span>{duration}</span>{/if}
   </div>
-  <svelte:element this={`h${level}`} class="jn-card__title" id="{id}-title"><a class="jn-card__link" href={safeHref(href)}>{title}</a></svelte:element>
+  <svelte:element this={`h${level}`} class="jn-card__title" id="{id}-title">{#if href}<a class="jn-card__link" href={safeHref(href)}>{title}</a>{:else}{title}{/if}</svelte:element>
   {#if meta}<p class="jn-card__meta">{meta}</p>{/if}
   {#if children}<div class="jn-card__body">{@render children()}</div>{/if}
   {#if actions}<div class="jn-card__actions">{@render actions()}</div>{/if}

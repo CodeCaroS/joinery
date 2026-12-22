@@ -8,11 +8,16 @@ A button and a non-modal layer on the native Popover API. The page stays usable;
 
 ## When to use
 
-Menus, a few options, hints and small forms, when the rest of the page should stay usable.
+A few options, hints and small forms, when the rest of the page should stay usable.
 
 ## When not to use
 
 A decision the user must make before going on (ConfirmDialog or Dialog), long content, or a hint on hover and focus (Tooltip).
+
+## Or something else
+
+- [Something on top of the page](choose-a-layer.md): compared with Dialog, ConfirmDialog, BottomSheet, Drawer, Tooltip
+- [A list behind a button](choose-behind-a-button.md): compared with Menu, Select, Combobox, CommandMenu
 
 ## Examples
 

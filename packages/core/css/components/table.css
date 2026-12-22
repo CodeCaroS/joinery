@@ -52,6 +52,7 @@
   .jn-table--stack .jn-table__table > caption { display: block; }
   .jn-table--stack .jn-table__table tbody tr { padding-block: var(--jn-space-2); border-bottom: 1px solid var(--jn-color-line); }
   .jn-table--stack .jn-table__cell { display: grid; grid-template-columns: minmax(6rem, 40%) 1fr; gap: var(--jn-space-2); padding: var(--jn-space-1) 0; border: 0; white-space: normal; overflow-wrap: anywhere; text-align: start; }
+  .jn-table--stack .jn-table__cell > :is(span, a, button) { justify-self: start; } /* a tag or a button keeps its width; a progress line or a field takes the column */
   .jn-table--stack .jn-table__cell--row { display: block; font-size: var(--jn-text-m); }
   .jn-table--stack .jn-table__cell[data-label]::before { content: attr(data-label) / ""; font-size: var(--jn-text-s); color: var(--jn-color-quiet); }
 }

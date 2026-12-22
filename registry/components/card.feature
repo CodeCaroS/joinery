@@ -25,3 +25,11 @@ Feature: Card
   Scenario: The card's one link is reached with Tab
     When I press Tab
     Then the link "Why CSS has no parent selector" is focused
+
+  Scenario: An item without a page has no link
+    Given the Card with:
+      """
+      { "props": { "id": "p7", "title": "Black sand beach", "meta": "Iceland, yesterday" } }
+      """
+    Then the card has 0 links
+    And there is a heading named "Black sand beach"

@@ -14,6 +14,10 @@ A list and its details, or source and preview, where people want to choose how m
 
 Phones and narrow containers (the panes stack anyway), or a fixed layout nobody needs to change (use a grid). Not in a box lower than 72px (112px on touch): the line and its two arrows need that much.
 
+## Or something else
+
+- [A long page in parts](choose-parts-of-a-page.md): compared with Tabs, Accordion, Disclosure, Stepper
+
 ## Examples
 
 Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Larder – What to cook</title>
+  <link rel="stylesheet" href="joinery/css/joinery.css">
+  <style>
+    /* Page shell only: joinery has no primitive for a rail beside the content. */
+    body { display: flex; flex-direction: column; min-height: 100svh; }
+    .app { display: flex; flex: 1; align-items: flex-start; }
+    .app > .jn-rail { position: sticky; top: 0; flex: none; }
+    .app > main { flex: 1; min-width: 0; padding-block: var(--jn-space-4) var(--jn-space-6); }
+  </style>
+  <script type="module" src="joinery/behaviors/auto.js"></script>
+</head>
+<body class="jn-root">
+
+  <!-- Icon shapes: Solar by 480 Design, CC BY 4.0 -->
+  <svg hidden xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-home" viewBox="0 0 24 24"><path vector-effect="non-scaling-stroke" d="M7.884 3.867l-2 1.241C3.987 6.286 3.038 6.874 2.519 7.823 2 8.771 2 9.915 2 12.204v1.521c0 3.901 0 5.851 1.172 7.063C4.343 22 6.229 22 10 22h4c3.771 0 5.657 0 6.828-1.212C22 19.576 22 17.626 22 13.725v-1.521c0-2.289 0-3.433-.519-4.381-.519-.949-1.468-1.537-3.365-2.715l-2-1.241C14.111 2.622 13.108 2 12 2s-2.111.622-4.116 1.867Z"/><path vector-effect="non-scaling-stroke" d="M12 15v3"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path vector-effect="non-scaling-stroke" d="M10 21.75h4c3.771 0 5.657 0 6.828-1.172C22 19.407 22 17.521 22 13.75v-2c0-3.771 0-5.657-1.172-6.828C19.657 3.75 17.771 3.75 14 3.75h-4c-3.771 0-5.657 0-6.828 1.172C2 6.093 2 7.979 2 11.75v2c0 3.771 0 5.657 1.172 6.828C4.343 21.75 6.229 21.75 10 21.75Z"/><path vector-effect="non-scaling-stroke" d="M2.035 8.75h19.93M7 3.785V2.25M17 3.785V2.25"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path vector-effect="non-scaling-stroke" d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0Z"/><path vector-effect="non-scaling-stroke" d="M8.5 12.5l2 2 5-5"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path vector-effect="non-scaling-stroke" d="M8.962 18.911C6.019 16.591 2 14 2 9.137S7.5.825 12 5.501C16.5.825 22 4.274 22 9.137S17.981 16.591 15.038 18.911C14 19.729 13 20.5 12 20.5s-2-.771-3.038-1.589Z"/></symbol>
+  </svg>
+
+  <div class="jn-container">
+    <header class="jn-appbar">
+      <a class="jn-skip" href="#main">Skip to content</a>
+      <a class="jn-appbar__home" href="index.html"><span class="jn-appbar__title">Larder</span></a>
+    </header>
+  </div>
+
+  <div class="app">
+    <nav class="jn-rail jn-wide-only" aria-label="Main">
+      <ul class="jn-rail__list">
+        <li><a class="jn-rail__item" href="index.html" aria-current="page"><span class="jn-rail__icon" aria-hidden="true"><svg class="jn-icon" focusable="false"><use href="#i-home"/></svg></span><span class="jn-rail__label">Home</span></a></li>
+        <li><a class="jn-rail__item" href="plan.html"><span class="jn-rail__icon" aria-hidden="true"><svg class="jn-icon" focusable="false"><use href="#i-calendar"/></svg></span><span class="jn-rail__label">Meal plan</span></a></li>
+        <li><a class="jn-rail__item" href="shopping.html"><span class="jn-rail__icon" aria-hidden="true"><svg class="jn-icon" focusable="false"><use href="#i-list"/></svg></span><span class="jn-rail__label">Shopping</span></a></li>
+        <li><a class="jn-rail__item" href="saved.html"><span class="jn-rail__icon" aria-hidden="true"><svg class="jn-icon" focusable="false"><use href="#i-heart"/></svg></span><span class="jn-rail__label">Saved</span></a></li>
+      </ul>
+    </nav>
+
+    <main id="main" tabindex="-1">
+      <div class="jn-container jn-stack jn-gap-6">
+
+        <section class="jn-stack" aria-labelledby="page-title">
+          <h1 id="page-title">What to cook tonight</h1>
+          <article class="jn-card">
+            <div class="jn-card__media"><span class="jn-card__empty">No photo yet</span></div>
+            <h2 class="jn-card__title">Lemon chickpea orzo</h2>
+            <p class="jn-card__meta">25 min · 2 servings · Vegetarian</p>
+            <div class="jn-card__actions">
+              <button type="button" class="jn-button jn-button--primary" id="show-ingredients" aria-haspopup="dialog"><span class="jn-button__label">View ingredients</span></button>
+            </div>
+          </article>
+        </section>
+
+        <section class="jn-stack" aria-labelledby="all-title">
+          <h2 id="all-title">All recipes</h2>
+
+          <div class="jn-field" role="search">
+            <label class="jn-field__label" for="search">Search recipes</label>
+            <div class="jn-field__group">
+              <input class="jn-field__control" id="search" type="search" autocomplete="off" enterkeyhint="search">
+              <button type="button" class="jn-field__clear" aria-label="Clear search" hidden><span class="jn-glyph jn-glyph--clear" aria-hidden="true"></span></button>
+            </div>
+          </div>
+
+          <div class="jn-chips" role="group" aria-labelledby="filter-label">
+            <span class="jn-chips__label" id="filter-label">Filter</span>
+            <ul class="jn-chips__list">
+              <li><button type="button" class="jn-chip" aria-pressed="false" data-value="quick"><span class="jn-chip__label">Under 30 min</span></button></li>
+              <li><button type="button" class="jn-chip" aria-pressed="false" data-value="vegetarian"><span class="jn-chip__label">Vegetarian</span></button></li>
+              <li><button type="button" class="jn-chip" aria-pressed="false" data-value="dinner"><span class="jn-chip__label">Dinner</span></button></li>
+              <li><button type="button" class="jn-chip" aria-pressed="false" data-value="baking"><span class="jn-chip__label">Baking</span></button></li>
+            </ul>
+          </div>
+
+          <p class="jn-card__meta" id="count" role="status">6 recipes</p>
+
+          <ul class="jn-card-grid" id="recipes">
+            <li data-tags="quick vegetarian dinner">
+              <article class="jn-card">
+                <div class="jn-card__media"><span class="jn-card__empty">No photo yet</span></div>
+                <h3 class="jn-card__title"><a class="jn-card__link" href="recipe-tomato-eggs.html">Tomato and egg skillet</a></h3>
+                <p class="jn-card__meta">20 min · 2 servings</p>
+              </article>
+            </li>
+            <li data-tags="dinner">
+              <article class="jn-card">
+                <div class="jn-card__media"><span class="jn-card__empty">No photo yet</span></div>
+                <h3 class="jn-card__title"><a class="jn-card__link" href="recipe-chicken-traybake.html">Paprika chicken traybake</a></h3>
+                <p class="jn-card__meta">50 min · 4 servings</p>
+              </article>
+            </li>
+            <li data-tags="quick dinner">
+              <article class="jn-card">
+                <div class="jn-card__media"><span class="jn-card__empty">No photo yet</span></div>
+                <h3 class="jn-card__title"><a class="jn-card__link" href="recipe-salmon-rice.html">Ginger salmon rice bowl</a></h3>
+                <p class="jn-card__meta">25 min · 2 servings</p>
+              </article>
+            </li>
+            <li data-tags="vegetarian dinner">
+              <article class="jn-card">
+                <div class="jn-card__media"><span class="jn-card__empty">No photo yet</span></div>
+                <h3 class="jn-card__title"><a class="jn-card__link" href="recipe-mushroom-risotto.html">Mushroom risotto</a></h3>
+                <p class="jn-card__meta">45 min · 4 servings</p>
+              </article>
+            </li>
+            <li data-tags="vegetarian baking">
+              <article class="jn-card">
+                <div class="jn-card__media"><span class="jn-card__empty">No photo yet</span></div>
+                <h3 class="jn-card__title"><a class="jn-card__link" href="recipe-banana-bread.html">Banana walnut bread</a></h3>
+                <p class="jn-card__meta">1 hr 10 min · 8 slices</p>
+              </article>
+            </li>
+            <li data-tags="quick vegetarian baking">
+              <article class="jn-card">
+                <div class="jn-card__media"><span class="jn-card__empty">No photo yet</span></div>
+                <h3 class="jn-card__title"><a class="jn-card__link" href="recipe-yogurt-flatbreads.html">Yogurt flatbreads</a></h3>
+                <p class="jn-card__meta">25 min · 6 flatbreads</p>
+              </article>
+            </li>
+          </ul>
+
+          <div class="jn-empty" id="empty" hidden>
+            <p class="jn-empty__title">No recipes found</p>
+            <p class="jn-empty__text">No recipe matches this search and these filters.</p>
+            <div class="jn-empty__actions">
+              <button type="button" class="jn-button jn-button--secondary" id="reset"><span class="jn-button__label">Show all recipes</span></button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <nav class="jn-bar jn-compact-only" aria-label="Main">
+    <ul class="jn-bar__list">
+      <li><a class="jn-bar__item" href="index.html" aria-current="page"><span class="jn-bar__icon" aria-hidden="true"><svg class="jn-icon" focusable="false"><use href="#i-home"/></svg></span><span class="jn-bar__label">Home</span></a></li>
+      <li><a class="jn-bar__item" href="plan.html"><span class="jn-bar__icon" aria-hidden="true"><svg class="jn-icon" focusable="false"><use href="#i-calendar"/></svg></span><span class="jn-bar__label">Meal plan</span></a></li>
+      <li><a class="jn-bar__item" href="shopping.html"><span class="jn-bar__icon" aria-hidden="true"><svg class="jn-icon" focusable="false"><use href="#i-list"/></svg></span><span class="jn-bar__label">Shopping</span></a></li>
+      <li><a class="jn-bar__item" href="saved.html"><span class="jn-bar__icon" aria-hidden="true"><svg class="jn-icon" focusable="false"><use href="#i-heart"/></svg></span><span class="jn-bar__label">Saved</span></a></li>
+    </ul>
+  </nav>
+
+  <dialog class="jn-dialog jn-sheet" id="ingredients" aria-labelledby="ingredients-title">
+    <div class="jn-sheet__bar">
+      <span class="jn-sheet__grabber" aria-hidden="true"></span>
+      <h2 class="jn-dialog__title" id="ingredients-title">Lemon chickpea orzo</h2>
+      <button type="button" class="jn-sheet__close" aria-label="Close"><span class="jn-glyph jn-glyph--close" aria-hidden="true"></span></button>
+    </div>
+    <p class="jn-card__meta">Ingredients for 2 servings</p>
+    <ul>
+      <li>200 g orzo</li>
+      <li>1 can chickpeas (400 g)</li>
+      <li>600 ml vegetable stock</li>
+      <li>1 lemon</li>
+      <li>2 cloves garlic</li>
+      <li>100 g spinach</li>
+      <li>2 tbsp olive oil</li>
+    </ul>
+  </dialog>
+
+  <script type="module">
+    const search = document.getElementById("search");
+    const chips = document.querySelector(".jn-chips");
+    const items = [...document.querySelectorAll("#recipes > li")];
+    const count = document.getElementById("count");
+    const empty = document.getElementById("empty");
+
+    function filter() {
+      const query = search.value.trim().toLowerCase();
+      const tags = [...chips.querySelectorAll('[aria-pressed="true"]')].map(chip => chip.dataset.value);
+      let shown = 0;
+      for (const item of items) {
+        const has = item.dataset.tags.split(" ");
+        const match = item.querySelector(".jn-card__title").textContent.toLowerCase().includes(query)
+          && tags.every(tag => has.includes(tag));
+        item.hidden = !match;
+        if (match) shown++;
+      }
+      count.textContent = shown === 1 ? "1 recipe" : `${shown} recipes`;
+      empty.hidden = shown > 0;
+    }
+
+    search.addEventListener("input", filter);
+    chips.addEventListener("joinery:change", filter);
+
+    document.getElementById("reset").addEventListener("click", () => {
+      search.value = "";
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+      for (const chip of chips.querySelectorAll(".jn-chip")) chip.setAttribute("aria-pressed", "false");
+      filter();
+      search.focus();
+    });
+
+    const sheet = document.getElementById("ingredients");
+    document.getElementById("show-ingredients").addEventListener("click", () => sheet.joinery.set("open", true));
+  </script>
+</body>
+</html>

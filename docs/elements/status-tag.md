@@ -117,6 +117,9 @@ Feature: StatusTag
 | Part | Role |
 |---|---|
 | `.jn-status` | The tag. Running adds a dot before the word that pulses four times, then rests. |
+| `.jn-status--running` | Work is going on: accent border and the dot. |
+| `.jn-status--failed` | It failed or needs attention: error color. |
+| `.jn-status--ok` | It worked: ok color. Every other state (waiting, done, paid) is the plain tag with its word. |
 
 ## Tokens
 

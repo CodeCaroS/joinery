@@ -25,7 +25,7 @@ One page for every width, switched at three window sizes. Heights use the small 
 - A page that draws to the screen edges (viewport-fit=cover in its viewport meta tag; without it the browser insets the page itself and env() is 0) keeps everything fixed to an edge clear of the notch and the home indicator with env(safe-area-inset-*): padding-bottom: calc(var(--jn-space-4) + env(safe-area-inset-bottom)). What scrolls with the page, such as the AppBar, does not add insets: there the page itself pads its body. Names are case-sensitive. ([mdn-env](#source-mdn-env))
 - Scroll areas inside overlays (Dialog, BottomSheet, CommandMenu list) set overscroll-behavior: contain, so scrolling stops at their end instead of moving the page behind. Normal pages keep the platform's bounce. ([mdn-overscroll](#source-mdn-overscroll))
 - Layout uses logical properties (inline-start and inline-end instead of left and right), so a component mirrors when the page runs right to left; parts that point a direction (a fill that grows, a separator, an active edge) get a :dir(rtl) variant where a logical property can't say it. The check catches left, right and their physical properties by name; it cannot see the side order inside shorthands (margin: 0 1rem 0 0, inset: 0 auto auto 0) or a direction in a value (translate, transform-origin, linear-gradient(to right), a box-shadow offset), so those still need review. ([mdn-logical-properties](#source-mdn-logical-properties))
-- Place components with the layout primitives instead of ad-hoc flex or grid CSS: .jn-stack for a vertical rhythm, .jn-cluster for a wrapping row (buttons, chips), .jn-grid for as many columns as fit (each at least 16rem, .jn-grid--s 10rem, .jn-grid--l 22rem), .jn-container for a centered page width of 72rem (.jn-container--narrow 42rem) with side padding. Gaps come from the space scale: .jn-gap-1 to .jn-gap-6. Smaller steps inside a group than between groups. ([every-layout](#source-every-layout), [lead-spacing](#source-lead-spacing))
+- Place components with the layout primitives instead of ad-hoc flex or grid CSS: .jn-stack for a vertical rhythm, .jn-cluster for a wrapping row (buttons, chips), .jn-grid for as many columns as fit (each at least 16rem, .jn-grid--s 10rem, .jn-grid--l 22rem), .jn-container for a centered page width of 72rem (.jn-container--narrow 42rem) with side padding; on <main> it also keeps --jn-space-5 above and below, so a page needs no padding of its own. Gaps come from the space scale: .jn-gap-1 to .jn-gap-6. Smaller steps inside a group than between groups. ([every-layout](#source-every-layout), [lead-spacing](#source-lead-spacing))
 
 ## Relations
 
@@ -39,15 +39,16 @@ One page for every width, switched at three window sizes. Heights use the small 
 |---|---|
 | `--jn-space-3` | `16px` |
 | `--jn-space-2` | `8px` |
+| `--jn-space-5` | `32px` |
 | `--jn-space-1` | `4px` |
 | `--jn-space-4` | `24px` |
-| `--jn-space-5` | `32px` |
 | `--jn-space-6` | `48px` |
 
 Component variables (set by the component, not tokens):
 
 - `--jn-gap`: The gap of a stack, cluster or grid; set by .jn-gap-1 to .jn-gap-6.
 - `--jn-grid-min`: Minimum column width of .jn-grid; set by .jn-grid--s and .jn-grid--l.
+- `--jn-bar-edge`: The AppBar's distance from the sides: --jn-space-3, and 0 inside .jn-container, which has its own.
 
 ## Sources
 

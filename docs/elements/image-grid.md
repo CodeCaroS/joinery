@@ -14,6 +14,10 @@ A set of pictures people scan and compare: photos from a trip, products, the fra
 
 One picture (AspectRatio), pictures whose whole content matters (show them uncropped), or a slideshow (a carousel hides most pictures).
 
+## Or something else
+
+- [A collection of things](choose-a-collection.md): compared with Card, Table, ListGroup, Carousel
+
 ## Examples
 
 Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.

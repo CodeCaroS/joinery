@@ -176,8 +176,21 @@ html:has(.site-tiles) { scroll-padding-block-end: 0; }
 .site-pic .jn-tooltip__bubble { visibility: visible; opacity: 1; scale: none; }
 .site-pic__stage > .jn-skip { position: static; transform: none; translate: none; opacity: 1; clip-path: none; }
 
+/* The options of a choice: picture and "when to pick it" side by side, one below the other on a phone. */
+.site-options { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--jn-space-3); }
+.site-options > li { display: grid; border: 1px solid var(--jn-color-quiet); border-radius: var(--jn-radius-m); overflow: clip; }
+.site-options > li > div:last-child { padding: var(--jn-space-3); align-self: center; }
+.site-options :is(h3, p) { margin: 0; }
+@media (width >= 40rem) {
+  .site-options > li:has(.site-pic) { grid-template-columns: 17rem minmax(0, 1fr); }
+  .site-options .site-pic { block-size: 9rem; border-block-end: 0; border-inline-end: 1px solid var(--jn-color-line); border-radius: 0; }
+}
+
 .site-compare { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: var(--jn-space-4); }
 .site-compare h2 { font-size: var(--jn-text-m); margin: 0; border: 0; padding: 0; }
+.site-play { grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
+.site-play h3 { margin: 0; font-size: var(--jn-text-m); }
+.site-page { display: block; inline-size: 100%; block-size: 34rem; margin-top: var(--jn-space-2); border: 1px solid var(--jn-color-edge); background: var(--jn-color-paper); }
 
 .site-themes { list-style: none; padding: 0; margin: 0; }
 .site-themes > li + li { margin-top: var(--jn-space-5); }

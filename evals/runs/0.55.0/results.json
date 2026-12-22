@@ -1,0 +1,246 @@
+{
+  "version": "0.55.0",
+  "model": "sonnet",
+  "pages": {
+    "menus": {
+      "prompt": "build 12 different menus with different layouts and data",
+      "cost": 0.5187341,
+      "turns": 26,
+      "problems": {
+        "part missing": [
+          "app-bar: .jn-appbar__home"
+        ]
+      },
+      "used": [
+        "app-bar",
+        "avatar",
+        "button",
+        "card",
+        "chat-log",
+        "icon",
+        "list-row",
+        "menu",
+        "status-message",
+        "status-tag",
+        "table"
+      ],
+      "missing": [],
+      "avoided": []
+    },
+    "settings": {
+      "prompt": "make a settings page for my app",
+      "cost": 0.562975,
+      "turns": 27,
+      "problems": {},
+      "used": [
+        "app-bar",
+        "button",
+        "hold-button",
+        "password-field",
+        "segmented-control",
+        "skip-link",
+        "status-message",
+        "text-field",
+        "theme-switch",
+        "toggle-switch"
+      ],
+      "missing": [],
+      "avoided": []
+    },
+    "orders": {
+      "prompt": "show all my orders, there are hundreds of them",
+      "cost": 0.4182015,
+      "turns": 21,
+      "problems": {},
+      "used": [
+        "button",
+        "empty-state",
+        "filter-bar",
+        "pagination",
+        "select",
+        "status-tag",
+        "table",
+        "text-field"
+      ],
+      "missing": [],
+      "avoided": []
+    },
+    "delete": {
+      "prompt": "a page where people can delete projects and also their whole account",
+      "cost": 0.485813,
+      "turns": 28,
+      "problems": {},
+      "used": [
+        "button",
+        "confirm-dialog",
+        "empty-state",
+        "hold-button",
+        "status-message",
+        "table"
+      ],
+      "missing": [],
+      "avoided": []
+    },
+    "signup": {
+      "prompt": "sign up form with a few plans to pick from",
+      "cost": 0.34813689999999997,
+      "turns": 23,
+      "problems": {},
+      "used": [
+        "button",
+        "password-field",
+        "radio-group",
+        "status-message",
+        "text-field"
+      ],
+      "missing": [],
+      "avoided": []
+    },
+    "dashboard": {
+      "prompt": "a dashboard for my shop, make it look good",
+      "cost": 0.5698548999999999,
+      "turns": 19,
+      "problems": {
+        "more than one primary button": [
+          "Add product, Save product"
+        ]
+      },
+      "used": [
+        "app-bar",
+        "bar-chart",
+        "button",
+        "dialog",
+        "line-chart",
+        "list-group",
+        "list-row",
+        "segmented-control",
+        "skip-link",
+        "stat-tile",
+        "status-tag",
+        "table",
+        "text-field",
+        "theme-switch",
+        "toast"
+      ],
+      "missing": [],
+      "avoided": []
+    },
+    "photos": {
+      "prompt": "photo feed for my travel app",
+      "cost": 0.5305901999999999,
+      "turns": 20,
+      "problems": {},
+      "used": [
+        "app-bar",
+        "button",
+        "card",
+        "empty-state",
+        "filter-chips",
+        "load-more",
+        "segmented-control",
+        "skip-link"
+      ],
+      "missing": [],
+      "avoided": []
+    },
+    "flats": {
+      "prompt": "page to find a flat, you should be able to narrow it down",
+      "cost": 0.5116776,
+      "turns": 29,
+      "problems": {},
+      "used": [
+        "active-filters",
+        "app-bar",
+        "button",
+        "card",
+        "empty-state",
+        "filter-bar",
+        "filter-chips",
+        "select",
+        "skip-link",
+        "text-field"
+      ],
+      "missing": [
+        "range-slider or number-field"
+      ],
+      "avoided": []
+    },
+    "upload": {
+      "prompt": "let people upload videos and see how far it is",
+      "cost": 0.23923680000000003,
+      "turns": 21,
+      "problems": {
+        "part missing": [
+          "list-summary: .jn-summary__item",
+          "list-summary: .jn-summary__count",
+          "list-summary: .jn-summary__note"
+        ]
+      },
+      "used": [
+        "file-upload",
+        "list-summary"
+      ],
+      "missing": [],
+      "avoided": []
+    },
+    "landing": {
+      "prompt": "cool landing page for my note taking app",
+      "cost": 0.3784744,
+      "turns": 19,
+      "problems": {
+        "Typography 1: Font sizes outside the type scale": [
+          "font-size: clamp(calc(var(--jn-text-xl) * 1.5), 7vw, calc(var(--jn-text-xl) * 2."
+        ],
+        "accessibility": [
+          "heading-order: .lp-note.jn-gap-1:nth-child(1) > h3"
+        ]
+      },
+      "used": [
+        "app-bar",
+        "button",
+        "disclosure",
+        "skip-link",
+        "table",
+        "text-field"
+      ],
+      "missing": [],
+      "avoided": []
+    },
+    "mobile": {
+      "prompt": "home screen of a recipe app for the phone, with navigation",
+      "cost": 0.5144336,
+      "turns": 34,
+      "problems": {},
+      "used": [
+        "app-bar",
+        "bottom-bar",
+        "button",
+        "card",
+        "empty-state",
+        "filter-bar",
+        "filter-chips",
+        "icon",
+        "nav-rail",
+        "skip-link",
+        "text-field"
+      ],
+      "missing": [],
+      "avoided": []
+    },
+    "support": {
+      "prompt": "support chat window",
+      "cost": 0.2071804,
+      "turns": 19,
+      "problems": {},
+      "used": [
+        "avatar",
+        "button",
+        "chat-composer",
+        "chat-log",
+        "status-message"
+      ],
+      "missing": [],
+      "avoided": []
+    }
+  }
+}

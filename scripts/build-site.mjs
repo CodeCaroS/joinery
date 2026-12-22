@@ -4,8 +4,8 @@
 // Pages: index (tiles, search + filter), one page per element, one preview page per example (shown in an
 // iframe, so dialogs, drawers and enhance.js behave as in a real page), a theme comparison per
 // component, and a themes page that makes a custom theme in the browser.
-import { cpSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
-import { loadRegistry, exists, read_, STATE_MEANING, STATUS_MEANING, COMPONENT_GROUPS, isInteractive, testedLines, NOT_TESTED } from "./registry-lib.mjs";
+import { cpSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { loadRegistry, exists, read_, STATE_MEANING, STATUS_MEANING, COMPONENT_GROUPS, isInteractive, testedLines, NOT_TESTED, choicesOf } from "./registry-lib.mjs";
 import { loadThemes } from "./tokens-lib.mjs";
 import { highlightLines } from "../packages/core/behaviors/highlight.js";
 
@@ -53,7 +53,7 @@ cpSync(new URL("../brand/", import.meta.url), new URL("assets/brand/", out), { r
 // The logo inline, in the theme's ink: the letters follow every theme and scheme, the joint stays orange.
 const LOGO = read_("brand/joinery-logo.svg").trim().replace(/ role="img" aria-label="joinery"><title>joinery<\/title>/, ' aria-hidden="true" focusable="false">').replaceAll('fill="#14213D"', 'fill="currentColor"');
 const PLACEHOLDER = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 9"><rect width="16" height="9" fill="#9aa0a6"/><path d="M0 9l5-5 4 4 2-2 5 3z" fill="#6b7178"/></svg>');
-const KIND_LABEL = { foundation: "Foundation", component: "Component", pattern: "Pattern" };
+const KIND_LABEL = { foundation: "Foundation", component: "Component", pattern: "Pattern", choice: "Choice" };
 const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 // Registry prose uses `code` spans; nothing else is interpreted.
 const prose = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
@@ -63,7 +63,7 @@ const labelOf = type => {
     if (k === type) return v.label;
     if (v.inverse === type) return v.inverseLabel;
   }
-  return { "uses-foundation": "uses foundation", "used-by": "is used by" }[type] ?? type;
+  return { "uses-foundation": "uses foundation", "used-by": "is used by", "compares": "compares", "compared-in": "is compared in" }[type] ?? type;
 };
 const elLink = id => byId.has(id) ? `<a href="${id}.html">${esc(byId.get(id).name)}</a>` : `<code>${esc(id)}</code>`;
 const srcLinks = ids => (ids ?? []).length
@@ -202,7 +202,29 @@ const brief = text => {
   return sentence.length <= 110 ? sentence : (sentence.match(/^.+?(?=[:;]\s)/)?.[0].concat(".") ?? sentence);
 };
 const groupId = text => text.toLowerCase().replace(/[^a-z]+/g, "-");
-const KIND_GROUP = { pattern: "patterns", foundation: "foundations" };
+const KIND_GROUP = { pattern: "patterns", foundation: "foundations", choice: "choices" };
+
+// ---------- Pictures of components, for the overview and the choices ----------
+// A tile's picture is the element's own HTML, drawn with the page's CSS, so it follows the look the reader chose.
+// It is a picture: inert, hidden from screen readers, never enhanced (index.js), its ids made unique. What
+// opens on demand is shown open.
+// Components that take the width they are given.
+const TILE_FILL = new Set(["app-bar", "aspect-ratio", "bar-chart", "bottom-bar", "chat-composer", "chat-log", "code-block", "line-chart", "list-group", "list-row", "list-summary", "progress-line", "range-slider", "filter-bar", "separator", "skeleton", "split-panels", "table", "tabs", "timeline", "disclosure"]);
+const TILE_HTML = {
+  "filter-bar": '<section class="jn-filterbar"><div class="jn-filterbar__controls"><div class="jn-field"><label class="jn-field__label" for="q">Search videos</label><input id="q" class="jn-field__control" type="search"></div></div><p class="jn-filterbar__result">24 of 130 videos</p></section>',
+  toast: '<div class="jn-toast jn-toast--plain"><div class="jn-toast__box"><p class="jn-toast__message">Copied</p></div></div>',
+};
+function picture(el, prefix = "") {
+  const ex = el.examples?.[0];
+  if (!ex) return "";
+  const own = id => `t-${prefix}${el.id}-${id}`;
+  const html = (TILE_HTML[el.id] ?? shownHtml(el, ex, "assets/"))
+    .replace(/\s(?:popover="[^"]*"|popovertarget="[^"]*"|closedby="[^"]*"|autofocus(?:="[^"]*")?)/gi, "")
+    .replace(/(<a\b[^>]*?\shref=")[^"]*"/g, '$1#"') // an app's own addresses, which lead nowhere here
+    .replace(/\s(id|for|name)="([^"]+)"/gi, (m, k, v) => ` ${k}="${own(v)}"`)
+    .replace(/\s(aria-(?:labelledby|describedby|controls|activedescendant|owns|errormessage|details))="([^"]+)"/g, (m, k, v) => ` ${k}="${v.split(/\s+/).map(own).join(" ")}"`);
+  return `<div class="site-pic${TILE_FILL.has(el.id) ? " site-pic--fill" : ""}" aria-hidden="true" inert><div class="site-pic__stage">${html}</div></div>`;
+}
 
 // ---------- One page per element ----------
 const colorSwatch = n => {
@@ -218,7 +240,11 @@ for (const el of elements) {
   const S = []; // [id, heading, html]
   const add = (heading, html) => html && S.push([slug(heading), heading, html]);
 
-  if (el.whenToUse || el.whenNotToUse) add("When to use", `${el.whenToUse ? `<p>${prose(el.whenToUse)}</p>` : ""}${el.whenNotToUse ? `<h3>When not to use</h3><p>${prose(el.whenNotToUse)}</p>` : ""}`);
+  const choices = choicesOf(el, elements);
+  const orElse = choices.length ? `<h3>Or something else</h3><ul>${choices.map(({ choice, others }) => `<li>${elLink(choice.id)}: compared with ${others.map(o => esc(o.label ?? byId.get(o.element).name)).join(", ")}</li>`).join("")}</ul>` : "";
+  if (el.options) add("Options", `<ul class="site-options">${el.options.map(o => `<li>${picture(byId.get(o.element), `${el.id}-`)}<div><h3>${o.label ? `${esc(o.label)} <span class="site-quiet">(${elLink(o.element)})</span>` : elLink(o.element)}</h3><p>${prose(o.choose)}</p></div></li>`).join("")}</ul>`);
+  if (el.whenToUse || el.whenNotToUse) add("When to use", `${el.whenToUse ? `<p>${prose(el.whenToUse)}</p>` : ""}${el.whenNotToUse ? `<h3>When not to use</h3><p>${prose(el.whenNotToUse)}</p>` : ""}${orElse}`);
+  else if (orElse) add("When to use", orElse);
   if (el.examples?.length) {
     add("Examples", `${el.kind === "component" ? `<div class="site-fw">${segmented("Code for", FW.map(([k, l], i) => [k, l, i === 0]), " data-fw-switch")}</div>` : ""}${el.examples.map((ex, i) => {
       const code = codeFor(el, ex);
@@ -250,7 +276,7 @@ for (const el of elements) {
   }
   const featurePath = `registry/components/${el.id}.feature`;
   if (el.kind === "component" && exists(featurePath)) add("Behavior", `<p>Every scenario runs in a real browser against React, Vue, Svelte and the Jinja HTML. <a href="https://github.com/CodeCaroS/joinery/blob/main/${featurePath}">Source: ${el.id}.feature</a></p>${gherkin(read_(featurePath))}`);
-  const rel = edges.filter(e => e.from === el.id && e.type !== "uses-foundation" && e.type !== "used-by");
+  const rel = edges.filter(e => e.from === el.id && !["uses-foundation", "used-by", "compares", "compared-in"].includes(e.type));
   const usedBy = edges.filter(e => e.from === el.id && e.type === "used-by");
   const uses = edges.filter(e => e.from === el.id && e.type === "uses-foundation");
   if (rel.length || usedBy.length || uses.length) add("Relations", `<ul>${rel.map(e => `<li>${esc(labelOf(e.type))} ${elLink(e.to)}${e.note ? `: ${prose(e.note)}` : ""}</li>`).join("")}${uses.length ? `<li>uses ${uses.map(e => elLink(e.to)).join(", ")}</li>` : ""}${usedBy.length ? `<li>is used by ${usedBy.map(e => elLink(e.to)).join(", ")}</li>` : ""}</ul>`);
@@ -258,7 +284,7 @@ for (const el of elements) {
   if (el._tokens?.length || el.cssVars?.length) add("Tokens", `<ul class="site-tokens">${(el._tokens ?? []).map(n => `<li>${colorSwatch(n)}<code>--jn-${esc(n)}</code>${tokenByName.get(n)?.value ? ` <span class="site-quiet">${esc(tokenByName.get(n).value)}</span>` : ""}</li>`).join("")}</ul>${el.cssVars?.length ? `<h3>Component variables</h3><dl class="site-dl">${el.cssVars.map(v => `<dt><code>--jn-${esc(v.name)}</code></dt><dd>${prose(v.description)}</dd>`).join("")}</dl>` : ""}`);
   // What most readers came for stays open; the reference below it opens on demand. A page without examples
   // is about its rules, so those are open there.
-  const open = new Set(["when-to-use", "examples", ...(el.examples?.length ? [] : ["rules", "checklist", "glyphs"]), ...(el.kind === "foundation" ? ["tokens"] : [])]);
+  const open = new Set(["when-to-use", "options", "examples", ...(el.examples?.length ? [] : ["rules", "checklist", "glyphs"]), ...(el.kind === "foundation" ? ["tokens"] : [])]);
   // A foundation such as Color is its tokens: they come first.
   if (el.kind === "foundation") S.sort((a, b) => (b[0] === "tokens") - (a[0] === "tokens"));
   const closed = S.filter(([id]) => !open.has(id));
@@ -275,7 +301,7 @@ ${closed.length ? `<section aria-labelledby="reference"><h2 id="reference">Refer
 <div class="jn-accordion site-parts">${closed.map(([id, h, html]) => `<details class="jn-disclosure site-part" id="${id}"><summary class="jn-disclosure__summary"><h3>${esc(h)}</h3></summary><div class="jn-disclosure__body">\n${html.replaceAll("<h3", "<h4").replaceAll("</h3>", "</h4>")}\n</div></details>`).join("\n")}</div></section>` : ""}
 ${siblings.length ? `<nav class="site-more" aria-labelledby="more"><h2 id="more">More in ${esc(group)}</h2><ul>${siblings.map(e => `<li><a href="${e.id}.html">${esc(e.name)}</a></li>`).join("")}</ul></nav>` : ""}
 </div></article>`;
-  writeFileSync(new URL(`${el.id}.html`, out), shell({ title: `${el.name} · joinery`, wide: true, inElements: true, crumbs: [["Elements", "index.html"], [group, `index.html?group=${KIND_GROUP[el.kind] ?? groupId(group)}`], [el.name]], main }));
+  writeFileSync(new URL(`${el.id}.html`, out), shell({ title: `${el.name} · joinery`, wide: true, inElements: true, ...(el.kind === "choice" ? { own: true, scripts: ["choice.js"] } : {}), crumbs: [["Elements", "index.html"], [group, `index.html?group=${KIND_GROUP[el.kind] ?? groupId(group)}`], [el.name]], main }));
 
   // Preview pages, one per example, and one theme comparison each.
   (el.examples ?? []).forEach((ex, i) => {
@@ -299,35 +325,15 @@ ${shownHtml(el, ex, "../assets/")}
 }
 
 // ---------- Index: components as tiles with a picture, patterns and foundations as lists ----------
-// A tile's picture is the element's own HTML, drawn with the page's CSS, so it follows the look the reader chose.
-// It is a picture: inert, hidden from screen readers, never enhanced (index.js), its ids made unique. What
-// opens on demand is shown open.
-// Components that take the width they are given.
-const TILE_FILL = new Set(["app-bar", "aspect-ratio", "bar-chart", "bottom-bar", "chat-composer", "chat-log", "code-block", "line-chart", "list-group", "list-row", "list-summary", "progress-line", "range-slider", "filter-bar", "separator", "skeleton", "split-panels", "table", "tabs", "timeline", "disclosure"]);
-const TILE_HTML = {
-  "filter-bar": '<section class="jn-filterbar"><div class="jn-filterbar__controls"><div class="jn-field"><label class="jn-field__label" for="q">Search videos</label><input id="q" class="jn-field__control" type="search"></div></div><p class="jn-filterbar__result">24 of 130 videos</p></section>',
-  toast: '<div class="jn-toast jn-toast--plain"><div class="jn-toast__box"><p class="jn-toast__message">Copied</p></div></div>',
-};
-function picture(el) {
-  const ex = el.examples?.[0];
-  if (!ex) return "";
-  const own = id => `t-${el.id}-${id}`;
-  const html = (TILE_HTML[el.id] ?? shownHtml(el, ex, "assets/"))
-    .replace(/\s(?:popover="[^"]*"|popovertarget="[^"]*"|closedby="[^"]*"|autofocus(?:="[^"]*")?)/gi, "")
-    .replace(/(<a\b[^>]*?\shref=")[^"]*"/g, '$1#"') // an app's own addresses, which lead nowhere here
-    .replace(/\s(id|for|name)="([^"]+)"/gi, (m, k, v) => ` ${k}="${own(v)}"`)
-    .replace(/\s(aria-(?:labelledby|describedby|controls|activedescendant|owns|errormessage|details))="([^"]+)"/g, (m, k, v) => ` ${k}="${v.split(/\s+/).map(own).join(" ")}"`);
-  return `<div class="site-pic${TILE_FILL.has(el.id) ? " site-pic--fill" : ""}" aria-hidden="true" inert><div class="site-pic__stage">${html}</div></div>`;
-}
 const entry = e => `<li data-search="${esc(searchText(e))}" data-name="${esc(`${e.name} ${e.id}`.toLowerCase())}" data-tokens="${esc(tokenText(e))}">${e.kind === "component" ? picture(e) : ""}<a href="${e.id}.html">${esc(e.name).replace(/([a-z])(?=[A-Z])/g, "$1<wbr>")}</a>${e.status === "planned" ? ' <span class="site-quiet">planned</span>' : ""}<p>${prose(brief(e.summary))}</p></li>`;
 const GROUPS = [
   ...COMPONENT_GROUPS.map(g => [groupId(g), g, elements.filter(e => e.kind === "component" && e.group === g)]),
-  ...[["pattern", "Patterns"], ["foundation", "Foundations"]].map(([k, label]) => [KIND_GROUP[k], label, elements.filter(e => e.kind === k)]),
+  ...[["pattern", "Patterns"], ["choice", "Choices"], ["foundation", "Foundations"]].map(([k, label]) => [KIND_GROUP[k], label, elements.filter(e => e.kind === k)]),
 ].filter(([, , list]) => list.length);
 writeFileSync(new URL("index.html", out), shell({
   title: "Elements · joinery", own: true, wide: true, scripts: ["index.js"],
   main: `<h1>Elements</h1>
-<p class="site-lead">Components with live pictures, and the patterns and foundations behind them.</p>
+<p class="site-lead">Components with live pictures, the choices between similar ones, and the patterns and foundations behind them.${exists("evals/runs") ? ' <a href="playground.html">See whole pages built with them</a>.' : ""}</p>
 <div class="site-index">
 <form class="site-filter" role="search" data-filter>
   <div class="jn-field"><label class="jn-field__label" for="q">Search</label><input id="q" class="jn-field__control" type="search" autocomplete="off"></div>
@@ -410,6 +416,38 @@ function markdown(text) {
   return out.join("\n");
 }
 writeFileSync(new URL("start.html", out), shell({ title: "Start here · joinery", main: markdown(read_("START.md")) }));
+
+// ---------- Playground: the pages an agent built from weak prompts (evals/), the last two runs side by side ----------
+const runs = exists("evals/runs") ? readdirSync(new URL("../evals/runs/", import.meta.url)).filter(d => /^\d+\.\d+\.\d+$/.test(d) && exists(`evals/runs/${d}/results.json`))
+  .sort((a, b) => a.localeCompare(b, "en", { numeric: true })).slice(-2).reverse() : [];
+if (runs.length) {
+  const results = Object.fromEntries(runs.map(r => [r, JSON.parse(read_(`evals/runs/${r}/results.json`)).pages]));
+  const { prompts } = JSON.parse(read_("evals/prompts.json"));
+  const shown = (r, id) => results[r][id]?.used && exists(`evals/runs/${r}/${id}.rendered.html`);
+  // evals/run.mjs saved each page without scripts, addresses and everything else that acts (.rendered.html). Here
+  // it gets its CSP, joinery's CSS and behaviors, and a word to search engines that it is a sample.
+  const PLAYGROUND_CSP = CSP.replace("style-src 'self'", "style-src 'self' 'unsafe-inline'");
+  for (const r of runs) {
+    mkdirSync(new URL(`playground/${r}/`, out), { recursive: true });
+    for (const { id } of prompts.filter(p => shown(r, p.id))) {
+      const parts = read_(`evals/runs/${r}/${id}.rendered.html`).split("<!-- head -->");
+      if (parts.length !== 2 || !/^<!DOCTYPE html>\n<html lang="en"><head>$/.test(parts[0]) || /<script|<iframe|<meta|<base|<link|\son[a-z]+\s*=\s*["']/i.test(parts[1])) throw new Error(`evals/runs/${r}/${id}.rendered.html: not a cleaned sample; run npm run eval -- --score ${r}`);
+      writeFileSync(new URL(`playground/${r}/${id}.html`, out), `${parts[0]}<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="${PLAYGROUND_CSP}"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<script src="../../assets/boot.js"></script><link rel="stylesheet" href="../../assets/joinery/css/joinery.css"><script type="module" src="../../assets/joinery/behaviors/auto.js"></script>${parts[1]}`);
+    }
+  }
+  const wrong = r => Object.entries(r.problems ?? {}).map(([kind, list]) => `<li>${esc(kind)}: ${esc(list.slice(0, 3).join("; "))}${list.length > 3 ? ` and ${list.length - 3} more` : ""}</li>`)
+    .concat((r.missing ?? []).map(m => `<li>missing: ${esc(m)}</li>`), (r.avoided ?? []).map(m => `<li>wrong pick: ${esc(byId.get(m).name)}</li>`)).join("");
+  writeFileSync(new URL("playground.html", out), shell({
+    title: "Playground · joinery", wide: true, inElements: true, crumbs: [["Elements", "index.html"], ["Playground"]],
+    main: `<h1>Playground</h1>
+<p class="site-lead">Whole pages a coding agent built from one vague sentence and joinery's own instructions, nothing else. What it gets wrong more than once is fixed in joinery, and the run is repeated. The pages are samples with their mistakes, also in accessibility: don't copy them.</p>
+${prompts.map(({ id, prompt }) => `<section aria-labelledby="p-${id}"><h2 id="p-${id}">“${esc(prompt)}”</h2>
+<ul class="site-compare site-play">${runs.filter(r => shown(r, id)).map(r => `<li><h3>Version ${esc(r)}</h3><iframe class="site-page" src="playground/${r}/${id}.html" title="${esc(`${prompt}, version ${r}`)}" loading="lazy"></iframe>
+<p><a href="playground/${r}/${id}.html">Open alone<span class="jn-sr">: ${esc(prompt)}, version ${esc(r)}</span></a></p>
+<p>Picked ${results[r][id].used.map(elLink).join(", ")}.</p>${wrong(results[r][id]) ? `<details class="site-code-toggle"><summary>What it got wrong<span class="jn-sr"> in ${esc(prompt)}, version ${esc(r)}</span></summary><ul>${wrong(results[r][id])}</ul></details>` : "<p>Nothing found wrong.</p>"}</li>`).join("")}</ul></section>`).join("\n")}`,
+  }));
+}
 
 writeFileSync(new URL(".nojekyll", out), "");
 console.log(`site: ${elements.length} element pages, ${elements.reduce((n, e) => n + (e.examples?.length ?? 0), 0)} previews, themes page -> site/`);

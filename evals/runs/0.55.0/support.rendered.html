@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><!-- head --><title>Support chat</title><style></style></head>
+<body class="jn-root">
+  <main class="jn-container jn-container--narrow">
+    <div class="jn-stack jn-gap-4">
+      <header class="jn-stack jn-gap-2">
+        <h1>Support chat</h1>
+        <div class="jn-cluster">
+          <span class="jn-avatar" aria-hidden="true"><span class="jn-avatar__initials">SR</span></span>
+          <span>Sam Rivera, support team</span>
+        </div>
+        <p>This is a demo. Replies are automatic and your messages are not sent anywhere.</p>
+      </header>
+
+      <div class="jn-chat" role="log" aria-label="Chat with Sam Rivera">
+        <ol class="jn-chat__list" role="list" id="messages">
+          <li class="jn-chat__message">
+            <p class="jn-chat__meta"><span class="jn-chat__author">Sam</span> <time class="jn-chat__time" datetime="2026-12-22T09:12">09:12</time></p>
+            <p class="jn-chat__bubble">Hi, I'm Sam. What can I help you with?</p>
+          </li>
+          <li class="jn-chat__message jn-chat__message--own">
+            <p class="jn-chat__meta"><span class="jn-chat__author">You</span> <time class="jn-chat__time" datetime="2026-12-22T09:13">09:13</time></p>
+            <p class="jn-chat__bubble">My order hasn't arrived yet.</p>
+          </li>
+          <li class="jn-chat__message">
+            <p class="jn-chat__meta"><span class="jn-chat__author">Sam</span> <time class="jn-chat__time" datetime="2026-12-22T09:14">09:14</time></p>
+            <p class="jn-chat__bubble">Sorry about that. Could you send me your order number? You'll find it in your confirmation email.</p>
+          </li>
+        </ol>
+      </div>
+
+      <div role="status" id="typing"></div>
+      <p class="jn-message jn-message--error" role="status" id="problem"></p>
+
+      <form class="jn-composer" method="post" id="composer">
+        <label class="jn-sr" for="message">Message to Sam</label>
+        <span class="jn-sr" id="message-hint"><span class="jn-composer__keys">Enter sends, Shift+Enter adds a line</span><span class="jn-composer__touch">Enter adds a line, the button sends</span></span>
+        <textarea class="jn-composer__input" id="message" name="message" rows="1" aria-describedby="message-hint"></textarea>
+        <button type="submit" class="jn-button jn-button--primary jn-composer__send"><span class="jn-button__label">Send</span></button>
+      </form>
+    </div>
+  </main>
+
+  
+
+
+</body></html>

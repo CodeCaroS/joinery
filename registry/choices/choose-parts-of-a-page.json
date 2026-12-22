@@ -1,0 +1,42 @@
+{
+  "id": "choose-parts-of-a-page",
+  "kind": "choice",
+  "name": "A long page in parts",
+  "summary": "There is more content than fits in one view. What decides is how many of the parts a person needs, and in which order.",
+  "options": [
+    {
+      "element": "tabs",
+      "choose": "Two to about six parallel views; people need one at a time and switch between them."
+    },
+    {
+      "element": "accordion",
+      "choose": "Many sections of which people need only a few: FAQs, settings, details on a phone."
+    },
+    {
+      "element": "disclosure",
+      "choose": "A single part most people can skip."
+    },
+    {
+      "element": "stepper",
+      "choose": "Steps in a fixed order, where later ones depend on earlier ones."
+    },
+    {
+      "element": "split-panels",
+      "choose": "Two parts people use together, side by side."
+    }
+  ],
+  "rules": [
+    {
+      "text": "Show the content without any of these when most people need nearly all of it: scrolling is easier than opening.",
+      "sources": [
+        "nng-accordions"
+      ]
+    },
+    {
+      "text": "Content people compare is never split into tabs.",
+      "sources": [
+        "nng-tabs"
+      ]
+    }
+  ]
+}

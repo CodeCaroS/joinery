@@ -14,6 +14,10 @@ The state of one item in a list row, a queue or a status line, where a StatusTag
 
 Progress of a known length (ProgressLine), a page that is loading (Skeleton), or a message the user must read (StatusMessage).
 
+## Or something else
+
+- [While people wait](choose-while-waiting.md): compared with ProgressLine, Skeleton, FileUpload, Don't wait
+
 ## Examples
 
 Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.

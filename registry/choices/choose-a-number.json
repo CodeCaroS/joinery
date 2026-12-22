@@ -1,0 +1,36 @@
+{
+  "id": "choose-a-number",
+  "kind": "choice",
+  "name": "A number",
+  "summary": "People enter an amount. What decides is how exact it must be.",
+  "options": [
+    {
+      "element": "number-field",
+      "choose": "An amount people count or measure: guests, servings, a weight. Typing and stepping both work."
+    },
+    {
+      "element": "range-slider",
+      "choose": "A rough value or a span, where seeing the scale helps: a price filter, a volume."
+    },
+    {
+      "element": "text-field",
+      "choose": "Digits that are a code, not an amount: a card number, a postcode. With inputmode=numeric."
+    },
+    {
+      "element": "segmented-control",
+      "choose": "A handful of fixed amounts that apply at once: show the last 7, 30 or 90 days. In a form, a RadioGroup."
+    }
+  ],
+  "rules": [
+    {
+      "text": "A code is not a number: a number input drops leading zeros and rounds long numbers.",
+      "sources": [
+        "govuk-text-input"
+      ]
+    },
+    {
+      "text": "Offer number fields next to a slider when the exact value matters.",
+      "sources": []
+    }
+  ]
+}

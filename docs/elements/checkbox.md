@@ -14,6 +14,11 @@ Yes/no choices that apply when the form is sent; consent, one box per purpose.
 
 Settings that apply at once: ToggleSwitch. One of several options: SegmentedControl or radio buttons.
 
+## Or something else
+
+- [Several answers at once](choose-several.md): compared with FilterChips, ToggleGroup
+- [Yes or no](choose-yes-or-no.md): compared with ToggleSwitch, RadioGroup
+
 ## Examples
 
 Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.

@@ -14,6 +14,11 @@ Frequent, reversible actions: archive, remove from a list, move, mark as read.
 
 Actions that cannot be undone: ConfirmDialog or HoldButton first (then an undo window can still follow). Errors and messages that need reading: not a toast.
 
+## Or something else
+
+- [Telling people what happened](choose-a-message.md): compared with StatusMessage, Toast, ErrorSummary, TextField, EmptyState
+- [Before something is deleted](choose-before-deleting.md): compared with ConfirmDialog, HoldButton
+
 ## Examples
 
 Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.

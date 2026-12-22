@@ -170,3 +170,25 @@ test("a stacked table shows rows as cards on a phone and keeps its header for sc
     } finally { m.destroy(); }
   }
 });
+
+// #110: pages built from weak prompts started at the window's very edge.
+test("the main container and the app bar keep their distance from the window's edges by themselves", async () => {
+  await page.viewport(1000, 800);
+  box = document.createElement("div");
+  box.innerHTML = '<header class="jn-appbar"><a class="jn-appbar__home" href="#"><span class="jn-appbar__title">App</span></a></header><main class="jn-container"><header class="jn-appbar"><a class="jn-appbar__home" href="#">In</a></header></main>';
+  document.body.append(box);
+  const [outer, inner] = box.querySelectorAll(".jn-appbar"), main = box.querySelector("main");
+  expect(getComputedStyle(outer).paddingInlineStart).toBe("16px");
+  expect(getComputedStyle(inner).paddingInlineStart).toBe("0px"); // the container has it already
+  expect(inner.getBoundingClientRect().top - main.getBoundingClientRect().top).toBe(parseFloat(getComputedStyle(main).paddingBlockStart));
+  expect(parseFloat(getComputedStyle(main).paddingBlockStart)).toBeGreaterThan(16);
+});
+
+test("a tag or a button in a stacked table cell keeps its own width", async () => {
+  await page.viewport(400, 800);
+  box = document.createElement("div");
+  box.innerHTML = '<div class="jn-table jn-table--stack"><table class="jn-table__table"><tbody><tr><td class="jn-table__cell" data-label="Status"><span class="jn-status">Low</span></td><td class="jn-table__cell" data-label="Upload"><div class="jn-progress"></div></td></tr></tbody></table></div>';
+  document.body.append(box);
+  expect(box.querySelector(".jn-status").getBoundingClientRect().width).toBeLessThan(100);
+  expect(box.querySelector(".jn-progress").getBoundingClientRect().width).toBeGreaterThan(150); // it has no width of its own
+});

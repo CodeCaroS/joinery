@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your orders</title>
+  <link rel="stylesheet" href="joinery/css/joinery.css">
+  <script type="module" src="joinery/behaviors/auto.js"></script>
+</head>
+<body class="jn-root">
+  <main class="jn-container jn-stack jn-gap-4">
+    <div class="jn-stack jn-gap-1">
+      <h1>Your orders</h1>
+      <p>These are made-up sample orders, not your real ones</p>
+    </div>
+
+    <section class="jn-filterbar" aria-label="Filters">
+      <div class="jn-filterbar__controls">
+        <div class="jn-field">
+          <label class="jn-field__label" for="q">Search order number or product</label>
+          <div class="jn-field__group">
+            <input type="search" id="q" class="jn-field__control" autocomplete="off">
+            <button type="button" class="jn-field__clear" aria-controls="q" aria-label="Clear search" hidden><span class="jn-glyph jn-glyph--clear" aria-hidden="true"></span></button>
+          </div>
+        </div>
+        <div class="jn-field jn-field--s">
+          <label class="jn-field__label" for="status">Status</label>
+          <select id="status" class="jn-field__control jn-select">
+            <option value="">All statuses</option>
+            <option>Processing</option>
+            <option>Shipped</option>
+            <option>Delivered</option>
+            <option>Cancelled</option>
+          </select>
+        </div>
+        <div class="jn-field jn-field--s">
+          <label class="jn-field__label" for="size">Orders per page</label>
+          <select id="size" class="jn-field__control jn-select">
+            <option value="25">25</option>
+            <option value="50" selected>50</option>
+            <option value="100">100</option>
+            <option value="all">All on one page</option>
+          </select>
+        </div>
+      </div>
+      <p class="jn-filterbar__result" role="status" id="result"></p>
+    </section>
+
+    <div class="jn-table jn-table--compact jn-table--stack" role="region" aria-labelledby="orders-caption" tabindex="0" id="orders">
+      <table class="jn-table__table" role="table">
+        <caption class="jn-table__caption" id="orders-caption">Order history</caption>
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader" class="jn-table__head"><button type="button" class="jn-table__sort" data-key="id">Order<span class="jn-table__arrow" aria-hidden="true"></span></button></th>
+            <th scope="col" role="columnheader" class="jn-table__head" aria-sort="descending"><button type="button" class="jn-table__sort" data-key="date">Date<span class="jn-table__arrow" aria-hidden="true"></span></button></th>
+            <th scope="col" role="columnheader" class="jn-table__head">Products</th>
+            <th scope="col" role="columnheader" class="jn-table__head"><button type="button" class="jn-table__sort" data-key="status">Status<span class="jn-table__arrow" aria-hidden="true"></span></button></th>
+            <th scope="col" role="columnheader" class="jn-table__head jn-table__head--numeric"><button type="button" class="jn-table__sort" data-key="total">Total<span class="jn-table__arrow" aria-hidden="true"></span></button></th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup" id="rows"></tbody>
+      </table>
+    </div>
+
+    <div class="jn-empty" id="empty" hidden>
+      <p class="jn-empty__title" id="empty-title">No orders match</p>
+      <p class="jn-empty__text" id="empty-text">Try another search or status</p>
+      <div class="jn-empty__actions">
+        <button type="button" class="jn-button jn-button--secondary" id="reset"><span class="jn-button__label">Clear filters</span></button>
+      </div>
+    </div>
+
+    <nav class="jn-pagination" aria-label="Pages" id="pages" hidden><ul class="jn-pagination__list"></ul></nav>
+    <noscript><p>Turn on JavaScript to see your orders</p></noscript>
+  </main>
+
+  <script type="module">
+    import { sortRows } from "./joinery/behaviors/table.js";
+    import { pageWindow } from "./joinery/behaviors/pages.js";
+
+    // Sample data. Replace with your own orders in the same shape:
+    // { id, date: "YYYY-MM-DD", products, status, total: number in euros }
+    function loadOrders() {
+      const products = ["Desk lamp", "Notebook", "Water bottle", "Headphones", "Backpack", "Coffee beans", "Phone case", "Wool socks", "Keyboard", "Plant pot"];
+      return Array.from({ length: 347 }, (_, i) => {
+        const date = new Date(Date.UTC(2026, 11, 22) - Math.floor(i * 2.9) * 86400000).toISOString().slice(0, 10);
+        const first = products[(i * 7) % products.length];
+        const second = i % 3 === 0 ? ", " + products[(i * 7 + 3) % products.length] : "";
+        const status = i % 17 === 9 ? "Cancelled" : i < 6 ? "Processing" : i < 15 ? "Shipped" : "Delivered";
+        return { id: "A-" + (10347 - i), date, products: first + second, status, total: 8 + ((i * 3779) % 19000) / 100 };
+      });
+    }
+
+    const orders = loadOrders();
+    const $ = id => document.getElementById(id);
+    const money = new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" });
+    const day = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+    const columns = { id: {}, date: {}, status: {}, total: { numeric: true } };
+    const tags = { Processing: "queued", Shipped: "running", Delivered: "done", Cancelled: "failed" };
+    let sort = { key: "date", direction: "descending" };
+    let page = 1;
+
+    function el(tag, attributes = {}, ...children) {
+      const node = document.createElement(tag);
+      for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+      node.append(...children);
+      return node;
+    }
+
+    function row(order) {
+      const cell = (label, content, extra = "") =>
+        el("td", { role: "cell", "data-label": label, class: "jn-table__cell" + extra }, content);
+      return el("tr", { role: "row" },
+        el("th", { scope: "row", role: "rowheader", class: "jn-table__cell jn-table__cell--row" }, order.id),
+        cell("Date", day.format(new Date(order.date))),
+        cell("Products", order.products),
+        cell("Status", el("span", { class: "jn-status jn-status--" + tags[order.status] }, order.status)),
+        cell("Total", money.format(order.total), " jn-table__cell--numeric"));
+    }
+
+    function step(label, target, attributes = {}) {
+      const off = target === null;
+      const node = off
+        ? el("span", { class: "jn-pagination__link", role: "link", "aria-disabled": "true" }, label)
+        : el("button", { class: "jn-pagination__link", type: "button", "data-page": target, ...attributes }, label);
+      return el("li", {}, node);
+    }
+
+    function renderPages(count) {
+      const nav = $("pages");
+      nav.hidden = count < 2;
+      const numbers = pageWindow(page, count).map(n => n === "gap"
+        ? el("li", {}, el("span", { class: "jn-pagination__gap" },
+            el("span", { "aria-hidden": "true" }, "…"), el("span", { class: "jn-sr" }, "more pages")))
+        : step(String(n), n, { "aria-label": "Page " + n, ...(n === page && { "aria-current": "page" }) }));
+      nav.firstElementChild.replaceChildren(
+        step("Previous", page > 1 ? page - 1 : null),
+        ...numbers,
+        step("Next", page < count ? page + 1 : null));
+    }
+
+    function render() {
+      const query = $("q").value.trim().toLowerCase();
+      const status = $("status").value;
+      const found = sortRows(orders.filter(o =>
+        (!status || o.status === status) && (o.id + " " + o.products).toLowerCase().includes(query)),
+        { key: sort.key, ...columns[sort.key] }, sort.direction);
+      const size = $("size").value === "all" ? Math.max(found.length, 1) : Number($("size").value);
+      const count = Math.max(1, Math.ceil(found.length / size));
+      page = Math.min(page, count);
+      const start = (page - 1) * size;
+      const shown = found.slice(start, start + size);
+
+      $("rows").replaceChildren(...shown.map(row));
+      $("orders").hidden = !found.length;
+      $("empty").hidden = !!found.length;
+      $("empty-title").textContent = orders.length ? "No orders match" : "No orders yet";
+      $("empty-text").textContent = orders.length ? "Try another search or status" : "Your orders show up here after you buy something";
+      $("reset").hidden = !orders.length;
+      const of = found.length === orders.length ? `${orders.length} orders` : `${found.length} matching orders (${orders.length} in total)`;
+      $("result").textContent = shown.length < found.length ? `${start + 1}–${start + shown.length} of ${of}` : of;
+      renderPages(count);
+    }
+
+    const restart = () => { page = 1; render(); };
+    $("q").addEventListener("input", restart);
+    $("status").addEventListener("change", restart);
+    $("size").addEventListener("change", restart);
+
+    // joinery reorders the rows on screen; sort the whole list and draw the page again
+    $("orders").addEventListener("joinery:sort", event => { sort = event.detail; restart(); });
+
+    $("pages").addEventListener("click", event => {
+      const button = event.target.closest("[data-page]");
+      if (!button) return;
+      page = Number(button.dataset.page);
+      render();
+      $("orders").focus({ preventScroll: true });
+      $("orders").scrollIntoView();
+    });
+
+    $("reset").addEventListener("click", () => {
+      $("status").value = "";
+      $("q").value = "";
+      $("q").dispatchEvent(new Event("input", { bubbles: true }));
+      $("q").focus();
+    });
+
+    render();
+  </script>
+</body>
+</html>

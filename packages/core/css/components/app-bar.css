@@ -1,9 +1,10 @@
 /* App bar: the page header. The name (with an optional logo) links home, the main navigation sits
    beside it, and the end holds tools such as the ThemeSwitch. No fill, no shadow, no border box: a line
-   below separates it from the page. On narrow windows the navigation wraps under the name. */
+   below separates it from the page. It keeps its distance from the window's edges; in a container the
+   container does (layout.css). On narrow windows the navigation wraps under the name. */
 .jn-appbar {
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--jn-space-2) var(--jn-space-5);
-  padding-block: var(--jn-space-3); border-bottom: 1px solid var(--jn-color-line);
+  padding: var(--jn-space-3) var(--jn-bar-edge, var(--jn-space-3)); border-bottom: 1px solid var(--jn-color-line);
 }
 .jn-appbar__home {
   display: inline-flex; align-items: center; gap: var(--jn-space-2); min-height: var(--jn-size-target);

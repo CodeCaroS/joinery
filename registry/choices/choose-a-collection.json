@@ -1,0 +1,49 @@
+{
+  "id": "choose-a-collection",
+  "kind": "choice",
+  "name": "A collection of things",
+  "summary": "Several things of the same kind. What decides is how people find the one they want: by picture, by its values or by its name.",
+  "options": [
+    {
+      "element": "card",
+      "choose": "By picture and title: videos, products, documents, each with a line of facts or a few actions. Several in a jn-card-grid list."
+    },
+    {
+      "element": "image-grid",
+      "choose": "By picture alone: photos from a trip, the frames of a video."
+    },
+    {
+      "element": "table",
+      "choose": "By comparing the same values across rows: prices, dates, sizes."
+    },
+    {
+      "element": "list-group",
+      "choose": "By name or state, one line each: a queue, messages, files. Made of ListRows under a heading with a count."
+    },
+    {
+      "element": "carousel",
+      "label": "Carousel",
+      "choose": "Almost never: only when the slides are optional and the page works without them."
+    }
+  ],
+  "rules": [
+    {
+      "text": "A grid shows several things at once; a carousel shows one and hides the rest, and some people see only the first one or none. Use the grid.",
+      "sources": [
+        "nng-carousels"
+      ]
+    },
+    {
+      "text": "Rows are easier to scan and compare than cards, because the same value sits in the same place.",
+      "sources": [
+        "nng-cards"
+      ]
+    },
+    {
+      "text": "On a phone a large Table may scroll sideways as long as it shows that there is more and the first column stays; stack it when people read one row at a time.",
+      "sources": [
+        "nng-mobile-tables"
+      ]
+    }
+  ]
+}

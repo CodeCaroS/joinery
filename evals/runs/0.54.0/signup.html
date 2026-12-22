@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Create your account</title>
+  <link rel="stylesheet" href="joinery/css/joinery.css">
+  <script type="module" src="joinery/behaviors/auto.js"></script>
+</head>
+<body class="jn-root">
+  <main class="jn-container jn-container--narrow jn-stack jn-gap-5" style="padding-block: var(--jn-space-5)">
+    <h1>Create your account</h1>
+
+    <!-- method="post" keeps the password out of the address bar if the script does not run -->
+    <form id="signup" class="jn-stack jn-gap-5" method="post" novalidate>
+      <fieldset role="radiogroup" class="jn-radios">
+        <legend class="jn-radios__legend">Plan</legend>
+        <p class="jn-radios__hint" id="plan-hint">Prices are per month</p>
+        <div class="jn-radios__option">
+          <input type="radio" class="jn-radios__input" id="plan" name="plan" value="free" checked aria-describedby="plan-hint">
+          <label class="jn-radios__label" for="plan"><strong>Free</strong>, €0: 1 person, 3 projects</label>
+        </div>
+        <div class="jn-radios__option">
+          <input type="radio" class="jn-radios__input" id="plan-pro" name="plan" value="pro" aria-describedby="plan-hint">
+          <label class="jn-radios__label" for="plan-pro"><strong>Pro</strong>, €9: 1 person, unlimited projects</label>
+        </div>
+        <div class="jn-radios__option">
+          <input type="radio" class="jn-radios__input" id="plan-team" name="plan" value="team" aria-describedby="plan-hint">
+          <label class="jn-radios__label" for="plan-team"><strong>Team</strong>, €24: up to 10 people, shared projects</label>
+        </div>
+      </fieldset>
+
+      <div class="jn-stack jn-gap-3">
+        <div class="jn-field">
+          <label class="jn-field__label" for="name">Name</label>
+          <input id="name" name="name" class="jn-field__control" autocomplete="name">
+        </div>
+
+        <div class="jn-field">
+          <label class="jn-field__label" for="email">Email address</label>
+          <input type="email" id="email" name="email" class="jn-field__control" autocomplete="email" spellcheck="false">
+        </div>
+
+        <div class="jn-field jn-password">
+          <label class="jn-field__label" for="password">Password</label>
+          <div class="jn-field__group">
+            <input type="password" id="password" name="password" class="jn-field__control jn-password__input" autocomplete="new-password" spellcheck="false" autocapitalize="none" aria-describedby="password-hint">
+            <button type="button" class="jn-field__action jn-password__toggle" aria-controls="password" aria-label="Show password"><span>Show</span><span aria-hidden="true">Hide</span></button>
+          </div>
+          <span class="jn-sr" role="status"></span>
+          <p class="jn-field__hint" id="password-hint">At least 12 characters</p>
+        </div>
+      </div>
+
+      <div class="jn-stack jn-gap-2">
+        <div class="jn-check">
+          <input type="checkbox" id="terms" name="terms" class="jn-check__input">
+          <label class="jn-check__label" for="terms">I accept the terms of service</label>
+        </div>
+        <div class="jn-check">
+          <input type="checkbox" id="news" name="news" class="jn-check__input" aria-describedby="news-hint">
+          <label class="jn-check__label" for="news">Email me product news</label>
+          <p class="jn-check__hint" id="news-hint">Optional. You can unsubscribe at any time</p>
+        </div>
+      </div>
+
+      <div class="jn-cluster">
+        <button type="submit" class="jn-button"><span class="jn-button__label">Create account</span></button>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    const form = document.getElementById("signup");
+    const main = document.querySelector("main");
+    const title = document.title;
+
+    // Each check returns the message to show, or nothing when the answer is fine.
+    const checks = {
+      name: el => el.value.trim() ? "" : "Enter your name",
+      email: el => {
+        const value = el.value.trim();
+        if (!value) return "Enter your email address";
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ? "" : "Enter an email address like name@example.com";
+      },
+      password: el => {
+        if (!el.value) return "Enter a password";
+        return el.value.length >= 12 ? "" : "Password must be at least 12 characters";
+      },
+      terms: el => el.checked ? "" : "Accept the terms of service to create an account",
+    };
+
+    function setError(input, message) {
+      const box = input.closest(".jn-field, .jn-check");
+      const id = `${input.id}-error`;
+      document.getElementById(id)?.remove();
+      const describedBy = (input.getAttribute("aria-describedby") || "").split(" ").filter(x => x && x !== id);
+      if (message) {
+        const p = document.createElement("p");
+        p.className = box.classList.contains("jn-check") ? "jn-check__error" : "jn-field__error";
+        p.id = id;
+        p.textContent = message;
+        box.append(p);
+        describedBy.push(id);
+        input.setAttribute("aria-invalid", "true");
+      } else {
+        input.removeAttribute("aria-invalid");
+      }
+      if (describedBy.length) input.setAttribute("aria-describedby", describedBy.join(" "));
+      else input.removeAttribute("aria-describedby");
+    }
+
+    // Built from the documented markup; auto.js moves focus to it and wires its links.
+    function showSummary(errors) {
+      document.getElementById("signup-errors")?.remove();
+      if (!errors.length) return;
+      const summary = document.createElement("div");
+      summary.id = "signup-errors";
+      summary.className = "jn-error-summary";
+      summary.setAttribute("role", "group");
+      summary.setAttribute("aria-labelledby", "signup-errors-title");
+      summary.tabIndex = -1;
+      summary.innerHTML = `<div class="jn-error-summary__body" role="alert"><h2 class="jn-error-summary__title" id="signup-errors-title"><span class="jn-error-summary__icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><rect x="7" y="3" width="2" height="6.5" rx="1"></rect><circle cx="8" cy="11.75" r="1.25"></circle></svg></span>There is a problem</h2><ul class="jn-error-summary__list"></ul></div>`;
+      for (const { field, text } of errors) {
+        const link = Object.assign(document.createElement("a"), { className: "jn-error-summary__link", href: `#${field}`, textContent: text });
+        const item = document.createElement("li");
+        item.append(link);
+        summary.querySelector("ul").append(item);
+      }
+      main.prepend(summary);
+    }
+
+    // There is no server yet, so this only confirms that the answers passed the checks.
+    function showDone() {
+      const plan = form.querySelector("input[name=plan]:checked").labels[0].querySelector("strong").textContent;
+      const heading = Object.assign(document.createElement("h1"), { textContent: "Your details are complete", tabIndex: -1 });
+      const text = Object.assign(document.createElement("p"), {
+        textContent: `You picked the ${plan} plan. This is a preview, so no account was created and nothing was sent`,
+      });
+      form.reset();
+      main.replaceChildren(heading, text);
+      document.title = heading.textContent;
+      heading.focus();
+    }
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const errors = [];
+      for (const [id, check] of Object.entries(checks)) {
+        const input = document.getElementById(id);
+        const text = check(input);
+        setError(input, text);
+        if (!text) continue;
+        errors.push({ field: id, text });
+        const field = input.closest(".jn-field");
+        if (field) import("./joinery/behaviors/shake.js").then(m => m.shake(field)).catch(() => {});
+      }
+      showSummary(errors);
+      document.title = errors.length ? `Error: ${title}` : title;
+      if (!errors.length) showDone();
+    });
+  </script>
+</body>
+</html>

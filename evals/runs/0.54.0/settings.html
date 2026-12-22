@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings · My app</title>
+  <link rel="stylesheet" href="joinery/css/joinery.css">
+  <script type="module" src="joinery/behaviors/auto.js"></script>
+</head>
+<body class="jn-root">
+  <header class="jn-appbar">
+    <a class="jn-skip" href="#main">Skip to content</a>
+    <a class="jn-appbar__home" href="./"><span class="jn-appbar__title">My app</span></a>
+  </header>
+
+  <main id="main" class="jn-container jn-container--narrow jn-stack jn-gap-6" tabindex="-1">
+    <div id="errors"></div>
+    <h1>Settings</h1>
+
+    <section class="jn-stack" aria-labelledby="profile-title">
+      <h2 id="profile-title">Profile</h2>
+      <form id="profile" class="jn-stack" novalidate>
+        <div class="jn-field">
+          <label class="jn-field__label" for="name">Name</label>
+          <input id="name" name="name" class="jn-field__control" autocomplete="name">
+        </div>
+        <div class="jn-field">
+          <label class="jn-field__label" for="email">Email address</label>
+          <input id="email" name="email" type="email" class="jn-field__control" autocomplete="email" spellcheck="false">
+        </div>
+        <div class="jn-field">
+          <label class="jn-field__label" for="language">Language</label>
+          <select id="language" name="language" class="jn-field__control jn-select">
+            <option value="en">English</option>
+            <option value="de">Deutsch</option>
+            <option value="fr">Français</option>
+            <option value="es">Español</option>
+            <option value="it">Italiano</option>
+            <option value="nl">Nederlands</option>
+          </select>
+        </div>
+        <div class="jn-cluster">
+          <button type="submit" class="jn-button jn-button--primary"><span class="jn-button__label">Save profile</span></button>
+          <p id="profile-status" class="jn-message jn-message--ok" role="status"></p>
+        </div>
+      </form>
+    </section>
+
+    <section class="jn-stack" aria-labelledby="notifications-title">
+      <h2 id="notifications-title">Notifications</h2>
+      <button type="button" role="switch" class="jn-switch" id="notify-email" aria-checked="true">
+        <span class="jn-switch__label">Email notifications</span>
+        <span class="jn-switch__track" aria-hidden="true"><span class="jn-switch__thumb"></span></span>
+      </button>
+      <button type="button" role="switch" class="jn-switch" id="notify-push" aria-checked="false">
+        <span class="jn-switch__label">Push notifications</span>
+        <span class="jn-switch__track" aria-hidden="true"><span class="jn-switch__thumb"></span></span>
+      </button>
+      <button type="button" role="switch" class="jn-switch" id="notify-news" aria-checked="false">
+        <span class="jn-switch__label">Product news by email</span>
+        <span class="jn-switch__track" aria-hidden="true"><span class="jn-switch__thumb"></span></span>
+      </button>
+    </section>
+
+    <section class="jn-stack" aria-labelledby="appearance-title">
+      <h2 id="appearance-title">Appearance</h2>
+      <div class="jn-theme-switch">
+        <div class="jn-segmented" role="group" aria-label="Color mode">
+          <button type="button" class="jn-segmented__option" data-value="light" aria-pressed="false">Light</button>
+          <button type="button" class="jn-segmented__option" data-value="dark" aria-pressed="false">Dark</button>
+          <button type="button" class="jn-segmented__option" data-value="system" aria-pressed="true">System</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="jn-stack" aria-labelledby="account-title">
+      <h2 id="account-title">Account</h2>
+      <div class="jn-cluster">
+        <button type="button" id="delete-open" class="jn-button jn-button--danger" aria-haspopup="dialog"><span class="jn-button__label">Delete account</span></button>
+      </div>
+      <p id="account-status" class="jn-message jn-message--info" role="status"></p>
+    </section>
+  </main>
+
+  <dialog id="delete" class="jn-dialog jn-confirm" aria-labelledby="delete-title">
+    <h2 class="jn-dialog__title" id="delete-title">Delete your account?</h2>
+    <div class="jn-dialog__body">Your profile and all its data are removed for good and cannot be restored.</div>
+    <div class="jn-dialog__actions">
+      <button type="button" class="jn-button jn-button--secondary"><span class="jn-button__label">Keep account</span></button>
+      <button type="button" class="jn-button jn-button--danger"><span class="jn-button__label">Delete account</span></button>
+    </div>
+  </dialog>
+
+  <script type="module">
+    // No server yet: settings are kept in this browser. Replace load() and store() with your API calls.
+    const KEY = "my-app-settings";
+    const load = () => {
+      try { return JSON.parse(localStorage.getItem(KEY)) ?? {}; } catch { return {}; }
+    };
+    const store = part => {
+      try { localStorage.setItem(KEY, JSON.stringify({ ...load(), ...part })); return true; } catch { return false; }
+    };
+
+    const form = document.getElementById("profile");
+    const errors = document.getElementById("errors");
+    const status = document.getElementById("profile-status");
+    const switches = document.querySelectorAll(".jn-switch");
+
+    const saved = load();
+    for (const field of form.elements) {
+      if (field.name && saved[field.name] !== undefined) field.value = saved[field.name];
+    }
+    for (const el of switches) {
+      if (saved[el.id] !== undefined) el.setAttribute("aria-checked", String(saved[el.id]));
+      el.addEventListener("joinery:change", event => store({ [el.id]: event.detail }));
+    }
+
+    const make = (tag, className, text) => Object.assign(document.createElement(tag), { className, textContent: text ?? "" });
+
+    const say = (el, kind, text) => {
+      el.className = `jn-message jn-message--${kind}`;
+      const icon = make("span", `jn-message__icon jn-glyph jn-glyph--${kind === "error" ? "alert" : "check"}`);
+      icon.setAttribute("aria-hidden", "true");
+      el.replaceChildren(icon, make("span", "jn-message__text", text));
+    };
+
+    const setFieldError = (field, message) => {
+      const id = `${field.id}-error`;
+      document.getElementById(id)?.remove();
+      field.removeAttribute("aria-invalid");
+      field.removeAttribute("aria-describedby");
+      if (!message) return;
+      const text = make("p", "jn-field__error", message);
+      text.id = id;
+      field.after(text);
+      field.setAttribute("aria-invalid", "true");
+      field.setAttribute("aria-describedby", id);
+    };
+
+    // auto.js wires the summary when it is added: it takes focus and its links focus the fields.
+    const showSummary = problems => {
+      const summary = make("div", "jn-error-summary");
+      summary.setAttribute("role", "group");
+      summary.setAttribute("aria-labelledby", "errors-title");
+      summary.tabIndex = -1;
+      const body = make("div", "jn-error-summary__body");
+      body.setAttribute("role", "alert");
+      const title = make("h2", "jn-error-summary__title", "There is a problem");
+      title.id = "errors-title";
+      const list = make("ul", "jn-error-summary__list");
+      for (const [field, message] of problems) {
+        const link = make("a", "jn-error-summary__link", message);
+        link.href = `#${field.id}`;
+        const item = document.createElement("li");
+        item.append(link);
+        list.append(item);
+      }
+      body.append(title, list);
+      summary.append(body);
+      errors.replaceChildren(summary);
+    };
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const { name, email, language } = form.elements;
+      const checks = [
+        [name, name.value.trim() ? "" : "Enter your name"],
+        [email, email.value.trim() && email.validity.valid ? "" : "Enter an email address, like name@example.com"],
+      ];
+      for (const [field, message] of checks) setFieldError(field, message);
+      const problems = checks.filter(([, message]) => message);
+      status.replaceChildren();
+      errors.replaceChildren();
+      if (problems.length) return showSummary(problems);
+      const ok = store({ name: name.value.trim(), email: email.value.trim(), language: language.value });
+      say(status, ok ? "ok" : "error", ok ? "Profile saved" : "Could not save. Allow storage for this site and try again");
+    });
+    form.addEventListener("input", () => status.replaceChildren());
+
+    const dialog = document.getElementById("delete");
+    document.getElementById("delete-open").addEventListener("click", () => dialog.showModal());
+    dialog.addEventListener("joinery:confirm", () => {
+      // Call your delete endpoint here.
+      say(document.getElementById("account-status"), "error", "Account not deleted: deletion is not connected yet");
+    });
+  </script>
+</body>
+</html>

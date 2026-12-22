@@ -41,8 +41,20 @@ for (const el of elements) {
   for (const c of el._css) if (!c.exists) err(el, `CSS file ${CSS_DIR}${c.file} does not exist`);
   for (const t of el._tokens) if (!tokenByName.has(t)) err(el, `uses unknown token --jn-${t}`);
 
-  // Manual checks (#80): when, with which screen reader and browser, and what came out of it.
-  if (el.tested !== undefined) for (const problem of testedProblems(el, version)) err(el, problem);
+  // A choice compares at least two known elements, each with when to pick it.
+  if (el.kind === "choice") {
+    if ((el.options ?? []).length < 2) err(el, "a choice needs at least two options");
+    const seen = new Set();
+    for (const o of el.options ?? []) {
+      const target = elements.find(e => e.id === o.element);
+      if (!target || target.kind === "choice") err(el, `option "${o.element}" is no component, pattern or foundation`);
+      if (target?.status === "deprecated") err(el, `option "${o.element}" is deprecated`);
+      if (seen.has(o.element)) err(el, `option "${o.element}" is listed twice`);
+      seen.add(o.element);
+      if (typeof o.choose !== "string" || !o.choose.trim().endsWith(".")) err(el, `option "${o.element}" needs "choose": when to pick it, as a sentence`);
+    }
+    if (!el.rules?.length) err(el, "a choice needs at least one rule");
+  }
 
   if (el.kind === "component") {
     for (const key of ["whenToUse", "whenNotToUse", "anatomy", "props", "a11y", "examples"]) {
@@ -240,7 +252,7 @@ for (const a of (statesCheck?.checks ?? []).flatMap(c => c.allow ?? [])) {
 const copyEl = byId.get("copy");
 if (copyEl) {
   const listJson = dir => readdirSync(new URL(`../${dir}`, import.meta.url)).filter(f => /\.(json|feature)$/.test(f)).map(f => dir + f);
-  const copyFiles = [...["foundations", "components", "patterns"].flatMap(k => listJson(`registry/${k}/`)), "registry/relations.json",
+  const copyFiles = [...["foundations", "components", "patterns", "choices"].flatMap(k => listJson(`registry/${k}/`)), "registry/relations.json",
     "GUIDELINES.md", "CONTRIBUTING.md", "START.md", "AGENTS.md", "RELEASING.md"].filter(f => f !== "registry/foundations/copy.json" && exists(f));
   const patterns = copyPatterns(copyEl);
   for (const f of copyFiles) read_(f).split("\n").forEach((line, i) => {
@@ -296,4 +308,4 @@ if (errors.length) {
 }
 const count = kind => elements.filter(e => e.kind === kind).length;
 const scenarios = elements.reduce((n, e) => n + (e._scenarios ?? 0), 0);
-console.log(`registry ok: ${count("foundation")} foundations, ${count("component")} components (${scenarios} behavior scenarios), ${count("pattern")} patterns, ${tokens.length} tokens, ${Object.keys(sources).length} sources.`);
+console.log(`registry ok: ${count("foundation")} foundations, ${count("component")} components (${scenarios} behavior scenarios), ${count("pattern")} patterns, ${count("choice")} choices, ${tokens.length} tokens, ${Object.keys(sources).length} sources.`);

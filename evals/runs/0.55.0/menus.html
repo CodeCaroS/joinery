@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twelve menus</title>
+<link rel="stylesheet" href="joinery/css/joinery.css">
+</head>
+<body class="jn-root">
+<main class="jn-container jn-stack jn-gap-6">
+<h1>Twelve menus</h1>
+
+<!-- 1. Flat list with shortcuts, a disabled item and a destructive item -->
+<section class="jn-stack jn-gap-3">
+  <h2>Document toolbar</h2>
+  <div class="jn-cluster jn-gap-3">
+    <span>Q4 planning notes · edited 10 minutes ago</span>
+    <div class="jn-menu">
+      <button type="button" class="jn-button jn-button--secondary jn-menu__button" popovertarget="m1" aria-haspopup="menu" aria-expanded="false" aria-controls="m1"><span class="jn-button__label">Document actions</span></button>
+      <div id="m1" class="jn-menu__list" role="menu" aria-label="Document actions" popover="auto">
+        <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="rename" aria-keyshortcuts="F2"><span class="jn-menu__label">Rename</span><kbd class="jn-kbd" aria-hidden="true">F2</kbd></button>
+        <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="duplicate" aria-keyshortcuts="Control+Shift+U"><span class="jn-menu__label">Duplicate</span><kbd class="jn-kbd" aria-hidden="true">Ctrl+Shift+U</kbd></button>
+        <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="print" aria-keyshortcuts="Control+P"><span class="jn-menu__label">Print</span><kbd class="jn-kbd" aria-hidden="true">Ctrl+P</kbd></button>
+        <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="publish" aria-disabled="true"><span class="jn-menu__label">Publish (needs review)</span></button>
+        <div class="jn-menu__separator" role="separator"></div>
+        <button type="button" class="jn-menu__item jn-menu__item--danger" role="menuitem" tabindex="-1" data-value="delete"><span class="jn-menu__label">Delete document</span></button>
+      </div>
+    </div>
+  </div>
+  <p class="jn-message jn-message--info" role="status"></p>
+</section>
+
+<!-- 2. Grouped with headings, above a table -->
+<section class="jn-stack jn-gap-3">
+  <h2>Invoices</h2>
+  <div class="jn-cluster jn-gap-3">
+    <div class="jn-menu">
+      <button type="button" class="jn-button jn-button--secondary jn-menu__button" popovertarget="m2" aria-haspopup="menu" aria-expanded="false" aria-controls="m2"><span class="jn-button__label">Export invoices<span class="jn-icon-slot jn-icon-slot--end" aria-hidden="true" data-icon="chevron-down"></span></span></button>
+      <div id="m2" class="jn-menu__list" role="menu" aria-label="Export invoices" popover="auto">
+        <div class="jn-menu__group" role="group" aria-labelledby="m2-a">
+          <div class="jn-menu__heading" id="m2-a" role="presentation">Spreadsheet</div>
+          <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="csv"><span class="jn-menu__label">Download CSV</span></button>
+          <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="xlsx"><span class="jn-menu__label">Download Excel file</span></button>
+        </div>
+        <div class="jn-menu__separator" role="separator"></div>
+        <div class="jn-menu__group" role="group" aria-labelledby="m2-b">
+          <div class="jn-menu__heading" id="m2-b" role="presentation">Document</div>
+          <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="pdf"><span class="jn-menu__label">Download PDF</span></button>
+          <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="email"><span class="jn-menu__label">Email to accountant</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="jn-message jn-message--info" role="status"></p>
+  <div class="jn-table" role="region" tabindex="0" aria-labelledby="inv-cap">
+    <table class="jn-table__table">
+      <caption class="jn-table__caption" id="inv-cap">December invoices</caption>
+      <thead><tr><th scope="col" class="jn-table__head">Client</th><th scope="col" class="jn-table__head">Due</th><th scope="col" class="jn-table__head jn-table__head--numeric">Amount</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="jn-table__cell jn-table__cell--row">Harbor Bakery</th><td class="jn-table__cell">2026-12-28</td><td class="jn-table__cell jn-table__cell--numeric">€1,240.00</td></tr>
+        <tr><th scope="row" class="jn-table__cell jn-table__cell--row">Lindqvist Architects</th><td class="jn-table__cell">2027-01-04</td><td class="jn-table__cell jn-table__cell--numeric">€6,875.50</td></tr>
+        <tr><th scope="row" class="jn-table__cell jn-table__cell--row">Northside Cycles</th><td class="jn-table__cell">2027-01-11</td><td class="jn-table__cell jn-table__cell--numeric">€430.00</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 3 and 4. Card grid: icons on a card, icons with group on another -->
+<section class="jn-stack jn-gap-3">
+  <h2>Library</h2>
+  <ul class="jn-card-grid">
+    <li>
+      <article class="jn-card" aria-labelledby="c3">
+        <div class="jn-card__media"><span class="jn-card__empty">48 photos</span></div>
+        <h3 class="jn-card__title" id="c3">Lofoten trip</h3>
+        <p class="jn-card__meta">Album · updated 3 days ago</p>
+        <div class="jn-card__actions">
+          <div class="jn-menu">
+            <button type="button" class="jn-button jn-button--secondary jn-menu__button" popovertarget="m3" aria-haspopup="menu" aria-expanded="false" aria-controls="m3"><span class="jn-button__label">Album actions</span></button>
+            <div id="m3" class="jn-menu__list" role="menu" aria-label="Album actions" popover="auto">
+              <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="add"><span class="jn-menu__label"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true" data-icon="add"></span>Add photos</span></button>
+              <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="share"><span class="jn-menu__label"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true" data-icon="share"></span>Share album</span></button>
+              <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="download"><span class="jn-menu__label"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true" data-icon="download"></span>Download all</span></button>
+              <div class="jn-menu__separator" role="separator"></div>
+              <button type="button" class="jn-menu__item jn-menu__item--danger" role="menuitem" tabindex="-1" data-value="delete"><span class="jn-menu__label"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true" data-icon="trash"></span>Delete album</span></button>
+            </div>
+          </div>
+        </div>
+        <p class="jn-message jn-message--info" role="status"></p>
+      </article>
+    </li>
+    <li>
+      <article class="jn-card" aria-labelledby="c4">
+        <div class="jn-card__media"><span class="jn-card__empty">Serves 4</span></div>
+        <h3 class="jn-card__title" id="c4">Roast squash soup</h3>
+        <p class="jn-card__meta">Recipe · 45 minutes</p>
+        <div class="jn-card__actions">
+          <div class="jn-menu">
+            <button type="button" class="jn-button jn-button--quiet jn-menu__button" popovertarget="m4" aria-haspopup="menu" aria-expanded="false" aria-controls="m4"><span class="jn-button__label"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true" data-icon="more"></span>Recipe actions</span></button>
+            <div id="m4" class="jn-menu__list" role="menu" aria-label="Recipe actions" popover="auto">
+              <div class="jn-menu__group" role="group" aria-labelledby="m4-a">
+                <div class="jn-menu__heading" id="m4-a" role="presentation">Keep</div>
+                <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="favorite"><span class="jn-menu__label"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true" data-icon="heart"></span>Add to favorites</span></button>
+                <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="plan"><span class="jn-menu__label"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true" data-icon="calendar"></span>Plan for a day</span></button>
+              </div>
+              <div class="jn-menu__separator" role="separator"></div>
+              <div class="jn-menu__group" role="group" aria-labelledby="m4-b">
+                <div class="jn-menu__heading" id="m4-b" role="presentation">Send</div>
+                <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="link"><span class="jn-menu__label"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true" data-icon="link"></span>Copy link</span></button>
+                <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="shopping"><span class="jn-menu__label"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true" data-icon="copy"></span>Copy shopping list</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="jn-message jn-message--info" role="status"></p>
+      </article>
+    </li>
+  </ul>
+</section>
+
+<!-- 5 and 6. Queue rows -->
+<section class="jn-stack jn-gap-3">
+  <h2>Upload queue</h2>
+  <ul class="jn-stack jn-gap-2">
+    <li class="jn-row">
+      <span class="jn-status jn-status--failed jn-row__state">Failed</span>
+      <div class="jn-row__body">
+        <p class="jn-row__title">Lecture 7</p>
+        <p class="jn-row__source">lecture-7.mp4 · 820 MB</p>
+        <p class="jn-row__error">The file has no audio track.</p>
+      </div>
+      <div class="jn-row__actions">
+        <div class="jn-menu">
+          <button type="button" class="jn-button jn-button--secondary jn-menu__button" popovertarget="m5" aria-haspopup="menu" aria-expanded="false" aria-controls="m5"><span class="jn-button__label">Fix upload</span></button>
+          <div id="m5" class="jn-menu__list" role="menu" aria-label="Fix upload" popover="auto">
+            <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="retry"><span class="jn-menu__label"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true" data-icon="refresh"></span>Retry</span></button>
+            <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="replace"><span class="jn-menu__label"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true" data-icon="upload"></span>Replace file</span></button>
+            <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="log"><span class="jn-menu__label"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true" data-icon="info"></span>Show error log</span></button>
+            <div class="jn-menu__separator" role="separator"></div>
+            <button type="button" class="jn-menu__item jn-menu__item--danger" role="menuitem" tabindex="-1" data-value="remove"><span class="jn-menu__label"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true" data-icon="close"></span>Remove from queue</span></button>
+          </div>
+        </div>
+        <p class="jn-message jn-message--info" role="status"></p>
+      </div>
+    </li>
+    <li class="jn-row">
+      <span class="jn-status jn-status--neutral jn-row__state">Waiting</span>
+      <div class="jn-row__body">
+        <p class="jn-row__title">Interview, part 2</p>
+        <p class="jn-row__source">interview-2.mov · 1.4 GB · third in line</p>
+      </div>
+      <div class="jn-row__actions">
+        <div class="jn-menu">
+          <button type="button" class="jn-button jn-button--quiet jn-menu__button" popovertarget="m6" aria-haspopup="menu" aria-expanded="false" aria-controls="m6"><span class="jn-button__label">Change order</span></button>
+          <div id="m6" class="jn-menu__list" role="menu" aria-label="Change order" popover="auto">
+            <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="top"><span class="jn-menu__label">Move to top</span></button>
+            <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="up"><span class="jn-menu__label">Move up</span></button>
+            <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="down"><span class="jn-menu__label">Move down</span></button>
+            <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="bottom"><span class="jn-menu__label">Move to bottom</span></button>
+          </div>
+        </div>
+        <p class="jn-message jn-message--info" role="status"></p>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<!-- 7. Account menu at the end of an app bar -->
+<section class="jn-stack jn-gap-3">
+  <h2>Account</h2>
+  <div class="jn-appbar">
+    <span class="jn-appbar__title">Fieldbook</span>
+    <div class="jn-appbar__end">
+      <span class="jn-avatar jn-avatar--s" aria-hidden="true"><span class="jn-avatar__initials">RM</span></span>
+      <div class="jn-menu">
+        <button type="button" class="jn-button jn-button--quiet jn-menu__button" popovertarget="m7" aria-haspopup="menu" aria-expanded="false" aria-controls="m7"><span class="jn-button__label">Robin Meyer<span class="jn-icon-slot jn-icon-slot--end" aria-hidden="true" data-icon="chevron-down"></span></span></button>
+        <div id="m7" class="jn-menu__list" role="menu" aria-label="Robin Meyer" popover="auto">
+          <div class="jn-menu__group" role="group" aria-labelledby="m7-a">
+            <div class="jn-menu__heading" id="m7-a" role="presentation">robin@example.com</div>
+            <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="profile"><span class="jn-menu__label"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true" data-icon="user"></span>Edit profile</span></button>
+            <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="preferences"><span class="jn-menu__label"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true" data-icon="settings"></span>Preferences</span></button>
+            <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="notifications"><span class="jn-menu__label"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true" data-icon="bell"></span>Pause notifications</span></button>
+          </div>
+          <div class="jn-menu__separator" role="separator"></div>
+          <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="signout"><span class="jn-menu__label"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true" data-icon="logout"></span>Sign out</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="jn-message jn-message--info" role="status"></p>
+</section>
+
+<div class="jn-grid jn-grid--l jn-gap-6">
+
+<!-- 8. Under a chat message -->
+<section class="jn-stack jn-gap-3">
+  <h2>Team chat</h2>
+  <div class="jn-chat" role="log" aria-label="Design team">
+    <ol class="jn-chat__list">
+      <li class="jn-chat__message">
+        <p class="jn-chat__meta"><span class="jn-chat__author">Priya</span> <time class="jn-chat__time" datetime="2026-12-22T09:14">09:14</time></p>
+        <div class="jn-chat__bubble">The new signage proofs are in. Can someone check the sizes before Thursday?</div>
+      </li>
+    </ol>
+  </div>
+  <div class="jn-cluster">
+    <div class="jn-menu">
+      <button type="button" class="jn-button jn-button--quiet jn-menu__button" popovertarget="m8" aria-haspopup="menu" aria-expanded="false" aria-controls="m8"><span class="jn-button__label">Message actions</span></button>
+      <div id="m8" class="jn-menu__list" role="menu" aria-label="Message actions" popover="auto">
+        <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="reply"><span class="jn-menu__label">Reply in thread</span></button>
+        <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="pin"><span class="jn-menu__label">Pin to channel</span></button>
+        <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="unread"><span class="jn-menu__label">Mark as unread</span></button>
+        <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="copy"><span class="jn-menu__label">Copy text</span></button>
+      </div>
+    </div>
+  </div>
+  <p class="jn-message jn-message--info" role="status"></p>
+</section>
+
+<!-- 9. Beside a person -->
+<section class="jn-stack jn-gap-3">
+  <h2>Team member</h2>
+  <div class="jn-cluster jn-gap-3">
+    <span class="jn-avatar" aria-hidden="true"><span class="jn-avatar__initials">TO</span></span>
+    <span>Tomás Ortega · Site lead</span>
+    <div class="jn-menu">
+      <button type="button" class="jn-button jn-button--secondary jn-menu__button" popovertarget="m9" aria-haspopup="menu" aria-expanded="false" aria-controls="m9"><span class="jn-button__label">Actions for Tomás</span></button>
+      <div id="m9" class="jn-menu__list" role="menu" aria-label="Actions for Tomás" popover="auto">
+        <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="message"><span class="jn-menu__label">Send message</span></button>
+        <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="schedule"><span class="jn-menu__label">View schedule</span></button>
+        <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="email"><span class="jn-menu__label">Copy email address</span></button>
+        <div class="jn-menu__separator" role="separator"></div>
+        <button type="button" class="jn-menu__item jn-menu__item--danger" role="menuitem" tabindex="-1" data-value="remove"><span class="jn-menu__label">Remove from team</span></button>
+      </div>
+    </div>
+  </div>
+  <p class="jn-message jn-message--info" role="status"></p>
+</section>
+
+<!-- 10. Calendar invitation -->
+<section class="jn-stack jn-gap-3">
+  <h2>Invitation</h2>
+  <p>Winter review · 7 January 2027, 14:00–15:30 · Room Birch</p>
+  <div class="jn-cluster">
+    <div class="jn-menu">
+      <button type="button" class="jn-button jn-button--secondary jn-menu__button" popovertarget="m10" aria-haspopup="menu" aria-expanded="false" aria-controls="m10"><span class="jn-button__label">Respond<span class="jn-icon-slot jn-icon-slot--end" aria-hidden="true" data-icon="chevron-down"></span></span></button>
+      <div id="m10" class="jn-menu__list" role="menu" aria-label="Respond" popover="auto">
+        <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="accept"><span class="jn-menu__label"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true" data-icon="check"></span>Accept</span></button>
+        <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="propose"><span class="jn-menu__label"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true" data-icon="calendar"></span>Propose another time</span></button>
+        <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="decline"><span class="jn-menu__label"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true" data-icon="close"></span>Decline</span></button>
+      </div>
+    </div>
+  </div>
+  <p class="jn-message jn-message--info" role="status"></p>
+</section>
+
+<!-- 11. Server, grouped with shortcuts and a disabled item -->
+<section class="jn-stack jn-gap-3">
+  <h2>Server</h2>
+  <p><span class="jn-status jn-status--running">Running</span> api-eu-1 · up 41 days · 62% memory</p>
+  <div class="jn-cluster">
+    <div class="jn-menu">
+      <button type="button" class="jn-button jn-button--secondary jn-menu__button" popovertarget="m11" aria-haspopup="menu" aria-expanded="false" aria-controls="m11"><span class="jn-button__label">Server actions</span></button>
+      <div id="m11" class="jn-menu__list" role="menu" aria-label="Server actions" popover="auto">
+        <div class="jn-menu__group" role="group" aria-labelledby="m11-a">
+          <div class="jn-menu__heading" id="m11-a" role="presentation">Inspect</div>
+          <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="logs" aria-keyshortcuts="L"><span class="jn-menu__label">Open logs</span><kbd class="jn-kbd" aria-hidden="true">L</kbd></button>
+          <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="metrics" aria-keyshortcuts="M"><span class="jn-menu__label">Open metrics</span><kbd class="jn-kbd" aria-hidden="true">M</kbd></button>
+        </div>
+        <div class="jn-menu__separator" role="separator"></div>
+        <div class="jn-menu__group" role="group" aria-labelledby="m11-b">
+          <div class="jn-menu__heading" id="m11-b" role="presentation">Power</div>
+          <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="start" aria-disabled="true"><span class="jn-menu__label">Start (already running)</span></button>
+          <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="restart"><span class="jn-menu__label">Restart</span></button>
+          <button type="button" class="jn-menu__item jn-menu__item--danger" role="menuitem" tabindex="-1" data-value="shutdown"><span class="jn-menu__label">Shut down</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="jn-message jn-message--info" role="status"></p>
+</section>
+</div>
+
+<!-- 12. Context menu; the same actions are also visible buttons -->
+<section class="jn-stack jn-gap-3">
+  <h2>Folder</h2>
+  <div class="jn-menu jn-menu--context">
+    <div class="jn-menu__area" tabindex="0" role="group" aria-label="Tax documents folder actions" aria-keyshortcuts="Shift+F10">
+      <div class="jn-stack jn-gap-2">
+        <h3>Tax documents</h3>
+        <p>23 files · 148 MB. Right-click or long-press here</p>
+      </div>
+    </div>
+    <div id="m12" class="jn-menu__list" role="menu" aria-label="Tax documents folder actions" popover="auto">
+      <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="open"><span class="jn-menu__label">Open</span></button>
+      <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="rename"><span class="jn-menu__label">Rename</span></button>
+      <button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="download"><span class="jn-menu__label">Download as ZIP</span></button>
+    </div>
+  </div>
+  <div class="jn-cluster">
+    <button type="button" class="jn-button jn-button--secondary" data-act="Open"><span class="jn-button__label">Open</span></button>
+    <button type="button" class="jn-button jn-button--secondary" data-act="Rename"><span class="jn-button__label">Rename</span></button>
+    <button type="button" class="jn-button jn-button--secondary" data-act="Download as ZIP"><span class="jn-button__label">Download as ZIP</span></button>
+  </div>
+  <p class="jn-message jn-message--info" role="status"></p>
+</section>
+</main>
+
+<script type="module" src="joinery/behaviors/auto.js"></script>
+<script type="module">
+  import { ICON_PATHS } from "./joinery/behaviors/icon-paths.js";
+
+  for (const slot of document.querySelectorAll("[data-icon]")) {
+    const paths = ICON_PATHS[slot.dataset.icon].map(d => `<path d="${d}"></path>`).join("");
+    slot.innerHTML = `<svg class="jn-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true">${paths}</svg>`;
+  }
+
+  // Demo only: say which action was picked, in the status line closest to the menu
+  const report = (from, name) => {
+    let box = from.parentElement;
+    while (!box.querySelector('[role="status"]')) box = box.parentElement;
+    box.querySelector('[role="status"]').textContent = `Picked “${name}”. This is a demo, so nothing changed.`;
+  };
+  document.addEventListener("joinery:select", event => {
+    const item = event.target.querySelector(`[data-value="${event.detail}"]`);
+    report(event.target, item.querySelector(".jn-menu__label").textContent.trim());
+  });
+  for (const button of document.querySelectorAll("[data-act]")) {
+    button.addEventListener("click", () => report(button, button.dataset.act));
+  }
+</script>
+</body>
+</html>
