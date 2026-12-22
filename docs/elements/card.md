@@ -141,6 +141,7 @@ Feature: Card
 
 ## Relations
 
+- is constrained by [Security](security.md): safeHref() on every link from props.
 - contains [Button](button.md): Actions are small Buttons.
 - pairs with [FilterBar](filter-bar.md): A FilterBar above a jn-card-grid narrows the collection.
 - is an alternative to [ListRow](list-row.md): Card when people pick by picture, ListRow when they watch states.

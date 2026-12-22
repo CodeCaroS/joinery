@@ -32,7 +32,7 @@
       "text": "Excessive italics",
       "status": "never",
       "reason": "Emphasis comes from weight and the marker, not from slanted type.",
-      "css": "font-style:\\s*italic"
+      "decl": "^(font-style: (italic|oblique)|font: [^\"']*(?<![\\w-])(italic|oblique)(?![\\w-]))"
     },
     {
       "id": "instrument-serif",
@@ -40,7 +40,7 @@
       "text": "Instrument Serif (and serif display faces)",
       "status": "never",
       "reason": "One sans family; hierarchy from size and weight.",
-      "css": "(?<!sans-)serif|Instrument"
+      "decl": "^(font|font-family|--[\\w-]*font[\\w-]*): .*((?<!sans[- ])serif|Instrument|Georgia|\\bTimes\\b|Garamond|Playfair|Merriweather|Cambria)"
     },
     {
       "id": "negative-kerning",
@@ -48,7 +48,7 @@
       "text": "Negative letter spacing",
       "status": "never",
       "reason": "Headings keep the font's own spacing.",
-      "css": "letter-spacing:\\s*-"
+      "decl": "^letter-spacing: (.*[\\s(,*])?-\\s*\\.?\\d"
     },
     {
       "id": "overly-detailed-ui",
@@ -69,25 +69,72 @@
       "number": 7,
       "text": "Many color shades and opacity steps",
       "status": "limited",
-      "reason": "Colors come only from tokens. color-mix is allowed in the places listed here, each mixing one token with transparent.",
-      "css": "color-mix\\(",
+      "reason": "Colors come only from tokens. color-mix is allowed in the places listed here: one token mixed with transparent, or the opaque hover and pressed fills listed; opacity below 1 only where listed, for something that pulses, runs or steps back.",
+      "decl": "^(?!(-webkit-)?mask)[\\w-]+: .*(color-mix\\(|#[0-9a-f]{3,8}\\b|(?<![\\w-])(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\\()|^opacity: (0?\\.\\d|[1-9]\\d?%)|^(color|background(-color)?|background-image|border(-(top|right|bottom|left|block|inline)(-(start|end))?)?(-color)?|outline(-color)?|caret-color|accent-color|text-decoration(-color)?|column-rule(-color)?|scrollbar-color|fill|stroke|(box|text)-shadow): .*(?<![\\w-])(aliceblue|antiquewhite|aqua|aquamarine|azure|beige|bisque|black|blanchedalmond|blue|blueviolet|brown|burlywood|cadetblue|chartreuse|chocolate|coral|cornflowerblue|cornsilk|crimson|cyan|dark\\w+|deeppink|deepskyblue|dimgr[ae]y|dodgerblue|firebrick|floralwhite|forestgreen|fuchsia|gainsboro|ghostwhite|gold|goldenrod|gr[ae]y|green|greenyellow|honeydew|hotpink|indianred|indigo|ivory|khaki|lavender|lavenderblush|lawngreen|lemonchiffon|light\\w+|lime|limegreen|linen|magenta|maroon|medium\\w+|midnightblue|mintcream|mistyrose|moccasin|navajowhite|navy|oldlace|olive|olivedrab|orange|orangered|orchid|pale\\w+|papayawhip|peachpuff|peru|pink|plum|powderblue|purple|rebeccapurple|red|rosybrown|royalblue|saddlebrown|salmon|sandybrown|seagreen|seashell|sienna|silver|skyblue|slateblue|slategr[ae]y|snow|springgreen|steelblue|tan|teal|thistle|tomato|turquoise|violet|wheat|white|whitesmoke|yellow|yellowgreen)(?![\\w-])",
       "allow": [
         {
+          "file": "tokens.css",
+          "reason": "where the theme colors are defined"
+        },
+        {
           "file": "components/hold-button.css",
+          "lines": "color-mix\\(in srgb, var\\(--jn-color-[\\w-]+\\) [\\d.]+%, transparent\\)",
           "reason": "the hold fill is a light error tint behind the label"
         },
         {
           "file": "components/dialog.css",
+          "lines": "color-mix\\(in srgb, var\\(--jn-color-[\\w-]+\\) [\\d.]+%, transparent\\)",
           "reason": "the backdrop derives from paper"
         },
         {
+          "file": "components/dialog.css",
+          "lines": "^opacity: 0?\\.\\d+$",
+          "reason": "with reduced transparency the backdrop is nearly opaque paper"
+        },
+        {
           "file": "components/undo-toast.css",
+          "lines": "color-mix\\(in srgb, var\\(--jn-color-[\\w-]+\\) [\\d.]+%, transparent\\)",
           "reason": "shadow from ink, hover tint from paper on the dark box"
         },
         {
           "file": "surfaces.css",
-          "lines": "^\\s*color-mix\\(in srgb, var\\(--jn-photo-scrim\\) [\\d.]+%, transparent\\)",
+          "lines": "^background: linear-gradient\\(to top, color-mix\\(in srgb, var\\(--jn-photo-scrim\\)",
           "reason": "The eased steps of the scrim under text on photos: one token mixed with transparent."
+        },
+        {
+          "file": "components/status-tag.css",
+          "lines": "^opacity: 0?\\.\\d+$",
+          "reason": "the pulse of the running dot"
+        },
+        {
+          "file": "components/activity-indicator.css",
+          "lines": "^opacity: 0?\\.\\d+$",
+          "reason": "the pulse of the running glyph"
+        },
+        {
+          "file": "components/button.css",
+          "lines": "^opacity: 0?\\.\\d+$",
+          "reason": "the loading line at rest with reduced motion"
+        },
+        {
+          "file": "components/progress-line.css",
+          "lines": "^opacity: 0?\\.\\d+$",
+          "reason": "the unknown amount at rest with reduced motion"
+        },
+        {
+          "file": "components/tooltip.css",
+          "lines": "^opacity: 0?\\.\\d+$",
+          "reason": "the shortcut steps back behind the label"
+        },
+        {
+          "file": "components/button.css",
+          "lines": "^(background|border-color): color-mix\\(in srgb, var\\(--jn-color-ink\\) (86|72)%, var\\(--jn-color-paper\\)\\)$",
+          "reason": "the hover and pressed fill of the primary button: ink mixed with paper, opaque on any surface"
+        },
+        {
+          "file": "components/number-field.css",
+          "lines": "^background: color-mix\\(in srgb, var\\(--jn-color-ink\\) 14%, var\\(--jn-color-soft\\)\\)$",
+          "reason": "the pressed step rests on soft, so ink is mixed into it"
         }
       ]
     },
@@ -96,7 +143,7 @@
       "number": 8,
       "text": "Containers with borders",
       "status": "limited",
-      "reason": "Content sits on the page, not in boxes. Borders only where they mark a control's edge (fields, segmented control, buttons) or a layer above the page (Dialog)."
+      "reason": "Content sits on the page, not in boxes. Borders only where they mark a control's edge (fields, segmented control, buttons, the drop zone), a layer above the page (Dialog), or where one piece of content must be told from the text around it (a code block, a chat message)."
     },
     {
       "id": "detailed-charts",
@@ -117,7 +164,7 @@
       "number": 11,
       "text": "Code breadcrumbs",
       "status": "never",
-      "reason": "No file paths, slashes or code comments as decoration in the interface."
+      "reason": "No file paths, slashes or code comments as decoration in the interface. The separators of the Breadcrumbs component are not decoration: they show the order of the levels."
     },
     {
       "id": "numbered-sections",
@@ -139,7 +186,7 @@
       "text": "Dithering",
       "status": "never",
       "reason": "No texture or noise on surfaces.",
-      "css": "url\\([^)]*noise|dither"
+      "decl": "url\\([^)]*(noise|grain)|dither|feTurbulence"
     },
     {
       "id": "ascii-art",
@@ -153,8 +200,70 @@
       "number": 16,
       "text": "Squircles (heavily rounded corners)",
       "status": "never",
-      "reason": "Radii only from the radius tokens (3, 6, 8 px) or derived from them for concentric corners; round is for dots and thin lines.",
-      "css": "corner-shape|border-radius:(?!\\s*(0[\\s;]|var\\(|inherit|max\\(0px,\\s*calc\\(var\\())"
+      "reason": "Radii only from the radius tokens (at most 16 px in any theme) or derived from them for concentric corners. Round is for dots, thin lines and circles that are part of a control's shape (switch, slider thumb, step number, today ring, status icon), never a pill-shaped button or badge.",
+      "decl": "^(corner-shape: |--jn-radius-[sml]: (?!(([0-9]|1[0-6])px|0)$)|(-webkit-)?border(-(top|bottom|start|end)-(left|right|start|end))?-radius: (?!(0|inherit|var\\(--jn-radius-[sml]\\)|max\\(0px, calc\\(var\\(--jn-radius-[sml]\\) - (var\\(--jn-space-\\d\\)|[12]px)\\)\\))([ /]+(0|inherit|var\\(--jn-radius-[sml]\\)|max\\(0px, calc\\(var\\(--jn-radius-[sml]\\) - (var\\(--jn-space-\\d\\)|[12]px)\\)\\)))*$))",
+      "allow": [
+        {
+          "file": "components/progress-line.css",
+          "lines": "^border-radius: var\\(--jn-radius-round\\)$",
+          "reason": "a thin line"
+        },
+        {
+          "file": "components/calendar.css",
+          "lines": "^border-radius: var\\(--jn-radius-round\\)$",
+          "reason": "the today ring and the event dot"
+        },
+        {
+          "file": "components/range-slider.css",
+          "lines": "^border-radius: var\\(--jn-radius-round\\)$",
+          "reason": "the track line and the slider thumbs"
+        },
+        {
+          "file": "components/status-tag.css",
+          "lines": "^border-radius: var\\(--jn-radius-round\\)$",
+          "reason": "the state dot"
+        },
+        {
+          "file": "components/error-summary.css",
+          "lines": "^border-radius: var\\(--jn-radius-round\\)$",
+          "reason": "the icon disc"
+        },
+        {
+          "file": "components/badge.css",
+          "lines": "^border-radius: var\\(--jn-radius-round\\)$",
+          "reason": "the dot"
+        },
+        {
+          "file": "components/bottom-sheet.css",
+          "lines": "^border-radius: var\\(--jn-radius-round\\)$",
+          "reason": "the grab handle, a thin line"
+        },
+        {
+          "file": "components/stepper.css",
+          "lines": "^border-radius: var\\(--jn-radius-round\\)$",
+          "reason": "the step number circle"
+        },
+        {
+          "file": "components/nav-rail.css",
+          "lines": "^border-radius: var\\(--jn-radius-round\\)$",
+          "reason": "the mark of the current item, a thin line"
+        },
+        {
+          "file": "components/heatmap.css",
+          "lines": "^border-radius: var\\(--jn-radius-round\\)$",
+          "reason": "the dot"
+        },
+        {
+          "file": "components/toggle-switch.css",
+          "lines": "^border-radius: var\\(--jn-radius-round\\)$",
+          "reason": "the switch track and thumb"
+        },
+        {
+          "file": "components/drawer.css",
+          "lines": "^border-radius: var\\(--jn-radius-round\\)$",
+          "reason": "the mark of the current item, a thin line"
+        }
+      ]
     },
     {
       "id": "monospace",
@@ -162,7 +271,7 @@
       "text": "Too many monospace fonts",
       "status": "never",
       "reason": "No monospace in the interface; code only where code is shown.",
-      "css": "monospace",
+      "decl": "^(font|font-family|--[\\w-]*font[\\w-]*): .*(monospace|ui-mono|Courier|Menlo|Consolas|Monaco|Cascadia|font-mono)",
       "allow": [
         {
           "file": "components/code-block.css",
@@ -176,7 +285,7 @@
       "text": "ALL CAPS subtitles",
       "status": "never",
       "reason": "Words keep their case. StatusTag used to be uppercase and is now in normal case.",
-      "css": "text-transform:\\s*uppercase"
+      "decl": "^(text-transform: uppercase|font(-variant(-caps)?)?: .*(small-caps|petite-caps|unicase|titling-caps))"
     },
     {
       "id": "gradient-backgrounds",
@@ -184,12 +293,12 @@
       "text": "Gradient backgrounds",
       "status": "never",
       "reason": "Flat paper; the only colored areas are the marker and accents with meaning.",
-      "css": "^(?!\\s*(-webkit-)?mask).*(linear|radial|conic)-gradient",
+      "decl": "^(?!(-webkit-)?mask)[\\w-]+: .*(linear|radial|conic)-gradient\\(",
       "allow": [
         {
           "file": "surfaces.css",
           "reason": "The scrim under text on photos: a dark eased fade that keeps the text readable, never a decoration on the page.",
-          "lines": "^\\s*background: linear-gradient\\(to top,$"
+          "lines": "^background: linear-gradient\\(to top, color-mix\\(in srgb, var\\(--jn-photo-scrim\\)"
         }
       ]
     },

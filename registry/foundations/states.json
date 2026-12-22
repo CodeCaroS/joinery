@@ -10,18 +10,18 @@
     },
     {
       "text": "Hover styles sit inside @media (hover: hover). On a touch screen a tap leaves :hover behind until the next tap elsewhere, so a bare hover looks like a stuck selection.",
-      "sources": ["w3c-mediaqueries-hover"]
+      "sources": []
     },
     {
-      "text": "Every control with a hover state also has a pressed state (:active) that works without motion too, so a tap on a touch screen, where hover never shows, still answers. Pressed uses the soft surface (or an underline for links), never the line color, which is too faint for text in some themes.",
-      "sources": ["w3c-selectors-active"]
+      "text": "Every control with a hover state also has a pressed state (:active) that works without motion too and differs from the resting look, so a tap on a touch screen, where hover never shows, still answers. Pressed uses the soft surface (an underline for links, a mix with the ink for a control that is filled or rests on soft), never the line color, which is too faint for text in some themes. Safari on iOS shows :active only when a touch listener exists, so joinery adds an empty one (behaviors/press.js).",
+      "sources": ["webdev-touch"]
     },
     {
       "text": "A control with its own pressed state turns off the browser's grey tap flash (-webkit-tap-highlight-color: transparent) and sets touch-action: manipulation, so a quick second tap is a second tap and not a zoom.",
       "sources": ["mdn-tap-highlight", "mdn-touch-action"]
     },
     {
-      "text": "Disabled controls fade to --jn-opacity-disabled and show the not-allowed cursor; loading keeps the label and says so with aria-busy or a status line; error is told in words next to the cause; success needs no green decoration when the result itself shows.",
+      "text": "Disabled controls fade to --jn-opacity-disabled, show the not-allowed cursor and do not react to hover; loading keeps the label and says so with aria-busy or a status line; error is told in words next to the cause; success needs no green decoration when the result itself shows.",
       "sources": ["mdn-aria-disabled", "mdn-aria-busy", "wcag-use-of-color"]
     }
   ],
@@ -48,7 +48,7 @@
       "text": "A hover state without a pressed (:active) state",
       "status": "limited",
       "reason": "Touch screens never show hover; the pressed state is their feedback.",
-      "checkedIn": "component CSS",
+      "checkedIn": "component CSS, and press.test.js holds every button and link of the examples down",
       "allow": [
         { "file": "components/text-field.css", "selector": ".jn-field__control", "reason": "pressing a text field places the caret; focus takes over" },
         { "file": "components/chat-composer.css", "selector": ".jn-composer__input", "reason": "pressing a text field places the caret; focus takes over" },

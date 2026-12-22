@@ -2,7 +2,7 @@
   "id": "elevation",
   "kind": "foundation",
   "name": "Elevation and surfaces",
-  "summary": "Two levels: paper for the page, raised for what floats above it (Dialog, BottomSheet, CommandMenu). In light mode a shadow lifts the raised surface; in dark mode it is lighter instead. Edges are semi-transparent, nested corners concentric, and scroll areas fade only where there is more.",
+  "summary": "Two levels: paper for the page, raised for what floats above it (Dialog, ConfirmDialog, BottomSheet, Drawer, CommandMenu, Menu, Popover, the Combobox list) and for the ConsentBanner. In light mode a semi-transparent edge sets a raised surface apart, and dialogs and sheets also cast a shadow; in dark mode it is lighter. Edges are semi-transparent, nested corners concentric, and scroll areas fade only where there is more.",
   "tokenGroups": [
     "shadow",
     "photo"
@@ -12,20 +12,18 @@
   ],
   "rules": [
     {
-      "text": "Higher is lighter in dark mode: raised is paper with a white overlay of about 12 % (#2e2e2e on #121212), because shadows barely show on dark ground. The shadow stays as an extra.",
+      "text": "Higher is lighter in dark mode: raised is lighter than paper, because shadows barely show on dark ground. The grey themes lay about 11 to 12 % white over the paper (#2e2e2e on #121212); csv takes a lighter shade of its navy. Where there is a shadow, it stays as an extra.",
       "sources": [
         "material-dark-theme",
         "atlassian-elevation"
       ]
     },
     {
-      "text": "Two levels are enough for now: paper and raised (--jn-color-raised). soft is recessed, not raised. A new level needs a component that sits on a raised surface and must stand out from it.",
-      "sources": [
-        "atlassian-elevation"
-      ]
+      "text": "Two levels are enough for now: paper and raised (--jn-color-raised). soft is not a level: in light mode it is recessed, in dark mode it is a slight lift on paper, and on a raised surface it is recessed in both. A new level needs a component that sits on a raised surface and must stand out from it.",
+      "sources": []
     },
     {
-      "text": "One shadow token, --jn-shadow-raised, for every raised surface that casts one, never stacked or made heavier for emphasis. At most two shadow strengths (own assessment: joinery has two levels, paper and raised).",
+      "text": "One shadow token, --jn-shadow-raised, at one strength, never stacked or made heavier for emphasis. Dialogs, sheets and the UndoToast cast it. Menus, popovers, the Combobox list and the ConsentBanner keep their edge without a shadow.",
       "sources": []
     },
     {
@@ -36,7 +34,7 @@
       ]
     },
     {
-      "text": "Nested corners are concentric: inner radius = outer radius minus the gap (and border), never below 0. CommandMenu's options: 8px dialog radius minus 8px list padding = square. Where the gap is larger than the outer radius, the inner element keeps its own radius (own reading: its corner no longer reads as nested).",
+      "text": "Nested corners are concentric: inner radius = outer radius minus the gap, never below 0 (a 1px border may be left out of the gap). CommandMenu's options: 8px dialog radius minus 8px list padding = square. Where the gap is larger than the outer radius, the inner element keeps its own radius (own reading: its corner no longer reads as nested).",
       "sources": [
         "cloudfour-nested-radius",
         "krehel-concentric"
@@ -76,6 +74,36 @@
       "type": "constrains",
       "target": "bottom-sheet",
       "note": "Raised surface, bar on the same surface."
+    },
+    {
+      "type": "constrains",
+      "target": "menu",
+      "note": "Raised surface, alpha edge, no shadow."
+    },
+    {
+      "type": "constrains",
+      "target": "popover",
+      "note": "Raised surface, alpha edge, no shadow."
+    },
+    {
+      "type": "constrains",
+      "target": "combobox",
+      "note": "Raised list, alpha edge, no shadow."
+    },
+    {
+      "type": "constrains",
+      "target": "consent-banner",
+      "note": "Raised panel in the page, no shadow."
+    },
+    {
+      "type": "constrains",
+      "target": "drawer",
+      "note": "Raised surface, bar on the same surface."
+    },
+    {
+      "type": "constrains",
+      "target": "confirm-dialog",
+      "note": "Raised surface, as Dialog."
     }
   ],
   "cssVars": [
@@ -94,8 +122,15 @@
       "number": 1,
       "text": "Shadows that are not the elevation token",
       "status": "never",
-      "reason": "box-shadow is var(--jn-shadow-*), none, or an inset line without blur in a token color that marks the current item. No text-shadow or drop-shadow. Heavy or stacked shadows make a surface look cheap.",
-      "css": "box-shadow\\s*:(?!\\s*(none\\b|var\\(--jn-shadow-[a-z]+\\)\\s*([;}!]|$)|inset\\s+(0|var\\([^()]+\\)|calc\\((?:[^()]|\\([^()]*\\))*\\))\\s+(0|var\\([^()]+\\)|calc\\((?:[^()]|\\([^()]*\\))*\\))\\s+var\\(--jn-color-[a-z-]+\\)\\s*([;}!]|$)))|text-shadow\\s*:(?!\\s*none)|drop-shadow\\("
+      "reason": "box-shadow is var(--jn-shadow-*), none, or an inset line without blur in a token color that marks the current item. The one exception is listed here. No text-shadow or drop-shadow. Heavy or stacked shadows make a surface look cheap.",
+      "css": "box-shadow\\s*:(?!\\s*(none\\b|var\\(--jn-shadow-[a-z]+\\)\\s*([;}!]|$)|inset\\s+(0|var\\([^()]+\\)|calc\\((?:[^()]|\\([^()]*\\))*\\))\\s+(0|var\\([^()]+\\)|calc\\((?:[^()]|\\([^()]*\\))*\\))\\s+var\\(--jn-color-[a-z-]+\\)\\s*([;}!]|$)))|text-shadow\\s*:(?!\\s*none)|drop-shadow\\(",
+      "allow": [
+        {
+          "file": "components/range-slider.css",
+          "lines": "box-shadow: inset 0 0 0 2px var\\(--jn-color-ink\\);\\s*$",
+          "reason": "the edge of the slider thumb on touch: a hard line inside its clear 44px border, not a shadow"
+        }
+      ]
     }
   ]
 }

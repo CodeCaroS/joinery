@@ -132,9 +132,11 @@ Feature: Drawer
     Then the dialog is closed
     And "close" is reported 1 time
 
-  Scenario: Focus goes in when it opens and returns to the menu button
+  Scenario: Focus goes in when it opens, stays in on Tab, and returns to the menu button
     Given the focus is on a button "Open menu" outside it
     When the app sets "open" to true
+    Then the focus is inside the dialog
+    When I press Tab 6 times
     Then the focus is inside the dialog
     When I press Escape
     Then the dialog is closed
@@ -150,6 +152,8 @@ Feature: Drawer
 
 ## Relations
 
+- is constrained by [Elevation and surfaces](elevation.md): Raised surface, bar on the same surface.
+- is constrained by [Security](security.md): safeHref() on every link from props.
 - extends [Dialog](dialog.md): Same native modal; slides in from the side instead of scaling in, adds a close button and a navigation list.
 - is an alternative to [NavRail](nav-rail.md): NavRail keeps three to seven destinations visible; Drawer holds many, hidden.
 - is an alternative to [BottomSheet](bottom-sheet.md): BottomSheet is for short tasks and actions; Drawer for navigation.
@@ -184,7 +188,7 @@ Feature: Drawer
 | `--jn-space-4` | `24px` |
 | `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, pencil #24262b1f / #ecedf01f |
 | `--jn-radius-l` | `8px` |
-| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2e3033, contrast #ffffff / #1f1f1f, csv #ffffff / #1b2439, pencil #ffffff / #2d2f34 |
+| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2b2d30, contrast #ffffff / #1f1f1f, csv #ffffff / #1b2439, pencil #ffffff / #2d2f34 |
 | `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
 | `--jn-shadow-raised` | `0 16px 48px 0 #0000002e` |
 | `--jn-motion-fast` | `120ms` |

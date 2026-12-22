@@ -12,30 +12,30 @@ Everything works without a mouse, in the order it is read, with a visible focus 
 
 | # | Check | Status | Why | Checked |
 |---|---|---|---|---|
-| 1 | Click handler on a div or span | never | It cannot be focused or pressed with a key; use a button. | yes, in framework code |
-| 2 | Pointer or mouse events without key events | never | A file that handles pointer or mouse down also handles keydown. Allowed in: `packages/core/behaviors/sheet.js` (drag to dismiss is an extra; the sheet's close button and Escape do the same). | yes, in framework code |
+| 1 | Click handler on an element that cannot be focused (div, span, li, table cell, p) | never | It cannot be focused or pressed with a key; use a button. Allowed in: `packages/react/src/TreeView.jsx` (the option of a composite widget: the keys are handled on the tree, as the APG pattern does); `packages/vue/src/TreeView.vue` (the option of a composite widget: the keys are handled on the tree, as the APG pattern does); `packages/svelte/src/TreeView.svelte` (the option of a composite widget: the keys are handled on the tree, as the APG pattern does); `packages/react/src/CommandMenu.jsx` (the option of a composite widget: the keys are handled on the input, as the APG pattern does); `packages/vue/src/CommandMenu.vue` (the option of a composite widget: the keys are handled on the input, as the APG pattern does); `packages/svelte/src/CommandMenu.svelte` (the option of a composite widget: the keys are handled on the input, as the APG pattern does). |  |
+| 2 | Pointer or mouse events without key events | never | A file that handles pointer or mouse events also handles keydown. Allowed in: `packages/core/behaviors/sheet.js` (drag to dismiss is an extra; the sheet's close button and Escape do the same). | yes, in framework code |
 | 3 | Positive tabindex | never | It moves the element out of the reading order. | yes, in framework code, examples |
-| 4 | Image without alt | never | Every img has alt: a description, or empty when it only decorates. | yes, in framework code, examples |
+| 4 | Image without alt | never | Every img has alt: a description, or empty when it only decorates. | yes, in examples |
 | 5 | Enter handler that ignores input method composition | never | A file that acts on Enter in a keydown also tests isComposing, so the Enter that confirms Pinyin or kana characters does not submit, pick or run. | yes, in framework code |
 
 ## Rules
 
 - Every function works with the keyboard alone, without timing per keystroke. Only path-dependent input such as freehand drawing is exempt; dragging and resizing are not. ([wcag-keyboard](#source-wcag-keyboard))
 - Use the native element (button, a href, details, dialog, input) before building one: it brings focus, Enter and Space, and its role. A click handler on a div or span is not a button. ([wcag-keyboard](#source-wcag-keyboard), [apg-button](#source-apg-button))
-- A component that listens for the pointer also listens for keys that do the same (HoldButton: pointer down or Space and Enter held). ([wcag-keyboard](#source-wcag-keyboard))
+- A component that listens for the pointer also listens for keys that do the same. HoldButton: holding with the pointer, Space or Enter confirms, and so do two presses without holding, so nothing depends on timing. ([wcag-keyboard](#source-wcag-keyboard))
 - Focus follows the reading order: the DOM order is the visual order, and tabindex is only 0 or -1, never positive. ([wcag-focus-order](#source-wcag-focus-order))
 - Focus is never removed by script and the ring is never hidden (see Focus). A modal dialog takes focus while open and gives it back when it closes. ([wcag-focus-visible](#source-wcag-focus-visible), [apg-dialog](#source-apg-dialog), [wcag-keyboard](#source-wcag-keyboard))
 - Every image that carries content has a text alternative saying what it shows; a decorative one has alt="" and no title. Never the file name, never "image". ([wcag-non-text-content](#source-wcag-non-text-content))
 - Shortcuts are shown where the action lives: next to the menu entry, in the tooltip (also on keyboard focus, not only on hover), with .jn-kbd. They are written with Mod, formatted per platform by formatShortcut(), and only shown while they work. ([nng-accelerators](#source-nng-accelerators), [primer-keybinding-hint](#source-primer-keybinding-hint))
-- A shortcut is an extra, never the only way to an action, and is used sparingly. It must not clash with the browser, the system or assistive technology. A single-character shortcut never fires while typing in a field and can be switched off. ([wcag-character-shortcuts](#source-wcag-character-shortcuts), [cognite-kbd](#source-cognite-kbd), [primer-shortcuts](#source-primer-shortcuts))
-- Key handlers on a text field ignore keys while an input method composes (event.isComposing, or keyCode 229 in older browsers): with Pinyin or kana, Enter confirms the characters and Escape or the arrows pick candidates, so a handler that picks, runs or closes on them would act on a half-typed word. isComposing() from behaviors/keys.js does the test. ([w3c-uievents-composition](#source-w3c-uievents-composition), [mdn-iscomposing](#source-mdn-iscomposing))
-- Accessibility is planned from the start, not added at the end: WCAG 2.1 AA is the legal floor for public bodies in the EU, and in Germany the BFSG applies to many products since 28 June 2025. Not every criterion can be tested automatically, so the checks here are a floor, not proof. ([eu-2016-2102](#source-eu-2016-2102), [bfsg](#source-bfsg), [wai-eval-tools](#source-wai-eval-tools))
+- A shortcut is an extra, never the only way to an action, and is used sparingly. It must not clash with the browser, the system or assistive technology. A shortcut of one character, with or without Shift, never fires while typing in a field, and an app that adds one offers a way to switch it off. ([wcag-character-shortcuts](#source-wcag-character-shortcuts), [cognite-kbd](#source-cognite-kbd), [primer-shortcuts](#source-primer-shortcuts))
+- Key handlers on a text field ignore keys while an input method composes (event.isComposing, or keyCode 229 in older browsers): with Pinyin or kana, Enter confirms the characters and Escape or the arrows pick candidates, so a handler that picks, runs or closes on them would act on a half-typed word. isComposing() from behaviors/keys.js does the test. ([w3c-uievents-composition](#source-w3c-uievents-composition), [mdn-iscomposing](#source-mdn-iscomposing), [mdn-keydown-ime](#source-mdn-keydown-ime))
+- Accessibility is planned from the start, not added at the end: WCAG 2.1 AA (through EN 301 549) is the legal floor for public bodies in the EU, and in Germany the BFSG applies to many products and services, online shops among them, since 28 June 2025. Not every criterion can be tested automatically, so the checks here are a floor, not proof. ([eu-2016-2102](#source-eu-2016-2102), [ec-en301549](#source-ec-en301549), [bfsg](#source-bfsg), [wai-eval-tools](#source-wai-eval-tools))
 
 ## Relations
 
 - constrains [Dialog](dialog.md): Focus moves into the dialog on open and back to the opener on close; Escape closes.
 - constrains [SegmentedControl](segmented-control.md): Each option is a button in the tab order: Tab moves between them, Space and Enter choose.
-- constrains [HoldButton](hold-button.md): Holding Space or Enter does what holding the pointer does; letting go or losing focus cancels.
+- constrains [HoldButton](hold-button.md): Holding Space or Enter does what holding the pointer does; a press that is not held asks, and a second press confirms.
 - constrains [Disclosure](disclosure.md): The summary is focusable; Enter and Space open and close it.
 - constrains [NavRail](nav-rail.md): Plain links in reading order; the current one has aria-current="page".
 
@@ -48,7 +48,7 @@ Everything works without a mouse, in the order it is read, with a visible focus 
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
 | `--jn-space-1` | `4px` |
 | `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
-| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2e3033, contrast #ffffff / #1f1f1f, csv #ffffff / #1b2439, pencil #ffffff / #2d2f34 |
+| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2b2d30, contrast #ffffff / #1f1f1f, csv #ffffff / #1b2439, pencil #ffffff / #2d2f34 |
 | `--jn-size-border` | `2px` |
 | `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, pencil #24262b1f / #ecedf01f |
 | `--jn-radius-s` | `3px` |
@@ -68,6 +68,8 @@ Everything works without a mouse, in the order it is read, with a visible focus 
 - <a id="source-primer-shortcuts"></a>**primer-shortcuts** (docs): [Primer: Keyboard shortcuts (accessibility pattern)](https://primer.style/accessibility/patterns/keyboard-shortcuts)
 - <a id="source-w3c-uievents-composition"></a>**w3c-uievents-composition** (standard): [W3C UI Events: key events during composition (keydown carries isComposing, also for the key that ends it)](https://w3c.github.io/uievents/#events-composition-key-events)
 - <a id="source-mdn-iscomposing"></a>**mdn-iscomposing** (docs): [MDN: KeyboardEvent: isComposing property](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/isComposing)
+- <a id="source-mdn-keydown-ime"></a>**mdn-keydown-ime** (docs): [MDN: Element keydown event (composition and keyCode 229)](https://developer.mozilla.org/en-US/docs/Web/API/Element/keydown_event)
 - <a id="source-eu-2016-2102"></a>**eu-2016-2102** (standard): [Directive (EU) 2016/2102 on the accessibility of public sector websites and apps](https://eur-lex.europa.eu/eli/dir/2016/2102/oj)
-- <a id="source-bfsg"></a>**bfsg** (standard): [Barrierefreiheitsstärkungsgesetz (BFSG), Germany, applies from 28 June 2025](https://www.gesetze-im-internet.de/bfsg/)
+- <a id="source-ec-en301549"></a>**ec-en301549** (docs): [European Commission: Web Accessibility Directive, standards and harmonisation (EN 301 549 v3.2.1, based on WCAG 2.1)](https://digital-strategy.ec.europa.eu/en/policies/web-accessibility-directive-standards-and-harmonisation)
+- <a id="source-bfsg"></a>**bfsg** (standard): [Barrierefreiheitsstärkungsgesetz (BFSG), Germany, applies from 28 June 2025](https://www.gesetze-im-internet.de/bfsg/__1.html)
 - <a id="source-wai-eval-tools"></a>**wai-eval-tools** (standard): [W3C WAI: Selecting Web Accessibility Evaluation Tools (tools cannot check every criterion)](https://www.w3.org/WAI/test-evaluate/tools/selecting/)

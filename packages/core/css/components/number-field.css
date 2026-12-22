@@ -20,4 +20,5 @@
 @media (hover: hover) { .jn-number__step[aria-disabled="true"]:hover { background: var(--jn-color-soft); } }
 /* Touch: the own pressed state replaces the grey tap flash, and a double tap does not zoom. */
 .jn-number__step { -webkit-tap-highlight-color: transparent; }
-.jn-number__step:active:not([aria-disabled="true"]) { background: var(--jn-color-soft); }
+/* The step rests on soft already, so pressed mixes ink into it. */
+.jn-number__step:active:not([aria-disabled="true"]) { background: color-mix(in srgb, var(--jn-color-ink) 14%, var(--jn-color-soft)); }

@@ -1,5 +1,7 @@
 /* Text field: label above, hint or error below, never a placeholder instead of a label. */
-.jn-field { display: grid; gap: var(--jn-space-1); }
+/* The one column never grows past the field: a width hint in ch (20ch at 200 % text on a phone) would otherwise
+   widen it and scroll the page sideways (WCAG 1.4.4). */
+.jn-field { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--jn-space-1); }
 .jn-field__label { font-weight: var(--jn-weight-bold); }
 .jn-field__control {
   width: 100%; min-height: var(--jn-size-target);

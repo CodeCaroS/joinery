@@ -89,6 +89,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 ## Accessibility
 
+- A tap or click on the track moves the nearest thumb there, so no value needs dragging.
 - Native range inputs: role slider, arrow keys, Home, End and Page Up/Down come from the browser, and so does support in touch screen readers.
 - Each thumb has its own name ("Minimum", "Maximum") inside a fieldset named by the legend.
 - aria-valuetext reads the value with its unit ("20 €").
@@ -104,6 +105,7 @@ What a screen reader announces for each example: [screen-reader/range-slider.md]
 - Two thumbs limit each other: the low one never passes the high one. ([apg-slider-multithumb](#source-apg-slider-multithumb))
 - Keep both thumbs in the tab order, in the same order wherever they are. ([apg-slider-multithumb](#source-apg-slider-multithumb))
 - Use a slider for approximate values; offer number fields where the exact value matters. (*no source: own assessment*)
+- A tap on the track moves the nearest thumb there: dragging is never the only way with a single pointer. ([wcag-dragging](#source-wcag-dragging))
 - Every thumb works with the keyboard. ([wcag-keyboard](#source-wcag-keyboard))
 - Thumbs are at least 24 by 24 px. ([wcag-target-aa](#source-wcag-target-aa))
 
@@ -158,6 +160,40 @@ Feature: RangeSlider
       { "props": { "label": "Price", "value": [200, 200], "min": 0, "max": 200, "step": 5, "format": "{value} €" } }
       """
     Then a press at the end of the track reaches the slider "Minimum"
+
+  Scenario: A tap on the track moves the nearest thumb there, without dragging
+    When I tap the slider track at 75 percent
+    Then the slider "Maximum" is at 150
+    And "change" is reported with [20, 150]
+    And the slider "Maximum" reads "150 €"
+    And the slider "Maximum" is focused
+    When I tap the slider track at 5 percent
+    Then the slider "Minimum" is at 10
+    And "change" is reported with [10, 150]
+    And the text "10 € to 150 €" is shown
+
+  Scenario: A tap on the track follows right to left
+    Given the page runs right to left
+    When I tap the slider track at 75 percent
+    Then the slider "Maximum" is at 150
+
+  Scenario: With one thumb a tap sets the value
+    Given the RangeSlider with:
+      """
+      { "props": { "label": "Volume", "value": 40 } }
+      """
+    When I tap the slider track at 90 percent
+    Then the slider "Volume" is at 90
+    And "change" is reported with 90
+
+  Scenario: A tap on a disabled slider changes nothing
+    Given the RangeSlider with:
+      """
+      { "props": { "label": "Volume", "value": 40, "disabled": true } }
+      """
+    When I tap the slider track at 90 percent
+    Then the slider "Volume" is at 40
+    And "change" is not reported
 ```
 
 ## Relations
@@ -170,7 +206,7 @@ Feature: RangeSlider
 - uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-accent`, `--jn-color-ink`, `--jn-color-paper`, `--jn-color-quiet`
 - uses foundation [Focus](focus.md) via `--jn-focus-width`, `--jn-focus-offset`
 - uses foundation [Radius](radius.md) via `--jn-radius-round`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target-min`, `--jn-size-line`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target-min`, `--jn-size-line`, `--jn-size-target`, `--jn-size-border`
 - uses foundation [Space](space.md) via `--jn-space-2`
 - uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-text-s`
 
@@ -180,7 +216,7 @@ Feature: RangeSlider
 |---|---|
 | `.jn-range` | <fieldset>; data-format and data-to carry the words for enhance.js. |
 | `.jn-range__legend` | Names the whole control. |
-| `.jn-range__track` | The line and the fill between the thumbs (--jn-low, --jn-high). |
+| `.jn-range__track` | The line and the fill between the thumbs (--jn-low, --jn-high). A tap on it moves the nearest thumb there. |
 | `.jn-range__input` | A native <input type=range> per thumb, named by lowLabel / highLabel (or the label for one thumb), with aria-valuetext from format. |
 | `.jn-range__values` | The values in words ("20 € to 80 €"); hidden from screen readers, which hear each thumb's own value. |
 
@@ -199,20 +235,26 @@ Feature: RangeSlider
 | `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #0b1222, pencil #ffffff / #141518 |
 | `--jn-focus-width` | `3px` |
 | `--jn-focus-offset` | `2px` |
+| `--jn-size-target` | `44px` |
 | `--jn-text-s` | `0.875rem` |
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
 | `--jn-opacity-disabled` | `0.45` |
+| `--jn-size-border` | `2px` |
 
 Component variables (set by the component, not tokens):
 
 - `--jn-range-thumb`: Thumb size; the minimum target size by default.
 - `--jn-low`: Low thumb's position as a fraction (0 to 1), set by script.
 - `--jn-high`: High thumb's position as a fraction (0 to 1), set by script.
+- `--jn-range-clip`: Set by the CSS on touch: how much of its clear border each of two close thumbs gives up.
+- `--jn-range-clip-left`: Set by the CSS: the clip on the left of this thumb.
+- `--jn-range-clip-right`: Set by the CSS: the clip on the right of this thumb.
 
 ## Sources
 
 - <a id="source-apg-slider"></a>**apg-slider** (standard): [WAI-ARIA Authoring Practices: Slider pattern](https://www.w3.org/WAI/ARIA/apg/patterns/slider/)
 - <a id="source-mdn-input-range"></a>**mdn-input-range** (docs): [MDN: <input type="range">](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/range)
 - <a id="source-apg-slider-multithumb"></a>**apg-slider-multithumb** (standard): [WAI-ARIA Authoring Practices: Slider (Multi-Thumb) pattern](https://www.w3.org/WAI/ARIA/apg/patterns/slider-multithumb/)
+- <a id="source-wcag-dragging"></a>**wcag-dragging** (standard): [WCAG 2.2, 2.5.7 Dragging Movements](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html)
 - <a id="source-wcag-keyboard"></a>**wcag-keyboard** (standard): [WCAG 2.2 SC 2.1.1 Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html)
 - <a id="source-wcag-target-aa"></a>**wcag-target-aa** (standard): [WCAG 2.2 SC 2.5.8 Target Size (Minimum), 24 by 24 CSS px](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)

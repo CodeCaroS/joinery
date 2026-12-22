@@ -158,7 +158,7 @@ Feature: ToastStack
 - uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-paper`
 - uses foundation [Focus](focus.md) via `--jn-focus-width`
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`
-- uses foundation [Radius](radius.md) via `--jn-radius-l`, `--jn-radius-m`
+- uses foundation [Radius](radius.md) via `--jn-radius-l`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`
 - uses foundation [Space](space.md) via `--jn-space-4`, `--jn-space-3`, `--jn-space-1`, `--jn-space-2`
 - uses foundation [Typography](typography.md) via `--jn-weight-bold`
@@ -188,7 +188,6 @@ Feature: ToastStack
 | `--jn-motion-slow` | `400ms` |
 | `--jn-size-target` | `44px` |
 | `--jn-weight-bold` | `700` |
-| `--jn-radius-m` | `6px` |
 | `--jn-focus-width` | `3px` |
 | `--jn-space-2` | `8px` |
 

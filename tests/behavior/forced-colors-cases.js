@@ -14,5 +14,8 @@ export const CASES = {
   heatmap: ["Heatmap", { props: { preset: "year", year: 2026, label: "Reading", values: { "2026-03-02": 1 }, current: "2026-03-13", start: "2026-03-01", end: "2026-03-08" } }],
   tree: ["TreeView", { props: { id: "fc-tree", label: "Folders", value: "notes", items: [{ value: "inbox", label: "Inbox" }, { value: "notes", label: "Notes" }] } }],
   rating: ["Rating", { props: { id: "fc-rating", label: "Rate", value: 2, max: 3 } }],
+  range: ["RangeSlider", { props: { label: "Price", value: [20, 80] } }],
+  menu: ["Menu", { props: { id: "fc-menu", label: "Actions", items: [{ value: "rename", label: "Rename" }, { value: "share", label: "Share", disabled: true }] } }],
+  monthEdge: ["Calendar", { props: { value: "2026-03-12", today: "2026-03-13", min: "2026-03-01" } }],
   toast: ["UndoToast", { props: { open: true, message: "Moved 3 videos" } }],
 };

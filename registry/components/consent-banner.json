@@ -84,7 +84,7 @@
     "default": "banner with equal accept and reject Buttons and a choose link",
     "hover": "n/a: its actions are Buttons, which carry their own eight states",
     "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
-    "active": "n/a: its actions are Buttons, which carry their own eight states",
+    "active": "the policy link gets a thicker underline; its actions are Buttons with their own states",
     "disabled": "n/a: every choice is always possible",
     "loading": "n/a: nothing is fetched",
     "error": "n/a: nothing can fail",

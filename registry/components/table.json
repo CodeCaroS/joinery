@@ -116,7 +116,7 @@
     "default": "header row with sort buttons, rows under it",
     "hover": "row on soft (pointer devices only)",
     "focus": "the shared focus ring: a 3px ink outline on :focus-visible on the sort buttons",
-    "active": "n/a: the sort button is a Button inside the header",
+    "active": "the sort button is underlined",
     "disabled": "n/a: columns that cannot be sorted have no button",
     "loading": "n/a: use Skeleton rows",
     "error": "n/a: an EmptyState or StatusMessage instead of rows",

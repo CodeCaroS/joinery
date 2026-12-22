@@ -4,35 +4,130 @@
   "name": "Keyboard and access",
   "summary": "Everything works without a mouse, in the order it is read, with a visible focus ring. Images say what they show. Shortcuts are shown where their action lives and are never the only way in.",
   "tokenGroups": [],
-  "css": ["keyboard.css"],
+  "css": [
+    "keyboard.css"
+  ],
   "rules": [
-    { "text": "Every function works with the keyboard alone, without timing per keystroke. Only path-dependent input such as freehand drawing is exempt; dragging and resizing are not.", "sources": ["wcag-keyboard"] },
-    { "text": "Use the native element (button, a href, details, dialog, input) before building one: it brings focus, Enter and Space, and its role. A click handler on a div or span is not a button.", "sources": ["wcag-keyboard", "apg-button"] },
-    { "text": "A component that listens for the pointer also listens for keys that do the same (HoldButton: pointer down or Space and Enter held).", "sources": ["wcag-keyboard"] },
-    { "text": "Focus follows the reading order: the DOM order is the visual order, and tabindex is only 0 or -1, never positive.", "sources": ["wcag-focus-order"] },
-    { "text": "Focus is never removed by script and the ring is never hidden (see Focus). A modal dialog takes focus while open and gives it back when it closes.", "sources": ["wcag-focus-visible", "apg-dialog", "wcag-keyboard"] },
-    { "text": "Every image that carries content has a text alternative saying what it shows; a decorative one has alt=\"\" and no title. Never the file name, never \"image\".", "sources": ["wcag-non-text-content"] },
-    { "text": "Shortcuts are shown where the action lives: next to the menu entry, in the tooltip (also on keyboard focus, not only on hover), with .jn-kbd. They are written with Mod, formatted per platform by formatShortcut(), and only shown while they work.", "sources": ["nng-accelerators", "primer-keybinding-hint"] },
-    { "text": "A shortcut is an extra, never the only way to an action, and is used sparingly. It must not clash with the browser, the system or assistive technology. A single-character shortcut never fires while typing in a field and can be switched off.", "sources": ["wcag-character-shortcuts", "cognite-kbd", "primer-shortcuts"] },
-    { "text": "Key handlers on a text field ignore keys while an input method composes (event.isComposing, or keyCode 229 in older browsers): with Pinyin or kana, Enter confirms the characters and Escape or the arrows pick candidates, so a handler that picks, runs or closes on them would act on a half-typed word. isComposing() from behaviors/keys.js does the test.", "sources": ["w3c-uievents-composition", "mdn-iscomposing"] },
-    { "text": "Accessibility is planned from the start, not added at the end: WCAG 2.1 AA is the legal floor for public bodies in the EU, and in Germany the BFSG applies to many products since 28 June 2025. Not every criterion can be tested automatically, so the checks here are a floor, not proof.", "sources": ["eu-2016-2102", "bfsg", "wai-eval-tools"] }
+    {
+      "text": "Every function works with the keyboard alone, without timing per keystroke. Only path-dependent input such as freehand drawing is exempt; dragging and resizing are not.",
+      "sources": [
+        "wcag-keyboard"
+      ]
+    },
+    {
+      "text": "Use the native element (button, a href, details, dialog, input) before building one: it brings focus, Enter and Space, and its role. A click handler on a div or span is not a button.",
+      "sources": [
+        "wcag-keyboard",
+        "apg-button"
+      ]
+    },
+    {
+      "text": "A component that listens for the pointer also listens for keys that do the same. HoldButton: holding with the pointer, Space or Enter confirms, and so do two presses without holding, so nothing depends on timing.",
+      "sources": [
+        "wcag-keyboard"
+      ]
+    },
+    {
+      "text": "Focus follows the reading order: the DOM order is the visual order, and tabindex is only 0 or -1, never positive.",
+      "sources": [
+        "wcag-focus-order"
+      ]
+    },
+    {
+      "text": "Focus is never removed by script and the ring is never hidden (see Focus). A modal dialog takes focus while open and gives it back when it closes.",
+      "sources": [
+        "wcag-focus-visible",
+        "apg-dialog",
+        "wcag-keyboard"
+      ]
+    },
+    {
+      "text": "Every image that carries content has a text alternative saying what it shows; a decorative one has alt=\"\" and no title. Never the file name, never \"image\".",
+      "sources": [
+        "wcag-non-text-content"
+      ]
+    },
+    {
+      "text": "Shortcuts are shown where the action lives: next to the menu entry, in the tooltip (also on keyboard focus, not only on hover), with .jn-kbd. They are written with Mod, formatted per platform by formatShortcut(), and only shown while they work.",
+      "sources": [
+        "nng-accelerators",
+        "primer-keybinding-hint"
+      ]
+    },
+    {
+      "text": "A shortcut is an extra, never the only way to an action, and is used sparingly. It must not clash with the browser, the system or assistive technology. A shortcut of one character, with or without Shift, never fires while typing in a field, and an app that adds one offers a way to switch it off.",
+      "sources": [
+        "wcag-character-shortcuts",
+        "cognite-kbd",
+        "primer-shortcuts"
+      ]
+    },
+    {
+      "text": "Key handlers on a text field ignore keys while an input method composes (event.isComposing, or keyCode 229 in older browsers): with Pinyin or kana, Enter confirms the characters and Escape or the arrows pick candidates, so a handler that picks, runs or closes on them would act on a half-typed word. isComposing() from behaviors/keys.js does the test.",
+      "sources": [
+        "w3c-uievents-composition",
+        "mdn-iscomposing",
+        "mdn-keydown-ime"
+      ]
+    },
+    {
+      "text": "Accessibility is planned from the start, not added at the end: WCAG 2.1 AA (through EN 301 549) is the legal floor for public bodies in the EU, and in Germany the BFSG applies to many products and services, online shops among them, since 28 June 2025. Not every criterion can be tested automatically, so the checks here are a floor, not proof.",
+      "sources": [
+        "eu-2016-2102",
+        "ec-en301549",
+        "bfsg",
+        "wai-eval-tools"
+      ]
+    }
   ],
   "checks": [
     {
       "id": "click-on-div",
       "number": 1,
-      "text": "Click handler on a div or span",
+      "text": "Click handler on an element that cannot be focused (div, span, li, table cell, p)",
       "status": "never",
       "reason": "It cannot be focused or pressed with a key; use a button.",
-      "source": "<(div|span)\\b[^>]*(onClick|onclick|@click)"
+      "tag": "^<(div|span|li|td|th|tr|p)\\b.*?\\s(onClick|onclick|@click|v-on:click|on:click)(\\.\\w+)*\\s*=",
+      "allow": [
+        {
+          "file": "packages/react/src/TreeView.jsx",
+          "lines": "role=\"treeitem\"",
+          "reason": "the option of a composite widget: the keys are handled on the tree, as the APG pattern does"
+        },
+        {
+          "file": "packages/vue/src/TreeView.vue",
+          "lines": "role=\"treeitem\"",
+          "reason": "the option of a composite widget: the keys are handled on the tree, as the APG pattern does"
+        },
+        {
+          "file": "packages/svelte/src/TreeView.svelte",
+          "lines": "role=\"treeitem\"",
+          "reason": "the option of a composite widget: the keys are handled on the tree, as the APG pattern does"
+        },
+        {
+          "file": "packages/react/src/CommandMenu.jsx",
+          "lines": "role=\"option\"",
+          "reason": "the option of a composite widget: the keys are handled on the input, as the APG pattern does"
+        },
+        {
+          "file": "packages/vue/src/CommandMenu.vue",
+          "lines": "role=\"option\"",
+          "reason": "the option of a composite widget: the keys are handled on the input, as the APG pattern does"
+        },
+        {
+          "file": "packages/svelte/src/CommandMenu.svelte",
+          "lines": "role=\"option\"",
+          "reason": "the option of a composite widget: the keys are handled on the input, as the APG pattern does"
+        }
+      ]
     },
     {
       "id": "pointer-only",
       "number": 2,
       "text": "Pointer or mouse events without key events",
       "status": "never",
-      "reason": "A file that handles pointer or mouse down also handles keydown.",
-      "source": "(pointerdown|mousedown)",
+      "reason": "A file that handles pointer or mouse events also handles keydown.",
+      "source": "(pointer(down|up|enter|over)|mouse(down|up|enter|over)|dblclick|contextmenu)",
       "unless": "keydown",
       "allow": [
         {
@@ -47,7 +142,7 @@
       "text": "Positive tabindex",
       "status": "never",
       "reason": "It moves the element out of the reading order.",
-      "source": "tab[iI]ndex=[\"{]\\s*[1-9]",
+      "source": "tab[iI]ndex\\s*(=\\s*[\"'{]?|:\\s*[\"']?)\\s*[1-9]",
       "html": "tabindex=\"\\s*[1-9]"
     },
     {
@@ -56,8 +151,8 @@
       "text": "Image without alt",
       "status": "never",
       "reason": "Every img has alt: a description, or empty when it only decorates.",
-      "source": "<img\\b(?![^>]*\\balt)",
-      "html": "<img\\b(?![^>]*\\balt=)"
+      "html": "<img\\b(?![^>]*[\\s:]alt=)",
+      "tag": "^<img\\b(?!.*[\\s\\\"':]alt\\b)"
     },
     {
       "id": "enter-while-composing",
@@ -65,15 +160,35 @@
       "text": "Enter handler that ignores input method composition",
       "status": "never",
       "reason": "A file that acts on Enter in a keydown also tests isComposing, so the Enter that confirms Pinyin or kana characters does not submit, pick or run.",
-      "source": "(key === |case )[\"']Enter[\"']",
+      "source": "((key\\s*[!=]==?|\\bcase)\\s*[\"']Enter[\"'])|(\\[[^\\]]*[\"']Enter[\"'][^\\]]*\\]\\.includes)",
       "unless": "isComposing"
     }
   ],
   "relations": [
-    { "type": "constrains", "target": "dialog", "note": "Focus moves into the dialog on open and back to the opener on close; Escape closes." },
-    { "type": "constrains", "target": "segmented-control", "note": "Each option is a button in the tab order: Tab moves between them, Space and Enter choose." },
-    { "type": "constrains", "target": "hold-button", "note": "Holding Space or Enter does what holding the pointer does; letting go or losing focus cancels." },
-    { "type": "constrains", "target": "disclosure", "note": "The summary is focusable; Enter and Space open and close it." },
-    { "type": "constrains", "target": "nav-rail", "note": "Plain links in reading order; the current one has aria-current=\"page\"." }
+    {
+      "type": "constrains",
+      "target": "dialog",
+      "note": "Focus moves into the dialog on open and back to the opener on close; Escape closes."
+    },
+    {
+      "type": "constrains",
+      "target": "segmented-control",
+      "note": "Each option is a button in the tab order: Tab moves between them, Space and Enter choose."
+    },
+    {
+      "type": "constrains",
+      "target": "hold-button",
+      "note": "Holding Space or Enter does what holding the pointer does; a press that is not held asks, and a second press confirms."
+    },
+    {
+      "type": "constrains",
+      "target": "disclosure",
+      "note": "The summary is focusable; Enter and Space open and close it."
+    },
+    {
+      "type": "constrains",
+      "target": "nav-rail",
+      "note": "Plain links in reading order; the current one has aria-current=\"page\"."
+    }
   ]
 }

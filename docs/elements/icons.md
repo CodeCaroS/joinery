@@ -8,12 +8,16 @@ Stroke icons sized in em, with a stroke width matched to the text next to them. 
 
 ## Rules
 
-- The stroke matches the weight of the text beside it: 1.5px next to regular text (--jn-icon-stroke), 2px next to bold text and on the current item (--jn-icon-stroke-bold). Heavier icons compete with the text. ([gitlab-icons-lighten](#source-gitlab-icons-lighten))
-- One stroke width across the set; vector-effect: non-scaling-stroke keeps it in px whatever the viewBox. ([lucide-stroke](#source-lucide-stroke), [mdn-vector-effect](#source-mdn-vector-effect))
+- The stroke next to regular text is 1.5px (--jn-icon-stroke), which matches its weight. Heavier icons compete with the text. ([gitlab-icons-lighten](#source-gitlab-icons-lighten))
+- A heavier 2px stroke (--jn-icon-stroke-bold) marks the current item, and goes with bold text in <strong>, <th> and primary buttons. (*no source: own assessment*)
+- One stroke width across the set, so no icon looks heavier than its neighbour. (*no source: own assessment*)
+- vector-effect: non-scaling-stroke on every shape inside the svg keeps the stroke in px whatever the viewBox and size. It is set on the shapes because the property is not inherited. ([mdn-vector-effect](#source-mdn-vector-effect))
 - Icons are sized in em (--jn-icon-size, 1.25em) so they grow with the text when it is zoomed or enlarged. ([wcag-resize-text](#source-wcag-resize-text))
 - Icons next to a label are decorative: aria-hidden on the svg, the label names the action (NavRail keeps its labels). ([wcag-non-text-content](#source-wcag-non-text-content))
-- An asymmetric glyph (play, send, a forward arrow) in an icon-only button is centered by eye, not by its box: jn-icon--optical moves it an eighth of its size toward its open side, mirrored right to left. ([shestopalov-optical-alignment](#source-shestopalov-optical-alignment))
-- Round shapes look smaller than square ones of the same size, so a circle is drawn a little larger: on a 24 grid a circle of 20 matches a square of 18. The Solar icons are drawn to such keylines, and native radio circles already fill their 24px box while the checkbox square sits inset. A round dot or badge placed beside a square part gets the same allowance instead of the same width. ([material-icon-keylines](#source-material-icon-keylines))
+- An asymmetric glyph, such as a play triangle, looks off-center when only its box is centered, so it is placed by eye. ([shestopalov-optical-alignment](#source-shestopalov-optical-alignment))
+- In an icon-only button, jn-icon--optical moves a glyph that opens to one side (play, send, a forward arrow) an eighth of its size toward that side. joinery mirrors no glyph, so the move is the same right to left; an app that mirrors a glyph moves it the other way. (*no source: own assessment*)
+- Round shapes look smaller than square ones of the same size, so a circle is drawn a little larger: on a 24 grid a circle of 20 matches a square of 18. ([material-icon-keylines](#source-material-icon-keylines))
+- A round dot or badge placed beside a square part gets the same allowance instead of the same width. (*no source: own assessment*)
 
 ## Relations
 
@@ -30,7 +34,6 @@ Stroke icons sized in em, with a stroke width matched to the text next to them. 
 ## Sources
 
 - <a id="source-gitlab-icons-lighten"></a>**gitlab-icons-lighten** (docs): [GitLab Blog: Hey icons, lighten up (1.5px strokes next to 16px regular text)](https://about.gitlab.com/blog/hey-icons-lighten-up/)
-- <a id="source-lucide-stroke"></a>**lucide-stroke** (docs): [Lucide: Stroke width (one width across the set)](https://lucide.dev/guide/react-native/basics/stroke-width)
 - <a id="source-mdn-vector-effect"></a>**mdn-vector-effect** (docs): [MDN: vector-effect (non-scaling-stroke)](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/vector-effect)
 - <a id="source-wcag-resize-text"></a>**wcag-resize-text** (standard): [WCAG 2.2, 1.4.4 Resize Text (AA)](https://www.w3.org/TR/WCAG22/#resize-text)
 - <a id="source-wcag-non-text-content"></a>**wcag-non-text-content** (standard): [WCAG 2.2 SC 1.1.1 Non-text Content](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html)

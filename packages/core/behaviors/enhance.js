@@ -12,6 +12,7 @@
 // destroy() }, for the state a framework would hold: "open" (Dialog, ConfirmDialog, BottomSheet,
 // CommandMenu, UndoToast, Drawer, Popover), "value" (ProgressLine), "loading" and "options" (Combobox), "loading" and "disabled" (Button), "value", "today", "min", "max", "marked"
 // and "disabled" (Calendar), "value" (SplitPanels; TreeView reads it).
+import "./press.js"; // pressed states on iOS
 import { createHold, HOLD_KEYS, holdSpeech, pointerOutside } from "./hold.js";
 import { createTooltip } from "./tooltip.js";
 import { createSheetDrag } from "./sheet.js";
@@ -22,7 +23,7 @@ import { isComposing } from "./keys.js";
 import { readTheme, saveTheme, applyTheme, STORAGE_KEY } from "./theme-store.js";
 import { setVar } from "./css-var.js";
 import { placeTimeline } from "./timeline.js";
-import { moveThumb, placeRange, rangeText } from "./range.js";
+import { createRangeTrack, moveThumb, placeRange, rangeText } from "./range.js";
 import { syncPopover, onPopoverClose, isOpen } from "./popover.js";
 import { createMenu } from "./menu.js";
 import { createCombobox, COMBOBOX_TEXTS } from "./combobox.js";
@@ -114,6 +115,7 @@ const ENHANCERS = {
     const out = el.querySelector(".jn-range__values");
     const current = () => inputs.map(i => Number(i.value));
     placeRange(track);
+    c.push(createRangeTrack(track).destroy);
     on(el, "input", event => {
       const i = inputs.indexOf(event.target);
       if (i < 0) return;

@@ -30,6 +30,9 @@ describe("shortcut", () => {
     expect(matchesShortcut(key("Enter", { shiftKey: true }), "Enter")).toBe(false);
   });
   it("never fires a single-character shortcut while typing", () => {
+    expect(matchesShortcut(key("K", { shiftKey: true }, field), "Shift+K")).toBe(false);
+    expect(matchesShortcut(key("?", { shiftKey: true }, field), "Shift+?")).toBe(false);
+    expect(matchesShortcut(key("K", { shiftKey: true }), "Shift+K")).toBe(true);
     expect(matchesShortcut(key("j", {}, field), "J")).toBe(false);
     expect(matchesShortcut(key("j"), "J")).toBe(true);
     expect(matchesShortcut(key("k", { ctrlKey: true }, field), "Mod+K", { apple: false })).toBe(true);

@@ -68,7 +68,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 | default | titled list of ListRows |
 | hover | n/a: the rows carry their own states |
 | focus | n/a: the rows carry their own states |
-| active | n/a: the rows carry their own states |
+| active | the "more" link gets a thicker underline; the rows carry their own states |
 | disabled | n/a: the rows carry their own states |
 | loading | n/a: use LoadMore or Skeleton |
 | error | n/a: the rows carry their own states |
@@ -120,12 +120,13 @@ Feature: ListGroup
 
 ## Relations
 
+- is constrained by [Security](security.md): safeHref() on every link from props.
 - contains [ListRow](list-row.md): The rows of the group.
 - pairs with [ListSummary](list-summary.md): The summary above all groups, the counts per group in the headings.
 - is an alternative to [LoadMore](load-more.md): LoadMore extends the list in place, the link leads to a page with all of it.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-ink`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-mark`
 - uses foundation [Space](space.md) via `--jn-space-4`, `--jn-space-2`, `--jn-space-1`
 - uses foundation [Typography](typography.md) via `--jn-text-m`, `--jn-weight-regular`
 
@@ -151,6 +152,7 @@ Feature: ListGroup
 | `--jn-weight-regular` | `400` |
 | `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
 | `--jn-size-target` | `44px` |
+| `--jn-size-mark` | `3px` |
 
 ## Sources
 

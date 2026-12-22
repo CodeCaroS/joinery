@@ -23,13 +23,13 @@
   ],
   "rules": [
     {
-      "text": "One page adapts to the device with fluid sizes, flexible images and media queries; no separate mobile site.",
+      "text": "One page adapts to the device with fluid grids, flexible images and media queries; a separate mobile site is not the default.",
       "sources": [
         "marcotte-rwd"
       ]
     },
     {
-      "text": "Switch layout at window size classes, not device names: compact under 600px, medium under 840px, expanded from 840px (Android's dp, here CSS px). Media queries cannot read custom properties, so the numbers are written in the query: @media (width >= 600px), @media (width >= 840px).",
+      "text": "Switch layout at window size classes, not device names: compact under 600px, medium under 840px, expanded from 840px (Android's dp, here CSS px). Media queries cannot read custom properties, so the numbers are written in the query: @media (width >= 600px), @media (width >= 840px). Android's large (1200) and extra-large (1600) classes are left out on purpose: expanded covers them. A component that only reflows itself may use its own width instead (a container query or a rem breakpoint).",
       "sources": [
         "android-window-size-classes"
       ]
@@ -53,7 +53,7 @@
       ]
     },
     {
-      "text": "Anything fixed to an edge pads itself with env(safe-area-inset-*) so the notch and the home indicator never cover it: padding-bottom: calc(var(--jn-space-4) + env(safe-area-inset-bottom)). Names are case-sensitive.",
+      "text": "A page that draws to the screen edges (viewport-fit=cover in its viewport meta tag; without it the browser insets the page itself and env() is 0) keeps everything fixed to an edge clear of the notch and the home indicator with env(safe-area-inset-*): padding-bottom: calc(var(--jn-space-4) + env(safe-area-inset-bottom)). What scrolls with the page, such as the AppBar, does not add insets: there the page itself pads its body. Names are case-sensitive.",
       "sources": [
         "mdn-env"
       ]
@@ -65,7 +65,7 @@
       ]
     },
     {
-      "text": "Layout uses logical properties (inline-start and inline-end instead of left and right), so a component mirrors when the page runs right to left; parts that point a direction (a fill that grows, a separator, an active edge) get a :dir(rtl) variant where a logical property can't say it. The check catches left, right and their physical properties by name; it cannot see the side order inside shorthands (margin: 0 1rem 0 0, inset: 0 auto auto 0), so those still need review.",
+      "text": "Layout uses logical properties (inline-start and inline-end instead of left and right), so a component mirrors when the page runs right to left; parts that point a direction (a fill that grows, a separator, an active edge) get a :dir(rtl) variant where a logical property can't say it. The check catches left, right and their physical properties by name; it cannot see the side order inside shorthands (margin: 0 1rem 0 0, inset: 0 auto auto 0) or a direction in a value (translate, transform-origin, linear-gradient(to right), a box-shadow offset), so those still need review.",
       "sources": [
         "mdn-logical-properties"
       ]

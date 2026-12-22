@@ -160,7 +160,7 @@ Feature: Timeline
 - uses foundation [Radius](radius.md) via `--jn-radius-s`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target-min`, `--jn-size-border`
 - uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-1`
-- uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`
+- uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`, `--jn-leading-tight`
 
 ## Anatomy
 
@@ -182,15 +182,16 @@ Feature: Timeline
 | Token | Value |
 |---|---|
 | `--jn-size-target-min` | `24px` |
+| `--jn-text-s` | `0.875rem` |
 | `--jn-space-2` | `8px` |
 | `--jn-space-3` | `16px` |
-| `--jn-text-s` | `0.875rem` |
 | `--jn-weight-bold` | `700` |
 | `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
 | `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #131b2e, pencil #f5f5f6 / #1c1d21 |
 | `--jn-color-marker` | plain #ffe14d / #ffe14d, blue #a8dadc / #a8dadc, contrast #00e5ff / #00e5ff, csv #fca311 / #fca311, pencil #ffc9bd / #ffc9bd |
 | `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2c3650, pencil #e1e2e5 / #33363c |
 | `--jn-space-1` | `4px` |
+| `--jn-leading-tight` | `1.1` |
 | `--jn-radius-s` | `3px` |
 | `--jn-color-marker-text` | plain #111111 / #111111, blue #1d3557 / #1d3557, contrast #000000 / #000000, csv #14213d / #000000, pencil #24262b / #24262b |
 | `--jn-size-border` | `2px` |

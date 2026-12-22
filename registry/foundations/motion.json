@@ -2,7 +2,7 @@
   "id": "motion",
   "kind": "foundation",
   "name": "Motion",
-  "summary": "Short transitions on transform and opacity, one easing, and a reduced-motion branch in every file that moves. Decoration stops under prefers-reduced-motion; motion that carries information stays.",
+  "summary": "Movement is short transitions on transform and opacity, one easing, and a reduced-motion branch in every file that moves. Decoration stops under prefers-reduced-motion and within 5 seconds; motion that shows work is running stays.",
   "tokenGroups": [
     "motion"
   ],
@@ -18,32 +18,42 @@
       ]
     },
     {
+      "text": "Motion that starts by itself beside other content stops within 5 seconds: the dot of a running StatusTag pulses four times, a Skeleton twice. The busy line of a Button, the indeterminate ProgressLine and the ActivityIndicator run as long as the work does: they are how it shows, so they are essential.",
+      "sources": [
+        "wcag-pause-stop-hide"
+      ]
+    },
+    {
       "text": "Prefer a thin running line to a spinner for loading.",
       "sources": [
         "lead-raycast"
       ]
     },
     {
-      "text": "Animate transform (translate, scale, rotate) and opacity only. They stay on the compositor; left, top, width and height relayout every frame. ProgressLine fills by moving a full-width bar, not by growing its width.",
+      "text": "Move things with transform (translate, scale, rotate) and fade them with opacity only. These stay on the compositor; left, top, width and height relayout every frame. ProgressLine fills by moving a full-width bar, not by growing its width.",
       "sources": [
         "webdev-animations"
       ]
     },
     {
-      "text": "Press feedback: Button, HoldButton and SegmentedControl scale to --jn-motion-press (0.97) while pressed, inside prefers-reduced-motion: no-preference. Not for quiet (text-like), disabled or busy buttons.",
+      "text": "The colors of a small control may fade (a switch's track, the upload zone): that repaints it, but nothing moves or reflows.",
+      "sources": []
+    },
+    {
+      "text": "Press feedback: Button, HoldButton, SegmentedControl and ToggleGroup scale to --jn-motion-press (0.97) while pressed, inside prefers-reduced-motion: no-preference. Not for quiet (text-like), disabled or busy buttons.",
       "sources": [
         "chrome-natural-interactions"
       ]
     },
     {
-      "text": "Surfaces that appear (Dialog now, popovers and tooltips later) start at --jn-motion-enter (0.97) with opacity 0, never at scale 0. Top-layer elements use @starting-style and transition overlay and display with allow-discrete, so they also fade out. Under reduced motion they only fade.",
+      "text": "Surfaces that appear never grow from scale 0: Dialog and Tooltip start at --jn-motion-enter (0.97) with opacity 0, a popover fades as it moves a little, a menu only fades, sheets and drawers slide in from their edge. Top-layer elements use @starting-style and transition overlay and display with allow-discrete, so they also leave smoothly. Under reduced motion nothing slides or grows.",
       "sources": [
         "chrome-top-layer",
         "kowalski-animation-tips"
       ]
     },
     {
-      "text": "State changes use transitions, not keyframes: a transition interrupted halfway turns around from where it is (release a HoldButton early and the fill runs back). Keyframes are for loops only (loading).",
+      "text": "State changes use transitions, not keyframes: a transition interrupted halfway turns around from where it is (release a HoldButton early and the fill runs back). Keyframes are for loops, short signals that play by themselves (the shake on error, the running dot) and view transitions.",
       "sources": [
         "css-transitions-reversing"
       ]
@@ -62,21 +72,31 @@
       ]
     },
     {
-      "text": "Changing views goes through changeView() from behaviors/view.js: a view transition with feature detection, so the DOM changes at once without the API or under reduced motion. Each view-transition-name is unique on the page.",
+      "text": "Changing views goes through changeView() from behaviors/view.js: a view transition with feature detection, so the DOM changes at once without the API or under reduced motion. Each view-transition-name is unique on the page, or the transition is skipped.",
       "sources": [
-        "mdn-view-transitions"
+        "mdn-view-transitions",
+        "mdn-view-transition-name"
       ]
     },
     {
-      "text": "Direction says where you went: forward slides the old view out to the left and the new one in from the right, back the opposite. A short distance with a fade, not a full-screen sweep.",
+      "text": "Direction says where you went: forward slides the old view out to the left and the new one in from the right, back the opposite.",
       "sources": [
         "chrome-directional"
       ]
     },
     {
-      "text": "When an icon swaps in place (copy to check), cross-fade opacity and scale with a slight blur instead of a hard cut. No component swaps icons yet; this rule is for the first one that does. The blur is the one filter transition allowed: that file gets an allow entry in the transition check.",
+      "text": "A view slides only a short distance and fades, not across the whole screen.",
+      "sources": []
+    },
+    {
+      "text": "When an icon swaps in place (copy to check), cross-fade opacity and scale instead of a hard cut. No component swaps icons yet; this rule is for the first one that does.",
       "sources": [
-        "krehel-animating-icons",
+        "krehel-animating-icons"
+      ]
+    },
+    {
+      "text": "No animated blur or other filter: it is repainted on every frame.",
+      "sources": [
         "chrome-animated-blur"
       ]
     }
@@ -85,10 +105,10 @@
     {
       "id": "layout-transition",
       "number": 1,
-      "text": "Transitions on layout properties (left, top, width, height, margin, padding), on filter or box-shadow, or on all",
+      "text": "Transitions on layout properties (position, size, margin, padding, gap, flex, grid, font size, border width), on filter or box-shadow, or on all",
       "status": "limited",
-      "reason": "Only transform and opacity animate.",
-      "css": "transition(-property)?:[^;]*\\b(all|left|top|right|bottom|width|height|(min-|max-)?(inline|block)-size|margin|padding|(backdrop-)?filter|box-shadow)\\b",
+      "reason": "Only transform and opacity move; colors may fade.",
+      "css": "transition(-property)?:([^;]*[\\s,])?(all|left|top|right|bottom|inset(-[a-z-]+)?|width|height|(min-|max-)?(inline|block)-size|(margin|padding)(-[a-z-]+)?|gap|flex(-basis|-grow)?|grid(-template)?(-rows|-columns)?|font-size|border(-[a-z]+)*-width|(backdrop-)?filter|box-shadow)(?![\\w-])|^\\s+(all|left|top|right|bottom|inset(-[a-z-]+)?|width|height|(min-|max-)?(inline|block)-size|(margin|padding)(-[a-z-]+)?|gap|flex(-basis|-grow)?|grid(-template)?(-rows|-columns)?|font-size|border(-[a-z]+)*-width|(backdrop-)?filter|box-shadow)\\s+(var\\(--jn-motion|[\\d.]+m?s)|transition:\\s*(var\\(--jn-motion|[\\d.]+m?s)",
       "allow": [
         {
           "file": "components/disclosure.css",
@@ -102,7 +122,7 @@
       "text": "Appearing from scale 0",
       "status": "never",
       "reason": "Appearing surfaces start at --jn-motion-enter.",
-      "css": "(^|[^\\w-])scale(\\(\\s*0\\s*\\)|:\\s*0\\s*[;}])"
+      "css": "(^|[^\\w-])scale(\\(\\s*0*\\.?0+\\s*[,)]|:\\s*0*\\.?0+(\\s|[;}]))"
     },
     {
       "id": "keyframes",
@@ -126,7 +146,7 @@
         },
         {
           "file": "components/status-tag.css",
-          "reason": "running dot, a loop"
+          "reason": "running dot, four pulses"
         },
         {
           "file": "motion.css",
@@ -152,7 +172,7 @@
       "text": "Motion without a reduced-motion branch",
       "status": "never",
       "reason": "A file that animates or transitions anything also has a prefers-reduced-motion rule.",
-      "css": "\\b(transition|animation)\\s*:",
+      "css": "\\b(transition|animation)(-duration|-name|-property)?\\s*:|scroll-behavior\\s*:\\s*smooth",
       "unless": "prefers-reduced-motion",
       "allow": [
         {

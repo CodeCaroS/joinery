@@ -11,9 +11,14 @@
   border: 0; border-radius: 0; background: var(--jn-color-paper); color: var(--jn-color-quiet); cursor: pointer;
   transition: scale var(--jn-motion-fast) var(--jn-motion-ease);
 }
+@media (pointer: coarse) { .jn-segmented__option { min-height: var(--jn-size-target); } }
 .jn-segmented__option[aria-pressed="true"] {
   background: var(--jn-color-accent); color: var(--jn-color-on-accent); /* no bold: the width stays when the choice moves */
 }
+/* The box clips its options to the rounded corners, so the focus ring sits inside the option: ink on paper,
+   and on the filled one the text's color on the accent, a little further in so the accent frames it. */
+.jn-segmented__option:focus-visible { outline-offset: calc(var(--jn-focus-width) * -1); }
+.jn-segmented__option[aria-pressed="true"]:focus-visible { outline-color: var(--jn-color-on-accent); outline-offset: calc(var(--jn-focus-width) * -2); }
 /* Touch: the own pressed state replaces the grey tap flash, and a double tap does not zoom. */
 .jn-segmented__option { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .jn-segmented__option:active:not([aria-pressed="true"]) { background: var(--jn-color-soft); }

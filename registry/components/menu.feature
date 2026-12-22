@@ -6,14 +6,14 @@ Feature: Menu
   Scenario: The button opens it with focus on the first item
     Given the Menu with:
       """
-      { "props": { "id": "file-actions", "label": "Actions", "apple": false, "items": [ { "value": "rename", "label": "Rename", "shortcut": "F2" }, { "value": "duplicate", "label": "Duplicate", "shortcut": "Mod+D" }, { "value": "share", "label": "Share", "disabled": true }, { "separator": true }, { "value": "delete", "label": "Delete", "danger": true } ] } }
+      { "props": { "id": "file-actions", "label": "Actions", "apple": false, "items": [ { "value": "rename", "label": "Rename", "shortcut": "F2" }, { "value": "duplicate", "label": "Duplicate", "shortcut": "Mod+Shift+U" }, { "value": "share", "label": "Share", "disabled": true }, { "separator": true }, { "value": "delete", "label": "Delete", "danger": true } ] } }
       """
     Then the button "Actions" has "aria-expanded" set to "false"
     When I click the button "Actions"
     Then the popover is open
     And the menuitem "Rename" is focused
     And the button "Actions" has "aria-expanded" set to "true"
-    And the menuitem "Duplicate" has "aria-keyshortcuts" set to "Control+D"
+    And the menuitem "Duplicate" has "aria-keyshortcuts" set to "Control+Shift+U"
 
   Scenario: Arrows move, wrap and skip disabled items; Enter picks
     Given the Menu with:

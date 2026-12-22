@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState, useEffect } from "react";
-import { rangeValues, rangeText, moveThumb, placeRange } from "@codecaros/joinery-core/behaviors/range.js";
+import { rangeValues, rangeText, moveThumb, placeRange, createRangeTrack } from "@codecaros/joinery-core/behaviors/range.js";
 import { cx } from "./cx.js";
 
 /**
@@ -13,6 +13,7 @@ export function RangeSlider({ label, value = 0, min = 0, max = 100, step = 1, lo
   useEffect(() => setValues(rangeValues(value)), [JSON.stringify(value)]);
   const track = useRef(null);
   useLayoutEffect(() => placeRange(track.current));
+  useEffect(() => createRangeTrack(track.current).destroy, []);
   const names = values.length === 2 ? [lowLabel, highLabel] : [label];
   const move = (i, event) => {
     const next = moveThumb(values, i, event.target.value);

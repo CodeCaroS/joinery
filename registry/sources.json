@@ -1,10 +1,5 @@
 {
   "$description": "Where rules come from. kind tells how far to trust a source: standard (laws, W3C) and docs (official documentation, design systems, research groups) are primary; article is a practitioner's article or a summary of other sources; product is our own shipped work; lead is a short video or image that pointed at an idea but was not verified.",
-  "unsaid-ui": {
-    "kind": "product",
-    "title": "unsaid web UI, themes plain and blue (CodeCaroS/unsaid, src/unsaid/static/app.css)",
-    "url": "https://github.com/CodeCaroS/unsaid"
-  },
   "impeccable": {
     "kind": "docs",
     "title": "impeccable design rules by Paul Bakaus, used for the unsaid UI",
@@ -94,6 +89,11 @@
     "kind": "standard",
     "title": "WCAG 2.2 SC 2.3.3 Animation from Interactions",
     "url": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html"
+  },
+  "wcag-pause-stop-hide": {
+    "kind": "standard",
+    "title": "WCAG 2.2, 2.2.2 Pause, Stop, Hide (A)",
+    "url": "https://www.w3.org/TR/WCAG22/#pause-stop-hide"
   },
   "wcag-labels": {
     "kind": "standard",
@@ -234,6 +234,11 @@
     "kind": "docs",
     "title": "MDN: View Transition API",
     "url": "https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API"
+  },
+  "mdn-view-transition-name": {
+    "kind": "docs",
+    "title": "MDN: view-transition-name (unique per rendered element)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/view-transition-name"
   },
   "wcag-keyboard": {
     "kind": "standard",
@@ -595,11 +600,6 @@
     "title": "Nielsen Norman Group: Carousel Usability (2013)",
     "url": "https://www.nngroup.com/articles/designing-effective-carousels/"
   },
-  "wcag-pause-stop-hide": {
-    "kind": "standard",
-    "title": "WCAG 2.2, 2.2.2 Pause, Stop, Hide (A)",
-    "url": "https://www.w3.org/TR/WCAG22/#pause-stop-hide"
-  },
   "android-navigation-drawer": {
     "kind": "docs",
     "title": "Android Developers: Navigation drawer (Jetpack Compose)",
@@ -919,10 +919,15 @@
     "title": "Directive (EU) 2016/2102 on the accessibility of public sector websites and apps",
     "url": "https://eur-lex.europa.eu/eli/dir/2016/2102/oj"
   },
+  "ec-en301549": {
+    "kind": "docs",
+    "title": "European Commission: Web Accessibility Directive, standards and harmonisation (EN 301 549 v3.2.1, based on WCAG 2.1)",
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/web-accessibility-directive-standards-and-harmonisation"
+  },
   "bfsg": {
     "kind": "standard",
     "title": "Barrierefreiheitsstärkungsgesetz (BFSG), Germany, applies from 28 June 2025",
-    "url": "https://www.gesetze-im-internet.de/bfsg/"
+    "url": "https://www.gesetze-im-internet.de/bfsg/__1.html"
   },
   "hobday-alpha-border": {
     "kind": "article",
@@ -943,11 +948,6 @@
     "kind": "article",
     "title": "Jakub Krehel: Concentric border radius",
     "url": "https://jakub.kr/work/concentric-border-radius"
-  },
-  "lucide-stroke": {
-    "kind": "docs",
-    "title": "Lucide: Stroke width (one width across the set)",
-    "url": "https://lucide.dev/guide/react-native/basics/stroke-width"
   },
   "mdn-vector-effect": {
     "kind": "docs",
@@ -993,6 +993,11 @@
     "kind": "docs",
     "title": "MDN: KeyboardEvent: isComposing property",
     "url": "https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/isComposing"
+  },
+  "mdn-keydown-ime": {
+    "kind": "docs",
+    "title": "MDN: Element keydown event (composition and keyCode 229)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/keydown_event"
   },
   "govuk-error-summary": {
     "kind": "docs",
@@ -1083,16 +1088,6 @@
     "kind": "article",
     "title": "Slava Shestopalov: Eyeballing, or Optical Alignment in Design (RingCentral UX; the play triangle moved toward its point)",
     "url": "https://medium.com/ringcentral-ux/eyeballing-or-optical-alignment-in-design-4ef5ab2d326f"
-  },
-  "w3c-mediaqueries-hover": {
-    "kind": "standard",
-    "title": "W3C Media Queries Level 4: the hover feature",
-    "url": "https://www.w3.org/TR/mediaqueries-4/#hover"
-  },
-  "w3c-selectors-active": {
-    "kind": "standard",
-    "title": "W3C Selectors Level 4: the :active pseudo-class",
-    "url": "https://www.w3.org/TR/selectors-4/#active-pseudo"
   },
   "mdn-tap-highlight": {
     "kind": "docs",
@@ -1333,5 +1328,20 @@
     "kind": "docs",
     "title": "Material Design 3: Type scale tokens (line height falls as size grows: body large 16/24, headline large 32/40, display large 57/64)",
     "url": "https://m3.material.io/styles/typography/type-scale-tokens"
+  },
+  "webdev-touch": {
+    "kind": "docs",
+    "title": "web.dev: Add touch to your site (:active on iOS needs a touchstart listener; tap highlight)",
+    "url": "https://web.dev/articles/add-touch-to-your-site"
+  },
+  "owasp-vulnerability-disclosure": {
+    "kind": "docs",
+    "title": "OWASP Cheat Sheet Series: Vulnerability Disclosure (a clear, private way to report)",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Vulnerability_Disclosure_Cheat_Sheet.html"
+  },
+  "pypi-trusted-publishers": {
+    "kind": "docs",
+    "title": "PyPI Docs: Trusted publishers (short-lived tokens through OpenID Connect instead of API tokens)",
+    "url": "https://docs.pypi.org/trusted-publishers/"
   }
 }

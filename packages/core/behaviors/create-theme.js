@@ -18,6 +18,10 @@ export const CONTRAST_PAIRS = [
   ["quiet", "raised", 4.5, "secondary text on dialogs and sheets"],
   ["error", "raised", 4.5, "error text in dialogs"],
   ["ok", "paper", 4.5, "success text"],
+  ["error", "soft", 4.5, "error text on recessed surfaces, pressed danger button"],
+  ["ok", "soft", 4.5, "success text on recessed surfaces"],
+  ["ok", "raised", 4.5, "success text in dialogs"],
+  ["accent", "raised", 3, "switch, checkbox and progress fill in dialogs (non-text)"],
   ["accent", "paper", 3, "running status, progress fill, rail marker (non-text)"],
   ["quiet", "paper", 3, "text field border (non-text)"],
   ["code-keyword", "soft", 4.5, "keywords and tags in a CodeBlock"],
@@ -140,8 +144,8 @@ function scheme(accent, dark, overrides) {
 
 /**
  * Corners a theme may choose (#83): one set for the whole theme, so every control, surface and mark keeps the
- * same relation (marks s, controls m, surfaces l). slight is the default tokens.json carries; round stays for
- * dots and thin lines in every set. The focus ring follows the corners by itself (outline follows border-radius).
+ * same relation (s, m and l keep their order). slight is the default tokens.json carries; the round circles
+ * and thin lines stay round in every set. The focus ring follows the corners by itself (outline follows border-radius).
  */
 export const CORNERS = {
   sharp: { s: "0px", m: "0px", l: "0px" },

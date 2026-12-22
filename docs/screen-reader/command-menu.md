@@ -15,8 +15,8 @@ Read from start to end with Guidepup's virtual screen reader, in React, Vue, Sve
 1. dialog, Commands
 1. combobox, Commands, has popup listbox, expanded, active descendant Show found text, autocomplete in list, 1 control
 1. listbox, Commands, orientated vertically
-1. option, Show found text, selected, key shortcuts Control+2, position 1, set size 3
-1. option, Open queue, not selected, key shortcuts Control+1, position 2, set size 3
+1. option, Show found text, selected, key shortcuts Control+Shift+F, position 1, set size 3
+1. option, Open queue, not selected, key shortcuts Control+Shift+L, position 2, set size 3
 1. option, Switch theme, not selected, position 3, set size 3
 1. end of listbox, Commands, orientated vertically
 1. status

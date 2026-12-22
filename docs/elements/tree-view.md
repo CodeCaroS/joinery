@@ -58,7 +58,7 @@ Source files: [react](../../packages/react/src/TreeView.jsx), [vue](../../packag
 | label | `string` |  | Names the tree, e.g. "Folders". |
 | items | `{ value, label, children?, expanded? }[]` |  | The items; values become part of ids, so keep them id-safe. expanded starts an item open. |
 | value | `string` |  | The selected item. React: value + onChange, Vue: v-model, Svelte: bind:value. |
-| density | `"default" | "compact"` | `"default"` | compact: rows at the minimum target of 24px instead of 44px, a smaller step per level and smaller text, for file trees and sidebars with many items. The keys and signals stay the same. |
+| density | `"default" | "compact"` | `"default"` | compact: rows at the minimum target of 24px instead of 44px with a mouse (touch keeps 44px), a smaller step per level and smaller text, for file trees and sidebars with many items. The keys and signals stay the same. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-tree`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
@@ -102,7 +102,7 @@ What a screen reader announces for each example: [screen-reader/tree-view.md](..
 - A tree is one Tab stop; the arrow keys move, open and close, Enter or Space selects. ([apg-treeview](#source-apg-treeview))
 - Items with children say whether they are open (aria-expanded); the selected item carries aria-selected. ([apg-treeview](#source-apg-treeview), [wcag-name-role-value](#source-wcag-name-role-value))
 - State is not shown by color alone. ([wcag-use-of-color](#source-wcag-use-of-color))
-- Compact rows are 24px high, the minimum target size: use them where many items must fit and the pointer is precise or the list is scanned more than tapped (a file tree, a desktop sidebar). On a phone menu people tap through, keep the default 44px. ([wcag-target-size](#source-wcag-target-size))
+- Compact rows are 24px high with a mouse, the minimum target size, and stay 44px on touch. Use them where many items must fit and the list is scanned more than tapped (a file tree, a desktop sidebar). ([wcag-target-size](#source-wcag-target-size))
 
 ## Behavior
 
@@ -215,7 +215,7 @@ Feature: TreeView
 
 | Part | Role |
 |---|---|
-| `.jn-tree` | <ul role=tree> named by label; one Tab stop (roving tabindex). Modifier jn-tree--compact (density="compact"): 24px rows, smaller indent and text. |
+| `.jn-tree` | <ul role=tree> named by label; one Tab stop (roving tabindex). Modifier jn-tree--compact (density="compact"): 24px rows with a mouse (44px on touch), smaller indent and text. |
 | `.jn-tree__item` | <li role=treeitem> with aria-selected, aria-expanded on items with children, named by its label. |
 | `.jn-tree__label` | The item's own row: 44 px high, with a chevron on items with children. |
 | `.jn-tree__group` | <ul role=group>: the children, hidden while the item is closed. |

@@ -79,7 +79,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 | default | track and thumb, the label says what is on |
 | hover | n/a: the whole row is the target; the pointer cursor shows it |
 | focus | the shared focus ring: a 3px ink outline on :focus-visible |
-| active | n/a: the thumb slides across (at once with reduced motion) |
+| active | the thumb gets smaller, then slides across (at once with reduced motion) |
 | disabled | aria-disabled: faded, not-allowed cursor, still focusable |
 | loading | n/a: the setting applies at once; a failure flips it back with a StatusMessage |
 | error | n/a: a failure flips it back with a StatusMessage |

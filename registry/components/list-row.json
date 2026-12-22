@@ -119,7 +119,7 @@
     "default": "title, meta and a status tag in one row",
     "hover": "n/a: the title link shows the link states",
     "focus": "the shared focus ring: a 3px ink outline on :focus-visible on the title link",
-    "active": "n/a: the title link shows the link states",
+    "active": "the title link gets a thicker underline",
     "disabled": "n/a: a row that cannot be opened has no link",
     "loading": "running status tag",
     "error": "failed status tag in words",
@@ -206,9 +206,10 @@
       },
       "child": {
         "tag": "button",
+        "attrs": { "class": "jn-button jn-button--secondary" },
         "text": "Retry"
       },
-      "html": "<li class=\"jn-row\"><span class=\"jn-status jn-status--failed jn-row__state\">Failed</span><div class=\"jn-row__body\"><p class=\"jn-row__title\">Lecture 7</p><p class=\"jn-row__source\">lecture-7.mp4</p><p class=\"jn-row__error\">The file has no audio track.</p><p class=\"jn-row__hint\">Check the export settings, then retry.</p></div><div class=\"jn-row__actions\"><button type=\"button\">Retry</button></div></li>"
+      "html": "<li class=\"jn-row\"><span class=\"jn-status jn-status--failed jn-row__state\">Failed</span><div class=\"jn-row__body\"><p class=\"jn-row__title\">Lecture 7</p><p class=\"jn-row__source\">lecture-7.mp4</p><p class=\"jn-row__error\">The file has no audio track.</p><p class=\"jn-row__hint\">Check the export settings, then retry.</p></div><div class=\"jn-row__actions\"><button type=\"button\" class=\"jn-button jn-button--secondary\">Retry</button></div></li>"
     },
     {
       "name": "Waiting",

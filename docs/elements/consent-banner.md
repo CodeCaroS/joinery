@@ -72,7 +72,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 | default | banner with equal accept and reject Buttons and a choose link |
 | hover | n/a: its actions are Buttons, which carry their own eight states |
 | focus | the shared focus ring: a 3px ink outline on :focus-visible |
-| active | n/a: its actions are Buttons, which carry their own eight states |
+| active | the policy link gets a thicker underline; its actions are Buttons with their own states |
 | disabled | n/a: every choice is always possible |
 | loading | n/a: nothing is fetched |
 | error | n/a: nothing can fail |
@@ -142,6 +142,8 @@ Feature: ConsentBanner
 
 ## Relations
 
+- is constrained by [Elevation and surfaces](elevation.md): Raised panel in the page, no shadow.
+- is constrained by [Security](security.md): safeHref() on every link from props.
 - implements [Dark patterns](dark-patterns.md): Equal choices, no pre-ticked boxes.
 - contains [Checkbox](checkbox.md)
 - contains [Button](button.md)
@@ -149,6 +151,7 @@ Feature: ConsentBanner
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-edge`, `--jn-color-raised`
 - uses foundation [Radius](radius.md) via `--jn-radius-l`
+- uses foundation [Sizing](sizing.md) via `--jn-size-mark`
 - uses foundation [Space](space.md) via `--jn-space-3`, `--jn-space-4`, `--jn-space-2`
 - uses foundation [Typography](typography.md) via `--jn-text-l`, `--jn-leading-tight`
 
@@ -171,9 +174,10 @@ Feature: ConsentBanner
 | `--jn-space-4` | `24px` |
 | `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, pencil #24262b1f / #ecedf01f |
 | `--jn-radius-l` | `8px` |
-| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2e3033, contrast #ffffff / #1f1f1f, csv #ffffff / #1b2439, pencil #ffffff / #2d2f34 |
+| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2b2d30, contrast #ffffff / #1f1f1f, csv #ffffff / #1b2439, pencil #ffffff / #2d2f34 |
 | `--jn-text-l` | `1.375rem` |
 | `--jn-leading-tight` | `1.1` |
+| `--jn-size-mark` | `3px` |
 | `--jn-space-2` | `8px` |
 
 ## Sources

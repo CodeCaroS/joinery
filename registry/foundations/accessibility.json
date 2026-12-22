@@ -9,7 +9,7 @@
   ],
   "rules": [
     {
-      "text": "axe-core checks every registry example in React, Vue, Svelte and Jinja, closed and open, in every built-in theme, light and dark, against all WCAG 2.0, 2.1 and 2.2 A and AA rules (tests/behavior/a11y.test.js). One violation fails CI. That covers contrast in the real rendering, names, roles and states, labels, list and landmark structure and target size, among others.",
+      "text": "axe-core checks every component example in React, Vue, Svelte and Jinja, also with its dialog or popup open, in every built-in theme, light and dark, with its WCAG 2.0, 2.1 and 2.2 A and AA rules (tests/behavior/a11y.test.js). One violation fails CI. That covers names, roles and states, labels, list and landmark structure, target size and text contrast, among others. It looks at the page at rest, not at hover or pressed looks, and what axe cannot decide (the contrast of a symbol or of partly covered text) is reported as incomplete and does not fail.",
       "sources": [
         "axe-core-rules",
         "wcag-contrast",
@@ -33,7 +33,7 @@
       ]
     },
     {
-      "text": "Forced colors (Windows high contrast): every state shown with a fill (pressed option, on switch, progress and hold fill, current rail item, marker, running dot) gets a system color pair, and floating surfaces get an edge. tests/behavior/forced-colors.test.js emulates forced colors and checks that the states stay apart.",
+      "text": "Forced colors (Windows high contrast): every state shown with a fill (pressed option, on switch, progress, hold and slider fill, current rail item, marker, running dot) gets a system color pair, a disabled control is GrayText, and floating surfaces get an edge. tests/behavior/forced-colors.test.js emulates forced colors and checks the states it lists.",
       "sources": [
         "mdn-forced-colors",
         "mdn-forced-color-adjust",
@@ -41,7 +41,7 @@
       ]
     },
     {
-      "text": "Modal surfaces (Dialog, ConfirmDialog, BottomSheet, CommandMenu) take focus when they open, keep Tab inside, and give focus back to the control that opened them; each feature file has a scenario for it.",
+      "text": "Modal surfaces (Dialog, ConfirmDialog, BottomSheet, CommandMenu, Drawer) take focus when they open, keep Tab inside, and give focus back to the control that opened them; each feature file has a scenario for it.",
       "sources": [
         "apg-dialog",
         "wcag-focus-order"
@@ -54,23 +54,29 @@
       ]
     },
     {
-      "text": "The focus ring is the same everywhere and never removed (see Focus); keyboard paths are in the Gherkin scenarios (see Keyboard and access).",
+      "text": "The focus ring is never removed or cut off (see Focus); keyboard paths are in the Gherkin scenarios (see Keyboard and access).",
       "sources": [
         "wcag-focus-visible",
         "wcag-keyboard"
       ]
     },
     {
-      "text": "Dragging is never the only way: the BottomSheet closes by button and Escape too, uploads have a file button besides the drop zone.",
+      "text": "Dragging is never the only way: the BottomSheet closes by button and Escape too, uploads have a file button besides the drop zone, and a tap on a RangeSlider's track moves the nearest thumb there. One gap is open: SplitPanels' separator takes a click to shrink and restore, but any other share needs dragging or the keyboard.",
       "sources": [
         "wcag-dragging"
       ]
     },
     {
-      "text": "Motion respects prefers-reduced-motion in every file that moves (see Motion), and the undo window pauses on hover and focus.",
+      "text": "A time limit can be turned off: duration={0} keeps an UndoToast or a Toast until it is dismissed, and an app offers that as a setting. The pause on hover and focus and Ctrl+Z (Command+Z) help, but do not meet 2.2.1 by themselves.",
+      "sources": [
+        "wcag-timing"
+      ]
+    },
+    {
+      "text": "Motion respects prefers-reduced-motion in every file that moves, and what moves beside other content stops by itself within 5 seconds unless it shows that work is running (see Motion).",
       "sources": [
         "wcag-motion",
-        "wcag-timing"
+        "wcag-pause-stop-hide"
       ]
     },
     {

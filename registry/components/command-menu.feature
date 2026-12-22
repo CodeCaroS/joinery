@@ -6,8 +6,8 @@ Feature: CommandMenu
     Given the CommandMenu with:
       """
       { "props": { "id": "cmd", "open": false, "apple": false, "recent": ["found"],
-                   "commands": [ { "id": "queue", "label": "Open queue", "shortcut": "Mod+1" },
-                                 { "id": "found", "label": "Show found text", "keywords": ["results"], "shortcut": "Mod+2" },
+                   "commands": [ { "id": "queue", "label": "Open queue", "shortcut": "Mod+Shift+L" },
+                                 { "id": "found", "label": "Show found text", "keywords": ["results"], "shortcut": "Mod+Shift+F" },
                                  { "id": "theme", "label": "Switch theme" } ] } }
       """
 
@@ -15,7 +15,7 @@ Feature: CommandMenu
     When the app sets "open" to true
     Then the combobox "Commands" is focused
     And the option "Show found text" is active
-    And the option "Show found text" has "aria-keyshortcuts" set to "Control+2"
+    And the option "Show found text" has "aria-keyshortcuts" set to "Control+Shift+F"
 
   Scenario: Typing filters, Enter runs the first match
     When the app sets "open" to true

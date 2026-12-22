@@ -94,7 +94,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 | default | header row with sort buttons, rows under it |
 | hover | row on soft (pointer devices only) |
 | focus | the shared focus ring: a 3px ink outline on :focus-visible on the sort buttons |
-| active | n/a: the sort button is a Button inside the header |
+| active | the sort button is underlined |
 | disabled | n/a: columns that cannot be sorted have no button |
 | loading | n/a: use Skeleton rows |
 | error | n/a: an EmptyState or StatusMessage instead of rows |
@@ -193,7 +193,8 @@ Feature: Table
 - pairs with [Landing page](landing-page.md): Prices people compare.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-soft`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target-min`
+- uses foundation [Focus](focus.md) via `--jn-focus-width`, `--jn-focus-offset`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target-min`, `--jn-size-target`
 - uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-1`
 - uses foundation [Typography](typography.md) via `--jn-weight-heavy`, `--jn-text-s`, `--jn-weight-bold`, `--jn-text-m`
 
@@ -216,6 +217,8 @@ Feature: Table
 
 | Token | Value |
 |---|---|
+| `--jn-focus-width` | `3px` |
+| `--jn-focus-offset` | `2px` |
 | `--jn-space-2` | `8px` |
 | `--jn-weight-heavy` | `800` |
 | `--jn-space-3` | `16px` |
@@ -227,6 +230,7 @@ Feature: Table
 | `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #131b2e, pencil #f5f5f6 / #1c1d21 |
 | `--jn-space-1` | `4px` |
 | `--jn-size-target-min` | `24px` |
+| `--jn-size-target` | `44px` |
 | `--jn-text-m` | `1rem` |
 
 ## Sources

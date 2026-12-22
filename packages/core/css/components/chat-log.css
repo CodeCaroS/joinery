@@ -19,4 +19,6 @@
   display: inline-flex; align-items: center; gap: var(--jn-space-2); min-height: var(--jn-size-target);
   color: var(--jn-color-ink); overflow-wrap: anywhere;
 }
+.jn-chat__attachment { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.jn-chat__attachment:active { text-decoration-thickness: var(--jn-size-mark); }
 .jn-chat__size { font-size: var(--jn-text-s); color: var(--jn-color-quiet); }

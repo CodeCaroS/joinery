@@ -9,8 +9,12 @@
       "sources": []
     },
     {
-      "text": "A button label names the action and, where it is not obvious, its object, in sentence case: \"Copy code\", \"Save changes\", \"Delete 3 files\". Never \"Click here\", \"Submit\" or \"OK\" on their own.",
+      "text": "A button label describes the action it performs, in sentence case: \"Copy code\", \"Save changes\".",
       "sources": ["govuk-button"]
+    },
+    {
+      "text": "Where the action alone is not obvious, the label names its object too (\"Delete 3 files\"), and it is never \"Click here\", \"Submit\" or \"OK\" on its own.",
+      "sources": []
     },
     {
       "text": "No template residue in examples and docs: no lorem ipsum, no [Company Name], no Jane Doe or John Doe. Examples use real-looking content from the domain they show.",
@@ -26,18 +30,18 @@
       "reason": "Each one hides what the thing actually does; see the list for the plain replacement.",
       "checkedIn": "the registry, hand-written docs and example labels",
       "words": [
-        { "word": "seamless(ly)?", "instead": "say what does not break (\"keeps the scroll position\")" },
-        { "word": "robust", "instead": "say what it survives (\"works without JavaScript\")" },
-        { "word": "empower(s|ing)?", "instead": "say what people can now do" },
+        { "word": "seamless(ly|ness)?", "instead": "say what does not break (\"keeps the scroll position\")" },
+        { "word": "robust(ly|ness)?", "instead": "say what it survives (\"works without JavaScript\")" },
+        { "word": "empower(s|ed|ing|ment)?", "instead": "say what people can now do" },
         { "word": "elevate(s|d)?", "instead": "say what changes" },
-        { "word": "unlock(s|ing)?", "instead": "say what becomes possible" },
-        { "word": "leverag(e|es|ing)", "instead": "use" },
-        { "word": "cutting-edge", "instead": "name the feature" },
-        { "word": "state-of-the-art", "instead": "name the feature" },
-        { "word": "game-?changer", "instead": "say what it changes" },
-        { "word": "effortless(ly)?", "instead": "say how many steps it takes" },
-        { "word": "supercharge(s|d)?", "instead": "say what gets faster, and by how much" },
-        { "word": "delightful", "instead": "say what people notice" },
+        { "word": "unlock(s|ed|ing)?", "instead": "say what becomes possible" },
+        { "word": "leverag(e|es|ed|ing)", "instead": "use" },
+        { "word": "cutting[- ]edge", "instead": "name the feature" },
+        { "word": "state[- ]of[- ]the[- ]art", "instead": "name the feature" },
+        { "word": "game[- ]?chang(er|ers|ing)", "instead": "say what it changes" },
+        { "word": "effortless(ly|ness)?", "instead": "say how many steps it takes" },
+        { "word": "supercharg(e|es|ed|ing)", "instead": "say what gets faster, and by how much" },
+        { "word": "delightful(ly)?", "instead": "say what people notice" },
         { "word": "successfully", "instead": "say the result: \"File uploaded\", not \"Your file has been successfully uploaded\"" },
         { "word": "blazing(ly)? fast", "instead": "give the number" },
         { "word": "world-class", "instead": "name the comparison" }
@@ -67,9 +71,9 @@
       "reason": "Placeholder text shows that nobody wrote this example.",
       "checkedIn": "the registry, hand-written docs and example labels",
       "phrases": [
-        { "phrase": "lorem ipsum", "instead": "real content from the domain" },
-        { "phrase": "\\[(company|product|your) name\\]", "instead": "a real name" },
-        { "phrase": "(jane|john) doe", "instead": "a real-looking name" }
+        { "phrase": "lorem\\s+ipsum", "instead": "real content from the domain" },
+        { "phrase": "\\[(your )?(company|product)( name)?\\]|\\[your name\\]", "instead": "a real name" },
+        { "phrase": "(jane|john)\\s+doe", "instead": "a real-looking name" }
       ]
     },
     {

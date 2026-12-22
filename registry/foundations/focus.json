@@ -2,7 +2,7 @@
   "id": "focus",
   "kind": "foundation",
   "name": "Focus",
-  "summary": "A 3px ink outline on :focus-visible, everywhere, never removed.",
+  "summary": "A 3px outline on :focus-visible, never removed and never cut off: ink, or the color that shows on a filled or inverted surface.",
   "tokenGroups": [
     "focus"
   ],
@@ -13,16 +13,40 @@
         "wcag-focus-visible",
         "lead-button-rules"
       ]
+    },
+    {
+      "text": "The ring is drawn whole. A box that scrolls or clips keeps room for it, or the control draws it inside itself; tests/behavior/a11y.test.js focuses every control in every example and checks this.",
+      "sources": [
+        "wcag-focus-visible"
+      ]
+    },
+    {
+      "text": "The ring stands out 3:1 from what it lies on: ink on paper, paper on the inverted toast, the on-accent color inside the filled option of a SegmentedControl.",
+      "sources": [
+        "wcag-non-text"
+      ]
     }
   ],
   "checks": [
     {
       "id": "outline-none",
       "number": 1,
-      "text": "outline: none or 0",
+      "text": "outline: none, 0 or transparent",
       "status": "never",
       "reason": "The focus ring is styled, never removed.",
-      "css": "outline(-style|-width)?:\\s*(none|0)\\b"
+      "css": "outline(-style|-width|-color)?:\\s*(none|transparent|0(px|rem|em)?)(?![\\w.%-])|outline:[^;}]*\\bnone\\b",
+      "allow": [
+        {
+          "file": "components/card.css",
+          "lines": "outline-color:\\s*transparent",
+          "reason": "the ring is drawn on the stretched link's ::after instead"
+        },
+        {
+          "file": "components/range-slider.css",
+          "lines": "outline-color:\\s*transparent",
+          "reason": "the ring is drawn on the thumb instead of the whole track"
+        }
+      ]
     }
   ]
 }

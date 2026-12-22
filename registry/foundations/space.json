@@ -32,8 +32,8 @@
       "number": 1,
       "text": "Spacing outside the scale",
       "status": "never",
-      "reason": "gap, margin, padding and inset take --jn-space-* tokens (or calc() of them), 0 or auto. Raw lengths of 1 or 2px are allowed as optical nudges and border compensation; a comment says why (Review).",
-      "css": "(^|[;{\\s])(gap|row-gap|column-gap|margin|padding|inset)(-[a-z-]+)?\\s*:[^;}]*(?<![\\w.#-])-?(?!(0|1|2)px\\b)\\d*\\.?\\d+(px|rem|em|ch|ex|lh|vw|vh|vi|vb|vmin|vmax)(?![\\w-])",
+      "reason": "gap, margin, padding, inset, top, bottom, scroll-margin, scroll-padding, border-spacing and --jn-gap take --jn-space-* tokens (or calc() of them), 0 or auto. Raw lengths of 1 or 2px are allowed as optical nudges and border compensation; a comment says why (Review). A multiplier inside calc() is not caught.",
+      "css": "(^|[;{\\s])(gap|row-gap|column-gap|grid-gap|grid-row-gap|grid-column-gap|margin|padding|inset|scroll-margin|scroll-padding|border-spacing|top|bottom|--jn-gap)(-[a-z-]+)?\\s*:[^;}]*(?<![\\w.#-])-?(?!(0|1|2)px\\b)\\d*\\.?\\d+(px|pt|pc|cm|mm|in|rem|em|ch|ex|lh|vw|vh|vi|vb|vmin|vmax|svh|dvh|lvh|svw|dvw|lvw|cqw|cqh|cqi|cqb)(?![\\w-])",
       "allow": [
         {
           "file": "components/mark.css",

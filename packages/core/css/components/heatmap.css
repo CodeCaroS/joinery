@@ -2,7 +2,13 @@
    dot that grows with it (nothing, a quarter, half, three quarters, full), so the level reads by size, not
    only by color. Every cell is a 24px target; the grid scrolls sideways on a phone and prints whole. */
 .jn-heatmap { --jn-heatmap-cell: var(--jn-size-target-min); --jn-heatmap-ground: var(--jn-color-paper); display: grid; gap: var(--jn-space-2); min-inline-size: 0; }
-.jn-heatmap__scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-gutter: stable; }
+.jn-heatmap__scroll {
+  overflow-x: auto; overscroll-behavior-x: contain; scrollbar-gutter: stable;
+  /* Room for the focus ring of the last row and column, which a scrolling box would cut; the margin gives the height back. */
+  padding-block-end: calc(var(--jn-focus-width) + var(--jn-focus-offset)); margin-block-end: calc((var(--jn-focus-width) + var(--jn-focus-offset)) * -1);
+  padding-inline-end: calc(var(--jn-focus-width) + var(--jn-focus-offset));
+  scroll-padding-inline: calc(var(--jn-focus-width) + var(--jn-focus-offset));
+}
 .jn-heatmap__grid { border-collapse: separate; border-spacing: var(--jn-size-border); /* the hairline between days, the same width as a border */ font-size: var(--jn-text-s); }
 .jn-heatmap__caption { padding-block-end: var(--jn-space-2); text-align: start; font-weight: var(--jn-weight-bold); font-size: var(--jn-text-m); }
 .jn-heatmap__column { padding: 0; text-align: start; font-weight: var(--jn-weight-regular); color: var(--jn-color-quiet); white-space: nowrap; }

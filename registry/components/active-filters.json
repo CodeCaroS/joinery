@@ -25,7 +25,7 @@
     },
     {
       "part": "jn-chip__remove",
-      "role": "<button> named \"Remove {label}\", at least 24 px."
+      "role": "<button> named \"Remove {label}\", at least 24 px, 44 px on touch."
     },
     {
       "part": "jn-active-filters__clear",

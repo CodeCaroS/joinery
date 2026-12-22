@@ -4,7 +4,7 @@
 
 Foundation · id `elevation`
 
-Two levels: paper for the page, raised for what floats above it (Dialog, BottomSheet, CommandMenu). In light mode a shadow lifts the raised surface; in dark mode it is lighter instead. Edges are semi-transparent, nested corners concentric, and scroll areas fade only where there is more.
+Two levels: paper for the page, raised for what floats above it (Dialog, ConfirmDialog, BottomSheet, Drawer, CommandMenu, Menu, Popover, the Combobox list) and for the ConsentBanner. In light mode a semi-transparent edge sets a raised surface apart, and dialogs and sheets also cast a shadow; in dark mode it is lighter. Edges are semi-transparent, nested corners concentric, and scroll areas fade only where there is more.
 
 ## Checklist
 
@@ -12,15 +12,15 @@ Two levels: paper for the page, raised for what floats above it (Dialog, BottomS
 
 | # | Check | Status | Why | Checked |
 |---|---|---|---|---|
-| 1 | Shadows that are not the elevation token | never | box-shadow is var(--jn-shadow-*), none, or an inset line without blur in a token color that marks the current item. No text-shadow or drop-shadow. Heavy or stacked shadows make a surface look cheap. | yes, in CSS |
+| 1 | Shadows that are not the elevation token | never | box-shadow is var(--jn-shadow-*), none, or an inset line without blur in a token color that marks the current item. The one exception is listed here. No text-shadow or drop-shadow. Heavy or stacked shadows make a surface look cheap. Allowed in: `components/range-slider.css` (the edge of the slider thumb on touch: a hard line inside its clear 44px border, not a shadow). | yes, in CSS |
 
 ## Rules
 
-- Higher is lighter in dark mode: raised is paper with a white overlay of about 12 % (#2e2e2e on #121212), because shadows barely show on dark ground. The shadow stays as an extra. ([material-dark-theme](#source-material-dark-theme), [atlassian-elevation](#source-atlassian-elevation))
-- Two levels are enough for now: paper and raised (--jn-color-raised). soft is recessed, not raised. A new level needs a component that sits on a raised surface and must stand out from it. ([atlassian-elevation](#source-atlassian-elevation))
-- One shadow token, --jn-shadow-raised, for every raised surface that casts one, never stacked or made heavier for emphasis. At most two shadow strengths (own assessment: joinery has two levels, paper and raised). (*no source: own assessment*)
+- Higher is lighter in dark mode: raised is lighter than paper, because shadows barely show on dark ground. The grey themes lay about 11 to 12 % white over the paper (#2e2e2e on #121212); csv takes a lighter shade of its navy. Where there is a shadow, it stays as an extra. ([material-dark-theme](#source-material-dark-theme), [atlassian-elevation](#source-atlassian-elevation))
+- Two levels are enough for now: paper and raised (--jn-color-raised). soft is not a level: in light mode it is recessed, in dark mode it is a slight lift on paper, and on a raised surface it is recessed in both. A new level needs a component that sits on a raised surface and must stand out from it. (*no source: own assessment*)
+- One shadow token, --jn-shadow-raised, at one strength, never stacked or made heavier for emphasis. Dialogs, sheets and the UndoToast cast it. Menus, popovers, the Combobox list and the ConsentBanner keep their edge without a shadow. (*no source: own assessment*)
 - Raised surfaces have a semi-transparent edge (--jn-color-edge) instead of a solid line, with background-clip: padding-box so their own background does not show through it. ([hobday-alpha-border](#source-hobday-alpha-border), [mdn-background-clip](#source-mdn-background-clip))
-- Nested corners are concentric: inner radius = outer radius minus the gap (and border), never below 0. CommandMenu's options: 8px dialog radius minus 8px list padding = square. Where the gap is larger than the outer radius, the inner element keeps its own radius (own reading: its corner no longer reads as nested). ([cloudfour-nested-radius](#source-cloudfour-nested-radius), [krehel-concentric](#source-krehel-concentric))
+- Nested corners are concentric: inner radius = outer radius minus the gap, never below 0 (a 1px border may be left out of the gap). CommandMenu's options: 8px dialog radius minus 8px list padding = square. Where the gap is larger than the outer radius, the inner element keeps its own radius (own reading: its corner no longer reads as nested). ([cloudfour-nested-radius](#source-cloudfour-nested-radius), [krehel-concentric](#source-krehel-concentric))
 - Scroll areas fade at an edge only where there is more to scroll: .jn-scroll-fade uses mask-image with stops moved by a scroll-driven animation. A list that fits shows no fade, and browsers without scroll timelines show none either. ([mdn-mask-image](#source-mdn-mask-image), [mdn-scroll-timeline](#source-mdn-scroll-timeline))
 - Text on a photo sits in .jn-scrim__text: a floor of 74 % black behind the text (4.5:1 and more for white text even on a white photo) that grows with the text, and above it a fade with eased stops, so it has no visible edge. The colors are tokens of their own (--jn-photo-scrim, --jn-photo-text), the same in every theme. It is the one gradient joinery ships. ([csstricks-easing-gradients](#source-csstricks-easing-gradients), [wcag-contrast](#source-wcag-contrast))
 - The shadow takes the theme's ink, not pure black: each theme tints --jn-shadow-raised with its light ink at the same strength (18 %), so a blue theme casts a blue-grey shadow; dark mode keeps black. Compared side by side in the blue, csv and pencil themes before it was chosen. (*no source: own assessment*)
@@ -30,6 +30,12 @@ Two levels: paper for the page, raised for what floats above it (Dialog, BottomS
 - constrains [Dialog](dialog.md): Raised surface, alpha edge.
 - constrains [CommandMenu](command-menu.md): Concentric option corners, masked list edges.
 - constrains [BottomSheet](bottom-sheet.md): Raised surface, bar on the same surface.
+- constrains [Menu](menu.md): Raised surface, alpha edge, no shadow.
+- constrains [Popover](popover.md): Raised surface, alpha edge, no shadow.
+- constrains [Combobox](combobox.md): Raised list, alpha edge, no shadow.
+- constrains [ConsentBanner](consent-banner.md): Raised panel in the page, no shadow.
+- constrains [Drawer](drawer.md): Raised surface, bar on the same surface.
+- constrains [ConfirmDialog](confirm-dialog.md): Raised surface, as Dialog.
 
 ## Tokens
 

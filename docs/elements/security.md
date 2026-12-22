@@ -12,22 +12,24 @@ What a component library can do about the OWASP Top 10:2025: render data as text
 
 | # | Check | Status | Why | Checked |
 |---|---|---|---|---|
-| 1 | HTML sinks and code from strings | never | Data is rendered as text; a sink turns it into markup or code (XSS). | yes, in framework code |
+| 1 | HTML sinks and code from strings | never | Data is rendered as text; a sink turns it into markup or code (XSS). Allowed in: `packages/python/src/joinery/helpers.py` (attrs() escapes every value before it joins them). | yes, in framework code |
 | 2 | style attributes in components or examples | never | A strict CSP blocks them; set custom properties with setVar(). | yes, in framework code, examples |
-| 3 | javascript:, data: or vbscript: URLs and inline handlers in examples | never | Examples are copied; they must not show code in URLs or attributes. | yes, in examples |
-| 4 | A link href straight from data | never | hrefs from props go through safeHref(). | yes, in framework code |
+| 3 | javascript:, data: or vbscript: URLs, inline handlers and scripts in examples | never | Examples are copied; they must not show code in URLs or attributes. | yes, in examples |
+| 4 | A link href straight from data | never | hrefs from props go through safeHref() (jn_safe_href in Jinja); only a fragment written as "#…" needs none. | yes, in framework code |
 
 ## Rules
 
-- Data is rendered as text through the framework's escaping. No component uses an HTML sink (innerHTML, outerHTML, insertAdjacentHTML, document.write, dangerouslySetInnerHTML, v-html, {@html}) or builds code from strings (eval, new Function, string timers). A check enforces it. ([owasp-xss](#source-owasp-xss), [owasp-top10-2025](#source-owasp-top10-2025))
-- Links that come from props (NavRail, BottomBar, Breadcrumbs, Pagination) pass safeHref(): relative URLs and http, https, mailto and tel stay; javascript:, data:, vbscript: and the rest become no href at all. Control characters and spaces are removed before the scheme is read, like browsers do. ([owasp-xss](#source-owasp-xss), [whatwg-url-scheme](#source-whatwg-url-scheme))
+- Data is rendered as text through the framework's escaping. No component uses an HTML sink (innerHTML, outerHTML, insertAdjacentHTML, document.write, srcdoc, dangerouslySetInnerHTML, v-html, {@html}) or builds code from strings (eval, Function, string timers). A check looks for them by name in the components, macros, behaviors and Python helpers; review covers what a name search can't see, such as a string handed to a timer through a variable. ([owasp-xss](#source-owasp-xss), [owasp-top10-2025](#source-owasp-top10-2025))
+- Links that come from props (AppBar, BottomBar, Breadcrumbs, Card, ChatLog, ConsentBanner, Drawer, ListGroup, ListRow, NavRail, Pagination, Stepper) pass safeHref(): relative URLs and http, https, mailto and tel stay; javascript:, data:, vbscript: and the rest become no href at all. Control characters and spaces are removed wherever they are before the scheme is read. That is stricter than browsers, which only trim them at the ends and drop tabs and newlines, so a rare relative link such as "my page: draft" is dropped too. ([owasp-xss](#source-owasp-xss), [whatwg-url-scheme](#source-whatwg-url-scheme))
 - Components work under a strict CSP: script-src with nonces or hashes, style-src without 'unsafe-inline', object-src 'none', base-uri 'none', frame-ancestors 'none'. They render no style attributes and no inline event handlers; custom properties are set through the CSSOM (setVar() in behaviors/css-var.js), which a CSP does not block. A check enforces it. ([mdn-csp](#source-mdn-csp))
 - ProgressLine reads its value from aria-valuenow with typed attr() where supported, so server-rendered pages show the fill before script runs without a style attribute. ([mdn-attr](#source-mdn-attr))
-- CSP is defense in depth, not the main protection: escaping comes first. Recommended headers for pages that use joinery: Content-Security-Policy as above, X-Content-Type-Options: nosniff, and HSTS on HTTPS. ([owasp-xss](#source-owasp-xss), [mdn-nosniff](#source-mdn-nosniff), [mdn-csp](#source-mdn-csp))
+- CSP is defense in depth, not the main protection: escaping comes first. Recommended headers for pages that use joinery: Content-Security-Policy as above (add img-src 'self' blob: when you show local previews with preview() from behaviors/upload.js), X-Content-Type-Options: nosniff, and HSTS on HTTPS. ([owasp-xss](#source-owasp-xss), [mdn-nosniff](#source-mdn-nosniff), [mdn-csp](#source-mdn-csp))
 - FileUpload's accept is a hint for the file dialog; dropped files bypass it. checkFiles() in behaviors/upload.js sorts files by type and size for a clear message. The server checks again and decides: extension allowlist, type by content (not the Content-Type sent), size limits, a new storage name, storage outside the web root, no execute rights. ([owasp-file-upload](#source-owasp-file-upload), [owasp-input-validation](#source-owasp-input-validation))
-- Supply chain: npm ci from the committed lockfile, npm audit in CI, Dependabot for npm and GitHub Actions, actions pinned to full commit SHAs, the workflow token read-only. Packages are published only by the Release workflow, through npm trusted publishing (no stored npm token) and with a provenance statement. ([owasp-dependencies](#source-owasp-dependencies), [github-actions-hardening](#source-github-actions-hardening), [npm-provenance](#source-npm-provenance), [npm-trusted-publishers](#source-npm-trusted-publishers))
+- Supply chain: npm ci from the committed lockfile, pip installs pinned by hash, npm audit in CI, Dependabot for npm, pip and GitHub Actions, actions pinned to full commit SHAs. The workflow token only reads, apart from the jobs that publish or deploy. ([owasp-dependencies](#source-owasp-dependencies), [github-actions-hardening](#source-github-actions-hardening))
+- Packages are published by the Release workflow: to npm with a provenance statement through trusted publishing, and to PyPI through trusted publishing, without a long-lived token. One exception: npm can only trust a package that exists, so the first npm release uses a short-lived token from the NPM_TOKEN secret of the npm environment. The workflow still passes that secret; after the first release it is deleted and the token revoked (RELEASING.md). ([npm-provenance](#source-npm-provenance), [npm-trusted-publishers](#source-npm-trusted-publishers), [pypi-trusted-publishers](#source-pypi-trusted-publishers))
+- The agent bridge (behaviors/agent.js) is for an agent acting as the person in the page, not a security boundary. It reaches only controls inside allow, never reports what is in password, one-time-code and card fields or inside [data-agent-private], refuses disabled controls and asks confirm() before a control marked [data-agent-confirm]. Names and labels of controls are reported, so keep secrets out of them. The server still checks every request. (*no source: own assessment*)
 - No secrets in the repository, the examples or the docs; CI needs none to verify. ([owasp-secrets](#source-owasp-secrets))
-- Vulnerabilities are reported privately as SECURITY.md describes, not in public issues. ([owasp-dependencies](#source-owasp-dependencies))
+- Vulnerabilities are reported privately as SECURITY.md describes, not in public issues. ([owasp-vulnerability-disclosure](#source-owasp-vulnerability-disclosure))
 
 ## Relations
 
@@ -35,6 +37,14 @@ What a component library can do about the OWASP Top 10:2025: render data as text
 - constrains [NavRail](nav-rail.md): safeHref() on every destination.
 - constrains [BottomBar](bottom-bar.md): safeHref() on every destination.
 - constrains [Breadcrumbs](breadcrumbs.md): safeHref() on every ancestor.
+- constrains [ListGroup](list-group.md): safeHref() on every link from props.
+- constrains [ConsentBanner](consent-banner.md): safeHref() on every link from props.
+- constrains [ChatLog](chat-log.md): safeHref() on every link from props.
+- constrains [ListRow](list-row.md): safeHref() on every link from props.
+- constrains [Stepper](stepper.md): safeHref() on every link from props.
+- constrains [AppBar](app-bar.md): safeHref() on every link from props.
+- constrains [Drawer](drawer.md): safeHref() on every link from props.
+- constrains [Card](card.md): safeHref() on every link from props.
 - constrains [Pagination](pagination.md): safeHref() on the filled template.
 - constrains [ProgressLine](progress-line.md): Value through the CSSOM and attr(), no style attribute.
 - constrains [HoldButton](hold-button.md): Duration through the CSSOM.
@@ -53,4 +63,6 @@ What a component library can do about the OWASP Top 10:2025: render data as text
 - <a id="source-github-actions-hardening"></a>**github-actions-hardening** (docs): [GitHub Docs: Security hardening for GitHub Actions (pin actions to a full commit SHA, least-privilege GITHUB_TOKEN)](https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions)
 - <a id="source-npm-provenance"></a>**npm-provenance** (docs): [npm Docs: Generating provenance statements](https://docs.npmjs.com/generating-provenance-statements)
 - <a id="source-npm-trusted-publishers"></a>**npm-trusted-publishers** (docs): [npm Docs: Trusted publishing for npm packages](https://docs.npmjs.com/trusted-publishers)
+- <a id="source-pypi-trusted-publishers"></a>**pypi-trusted-publishers** (docs): [PyPI Docs: Trusted publishers (short-lived tokens through OpenID Connect instead of API tokens)](https://docs.pypi.org/trusted-publishers/)
 - <a id="source-owasp-secrets"></a>**owasp-secrets** (docs): [OWASP Cheat Sheet Series: Secrets Management](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html)
+- <a id="source-owasp-vulnerability-disclosure"></a>**owasp-vulnerability-disclosure** (docs): [OWASP Cheat Sheet Series: Vulnerability Disclosure (a clear, private way to report)](https://cheatsheetseries.owasp.org/cheatsheets/Vulnerability_Disclosure_Cheat_Sheet.html)

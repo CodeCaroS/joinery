@@ -31,6 +31,10 @@
     {
       "part": "jn-bar__label",
       "role": "Always visible text."
+    },
+    {
+      "part": "jn-compact-only",
+      "role": "Put it on the <nav> to show the bar only under 600px; from there on it also gives back the room it keeps at the bottom."
     }
   ],
   "attributes": "jn-bar",

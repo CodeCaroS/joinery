@@ -11,6 +11,7 @@
   padding: 0; font: inherit; line-height: 1; color: inherit; background: transparent;
   border: 0; border-radius: var(--jn-radius-s); cursor: pointer;
 }
+@media (pointer: coarse) { .jn-chip__remove { min-width: var(--jn-size-target); min-height: var(--jn-size-target); } }
 @media (hover: hover) { .jn-chip__remove:hover { background: var(--jn-color-soft); } }
 .jn-chip__remove:active { background: var(--jn-color-soft); }
 .jn-active-filters__clear { margin-inline-start: var(--jn-space-1); }

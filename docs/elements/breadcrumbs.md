@@ -130,7 +130,7 @@ Feature: Breadcrumbs
 - is an alternative to [Stepper](stepper.md): Breadcrumbs for a place in a hierarchy, Stepper for a place in a flow.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-ink`
-- uses foundation [Sizing](sizing.md) via `--jn-size-mark`, `--jn-size-target`
+- uses foundation [Sizing](sizing.md) via `--jn-size-mark`, `--jn-size-target-min`, `--jn-size-target`
 - uses foundation [Space](space.md) via `--jn-space-2`
 - uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`
 
@@ -153,8 +153,9 @@ Feature: Breadcrumbs
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
 | `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
 | `--jn-size-mark` | `3px` |
-| `--jn-weight-bold` | `700` |
+| `--jn-size-target-min` | `24px` |
 | `--jn-size-target` | `44px` |
+| `--jn-weight-bold` | `700` |
 
 ## Sources
 

@@ -68,7 +68,7 @@
     {
       "name": "commands",
       "type": "{ id, label, keywords?, shortcut? }[]",
-      "description": "shortcut is written with Mod, e.g. \"Mod+Shift+P\"."
+      "description": "shortcut is written with Mod, e.g. \"Mod+Shift+L\"."
     },
     {
       "name": "recent",
@@ -138,7 +138,7 @@
   ],
   "rules": [
     {
-      "text": "Open with a shortcut (Mod+K or Mod+Shift+P), search incrementally or fuzzily, and show recent commands first.",
+      "text": "Open with a shortcut (Mod+K), search incrementally or fuzzily, and show recent commands first.",
       "sources": [
         "wikipedia-command-palette"
       ]
@@ -195,7 +195,7 @@
           {
             "id": "queue",
             "label": "Open queue",
-            "shortcut": "Mod+1"
+            "shortcut": "Mod+Shift+L"
           },
           {
             "id": "found",
@@ -203,7 +203,7 @@
             "keywords": [
               "results"
             ],
-            "shortcut": "Mod+2"
+            "shortcut": "Mod+Shift+F"
           },
           {
             "id": "theme",
@@ -211,7 +211,7 @@
           }
         ]
       },
-      "html": "<dialog id=\"cmd\" class=\"jn-dialog jn-command\" aria-label=\"Commands\"><input class=\"jn-command__input\" type=\"text\" role=\"combobox\" aria-label=\"Commands\" aria-expanded=\"true\" aria-controls=\"cmd-list\" aria-autocomplete=\"list\" aria-activedescendant=\"cmd-found\" placeholder=\"Type a command\" autoComplete=\"off\" value=\"\"/><ul class=\"jn-command__list\" id=\"cmd-list\" role=\"listbox\" aria-label=\"Commands\"><li class=\"jn-command__option\" id=\"cmd-found\" role=\"option\" aria-selected=\"true\" data-id=\"found\" data-keywords=\"results\" aria-keyshortcuts=\"Control+2\"><span class=\"jn-command__label\">Show found text</span><kbd class=\"jn-kbd\" aria-hidden=\"true\">Ctrl+2</kbd></li><li class=\"jn-command__option\" id=\"cmd-queue\" role=\"option\" aria-selected=\"false\" data-id=\"queue\" aria-keyshortcuts=\"Control+1\"><span class=\"jn-command__label\">Open queue</span><kbd class=\"jn-kbd\" aria-hidden=\"true\">Ctrl+1</kbd></li><li class=\"jn-command__option\" id=\"cmd-theme\" role=\"option\" aria-selected=\"false\" data-id=\"theme\"><span class=\"jn-command__label\">Switch theme</span></li></ul><p class=\"jn-command__empty\" role=\"status\" data-empty-text=\"No command found\"></p><p class=\"jn-command__footer\" aria-hidden=\"true\"><span>Run</span><kbd class=\"jn-kbd\">Enter</kbd></p></dialog>"
+      "html": "<dialog id=\"cmd\" class=\"jn-dialog jn-command\" aria-label=\"Commands\"><input class=\"jn-command__input\" type=\"text\" role=\"combobox\" aria-label=\"Commands\" aria-expanded=\"true\" aria-controls=\"cmd-list\" aria-autocomplete=\"list\" aria-activedescendant=\"cmd-found\" placeholder=\"Type a command\" autoComplete=\"off\" value=\"\"/><ul class=\"jn-command__list\" id=\"cmd-list\" role=\"listbox\" aria-label=\"Commands\"><li class=\"jn-command__option\" id=\"cmd-found\" role=\"option\" aria-selected=\"true\" data-id=\"found\" data-keywords=\"results\" aria-keyshortcuts=\"Control+Shift+F\"><span class=\"jn-command__label\">Show found text</span><kbd class=\"jn-kbd\" aria-hidden=\"true\">Ctrl+Shift+F</kbd></li><li class=\"jn-command__option\" id=\"cmd-queue\" role=\"option\" aria-selected=\"false\" data-id=\"queue\" aria-keyshortcuts=\"Control+Shift+L\"><span class=\"jn-command__label\">Open queue</span><kbd class=\"jn-kbd\" aria-hidden=\"true\">Ctrl+Shift+L</kbd></li><li class=\"jn-command__option\" id=\"cmd-theme\" role=\"option\" aria-selected=\"false\" data-id=\"theme\"><span class=\"jn-command__label\">Switch theme</span></li></ul><p class=\"jn-command__empty\" role=\"status\" data-empty-text=\"No command found\"></p><p class=\"jn-command__footer\" aria-hidden=\"true\"><span>Run</span><kbd class=\"jn-kbd\">Enter</kbd></p></dialog>"
     }
   ]
 }

@@ -14,7 +14,7 @@
   "anatomy": [
     {
       "part": "jn-status",
-      "role": "The tag. Running adds a pulsing dot before the word."
+      "role": "The tag. Running adds a dot before the word that pulses four times, then rests."
     }
   ],
   "attributes": "jn-status",
@@ -39,7 +39,7 @@
   ],
   "a11y": [
     "The word carries the state; color and dot only repeat it.",
-    "The pulse stops under reduced motion."
+    "The pulse stops by itself within 5 seconds, and there is none under reduced motion."
   ],
   "rules": [
     {
@@ -50,9 +50,7 @@
     },
     {
       "text": "Hide the tag for the normal end state (done) when the list shows results anyway.",
-      "sources": [
-        "unsaid-ui"
-      ]
+      "sources": []
     },
     {
       "text": "Normal case: the state word is not set in capitals.",

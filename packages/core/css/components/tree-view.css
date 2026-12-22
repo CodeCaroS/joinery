@@ -35,9 +35,10 @@
   .jn-tree__item:focus-visible { outline-color: Canvas; }
   .jn-tree__item[aria-selected="true"] > .jn-tree__label { border-inline-start-color: Highlight; }
 }
-/* Compact (density="compact"): for file trees and sidebars where many items must fit, on desktop and phone.
-   Rows shrink to the minimum target (24px, WCAG 2.5.8), the step per level gets smaller, the text
-   one size down. The selected bar, the chevron and the keys stay the same. */
+/* Compact (density="compact"): for file trees and sidebars where many items must fit.
+   With a mouse rows shrink to the minimum target (24px, WCAG 2.5.8), on touch they keep 44px; the step
+   per level gets smaller, the text one size down. The selected bar, the chevron and the keys stay the same. */
 .jn-tree--compact { font-size: var(--jn-text-s); }
 .jn-tree--compact .jn-tree__group { padding-inline-start: var(--jn-space-3); }
 .jn-tree--compact .jn-tree__label { min-block-size: var(--jn-size-target-min); padding-inline: var(--jn-space-1); border-radius: var(--jn-radius-s); }
+@media (pointer: coarse) { .jn-tree--compact .jn-tree__label { min-block-size: var(--jn-size-target); } }

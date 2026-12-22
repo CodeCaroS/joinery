@@ -53,7 +53,7 @@
     "default": "a row of options, the pressed one filled (aria-pressed)",
     "hover": "n/a: the options are big enough; the pointer cursor shows them",
     "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
-    "active": "option on the soft surface, slightly smaller when motion is allowed",
+    "active": "option on the soft surface, slightly smaller when motion is allowed; the chosen one keeps its look",
     "disabled": "n/a: leave out what cannot be chosen",
     "loading": "n/a: nothing is fetched",
     "error": "n/a: nothing can fail",
@@ -68,12 +68,6 @@
       "text": "Toggle buttons expose their state with aria-pressed.",
       "sources": [
         "apg-button"
-      ]
-    },
-    {
-      "text": "The theme switch in unsaid is a segmented control with plain and blue.",
-      "sources": [
-        "unsaid-ui"
       ]
     }
   ],

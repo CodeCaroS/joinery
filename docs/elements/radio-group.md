@@ -179,7 +179,7 @@ Feature: RadioGroup
 - is an alternative to [Rating](rating.md): RadioGroup lists choices with words; Rating is a short scale of stars.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-error`, `--jn-color-accent`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target-min`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target-min`, `--jn-size-target`
 - uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`
 - uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-text-s`, `--jn-text-m`, `--jn-leading-body`
 
@@ -210,6 +210,7 @@ Feature: RadioGroup
 | `--jn-text-m` | `1rem` |
 | `--jn-leading-body` | `1.55` |
 | `--jn-opacity-disabled` | `0.45` |
+| `--jn-size-target` | `44px` |
 
 ## Sources
 

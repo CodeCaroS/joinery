@@ -19,15 +19,15 @@ Font sizes the CSS uses: **4** (`--jn-text-s`, `--jn-text-m`, `--jn-text-l`, `--
 
 ## Rules
 
-- No serif display face. Headings are heavy system sans in the font's own letter spacing. ([unsaid-ui](#source-unsaid-ui))
+- No serif display face. Headings are system sans, bold or heavier, in the font's own letter spacing. (*no source: own assessment*)
 - Form controls never go below 1rem (16px by default), or iOS Safari zooms in on focus. ([lead-ania-kubow](#source-lead-ania-kubow))
 - Sizes are rem, so text follows the reader's font size setting, not only zoom; text can be enlarged to 200 % without losing content. ([wcag-resize-text](#source-wcag-resize-text))
 - Nothing breaks when readers set line height 1.5, paragraph spacing 2, letter spacing 0.12 and word spacing 0.16 times the font size: no fixed heights on boxes that hold text, min-height instead. ([wcag-text-spacing](#source-wcag-text-spacing))
-- Running text in .jn-prose: about 65 characters per line (max-inline-size: 65ch), under the 80 of WCAG 1.4.8, unitless line height of 1.55. ([wcag-visual-presentation](#source-wcag-visual-presentation))
+- Running text in .jn-prose: max-inline-size: 60ch, about 70 to 78 characters of English in common sans fonts (ch is the width of "0", wider than the average letter), under the 80 of WCAG 1.4.8, with a unitless line height of 1.55. ([wcag-visual-presentation](#source-wcag-visual-presentation))
 - Headings use text-wrap: balance (Chromium balances up to 6 lines, Firefox up to 10), paragraphs text-wrap: pretty against a lone last word. ([mdn-text-wrap-style](#source-mdn-text-wrap-style))
-- Numbers that are compared or that count use tabular figures (font-variant-numeric: tabular-nums): StatTile, Pagination, LoadMore, .jn-kbd. Not in running text. ([mdn-font-variant-numeric](#source-mdn-font-variant-numeric), [unsaid-ui](#source-unsaid-ui))
+- Numbers that are compared or that count use tabular figures (font-variant-numeric: tabular-nums): StatTile, Pagination, LoadMore, .jn-kbd. Not in running text. ([mdn-font-variant-numeric](#source-mdn-font-variant-numeric))
 - A rule of thumb, not a law: a screen gets by with about three type sizes, and a component uses at most three of the scale's four. Before adding a size, make the step with weight, color, space or position; size, weight, line height and width are tuned together, so changing one usually means adjusting the others. tests/registry.test.js counts the sizes per component. (*no source: own assessment*)
-- The larger the text, the smaller its line height: body text 1.55 (--jn-leading-body), headings 1.25 (--jn-leading-heading), large titles in components 1.1 (--jn-leading-tight). base.css sets headings in .jn-root at zero specificity, so a two-line heading in running text holds together and a component's own title wins. Text still survives a reader's line height of 1.5 (WCAG 1.4.12): nothing that holds text has a fixed height. ([m3-type-scale](#source-m3-type-scale), [wcag-text-spacing](#source-wcag-text-spacing))
+- The larger the text, the smaller its line height: body text 1.55 (--jn-leading-body), headings 1.25 (--jn-leading-heading), large titles in components 1.1 (--jn-leading-tight). base.css sets headings in .jn-root at zero specificity, so a two-line heading in running text holds together and a component's own title wins. h1 to h4 keep the browser's sizes; h5 and h6 take the body size, so no heading is smaller than the text. Text still survives a reader's line height of 1.5 (WCAG 1.4.12): nothing that holds text has a fixed height. ([m3-type-scale](#source-m3-type-scale), [wcag-text-spacing](#source-wcag-text-spacing))
 
 ## Relations
 
@@ -49,7 +49,6 @@ Font sizes the CSS uses: **4** (`--jn-text-s`, `--jn-text-m`, `--jn-text-l`, `--
 
 ## Sources
 
-- <a id="source-unsaid-ui"></a>**unsaid-ui** (product): [unsaid web UI, themes plain and blue (CodeCaroS/unsaid, src/unsaid/static/app.css)](https://github.com/CodeCaroS/unsaid)
 - <a id="source-lead-ania-kubow"></a>**lead-ania-kubow** (lead): [Ania Kubow's CSS videos (@aniakubow): light-dark(), details name, dialog, accent-color, 16 px inputs on iOS, prefers-reduced-motion](https://www.tiktok.com/@aniakubow)
 - <a id="source-wcag-resize-text"></a>**wcag-resize-text** (standard): [WCAG 2.2, 1.4.4 Resize Text (AA)](https://www.w3.org/TR/WCAG22/#resize-text)
 - <a id="source-wcag-text-spacing"></a>**wcag-text-spacing** (standard): [WCAG 2.2, 1.4.12 Text Spacing (AA)](https://www.w3.org/TR/WCAG22/#text-spacing)

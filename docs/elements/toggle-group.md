@@ -69,7 +69,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 | default | a row of outlined buttons; pressed ones filled with the accent with a line along their bottom edge |
 | hover | unpressed buttons on the soft surface (only with a pointer that hovers) |
 | focus | the shared focus ring: a 3px ink outline on :focus-visible |
-| active | button on the soft surface, slightly smaller when motion is allowed |
+| active | button on the soft surface, a pressed one too (its underline in the accent), slightly smaller when motion is allowed |
 | disabled | n/a: leave out what cannot be used |
 | loading | n/a: nothing is fetched |
 | error | n/a: nothing can fail |

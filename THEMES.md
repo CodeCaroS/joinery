@@ -42,7 +42,7 @@ npm run build
 lighter or darker until each pair joinery promises reaches its contrast (4.5:1 for text, 3:1 for
 controls). Options: `--marker "#ffd6a8"` for an own highlighter color, `--font "Inter, system-ui,
 sans-serif"`, `--corners sharp|slight|round` (one set for the whole theme: sharp 0, slight 3/6/8px, the
-default, round 6/12/16px; dots and thin lines stay round), `--label`, `--description`, `--force` to replace a file.
+default, round 6/12/16px; circles and thin lines stay round), `--label`, `--description`, `--force` to replace a file.
 
 The result is `tokens/themes/shop.json`. Change single colors there if you like: `npm run build` checks
 every theme again and stops on a color pair below its contrast, an unknown color name, or a font stack

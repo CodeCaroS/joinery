@@ -4,7 +4,7 @@
 
 Foundation · id `focus`
 
-A 3px ink outline on :focus-visible, everywhere, never removed.
+A 3px outline on :focus-visible, never removed and never cut off: ink, or the color that shows on a filled or inverted surface.
 
 ## Checklist
 
@@ -12,15 +12,17 @@ A 3px ink outline on :focus-visible, everywhere, never removed.
 
 | # | Check | Status | Why | Checked |
 |---|---|---|---|---|
-| 1 | outline: none or 0 | never | The focus ring is styled, never removed. | yes, in CSS |
+| 1 | outline: none, 0 or transparent | never | The focus ring is styled, never removed. Allowed in: `components/card.css` (the ring is drawn on the stretched link's ::after instead); `components/range-slider.css` (the ring is drawn on the thumb instead of the whole track). | yes, in CSS |
 
 ## Rules
 
 - Never remove the focus ring. Style it, don't hide it. ([wcag-focus-visible](#source-wcag-focus-visible), [lead-button-rules](#source-lead-button-rules))
+- The ring is drawn whole. A box that scrolls or clips keeps room for it, or the control draws it inside itself; tests/behavior/a11y.test.js focuses every control in every example and checks this. ([wcag-focus-visible](#source-wcag-focus-visible))
+- The ring stands out 3:1 from what it lies on: ink on paper, paper on the inverted toast, the on-accent color inside the filled option of a SegmentedControl. ([wcag-non-text](#source-wcag-non-text))
 
 ## Relations
 
-- used by [BottomBar](bottom-bar.md), [Calendar](calendar.md), [Card](card.md), [CodeBlock](code-block.md), [CommandMenu](command-menu.md), [FileUpload](file-upload.md), [Menu](menu.md), [RangeSlider](range-slider.md), [Rating](rating.md), [SplitPanels](split-panels.md), [ToastStack](toast-stack.md), [Toast](toast.md), [TreeView](tree-view.md), [UndoToast](undo-toast.md)
+- used by [Accordion](accordion.md), [BottomBar](bottom-bar.md), [Calendar](calendar.md), [Card](card.md), [CodeBlock](code-block.md), [CommandMenu](command-menu.md), [Disclosure](disclosure.md), [FileUpload](file-upload.md), [Heatmap](heatmap.md), [Menu](menu.md), [RangeSlider](range-slider.md), [Rating](rating.md), [SegmentedControl](segmented-control.md), [SplitPanels](split-panels.md), [Table](table.md), [ToastStack](toast-stack.md), [Toast](toast.md), [TreeView](tree-view.md), [UndoToast](undo-toast.md)
 
 ## Tokens
 
@@ -33,3 +35,4 @@ A 3px ink outline on :focus-visible, everywhere, never removed.
 
 - <a id="source-wcag-focus-visible"></a>**wcag-focus-visible** (standard): [WCAG 2.2, 2.4.7 Focus Visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html)
 - <a id="source-lead-button-rules"></a>**lead-button-rules** (lead): [Video: six rules for buttons (44 px, label names the action, one primary, keep width while loading, keep focus ring, disabled with a reason)](https://vm.tiktok.com/YG75TeHYp/)
+- <a id="source-wcag-non-text"></a>**wcag-non-text** (standard): [WCAG 2.2 SC 1.4.11 Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)

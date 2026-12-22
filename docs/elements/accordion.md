@@ -144,6 +144,7 @@ Feature: Accordion
 - is an alternative to [TreeView](tree-view.md): For two levels of content to read, an Accordion is simpler than a tree to choose from.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-line`
+- uses foundation [Focus](focus.md) via `--jn-focus-width`, `--jn-focus-offset`
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-border`
 - uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`
@@ -170,6 +171,8 @@ Feature: Accordion
 | `--jn-motion-fast` | `120ms` |
 | `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
 | `--jn-space-3` | `16px` |
+| `--jn-focus-width` | `3px` |
+| `--jn-focus-offset` | `2px` |
 
 ## Sources
 

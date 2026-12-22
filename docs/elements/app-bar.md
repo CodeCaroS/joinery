@@ -80,7 +80,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 | default | quiet items, the current one in ink with aria-current |
 | hover | item in ink on soft (pointer devices only) |
 | focus | the shared focus ring: a 3px ink outline on :focus-visible |
-| active | item on the soft surface |
+| active | item on the soft surface; the name is underlined |
 | disabled | n/a: leave out what cannot be used |
 | loading | n/a: nothing is fetched |
 | error | n/a: nothing can fail |
@@ -150,6 +150,7 @@ Feature: AppBar
 
 ## Relations
 
+- is constrained by [Security](security.md): safeHref() on every link from props.
 - contains [SkipLink](skip-link.md): The skip link comes first in the header.
 - pairs with [ThemeSwitch](theme-switch.md): Usually at the end of the bar.
 - is an alternative to [NavRail](nav-rail.md): The rail for many destinations or app-like layouts, the bar for a few.
@@ -158,7 +159,7 @@ Feature: AppBar
 - uses foundation [Radius](radius.md) via `--jn-radius-m`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`
 - uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-5`, `--jn-space-3`, `--jn-space-1`
-- uses foundation [Typography](typography.md) via `--jn-text-l`, `--jn-weight-heavy`, `--jn-weight-bold`
+- uses foundation [Typography](typography.md) via `--jn-text-l`, `--jn-weight-heavy`, `--jn-leading-tight`, `--jn-weight-bold`
 
 ## Anatomy
 
@@ -184,6 +185,7 @@ Feature: AppBar
 | `--jn-size-target` | `44px` |
 | `--jn-text-l` | `1.375rem` |
 | `--jn-weight-heavy` | `800` |
+| `--jn-leading-tight` | `1.1` |
 | `--jn-space-1` | `4px` |
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
 | `--jn-radius-m` | `6px` |

@@ -120,7 +120,7 @@
     "hover": "item on soft with the accent marker on the start edge (pointer devices only)",
     "focus": "the focused item looks like the hovered one, and keys move focus",
     "active": "item on the soft surface",
-    "disabled": "aria-disabled item: quiet, not-allowed cursor, no marker, still focusable",
+    "disabled": "aria-disabled item: faded, not-allowed cursor, no marker, still focusable",
     "loading": "n/a: nothing is fetched",
     "error": "n/a: nothing can fail",
     "success": "n/a: choosing closes the menu"
@@ -206,7 +206,7 @@
           {
             "value": "duplicate",
             "label": "Duplicate",
-            "shortcut": "Mod+D"
+            "shortcut": "Mod+Shift+U"
           },
           {
             "value": "share",
@@ -223,7 +223,7 @@
           }
         ]
       },
-      "html": "<div class=\"jn-menu\"><button type=\"button\" class=\"jn-button jn-button--secondary jn-menu__button\" popoverTarget=\"file-actions\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"file-actions\"><span class=\"jn-button__label\">Actions</span></button><div id=\"file-actions\" class=\"jn-menu__list\" role=\"menu\" aria-label=\"Actions\" popover=\"auto\"><button type=\"button\" class=\"jn-menu__item\" role=\"menuitem\" tabindex=\"-1\" data-value=\"rename\" aria-keyshortcuts=\"F2\"><span class=\"jn-menu__label\">Rename</span><kbd class=\"jn-kbd\" aria-hidden=\"true\">F2</kbd></button><button type=\"button\" class=\"jn-menu__item\" role=\"menuitem\" tabindex=\"-1\" data-value=\"duplicate\" aria-keyshortcuts=\"Control+D\"><span class=\"jn-menu__label\">Duplicate</span><kbd class=\"jn-kbd\" aria-hidden=\"true\">Ctrl+D</kbd></button><button type=\"button\" class=\"jn-menu__item\" role=\"menuitem\" tabindex=\"-1\" data-value=\"share\" aria-disabled=\"true\"><span class=\"jn-menu__label\">Share</span></button><div class=\"jn-menu__separator\" role=\"separator\"></div><button type=\"button\" class=\"jn-menu__item jn-menu__item--danger\" role=\"menuitem\" tabindex=\"-1\" data-value=\"delete\"><span class=\"jn-menu__label\">Delete</span></button></div></div>"
+      "html": "<div class=\"jn-menu\"><button type=\"button\" class=\"jn-button jn-button--secondary jn-menu__button\" popoverTarget=\"file-actions\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"file-actions\"><span class=\"jn-button__label\">Actions</span></button><div id=\"file-actions\" class=\"jn-menu__list\" role=\"menu\" aria-label=\"Actions\" popover=\"auto\"><button type=\"button\" class=\"jn-menu__item\" role=\"menuitem\" tabindex=\"-1\" data-value=\"rename\" aria-keyshortcuts=\"F2\"><span class=\"jn-menu__label\">Rename</span><kbd class=\"jn-kbd\" aria-hidden=\"true\">F2</kbd></button><button type=\"button\" class=\"jn-menu__item\" role=\"menuitem\" tabindex=\"-1\" data-value=\"duplicate\" aria-keyshortcuts=\"Control+Shift+U\"><span class=\"jn-menu__label\">Duplicate</span><kbd class=\"jn-kbd\" aria-hidden=\"true\">Ctrl+Shift+U</kbd></button><button type=\"button\" class=\"jn-menu__item\" role=\"menuitem\" tabindex=\"-1\" data-value=\"share\" aria-disabled=\"true\"><span class=\"jn-menu__label\">Share</span></button><div class=\"jn-menu__separator\" role=\"separator\"></div><button type=\"button\" class=\"jn-menu__item jn-menu__item--danger\" role=\"menuitem\" tabindex=\"-1\" data-value=\"delete\"><span class=\"jn-menu__label\">Delete</span></button></div></div>"
     },
     {
       "name": "Grouped, as a context menu",

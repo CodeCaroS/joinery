@@ -42,11 +42,9 @@
 /* Touch: the own pressed state replaces the grey tap flash, and a double tap does not zoom. */
 .jn-menu__item { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .jn-menu__item:active:not([aria-disabled="true"]) { background: var(--jn-color-soft); }
-.jn-menu__item:focus:dir(rtl) { box-shadow: inset calc(var(--jn-size-line) * -1) 0 var(--jn-color-accent); } /* the marker on the start edge */
-@media (hover: hover) { .jn-menu__item:hover:dir(rtl) { box-shadow: inset calc(var(--jn-size-line) * -1) 0 var(--jn-color-accent); } }
 .jn-menu__item:focus-visible { outline-offset: calc(var(--jn-focus-width) * -1); }
 .jn-menu__item--danger { color: var(--jn-color-error); }
-.jn-menu__item[aria-disabled="true"] { color: var(--jn-color-quiet); cursor: not-allowed; background: none; box-shadow: none; }
+.jn-menu__item[aria-disabled="true"] { opacity: var(--jn-opacity-disabled); cursor: not-allowed; background: none; box-shadow: none; }
 .jn-menu__label { min-width: 0; overflow-wrap: anywhere; } /* wraps: a cut label could not be read */
 .jn-menu__item .jn-kbd { flex: none; color: var(--jn-color-quiet); }
 .jn-menu__heading {

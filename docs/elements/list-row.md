@@ -35,7 +35,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<li class="jn-row"><span class="jn-status jn-status--failed jn-row__state">Failed</span><div class="jn-row__body"><p class="jn-row__title">Lecture 7</p><p class="jn-row__source">lecture-7.mp4</p><p class="jn-row__error">The file has no audio track.</p><p class="jn-row__hint">Check the export settings, then retry.</p></div><div class="jn-row__actions"><button type="button">Retry</button></div></li>
+<li class="jn-row"><span class="jn-status jn-status--failed jn-row__state">Failed</span><div class="jn-row__body"><p class="jn-row__title">Lecture 7</p><p class="jn-row__source">lecture-7.mp4</p><p class="jn-row__error">The file has no audio track.</p><p class="jn-row__hint">Check the export settings, then retry.</p></div><div class="jn-row__actions"><button type="button" class="jn-button jn-button--secondary">Retry</button></div></li>
 ```
 
 ### Waiting
@@ -94,7 +94,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 | default | title, meta and a status tag in one row |
 | hover | n/a: the title link shows the link states |
 | focus | the shared focus ring: a 3px ink outline on :focus-visible on the title link |
-| active | n/a: the title link shows the link states |
+| active | the title link gets a thicker underline |
 | disabled | n/a: a row that cannot be opened has no link |
 | loading | running status tag |
 | error | failed status tag in words |
@@ -161,6 +161,7 @@ Feature: ListRow
 
 ## Relations
 
+- is constrained by [Security](security.md): safeHref() on every link from props.
 - pairs with [ActivityIndicator](activity-indicator.md): At the start or end of a row in a queue.
 - pairs with [Avatar](avatar.md): An avatar at the start of a row names who it is about.
 - is used inside [ListGroup](list-group.md): The rows of the group.
@@ -172,6 +173,7 @@ Feature: ListRow
 - is an alternative to [Timeline](timeline.md): A list when the order matters more than how events overlap in time.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-quiet`, `--jn-color-error`
+- uses foundation [Sizing](sizing.md) via `--jn-size-mark`
 - uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-3`, `--jn-space-2`
 - uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-text-s`
 
@@ -198,6 +200,7 @@ Feature: ListRow
 | `--jn-space-3` | `16px` |
 | `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2c3650, pencil #e1e2e5 / #33363c |
 | `--jn-weight-bold` | `700` |
+| `--jn-size-mark` | `3px` |
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
 | `--jn-text-s` | `0.875rem` |
 | `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |

@@ -70,14 +70,14 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 ## Accessibility
 
 - The word carries the state; color and dot only repeat it.
-- The pulse stops under reduced motion.
+- The pulse stops by itself within 5 seconds, and there is none under reduced motion.
 
 What a screen reader announces for each example: [screen-reader/status-tag.md](../screen-reader/status-tag.md).
 
 ## Rules
 
 - Color is never the only signal. ([wcag-use-of-color](#source-wcag-use-of-color))
-- Hide the tag for the normal end state (done) when the list shows results anyway. ([unsaid-ui](#source-unsaid-ui))
+- Hide the tag for the normal end state (done) when the list shows results anyway. (*no source: own assessment*)
 - Normal case: the state word is not set in capitals. ([ai-slop-list](#source-ai-slop-list))
 
 ## Behavior
@@ -116,7 +116,7 @@ Feature: StatusTag
 
 | Part | Role |
 |---|---|
-| `.jn-status` | The tag. Running adds a pulsing dot before the word. |
+| `.jn-status` | The tag. Running adds a dot before the word that pulses four times, then rests. |
 
 ## Tokens
 
@@ -141,5 +141,4 @@ Feature: StatusTag
 ## Sources
 
 - <a id="source-wcag-use-of-color"></a>**wcag-use-of-color** (standard): [WCAG 2.2 SC 1.4.1 Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)
-- <a id="source-unsaid-ui"></a>**unsaid-ui** (product): [unsaid web UI, themes plain and blue (CodeCaroS/unsaid, src/unsaid/static/app.css)](https://github.com/CodeCaroS/unsaid)
 - <a id="source-ai-slop-list"></a>**ai-slop-list** (lead): "20 AI Design Slop Indicators (in under 30 seconds)": an opinion list shared as an image, author unknown, no reasons given

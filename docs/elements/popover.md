@@ -150,6 +150,7 @@ Feature: Popover
 
 ## Relations
 
+- is constrained by [Elevation and surfaces](elevation.md): Raised surface, alpha edge, no shadow.
 - pairs with [Calendar](calendar.md): Opens the Calendar from a button next to a date field on wide screens.
 - contains [Button](button.md): The trigger is a Button with popovertarget.
 - is an alternative to [Dialog](dialog.md): Dialog blocks the page for a decision; Popover leaves it usable.
@@ -196,7 +197,7 @@ Feature: Popover
 | `--jn-motion-slow` | `400ms` |
 | `--jn-motion-press` | `0.97` |
 | `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, pencil #24262b1f / #ecedf01f |
-| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2e3033, contrast #ffffff / #1f1f1f, csv #ffffff / #1b2439, pencil #ffffff / #2d2f34 |
+| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2b2d30, contrast #ffffff / #1f1f1f, csv #ffffff / #1b2439, pencil #ffffff / #2d2f34 |
 
 ## Sources
 

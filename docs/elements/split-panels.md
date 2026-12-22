@@ -93,7 +93,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 ## Accessibility
 
 - The APG window splitter: the separator is focusable, ArrowLeft and ArrowRight move it by step (swapped in right to left), Home and End to min and max.
-- Enter shrinks the first pane to min and Enter again puts it back, as the APG pattern describes. A click on the separator without dragging does the same, so a pointer that cannot drag can still make room; finer positions without dragging need the keyboard.
+- Enter shrinks the first pane to min and Enter again puts it back, as the APG pattern describes. A click on the separator without dragging does the same, so a pointer that cannot drag can still make room; finer positions without dragging need the keyboard. That is short of WCAG 2.5.7, which asks for a single pointer to reach any position too.
 - Screen readers say the separator's name and the first pane's share (aria-valuetext "40%").
 
 What a screen reader announces for each example: [screen-reader/split-panels.md](../screen-reader/split-panels.md).
@@ -101,7 +101,7 @@ What a screen reader announces for each example: [screen-reader/split-panels.md]
 ## Rules
 
 - A movable splitter is a focusable separator with a value; the arrow keys move it. ([apg-windowsplitter](#source-apg-windowsplitter))
-- Offer a way to change the split without dragging: the keyboard for any position, a click to shrink and restore. ([wcag-dragging](#source-wcag-dragging))
+- Change the split without dragging: the keyboard reaches any position; a single pointer can only shrink and restore, which is an open gap for WCAG 2.5.7. ([wcag-dragging](#source-wcag-dragging))
 - At 320 px the panes stack instead of scrolling sideways. ([wcag-reflow](#source-wcag-reflow))
 
 ## Behavior
@@ -178,7 +178,7 @@ Feature: SplitPanels
 - uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-ink`
 - uses foundation [Focus](focus.md) via `--jn-focus-width`
 - uses foundation [Radius](radius.md) via `--jn-radius-s`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target-min`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target-min`, `--jn-size-target`
 - uses foundation [Space](space.md) via `--jn-space-2`
 
 ## Anatomy
@@ -187,13 +187,14 @@ Feature: SplitPanels
 |---|---|
 | `.jn-split` | The container: a grid whose first column is --jn-split wide, set through the CSSOM. |
 | `.jn-split__pane` | A pane, scrolling on its own; the first one has the id the separator controls. |
-| `.jn-split__separator` | role=separator, focusable, aria-orientation=vertical, with aria-valuenow, -min and -max in percent and aria-valuetext ("40%"); a thin line in a 24 px target. |
+| `.jn-split__separator` | role=separator, focusable, aria-orientation=vertical, with aria-valuenow, -min and -max in percent and aria-valuetext ("40%"); a thin line in a 24 px target, 44 px on touch. |
 
 ## Tokens
 
 | Token | Value |
 |---|---|
 | `--jn-size-target-min` | `24px` |
+| `--jn-size-target` | `44px` |
 | `--jn-space-2` | `8px` |
 | `--jn-radius-s` | `3px` |
 | `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2c3650, pencil #e1e2e5 / #33363c |

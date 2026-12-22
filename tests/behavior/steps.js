@@ -194,6 +194,12 @@ export const steps = [
     at("pointermove", box.left + box.width * (rtl ? 100 - Number(pct) : Number(pct)) / 100);
     at("pointerup", box.left + box.width * (rtl ? 100 - Number(pct) : Number(pct)) / 100);
   }],
+  // A real click on the track beside the thumbs, where the thumb's center would be at that share of the range.
+  [/^I tap the slider track at (\d+) percent$/, async (w, pct) => {
+    const track = w.mounted.target.querySelector(".jn-range__track"), box = track.getBoundingClientRect();
+    const share = getComputedStyle(track).direction === "rtl" ? 1 - Number(pct) / 100 : Number(pct) / 100;
+    await page.elementLocator(track).click({ position: { x: box.height / 2 + share * (box.width - box.height), y: box.height / 2 } });
+  }],
   [/^I drag the slider "(.+)" to (\d+)$/, async (w, name, n) => {
     const input = el(w, "slider", name);
     // The prototype's setter, as the browser itself sets it, so React's value tracker sees a change.

@@ -1,11 +1,12 @@
 /* SplitPanels: two panes and a separator between them. The first pane takes --jn-split of the width (set
-   through the CSSOM, 50% before script runs). The separator is a thin line inside a 24px wide target that
-   shows a resize cursor; focused, it gets the shared ring. Below 40rem of the container the panes stack
+   through the CSSOM, 50% before script runs). The separator is a thin line inside a target 24px wide (44px on
+   touch) that shows a resize cursor; focused, it gets the shared ring. Below 40rem of the container the panes stack
    and the separator goes. */
 .jn-split {
   container-type: inline-size; display: grid; min-block-size: 0;
   grid-template-columns: minmax(0, var(--jn-split, 50%)) var(--jn-size-target-min) minmax(0, 1fr);
 }
+@media (pointer: coarse) { .jn-split { grid-template-columns: minmax(0, var(--jn-split, 50%)) var(--jn-size-target) minmax(0, 1fr); } }
 .jn-split__pane { min-inline-size: 0; overflow: auto; padding-inline: var(--jn-space-2); }
 .jn-split__separator {
   position: relative; cursor: col-resize; touch-action: none; border-radius: var(--jn-radius-s);

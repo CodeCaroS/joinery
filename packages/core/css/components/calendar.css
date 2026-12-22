@@ -19,8 +19,9 @@
 .jn-calendar__weekday { padding: var(--jn-space-1) 0; font-size: var(--jn-text-s); font-weight: var(--jn-weight-regular); color: var(--jn-color-quiet); text-align: center; }
 .jn-calendar__slot { padding: 0; text-align: center; }
 .jn-calendar__day {
-  position: relative; display: grid; place-items: center; inline-size: var(--jn-size-target); block-size: var(--jn-size-target);
+  position: relative; display: grid; place-items: center; inline-size: var(--jn-size-target); min-block-size: var(--jn-size-target);
   font: inherit; font-variant-numeric: tabular-nums; color: var(--jn-color-ink); background: transparent; border: 0; border-radius: var(--jn-radius-round); cursor: pointer;
+  line-height: var(--jn-leading-tight); /* after font: the day stays 44 px at 200 % text */
   -webkit-tap-highlight-color: transparent; touch-action: manipulation;
   /* Every surface (chosen, hover, pressed) is drawn inside the same inset as today's ring, so two circles side
      by side keep a gap; the target stays the whole cell. */

@@ -143,6 +143,7 @@ Feature: BottomBar
 | `.jn-bar__item` | A link at least 44px high. aria-current=page marks where you are. |
 | `.jn-bar__icon` | Optional icon above the label, hidden from screen readers. |
 | `.jn-bar__label` | Always visible text. |
+| `.jn-compact-only` | Put it on the <nav> to show the bar only under 600px; from there on it also gives back the room it keeps at the bottom. |
 
 ## Tokens
 

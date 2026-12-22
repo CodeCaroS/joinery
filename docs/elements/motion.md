@@ -4,7 +4,7 @@
 
 Foundation · id `motion`
 
-Short transitions on transform and opacity, one easing, and a reduced-motion branch in every file that moves. Decoration stops under prefers-reduced-motion; motion that carries information stays.
+Movement is short transitions on transform and opacity, one easing, and a reduced-motion branch in every file that moves. Decoration stops under prefers-reduced-motion and within 5 seconds; motion that shows work is running stays.
 
 ## Checklist
 
@@ -12,24 +12,28 @@ Short transitions on transform and opacity, one easing, and a reduced-motion bra
 
 | # | Check | Status | Why | Checked |
 |---|---|---|---|---|
-| 1 | Transitions on layout properties (left, top, width, height, margin, padding), on filter or box-shadow, or on all | limited | Only transform and opacity animate. Allowed in: `components/disclosure.css` (smooth height to auto, behind @supports). | yes, in CSS |
+| 1 | Transitions on layout properties (position, size, margin, padding, gap, flex, grid, font size, border width), on filter or box-shadow, or on all | limited | Only transform and opacity move; colors may fade. Allowed in: `components/disclosure.css` (smooth height to auto, behind @supports). | yes, in CSS |
 | 2 | Appearing from scale 0 | never | Appearing surfaces start at --jn-motion-enter. | yes, in CSS |
-| 3 | Keyframe animations | limited | Keyframes cannot turn around when interrupted, so state changes use transitions; keyframes are for loops and view transitions. Allowed in: `components/button.css` (loading line, a loop); `components/progress-line.css` (indeterminate line, a loop); `components/skeleton.css` (loading pulse, a loop of three rounds); `components/status-tag.css` (running dot, a loop); `motion.css` (directional slides for view transitions); `components/text-field.css` (shake on error, plays once); `surfaces.css` (masked edges, driven by scrolling, not by time); `components/activity-indicator.css` (running dots, a loop). | yes, in CSS |
+| 3 | Keyframe animations | limited | Keyframes cannot turn around when interrupted, so state changes use transitions; keyframes are for loops and view transitions. Allowed in: `components/button.css` (loading line, a loop); `components/progress-line.css` (indeterminate line, a loop); `components/skeleton.css` (loading pulse, a loop of three rounds); `components/status-tag.css` (running dot, four pulses); `motion.css` (directional slides for view transitions); `components/text-field.css` (shake on error, plays once); `surfaces.css` (masked edges, driven by scrolling, not by time); `components/activity-indicator.css` (running dots, a loop). | yes, in CSS |
 | 4 | Motion without a reduced-motion branch | never | A file that animates or transitions anything also has a prefers-reduced-motion rule. Allowed in: `surfaces.css` (the mask follows the scroll position; nothing moves on its own). | yes, in CSS |
 
 ## Rules
 
 - Every animation has a prefers-reduced-motion branch. Decorative ones stop; informative ones (hold progress, loading) stay without easing tricks. ([wcag-motion](#source-wcag-motion), [lead-ania-kubow](#source-lead-ania-kubow))
+- Motion that starts by itself beside other content stops within 5 seconds: the dot of a running StatusTag pulses four times, a Skeleton twice. The busy line of a Button, the indeterminate ProgressLine and the ActivityIndicator run as long as the work does: they are how it shows, so they are essential. ([wcag-pause-stop-hide](#source-wcag-pause-stop-hide))
 - Prefer a thin running line to a spinner for loading. ([lead-raycast](#source-lead-raycast))
-- Animate transform (translate, scale, rotate) and opacity only. They stay on the compositor; left, top, width and height relayout every frame. ProgressLine fills by moving a full-width bar, not by growing its width. ([webdev-animations](#source-webdev-animations))
-- Press feedback: Button, HoldButton and SegmentedControl scale to --jn-motion-press (0.97) while pressed, inside prefers-reduced-motion: no-preference. Not for quiet (text-like), disabled or busy buttons. ([chrome-natural-interactions](#source-chrome-natural-interactions))
-- Surfaces that appear (Dialog now, popovers and tooltips later) start at --jn-motion-enter (0.97) with opacity 0, never at scale 0. Top-layer elements use @starting-style and transition overlay and display with allow-discrete, so they also fade out. Under reduced motion they only fade. ([chrome-top-layer](#source-chrome-top-layer), [kowalski-animation-tips](#source-kowalski-animation-tips))
-- State changes use transitions, not keyframes: a transition interrupted halfway turns around from where it is (release a HoldButton early and the fill runs back). Keyframes are for loops only (loading). ([css-transitions-reversing](#source-css-transitions-reversing))
+- Move things with transform (translate, scale, rotate) and fade them with opacity only. These stay on the compositor; left, top, width and height relayout every frame. ProgressLine fills by moving a full-width bar, not by growing its width. ([webdev-animations](#source-webdev-animations))
+- The colors of a small control may fade (a switch's track, the upload zone): that repaints it, but nothing moves or reflows. (*no source: own assessment*)
+- Press feedback: Button, HoldButton, SegmentedControl and ToggleGroup scale to --jn-motion-press (0.97) while pressed, inside prefers-reduced-motion: no-preference. Not for quiet (text-like), disabled or busy buttons. ([chrome-natural-interactions](#source-chrome-natural-interactions))
+- Surfaces that appear never grow from scale 0: Dialog and Tooltip start at --jn-motion-enter (0.97) with opacity 0, a popover fades as it moves a little, a menu only fades, sheets and drawers slide in from their edge. Top-layer elements use @starting-style and transition overlay and display with allow-discrete, so they also leave smoothly. Under reduced motion nothing slides or grows. ([chrome-top-layer](#source-chrome-top-layer), [kowalski-animation-tips](#source-kowalski-animation-tips))
+- State changes use transitions, not keyframes: a transition interrupted halfway turns around from where it is (release a HoldButton early and the fill runs back). Keyframes are for loops, short signals that play by themselves (the shake on error, the running dot) and view transitions. ([css-transitions-reversing](#source-css-transitions-reversing))
 - Switching theme or scheme changes every color in the same frame: setTheme() from behaviors/theme.js turns transitions off for that frame. ([next-themes](#source-next-themes), [mui-css-vars](#source-mui-css-vars))
 - Height is animated only where nothing else works: Disclosure grows to height auto with interpolate-size inside @supports, and opens at once in browsers without it. ([mdn-interpolate-size](#source-mdn-interpolate-size))
-- Changing views goes through changeView() from behaviors/view.js: a view transition with feature detection, so the DOM changes at once without the API or under reduced motion. Each view-transition-name is unique on the page. ([mdn-view-transitions](#source-mdn-view-transitions))
-- Direction says where you went: forward slides the old view out to the left and the new one in from the right, back the opposite. A short distance with a fade, not a full-screen sweep. ([chrome-directional](#source-chrome-directional))
-- When an icon swaps in place (copy to check), cross-fade opacity and scale with a slight blur instead of a hard cut. No component swaps icons yet; this rule is for the first one that does. The blur is the one filter transition allowed: that file gets an allow entry in the transition check. ([krehel-animating-icons](#source-krehel-animating-icons), [chrome-animated-blur](#source-chrome-animated-blur))
+- Changing views goes through changeView() from behaviors/view.js: a view transition with feature detection, so the DOM changes at once without the API or under reduced motion. Each view-transition-name is unique on the page, or the transition is skipped. ([mdn-view-transitions](#source-mdn-view-transitions), [mdn-view-transition-name](#source-mdn-view-transition-name))
+- Direction says where you went: forward slides the old view out to the left and the new one in from the right, back the opposite. ([chrome-directional](#source-chrome-directional))
+- A view slides only a short distance and fades, not across the whole screen. (*no source: own assessment*)
+- When an icon swaps in place (copy to check), cross-fade opacity and scale instead of a hard cut. No component swaps icons yet; this rule is for the first one that does. ([krehel-animating-icons](#source-krehel-animating-icons))
+- No animated blur or other filter: it is repainted on every frame. ([chrome-animated-blur](#source-chrome-animated-blur))
 
 ## Relations
 
@@ -48,6 +52,7 @@ Short transitions on transform and opacity, one easing, and a reduced-motion bra
 
 - <a id="source-wcag-motion"></a>**wcag-motion** (standard): [WCAG 2.2 SC 2.3.3 Animation from Interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html)
 - <a id="source-lead-ania-kubow"></a>**lead-ania-kubow** (lead): [Ania Kubow's CSS videos (@aniakubow): light-dark(), details name, dialog, accent-color, 16 px inputs on iOS, prefers-reduced-motion](https://www.tiktok.com/@aniakubow)
+- <a id="source-wcag-pause-stop-hide"></a>**wcag-pause-stop-hide** (standard): [WCAG 2.2, 2.2.2 Pause, Stop, Hide (A)](https://www.w3.org/TR/WCAG22/#pause-stop-hide)
 - <a id="source-lead-raycast"></a>**lead-raycast** (lead): [Video: why Raycast feels instant (stale results first, a thin line instead of a spinner, blur instead of darken)](https://vm.tiktok.com/YG7nRhjbn/)
 - <a id="source-webdev-animations"></a>**webdev-animations** (docs): [web.dev: Animations guide (transform and opacity stay on the compositor)](https://web.dev/articles/animations-guide)
 - <a id="source-chrome-natural-interactions"></a>**chrome-natural-interactions** (docs): [Chrome for Developers: Implement natural interactions (button:active scale, ~150 ms)](https://developer.chrome.com/docs/modern-web-guidance/guides/user-experience/natural-interactions)
@@ -58,6 +63,7 @@ Short transitions on transform and opacity, one easing, and a reduced-motion bra
 - <a id="source-mui-css-vars"></a>**mui-css-vars** (docs): [Material UI: CSS theme variables, configuration (disableTransitionOnChange)](https://mui.com/material-ui/customization/css-theme-variables/configuration/)
 - <a id="source-mdn-interpolate-size"></a>**mdn-interpolate-size** (docs): [MDN: interpolate-size (animate to height auto; limited availability)](https://developer.mozilla.org/en-US/docs/Web/CSS/interpolate-size)
 - <a id="source-mdn-view-transitions"></a>**mdn-view-transitions** (docs): [MDN: View Transition API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API)
+- <a id="source-mdn-view-transition-name"></a>**mdn-view-transition-name** (docs): [MDN: view-transition-name (unique per rendered element)](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/view-transition-name)
 - <a id="source-chrome-directional"></a>**chrome-directional** (docs): [Chrome for Developers: Directional navigation transitions (:active-view-transition-type, reduced motion)](https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/directional-navigation-transitions)
 - <a id="source-krehel-animating-icons"></a>**krehel-animating-icons** (article): [Jakub Krehel: Animating icons (opacity, scale and blur together)](https://jakub.kr/components/animating-icons)
 - <a id="source-chrome-animated-blur"></a>**chrome-animated-blur** (docs): [Chrome for Developers: Animating a blur](https://developer.chrome.com/blog/animated-blur/)

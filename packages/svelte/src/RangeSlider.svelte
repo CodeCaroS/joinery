@@ -2,13 +2,14 @@
   // Range slider: bind:value is a number (one thumb) or [low, high] (two thumbs that cannot pass each other).
   // label names the group; lowLabel / highLabel name the thumbs. format ("{value} €") is shown below the track
   // and read as each thumb's value; toText joins low and high. onchange(value) with the same shape as value.
-  import { rangeValues, rangeText, moveThumb, placeRange } from "@codecaros/joinery-core/behaviors/range.js";
+  import { rangeValues, rangeText, moveThumb, placeRange, createRangeTrack } from "@codecaros/joinery-core/behaviors/range.js";
   let { label, value = $bindable(0), min = 0, max = 100, step = 1, lowLabel = "Minimum", highLabel = "Maximum",
         format = "{value}", toText = "to", onchange, class: className, ...rest } = $props();
   const values = $derived(rangeValues(value));
   const names = $derived(values.length === 2 ? [lowLabel, highLabel] : [label]);
   let track = $state(null);
   $effect(() => { values; placeRange(track); });
+  $effect(() => createRangeTrack(track).destroy);
   function move(i, event) {
     const next = moveThumb(values, i, event.target.value);
     event.target.value = String(next[i]);

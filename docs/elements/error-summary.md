@@ -161,9 +161,9 @@ Feature: ErrorSummary
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-soft`, `--jn-color-ink`, `--jn-color-error`, `--jn-color-paper`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`, `--jn-radius-round`
-- uses foundation [Sizing](sizing.md) via `--jn-size-mark`
+- uses foundation [Sizing](sizing.md) via `--jn-size-mark`, `--jn-size-target`
 - uses foundation [Space](space.md) via `--jn-space-5`, `--jn-space-3`, `--jn-space-4`, `--jn-space-1`, `--jn-space-2`
-- uses foundation [Typography](typography.md) via `--jn-text-m`, `--jn-weight-bold`
+- uses foundation [Typography](typography.md) via `--jn-text-m`, `--jn-weight-bold`, `--jn-leading-body`
 
 ## Anatomy
 
@@ -194,6 +194,8 @@ Feature: ErrorSummary
 | `--jn-weight-bold` | `700` |
 | `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #0b1222, pencil #ffffff / #141518 |
 | `--jn-radius-round` | `999px` |
+| `--jn-size-target` | `44px` |
+| `--jn-leading-body` | `1.55` |
 
 ## Sources
 

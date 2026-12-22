@@ -72,7 +72,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 | default | toggle chips, pressed ones filled (aria-pressed) |
 | hover | chip on soft (pointer devices only) |
 | focus | the shared focus ring: a 3px ink outline on :focus-visible |
-| active | an unpressed chip on soft; a pressed chip keeps its fill |
+| active | an unpressed chip on soft; a pressed chip shows soft while held |
 | disabled | n/a: a filter without results says 0 instead |
 | loading | n/a: nothing is fetched |
 | error | n/a: nothing can fail |
@@ -82,7 +82,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 - Each chip is a toggle button: aria-pressed says whether it is on.
 - The check mark has empty alternative text, so it is not read; the pressed state is.
-- Chips are at least 24 px high with 8 px between them (WCAG 2.5.8).
+- Chips are at least 24 px high with a mouse (WCAG 2.5.8) and 44 px on touch, with 8 px between them.
 
 What a screen reader announces for each example: [screen-reader/filter-chips.md](../screen-reader/filter-chips.md).
 

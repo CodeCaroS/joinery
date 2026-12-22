@@ -19,18 +19,18 @@ Plain words that say a fact: no filler words that stand in for one, no stock lin
 
 ### 1. Filler words that stand in for a fact
 
-- `seamless(ly)?`: say what does not break ("keeps the scroll position")
-- `robust`: say what it survives ("works without JavaScript")
-- `empower(s|ing)?`: say what people can now do
+- `seamless(ly|ness)?`: say what does not break ("keeps the scroll position")
+- `robust(ly|ness)?`: say what it survives ("works without JavaScript")
+- `empower(s|ed|ing|ment)?`: say what people can now do
 - `elevate(s|d)?`: say what changes
-- `unlock(s|ing)?`: say what becomes possible
-- `leverag(e|es|ing)`: use
-- `cutting-edge`: name the feature
-- `state-of-the-art`: name the feature
-- `game-?changer`: say what it changes
-- `effortless(ly)?`: say how many steps it takes
-- `supercharge(s|d)?`: say what gets faster, and by how much
-- `delightful`: say what people notice
+- `unlock(s|ed|ing)?`: say what becomes possible
+- `leverag(e|es|ed|ing)`: use
+- `cutting[- ]edge`: name the feature
+- `state[- ]of[- ]the[- ]art`: name the feature
+- `game[- ]?chang(er|ers|ing)`: say what it changes
+- `effortless(ly|ness)?`: say how many steps it takes
+- `supercharg(e|es|ed|ing)`: say what gets faster, and by how much
+- `delightful(ly)?`: say what people notice
 - `successfully`: say the result: "File uploaded", not "Your file has been successfully uploaded"
 - `blazing(ly)? fast`: give the number
 - `world-class`: name the comparison
@@ -46,9 +46,9 @@ Plain words that say a fact: no filler words that stand in for one, no stock lin
 
 ### 3. Template residue
 
-- `lorem ipsum`: real content from the domain
-- `\[(company|product|your) name\]`: a real name
-- `(jane|john) doe`: a real-looking name
+- `lorem\s+ipsum`: real content from the domain
+- `\[(your )?(company|product)( name)?\]|\[your name\]`: a real name
+- `(jane|john)\s+doe`: a real-looking name
 
 ### 4. Button labels that name no action
 
@@ -57,7 +57,8 @@ Plain words that say a fact: no filler words that stand in for one, no stock lin
 ## Rules
 
 - Write what the thing does, in the reader's words. A word like seamless or robust stands in for a fact that is missing: name the fact instead ("works offline", "tested in four frameworks"). (*no source: own assessment*)
-- A button label names the action and, where it is not obvious, its object, in sentence case: "Copy code", "Save changes", "Delete 3 files". Never "Click here", "Submit" or "OK" on their own. ([govuk-button](#source-govuk-button))
+- A button label describes the action it performs, in sentence case: "Copy code", "Save changes". ([govuk-button](#source-govuk-button))
+- Where the action alone is not obvious, the label names its object too ("Delete 3 files"), and it is never "Click here", "Submit" or "OK" on its own. (*no source: own assessment*)
 - No template residue in examples and docs: no lorem ipsum, no [Company Name], no Jane Doe or John Doe. Examples use real-looking content from the domain they show. (*no source: own assessment*)
 
 ## Sources

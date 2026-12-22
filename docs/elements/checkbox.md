@@ -145,7 +145,7 @@ Feature: Checkbox
 - is constrained by [Forms](forms.md): Consent boxes start unchecked, one per purpose.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-accent`, `--jn-color-quiet`, `--jn-color-error`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target-min`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target-min`, `--jn-size-target`
 - uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-2`
 - uses foundation [Typography](typography.md) via `--jn-text-m`, `--jn-leading-body`, `--jn-text-s`, `--jn-weight-bold`
 
@@ -174,6 +174,7 @@ Feature: Checkbox
 | `--jn-weight-bold` | `700` |
 | `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
 | `--jn-opacity-disabled` | `0.45` |
+| `--jn-size-target` | `44px` |
 
 ## Sources
 
