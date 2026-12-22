@@ -285,7 +285,7 @@ Feature: Calendar
 | `--jn-text-m` | `1rem` |
 | `--jn-space-1` | `4px` |
 | `--jn-size-target` | `44px` |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, lunnoki #001d3d / #f0ebd8, pencil #24262b / #ecedf0 |
 | `--jn-radius-m` | `6px` |
 | `--jn-opacity-disabled` | `0.45` |
 | `--jn-size-line` | `4px` |
@@ -293,14 +293,14 @@ Feature: Calendar
 | `--jn-weight-bold` | `700` |
 | `--jn-text-s` | `0.875rem` |
 | `--jn-weight-regular` | `400` |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, lunnoki #3e5c76 / #c3cddb, pencil #5d6169 / #a9adb5 |
 | `--jn-radius-round` | `999px` |
 | `--jn-focus-offset` | `2px` |
 | `--jn-size-border` | `2px` |
-| `--jn-color-on-accent` | plain #ffffff / #121212, blue #ffffff / #ffffff, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
-| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
+| `--jn-color-on-accent` | plain #ffffff / #121212, blue #ffffff / #ffffff, contrast #ffffff / #000000, csv #ffffff / #000000, lunnoki #ffffff / #000814, pencil #ffffff / #141518 |
+| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, lunnoki #003566 / #ffc300, pencil #4a5160 / #b9bfca |
 | `--jn-size-dot` | `8px` |
-| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #131b2e, pencil #f5f5f6 / #1c1d21 |
+| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #131b2e, lunnoki #f1f4f7 / #00132a, pencil #f5f5f6 / #1c1d21 |
 
 Component variables (set by the component, not tokens):
 

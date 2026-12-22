@@ -1,7 +1,8 @@
 {#- Card: one item of a collection. title links to href (through jn_safe_href); the link covers the card.
     image: {src, alt?}; duration on the picture; actions: HTML for the action row; the caller is the body.
+    price is shown large; comparePrice is crossed out beside it, with compareLabel read before it.
     Put cards in <ul class="jn-card-grid"> with one <li> each. -#}
-{%- macro Card(id, title, href=none, image=none, duration=none, durationLabel="Duration", meta=none, level=3, ratio="landscape", emptyText="No preview", actions=none, class_=none) -%}
+{%- macro Card(id, title, href=none, image=none, duration=none, durationLabel="Duration", meta=none, price=none, comparePrice=none, compareLabel="Before", level=3, ratio="landscape", emptyText="No preview", actions=none, class_=none) -%}
 <article{{ jn_attrs(kwargs, {"class": jn_cx("jn-card", "jn-card--" ~ ratio if ratio != "landscape" else none, class_), "aria-labelledby": id ~ "-title"}) }}>
 <div class="jn-card__media">
 {%- if image -%}
@@ -13,6 +14,7 @@
 </div>
 <h{{ level|int }} class="jn-card__title" id="{{ id }}-title">{% if href %}<a{{ jn_attrs({"class": "jn-card__link", "href": jn_safe_href(href)}) }}>{{ title }}</a>{% else %}{{ title }}{% endif %}</h{{ level|int }}>
 {%- if meta %}<p class="jn-card__meta">{{ meta }}</p>{% endif -%}
+{%- if price %}<p class="jn-card__price"><strong class="jn-card__amount">{{ price }}</strong>{% if comparePrice %}<s class="jn-card__compare"><span class="jn-sr">{{ compareLabel }} </span>{{ comparePrice }}</s>{% endif %}</p>{% endif -%}
 {%- if caller %}<div class="jn-card__body">{{ caller() }}</div>{% endif -%}
 {%- if actions %}<div class="jn-card__actions">{{ actions }}</div>{% endif -%}
 </article>

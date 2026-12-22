@@ -37,6 +37,7 @@ import { tabFromKey, showTab } from "./tabs.js";
 import { toggleItemFromKey, moveTabStop } from "./toggle-group.js";
 import { treeAction, applyTree } from "./tree.js";
 import { createSplit } from "./split.js";
+import { createScrollRow } from "./scroll-row.js";
 import { messageToSend, sendsOnKey } from "./composer.js";
 import { imageFailed } from "./avatar.js";
 import { stepValue, atLimit, readNumber, saidText } from "./number.js";
@@ -201,6 +202,16 @@ const ENHANCERS = {
     c.push(() => split.destroy());
     const sep = el.querySelector(":scope > .jn-split__separator");
     return { get: key => (key === "value" ? Number(sep?.getAttribute("aria-valuenow")) : undefined), set: (key, v) => { if (key === "value") split.set(v); } };
+  },
+
+  // ScrollRow: the buttons move the row by what is in view; the count follows once it rests.
+  ".jn-scroll-row": (el, c) => { c.push(createScrollRow(el).destroy); },
+
+  // ImageViewer: its button opens the Dialog inside it, which closes itself like any Dialog.
+  ".jn-image-viewer": (el, c) => {
+    const dialog = el.querySelector(":scope > .jn-dialog");
+    const button = el.querySelector(":scope > .jn-button");
+    if (dialog && button) on(button, "click", () => { if (!dialog.open) dialog.showModal(); }, c);
   },
 
   // Table: a sortable header sorts the rows in place (by cell text, numbers for numeric columns).

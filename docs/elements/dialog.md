@@ -170,6 +170,7 @@ Feature: Dialog
 - contains [Button](button.md): Actions in the footer are Buttons; at most one primary.
 - is extended by [Drawer](drawer.md): Same native modal; slides in from the side instead of scaling in, adds a close button and a navigation list.
 - is an alternative to [HoldButton](hold-button.md): A confirmation dialog interrupts everyone who triggers the action; holding only asks for a deliberate gesture. Use the dialog when the user must read something before deciding.
+- is used inside [ImageViewer](image-viewer.md): Shows it, with its close button and footer.
 - is an alternative to [Popover](popover.md): Dialog blocks the page for a decision; Popover leaves it usable.
 - pairs with [Date input](date-input.md): A custom calendar lives in a modal Dialog.
 - is constrained by [One primary action](one-primary-action.md): A dialog is its own screen: one primary in its footer.
@@ -203,21 +204,21 @@ Feature: Dialog
 | `--jn-space-1` | `4px` |
 | `--jn-space-3` | `16px` |
 | `--jn-space-4` | `24px` |
-| `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, pencil #24262b1f / #ecedf01f |
+| `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, lunnoki #001d3d1f / #f0ebd81f, pencil #24262b1f / #ecedf01f |
 | `--jn-radius-l` | `8px` |
-| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2b2d30, contrast #ffffff / #1f1f1f, csv #ffffff / #1b2439, pencil #ffffff / #2d2f34 |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2b2d30, contrast #ffffff / #1f1f1f, csv #ffffff / #1b2439, lunnoki #ffffff / #00234a, pencil #ffffff / #2d2f34 |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, lunnoki #001d3d / #f0ebd8, pencil #24262b / #ecedf0 |
 | `--jn-shadow-raised` | `0 16px 48px 0 #0000002e` |
 | `--jn-motion-fast` | `120ms` |
 | `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
 | `--jn-motion-enter` | `0.97` |
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #0b1222, pencil #ffffff / #141518 |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #0b1222, lunnoki #ffffff / #000814, pencil #ffffff / #141518 |
 | `--jn-size-blur` | `6px` |
 | `--jn-text-l` | `1.375rem` |
 | `--jn-leading-tight` | `1.1` |
 | `--jn-size-target` | `44px` |
 | `--jn-radius-m` | `6px` |
-| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #131b2e, pencil #f5f5f6 / #1c1d21 |
+| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #131b2e, lunnoki #f1f4f7 / #00132a, pencil #f5f5f6 / #1c1d21 |
 | `--jn-space-5` | `32px` |
 
 ## Sources

@@ -1,0 +1,13 @@
+{%- from "joinery/button.jinja" import Button -%}
+{%- from "joinery/dialog.jinja" import Dialog -%}
+{#- ImageViewer: a small button that opens a picture large in a Dialog; joinery.js wires the button. title
+    names the dialog and follows the label for screen readers. alt says what the picture shows. On narrow
+    screens the picture scrolls inside its own region, named by panLabel. actions: the footer as HTML. -#}
+{%- macro ImageViewer(id, title, src, alt, label="Enlarge picture", panLabel="Picture", closeLabel="Close", actions=none, class_=none) -%}
+<div{{ jn_attrs(kwargs, {"class": jn_cx("jn-image-viewer", class_)}) }}>
+{%- call Button(variant="secondary", size="small", **{"aria-label": label ~ ": " ~ title, "aria-haspopup": "dialog"}) %}{{ label }}{% endcall -%}
+{%- call Dialog(id, title, closeLabel=closeLabel, actions=actions, class_="jn-image-viewer__dialog") -%}
+<div class="jn-image-viewer__pan" role="region" aria-label="{{ panLabel }}" tabindex="0"><img{{ jn_attrs({"class": "jn-image-viewer__image", "src": src, "alt": alt, "loading": "lazy", "decoding": "async"}) }}></div>
+{%- endcall -%}
+</div>
+{%- endmacro %}

@@ -18,6 +18,10 @@
       "choose": "People browse a flat feed without a goal, and nothing important stands below the list."
     },
     {
+      "element": "scroll-row",
+      "choose": "A few items of one group among several on the page, and nothing is lost when someone skips the rest."
+    },
+    {
       "element": "filter-bar",
       "choose": "The list is long because it is not narrowed yet: offer a filter before a way through hundreds of items."
     }

@@ -1,0 +1,22 @@
+{
+  "name": "lunnoki",
+  "label": "lunnoki",
+  "description": "The Lunnoki brand: deep blue ink on white, moonlight on a night sky in the dark scheme, a gold marker, Alegreya Sans where it is installed.",
+  "font": "\"Alegreya Sans\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+  "colors": {
+    "paper": ["#ffffff", "#000814"],
+    "ink": ["#001d3d", "#f0ebd8"],
+    "quiet": ["#3e5c76", "#c3cddb"],
+    "line": ["#dbe1e8", "#1c3557"],
+    "edge": ["#001d3d1f", "#f0ebd81f"],
+    "soft": ["#f1f4f7", "#00132a"],
+    "raised": ["#ffffff", "#00234a"],
+    "marker": ["#ffc300", "#ffc300"],
+    "marker-text": ["#000814", "#000814"],
+    "marker-edge": ["transparent", "transparent"],
+    "accent": ["#003566", "#ffc300"],
+    "on-accent": ["#ffffff", "#000814"],
+    "error": ["#b32322", "#ff958d"],
+    "ok": ["#206b38", "#7cd591"]
+  }
+}

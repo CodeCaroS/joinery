@@ -43,3 +43,24 @@ Read from start to end with Guidepup's virtual screen reader, in React, Vue, Sve
 1. end of paragraph
 1. end of article, Black sand beach
 1. end of document
+
+## Product with a price
+
+1. document
+1. article, Small shop bundle
+1. heading, Small shop bundle, level 3
+1. link, Small shop bundle
+1. end of heading, Small shop bundle, level 3
+1. paragraph
+1. Excel and Google Sheets
+1. end of paragraph
+1. paragraph
+1. strong
+1. $29
+1. end of strong
+1. deletion
+1. Separately $46
+1. end of deletion
+1. end of paragraph
+1. end of article, Small shop bundle
+1. end of document

@@ -276,14 +276,14 @@ Feature: CodeBlock
 | `--jn-space-3` | `16px` |
 | `--jn-weight-bold` | `700` |
 | `--jn-size-border` | `2px` |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, lunnoki #001d3d / #f0ebd8, pencil #24262b / #ecedf0 |
 | `--jn-radius-m` | `6px` |
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #0b1222, pencil #ffffff / #141518 |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #0b1222, lunnoki #ffffff / #000814, pencil #ffffff / #141518 |
 | `--jn-motion-fast` | `120ms` |
 | `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
-| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #131b2e, pencil #f5f5f6 / #1c1d21 |
+| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #131b2e, lunnoki #f1f4f7 / #00132a, pencil #f5f5f6 / #1c1d21 |
 | `--jn-weight-regular` | `400` |
-| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
+| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, lunnoki #b32322 / #ff958d, pencil #b32322 / #ff958d |
 | `--jn-size-mark` | `3px` |
 | `--jn-size-target-min` | `24px` |
 | `--jn-space-1` | `4px` |
@@ -292,14 +292,14 @@ Feature: CodeBlock
 | `--jn-size-line` | `4px` |
 | `--jn-motion-slow` | `400ms` |
 | `--jn-motion-press` | `0.97` |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
-| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2c3650, pencil #e1e2e5 / #33363c |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, lunnoki #3e5c76 / #c3cddb, pencil #5d6169 / #a9adb5 |
+| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2c3650, lunnoki #dbe1e8 / #1c3557, pencil #e1e2e5 / #33363c |
 | `--jn-weight-heavy` | `800` |
 | `--jn-leading-body` | `1.55` |
 | `--jn-focus-width` | `3px` |
-| `--jn-color-code-keyword` | plain #444da4 / #aab9ff, blue #444da4 / #aab9ff, contrast #353b91 / #bfcbff, csv #444da4 / #aab9ff, pencil #444da4 / #aab9ff |
-| `--jn-color-code-string` | plain #006a3a / #81d39f, blue #006a3a / #81d39f, contrast #00572f / #98e2b1, csv #006a3a / #81d39f, pencil #006a3a / #81d39f |
-| `--jn-color-code-literal` | plain #8b3f00 / #f7a97c, blue #8b3f00 / #f7a97c, contrast #733200 / #ffbd98, csv #8b3f00 / #f7a97c, pencil #8b3f00 / #f7a97c |
+| `--jn-color-code-keyword` | plain #444da4 / #aab9ff, blue #444da4 / #aab9ff, contrast #353b91 / #bfcbff, csv #444da4 / #aab9ff, lunnoki #444da4 / #aab9ff, pencil #444da4 / #aab9ff |
+| `--jn-color-code-string` | plain #006a3a / #81d39f, blue #006a3a / #81d39f, contrast #00572f / #98e2b1, csv #006a3a / #81d39f, lunnoki #006a3a / #81d39f, pencil #006a3a / #81d39f |
+| `--jn-color-code-literal` | plain #8b3f00 / #f7a97c, blue #8b3f00 / #f7a97c, contrast #733200 / #ffbd98, csv #8b3f00 / #f7a97c, lunnoki #8b3f00 / #f7a97c, pencil #8b3f00 / #f7a97c |
 
 ## Sources
 

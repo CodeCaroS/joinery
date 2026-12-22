@@ -77,3 +77,5 @@ export { default as TreeView } from "./TreeView.svelte";
 export { default as SplitPanels } from "./SplitPanels.svelte";
 export { default as ChatLog } from "./ChatLog.svelte";
 export { default as ChatComposer } from "./ChatComposer.svelte";
+export { default as ImageViewer } from "./ImageViewer.svelte";
+export { default as ScrollRow } from "./ScrollRow.svelte";

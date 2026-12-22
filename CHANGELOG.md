@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.56.0
+
+What a small shop needs: a theme, a price, a look inside and a row to swipe (closes #237, #238, #239, #240).
+
+Breaking, and how to move:
+
+- A ThemeSwitch without a `themes` list has one more button, `lunnoki`. Pass `themes` to keep the list you had.
+
+New:
+
+- New theme `lunnoki`: deep blue ink on white, moonlight on a night sky in the dark scheme, a gold marker, Alegreya Sans where it is installed.
+- Card has a price: `price` in large figures and, crossed out beside it, `comparePrice` with a word for screen readers before it (`compareLabel`).
+- New component ImageViewer: a small button that opens a picture large in a Dialog. On a phone the picture keeps a readable width and scrolls in a region of its own. Status `preview` until the manual keyboard and screen reader run (#80).
+- New component ScrollRow: a titled row of cards that scrolls sideways and snaps, with two buttons and a count when not all of them fit. It never moves by itself, and without a script it is a plain scrolling list. Status `preview` too.
+
 ## 0.55.0
 
 Which component when, and a check with weak prompts (closes #110).

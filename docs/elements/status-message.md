@@ -160,8 +160,8 @@ Feature: StatusMessage
 | `--jn-text-s` | `0.875rem` |
 | `--jn-weight-heavy` | `800` |
 | `--jn-radius-s` | `3px` |
-| `--jn-color-ok` | plain #1e6b34 / #7fd69a, blue #2f6f5e / #a8dadc, contrast #206b38 / #7cd591, csv #206b38 / #7cd591, pencil #206b38 / #7cd591 |
-| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
+| `--jn-color-ok` | plain #1e6b34 / #7fd69a, blue #2f6f5e / #a8dadc, contrast #206b38 / #7cd591, csv #206b38 / #7cd591, lunnoki #206b38 / #7cd591, pencil #206b38 / #7cd591 |
+| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, lunnoki #b32322 / #ff958d, pencil #b32322 / #ff958d |
 | `--jn-weight-bold` | `700` |
 
 ## Sources

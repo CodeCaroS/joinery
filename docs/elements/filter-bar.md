@@ -16,7 +16,7 @@ A short list (show it all) or a single search field (a TextField is enough).
 
 ## Or something else
 
-- [More items than fit](choose-more-items.md): compared with Pagination, LoadMore, Infinite scroll
+- [More items than fit](choose-more-items.md): compared with Pagination, LoadMore, Infinite scroll, ScrollRow
 
 ## Examples
 
@@ -128,11 +128,11 @@ Feature: FilterBar
 | Token | Value |
 |---|---|
 | `--jn-space-3` | `16px` |
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #0b1222, pencil #ffffff / #141518 |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #0b1222, lunnoki #ffffff / #000814, pencil #ffffff / #141518 |
 | `--jn-space-2` | `8px` |
 | `--jn-space-4` | `24px` |
 | `--jn-text-s` | `0.875rem` |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, lunnoki #3e5c76 / #c3cddb, pencil #5d6169 / #a9adb5 |
 
 Component variables (set by the component, not tokens):
 

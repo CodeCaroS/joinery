@@ -69,6 +69,8 @@
 @import "./components/skeleton.css";
 @import "./components/sparkline.css";
 @import "./components/split-panels.css";
+@import "./components/scroll-row.css";
+@import "./components/image-viewer.css";
 @import "./components/stat-tile.css";
 @import "./components/status-message.css";
 @import "./components/error-summary.css";

@@ -1,0 +1,12 @@
+{%- from "joinery/card.jinja" import Card -%}
+{#- ScrollRow: a titled row that scrolls sideways and snaps to its items. items are dicts of Card arguments
+    (title level + 1); for anything else the caller gives the <li> elements. joinery.js wires the two buttons and the
+    count ({from}, {to} and {total}), which appear only when the items don't fit. id names the title. -#}
+{%- macro ScrollRow(id, title, items=none, level=2, prevLabel="Previous", nextLabel="Next", countText="{from} to {to} of {total}", countOneText="{from} of {total}", class_=none) -%}
+<div{{ jn_attrs(kwargs, {"class": jn_cx("jn-scroll-row", class_)}) }}><div class="jn-scroll-row__header"><h{{ level|int }} class="jn-scroll-row__title" id="{{ id }}-title">{{ title }}</h{{ level|int }}>
+<div class="jn-scroll-row__controls" data-range="{{ countText }}" data-one="{{ countOneText }}" hidden><p class="jn-scroll-row__count"></p><button type="button" class="jn-scroll-row__step" data-step="-1" aria-label="{{ prevLabel }}: {{ title }}"><span class="jn-scroll-row__chevron" aria-hidden="true"></span></button><button type="button" class="jn-scroll-row__step" data-step="1" aria-label="{{ nextLabel }}: {{ title }}"><span class="jn-scroll-row__chevron" aria-hidden="true"></span></button></div></div>
+<div class="jn-scroll-row__track" role="region" aria-labelledby="{{ id }}-title" tabindex="0"><ul class="jn-scroll-row__list" role="list">
+{%- if items is not none -%}{%- for item in items -%}<li>{{ Card(**dict(item, level=level|int + 1)) }}</li>{%- endfor -%}
+{%- elif caller -%}{{ caller() }}{%- endif -%}
+</ul></div></div>
+{%- endmacro %}

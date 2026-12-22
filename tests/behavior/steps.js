@@ -366,6 +366,10 @@ export const steps = [
     const find = () => [...w.mounted.target.querySelectorAll(".jn-toast__box")].find(b => (b.querySelector(".jn-toast__message") ?? b).textContent.trim() === text);
     await expect.poll(() => { const b = find(); return !b ? "gone" : b.hidden ? "waiting" : "shown"; }).toBe(how);
   }],
+  [/^the text "(.+)" is not shown$/, async (w, text) => { expect(w.mounted.target.textContent).not.toContain(text); }],
+  // ScrollRow: the count, once the row has come to rest.
+  [/^the count reads "(.+)"$/, async (w, text) => { await expect.poll(() => w.mounted.target.querySelector(".jn-scroll-row__count").textContent, { timeout: 5000 }).toBe(text); }],
+  [/^the (\w+) "(.+)" scrolls sideways$/, async (w, role, name) => { const r = el(w, role, name); expect(r.scrollWidth).toBeGreaterThan(r.clientWidth + 1); }],
   [/^the text "(.+)" is shown$/, async (w, text) => { expect(w.mounted.target.textContent).toContain(text); }],
   [/^the text "(.+)" is marked$/, async (w, text) => {
     expect([...w.mounted.target.querySelectorAll("mark")].map(m => m.textContent.trim())).toContain(text);

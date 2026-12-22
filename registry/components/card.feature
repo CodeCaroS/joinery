@@ -33,3 +33,18 @@ Feature: Card
       """
     Then the card has 0 links
     And there is a heading named "Black sand beach"
+
+  Scenario: A crossed-out price is read with its label
+    Given the Card with:
+      """
+      { "props": { "id": "b1", "title": "Small shop bundle", "price": "$29", "comparePrice": "$46", "compareLabel": "Separately" } }
+      """
+    Then the text "$29" is shown
+    And the text "Separately $46" is shown
+
+  Scenario: Without a price nothing is compared
+    Given the Card with:
+      """
+      { "props": { "id": "b2", "title": "Free sample", "comparePrice": "$46" } }
+      """
+    Then the text "$46" is not shown

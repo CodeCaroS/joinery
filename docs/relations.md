@@ -67,6 +67,7 @@ flowchart LR
     hold_button[HoldButton]
     icon[Icon]
     image_grid[ImageGrid]
+    image_viewer[ImageViewer]
     kbd[Kbd]
     line_chart[LineChart]
     list_group[ListGroup]
@@ -84,6 +85,7 @@ flowchart LR
     radio_group[RadioGroup]
     range_slider[RangeSlider]
     rating[Rating]
+    scroll_row[ScrollRow]
     segmented_control[SegmentedControl]
     select[Select]
     separator[Separator]
@@ -239,6 +241,9 @@ flowchart LR
   icon -- pairs-with --> button
   icon -- pairs-with --> nav_rail
   image_grid -- contains --> aspect_ratio
+  image_viewer -- contains --> button
+  image_viewer -- contains --> dialog
+  image_viewer -- pairs-with --> card
   kbd -- pairs-with --> tooltip
   kbd -- pairs-with --> command_menu
   line_chart -- pairs-with --> sparkline
@@ -271,6 +276,8 @@ flowchart LR
   range_slider -- alternative-to --> segmented_control
   range_slider -- pairs-with --> filter_bar
   rating -- alternative-to --> radio_group
+  scroll_row -- contains --> card
+  scroll_row -- implements --> carousel
   select -- extends --> text_field
   select -- alternative-to --> segmented_control
   separator -- pairs-with --> menu
@@ -535,6 +542,9 @@ flowchart LR
   image_grid -.-> radius
   image_grid -.-> space
   image_grid -.-> typography
+  image_viewer -.-> color
+  image_viewer -.-> radius
+  image_viewer -.-> space
   kbd -.-> color
   kbd -.-> radius
   kbd -.-> sizing
@@ -620,6 +630,12 @@ flowchart LR
   rating -.-> sizing
   rating -.-> space
   rating -.-> typography
+  scroll_row -.-> color
+  scroll_row -.-> focus
+  scroll_row -.-> radius
+  scroll_row -.-> sizing
+  scroll_row -.-> space
+  scroll_row -.-> typography
   segmented_control -.-> color
   segmented_control -.-> focus
   segmented_control -.-> motion
@@ -868,6 +884,9 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [Icon](elements/icon.md) | pairs-with | [Button](elements/button.md) | An icon beside the label, or alone in an icon-only button that carries the name. |
 | [Icon](elements/icon.md) | pairs-with | [NavRail](elements/nav-rail.md) | Destination icons, bold on the current item. |
 | [ImageGrid](elements/image-grid.md) | contains | [AspectRatio](elements/aspect-ratio.md) | Every picture sits in an AspectRatio box of the grid's ratio. |
+| [ImageViewer](elements/image-viewer.md) | contains | [Button](elements/button.md) | Opens the picture. |
+| [ImageViewer](elements/image-viewer.md) | contains | [Dialog](elements/dialog.md) | Shows it, with its close button and footer. |
+| [ImageViewer](elements/image-viewer.md) | pairs-with | [Card](elements/card.md) | Among a card's actions. |
 | [Kbd](elements/kbd.md) | pairs-with | [Tooltip](elements/tooltip.md) | Tooltip shows the same signs next to its trigger. |
 | [Kbd](elements/kbd.md) | pairs-with | [CommandMenu](elements/command-menu.md) | "Press Ctrl+K" in an empty state points to the command menu. |
 | [LineChart](elements/line-chart.md) | pairs-with | [Sparkline](elements/sparkline.md) | The same line without axes, word-sized, beside a number. |
@@ -900,6 +919,8 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [RangeSlider](elements/range-slider.md) | alternative-to | [SegmentedControl](elements/segmented-control.md) | SegmentedControl for a few fixed choices. |
 | [RangeSlider](elements/range-slider.md) | pairs-with | [FilterBar](elements/filter-bar.md) | As a price or duration filter. |
 | [Rating](elements/rating.md) | alternative-to | [RadioGroup](elements/radio-group.md) | RadioGroup lists choices with words; Rating is a short scale of stars. |
+| [ScrollRow](elements/scroll-row.md) | contains | [Card](elements/card.md) | items are the props of Cards. |
+| [ScrollRow](elements/scroll-row.md) | implements | [Carousel](elements/carousel.md) | The static kind: no automatic movement. |
 | [Select](elements/select.md) | extends | [TextField](elements/text-field.md) | Same frame, label, hint and error; a native select instead of an input. |
 | [Select](elements/select.md) | alternative-to | [SegmentedControl](elements/segmented-control.md) | SegmentedControl keeps two to five options visible; Select folds more away. |
 | [Separator](elements/separator.md) | pairs-with | [Menu](elements/menu.md) | Menu draws its own group separators; this is for groups outside a menu. |
@@ -996,7 +1017,7 @@ Which component uses which foundation, and through how many tokens.
 | [Breadcrumbs](elements/breadcrumbs.md) |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  | 3 | 2 |  | 2 |
 | [Button](elements/button.md) |  |  | 4 |  |  |  |  |  |  |  |  | 4 | 1 |  | 6 | 3 |  | 3 |
 | [Calendar](elements/calendar.md) |  |  | 5 |  |  |  | 1 |  |  |  |  |  | 2 |  | 4 | 1 |  | 5 |
-| [Card](elements/card.md) |  |  | 4 |  |  |  | 2 |  |  |  |  |  | 2 |  |  | 4 |  | 4 |
+| [Card](elements/card.md) |  |  | 4 |  |  |  | 2 |  |  |  |  |  | 2 |  |  | 4 |  | 5 |
 | [ChatComposer](elements/chat-composer.md) |  |  | 5 |  |  |  |  |  |  |  |  | 4 | 1 |  | 6 | 3 |  | 5 |
 | [ChatLog](elements/chat-log.md) |  |  | 5 |  |  |  |  |  |  |  |  |  | 1 |  | 3 | 3 |  | 2 |
 | [Checkbox](elements/checkbox.md) |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  | 2 | 2 |  | 4 |
@@ -1018,6 +1039,7 @@ Which component uses which foundation, and through how many tokens.
 | [HoldButton](elements/hold-button.md) |  |  | 4 |  |  |  |  |  |  |  |  | 5 | 1 |  | 6 | 3 |  | 3 |
 | [Icon](elements/icon.md) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |
 | [ImageGrid](elements/image-grid.md) |  |  | 2 |  |  |  |  |  |  |  |  |  | 1 |  |  | 2 |  | 1 |
+| [ImageViewer](elements/image-viewer.md) |  |  | 1 |  |  |  |  |  |  |  |  |  | 1 |  |  | 1 |  |  |
 | [Kbd](elements/kbd.md) |  |  | 4 |  |  |  |  |  |  |  |  |  | 1 |  | 1 | 1 |  | 2 |
 | [LineChart](elements/line-chart.md) |  |  | 5 |  |  |  |  |  |  |  |  |  | 1 |  | 1 | 3 |  | 2 |
 | [ListGroup](elements/list-group.md) |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  | 2 | 3 |  | 2 |
@@ -1035,6 +1057,7 @@ Which component uses which foundation, and through how many tokens.
 | [RadioGroup](elements/radio-group.md) |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  | 2 | 2 |  | 4 |
 | [RangeSlider](elements/range-slider.md) |  |  | 5 |  |  |  | 2 |  |  |  |  |  | 1 |  | 4 | 1 |  | 2 |
 | [Rating](elements/rating.md) |  |  | 3 |  |  |  | 1 |  |  |  |  |  | 1 |  | 1 | 2 |  | 3 |
+| [ScrollRow](elements/scroll-row.md) |  |  | 3 |  |  |  | 2 |  |  |  |  |  | 1 |  | 2 | 4 |  | 3 |
 | [SegmentedControl](elements/segmented-control.md) |  |  | 6 |  |  |  | 1 |  |  |  |  | 3 | 1 |  | 2 | 3 |  | 1 |
 | [Select](elements/select.md) |  |  | 5 |  |  |  |  |  |  |  |  | 2 | 2 |  | 2 | 4 |  | 4 |
 | [Separator](elements/separator.md) |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |

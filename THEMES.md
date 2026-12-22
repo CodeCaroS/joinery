@@ -1,7 +1,7 @@
 # Themes
 
 A theme sets joinery's colors (light and dark) and, if it wants, its font and its corners. Everything else
-(space, size, motion) stays the same, so every component works in every theme. joinery ships five:
+(space, size, motion) stays the same, so every component works in every theme. joinery ships six:
 
 | Theme | Character |
 |---|---|
@@ -9,6 +9,7 @@ A theme sets joinery's colors (light and dark) and, if it wants, its font and it
 | `blue` | Navy, powder blue and a red underline on a white or neutral dark page. |
 | `contrast` | For low vision: black and white, text at 7:1 or more, a marker with an edge, Atkinson Hyperlegible or Verdana, sharp corners. |
 | `csv` | The CSV & Co. brand: navy ink, amber marker, Archivo where installed. |
+| `lunnoki` | The Lunnoki brand: deep blue and white, a night sky in the dark scheme, a gold marker, Alegreya Sans where installed. |
 | `pencil` | Graphite and the salmon red of a carpenter's pencil mark, rounded system font, round corners. |
 
 [docs/themes.md](docs/themes.md) lists every color of every theme.

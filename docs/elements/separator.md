@@ -129,7 +129,7 @@ Feature: Separator
 | Token | Value |
 |---|---|
 | `--jn-space-3` | `16px` |
-| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2c3650, pencil #e1e2e5 / #33363c |
+| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2c3650, lunnoki #dbe1e8 / #1c3557, pencil #e1e2e5 / #33363c |
 | `--jn-space-1` | `4px` |
 
 ## Sources

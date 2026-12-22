@@ -17,6 +17,7 @@ Read from start to end with Guidepup's virtual screen reader, in React, Vue, Sve
 1. button, blue, not pressed
 1. button, contrast, not pressed
 1. button, csv, not pressed
+1. button, lunnoki, not pressed
 1. button, pencil, not pressed
 1. end of group, Theme
 1. end of document

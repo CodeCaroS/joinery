@@ -72,6 +72,23 @@ Font: `Archivo, system-ui, -apple-system, "Segoe UI", sans-serif` · Corners: sl
 | error | `#b32322` | `#ff958d` |
 | ok | `#206b38` | `#7cd591` |
 
+## lunnoki
+
+The Lunnoki brand: deep blue ink on white, moonlight on a night sky in the dark scheme, a gold marker, Alegreya Sans where it is installed.
+
+Font: `"Alegreya Sans", "Segoe UI", system-ui, -apple-system, sans-serif` · Corners: slight
+
+| Color | Light | Dark |
+|---|---|---|
+| paper | `#ffffff` | `#000814` |
+| ink | `#001d3d` | `#f0ebd8` |
+| quiet | `#3e5c76` | `#c3cddb` |
+| accent | `#003566` | `#ffc300` |
+| marker | `#ffc300` | `#ffc300` |
+| marker-edge | `transparent` | `transparent` |
+| error | `#b32322` | `#ff958d` |
+| ok | `#206b38` | `#7cd591` |
+
 ## pencil
 
 Graphite on white and the salmon red of a carpenter's pencil mark, the mark on the workpiece that joinery is named after. Rounded system font where there is one.

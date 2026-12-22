@@ -470,7 +470,7 @@
       "id": "color",
       "kind": "foundation",
       "name": "Color",
-      "summary": "Five built-in themes (plain, blue, contrast, csv, pencil) and your own, each with a light and a dark side. The page stays white or neutral dark; color is spent on meaning, not decoration.",
+      "summary": "Six built-in themes (plain, blue, contrast, csv, pencil, lunnoki) and your own, each with a light and a dark side. The page stays white or neutral dark; color is spent on meaning, not decoration.",
       "tokenGroups": [
         "color",
         "opacity"
@@ -5126,7 +5126,7 @@
       "name": "Card",
       "status": "stable",
       "state": "none",
-      "summary": "One item of a collection with its picture, title, meta line and a few actions. The title is the link and covers the card; actions stay usable above it.",
+      "summary": "One item of a collection with its picture, title, meta line, an optional price and a few actions. The title is the link and covers the card; actions stay usable above it.",
       "whenToUse": "Collections people scan by picture: videos, documents, products. Several in a jn-card-grid list.",
       "whenNotToUse": "Lists people read or compare line by line (ListRow or a table), a single item on its own page, or content that needs a box to stand out (it doesn't: space does that).",
       "css": [
@@ -5166,6 +5166,18 @@
           "role": "One quiet line: channel, date, size."
         },
         {
+          "part": "jn-card__price",
+          "role": "The price line of a product, after the meta line."
+        },
+        {
+          "part": "jn-card__amount",
+          "role": "<strong>, the price itself in large tabular figures."
+        },
+        {
+          "part": "jn-card__compare",
+          "role": "<s>, an earlier or separate price, quiet and crossed out, with compareLabel hidden before it."
+        },
+        {
           "part": "jn-card__body",
           "role": "Optional content above the link layer, selectable."
         },
@@ -5179,7 +5191,7 @@
         },
         {
           "part": "jn-sr",
-          "role": "\"Duration\", for screen readers."
+          "role": "\"Duration\" and \"Before\", for screen readers."
         }
       ],
       "attributes": "jn-card",
@@ -5219,6 +5231,22 @@
           "name": "meta",
           "type": "string",
           "description": "One quiet line below the title."
+        },
+        {
+          "name": "price",
+          "type": "string",
+          "description": "The price as people read it, currency included: \"$12\", \"12 €\"."
+        },
+        {
+          "name": "comparePrice",
+          "type": "string",
+          "description": "A second price, crossed out beside the first. Only shown with price."
+        },
+        {
+          "name": "compareLabel",
+          "type": "string",
+          "default": "\"Before\"",
+          "description": "Read before the crossed-out price. Say what it is: \"Before\", or \"Separately\" for a bundle."
         },
         {
           "name": "level",
@@ -5266,7 +5294,8 @@
       "a11y": [
         "One link per card, named by the title: screen readers don't hear the whole card read as a link. An item without a page has no link.",
         "The focus ring goes around the whole card, the area the link covers.",
-        "Body and actions sit above the link layer, so text stays selectable and buttons work."
+        "Body and actions sit above the link layer, so text stays selectable and buttons work.",
+        "The line through a comparePrice is not announced, so compareLabel says in a word what that price is."
       ],
       "rules": [
         {
@@ -5292,6 +5321,12 @@
           "text": "Pictures keep their own proportions: the media box has a fixed aspect-ratio and the image fills it with object-fit: cover, so it is cropped, never stretched or squashed.",
           "sources": [
             "mdn-object-fit"
+          ]
+        },
+        {
+          "text": "A crossed-out price is one people could really pay, and its label says which: the price before, or the parts bought separately. The law may say more: in the EU a price reduction names the lowest price of the 30 days before it.",
+          "sources": [
+            "eu-price-indication"
           ]
         }
       ],
@@ -5346,6 +5381,23 @@
             "emptyText": "Loading"
           },
           "html": "<article class=\"jn-card jn-card--square\" aria-labelledby=\"p7-title\"><div class=\"jn-card__media\"><span class=\"jn-card__empty\">Loading</span></div><h3 class=\"jn-card__title\" id=\"p7-title\">Black sand beach</h3><p class=\"jn-card__meta\">Iceland, yesterday</p></article>"
+        },
+        {
+          "name": "Product with a price",
+          "shows": "A bundle with its price in large figures and, crossed out beside it, what its parts cost separately.",
+          "props": {
+            "id": "b1",
+            "title": "Small shop bundle",
+            "href": "/products/bundle",
+            "image": {
+              "src": "/photos/harbor.svg"
+            },
+            "meta": "Excel and Google Sheets",
+            "price": "$29",
+            "comparePrice": "$46",
+            "compareLabel": "Separately"
+          },
+          "html": "<article class=\"jn-card\" aria-labelledby=\"b1-title\"><div class=\"jn-card__media\"><img class=\"jn-card__image\" src=\"/photos/harbor.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\"/></div><h3 class=\"jn-card__title\" id=\"b1-title\"><a class=\"jn-card__link\" href=\"/products/bundle\">Small shop bundle</a></h3><p class=\"jn-card__meta\">Excel and Google Sheets</p><p class=\"jn-card__price\"><strong class=\"jn-card__amount\">$29</strong><s class=\"jn-card__compare\"><span class=\"jn-sr\">Separately </span>$46</s></p></article>"
         }
       ],
       "file": "registry/components/card.json",
@@ -5364,6 +5416,7 @@
         "leading-tight",
         "focus-width",
         "focus-offset",
+        "text-l",
         "space-5",
         "space-4"
       ]
@@ -10153,6 +10206,165 @@
       ]
     },
     {
+      "id": "image-viewer",
+      "kind": "component",
+      "group": "Content and data",
+      "name": "ImageViewer",
+      "status": "preview",
+      "state": "own",
+      "summary": "A small button that opens a picture large in a Dialog; on a phone the picture keeps a readable width and scrolls in its own region.",
+      "whenToUse": "A picture whose details matter and don't fit where it stands: a look inside a file or template, a plan, a large screenshot.",
+      "whenNotToUse": "Pictures that are readable as they are (ImageGrid, Card), or several pictures to go through one after another (show them in an ImageGrid). A picture people compare with the text belongs in the page.",
+      "css": [
+        "components/image-viewer.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-image-viewer",
+          "role": "The container: a small secondary Button and the Dialog it opens."
+        },
+        {
+          "part": "jn-image-viewer__dialog",
+          "role": "The Dialog, up to 75rem wide."
+        },
+        {
+          "part": "jn-image-viewer__pan",
+          "role": "role=region, focusable and named by panLabel: the arrow keys scroll the picture."
+        },
+        {
+          "part": "jn-image-viewer__image",
+          "role": "<img> with its alt, as wide as the dialog and at least 48rem; loaded when the dialog opens."
+        }
+      ],
+      "attributes": "jn-image-viewer",
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Required; the id of the dialog, its title id is derived from it."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "description": "Names the dialog and, for screen readers, the button."
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "description": "The large picture."
+        },
+        {
+          "name": "alt",
+          "type": "string",
+          "description": "What the picture shows. Required: it is the content of the dialog."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "\"Enlarge picture\"",
+          "description": "The button's visible text."
+        },
+        {
+          "name": "panLabel",
+          "type": "string",
+          "default": "\"Picture\"",
+          "description": "Names the scrolling region."
+        },
+        {
+          "name": "closeLabel",
+          "type": "string",
+          "default": "\"Close\"",
+          "description": "Accessible name of the close button."
+        },
+        {
+          "name": "actions",
+          "type": "content",
+          "description": "The dialog's footer, for example a link to buy. React: actions prop, Vue: #actions slot, Svelte: actions snippet, Jinja: HTML."
+        }
+      ],
+      "states": [
+        "closed",
+        "open"
+      ],
+      "interaction": {
+        "default": "a small secondary Button",
+        "hover": "as Button; the close button as in Dialog",
+        "focus": "the shared focus ring, also around the scrolling region",
+        "active": "as Button",
+        "disabled": "n/a: without a picture leave the component out",
+        "loading": "n/a: the region is soft until the picture has loaded",
+        "error": "n/a: the browser shows the alt text",
+        "success": "n/a: nothing to confirm"
+      },
+      "a11y": [
+        "The button's name ends with the title, so several on one page can be told apart: \"Enlarge picture: Pricing calculator\".",
+        "The Dialog traps focus, closes with Escape and gives focus back to the button.",
+        "The scrolling region is a Tab stop with a name, so the arrow keys move the picture."
+      ],
+      "rules": [
+        {
+          "text": "A picture that needs its width to be readable scrolls inside its own region, never the page.",
+          "sources": [
+            "wcag-reflow"
+          ]
+        },
+        {
+          "text": "A region that scrolls can be reached and scrolled with the keyboard.",
+          "sources": [
+            "axe-scrollable-region-focusable"
+          ]
+        },
+        {
+          "text": "The large view is a modal dialog with a visible way to close it.",
+          "sources": [
+            "apg-dialog",
+            "nng-modal"
+          ]
+        },
+        {
+          "text": "Show the real thing: the large picture is of the file people get, not a drawing of it.",
+          "sources": []
+        }
+      ],
+      "relations": [
+        {
+          "type": "contains",
+          "target": "button",
+          "note": "Opens the picture."
+        },
+        {
+          "type": "contains",
+          "target": "dialog",
+          "note": "Shows it, with its close button and footer."
+        },
+        {
+          "type": "pairs-with",
+          "target": "card",
+          "note": "Among a card's actions."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Look inside a template",
+          "shows": "A small button that opens a large picture of a template, shown closed.",
+          "props": {
+            "id": "look-pricing",
+            "title": "Pricing calculator",
+            "src": "/photos/harbor.svg",
+            "alt": "The sheet with costs, fees and the suggested price",
+            "label": "Look inside"
+          },
+          "html": "<div class=\"jn-image-viewer\"><button aria-label=\"Look inside: Pricing calculator\" aria-haspopup=\"dialog\" type=\"button\" class=\"jn-button jn-button--secondary jn-button--small\"><span class=\"jn-button__label\">Look inside</span></button><dialog id=\"look-pricing\" class=\"jn-dialog jn-image-viewer__dialog\" aria-labelledby=\"look-pricing-title\"><div class=\"jn-dialog__bar\"><h2 class=\"jn-dialog__title\" id=\"look-pricing-title\">Pricing calculator</h2><button type=\"button\" class=\"jn-dialog__close\" aria-label=\"Close\"><span class=\"jn-glyph jn-glyph--close\" aria-hidden=\"true\"></span></button></div><div class=\"jn-dialog__body\"><div class=\"jn-image-viewer__pan\" role=\"region\" aria-label=\"Picture\" tabindex=\"0\"><img class=\"jn-image-viewer__image\" src=\"/photos/harbor.svg\" alt=\"The sheet with costs, fees and the suggested price\" loading=\"lazy\" decoding=\"async\"/></div></div></dialog></div>"
+        }
+      ],
+      "file": "registry/components/image-viewer.json",
+      "tokens": [
+        "space-3",
+        "radius-m",
+        "color-soft"
+      ]
+    },
+    {
       "id": "kbd",
       "kind": "component",
       "group": "Content and data",
@@ -13457,6 +13669,305 @@
       ]
     },
     {
+      "id": "scroll-row",
+      "kind": "component",
+      "group": "Content and data",
+      "name": "ScrollRow",
+      "status": "preview",
+      "state": "own",
+      "summary": "A titled row of cards that scrolls sideways and snaps, with two buttons and a count when not all of them fit.",
+      "whenToUse": "A few items of one group on a page with several groups, such as the products of a shop on a phone, where a grid of all of them would make the page very long.",
+      "whenNotToUse": "The only list on the page or more than about five items (a jn-card-grid with FilterBar or LoadMore), data people compare (Table), or things everyone must see: many people never scroll sideways.",
+      "css": [
+        "components/scroll-row.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-scroll-row",
+          "role": "The container."
+        },
+        {
+          "part": "jn-scroll-row__header",
+          "role": "The title and the controls in one row."
+        },
+        {
+          "part": "jn-scroll-row__title",
+          "role": "The heading (level, default 2); names the region."
+        },
+        {
+          "part": "jn-scroll-row__controls",
+          "role": "The count and the two buttons; hidden until the script finds that the items don't fit. Carries countText and countOneText as data-range and data-one."
+        },
+        {
+          "part": "jn-scroll-row__count",
+          "role": "Which items are in view, in words, once the row rests. role=status from the first press on, so loading the page announces nothing."
+        },
+        {
+          "part": "jn-scroll-row__step",
+          "role": "Previous and next (data-step -1 and 1), named after the row; aria-disabled at the ends, so they keep the focus."
+        },
+        {
+          "part": "jn-scroll-row__chevron",
+          "role": "The mark in a button, mirrored in right to left."
+        },
+        {
+          "part": "jn-scroll-row__track",
+          "role": "role=region, focusable, labelled by the title: it scrolls, the page does not."
+        },
+        {
+          "part": "jn-scroll-row__list",
+          "role": "<ul>; one <li> per item, up to 18rem wide and at most 85 % of the row, so the next one peeks in."
+        }
+      ],
+      "attributes": "jn-scroll-row",
+      "cssVars": [
+        {
+          "name": "scroll-row-ring",
+          "description": "Room for the focus rings the scrolling region would cut."
+        }
+      ],
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Required; the title id is derived from it."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "description": "The heading; names the region and the buttons."
+        },
+        {
+          "name": "items",
+          "type": "Card props[]",
+          "description": "Each item as the props of a Card; its title is one heading level below the row's."
+        },
+        {
+          "name": "level",
+          "type": "number",
+          "default": "2",
+          "description": "Heading level of the title."
+        },
+        {
+          "name": "prevLabel",
+          "type": "string",
+          "default": "\"Previous\"",
+          "description": "Before the title in the name of the first button."
+        },
+        {
+          "name": "nextLabel",
+          "type": "string",
+          "default": "\"Next\"",
+          "description": "Before the title in the name of the second button."
+        },
+        {
+          "name": "countText",
+          "type": "string",
+          "default": "\"{from} to {to} of {total}\"",
+          "description": "The count with {from}, {to} and {total}."
+        },
+        {
+          "name": "countOneText",
+          "type": "string",
+          "default": "\"{from} of {total}\"",
+          "description": "The count while one item is in view."
+        },
+        {
+          "name": "children / default slot",
+          "type": "<li> elements",
+          "description": "Instead of items: for cards with actions, or other content."
+        }
+      ],
+      "states": [
+        "everything fits: no controls",
+        "at the start",
+        "in between",
+        "at the end"
+      ],
+      "interaction": {
+        "default": "cards in a row, the next one cut off at the edge",
+        "hover": "a button on the soft surface (only with a pointer that hovers)",
+        "focus": "the shared focus ring on a button, a card or the scrolling region",
+        "active": "a button on the soft surface",
+        "disabled": "the button at an end is faded and stays focusable",
+        "loading": "n/a: use Skeleton cards while items load",
+        "error": "n/a: nothing can fail",
+        "success": "n/a: nothing to confirm"
+      },
+      "a11y": [
+        "A list in a named region: screen readers say how many items there are and read all of them, also those out of view.",
+        "The buttons move the row by what is in view, so nobody has to swipe or drag. With the region focused the arrow keys scroll it.",
+        "Tabbing to a card that is cut off at the edge brings all of it into view, so its focus ring is whole.",
+        "The count is a status from the first press on: it is said once after a move, not while the row is moving, and not when the page loads.",
+        "Under reduced motion the row jumps instead of gliding."
+      ],
+      "rules": [
+        {
+          "text": "The row never moves by itself.",
+          "sources": [
+            "nng-carousels",
+            "wcag-pause-stop-hide"
+          ]
+        },
+        {
+          "text": "The next item peeks in at the edge, so people see that there is more.",
+          "sources": [
+            "nng-carousels"
+          ]
+        },
+        {
+          "text": "Buttons do what a swipe does.",
+          "sources": []
+        },
+        {
+          "text": "The row snaps to the start of an item.",
+          "sources": [
+            "w3c-css-scroll-snap"
+          ]
+        },
+        {
+          "text": "The count is announced without taking the focus.",
+          "sources": [
+            "wcag-status-messages"
+          ]
+        },
+        {
+          "text": "Put what matters most first: later items are seen by fewer people.",
+          "sources": [
+            "nng-carousels"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "contains",
+          "target": "card",
+          "note": "items are the props of Cards."
+        },
+        {
+          "type": "implements",
+          "target": "carousel",
+          "note": "The static kind: no automatic movement."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Products of a shop",
+          "shows": "Four products with prices in a row that scrolls sideways, with two buttons and a count.",
+          "props": {
+            "id": "shop",
+            "title": "For your small shop",
+            "items": [
+              {
+                "id": "inventory",
+                "title": "Inventory and orders",
+                "href": "/products/inventory",
+                "image": {
+                  "src": "/photos/harbor.svg"
+                },
+                "price": "$12"
+              },
+              {
+                "id": "pricing",
+                "title": "Pricing calculator",
+                "href": "/products/pricing",
+                "image": {
+                  "src": "/photos/dunes.svg"
+                },
+                "price": "$9"
+              },
+              {
+                "id": "content",
+                "title": "Content planner",
+                "href": "/products/content",
+                "image": {
+                  "src": "/photos/forest.svg"
+                },
+                "price": "$9"
+              },
+              {
+                "id": "launch",
+                "title": "Launch checklist",
+                "href": "/products/launch",
+                "image": {
+                  "src": "/photos/city.svg"
+                },
+                "price": "$5"
+              }
+            ]
+          },
+          "html": "<div class=\"jn-scroll-row\"><div class=\"jn-scroll-row__header\"><h2 class=\"jn-scroll-row__title\" id=\"shop-title\">For your small shop</h2><div class=\"jn-scroll-row__controls\" data-range=\"{from} to {to} of {total}\" data-one=\"{from} of {total}\" hidden=\"\"><p class=\"jn-scroll-row__count\"></p><button type=\"button\" class=\"jn-scroll-row__step\" data-step=\"-1\" aria-label=\"Previous: For your small shop\"><span class=\"jn-scroll-row__chevron\" aria-hidden=\"true\"></span></button><button type=\"button\" class=\"jn-scroll-row__step\" data-step=\"1\" aria-label=\"Next: For your small shop\"><span class=\"jn-scroll-row__chevron\" aria-hidden=\"true\"></span></button></div></div><div class=\"jn-scroll-row__track\" role=\"region\" aria-labelledby=\"shop-title\" tabindex=\"0\"><ul class=\"jn-scroll-row__list\" role=\"list\"><li><article class=\"jn-card\" aria-labelledby=\"inventory-title\"><div class=\"jn-card__media\"><img class=\"jn-card__image\" src=\"/photos/harbor.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\"/></div><h3 class=\"jn-card__title\" id=\"inventory-title\"><a class=\"jn-card__link\" href=\"/products/inventory\">Inventory and orders</a></h3><p class=\"jn-card__price\"><strong class=\"jn-card__amount\">$12</strong></p></article></li><li><article class=\"jn-card\" aria-labelledby=\"pricing-title\"><div class=\"jn-card__media\"><img class=\"jn-card__image\" src=\"/photos/dunes.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\"/></div><h3 class=\"jn-card__title\" id=\"pricing-title\"><a class=\"jn-card__link\" href=\"/products/pricing\">Pricing calculator</a></h3><p class=\"jn-card__price\"><strong class=\"jn-card__amount\">$9</strong></p></article></li><li><article class=\"jn-card\" aria-labelledby=\"content-title\"><div class=\"jn-card__media\"><img class=\"jn-card__image\" src=\"/photos/forest.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\"/></div><h3 class=\"jn-card__title\" id=\"content-title\"><a class=\"jn-card__link\" href=\"/products/content\">Content planner</a></h3><p class=\"jn-card__price\"><strong class=\"jn-card__amount\">$9</strong></p></article></li><li><article class=\"jn-card\" aria-labelledby=\"launch-title\"><div class=\"jn-card__media\"><img class=\"jn-card__image\" src=\"/photos/city.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\"/></div><h3 class=\"jn-card__title\" id=\"launch-title\"><a class=\"jn-card__link\" href=\"/products/launch\">Launch checklist</a></h3><p class=\"jn-card__price\"><strong class=\"jn-card__amount\">$5</strong></p></article></li></ul></div></div>"
+        },
+        {
+          "name": "On a phone",
+          "shows": "The same row on a phone, where one product fits and the next one peeks in.",
+          "viewport": "phone",
+          "props": {
+            "id": "shop-phone",
+            "title": "For your small shop",
+            "items": [
+              {
+                "id": "inventory-phone",
+                "title": "Inventory and orders",
+                "href": "/products/inventory",
+                "image": {
+                  "src": "/photos/harbor.svg"
+                },
+                "price": "$12"
+              },
+              {
+                "id": "pricing-phone",
+                "title": "Pricing calculator",
+                "href": "/products/pricing",
+                "image": {
+                  "src": "/photos/dunes.svg"
+                },
+                "price": "$9"
+              },
+              {
+                "id": "content-phone",
+                "title": "Content planner",
+                "href": "/products/content",
+                "image": {
+                  "src": "/photos/forest.svg"
+                },
+                "price": "$9"
+              },
+              {
+                "id": "launch-phone",
+                "title": "Launch checklist",
+                "href": "/products/launch",
+                "image": {
+                  "src": "/photos/city.svg"
+                },
+                "price": "$5"
+              }
+            ]
+          },
+          "html": "<div class=\"jn-scroll-row\"><div class=\"jn-scroll-row__header\"><h2 class=\"jn-scroll-row__title\" id=\"shop-phone-title\">For your small shop</h2><div class=\"jn-scroll-row__controls\" data-range=\"{from} to {to} of {total}\" data-one=\"{from} of {total}\" hidden=\"\"><p class=\"jn-scroll-row__count\"></p><button type=\"button\" class=\"jn-scroll-row__step\" data-step=\"-1\" aria-label=\"Previous: For your small shop\"><span class=\"jn-scroll-row__chevron\" aria-hidden=\"true\"></span></button><button type=\"button\" class=\"jn-scroll-row__step\" data-step=\"1\" aria-label=\"Next: For your small shop\"><span class=\"jn-scroll-row__chevron\" aria-hidden=\"true\"></span></button></div></div><div class=\"jn-scroll-row__track\" role=\"region\" aria-labelledby=\"shop-phone-title\" tabindex=\"0\"><ul class=\"jn-scroll-row__list\" role=\"list\"><li><article class=\"jn-card\" aria-labelledby=\"inventory-phone-title\"><div class=\"jn-card__media\"><img class=\"jn-card__image\" src=\"/photos/harbor.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\"/></div><h3 class=\"jn-card__title\" id=\"inventory-phone-title\"><a class=\"jn-card__link\" href=\"/products/inventory\">Inventory and orders</a></h3><p class=\"jn-card__price\"><strong class=\"jn-card__amount\">$12</strong></p></article></li><li><article class=\"jn-card\" aria-labelledby=\"pricing-phone-title\"><div class=\"jn-card__media\"><img class=\"jn-card__image\" src=\"/photos/dunes.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\"/></div><h3 class=\"jn-card__title\" id=\"pricing-phone-title\"><a class=\"jn-card__link\" href=\"/products/pricing\">Pricing calculator</a></h3><p class=\"jn-card__price\"><strong class=\"jn-card__amount\">$9</strong></p></article></li><li><article class=\"jn-card\" aria-labelledby=\"content-phone-title\"><div class=\"jn-card__media\"><img class=\"jn-card__image\" src=\"/photos/forest.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\"/></div><h3 class=\"jn-card__title\" id=\"content-phone-title\"><a class=\"jn-card__link\" href=\"/products/content\">Content planner</a></h3><p class=\"jn-card__price\"><strong class=\"jn-card__amount\">$9</strong></p></article></li><li><article class=\"jn-card\" aria-labelledby=\"launch-phone-title\"><div class=\"jn-card__media\"><img class=\"jn-card__image\" src=\"/photos/city.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\"/></div><h3 class=\"jn-card__title\" id=\"launch-phone-title\"><a class=\"jn-card__link\" href=\"/products/launch\">Launch checklist</a></h3><p class=\"jn-card__price\"><strong class=\"jn-card__amount\">$5</strong></p></article></li></ul></div></div>"
+        }
+      ],
+      "file": "registry/components/scroll-row.json",
+      "tokens": [
+        "space-3",
+        "space-1",
+        "text-l",
+        "leading-heading",
+        "space-2",
+        "text-s",
+        "color-quiet",
+        "size-target",
+        "color-ink",
+        "radius-m",
+        "color-soft",
+        "opacity-disabled",
+        "size-line",
+        "focus-width",
+        "focus-offset",
+        "space-4"
+      ]
+    },
+    {
       "id": "segmented-control",
       "kind": "component",
       "group": "Choosing",
@@ -16124,7 +16635,7 @@
           "name": "Mode and theme",
           "shows": "Two button groups side by side, one for Light, Dark or System and one for the theme; a choice applies to the page at once.",
           "props": {},
-          "html": "<div class=\"jn-theme-switch\"><div class=\"jn-segmented\" role=\"group\" aria-label=\"Color mode\"><button type=\"button\" class=\"jn-segmented__option\" data-value=\"light\" aria-pressed=\"false\">Light</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"dark\" aria-pressed=\"false\">Dark</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"system\" aria-pressed=\"true\">System</button></div><div class=\"jn-segmented\" role=\"group\" aria-label=\"Theme\"><button type=\"button\" class=\"jn-segmented__option\" data-value=\"plain\" aria-pressed=\"true\">plain</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"blue\" aria-pressed=\"false\">blue</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"contrast\" aria-pressed=\"false\">contrast</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"csv\" aria-pressed=\"false\">csv</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"pencil\" aria-pressed=\"false\">pencil</button></div></div>"
+          "html": "<div class=\"jn-theme-switch\"><div class=\"jn-segmented\" role=\"group\" aria-label=\"Color mode\"><button type=\"button\" class=\"jn-segmented__option\" data-value=\"light\" aria-pressed=\"false\">Light</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"dark\" aria-pressed=\"false\">Dark</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"system\" aria-pressed=\"true\">System</button></div><div class=\"jn-segmented\" role=\"group\" aria-label=\"Theme\"><button type=\"button\" class=\"jn-segmented__option\" data-value=\"plain\" aria-pressed=\"true\">plain</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"blue\" aria-pressed=\"false\">blue</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"contrast\" aria-pressed=\"false\">contrast</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"csv\" aria-pressed=\"false\">csv</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"lunnoki\" aria-pressed=\"false\">lunnoki</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"pencil\" aria-pressed=\"false\">pencil</button></div></div>"
         },
         {
           "name": "One theme, mode only",
@@ -17846,7 +18357,7 @@
       "id": "carousel",
       "kind": "pattern",
       "name": "Carousel",
-      "summary": "Several items shown one after another in the same place. joinery offers no carousel: a static hero or a visible list does the job better. These rules are for when one is required anyway.",
+      "summary": "Several items shown one after another in the same place. A static hero or a visible list usually does the job better; for a group of cards on a phone there is ScrollRow, which follows these rules and never moves by itself.",
       "rules": [
         {
           "text": "First try a single static image or a static carousel; many people scroll past large images, and someone who sees only one slide gets a wrong picture of the whole.",
@@ -19009,6 +19520,10 @@
           "element": "long-lists",
           "label": "Infinite scroll",
           "choose": "People browse a flat feed without a goal, and nothing important stands below the list."
+        },
+        {
+          "element": "scroll-row",
+          "choose": "A few items of one group among several on the page, and nothing is lost when someone skips the rest."
         },
         {
           "element": "filter-bar",
@@ -21488,14 +22003,14 @@
       "from": "card",
       "to": "typography",
       "type": "uses-foundation",
-      "note": "text-s, weight-bold, text-m, leading-tight",
+      "note": "text-s, weight-bold, text-m, leading-tight, text-l",
       "declared": false
     },
     {
       "from": "typography",
       "to": "card",
       "type": "used-by",
-      "note": "text-s, weight-bold, text-m, leading-tight",
+      "note": "text-s, weight-bold, text-m, leading-tight, text-l",
       "declared": false
     },
     {
@@ -23977,6 +24492,104 @@
       "declared": false
     },
     {
+      "from": "image-viewer",
+      "to": "button",
+      "type": "contains",
+      "note": "Opens the picture.",
+      "declared": true
+    },
+    {
+      "from": "button",
+      "to": "image-viewer",
+      "type": "contained-in",
+      "note": "Opens the picture.",
+      "declared": false
+    },
+    {
+      "from": "image-viewer",
+      "to": "dialog",
+      "type": "contains",
+      "note": "Shows it, with its close button and footer.",
+      "declared": true
+    },
+    {
+      "from": "dialog",
+      "to": "image-viewer",
+      "type": "contained-in",
+      "note": "Shows it, with its close button and footer.",
+      "declared": false
+    },
+    {
+      "from": "image-viewer",
+      "to": "card",
+      "type": "pairs-with",
+      "note": "Among a card's actions.",
+      "declared": true
+    },
+    {
+      "from": "card",
+      "to": "image-viewer",
+      "type": "pairs-with",
+      "note": "Among a card's actions.",
+      "declared": false
+    },
+    {
+      "from": "image-viewer",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "image-viewer",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "image-viewer",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-soft",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "image-viewer",
+      "type": "used-by",
+      "note": "color-soft",
+      "declared": false
+    },
+    {
+      "from": "image-viewer",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-m",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "image-viewer",
+      "type": "used-by",
+      "note": "radius-m",
+      "declared": false
+    },
+    {
+      "from": "image-viewer",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-3",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "image-viewer",
+      "type": "used-by",
+      "note": "space-3",
+      "declared": false
+    },
+    {
       "from": "kbd",
       "to": "tooltip",
       "type": "pairs-with",
@@ -25850,6 +26463,132 @@
       "to": "rating",
       "type": "used-by",
       "note": "weight-bold, text-l, text-s",
+      "declared": false
+    },
+    {
+      "from": "scroll-row",
+      "to": "card",
+      "type": "contains",
+      "note": "items are the props of Cards.",
+      "declared": true
+    },
+    {
+      "from": "card",
+      "to": "scroll-row",
+      "type": "contained-in",
+      "note": "items are the props of Cards.",
+      "declared": false
+    },
+    {
+      "from": "scroll-row",
+      "to": "carousel",
+      "type": "implements",
+      "note": "The static kind: no automatic movement.",
+      "declared": true
+    },
+    {
+      "from": "carousel",
+      "to": "scroll-row",
+      "type": "implemented-by",
+      "note": "The static kind: no automatic movement.",
+      "declared": false
+    },
+    {
+      "from": "scroll-row",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "scroll-row",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "scroll-row",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-quiet, color-ink, color-soft",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "scroll-row",
+      "type": "used-by",
+      "note": "color-quiet, color-ink, color-soft",
+      "declared": false
+    },
+    {
+      "from": "scroll-row",
+      "to": "focus",
+      "type": "uses-foundation",
+      "note": "focus-width, focus-offset",
+      "declared": false
+    },
+    {
+      "from": "focus",
+      "to": "scroll-row",
+      "type": "used-by",
+      "note": "focus-width, focus-offset",
+      "declared": false
+    },
+    {
+      "from": "scroll-row",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-m",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "scroll-row",
+      "type": "used-by",
+      "note": "radius-m",
+      "declared": false
+    },
+    {
+      "from": "scroll-row",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-target, size-line",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "scroll-row",
+      "type": "used-by",
+      "note": "size-target, size-line",
+      "declared": false
+    },
+    {
+      "from": "scroll-row",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-3, space-1, space-2, space-4",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "scroll-row",
+      "type": "used-by",
+      "note": "space-3, space-1, space-2, space-4",
+      "declared": false
+    },
+    {
+      "from": "scroll-row",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "text-l, leading-heading, text-s",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "scroll-row",
+      "type": "used-by",
+      "note": "text-l, leading-heading, text-s",
       "declared": false
     },
     {
@@ -29270,6 +30009,20 @@
     },
     {
       "from": "choose-more-items",
+      "to": "scroll-row",
+      "type": "compares",
+      "note": "A few items of one group among several on the page, and nothing is lost when someone skips the rest.",
+      "declared": false
+    },
+    {
+      "from": "scroll-row",
+      "to": "choose-more-items",
+      "type": "compared-in",
+      "note": "A few items of one group among several on the page, and nothing is lost when someone skips the rest.",
+      "declared": false
+    },
+    {
+      "from": "choose-more-items",
       "to": "filter-bar",
       "type": "compares",
       "note": "The list is long because it is not narrowed yet: offer a filter before a way through hundreds of items.",
@@ -29600,6 +30353,10 @@
           "#ffffff",
           "#0b1222"
         ],
+        "lunnoki": [
+          "#ffffff",
+          "#000814"
+        ],
         "pencil": [
           "#ffffff",
           "#141518"
@@ -29627,6 +30384,10 @@
         "csv": [
           "#14213d",
           "#e5e5e5"
+        ],
+        "lunnoki": [
+          "#001d3d",
+          "#f0ebd8"
         ],
         "pencil": [
           "#24262b",
@@ -29656,6 +30417,10 @@
           "#5c5c5c",
           "#a8a8a8"
         ],
+        "lunnoki": [
+          "#3e5c76",
+          "#c3cddb"
+        ],
         "pencil": [
           "#5d6169",
           "#a9adb5"
@@ -29683,6 +30448,10 @@
         "csv": [
           "#e5e5e5",
           "#2c3650"
+        ],
+        "lunnoki": [
+          "#dbe1e8",
+          "#1c3557"
         ],
         "pencil": [
           "#e1e2e5",
@@ -29712,6 +30481,10 @@
           "#14213d1f",
           "#e5e5e51f"
         ],
+        "lunnoki": [
+          "#001d3d1f",
+          "#f0ebd81f"
+        ],
         "pencil": [
           "#24262b1f",
           "#ecedf01f"
@@ -29739,6 +30512,10 @@
         "csv": [
           "#f2f2f2",
           "#131b2e"
+        ],
+        "lunnoki": [
+          "#f1f4f7",
+          "#00132a"
         ],
         "pencil": [
           "#f5f5f6",
@@ -29768,6 +30545,10 @@
           "#ffffff",
           "#1b2439"
         ],
+        "lunnoki": [
+          "#ffffff",
+          "#00234a"
+        ],
         "pencil": [
           "#ffffff",
           "#2d2f34"
@@ -29795,6 +30576,10 @@
         "csv": [
           "#fca311",
           "#fca311"
+        ],
+        "lunnoki": [
+          "#ffc300",
+          "#ffc300"
         ],
         "pencil": [
           "#ffc9bd",
@@ -29824,6 +30609,10 @@
           "#14213d",
           "#000000"
         ],
+        "lunnoki": [
+          "#000814",
+          "#000814"
+        ],
         "pencil": [
           "#24262b",
           "#24262b"
@@ -29849,6 +30638,10 @@
           "#ffffff"
         ],
         "csv": [
+          "transparent",
+          "transparent"
+        ],
+        "lunnoki": [
           "transparent",
           "transparent"
         ],
@@ -29880,6 +30673,10 @@
           "#a65f00",
           "#fca311"
         ],
+        "lunnoki": [
+          "#003566",
+          "#ffc300"
+        ],
         "pencil": [
           "#4a5160",
           "#b9bfca"
@@ -29908,6 +30705,10 @@
           "#ffffff",
           "#000000"
         ],
+        "lunnoki": [
+          "#ffffff",
+          "#000814"
+        ],
         "pencil": [
           "#ffffff",
           "#141518"
@@ -29933,6 +30734,10 @@
           "#ff9c9c"
         ],
         "csv": [
+          "#b32322",
+          "#ff958d"
+        ],
+        "lunnoki": [
           "#b32322",
           "#ff958d"
         ],
@@ -29964,6 +30769,10 @@
           "#206b38",
           "#7cd591"
         ],
+        "lunnoki": [
+          "#206b38",
+          "#7cd591"
+        ],
         "pencil": [
           "#206b38",
           "#7cd591"
@@ -29989,6 +30798,10 @@
           "#bfcbff"
         ],
         "csv": [
+          "#444da4",
+          "#aab9ff"
+        ],
+        "lunnoki": [
           "#444da4",
           "#aab9ff"
         ],
@@ -30020,6 +30833,10 @@
           "#006a3a",
           "#81d39f"
         ],
+        "lunnoki": [
+          "#006a3a",
+          "#81d39f"
+        ],
         "pencil": [
           "#006a3a",
           "#81d39f"
@@ -30045,6 +30862,10 @@
           "#ffbd98"
         ],
         "csv": [
+          "#8b3f00",
+          "#f7a97c"
+        ],
+        "lunnoki": [
           "#8b3f00",
           "#f7a97c"
         ],
@@ -30437,6 +31258,11 @@
       "kind": "standard",
       "title": "WCAG 2.2, 2.4.7 Focus Visible",
       "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html"
+    },
+    "eu-price-indication": {
+      "kind": "standard",
+      "title": "Directive 98/6/EC on price indications, Article 6a: price reductions",
+      "url": "https://eur-lex.europa.eu/eli/dir/1998/6/2022-05-28/eng"
     },
     "wcag-dragging": {
       "kind": "standard",

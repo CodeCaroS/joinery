@@ -13,6 +13,7 @@ A list is longer than the screen. What decides is whether people look for someth
 | [Pagination](pagination.md) | People search, compare or come back to a place in the list. Pages have a number and an address. |
 | [LoadMore](load-more.md) | People read on, and decide themselves when more comes. |
 | Infinite scroll ([Long lists](long-lists.md)) | People browse a flat feed without a goal, and nothing important stands below the list. |
+| [ScrollRow](scroll-row.md) | A few items of one group among several on the page, and nothing is lost when someone skips the rest. |
 | [FilterBar](filter-bar.md) | The list is long because it is not narrowed yet: offer a filter before a way through hundreds of items. |
 
 ## Rules

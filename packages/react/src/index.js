@@ -77,3 +77,5 @@ export { TreeView } from "./TreeView.jsx";
 export { SplitPanels } from "./SplitPanels.jsx";
 export { ChatLog } from "./ChatLog.jsx";
 export { ChatComposer } from "./ChatComposer.jsx";
+export { ImageViewer } from "./ImageViewer.jsx";
+export { ScrollRow } from "./ScrollRow.jsx";

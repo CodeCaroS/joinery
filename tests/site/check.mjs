@@ -135,7 +135,8 @@ for (const width of [320, 390, 1280]) {
   const twice = await tab.evaluate(() => { const seen = new Set(); return [...document.querySelectorAll("[id]")].map(e => e.id).filter(id => seen.size === seen.add(id).size); });
   if (twice.length) say(`index.html: ids used twice: ${twice.slice(0, 5).join(", ")}`);
   await tab.click("h1"); // closedby="any" would close a pictured dialog
-  if (await tab.$$eval(".site-pic dialog", d => d.some(x => !x.open))) say("index.html: a pictured dialog closed");
+  // A dialog that is the picture stands open; one behind a button in the picture (ImageViewer) stays closed.
+  if (await tab.$$eval(".site-pic__stage > dialog", d => !d.length || d.some(x => !x.open))) say("index.html: a pictured dialog closed");
   if (await tab.$$eval("[data-search] > p", p => p.some(x => /\b(e\.g|i\.e)\.$/.test(x.textContent)))) say("index.html: a summary is cut inside an abbreviation");
   await tab.evaluate(() => scrollTo(0, 3000));
   if (await tab.$eval("#q", e => { const r = e.getBoundingClientRect(); return r.top < 0 || r.bottom > innerHeight; })) say("index.html: the search is out of reach after scrolling");

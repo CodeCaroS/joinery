@@ -40,6 +40,8 @@ joinery has already made the visual decisions. Your job is to pick the right com
 | Data compared across rows | **Table** | a grid of Cards |
 | A queue or a feed of items | **ListGroup** with **ListRow**, **ListSummary** above | a Table |
 | A collection with pictures | **Card** | |
+| One of several groups of cards on a phone | **ScrollRow** | a carousel that moves by itself |
+| A picture too detailed for its place | **ImageViewer** | a link to the image file |
 | Narrow a list | **FilterBar**, **FilterChips**, **ActiveFilters** | |
 | More items than fit | **Pagination** when people jump to or compare pages; **LoadMore** for feeds that change between loads | |
 | Nothing to show yet | **EmptyState**; **Skeleton** for the first load; **ProgressLine** while working | a spinner |
