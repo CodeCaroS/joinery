@@ -33,7 +33,9 @@ function expectedNames(id, exampleName) {
  * Puts the reader at the top of the page. Guidepup clicks the middle of the page and then presses Tab. Where
  * nothing focusable follows (a page without a control, or the click already landed in its only field), Tab
  * leaves the page for the browser's address bar, and NVDA read only that: "expanded, list" and silence (#154).
- * A stop at the end of the page catches the Tab; it is gone before the reader starts to read.
+ * A stop at the end of the page catches the Tab. A shield over the page catches the click: in the Combobox it
+ * landed in the field and opened the list, and NVDA stayed in focus mode without a word. Both are gone before
+ * the reader starts to read.
  */
 async function toWebContent(page, screenReader) {
   await page.evaluate(() => {
@@ -41,11 +43,14 @@ async function toWebContent(page, screenReader) {
     stop.tabIndex = 0;
     stop.dataset.stop = "";
     stop.textContent = "End of the page";
-    document.body.append(stop);
+    const shield = document.createElement("div");
+    shield.dataset.stop = "";
+    Object.assign(shield.style, { position: "fixed", inset: "0", zIndex: "9" });
+    document.body.append(shield, stop);
   });
   await page.bringToFront();
   await screenReader.navigateToWebContent();
-  await page.evaluate(() => document.querySelector("[data-stop]")?.remove());
+  await page.evaluate(() => document.querySelectorAll("[data-stop]").forEach(el => el.remove()));
 }
 
 mkdirSync(new URL("screen-reader-logs/", root), { recursive: true });
