@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.50.0
+
+Deprecated parts removed, twelve accessibility findings fixed, a compact TreeView, and the components page filters by group (closes #216, #217, #218, #219).
+
+Breaking, and how to move:
+
+- YearHeatmap is gone (deprecated since 0.48.0), in React, Vue, Svelte and Jinja, with its registry entry and docs page. Use `<Heatmap preset="year" current={today}>` (Jinja: `Heatmap(label, preset="year", current=today, year=...)`); it draws the same grid.
+- Jinja: the old snake_case prop names are gone. RangeSlider takes only `lowLabel`, `highLabel` and `toText` (no `low_label`, `high_label`, `to_text`), Stepper only `countText` and `doneLabel` (no `count_text`, `done_label`). An old name is now passed through as an HTML attribute and no longer changes the words. The `jn_renamed` and `jn_without` globals are removed with them.
+- Heatmap: cells are buttons only with the new `selectable` prop. If you use `onSelect` (`@select`, `onselect`, `joinery:select`), add `selectable`, or clicks no longer report. Without it each cell is a focusable image with the same name, so nobody meets hundreds of buttons that do nothing; the arrow keys work either way.
+- HoldButton: a press that was not held to the end no longer does nothing. The label turns into "Confirm: Delete all" (`confirmLabel`) and a second press confirms, because a screen reader, voice or switch control only sends a plain click. Both steps are announced (`confirmedLabel`). Escape or leaving the button takes it back. The default `hint` is now "Press and hold to confirm, or press twice."; `data-state` can be `asking`, and your own `createHold` wiring needs `press()`, `keyUp()` and `leave()`. Tests that find the button by its name need the new hint.
+- UndoToast: while it is open, Ctrl+Z (Command+Z on Apple) undoes from anywhere outside a text field. If your app has its own undo on that key, handle it first and call `preventDefault()`. The message carries hidden words about it (`undoHint`).
+- RadioGroup: the fieldset has `role="radiogroup"`; tests that look for a `group` look for a `radiogroup`.
+- FileUpload: the status line names each failed file and why ("1 failed: clip.mov (File too large)").
+
+- UndoToast, Toast, ToastStack: `duration={0}` means no time limit; the toast stays, with a Dismiss button (`dismissLabel`) that reports `expire`.
+- Drawer and BottomSheet: the sticky bar no longer covers what gets focus in a long list.
+- Calendar: the chosen day's button says it is chosen (`aria-pressed`), not only its grid cell.
+- RadioGroup: an error marks the group `aria-invalid` and describes each radio. FileUpload: Retry is described by its file's error.
+- Skeleton: `label` ("Loading videos") gives screen readers something to read; for an announcement keep a StatusMessage in the page. ChatComposer: a hidden description says how it sends, for keyboard or touch (`hint`, `touchHint`). Pagination: a gap says "more pages" (`texts.gap`).
+- TreeView: `density="compact"` (class `jn-tree--compact`) for long trees in side panels: smaller text, a narrower indent and rows at the 24px minimum target instead of 44px.
+- Docs: the components page has a row of group chips (Forms, Charts, Layout and so on). Pick one or more to see only those groups; the choice is kept in the URL as `?group=`. The count is announced once typing pauses.
+
 ## 0.49.1
 
 - Calendar: the chosen day, hover and pressed surfaces are drawn inside the cell like today's ring (36px circles in the 44px target), so a chosen day beside today no longer touches it (closes #214). If your CSS set `background` on `.jn-calendar__day`, set `background-color` instead, or the circle fills the whole cell again.

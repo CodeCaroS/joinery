@@ -25,6 +25,10 @@
     {
       "part": "jn-toast__message",
       "role": "The confirmation text."
+    },
+    {
+      "part": "jn-toast__dismiss",
+      "role": "Button that closes the toast, only with duration 0."
     }
   ],
   "attributes": "jn-toasts",
@@ -45,13 +49,19 @@
       "name": "duration",
       "type": "number",
       "default": "4000",
-      "description": "Milliseconds each toast stays once shown, paused while the pointer or focus is on it."
+      "description": "Milliseconds each toast stays once shown, paused while the pointer or focus is on it. 0 means no time limit: it stays until Dismiss is pressed."
+    },
+    {
+      "name": "dismissLabel",
+      "type": "string",
+      "default": "\"Dismiss\"",
+      "description": "The closing button with duration 0."
     }
   ],
   "events": [
     {
       "name": "expire",
-      "description": "A toast's time is up; carries its id. Take it out of toasts. React: onExpire, Vue: expire, Svelte: onexpire, vanilla: joinery:expire (enhance.js removes it itself). In the frameworks the toast stays until the app takes it out of toasts."
+      "description": "A toast's time is up or Dismiss was pressed; carries its id. Take it out of toasts. React: onExpire, Vue: expire, Svelte: onexpire, vanilla: joinery:expire (enhance.js removes it itself). In the frameworks the toast stays until the app takes it out of toasts."
     }
   ],
   "states": [],
@@ -69,7 +79,8 @@
     "One live region for all toasts, with aria-atomic=false and aria-relevant=additions: each toast is announced once, when it appears, and the others are not read again.",
     "Each countdown stops while the pointer rests on its toast, while focus is in it and while the page is hidden.",
     "Waiting toasts are hidden, so they are not read before they show.",
-    "Toasts already in the page when it loads are not announced, since live regions only speak changes: add them after load."
+    "Toasts already in the page when it loads are not announced, since live regions only speak changes: add them after load.",
+    "For people who need longer, a setting can pass duration 0: nothing goes by itself and each toast has a Dismiss button."
   ],
   "rules": [
     {

@@ -21,11 +21,11 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ### Card loading
 
 ```json
-{"props":{"lines":2,"media":true}}
+{"props":{"lines":2,"media":true,"label":"Loading videos"}}
 ```
 
 ```html
-<div class="jn-skeleton" aria-hidden="true"><span class="jn-skeleton__media"></span><span class="jn-skeleton__line"></span><span class="jn-skeleton__line"></span></div>
+<div class="jn-skeleton" role="status"><span class="jn-sr">Loading videos</span><span class="jn-skeleton__media"></span><span class="jn-skeleton__line"></span><span class="jn-skeleton__line"></span></div>
 ```
 
 ## Import
@@ -46,6 +46,7 @@ Source files: [react](../../packages/react/src/Skeleton.jsx), [vue](../../packag
 |---|---|---|---|
 | lines | `number` | `3` | Number of text lines. |
 | media | `boolean` | `false` | A block for an image above the lines. |
+| label | `string` |  | Hidden words for whoever reaches the skeleton with a screen reader ("Loading videos"). They are a status, but a status that appears together with its text is often not announced: for that, keep a StatusMessage outside the loading region and set its text. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-skeleton`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
@@ -59,7 +60,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 ## Accessibility
 
-- Hidden from screen readers; the loading region says aria-busy=true and the content arrives as itself.
+- Without label hidden from screen readers; the loading region says aria-busy=true and the content arrives as itself. With label the words are there to read. To announce that something loads, use a StatusMessage that is always in the page, outside the aria-busy region.
 - A slow pulse of the blocks' lightness, two rounds of about 3 seconds in all, then still (WCAG 2.2.2 needs no pause button below 5 seconds); none at all under reduced motion.
 
 What a screen reader announces for each example: [screen-reader/skeleton.md](../screen-reader/skeleton.md).
@@ -86,6 +87,13 @@ Feature: Skeleton
       """
     Then the skeleton is hidden from screen readers
     And the skeleton has 2 lines and an image block
+
+  Scenario: With a label there are words to read
+    Given the Skeleton with:
+      """
+      { "props": { "lines": 2, "label": "Loading videos" } }
+      """
+    Then the text "Loading videos" is shown
 ```
 
 ## Relations

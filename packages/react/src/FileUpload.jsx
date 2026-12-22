@@ -39,10 +39,10 @@ export function FileUpload({ label, hint, accept, multiple = true, files = [], t
               <StatusTag state={TAG[file.state] ?? "neutral"}>{t[file.state] ?? file.state}</StatusTag>
               <span className="jn-upload__meta">{[formatBytes(file.size), file.detail].filter(Boolean).join(" · ")}</span>
               {file.state === "uploading" && <ProgressLine label={file.name} value={file.progress} />}
-              {file.state === "failed" && file.error && <p className="jn-upload__error">{file.error}</p>}
+              {file.state === "failed" && file.error && <p className="jn-upload__error" id={`jn-upload-error-${file.id}`}>{file.error}</p>}
               {(file.state === "failed" || removable) && (
                 <div className="jn-upload__actions">
-                  {file.state === "failed" && <Button variant="quiet" aria-label={`${t.retry} ${file.name}`} onClick={() => onRetry?.(file.id)}>{t.retry}</Button>}
+                  {file.state === "failed" && <Button variant="quiet" aria-label={`${t.retry} ${file.name}`} aria-describedby={file.error ? `jn-upload-error-${file.id}` : undefined} onClick={() => onRetry?.(file.id)}>{t.retry}</Button>}
                   {removable && <Button variant="quiet" aria-label={`${t.remove} ${file.name}`} onClick={() => onRemove?.(file.id)}>{t.remove}</Button>}
                 </div>
               )}

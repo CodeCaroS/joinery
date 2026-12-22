@@ -22,6 +22,14 @@
       "role": "<textarea> with a visually hidden label; grows with its text up to six lines where field-sizing: content is supported (Chrome, Safari), elsewhere it scrolls."
     },
     {
+      "part": "jn-composer__keys",
+      "role": "In the hidden hint that describes the field: how it sends with a keyboard."
+    },
+    {
+      "part": "jn-composer__touch",
+      "role": "The same for touch screens. CSS keeps the one that fits the pointer."
+    },
+    {
       "part": "jn-composer__send",
       "role": "The send button: a primary Button (jn-button jn-button--primary)."
     },
@@ -57,6 +65,18 @@
       "type": "string",
       "default": "\"message\"",
       "description": "The field's name, for a form sent without script."
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "default": "\"Enter sends, Shift+Enter adds a line\"",
+      "description": "Hidden description of the field with a keyboard."
+    },
+    {
+      "name": "touchHint",
+      "type": "string",
+      "default": "\"Enter adds a line, the button sends\"",
+      "description": "The same on touch screens."
     }
   ],
   "events": [
@@ -81,7 +101,7 @@
   },
   "a11y": [
     "The field has a label, read by screen readers; it is visually hidden, as the conversation and the Send button show what the field is for.",
-    "With a keyboard, Enter sends and Shift+Enter adds a line; on touch screens, whose keyboards have no Shift, Enter adds a line and the Send button sends.",
+    "With a keyboard, Enter sends and Shift+Enter adds a line; on touch screens, whose keyboards have no Shift, Enter adds a line and the Send button sends. A hidden description says which one applies.",
     "Nothing is sent while an input method is composing (Japanese, Chinese, Korean).",
     "After sending, the focus stays in the field, so the next message can follow at once.",
     "The field never goes below 16 px text, so iOS does not zoom in."
@@ -122,7 +142,7 @@
         "id": "message-ana",
         "label": "Message to Ana"
       },
-      "html": "<form class=\"jn-composer\" method=\"post\"><label class=\"jn-sr\" for=\"message-ana\">Message to Ana</label><textarea class=\"jn-composer__input\" id=\"message-ana\" name=\"message\" rows=\"1\"></textarea><button type=\"submit\" class=\"jn-button jn-button--primary jn-composer__send\"><span class=\"jn-button__label\">Send</span></button></form>"
+      "html": "<form class=\"jn-composer\" method=\"post\"><label class=\"jn-sr\" for=\"message-ana\">Message to Ana</label><span class=\"jn-sr\" id=\"message-ana-hint\"><span class=\"jn-composer__keys\">Enter sends, Shift+Enter adds a line</span><span class=\"jn-composer__touch\">Enter adds a line, the button sends</span></span><textarea class=\"jn-composer__input\" id=\"message-ana\" name=\"message\" rows=\"1\" aria-describedby=\"message-ana-hint\"></textarea><button type=\"submit\" class=\"jn-button jn-button--primary jn-composer__send\"><span class=\"jn-button__label\">Send</span></button></form>"
     }
   ]
 }

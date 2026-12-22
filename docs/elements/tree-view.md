@@ -28,6 +28,16 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 <ul class="jn-tree" role="tree" aria-label="Folders"><li class="jn-tree__item" role="treeitem" id="folders-inbox" data-value="inbox" aria-labelledby="folders-inbox-label" aria-selected="false" tabindex="-1"><span class="jn-tree__label" id="folders-inbox-label">Inbox</span></li><li class="jn-tree__item" role="treeitem" id="folders-projects" data-value="projects" aria-labelledby="folders-projects-label" aria-expanded="true" aria-selected="false" tabindex="-1"><span class="jn-tree__label" id="folders-projects-label">Projects</span><ul class="jn-tree__group" role="group"><li class="jn-tree__item" role="treeitem" id="folders-notes" data-value="notes" aria-labelledby="folders-notes-label" aria-selected="true" tabindex="0"><span class="jn-tree__label" id="folders-notes-label">Notes</span></li><li class="jn-tree__item" role="treeitem" id="folders-designs" data-value="designs" aria-labelledby="folders-designs-label" aria-expanded="false" aria-selected="false" tabindex="-1"><span class="jn-tree__label" id="folders-designs-label">Designs</span><ul class="jn-tree__group" role="group" hidden=""><li class="jn-tree__item" role="treeitem" id="folders-logos" data-value="logos" aria-labelledby="folders-logos-label" aria-selected="false" tabindex="-1"><span class="jn-tree__label" id="folders-logos-label">Logos</span></li><li class="jn-tree__item" role="treeitem" id="folders-icons" data-value="icons" aria-labelledby="folders-icons-label" aria-selected="false" tabindex="-1"><span class="jn-tree__label" id="folders-icons-label">Icons</span></li></ul></li></ul></li><li class="jn-tree__item" role="treeitem" id="folders-archive" data-value="archive" aria-labelledby="folders-archive-label" aria-expanded="false" aria-selected="false" tabindex="-1"><span class="jn-tree__label" id="folders-archive-label">Archive</span><ul class="jn-tree__group" role="group" hidden=""><li class="jn-tree__item" role="treeitem" id="folders-archive-2025" data-value="archive-2025" aria-labelledby="folders-archive-2025-label" aria-selected="false" tabindex="-1"><span class="jn-tree__label" id="folders-archive-2025-label">2025</span></li></ul></li></ul>
 ```
 
+### Compact
+
+```json
+{"props":{"id":"folders-compact","label":"Folders","value":"notes","items":[{"value":"inbox","label":"Inbox"},{"value":"projects","label":"Projects","expanded":true,"children":[{"value":"notes","label":"Notes"},{"value":"designs","label":"Designs","children":[{"value":"logos","label":"Logos"},{"value":"icons","label":"Icons"}]}]},{"value":"archive","label":"Archive","children":[{"value":"archive-2025","label":"2025"}]}],"density":"compact"}}
+```
+
+```html
+<ul class="jn-tree jn-tree--compact" role="tree" aria-label="Folders"><li class="jn-tree__item" role="treeitem" id="folders-compact-inbox" data-value="inbox" aria-labelledby="folders-compact-inbox-label" aria-selected="false" tabindex="-1"><span class="jn-tree__label" id="folders-compact-inbox-label">Inbox</span></li><li class="jn-tree__item" role="treeitem" id="folders-compact-projects" data-value="projects" aria-labelledby="folders-compact-projects-label" aria-expanded="true" aria-selected="false" tabindex="-1"><span class="jn-tree__label" id="folders-compact-projects-label">Projects</span><ul class="jn-tree__group" role="group"><li class="jn-tree__item" role="treeitem" id="folders-compact-notes" data-value="notes" aria-labelledby="folders-compact-notes-label" aria-selected="true" tabindex="0"><span class="jn-tree__label" id="folders-compact-notes-label">Notes</span></li><li class="jn-tree__item" role="treeitem" id="folders-compact-designs" data-value="designs" aria-labelledby="folders-compact-designs-label" aria-expanded="false" aria-selected="false" tabindex="-1"><span class="jn-tree__label" id="folders-compact-designs-label">Designs</span><ul class="jn-tree__group" role="group" hidden=""><li class="jn-tree__item" role="treeitem" id="folders-compact-logos" data-value="logos" aria-labelledby="folders-compact-logos-label" aria-selected="false" tabindex="-1"><span class="jn-tree__label" id="folders-compact-logos-label">Logos</span></li><li class="jn-tree__item" role="treeitem" id="folders-compact-icons" data-value="icons" aria-labelledby="folders-compact-icons-label" aria-selected="false" tabindex="-1"><span class="jn-tree__label" id="folders-compact-icons-label">Icons</span></li></ul></li></ul></li><li class="jn-tree__item" role="treeitem" id="folders-compact-archive" data-value="archive" aria-labelledby="folders-compact-archive-label" aria-expanded="false" aria-selected="false" tabindex="-1"><span class="jn-tree__label" id="folders-compact-archive-label">Archive</span><ul class="jn-tree__group" role="group" hidden=""><li class="jn-tree__item" role="treeitem" id="folders-compact-archive-2025" data-value="archive-2025" aria-labelledby="folders-compact-archive-2025-label" aria-selected="false" tabindex="-1"><span class="jn-tree__label" id="folders-compact-archive-2025-label">2025</span></li></ul></li></ul>
+```
+
 ## Import
 
 | Framework | Import |
@@ -48,6 +58,7 @@ Source files: [react](../../packages/react/src/TreeView.jsx), [vue](../../packag
 | label | `string` |  | Names the tree, e.g. "Folders". |
 | items | `{ value, label, children?, expanded? }[]` |  | The items; values become part of ids, so keep them id-safe. expanded starts an item open. |
 | value | `string` |  | The selected item. React: value + onChange, Vue: v-model, Svelte: bind:value. |
+| density | `"default" | "compact"` | `"default"` | compact: rows at the minimum target of 24px instead of 44px, a smaller step per level and smaller text, for file trees and sidebars with many items. The keys and signals stay the same. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-tree`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
@@ -91,6 +102,7 @@ What a screen reader announces for each example: [screen-reader/tree-view.md](..
 - A tree is one Tab stop; the arrow keys move, open and close, Enter or Space selects. ([apg-treeview](#source-apg-treeview))
 - Items with children say whether they are open (aria-expanded); the selected item carries aria-selected. ([apg-treeview](#source-apg-treeview), [wcag-name-role-value](#source-wcag-name-role-value))
 - State is not shown by color alone. ([wcag-use-of-color](#source-wcag-use-of-color))
+- Compact rows are 24px high, the minimum target size: use them where many items must fit and the pointer is precise or the list is scanned more than tapped (a file tree, a desktop sidebar). On a phone menu people tap through, keep the default 44px. ([wcag-target-size](#source-wcag-target-size))
 
 ## Behavior
 
@@ -173,6 +185,18 @@ Feature: TreeView
     Then the treeitem "Projects" is focused
     When I press ArrowRight
     Then the treeitem "Projects" has "aria-expanded" set to "false"
+
+  Scenario: Compact changes the look, not the keys
+    Given the TreeView with:
+      """
+      { "props": { "id": "files", "label": "Files", "density": "compact", "value": "src", "items": [ { "value": "src", "label": "src", "children": [ { "value": "index", "label": "index.js" } ] }, { "value": "docs", "label": "docs" } ] } }
+      """
+    When I focus the treeitem "src"
+    And I press ArrowRight
+    And I press ArrowRight
+    Then the treeitem "index.js" is focused
+    When I press Enter
+    Then "change" is reported with "index"
 ```
 
 ## Relations
@@ -182,15 +206,16 @@ Feature: TreeView
 - uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-soft`, `--jn-color-accent`
 - uses foundation [Focus](focus.md) via `--jn-focus-width`
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`
-- uses foundation [Radius](radius.md) via `--jn-radius-m`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-mark`, `--jn-size-border`
-- uses foundation [Space](space.md) via `--jn-space-4`, `--jn-space-2`
+- uses foundation [Radius](radius.md) via `--jn-radius-m`, `--jn-radius-s`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-mark`, `--jn-size-border`, `--jn-size-target-min`
+- uses foundation [Space](space.md) via `--jn-space-4`, `--jn-space-2`, `--jn-space-3`, `--jn-space-1`
+- uses foundation [Typography](typography.md) via `--jn-text-s`
 
 ## Anatomy
 
 | Part | Role |
 |---|---|
-| `.jn-tree` | <ul role=tree> named by label; one Tab stop (roving tabindex). |
+| `.jn-tree` | <ul role=tree> named by label; one Tab stop (roving tabindex). Modifier jn-tree--compact (density="compact"): 24px rows, smaller indent and text. |
 | `.jn-tree__item` | <li role=treeitem> with aria-selected, aria-expanded on items with children, named by its label. |
 | `.jn-tree__label` | The item's own row: 44 px high, with a chevron on items with children. |
 | `.jn-tree__group` | <ul role=group>: the children, hidden while the item is closed. |
@@ -211,9 +236,15 @@ Feature: TreeView
 | `--jn-motion-fast` | `120ms` |
 | `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
 | `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
+| `--jn-text-s` | `0.875rem` |
+| `--jn-space-3` | `16px` |
+| `--jn-size-target-min` | `24px` |
+| `--jn-space-1` | `4px` |
+| `--jn-radius-s` | `3px` |
 
 ## Sources
 
 - <a id="source-apg-treeview"></a>**apg-treeview** (standard): [WAI-ARIA Authoring Practices: Tree View pattern](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/)
 - <a id="source-wcag-name-role-value"></a>**wcag-name-role-value** (standard): [WCAG 2.2, 4.1.2 Name, Role, Value](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html)
 - <a id="source-wcag-use-of-color"></a>**wcag-use-of-color** (standard): [WCAG 2.2 SC 1.4.1 Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)
+- <a id="source-wcag-target-size"></a>**wcag-target-size** (standard): [WCAG 2.2 SC 2.5.8 Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)

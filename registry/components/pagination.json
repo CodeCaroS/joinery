@@ -59,7 +59,7 @@
     {
       "name": "texts",
       "type": "object",
-      "description": "label, previous, next, page (\"Page {page}\")."
+      "description": "label, previous, next, page (\"Page {page}\"), gap (\"more pages\", the hidden words for a … between pages)."
     }
   ],
   "events": [
@@ -128,7 +128,7 @@
         "count": 10,
         "href": "?page={page}"
       },
-      "html": "<nav class=\"jn-pagination\" aria-label=\"Pages\"><ul class=\"jn-pagination__list\"><li><a class=\"jn-pagination__link\" rel=\"prev\" href=\"?page=4\">Previous</a></li><li><a class=\"jn-pagination__link\" aria-label=\"Page 1\" href=\"?page=1\">1</a></li><li><span class=\"jn-pagination__gap\" aria-hidden=\"true\">…</span></li><li><a class=\"jn-pagination__link\" aria-label=\"Page 4\" href=\"?page=4\">4</a></li><li><a class=\"jn-pagination__link\" aria-label=\"Page 5\" aria-current=\"page\" href=\"?page=5\">5</a></li><li><a class=\"jn-pagination__link\" aria-label=\"Page 6\" href=\"?page=6\">6</a></li><li><span class=\"jn-pagination__gap\" aria-hidden=\"true\">…</span></li><li><a class=\"jn-pagination__link\" aria-label=\"Page 10\" href=\"?page=10\">10</a></li><li><a class=\"jn-pagination__link\" rel=\"next\" href=\"?page=6\">Next</a></li></ul></nav>"
+      "html": "<nav class=\"jn-pagination\" aria-label=\"Pages\"><ul class=\"jn-pagination__list\"><li><a class=\"jn-pagination__link\" rel=\"prev\" href=\"?page=4\">Previous</a></li><li><a class=\"jn-pagination__link\" aria-label=\"Page 1\" href=\"?page=1\">1</a></li><li><span class=\"jn-pagination__gap\"><span aria-hidden=\"true\">…</span><span class=\"jn-sr\">more pages</span></span></li><li><a class=\"jn-pagination__link\" aria-label=\"Page 4\" href=\"?page=4\">4</a></li><li><a class=\"jn-pagination__link\" aria-label=\"Page 5\" aria-current=\"page\" href=\"?page=5\">5</a></li><li><a class=\"jn-pagination__link\" aria-label=\"Page 6\" href=\"?page=6\">6</a></li><li><span class=\"jn-pagination__gap\"><span aria-hidden=\"true\">…</span><span class=\"jn-sr\">more pages</span></span></li><li><a class=\"jn-pagination__link\" aria-label=\"Page 10\" href=\"?page=10\">10</a></li><li><a class=\"jn-pagination__link\" rel=\"next\" href=\"?page=6\">Next</a></li></ul></nav>"
     },
     {
       "name": "First of 3, as buttons",

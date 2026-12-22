@@ -4,7 +4,7 @@
 import { computed } from "vue";
 import { pageWindow, fill } from "@codecaros/joinery-core/behaviors/pages.js";
 import { safeHref } from "@codecaros/joinery-core/behaviors/url.js";
-const TEXTS = { label: "Pages", previous: "Previous", next: "Next", page: "Page {page}" };
+const TEXTS = { label: "Pages", previous: "Previous", next: "Next", page: "Page {page}", gap: "more pages" };
 const props = defineProps({ page: { type: Number, default: 1 }, count: { type: Number, default: 1 }, href: String,
   around: { type: Number, default: 1 }, texts: Object });
 const emit = defineEmits(["change"]);
@@ -23,7 +23,7 @@ const url = n => safeHref(fill(props.href, { page: n }));
         <button v-else class="jn-pagination__link" type="button" :data-page="page - 1" @click="emit('change', page - 1)">{{ t.previous }}</button>
       </li>
       <li v-for="item in items" :key="item.key">
-        <span v-if="item.gap" class="jn-pagination__gap" aria-hidden="true">…</span>
+        <span v-if="item.gap" class="jn-pagination__gap"><span aria-hidden="true">…</span><span class="jn-sr">{{ t.gap }}</span></span>
         <a v-else-if="href" class="jn-pagination__link" :href="url(item.n)" :aria-label="fill(t.page, { page: item.n })"
           :aria-current="item.n === page ? 'page' : undefined">{{ item.n }}</a>
         <button v-else class="jn-pagination__link" type="button" :data-page="item.n" :aria-label="fill(t.page, { page: item.n })"

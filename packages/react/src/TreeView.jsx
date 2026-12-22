@@ -10,7 +10,7 @@ import { cx } from "./cx.js";
  * the arrow keys move, open and close; a click selects an item and opens or closes it.
  * Nested lists of links are enough for site navigation; a tree is for choosing inside an app.
  */
-export function TreeView({ id, label, items, value, onChange, onToggle, className, ...rest }) {
+export function TreeView({ id, label, items, value, density = "default", onChange, onToggle, className, ...rest }) {
   const [expanded, setExpanded] = useState(() => initialExpanded(items));
   const [own, setOwn] = useState(value);
   const [focused, setFocused] = useState();
@@ -45,5 +45,5 @@ export function TreeView({ id, label, items, value, onChange, onToggle, classNam
       </li>
     );
   };
-  return <ul {...rest} className={cx("jn-tree", className)} role="tree" aria-label={label} onKeyDown={onKeyDown}>{items.map(node)}</ul>;
+  return <ul {...rest} className={cx("jn-tree", density !== "default" && `jn-tree--${density}`, className)} role="tree" aria-label={label} onKeyDown={onKeyDown}>{items.map(node)}</ul>;
 }

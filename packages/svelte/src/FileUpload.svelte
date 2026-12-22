@@ -40,10 +40,10 @@
           <StatusTag state={TAG[file.state] ?? "neutral"}>{t[file.state] ?? file.state}</StatusTag>
           <span class="jn-upload__meta">{meta(file)}</span>
           {#if file.state === "uploading"}<ProgressLine label={file.name} value={file.progress} />{/if}
-          {#if file.state === "failed" && file.error}<p class="jn-upload__error">{file.error}</p>{/if}
+          {#if file.state === "failed" && file.error}<p class="jn-upload__error" id="jn-upload-error-{file.id}">{file.error}</p>{/if}
           {#if file.state === "failed" || removable}
             <div class="jn-upload__actions">
-              {#if file.state === "failed"}<Button variant="quiet" aria-label="{t.retry} {file.name}" onclick={() => onretry?.(file.id)}>{t.retry}</Button>{/if}
+              {#if file.state === "failed"}<Button variant="quiet" aria-label="{t.retry} {file.name}" aria-describedby={file.error ? `jn-upload-error-${file.id}` : undefined} onclick={() => onretry?.(file.id)}>{t.retry}</Button>{/if}
               {#if removable}<Button variant="quiet" aria-label="{t.remove} {file.name}" onclick={() => onremove?.(file.id)}>{t.remove}</Button>{/if}
             </div>
           {/if}

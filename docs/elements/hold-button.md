@@ -25,7 +25,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<button type="button" class="jn-button jn-button--danger jn-hold" data-state="idle" data-duration="1500"><span class="jn-hold__fill" aria-hidden="true"></span><span class="jn-button__label">Delete all</span><span class="jn-sr">Press and hold to confirm.</span></button>
+<button type="button" class="jn-button jn-button--danger jn-hold" data-state="idle" data-duration="1500"><span class="jn-hold__fill" aria-hidden="true"></span><span class="jn-button__label"><span class="jn-hold__ask">Confirm: </span>Delete all</span><span class="jn-sr">Press and hold to confirm, or press twice.</span></button>
 ```
 
 ## Import
@@ -45,14 +45,16 @@ Source files: [react](../../packages/react/src/HoldButton.jsx), [vue](../../pack
 | Name | Type | Default | Description |
 |---|---|---|---|
 | duration | `number (ms)` | `1200` | How long to hold. |
-| hint | `string` | `"Press and hold to confirm."` | Instruction read by screen readers. |
+| hint | `string` | `"Press and hold to confirm, or press twice."` | Instruction read by screen readers. |
+| confirmLabel | `string` | `"Confirm:"` | Comes before the action after a press that was not held: "Confirm: Delete all". |
+| confirmedLabel | `string` | `"Confirmed:"` | Said to screen readers before the action once it is confirmed: "Confirmed: Delete all". |
 | children / default slot | `content` |  | The action, e.g. "Delete all". |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-hold`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
-- **confirm**: Fires once, after the full hold. React: onConfirm, Vue: @confirm, Svelte: onconfirm.
+- **confirm**: Fires once, after the full hold or after the second press. React: onConfirm, Vue: @confirm, Svelte: onconfirm.
 
 ## State
 
@@ -60,7 +62,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 ## States
 
-`idle`, `holding`, `done`
+`idle`, `holding`, `asking`, `done`
 
 ## Interaction states
 
@@ -77,7 +79,9 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 ## Accessibility
 
-- Works with Space and Enter held down; key auto-repeat is ignored.
+- Holding is never the only way: a press that is not held to the end, and the plain click a screen reader, voice or switch control sends, asks first ("Confirm: Delete all"), and a second press confirms. The question has no time limit; leaving the button or Escape takes it back, and a double click does not count as an answer.
+- The question and the confirmation are announced through one hidden status line that all HoldButtons of a page (or dialog) share; it is added when the button is mounted.
+- Space and Enter can be held too; key auto-repeat is ignored.
 - Leaving the button (a finger sliding off too), losing focus or a cancelled pointer all cancel the hold. The pointer is never captured, so sliding away to abort works.
 - The fill stays under reduced motion because it carries information.
 
@@ -88,6 +92,7 @@ What a screen reader announces for each example: [screen-reader/hold-button.md](
 - Hold for one to two seconds (default 1.2 s), show progress, cancel on early release. ([baymard-accidental-taps](#source-baymard-accidental-taps), [motion-hold-to-confirm](#source-motion-hold-to-confirm))
 - Only for rare actions that can't be undone. ([baymard-accidental-taps](#source-baymard-accidental-taps))
 - Say that it must be held; people don't expect it on the web. ([baymard-accidental-taps](#source-baymard-accidental-taps))
+- Nothing may depend on holding a key for a set time: people who use a switch, their voice or a screen reader can't, so a second press does the same. ([wcag-keyboard](#source-wcag-keyboard))
 
 ## Behavior
 
@@ -95,8 +100,9 @@ Written in Gherkin in [hold-button.feature](../../registry/components/hold-butto
 
 ```gherkin
 Feature: HoldButton
-  The action runs only after the button was held for the whole duration, with the pointer or with
-  Space or Enter. Letting go early, moving off the button or losing focus cancels without a trace.
+  The action runs after the button was held for the whole duration, with the pointer or with Space or Enter.
+  Letting go early, or a plain click, asks first and a second press confirms. Moving off the button or
+  losing focus cancels without a trace.
 
   Background:
     Given the HoldButton with:
@@ -105,54 +111,95 @@ Feature: HoldButton
       """
 
   Scenario: The button says that it must be held
-    Then there is a button named "Delete all Press and hold to confirm."
+    Then there is a button named "Delete all Press and hold to confirm, or press twice."
 
-  Scenario: A short press does nothing
-    When I press the pointer on the button "Delete all Press and hold to confirm."
+  Scenario: A pointer press without a click does nothing
+    When I press the pointer on the button "Delete all Press and hold to confirm, or press twice."
     And I wait 100 ms
     And I release the pointer
     And I wait 400 ms
     Then "confirm" is not reported
-    And the button "Delete all Press and hold to confirm." has "data-state" set to "idle"
+    And the button "Delete all Press and hold to confirm, or press twice." has "data-state" set to "idle"
 
   Scenario: Holding for the whole duration confirms once
-    When I hold the button "Delete all Press and hold to confirm." for 450 ms
+    When I hold the button "Delete all Press and hold to confirm, or press twice." for 450 ms
     Then "confirm" is reported 1 time
-    And the button "Delete all Press and hold to confirm." has "data-state" set to "done"
+    And the button "Delete all Press and hold to confirm, or press twice." has "data-state" set to "done"
 
   Scenario: Moving off the button cancels
-    When I press the pointer on the button "Delete all Press and hold to confirm."
+    When I press the pointer on the button "Delete all Press and hold to confirm, or press twice."
     And I wait 100 ms
-    And the pointer leaves the button "Delete all Press and hold to confirm."
+    And the pointer leaves the button "Delete all Press and hold to confirm, or press twice."
     And I wait 400 ms
     Then "confirm" is not reported
 
   Scenario: Sliding a finger off the button cancels
-    When I press the pointer on the button "Delete all Press and hold to confirm."
+    When I press the pointer on the button "Delete all Press and hold to confirm, or press twice."
     And I wait 100 ms
-    And the finger slides off the button "Delete all Press and hold to confirm."
+    And the finger slides off the button "Delete all Press and hold to confirm, or press twice."
     And I wait 400 ms
     Then "confirm" is not reported
-    And the button "Delete all Press and hold to confirm." has "data-state" set to "idle"
+    And the button "Delete all Press and hold to confirm, or press twice." has "data-state" set to "idle"
 
   Scenario: Holding Space confirms, key repeat does not restart the hold
-    When I focus the button "Delete all Press and hold to confirm."
+    When I focus the button "Delete all Press and hold to confirm, or press twice."
     And I hold the key Space for 450 ms
     Then "confirm" is reported 1 time
 
   Scenario: Holding Enter confirms
-    When I focus the button "Delete all Press and hold to confirm."
+    When I focus the button "Delete all Press and hold to confirm, or press twice."
     And I hold the key Enter for 450 ms
     Then "confirm" is reported 1 time
 
   Scenario: Losing focus while holding cancels
-    When I focus the button "Delete all Press and hold to confirm."
+    When I focus the button "Delete all Press and hold to confirm, or press twice."
     And I press and keep holding Space
     And I wait 100 ms
     And focus moves away
     And I wait 400 ms
     Then "confirm" is not reported
-    And the button "Delete all Press and hold to confirm." has "data-state" set to "idle"
+    And the button "Delete all Press and hold to confirm, or press twice." has "data-state" set to "idle"
+
+  Scenario: A click without holding asks, a second one confirms
+    When I click the button "Delete all Press and hold to confirm, or press twice."
+    Then "confirm" is not reported
+    And there is a button named "Confirm: Delete all Press and hold to confirm, or press twice."
+    When I wait 600 ms
+    And I click the button "Confirm: Delete all Press and hold to confirm, or press twice."
+    Then "confirm" is reported 1 time
+
+  Scenario: A double click is not an answer
+    When I click the button "Delete all Press and hold to confirm, or press twice."
+    And I click the button "Confirm: Delete all Press and hold to confirm, or press twice."
+    Then "confirm" is not reported
+    And there is a button named "Confirm: Delete all Press and hold to confirm, or press twice."
+
+  Scenario: With the keyboard, two short presses confirm too
+    When I focus the button "Delete all Press and hold to confirm, or press twice."
+    And I hold the key Enter for 50 ms
+    Then "confirm" is not reported
+    And there is a button named "Confirm: Delete all Press and hold to confirm, or press twice."
+    When I wait 600 ms
+    And I hold the key Enter for 50 ms
+    Then "confirm" is reported 1 time
+
+  Scenario: Leaving the button takes the question back
+    When I click the button "Delete all Press and hold to confirm, or press twice."
+    And focus moves away
+    Then there is a button named "Delete all Press and hold to confirm, or press twice."
+    And "confirm" is not reported
+
+  Scenario: Escape takes the question back
+    When I click the button "Delete all Press and hold to confirm, or press twice."
+    And I press Escape
+    Then there is a button named "Delete all Press and hold to confirm, or press twice."
+
+  Scenario: Screen readers hear the question and the confirmation
+    When I click the button "Delete all Press and hold to confirm, or press twice."
+    Then "Confirm: Delete all" is announced
+    When I wait 600 ms
+    And I click the button "Confirm: Delete all Press and hold to confirm, or press twice."
+    Then "Confirmed: Delete all" is announced
 ```
 
 ## Relations
@@ -178,10 +225,11 @@ Feature: HoldButton
 
 | Part | Role |
 |---|---|
-| `.jn-hold` | The button. data-state is idle, holding or done. |
+| `.jn-hold` | The button. data-state is idle, holding, asking or done. |
 | `.jn-hold__fill` | Grows from left to right over the hold time. Decorative to screen readers. |
 | `.jn-button__label` | The action. |
-| `.jn-sr` | Hidden instruction: press and hold to confirm. |
+| `.jn-hold__ask` | "Confirm:" before the action, shown and read only while it asks. |
+| `.jn-sr` | Hidden instruction: press and hold, or press twice. |
 
 ## Tokens
 
@@ -218,3 +266,4 @@ Component variables (set by the component, not tokens):
 
 - <a id="source-baymard-accidental-taps"></a>**baymard-accidental-taps** (docs): [Baymard Institute: 3 Strategies for Handling Accidental Taps on Touch Devices (2017)](https://baymard.com/research-articles/handling-accidental-taps-on-touch-devices)
 - <a id="source-motion-hold-to-confirm"></a>**motion-hold-to-confirm** (docs): [Motion: Hold to confirm (JavaScript example and tutorial)](https://motion.dev/tutorials/js-hold-to-confirm)
+- <a id="source-wcag-keyboard"></a>**wcag-keyboard** (standard): [WCAG 2.2 SC 2.1.1 Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html)

@@ -11,7 +11,7 @@ Feature: RadioGroup
       """
 
   Scenario: The group is named by its legend and the current option is checked
-    Then there is a group named "Delivery"
+    Then there is a radiogroup named "Delivery"
     And the radio "Standard" is checked
     And the radio "Express" is not checked
 
@@ -42,8 +42,10 @@ Feature: RadioGroup
                    "error": "Choose how we should contact you.",
                    "options": [ { "value": "email", "label": "E-mail" }, { "value": "phone", "label": "Phone" } ] } }
       """
-    Then the group "How should we contact you?" is described by "Only for this order. Choose how we should contact you."
+    Then the radiogroup "How should we contact you?" is described by "Only for this order. Choose how we should contact you."
     And the radio "E-mail" is not checked
+    And the radiogroup "How should we contact you?" has "aria-invalid" set to "true"
+    And the radio "Phone" has "aria-describedby" set to "contact-error"
 
   Scenario: A required group marks every radio as required
     Given the RadioGroup with:

@@ -8,6 +8,9 @@ Feature: ChatComposer
       { "props": { "id": "message", "label": "Message to Ana" } }
       """
 
+  Scenario: The field says how it sends
+    Then the textbox "Message to Ana" is described by "Enter sends, Shift+Enter adds a line"
+
   Scenario: Enter sends the message and empties the field
     When I type " Hello Ana " into the textbox "Message to Ana"
     And I press Enter

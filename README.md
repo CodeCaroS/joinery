@@ -26,7 +26,7 @@ A design system you can come back to: every element, every rule and every relati
 <!-- elements:start -->
 **Foundations (17):** Accessibility, Anti-patterns, Base, Color, Copy, Elevation and surfaces, Focus, Icons, Keyboard and access, Layout and viewport, Motion, Radius, Security, Sizing, Space, States, Typography.
 
-**Components (78):**
+**Components (77):**
 
 - Actions: Button, CommandMenu, CopyButton, HoldButton, LoadMore, Menu
 - Forms: Autocomplete, Calendar, ChatComposer, Checkbox, Combobox, ErrorSummary, FileUpload, NumberField, PasswordField, RadioGroup, RangeSlider, Rating, Select, TextField, ToggleSwitch
@@ -35,7 +35,7 @@ A design system you can come back to: every element, every rule and every relati
 - Feedback: ActivityIndicator, Badge, ConsentBanner, EmptyState, ProgressLine, Skeleton, StatusMessage, StatusTag, ToastStack, Toast, UndoToast
 - Overlays: BottomSheet, ConfirmDialog, Dialog, Drawer, Popover, Tooltip
 - Content and data: Accordion, AvatarGroup, Avatar, Card, ChatLog, CodeBlock, Disclosure, Icon, ImageGrid, Kbd, ListGroup, ListRow, ListSummary, Mark, StatTile, Table, Timeline
-- Charts: BarChart, Heatmap, LineChart, Sparkline, YearHeatmap
+- Charts: BarChart, Heatmap, LineChart, Sparkline
 - Layout: AspectRatio, Separator, SplitPanels
 
 **Patterns (17):** Agent bridge, Carousel, Dark patterns, Date input, Footer, Forms, Hamburger menu, Hold to confirm, Instant feedback, Landing page, Long lists, Mega menu, Navigation rail, One primary action, Optimistic updates, Thumb zone, Undo instead of asking.

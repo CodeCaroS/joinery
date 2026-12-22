@@ -38,6 +38,11 @@
       "type": "boolean",
       "default": "false",
       "description": "A block for an image above the lines."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": "Hidden words for whoever reaches the skeleton with a screen reader (\"Loading videos\"). They are a status, but a status that appears together with its text is often not announced: for that, keep a StatusMessage outside the loading region and set its text."
     }
   ],
   "states": [
@@ -45,7 +50,7 @@
     "pulsing (the first seconds, motion allowed)"
   ],
   "a11y": [
-    "Hidden from screen readers; the loading region says aria-busy=true and the content arrives as itself.",
+    "Without label hidden from screen readers; the loading region says aria-busy=true and the content arrives as itself. With label the words are there to read. To announce that something loads, use a StatusMessage that is always in the page, outside the aria-busy region.",
     "A slow pulse of the blocks' lightness, two rounds of about 3 seconds in all, then still (WCAG 2.2.2 needs no pause button below 5 seconds); none at all under reduced motion."
   ],
   "rules": [
@@ -93,9 +98,10 @@
       "shows": "Grey blocks in the shape of a card, a picture and two text lines, shown while a list loads; they are hidden from screen readers.",
       "props": {
         "lines": 2,
-        "media": true
+        "media": true,
+        "label": "Loading videos"
       },
-      "html": "<div class=\"jn-skeleton\" aria-hidden=\"true\"><span class=\"jn-skeleton__media\"></span><span class=\"jn-skeleton__line\"></span><span class=\"jn-skeleton__line\"></span></div>"
+      "html": "<div class=\"jn-skeleton\" role=\"status\"><span class=\"jn-sr\">Loading videos</span><span class=\"jn-skeleton__media\"></span><span class=\"jn-skeleton__line\"></span><span class=\"jn-skeleton__line\"></span></div>"
     }
   ]
 }

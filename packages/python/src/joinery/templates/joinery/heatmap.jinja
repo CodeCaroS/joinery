@@ -1,9 +1,10 @@
-{#- Heatmap: a table of cells whose level shows as a dot that grows with it; each cell is a button named with
+{#- Heatmap: a table of cells whose level shows as a dot that grows with it; each cell is named with
     its row, column and level ("12 March 2026: Read"). Without a preset, rows and columns are free labels and
     values are keyed "row/column"; a preset (year, month, week, day, years) lays out time, see heatmap.js.
-    enhance.js adds the arrow keys, reports joinery:select with the key of the cell clicked and scrolls to the
+    selectable makes the cells buttons; without it they are images to read.
+    enhance.js adds the arrow keys, reports joinery:select with the key of the button clicked and scrolls to the
     current cell. -#}
-{%- macro Heatmap(label, preset=none, values=none, levels=["Nothing", "Done"], current=none, year=none, month=none, date=none, fromYear=none, toYear=none, start=none, end=none, rows=none, columns=none, weekStart=1, monthNames=none, dayNames=none, class_=none) -%}
+{%- macro Heatmap(label, preset=none, values=none, levels=["Nothing", "Done"], current=none, year=none, month=none, date=none, fromYear=none, toYear=none, start=none, end=none, rows=none, columns=none, weekStart=1, monthNames=none, dayNames=none, selectable=false, class_=none) -%}
 {%- set values = values or {} -%}
 {%- set levels = levels or ["Nothing", "Done"] -%}
 {%- set layout = jn_heatmap_layout(preset, label, year, month, date, fromYear, toYear, start, end, rows or [], columns or [], weekStart, monthNames, dayNames) -%}
@@ -15,7 +16,7 @@
 <td class="jn-heatmap__slot">
 {%- if cell -%}
 {%- set lv = jn_heatmap_level(values.get(cell.key), levels|length) -%}
-<button type="button" class="jn-heatmap__cell" data-key="{{ cell.key }}" data-level="{{ lv }}" tabindex="{{ 0 if cell.key == stop else -1 }}" aria-label="{{ cell.label }}: {{ levels[lv] }}"{% if cell.key == current %} aria-current="{{ layout.current }}"{% endif %}><span class="jn-heatmap__dot" aria-hidden="true"></span></button>
+<{% if selectable %}button type="button"{% else %}span role="img"{% endif %} class="jn-heatmap__cell" data-key="{{ cell.key }}" data-level="{{ lv }}" tabindex="{{ 0 if cell.key == stop else -1 }}" aria-label="{{ cell.label }}: {{ levels[lv] }}"{% if cell.key == current %} aria-current="{{ layout.current }}"{% endif %}><span class="jn-heatmap__dot" aria-hidden="true"></span></{{ "button" if selectable else "span" }}>
 {%- endif -%}
 </td>
 {%- endfor -%}

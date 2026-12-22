@@ -2,7 +2,7 @@ import { pageWindow, fill } from "@codecaros/joinery-core/behaviors/pages.js";
 import { safeHref } from "@codecaros/joinery-core/behaviors/url.js";
 import { cx } from "./cx.js";
 
-export const PAGINATION_TEXTS = { label: "Pages", previous: "Previous", next: "Next", page: "Page {page}" };
+export const PAGINATION_TEXTS = { label: "Pages", previous: "Previous", next: "Next", page: "Page {page}", gap: "more pages" };
 
 /**
  * Numbered pages. With href (a template like "?page={page}") pages are links; without it they are
@@ -25,7 +25,7 @@ export function Pagination({ page = 1, count = 1, href, around = 1, texts, onCha
         {pageWindow(page, count, around).map((n, i) => (
           <li key={n === "gap" ? `gap${i}` : n}>
             {n === "gap"
-              ? <span className="jn-pagination__gap" aria-hidden="true">…</span>
+              ? <span className="jn-pagination__gap"><span aria-hidden="true">…</span><span className="jn-sr">{t.gap}</span></span>
               : item(n, String(n), { "aria-label": fill(t.page, { page: n }), "aria-current": n === page ? "page" : undefined })}
           </li>
         ))}

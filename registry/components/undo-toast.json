@@ -27,6 +27,10 @@
     {
       "part": "jn-toast__undo",
       "role": "Button that takes the action back; a 44px target."
+    },
+    {
+      "part": "jn-toast__dismiss",
+      "role": "Button that lets the action stand, only with duration 0."
     }
   ],
   "attributes": "jn-toast",
@@ -52,7 +56,19 @@
       "name": "duration",
       "type": "number",
       "default": "6000",
-      "description": "Milliseconds until the action is final; paused while hovered, focused or the page is hidden."
+      "description": "Milliseconds until the action is final; paused while hovered, focused or the page is hidden. 0 means no time limit: the box stays until Undo or Dismiss is pressed."
+    },
+    {
+      "name": "undoHint",
+      "type": "string",
+      "default": "\"Control Z or Command Z undoes it.\"",
+      "description": "Hidden words after the message, for screen readers."
+    },
+    {
+      "name": "dismissLabel",
+      "type": "string",
+      "default": "\"Dismiss\"",
+      "description": "The closing button with duration 0."
     }
   ],
   "events": [
@@ -62,7 +78,7 @@
     },
     {
       "name": "expire",
-      "description": "The window ended: make the action final (empty the trash) and close. React: onExpire, Vue: expire, Svelte: onexpire."
+      "description": "The window ended or Dismiss was pressed: make the action final (empty the trash) and close. React: onExpire, Vue: expire, Svelte: onexpire."
     }
   ],
   "states": [
@@ -83,6 +99,8 @@
   "a11y": [
     "The live region (role=status) exists before it speaks, so the message is announced without moving focus.",
     "The timer pauses while the pointer is over the box or focus is inside it, and while the page is hidden.",
+    "While it is open, Ctrl+Z (Command+Z on Apple) undoes from anywhere on the page, so nobody has to reach the button in time; the message says so to screen readers. Text fields keep their own undo, and an app that handles the key first (preventDefault) wins.",
+    "A screen reader's reading cursor sends neither hover nor focus, so it does not pause the timer. Offer a setting that passes duration 0, or use it wherever the undo matters.",
     "Undo is a real button and reachable with Tab. Pressing it sends focus back to where it came from before the box goes, not to the page start."
   ],
   "rules": [
@@ -99,7 +117,7 @@
       ]
     },
     {
-      "text": "The window stops while the user hovers or focuses the toast, so it never disappears while being read or reached (own reading of WCAG 2.2.1).",
+      "text": "The window stops while the pointer or focus is on the toast. That alone is not enough for everyone, so a shortcut undoes from anywhere and duration 0 removes the time limit.",
       "sources": [
         "wcag-timing"
       ]
@@ -141,7 +159,7 @@
         "open": true,
         "message": "Moved 3 videos to the archive"
       },
-      "html": "<div class=\"jn-toast\" role=\"status\" data-duration=\"6000\"><div class=\"jn-toast__box\"><p class=\"jn-toast__message\">Moved 3 videos to the archive</p><button type=\"button\" class=\"jn-toast__undo\">Undo</button></div></div>"
+      "html": "<div class=\"jn-toast\" role=\"status\" data-duration=\"6000\"><div class=\"jn-toast__box\"><p class=\"jn-toast__message\">Moved 3 videos to the archive<span class=\"jn-sr\"> Control Z or Command Z undoes it.</span></p><button type=\"button\" class=\"jn-toast__undo\" aria-keyshortcuts=\"Control+Z Meta+Z\">Undo</button></div></div>"
     }
   ],
   "cssVars": [

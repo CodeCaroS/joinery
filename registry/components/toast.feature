@@ -26,3 +26,14 @@ Feature: Toast
     And I hover the toast
     And I wait 450 ms
     Then "expire" is not reported
+
+  Scenario: Without a time limit it stays until it is dismissed
+    Given the Toast with:
+      """
+      { "props": { "open": true, "message": "Link copied", "duration": 0 } }
+      """
+    When the pointer is away from the toast
+    And I wait 450 ms
+    Then "expire" is not reported
+    When I click the button "Dismiss"
+    Then "expire" is reported 1 time

@@ -68,7 +68,7 @@ Read from start to end with Guidepup's virtual screen reader, in React, Vue, Sve
 1. button, 11 March 2026
 1. end of gridcell, 11
 1. gridcell, 12, selected
-1. button, 12 March 2026, has entries
+1. button, 12 March 2026, has entries, pressed
 1. end of gridcell, 12, selected
 1. gridcell, 13
 1. button, 13 March 2026, current date

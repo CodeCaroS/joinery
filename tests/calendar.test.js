@@ -1,4 +1,4 @@
-// Calendar math shared by YearHeatmap and Calendar (packages/core/behaviors/calendar.js), and the same
+// Calendar math shared by Heatmap and Calendar (packages/core/behaviors/calendar.js), and the same
 // layout from the Python helpers, so the HTML of the macros matches the frameworks for any month.
 import { describe, expect, test } from "vitest";
 import { execFileSync } from "node:child_process";

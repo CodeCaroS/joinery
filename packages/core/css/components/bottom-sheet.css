@@ -13,6 +13,8 @@
 .jn-dialog.jn-sheet:not([open]) { translate: 0 100%; scale: none; opacity: 1; }
 @starting-style { .jn-dialog.jn-sheet[open] { translate: 0 100%; scale: none; opacity: 1; } }
 .jn-dialog.jn-sheet[data-dragging] { transition: none; }
+/* The sticky bar must not cover what gets focus in a long sheet (WCAG 2.4.11): room for its height. */
+.jn-dialog.jn-sheet { scroll-padding-block: calc(var(--jn-size-target) + var(--jn-space-4) + var(--jn-space-2) * 2) var(--jn-space-2); }
 .jn-sheet__bar {
   position: sticky; top: 0; z-index: 1;
   display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--jn-space-2);

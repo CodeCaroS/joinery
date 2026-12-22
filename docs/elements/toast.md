@@ -46,13 +46,14 @@ Source files: [react](../../packages/react/src/Toast.jsx), [vue](../../packages/
 |---|---|---|---|
 | open | `boolean` | `false` | Shows the box and starts the countdown. |
 | message | `string` |  | What happened, in a few words. |
-| duration | `number` | `4000` | Milliseconds until it goes; paused while the pointer rests on it or the page is hidden. |
+| duration | `number` | `4000` | Milliseconds until it goes; paused while the pointer rests on it or the page is hidden. 0 means no time limit: it stays until Dismiss is pressed. |
+| dismissLabel | `string` | `"Dismiss"` | The closing button with duration 0. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-toast`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
-- **expire**: The time is up; set open to false. React: onExpire, Vue: @expire, Svelte: onexpire.
+- **expire**: The time is up or Dismiss was pressed; set open to false. React: onExpire, Vue: @expire, Svelte: onexpire.
 
 ## State
 
@@ -78,8 +79,9 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 ## Accessibility
 
 - The live region is in place before it speaks, so the message is announced.
-- No control inside: nothing can be missed when it goes.
+- No control inside while it goes by itself: nothing can be missed.
 - The time pauses while the pointer rests on it.
+- For people who need longer, a setting can pass duration 0: nothing goes by itself and each toast has a Dismiss button.
 
 What a screen reader announces for each example: [screen-reader/toast.md](../screen-reader/toast.md).
 
@@ -121,6 +123,17 @@ Feature: Toast
     And I hover the toast
     And I wait 450 ms
     Then "expire" is not reported
+
+  Scenario: Without a time limit it stays until it is dismissed
+    Given the Toast with:
+      """
+      { "props": { "open": true, "message": "Link copied", "duration": 0 } }
+      """
+    When the pointer is away from the toast
+    And I wait 450 ms
+    Then "expire" is not reported
+    When I click the button "Dismiss"
+    Then "expire" is reported 1 time
 ```
 
 ## Relations
@@ -144,6 +157,7 @@ Feature: Toast
 | `.jn-toast` | The live region (role=status), always rendered, with jn-toast--plain. |
 | `.jn-toast__box` | The dark box, only while open. |
 | `.jn-toast__message` | The message. |
+| `.jn-toast__dismiss` | Button that closes the toast, only with duration 0. |
 
 ## Tokens
 

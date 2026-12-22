@@ -4,7 +4,7 @@
   // become part of ids, so keep them id-safe. bind:value holds the selected item; onchange gets it;
   // ontoggle({ value, open }) reports opening and closing. One Tab stop; the arrow keys move, open and close.
   import { treeAction, treeTabStop, initialExpanded } from "@codecaros/joinery-core/behaviors/tree.js";
-  let { id, label, items, value = $bindable(), onchange, ontoggle, class: className, ...rest } = $props();
+  let { id, label, items, value = $bindable(), density = "default", onchange, ontoggle, class: className, ...rest } = $props();
   // svelte-ignore state_referenced_locally
   let expanded = $state(initialExpanded(items)); // the items open at the start; later the user opens and closes them
   let focused = $state();
@@ -42,6 +42,6 @@
   </li>
 {/snippet}
 
-<ul {...rest} class={["jn-tree", className]} role="tree" aria-label={label} {onkeydown}>
+<ul {...rest} class={["jn-tree", density !== "default" && `jn-tree--${density}`, className]} role="tree" aria-label={label} {onkeydown}>
   {#each items as item (item.value)}{@render node(item)}{/each}
 </ul>

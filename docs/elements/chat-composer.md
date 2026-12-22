@@ -25,7 +25,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<form class="jn-composer" method="post"><label class="jn-sr" for="message-ana">Message to Ana</label><textarea class="jn-composer__input" id="message-ana" name="message" rows="1"></textarea><button type="submit" class="jn-button jn-button--primary jn-composer__send"><span class="jn-button__label">Send</span></button></form>
+<form class="jn-composer" method="post"><label class="jn-sr" for="message-ana">Message to Ana</label><span class="jn-sr" id="message-ana-hint"><span class="jn-composer__keys">Enter sends, Shift+Enter adds a line</span><span class="jn-composer__touch">Enter adds a line, the button sends</span></span><textarea class="jn-composer__input" id="message-ana" name="message" rows="1" aria-describedby="message-ana-hint"></textarea><button type="submit" class="jn-button jn-button--primary jn-composer__send"><span class="jn-button__label">Send</span></button></form>
 ```
 
 ## Import
@@ -48,6 +48,8 @@ Source files: [react](../../packages/react/src/ChatComposer.jsx), [vue](../../pa
 | label | `string` |  | Names the field for screen readers, e.g. "Message to Ana". |
 | sendLabel | `string` | `"Send"` | The button's label. |
 | name | `string` | `"message"` | The field's name, for a form sent without script. |
+| hint | `string` | `"Enter sends, Shift+Enter adds a line"` | Hidden description of the field with a keyboard. |
+| touchHint | `string` | `"Enter adds a line, the button sends"` | The same on touch screens. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-composer`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
@@ -79,7 +81,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 ## Accessibility
 
 - The field has a label, read by screen readers; it is visually hidden, as the conversation and the Send button show what the field is for.
-- With a keyboard, Enter sends and Shift+Enter adds a line; on touch screens, whose keyboards have no Shift, Enter adds a line and the Send button sends.
+- With a keyboard, Enter sends and Shift+Enter adds a line; on touch screens, whose keyboards have no Shift, Enter adds a line and the Send button sends. A hidden description says which one applies.
 - Nothing is sent while an input method is composing (Japanese, Chinese, Korean).
 - After sending, the focus stays in the field, so the next message can follow at once.
 - The field never goes below 16 px text, so iOS does not zoom in.
@@ -106,6 +108,9 @@ Feature: ChatComposer
       """
       { "props": { "id": "message", "label": "Message to Ana" } }
       """
+
+  Scenario: The field says how it sends
+    Then the textbox "Message to Ana" is described by "Enter sends, Shift+Enter adds a line"
 
   Scenario: Enter sends the message and empties the field
     When I type " Hello Ana " into the textbox "Message to Ana"
@@ -155,6 +160,8 @@ Feature: ChatComposer
 |---|---|
 | `.jn-composer` | A <form method=post>: field and button in a row, the button at the bottom. Without script it posts, so a message never lands in the address bar. |
 | `.jn-composer__input` | <textarea> with a visually hidden label; grows with its text up to six lines where field-sizing: content is supported (Chrome, Safari), elsewhere it scrolls. |
+| `.jn-composer__keys` | In the hidden hint that describes the field: how it sends with a keyboard. |
+| `.jn-composer__touch` | The same for touch screens. CSS keeps the one that fits the pointer. |
 | `.jn-composer__send` | The send button: a primary Button (jn-button jn-button--primary). |
 | `.jn-button` | The Button the send button is made of. |
 | `.jn-button__label` | Its label. |

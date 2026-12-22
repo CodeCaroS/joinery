@@ -19,13 +19,13 @@
 .jn-heatmap__row, .jn-heatmap__corner { position: sticky; inset-inline-start: 0; z-index: 1; background: var(--jn-heatmap-ground); }
 .jn-heatmap__cell {
   display: grid; place-items: center; inline-size: var(--jn-heatmap-cell); block-size: var(--jn-heatmap-cell); padding: 0;
-  background: var(--jn-color-soft); border: 0; border-radius: var(--jn-radius-s); cursor: pointer;
-  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  background: var(--jn-color-soft); border: 0; border-radius: var(--jn-radius-s);
 }
+button.jn-heatmap__cell { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 /* The current cell (today, this hour) and pointing get an inner ring; the focus ring (outside) wins while a day has keyboard focus. */
 .jn-heatmap__cell[aria-current]:not(:focus-visible) { outline: var(--jn-size-border) solid var(--jn-color-ink); outline-offset: calc(var(--jn-size-border) * -1); }
-@media (hover: hover) { .jn-heatmap__cell:hover:not(:focus-visible) { outline: var(--jn-size-border) solid var(--jn-color-quiet); outline-offset: calc(var(--jn-size-border) * -1); } }
-.jn-heatmap__cell:active { background: var(--jn-color-paper); }
+@media (hover: hover) { button.jn-heatmap__cell:hover:not(:focus-visible) { outline: var(--jn-size-border) solid var(--jn-color-quiet); outline-offset: calc(var(--jn-size-border) * -1); } }
+button.jn-heatmap__cell:active { background: var(--jn-color-paper); }
 /* The dot: an outline ring at level 0, a filled dot from level 1, full size at the top level. */
 .jn-heatmap__dot { display: block; box-sizing: border-box; inline-size: 25%; aspect-ratio: 1; border-radius: var(--jn-radius-round); background: var(--jn-color-accent); }
 .jn-heatmap [data-level="0"] > .jn-heatmap__dot { inline-size: 25%; background: transparent; border: var(--jn-icon-stroke) solid var(--jn-color-quiet); }

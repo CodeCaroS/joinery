@@ -1,6 +1,6 @@
 {#- Numbered pages. With href (a template like "?page={page}") pages are links; without it buttons. -#}
 {%- macro Pagination(page=1, count=1, href=none, around=1, texts=none, class_=none) -%}
-{%- set t = {"label": "Pages", "previous": "Previous", "next": "Next", "page": "Page {page}"} -%}
+{%- set t = {"label": "Pages", "previous": "Previous", "next": "Next", "page": "Page {page}", "gap": "more pages"} -%}
 {%- if texts %}{% set t = dict(t, **texts) %}{% endif -%}
 {%- macro step(n, content, rel) -%}
 {%- if n < 1 or n > count %}<span class="jn-pagination__link" role="link" aria-disabled="true">{{ content }}</span>
@@ -12,7 +12,7 @@
 <li>{{ step(page - 1, t.previous, "prev") }}</li>
 {%- for n in jn_page_window(page, count, around) -%}
 <li>
-{%- if n == "gap" %}<span class="jn-pagination__gap" aria-hidden="true">…</span>
+{%- if n == "gap" %}<span class="jn-pagination__gap"><span aria-hidden="true">…</span><span class="jn-sr">{{ t.gap }}</span></span>
 {%- else -%}
 {%- set a = {"class": "jn-pagination__link", "aria-label": jn_fill(t.page, page=n), "aria-current": "page" if n == page else none} -%}
 {%- if href %}<a{{ jn_attrs(a, {"href": jn_safe_href(jn_fill(href, page=n))}) }}>{{ n }}</a>

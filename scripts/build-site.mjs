@@ -267,9 +267,9 @@ ${html}
   });
 }
 
-// ---------- Index with search and kind filter ----------
-const item = e => `<li data-search="${esc(searchText(e))}"><a href="${e.id}.html">${esc(e.name)}</a>${e.status === "planned" ? ' <span class="site-quiet">planned</span>' : ""}${e.examples?.length ? ' <span class="jn-badge" aria-label="live preview">live</span>' : ""}<p>${prose(e.summary)}</p></li>`;
+// ---------- Index with search, kind and group filter ----------
 const groupId = text => text.toLowerCase().replace(/[^a-z]+/g, "-");
+const item = e => `<li data-search="${esc(searchText(e))}"${e.group ? ` data-group="${groupId(e.group)}"` : ""}><a href="${e.id}.html">${esc(e.name)}</a>${e.status === "planned" ? ' <span class="site-quiet">planned</span>' : ""}${e.examples?.length ? ' <span class="jn-badge">live<span class="jn-sr"> preview</span></span>' : ""}<p>${prose(e.summary)}</p></li>`;
 const rows = KINDS.map(([kind, label]) => {
   const list = elements.filter(e => e.kind === kind);
   // Components under the group of what they are for (#198); foundations and patterns in one list each.
@@ -288,10 +288,11 @@ writeFileSync(new URL("index.html", out), shell({
 <form class="site-filter" role="search" data-filter>
   <div class="jn-field"><label class="jn-field__label" for="q">Search</label><input id="q" class="jn-field__control" type="search" autocomplete="off" aria-describedby="q-hint"><p class="jn-field__hint" id="q-hint">Names, summaries, CSS parts, tokens and props.</p></div>
   <div class="jn-segmented" role="group" aria-label="Show" data-kind-filter><button type="button" class="jn-segmented__option" data-value="" aria-pressed="true">All</button>${KINDS.map(([k, l]) => `<button type="button" class="jn-segmented__option" data-value="${k}" aria-pressed="false">${l}</button>`).join("")}</div>
+  <div class="jn-chips site-groups" role="group" aria-labelledby="groups-label" data-group-filter><span class="jn-chips__label" id="groups-label">Component groups</span><ul class="jn-chips__list">${COMPONENT_GROUPS.map(g => [g, elements.filter(e => e.kind === "component" && e.group === g).length]).filter(([, n]) => n).map(([g, n]) => `<li><button type="button" class="jn-chip" aria-pressed="false" data-value="${groupId(g)}"><span class="jn-chip__label">${esc(g)}</span><span class="jn-chip__count">${n}</span></button></li>`).join("")}</ul></div>
   <p class="site-quiet" role="status" data-count>${elements.length} elements</p>
 </form>
 ${rows}
-<p class="site-empty" hidden data-empty>Nothing matches. Try a shorter word, or show all kinds.</p>
+<p class="site-empty" hidden data-empty>Nothing matches. Try a shorter word, show all kinds, or clear the groups.</p>
 <section aria-labelledby="status"><h2 id="status">Status</h2><dl class="site-dl">${Object.entries(STATUS_MEANING).map(([k, v]) => `<dt><code>${esc(k)}</code></dt><dd>${prose(v[0].toUpperCase() + v.slice(1))}.</dd>`).join("")}</dl></section>`,
 }));
 

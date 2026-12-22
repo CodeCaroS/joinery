@@ -74,3 +74,15 @@ Feature: TreeView
     Then the treeitem "Projects" is focused
     When I press ArrowRight
     Then the treeitem "Projects" has "aria-expanded" set to "false"
+
+  Scenario: Compact changes the look, not the keys
+    Given the TreeView with:
+      """
+      { "props": { "id": "files", "label": "Files", "density": "compact", "value": "src", "items": [ { "value": "src", "label": "src", "children": [ { "value": "index", "label": "index.js" } ] }, { "value": "docs", "label": "docs" } ] } }
+      """
+    When I focus the treeitem "src"
+    And I press ArrowRight
+    And I press ArrowRight
+    Then the treeitem "index.js" is focused
+    When I press Enter
+    Then "change" is reported with "index"

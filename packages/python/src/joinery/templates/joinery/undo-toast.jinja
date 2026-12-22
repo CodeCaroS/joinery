@@ -1,9 +1,11 @@
 {#- Undo toast: the action has already happened; this offers to take it back for a few seconds.
-    The live region is always rendered; the box only while open. -#}
-{%- macro UndoToast(message=none, open=false, undoLabel="Undo", duration=6000, class_=none) -%}
-<div{{ jn_attrs(kwargs, {"class": jn_cx("jn-toast", class_), "role": "status", "data-duration": duration}) }}>
+    The live region is always rendered; the box only while open. duration 0 has no time limit
+    and adds a Dismiss button. Ctrl+Z or Command+Z undoes while it is open (undoHint tells screen readers). -#}
+{%- macro UndoToast(message=none, open=false, undoLabel="Undo", undoHint="Control Z or Command Z undoes it.", dismissLabel="Dismiss", duration=6000, class_=none) -%}
+<div{{ jn_attrs(kwargs, {"class": jn_cx("jn-toast", class_), "role": "status", "data-duration": duration,
+  "data-undo-label": undoLabel if undoLabel != "Undo" else none, "data-undo-hint": undoHint if undoHint != "Control Z or Command Z undoes it." else none, "data-dismiss-label": dismissLabel if dismissLabel != "Dismiss" else none}) }}>
 {%- if open -%}
-<div class="jn-toast__box"><p class="jn-toast__message">{{ message }}</p><button type="button" class="jn-toast__undo">{{ undoLabel }}</button></div>
+<div class="jn-toast__box"><p class="jn-toast__message">{{ message }}<span class="jn-sr"> {{ undoHint }}</span></p><button type="button" class="jn-toast__undo" aria-keyshortcuts="Control+Z Meta+Z">{{ undoLabel }}</button>{% if duration == 0 %}<button type="button" class="jn-toast__dismiss">{{ dismissLabel }}</button>{% endif %}</div>
 {%- endif -%}
 </div>
 {%- endmacro %}

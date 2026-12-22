@@ -1,15 +1,16 @@
 <script>
   // Heatmap: a table of cells whose level shows as a dot that grows with it, so it reads without color; each
-  // cell is a button named with its row, column and level ("12 March 2026: Read"). Without a preset, rows and
+  // cell is named with its row, column and level ("12 March 2026: Read"). Without a preset, rows and
   // columns are free labels and values are keyed "row/column". A preset lays out time: year (weekdays × weeks),
   // month (a calendar page), week (days × hours), day (hours × quarter hours) or years (years × months); see
   // heatmap.js for their keys. levels names 2 to 5 levels, the first meaning nothing. One Tab stop, arrow keys
-  // inside; onselect gets the key of the cell clicked. current marks a cell (today, this hour) and is the first
+  // inside. selectable makes the cells buttons, and onselect gets the key of the one clicked; without it they are
+  // images to read, so nobody meets hundreds of buttons that do nothing. current marks a cell (today, this hour) and is the first
   // Tab stop; the grid scrolls to it on a phone.
   import { DAY_NAMES, MONTH_NAMES } from "@codecaros/joinery-core/behaviors/calendar.js";
   import { focusCell, heatmapFromEvent, heatmapLayout, heatmapLevel, heatmapStop, revealCell } from "@codecaros/joinery-core/behaviors/heatmap.js";
   let { label, preset, values = {}, levels = ["Nothing", "Done"], current, year, month, date, fromYear, toYear, start, end, rows = [], columns = [],
-    weekStart = 1, monthNames = MONTH_NAMES, dayNames = DAY_NAMES, onselect, class: className, ...rest } = $props();
+    weekStart = 1, monthNames = MONTH_NAMES, dayNames = DAY_NAMES, selectable = false, onselect, class: className, ...rest } = $props();
   let scroller = $state();
   const layout = $derived(heatmapLayout({ preset, label, year, month, date, fromYear, toYear, start, end, rows, columns, weekStart, monthNames, dayNames }));
   const stop = $derived(heatmapStop(layout, current));
@@ -32,9 +33,9 @@
         {#each layout.rows as row, r (r)}
           <tr>
             <th scope="row" class="jn-heatmap__row">{row.label}</th>
-            {#each row.cells as cell}<td class="jn-heatmap__slot">{#if cell}<button type="button" class="jn-heatmap__cell" data-key={cell.key} data-level={level(cell.key)} tabindex={cell.key === stop ? 0 : -1}
+            {#each row.cells as cell}<td class="jn-heatmap__slot">{#if cell}<svelte:element this={selectable ? "button" : "span"} type={selectable ? "button" : undefined} role={selectable ? undefined : "img"} class="jn-heatmap__cell" data-key={cell.key} data-level={level(cell.key)} tabindex={cell.key === stop ? 0 : -1}
               aria-label={`${cell.label}: ${levels[level(cell.key)]}`} aria-current={cell.key === current ? layout.current : undefined}
-              onclick={() => onselect?.(cell.key)}><span class="jn-heatmap__dot" aria-hidden="true"></span></button>{/if}</td>{/each}
+              onclick={selectable ? () => onselect?.(cell.key) : undefined}><span class="jn-heatmap__dot" aria-hidden="true"></span></svelte:element>{/if}</td>{/each}
           </tr>
         {/each}
       </tbody>

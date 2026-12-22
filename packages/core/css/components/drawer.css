@@ -21,6 +21,9 @@
   .jn-dialog.jn-drawer[open] { translate: -100% 0; scale: none; opacity: 1; }
   .jn-dialog.jn-drawer:dir(rtl)[open] { translate: 100% 0; }
 }
+/* The sticky bar must not cover what gets focus while you Tab or Shift+Tab through a long drawer (WCAG 2.4.11):
+   the scroll padding keeps room for its height (padding plus the close button's target). */
+.jn-dialog.jn-drawer { scroll-padding-block: calc(var(--jn-size-target) + var(--jn-space-3) + var(--jn-space-2) * 2) var(--jn-space-2); }
 .jn-drawer__bar {
   position: sticky; top: 0; z-index: 1;
   display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--jn-space-2);

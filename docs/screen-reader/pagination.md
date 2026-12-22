@@ -16,6 +16,8 @@ Read from start to end with Guidepup's virtual screen reader, in React, Vue, Sve
 1. link, Page 1
 1. end of listitem, level 1, position 2, set size 9
 1. listitem, level 1, position 3, set size 9
+1. more pages
+1. end of listitem, level 1, position 3, set size 9
 1. listitem, level 1, position 4, set size 9
 1. link, Page 4
 1. end of listitem, level 1, position 4, set size 9
@@ -26,6 +28,8 @@ Read from start to end with Guidepup's virtual screen reader, in React, Vue, Sve
 1. link, Page 6
 1. end of listitem, level 1, position 6, set size 9
 1. listitem, level 1, position 7, set size 9
+1. more pages
+1. end of listitem, level 1, position 7, set size 9
 1. listitem, level 1, position 8, set size 9
 1. link, Page 10
 1. end of listitem, level 1, position 8, set size 9

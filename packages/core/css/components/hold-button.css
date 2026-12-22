@@ -14,7 +14,10 @@
 }
 .jn-hold[data-state="done"] .jn-hold__fill { transform: scaleX(1); background: var(--jn-color-error); }
 .jn-hold__fill:dir(rtl) { transform-origin: right; }
-.jn-hold[data-state="done"] { color: var(--jn-color-paper); }
+.jn-hold:is([data-state="done"], [data-state="asking"]) { color: var(--jn-color-paper); }
+/* A press that was not held asks: the label starts with "Confirm:" and a second press does it. */
+.jn-hold:not([data-state="asking"]) .jn-hold__ask { display: none; }
+.jn-hold[data-state="asking"] .jn-hold__fill { transform: scaleX(1); transition: none; background: var(--jn-color-error); }
 /* The fill is information (how long is left), so it stays under reduced motion; only the easing goes. */
 @media (prefers-reduced-motion: reduce) {
   .jn-hold__fill { transition: none; }

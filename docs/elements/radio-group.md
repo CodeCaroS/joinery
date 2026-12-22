@@ -25,7 +25,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<fieldset class="jn-radios"><legend class="jn-radios__legend">Delivery</legend><div class="jn-radios__option"><input type="radio" class="jn-radios__input" id="delivery" name="delivery" checked="" value="standard"/><label class="jn-radios__label" for="delivery">Standard, 3 to 5 days</label></div><div class="jn-radios__option"><input type="radio" class="jn-radios__input" id="delivery-express" name="delivery" value="express"/><label class="jn-radios__label" for="delivery-express">Express, next day</label></div><div class="jn-radios__option"><input type="radio" class="jn-radios__input" id="delivery-pickup" name="delivery" value="pickup"/><label class="jn-radios__label" for="delivery-pickup">Pick up in the shop</label></div></fieldset>
+<fieldset role="radiogroup" class="jn-radios"><legend class="jn-radios__legend">Delivery</legend><div class="jn-radios__option"><input type="radio" class="jn-radios__input" id="delivery" name="delivery" checked="" value="standard"/><label class="jn-radios__label" for="delivery">Standard, 3 to 5 days</label></div><div class="jn-radios__option"><input type="radio" class="jn-radios__input" id="delivery-express" name="delivery" value="express"/><label class="jn-radios__label" for="delivery-express">Express, next day</label></div><div class="jn-radios__option"><input type="radio" class="jn-radios__input" id="delivery-pickup" name="delivery" value="pickup"/><label class="jn-radios__label" for="delivery-pickup">Pick up in the shop</label></div></fieldset>
 ```
 
 ### Question with a hint and an error
@@ -35,7 +35,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<fieldset class="jn-radios" aria-describedby="contact-hint contact-error"><legend class="jn-radios__legend">How should we contact you?</legend><p class="jn-radios__hint" id="contact-hint">We only use it for this order.</p><p class="jn-radios__error" id="contact-error">Choose how we should contact you.</p><div class="jn-radios__option"><input type="radio" class="jn-radios__input" id="contact" name="contact" value="email"/><label class="jn-radios__label" for="contact">E-mail</label></div><div class="jn-radios__option"><input type="radio" class="jn-radios__input" id="contact-phone" name="contact" value="phone"/><label class="jn-radios__label" for="contact-phone">Phone</label></div></fieldset>
+<fieldset role="radiogroup" class="jn-radios" aria-invalid="true" aria-describedby="contact-hint contact-error"><legend class="jn-radios__legend">How should we contact you?</legend><p class="jn-radios__hint" id="contact-hint">We only use it for this order.</p><p class="jn-radios__error" id="contact-error">Choose how we should contact you.</p><div class="jn-radios__option"><input type="radio" class="jn-radios__input" id="contact" aria-describedby="contact-error" name="contact" value="email"/><label class="jn-radios__label" for="contact">E-mail</label></div><div class="jn-radios__option"><input type="radio" class="jn-radios__input" id="contact-phone" aria-describedby="contact-error" name="contact" value="phone"/><label class="jn-radios__label" for="contact-phone">Phone</label></div></fieldset>
 ```
 
 ## Import
@@ -93,7 +93,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 - A fieldset and legend: screen readers read the question with every radio.
 - Native radios: Tab reaches the checked radio (or the first), the arrow keys move and select, Space selects. The browser does this, nothing is scripted.
-- Hint and error describe the group; the error is text, never only a red edge.
+- Hint and error describe the group, and the error describes each radio too, because many screen readers skip a group's description on Tab. An invalid choice is announced on the group (aria-invalid belongs to a radiogroup, not to a radio). The error is text, never only a red edge.
 - Each radio is 24px and its label is part of the target.
 
 What a screen reader announces for each example: [screen-reader/radio-group.md](../screen-reader/radio-group.md).
@@ -125,7 +125,7 @@ Feature: RadioGroup
       """
 
   Scenario: The group is named by its legend and the current option is checked
-    Then there is a group named "Delivery"
+    Then there is a radiogroup named "Delivery"
     And the radio "Standard" is checked
     And the radio "Express" is not checked
 
@@ -156,8 +156,10 @@ Feature: RadioGroup
                    "error": "Choose how we should contact you.",
                    "options": [ { "value": "email", "label": "E-mail" }, { "value": "phone", "label": "Phone" } ] } }
       """
-    Then the group "How should we contact you?" is described by "Only for this order. Choose how we should contact you."
+    Then the radiogroup "How should we contact you?" is described by "Only for this order. Choose how we should contact you."
     And the radio "E-mail" is not checked
+    And the radiogroup "How should we contact you?" has "aria-invalid" set to "true"
+    And the radio "Phone" has "aria-describedby" set to "contact-error"
 
   Scenario: A required group marks every radio as required
     Given the RadioGroup with:
@@ -185,7 +187,7 @@ Feature: RadioGroup
 
 | Part | Role |
 |---|---|
-| `.jn-radios` | <fieldset>: groups the radios; hint and error describe it with aria-describedby. Other attributes go here, e.g. disabled for the whole group. |
+| `.jn-radios` | <fieldset role=radiogroup>: groups the radios; hint and error describe it with aria-describedby, and an error marks it aria-invalid. Other attributes go here, e.g. disabled for the whole group. |
 | `.jn-radios__legend` | <legend>: the question, read as the group's name. |
 | `.jn-radios__hint` | Optional help under the legend. |
 | `.jn-radios__error` | Error text under the legend, before the options, so it is read before the choice. |

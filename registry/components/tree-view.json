@@ -15,7 +15,7 @@
   "anatomy": [
     {
       "part": "jn-tree",
-      "role": "<ul role=tree> named by label; one Tab stop (roving tabindex)."
+      "role": "<ul role=tree> named by label; one Tab stop (roving tabindex). Modifier jn-tree--compact (density=\"compact\"): 24px rows, smaller indent and text."
     },
     {
       "part": "jn-tree__item",
@@ -51,6 +51,12 @@
       "name": "value",
       "type": "string",
       "description": "The selected item. React: value + onChange, Vue: v-model, Svelte: bind:value."
+    },
+    {
+      "name": "density",
+      "type": "\"default\" | \"compact\"",
+      "default": "\"default\"",
+      "description": "compact: rows at the minimum target of 24px instead of 44px, a smaller step per level and smaller text, for file trees and sidebars with many items. The keys and signals stay the same."
     }
   ],
   "events": [
@@ -102,6 +108,12 @@
       "text": "State is not shown by color alone.",
       "sources": [
         "wcag-use-of-color"
+      ]
+    },
+    {
+      "text": "Compact rows are 24px high, the minimum target size: use them where many items must fit and the pointer is precise or the list is scanned more than tapped (a file tree, a desktop sidebar). On a phone menu people tap through, keep the default 44px.",
+      "sources": [
+        "wcag-target-size"
       ]
     }
   ],
@@ -163,6 +175,58 @@
         ]
       },
       "html": "<ul class=\"jn-tree\" role=\"tree\" aria-label=\"Folders\"><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-inbox\" data-value=\"inbox\" aria-labelledby=\"folders-inbox-label\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"jn-tree__label\" id=\"folders-inbox-label\">Inbox</span></li><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-projects\" data-value=\"projects\" aria-labelledby=\"folders-projects-label\" aria-expanded=\"true\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"jn-tree__label\" id=\"folders-projects-label\">Projects</span><ul class=\"jn-tree__group\" role=\"group\"><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-notes\" data-value=\"notes\" aria-labelledby=\"folders-notes-label\" aria-selected=\"true\" tabindex=\"0\"><span class=\"jn-tree__label\" id=\"folders-notes-label\">Notes</span></li><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-designs\" data-value=\"designs\" aria-labelledby=\"folders-designs-label\" aria-expanded=\"false\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"jn-tree__label\" id=\"folders-designs-label\">Designs</span><ul class=\"jn-tree__group\" role=\"group\" hidden=\"\"><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-logos\" data-value=\"logos\" aria-labelledby=\"folders-logos-label\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"jn-tree__label\" id=\"folders-logos-label\">Logos</span></li><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-icons\" data-value=\"icons\" aria-labelledby=\"folders-icons-label\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"jn-tree__label\" id=\"folders-icons-label\">Icons</span></li></ul></li></ul></li><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-archive\" data-value=\"archive\" aria-labelledby=\"folders-archive-label\" aria-expanded=\"false\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"jn-tree__label\" id=\"folders-archive-label\">Archive</span><ul class=\"jn-tree__group\" role=\"group\" hidden=\"\"><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-archive-2025\" data-value=\"archive-2025\" aria-labelledby=\"folders-archive-2025-label\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"jn-tree__label\" id=\"folders-archive-2025-label\">2025</span></li></ul></li></ul>"
+    },
+    {
+      "name": "Compact",
+      "shows": "The same folders in the compact density: 24px rows and a smaller step per level, so a long file tree fits a sidebar.",
+      "props": {
+        "id": "folders-compact",
+        "label": "Folders",
+        "value": "notes",
+        "items": [
+          {
+            "value": "inbox",
+            "label": "Inbox"
+          },
+          {
+            "value": "projects",
+            "label": "Projects",
+            "expanded": true,
+            "children": [
+              {
+                "value": "notes",
+                "label": "Notes"
+              },
+              {
+                "value": "designs",
+                "label": "Designs",
+                "children": [
+                  {
+                    "value": "logos",
+                    "label": "Logos"
+                  },
+                  {
+                    "value": "icons",
+                    "label": "Icons"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "archive",
+            "label": "Archive",
+            "children": [
+              {
+                "value": "archive-2025",
+                "label": "2025"
+              }
+            ]
+          }
+        ],
+        "density": "compact"
+      },
+      "html": "<ul class=\"jn-tree jn-tree--compact\" role=\"tree\" aria-label=\"Folders\"><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-compact-inbox\" data-value=\"inbox\" aria-labelledby=\"folders-compact-inbox-label\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"jn-tree__label\" id=\"folders-compact-inbox-label\">Inbox</span></li><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-compact-projects\" data-value=\"projects\" aria-labelledby=\"folders-compact-projects-label\" aria-expanded=\"true\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"jn-tree__label\" id=\"folders-compact-projects-label\">Projects</span><ul class=\"jn-tree__group\" role=\"group\"><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-compact-notes\" data-value=\"notes\" aria-labelledby=\"folders-compact-notes-label\" aria-selected=\"true\" tabindex=\"0\"><span class=\"jn-tree__label\" id=\"folders-compact-notes-label\">Notes</span></li><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-compact-designs\" data-value=\"designs\" aria-labelledby=\"folders-compact-designs-label\" aria-expanded=\"false\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"jn-tree__label\" id=\"folders-compact-designs-label\">Designs</span><ul class=\"jn-tree__group\" role=\"group\" hidden=\"\"><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-compact-logos\" data-value=\"logos\" aria-labelledby=\"folders-compact-logos-label\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"jn-tree__label\" id=\"folders-compact-logos-label\">Logos</span></li><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-compact-icons\" data-value=\"icons\" aria-labelledby=\"folders-compact-icons-label\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"jn-tree__label\" id=\"folders-compact-icons-label\">Icons</span></li></ul></li></ul></li><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-compact-archive\" data-value=\"archive\" aria-labelledby=\"folders-compact-archive-label\" aria-expanded=\"false\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"jn-tree__label\" id=\"folders-compact-archive-label\">Archive</span><ul class=\"jn-tree__group\" role=\"group\" hidden=\"\"><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-compact-archive-2025\" data-value=\"archive-2025\" aria-labelledby=\"folders-compact-archive-2025-label\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"jn-tree__label\" id=\"folders-compact-archive-2025-label\">2025</span></li></ul></li></ul>"
     }
   ]
 }
