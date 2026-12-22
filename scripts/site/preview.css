@@ -1,5 +1,5 @@
 /* A preview page: the example alone, with room around it. Dialogs are shown in place. */
-.pv { padding: var(--jn-space-4) var(--jn-space-3); min-height: 8rem; }
+.pv { padding: var(--jn-space-4) var(--jn-space-3); min-height: 6rem; }
 .pv > dialog[open] { position: static; inset: auto; margin: 0; max-width: 100%; transform: none; }
 
 /* Where an example link would lead (preview.js), instead of a page that doesn't exist here. */

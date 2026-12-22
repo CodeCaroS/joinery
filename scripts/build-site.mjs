@@ -1,7 +1,7 @@
 // Builds the browsable docs site into site/ (not committed; CI publishes it to GitHub Pages).
 // Everything comes from the registry, the tokens and the CSS, like docs/: change those, never site/.
 //   npm run site            then open site/index.html through any static server
-// Pages: index (search + filter), one page per element, one preview page per example (shown in an
+// Pages: index (tiles, search + filter), one page per element, one preview page per example (shown in an
 // iframe, so dialogs, drawers and enhance.js behave as in a real page), a theme comparison per
 // component, and a themes page that makes a custom theme in the browser.
 import { cpSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
@@ -53,7 +53,6 @@ cpSync(new URL("../brand/", import.meta.url), new URL("assets/brand/", out), { r
 // The logo inline, in the theme's ink: the letters follow every theme and scheme, the joint stays orange.
 const LOGO = read_("brand/joinery-logo.svg").trim().replace(/ role="img" aria-label="joinery"><title>joinery<\/title>/, ' aria-hidden="true" focusable="false">').replaceAll('fill="#14213D"', 'fill="currentColor"');
 const PLACEHOLDER = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 9"><rect width="16" height="9" fill="#9aa0a6"/><path d="M0 9l5-5 4 4 2-2 5 3z" fill="#6b7178"/></svg>');
-const KINDS = [["foundation", "Foundations"], ["component", "Components"], ["pattern", "Patterns"]];
 const KIND_LABEL = { foundation: "Foundation", component: "Component", pattern: "Pattern" };
 const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 // Registry prose uses `code` spans; nothing else is interpreted.
@@ -89,28 +88,32 @@ const head = ({ title, depth = 0, extra = "" }) => {
 <link rel="stylesheet" href="${up}assets/joinery/css/joinery.css">
 ${extra}`;
 };
-const themeSwitch = () => `<div class="jn-theme-switch"><div class="jn-segmented" role="group" aria-label="Color mode">${[["light", "Light"], ["dark", "Dark"], ["system", "System"]].map(([v, l]) => `<button type="button" class="jn-segmented__option" data-value="${v}" aria-pressed="${v === "system"}">${l}</button>`).join("")}</div><div class="jn-segmented" role="group" aria-label="Theme">${themes.map((t, i) => `<button type="button" class="jn-segmented__option" data-value="${t.name}" aria-pressed="${i === 0}">${esc(t.label ?? t.name)}</button>`).join("")}</div></div>`;
-const shell = ({ title, crumbs = [], main, depth = 0, scripts = [] }) => {
+// Density, color mode and theme are chosen once, not on every page: they sit behind one "Look" button (Popover).
+const segmented = (label, options, attrs = "") => `<div class="jn-segmented" role="group" aria-label="${label}"${attrs}>${options.map(([v, l, on]) => `<button type="button" class="jn-segmented__option" data-value="${v}" aria-pressed="${on}">${esc(l)}</button>`).join("")}</div>`;
+const lookMenu = () => `<div class="jn-popover site-look"><button type="button" class="jn-button jn-button--secondary jn-popover__trigger" popovertarget="look"><span class="jn-button__label">Look</span></button><div id="look" class="jn-popover__panel site-look__panel" popover="auto">
+<p aria-hidden="true">Density</p>${segmented("Density", [["default", "Normal", true], ["compact", "Compact", false]], " data-density-switch")}
+<div class="jn-theme-switch"><p aria-hidden="true">Color mode</p>${segmented("Color mode", [["light", "Light", false], ["dark", "Dark", false], ["system", "System", true]])}<p aria-hidden="true">Theme</p>${segmented("Theme", themes.map((t, i) => [t.name, t.label ?? t.name, i === 0]))}</div>
+</div></div>`;
+// `own`: the page enhances its own controls (index.js) instead of everything on it (auto.js).
+const shell = ({ title, crumbs = [], main, depth = 0, scripts = [], own = false, wide = false, inElements = false }) => {
   const up = "../".repeat(depth);
   const trail = crumbs.length ? `<nav class="jn-crumbs" aria-label="Breadcrumb"><ol class="jn-crumbs__list">${crumbs.map(([label, href], i) => `<li class="jn-crumbs__item">${i === crumbs.length - 1 ? `<span class="jn-crumbs__current" aria-current="page">${esc(label)}</span>` : `<a class="jn-crumbs__link" href="${href}">${esc(label)}</a>`}</li>`).join("")}</ol></nav>` : "";
   return `${head({ title, depth, extra: `<link rel="stylesheet" href="${up}assets/site.css">` })}
-<script type="module" src="${up}assets/joinery/behaviors/auto.js"></script>
-<script type="module" src="${up}assets/site.js"></script>
+${own ? "" : `<script type="module" src="${up}assets/joinery/behaviors/auto.js"></script>\n`}<script type="module" src="${up}assets/site.js"></script>
 ${scripts.map(s => `<script type="module" src="${up}assets/${s}"></script>`).join("\n")}
 </head>
 <body class="jn-root">
 <a class="site-skip" href="#main">Skip to content</a>
 <header class="site-bar">
   <a class="site-home" href="${up}index.html" aria-label="joinery, all elements">${LOGO}</a>
-  <nav class="site-nav" aria-label="Site"><ul>${[["start.html", "Start here"], ["index.html", "Elements"], ["themes.html", "Themes"], ["https://github.com/CodeCaroS/joinery", "Code"]].map(([href, label]) => `<li><a href="${href.startsWith("http") ? href : up + href}"${title.startsWith(label) ? ' aria-current="page"' : ""}>${label}</a></li>`).join("")}</ul></nav>
-  <div class="site-looks"><div class="jn-segmented" role="group" aria-label="Density" data-density-switch>${[["default", "Normal"], ["compact", "Compact"]].map(([v, l]) => `<button type="button" class="jn-segmented__option" data-value="${v}" aria-pressed="${v === "default"}">${l}</button>`).join("")}</div>
-  ${themeSwitch()}</div>
+  <nav class="site-nav" aria-label="Site"><ul>${[["start.html", "Start here"], ["index.html", "Elements"], ["themes.html", "Themes"], ["https://github.com/CodeCaroS/joinery", "Code"]].map(([href, label]) => `<li><a href="${href.startsWith("http") ? href : up + href}"${title.startsWith(label) ? ' aria-current="page"' : inElements && label === "Elements" ? ' aria-current="true"' : ""}>${label}</a></li>`).join("")}</ul></nav>
+  ${lookMenu()}
 </header>
-<main id="main" tabindex="-1">
+<main id="main" tabindex="-1"${wide ? ' class="site-wide"' : ""}>
 ${trail}
 ${main}
 </main>
-<footer class="site-foot"><p>joinery ${esc(version)} · MIT · generated from the registry, so these pages always match the tests.</p></footer>
+<footer class="site-foot${wide ? " site-wide" : ""}"><p>joinery ${esc(version)} · MIT · generated from the registry, so these pages always match the tests.</p></footer>
 </body></html>
 `;
 };
@@ -181,12 +184,35 @@ function gherkin(text) {
   return H.join("\n");
 }
 
+// An example as it stands on a page of the docs: in its list or context, dialogs in place, pictures that exist.
+function shownHtml(el, ex, assets) {
+  let html = ex.html;
+  if (/^<dialog /.test(html)) html = html.replace("<dialog ", "<dialog open "); // shown in place, as in the gallery
+  if (el.parent) html = `<${el.parent}>${html}</${el.parent}>`; // a ListRow is an <li>: show it in its list
+  if (ex.context) html = ex.context.replace("{example}", html); // shown where it is meant to sit, e.g. an icon beside its label
+  // Example pictures point at an app's own files. /photos/<name>.svg are the docs' sample pictures
+  // (scripts/site/samples); any other picture gets a plain stand-in of the same shape.
+  html = html.replace(/(<img\b[^>]*?\ssrc=")\/photos\/([\w-]+\.svg)"/g, `$1${assets}samples/$2"`);
+  html = html.replace(/(<link\b[^>]*?\shref=")\/photos\/([\w-]+\.svg)"/g, `$1${assets}samples/$2"`); // React's image preload
+  return html.replace(/(<img\b[^>]*?\ssrc=")(?!data:|(?:\.\.\/)?assets\/samples\/)[^"]*"/g, `$1${PLACEHOLDER}"`);
+}
+// The first sentence of a summary, or of a long one the part before its colon: enough to tell entries apart.
+const brief = text => {
+  const sentence = text.match(/^.+?(?<!\b(?:e\.g|i\.e|vs|etc))\.(?=\s|$)/)?.[0] ?? text;
+  return sentence.length <= 110 ? sentence : (sentence.match(/^.+?(?=[:;]\s)/)?.[0].concat(".") ?? sentence);
+};
+const groupId = text => text.toLowerCase().replace(/[^a-z]+/g, "-");
+const KIND_GROUP = { pattern: "patterns", foundation: "foundations" };
+
 // ---------- One page per element ----------
 const colorSwatch = n => {
   const t = tokenByName.get(n);
   return t?.group === "color" ? `<span class="site-swatch" data-swatch="var(--jn-${n})" aria-hidden="true"></span>` : "";
 };
-const searchText = el => [el.name, el.id, el.summary, ...(el.anatomy ?? []).map(a => a.part), ...(el._tokens ?? []), ...(el.props ?? []).map(p => p.name)].join(" ").toLowerCase();
+// What the overview's search looks through. Tokens are apart (data-tokens): nearly every element uses a color
+// token, so "color" would find nearly every element.
+const tokenText = el => (el._tokens ?? []).map(n => `--jn-${n}`).join(" ");
+const searchText = el => [el.name, el.id, el.summary, ...(el.anatomy ?? []).map(a => a.part), ...(el.props ?? []).map(p => p.name)].join(" ").toLowerCase();
 
 for (const el of elements) {
   const S = []; // [id, heading, html]
@@ -194,14 +220,16 @@ for (const el of elements) {
 
   if (el.whenToUse || el.whenNotToUse) add("When to use", `${el.whenToUse ? `<p>${prose(el.whenToUse)}</p>` : ""}${el.whenNotToUse ? `<h3>When not to use</h3><p>${prose(el.whenNotToUse)}</p>` : ""}`);
   if (el.examples?.length) {
-    add("Examples", `${el.examples.map((ex, i) => {
+    add("Examples", `${el.kind === "component" ? `<div class="site-fw">${segmented("Code for", FW.map(([k, l], i) => [k, l, i === 0]), " data-fw-switch")}</div>` : ""}${el.examples.map((ex, i) => {
       const code = codeFor(el, ex);
       // A pattern's example is plain HTML made of components: there is no framework call to show.
       const fws = el.kind === "component" ? FW : FW.slice(0, 1);
+      const of = `<span class="jn-sr"> for ${esc(ex.name)}</span>`;
       return `<figure class="site-example" aria-labelledby="ex-${i}">
-  <figcaption><h3 id="ex-${i}">${esc(ex.name)}</h3> <a href="examples/${el.id}-${i + 1}.html">Open alone</a> <a href="compare/${el.id}-${i + 1}.html">Compare themes</a>${ex.shows ? `<p class="site-shows">${prose(ex.shows)}</p>` : ""}</figcaption>
+  <figcaption><h3 id="ex-${i}">${esc(ex.name)}</h3>${ex.shows ? `<p class="site-shows">${prose(ex.shows)}</p>` : ""}</figcaption>
   <iframe class="site-frame${ex.viewport === "phone" ? " site-frame--phone" : ""}" src="examples/${el.id}-${i + 1}.html" title="${esc(`${el.name} example: ${ex.name}`)}" loading="lazy"></iframe>
-  <details class="site-code-toggle"><summary>Show code <span class="site-quiet" data-fw-name>(HTML)</span><span class="jn-sr"> for ${esc(ex.name)}</span></summary><div class="site-code" data-code>${fws.map(([k, label]) => `<div class="site-code__panel" data-fw="${k}"${k === "html" ? "" : " hidden"}>${codeBlock(`code-${i}-${k}`, label, code[k], FW_LANGUAGE[k], `${ex.name} ${label}`)}</div>`).join("")}</div></details>
+  <div class="site-example__foot"><details class="site-code-toggle"><summary>Show code <span class="site-quiet" data-fw-name>(HTML)</span>${of}</summary><div class="site-code" data-code>${fws.map(([k, label]) => `<div class="site-code__panel" data-fw="${k}"${k === "html" ? "" : " hidden"}>${codeBlock(`code-${i}-${k}`, label, code[k], FW_LANGUAGE[k], `${ex.name} ${label}`)}</div>`).join("")}</div></details>
+  <p class="site-example__links"><a href="examples/${el.id}-${i + 1}.html">Open alone${of}</a> <a href="compare/${el.id}-${i + 1}.html">All themes${of}</a></p></div>
 </figure>`;
     }).join("\n")}`);
   }
@@ -228,39 +256,40 @@ for (const el of elements) {
   if (rel.length || usedBy.length || uses.length) add("Relations", `<ul>${rel.map(e => `<li>${esc(labelOf(e.type))} ${elLink(e.to)}${e.note ? `: ${prose(e.note)}` : ""}</li>`).join("")}${uses.length ? `<li>uses ${uses.map(e => elLink(e.to)).join(", ")}</li>` : ""}${usedBy.length ? `<li>is used by ${usedBy.map(e => elLink(e.to)).join(", ")}</li>` : ""}</ul>`);
   if (el.anatomy?.length) add("Anatomy", `<dl class="site-dl">${el.anatomy.map(a => `<dt><code>.${esc(a.part)}</code></dt><dd>${prose(a.role)}</dd>`).join("")}</dl>`);
   if (el._tokens?.length || el.cssVars?.length) add("Tokens", `<ul class="site-tokens">${(el._tokens ?? []).map(n => `<li>${colorSwatch(n)}<code>--jn-${esc(n)}</code>${tokenByName.get(n)?.value ? ` <span class="site-quiet">${esc(tokenByName.get(n).value)}</span>` : ""}</li>`).join("")}</ul>${el.cssVars?.length ? `<h3>Component variables</h3><dl class="site-dl">${el.cssVars.map(v => `<dt><code>--jn-${esc(v.name)}</code></dt><dd>${prose(v.description)}</dd>`).join("")}</dl>` : ""}`);
-  const kindHref = `index.html?kind=${el.kind}`;
+  // What most readers came for stays open; the reference below it opens on demand. A page without examples
+  // is about its rules, so those are open there.
+  const open = new Set(["when-to-use", "examples", ...(el.examples?.length ? [] : ["rules", "checklist", "glyphs"]), ...(el.kind === "foundation" ? ["tokens"] : [])]);
+  // A foundation such as Color is its tokens: they come first.
+  if (el.kind === "foundation") S.sort((a, b) => (b[0] === "tokens") - (a[0] === "tokens"));
+  const closed = S.filter(([id]) => !open.has(id));
+  const group = el.group ?? KIND_LABEL[el.kind] + "s";
+  const siblings = elements.filter(e => e.kind === el.kind && e.group === el.group && e !== el);
   const main = `<article class="site-entry">
 <h1>${esc(el.name)}</h1>
 <p class="site-meta">${KIND_LABEL[el.kind]}${el.status ? ` · <a href="index.html#status">${esc(el.status)}</a>` : ""}</p>
 <p class="site-lead">${prose(el.summary)}</p>
 <nav class="site-toc" aria-label="On this page"><ul>${S.map(([id, h]) => `<li><a href="#${id}">${esc(h)}</a></li>`).join("")}</ul></nav>
-${el.examples?.length && el.kind === "component" ? `<div class="site-fw"><div class="jn-segmented" role="group" aria-label="Code for" data-fw-switch>${FW.map(([k, l], i) => `<button type="button" class="jn-segmented__option" data-value="${k}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div></div>` : ""}
-${S.map(([id, h, html]) => `<section aria-labelledby="${id}"><h2 id="${id}">${esc(h)}</h2>\n${html}\n</section>`).join("\n")}
-</article>`;
-  writeFileSync(new URL(`${el.id}.html`, out), shell({ title: `${el.name} · joinery`, crumbs: [["Elements", "index.html"], [KIND_LABEL[el.kind] + "s", kindHref], [el.name]], main }));
+<div class="site-body">
+${S.filter(([id]) => open.has(id)).map(([id, h, html]) => `<section aria-labelledby="${id}"><h2 id="${id}">${esc(h)}</h2>\n${html}\n</section>`).join("\n")}
+${closed.length ? `<section aria-labelledby="reference"><h2 id="reference">Reference</h2>
+<div class="jn-accordion site-parts">${closed.map(([id, h, html]) => `<details class="jn-disclosure site-part" id="${id}"><summary class="jn-disclosure__summary"><h3>${esc(h)}</h3></summary><div class="jn-disclosure__body">\n${html.replaceAll("<h3", "<h4").replaceAll("</h3>", "</h4>")}\n</div></details>`).join("\n")}</div></section>` : ""}
+${siblings.length ? `<nav class="site-more" aria-labelledby="more"><h2 id="more">More in ${esc(group)}</h2><ul>${siblings.map(e => `<li><a href="${e.id}.html">${esc(e.name)}</a></li>`).join("")}</ul></nav>` : ""}
+</div></article>`;
+  writeFileSync(new URL(`${el.id}.html`, out), shell({ title: `${el.name} · joinery`, wide: true, inElements: true, crumbs: [["Elements", "index.html"], [group, `index.html?group=${KIND_GROUP[el.kind] ?? groupId(group)}`], [el.name]], main }));
 
   // Preview pages, one per example, and one theme comparison each.
   (el.examples ?? []).forEach((ex, i) => {
-    let html = ex.html;
-    if (/^<dialog /.test(html)) html = html.replace("<dialog ", "<dialog open "); // shown in place, as in the gallery
-    if (el.parent) html = `<${el.parent}>${html}</${el.parent}>`; // a ListRow is an <li>: show it in its list
-    if (ex.context) html = ex.context.replace("{example}", html); // shown where it is meant to sit, e.g. an icon beside its label
-    // Example pictures point at an app's own files. /photos/<name>.svg are the docs' sample pictures
-    // (scripts/site/samples); any other picture gets a plain stand-in of the same shape.
-    html = html.replace(/(<img\b[^>]*?\ssrc=")\/photos\/([\w-]+\.svg)"/g, "$1../assets/samples/$2\"");
-    html = html.replace(/(<link\b[^>]*?\shref=")\/photos\/([\w-]+\.svg)"/g, "$1../assets/samples/$2\""); // React's image preload
-    html = html.replace(/(<img\b[^>]*?\ssrc=")(?!data:|\.\.\/assets\/samples\/)[^"]*"/g, `$1${PLACEHOLDER}"`);
     writeFileSync(new URL(`examples/${el.id}-${i + 1}.html`, out), `${head({ title: `${el.name}: ${ex.name} · joinery preview`, depth: 1, extra: '<link rel="stylesheet" href="../assets/preview.css">' })}
 <script type="module" src="../assets/joinery/behaviors/auto.js"></script>
 <script type="module" src="../assets/preview.js"></script>
 </head>
 <body class="jn-root"><main id="main" tabindex="-1" class="pv" data-element="${el.id}"><h1 class="jn-sr">${esc(`${el.name}: ${ex.name}`)}</h1>
-${html}
+${shownHtml(el, ex, "../assets/")}
 </main></body></html>
 `);
     const looks = themes.flatMap(t => [[t, "light"], [t, "dark"]]);
     writeFileSync(new URL(`compare/${el.id}-${i + 1}.html`, out), shell({
-      title: `${el.name} in every theme · joinery`, depth: 1,
+      title: `${el.name} in every theme · joinery`, depth: 1, inElements: true,
       crumbs: [["Elements", "../index.html"], [el.name, `../${el.id}.html`], ["Compare themes"]],
       main: `<h1>${esc(el.name)}: ${esc(ex.name)}, in every theme</h1>
 <p class="site-lead">The same HTML in all ${themes.length} built-in themes, light and dark. Each one passes the same contrast checks.</p>
@@ -269,33 +298,48 @@ ${html}
   });
 }
 
-// ---------- Index with search, kind and group filter ----------
-const groupId = text => text.toLowerCase().replace(/[^a-z]+/g, "-");
-const item = e => `<li data-search="${esc(searchText(e))}"${e.group ? ` data-group="${groupId(e.group)}"` : ""}><a href="${e.id}.html">${esc(e.name)}</a>${e.status === "planned" ? ' <span class="site-quiet">planned</span>' : ""}${e.examples?.length ? ' <span class="jn-badge">live<span class="jn-sr"> preview</span></span>' : ""}<p>${prose(e.summary)}</p></li>`;
-const rows = KINDS.map(([kind, label]) => {
-  const list = elements.filter(e => e.kind === kind);
-  // Components under the group of what they are for (#198); foundations and patterns in one list each.
-  const body = kind === "component"
-    ? COMPONENT_GROUPS.map(g => [g, list.filter(e => e.group === g)]).filter(([, l]) => l.length).map(([g, l]) =>
-      `<section class="site-subgroup" aria-labelledby="g-${groupId(g)}"><h3 id="g-${groupId(g)}">${esc(g)} <span class="site-count">${l.length}</span></h3>
-<ul class="site-list">${l.map(item).join("")}</ul></section>`).join("\n")
-    : `<ul class="site-list">${list.map(item).join("")}</ul>`;
-  return `<section class="site-group" data-kind="${kind}" aria-labelledby="k-${kind}"><h2 id="k-${kind}">${label} <span class="site-count">${list.length}</span></h2>
-${body}</section>`;
-}).join("\n");
+// ---------- Index: components as tiles with a picture, patterns and foundations as lists ----------
+// A tile's picture is the element's own HTML, drawn with the page's CSS, so it follows the look the reader chose.
+// It is a picture: inert, hidden from screen readers, never enhanced (index.js), its ids made unique. What
+// opens on demand is shown open.
+// Components that take the width they are given.
+const TILE_FILL = new Set(["app-bar", "aspect-ratio", "bar-chart", "bottom-bar", "chat-composer", "chat-log", "code-block", "line-chart", "list-group", "list-row", "list-summary", "progress-line", "range-slider", "filter-bar", "separator", "skeleton", "split-panels", "table", "tabs", "timeline", "disclosure"]);
+const TILE_HTML = {
+  "filter-bar": '<section class="jn-filterbar"><div class="jn-filterbar__controls"><div class="jn-field"><label class="jn-field__label" for="q">Search videos</label><input id="q" class="jn-field__control" type="search"></div></div><p class="jn-filterbar__result">24 of 130 videos</p></section>',
+  toast: '<div class="jn-toast jn-toast--plain"><div class="jn-toast__box"><p class="jn-toast__message">Copied</p></div></div>',
+};
+function picture(el) {
+  const ex = el.examples?.[0];
+  if (!ex) return "";
+  const own = id => `t-${el.id}-${id}`;
+  const html = (TILE_HTML[el.id] ?? shownHtml(el, ex, "assets/"))
+    .replace(/\s(?:popover="[^"]*"|popovertarget="[^"]*"|closedby="[^"]*"|autofocus(?:="[^"]*")?)/gi, "")
+    .replace(/(<a\b[^>]*?\shref=")[^"]*"/g, '$1#"') // an app's own addresses, which lead nowhere here
+    .replace(/\s(id|for|name)="([^"]+)"/gi, (m, k, v) => ` ${k}="${own(v)}"`)
+    .replace(/\s(aria-(?:labelledby|describedby|controls|activedescendant|owns|errormessage|details))="([^"]+)"/g, (m, k, v) => ` ${k}="${v.split(/\s+/).map(own).join(" ")}"`);
+  return `<div class="site-pic${TILE_FILL.has(el.id) ? " site-pic--fill" : ""}" aria-hidden="true" inert><div class="site-pic__stage">${html}</div></div>`;
+}
+const entry = e => `<li data-search="${esc(searchText(e))}" data-name="${esc(`${e.name} ${e.id}`.toLowerCase())}" data-tokens="${esc(tokenText(e))}">${e.kind === "component" ? picture(e) : ""}<a href="${e.id}.html">${esc(e.name)}</a>${e.status === "planned" ? ' <span class="site-quiet">planned</span>' : ""}<p>${prose(brief(e.summary))}</p></li>`;
+const GROUPS = [
+  ...COMPONENT_GROUPS.map(g => [groupId(g), g, elements.filter(e => e.kind === "component" && e.group === g)]),
+  ...[["pattern", "Patterns"], ["foundation", "Foundations"]].map(([k, label]) => [KIND_GROUP[k], label, elements.filter(e => e.kind === k)]),
+].filter(([, , list]) => list.length);
 writeFileSync(new URL("index.html", out), shell({
-  title: "Elements · joinery",
-  main: `<h1>Every element of joinery</h1>
-<p class="site-lead">${elements.length} foundations, components and patterns, each with its rules and primary sources. Components show live previews and their code for HTML, React, Vue, Svelte and Jinja.</p>
+  title: "Elements · joinery", own: true, wide: true, scripts: ["index.js"],
+  main: `<h1>Elements</h1>
+<p class="site-lead">Components with live pictures, and the patterns and foundations behind them.</p>
+<div class="site-index">
 <form class="site-filter" role="search" data-filter>
-  <div class="jn-field"><label class="jn-field__label" for="q">Search</label><input id="q" class="jn-field__control" type="search" autocomplete="off" aria-describedby="q-hint"><p class="jn-field__hint" id="q-hint">Names, summaries, CSS parts, tokens and props.</p></div>
-  <div class="jn-segmented" role="group" aria-label="Show" data-kind-filter><button type="button" class="jn-segmented__option" data-value="" aria-pressed="true">All</button>${KINDS.map(([k, l]) => `<button type="button" class="jn-segmented__option" data-value="${k}" aria-pressed="false">${l}</button>`).join("")}</div>
-  <div class="jn-chips site-groups" role="group" aria-labelledby="groups-label" data-group-filter><span class="jn-chips__label" id="groups-label">Component groups</span><ul class="jn-chips__list">${COMPONENT_GROUPS.map(g => [g, elements.filter(e => e.kind === "component" && e.group === g).length]).filter(([, n]) => n).map(([g, n]) => `<li><button type="button" class="jn-chip" aria-pressed="false" data-value="${groupId(g)}"><span class="jn-chip__label">${esc(g)}</span><span class="jn-chip__count">${n}</span></button></li>`).join("")}</ul></div>
-  <p class="site-quiet" role="status" data-count>${elements.length} elements</p>
+  <div class="jn-field"><label class="jn-field__label" for="q">Search</label><input id="q" class="jn-field__control" type="search" autocomplete="off"></div>
+  <div class="jn-chips site-groups" role="group" aria-label="Show only" data-group-filter><ul class="jn-chips__list">${GROUPS.map(([id, label, list]) => `<li><button type="button" class="jn-chip" aria-pressed="false" data-value="${id}"><span class="jn-chip__label">${esc(label)}</span><span class="jn-chip__count">${list.length}</span></button></li>`).join("")}</ul></div>
+  <div class="site-result"><p class="site-quiet" role="status" data-count>${elements.length} elements</p><button type="button" class="jn-button jn-button--secondary jn-button--small" data-clear hidden><span class="jn-button__label">Show all</span></button></div>
 </form>
-${rows}
-<p class="site-empty" hidden data-empty>Nothing matches. Try a shorter word, show all kinds, or clear the groups.</p>
-<section aria-labelledby="status"><h2 id="status">Status</h2><dl class="site-dl">${Object.entries(STATUS_MEANING).map(([k, v]) => `<dt><code>${esc(k)}</code></dt><dd>${prose(v[0].toUpperCase() + v.slice(1))}.</dd>`).join("")}</dl></section>`,
+<div class="site-results" data-results>
+${GROUPS.map(([id, label, list]) => `<section class="site-group" data-group="${id}" aria-labelledby="g-${id}"><h2 id="g-${id}">${esc(label)}</h2>
+<ul class="${list[0].kind === "component" ? "site-tiles" : "site-list"}">${list.map(entry).join("")}</ul></section>`).join("\n")}
+<p class="site-empty" hidden data-empty>Nothing matches. Try a shorter word or show all.</p>
+<section aria-labelledby="status"><h2 id="status">Status</h2><dl class="site-dl">${Object.entries(STATUS_MEANING).map(([k, v]) => `<dt><code>${esc(k)}</code></dt><dd>${prose(v[0].toUpperCase() + v.slice(1))}.</dd>`).join("")}</dl></section>
+</div></div>`,
 }));
 
 // ---------- Themes, and a custom theme made in the browser ----------

@@ -1,4 +1,5 @@
-// The docs site: search and kind filter on the index, the framework switch for code, copy buttons.
+// Every page of the docs site: the framework switch for code, copy buttons, the density switch, links to closed sections.
+// The index has its own script (index.js).
 const fwKey = "joinery-docs-framework";
 
 // Copy buttons copy the code block they belong to (enhance.js reads data-value on click).
@@ -50,60 +51,27 @@ if (fwSwitch) {
   });
 }
 
-// Index: filter by words, by kind and by component group (several groups at once; none means all); the count
-// is announced and the choice is kept in the URL (?q=…&kind=…&group=forms,charts), so it can be linked.
-const form = document.querySelector("[data-filter]");
-if (form) {
-  const input = form.querySelector("input[type=search]");
-  const kinds = form.querySelector("[data-kind-filter]");
-  const count = form.querySelector("[data-count]");
-  const groupFilter = form.querySelector("[data-group-filter]");
-  const groupChips = [...(groupFilter?.querySelectorAll(".jn-chip") ?? [])];
-  const empty = document.querySelector("[data-empty]");
-  const params = new URLSearchParams(location.search);
-  let kind = ["foundation", "component", "pattern"].includes(params.get("kind")) ? params.get("kind") : "";
-  input.value = params.get("q") ?? "";
-  const known = new Set(groupChips.map(c => c.dataset.value));
-  let groups = new Set((params.get("group") ?? "").split(",").filter(g => known.has(g)));
-  let said;
-  const run = () => {
-    // Groups only sort components: with foundations or patterns alone they are ignored (also from the URL).
-    if (kind === "foundation" || kind === "pattern") groups.clear();
-    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
-    let shown = 0;
-    for (const group of document.querySelectorAll(".site-group")) {
-      let inGroup = 0;
-      for (const item of group.querySelectorAll("[data-search]")) {
-        // A chosen group shows only components of that group; foundations and patterns have no group.
-        const inGroups = !groups.size || groups.has(item.dataset.group);
-        const hit = (!kind || group.dataset.kind === kind) && inGroups && words.every(w => item.dataset.search.includes(w));
-        item.hidden = !hit;
-        if (hit) inGroup++;
-      }
-      group.hidden = inGroup === 0;
-      shown += inGroup;
-      // A group heading of components (Forms, Charts...) goes with its last shown item.
-      for (const sub of group.querySelectorAll(".site-subgroup")) sub.hidden = !sub.querySelector("[data-search]:not([hidden])");
-    }
-    for (const o of kinds.querySelectorAll(".jn-segmented__option")) o.setAttribute("aria-pressed", String(o.dataset.value === kind));
-    for (const c of groupChips) c.setAttribute("aria-pressed", String(groups.has(c.dataset.value)));
-    if (groupFilter) groupFilter.hidden = kind === "foundation" || kind === "pattern";
-    // The count is a status: it is said once typing pauses, not on every key.
-    const countText = `${shown} ${groups.size ? (shown === 1 ? "component" : "components") : (shown === 1 ? "element" : "elements")}`;
-    clearTimeout(said);
-    said = setTimeout(() => { count.textContent = countText; }, count.textContent ? 500 : 0);
-    empty.hidden = shown > 0;
-    const url = new URL(location.href);
-    for (const [k, v] of [["q", input.value], ["kind", kind], ["group", [...groups].join(",")]]) v ? url.searchParams.set(k, v) : url.searchParams.delete(k);
-    history.replaceState(null, "", url);
-  };
-  form.addEventListener("submit", event => event.preventDefault());
-  input.addEventListener("input", run);
-  kinds.addEventListener("click", event => {
-    const o = event.target.closest(".jn-segmented__option");
-    if (o) { kind = o.dataset.value; run(); }
-  });
-  // The chips toggle themselves (enhance.js, FilterChips) and report the chosen groups.
-  groupFilter?.addEventListener("joinery:change", event => { groups = new Set(event.detail); run(); });
-  run();
-}
+// The reference sections of an element page are closed: a link to one opens it. The previews above grow while
+// they load, so the target is brought back into place until the reader takes over.
+let follow;
+const openTarget = () => {
+  follow?.();
+  const target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (!target) return;
+  const part = target.closest("details");
+  if (part) part.open = true;
+  target.scrollIntoView();
+  const body = target.closest(".site-body");
+  if (!body) return;
+  const stop = new AbortController();
+  const sizes = new ResizeObserver(() => target.scrollIntoView());
+  follow = () => { sizes.disconnect(); stop.abort(); };
+  for (const frame of body.querySelectorAll(".site-frame")) sizes.observe(frame);
+  for (const type of ["wheel", "touchstart", "pointerdown", "keydown"]) addEventListener(type, () => follow(), { signal: stop.signal, passive: true });
+};
+openTarget();
+addEventListener("hashchange", openTarget);
+// The same link a second time changes no hash, but the section may have been closed since.
+document.querySelector(".site-toc")?.addEventListener("click", event => {
+  if (event.target.closest("a")?.hash === location.hash) openTarget();
+});

@@ -3,6 +3,7 @@
 // the stored choice; every other page uses the choice stored by the theme switch.
 (function () {
   var root = document.documentElement;
+  root.classList.add("js"); // controls that need script are only shown with it (site.css)
   var NAME = /^[a-z][a-z0-9-]{0,31}$/;
   var apply = function (v) {
     if (!v || typeof v !== "object") return;

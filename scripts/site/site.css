@@ -1,51 +1,82 @@
-/* The docs site. Built from joinery tokens only; laid out like a register, not a card wall:
-   one reading column, ink rules between entries, previews as wide as the column. */
+/* The docs site, built from joinery tokens only: a slim header, one reading column with its table of contents
+   beside it, and an overview of component pictures. */
 body { margin: 0; }
 .site-skip { position: absolute; left: var(--jn-space-2); top: var(--jn-space-2); z-index: 10; padding: var(--jn-space-2) var(--jn-space-3);
   background: var(--jn-color-paper); color: var(--jn-color-ink); border: 2px solid var(--jn-color-ink); transform: translateY(-200%); }
 .site-skip:focus-visible { transform: none; }
 @media (prefers-reduced-motion: no-preference) { .site-skip { transition: transform var(--jn-motion-fast) var(--jn-motion-ease); } }
 
-.site-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--jn-space-2) var(--jn-space-4);
-  padding: var(--jn-space-3); border-bottom: 2px solid var(--jn-color-ink); }
+.site-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 var(--jn-space-4);
+  padding: var(--jn-space-2) var(--jn-space-3); border-bottom: 2px solid var(--jn-color-ink); }
 .site-home { display: inline-flex; padding-block: var(--jn-space-1); color: var(--jn-color-ink); }
-.site-home svg { display: block; height: 2.25rem; width: auto; }
-.site-nav ul { display: flex; gap: var(--jn-space-3); list-style: none; margin: 0; padding: 0; }
+.site-home svg { display: block; height: 1.75rem; width: auto; }
+.site-nav { grid-column: 1 / -1; }
+.site-nav ul { display: flex; flex-wrap: wrap; gap: var(--jn-space-3); list-style: none; margin: 0; padding: 0; }
 .site-nav a { display: inline-block; padding-block: var(--jn-space-2); }
-.site-nav a[aria-current="page"] { text-decoration-thickness: 3px; text-decoration-color: var(--jn-color-accent); }
-.site-looks { display: flex; flex-wrap: wrap; gap: var(--jn-space-2); }
-@media (width >= 600px) { .site-looks { margin-inline-start: auto; } }
+.site-nav a[aria-current] { text-decoration-thickness: 3px; text-decoration-color: var(--jn-color-accent); }
+@media (width >= 40rem) {
+  .site-bar { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .site-nav { grid-column: 2; grid-row: 1; }
+}
+/* The Popover's wrapper takes no part in layout; here it holds the place at the end of the first row. */
+.site-bar > .site-look { display: block; grid-column: -2; grid-row: 1; }
+/* Look: density, color mode and theme, each under its name. */
+.site-look__panel p { margin: 0 0 var(--jn-space-1); font-size: var(--jn-text-s); color: var(--jn-color-quiet); }
+.site-look__panel :is(.jn-segmented, .jn-theme-switch) + p, .site-look__panel .jn-theme-switch { margin-block-start: var(--jn-space-3); }
+.site-look__panel .jn-theme-switch { display: block; }
 
 main { max-width: 52rem; margin: 0 auto; padding: var(--jn-space-4) var(--jn-space-3) var(--jn-space-6); }
+.site-wide.site-wide { max-width: 80rem; }
+/* Controls that only work with script are only there with it. */
+html:not(.js) :is(.site-look, .site-fw, .site-filter) { display: none; }
 main:focus { outline-color: transparent; }
 main:focus-visible { outline: var(--jn-focus-width) solid var(--jn-color-ink); }
 h1 { font-size: var(--jn-text-xl); line-height: 1.15; margin: var(--jn-space-3) 0 var(--jn-space-2); }
-h2 { font-size: var(--jn-text-l); margin: var(--jn-space-6) 0 var(--jn-space-3); padding-top: var(--jn-space-2); border-top: 2px solid var(--jn-color-ink); }
-h3 { font-size: var(--jn-text-m); margin: var(--jn-space-4) 0 var(--jn-space-2); }
-.site-lead { font-size: var(--jn-text-l); line-height: 1.4; margin: 0 0 var(--jn-space-4); max-width: 40em; }
+/* :where() leaves headings inside the overview's pictures to their component. */
+h2:where(:not([class])) { font-size: var(--jn-text-l); margin: var(--jn-space-6) 0 var(--jn-space-3); padding-top: var(--jn-space-2); border-top: 2px solid var(--jn-color-ink); }
+h3:where(:not([class])), h4 { font-size: var(--jn-text-m); margin: var(--jn-space-4) 0 var(--jn-space-2); }
+.site-lead { font-size: var(--jn-text-l); line-height: 1.4; margin: 0 0 var(--jn-space-3); max-width: 40em; }
 .site-meta, .site-quiet, .site-src { color: var(--jn-color-quiet); font-size: var(--jn-text-s); }
 .site-meta { margin: 0 0 var(--jn-space-2); }
 code, pre { font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace; font-size: .9em; }
 pre:not(.jn-code__body) { overflow: auto; margin: var(--jn-space-2) 0 0; padding: var(--jn-space-3); background: var(--jn-color-soft); border: 1px solid var(--jn-color-line); white-space: pre; }
-section { scroll-margin-top: var(--jn-space-3); }
+section, .site-part, h2 { scroll-margin-top: var(--jn-space-3); }
 
-.site-toc ul { display: flex; flex-wrap: wrap; gap: var(--jn-space-1) var(--jn-space-3); list-style: none; margin: 0; padding: 0; font-size: var(--jn-text-s); }
-.site-toc a { display: inline-block; padding-block: var(--jn-space-1); }
-/* Focus scrolled into view stays clear of the sticky "Code for" bar (WCAG 2.4.11). */
-html:has(.site-fw) { scroll-padding-block-start: calc(var(--jn-size-target) + var(--jn-space-2) * 2 + var(--jn-space-3)); }
-.site-fw { position: sticky; top: 0; z-index: 2; margin-top: var(--jn-space-4); padding: var(--jn-space-2) 0; background: var(--jn-color-paper); border-bottom: 1px solid var(--jn-color-line); }
+/* The table of contents: one row that scrolls sideways on narrow screens, beside the text on wide ones. */
+.site-toc ul { display: flex; gap: 0 var(--jn-space-3); list-style: none; margin: 0; padding: 0; font-size: var(--jn-text-s); overflow-x: auto; }
+.site-toc li { flex: none; }
+.site-toc a { display: inline-block; padding-block: var(--jn-space-2); }
+.site-body { min-width: 0; }
+.site-body > section:first-child > h2 { margin-top: var(--jn-space-4); }
+@media (width >= 64rem) {
+  .site-entry { display: grid; grid-template-columns: minmax(0, 52rem) 12rem; justify-content: space-between; column-gap: var(--jn-space-6); }
+  .site-entry > :not(.site-toc) { grid-column: 1; }
+  .site-toc { grid-column: 2; grid-row: 1 / span 4; }
+  .site-toc ul { position: sticky; top: var(--jn-space-4); display: block; padding-block-start: var(--jn-space-3); overflow: visible; }
+  .site-toc a { padding-block: var(--jn-space-1); }
+}
+.site-fw { margin-block-end: var(--jn-space-4); }
+
+/* Reference: closed until asked for. */
+.site-part h3 { margin: 0; }
+.site-part .jn-disclosure__body > :first-child { margin-top: 0; }
+@media (width < 40rem) { .site-part .jn-disclosure__body { padding-inline-start: 0; } }
+.site-more ul { display: flex; flex-wrap: wrap; gap: 0 var(--jn-space-4); list-style: none; margin: 0; padding: 0; }
+.site-more a { display: inline-block; padding-block: var(--jn-space-2); }
 
 .site-example { margin: 0 0 var(--jn-space-5); }
-.site-example figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--jn-space-1) var(--jn-space-3); }
-.site-example figcaption h3 { margin: 0; margin-inline-end: auto; }
-.site-example figcaption a { font-size: var(--jn-text-s); padding-block: var(--jn-space-1); }
-.site-frame { display: block; width: 100%; min-height: 8rem; margin-top: var(--jn-space-2); border: 1px solid var(--jn-color-edge); background: var(--jn-color-paper); }
+.site-example figcaption h3 { margin: 0; }
+.site-frame { display: block; width: 100%; min-height: 6rem; margin-top: var(--jn-space-2); border: 1px solid var(--jn-color-edge); background: var(--jn-color-paper); }
 .site-code__panel { margin-top: var(--jn-space-2); }
 /* What an example shows, under its heading; the code waits behind "Show code" so the page reads as previews. */
-.site-shows { flex-basis: 100%; margin: 0; color: var(--jn-color-quiet); max-width: 65ch; }
+.site-shows { margin: 0; color: var(--jn-color-quiet); max-width: 65ch; }
 .site-frame--phone { max-width: 390px; }
-.site-code-toggle { margin-top: var(--jn-space-2); }
 .site-code-toggle > summary { inline-size: fit-content; line-height: var(--jn-size-target); cursor: pointer; }
+/* The two links share the row of "Show code" where there is room; the open code takes the full width. */
+.site-example__foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--jn-space-3); margin-top: var(--jn-space-1); }
+.site-code-toggle { min-inline-size: 0; }
+.site-code-toggle[open] { flex: 1 0 100%; inline-size: 100%; }
+.site-example__links { display: flex; flex-wrap: wrap; gap: 0 var(--jn-space-3); margin: 0; font-size: var(--jn-text-s); line-height: var(--jn-size-target); }
 .site-code-toggle .jn-code__body { max-block-size: 24rem; }
 
 .site-rules { padding-inline-start: var(--jn-space-4); }
@@ -69,27 +100,76 @@ html:has(.site-fw) { scroll-padding-block-start: calc(var(--jn-size-target) + va
 .site-gtable { border-collapse: collapse; margin: var(--jn-space-1) 0 var(--jn-space-2) var(--jn-space-4); font-size: var(--jn-text-s); }
 .site-gtable td { border: 1px solid var(--jn-color-line); padding: 2px var(--jn-space-2); }
 
-/* Index: a register, one ink rule per kind, entries as a dense two-column list. */
-/* The kind filter sits on the search input's row, not on its hint: the field's parts join the form's grid
-   (label / input + filter / hint / count, the filter only beside the input) and the filter is as tall as the input. One column on phones. */
-.site-filter { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--jn-space-1) var(--jn-space-3); align-items: center; }
-.site-filter .jn-field { display: contents; }
-.site-filter .jn-field__label { grid-column: 1; }
-.site-filter .jn-field__control { grid-column: 1; grid-row: 2; }
-.site-filter .jn-field__hint { grid-column: 1; grid-row: 3; }
-.site-filter [data-kind-filter] { grid-column: 2; grid-row: 2; min-height: var(--jn-size-target); }
-.site-filter [data-group-filter] { grid-column: 1 / -1; margin-block-start: var(--jn-space-2); }
-.site-filter [data-count] { grid-column: 1 / -1; margin: var(--jn-space-2) 0 0; }
-@media (max-width: 40rem) {
-  .site-filter { grid-template-columns: minmax(0, 1fr); }
-  .site-filter .jn-field__control, .site-filter .jn-field__hint, .site-filter [data-kind-filter] { grid-column: 1; grid-row: auto; }
+/* Overview: search and groups beside the list on wide screens, above it and always in reach on narrow ones. */
+.site-filter { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--jn-space-2); background: var(--jn-color-paper); }
+.site-filter .jn-field { margin: 0; }
+.site-result { display: flex; align-items: center; justify-content: space-between; gap: var(--jn-space-2); min-height: var(--jn-size-target-min); }
+.site-result p { margin: 0; }
+.site-group > h2 { margin-top: 0; }
+.site-group:not([hidden]) ~ .site-group { margin-top: var(--jn-space-5); }
+@media (width < 64rem) {
+  .site-filter { z-index: 2; padding-block: var(--jn-space-2); }
+  .site-filter .jn-field { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--jn-space-2); }
+  .site-filter .jn-field__control { inline-size: 100%; }
+  .site-groups .jn-chips__list { flex-wrap: nowrap; justify-self: stretch; min-inline-size: 0; overflow-x: auto; padding: 6px; margin: -6px; } /* room for the focus ring */
+  .site-groups { inline-size: 100%; grid-template-columns: minmax(0, 1fr); }
+  .site-groups li { flex: none; }
+  .site-results { margin-top: var(--jn-space-3); }
 }
-.site-count { color: var(--jn-color-quiet); font-weight: var(--jn-weight-regular); }
-.site-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 0 var(--jn-space-5); }
-.site-list li { padding: var(--jn-space-2) 0 var(--jn-space-3); border-bottom: 1px solid var(--jn-color-line); }
-.site-list a { font-weight: var(--jn-weight-heavy); }
-.site-list p { margin: var(--jn-space-1) 0 0; font-size: var(--jn-text-s); color: var(--jn-color-quiet); }
+/* A short window (a phone on its side, 200 % zoom) needs its height for the list. */
+@media (width < 64rem) and (height >= 34rem) {
+  .site-filter { position: sticky; top: 0; border-bottom: 1px solid var(--jn-color-line); }
+  html:has(.site-filter) { scroll-padding-block-start: 11rem; }
+}
+@media (width >= 64rem) {
+  .site-index { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: var(--jn-space-6); align-items: start; }
+  .site-filter { position: sticky; top: 0; max-height: 100dvh; overflow-y: auto; padding: var(--jn-space-2) var(--jn-space-2) var(--jn-space-3) 6px; margin-inline-start: -6px; }
+  .site-groups, .site-groups .jn-chips__list { justify-items: stretch; }
+  .site-groups .jn-chips__list { display: grid; gap: var(--jn-space-1); }
+  .site-groups .jn-chip { inline-size: 100%; }
+  .site-groups .jn-chip__count { margin-inline-start: auto; }
+  .site-results { margin-top: 0; }
+}
+/* What the components in the pictures would ask of the page (room for a bar or a toast) doesn't apply here. */
+html:has(.site-tiles) { scroll-padding-block-end: 0; }
+
+.site-tiles, .site-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.site-tiles { grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); gap: var(--jn-space-3); }
+@media (width >= 40rem) { .site-tiles { grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--jn-space-4) var(--jn-space-3); } }
+.site-tiles > li { position: relative; }
+.site-tiles > li > a, .site-list a { font-weight: var(--jn-weight-heavy); }
+.site-tiles > li > a { display: inline-block; padding-block: var(--jn-space-1); }
+/* The whole tile is the link's target. */
+.site-tiles > li > a::after { content: ""; position: absolute; inset: 0; }
+.site-tiles > li > p, .site-list p { margin: 0; font-size: var(--jn-text-s); color: var(--jn-color-quiet); }
+@media (width < 40rem) { .site-tiles > li > p { display: none; } } /* two columns: the picture says it */
+.site-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 0 var(--jn-space-5); }
+.site-list > li { padding: var(--jn-space-2) 0; border-bottom: 1px solid var(--jn-color-line); }
 .site-empty { font-size: var(--jn-text-l); }
+
+/* A picture is the component itself, smaller, on a small stage. contain: a fixed toast, bar or sheet stays in it. */
+.site-pic { display: grid; block-size: 7.5rem; overflow: hidden; contain: strict; border: 1px solid var(--jn-color-edge); border-radius: var(--jn-radius-m); background: var(--jn-color-paper); }
+@media (width >= 40rem) { .site-pic { block-size: 10rem; } }
+@media (hover: hover) { .site-tiles > li:hover .site-pic { border-color: var(--jn-color-ink); } }
+/* Every picture is laid out about 20rem wide and then made smaller, so it looks the same on a phone and a wide screen. */
+.site-pic__stage { zoom: .55; inline-size: min(20rem, 100%); justify-self: center; display: grid; grid-template-columns: minmax(0, 1fr); align-content: safe center; justify-items: safe center; padding: var(--jn-space-3); }
+@media (width >= 40rem) { .site-pic__stage { zoom: .75; } }
+.site-pic__stage > * { max-inline-size: 100%; }
+.site-pic * { animation: none !important; transition: none !important; } /* a picture holds still */
+/* Components as wide as their place, which would shrink to nothing when centered. */
+.site-pic--fill .site-pic__stage { justify-items: stretch; }
+.site-pic .jn-split { container-type: normal; } /* side by side also on the small stage */
+.site-pic .jn-skeleton { inline-size: 11rem; justify-self: center; }
+.site-pic .jn-chart--line > :is(.jn-chart__title, .jn-chart__summary, .jn-chart__data) { display: none; }
+.site-pic .jn-chart__svg { block-size: 6rem; }
+@media (width < 40rem) { .site-pic .jn-command .jn-kbd { display: none; } } /* the commands stay readable */
+/* What opens on demand is drawn open, in place. */
+.site-pic .jn-dialog { position: static; margin: 0; inline-size: 100%; block-size: auto; opacity: 1; scale: none; translate: none; }
+.site-pic .jn-dialog.jn-sheet { align-self: end; border-bottom: 1px solid var(--jn-color-edge); }
+.site-pic :is(.jn-popover__panel, .jn-menu__list) { display: block; position: static; margin: var(--jn-space-1) 0 0; opacity: 1; scale: none; translate: none; }
+.site-pic :is(.jn-popover, .jn-menu) { display: grid; justify-items: start; }
+.site-pic .jn-tooltip__bubble { visibility: visible; opacity: 1; scale: none; }
+.site-pic__stage > .jn-skip { position: static; transform: none; translate: none; opacity: 1; clip-path: none; }
 
 .site-compare { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: var(--jn-space-4); }
 .site-compare h2 { font-size: var(--jn-text-m); margin: 0; border: 0; padding: 0; }
@@ -109,9 +189,6 @@ html:has(.site-fw) { scroll-padding-block-start: calc(var(--jn-size-target) + va
 
 @media (forced-colors: active) {
   .site-frame, pre:not(.jn-code__body), .site-maker__look { border-color: CanvasText; }
-  .site-nav a[aria-current="page"] { text-decoration-color: LinkText; }
+  .site-nav a[aria-current] { text-decoration-color: LinkText; }
 }
 .site-steps .site-doc { margin: var(--jn-space-1) 0 var(--jn-space-2); padding: var(--jn-space-2); white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible; }
-/* Components under the group of what they are for (Forms, Charts...), one heading each. */
-.site-subgroup > h3 { margin-block: var(--jn-space-4) var(--jn-space-2); font-size: var(--jn-text-m); }
-.site-subgroup[hidden] { display: none; }
