@@ -246,7 +246,7 @@ Feature: Menu
 - uses foundation [Focus](focus.md) via `--jn-focus-width`
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`, `--jn-motion-press`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-border`, `--jn-size-mark`, `--jn-size-target-min`, `--jn-size-line`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-control-pad`, `--jn-size-border`, `--jn-size-mark`, `--jn-size-target-min`, `--jn-size-line`
 - uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`, `--jn-space-3`, `--jn-space-4`
 - uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-weight-regular`, `--jn-text-s`
 
@@ -278,6 +278,7 @@ Feature: Menu
 | `--jn-space-2` | `8px` |
 | `--jn-space-1` | `4px` |
 | `--jn-size-target` | `44px` |
+| `--jn-size-control-pad` | `8px` |
 | `--jn-space-3` | `16px` |
 | `--jn-weight-bold` | `700` |
 | `--jn-size-border` | `2px` |

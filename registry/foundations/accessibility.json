@@ -61,7 +61,7 @@
       ]
     },
     {
-      "text": "Dragging is never the only way: the BottomSheet closes by button and Escape too, uploads have a file button besides the drop zone, and a tap on a RangeSlider's track moves the nearest thumb there. One gap is open: SplitPanels' separator takes a click to shrink and restore, but any other share needs dragging or the keyboard.",
+      "text": "Dragging is never the only way: the BottomSheet closes by button and Escape too, uploads have a file button besides the drop zone, a tap on a RangeSlider's track moves the nearest thumb there, and SplitPanels' separator has two arrows that move it one step.",
       "sources": [
         "wcag-dragging"
       ]

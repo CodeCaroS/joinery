@@ -103,7 +103,8 @@ ${scripts.map(s => `<script type="module" src="${up}assets/${s}"></script>`).joi
 <header class="site-bar">
   <a class="site-home" href="${up}index.html" aria-label="joinery, all elements">${LOGO}</a>
   <nav class="site-nav" aria-label="Site"><ul>${[["start.html", "Start here"], ["index.html", "Elements"], ["themes.html", "Themes"], ["https://github.com/CodeCaroS/joinery", "Code"]].map(([href, label]) => `<li><a href="${href.startsWith("http") ? href : up + href}"${title.startsWith(label) ? ' aria-current="page"' : ""}>${label}</a></li>`).join("")}</ul></nav>
-  ${themeSwitch()}
+  <div class="site-looks"><div class="jn-segmented" role="group" aria-label="Density" data-density-switch>${[["default", "Normal"], ["compact", "Compact"]].map(([v, l]) => `<button type="button" class="jn-segmented__option" data-value="${v}" aria-pressed="${v === "default"}">${l}</button>`).join("")}</div>
+  ${themeSwitch()}</div>
 </header>
 <main id="main" tabindex="-1">
 ${trail}

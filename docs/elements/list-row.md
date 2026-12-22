@@ -192,7 +192,7 @@ Feature: ListRow
 - is an alternative to [Timeline](timeline.md): A list when the order matters more than how events overlap in time.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-quiet`, `--jn-color-error`
-- uses foundation [Sizing](sizing.md) via `--jn-size-mark`
+- uses foundation [Sizing](sizing.md) via `--jn-size-mark`, `--jn-size-target`
 - uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`, `--jn-space-3`
 - uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-text-s`
 
@@ -225,6 +225,7 @@ Feature: ListRow
 | `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2c3650, pencil #e1e2e5 / #33363c |
 | `--jn-weight-bold` | `700` |
 | `--jn-size-mark` | `3px` |
+| `--jn-size-target` | `44px` |
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
 | `--jn-text-s` | `0.875rem` |
 | `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |

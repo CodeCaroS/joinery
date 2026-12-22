@@ -43,7 +43,7 @@
 .jn-drawer__list { list-style: none; margin: 0; padding: 0; display: grid; }
 .jn-drawer__item {
   position: relative; display: flex; align-items: center; min-height: var(--jn-size-target);
-  padding: var(--jn-space-2) var(--jn-space-3); /* no gaps between items: hover never flickers */
+  padding: var(--jn-size-control-pad) var(--jn-space-3); /* no gaps between items: hover never flickers */
   text-decoration: none; color: var(--jn-color-quiet); border-radius: var(--jn-radius-m);
 }
 @media (hover: hover) { .jn-drawer__item:hover { color: var(--jn-color-ink); background: var(--jn-color-soft); } }

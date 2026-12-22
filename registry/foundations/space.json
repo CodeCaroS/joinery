@@ -8,7 +8,7 @@
   ],
   "rules": [
     {
-      "text": "Only values from the scale: 4, 8, 16, 24, 32, 48 px.",
+      "text": "Only values from the scale: 4, 8, 16, 24, 32, 48 px. Compact areas set the same six steps to smaller values (see Density).",
       "sources": [
         "lead-spacing"
       ]
@@ -46,6 +46,10 @@
         {
           "file": "components/command-menu.css",
           "reason": "the palette sits 12svh from the top of the screen, a share of the viewport, not a distance between elements"
+        },
+        {
+          "file": "components/tree-view.css",
+          "reason": "the tip of the turned chevron takes part of the gap, so it is at least half an em"
         }
       ]
     }

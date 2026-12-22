@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.53.0
+
+A compact version of everything (closes #222), and SplitPanels that resize without dragging (closes #225).
+
+Breaking, and how to move:
+
+- SplitPanels shows two small arrows on its line and is at least 72px high (112px on touch) while the panes sit side by side; give a lower box more room. Markup of your own needs the two `jn-split__step` spans of the example to get the arrows.
+- SplitPanels: while dragging, the line keeps its distance to the pointer (it jumped by up to half its width). Tests that drag to an exact pixel need the new value.
+- The skip link is 44px high (was 41px). At 200 % text avatars are 72px (were 88px), and the gap beside the chevron of Disclosure and TreeView is wider. A ListRow link's touch target is 49px (was 52px).
+
+Everything else looks as before without `data-density`.
+
+- `data-density="compact"` on `<html>`, any container or a single component makes everything inside it smaller: the space scale becomes 4, 6, 12, 16, 24, 32 px and with a mouse buttons, fields, options and tabs are 32px high instead of 44px. Text sizes stay, targets never go below 24px, and touch screens keep 44px. `data-density="default"` switches back inside a compact area. See the new Density foundation.
+- On form fields the attribute reaches the control, and the label, hint and error around it follow.
+- New token `--jn-size-control-pad`: the space above and below the text of a control.
+- Table and TreeView keep their `density` prop, which goes one step further.
+- SplitPanels: a tap on one of the arrows moves the line one step, as the arrow keys do (WCAG 2.5.7).
+- The docs have a switch between normal and compact beside the theme switch.
+
 ## 0.52.0
 
 Icons before and after the label on buttons and navigation items, and icons an app can swap for its own set (closes #220, #221).

@@ -5,7 +5,7 @@
 .jn-field__label { font-weight: var(--jn-weight-bold); }
 .jn-field__control {
   width: 100%; min-height: var(--jn-size-target);
-  padding: var(--jn-space-2) var(--jn-space-3);
+  padding: var(--jn-size-control-pad) var(--jn-space-3);
   font: inherit; font-size: max(var(--jn-text-m), 1em); /* never below 16px: iOS zooms into smaller fields */
   border: 1px solid var(--jn-color-quiet); border-radius: var(--jn-radius-m); /* 3:1 against paper */
   background: var(--jn-color-paper); color: inherit; caret-color: var(--jn-color-ink);
@@ -15,7 +15,7 @@
 .jn-field--xs .jn-field__control { width: calc(5ch + 2 * var(--jn-space-3) + 2px); max-width: 100%; }
 .jn-field--s .jn-field__control { width: calc(10ch + 2 * var(--jn-space-3) + 2px); max-width: 100%; }
 .jn-field--m .jn-field__control { width: calc(20ch + 2 * var(--jn-space-3) + 2px); max-width: 100%; }
-textarea.jn-field__control { min-height: calc(var(--jn-size-target) * 2.2); resize: vertical; }
+textarea.jn-field__control { padding-block: var(--jn-space-2); min-height: calc(var(--jn-size-target) * 2.2); resize: vertical; }
 @media (hover: hover) { .jn-field__control:hover:where(:not(:disabled, [readonly])) { border-color: var(--jn-color-ink); } }
 /* Disabled: faded like every disabled control, on the soft surface, no hover. Read-only: still fully
    readable and selectable in full ink, but without the field's edge: a value on the soft surface, so it

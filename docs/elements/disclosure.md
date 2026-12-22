@@ -147,7 +147,7 @@ Feature: Disclosure
 - uses foundation [Color](color.md) via `--jn-color-line`
 - uses foundation [Focus](focus.md) via `--jn-focus-width`, `--jn-focus-offset`
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-border`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-control-pad`, `--jn-size-border`
 - uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`, `--jn-space-3`
 - uses foundation [Typography](typography.md) via `--jn-weight-bold`
 
@@ -171,6 +171,7 @@ Feature: Disclosure
 | `--jn-space-1` | `4px` |
 | `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2c3650, pencil #e1e2e5 / #33363c |
 | `--jn-size-target` | `44px` |
+| `--jn-size-control-pad` | `8px` |
 | `--jn-weight-bold` | `700` |
 | `--jn-size-border` | `2px` |
 | `--jn-motion-fast` | `120ms` |

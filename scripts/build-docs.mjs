@@ -154,7 +154,7 @@ writeFileSync(new URL("relations.md", out), header + R.join("\n") + "\n");
 
 // Tokens page.
 const groups = groupDescriptions(loadTokens());
-const T = ["# Tokens", "", "Generated from `tokens/tokens.json` and `tokens/themes/*.json`. Colors carry light / dark values per theme; [themes.md](themes.md) shows each theme.", ""];
+const T = ["# Tokens", "", "Generated from `tokens/tokens.json` (the values inside `data-density=\"compact\"` are in `tokens/density.json`) and `tokens/themes/*.json`. Colors carry light / dark values per theme; [themes.md](themes.md) shows each theme.", ""];
 for (const [g, desc] of Object.entries(groups)) {
   T.push(`## ${g}`, "", ...(desc ? [desc, ""] : []));
   const list = tokens.filter(t => t.group === g);

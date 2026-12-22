@@ -187,7 +187,7 @@ Feature: FileUpload
 - uses foundation [Focus](focus.md) via `--jn-focus-width`, `--jn-focus-offset`
 - uses foundation [Motion](motion.md) via `--jn-motion-slow`, `--jn-motion-ease`, `--jn-motion-loop`, `--jn-motion-fast`, `--jn-motion-press`
 - uses foundation [Radius](radius.md) via `--jn-radius-round`, `--jn-radius-s`, `--jn-radius-m`, `--jn-radius-l`
-- uses foundation [Sizing](sizing.md) via `--jn-size-line`, `--jn-size-dot`, `--jn-size-target`, `--jn-size-border`, `--jn-size-mark`, `--jn-size-target-min`
+- uses foundation [Sizing](sizing.md) via `--jn-size-line`, `--jn-size-dot`, `--jn-size-target`, `--jn-size-control-pad`, `--jn-size-border`, `--jn-size-mark`, `--jn-size-target-min`
 - uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-2`, `--jn-space-3`, `--jn-space-5`, `--jn-space-4`
 - uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`, `--jn-leading-body`, `--jn-weight-regular`
 
@@ -231,6 +231,7 @@ Feature: FileUpload
 | `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
 | `--jn-color-ok` | plain #1e6b34 / #7fd69a, blue #2f6f5e / #a8dadc, contrast #206b38 / #7cd591, csv #206b38 / #7cd591, pencil #206b38 / #7cd591 |
 | `--jn-size-target` | `44px` |
+| `--jn-size-control-pad` | `8px` |
 | `--jn-space-3` | `16px` |
 | `--jn-size-border` | `2px` |
 | `--jn-radius-m` | `6px` |
