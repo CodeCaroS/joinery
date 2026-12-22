@@ -114,6 +114,10 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 What a screen reader announces for each example: [screen-reader/combobox.md](../screen-reader/combobox.md).
 
+### Checked by hand
+
+No person has checked this component with a screen reader yet. The automated checks cover its names, roles and states; what they cannot tell is listed under [What tests cannot see](manual-checks.md).
+
 ## Rules
 
 - An input with role=combobox, aria-expanded, aria-controls and aria-autocomplete=list; DOM focus stays on it and aria-activedescendant points at the active option. ([apg-combobox](#source-apg-combobox), [apg-combobox-autocomplete](#source-apg-combobox-autocomplete))

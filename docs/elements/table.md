@@ -108,6 +108,10 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 What a screen reader announces for each example: [screen-reader/table.md](../screen-reader/table.md).
 
+### Checked by hand
+
+No person has checked this component with a screen reader yet. The automated checks cover its names, roles and states; what they cannot tell is listed under [What tests cannot see](manual-checks.md).
+
 ## Rules
 
 - Use a real <table> with <caption>, <th scope=col> and <th scope=row>, so every cell is read with its headers. ([html-table](#source-html-table), [wai-tables-caption](#source-wai-tables-caption), [wai-tables-headers](#source-wai-tables-headers), [wcag-info-relationships](#source-wcag-info-relationships))

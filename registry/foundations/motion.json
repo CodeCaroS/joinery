@@ -99,6 +99,43 @@
       "sources": [
         "chrome-animated-blur"
       ]
+    },
+    {
+      "text": "The kind of transition follows from how the two views relate. Deeper or back again (list to detail, step to step): slide with a direction. Side by side (tabs, a segmented control, destinations of a navigation bar): no slide, because no side is further on; the content changes at once or cross-fades. The same item, small here and large there: a shared element. A short task that returns to where it started: a layer on top, no transition of the page.",
+      "sources": []
+    },
+    {
+      "text": "Directional slide: changeView(update, { direction: \"forward\" }) or \"back\". Both views move, the old one out and the new one in (--jn-motion-slow, 400ms), so the reader sees where the old view went. What came in from one side leaves to the same side. Reduced motion: the view changes at once.",
+      "sources": [
+        "chrome-directional",
+        "apple-hig-motion"
+      ]
+    },
+    {
+      "text": "Side by side: Tabs and SegmentedControl change their content at once, since people switch often and wait for every animation. Where a change would go unnoticed, changeView(update) without a direction cross-fades, which is what browsers do by default. Reduced motion: at once.",
+      "sources": [
+        "chrome-view-transitions-same",
+        "apple-hig-motion"
+      ]
+    },
+    {
+      "text": "Shared element: give the item the same view-transition-name in both views (a Card's picture and the picture on its detail page) and change the view with changeView(). One item only, and the name goes on it just before the change and off again after, because a name used twice skips the whole transition. It is for one thing people follow with their eyes, not for whole layouts. Reduced motion: at once, without the flight.",
+      "sources": [
+        "chrome-view-transitions-same",
+        "mdn-view-transition-name"
+      ]
+    },
+    {
+      "text": "A task that belongs to the view behind it (options, a cart, a filter) opens as a BottomSheet or Dialog, and the view stays where it was, scrolled as before. A long flow gets its own page instead.",
+      "sources": [
+        "apple-hig-sheets"
+      ]
+    },
+    {
+      "text": "Page loads: a site of separate pages opts in with @view-transition { navigation: auto } in its own CSS; joinery does not, since that is a choice for the whole site. The reduced-motion rule in motion.css covers it too. Never put anything the page needs into the transition: browsers without it show the new page as usual, and Chrome skips it when the page takes longer than four seconds.",
+      "sources": [
+        "chrome-view-transitions-cross"
+      ]
     }
   ],
   "checks": [

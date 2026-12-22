@@ -1348,5 +1348,35 @@
     "kind": "docs",
     "title": "PyPI Docs: Trusted publishers (short-lived tokens through OpenID Connect instead of API tokens)",
     "url": "https://docs.pypi.org/trusted-publishers/"
+  },
+  "mdn-hanging-punctuation": {
+    "kind": "docs",
+    "title": "MDN: hanging-punctuation (an opening quote at the start of the first line hangs outside the line box; Safari only, not Baseline)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/hanging-punctuation"
+  },
+  "chrome-view-transitions-same": {
+    "kind": "docs",
+    "title": "Chrome for Developers: Same-document view transitions (cross-fade by default, shared elements by view-transition-name, types, reduced motion)",
+    "url": "https://developer.chrome.com/docs/web-platform/view-transitions/same-document"
+  },
+  "chrome-view-transitions-cross": {
+    "kind": "docs",
+    "title": "Chrome for Developers: Cross-document view transitions (@view-transition, pagereveal, skipped after four seconds)",
+    "url": "https://developer.chrome.com/docs/web-platform/view-transitions/cross-document"
+  },
+  "apple-hig-motion": {
+    "kind": "docs",
+    "title": "Apple Human Interface Guidelines: Motion (leave the way it came, no motion on frequent interactions, motion is optional)",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/motion"
+  },
+  "deque-coverage": {
+    "kind": "docs",
+    "title": "Deque: Automated accessibility coverage report (57 % of the issues in its own audit data found by automated tests, counted by volume)",
+    "url": "https://www.deque.com/automated-accessibility-coverage-report/"
+  },
+  "eu-council-accessibility": {
+    "kind": "docs",
+    "title": "Council of the EU: Accessibility of goods and services (the European Accessibility Act, Directive (EU) 2019/882: covered services, date, exemption for micro-enterprises)",
+    "url": "https://www.consilium.europa.eu/en/policies/accessibility-goods-services/"
   }
 }

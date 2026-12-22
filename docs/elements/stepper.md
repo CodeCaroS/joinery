@@ -103,6 +103,10 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 What a screen reader announces for each example: [screen-reader/stepper.md](../screen-reader/stepper.md).
 
+### Checked by hand
+
+No person has checked this component with a screen reader yet. The automated checks cover its names, roles and states; what they cannot tell is listed under [What tests cannot see](manual-checks.md).
+
 ## Rules
 
 - Show the steps and highlight the current one, in a fixed order. ([nng-wizards](#source-nng-wizards))

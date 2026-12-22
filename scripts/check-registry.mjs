@@ -49,6 +49,11 @@ for (const el of elements) {
     if (!STATUS_MEANING[el.status]) err(el, `status must be one of ${Object.keys(STATUS_MEANING).join(", ")}`);
     // Where other attributes go (React ...rest, Vue $attrs, Svelte ...rest, Jinja keyword arguments); tests/parity.test.js checks it.
     if (!el.anatomy?.some(p => p.part === el.attributes)) err(el, `attributes must name the anatomy part that receives other attributes, got "${el.attributes}"`);
+    // Manual checks (#80): when, with which screen reader and browser, and what came out of it.
+    for (const t of el.tested ?? []) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(t.at ?? "") || !/^\d+\.\d+\.\d+$/.test(t.version ?? "") || !t.with || !t.browser || !["pass", "problem"].includes(t.result)) err(el, 'tested entries are { at: "2026-12-22", version: "0.54.0", with: "NVDA 2026.1", browser: "Firefox 150", result: "pass" or "problem", note? }');
+      if (t.result === "problem" && !/#\d+/.test(t.note ?? "")) err(el, "a tested entry with a problem names its issue in the note (#123)");
+    }
     if (!STATE_MEANING[el.state]) err(el, `state must be one of ${Object.keys(STATE_MEANING).join(", ")}`);
     if (["controlled", "both"].includes(el.state) && !el.events?.length && !el.model) err(el, `a ${el.state} component needs an event or a model`);
     // Python: one Jinja template per component, named by id, defining a macro named like the component.

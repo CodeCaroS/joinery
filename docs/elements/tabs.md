@@ -107,6 +107,10 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 What a screen reader announces for each example: [screen-reader/tabs.md](../screen-reader/tabs.md).
 
+### Checked by hand
+
+No person has checked this component with a screen reader yet. The automated checks cover its names, roles and states; what they cannot tell is listed under [What tests cannot see](manual-checks.md).
+
 ## Rules
 
 - Tabs follow the APG pattern: role=tablist, tab and tabpanel, aria-selected on the chosen tab, aria-controls to its panel, and only the selected tab in the Tab order. ([apg-tabs](#source-apg-tabs))

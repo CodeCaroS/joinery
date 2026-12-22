@@ -96,6 +96,10 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 What a screen reader announces for each example: [screen-reader/select.md](../screen-reader/select.md).
 
+### Checked by hand
+
+No person has checked this component with a screen reader yet. The automated checks cover its names, roles and states; what they cannot tell is listed under [What tests cannot see](manual-checks.md).
+
 ## Rules
 
 - Every control has a visible label; a select's first option is not a label. ([wcag-labels](#source-wcag-labels), [mdn-select](#source-mdn-select))

@@ -107,6 +107,10 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 What a screen reader announces for each example: [screen-reader/pagination.md](../screen-reader/pagination.md).
 
+### Checked by hand
+
+No person has checked this component with a screen reader yet. The automated checks cover its names, roles and states; what they cannot tell is listed under [What tests cannot see](manual-checks.md).
+
 ## Rules
 
 - Numbered pages let people jump to a page and come back to it; a URL per page makes that bookmarkable. ([winand-no-offset](#source-winand-no-offset), [nng-infinite-scroll](#source-nng-infinite-scroll))

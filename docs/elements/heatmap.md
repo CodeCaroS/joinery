@@ -150,6 +150,10 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 What a screen reader announces for each example: [screen-reader/heatmap.md](../screen-reader/heatmap.md).
 
+### Checked by hand
+
+No person has checked this component with a screen reader yet. The automated checks cover its names, roles and states; what they cannot tell is listed under [What tests cannot see](manual-checks.md).
+
 ## Rules
 
 - The level is told three ways: the dot's size, the legend that names each size, and the day's name. Color alone never carries it. ([wcag-use-of-color](#source-wcag-use-of-color))

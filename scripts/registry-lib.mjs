@@ -106,6 +106,10 @@ export const INTERACTION_STATES = ["default", "hover", "focus", "active", "disab
 export const isInteractive = el => el.kind === "component" && (Boolean(el.events?.length)
   || (el.examples ?? []).some(ex => /<(button|a|input|select|textarea|summary)\b|tabindex="0"/.test(ex.html)));
 
+// The manual checks of a component (registry field `tested`), one line each, and what is said without any.
+export const testedLines = el => (el.tested ?? []).map(t => `${t.at}, version ${t.version}, ${t.with} with ${t.browser}: ${t.result === "pass" ? "no problem found" : "problem found"}${t.note ? `. ${t.note}` : ""}`);
+export const NOT_TESTED = "No person has checked this component with a screen reader yet. The automated checks cover its names, roles and states; what they cannot tell is listed under What tests cannot see.";
+
 // Who holds a component's state (the registry field "state").
 export const STATE_MEANING = {
   none: "No state of its own: what it shows comes from its props.",

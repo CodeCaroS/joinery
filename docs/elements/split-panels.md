@@ -98,6 +98,10 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 What a screen reader announces for each example: [screen-reader/split-panels.md](../screen-reader/split-panels.md).
 
+### Checked by hand
+
+No person has checked this component with a screen reader yet. The automated checks cover its names, roles and states; what they cannot tell is listed under [What tests cannot see](manual-checks.md).
+
 ## Rules
 
 - A movable splitter is a focusable separator with a value; the arrow keys move it. ([apg-windowsplitter](#source-apg-windowsplitter))

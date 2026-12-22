@@ -1,6 +1,6 @@
 {
   "name": "@codecaros/joinery-vue",
-  "version": "0.53.2",
+  "version": "0.54.0",
   "description": "joinery components for Vue.",
   "type": "module",
   "license": "MIT",
@@ -32,7 +32,7 @@
     "./dist/index.js"
   ],
   "dependencies": {
-    "@codecaros/joinery-core": "0.53.2"
+    "@codecaros/joinery-core": "0.54.0"
   },
   "peerDependencies": {
     "vue": "^3.4"

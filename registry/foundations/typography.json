@@ -60,6 +60,12 @@
         "m3-type-scale",
         "wcag-text-spacing"
       ]
+    },
+    {
+      "text": "A quotation mark that opens a line hangs outside the text edge, so the first letters line up below each other: the edge counts for the eye, not the box. Put .jn-quote on the paragraph that starts with the mark (for example in a blockquote), never on every paragraph. Safari hangs the mark itself (hanging-punctuation: first); elsewhere a text-indent of -0.4em, about the width of a double quotation mark in common sans fonts, comes close. The mark takes its room from the padding beside the text, so leave at least --jn-space-2 there.",
+      "sources": [
+        "mdn-hanging-punctuation"
+      ]
     }
   ],
   "css": [

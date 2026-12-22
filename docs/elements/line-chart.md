@@ -88,6 +88,10 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 What a screen reader announces for each example: [screen-reader/line-chart.md](../screen-reader/line-chart.md).
 
+### Checked by hand
+
+No person has checked this component with a screen reader yet. The automated checks cover its names, roles and states; what they cannot tell is listed under [What tests cannot see](manual-checks.md).
+
 ## Rules
 
 - A complex image gets a short description and the full data as text or a table. ([wai-complex-images](#source-wai-complex-images))

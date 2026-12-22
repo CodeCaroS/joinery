@@ -105,6 +105,10 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 What a screen reader announces for each example: [screen-reader/app-bar.md](../screen-reader/app-bar.md).
 
+### Checked by hand
+
+No person has checked this component with a screen reader yet. The automated checks cover its names, roles and states; what they cannot tell is listed under [What tests cannot see](manual-checks.md).
+
 ## Rules
 
 - Start the page with a skip link to the main content. ([wcag-bypass-blocks](#source-wcag-bypass-blocks), [webaim-skipnav](#source-webaim-skipnav))

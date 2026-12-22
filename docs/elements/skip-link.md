@@ -78,6 +78,10 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 What a screen reader announces for each example: [screen-reader/skip-link.md](../screen-reader/skip-link.md).
 
+### Checked by hand
+
+No person has checked this component with a screen reader yet. The automated checks cover its names, roles and states; what they cannot tell is listed under [What tests cannot see](manual-checks.md).
+
 ## Rules
 
 - Put one link to the main content first on every page that repeats a header or navigation. ([wcag-bypass-blocks](#source-wcag-bypass-blocks), [webaim-skipnav](#source-webaim-skipnav))

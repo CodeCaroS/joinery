@@ -169,3 +169,13 @@ describe("Base and typography", () => {
     expect(full.reduce((a, b) => a + b, 0) / full.length).toBeLessThanOrEqual(80);
   });
 });
+
+test("a quotation mark that opens a .jn-quote hangs outside the edge, so the first letters line up", () => {
+  show(`<blockquote style="margin:0;padding-inline:1rem"><p class="jn-quote">“${"The first letters of these lines stand below each other. ".repeat(4)}”</p></blockquote>`);
+  const p = document.querySelector(".jn-quote"), text = p.firstChild, range = document.createRange();
+  range.setStart(text, 1); range.setEnd(text, 2); // the first letter after the mark
+  const letter = range.getBoundingClientRect().left, edge = p.getBoundingClientRect().left;
+  // -0.4em stands for marks of 0.33 to 0.52em, depending on the font: within 0.15em of the edge.
+  expect(Math.abs(letter - edge)).toBeLessThan(0.15 * parseFloat(getComputedStyle(p).fontSize));
+  expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(document.documentElement.clientWidth);
+});

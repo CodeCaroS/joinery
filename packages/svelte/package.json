@@ -1,6 +1,6 @@
 {
   "name": "@codecaros/joinery-svelte",
-  "version": "0.53.2",
+  "version": "0.54.0",
   "description": "joinery components for Svelte 5.",
   "type": "module",
   "license": "MIT",
@@ -36,7 +36,7 @@
     "./src/index.js"
   ],
   "dependencies": {
-    "@codecaros/joinery-core": "0.53.2"
+    "@codecaros/joinery-core": "0.54.0"
   },
   "peerDependencies": {
     "svelte": "^5.16.0"

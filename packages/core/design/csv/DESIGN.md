@@ -1,7 +1,7 @@
 ---
 version: "alpha"
 name: "joinery csv"
-description: "joinery 0.53.2, theme csv: The CSV & Co. brand: navy ink, amber marker, Archivo where it is installed. Dark amber #a65f00 carries small accents on white."
+description: "joinery 0.54.0, theme csv: The CSV & Co. brand: navy ink, amber marker, Archivo where it is installed. Dark amber #a65f00 carries small accents on white."
 colors:
   primary: "#14213d"
   tertiary: "#fca311"
@@ -179,6 +179,7 @@ One family: `Archivo, system-ui, -apple-system, "Segoe UI", sans-serif`. No webf
 - Numbers that are compared or that count use tabular figures (font-variant-numeric: tabular-nums): StatTile, Pagination, LoadMore, .jn-kbd. Not in running text.
 - A rule of thumb, not a law: a screen gets by with about three type sizes, and a component uses at most three of the scale's four. Before adding a size, make the step with weight, color, space or position; size, weight, line height and width are tuned together, so changing one usually means adjusting the others. tests/registry.test.js counts the sizes per component.
 - The larger the text, the smaller its line height: body text 1.55 (--jn-leading-body), headings 1.25 (--jn-leading-heading), large titles in components 1.1 (--jn-leading-tight). base.css sets headings in .jn-root at zero specificity, so a two-line heading in running text holds together and a component's own title wins. h1 to h4 keep the browser's sizes; h5 and h6 take the body size, so no heading is smaller than the text. Text still survives a reader's line height of 1.5 (WCAG 1.4.12): nothing that holds text has a fixed height.
+- A quotation mark that opens a line hangs outside the text edge, so the first letters line up below each other: the edge counts for the eye, not the box. Put .jn-quote on the paragraph that starts with the mark (for example in a blockquote), never on every paragraph. Safari hangs the mark itself (hanging-punctuation: first); elsewhere a text-indent of -0.4em, about the width of a double quotation mark in common sans fonts, comes close. The mark takes its room from the padding beside the text, so leave at least --jn-space-2 there.
 
 ## Layout
 
@@ -249,6 +250,12 @@ Movement is short transitions on transform and opacity, one easing, and a reduce
 - A view slides only a short distance and fades, not across the whole screen.
 - When an icon swaps in place (copy to check), cross-fade opacity and scale instead of a hard cut. No component swaps icons yet; this rule is for the first one that does.
 - No animated blur or other filter: it is repainted on every frame.
+- The kind of transition follows from how the two views relate. Deeper or back again (list to detail, step to step): slide with a direction. Side by side (tabs, a segmented control, destinations of a navigation bar): no slide, because no side is further on; the content changes at once or cross-fades. The same item, small here and large there: a shared element. A short task that returns to where it started: a layer on top, no transition of the page.
+- Directional slide: changeView(update, { direction: "forward" }) or "back". Both views move, the old one out and the new one in (--jn-motion-slow, 400ms), so the reader sees where the old view went. What came in from one side leaves to the same side. Reduced motion: the view changes at once.
+- Side by side: Tabs and SegmentedControl change their content at once, since people switch often and wait for every animation. Where a change would go unnoticed, changeView(update) without a direction cross-fades, which is what browsers do by default. Reduced motion: at once.
+- Shared element: give the item the same view-transition-name in both views (a Card's picture and the picture on its detail page) and change the view with changeView(). One item only, and the name goes on it just before the change and off again after, because a name used twice skips the whole transition. It is for one thing people follow with their eyes, not for whole layouts. Reduced motion: at once, without the flight.
+- A task that belongs to the view behind it (options, a cart, a filter) opens as a BottomSheet or Dialog, and the view stays where it was, scrolled as before. A long flow gets its own page instead.
+- Page loads: a site of separate pages opts in with @view-transition { navigation: auto } in its own CSS; joinery does not, since that is a choice for the whole site. The reduced-motion rule in motion.css covers it too. Never put anything the page needs into the transition: browsers without it show the new page as usual, and Chrome skips it when the page takes longer than four seconds.
 
 ## Voice & Content Strategy
 

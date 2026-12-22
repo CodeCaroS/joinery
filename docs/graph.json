@@ -83,7 +83,7 @@
           ]
         },
         {
-          "text": "Tools find only part of the problems. Before a release, one pass with a screen reader (VoiceOver or NVDA) through the gallery is still needed; what it finds becomes a scenario.",
+          "text": "Tools find only part of the problems. What is left for a person, and how to check it, is on the page What tests cannot see; what a check finds becomes a scenario.",
           "sources": [
             "wai-eval-tools"
           ]
@@ -1521,6 +1521,54 @@
       ]
     },
     {
+      "id": "manual-checks",
+      "kind": "foundation",
+      "name": "What tests cannot see",
+      "summary": "Automated checks find names, roles, states and contrast. Whether a component makes sense when it is only heard, a person has to judge. This page says what stays open and how to check it in ten minutes per component.",
+      "tokenGroups": [],
+      "rules": [
+        {
+          "text": "Tools assist, they cannot decide whether something is accessible. In its own audit data Deque found 57 % of the issues, counted by volume, with automated tests; the rest took a person. A green test run is where the check by hand starts, not a result to publish as \"accessible\".",
+          "sources": [
+            "wai-eval-tools",
+            "deque-coverage"
+          ]
+        },
+        {
+          "text": "What the tests here do see: axe on every example in every theme, keyboard and focus scenarios, forced colors, reflow, text at 200 %, the words the virtual screen reader says, and NVDA and VoiceOver on twelve key examples.",
+          "sources": [
+            "axe-core-rules"
+          ]
+        },
+        {
+          "text": "What they cannot see: whether a name is a good name; whether the order of what is said makes sense; whether an announcement comes at a useful moment, twice, or while the reader is still speaking; whether people find out how a control works; touch gestures with VoiceOver on iOS and TalkBack on Android; and other pairs of screen reader and browser than the two in CI.",
+          "sources": [
+            "wai-eval-tools"
+          ]
+        },
+        {
+          "text": "Check a component by hand like this. Open its example alone (link under the preview). Turn the screen reader on and the screen off, or look away. 1: read from the title to the end; is every control named, with its role and state? 2: move with Tab (on a phone by swiping) and use everything; is each change said, once? 3: open and close what opens; does focus go in and come back? 4: make an error where one is possible; is it said, and is it clear what to do? 5: say in one sentence what the component is for. If you can't, that is a finding.",
+          "sources": []
+        },
+        {
+          "text": "Pairs worth checking first: NVDA with Firefox or Chrome on Windows, VoiceOver with Safari on macOS and iOS, TalkBack with Chrome on Android. NVDA with Chromium and VoiceOver with WebKit on macOS already run in CI, so a phone adds the most.",
+          "sources": []
+        },
+        {
+          "text": "Write the result down with the issue form \"Screen reader check\". It goes into the registry field tested (date, version, screen reader, browser, result), which every interactive component shows under Accessibility. A problem names its issue. A component with the status preview becomes stable after its first check without one.",
+          "sources": []
+        },
+        {
+          "text": "In the EU this can be a legal duty for the product, not for the library: the European Accessibility Act applies as of 28 June 2025 to services such as e-commerce, consumer banking and e-books. Micro-enterprises (fewer than 10 employees and a turnover below 2 million euros) that provide services are exempt. Using joinery alone does not make a product conform, and this is no legal advice.",
+          "sources": [
+            "eu-council-accessibility"
+          ]
+        }
+      ],
+      "file": "registry/foundations/manual-checks.json",
+      "tokens": []
+    },
+    {
       "id": "motion",
       "kind": "foundation",
       "name": "Motion",
@@ -1620,6 +1668,43 @@
           "text": "No animated blur or other filter: it is repainted on every frame.",
           "sources": [
             "chrome-animated-blur"
+          ]
+        },
+        {
+          "text": "The kind of transition follows from how the two views relate. Deeper or back again (list to detail, step to step): slide with a direction. Side by side (tabs, a segmented control, destinations of a navigation bar): no slide, because no side is further on; the content changes at once or cross-fades. The same item, small here and large there: a shared element. A short task that returns to where it started: a layer on top, no transition of the page.",
+          "sources": []
+        },
+        {
+          "text": "Directional slide: changeView(update, { direction: \"forward\" }) or \"back\". Both views move, the old one out and the new one in (--jn-motion-slow, 400ms), so the reader sees where the old view went. What came in from one side leaves to the same side. Reduced motion: the view changes at once.",
+          "sources": [
+            "chrome-directional",
+            "apple-hig-motion"
+          ]
+        },
+        {
+          "text": "Side by side: Tabs and SegmentedControl change their content at once, since people switch often and wait for every animation. Where a change would go unnoticed, changeView(update) without a direction cross-fades, which is what browsers do by default. Reduced motion: at once.",
+          "sources": [
+            "chrome-view-transitions-same",
+            "apple-hig-motion"
+          ]
+        },
+        {
+          "text": "Shared element: give the item the same view-transition-name in both views (a Card's picture and the picture on its detail page) and change the view with changeView(). One item only, and the name goes on it just before the change and off again after, because a name used twice skips the whole transition. It is for one thing people follow with their eyes, not for whole layouts. Reduced motion: at once, without the flight.",
+          "sources": [
+            "chrome-view-transitions-same",
+            "mdn-view-transition-name"
+          ]
+        },
+        {
+          "text": "A task that belongs to the view behind it (options, a cart, a filter) opens as a BottomSheet or Dialog, and the view stays where it was, scrolled as before. A long flow gets its own page instead.",
+          "sources": [
+            "apple-hig-sheets"
+          ]
+        },
+        {
+          "text": "Page loads: a site of separate pages opts in with @view-transition { navigation: auto } in its own CSS; joinery does not, since that is a choice for the whole site. The reduced-motion rule in motion.css covers it too. Never put anything the page needs into the transition: browsers without it show the new page as usual, and Chrome skips it when the page takes longer than four seconds.",
+          "sources": [
+            "chrome-view-transitions-cross"
           ]
         }
       ],
@@ -2210,6 +2295,12 @@
           "sources": [
             "m3-type-scale",
             "wcag-text-spacing"
+          ]
+        },
+        {
+          "text": "A quotation mark that opens a line hangs outside the text edge, so the first letters line up below each other: the edge counts for the eye, not the box. Put .jn-quote on the paragraph that starts with the mark (for example in a blockquote), never on every paragraph. Safari hangs the mark itself (hanging-punctuation: first); elsewhere a text-indent of -0.4em, about the width of a double quotation mark in common sans fonts, comes close. The mark takes its room from the padding beside the text, so leave at least --jn-space-2 there.",
+          "sources": [
+            "mdn-hanging-punctuation"
           ]
         }
       ],
@@ -30331,6 +30422,36 @@
       "kind": "docs",
       "title": "PyPI Docs: Trusted publishers (short-lived tokens through OpenID Connect instead of API tokens)",
       "url": "https://docs.pypi.org/trusted-publishers/"
+    },
+    "mdn-hanging-punctuation": {
+      "kind": "docs",
+      "title": "MDN: hanging-punctuation (an opening quote at the start of the first line hangs outside the line box; Safari only, not Baseline)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/hanging-punctuation"
+    },
+    "chrome-view-transitions-same": {
+      "kind": "docs",
+      "title": "Chrome for Developers: Same-document view transitions (cross-fade by default, shared elements by view-transition-name, types, reduced motion)",
+      "url": "https://developer.chrome.com/docs/web-platform/view-transitions/same-document"
+    },
+    "chrome-view-transitions-cross": {
+      "kind": "docs",
+      "title": "Chrome for Developers: Cross-document view transitions (@view-transition, pagereveal, skipped after four seconds)",
+      "url": "https://developer.chrome.com/docs/web-platform/view-transitions/cross-document"
+    },
+    "apple-hig-motion": {
+      "kind": "docs",
+      "title": "Apple Human Interface Guidelines: Motion (leave the way it came, no motion on frequent interactions, motion is optional)",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/motion"
+    },
+    "deque-coverage": {
+      "kind": "docs",
+      "title": "Deque: Automated accessibility coverage report (57 % of the issues in its own audit data found by automated tests, counted by volume)",
+      "url": "https://www.deque.com/automated-accessibility-coverage-report/"
+    },
+    "eu-council-accessibility": {
+      "kind": "docs",
+      "title": "Council of the EU: Accessibility of goods and services (the European Accessibility Act, Directive (EU) 2019/882: covered services, date, exemption for micro-enterprises)",
+      "url": "https://www.consilium.europa.eu/en/policies/accessibility-goods-services/"
     }
   }
 }
