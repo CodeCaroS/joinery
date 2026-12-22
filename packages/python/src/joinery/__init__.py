@@ -36,8 +36,6 @@ ICONS, ICON_CREDIT = _ICONS["icons"], _ICONS["credit"]
 
 GLOBALS = {
     "jn_attrs": helpers.attrs,
-    "jn_renamed": helpers.renamed,
-    "jn_without": helpers.without,
     "jn_cx": helpers.cx,
     "jn_safe_href": helpers.safe_href,
     "jn_page_window": helpers.page_window,

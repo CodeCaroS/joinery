@@ -35,7 +35,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<div class="jn-upload"><label class="jn-upload__zone"><input class="jn-upload__input" type="file" multiple=""/><span class="jn-upload__label">Add videos</span> </label><ul class="jn-upload__list" aria-label="Files"><li class="jn-upload__file" data-state="uploading" data-id="a"><span class="jn-upload__name">clip.mp4</span><span class="jn-status jn-status--running">Uploading</span><span class="jn-upload__meta">12 MB · about 20 s left</span><div class="jn-progress" role="progressbar" aria-label="clip.mp4" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"><span class="jn-progress__fill"></span></div></li><li class="jn-upload__file" data-state="failed" data-id="b"><span class="jn-upload__name">intro.mov</span><span class="jn-status jn-status--failed">Failed</span><span class="jn-upload__meta">840 kB</span><p class="jn-upload__error">The connection dropped.</p><div class="jn-upload__actions"><button aria-label="Retry intro.mov" type="button" class="jn-button jn-button--quiet"><span class="jn-button__label">Retry</span></button></div></li><li class="jn-upload__file" data-state="done" data-id="c"><span class="jn-upload__name">talk.mp4</span><span class="jn-status jn-status--ok">Uploaded</span><span class="jn-upload__meta">3.0 GB</span></li></ul><p class="jn-sr" role="status">1 of 3 uploaded, 1 failed</p></div>
+<div class="jn-upload"><label class="jn-upload__zone"><input class="jn-upload__input" type="file" multiple=""/><span class="jn-upload__label">Add videos</span> </label><ul class="jn-upload__list" aria-label="Files"><li class="jn-upload__file" data-state="uploading" data-id="a"><span class="jn-upload__name">clip.mp4</span><span class="jn-status jn-status--running">Uploading</span><span class="jn-upload__meta">12 MB · about 20 s left</span><div class="jn-progress" role="progressbar" aria-label="clip.mp4" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"><span class="jn-progress__fill"></span></div></li><li class="jn-upload__file" data-state="failed" data-id="b"><span class="jn-upload__name">intro.mov</span><span class="jn-status jn-status--failed">Failed</span><span class="jn-upload__meta">840 kB</span><p class="jn-upload__error" id="jn-upload-error-b">The connection dropped.</p><div class="jn-upload__actions"><button aria-label="Retry intro.mov" aria-describedby="jn-upload-error-b" type="button" class="jn-button jn-button--quiet"><span class="jn-button__label">Retry</span></button></div></li><li class="jn-upload__file" data-state="done" data-id="c"><span class="jn-upload__name">talk.mp4</span><span class="jn-status jn-status--ok">Uploaded</span><span class="jn-upload__meta">3.0 GB</span></li></ul><p class="jn-sr" role="status">1 of 3 uploaded, 1 failed: intro.mov (The connection dropped.)</p></div>
 ```
 
 ## Import
@@ -58,7 +58,7 @@ Source files: [react](../../packages/react/src/FileUpload.jsx), [vue](../../pack
 | hint | `string` |  | Optional second line. |
 | accept | `string` |  | Passed to the input, e.g. "video/*". A hint for the picker only: the server still checks. |
 | multiple | `boolean` | `true` | Allow several files. |
-| files | `{ id, name, size?, state, progress?, detail?, error? }[]` |  | The files and their state, kept by the app. |
+| files | `{ id, name, size?, state, progress?, detail?, error? }[]` |  | The files and their state, kept by the app. id must be unique on the page and without spaces: Retry points to the error by it. |
 | removable | `boolean` | `false` | Show a Remove button per file. |
 | texts | `object` |  | Overrides the words: uploading, processing, done, failed, retry, remove, list, and the status line summary ("{done} of {total} uploaded") and failedSummary ("{failed} failed"). |
 
@@ -171,7 +171,7 @@ Feature: FileUpload
       """
       { "props": { "label": "Add videos", "files": [{ "id": "a", "name": "talk.mp4", "state": "done" }, { "id": "b", "name": "intro.mov", "state": "failed", "error": "Too large" }, { "id": "c", "name": "clip.mp4", "state": "uploading", "progress": 40 }] } }
       """
-    Then the last status reads "1 of 3 uploaded, 1 failed"
+    Then the last status reads "1 of 3 uploaded, 1 failed: intro.mov (Too large)"
 ```
 
 ## Relations

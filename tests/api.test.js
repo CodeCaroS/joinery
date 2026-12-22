@@ -37,9 +37,6 @@ const ALLOWED = {
   "Calendar.monthNames": "the English names; Jinja reads the same list as jn_month_names",
   "Calendar.dayNames": "the English names; Jinja reads the same list as jn_day_names",
   "Heatmap.dayNames": "the English names; Jinja reads the same list as jn_day_names",
-  "YearHeatmap.values": "an empty object and no values mean the same: every day at level 0",
-  "YearHeatmap.monthNames": "the English names; Jinja reads the same list as jn_month_names",
-  "YearHeatmap.dayNames": "the English names; Jinja reads the same list as jn_day_names",
 };
 const ALLOWED_BY_NAME = Object.fromEntries(Object.entries(ALLOWED).map(([k, v]) => [k.includes(".") ? `${k.split(".")[0]}.${name(k.split(".")[1])}` : name(k), v]));
 const allowed = (el, prop) => ALLOWED_BY_NAME[name(prop)] || ALLOWED_BY_NAME[`${el.name}.${name(prop)}`];

@@ -25,13 +25,13 @@ Read from start to end with Guidepup's virtual screen reader, in React, Vue, Sve
 1. paragraph
 1. The connection dropped.
 1. end of paragraph
-1. button, Retry intro.mov
+1. button, Retry intro.mov, The connection dropped.
 1. end of listitem, level 1, position 2, set size 3
 1. listitem, level 1, position 3, set size 3
 1. talk.mp4 Uploaded 3.0 GB
 1. end of listitem, level 1, position 3, set size 3
 1. end of list, Files
 1. status
-1. 1 of 3 uploaded, 1 failed
+1. 1 of 3 uploaded, 1 failed: intro.mov (The connection dropped.)
 1. end of status
 1. end of document

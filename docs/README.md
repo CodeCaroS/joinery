@@ -140,10 +140,9 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | Element | Summary |
 |---|---|
 | [BarChart](elements/bar-chart.md) | Horizontal bars from zero, with the label and the value written beside each bar, so the chart reads as a list without the picture. |
-| [Heatmap](elements/heatmap.md) | A table of cells whose level shows as a dot that grows with it: free rows and columns, or a preset that lays out time (a year, a month, a week of hours, a day, several years). Each cell is a button named with its row, column and level. |
+| [Heatmap](elements/heatmap.md) | A table of cells whose level shows as a dot that grows with it: free rows and columns, or a preset that lays out time (a year, a month, a week of hours, a day, several years). Each cell is named with its row, column and level, and is a button only when it can be chosen. |
 | [LineChart](elements/line-chart.md) | One line over time, with its range and its first and last label written at the edges, a summary in words, and the values in a table behind "Show data". Its points can be picked one at a time, with a tooltip that gives the label and the exact value. |
 | [Sparkline](elements/sparkline.md) | A word-sized line beside a number that shows the trend and nothing else; its label says the trend in words. |
-| [YearHeatmap](elements/year-heatmap.md) | Deprecated: use Heatmap with preset "year" and current. YearHeatmap draws that same Heatmap, with today as its current day, and stays until 0.49. |
 
 ### Layout
 

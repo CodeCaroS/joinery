@@ -31,3 +31,15 @@ Feature: ToastStack
     And I wait 450 ms
     Then "expire" is not reported
     And the toast "First" is shown
+
+  Scenario: Without a time limit each toast stays until it is dismissed
+    Given the ToastStack with:
+      """
+      { "props": { "duration": 0, "toasts": [ { "id": "a", "message": "First" }, { "id": "b", "message": "Second" } ] } }
+      """
+    When the pointer is away from the toast
+    And I wait 450 ms
+    Then "expire" is not reported
+    When I click the button "Dismiss: First"
+    Then "expire" is reported with "a"
+    And the toast "Second" is shown

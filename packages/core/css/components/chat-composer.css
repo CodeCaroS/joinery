@@ -12,3 +12,6 @@
 }
 @media (hover: hover) { .jn-composer__input:hover { border-color: var(--jn-color-ink); } }
 .jn-composer__send { flex: none; }
+/* The hidden hint says how it sends; only the words for this pointer stay (a hidden part of a description is not read). */
+.jn-composer__touch { display: none; }
+@media (pointer: coarse) { .jn-composer__keys { display: none; } .jn-composer__touch { display: inline; } }

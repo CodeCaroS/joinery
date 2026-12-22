@@ -12,10 +12,11 @@
 // destroy() }, for the state a framework would hold: "open" (Dialog, ConfirmDialog, BottomSheet,
 // CommandMenu, UndoToast, Drawer, Popover), "value" (ProgressLine), "loading" and "options" (Combobox), "loading" and "disabled" (Button), "value", "today", "min", "max", "marked"
 // and "disabled" (Calendar), "value" (SplitPanels; TreeView reads it).
-import { createHold, HOLD_KEYS, pointerOutside } from "./hold.js";
+import { createHold, HOLD_KEYS, holdSpeech, pointerOutside } from "./hold.js";
 import { createTooltip } from "./tooltip.js";
 import { createSheetDrag } from "./sheet.js";
-import { createCountdown, UNDO_DURATION } from "./countdown.js";
+import { createAnnouncer } from "./announce.js";
+import { createCountdown, onUndoKey, UNDO_DURATION, UNDO_KEYS } from "./countdown.js";
 import { filterCommands, moveActive } from "./commands.js";
 import { isComposing } from "./keys.js";
 import { readTheme, saveTheme, applyTheme, STORAGE_KEY } from "./theme-store.js";
@@ -88,13 +89,19 @@ const ENHANCERS = {
   ".jn-hold": (el, c) => {
     const duration = num(el.dataset.duration, 1200);
     setVar(el, "--jn-hold-duration", `${duration}ms`);
-    const hold = createHold({ duration, onChange: s => { el.dataset.state = s; }, onConfirm: () => emit(el, "confirm") });
+    const announce = createAnnouncer(el);
+    const hold = createHold({ duration, onChange: s => { el.dataset.state = s; announce(holdSpeech(el, s, el.dataset.confirmedLabel)); }, onConfirm: () => emit(el, "confirm") });
     c.push(() => hold.destroy());
     on(el, "pointerdown", () => hold.start(), c);
     on(el, "pointermove", event => { if (pointerOutside(el, event)) hold.cancel(); }, c);
-    for (const type of ["pointerup", "pointercancel", "pointerleave", "blur"]) on(el, type, () => hold.cancel(), c);
-    on(el, "keydown", event => { if (HOLD_KEYS.includes(event.key) && !event.repeat) { event.preventDefault(); hold.start(); } }, c);
-    on(el, "keyup", event => { if (HOLD_KEYS.includes(event.key)) hold.cancel(); }, c);
+    for (const type of ["pointerup", "pointercancel", "pointerleave"]) on(el, type, () => hold.cancel(), c);
+    on(el, "blur", () => hold.leave(), c);
+    on(el, "click", () => { el.focus(); hold.press(); }, c);
+    on(el, "keydown", event => {
+      if (HOLD_KEYS.includes(event.key)) { event.preventDefault(); if (!event.repeat) hold.start({ key: true }); }
+      if (event.key === "Escape" && hold.leave()) event.preventDefault();
+    }, c);
+    on(el, "keyup", event => { if (HOLD_KEYS.includes(event.key)) { event.preventDefault(); hold.keyUp(); } }, c);
     on(el, "contextmenu", event => event.preventDefault(), c);
   },
 
@@ -587,19 +594,24 @@ const ENHANCERS = {
   ".jn-toasts": (el, c) => {
     const duration = num(el.dataset.duration, 4000), max = num(el.dataset.max, 3);
     const running = new Map();
+    const dismissLabel = el.dataset.dismissLabel ?? "Dismiss";
+    const expire = box => { running.get(box)?.stop(); running.delete(box); box.remove(); emit(el, "expire", box.dataset.id); sync(); };
     const boxes = () => [...el.querySelectorAll(":scope > .jn-toast__box")];
     const sync = () => {
       for (const [i, box] of boxes().entries()) {
         box.hidden = i >= max;
-        if (!box.hidden && !running.has(box)) running.set(box, createCountdown(box, duration, () => {
-          running.delete(box); box.remove(); emit(el, "expire", box.dataset.id); sync();
-        }));
+        if (!box.hidden && !running.has(box)) running.set(box, createCountdown(box, duration, () => expire(box)));
       }
     };
     sync();
+    // duration 0: nothing goes by itself, each toast has a Dismiss button.
+    on(el, "click", event => {
+      const box = event.target.closest(".jn-toast__dismiss")?.closest(".jn-toast__box");
+      if (box) { running.get(box)?.returnFocus(); expire(box); }
+    }, c);
     c.push(() => { for (const countdown of running.values()) countdown.stop(); running.clear(); });
     return {
-      get: key => (key === "toasts" ? boxes().map(b => ({ id: b.dataset.id, message: b.textContent })) : undefined),
+      get: key => (key === "toasts" ? boxes().map(b => ({ id: b.dataset.id, message: b.querySelector(".jn-toast__message").textContent })) : undefined),
       set: (key, value) => {
         if (key !== "toasts") return;
         const wanted = new Set((value ?? []).map(t => String(t.id)));
@@ -613,6 +625,11 @@ const ENHANCERS = {
           const box = Object.assign(document.createElement("div"), { className: "jn-toast__box", hidden: true });
           box.dataset.id = t.id;
           box.append(Object.assign(document.createElement("p"), { className: "jn-toast__message", textContent: t.message }));
+          if (duration === 0) {
+            const dismiss = Object.assign(document.createElement("button"), { type: "button", className: "jn-toast__dismiss", textContent: dismissLabel });
+            dismiss.setAttribute("aria-label", `${dismissLabel}: ${t.message}`);
+            box.append(dismiss);
+          }
           el.append(box);
         }
         sync();
@@ -623,18 +640,32 @@ const ENHANCERS = {
     if (el.classList.contains("jn-toasts")) return;
     const plain = el.classList.contains("jn-toast--plain");
     const duration = num(el.dataset.duration, plain ? 4000 : UNDO_DURATION);
-    let countdown = null;
-    let message = el.querySelector(".jn-toast__message")?.textContent ?? "";
-    const undoLabel = el.querySelector(".jn-toast__undo")?.textContent ?? "Undo";
-    const close = () => { countdown?.stop(); countdown = null; el.replaceChildren(); };
+    let countdown = null, offKey = null;
+    // The message's own text, without the hidden words about the shortcut.
+    const first = el.querySelector(".jn-toast__message")?.cloneNode(true);
+    if (!plain) first?.lastElementChild?.remove();
+    let message = first?.textContent ?? "";
+    // Own words come as data attributes, so a toast rendered closed knows them too.
+    const { undoHint = "Control Z or Command Z undoes it.", dismissLabel = "Dismiss", undoLabel = "Undo" } = el.dataset;
+    const close = () => { countdown?.stop(); countdown = null; offKey?.(); offKey = null; el.replaceChildren(); };
+    const undone = () => { countdown?.returnFocus(); close(); emit(el, "undo"); };
+    const dismissed = () => { countdown?.returnFocus(); close(); emit(el, "expire"); };
     const open = () => {
       close();
       const box = Object.assign(document.createElement("div"), { className: "jn-toast__box" });
       const p = Object.assign(document.createElement("p"), { className: "jn-toast__message", textContent: message });
       const undo = Object.assign(document.createElement("button"), { type: "button", className: "jn-toast__undo", textContent: undoLabel });
-      undo.addEventListener("click", () => { countdown?.returnFocus(); close(); emit(el, "undo"); });
+      undo.setAttribute("aria-keyshortcuts", UNDO_KEYS);
+      undo.addEventListener("click", undone);
+      if (!plain) p.append(Object.assign(document.createElement("span"), { className: "jn-sr", textContent: ` ${undoHint}` }));
       box.append(...(plain ? [p] : [p, undo]));
+      if (duration === 0) {
+        const dismiss = Object.assign(document.createElement("button"), { type: "button", className: "jn-toast__dismiss", textContent: dismissLabel });
+        dismiss.addEventListener("click", dismissed);
+        box.append(dismiss);
+      }
       el.append(box);
+      if (!plain) offKey = onUndoKey(el, undone);
       countdown = createCountdown(box, duration, () => { close(); emit(el, "expire"); });
     };
     // A toast rendered open by the server starts its countdown now.
@@ -716,7 +747,7 @@ const ENHANCERS = {
     const stop = grid.querySelector('.jn-heatmap__cell[tabindex="0"]');
     if (stop) revealCell(scroller, stop.dataset.key);
     on(grid, "keydown", event => { const to = heatmapFromEvent(event, grid, layoutFromGrid(grid)); if (to) focusCell(grid, to); }, c);
-    on(grid, "click", event => { const cell = event.target.closest(".jn-heatmap__cell"); if (cell) emit(el, "select", cell.dataset.key); }, c);
+    on(grid, "click", event => { const cell = event.target.closest("button.jn-heatmap__cell"); if (cell) emit(el, "select", cell.dataset.key); }, c);
   },
 
   // LineChart: the points one at a time, with a tooltip (chart.js createLineChart).
@@ -754,6 +785,7 @@ const ENHANCERS = {
           Object.assign(day, { type: "button", className: "jn-calendar__day", tabIndex: cell.stop ? 0 : -1, textContent: String(cell.day) });
           day.dataset.date = cell.date;
           day.setAttribute("aria-label", cell.label);
+          if (cell.selected) day.setAttribute("aria-pressed", "true");
           if (cell.today) day.setAttribute("aria-current", "date");
           if (cell.disabled) day.setAttribute("aria-disabled", "true");
           if (cell.marked) day.dataset.marked = "";
@@ -765,8 +797,10 @@ const ENHANCERS = {
     const mark = () => {
       for (const day of grid.querySelectorAll(".jn-calendar__day")) {
         day.tabIndex = day.dataset.date === active ? 0 : -1;
-        if (day.dataset.date === el.dataset.value) day.parentElement.setAttribute("aria-selected", "true");
-        else day.parentElement.removeAttribute("aria-selected");
+        // The td carries the grid's selection, the focused button says it is chosen (aria-pressed).
+        const chosen = day.dataset.date === el.dataset.value;
+        if (chosen) { day.parentElement.setAttribute("aria-selected", "true"); day.setAttribute("aria-pressed", "true"); }
+        else { day.parentElement.removeAttribute("aria-selected"); day.removeAttribute("aria-pressed"); }
       }
     };
     const move = (to, focus) => {

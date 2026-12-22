@@ -7,3 +7,8 @@ Read from start to end with Guidepup's virtual screen reader, in React, Vue, Sve
 ## Card loading
 
 1. document
+1. status
+1. status
+1. Loading videos
+1. end of status
+1. end of document

@@ -44,3 +44,22 @@ Feature: UndoToast
     When I press Enter
     Then "undo" is reported 1 time
     And the button "Archive" outside it is focused again
+
+  Scenario: The undo shortcut works from anywhere, without reaching the button
+    Given the focus is on a button "Archive" outside it
+    When the app sets "open" to true
+    And I press the undo shortcut
+    Then "undo" is reported 1 time
+    And the app's "open" is false
+    And the button "Archive" outside it is focused again
+
+  Scenario: Without a time limit it stays until it is dismissed
+    Given the UndoToast with:
+      """
+      { "props": { "open": true, "message": "Moved 3 videos to the archive", "duration": 0 } }
+      """
+    When the pointer is away from the toast
+    And I wait 450 ms
+    Then "expire" is not reported
+    When I click the button "Dismiss"
+    Then "expire" is reported 1 time

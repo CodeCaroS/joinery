@@ -1,10 +1,11 @@
 <script setup>
 // Heatmap: a table of cells whose level shows as a dot that grows with it, so it reads without color; each
-// cell is a button named with its row, column and level ("12 March 2026: Read"). Without a preset, rows and
+// cell is named with its row, column and level ("12 March 2026: Read"). Without a preset, rows and
 // columns are free labels and values are keyed "row/column". A preset lays out time: year (weekdays × weeks),
 // month (a calendar page), week (days × hours), day (hours × quarter hours) or years (years × months); see
 // heatmap.js for their keys. levels names 2 to 5 levels, the first meaning nothing. One Tab stop, arrow keys
-// inside; @select gets the key of the cell clicked. current marks a cell (today, this hour) and is the first
+// inside. selectable makes the cells buttons, and @select gets the key of the one clicked; without it they are
+// images to read, so nobody meets hundreds of buttons that do nothing. current marks a cell (today, this hour) and is the first
 // Tab stop; the grid scrolls to it on a phone.
 import { computed, onMounted, ref, watch } from "vue";
 import { DAY_NAMES, MONTH_NAMES } from "@codecaros/joinery-core/behaviors/calendar.js";
@@ -14,6 +15,7 @@ const props = defineProps({
   levels: { type: Array, default: () => ["Nothing", "Done"] }, current: String, year: Number, month: String, date: String,
   fromYear: Number, toYear: Number, start: String, end: String, rows: { type: Array, default: () => [] }, columns: { type: Array, default: () => [] },
   weekStart: { type: Number, default: 1 }, monthNames: { type: Array, default: () => MONTH_NAMES }, dayNames: { type: Array, default: () => DAY_NAMES },
+  selectable: { type: Boolean, default: false },
 });
 const emit = defineEmits(["select"]);
 const scroller = ref(null);
@@ -39,9 +41,9 @@ const onKeydown = event => {
         <tbody>
           <tr v-for="(row, r) in layout.rows" :key="r">
             <th scope="row" class="jn-heatmap__row">{{ row.label }}</th>
-            <td v-for="(cell, c) in row.cells" :key="c" class="jn-heatmap__slot"><button v-if="cell" type="button" class="jn-heatmap__cell" :data-key="cell.key" :data-level="level(cell.key)" :tabindex="cell.key === stop ? 0 : -1"
+            <td v-for="(cell, c) in row.cells" :key="c" class="jn-heatmap__slot"><component :is="selectable ? 'button' : 'span'" v-if="cell" :type="selectable ? 'button' : undefined" :role="selectable ? undefined : 'img'" class="jn-heatmap__cell" :data-key="cell.key" :data-level="level(cell.key)" :tabindex="cell.key === stop ? 0 : -1"
               :aria-label="`${cell.label}: ${levels[level(cell.key)]}`" :aria-current="cell.key === current ? layout.current : undefined"
-              @click="emit('select', cell.key)"><span class="jn-heatmap__dot" aria-hidden="true"></span></button></td>
+              @click="selectable && emit('select', cell.key)"><span class="jn-heatmap__dot" aria-hidden="true"></span></component></td>
           </tr>
         </tbody>
       </table>

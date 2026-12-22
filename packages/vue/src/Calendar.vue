@@ -47,7 +47,7 @@ const choose = cell => {
       <thead><tr><th v-for="name in days" :key="name" scope="col" :abbr="name" class="jn-calendar__weekday">{{ name.slice(0, 2) }}</th></tr></thead>
       <tbody>
         <tr v-for="row in view.rows" :key="row.find(Boolean).date">
-          <td v-for="(cell, i) in row" :key="i" class="jn-calendar__slot" :aria-selected="cell?.selected ? 'true' : undefined"><button v-if="cell" type="button" class="jn-calendar__day" :data-date="cell.date" :tabindex="cell.stop ? 0 : -1" :aria-label="cell.label"
+          <td v-for="(cell, i) in row" :key="i" class="jn-calendar__slot" :aria-selected="cell?.selected ? 'true' : undefined"><button v-if="cell" type="button" class="jn-calendar__day" :data-date="cell.date" :tabindex="cell.stop ? 0 : -1" :aria-label="cell.label" :aria-pressed="cell.selected ? 'true' : undefined"
             :aria-current="cell.today ? 'date' : undefined" :aria-disabled="cell.disabled ? 'true' : undefined"
             :data-marked="cell.marked ? '' : undefined" @click="choose(cell)">{{ cell.day }}</button></td>
         </tr>

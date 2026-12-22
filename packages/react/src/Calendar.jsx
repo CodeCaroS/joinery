@@ -51,7 +51,7 @@ export function Calendar({ value, month, today, min, max, marked = [], disabled 
             <tr key={row.find(Boolean).date}>
               {row.map((cell, i) => (
                 <td key={i} className="jn-calendar__slot" aria-selected={cell?.selected ? "true" : undefined}>{cell && (
-                  <button type="button" className="jn-calendar__day" data-date={cell.date} tabIndex={cell.stop ? 0 : -1} aria-label={cell.label}
+                  <button type="button" className="jn-calendar__day" data-date={cell.date} tabIndex={cell.stop ? 0 : -1} aria-label={cell.label} aria-pressed={cell.selected ? "true" : undefined}
                     aria-current={cell.today ? "date" : undefined} aria-disabled={cell.disabled ? "true" : undefined}
                     data-marked={cell.marked ? "" : undefined} onClick={() => choose(cell)}>{cell.day}</button>
                 )}</td>

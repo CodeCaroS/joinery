@@ -34,23 +34,33 @@ if (fwSwitch) {
   });
 }
 
-// Index: filter by words and by kind; the count is announced.
+// Index: filter by words, by kind and by component group (several groups at once; none means all); the count
+// is announced and the choice is kept in the URL (?q=…&kind=…&group=forms,charts), so it can be linked.
 const form = document.querySelector("[data-filter]");
 if (form) {
   const input = form.querySelector("input[type=search]");
   const kinds = form.querySelector("[data-kind-filter]");
   const count = form.querySelector("[data-count]");
+  const groupFilter = form.querySelector("[data-group-filter]");
+  const groupChips = [...(groupFilter?.querySelectorAll(".jn-chip") ?? [])];
   const empty = document.querySelector("[data-empty]");
   const params = new URLSearchParams(location.search);
   let kind = ["foundation", "component", "pattern"].includes(params.get("kind")) ? params.get("kind") : "";
   input.value = params.get("q") ?? "";
+  const known = new Set(groupChips.map(c => c.dataset.value));
+  let groups = new Set((params.get("group") ?? "").split(",").filter(g => known.has(g)));
+  let said;
   const run = () => {
+    // Groups only sort components: with foundations or patterns alone they are ignored (also from the URL).
+    if (kind === "foundation" || kind === "pattern") groups.clear();
     const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
     let shown = 0;
     for (const group of document.querySelectorAll(".site-group")) {
       let inGroup = 0;
       for (const item of group.querySelectorAll("[data-search]")) {
-        const hit = (!kind || group.dataset.kind === kind) && words.every(w => item.dataset.search.includes(w));
+        // A chosen group shows only components of that group; foundations and patterns have no group.
+        const inGroups = !groups.size || groups.has(item.dataset.group);
+        const hit = (!kind || group.dataset.kind === kind) && inGroups && words.every(w => item.dataset.search.includes(w));
         item.hidden = !hit;
         if (hit) inGroup++;
       }
@@ -60,10 +70,15 @@ if (form) {
       for (const sub of group.querySelectorAll(".site-subgroup")) sub.hidden = !sub.querySelector("[data-search]:not([hidden])");
     }
     for (const o of kinds.querySelectorAll(".jn-segmented__option")) o.setAttribute("aria-pressed", String(o.dataset.value === kind));
-    count.textContent = `${shown} ${shown === 1 ? "element" : "elements"}`;
+    for (const c of groupChips) c.setAttribute("aria-pressed", String(groups.has(c.dataset.value)));
+    if (groupFilter) groupFilter.hidden = kind === "foundation" || kind === "pattern";
+    // The count is a status: it is said once typing pauses, not on every key.
+    const countText = `${shown} ${groups.size ? (shown === 1 ? "component" : "components") : (shown === 1 ? "element" : "elements")}`;
+    clearTimeout(said);
+    said = setTimeout(() => { count.textContent = countText; }, count.textContent ? 500 : 0);
     empty.hidden = shown > 0;
     const url = new URL(location.href);
-    for (const [k, v] of [["q", input.value], ["kind", kind]]) v ? url.searchParams.set(k, v) : url.searchParams.delete(k);
+    for (const [k, v] of [["q", input.value], ["kind", kind], ["group", [...groups].join(",")]]) v ? url.searchParams.set(k, v) : url.searchParams.delete(k);
     history.replaceState(null, "", url);
   };
   form.addEventListener("submit", event => event.preventDefault());
@@ -72,5 +87,7 @@ if (form) {
     const o = event.target.closest(".jn-segmented__option");
     if (o) { kind = o.dataset.value; run(); }
   });
+  // The chips toggle themselves (enhance.js, FilterChips) and report the chosen groups.
+  groupFilter?.addEventListener("joinery:change", event => { groups = new Set(event.detail); run(); });
   run();
 }

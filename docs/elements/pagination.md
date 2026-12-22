@@ -25,7 +25,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<nav class="jn-pagination" aria-label="Pages"><ul class="jn-pagination__list"><li><a class="jn-pagination__link" rel="prev" href="?page=4">Previous</a></li><li><a class="jn-pagination__link" aria-label="Page 1" href="?page=1">1</a></li><li><span class="jn-pagination__gap" aria-hidden="true">…</span></li><li><a class="jn-pagination__link" aria-label="Page 4" href="?page=4">4</a></li><li><a class="jn-pagination__link" aria-label="Page 5" aria-current="page" href="?page=5">5</a></li><li><a class="jn-pagination__link" aria-label="Page 6" href="?page=6">6</a></li><li><span class="jn-pagination__gap" aria-hidden="true">…</span></li><li><a class="jn-pagination__link" aria-label="Page 10" href="?page=10">10</a></li><li><a class="jn-pagination__link" rel="next" href="?page=6">Next</a></li></ul></nav>
+<nav class="jn-pagination" aria-label="Pages"><ul class="jn-pagination__list"><li><a class="jn-pagination__link" rel="prev" href="?page=4">Previous</a></li><li><a class="jn-pagination__link" aria-label="Page 1" href="?page=1">1</a></li><li><span class="jn-pagination__gap"><span aria-hidden="true">…</span><span class="jn-sr">more pages</span></span></li><li><a class="jn-pagination__link" aria-label="Page 4" href="?page=4">4</a></li><li><a class="jn-pagination__link" aria-label="Page 5" aria-current="page" href="?page=5">5</a></li><li><a class="jn-pagination__link" aria-label="Page 6" href="?page=6">6</a></li><li><span class="jn-pagination__gap"><span aria-hidden="true">…</span><span class="jn-sr">more pages</span></span></li><li><a class="jn-pagination__link" aria-label="Page 10" href="?page=10">10</a></li><li><a class="jn-pagination__link" rel="next" href="?page=6">Next</a></li></ul></nav>
 ```
 
 ### First of 3, as buttons
@@ -58,7 +58,7 @@ Source files: [react](../../packages/react/src/Pagination.jsx), [vue](../../pack
 | count | `number` | `1` | Number of pages. |
 | href | `string` |  | URL template, e.g. "?page={page}". Without it the pages are buttons. |
 | around | `number` | `1` | Pages shown on each side of the current one. |
-| texts | `object` |  | label, previous, next, page ("Page {page}"). |
+| texts | `object` |  | label, previous, next, page ("Page {page}"), gap ("more pages", the hidden words for a … between pages). |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-pagination`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
@@ -144,6 +144,13 @@ Feature: Pagination
     When I focus the button "Page 3"
     And I press Enter
     Then "change" is reported with 3
+
+  Scenario: A gap says that pages are left out
+    Given the Pagination with:
+      """
+      { "props": { "page": 5, "count": 10, "href": "?page={page}" } }
+      """
+    Then the text "more pages" is shown
 ```
 
 ## Relations

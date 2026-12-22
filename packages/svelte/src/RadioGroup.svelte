@@ -6,13 +6,14 @@
   const described = $derived([hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(" ") || undefined);
 </script>
 
-<fieldset {...rest} class={["jn-radios", className]} aria-describedby={described}>
+<fieldset {...rest} role="radiogroup" class={["jn-radios", className]} aria-invalid={error ? "true" : undefined} aria-describedby={described}>
   <legend class="jn-radios__legend">{label}</legend>
   {#if hint}<p class="jn-radios__hint" id="{id}-hint">{hint}</p>{/if}
   {#if error}<p class="jn-radios__error" id="{id}-error">{error}</p>{/if}
   {#each options as o, i (o.value)}
     <div class="jn-radios__option">
       <input type="radio" class="jn-radios__input" id={i === 0 ? id : `${id}-${o.value}`} name={id} value={o.value} required={required || undefined}
+        aria-describedby={error ? `${id}-error` : undefined}
         checked={o.value === value} onchange={() => { value = o.value; onchange?.(o.value); }} />
       <label class="jn-radios__label" for={i === 0 ? id : `${id}-${o.value}`}>{o.label}</label>
     </div>

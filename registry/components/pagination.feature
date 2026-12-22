@@ -36,3 +36,10 @@ Feature: Pagination
     When I focus the button "Page 3"
     And I press Enter
     Then "change" is reported with 3
+
+  Scenario: A gap says that pages are left out
+    Given the Pagination with:
+      """
+      { "props": { "page": 5, "count": 10, "href": "?page={page}" } }
+      """
+    Then the text "more pages" is shown

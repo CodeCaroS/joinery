@@ -15,7 +15,7 @@
   "anatomy": [
     {
       "part": "jn-radios",
-      "role": "<fieldset>: groups the radios; hint and error describe it with aria-describedby. Other attributes go here, e.g. disabled for the whole group."
+      "role": "<fieldset role=radiogroup>: groups the radios; hint and error describe it with aria-describedby, and an error marks it aria-invalid. Other attributes go here, e.g. disabled for the whole group."
     },
     {
       "part": "jn-radios__legend",
@@ -105,7 +105,7 @@
   "a11y": [
     "A fieldset and legend: screen readers read the question with every radio.",
     "Native radios: Tab reaches the checked radio (or the first), the arrow keys move and select, Space selects. The browser does this, nothing is scripted.",
-    "Hint and error describe the group; the error is text, never only a red edge.",
+    "Hint and error describe the group, and the error describes each radio too, because many screen readers skip a group's description on Tab. An invalid choice is announced on the group (aria-invalid belongs to a radiogroup, not to a radio). The error is text, never only a red edge.",
     "Each radio is 24px and its label is part of the target."
   ],
   "rules": [
@@ -188,7 +188,7 @@
           }
         ]
       },
-      "html": "<fieldset class=\"jn-radios\"><legend class=\"jn-radios__legend\">Delivery</legend><div class=\"jn-radios__option\"><input type=\"radio\" class=\"jn-radios__input\" id=\"delivery\" name=\"delivery\" checked=\"\" value=\"standard\"/><label class=\"jn-radios__label\" for=\"delivery\">Standard, 3 to 5 days</label></div><div class=\"jn-radios__option\"><input type=\"radio\" class=\"jn-radios__input\" id=\"delivery-express\" name=\"delivery\" value=\"express\"/><label class=\"jn-radios__label\" for=\"delivery-express\">Express, next day</label></div><div class=\"jn-radios__option\"><input type=\"radio\" class=\"jn-radios__input\" id=\"delivery-pickup\" name=\"delivery\" value=\"pickup\"/><label class=\"jn-radios__label\" for=\"delivery-pickup\">Pick up in the shop</label></div></fieldset>"
+      "html": "<fieldset role=\"radiogroup\" class=\"jn-radios\"><legend class=\"jn-radios__legend\">Delivery</legend><div class=\"jn-radios__option\"><input type=\"radio\" class=\"jn-radios__input\" id=\"delivery\" name=\"delivery\" checked=\"\" value=\"standard\"/><label class=\"jn-radios__label\" for=\"delivery\">Standard, 3 to 5 days</label></div><div class=\"jn-radios__option\"><input type=\"radio\" class=\"jn-radios__input\" id=\"delivery-express\" name=\"delivery\" value=\"express\"/><label class=\"jn-radios__label\" for=\"delivery-express\">Express, next day</label></div><div class=\"jn-radios__option\"><input type=\"radio\" class=\"jn-radios__input\" id=\"delivery-pickup\" name=\"delivery\" value=\"pickup\"/><label class=\"jn-radios__label\" for=\"delivery-pickup\">Pick up in the shop</label></div></fieldset>"
     },
     {
       "name": "Question with a hint and an error",
@@ -209,7 +209,7 @@
           }
         ]
       },
-      "html": "<fieldset class=\"jn-radios\" aria-describedby=\"contact-hint contact-error\"><legend class=\"jn-radios__legend\">How should we contact you?</legend><p class=\"jn-radios__hint\" id=\"contact-hint\">We only use it for this order.</p><p class=\"jn-radios__error\" id=\"contact-error\">Choose how we should contact you.</p><div class=\"jn-radios__option\"><input type=\"radio\" class=\"jn-radios__input\" id=\"contact\" name=\"contact\" value=\"email\"/><label class=\"jn-radios__label\" for=\"contact\">E-mail</label></div><div class=\"jn-radios__option\"><input type=\"radio\" class=\"jn-radios__input\" id=\"contact-phone\" name=\"contact\" value=\"phone\"/><label class=\"jn-radios__label\" for=\"contact-phone\">Phone</label></div></fieldset>"
+      "html": "<fieldset role=\"radiogroup\" class=\"jn-radios\" aria-invalid=\"true\" aria-describedby=\"contact-hint contact-error\"><legend class=\"jn-radios__legend\">How should we contact you?</legend><p class=\"jn-radios__hint\" id=\"contact-hint\">We only use it for this order.</p><p class=\"jn-radios__error\" id=\"contact-error\">Choose how we should contact you.</p><div class=\"jn-radios__option\"><input type=\"radio\" class=\"jn-radios__input\" id=\"contact\" aria-describedby=\"contact-error\" name=\"contact\" value=\"email\"/><label class=\"jn-radios__label\" for=\"contact\">E-mail</label></div><div class=\"jn-radios__option\"><input type=\"radio\" class=\"jn-radios__input\" id=\"contact-phone\" aria-describedby=\"contact-error\" name=\"contact\" value=\"phone\"/><label class=\"jn-radios__label\" for=\"contact-phone\">Phone</label></div></fieldset>"
     }
   ]
 }

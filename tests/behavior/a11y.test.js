@@ -125,6 +125,31 @@ describe("Focus not obscured", () => {
   }
 });
 
+// The same inside a long drawer or sheet, whose bar sticks to the top: Shift+Tab upwards brings each control
+// into view below the bar.
+describe("Focus not obscured by a sticky bar", () => {
+  for (const [name, root, bar] of [["Drawer", ".jn-drawer", ".jn-drawer__bar"], ["BottomSheet", ".jn-sheet", ".jn-sheet__bar"]]) {
+    for (const framework of ["react", "vue", "svelte", "jinja"]) {
+      test(`${name} (${framework})`, async () => {
+        const example = components.find(c => c.name === name).examples[0];
+        mounted = await mountComponent(framework, name, { ...example, props: { ...example.props, open: true } });
+        const dialog = document.querySelector(root);
+        if (!dialog.open) dialog.showModal();
+        const links = Array.from({ length: 40 }, (_, i) => Object.assign(document.createElement("button"), { type: "button", textContent: `Item ${i + 1}`, className: "jn-button jn-button--secondary" }));
+        const list = document.createElement("div");
+        list.append(...links);
+        dialog.append(list);
+        links.at(-1).focus();
+        for (const button of links.reverse()) {
+          button.focus();
+          const covering = dialog.querySelector(bar).getBoundingClientRect(), focused = button.getBoundingClientRect();
+          expect(focused.top, `${button.textContent} under the ${name}'s bar`).toBeGreaterThanOrEqual(covering.bottom - 1);
+        }
+      });
+    }
+  }
+});
+
 // Right to left (#99): components with a direction draw in mirror image. The part's center, measured
 // across its container, sits at 1 - x when the page runs right to left.
 describe("Right to left", () => {

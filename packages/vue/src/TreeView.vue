@@ -7,7 +7,7 @@ import { computed, getCurrentInstance, h, ref } from "vue";
 import { treeAction, treeTabStop, initialExpanded } from "@codecaros/joinery-core/behaviors/tree.js";
 const props = defineProps({
   id: { type: String, required: true }, label: { type: String, required: true }, items: { type: Array, required: true },
-  modelValue: { type: String, default: undefined },
+  modelValue: { type: String, default: undefined }, density: { type: String, default: "default" },
 });
 const emit = defineEmits(["update:modelValue", "toggle"]);
 const expanded = ref(initialExpanded(props.items));
@@ -53,7 +53,7 @@ Node.props = ["item"];
 </script>
 
 <template>
-  <ul class="jn-tree" role="tree" :aria-label="label" @keydown="onKeydown">
+  <ul :class="['jn-tree', density !== 'default' && `jn-tree--${density}`]" role="tree" :aria-label="label" @keydown="onKeydown">
     <Node v-for="item in items" :key="item.value" :item="item" />
   </ul>
 </template>

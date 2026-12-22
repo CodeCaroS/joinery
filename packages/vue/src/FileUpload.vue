@@ -43,9 +43,9 @@ const meta = file => [formatBytes(file.size), file.detail].filter(Boolean).join(
         <StatusTag :state="TAG[file.state] ?? 'neutral'">{{ t[file.state] ?? file.state }}</StatusTag>
         <span class="jn-upload__meta">{{ meta(file) }}</span>
         <ProgressLine v-if="file.state === 'uploading'" :label="file.name" :value="file.progress" />
-        <p v-if="file.state === 'failed' && file.error" class="jn-upload__error">{{ file.error }}</p>
+        <p v-if="file.state === 'failed' && file.error" class="jn-upload__error" :id="`jn-upload-error-${file.id}`">{{ file.error }}</p>
         <div v-if="file.state === 'failed' || removable" class="jn-upload__actions">
-          <Button v-if="file.state === 'failed'" variant="quiet" :aria-label="`${t.retry} ${file.name}`" @click="emit('retry', file.id)">{{ t.retry }}</Button>
+          <Button v-if="file.state === 'failed'" variant="quiet" :aria-label="`${t.retry} ${file.name}`" :aria-describedby="file.error ? `jn-upload-error-${file.id}` : undefined" @click="emit('retry', file.id)">{{ t.retry }}</Button>
           <Button v-if="removable" variant="quiet" :aria-label="`${t.remove} ${file.name}`" @click="emit('remove', file.id)">{{ t.remove }}</Button>
         </div>
       </li>

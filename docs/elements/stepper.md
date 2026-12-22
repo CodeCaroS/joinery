@@ -57,8 +57,8 @@ Source files: [react](../../packages/react/src/Stepper.jsx), [vue](../../package
 | steps | `{ label: string, href?: string }[]` |  | The steps in order. href makes a done step a link back. |
 | current | `number` | `0` | 0-based index of the current step. |
 | label | `string` | `"Steps"` | Name of the list. |
-| countText | `string` | `"Step {n} of {total}"` | The count line; {n} and {total} are filled in, the current step's name follows. Jinja's old name `count_text` still works and is deprecated. |
-| doneLabel | `string` | `"done"` | Read after the name of each done step. Jinja's old name `done_label` still works and is deprecated. |
+| countText | `string` | `"Step {n} of {total}"` | The count line; {n} and {total} are filled in, the current step's name follows. |
+| doneLabel | `string` | `"done"` | Read after the name of each done step. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-stepper`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 

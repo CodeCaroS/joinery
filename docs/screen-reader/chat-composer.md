@@ -8,8 +8,8 @@ Read from start to end with Guidepup's virtual screen reader, in React, Vue, Sve
 
 1. document
 1. form
-1. Message to Ana
-1. textbox, Message to Ana
+1. Message to Ana Enter sends, Shift+Enter adds a line
+1. textbox, Message to Ana, Enter sends, Shift+Enter adds a line
 1. button, Send
 1. end of form
 1. end of document

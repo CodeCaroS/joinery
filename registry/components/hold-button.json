@@ -16,7 +16,7 @@
   "anatomy": [
     {
       "part": "jn-hold",
-      "role": "The button. data-state is idle, holding or done."
+      "role": "The button. data-state is idle, holding, asking or done."
     },
     {
       "part": "jn-hold__fill",
@@ -27,8 +27,12 @@
       "role": "The action."
     },
     {
+      "part": "jn-hold__ask",
+      "role": "\"Confirm:\" before the action, shown and read only while it asks."
+    },
+    {
       "part": "jn-sr",
-      "role": "Hidden instruction: press and hold to confirm."
+      "role": "Hidden instruction: press and hold, or press twice."
     }
   ],
   "attributes": "jn-hold",
@@ -42,8 +46,20 @@
     {
       "name": "hint",
       "type": "string",
-      "default": "\"Press and hold to confirm.\"",
+      "default": "\"Press and hold to confirm, or press twice.\"",
       "description": "Instruction read by screen readers."
+    },
+    {
+      "name": "confirmLabel",
+      "type": "string",
+      "default": "\"Confirm:\"",
+      "description": "Comes before the action after a press that was not held: \"Confirm: Delete all\"."
+    },
+    {
+      "name": "confirmedLabel",
+      "type": "string",
+      "default": "\"Confirmed:\"",
+      "description": "Said to screen readers before the action once it is confirmed: \"Confirmed: Delete all\"."
     },
     {
       "name": "children / default slot",
@@ -54,12 +70,13 @@
   "events": [
     {
       "name": "confirm",
-      "description": "Fires once, after the full hold. React: onConfirm, Vue: @confirm, Svelte: onconfirm."
+      "description": "Fires once, after the full hold or after the second press. React: onConfirm, Vue: @confirm, Svelte: onconfirm."
     }
   ],
   "states": [
     "idle",
     "holding",
+    "asking",
     "done"
   ],
   "interaction": {
@@ -73,7 +90,9 @@
     "success": "done: the fill is complete (data-state=\"done\")"
   },
   "a11y": [
-    "Works with Space and Enter held down; key auto-repeat is ignored.",
+    "Holding is never the only way: a press that is not held to the end, and the plain click a screen reader, voice or switch control sends, asks first (\"Confirm: Delete all\"), and a second press confirms. The question has no time limit; leaving the button or Escape takes it back, and a double click does not count as an answer.",
+    "The question and the confirmation are announced through one hidden status line that all HoldButtons of a page (or dialog) share; it is added when the button is mounted.",
+    "Space and Enter can be held too; key auto-repeat is ignored.",
     "Leaving the button (a finger sliding off too), losing focus or a cancelled pointer all cancel the hold. The pointer is never captured, so sliding away to abort works.",
     "The fill stays under reduced motion because it carries information."
   ],
@@ -95,6 +114,12 @@
       "text": "Say that it must be held; people don't expect it on the web.",
       "sources": [
         "baymard-accidental-taps"
+      ]
+    },
+    {
+      "text": "Nothing may depend on holding a key for a set time: people who use a switch, their voice or a screen reader can't, so a second press does the same.",
+      "sources": [
+        "wcag-keyboard"
       ]
     }
   ],
@@ -122,7 +147,7 @@
         "duration": 1500
       },
       "text": "Delete all",
-      "html": "<button type=\"button\" class=\"jn-button jn-button--danger jn-hold\" data-state=\"idle\" data-duration=\"1500\"><span class=\"jn-hold__fill\" aria-hidden=\"true\"></span><span class=\"jn-button__label\">Delete all</span><span class=\"jn-sr\">Press and hold to confirm.</span></button>"
+      "html": "<button type=\"button\" class=\"jn-button jn-button--danger jn-hold\" data-state=\"idle\" data-duration=\"1500\"><span class=\"jn-hold__fill\" aria-hidden=\"true\"></span><span class=\"jn-button__label\"><span class=\"jn-hold__ask\">Confirm: </span>Delete all</span><span class=\"jn-sr\">Press and hold to confirm, or press twice.</span></button>"
     }
   ],
   "cssVars": [

@@ -14,16 +14,16 @@
 }
 @starting-style { .jn-toast__box { opacity: 0; translate: 0 var(--jn-space-3); } }
 .jn-toast__message { margin: 0; }
-.jn-toast__undo {
+.jn-toast__undo, .jn-toast__dismiss {
   min-height: var(--jn-size-target); padding: 0 var(--jn-space-3); flex: none;
   font: inherit; font-weight: var(--jn-weight-bold); color: inherit; background: transparent;
   border: 0; border-radius: var(--jn-radius-m); cursor: pointer;
 }
-@media (hover: hover) { .jn-toast__undo:hover { background: color-mix(in srgb, var(--jn-color-paper) 16%, transparent); } }
+@media (hover: hover) { .jn-toast__undo:hover, .jn-toast__dismiss:hover { background: color-mix(in srgb, var(--jn-color-paper) 16%, transparent); } }
 /* Touch: the own pressed state replaces the grey tap flash, and a double tap does not zoom. */
-.jn-toast__undo { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-.jn-toast__undo:active { background: color-mix(in srgb, var(--jn-color-paper) 28%, transparent); }
-.jn-toast__undo:focus-visible { outline-color: var(--jn-color-paper); outline-offset: calc(var(--jn-focus-width) * -1); }
+.jn-toast__undo, .jn-toast__dismiss { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.jn-toast__undo:active, .jn-toast__dismiss:active { background: color-mix(in srgb, var(--jn-color-paper) 28%, transparent); }
+.jn-toast__undo:focus-visible, .jn-toast__dismiss:focus-visible { outline-color: var(--jn-color-paper); outline-offset: calc(var(--jn-focus-width) * -1); }
 /* Reduced motion: fade only. */
 @media (prefers-reduced-motion: reduce) {
   .jn-toast__box { transition: opacity var(--jn-motion-fast) linear; }

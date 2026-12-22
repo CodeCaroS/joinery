@@ -39,7 +39,7 @@
     <thead><tr>{#each weekdayOrder(weekStart, dayNames) as name (name)}<th scope="col" abbr={name} class="jn-calendar__weekday">{name.slice(0, 2)}</th>{/each}</tr></thead>
     <tbody>
       {#each view.rows as row (row.find(Boolean).date)}
-        <tr>{#each row as cell}<td class="jn-calendar__slot" aria-selected={cell?.selected ? "true" : undefined}>{#if cell}<button type="button" class="jn-calendar__day" data-date={cell.date} tabindex={cell.stop ? 0 : -1} aria-label={cell.label}
+        <tr>{#each row as cell}<td class="jn-calendar__slot" aria-selected={cell?.selected ? "true" : undefined}>{#if cell}<button type="button" class="jn-calendar__day" data-date={cell.date} tabindex={cell.stop ? 0 : -1} aria-label={cell.label} aria-pressed={cell.selected ? "true" : undefined}
           aria-current={cell.today ? "date" : undefined} aria-disabled={cell.disabled ? "true" : undefined}
           data-marked={cell.marked ? "" : undefined} onclick={() => choose(cell)}>{cell.day}</button>{/if}</td>{/each}</tr>
       {/each}

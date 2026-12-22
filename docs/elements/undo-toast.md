@@ -25,7 +25,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<div class="jn-toast" role="status" data-duration="6000"><div class="jn-toast__box"><p class="jn-toast__message">Moved 3 videos to the archive</p><button type="button" class="jn-toast__undo">Undo</button></div></div>
+<div class="jn-toast" role="status" data-duration="6000"><div class="jn-toast__box"><p class="jn-toast__message">Moved 3 videos to the archive<span class="jn-sr"> Control Z or Command Z undoes it.</span></p><button type="button" class="jn-toast__undo" aria-keyshortcuts="Control+Z Meta+Z">Undo</button></div></div>
 ```
 
 ## Import
@@ -47,14 +47,16 @@ Source files: [react](../../packages/react/src/UndoToast.jsx), [vue](../../packa
 | open | `boolean` | `false` | Shows the box and starts the window. |
 | message | `string` |  | What happened. |
 | undoLabel | `string` | `"Undo"` | Button text. |
-| duration | `number` | `6000` | Milliseconds until the action is final; paused while hovered, focused or the page is hidden. |
+| duration | `number` | `6000` | Milliseconds until the action is final; paused while hovered, focused or the page is hidden. 0 means no time limit: the box stays until Undo or Dismiss is pressed. |
+| undoHint | `string` | `"Control Z or Command Z undoes it."` | Hidden words after the message, for screen readers. |
+| dismissLabel | `string` | `"Dismiss"` | The closing button with duration 0. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-toast`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
 - **undo**: Undo was pressed: restore the item and close. React: onUndo, Vue: undo, Svelte: onundo.
-- **expire**: The window ended: make the action final (empty the trash) and close. React: onExpire, Vue: expire, Svelte: onexpire.
+- **expire**: The window ended or Dismiss was pressed: make the action final (empty the trash) and close. React: onExpire, Vue: expire, Svelte: onexpire.
 
 ## State
 
@@ -81,6 +83,8 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 - The live region (role=status) exists before it speaks, so the message is announced without moving focus.
 - The timer pauses while the pointer is over the box or focus is inside it, and while the page is hidden.
+- While it is open, Ctrl+Z (Command+Z on Apple) undoes from anywhere on the page, so nobody has to reach the button in time; the message says so to screen readers. Text fields keep their own undo, and an app that handles the key first (preventDefault) wins.
+- A screen reader's reading cursor sends neither hover nor focus, so it does not pause the timer. Offer a setting that passes duration 0, or use it wherever the undo matters.
 - Undo is a real button and reachable with Tab. Pressing it sends focus back to where it came from before the box goes, not to the page start.
 
 What a screen reader announces for each example: [screen-reader/undo-toast.md](../screen-reader/undo-toast.md).
@@ -89,7 +93,7 @@ What a screen reader announces for each example: [screen-reader/undo-toast.md](.
 
 - Where an action can be undone, do it at once and offer undo instead of a warning: confirmations get clicked away out of habit. ([ala-never-warning](#source-ala-never-warning))
 - When the window ends the action becomes final; soft delete can keep the item in a trash for longer. ([undo-soft-delete](#source-undo-soft-delete))
-- The window stops while the user hovers or focuses the toast, so it never disappears while being read or reached (own reading of WCAG 2.2.1). ([wcag-timing](#source-wcag-timing))
+- The window stops while the pointer or focus is on the toast. That alone is not enough for everyone, so a shortcut undoes from anywhere and duration 0 removes the time limit. ([wcag-timing](#source-wcag-timing))
 - The message is a status message: announced by a live region, without taking focus. ([wcag-status-messages](#source-wcag-status-messages))
 - Low in the middle of the screen, where the thumb reaches and away from the routine controls. ([hoober-2017](#source-hoober-2017))
 
@@ -144,6 +148,25 @@ Feature: UndoToast
     When I press Enter
     Then "undo" is reported 1 time
     And the button "Archive" outside it is focused again
+
+  Scenario: The undo shortcut works from anywhere, without reaching the button
+    Given the focus is on a button "Archive" outside it
+    When the app sets "open" to true
+    And I press the undo shortcut
+    Then "undo" is reported 1 time
+    And the app's "open" is false
+    And the button "Archive" outside it is focused again
+
+  Scenario: Without a time limit it stays until it is dismissed
+    Given the UndoToast with:
+      """
+      { "props": { "open": true, "message": "Moved 3 videos to the archive", "duration": 0 } }
+      """
+    When the pointer is away from the toast
+    And I wait 450 ms
+    Then "expire" is not reported
+    When I click the button "Dismiss"
+    Then "expire" is reported 1 time
 ```
 
 ## Relations
@@ -169,6 +192,7 @@ Feature: UndoToast
 | `.jn-toast__box` | The visible box, only while open: message and Undo. |
 | `.jn-toast__message` | What happened, in words: "Moved 3 videos to the archive". |
 | `.jn-toast__undo` | Button that takes the action back; a 44px target. |
+| `.jn-toast__dismiss` | Button that lets the action stand, only with duration 0. |
 
 ## Tokens
 

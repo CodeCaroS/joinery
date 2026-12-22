@@ -1,11 +1,10 @@
 {#- Range slider: value is a number (one thumb) or [low, high] (two thumbs; behaviors/enhance.js keeps them from
     passing each other, fills the track and fires joinery:change). label names the group; lowLabel / highLabel
-    name the thumbs; format ("{value} €") is shown below and read as each thumb's value; toText joins them. The old snake_case names (low_label, high_label, to_text) still work and are deprecated. -#}
+    name the thumbs; format ("{value} €") is shown below and read as each thumb's value; toText joins them. -#}
 {%- macro RangeSlider(label, value=0, min=0, max=100, step=1, lowLabel="Minimum", highLabel="Maximum", format="{value}", toText="to", class_=none) -%}
-{%- set lowLabel = jn_renamed(kwargs, "low_label", lowLabel, "Minimum") %}{% set highLabel = jn_renamed(kwargs, "high_label", highLabel, "Maximum") %}{% set toText = jn_renamed(kwargs, "to_text", toText, "to") -%}
 {%- set values = value if value is sequence else [value] -%}
 {%- set names = [lowLabel, highLabel] if values | length == 2 else [label] -%}
-<fieldset{{ jn_attrs(jn_without(kwargs, "low_label", "high_label", "to_text"), {"class": jn_cx("jn-range", class_), "data-format": format, "data-to": toText}) }}>
+<fieldset{{ jn_attrs(kwargs, {"class": jn_cx("jn-range", class_), "data-format": format, "data-to": toText}) }}>
 <legend class="jn-range__legend">{{ label }}</legend>
 <div class="jn-range__track">
 {%- for v in values %}<input{{ jn_attrs({"type": "range", "class": "jn-range__input", "aria-label": names[loop.index0], "min": min, "max": max, "step": step, "value": v, "aria-valuetext": format.replace("{value}", v | string)}) }}>{% endfor -%}

@@ -15,6 +15,10 @@ describe("uploadSummary", () => {
   test("takes own texts", () => {
     expect(uploadSummary([{ state: "failed" }], { summary: "{done}/{total}", failedSummary: "{failed} broke" })).toBe("0/1, 1 broke");
   });
+  test("names the failed files and why", () => {
+    const files = [{ name: "a.jpg", state: "done" }, { name: "clip.mov", state: "failed", error: "File too large" }, { name: "b.png", state: "failed" }];
+    expect(uploadSummary(files)).toBe("1 of 3 uploaded, 2 failed: clip.mov (File too large), b.png");
+  });
 });
 
 describe("folded", () => {

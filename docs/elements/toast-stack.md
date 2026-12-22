@@ -56,13 +56,14 @@ Source files: [react](../../packages/react/src/ToastStack.jsx), [vue](../../pack
 |---|---|---|---|
 | toasts | `{ id, message }[]` | `[]` | The app's list, oldest first. React: toasts + onExpire, Vue: toasts + expire, Svelte: toasts + onexpire. |
 | max | `number` | `3` | How many show at once; later ones wait. |
-| duration | `number` | `4000` | Milliseconds each toast stays once shown, paused while the pointer or focus is on it. |
+| duration | `number` | `4000` | Milliseconds each toast stays once shown, paused while the pointer or focus is on it. 0 means no time limit: it stays until Dismiss is pressed. |
+| dismissLabel | `string` | `"Dismiss"` | The closing button with duration 0. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-toasts`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
-- **expire**: A toast's time is up; carries its id. Take it out of toasts. React: onExpire, Vue: expire, Svelte: onexpire, vanilla: joinery:expire (enhance.js removes it itself). In the frameworks the toast stays until the app takes it out of toasts.
+- **expire**: A toast's time is up or Dismiss was pressed; carries its id. Take it out of toasts. React: onExpire, Vue: expire, Svelte: onexpire, vanilla: joinery:expire (enhance.js removes it itself). In the frameworks the toast stays until the app takes it out of toasts.
 
 ## State
 
@@ -87,6 +88,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 - Each countdown stops while the pointer rests on its toast, while focus is in it and while the page is hidden.
 - Waiting toasts are hidden, so they are not read before they show.
 - Toasts already in the page when it loads are not announced, since live regions only speak changes: add them after load.
+- For people who need longer, a setting can pass duration 0: nothing goes by itself and each toast has a Dismiss button.
 
 What a screen reader announces for each example: [screen-reader/toast-stack.md](../screen-reader/toast-stack.md).
 
@@ -134,6 +136,18 @@ Feature: ToastStack
     And I wait 450 ms
     Then "expire" is not reported
     And the toast "First" is shown
+
+  Scenario: Without a time limit each toast stays until it is dismissed
+    Given the ToastStack with:
+      """
+      { "props": { "duration": 0, "toasts": [ { "id": "a", "message": "First" }, { "id": "b", "message": "Second" } ] } }
+      """
+    When the pointer is away from the toast
+    And I wait 450 ms
+    Then "expire" is not reported
+    When I click the button "Dismiss: First"
+    Then "expire" is reported with "a"
+    And the toast "Second" is shown
 ```
 
 ## Relations
@@ -156,6 +170,7 @@ Feature: ToastStack
 | `.jn-toasts` | The live region (role=status, also jn-toast jn-toast--plain), always rendered and fixed low in the middle. |
 | `.jn-toast__box` | One toast, with data-id; hidden while it waits. |
 | `.jn-toast__message` | The confirmation text. |
+| `.jn-toast__dismiss` | Button that closes the toast, only with duration 0. |
 
 ## Tokens
 

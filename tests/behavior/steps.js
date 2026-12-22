@@ -2,6 +2,7 @@
 // (roles and accessible names), never about framework internals, so one scenario fits React, Vue, Svelte and Jinja.
 import { expect } from "vitest";
 import { commands, page, userEvent } from "vitest/browser";
+import { isApple } from "@codecaros/joinery-core/behaviors/shortcut.js";
 import { mountComponent } from "./mount.js";
 
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -177,6 +178,8 @@ export const steps = [
   [/^I press Alt\+(\w+)$/, async (w, key) => { await userEvent.keyboard(`{Alt>}{${key}}{/Alt}`); }],
   [/^I press Shift\+(\w+)$/, async (w, key) => { await userEvent.keyboard(`{Shift>}{${key}}{/Shift}`); }],
   [/^I press Control\+(\w+)$/, async (w, key) => { await userEvent.keyboard(`{Control>}{${key}}{/Control}`); }],
+  [/^"(.+)" is announced$/, async (w, text) => { await expect.poll(() => document.querySelector("[data-announcer]")?.textContent).toBe(text); }],
+  [/^I press the undo shortcut$/, async () => { await userEvent.keyboard(isApple() ? "{Meta>}z{/Meta}" : "{Control>}z{/Control}"); }],
   [/^I press (\w+)$/, async (w, key) => { await userEvent.keyboard(`{${key}}`); }],
   [/^I press and keep holding (\w+)$/, async (w, key) => { w.key = KEYS[key]; w.keyTarget = document.activeElement; keyEvent(w.keyTarget, "keydown", w.key); }],
   [/^I let go of (\w+)$/, async (w, key) => { keyEvent(w.keyTarget, "keyup", KEYS[key]); }],
@@ -252,8 +255,9 @@ export const steps = [
     await expect.element(page.getByRole("textbox", { name: label, exact: true })).toHaveFocus();
   }],
   // A day in a grid (Calendar): the selection sits on its grid cell, as in the APG date picker.
-  [/^the day "(.+)" is selected$/, async (w, name) => { await expect.poll(() => el(w, "button", name).closest("td")?.getAttribute("aria-selected")).toBe("true"); }],
-  [/^the day "(.+)" is not selected$/, async (w, name) => { await expect.poll(() => el(w, "button", name).closest("td")?.getAttribute("aria-selected") ?? null).toBe(null); }],
+  // The grid cell carries the selection, the focused button says it too (aria-pressed), so a screen reader hears it.
+  [/^the day "(.+)" is selected$/, async (w, name) => { await expect.poll(() => { const b = el(w, "button", name); return `${b.closest("td")?.getAttribute("aria-selected")} ${b.getAttribute("aria-pressed")}`; }).toBe("true true"); }],
+  [/^the day "(.+)" is not selected$/, async (w, name) => { await expect.poll(() => { const b = el(w, "button", name); return `${b.closest("td")?.getAttribute("aria-selected") ?? null} ${b.getAttribute("aria-pressed")}`; }).toBe("null null"); }],
   [/^the (\w+) "(.+)" is focused$/, async (w, role, name) => { await expect.element(byRole(w, role, name)).toHaveFocus(); }],
   // A tab's panel is in the DOM but hidden, so a framework did not unmount it.
   [/^the page keeps the panel of "(.+)", hidden$/, async (w, name) => {
@@ -325,7 +329,7 @@ export const steps = [
   }],
   // ToastStack: a toast is shown, waiting (in the list but hidden) or gone.
   [/^the toast "(.+)" is (shown|waiting|gone)$/, async (w, text, how) => {
-    const find = () => [...w.mounted.target.querySelectorAll(".jn-toast__box")].find(b => b.textContent.trim() === text);
+    const find = () => [...w.mounted.target.querySelectorAll(".jn-toast__box")].find(b => (b.querySelector(".jn-toast__message") ?? b).textContent.trim() === text);
     await expect.poll(() => { const b = find(); return !b ? "gone" : b.hidden ? "waiting" : "shown"; }).toBe(how);
   }],
   [/^the text "(.+)" is shown$/, async (w, text) => { expect(w.mounted.target.textContent).toContain(text); }],

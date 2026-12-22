@@ -2,14 +2,16 @@
 // checking them is the server's (allowlist, signature, size, own file names: see the OWASP cheat sheet).
 
 // The words for the status line under the files (a polite live region, always rendered): it changes as
-// files finish or fail, so screen readers hear the outcome (WCAG 4.1.3).
+// files finish or fail, so screen readers hear the outcome (WCAG 4.1.3). A failure names the file and why,
+// so the person knows which one to retry (WCAG 3.3.1): "2 of 3 uploaded, 1 failed: clip.mov (File too large)".
 export function uploadSummary(files = [], t = {}) {
   if (!files.length) return "";
   const count = state => files.filter(f => f.state === state).length;
   const fill = (text, values) => text.replace(/\{(\w+)\}/g, (m, k) => (k in values ? String(values[k]) : m));
   const failed = count("failed");
+  const which = files.filter(f => f.state === "failed").map(f => (f.error ? `${f.name} (${f.error})` : f.name)).filter(Boolean).join(", ");
   return [fill(t.summary ?? "{done} of {total} uploaded", { done: count("done"), total: files.length }),
-    failed ? fill(t.failedSummary ?? "{failed} failed", { failed }) : ""].filter(Boolean).join(", ");
+    failed ? fill(t.failedSummary ?? "{failed} failed", { failed }) + (which ? `: ${which}` : "") : ""].filter(Boolean).join(", ");
 }
 
 /** 12400000 -> "12.4 MB". Decimal units, like file managers on macOS and in most upload forms. */

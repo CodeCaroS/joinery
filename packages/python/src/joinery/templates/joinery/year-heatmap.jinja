@@ -1,6 +1,0 @@
-{#- Deprecated: use Heatmap(label, preset="year", current=today). YearHeatmap draws the same Heatmap, with
-    today as its current day, and stays until 0.49 so apps can move over. -#}
-{%- from "joinery/heatmap.jinja" import Heatmap -%}
-{%- macro YearHeatmap(year, label, values=none, levels=["Nothing", "Done"], today=none, weekStart=1, start=none, end=none, monthNames=none, dayNames=none, class_=none) -%}
-{{ Heatmap(label, preset="year", values=values, levels=levels, current=today, year=year, start=start, end=end, weekStart=weekStart, monthNames=monthNames, dayNames=dayNames, class_=class_, **kwargs) }}
-{%- endmacro %}

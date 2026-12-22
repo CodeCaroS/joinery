@@ -157,6 +157,6 @@ export async function mountComponent(framework, name, example) {
     target, events,
     set: async (k, v) => { await handle.set(k, v); await new Promise(r => setTimeout(r, 0)); },
     get: k => handle.get(k),
-    destroy: () => { handle.destroy(); target.remove(); },
+    destroy: () => { handle.destroy(); target.remove(); for (const r of document.querySelectorAll("[data-announcer]")) r.remove(); },
   };
 }
