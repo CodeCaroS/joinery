@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.53.2
+
+- Docs overview: the picture and the name of a component share one frame, so it is clear which belong together (closes #231). The packages are unchanged.
+
 ## 0.53.1
 
 The docs are easier to find your way in (closes #229). The packages are unchanged.

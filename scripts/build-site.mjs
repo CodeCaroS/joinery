@@ -319,7 +319,7 @@ function picture(el) {
     .replace(/\s(aria-(?:labelledby|describedby|controls|activedescendant|owns|errormessage|details))="([^"]+)"/g, (m, k, v) => ` ${k}="${v.split(/\s+/).map(own).join(" ")}"`);
   return `<div class="site-pic${TILE_FILL.has(el.id) ? " site-pic--fill" : ""}" aria-hidden="true" inert><div class="site-pic__stage">${html}</div></div>`;
 }
-const entry = e => `<li data-search="${esc(searchText(e))}" data-name="${esc(`${e.name} ${e.id}`.toLowerCase())}" data-tokens="${esc(tokenText(e))}">${e.kind === "component" ? picture(e) : ""}<a href="${e.id}.html">${esc(e.name)}</a>${e.status === "planned" ? ' <span class="site-quiet">planned</span>' : ""}<p>${prose(brief(e.summary))}</p></li>`;
+const entry = e => `<li data-search="${esc(searchText(e))}" data-name="${esc(`${e.name} ${e.id}`.toLowerCase())}" data-tokens="${esc(tokenText(e))}">${e.kind === "component" ? picture(e) : ""}<a href="${e.id}.html">${esc(e.name).replace(/([a-z])(?=[A-Z])/g, "$1<wbr>")}</a>${e.status === "planned" ? ' <span class="site-quiet">planned</span>' : ""}<p>${prose(brief(e.summary))}</p></li>`;
 const GROUPS = [
   ...COMPONENT_GROUPS.map(g => [groupId(g), g, elements.filter(e => e.kind === "component" && e.group === g)]),
   ...[["pattern", "Patterns"], ["foundation", "Foundations"]].map(([k, label]) => [KIND_GROUP[k], label, elements.filter(e => e.kind === k)]),
