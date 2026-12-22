@@ -1,0 +1,29 @@
+name: Screen reader check
+description: Result of checking a component by hand (the steps are on the docs page "What tests cannot see")
+labels: ["accessibility"]
+body:
+  - type: input
+    id: component
+    attributes: { label: Component, placeholder: Combobox }
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: joinery version, description: It stands at the bottom of every page of the docs site., placeholder: 0.54.0 }
+    validations: { required: true }
+  - type: input
+    id: with
+    attributes: { label: Screen reader and version, placeholder: VoiceOver on iOS 26.5 }
+    validations: { required: true }
+  - type: input
+    id: browser
+    attributes: { label: Browser and version, placeholder: Safari 26.5 }
+    validations: { required: true }
+  - type: dropdown
+    id: result
+    attributes: { label: Result, options: [No problem found, Problem found] }
+    validations: { required: true }
+  - type: textarea
+    id: heard
+    attributes:
+      label: What was said, and what you expected
+      description: For a problem, name the step (1 to 5) and the words you heard.

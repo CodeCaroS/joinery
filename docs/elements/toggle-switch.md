@@ -93,6 +93,10 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 What a screen reader announces for each example: [screen-reader/toggle-switch.md](../screen-reader/toggle-switch.md).
 
+### Checked by hand
+
+No person has checked this component with a screen reader yet. The automated checks cover its names, roles and states; what they cannot tell is listed under [What tests cannot see](manual-checks.md).
+
 ## Rules
 
 - A switch acts at once. If a change only applies after Save or Submit, it is a checkbox. ([nng-toggle](#source-nng-toggle))

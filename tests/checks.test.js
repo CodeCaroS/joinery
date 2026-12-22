@@ -1,7 +1,7 @@
 // The checks in the foundation files catch what they say they catch (#223): each one is run against samples,
 // so a pattern that goes blind fails here instead of passing everything.
 import { describe, expect, test } from "vitest";
-import { declarations, violations, vagueLabels, copyPatterns } from "../scripts/check-lib.mjs";
+import { declarations, violations, vagueLabels, copyPatterns, testedProblems } from "../scripts/check-lib.mjs";
 import { loadRegistry } from "../scripts/registry-lib.mjs";
 
 const { elements } = loadRegistry();
@@ -83,4 +83,16 @@ describe("copy checks", () => {
     "names no action: %s", html => expect(vagueLabels(html, vague)).toHaveLength(1));
   test.each(["<button>Submit form</button>", '<button aria-label="Close">OK</button>', '<input type="text" value="ok">', "<button>Go to settings</button>"])(
     "leaves %s alone", html => expect(vagueLabels(html, vague)).toEqual([]));
+});
+
+describe("manual checks (registry field tested)", () => {
+  const good = { at: "2026-12-22", version: "0.54.0", with: "NVDA 2026.1", browser: "Firefox 147", result: "pass" };
+  const problems = (tested, kind = "component") => testedProblems({ kind, tested }, "0.54.0", "2026-12-22");
+  test("a complete entry passes", () => expect(problems([good, { ...good, result: "problem", note: "Silent, #12" }])).toEqual([]));
+  test.each([
+    ["no list", {}], ["no object", [null]], ["a day that does not exist", [{ ...good, at: "2026-02-31" }]], ["the future", [{ ...good, at: "2026-12-23" }]],
+    ["a version that is not out", [{ ...good, version: "0.100.0" }]], ["an unknown field", [{ ...good, notes: "x" }]],
+    ["a problem without an issue", [{ ...good, result: "problem" }]], ["no browser", [{ ...good, browser: "" }]],
+  ])("%s is reported", (name, tested) => expect(problems(tested)).toHaveLength(1));
+  test("only components carry it", () => expect(problems([good], "pattern")).toHaveLength(1));
 });

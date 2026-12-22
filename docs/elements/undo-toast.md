@@ -89,6 +89,10 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 What a screen reader announces for each example: [screen-reader/undo-toast.md](../screen-reader/undo-toast.md).
 
+### Checked by hand
+
+No person has checked this component with a screen reader yet. The automated checks cover its names, roles and states; what they cannot tell is listed under [What tests cannot see](manual-checks.md).
+
 ## Rules
 
 - Where an action can be undone, do it at once and offer undo instead of a warning: confirmations get clicked away out of habit. ([ala-never-warning](#source-ala-never-warning))

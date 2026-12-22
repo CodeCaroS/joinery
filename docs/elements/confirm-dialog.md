@@ -89,6 +89,10 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 What a screen reader announces for each example: [screen-reader/confirm-dialog.md](../screen-reader/confirm-dialog.md).
 
+### Checked by hand
+
+No person has checked this component with a screen reader yet. The automated checks cover its names, roles and states; what they cannot tell is listed under [What tests cannot see](manual-checks.md).
+
 ## Checklist
 
 **never**: joinery does not do this. **limited**: only where the reason says. **Checked**: `npm run check` finds it automatically.

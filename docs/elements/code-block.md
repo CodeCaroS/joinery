@@ -134,6 +134,10 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 What a screen reader announces for each example: [screen-reader/code-block.md](../screen-reader/code-block.md).
 
+### Checked by hand
+
+No person has checked this component with a screen reader yet. The automated checks cover its names, roles and states; what they cannot tell is listed under [What tests cannot see](manual-checks.md).
+
 ## Rules
 
 - A region that scrolls must be reachable by keyboard: the <pre> gets tabindex=0 and a name. ([wcag-keyboard](#source-wcag-keyboard), [axe-scrollable-region-focusable](#source-axe-scrollable-region-focusable))

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.54.0
+
+Quotes, navigation transitions, and what automated tests cannot see (closes #154, #233, #234).
+
+- New class `.jn-quote` for a paragraph that starts with a quotation mark: the mark hangs outside the edge and the first letters line up.
+- Motion has rules for changing views: when to slide with a direction, when to cross-fade or change at once, when an item grows into its page, and when a layer is the better choice; each with its reduced-motion branch.
+- New foundation "What tests cannot see": what stays open after the automated checks, five steps to check a component by hand, and the European Accessibility Act in short. The registry field `tested` records each check, and every interactive component shows it.
+- NVDA in CI reads the pages it was silent on: Tab had left them for the browser's address bar.
+
 ## 0.53.2
 
 - Docs overview: the picture and the name of a component share one frame, so it is clear which belong together (closes #231). The packages are unchanged.

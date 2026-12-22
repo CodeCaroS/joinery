@@ -98,3 +98,22 @@ export function vagueLabels(html, vague) {
   }
   return found;
 }
+
+// What is wrong with a component's manual checks (registry field `tested`), one message per problem.
+const newer = (a, b) => { const [x, y] = [a, b].map(v => v.split(".").map(Number)); const i = x.findIndex((n, j) => n !== y[j]); return i >= 0 && x[i] > y[i]; };
+export function testedProblems(el, version, today = new Date().toISOString().slice(0, 10)) {
+  if (el.kind !== "component") return ["only components have the field tested"];
+  if (!Array.isArray(el.tested)) return ["tested is a list of checks"];
+  return el.tested.flatMap((t, i) => {
+    const at = `tested[${i}]`;
+    if (!t || typeof t !== "object" || Array.isArray(t)) return [`${at} is an object: { at, version, with, browser, result, note? }`];
+    const out = Object.keys(t).filter(k => !["at", "version", "with", "browser", "result", "note"].includes(k)).map(k => `${at}: unknown field "${k}"`);
+    const date = new Date(`${t.at}T00:00:00Z`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(t.at) || isNaN(date) || date.toISOString().slice(0, 10) !== t.at || t.at > today) out.push(`${at}: at is the day of the check, like 2026-12-22, not in the future`);
+    if (!/^\d+\.\d+\.\d+$/.test(t.version) || newer(t.version, version)) out.push(`${at}: version is the joinery version that was checked, at most ${version}`);
+    for (const k of ["with", "browser"]) if (typeof t[k] !== "string" || !t[k].trim()) out.push(`${at}: ${k} is missing`);
+    if (!["pass", "problem"].includes(t.result)) out.push(`${at}: result is "pass" or "problem"`);
+    if (t.result === "problem" && !/#\d+/.test(t.note ?? "")) out.push(`${at}: a problem names its issue in the note (#123)`);
+    return out;
+  });
+}

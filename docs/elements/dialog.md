@@ -86,6 +86,10 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 What a screen reader announces for each example: [screen-reader/dialog.md](../screen-reader/dialog.md).
 
+### Checked by hand
+
+No person has checked this component with a screen reader yet. The automated checks cover its names, roles and states; what they cannot tell is listed under [What tests cannot see](manual-checks.md).
+
 ## Rules
 
 - Every dialog has a visible button that closes it (Cancel, Close or the action itself). Escape alone leaves touch users without a way out. ([apg-dialog](#source-apg-dialog))

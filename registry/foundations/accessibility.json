@@ -80,7 +80,7 @@
       ]
     },
     {
-      "text": "Tools find only part of the problems. Before a release, one pass with a screen reader (VoiceOver or NVDA) through the gallery is still needed; what it finds becomes a scenario.",
+      "text": "Tools find only part of the problems. What is left for a person, and how to check it, is on the page What tests cannot see; what a check finds becomes a scenario.",
       "sources": [
         "wai-eval-tools"
       ]

@@ -31,3 +31,9 @@
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; /* 1px: the box stays in the accessibility tree */
   overflow: hidden; clip-path: inset(50%); white-space: nowrap;
 }
+
+/* A paragraph that starts with a quotation mark: the mark hangs outside the edge and the letters line up.
+   Safari hangs it itself; elsewhere the first line moves by about the width of a double quotation mark. What
+   sits in the paragraph (a tag, a button) doesn't inherit the indent. */
+.jn-quote { hanging-punctuation: first; }
+@supports not (hanging-punctuation: first) { .jn-quote { text-indent: -.4em; } .jn-quote > * { text-indent: 0; } }

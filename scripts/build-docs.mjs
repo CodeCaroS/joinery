@@ -1,7 +1,7 @@
 // Generates docs/ from the registry, the tokens and the CSS. Never edit docs/ by hand: change
 // registry/*.json, tokens/tokens.json or the CSS and run `npm run docs`.
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
-import { loadRegistry, FRAMEWORKS, CSS_DIR, exists, read_, STATE_MEANING, STATUS_MEANING, COMPONENT_GROUPS } from "./registry-lib.mjs";
+import { loadRegistry, FRAMEWORKS, CSS_DIR, exists, read_, STATE_MEANING, STATUS_MEANING, COMPONENT_GROUPS, isInteractive, testedLines, NOT_TESTED } from "./registry-lib.mjs";
 import { groupDescriptions, loadTokens, loadThemes } from "./tokens-lib.mjs";
 import { designMd } from "./design-md.mjs";
 import { dtcg } from "./dtcg.mjs";
@@ -77,6 +77,7 @@ for (const el of elements) {
     if (el.interaction) L.push("## Interaction states", "", "| State | Look |", "|---|---|", ...Object.entries(el.interaction).map(([k, v]) => `| ${k} | ${v.replace(/\|/g, "\\|")} |`), "");
     L.push("## Accessibility", "", ...el.a11y.map(a => `- ${a}`), "");
     if (exists(`docs/screen-reader/${el.id}.md`)) L.push(`What a screen reader announces for each example: [screen-reader/${el.id}.md](../screen-reader/${el.id}.md).`, "");
+    if (isInteractive(el) || el.tested?.length) L.push("### Checked by hand", "", ...(el.tested?.length ? testedLines(el).map(t => `- ${t.replace(/\s+/g, " ").replace(/</g, "&lt;")}`) : [NOT_TESTED.replace("What tests cannot see", "[What tests cannot see](manual-checks.md)")]), "");
   }
 
   if (el.checks?.length) {

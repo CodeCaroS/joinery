@@ -18,7 +18,7 @@ WCAG 2.2 AA is the floor. Each criterion that can be tested is tested on every e
 - Dragging is never the only way: the BottomSheet closes by button and Escape too, uploads have a file button besides the drop zone, a tap on a RangeSlider's track moves the nearest thumb there, and SplitPanels' separator has two arrows that move it one step. ([wcag-dragging](#source-wcag-dragging))
 - A time limit can be turned off: duration={0} keeps an UndoToast or a Toast until it is dismissed, and an app offers that as a setting. The pause on hover and focus and Ctrl+Z (Command+Z) help, but do not meet 2.2.1 by themselves. ([wcag-timing](#source-wcag-timing))
 - Motion respects prefers-reduced-motion in every file that moves, and what moves beside other content stops by itself within 5 seconds unless it shows that work is running (see Motion). ([wcag-motion](#source-wcag-motion), [wcag-pause-stop-hide](#source-wcag-pause-stop-hide))
-- Tools find only part of the problems. Before a release, one pass with a screen reader (VoiceOver or NVDA) through the gallery is still needed; what it finds becomes a scenario. ([wai-eval-tools](#source-wai-eval-tools))
+- Tools find only part of the problems. What is left for a person, and how to check it, is on the page What tests cannot see; what a check finds becomes a scenario. ([wai-eval-tools](#source-wai-eval-tools))
 
 ## Tokens
 

@@ -85,6 +85,10 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 What a screen reader announces for each example: [screen-reader/bottom-sheet.md](../screen-reader/bottom-sheet.md).
 
+### Checked by hand
+
+No person has checked this component with a screen reader yet. The automated checks cover its names, roles and states; what they cannot tell is listed under [What tests cannot see](manual-checks.md).
+
 ## Rules
 
 - For short, temporary context; not for long or complex content, not instead of a page, and never one sheet on another. ([nng-bottom-sheet](#source-nng-bottom-sheet))
