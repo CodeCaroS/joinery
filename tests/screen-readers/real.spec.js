@@ -29,6 +29,25 @@ function expectedNames(id, exampleName) {
   return [...new Map(found.map(c => [`${c.role} ${c.name}`, c])).values()];
 }
 
+/**
+ * Puts the reader at the top of the page. Guidepup clicks the middle of the page and then presses Tab. Where
+ * nothing focusable follows (a page without a control, or the click already landed in its only field), Tab
+ * leaves the page for the browser's address bar, and NVDA read only that: "expanded, list" and silence (#154).
+ * A stop at the end of the page catches the Tab; it is gone before the reader starts to read.
+ */
+async function toWebContent(page, screenReader) {
+  await page.evaluate(() => {
+    const stop = document.createElement("div");
+    stop.tabIndex = 0;
+    stop.dataset.stop = "";
+    stop.textContent = "End of the page";
+    document.body.append(stop);
+  });
+  await page.bringToFront();
+  await screenReader.navigateToWebContent();
+  await page.evaluate(() => document.querySelector("[data-stop]")?.remove());
+}
+
 mkdirSync(new URL("screen-reader-logs/", root), { recursive: true });
 
 for (const [id, n, words] of CASES) {
@@ -38,24 +57,10 @@ for (const [id, n, words] of CASES) {
     expect(names.length, "the transcript names at least one control").toBeGreaterThan(0);
     await page.goto(`examples/${id}-${n}.html`, { waitUntil: "load" });
     await page.locator("main, body").first().waitFor();
-    await screenReader.navigateToWebContent();
-    // Every preview starts with its title as a heading. If the reader did not land on it, it is in the
-    // browser's own UI (NVDA sometimes ends up in the address bar's list): focus the page and try again.
+    await toWebContent(page, screenReader);
+    // Every preview starts with its title as a heading. If the reader did not land on it, try again.
     const title = (await page.locator("h1").first().textContent()).trim().toLowerCase();
-    // NVDA then hears only empty phrases and "expanded, list" (#154): Escape closes the address bar's
-    // suggestion list, F6 moves focus from the browser's UI to the page.
-    for (let i = 0; i < 3 && !(await screenReader.spokenPhraseLog()).some(p => p.toLowerCase().includes(title)); i++) {
-      // Only when the page has lost focus to the browser's UI: in the page, Escape could close an example's
-      // popover and F6 would move focus out to the toolbar.
-      if (reader === "nvda" && !(await page.evaluate(() => document.hasFocus()))) {
-        await screenReader.press("Escape");
-        await screenReader.press("F6");
-        await screenReader.perform(screenReader.keyboardCommands.reportCurrentFocus);
-      }
-      await page.bringToFront();
-      await page.locator("main").click({ position: { x: 1, y: 1 } });
-      await screenReader.navigateToWebContent();
-    }
+    for (let i = 0; i < 2 && !(await screenReader.spokenPhraseLog()).some(p => p.toLowerCase().includes(title)); i++) await toWebContent(page, screenReader);
     // A control counts as announced when one phrase holds its role and its name. In browse mode NVDA reads a
     // field's visible label as the line before the field, so the name may also be the phrase just before it.
     const missing = phrases => names.filter(({ role, name }) => {
