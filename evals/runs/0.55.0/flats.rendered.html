@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><!-- head --><title>Find a flat</title><style></style></head>
+<body class="jn-root">
+  <div class="jn-container">
+    <header class="jn-appbar">
+      <a class="jn-skip" href="#main">Skip to content</a>
+      <a class="jn-appbar__home" href="#"><span class="jn-appbar__title">Flat finder</span></a>
+    </header>
+  </div>
+
+  <main id="main" class="jn-container jn-stack jn-gap-4">
+    <h1>Find a flat</h1>
+
+    <section class="jn-filterbar" aria-label="Filters">
+      <div class="jn-filterbar__controls">
+        <div class="jn-field jn-field--m">
+          <label class="jn-field__label" for="q">Street or area</label>
+          <input class="jn-field__control" id="q" type="search" autocomplete="off">
+        </div>
+        <div class="jn-field">
+          <label class="jn-field__label" for="rent">Rent per month</label>
+          <select class="jn-field__control jn-select" id="rent">
+            <option value="">Any rent</option>
+            <option value="800">Up to €800</option>
+            <option value="1000">Up to €1,000</option>
+            <option value="1250">Up to €1,250</option>
+            <option value="1500">Up to €1,500</option>
+            <option value="2000">Up to €2,000</option>
+          </select>
+        </div>
+        <div class="jn-field">
+          <label class="jn-field__label" for="rooms">Rooms</label>
+          <select class="jn-field__control jn-select" id="rooms">
+            <option value="">Any number</option>
+            <option value="2">At least 2</option>
+            <option value="3">At least 3</option>
+            <option value="4">At least 4</option>
+          </select>
+        </div>
+        <div class="jn-field">
+          <label class="jn-field__label" for="sort">Sort by</label>
+          <select class="jn-field__control jn-select" id="sort">
+            <option value="new">Newest first</option>
+            <option value="cheap">Lowest rent first</option>
+            <option value="large">Largest first</option>
+          </select>
+        </div>
+      </div>
+
+      <fieldset class="jn-chips" id="areas">
+        <legend class="jn-chips__label">Area</legend>
+        <ul class="jn-chips__list"><li><button class="jn-chip" type="button" data-value="Old Town" aria-pressed="false"><span class="jn-chip__label">Old Town</span><span class="jn-chip__count">3</span></button></li><li><button class="jn-chip" type="button" data-value="Harbour" aria-pressed="false"><span class="jn-chip__label">Harbour</span><span class="jn-chip__count">3</span></button></li><li><button class="jn-chip" type="button" data-value="Northside" aria-pressed="false"><span class="jn-chip__label">Northside</span><span class="jn-chip__count">3</span></button></li><li><button class="jn-chip" type="button" data-value="Parkside" aria-pressed="false"><span class="jn-chip__label">Parkside</span><span class="jn-chip__count">3</span></button></li></ul>
+      </fieldset>
+      <fieldset class="jn-chips" id="features">
+        <legend class="jn-chips__label">Must have</legend>
+        <ul class="jn-chips__list"><li><button class="jn-chip" type="button" data-value="balcony" aria-pressed="false"><span class="jn-chip__label">Balcony</span><span class="jn-chip__count">6</span></button></li><li><button class="jn-chip" type="button" data-value="lift" aria-pressed="false"><span class="jn-chip__label">Lift</span><span class="jn-chip__count">5</span></button></li><li><button class="jn-chip" type="button" data-value="pets" aria-pressed="false"><span class="jn-chip__label">Pets allowed</span><span class="jn-chip__count">5</span></button></li><li><button class="jn-chip" type="button" data-value="furnished" aria-pressed="false"><span class="jn-chip__label">Furnished</span><span class="jn-chip__count">4</span></button></li></ul>
+      </fieldset>
+
+      <p class="jn-filterbar__result" id="result" role="status">12 flats</p>
+    </section>
+
+    <div class="jn-active-filters" id="active" role="group" aria-label="Active filters" data-empty-focus="q" hidden="">
+      <ul class="jn-chips__list"></ul>
+      <button type="button" class="jn-button jn-button--quiet jn-button--small jn-active-filters__clear"><span class="jn-button__label">Clear filters</span></button>
+    </div>
+
+    <h2 class="jn-sr">Flats</h2>
+    <ul class="jn-card-grid" id="flats"><li><article class="jn-card" aria-labelledby="f1-title"><div class="jn-card__media"><span class="jn-card__empty">No photo</span></div><h3 class="jn-card__title" id="f1-title">Linden Street, Old Town</h3><div>€1,180 a month</div><p class="jn-card__meta">2 rooms · 58 m²</p><p class="jn-card__meta">Balcony · Furnished</p><p class="jn-card__meta">Listed 21 December</p></article></li><li><article class="jn-card" aria-labelledby="f2-title"><div class="jn-card__media"><span class="jn-card__empty">No photo</span></div><h3 class="jn-card__title" id="f2-title">Canal Row, Harbour</h3><div>€1,640 a month</div><p class="jn-card__meta">3 rooms · 84 m²</p><p class="jn-card__meta">Balcony · Lift · Pets allowed</p><p class="jn-card__meta">Listed 19 December</p></article></li><li><article class="jn-card" aria-labelledby="f3-title"><div class="jn-card__media"><span class="jn-card__empty">No photo</span></div><h3 class="jn-card__title" id="f3-title">Mill Lane, Northside</h3><div>€760 a month</div><p class="jn-card__meta">1 room · 34 m²</p><p class="jn-card__meta">Pets allowed</p><p class="jn-card__meta">Listed 18 December</p></article></li><li><article class="jn-card" aria-labelledby="f4-title"><div class="jn-card__media"><span class="jn-card__empty">No photo</span></div><h3 class="jn-card__title" id="f4-title">Orchard Road, Parkside</h3><div>€1,390 a month</div><p class="jn-card__meta">3 rooms · 79 m²</p><p class="jn-card__meta">Balcony · Pets allowed</p><p class="jn-card__meta">Listed 17 December</p></article></li><li><article class="jn-card" aria-labelledby="f5-title"><div class="jn-card__media"><span class="jn-card__empty">No photo</span></div><h3 class="jn-card__title" id="f5-title">Station Square, Old Town</h3><div>€940 a month</div><p class="jn-card__meta">2 rooms · 49 m²</p><p class="jn-card__meta">Lift</p><p class="jn-card__meta">Listed 15 December</p></article></li><li><article class="jn-card" aria-labelledby="f6-title"><div class="jn-card__media"><span class="jn-card__empty">No photo</span></div><h3 class="jn-card__title" id="f6-title">Quay Street, Harbour</h3><div>€1,090 a month</div><p class="jn-card__meta">1 room · 41 m²</p><p class="jn-card__meta">Lift · Furnished</p><p class="jn-card__meta">Listed 12 December</p></article></li><li><article class="jn-card" aria-labelledby="f7-title"><div class="jn-card__media"><span class="jn-card__empty">No photo</span></div><h3 class="jn-card__title" id="f7-title">Birch Avenue, Northside</h3><div>€1,220 a month</div><p class="jn-card__meta">4 rooms · 96 m²</p><p class="jn-card__meta">Balcony · Pets allowed</p><p class="jn-card__meta">Listed 10 December</p></article></li><li><article class="jn-card" aria-labelledby="f8-title"><div class="jn-card__media"><span class="jn-card__empty">No photo</span></div><h3 class="jn-card__title" id="f8-title">Meadow Walk, Parkside</h3><div>€870 a month</div><p class="jn-card__meta">2 rooms · 55 m²</p><p class="jn-card__meta">Balcony</p><p class="jn-card__meta">Listed 8 December</p></article></li><li><article class="jn-card" aria-labelledby="f9-title"><div class="jn-card__media"><span class="jn-card__empty">No photo</span></div><h3 class="jn-card__title" id="f9-title">Chapel Court, Old Town</h3><div>€1,890 a month</div><p class="jn-card__meta">4 rooms · 112 m²</p><p class="jn-card__meta">Balcony · Lift</p><p class="jn-card__meta">Listed 5 December</p></article></li><li><article class="jn-card" aria-labelledby="f10-title"><div class="jn-card__media"><span class="jn-card__empty">No photo</span></div><h3 class="jn-card__title" id="f10-title">Foundry Street, Northside</h3><div>€990 a month</div><p class="jn-card__meta">3 rooms · 68 m²</p><p class="jn-card__meta">No extras listed</p><p class="jn-card__meta">Listed 2 December</p></article></li><li><article class="jn-card" aria-labelledby="f11-title"><div class="jn-card__media"><span class="jn-card__empty">No photo</span></div><h3 class="jn-card__title" id="f11-title">Elm Gardens, Parkside</h3><div>€1,480 a month</div><p class="jn-card__meta">3 rooms · 88 m²</p><p class="jn-card__meta">Lift · Pets allowed · Furnished</p><p class="jn-card__meta">Listed 28 November</p></article></li><li><article class="jn-card" aria-labelledby="f12-title"><div class="jn-card__media"><span class="jn-card__empty">No photo</span></div><h3 class="jn-card__title" id="f12-title">Sailmaker Yard, Harbour</h3><div>€780 a month</div><p class="jn-card__meta">1 room · 29 m²</p><p class="jn-card__meta">Furnished</p><p class="jn-card__meta">Listed 25 November</p></article></li></ul>
+
+    <div class="jn-empty" id="empty" hidden="">
+      <p class="jn-empty__title">No flats match these filters</p>
+      <p class="jn-empty__text">Remove a filter above, or clear them all to see every flat.</p>
+      <div class="jn-empty__actions">
+        <button type="button" class="jn-button" id="empty-clear"><span class="jn-button__label">Clear filters</span></button>
+      </div>
+    </div>
+
+    
+  </main>
+
+  
+
+
+</body></html>

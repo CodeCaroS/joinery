@@ -14,6 +14,10 @@ Apps with many actions, some of them buried in menus, used by people who come ba
 
 A handful of actions: show them as buttons. As the only way to an action: every command also lives somewhere visible.
 
+## Or something else
+
+- [A list behind a button](choose-behind-a-button.md): compared with Menu, Select, Combobox, Popover
+
 ## Examples
 
 Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><!-- head --><title>Projects and account</title><style></style></head>
+<body class="jn-root">
+  <main id="main" class="jn-container jn-container--narrow jn-stack jn-gap-6">
+    <h1>Projects and account</h1>
+
+    <section id="projects" class="jn-stack" aria-labelledby="projects-title">
+      <h2 id="projects-title" tabindex="-1">Projects</h2>
+      <p class="jn-message jn-message--ok" role="status" id="project-status" hidden=""><span class="jn-message__icon jn-glyph jn-glyph--check" aria-hidden="true"></span><span class="jn-message__text"></span></p>
+
+      <div class="jn-table jn-table--stack" role="region" aria-labelledby="project-table-caption" tabindex="0">
+        <table class="jn-table__table" id="project-table">
+          <caption class="jn-table__caption jn-sr" id="project-table-caption">Your projects</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="jn-table__head">Name</th>
+              <th scope="col" class="jn-table__head">Last changed</th>
+              <th scope="col" class="jn-table__head"><span class="jn-sr">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-name="Website relaunch">
+              <th scope="row" class="jn-table__cell jn-table__cell--row">Website relaunch</th>
+              <td class="jn-table__cell" data-label="Last changed"><time datetime="2026-12-18">18 December 2026</time></td>
+              <td class="jn-table__cell"><button type="button" class="jn-button jn-button--secondary" data-delete=""><span class="jn-button__label">Delete<span class="jn-sr"> Website relaunch</span></span></button></td>
+            </tr>
+            <tr data-name="Spring campaign">
+              <th scope="row" class="jn-table__cell jn-table__cell--row">Spring campaign</th>
+              <td class="jn-table__cell" data-label="Last changed"><time datetime="2026-12-02">2 December 2026</time></td>
+              <td class="jn-table__cell"><button type="button" class="jn-button jn-button--secondary" data-delete=""><span class="jn-button__label">Delete<span class="jn-sr"> Spring campaign</span></span></button></td>
+            </tr>
+            <tr data-name="Customer interviews">
+              <th scope="row" class="jn-table__cell jn-table__cell--row">Customer interviews</th>
+              <td class="jn-table__cell" data-label="Last changed"><time datetime="2026-11-14">14 November 2026</time></td>
+              <td class="jn-table__cell"><button type="button" class="jn-button jn-button--secondary" data-delete=""><span class="jn-button__label">Delete<span class="jn-sr"> Customer interviews</span></span></button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="jn-empty" id="no-projects" hidden="">
+        <p class="jn-empty__title">No projects</p>
+        <p class="jn-empty__text">New projects show up here.</p>
+      </div>
+    </section>
+
+    <section class="jn-stack" aria-labelledby="account-title">
+      <h2 id="account-title">Delete account</h2>
+      <p class="jn-prose">This removes your account and every project in it for good. You are signed out, and nothing can be restored.</p>
+      <p class="jn-prose" id="hold-hint">Press and hold the button, or press it twice.</p>
+      <div class="jn-cluster">
+        <button type="button" id="delete-account" class="jn-button jn-button--danger jn-hold" data-state="idle" data-duration="1500" style="--jn-hold-duration: 1500ms;"><span class="jn-hold__fill" aria-hidden="true"></span><span class="jn-button__label"><span class="jn-hold__ask">Confirm: </span>Delete account and projects</span><span class="jn-sr">Press and hold to confirm, or press twice.</span></button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="delete-project" class="jn-dialog jn-confirm" aria-labelledby="delete-project-title" aria-describedby="delete-project-body">
+    <h2 class="jn-dialog__title" id="delete-project-title">Delete project?</h2>
+    <div class="jn-dialog__body" id="delete-project-body">The project and everything in it are removed for good and cannot be restored.</div>
+    <div class="jn-dialog__actions">
+      <button type="button" class="jn-button jn-button--secondary"><span class="jn-button__label">Keep project</span></button>
+      <button type="button" class="jn-button jn-button--danger"><span class="jn-button__label">Delete project</span></button>
+    </div>
+  </dialog>
+
+  
+
+
+<div class="jn-sr" role="status" data-announcer=""></div></body></html>

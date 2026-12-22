@@ -1,0 +1,50 @@
+{
+  "id": "choose-a-layer",
+  "kind": "choice",
+  "name": "Something on top of the page",
+  "summary": "New content appears over the page. What decides is whether the page may still be used, and how much there is to show.",
+  "options": [
+    {
+      "element": "popover",
+      "choose": "Small and optional; the page stays usable and a click outside closes it."
+    },
+    {
+      "element": "dialog",
+      "choose": "The user must read or decide something before going on."
+    },
+    {
+      "element": "confirm-dialog",
+      "choose": "The decision is whether to run one action with serious or unexpected consequences."
+    },
+    {
+      "element": "bottom-sheet",
+      "choose": "The same as a short Dialog on a phone: a few options or details about the thing behind it."
+    },
+    {
+      "element": "drawer",
+      "choose": "The app's navigation when there are too many destinations to keep visible."
+    },
+    {
+      "element": "tooltip",
+      "choose": "A few words about the control under the pointer or the focus, nothing to click."
+    }
+  ],
+  "rules": [
+    {
+      "text": "Try the page first: new content that people need for longer, compare with the page or want to link to is a section or a page of its own, not a layer.",
+      "sources": [
+        "nng-modal"
+      ]
+    },
+    {
+      "text": "Never open one layer from another of the same kind, such as a sheet on a sheet.",
+      "sources": [
+        "nng-bottom-sheet"
+      ]
+    },
+    {
+      "text": "A Dialog and a BottomSheet with the same content are one component choice per screen width, not two features: the sheet under 600px, the dialog from there.",
+      "sources": []
+    }
+  ]
+}

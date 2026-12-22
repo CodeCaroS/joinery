@@ -1,0 +1,33 @@
+{
+  "id": "choose-before-deleting",
+  "kind": "choice",
+  "name": "Before something is deleted",
+  "summary": "An action destroys or changes something. What decides is whether it can be undone, and how often it happens.",
+  "options": [
+    {
+      "element": "undo-toast",
+      "choose": "It can be undone: do it at once and offer Undo. This is the first choice."
+    },
+    {
+      "element": "confirm-dialog",
+      "choose": "It cannot be undone, or it has a consequence people may not expect. Name that consequence."
+    },
+    {
+      "element": "hold-button",
+      "choose": "It cannot be undone, is rare and sits on one button: delete all, reset."
+    }
+  ],
+  "rules": [
+    {
+      "text": "The more often a confirmation appears, the less anyone reads it: keep it for serious consequences.",
+      "sources": [
+        "nng-confirmation",
+        "ms-confirmations"
+      ]
+    },
+    {
+      "text": "Never ask twice for the same action: ConfirmDialog or HoldButton, not both. A short undo window may still follow either.",
+      "sources": []
+    }
+  ]
+}

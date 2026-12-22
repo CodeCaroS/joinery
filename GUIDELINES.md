@@ -15,7 +15,7 @@ The one rule above all others: **the four integrations are implementations of on
 | | Rule | Checked by |
 |---|---|---|
 | Must | **Semantics.** Native HTML elements first (`button`, `a`, `dialog`, `input`, `fieldset`, lists). ARIA only adds what HTML can't say. No click handlers on `div`/`span`, no positive `tabindex`, `alt` on every image. | CI: [Keyboard and access](docs/elements/keyboard.md) checks in `check-registry` |
-| Must | **WCAG 2.2 AA** for every example, in every built-in theme (light and dark) and on every docs page. | CI: axe-core in `tests/behavior/a11y.test.js` and `tests/site/check.mjs` |
+| Must | **WCAG 2.2 AA** for every example, in every built-in theme (light and dark) and on every docs page. The pages inside the Playground are an agent's work with its mistakes; `evals/` scores them. | CI: axe-core in `tests/behavior/a11y.test.js` and `tests/site/check.mjs` |
 | Must | **Same announcement everywhere.** A screen reader announces every example the same in React, Vue, Svelte and Jinja, and names every control. A deliberate change to what is announced updates `docs/screen-reader/<id>.md` in the same PR. | CI: virtual screen reader in `tests/behavior/screen-reader.test.js`; NVDA and VoiceOver in `screen-readers.yml` (reporting, not blocking yet) |
 | Must | **Keyboard.** Everything that works with a pointer also works with keys, in the order the APG pattern for the component describes. Every interactive component has at least one keyboard scenario in its `.feature` file. | CI: the scenarios run in all four integrations. Review: that the keyboard scenario exists |
 | Must | **Focus.** A visible focus ring (never `outline: none`), a logical order, focus moved and returned correctly by dialogs, sheets and menus, and never hidden behind sticky bars. | CI: [Focus](docs/elements/focus.md) check, focus scenarios, the focus-not-obscured test in `a11y.test.js` |
@@ -39,7 +39,7 @@ Automated accessibility tests find only part of the problems. A new interactive 
 | Must | **Defaults.** Every optional prop has a stated default, the same in all four integrations. | CI: `tests/api.test.js` compares the defaults in the code with each other and with the registry |
 | Must | **State model.** Each component says whether its state is controlled by the app (value and change event, `v-model`, `bind:value`) or held by itself, and behaves the same way in every framework. | CI: registry field `state` (`none`, `own`, `controlled`, `both`), shown on every component page |
 | Must | **CSS isolation.** Every selector starts with a `.jn-` class; no element, universal or `:root` selectors in a component file (`css/components/`), only the foundation files (`base.css`, `tokens.css`, `motion.css` and the like) set page-wide rules; `:root:has(.jn-…)` and `:root[data-theme] .jn-…` only to react to a component or theme. No global side effects. | CI: `npm run check` (CSS isolation) |
-| Must | **Strict CSP.** No `style=""` attributes and no inline scripts; variables are set through the CSSOM. | CI: [Security](docs/elements/security.md) checks in `check-registry`, the site check (its CSP has no `'unsafe-inline'`, so a style attribute is a console error) |
+| Must | **Strict CSP.** No `style=""` attributes and no inline scripts; variables are set through the CSSOM. | CI: [Security](docs/elements/security.md) checks in `check-registry`, the site check (its CSP has no `'unsafe-inline'`, so a style attribute is a console error; only the Playground's sample pages allow inline styles, never scripts) |
 | Should | **Few props.** A prop needs a real use case in the registry's examples. | Review |
 | Should | **Composition.** Components combine through children, slots and documented parts, not by reaching into each other's internals. | Review |
 | Should | **Extension points.** `className` / `class` / `class_` and extra attributes on the root. New looks come through tokens and themes, not overrides. | Review |
@@ -101,6 +101,7 @@ A component is done when all of these are true:
 - [ ] axe clean in all looks, reflow at 320 px and 200 % text, forced colors.
 - [ ] Screen reader transcript (`docs/screen-reader/<id>.md`) read and, if it changed, updated on purpose.
 - [ ] Manual keyboard and screen reader run for interactive components (#80).
+- [ ] For a component agents will pick by themselves: a prompt in [evals/prompts.json](evals/prompts.json) that leads to it, and after `npm run eval` no mistake that comes back in several pages (see [evals/README.md](evals/README.md)). Fix it in joinery, not in the prompt.
 - [ ] CHANGELOG entry and version raised; `npm run verify` green.
 - [ ] The `critic` subagent (`.claude/agents/critic.md`) reviewed the diff; its findings are fixed or answered in the PR.
 

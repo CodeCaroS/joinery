@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><!-- head --><title>Settings · My app</title><style></style></head>
+<body class="jn-root">
+  <header class="jn-appbar">
+    <a class="jn-skip" href="#main">Skip to content</a>
+    <a class="jn-appbar__home" href="#"><span class="jn-appbar__title">My app</span></a>
+  </header>
+
+  <main id="main" class="jn-container jn-container--narrow jn-stack jn-gap-6" tabindex="-1">
+    <div id="errors"></div>
+    <h1>Settings</h1>
+
+    <section class="jn-stack" aria-labelledby="profile-title">
+      <h2 id="profile-title">Profile</h2>
+      <form id="profile" class="jn-stack" novalidate="">
+        <div class="jn-field">
+          <label class="jn-field__label" for="name">Name</label>
+          <input id="name" name="name" class="jn-field__control" autocomplete="name">
+        </div>
+        <div class="jn-field">
+          <label class="jn-field__label" for="email">Email address</label>
+          <input id="email" name="email" type="email" class="jn-field__control" autocomplete="email" spellcheck="false">
+        </div>
+        <div class="jn-field">
+          <label class="jn-field__label" for="language">Language</label>
+          <select id="language" name="language" class="jn-field__control jn-select">
+            <option value="en">English</option>
+            <option value="de">Deutsch</option>
+            <option value="fr">Français</option>
+            <option value="es">Español</option>
+            <option value="it">Italiano</option>
+            <option value="nl">Nederlands</option>
+          </select>
+        </div>
+        <div class="jn-cluster">
+          <button type="submit" class="jn-button jn-button--primary"><span class="jn-button__label">Save profile</span></button>
+          <p id="profile-status" class="jn-message jn-message--ok" role="status"></p>
+        </div>
+      </form>
+    </section>
+
+    <section class="jn-stack" aria-labelledby="notifications-title">
+      <h2 id="notifications-title">Notifications</h2>
+      <button type="button" role="switch" class="jn-switch" id="notify-email" aria-checked="true">
+        <span class="jn-switch__label">Email notifications</span>
+        <span class="jn-switch__track" aria-hidden="true"><span class="jn-switch__thumb"></span></span>
+      </button>
+      <button type="button" role="switch" class="jn-switch" id="notify-push" aria-checked="false">
+        <span class="jn-switch__label">Push notifications</span>
+        <span class="jn-switch__track" aria-hidden="true"><span class="jn-switch__thumb"></span></span>
+      </button>
+      <button type="button" role="switch" class="jn-switch" id="notify-news" aria-checked="false">
+        <span class="jn-switch__label">Product news by email</span>
+        <span class="jn-switch__track" aria-hidden="true"><span class="jn-switch__thumb"></span></span>
+      </button>
+    </section>
+
+    <section class="jn-stack" aria-labelledby="appearance-title">
+      <h2 id="appearance-title">Appearance</h2>
+      <div class="jn-theme-switch">
+        <div class="jn-segmented" role="group" aria-label="Color mode">
+          <button type="button" class="jn-segmented__option" data-value="light" aria-pressed="false">Light</button>
+          <button type="button" class="jn-segmented__option" data-value="dark" aria-pressed="false">Dark</button>
+          <button type="button" class="jn-segmented__option" data-value="system" aria-pressed="true">System</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="jn-stack" aria-labelledby="account-title">
+      <h2 id="account-title">Account</h2>
+      <div class="jn-cluster">
+        <button type="button" id="delete-open" class="jn-button jn-button--danger" aria-haspopup="dialog"><span class="jn-button__label">Delete account</span></button>
+      </div>
+      <p id="account-status" class="jn-message jn-message--info" role="status"></p>
+    </section>
+  </main>
+
+  <dialog id="delete" class="jn-dialog jn-confirm" aria-labelledby="delete-title">
+    <h2 class="jn-dialog__title" id="delete-title">Delete your account?</h2>
+    <div class="jn-dialog__body">Your profile and all its data are removed for good and cannot be restored.</div>
+    <div class="jn-dialog__actions">
+      <button type="button" class="jn-button jn-button--secondary"><span class="jn-button__label">Keep account</span></button>
+      <button type="button" class="jn-button jn-button--danger"><span class="jn-button__label">Delete account</span></button>
+    </div>
+  </dialog>
+
+  
+
+
+</body></html>

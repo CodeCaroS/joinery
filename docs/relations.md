@@ -750,6 +750,7 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | pairs-with | pairs-with | often used together; the note says how |
 | constrains | constrained-by | a pattern that sets a rule for where or how often the other element appears |
 | uses-foundation | used-by | derived from the tokens in a component's CSS |
+| compares | compared-in | derived from the options of a choice; the note says when to pick the element |
 
 ## All declared relations
 

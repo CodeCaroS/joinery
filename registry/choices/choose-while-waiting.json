@@ -1,0 +1,43 @@
+{
+  "id": "choose-while-waiting",
+  "kind": "choice",
+  "name": "While people wait",
+  "summary": "Something takes time. What decides is how long, and how much of the page waits.",
+  "options": [
+    {
+      "element": "progress-line",
+      "choose": "A reload, or a job with known progress. The old content stays in place."
+    },
+    {
+      "element": "skeleton",
+      "choose": "The first load of a whole page or list with a known structure, about one to ten seconds."
+    },
+    {
+      "element": "activity-indicator",
+      "choose": "One item of many is working: a row in a queue, a file in a list."
+    },
+    {
+      "element": "file-upload",
+      "choose": "Files on their way to the server: each has its own bar."
+    },
+    {
+      "element": "optimistic-updates",
+      "label": "Don't wait",
+      "choose": "The action almost always succeeds: show the result at once and correct it if it fails."
+    }
+  ],
+  "rules": [
+    {
+      "text": "Under about a second show nothing: something that flashes up only distracts.",
+      "sources": [
+        "nng-skeleton"
+      ]
+    },
+    {
+      "text": "Over about ten seconds, and for uploads and conversions, show progress with a value.",
+      "sources": [
+        "nng-skeleton"
+      ]
+    }
+  ]
+}

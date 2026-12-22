@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en"><head><!-- head --><title>Shop dashboard</title><style></style></head>
+<body class="jn-root">
+  <div class="jn-container">
+    <header class="jn-appbar">
+      <a class="jn-skip" href="#main">Skip to content</a>
+      <a class="jn-appbar__home" href="#"><span class="jn-appbar__title">Your shop</span></a>
+      <nav class="jn-appbar__nav" aria-label="Main">
+        <ul class="jn-appbar__list">
+          <li><a class="jn-appbar__item" href="#" aria-current="page">Overview</a></li>
+          <li><a class="jn-appbar__item" href="#orders">Orders</a></li>
+          <li><a class="jn-appbar__item" href="#stock">Stock</a></li>
+        </ul>
+      </nav>
+      <div class="jn-appbar__end">
+        <div class="jn-theme-switch">
+          <div class="jn-segmented" role="group" aria-label="Color mode">
+            <button type="button" class="jn-segmented__option" data-value="light" aria-pressed="false">Light</button>
+            <button type="button" class="jn-segmented__option" data-value="dark" aria-pressed="false">Dark</button>
+            <button type="button" class="jn-segmented__option" data-value="system" aria-pressed="true">System</button>
+          </div>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main id="main" class="jn-container jn-stack jn-gap-6">
+    <div class="jn-stack jn-gap-2">
+      <div class="jn-cluster jn-gap-3">
+        <h1>Last 7 days</h1>
+        <button type="button" class="jn-button jn-button--primary" id="add-open" aria-haspopup="dialog"><span class="jn-button__label">Add product</span></button>
+      </div>
+      <p>15 to 21 December 2026, shown with sample data</p>
+    </div>
+
+    <section class="jn-grid jn-grid--s jn-gap-5" aria-label="Key numbers">
+      <div class="jn-stat"><p class="jn-stat__label">Sales</p><p class="jn-stat__value">€4,320</p><p class="jn-stat__compare">Up 12% from €3,860</p></div>
+      <div class="jn-stat"><p class="jn-stat__label">Orders</p><p class="jn-stat__value">96</p><p class="jn-stat__compare">88 the week before</p></div>
+      <div class="jn-stat"><p class="jn-stat__label">Average order</p><p class="jn-stat__value">€45.00</p><p class="jn-stat__compare">€43.86 the week before</p></div>
+      <div class="jn-stat jn-stat--flag"><p class="jn-stat__label">Orders to ship</p><p class="jn-stat__value">7</p><p class="jn-stat__compare">3 were due yesterday</p><p class="jn-sr">Needs attention</p></div>
+    </section>
+
+    <div class="jn-grid jn-grid--l jn-gap-6">
+      <figure class="jn-chart jn-chart--line">
+        <figcaption class="jn-chart__title">Sales per day</figcaption>
+        <p class="jn-chart__summary">Saturday was the best day, at €890</p>
+        <div class="jn-chart__plot">
+          <span class="jn-chart__top" aria-hidden="true">€890</span>
+          <svg class="jn-chart__svg" viewBox="0 0 100 40" preserveAspectRatio="none" focusable="false" aria-hidden="true">
+            <polyline class="jn-chart__line" points="0,40 16.6667,36.8627 33.3333,29.8039 50,19.6078 66.6667,0 83.3333,10.1961 100,13.3333"></polyline>
+            <line class="jn-chart__guide" x1="0" y1="0" x2="0" y2="40"></line>
+            <line class="jn-chart__dot" x1="0" y1="0" x2="0" y2="0"></line>
+          </svg>
+          <span class="jn-chart__bottom" aria-hidden="true">€380</span>
+          <span class="jn-chart__start" aria-hidden="true">15 Dec</span>
+          <span class="jn-chart__end" aria-hidden="true">21 Dec</span>
+          <div class="jn-chart__track" role="slider" tabindex="0" aria-label="Sales per day" aria-valuemin="0" aria-valuemax="6" aria-valuenow="6" aria-valuetext="Mon 21 Dec: €720"></div>
+          <span class="jn-chart__tip" aria-hidden="true"></span>
+        </div>
+        <details class="jn-chart__data">
+          <summary>Show data</summary>
+          <table class="jn-chart__table">
+            <thead><tr><th scope="col">Day</th><th scope="col">Sales</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Tue 15 Dec</th><td>€380</td></tr>
+              <tr><th scope="row">Wed 16 Dec</th><td>€420</td></tr>
+              <tr><th scope="row">Thu 17 Dec</th><td>€510</td></tr>
+              <tr><th scope="row">Fri 18 Dec</th><td>€640</td></tr>
+              <tr><th scope="row">Sat 19 Dec</th><td>€890</td></tr>
+              <tr><th scope="row">Sun 20 Dec</th><td>€760</td></tr>
+              <tr><th scope="row">Mon 21 Dec</th><td>€720</td></tr>
+            </tbody>
+          </table>
+        </details>
+      </figure>
+
+      <figure class="jn-chart">
+        <figcaption class="jn-chart__title">Sales by product</figcaption>
+        <p class="jn-chart__summary">Candles and mugs brought in about half</p>
+        <ul class="jn-chart__bars" role="list">
+          <li class="jn-chart__row"><span class="jn-chart__label">Soy candle</span><svg class="jn-chart__bar" viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="100" height="1"></rect></svg><span class="jn-chart__value">€1,240</span></li>
+          <li class="jn-chart__row"><span class="jn-chart__label">Stoneware mug</span><svg class="jn-chart__bar" viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="79.0323" height="1"></rect></svg><span class="jn-chart__value">€980</span></li>
+          <li class="jn-chart__row"><span class="jn-chart__label">Tote bag</span><svg class="jn-chart__bar" viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="61.2903" height="1"></rect></svg><span class="jn-chart__value">€760</span></li>
+          <li class="jn-chart__row"><span class="jn-chart__label">Art print</span><svg class="jn-chart__bar" viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="43.5484" height="1"></rect></svg><span class="jn-chart__value">€540</span></li>
+          <li class="jn-chart__row"><span class="jn-chart__label">Everything else</span><svg class="jn-chart__bar" viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="64.5161" height="1"></rect></svg><span class="jn-chart__value">€800</span></li>
+        </ul>
+      </figure>
+    </div>
+
+    <div id="orders" class="jn-table jn-table--stack" role="region" aria-labelledby="orders-table-caption" tabindex="0">
+      <table class="jn-table__table" id="orders-table" role="table">
+        <caption class="jn-table__caption" id="orders-table-caption">Latest orders</caption>
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader" class="jn-table__head"><button type="button" class="jn-table__sort" data-key="order">Order<span class="jn-table__arrow" aria-hidden="true"></span></button></th>
+            <th scope="col" role="columnheader" class="jn-table__head">Customer</th>
+            <th scope="col" role="columnheader" class="jn-table__head">Date</th>
+            <th scope="col" role="columnheader" class="jn-table__head">Status</th>
+            <th scope="col" role="columnheader" class="jn-table__head jn-table__head--numeric"><button type="button" class="jn-table__sort" data-key="total">Total (€)<span class="jn-table__arrow" aria-hidden="true"></span></button></th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th scope="row" role="rowheader" class="jn-table__cell jn-table__cell--row">#1048</th><td role="cell" data-label="Customer" class="jn-table__cell">Mara Lindt</td><td role="cell" data-label="Date" class="jn-table__cell">21 Dec</td><td role="cell" data-label="Status" class="jn-table__cell"><span class="jn-status">To ship</span></td><td role="cell" data-label="Total (€)" class="jn-table__cell jn-table__cell--numeric">64.00</td></tr>
+          <tr role="row"><th scope="row" role="rowheader" class="jn-table__cell jn-table__cell--row">#1047</th><td role="cell" data-label="Customer" class="jn-table__cell">Jonas Weber</td><td role="cell" data-label="Date" class="jn-table__cell">21 Dec</td><td role="cell" data-label="Status" class="jn-table__cell"><span class="jn-status">To ship</span></td><td role="cell" data-label="Total (€)" class="jn-table__cell jn-table__cell--numeric">28.50</td></tr>
+          <tr role="row"><th scope="row" role="rowheader" class="jn-table__cell jn-table__cell--row">#1046</th><td role="cell" data-label="Customer" class="jn-table__cell">Aylin Demir</td><td role="cell" data-label="Date" class="jn-table__cell">20 Dec</td><td role="cell" data-label="Status" class="jn-table__cell"><span class="jn-status jn-status--ok">Shipped</span></td><td role="cell" data-label="Total (€)" class="jn-table__cell jn-table__cell--numeric">112.00</td></tr>
+          <tr role="row"><th scope="row" role="rowheader" class="jn-table__cell jn-table__cell--row">#1045</th><td role="cell" data-label="Customer" class="jn-table__cell">Tom Okafor</td><td role="cell" data-label="Date" class="jn-table__cell">20 Dec</td><td role="cell" data-label="Status" class="jn-table__cell"><span class="jn-status jn-status--failed">Payment failed</span></td><td role="cell" data-label="Total (€)" class="jn-table__cell jn-table__cell--numeric">36.00</td></tr>
+          <tr role="row"><th scope="row" role="rowheader" class="jn-table__cell jn-table__cell--row">#1044</th><td role="cell" data-label="Customer" class="jn-table__cell">Lena Hoff</td><td role="cell" data-label="Date" class="jn-table__cell">19 Dec</td><td role="cell" data-label="Status" class="jn-table__cell"><span class="jn-status jn-status--ok">Shipped</span></td><td role="cell" data-label="Total (€)" class="jn-table__cell jn-table__cell--numeric">54.90</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section id="stock" class="jn-group">
+      <h2 class="jn-group__title">Low stock <span class="jn-group__count" id="stock-count">3</span></h2>
+      <ul class="jn-group__list" id="stock-list">
+        <li class="jn-row"><span class="jn-status jn-status--failed jn-row__state">Sold out</span><div class="jn-row__body"><p class="jn-row__title">Soy candle, fig</p><p class="jn-row__source">0 left, 18 sold last week</p></div><div class="jn-row__actions"><button type="button" class="jn-button jn-button--secondary" data-reorder="" aria-label="Mark as reordered: Soy candle, fig"><span class="jn-button__label">Mark as reordered</span></button></div></li>
+        <li class="jn-row"><span class="jn-status jn-row__state">Low</span><div class="jn-row__body"><p class="jn-row__title">Stoneware mug, sand</p><p class="jn-row__source">3 left, 11 sold last week</p></div><div class="jn-row__actions"><button type="button" class="jn-button jn-button--secondary" data-reorder="" aria-label="Mark as reordered: Stoneware mug, sand"><span class="jn-button__label">Mark as reordered</span></button></div></li>
+        <li class="jn-row"><span class="jn-status jn-row__state">Low</span><div class="jn-row__body"><p class="jn-row__title">Tote bag, natural</p><p class="jn-row__source">5 left, 9 sold last week</p></div><div class="jn-row__actions"><button type="button" class="jn-button jn-button--secondary" data-reorder="" aria-label="Mark as reordered: Tote bag, natural"><span class="jn-button__label">Mark as reordered</span></button></div></li>
+      </ul>
+    </section>
+  </main>
+
+  <dialog id="add-dialog" class="jn-dialog" aria-labelledby="add-title">
+    <div class="jn-dialog__bar"><h2 class="jn-dialog__title" id="add-title">Add product</h2><button type="button" class="jn-dialog__close" aria-label="Close"><span class="jn-glyph jn-glyph--close" aria-hidden="true"></span></button></div>
+    <div class="jn-dialog__body">
+      <form id="add-form" class="jn-stack">
+        <div class="jn-field"><label class="jn-field__label" for="name">Name</label><input id="name" name="name" class="jn-field__control" autocomplete="off" required="" pattern=".*\S.*"></div>
+        <div class="jn-field jn-field--s"><label class="jn-field__label" for="price">Price</label><div class="jn-field__group"><span class="jn-field__affix" id="price-prefix">€</span><input id="price" name="price" type="number" min="0" step="0.01" inputmode="decimal" class="jn-field__control" aria-describedby="price-prefix" required=""></div></div>
+        <div class="jn-field jn-field--s"><label class="jn-field__label" for="units">Units in stock</label><input id="units" name="units" type="number" min="0" step="1" inputmode="numeric" class="jn-field__control" required=""></div>
+        <div class="jn-dialog__actions"><button type="submit" class="jn-button jn-button--primary"><span class="jn-button__label">Save product</span></button></div>
+      </form>
+    </div>
+  </dialog>
+
+  <div class="jn-toast" id="undo" role="status"></div>
+  <div class="jn-toast jn-toast--plain" id="added" role="status" data-duration="6000"></div>
+
+  
+
+
+</body></html>

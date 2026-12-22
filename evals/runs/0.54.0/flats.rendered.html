@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><!-- head --><title>Find a flat to rent</title><style></style></head>
+<body class="jn-root">
+<main class="jn-container jn-stack jn-gap-4" style="padding-block: var(--jn-space-5)">
+  <div class="jn-stack jn-gap-2">
+    <h1>Find a flat to rent</h1>
+    <p>Sample listings, rent per month</p>
+  </div>
+
+  
+
+  <section class="jn-filterbar" id="filters" aria-label="Filters">
+    <div class="jn-filterbar__controls">
+      <div class="jn-field">
+        <label class="jn-field__label" for="search">District or street</label>
+        <input type="search" id="search" class="jn-field__control" autocomplete="off">
+      </div>
+      <div class="jn-field">
+        <label class="jn-field__label" for="rent">Highest rent</label>
+        <select id="rent" class="jn-field__control jn-select">
+          <option value="">Any rent</option>
+          <option value="800">Up to €800</option>
+          <option value="1000">Up to €1,000</option>
+          <option value="1250">Up to €1,250</option>
+          <option value="1500">Up to €1,500</option>
+          <option value="2000">Up to €2,000</option>
+        </select>
+      </div>
+      <div class="jn-field">
+        <span class="jn-field__label" id="rooms-label">Rooms</span>
+        <div class="jn-segmented" id="rooms" role="group" aria-labelledby="rooms-label">
+          <button type="button" class="jn-segmented__option" data-value="" aria-pressed="true">Any</button>
+          <button type="button" class="jn-segmented__option" data-value="2" aria-pressed="false">2+</button>
+          <button type="button" class="jn-segmented__option" data-value="3" aria-pressed="false">3+</button>
+          <button type="button" class="jn-segmented__option" data-value="4" aria-pressed="false">4+</button>
+        </div>
+      </div>
+      <div class="jn-field">
+        <label class="jn-field__label" for="sort">Sort by</label>
+        <select id="sort" class="jn-field__control jn-select">
+          <option value="new">Newest first</option>
+          <option value="cheap">Lowest rent first</option>
+          <option value="large">Largest first</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="jn-cluster jn-gap-5">
+      <div class="jn-chips" id="district" role="group" aria-labelledby="district-label">
+        <span class="jn-chips__label" id="district-label">District</span>
+        <ul class="jn-chips__list"><li><button class="jn-chip" type="button" data-value="Old Town" aria-pressed="false"><span class="jn-chip__label">Old Town</span><span class="jn-chip__count">3</span></button></li><li><button class="jn-chip" type="button" data-value="Riverside" aria-pressed="false"><span class="jn-chip__label">Riverside</span><span class="jn-chip__count">2</span></button></li><li><button class="jn-chip" type="button" data-value="Harbour" aria-pressed="false"><span class="jn-chip__label">Harbour</span><span class="jn-chip__count">2</span></button></li><li><button class="jn-chip" type="button" data-value="Station Quarter" aria-pressed="false"><span class="jn-chip__label">Station Quarter</span><span class="jn-chip__count">3</span></button></li><li><button class="jn-chip" type="button" data-value="Park Side" aria-pressed="false"><span class="jn-chip__label">Park Side</span><span class="jn-chip__count">2</span></button></li></ul>
+      </div>
+      <div class="jn-chips" id="must" role="group" aria-labelledby="must-label">
+        <span class="jn-chips__label" id="must-label">Must have</span>
+        <ul class="jn-chips__list"><li><button class="jn-chip" type="button" data-value="balcony" aria-pressed="false"><span class="jn-chip__label">Balcony</span><span class="jn-chip__count">7</span></button></li><li><button class="jn-chip" type="button" data-value="lift" aria-pressed="false"><span class="jn-chip__label">Lift</span><span class="jn-chip__count">6</span></button></li><li><button class="jn-chip" type="button" data-value="pets" aria-pressed="false"><span class="jn-chip__label">Pets allowed</span><span class="jn-chip__count">5</span></button></li><li><button class="jn-chip" type="button" data-value="furnished" aria-pressed="false"><span class="jn-chip__label">Furnished</span><span class="jn-chip__count">3</span></button></li></ul>
+      </div>
+    </div>
+
+    <div id="active-wrap" hidden="">
+      <div class="jn-active-filters" id="active" role="group" aria-labelledby="active-label">
+        <span class="jn-chips__label" id="active-label">Active filters</span>
+        <ul class="jn-chips__list"></ul>
+        <button type="button" class="jn-button jn-button--quiet jn-button--small jn-active-filters__clear"><span class="jn-button__label">Clear filters</span></button>
+      </div>
+    </div>
+
+    <p class="jn-filterbar__result" id="result" role="status">12 of 12 flats</p>
+  </section>
+
+  <h2 id="results-title" class="jn-sr" tabindex="-1">Flats</h2>
+  <ul class="jn-card-grid" id="list"><li id="flat-1"><article class="jn-card" aria-labelledby="flat-1-title"><div class="jn-card__media"><span class="jn-card__empty">No photo yet</span></div><h3 class="jn-card__title" id="flat-1-title"><a class="jn-card__link" href="#flat-1">Bright flat by the river</a></h3><p class="jn-card__meta">Riverside · Willow Quay</p><div class="jn-card__body jn-stack jn-gap-1"><p><strong>€1,180</strong> · 2 rooms · 58 m²</p><p class="jn-card__meta">Balcony · Lift</p></div></article></li><li id="flat-2"><article class="jn-card" aria-labelledby="flat-2-title"><div class="jn-card__media"><span class="jn-card__empty">No photo yet</span></div><h3 class="jn-card__title" id="flat-2-title"><a class="jn-card__link" href="#flat-2">Studio near the station</a></h3><p class="jn-card__meta">Station Quarter · Signal Street</p><div class="jn-card__body jn-stack jn-gap-1"><p><strong>€690</strong> · 1 room · 28 m²</p><p class="jn-card__meta">Furnished · Lift</p></div></article></li><li id="flat-3"><article class="jn-card" aria-labelledby="flat-3-title"><div class="jn-card__media"><span class="jn-card__empty">No photo yet</span></div><h3 class="jn-card__title" id="flat-3-title"><a class="jn-card__link" href="#flat-3">Family flat facing the park</a></h3><p class="jn-card__meta">Park Side · Linden Avenue</p><div class="jn-card__body jn-stack jn-gap-1"><p><strong>€1,690</strong> · 4 rooms · 104 m²</p><p class="jn-card__meta">Balcony · Pets allowed · Lift</p></div></article></li><li id="flat-4"><article class="jn-card" aria-labelledby="flat-4-title"><div class="jn-card__media"><span class="jn-card__empty">No photo yet</span></div><h3 class="jn-card__title" id="flat-4-title"><a class="jn-card__link" href="#flat-4">Top floor under the roof</a></h3><p class="jn-card__meta">Old Town · Baker’s Lane</p><div class="jn-card__body jn-stack jn-gap-1"><p><strong>€940</strong> · 2 rooms · 49 m²</p><p class="jn-card__meta">Pets allowed</p></div></article></li><li id="flat-5"><article class="jn-card" aria-labelledby="flat-5-title"><div class="jn-card__media"><span class="jn-card__empty">No photo yet</span></div><h3 class="jn-card__title" id="flat-5-title"><a class="jn-card__link" href="#flat-5">Loft in a former warehouse</a></h3><p class="jn-card__meta">Harbour · Rope Walk</p><div class="jn-card__body jn-stack jn-gap-1"><p><strong>€1,450</strong> · 2 rooms · 82 m²</p><p class="jn-card__meta">Lift · Pets allowed</p></div></article></li><li id="flat-6"><article class="jn-card" aria-labelledby="flat-6-title"><div class="jn-card__media"><span class="jn-card__empty">No photo yet</span></div><h3 class="jn-card__title" id="flat-6-title"><a class="jn-card__link" href="#flat-6">Quiet rooms on the courtyard</a></h3><p class="jn-card__meta">Old Town · Chapel Court</p><div class="jn-card__body jn-stack jn-gap-1"><p><strong>€1,090</strong> · 3 rooms · 67 m²</p><p class="jn-card__meta">Balcony</p></div></article></li><li id="flat-7"><article class="jn-card" aria-labelledby="flat-7-title"><div class="jn-card__media"><span class="jn-card__empty">No photo yet</span></div><h3 class="jn-card__title" id="flat-7-title"><a class="jn-card__link" href="#flat-7">Furnished flat with water view</a></h3><p class="jn-card__meta">Harbour · Pier Road</p><div class="jn-card__body jn-stack jn-gap-1"><p><strong>€1,320</strong> · 2 rooms · 55 m²</p><p class="jn-card__meta">Furnished · Balcony · Lift</p></div></article></li><li id="flat-8"><article class="jn-card" aria-labelledby="flat-8-title"><div class="jn-card__media"><span class="jn-card__empty">No photo yet</span></div><h3 class="jn-card__title" id="flat-8-title"><a class="jn-card__link" href="#flat-8">Ground floor with small garden</a></h3><p class="jn-card__meta">Park Side · Orchard Row</p><div class="jn-card__body jn-stack jn-gap-1"><p><strong>€1,240</strong> · 3 rooms · 76 m²</p><p class="jn-card__meta">Pets allowed</p></div></article></li><li id="flat-9"><article class="jn-card" aria-labelledby="flat-9-title"><div class="jn-card__media"><span class="jn-card__empty">No photo yet</span></div><h3 class="jn-card__title" id="flat-9-title"><a class="jn-card__link" href="#flat-9">Compact flat for one</a></h3><p class="jn-card__meta">Riverside · Ferry Street</p><div class="jn-card__body jn-stack jn-gap-1"><p><strong>€760</strong> · 1 room · 34 m²</p></div></article></li><li id="flat-10"><article class="jn-card" aria-labelledby="flat-10-title"><div class="jn-card__media"><span class="jn-card__empty">No photo yet</span></div><h3 class="jn-card__title" id="flat-10-title"><a class="jn-card__link" href="#flat-10">Three rooms close to trains</a></h3><p class="jn-card__meta">Station Quarter · Depot Road</p><div class="jn-card__body jn-stack jn-gap-1"><p><strong>€1,150</strong> · 3 rooms · 72 m²</p><p class="jn-card__meta">Balcony · Pets allowed</p></div></article></li><li id="flat-11"><article class="jn-card" aria-labelledby="flat-11-title"><div class="jn-card__media"><span class="jn-card__empty">No photo yet</span></div><h3 class="jn-card__title" id="flat-11-title"><a class="jn-card__link" href="#flat-11">Large flat in an old house</a></h3><p class="jn-card__meta">Old Town · Market Square</p><div class="jn-card__body jn-stack jn-gap-1"><p><strong>€2,150</strong> · 5 rooms · 138 m²</p><p class="jn-card__meta">Balcony · Furnished</p></div></article></li><li id="flat-12"><article class="jn-card" aria-labelledby="flat-12-title"><div class="jn-card__media"><span class="jn-card__empty">No photo yet</span></div><h3 class="jn-card__title" id="flat-12-title"><a class="jn-card__link" href="#flat-12">New build with lift and balcony</a></h3><p class="jn-card__meta">Station Quarter · Junction Way</p><div class="jn-card__body jn-stack jn-gap-1"><p><strong>€980</strong> · 2 rooms · 51 m²</p><p class="jn-card__meta">Balcony · Lift</p></div></article></li></ul>
+
+  <div class="jn-empty" id="empty" hidden="">
+    <p class="jn-empty__title">No flats match your filters</p>
+    <p class="jn-empty__text">Remove a filter or raise the highest rent to see more</p>
+    <div class="jn-empty__actions">
+      <button type="button" class="jn-button jn-button--primary" id="empty-clear"><span class="jn-button__label">Clear filters</span></button>
+    </div>
+  </div>
+</main>
+
+
+
+
+</body></html>

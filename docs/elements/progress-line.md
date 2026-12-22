@@ -14,6 +14,10 @@ Loading and long jobs. Prefer it to a spinner: it takes less space and doesn't s
 
 Waits under about a second: show the old content instead and replace it when the new one arrives.
 
+## Or something else
+
+- [While people wait](choose-while-waiting.md): compared with Skeleton, ActivityIndicator, FileUpload, Don't wait
+
 ## Examples
 
 Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.

@@ -14,6 +14,10 @@ Several settings that apply at once and can be combined: text styles in an edito
 
 One choice out of several (use SegmentedControl, or RadioGroup in a form), a single on/off setting (ToggleSwitch), or actions that do not stay on (buttons).
 
+## Or something else
+
+- [Several answers at once](choose-several.md): compared with Checkbox, FilterChips
+
 ## Examples
 
 Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.

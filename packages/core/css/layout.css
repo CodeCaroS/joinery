@@ -23,8 +23,13 @@
 .jn-grid--l { --jn-grid-min: 22rem; }
 /* Container: centered, at most a comfortable page width, with side padding from the scale. The widths are
    layout measures in rem, not spacing, so they follow the reader's font size. */
-.jn-container { box-sizing: border-box; inline-size: 100%; max-inline-size: 72rem; margin-inline: auto; padding-inline: var(--jn-space-3); }
+.jn-container {
+  box-sizing: border-box; inline-size: 100%; max-inline-size: 72rem; margin-inline: auto; padding-inline: var(--jn-space-3);
+  --jn-bar-edge: 0px; /* an AppBar inside needs no distance of its own */
+}
 .jn-container--narrow { max-inline-size: 42rem; }
+/* The page's main content keeps its distance from the bar above and the end of the page. */
+:where(main).jn-container { padding-block: var(--jn-space-5); } /* as weak as one class, so an app's own class wins */
 .jn-gap-1 { --jn-gap: var(--jn-space-1); }
 .jn-gap-2 { --jn-gap: var(--jn-space-2); }
 .jn-gap-3 { --jn-gap: var(--jn-space-3); }

@@ -1,0 +1,41 @@
+{
+  "id": "choose-one-of-several",
+  "kind": "choice",
+  "name": "One answer out of several",
+  "summary": "People pick exactly one of several options. What decides is how many options there are, and whether the answer counts at once or when a form is sent.",
+  "options": [
+    {
+      "element": "radio-group",
+      "choose": "Two to about five options in a form that is sent later. All of them stay visible."
+    },
+    {
+      "element": "segmented-control",
+      "choose": "Two to five short options that switch a view or a setting at once."
+    },
+    {
+      "element": "select",
+      "choose": "More options than fit side by side, all of them known: a sort order, a language, a month."
+    },
+    {
+      "element": "combobox",
+      "choose": "Many options people know by name, or results the app looks up while they type."
+    },
+    {
+      "element": "tabs",
+      "choose": "The options are views of related content on one page, not an answer."
+    }
+  ],
+  "rules": [
+    {
+      "text": "Keep a few options visible instead of hiding them in a dropdown: people see what there is without opening anything.",
+      "sources": [
+        "nng-checkboxes",
+        "nng-dropdowns"
+      ]
+    },
+    {
+      "text": "Switch from a Select to a Combobox when people know the name of what they want and would rather type than scroll.",
+      "sources": []
+    }
+  ]
+}

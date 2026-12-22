@@ -14,6 +14,10 @@ Short, temporary context on small screens: a few options or details about the th
 
 Long or complex content, a replacement for a page (product details), or a sheet on top of a sheet. On wide screens a Dialog is usually clearer.
 
+## Or something else
+
+- [Something on top of the page](choose-a-layer.md): compared with Popover, Dialog, ConfirmDialog, Drawer, Tooltip
+
 ## Examples
 
 Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.

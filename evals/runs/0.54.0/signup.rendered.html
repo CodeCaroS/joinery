@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><!-- head --><title>Create your account</title><style></style></head>
+<body class="jn-root">
+  <main class="jn-container jn-container--narrow jn-stack jn-gap-5" style="padding-block: var(--jn-space-5)">
+    <h1>Create your account</h1>
+
+    <!-- method="post" keeps the password out of the address bar if the script does not run -->
+    <form id="signup" class="jn-stack jn-gap-5" method="post" novalidate="">
+      <fieldset role="radiogroup" class="jn-radios">
+        <legend class="jn-radios__legend">Plan</legend>
+        <p class="jn-radios__hint" id="plan-hint">Prices are per month</p>
+        <div class="jn-radios__option">
+          <input type="radio" class="jn-radios__input" id="plan" name="plan" value="free" checked="" aria-describedby="plan-hint">
+          <label class="jn-radios__label" for="plan"><strong>Free</strong>, €0: 1 person, 3 projects</label>
+        </div>
+        <div class="jn-radios__option">
+          <input type="radio" class="jn-radios__input" id="plan-pro" name="plan" value="pro" aria-describedby="plan-hint">
+          <label class="jn-radios__label" for="plan-pro"><strong>Pro</strong>, €9: 1 person, unlimited projects</label>
+        </div>
+        <div class="jn-radios__option">
+          <input type="radio" class="jn-radios__input" id="plan-team" name="plan" value="team" aria-describedby="plan-hint">
+          <label class="jn-radios__label" for="plan-team"><strong>Team</strong>, €24: up to 10 people, shared projects</label>
+        </div>
+      </fieldset>
+
+      <div class="jn-stack jn-gap-3">
+        <div class="jn-field">
+          <label class="jn-field__label" for="name">Name</label>
+          <input id="name" name="name" class="jn-field__control" autocomplete="name">
+        </div>
+
+        <div class="jn-field">
+          <label class="jn-field__label" for="email">Email address</label>
+          <input type="email" id="email" name="email" class="jn-field__control" autocomplete="email" spellcheck="false">
+        </div>
+
+        <div class="jn-field jn-password">
+          <label class="jn-field__label" for="password">Password</label>
+          <div class="jn-field__group">
+            <input type="password" id="password" name="password" class="jn-field__control jn-password__input" autocomplete="new-password" spellcheck="false" autocapitalize="none" aria-describedby="password-hint">
+            <button type="button" class="jn-field__action jn-password__toggle" aria-controls="password" aria-label="Show password"><span>Show</span><span aria-hidden="true">Hide</span></button>
+          </div>
+          <span class="jn-sr" role="status"></span>
+          <p class="jn-field__hint" id="password-hint">At least 12 characters</p>
+        </div>
+      </div>
+
+      <div class="jn-stack jn-gap-2">
+        <div class="jn-check">
+          <input type="checkbox" id="terms" name="terms" class="jn-check__input">
+          <label class="jn-check__label" for="terms">I accept the terms of service</label>
+        </div>
+        <div class="jn-check">
+          <input type="checkbox" id="news" name="news" class="jn-check__input" aria-describedby="news-hint">
+          <label class="jn-check__label" for="news">Email me product news</label>
+          <p class="jn-check__hint" id="news-hint">Optional. You can unsubscribe at any time</p>
+        </div>
+      </div>
+
+      <div class="jn-cluster">
+        <button type="submit" class="jn-button"><span class="jn-button__label">Create account</span></button>
+      </div>
+    </form>
+  </main>
+
+  
+
+
+</body></html>

@@ -15,6 +15,18 @@
     {
       "part": "jn-status",
       "role": "The tag. Running adds a dot before the word that pulses four times, then rests."
+    },
+    {
+      "part": "jn-status--running",
+      "role": "Work is going on: accent border and the dot."
+    },
+    {
+      "part": "jn-status--failed",
+      "role": "It failed or needs attention: error color."
+    },
+    {
+      "part": "jn-status--ok",
+      "role": "It worked: ok color. Every other state (waiting, done, paid) is the plain tag with its word."
     }
   ],
   "attributes": "jn-status",

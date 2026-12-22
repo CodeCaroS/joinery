@@ -14,6 +14,10 @@ Data with the same fields per row that people scan, compare or sort: files, orde
 
 Layout, or items with one main line each (use ListRow). On a phone with more than about four columns, set stack so rows become cards; stacked rows can no longer be compared down a column, so keep the sideways scroll when comparing is the point.
 
+## Or something else
+
+- [A collection of things](choose-a-collection.md): compared with Card, ImageGrid, ListGroup, Carousel
+
 ## Examples
 
 Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.

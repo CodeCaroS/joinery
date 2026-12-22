@@ -14,6 +14,10 @@ A long collection people narrow down: a library, search results.
 
 A short list (show it all) or a single search field (a TextField is enough).
 
+## Or something else
+
+- [More items than fit](choose-more-items.md): compared with Pagination, LoadMore, Infinite scroll
+
 ## Examples
 
 Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.

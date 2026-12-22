@@ -14,6 +14,10 @@ Confirming an action whose result is not visible where the user is, when nothing
 
 Errors or anything the user must act on (StatusMessage next to the cause), anything that can be undone (UndoToast), or a result that is already visible on screen.
 
+## Or something else
+
+- [Telling people what happened](choose-a-message.md): compared with StatusMessage, UndoToast, ErrorSummary, TextField, EmptyState
+
 ## Examples
 
 Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.

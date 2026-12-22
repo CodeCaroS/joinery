@@ -41,6 +41,8 @@ for (const page of [...pages, ...compare]) {
     const context = await browser.newContext({ colorScheme: scheme });
     await context.addInitScript(([t, s]) => { try { localStorage.setItem("joinery-theme", JSON.stringify({ theme: t, scheme: s })); } catch {} }, [theme, scheme]);
     const tab = await context.newPage();
+    // The playground's frames show what an agent got wrong; evals/ scores them, so they are not checked here.
+    const frames = () => tab.frames().filter(f => !f.url().includes("/playground/"));
     // CSP violations are recorded in every frame by an event listener (an init script runs in each
     // frame before the page). axe itself sets inline styles while it measures; those come from code
     // run by evaluate (no source file), so only violations with a source file count. The console's
@@ -57,17 +59,17 @@ for (const page of [...pages, ...compare]) {
     });
     tab.on("pageerror", e => problems.push(`${page} ${theme}/${scheme}: ${e.message}`));
     await tab.goto(base + page, { waitUntil: "load" });
-    for (const frame of tab.frames()) await frame.waitForLoadState("load").catch(() => {});
-    // Lazy previews: load them all before axe looks inside.
+    // Lazy previews: load them all before axe looks inside. Not waited for until then: a preview that has not
+    // started to load never reaches "load", and each one would cost 30 seconds.
     await tab.evaluate(() => { for (const f of document.querySelectorAll("iframe[loading=lazy]")) f.loading = "eager"; });
     await tab.waitForTimeout(300);
-    for (const frame of tab.frames()) await frame.waitForLoadState("load").catch(() => {});
+    for (const frame of frames()) await frame.waitForLoadState("load").catch(() => {});
     // evaluate, not a script tag: the page's CSP rightly refuses inline scripts.
-    for (const frame of tab.frames()) await frame.evaluate(axeSource).catch(() => {});
+    for (const frame of frames()) await frame.evaluate(axeSource).catch(() => {});
     // Each preview is its own document (a real page embeds one component, not ten), so axe runs per
     // document: the docs page, then every preview frame on it.
     const violations = [];
-    for (const frame of tab.frames()) {
+    for (const frame of frames()) {
       const where = frame === tab.mainFrame() ? "" : ` [${frame.url().split("/").pop()}]`;
       // In a preview, a card's h3 has no h2 above it: its level belongs to the page that uses it.
       const rules = frame === tab.mainFrame() ? {} : { "heading-order": { enabled: false } };
@@ -80,7 +82,7 @@ for (const page of [...pages, ...compare]) {
       })).violations.map(v => `${v.id}: ${v.nodes.slice(0, 3).map(n => n.target.join(" ")).join(" | ")}`), rules).catch(e => [`axe failed: ${e.message}`]);
       violations.push(...found.map(v => v + where));
     }
-    for (const frame of tab.frames()) {
+    for (const frame of frames()) {
       for (const v of await frame.evaluate(() => window.__cspViolations ?? []).catch(() => [])) problems.push(`${page} ${theme}/${scheme}: CSP: ${v}`);
     }
     runs++;
@@ -103,7 +105,7 @@ for (const page of [...pages, ...compare]) {
 
 // Overview and element page (#229): no sideways scrolling, search and groups stay in reach, the pictures
 // are out of reach for keyboard and screen readers, and a link to a closed reference section opens it.
-const elementCount = pages.length - ["index.html", "themes.html", "start.html"].length;
+const elementCount = pages.length - ["index.html", "themes.html", "start.html", "playground.html"].length;
 for (const width of [320, 390, 1280]) {
   const tab = await browser.newPage({ viewport: { width, height: 800 } });
   const say = text => problems.push(`${width}px: ${text}`);

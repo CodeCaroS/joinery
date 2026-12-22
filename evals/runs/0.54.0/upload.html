@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Upload videos</title>
+  <link rel="stylesheet" href="joinery/css/joinery.css">
+  <script type="module" src="joinery/behaviors/auto.js"></script>
+</head>
+<body class="jn-root">
+  <main class="jn-container jn-container--narrow jn-stack" style="padding-block: var(--jn-space-5)">
+    <h1>Upload videos</h1>
+    <p>Keep this page open until every video says Uploaded.</p>
+
+    <div class="jn-upload" id="videos">
+      <label class="jn-upload__zone">
+        <input class="jn-upload__input" type="file" accept="video/*" multiple>
+        <span class="jn-upload__label">Add videos</span>
+        <span class="jn-upload__hint">or drop them here · video files up to 2 GB each</span>
+      </label>
+      <ul class="jn-upload__list" aria-label="Files" hidden></ul>
+      <p class="jn-sr" role="status"></p>
+    </div>
+
+    <noscript><p>Turn on JavaScript to upload videos.</p></noscript>
+  </main>
+
+  <script type="module">
+    import { uploadFile, checkFiles, formatBytes, uploadSummary, catchStrayDrops } from "./joinery/behaviors/upload.js";
+
+    // Your server's upload address. It gets one POST per video, as multipart form data in the field "file".
+    const UPLOAD_URL = "/upload";
+    // Change the hint above together with this.
+    const MAX_SIZE = 2e9;
+
+    const root = document.getElementById("videos");
+    const input = root.querySelector(".jn-upload__input");
+    const list = root.querySelector(".jn-upload__list");
+    const status = root.querySelector('[role="status"]');
+    const items = new Map();
+    let nextId = 0;
+
+    const STATES = {
+      uploading: ["Uploading", "jn-status--running"],
+      processing: ["Processing", "jn-status--running"],
+      done: ["Uploaded", "jn-status--ok"],
+      failed: ["Failed", "jn-status--failed"],
+    };
+    const REJECTED = {
+      type: "This is not a video file.",
+      size: "This file is larger than 2 GB.",
+      empty: "This file is empty.",
+    };
+
+    function element(tag, className, text) {
+      const el = document.createElement(tag);
+      el.className = className;
+      if (text !== undefined) el.textContent = text; // file names are never read as HTML
+      return el;
+    }
+
+    function actionButton(item, word) {
+      const button = element("button", "jn-button jn-button--quiet");
+      button.type = "button";
+      button.setAttribute("aria-label", `${word} ${item.name}`);
+      button.append(element("span", "jn-button__label", word));
+      return button;
+    }
+
+    function timeLeft(item) {
+      const seconds = (Date.now() - item.started) / 1000;
+      if (seconds < 3 || !item.progress) return "";
+      const left = seconds * (100 - item.progress) / item.progress;
+      if (left < 60) return `about ${Math.max(1, Math.round(left))} s left`;
+      return `about ${Math.round(left / 60)} min left`;
+    }
+
+    function updateMeta(item) {
+      const parts = [formatBytes(item.file.size)];
+      if (item.state === "uploading") parts.push(`${item.progress}%`, timeLeft(item));
+      item.row.querySelector(".jn-upload__meta").textContent = parts.filter(Boolean).join(" · ");
+    }
+
+    // value: 0 to 100, or null for a running line of unknown length
+    function setBar(bar, value) {
+      if (bar.joinery) bar.joinery.set("value", value);
+      else if (value === null) bar.removeAttribute("aria-valuenow");
+      else bar.setAttribute("aria-valuenow", value);
+    }
+
+    // Rebuilds one row. Only called when its state changes, so buttons keep focus during progress.
+    function render(item) {
+      const [word, tone] = STATES[item.state];
+      item.row.dataset.state = item.state;
+      item.row.replaceChildren(
+        element("span", "jn-upload__name", item.name),
+        element("span", `jn-status ${tone}`, word),
+        element("span", "jn-upload__meta"),
+      );
+
+      if (item.state === "uploading" || item.state === "processing") {
+        const bar = element("div", "jn-progress");
+        bar.setAttribute("role", "progressbar");
+        bar.setAttribute("aria-label", item.name);
+        bar.setAttribute("aria-valuemin", "0");
+        bar.setAttribute("aria-valuemax", "100");
+        if (item.state === "uploading") bar.setAttribute("aria-valuenow", item.progress);
+        else bar.classList.add("jn-progress--indeterminate");
+        bar.append(element("span", "jn-progress__fill"));
+        item.row.append(bar);
+      }
+
+      if (item.state === "failed") {
+        const error = element("p", "jn-upload__error", item.error);
+        error.id = `jn-upload-error-${item.id}`;
+        const actions = element("div", "jn-upload__actions");
+        const button = actionButton(item, item.retryable ? "Retry" : "Remove");
+        button.setAttribute("aria-describedby", error.id);
+        actions.append(button);
+        // A second button, so a file that can be retried can also be given up.
+        if (item.retryable) actions.append(actionButton(item, "Remove"));
+        item.row.append(error, actions);
+      } else if (item.state === "uploading") {
+        const actions = element("div", "jn-upload__actions");
+        actions.append(actionButton(item, "Cancel"));
+        item.row.append(actions);
+      }
+
+      updateMeta(item);
+    }
+
+    function announce() {
+      list.hidden = items.size === 0;
+      const text = uploadSummary([...items.values()]);
+      if (status.textContent !== text) status.textContent = text;
+    }
+
+    function setState(item, state) {
+      const hadFocus = item.row.contains(document.activeElement);
+      item.state = state;
+      render(item);
+      if (hadFocus) (item.row.querySelector("button") ?? input).focus();
+      announce();
+    }
+
+    function reason(error) {
+      const code = Number(error.message.match(/HTTP (\d+)/)?.[1]);
+      if (code === 413) return "The server says this file is too large.";
+      if (code === 415) return "The server does not accept this kind of file.";
+      if (code) return `The server could not take the file (error ${code}).`;
+      return "The connection dropped.";
+    }
+
+    async function send(item) {
+      const controller = new AbortController();
+      item.controller = controller;
+      item.progress = 0;
+      item.started = Date.now();
+      setState(item, "uploading");
+      try {
+        await uploadFile(UPLOAD_URL, item.file, {
+          signal: controller.signal,
+          onProgress: percent => {
+            if (item.state !== "uploading") return;
+            item.progress = percent;
+            // All bytes are sent, but the server has not answered yet.
+            if (percent === 100) return setState(item, "processing");
+            setBar(item.row.querySelector(".jn-progress"), percent);
+            updateMeta(item);
+          },
+        });
+        setState(item, "done");
+      } catch (error) {
+        if (error.name === "AbortError") return;
+        item.error = reason(error);
+        setState(item, "failed");
+      }
+    }
+
+    function add(file, rejection) {
+      const id = String(++nextId);
+      const row = element("li", "jn-upload__file");
+      row.dataset.id = id;
+      const item = { id, row, file, name: file.name, retryable: !rejection };
+      items.set(id, item);
+      list.append(row);
+      if (rejection) {
+        item.error = REJECTED[rejection];
+        setState(item, "failed");
+      } else {
+        send(item);
+      }
+    }
+
+    function remove(id) {
+      const item = items.get(id);
+      if (!item) return;
+      item.controller?.abort();
+      item.row.remove();
+      items.delete(id);
+      announce();
+      input.focus();
+    }
+
+    root.addEventListener("joinery:add", event => {
+      const { accepted, rejected } = checkFiles(event.detail, { accept: input.accept, maxSize: MAX_SIZE });
+      accepted.forEach(file => add(file));
+      rejected.forEach(({ file, reason }) => add(file, reason));
+    });
+
+    // joinery reports the first button of a failed row as "retry" and every other button as "remove".
+    root.addEventListener("joinery:retry", event => {
+      const item = items.get(event.detail);
+      if (!item) return;
+      if (item.retryable) send(item);
+      else remove(item.id);
+    });
+    root.addEventListener("joinery:remove", event => remove(event.detail));
+
+    catchStrayDrops();
+
+    // Ask before leaving while a video is still on its way.
+    window.addEventListener("beforeunload", event => {
+      if ([...items.values()].some(item => item.state === "uploading" || item.state === "processing")) event.preventDefault();
+    });
+  </script>
+</body>
+</html>

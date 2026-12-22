@@ -14,6 +14,10 @@ Secondary content most people don't need first: settings, explanations, raw outp
 
 Content everyone needs; hiding it only adds a click.
 
+## Or something else
+
+- [A long page in parts](choose-parts-of-a-page.md): compared with Tabs, Accordion, Stepper, SplitPanels
+
 ## Examples
 
 Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.

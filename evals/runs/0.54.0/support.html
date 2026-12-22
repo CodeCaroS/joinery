@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support chat</title>
+  <link rel="stylesheet" href="joinery/css/joinery.css">
+  <script type="module" src="joinery/behaviors/auto.js"></script>
+</head>
+<body class="jn-root">
+  <main class="jn-container jn-container--narrow jn-stack jn-gap-4">
+    <header class="jn-stack jn-gap-2">
+      <h1>Support chat</h1>
+      <p>Tell us what happened and what you expected instead. Leave out passwords and card numbers</p>
+    </header>
+
+    <div class="jn-chat" role="log" aria-label="Chat with support">
+      <ol class="jn-chat__list" role="list" id="messages">
+        <li class="jn-chat__message">
+          <p class="jn-chat__meta"><span class="jn-chat__author">Sam, support</span> <time class="jn-chat__time" datetime="2026-12-22T10:02">10:02</time></p>
+          <p class="jn-chat__bubble">Hi, I'm Sam. What can I help you with?</p>
+        </li>
+        <li class="jn-chat__message jn-chat__message--own">
+          <p class="jn-chat__meta"><span class="jn-chat__author">You</span> <time class="jn-chat__time" datetime="2026-12-22T10:03">10:03</time></p>
+          <p class="jn-chat__bubble">I can't find the invoice for my last order.</p>
+        </li>
+        <li class="jn-chat__message">
+          <p class="jn-chat__meta"><span class="jn-chat__author">Sam, support</span> <time class="jn-chat__time" datetime="2026-12-22T10:04">10:04</time></p>
+          <p class="jn-chat__bubble">I can help with that. What is the order number?</p>
+        </li>
+      </ol>
+    </div>
+
+    <form class="jn-composer" method="post" id="composer">
+      <label class="jn-sr" for="message">Message to support</label>
+      <span class="jn-sr" id="message-hint"><span class="jn-composer__keys">Enter sends, Shift+Enter adds a line</span><span class="jn-composer__touch">Enter adds a line, the button sends</span></span>
+      <textarea class="jn-composer__input" id="message" name="message" rows="1" aria-describedby="message-hint"></textarea>
+      <button type="submit" class="jn-button jn-button--primary jn-composer__send"><span class="jn-button__label">Send</span></button>
+    </form>
+  </main>
+
+  <template id="own-message">
+    <li class="jn-chat__message jn-chat__message--own">
+      <p class="jn-chat__meta"><span class="jn-chat__author">You</span> <time class="jn-chat__time"></time></p>
+      <p class="jn-chat__bubble"></p>
+    </li>
+  </template>
+
+  <script type="module">
+    const composer = document.getElementById("composer");
+
+    composer.addEventListener("joinery:send", (event) => {
+      const text = event.detail;
+      const message = document.getElementById("own-message").content.cloneNode(true);
+      const now = new Date();
+      const time = message.querySelector("time");
+
+      time.dateTime = now.toISOString();
+      time.textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      message.querySelector(".jn-chat__bubble").textContent = text;
+
+      document.getElementById("messages").append(message);
+      composer.scrollIntoView({ block: "nearest" });
+    });
+  </script>
+</body>
+</html>

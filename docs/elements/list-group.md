@@ -14,6 +14,10 @@ Long lists split by state or date (running, waiting, done), where each part need
 
 A short list of one kind: the rows alone are enough.
 
+## Or something else
+
+- [A collection of things](choose-a-collection.md): compared with Card, ImageGrid, Table, Carousel
+
 ## Examples
 
 Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.

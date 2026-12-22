@@ -6,6 +6,10 @@ Pattern · id `optimistic-updates`
 
 Show the expected result at once, before the server answers, and take it back if the request fails.
 
+## Or something else
+
+- [While people wait](choose-while-waiting.md): compared with ProgressLine, Skeleton, ActivityIndicator, FileUpload
+
 ## Rules
 
 - Use it where people would otherwise feel the wait, such as adding an item to a list. ([tanstack-optimistic](#source-tanstack-optimistic))

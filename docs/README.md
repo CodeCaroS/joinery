@@ -6,6 +6,23 @@ Browse these docs with live previews at **[codecaros.github.io/joinery](https://
 
 Generated from the registry. Start with [relations](relations.md) for the map, or pick an element.
 
+## Choices
+
+| Element | Summary |
+|---|---|
+| [A collection of things](elements/choose-a-collection.md) | Several things of the same kind. What decides is how people find the one they want: by picture, by its values or by its name. |
+| [Something on top of the page](elements/choose-a-layer.md) | New content appears over the page. What decides is whether the page may still be used, and how much there is to show. |
+| [Telling people what happened](elements/choose-a-message.md) | Something worked, failed or needs attention. What decides is where the user is looking and whether they must act. |
+| [A number](elements/choose-a-number.md) | People enter an amount. What decides is how exact it must be. |
+| [Before something is deleted](elements/choose-before-deleting.md) | An action destroys or changes something. What decides is whether it can be undone, and how often it happens. |
+| [A list behind a button](elements/choose-behind-a-button.md) | A button opens something small. These look alike and do different jobs, so choose by what happens when someone picks an entry. |
+| [More items than fit](elements/choose-more-items.md) | A list is longer than the screen. What decides is whether people look for something or browse. |
+| [One answer out of several](elements/choose-one-of-several.md) | People pick exactly one of several options. What decides is how many options there are, and whether the answer counts at once or when a form is sent. |
+| [A long page in parts](elements/choose-parts-of-a-page.md) | There is more content than fits in one view. What decides is how many of the parts a person needs, and in which order. |
+| [Several answers at once](elements/choose-several.md) | People pick any number of options, including none. |
+| [While people wait](elements/choose-while-waiting.md) | Something takes time. What decides is how long, and how much of the page waits. |
+| [Yes or no](elements/choose-yes-or-no.md) | One thing is on or off. What decides is when it takes effect. |
+
 ## Foundations
 
 | Element | Summary |

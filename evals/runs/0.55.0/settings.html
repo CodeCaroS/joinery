@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings · My app</title>
+  <script src="joinery/behaviors/theme-boot.js"></script>
+  <link rel="stylesheet" href="joinery/css/joinery.css">
+  <script type="module" src="joinery/behaviors/auto.js"></script>
+</head>
+<body class="jn-root">
+  <header class="jn-appbar">
+    <a class="jn-skip" href="#main">Skip to content</a>
+    <a class="jn-appbar__home" href="/"><span class="jn-appbar__title">My app</span></a>
+    <nav class="jn-appbar__nav" aria-label="Main">
+      <ul class="jn-appbar__list">
+        <li><a class="jn-appbar__item" href="/">Home</a></li>
+        <li><a class="jn-appbar__item" href="index.html" aria-current="page">Settings</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="jn-container jn-container--narrow jn-stack jn-gap-6" tabindex="-1">
+    <h1>Settings</h1>
+
+    <section class="jn-stack" aria-labelledby="profile-title">
+      <h2 id="profile-title">Profile</h2>
+      <form id="profile-form" class="jn-stack" method="post" novalidate>
+        <div class="jn-field jn-field--m">
+          <label class="jn-field__label" for="name">Name</label>
+          <input id="name" name="name" class="jn-field__control" autocomplete="name">
+        </div>
+        <div class="jn-field">
+          <label class="jn-field__label" for="email">Email address</label>
+          <input type="email" id="email" name="email" class="jn-field__control" autocomplete="email" spellcheck="false">
+        </div>
+        <div class="jn-cluster">
+          <button type="submit" class="jn-button jn-button--primary"><span class="jn-button__label">Save profile</span></button>
+        </div>
+        <p id="profile-status" class="jn-message jn-message--info" role="status"></p>
+      </form>
+    </section>
+
+    <section class="jn-stack" aria-labelledby="notifications-title">
+      <h2 id="notifications-title">Notifications</h2>
+      <div class="jn-stack jn-gap-2">
+        <button type="button" role="switch" class="jn-switch" aria-checked="true" data-setting="email-updates">
+          <span class="jn-switch__label">Email me about activity on my account</span>
+          <span class="jn-switch__track" aria-hidden="true"><span class="jn-switch__thumb"></span></span>
+        </button>
+        <button type="button" role="switch" class="jn-switch" aria-checked="false" data-setting="product-news">
+          <span class="jn-switch__label">Email me product news</span>
+          <span class="jn-switch__track" aria-hidden="true"><span class="jn-switch__thumb"></span></span>
+        </button>
+      </div>
+      <p id="notifications-status" class="jn-message jn-message--info" role="status"></p>
+    </section>
+
+    <section class="jn-stack" aria-labelledby="appearance-title">
+      <h2 id="appearance-title">Appearance</h2>
+      <div class="jn-theme-switch">
+        <div class="jn-segmented" role="group" aria-label="Color mode">
+          <button type="button" class="jn-segmented__option" data-value="light" aria-pressed="false">Light</button>
+          <button type="button" class="jn-segmented__option" data-value="dark" aria-pressed="false">Dark</button>
+          <button type="button" class="jn-segmented__option" data-value="system" aria-pressed="true">System</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="jn-stack" aria-labelledby="password-title">
+      <h2 id="password-title">Password</h2>
+      <form id="password-form" class="jn-stack" method="post" novalidate>
+        <div class="jn-field jn-password">
+          <label class="jn-field__label" for="current-password">Current password</label>
+          <div class="jn-field__group">
+            <input type="password" id="current-password" name="current-password" class="jn-field__control jn-password__input" autocomplete="current-password" spellcheck="false" autocapitalize="none">
+            <button type="button" class="jn-field__action jn-password__toggle" aria-controls="current-password" aria-label="Show password"><span>Show</span><span aria-hidden="true">Hide</span></button>
+          </div>
+          <span class="jn-sr" role="status"></span>
+        </div>
+        <div class="jn-field jn-password">
+          <label class="jn-field__label" for="new-password">New password</label>
+          <div class="jn-field__group">
+            <input type="password" id="new-password" name="new-password" class="jn-field__control jn-password__input" autocomplete="new-password" spellcheck="false" autocapitalize="none" aria-describedby="new-password-hint">
+            <button type="button" class="jn-field__action jn-password__toggle" aria-controls="new-password" aria-label="Show password"><span>Show</span><span aria-hidden="true">Hide</span></button>
+          </div>
+          <span class="jn-sr" role="status"></span>
+          <p class="jn-field__hint" id="new-password-hint">At least 12 characters</p>
+        </div>
+        <div class="jn-cluster">
+          <button type="submit" class="jn-button jn-button--secondary"><span class="jn-button__label">Change password</span></button>
+        </div>
+        <p id="password-status" class="jn-message jn-message--info" role="status"></p>
+      </form>
+    </section>
+
+    <section class="jn-stack" aria-labelledby="delete-title">
+      <h2 id="delete-title">Delete account</h2>
+      <p>This permanently deletes your account and its data. It can't be undone.</p>
+      <div class="jn-cluster">
+        <button type="button" id="delete-account" class="jn-button jn-button--danger jn-hold" data-state="idle" data-duration="1500"><span class="jn-hold__fill" aria-hidden="true"></span><span class="jn-button__label"><span class="jn-hold__ask">Confirm: </span>Delete account</span><span class="jn-sr">Press and hold to confirm, or press twice.</span></button>
+      </div>
+      <p id="delete-status" class="jn-message jn-message--info" role="status"></p>
+    </section>
+  </main>
+
+  <!-- A classic script, so the forms never submit natively once the page has loaded.
+       There is no server yet: profile and notifications are kept in this browser only.
+       Replace the marked places with calls to your backend. -->
+  <script>
+    (() => {
+      const byId = id => document.getElementById(id);
+      const title = document.title;
+
+      const load = key => {
+        try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; }
+      };
+      const store = (key, value) => {
+        try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; }
+      };
+
+      function say(id, text, tone = "info") {
+        const message = byId(id);
+        message.className = `jn-message jn-message--${tone}`;
+        message.replaceChildren();
+        if (!text) return;
+        const icon = document.createElement("span");
+        icon.className = `jn-message__icon jn-glyph jn-glyph--${tone === "ok" ? "check" : "alert"}`;
+        icon.setAttribute("aria-hidden", "true");
+        const words = document.createElement("span");
+        words.className = "jn-message__text";
+        words.textContent = text;
+        message.append(...(tone === "info" ? [words] : [icon, words]));
+      }
+
+      function setError(input, text) {
+        const field = input.closest(".jn-field");
+        const id = `${input.id}-error`;
+        byId(id)?.remove();
+        const described = (input.getAttribute("aria-describedby") || "").split(" ").filter(x => x && x !== id);
+        if (text) {
+          const error = document.createElement("p");
+          error.className = "jn-field__error";
+          error.id = id;
+          error.textContent = text;
+          field.append(error);
+          described.push(id);
+          input.setAttribute("aria-invalid", "true");
+        } else {
+          input.removeAttribute("aria-invalid");
+        }
+        if (described.length) input.setAttribute("aria-describedby", described.join(" "));
+        else input.removeAttribute("aria-describedby");
+      }
+
+      // auto.js wires the summary when it appears: it takes focus and its links focus the fields.
+      function showSummary(errors) {
+        byId("errors")?.remove();
+        document.title = errors.length ? `Error: ${title}` : title;
+        if (!errors.length) return;
+        const summary = document.createElement("div");
+        summary.id = "errors";
+        summary.className = "jn-error-summary";
+        summary.tabIndex = -1;
+        summary.setAttribute("role", "group");
+        summary.setAttribute("aria-labelledby", "errors-title");
+        summary.innerHTML = '<div class="jn-error-summary__body" role="alert"><h2 class="jn-error-summary__title" id="errors-title"><span class="jn-error-summary__icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><rect x="7" y="3" width="2" height="6.5" rx="1"></rect><circle cx="8" cy="11.75" r="1.25"></circle></svg></span>There is a problem</h2><ul class="jn-error-summary__list"></ul></div>';
+        for (const [input, text] of errors) {
+          const link = document.createElement("a");
+          link.className = "jn-error-summary__link";
+          link.href = `#${input.id}`;
+          link.textContent = text;
+          const item = document.createElement("li");
+          item.append(link);
+          summary.querySelector("ul").append(item);
+        }
+        byId("main").prepend(summary);
+      }
+
+      function check(rules) {
+        for (const input of document.querySelectorAll("main .jn-field__control")) setError(input, "");
+        const errors = rules.filter(([, , ok]) => !ok).map(([input, text]) => [input, text]);
+        for (const [input, text] of errors) setError(input, text);
+        showSummary(errors);
+        return errors.length === 0;
+      }
+
+      // Profile
+      const profile = load("app-profile");
+      byId("name").value = profile.name || "";
+      byId("email").value = profile.email || "";
+      byId("profile-form").addEventListener("input", () => say("profile-status", ""));
+      byId("profile-form").addEventListener("submit", event => {
+        event.preventDefault();
+        say("profile-status", "");
+        const name = byId("name"), email = byId("email");
+        const valid = check([
+          [name, "Enter your name", name.value.trim() !== ""],
+          [email, "Enter an email address, like name@example.com", email.value.trim() !== "" && email.validity.valid],
+        ]);
+        if (!valid) return;
+        // Backend: send the profile here.
+        const saved = store("app-profile", { name: name.value.trim(), email: email.value.trim() });
+        if (saved) say("profile-status", "Profile saved in this browser", "ok");
+        else say("profile-status", "Your browser blocked saving. Allow site storage, then save again.", "error");
+      });
+
+      // Notifications apply at once
+      const notifications = load("app-notifications");
+      for (const toggle of document.querySelectorAll("[data-setting]")) {
+        const key = toggle.dataset.setting;
+        if (key in notifications) toggle.setAttribute("aria-checked", String(notifications[key]));
+        toggle.addEventListener("joinery:change", event => {
+          // Backend: save the setting here, and flip the switch back if that fails.
+          const next = { ...notifications, [key]: event.detail };
+          if (store("app-notifications", next)) {
+            notifications[key] = event.detail;
+            say("notifications-status", "Saved in this browser", "ok");
+          } else {
+            toggle.setAttribute("aria-checked", String(!event.detail));
+            say("notifications-status", "Your browser blocked saving. Allow site storage, then try again.", "error");
+          }
+        });
+      }
+
+      // Password
+      byId("password-form").addEventListener("submit", event => {
+        event.preventDefault();
+        say("password-status", "");
+        const current = byId("current-password"), next = byId("new-password");
+        const valid = check([
+          [current, "Enter your current password", current.value !== ""],
+          [next, "Enter a new password with at least 12 characters", next.value.length >= 12],
+        ]);
+        if (!valid) return;
+        // Backend: change the password here. Never store it in the browser.
+        say("password-status", "Your password was not changed: this page is not connected to a server yet", "error");
+      });
+
+      // Delete account
+      byId("delete-account").addEventListener("joinery:confirm", () => {
+        // Backend: delete the account here.
+        say("delete-status", "Your account was not deleted: this page is not connected to a server yet", "error");
+      });
+    })();
+  </script>
+</body>
+</html>

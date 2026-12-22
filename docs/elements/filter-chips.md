@@ -14,6 +14,10 @@ Narrowing a collection by tags or categories, several at once, with the choice v
 
 One choice out of a few (SegmentedControl or Select), main actions (Button), status (StatusTag) or decoration (anti-pattern 1).
 
+## Or something else
+
+- [Several answers at once](choose-several.md): compared with Checkbox, ToggleGroup
+
 ## Examples
 
 Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.

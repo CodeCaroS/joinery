@@ -14,6 +14,10 @@ A list, panel or screen with nothing in it yet, or no results for a search or fi
 
 While content is still loading: show progress there instead, never "No items" before the answer is in.
 
+## Or something else
+
+- [Telling people what happened](choose-a-message.md): compared with StatusMessage, Toast, UndoToast, ErrorSummary, TextField
+
 ## Examples
 
 Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.

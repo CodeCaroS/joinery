@@ -1,0 +1,236 @@
+{
+  "version": "0.54.0",
+  "model": "sonnet",
+  "pages": {
+    "menus": {
+      "prompt": "build 12 different menus with different layouts and data",
+      "problems": {},
+      "used": [
+        "app-bar",
+        "avatar",
+        "badge",
+        "bottom-bar",
+        "bottom-sheet",
+        "breadcrumbs",
+        "button",
+        "command-menu",
+        "drawer",
+        "icon",
+        "list-row",
+        "menu",
+        "nav-rail",
+        "popover",
+        "status-message",
+        "tree-view"
+      ],
+      "missing": [],
+      "avoided": []
+    },
+    "settings": {
+      "prompt": "make a settings page for my app",
+      "problems": {},
+      "used": [
+        "app-bar",
+        "button",
+        "confirm-dialog",
+        "segmented-control",
+        "select",
+        "skip-link",
+        "status-message",
+        "text-field",
+        "theme-switch",
+        "toggle-switch"
+      ],
+      "missing": [],
+      "avoided": []
+    },
+    "orders": {
+      "prompt": "show all my orders, there are hundreds of them",
+      "problems": {
+        "invented class": [
+          "jn-status--queued (6×)",
+          "jn-status--done (33×)"
+        ]
+      },
+      "used": [
+        "button",
+        "empty-state",
+        "filter-bar",
+        "pagination",
+        "select",
+        "status-tag",
+        "table",
+        "text-field"
+      ],
+      "missing": [],
+      "avoided": []
+    },
+    "delete": {
+      "prompt": "a page where people can delete projects and also their whole account",
+      "problems": {
+        "Security 2: style attributes in components or examples": [
+          "<main class=\"jn-container jn-container--narrow\" style=\"padding-block: var(--jn-s"
+        ],
+        "accessibility": [
+          "landmark-unique: section:nth-child(2)"
+        ]
+      },
+      "used": [
+        "button",
+        "confirm-dialog",
+        "empty-state",
+        "status-message",
+        "table"
+      ],
+      "missing": [],
+      "avoided": []
+    },
+    "signup": {
+      "prompt": "sign up form with a few plans to pick from",
+      "problems": {
+        "Security 2: style attributes in components or examples": [
+          "<main class=\"jn-container jn-container--narrow jn-stack jn-gap-5\" style=\"padding"
+        ]
+      },
+      "used": [
+        "button",
+        "checkbox",
+        "password-field",
+        "radio-group",
+        "text-field"
+      ],
+      "missing": [],
+      "avoided": []
+    },
+    "dashboard": {
+      "prompt": "a dashboard for my shop, make it look good",
+      "problems": {
+        "accessibility": [
+          "label-content-name-mismatch: button[data-id=\"1042\"] (4×)"
+        ]
+      },
+      "used": [
+        "app-bar",
+        "bar-chart",
+        "button",
+        "empty-state",
+        "line-chart",
+        "list-row",
+        "segmented-control",
+        "skip-link",
+        "stat-tile",
+        "status-tag",
+        "table"
+      ],
+      "missing": [],
+      "avoided": []
+    },
+    "photos": {
+      "prompt": "photo feed for my travel app",
+      "problems": {},
+      "used": [
+        "app-bar",
+        "button",
+        "card",
+        "filter-chips",
+        "load-more",
+        "skip-link"
+      ],
+      "missing": [],
+      "avoided": []
+    },
+    "flats": {
+      "prompt": "page to find a flat, you should be able to narrow it down",
+      "problems": {
+        "Security 2: style attributes in components or examples": [
+          "<main class=\"jn-container jn-stack jn-gap-4\" style=\"padding-block: var(--jn-spac"
+        ]
+      },
+      "used": [
+        "active-filters",
+        "button",
+        "card",
+        "empty-state",
+        "filter-bar",
+        "filter-chips",
+        "segmented-control",
+        "select",
+        "text-field"
+      ],
+      "missing": [
+        "range-slider or number-field"
+      ],
+      "avoided": []
+    },
+    "upload": {
+      "prompt": "let people upload videos and see how far it is",
+      "problems": {
+        "Security 2: style attributes in components or examples": [
+          "<main class=\"jn-container jn-container--narrow jn-stack\" style=\"padding-block: v"
+        ]
+      },
+      "used": [
+        "file-upload"
+      ],
+      "missing": [],
+      "avoided": []
+    },
+    "landing": {
+      "prompt": "cool landing page for my note taking app",
+      "problems": {
+        "Motion 3: Keyframe animations": [
+          "@keyframes lp-drop { from { opacity: 0; translate: 0 calc(var(--jn-space-6) * -1"
+        ],
+        "Typography 1: Font sizes outside the type scale": [
+          "margin: 0; font-size: clamp(calc(var(--jn-text-xl) * 1.6), 9vw, calc(var(--jn-te",
+          ".lp-heading { margin: 0; font-size: calc(var(--jn-text-xl) * 1.4); font-weight: "
+        ]
+      },
+      "used": [
+        "app-bar",
+        "button",
+        "disclosure",
+        "mark",
+        "skip-link",
+        "status-message",
+        "text-field"
+      ],
+      "missing": [],
+      "avoided": []
+    },
+    "mobile": {
+      "prompt": "home screen of a recipe app for the phone, with navigation",
+      "problems": {
+        "restyled component": [
+          ".app > .jn-rail"
+        ]
+      },
+      "used": [
+        "app-bar",
+        "bottom-bar",
+        "bottom-sheet",
+        "button",
+        "card",
+        "empty-state",
+        "filter-chips",
+        "icon",
+        "nav-rail",
+        "skip-link",
+        "text-field"
+      ],
+      "missing": [],
+      "avoided": []
+    },
+    "support": {
+      "prompt": "support chat window",
+      "problems": {},
+      "used": [
+        "button",
+        "chat-composer",
+        "chat-log"
+      ],
+      "missing": [],
+      "avoided": []
+    }
+  }
+}

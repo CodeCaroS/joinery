@@ -6,10 +6,14 @@ Pattern · id `long-lists`
 
 Showing more items than fit: numbered pages, a load-more button or infinite scroll. Each fits a different job.
 
+## Or something else
+
+- [More items than fit](choose-more-items.md): compared with Pagination, LoadMore, FilterBar
+
 ## Rules
 
 - Infinite scroll for flat content that keeps coming and for browsing without a goal, such as feeds. ([nng-infinite-scroll](#source-nng-infinite-scroll))
-- Not for goal-directed tasks where people find or compare items: they lose their position, the end and the comparison. ([nng-infinite-scroll](#source-nng-infinite-scroll))
+- Not for tasks with a goal, where people find or compare items: finding one again on a very long page is slow, and the scrollbar no longer says how much is left. ([nng-infinite-scroll](#source-nng-infinite-scroll))
 - Numbered pages let people jump to a page directly; clicks don't hurt as long as each one is worth it. ([nng-infinite-scroll](#source-nng-infinite-scroll), [winand-no-offset](#source-winand-no-offset))
 - An infinite list is a role=feed with aria-busy while loading, reset to false afterwards. ([apg-feed](#source-apg-feed))
 - Load the next portion before the end is visible when the guess is cheap. ([tanstack-prefetching](#source-tanstack-prefetching), [mdn-intersection-observer](#source-mdn-intersection-observer))

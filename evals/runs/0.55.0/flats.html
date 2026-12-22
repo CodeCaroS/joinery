@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Find a flat</title>
+  <link rel="stylesheet" href="joinery/css/joinery.css">
+  <script type="module" src="joinery/behaviors/auto.js"></script>
+</head>
+<body class="jn-root">
+  <div class="jn-container">
+    <header class="jn-appbar">
+      <a class="jn-skip" href="#main">Skip to content</a>
+      <a class="jn-appbar__home" href="./"><span class="jn-appbar__title">Flat finder</span></a>
+    </header>
+  </div>
+
+  <main id="main" class="jn-container jn-stack jn-gap-4">
+    <h1>Find a flat</h1>
+
+    <section class="jn-filterbar" aria-label="Filters">
+      <div class="jn-filterbar__controls">
+        <div class="jn-field jn-field--m">
+          <label class="jn-field__label" for="q">Street or area</label>
+          <input class="jn-field__control" id="q" type="search" autocomplete="off">
+        </div>
+        <div class="jn-field">
+          <label class="jn-field__label" for="rent">Rent per month</label>
+          <select class="jn-field__control jn-select" id="rent">
+            <option value="">Any rent</option>
+            <option value="800">Up to €800</option>
+            <option value="1000">Up to €1,000</option>
+            <option value="1250">Up to €1,250</option>
+            <option value="1500">Up to €1,500</option>
+            <option value="2000">Up to €2,000</option>
+          </select>
+        </div>
+        <div class="jn-field">
+          <label class="jn-field__label" for="rooms">Rooms</label>
+          <select class="jn-field__control jn-select" id="rooms">
+            <option value="">Any number</option>
+            <option value="2">At least 2</option>
+            <option value="3">At least 3</option>
+            <option value="4">At least 4</option>
+          </select>
+        </div>
+        <div class="jn-field">
+          <label class="jn-field__label" for="sort">Sort by</label>
+          <select class="jn-field__control jn-select" id="sort">
+            <option value="new">Newest first</option>
+            <option value="cheap">Lowest rent first</option>
+            <option value="large">Largest first</option>
+          </select>
+        </div>
+      </div>
+
+      <fieldset class="jn-chips" id="areas">
+        <legend class="jn-chips__label">Area</legend>
+        <ul class="jn-chips__list"></ul>
+      </fieldset>
+      <fieldset class="jn-chips" id="features">
+        <legend class="jn-chips__label">Must have</legend>
+        <ul class="jn-chips__list"></ul>
+      </fieldset>
+
+      <p class="jn-filterbar__result" id="result" role="status"></p>
+    </section>
+
+    <div class="jn-active-filters" id="active" role="group" aria-label="Active filters" data-empty-focus="q" hidden>
+      <ul class="jn-chips__list"></ul>
+      <button type="button" class="jn-button jn-button--quiet jn-button--small jn-active-filters__clear"><span class="jn-button__label">Clear filters</span></button>
+    </div>
+
+    <h2 class="jn-sr">Flats</h2>
+    <ul class="jn-card-grid" id="flats"></ul>
+
+    <div class="jn-empty" id="empty" hidden>
+      <p class="jn-empty__title">No flats match these filters</p>
+      <p class="jn-empty__text">Remove a filter above, or clear them all to see every flat.</p>
+      <div class="jn-empty__actions">
+        <button type="button" class="jn-button" id="empty-clear"><span class="jn-button__label">Clear filters</span></button>
+      </div>
+    </div>
+
+    <noscript><p>This page needs JavaScript to show the flats</p></noscript>
+  </main>
+
+  <script type="module">
+    // Example listings. Replace with real data; "photo" (an image URL) is optional.
+    // "added" is the date the listing went online.
+    const FLATS = [
+      { id: "f1", street: "Linden Street", area: "Old Town", rent: 1180, rooms: 2, size: 58, features: ["balcony", "furnished"], added: "2026-12-21" },
+      { id: "f2", street: "Canal Row", area: "Harbour", rent: 1640, rooms: 3, size: 84, features: ["balcony", "lift", "pets"], added: "2026-12-19" },
+      { id: "f3", street: "Mill Lane", area: "Northside", rent: 760, rooms: 1, size: 34, features: ["pets"], added: "2026-12-18" },
+      { id: "f4", street: "Orchard Road", area: "Parkside", rent: 1390, rooms: 3, size: 79, features: ["balcony", "pets"], added: "2026-12-17" },
+      { id: "f5", street: "Station Square", area: "Old Town", rent: 940, rooms: 2, size: 49, features: ["lift"], added: "2026-12-15" },
+      { id: "f6", street: "Quay Street", area: "Harbour", rent: 1090, rooms: 1, size: 41, features: ["lift", "furnished"], added: "2026-12-12" },
+      { id: "f7", street: "Birch Avenue", area: "Northside", rent: 1220, rooms: 4, size: 96, features: ["balcony", "pets"], added: "2026-12-10" },
+      { id: "f8", street: "Meadow Walk", area: "Parkside", rent: 870, rooms: 2, size: 55, features: ["balcony"], added: "2026-12-08" },
+      { id: "f9", street: "Chapel Court", area: "Old Town", rent: 1890, rooms: 4, size: 112, features: ["balcony", "lift"], added: "2026-12-05" },
+      { id: "f10", street: "Foundry Street", area: "Northside", rent: 990, rooms: 3, size: 68, features: [], added: "2026-12-02" },
+      { id: "f11", street: "Elm Gardens", area: "Parkside", rent: 1480, rooms: 3, size: 88, features: ["lift", "pets", "furnished"], added: "2026-11-28" },
+      { id: "f12", street: "Sailmaker Yard", area: "Harbour", rent: 780, rooms: 1, size: 29, features: ["furnished"], added: "2026-11-25" },
+    ];
+    const AREAS = ["Old Town", "Harbour", "Northside", "Parkside"].map(a => ({ value: a, label: a }));
+    const FEATURES = [
+      { value: "balcony", label: "Balcony" },
+      { value: "lift", label: "Lift" },
+      { value: "pets", label: "Pets allowed" },
+      { value: "furnished", label: "Furnished" },
+    ];
+    const SORTS = {
+      new: (a, b) => b.added.localeCompare(a.added),
+      cheap: (a, b) => a.rent - b.rent,
+      large: (a, b) => b.size - a.size,
+    };
+
+    const $ = id => document.getElementById(id);
+    const euro = n => `€${n.toLocaleString("en-GB")}`;
+    const day = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
+    const el = (tag, className, text) => {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    };
+
+    function buildChips(fieldset, options) {
+      fieldset.querySelector("ul").append(...options.map(o => {
+        const button = el("button", "jn-chip");
+        button.type = "button";
+        button.dataset.value = o.value;
+        button.setAttribute("aria-pressed", "false");
+        button.append(el("span", "jn-chip__label", o.label), el("span", "jn-chip__count"));
+        const li = el("li");
+        li.append(button);
+        return li;
+      }));
+    }
+    buildChips($("areas"), AREAS);
+    buildChips($("features"), FEATURES);
+
+    const chips = id => [...$(id).querySelectorAll(".jn-chip")];
+    const pressed = id => chips(id).filter(b => b.getAttribute("aria-pressed") === "true").map(b => b.dataset.value);
+    const press = (id, values) => chips(id).forEach(b => b.setAttribute("aria-pressed", String(values.includes(b.dataset.value))));
+
+    const read = () => ({
+      q: $("q").value.trim(),
+      rent: $("rent").value,
+      rooms: $("rooms").value,
+      areas: pressed("areas"),
+      features: pressed("features"),
+    });
+
+    // Areas widen the search (any of them), features narrow it (all of them).
+    const matches = (flat, f) =>
+      `${flat.street} ${flat.area}`.toLowerCase().includes(f.q.toLowerCase()) &&
+      (!f.rent || flat.rent <= Number(f.rent)) &&
+      (!f.rooms || flat.rooms >= Number(f.rooms)) &&
+      (!f.areas.length || f.areas.includes(flat.area)) &&
+      f.features.every(x => flat.features.includes(x));
+
+    function card(flat) {
+      const article = el("article", "jn-card");
+      article.setAttribute("aria-labelledby", `${flat.id}-title`);
+      const media = el("div", "jn-card__media");
+      if (flat.photo) {
+        const img = el("img", "jn-card__image");
+        Object.assign(img, { src: flat.photo, alt: "", loading: "lazy" });
+        media.append(img);
+      } else media.append(el("span", "jn-card__empty", "No photo"));
+      const title = el("h3", "jn-card__title", `${flat.street}, ${flat.area}`);
+      title.id = `${flat.id}-title`;
+      const has = FEATURES.filter(x => flat.features.includes(x.value)).map(x => x.label);
+      article.append(
+        media,
+        title,
+        el("div", "", `${euro(flat.rent)} a month`),
+        el("p", "jn-card__meta", `${flat.rooms} ${flat.rooms === 1 ? "room" : "rooms"} · ${flat.size} m²`),
+        el("p", "jn-card__meta", has.length ? has.join(" · ") : "No extras listed"),
+        el("p", "jn-card__meta", `Listed ${day.format(new Date(flat.added))}`),
+      );
+      const li = el("li");
+      li.append(article);
+      return li;
+    }
+
+    function activeItems(f) {
+      const label = id => $(id).selectedOptions[0].textContent;
+      return [
+        ...(f.q ? [{ id: "q", label: `“${f.q}”` }] : []),
+        ...(f.rent ? [{ id: "rent", label: label("rent") }] : []),
+        ...(f.rooms ? [{ id: "rooms", label: `${label("rooms")} rooms` }] : []),
+        ...f.areas.map(a => ({ id: `areas:${a}`, label: a })),
+        ...f.features.map(x => ({ id: `features:${x}`, label: FEATURES.find(o => o.value === x).label })),
+      ];
+    }
+
+    function renderActive(f) {
+      const items = activeItems(f);
+      $("active").hidden = !items.length;
+      $("active").querySelector("ul").replaceChildren(...items.map(item => {
+        const chip = el("span", "jn-chip jn-chip--input");
+        const remove = el("button", "jn-chip__remove");
+        remove.type = "button";
+        remove.dataset.id = item.id;
+        remove.setAttribute("aria-label", `Remove ${item.label}`);
+        const x = el("span", "jn-glyph jn-glyph--close");
+        x.setAttribute("aria-hidden", "true");
+        remove.append(x);
+        chip.append(el("span", "jn-chip__label", item.label), remove);
+        const li = el("li");
+        li.append(chip);
+        return li;
+      }));
+    }
+
+    function render() {
+      const f = read();
+      const found = FLATS.filter(flat => matches(flat, f)).sort(SORTS[$("sort").value]);
+      $("flats").replaceChildren(...found.map(card));
+      $("flats").hidden = !found.length;
+      $("empty").hidden = found.length > 0;
+      $("result").textContent = found.length === FLATS.length ? `${FLATS.length} flats` : `${found.length} of ${FLATS.length} flats`;
+
+      // Each chip counts the flats you would get from it, given the other filters.
+      for (const b of chips("areas")) {
+        b.querySelector(".jn-chip__count").textContent = FLATS.filter(x => matches(x, { ...f, areas: [b.dataset.value] })).length;
+      }
+      for (const b of chips("features")) {
+        b.querySelector(".jn-chip__count").textContent = FLATS.filter(x => matches(x, { ...f, features: [...f.features, b.dataset.value] })).length;
+      }
+      renderActive(f);
+
+      // The address keeps the search, so it survives a reload and can be shared.
+      const params = new URLSearchParams();
+      for (const key of ["q", "rent", "rooms"]) if (f[key]) params.set(key, f[key]);
+      for (const key of ["areas", "features"]) for (const v of f[key]) params.append(key, v);
+      if ($("sort").value !== "new") params.set("sort", $("sort").value);
+      history.replaceState(null, "", params.size ? `?${params}` : location.pathname);
+    }
+
+    function restore() {
+      const params = new URLSearchParams(location.search);
+      $("q").value = params.get("q") ?? "";
+      for (const id of ["rent", "rooms", "sort"]) {
+        const value = params.get(id);
+        if ([...$(id).options].some(o => o.value === value)) $(id).value = value;
+      }
+      press("areas", params.getAll("areas"));
+      press("features", params.getAll("features"));
+    }
+
+    // Sort order is not a filter, so clearing keeps it.
+    function clear() {
+      for (const id of ["q", "rent", "rooms"]) $(id).value = "";
+      press("areas", []);
+      press("features", []);
+      render();
+    }
+
+    $("q").addEventListener("input", render);
+    for (const id of ["rent", "rooms", "sort"]) $(id).addEventListener("change", render);
+    for (const id of ["areas", "features"]) $(id).addEventListener("joinery:change", render);
+
+    $("active").addEventListener("joinery:remove", event => {
+      const [key, value] = event.detail.split(":");
+      if (value) press(key, pressed(key).filter(v => v !== value));
+      else $(key).value = "";
+      render();
+      if ($("active").hidden) $("q").focus();
+    });
+    $("active").addEventListener("joinery:clear", () => { clear(); $("q").focus(); });
+    $("empty-clear").addEventListener("click", () => { clear(); $("q").focus(); });
+
+    restore();
+    render();
+  </script>
+</body>
+</html>

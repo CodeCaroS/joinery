@@ -14,6 +14,10 @@ Lists people search or compare in, where jumping to a page or coming back to one
 
 Feeds whose items change between loads: offsets shift and show doubles; use LoadMore with a cursor.
 
+## Or something else
+
+- [More items than fit](choose-more-items.md): compared with LoadMore, Infinite scroll, FilterBar
+
 ## Examples
 
 Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.

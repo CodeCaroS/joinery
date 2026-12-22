@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.55.0
+
+Which component when, and a check with weak prompts (closes #110).
+
+Breaking, and how to move:
+
+- AppBar keeps `--jn-space-3` from the window's edges by itself. If your page gives it side padding in a wrapper of its own, remove that, or use `.jn-container` as the wrapper: there the bar adds nothing.
+- `main.jn-container` has `--jn-space-5` above and below. Remove your own block padding, or keep it: a class of your own on it, loaded after joinery's CSS, wins.
+
+New:
+
+- Twelve choices compare the elements people mix up, with pictures and one sentence on when to pick which: one answer out of several, a list behind a button, something on top of the page, more items than fit, before something is deleted, and seven more. Every element's page links the choices it is in, and `docs/graph.json` and `DESIGN.md` carry them (kind `choice`).
+- `npm run eval` gives an agent twelve vague prompts and joinery's instructions, and scores the pages it builds. The Playground in the docs shows them. The first run led to the fixes below.
+- Card without `href`: the title is plain text, for an item that has no page of its own.
+
+Fixed, found by these runs:
+
+- Pages started right at the top edge, or right below the bar (see above).
+- The AppBar's name touched the window's edge.
+- In a stacked Table, a StatusTag or a Button in a cell was stretched to the width of the column.
+- The instructions for agents (AGENTS.md, the skill) say that every page needs `class="jn-root"` on the body; two of twelve pages had the browser's serif font.
+- StatusTag's documentation names its three modifier classes; agents invented others.
+
 ## 0.54.0
 
 Quotes, navigation transitions, and what automated tests cannot see (closes #154, #233, #234).
@@ -7,7 +30,7 @@ Quotes, navigation transitions, and what automated tests cannot see (closes #154
 - New class `.jn-quote` for a paragraph that starts with a quotation mark: the mark hangs outside the edge and the first letters line up.
 - Motion has rules for changing views: when to slide with a direction, when to cross-fade or change at once, when an item grows into its page, and when a layer is the better choice; each with its reduced-motion branch.
 - New foundation "What tests cannot see": what stays open after the automated checks, five steps to check a component by hand, and the European Accessibility Act in short. The registry field `tested` records each check, and every interactive component shows it.
-- NVDA in CI reads the pages it was silent on: Tab had left them for the browser's address bar.
+- NVDA in CI reads all 12 pages: it no longer enters a page through a field, where it read nothing after the first line.
 
 ## 0.53.2
 

@@ -12,7 +12,7 @@ export const FRAMEWORKS = {
   vue: { dir: "packages/vue/src/", ext: ".vue" },
   svelte: { dir: "packages/svelte/src/", ext: ".svelte" },
 };
-export const KINDS = { foundations: "foundation", components: "component", patterns: "pattern" };
+export const KINDS = { foundations: "foundation", components: "component", patterns: "pattern", choices: "choice" };
 // Components are grouped by what they are for (#198): the docs site, README and gallery list them under these
 // headings, in this order. check-registry requires one on every component.
 export const COMPONENT_GROUPS = ["Actions", "Forms", "Choosing", "Navigation", "Feedback", "Overlays", "Content and data", "Charts", "Layout"];
@@ -87,10 +87,20 @@ export function loadRegistry() {
       }
     }
   }
+  // A choice (registry/choices) compares elements that people mix up: every option is an edge, so each option's
+  // page leads back to the choice.
+  for (const el of elements) for (const o of el.options ?? []) {
+    edges.push({ from: el.id, to: o.element, type: "compares", note: o.choose, declared: false });
+    edges.push({ from: o.element, to: el.id, type: "compared-in", note: o.choose, declared: false });
+  }
   return { tokens, tokenByName, relationTypes, sources, elements, byId, edges };
 }
 
 export const read_ = read;
+
+/** The choices an element is an option of, each with its other options. */
+export const choicesOf = (el, elements) => elements.filter(c => c.options?.some(o => o.element === el.id))
+  .map(c => ({ choice: c, others: c.options.filter(o => o.element !== el.id) }));
 
 // What a component's status promises (docs index and site).
 export const STATUS_MEANING = {

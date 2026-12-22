@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><!-- head --><title>Photos · Travel app</title><style></style></head>
+<body class="jn-root">
+  <div class="jn-container">
+    <header class="jn-appbar">
+      <a class="jn-skip" href="#main">Skip to content</a>
+      <a class="jn-appbar__home" href="#"><span class="jn-appbar__title">Travel app</span></a>
+    </header>
+  </div>
+
+  <main id="main" class="jn-container jn-stack jn-gap-5">
+    <h1>Photos</h1>
+
+    <div class="jn-stack">
+      <div class="jn-segmented" id="view" role="group" aria-label="Show">
+        <button type="button" class="jn-segmented__option" data-value="all" aria-pressed="true">All</button>
+        <button type="button" class="jn-segmented__option" data-value="saved" aria-pressed="false">Saved</button>
+      </div>
+
+      <div class="jn-chips" id="places" role="group" aria-labelledby="places-label">
+        <span class="jn-chips__label" id="places-label">Places</span>
+        <ul class="jn-chips__list">
+          <li><button type="button" class="jn-chip" aria-pressed="false" data-value="Lisbon"><span class="jn-chip__label">Lisbon</span><span class="jn-chip__count">3</span></button></li>
+          <li><button type="button" class="jn-chip" aria-pressed="false" data-value="Kyoto"><span class="jn-chip__label">Kyoto</span><span class="jn-chip__count">3</span></button></li>
+          <li><button type="button" class="jn-chip" aria-pressed="false" data-value="Iceland"><span class="jn-chip__label">Iceland</span><span class="jn-chip__count">3</span></button></li>
+          <li><button type="button" class="jn-chip" aria-pressed="false" data-value="Patagonia"><span class="jn-chip__label">Patagonia</span><span class="jn-chip__count">3</span></button></li>
+        </ul>
+      </div>
+    </div>
+
+    <ul class="jn-card-grid" id="feed" role="list"><li><article class="jn-card jn-card--square" aria-labelledby="photo-1-title"><div class="jn-card__media"><img class="jn-card__image" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20400%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22skyblue%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2290%22%20cy%3D%2290%22%20r%3D%2236%22%20fill%3D%22gold%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M0%20260L110%20160L250%20270L330%20200L400%20250V400H0Z%22%20fill%3D%22indianred%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M0%20310Q120%20250%20400%20330V400H0Z%22%20fill%3D%22sienna%22%2F%3E%0A%20%20%20%20%20%20%20%20%3C%2Fsvg%3E" alt="" loading="lazy"></div><h2 class="jn-card__title" id="photo-1-title">Trams on the hill</h2><p class="jn-card__meta">Lisbon · Ana · 2 hours ago</p><div class="jn-card__actions"><button class="jn-button jn-button--secondary jn-button--small" type="button"><span class="jn-button__label"><span class="">Save</span><span class="jn-sr">: Trams on the hill</span></span></button></div></article></li><li><article class="jn-card jn-card--square" aria-labelledby="photo-2-title"><div class="jn-card__media"><img class="jn-card__image" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20400%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22mistyrose%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22157%22%20cy%3D%22113%22%20r%3D%2236%22%20fill%3D%22white%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M0%20240L135%20180L250%20270L330%20170L400%20250V400H0Z%22%20fill%3D%22firebrick%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M0%20330Q150%20270%20400%20315V400H0Z%22%20fill%3D%22maroon%22%2F%3E%0A%20%20%20%20%20%20%20%20%3C%2Fsvg%3E" alt="" loading="lazy"></div><h2 class="jn-card__title" id="photo-2-title">Maple path to the temple</h2><p class="jn-card__meta">Kyoto · Ren · 5 hours ago</p><div class="jn-card__actions"><button class="jn-button jn-button--secondary jn-button--small" type="button"><span class="jn-button__label"><span class="">Save</span><span class="jn-sr">: Maple path to the temple</span></span></button></div></article></li><li><article class="jn-card jn-card--square" aria-labelledby="photo-3-title"><div class="jn-card__media"><img class="jn-card__image" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20400%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22lightsteelblue%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22224%22%20cy%3D%22136%22%20r%3D%2236%22%20fill%3D%22white%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M0%20220L160%20200L250%20270L330%20200L400%20250V400H0Z%22%20fill%3D%22slategray%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M0%20310Q180%20290%20400%20300V400H0Z%22%20fill%3D%22black%22%2F%3E%0A%20%20%20%20%20%20%20%20%3C%2Fsvg%3E" alt="" loading="lazy"></div><h2 class="jn-card__title" id="photo-3-title">Black sand beach</h2><p class="jn-card__meta">Iceland · Sigga · Yesterday</p><div class="jn-card__actions"><button class="jn-button jn-button--secondary jn-button--small" type="button"><span class="jn-button__label"><span class="">Save</span><span class="jn-sr">: Black sand beach</span></span></button></div></article></li><li><article class="jn-card jn-card--square" aria-labelledby="photo-4-title"><div class="jn-card__media"><img class="jn-card__image" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20400%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22lightsalmon%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22291%22%20cy%3D%2299%22%20r%3D%2236%22%20fill%3D%22lemonchiffon%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M0%20260L185%20160L250%20270L330%20170L400%20250V400H0Z%22%20fill%3D%22rosybrown%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M0%20330Q210%20250%20400%20285V400H0Z%22%20fill%3D%22darkslategray%22%2F%3E%0A%20%20%20%20%20%20%20%20%3C%2Fsvg%3E" alt="" loading="lazy"></div><h2 class="jn-card__title" id="photo-4-title">First light on the towers</h2><p class="jn-card__meta">Patagonia · Mateo · Yesterday</p><div class="jn-card__actions"><button class="jn-button jn-button--secondary jn-button--small" type="button"><span class="jn-button__label"><span class="">Save</span><span class="jn-sr">: First light on the towers</span></span></button></div></article></li><li><article class="jn-card jn-card--square" aria-labelledby="photo-5-title"><div class="jn-card__media"><img class="jn-card__image" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20400%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22coral%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22128%22%20cy%3D%22122%22%20r%3D%2236%22%20fill%3D%22khaki%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M0%20240L110%20180L250%20270L330%20200L400%20250V400H0Z%22%20fill%3D%22brown%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M0%20310Q240%20270%20400%20330V400H0Z%22%20fill%3D%22saddlebrown%22%2F%3E%0A%20%20%20%20%20%20%20%20%3C%2Fsvg%3E" alt="" loading="lazy"></div><h2 class="jn-card__title" id="photo-5-title">Rooftops at sunset</h2><p class="jn-card__meta">Lisbon · Jo · 2 days ago</p><div class="jn-card__actions"><button class="jn-button jn-button--secondary jn-button--small" type="button"><span class="jn-button__label"><span class="">Save</span><span class="jn-sr">: Rooftops at sunset</span></span></button></div></article></li><li><article class="jn-card jn-card--square" aria-labelledby="photo-6-title"><div class="jn-card__media"><img class="jn-card__image" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20400%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22honeydew%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22195%22%20cy%3D%22145%22%20r%3D%2236%22%20fill%3D%22white%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M0%20220L135%20200L250%20270L330%20170L400%20250V400H0Z%22%20fill%3D%22olivedrab%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M0%20330Q120%20290%20400%20315V400H0Z%22%20fill%3D%22darkgreen%22%2F%3E%0A%20%20%20%20%20%20%20%20%3C%2Fsvg%3E" alt="" loading="lazy"></div><h2 class="jn-card__title" id="photo-6-title">Bamboo grove</h2><p class="jn-card__meta">Kyoto · Mika · 2 days ago</p><div class="jn-card__actions"><button class="jn-button jn-button--secondary jn-button--small" type="button"><span class="jn-button__label"><span class="">Save</span><span class="jn-sr">: Bamboo grove</span></span></button></div></article></li></ul>
+
+    <div class="jn-empty" id="empty" hidden="">
+      <p class="jn-empty__title" id="empty-title"></p>
+      <p class="jn-empty__text" id="empty-text"></p>
+    </div>
+
+    <div class="jn-more" id="more">
+      <p class="jn-more__status" role="status">Showing 6 of 12</p>
+      <button type="button" class="jn-button jn-button--secondary"><span class="jn-button__label">Show 6 more</span></button>
+    </div>
+  </main>
+
+  
+
+
+</body></html>

@@ -14,6 +14,10 @@ Adding one or more files to a job: videos to a queue, attachments to a form.
 
 A single small file inside a long form, where a plain file field next to the other fields is clearer.
 
+## Or something else
+
+- [While people wait](choose-while-waiting.md): compared with ProgressLine, Skeleton, ActivityIndicator, Don't wait
+
 ## Examples
 
 Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.

@@ -14,6 +14,10 @@ Naming an icon-only button, or showing the shortcut of a toolbar action.
 
 Anything the user needs to finish the task: touch screens have no hover. Long text, links or buttons inside: use a Disclosure or a Dialog.
 
+## Or something else
+
+- [Something on top of the page](choose-a-layer.md): compared with Popover, Dialog, ConfirmDialog, BottomSheet, Drawer
+
 ## Examples
 
 Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.

@@ -31,3 +31,15 @@ Read from start to end with Guidepup's virtual screen reader, in React, Vue, Sve
 1. end of paragraph
 1. end of article, Five shortcuts for faster Git
 1. end of document
+
+## Without a page of its own
+
+1. document
+1. article, Black sand beach
+1. Loading
+1. heading, Black sand beach, level 3
+1. paragraph
+1. Iceland, yesterday
+1. end of paragraph
+1. end of article, Black sand beach
+1. end of document

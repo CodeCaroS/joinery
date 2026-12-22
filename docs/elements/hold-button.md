@@ -14,6 +14,10 @@ Destructive actions that cannot be undone and happen rarely: delete all, reset, 
 
 Anything that can be undone: do it at once and offer Undo. Frequent actions: holding every time is slow.
 
+## Or something else
+
+- [Before something is deleted](choose-before-deleting.md): compared with UndoToast, ConfirmDialog
+
 ## Examples
 
 Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.

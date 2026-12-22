@@ -1,0 +1,28 @@
+{
+  "id": "choose-several",
+  "kind": "choice",
+  "name": "Several answers at once",
+  "summary": "People pick any number of options, including none.",
+  "options": [
+    {
+      "element": "checkbox",
+      "choose": "Options in a form that is sent later, one Checkbox per option under a shared legend."
+    },
+    {
+      "element": "filter-chips",
+      "choose": "Options that narrow a list on the same page at once, each with its count."
+    },
+    {
+      "element": "toggle-group",
+      "choose": "Two to five on/off options that belong to a tool, such as bold and italic."
+    }
+  ],
+  "rules": [
+    {
+      "text": "When only one option can be true at a time, it is one answer out of several: use radios, a SegmentedControl or a Select.",
+      "sources": [
+        "nng-checkboxes"
+      ]
+    }
+  ]
+}

@@ -71,7 +71,7 @@
       ]
     },
     {
-      "text": "Place components with the layout primitives instead of ad-hoc flex or grid CSS: .jn-stack for a vertical rhythm, .jn-cluster for a wrapping row (buttons, chips), .jn-grid for as many columns as fit (each at least 16rem, .jn-grid--s 10rem, .jn-grid--l 22rem), .jn-container for a centered page width of 72rem (.jn-container--narrow 42rem) with side padding. Gaps come from the space scale: .jn-gap-1 to .jn-gap-6. Smaller steps inside a group than between groups.",
+      "text": "Place components with the layout primitives instead of ad-hoc flex or grid CSS: .jn-stack for a vertical rhythm, .jn-cluster for a wrapping row (buttons, chips), .jn-grid for as many columns as fit (each at least 16rem, .jn-grid--s 10rem, .jn-grid--l 22rem), .jn-container for a centered page width of 72rem (.jn-container--narrow 42rem) with side padding; on <main> it also keeps --jn-space-5 above and below, so a page needs no padding of its own. Gaps come from the space scale: .jn-gap-1 to .jn-gap-6. Smaller steps inside a group than between groups.",
       "sources": [
         "every-layout",
         "lead-spacing"
@@ -134,6 +134,10 @@
     {
       "name": "grid-min",
       "description": "Minimum column width of .jn-grid; set by .jn-grid--s and .jn-grid--l."
+    },
+    {
+      "name": "bar-edge",
+      "description": "The AppBar's distance from the sides: --jn-space-3, and 0 inside .jn-container, which has its own."
     }
   ]
 }

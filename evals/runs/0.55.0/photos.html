@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Photos · Travel app</title>
+  <link rel="stylesheet" href="joinery/css/joinery.css">
+  <script type="module" src="joinery/behaviors/auto.js"></script>
+</head>
+<body class="jn-root">
+  <div class="jn-container">
+    <header class="jn-appbar">
+      <a class="jn-skip" href="#main">Skip to content</a>
+      <a class="jn-appbar__home" href="./"><span class="jn-appbar__title">Travel app</span></a>
+    </header>
+  </div>
+
+  <main id="main" class="jn-container jn-stack jn-gap-5">
+    <h1>Photos</h1>
+
+    <div class="jn-stack">
+      <div class="jn-segmented" id="view" role="group" aria-label="Show">
+        <button type="button" class="jn-segmented__option" data-value="all" aria-pressed="true">All</button>
+        <button type="button" class="jn-segmented__option" data-value="saved" aria-pressed="false">Saved</button>
+      </div>
+
+      <div class="jn-chips" id="places" role="group" aria-labelledby="places-label">
+        <span class="jn-chips__label" id="places-label">Places</span>
+        <ul class="jn-chips__list">
+          <li><button type="button" class="jn-chip" aria-pressed="false" data-value="Lisbon"><span class="jn-chip__label">Lisbon</span><span class="jn-chip__count">3</span></button></li>
+          <li><button type="button" class="jn-chip" aria-pressed="false" data-value="Kyoto"><span class="jn-chip__label">Kyoto</span><span class="jn-chip__count">3</span></button></li>
+          <li><button type="button" class="jn-chip" aria-pressed="false" data-value="Iceland"><span class="jn-chip__label">Iceland</span><span class="jn-chip__count">3</span></button></li>
+          <li><button type="button" class="jn-chip" aria-pressed="false" data-value="Patagonia"><span class="jn-chip__label">Patagonia</span><span class="jn-chip__count">3</span></button></li>
+        </ul>
+      </div>
+    </div>
+
+    <ul class="jn-card-grid" id="feed" role="list"></ul>
+
+    <div class="jn-empty" id="empty" hidden>
+      <p class="jn-empty__title" id="empty-title"></p>
+      <p class="jn-empty__text" id="empty-text"></p>
+    </div>
+
+    <div class="jn-more" id="more">
+      <p class="jn-more__status" role="status"></p>
+      <button type="button" class="jn-button jn-button--secondary"><span class="jn-button__label"></span></button>
+    </div>
+  </main>
+
+  <script>
+    // Sample data. Replace with your API; set each photo's src to the real picture.
+    const photos = [
+      ["Trams on the hill", "Lisbon", "Ana", "2 hours ago", "skyblue", "gold", "indianred", "sienna"],
+      ["Maple path to the temple", "Kyoto", "Ren", "5 hours ago", "mistyrose", "white", "firebrick", "maroon"],
+      ["Black sand beach", "Iceland", "Sigga", "Yesterday", "lightsteelblue", "white", "slategray", "black"],
+      ["First light on the towers", "Patagonia", "Mateo", "Yesterday", "lightsalmon", "lemonchiffon", "rosybrown", "darkslategray"],
+      ["Rooftops at sunset", "Lisbon", "Jo", "2 days ago", "coral", "khaki", "brown", "saddlebrown"],
+      ["Bamboo grove", "Kyoto", "Mika", "2 days ago", "honeydew", "white", "olivedrab", "darkgreen"],
+      ["Waterfall after rain", "Iceland", "Ari", "3 days ago", "powderblue", "white", "seagreen", "darkslategray"],
+      ["Glacier lake", "Patagonia", "Lucia", "4 days ago", "lightblue", "white", "steelblue", "teal"],
+      ["Tiled stairway", "Lisbon", "Rui", "5 days ago", "aliceblue", "orange", "royalblue", "midnightblue"],
+      ["Lanterns in Gion", "Kyoto", "Yui", "6 days ago", "slateblue", "orange", "darkslateblue", "black"],
+      ["Northern lights", "Iceland", "Jon", "Last week", "midnightblue", "palegreen", "darkslategray", "black"],
+      ["Guanacos by the road", "Patagonia", "Sol", "Last week", "wheat", "white", "peru", "sienna"]
+    ].map(([title, place, author, when, sky, sun, far, near], i) => ({
+      id: `photo-${i + 1}`, title, place, author, when, saved: false,
+      // Placeholder artwork drawn in place of a photo.
+      src: "data:image/svg+xml," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+          <rect width="400" height="400" fill="${sky}"/>
+          <circle cx="${90 + (i * 67) % 230}" cy="${90 + (i * 23) % 60}" r="36" fill="${sun}"/>
+          <path d="M0 ${260 - (i % 3) * 20}L${110 + (i % 4) * 25} ${160 + (i % 3) * 20}L250 270L330 ${200 - (i % 2) * 30}L400 250V400H0Z" fill="${far}"/>
+          <path d="M0 ${310 + (i % 2) * 20}Q${120 + (i % 5) * 30} ${250 + (i % 3) * 20} 400 ${330 - (i % 4) * 15}V400H0Z" fill="${near}"/>
+        </svg>`)
+    }));
+
+    const STEP = 6;
+    const feed = document.getElementById("feed");
+    const empty = document.getElementById("empty");
+    const more = document.getElementById("more");
+    const status = more.querySelector('[role="status"]');
+    const button = more.querySelector("button");
+    let view = "all", places = [], limit = STEP;
+
+    function element(tag, className, text) {
+      const el = document.createElement(tag);
+      el.className = className;
+      if (text) el.textContent = text;
+      return el;
+    }
+
+    function card(photo) {
+      const item = document.createElement("li");
+      const article = element("article", "jn-card jn-card--square");
+      article.setAttribute("aria-labelledby", `${photo.id}-title`);
+
+      const media = element("div", "jn-card__media");
+      const image = element("img", "jn-card__image");
+      image.src = photo.src;
+      image.alt = "";
+      image.loading = "lazy";
+      media.append(image);
+
+      const title = element("h2", "jn-card__title", photo.title);
+      title.id = `${photo.id}-title`;
+
+      const actions = element("div", "jn-card__actions");
+      const save = element("button", "jn-button jn-button--secondary jn-button--small");
+      save.type = "button";
+      const label = element("span", "jn-button__label");
+      const word = element("span", "", photo.saved ? "Remove from saved" : "Save");
+      label.append(word, element("span", "jn-sr", `: ${photo.title}`));
+      save.append(label);
+      save.addEventListener("click", () => {
+        photo.saved = !photo.saved;
+        word.textContent = photo.saved ? "Remove from saved" : "Save";
+      });
+      actions.append(save);
+
+      article.append(media, title, element("p", "jn-card__meta", `${photo.place} · ${photo.author} · ${photo.when}`), actions);
+      item.append(article);
+      return item;
+    }
+
+    const matches = () => photos.filter(p =>
+      (view === "all" || p.saved) && (!places.length || places.includes(p.place)));
+
+    // reset rebuilds the list; otherwise only the next batch is added, so focus stays put.
+    function render(reset) {
+      const found = matches();
+      if (reset) { feed.replaceChildren(); limit = STEP; }
+      const shown = Math.min(limit, found.length);
+      feed.append(...found.slice(feed.children.length, shown).map(card));
+
+      empty.hidden = found.length > 0;
+      if (!found.length) {
+        const none = !photos.some(p => p.saved);
+        document.getElementById("empty-title").textContent = none ? "No saved photos yet" : "No saved photos in these places";
+        document.getElementById("empty-text").textContent = none
+          ? "Choose All and save a photo, and it shows up here"
+          : "Clear a place to see more of your saved photos";
+      }
+
+      more.hidden = !found.length;
+      status.textContent = shown < found.length ? `Showing ${shown} of ${found.length}` : `All ${found.length} shown`;
+      if (shown < found.length) {
+        button.querySelector("span").textContent = `Show ${Math.min(STEP, found.length - shown)} more`;
+        if (!button.isConnected) more.append(button);
+      } else {
+        button.remove();
+      }
+    }
+
+    document.getElementById("view").addEventListener("joinery:change", event => { view = event.detail; render(true); });
+    document.getElementById("places").addEventListener("joinery:change", event => { places = event.detail; render(true); });
+    more.addEventListener("joinery:more", () => { limit += STEP; render(false); });
+    render(true);
+  </script>
+</body>
+</html>

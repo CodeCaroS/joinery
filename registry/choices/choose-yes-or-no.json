@@ -1,0 +1,32 @@
+{
+  "id": "choose-yes-or-no",
+  "kind": "choice",
+  "name": "Yes or no",
+  "summary": "One thing is on or off. What decides is when it takes effect.",
+  "options": [
+    {
+      "element": "toggle-switch",
+      "choose": "It takes effect at once, without Save: notifications, autoplay."
+    },
+    {
+      "element": "checkbox",
+      "choose": "It is sent with a form, or it is consent. Unchecked is a clear answer."
+    },
+    {
+      "element": "radio-group",
+      "choose": "It is a question that needs an answer, and leaving it empty must not count as no."
+    }
+  ],
+  "rules": [
+    {
+      "text": "A switch that only works after Save is a checkbox.",
+      "sources": [
+        "nng-toggle"
+      ]
+    },
+    {
+      "text": "Two options that are not opposites, such as list and grid, are not yes or no: name both in a SegmentedControl, or in a RadioGroup when they are sent with a form.",
+      "sources": []
+    }
+  ]
+}

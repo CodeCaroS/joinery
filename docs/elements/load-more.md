@@ -14,6 +14,10 @@ Lists people read on, where they decide when more comes; with cursor pagination 
 
 When people need to jump to a page or compare across pages: use Pagination.
 
+## Or something else
+
+- [More items than fit](choose-more-items.md): compared with Pagination, Infinite scroll, FilterBar
+
 ## Examples
 
 Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.

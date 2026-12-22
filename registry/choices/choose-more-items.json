@@ -1,0 +1,39 @@
+{
+  "id": "choose-more-items",
+  "kind": "choice",
+  "name": "More items than fit",
+  "summary": "A list is longer than the screen. What decides is whether people look for something or browse.",
+  "options": [
+    {
+      "element": "pagination",
+      "choose": "People search, compare or come back to a place in the list. Pages have a number and an address."
+    },
+    {
+      "element": "load-more",
+      "choose": "People read on, and decide themselves when more comes."
+    },
+    {
+      "element": "long-lists",
+      "label": "Infinite scroll",
+      "choose": "People browse a flat feed without a goal, and nothing important stands below the list."
+    },
+    {
+      "element": "filter-bar",
+      "choose": "The list is long because it is not narrowed yet: offer a filter before a way through hundreds of items."
+    }
+  ],
+  "rules": [
+    {
+      "text": "Infinite scroll does not fit tasks with a goal: finding an item again on a very long page is slow, and the scrollbar no longer says how much is left.",
+      "sources": [
+        "nng-infinite-scroll"
+      ]
+    },
+    {
+      "text": "With infinite scroll the footer is out of reach. Use LoadMore when the page has one that matters.",
+      "sources": [
+        "nng-footers"
+      ]
+    }
+  ]
+}

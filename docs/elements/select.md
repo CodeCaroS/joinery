@@ -14,6 +14,11 @@ One choice out of a few known options: sort order, a single filter, a language.
 
 Two or three options that should stay visible (SegmentedControl), many options people search in (a TextField with suggestions), or several choices at once (Checkbox list, filter chips).
 
+## Or something else
+
+- [A list behind a button](choose-behind-a-button.md): compared with Menu, Combobox, CommandMenu, Popover
+- [One answer out of several](choose-one-of-several.md): compared with RadioGroup, SegmentedControl, Combobox, Tabs
+
 ## Examples
 
 Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.

@@ -14,6 +14,10 @@ Approximate values where quick setting matters more than the exact number: a pri
 
 Exact values (use number fields, or offer them next to the slider), or a handful of fixed choices (use SegmentedControl or FilterChips).
 
+## Or something else
+
+- [A number](choose-a-number.md): compared with NumberField, TextField, SegmentedControl
+
 ## Examples
 
 Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.

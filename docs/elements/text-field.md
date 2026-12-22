@@ -14,6 +14,11 @@ Any free text entry.
 
 Choosing from known values (segmented control, select, radios).
 
+## Or something else
+
+- [Telling people what happened](choose-a-message.md): compared with StatusMessage, Toast, UndoToast, ErrorSummary, EmptyState
+- [A number](choose-a-number.md): compared with NumberField, RangeSlider, SegmentedControl
+
 ## Examples
 
 Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.

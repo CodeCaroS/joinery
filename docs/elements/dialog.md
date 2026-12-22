@@ -14,6 +14,10 @@ When the user must read or decide something before going on.
 
 Confirming a rare destructive action (use Hold button), or showing a message that needs no answer (show it inline).
 
+## Or something else
+
+- [Something on top of the page](choose-a-layer.md): compared with Popover, ConfirmDialog, BottomSheet, Drawer, Tooltip
+
 ## Examples
 
 Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.

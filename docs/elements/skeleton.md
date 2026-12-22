@@ -14,6 +14,10 @@ First load of a whole page or list with a known structure, expected to take abou
 
 Under a second (show nothing), longer than ten seconds or with known progress (ProgressLine with a value), uploads and downloads (FileUpload), and reloads: keep the old content and show the line instead.
 
+## Or something else
+
+- [While people wait](choose-while-waiting.md): compared with ProgressLine, ActivityIndicator, FileUpload, Don't wait
+
 ## Examples
 
 Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.

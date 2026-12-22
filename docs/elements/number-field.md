@@ -14,6 +14,10 @@ Amounts people count up or down: quantity, guests, servings, a weight or a durat
 
 Numbers that are really codes (card number, postcode, one-time code): use a TextField with inputmode=numeric. A rough value on a scale: RangeSlider.
 
+## Or something else
+
+- [A number](choose-a-number.md): compared with RangeSlider, TextField, SegmentedControl
+
 ## Examples
 
 Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.

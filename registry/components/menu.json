@@ -168,7 +168,7 @@
       ]
     },
     {
-      "text": "A context menu is hidden: every action in it must also be reachable another way.",
+      "text": "A context menu is hidden, and hidden actions are found less often: every action in it is also reachable another way, and the ones people need often are visible.",
       "sources": [
         "nng-contextual-menus"
       ]

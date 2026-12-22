@@ -14,6 +14,10 @@ Rare or first-time flows with a fixed order where later steps depend on earlier 
 
 Tasks people repeat often (offer one form or a shortcut), sections that can be filled in any order (use Disclosure), or a position in a hierarchy (use Breadcrumbs).
 
+## Or something else
+
+- [A long page in parts](choose-parts-of-a-page.md): compared with Tabs, Accordion, Disclosure, SplitPanels
+
 ## Examples
 
 Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.

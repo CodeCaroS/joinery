@@ -1,0 +1,49 @@
+{
+  "id": "choose-behind-a-button",
+  "kind": "choice",
+  "name": "A list behind a button",
+  "summary": "A button opens something small. These look alike and do different jobs, so choose by what happens when someone picks an entry.",
+  "options": [
+    {
+      "element": "menu",
+      "choose": "It runs an action on one thing: rename, duplicate, delete. The same list on a right click is a context menu."
+    },
+    {
+      "element": "select",
+      "choose": "It sets a value, and the value stays shown on the control."
+    },
+    {
+      "element": "combobox",
+      "choose": "It sets a value, and people type to find it."
+    },
+    {
+      "element": "command-menu",
+      "choose": "It runs any command of the app, and people search for it. Opens with a shortcut."
+    },
+    {
+      "element": "popover",
+      "choose": "Not a list of actions or values: a few controls, a hint or a small form."
+    }
+  ],
+  "rules": [
+    {
+      "text": "Don't show a value in a Menu or an action in a Select: screen readers announce a menu as actions and a select as a value.",
+      "sources": [
+        "apg-menu",
+        "mdn-select"
+      ]
+    },
+    {
+      "text": "One or two actions that fit on the screen are Buttons, not a Menu: actions behind a button are found less often.",
+      "sources": [
+        "nng-contextual-menus"
+      ]
+    },
+    {
+      "text": "Actions people need often stay outside the menu, and whatever a right click opens is also reachable in a visible way.",
+      "sources": [
+        "nng-contextual-menus"
+      ]
+    }
+  ]
+}
