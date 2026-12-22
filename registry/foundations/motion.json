@@ -112,7 +112,7 @@
       ]
     },
     {
-      "text": "Side by side: Tabs and SegmentedControl change their content at once, since people switch often and wait for every animation. Where a change would go unnoticed, changeView(update) without a direction cross-fades, which is what browsers do by default. Reduced motion: at once.",
+      "text": "Side by side: Tabs and SegmentedControl change their content at once, since people switch often and wait for every animation. Where a change would go unnoticed, changeView(update) without a direction cross-fades for a quarter of a second, the default of browsers, which joinery keeps. Reduced motion: at once.",
       "sources": [
         "chrome-view-transitions-same",
         "apple-hig-motion"

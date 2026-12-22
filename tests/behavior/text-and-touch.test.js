@@ -170,12 +170,15 @@ describe("Base and typography", () => {
   });
 });
 
-test("a quotation mark that opens a .jn-quote hangs outside the edge, so the first letters line up", () => {
-  show(`<blockquote style="margin:0;padding-inline:1rem"><p class="jn-quote">“${"The first letters of these lines stand below each other. ".repeat(4)}”</p></blockquote>`);
-  const p = document.querySelector(".jn-quote"), text = p.firstChild, range = document.createRange();
+test.each([["left to right", "ltr", 16], ["right to left", "rtl", 16], ["large", "ltr", 30]])("a quotation mark that opens a .jn-quote hangs outside the edge, %s", (name, dir, size) => {
+  show(`<blockquote dir="${dir}" style="margin:0;padding-inline:1rem;font-size:${size}px"><p class="jn-quote" style="font-size:inherit">“${"The first letters of these lines stand below each other. ".repeat(4)}<span style="display:inline-block">tag</span></p></blockquote>`);
+  const p = document.querySelector(".jn-quote"), text = p.firstChild, range = document.createRange(), tag = p.querySelector("span");
+  if (dir === "rtl") text.data = text.data.replace(/^“.*$/s, "“" + "שלום עולם וכל מה שיש בו ".repeat(12));
   range.setStart(text, 1); range.setEnd(text, 2); // the first letter after the mark
-  const letter = range.getBoundingClientRect().left, edge = p.getBoundingClientRect().left;
+  const side = dir === "rtl" ? "right" : "left";
+  const letter = range.getBoundingClientRect()[side], edge = p.getBoundingClientRect()[side];
   // -0.4em stands for marks of 0.33 to 0.52em, depending on the font: within 0.15em of the edge.
-  expect(Math.abs(letter - edge)).toBeLessThan(0.15 * parseFloat(getComputedStyle(p).fontSize));
+  expect(Math.abs(letter - edge)).toBeLessThan(0.15 * size);
   expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(document.documentElement.clientWidth);
+  expect(getComputedStyle(tag).textIndent).toBe("0px"); // a tag inside keeps its own text in place
 });

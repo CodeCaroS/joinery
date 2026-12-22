@@ -1,11 +1,12 @@
 // Fails when the documentation and the code disagree. Run with `npm run check`.
 import { loadRegistry, FRAMEWORKS, exists, tokensUsedIn, CSS_DIR, read_, STATE_MEANING, STATUS_MEANING, INTERACTION_STATES, isInteractive, COMPONENT_GROUPS } from "./registry-lib.mjs";
 import { splitTop } from "./api-lib.mjs";
-import { KINDS, violations, copyPatterns, vagueLabels } from "./check-lib.mjs";
+import { KINDS, violations, copyPatterns, vagueLabels, testedProblems } from "./check-lib.mjs";
 import { readdirSync } from "node:fs";
 import { parseFeature } from "./gherkin-lib.mjs";
 
 const { tokens, tokenByName, relationTypes, sources, elements, byId } = loadRegistry();
+const { version } = JSON.parse(read_("package.json"));
 const errors = [], warnings = [];
 const err = (el, msg) => errors.push(`${el?._file ?? "registry"}: ${msg}`);
 
@@ -40,6 +41,9 @@ for (const el of elements) {
   for (const c of el._css) if (!c.exists) err(el, `CSS file ${CSS_DIR}${c.file} does not exist`);
   for (const t of el._tokens) if (!tokenByName.has(t)) err(el, `uses unknown token --jn-${t}`);
 
+  // Manual checks (#80): when, with which screen reader and browser, and what came out of it.
+  if (el.tested !== undefined) for (const problem of testedProblems(el, version)) err(el, problem);
+
   if (el.kind === "component") {
     for (const key of ["whenToUse", "whenNotToUse", "anatomy", "props", "a11y", "examples"]) {
       if (!el[key] || (Array.isArray(el[key]) && !el[key].length)) err(el, `component needs ${key}`);
@@ -49,11 +53,6 @@ for (const el of elements) {
     if (!STATUS_MEANING[el.status]) err(el, `status must be one of ${Object.keys(STATUS_MEANING).join(", ")}`);
     // Where other attributes go (React ...rest, Vue $attrs, Svelte ...rest, Jinja keyword arguments); tests/parity.test.js checks it.
     if (!el.anatomy?.some(p => p.part === el.attributes)) err(el, `attributes must name the anatomy part that receives other attributes, got "${el.attributes}"`);
-    // Manual checks (#80): when, with which screen reader and browser, and what came out of it.
-    for (const t of el.tested ?? []) {
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(t.at ?? "") || !/^\d+\.\d+\.\d+$/.test(t.version ?? "") || !t.with || !t.browser || !["pass", "problem"].includes(t.result)) err(el, 'tested entries are { at: "2026-12-22", version: "0.54.0", with: "NVDA 2026.1", browser: "Firefox 150", result: "pass" or "problem", note? }');
-      if (t.result === "problem" && !/#\d+/.test(t.note ?? "")) err(el, "a tested entry with a problem names its issue in the note (#123)");
-    }
     if (!STATE_MEANING[el.state]) err(el, `state must be one of ${Object.keys(STATE_MEANING).join(", ")}`);
     if (["controlled", "both"].includes(el.state) && !el.events?.length && !el.model) err(el, `a ${el.state} component needs an event or a model`);
     // Python: one Jinja template per component, named by id, defining a macro named like the component.

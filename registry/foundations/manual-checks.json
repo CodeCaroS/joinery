@@ -13,10 +13,8 @@
       ]
     },
     {
-      "text": "What the tests here do see: axe on every example in every theme, keyboard and focus scenarios, forced colors, reflow, text at 200 %, the words the virtual screen reader says, and NVDA and VoiceOver on twelve key examples.",
-      "sources": [
-        "axe-core-rules"
-      ]
+      "text": "What the tests here do see: axe on every example in every theme, keyboard and focus scenarios, forced colors, reflow, text at 200 %, the words the virtual screen reader says, and NVDA and VoiceOver on twelve key examples (reported, not blocking).",
+      "sources": []
     },
     {
       "text": "What they cannot see: whether a name is a good name; whether the order of what is said makes sense; whether an announcement comes at a useful moment, twice, or while the reader is still speaking; whether people find out how a control works; touch gestures with VoiceOver on iOS and TalkBack on Android; and other pairs of screen reader and browser than the two in CI.",
@@ -33,13 +31,14 @@
       "sources": []
     },
     {
-      "text": "Write the result down with the issue form \"Screen reader check\". It goes into the registry field tested (date, version, screen reader, browser, result), which every interactive component shows under Accessibility. A problem names its issue. A component with the status preview becomes stable after its first check without one.",
+      "text": "Write the result down with the issue form \"Screen reader check\". It goes into the registry field tested (date, version, screen reader, browser, result), which every interactive component shows under Accessibility. A problem names its issue. A component with the status preview becomes stable after a keyboard run and a screen reader check that found no problem. Components that were stable before 0.54.0 keep that status and still wait for their check; their page says so.",
       "sources": []
     },
     {
-      "text": "In the EU this can be a legal duty for the product, not for the library: the European Accessibility Act applies as of 28 June 2025 to services such as e-commerce, consumer banking and e-books. Micro-enterprises (fewer than 10 employees and a turnover below 2 million euros) that provide services are exempt. Using joinery alone does not make a product conform, and this is no legal advice.",
+      "text": "In the EU this can be a legal duty for the product, not for the library: the European Accessibility Act applies as of 28 June 2025 to services such as e-commerce, consumer banking and e-books. Micro-enterprises that provide services are exempt: fewer than 10 people, and a yearly turnover or a balance sheet total of at most 2 million euros. Using joinery alone does not make a product conform, and this is no legal advice.",
       "sources": [
-        "eu-council-accessibility"
+        "eu-council-accessibility",
+        "eu-directive-2019-882"
       ]
     }
   ]

@@ -33,6 +33,7 @@
 }
 
 /* A paragraph that starts with a quotation mark: the mark hangs outside the edge and the letters line up.
-   Safari hangs it itself; elsewhere the first line moves by about the width of a double quotation mark. */
+   Safari hangs it itself; elsewhere the first line moves by about the width of a double quotation mark. What
+   sits in the paragraph (a tag, a button) doesn't inherit the indent. */
 .jn-quote { hanging-punctuation: first; }
-@supports not (hanging-punctuation: first) { .jn-quote { text-indent: -.4em; } }
+@supports not (hanging-punctuation: first) { .jn-quote { text-indent: -.4em; } .jn-quote > * { text-indent: 0; } }

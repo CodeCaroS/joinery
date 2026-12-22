@@ -7,6 +7,10 @@ body:
     attributes: { label: Component, placeholder: Combobox }
     validations: { required: true }
   - type: input
+    id: version
+    attributes: { label: joinery version, description: It stands at the bottom of every page of the docs site., placeholder: 0.54.0 }
+    validations: { required: true }
+  - type: input
     id: with
     attributes: { label: Screen reader and version, placeholder: VoiceOver on iOS 26.5 }
     validations: { required: true }

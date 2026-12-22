@@ -77,7 +77,7 @@ for (const el of elements) {
     if (el.interaction) L.push("## Interaction states", "", "| State | Look |", "|---|---|", ...Object.entries(el.interaction).map(([k, v]) => `| ${k} | ${v.replace(/\|/g, "\\|")} |`), "");
     L.push("## Accessibility", "", ...el.a11y.map(a => `- ${a}`), "");
     if (exists(`docs/screen-reader/${el.id}.md`)) L.push(`What a screen reader announces for each example: [screen-reader/${el.id}.md](../screen-reader/${el.id}.md).`, "");
-    if (isInteractive(el)) L.push("### Checked by hand", "", ...(el.tested?.length ? testedLines(el).map(t => `- ${t}`) : [NOT_TESTED.replace("What tests cannot see", "[What tests cannot see](manual-checks.md)")]), "");
+    if (isInteractive(el) || el.tested?.length) L.push("### Checked by hand", "", ...(el.tested?.length ? testedLines(el).map(t => `- ${t.replace(/\s+/g, " ").replace(/</g, "&lt;")}`) : [NOT_TESTED.replace("What tests cannot see", "[What tests cannot see](manual-checks.md)")]), "");
   }
 
   if (el.checks?.length) {

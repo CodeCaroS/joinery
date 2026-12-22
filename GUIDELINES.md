@@ -27,7 +27,7 @@ The one rule above all others: **the four integrations are implementations of on
 | Must | **Contrast.** Text 4.5:1, component edges, states and focus rings 3:1, in every theme and scheme, and in forced colors. | CI: `contrast.test.js`, `forced-colors.test.js` |
 | Must | **Errors in words.** An error says what is wrong and what to do, next to the field or item, and never by color alone. | Review; rule `wcag-use-of-color` in the registry |
 
-Automated accessibility tests find only part of the problems. A new interactive component also gets one manual keyboard run and one screen reader run before it is marked `stable` (#80).
+Automated accessibility tests find only part of the problems. A new interactive component also gets one manual keyboard run and one screen reader run before it is marked `stable` (#80); the results go into its registry field `tested`. Components marked `stable` before 0.54.0 still wait for that check, and their pages say so.
 
 ## 2. Architecture and API rules
 
