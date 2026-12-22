@@ -29,3 +29,10 @@ Feature: Accordion
     When I click the summary "Connect"
     Then the disclosure "Connect" is open
     And the disclosure "Install" is closed
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the Accordion with:
+      """
+      {"props": {"items": [{"summary": "Which files can I add?", "content": "Videos and photos.", "iconStart": "info"}]}}
+      """
+    Then the summary "Which files can I add?" shows an icon before its label

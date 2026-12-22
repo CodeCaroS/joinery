@@ -948,7 +948,7 @@
           ]
         },
         {
-          "text": "A heavier 2px stroke (--jn-icon-stroke-bold) marks the current item, and goes with bold text in <strong>, <th> and primary buttons.",
+          "text": "A heavier 2px stroke (--jn-icon-stroke-bold) marks the current item, and goes with bold text in <strong>, <th>, disclosure summaries and every button but the quiet one.",
           "sources": []
         },
         {
@@ -992,6 +992,14 @@
         {
           "text": "A round dot or badge placed beside a square part gets the same allowance instead of the same width.",
           "sources": []
+        },
+        {
+          "text": "An icon can go before and after the label of the button of every component that has one main button (Button, CopyButton, HoldButton, Menu, Popover, ConfirmDialog, LoadMore, ChatComposer, Pagination) and of every navigation item, through iconStart and iconEnd. Before it stands for what the item is or does, after it for where it leads or that it opens something. One is enough in most cases, beside a short label. Icons are not mirrored right to left: an app that runs in both directions passes the opposite arrow there.",
+          "sources": []
+        },
+        {
+          "text": "The marks components draw themselves are characters in --jn-glyph-* properties. An app replaces them for the whole page or for one container, for example with an icon font (css/icon-sets/font-awesome.css). ErrorSummary's mark, ActivityIndicator's glyphs and the native checkbox and radio marks are drawings of the component and stay.",
+          "sources": []
         }
       ],
       "relations": [
@@ -1001,11 +1009,114 @@
           "note": "Rail icons: size and stroke, bold on the current item."
         }
       ],
+      "glyphs": [
+        {
+          "name": "close",
+          "default": "✕",
+          "use": "Closes a Dialog, Drawer or BottomSheet; removes an active filter."
+        },
+        {
+          "name": "clear",
+          "default": "×",
+          "use": "Empties a search field; removes a chosen Combobox option."
+        },
+        {
+          "name": "check",
+          "default": "✓",
+          "use": "A chosen chip or option, a finished step, a success message."
+        },
+        {
+          "name": "alert",
+          "default": "!",
+          "use": "An error message."
+        },
+        {
+          "name": "minus",
+          "default": "−",
+          "use": "NumberField, one step down."
+        },
+        {
+          "name": "plus",
+          "default": "+",
+          "use": "NumberField, one step up."
+        },
+        {
+          "name": "separator",
+          "default": "/",
+          "use": "Between two levels of Breadcrumbs."
+        },
+        {
+          "name": "star",
+          "default": "★",
+          "use": "A filled star in Rating."
+        },
+        {
+          "name": "star-empty",
+          "default": "☆",
+          "use": "An empty star in Rating; its weight is --jn-glyph-star-empty-weight."
+        },
+        {
+          "name": "sort",
+          "default": "↕︎",
+          "use": "A column that can be sorted."
+        },
+        {
+          "name": "sort-up",
+          "default": "↑",
+          "use": "Sorted ascending."
+        },
+        {
+          "name": "sort-down",
+          "default": "↓",
+          "use": "Sorted descending."
+        },
+        {
+          "name": "chevron",
+          "default": "",
+          "use": "Opens a Disclosure, Accordion or TreeView item. Empty draws it with two borders; with a character that points right, also set --jn-glyph-chevron-line: 0, --jn-glyph-chevron-turn: 0deg and --jn-glyph-chevron-mirror: -1 (mirrors it right to left)."
+        }
+      ],
+      "glyphSettings": [
+        {
+          "name": "font",
+          "use": "The font family of all glyphs; the text's own by default."
+        },
+        {
+          "name": "weight",
+          "use": "Their font weight; the text's own by default."
+        },
+        {
+          "name": "star-empty-weight",
+          "use": "See above."
+        },
+        {
+          "name": "separator-weight",
+          "use": "The weight of the breadcrumb slash; the glyphs' weight by default."
+        },
+        {
+          "name": "sort-size",
+          "use": "The room for the sort arrows in a Table header, 1ch by default."
+        },
+        {
+          "name": "chevron-line",
+          "use": "See above."
+        },
+        {
+          "name": "chevron-turn",
+          "use": "See above."
+        },
+        {
+          "name": "chevron-mirror",
+          "use": "See above."
+        }
+      ],
       "file": "registry/foundations/icons.json",
       "tokens": [
-        "icon-size",
         "icon-stroke",
-        "icon-stroke-bold"
+        "icon-size",
+        "icon-stroke-bold",
+        "space-2",
+        "space-1"
       ]
     },
     {
@@ -2095,6 +2206,7 @@
       "whenToUse": "A long page where people need only a few of many sections: FAQs, product details, settings groups, long content on phones.",
       "whenNotToUse": "Content most people read nearly all of, two or three short sections (show them), or steps in order (Stepper).",
       "css": [
+        "icons.css",
         "components/disclosure.css",
         "components/accordion.css"
       ],
@@ -2114,14 +2226,18 @@
         {
           "part": "jn-disclosure__body",
           "role": "The panel's content."
+        },
+        {
+          "part": "jn-icon-slot",
+          "role": "<span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end)."
         }
       ],
       "attributes": "jn-accordion",
       "props": [
         {
           "name": "items",
-          "type": "{ summary, content?, open? }[]",
-          "description": "The panels in order; content is the panel's text, open starts it open."
+          "type": "{ summary, content?, open?, iconStart?, iconEnd? }[]",
+          "description": "The panels in order; content is the panel's text, open starts it open. iconStart and iconEnd are icons before and after the label: a name, or your own element."
         },
         {
           "name": "name",
@@ -2237,12 +2353,41 @@
           },
           "viewport": "phone",
           "html": "<div class=\"jn-accordion\"><details class=\"jn-disclosure\" name=\"setup-steps\" open=\"\"><summary class=\"jn-disclosure__summary\">1. Install</summary><div class=\"jn-disclosure__body\">Download the installer and run it.</div></details><details class=\"jn-disclosure\" name=\"setup-steps\"><summary class=\"jn-disclosure__summary\">2. Connect</summary><div class=\"jn-disclosure__body\">Sign in and choose the folder to watch.</div></details><details class=\"jn-disclosure\" name=\"setup-steps\"><summary class=\"jn-disclosure__summary\">3. Sort</summary><div class=\"jn-disclosure__body\">Pick the first files to sort.</div></details></div>"
+        },
+        {
+          "name": "With icons",
+          "shows": "Questions with an icon before each one.",
+          "props": {
+            "items": [
+              {
+                "summary": "Which files can I add?",
+                "content": "Videos, photos and screenshots up to 2 GB each.",
+                "open": true,
+                "iconStart": "info"
+              },
+              {
+                "summary": "Does it work without internet?",
+                "content": "Yes, once the models are downloaded everything runs on your computer.",
+                "iconStart": "upload"
+              },
+              {
+                "summary": "Where are my notes kept?",
+                "content": "In a folder you choose, as plain Markdown files.",
+                "iconStart": "settings"
+              }
+            ]
+          },
+          "html": "<div class=\"jn-accordion\"><details class=\"jn-disclosure\" open=\"\"><summary class=\"jn-disclosure__summary\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0Z\"></path><path d=\"M12 17V11\"></path><path d=\"M12 8H12.0001\"></path></svg></span>Which files can I add?</summary><div class=\"jn-disclosure__body\">Videos, photos and screenshots up to 2 GB each.</div></details><details class=\"jn-disclosure\"><summary class=\"jn-disclosure__summary\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M17 9.00195C19.175 9.01406 20.3529 9.11051 21.1213 9.8789C22 10.7576 22 12.1718 22 15.0002V16.0002C22 18.8286 22 20.2429 21.1213 21.1215C20.2426 22.0002 18.8284 22.0002 16 22.0002H16H8C5.17157 22.0002 3.75736 22.0002 2.87868 21.1215C2 20.2429 2 18.8286 2 16.0002V15.0002C2 12.1718 2 10.7576 2.87868 9.87889C3.64706 9.11051 4.82497 9.01406 7 9.00195\"></path><path d=\"M12 15L12 2M9 5.5L12 2L15 5.5\"></path></svg></span>Does it work without internet?</summary><div class=\"jn-disclosure__body\">Yes, once the models are downloaded everything runs on your computer.</div></details><details class=\"jn-disclosure\"><summary class=\"jn-disclosure__summary\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z\"></path><path d=\"M12.0005 2C12.9324 2 13.3983 2 13.7658 2.15224C14.2559 2.35523 14.6452 2.74458 14.8482 3.23463C14.9409 3.45833 14.9772 3.71848 14.9914 4.09794C15.0122 4.65566 15.2982 5.17191 15.7816 5.45096C16.2649 5.73002 16.855 5.71959 17.3484 5.4588C17.6841 5.28136 17.9276 5.18269 18.1676 5.15109C18.6935 5.08185 19.2254 5.22436 19.6462 5.54727C19.9618 5.78945 20.1948 6.19297 20.6607 7C21.1267 7.80703 21.3596 8.21055 21.4116 8.60497C21.4808 9.13087 21.3383 9.66273 21.0154 10.0835C20.868 10.2757 20.6608 10.4371 20.3392 10.6392C19.8667 10.9361 19.5626 11.4418 19.5626 11.9999C19.5626 12.558 19.8666 13.0639 20.3392 13.3608C20.6607 13.5628 20.8679 13.7243 21.0153 13.9164C21.3382 14.3372 21.4807 14.8691 21.4115 15.395C21.3595 15.7894 21.1266 16.1929 20.6606 16.9999C20.1947 17.807 19.9617 18.2105 19.6461 18.4527C19.2253 18.7756 18.6934 18.9181 18.1675 18.8488C17.9275 18.8172 17.6841 18.7186 17.3484 18.5412C16.8549 18.2804 16.2648 18.2699 15.7815 18.549C15.2982 18.8281 15.0122 19.3443 14.9914 19.902C14.9772 20.2815 14.9409 20.5417 14.8482 20.7654C14.6452 21.2554 14.2559 21.6448 13.7658 21.8478C13.3983 22 12.9324 22 12.0005 22C11.0686 22 10.6027 22 10.2351 21.8478C9.74505 21.6448 9.35571 21.2554 9.15272 20.7654C9.06006 20.5417 9.0238 20.2815 9.0096 19.9021C8.98874 19.3443 8.70273 18.8281 8.21939 18.549C7.73605 18.27 7.14596 18.2804 6.65253 18.5412C6.31681 18.7186 6.07338 18.8173 5.83333 18.8489C5.30743 18.9181 4.77557 18.7756 4.35475 18.4527C4.03913 18.2106 3.80616 17.807 3.34022 17C2.87428 16.193 2.64131 15.7894 2.58938 15.395C2.52015 14.8691 2.66266 14.3373 2.98557 13.9165C3.13297 13.7244 3.34013 13.5629 3.66167 13.3608C4.13424 13.0639 4.43832 12.5581 4.43835 12C4.43838 11.4419 4.13429 10.936 3.66167 10.639C3.34019 10.437 3.13305 10.2756 2.98566 10.0835C2.66276 9.66266 2.52025 9.1308 2.58948 8.60491C2.64141 8.21048 2.87438 7.80697 3.34032 6.99993C3.80626 6.1929 4.03923 5.78938 4.35485 5.5472C4.77567 5.22429 5.30753 5.08178 5.83342 5.15102C6.07349 5.18262 6.31693 5.2813 6.65268 5.45876C7.14608 5.71954 7.73612 5.72996 8.21943 5.45093C8.70274 5.17189 8.98875 4.65568 9.0096 4.09799C9.02379 3.7185 9.06005 3.45834 9.15272 3.23463C9.35571 2.74458 9.74505 2.35523 10.2351 2.15224C10.6027 2 11.0686 2 12.0005 2Z\"></path></svg></span>Where are my notes kept?</summary><div class=\"jn-disclosure__body\">In a folder you choose, as plain Markdown files.</div></details></div>"
         }
       ],
       "file": "registry/components/accordion.json",
       "tokens": [
-        "color-line",
+        "icon-stroke",
+        "icon-size",
+        "icon-stroke-bold",
         "space-2",
+        "space-1",
+        "color-line",
         "size-target",
         "weight-bold",
         "size-border",
@@ -2264,6 +2409,7 @@
       "whenToUse": "Above a filtered list, when filters come from several controls or from the URL and people need to see and undo them.",
       "whenNotToUse": "A single filter that is visible in its own control already.",
       "css": [
+        "icons.css",
         "components/button.css",
         "components/filter-chips.css",
         "components/active-filters.css"
@@ -2377,12 +2523,16 @@
               }
             ]
           },
-          "html": "<div class=\"jn-active-filters\" role=\"group\" aria-labelledby=\"active-label\"><span class=\"jn-chips__label\" id=\"active-label\">Active filters</span><ul class=\"jn-chips__list\"><li><span class=\"jn-chip jn-chip--input\"><span class=\"jn-chip__label\">CSS</span><button type=\"button\" class=\"jn-chip__remove\" aria-label=\"Remove CSS\" data-id=\"css\"><span aria-hidden=\"true\">✕</span></button></span></li><li><span class=\"jn-chip jn-chip--input\"><span class=\"jn-chip__label\">Not read</span><button type=\"button\" class=\"jn-chip__remove\" aria-label=\"Remove Not read\" data-id=\"unread\"><span aria-hidden=\"true\">✕</span></button></span></li></ul><button type=\"button\" class=\"jn-button jn-button--quiet jn-button--small jn-active-filters__clear\"><span class=\"jn-button__label\">Clear filters</span></button></div>"
+          "html": "<div class=\"jn-active-filters\" role=\"group\" aria-labelledby=\"active-label\"><span class=\"jn-chips__label\" id=\"active-label\">Active filters</span><ul class=\"jn-chips__list\"><li><span class=\"jn-chip jn-chip--input\"><span class=\"jn-chip__label\">CSS</span><button type=\"button\" class=\"jn-chip__remove\" aria-label=\"Remove CSS\" data-id=\"css\"><span class=\"jn-glyph jn-glyph--close\" aria-hidden=\"true\"></span></button></span></li><li><span class=\"jn-chip jn-chip--input\"><span class=\"jn-chip__label\">Not read</span><button type=\"button\" class=\"jn-chip__remove\" aria-label=\"Remove Not read\" data-id=\"unread\"><span class=\"jn-glyph jn-glyph--close\" aria-hidden=\"true\"></span></button></span></li></ul><button type=\"button\" class=\"jn-button jn-button--quiet jn-button--small jn-active-filters__clear\"><span class=\"jn-button__label\">Clear filters</span></button></div>"
         }
       ],
       "file": "registry/components/active-filters.json",
       "tokens": [
+        "icon-stroke",
+        "icon-size",
+        "icon-stroke-bold",
         "space-2",
+        "space-1",
         "size-target",
         "space-3",
         "weight-bold",
@@ -2397,7 +2547,6 @@
         "color-error",
         "size-mark",
         "size-target-min",
-        "space-1",
         "text-s",
         "opacity-disabled",
         "size-line",
@@ -2553,6 +2702,7 @@
       "whenToUse": "At the top of every page of a site or web app with a few top-level destinations.",
       "whenNotToUse": "For more than about seven destinations (use a NavRail or a Drawer) or for actions on the current page (put those in the page).",
       "css": [
+        "icons.css",
         "components/app-bar.css"
       ],
       "anatomy": [
@@ -2587,6 +2737,10 @@
         {
           "part": "jn-appbar__end",
           "role": "The caller's tools (children / default slot), at the end of the line."
+        },
+        {
+          "part": "jn-icon-slot",
+          "role": "<span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end)."
         }
       ],
       "attributes": "jn-appbar",
@@ -2609,9 +2763,9 @@
         },
         {
           "name": "items",
-          "type": "{ href, label, current? }[]",
+          "type": "{ href, label, current?, iconStart?, iconEnd? }[]",
           "default": "[]",
-          "description": "Main destinations; current marks the page you are on."
+          "description": "Main destinations; current marks the page you are on. iconStart and iconEnd are icons before and after the label: a name, or your own element."
         },
         {
           "name": "navLabel",
@@ -2736,11 +2890,41 @@
             "skipTo": null
           },
           "html": "<header class=\"jn-appbar\"><a class=\"jn-appbar__home\" href=\"/\"><span class=\"jn-appbar__title\">joinery</span></a></header>"
+        },
+        {
+          "name": "With icons",
+          "shows": "Main navigation with an icon before each label.",
+          "props": {
+            "title": "unsaid",
+            "items": [
+              {
+                "href": "/",
+                "label": "Queue",
+                "current": true,
+                "iconStart": "home"
+              },
+              {
+                "href": "/library",
+                "label": "Library",
+                "iconStart": "search"
+              },
+              {
+                "href": "/settings",
+                "label": "Settings",
+                "iconStart": "settings"
+              }
+            ]
+          },
+          "html": "<header class=\"jn-appbar\"><a class=\"jn-skip\" href=\"#main\">Skip to content</a><a class=\"jn-appbar__home\" href=\"/\"><span class=\"jn-appbar__title\">unsaid</span></a><nav class=\"jn-appbar__nav\" aria-label=\"Main\"><ul class=\"jn-appbar__list\"><li><a class=\"jn-appbar__item\" href=\"/\" aria-current=\"page\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M7.88403 3.86687L5.88403 5.10813C3.98695 6.28551 3.0384 6.87421 2.5192 7.82274C2 8.77128 2 9.91549 2 12.2039V13.725C2 17.6258 2 19.5763 3.17157 20.7881C4.34315 22 6.22876 22 10 22H14C17.7712 22 19.6569 22 20.8284 20.7881C22 19.5763 22 17.6258 22 13.725V12.2039C22 9.91549 22 8.77128 21.4808 7.82274C20.9616 6.87421 20.0131 6.28551 18.116 5.10812L16.116 3.86687C14.1106 2.62229 13.1079 2 12 2C10.8921 2 9.88939 2.62229 7.88403 3.86687Z\"></path><path d=\"M12 15L12 18\"></path></svg></span>Queue</a></li><li><a class=\"jn-appbar__item\" href=\"/library\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M2 11.5a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0Z\"></path><path d=\"M18.2168 18.2178L21.9994 22.0004\"></path></svg></span>Library</a></li><li><a class=\"jn-appbar__item\" href=\"/settings\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z\"></path><path d=\"M12.0005 2C12.9324 2 13.3983 2 13.7658 2.15224C14.2559 2.35523 14.6452 2.74458 14.8482 3.23463C14.9409 3.45833 14.9772 3.71848 14.9914 4.09794C15.0122 4.65566 15.2982 5.17191 15.7816 5.45096C16.2649 5.73002 16.855 5.71959 17.3484 5.4588C17.6841 5.28136 17.9276 5.18269 18.1676 5.15109C18.6935 5.08185 19.2254 5.22436 19.6462 5.54727C19.9618 5.78945 20.1948 6.19297 20.6607 7C21.1267 7.80703 21.3596 8.21055 21.4116 8.60497C21.4808 9.13087 21.3383 9.66273 21.0154 10.0835C20.868 10.2757 20.6608 10.4371 20.3392 10.6392C19.8667 10.9361 19.5626 11.4418 19.5626 11.9999C19.5626 12.558 19.8666 13.0639 20.3392 13.3608C20.6607 13.5628 20.8679 13.7243 21.0153 13.9164C21.3382 14.3372 21.4807 14.8691 21.4115 15.395C21.3595 15.7894 21.1266 16.1929 20.6606 16.9999C20.1947 17.807 19.9617 18.2105 19.6461 18.4527C19.2253 18.7756 18.6934 18.9181 18.1675 18.8488C17.9275 18.8172 17.6841 18.7186 17.3484 18.5412C16.8549 18.2804 16.2648 18.2699 15.7815 18.549C15.2982 18.8281 15.0122 19.3443 14.9914 19.902C14.9772 20.2815 14.9409 20.5417 14.8482 20.7654C14.6452 21.2554 14.2559 21.6448 13.7658 21.8478C13.3983 22 12.9324 22 12.0005 22C11.0686 22 10.6027 22 10.2351 21.8478C9.74505 21.6448 9.35571 21.2554 9.15272 20.7654C9.06006 20.5417 9.0238 20.2815 9.0096 19.9021C8.98874 19.3443 8.70273 18.8281 8.21939 18.549C7.73605 18.27 7.14596 18.2804 6.65253 18.5412C6.31681 18.7186 6.07338 18.8173 5.83333 18.8489C5.30743 18.9181 4.77557 18.7756 4.35475 18.4527C4.03913 18.2106 3.80616 17.807 3.34022 17C2.87428 16.193 2.64131 15.7894 2.58938 15.395C2.52015 14.8691 2.66266 14.3373 2.98557 13.9165C3.13297 13.7244 3.34013 13.5629 3.66167 13.3608C4.13424 13.0639 4.43832 12.5581 4.43835 12C4.43838 11.4419 4.13429 10.936 3.66167 10.639C3.34019 10.437 3.13305 10.2756 2.98566 10.0835C2.66276 9.66266 2.52025 9.1308 2.58948 8.60491C2.64141 8.21048 2.87438 7.80697 3.34032 6.99993C3.80626 6.1929 4.03923 5.78938 4.35485 5.5472C4.77567 5.22429 5.30753 5.08178 5.83342 5.15102C6.07349 5.18262 6.31693 5.2813 6.65268 5.45876C7.14608 5.71954 7.73612 5.72996 8.21943 5.45093C8.70274 5.17189 8.98875 4.65568 9.0096 4.09799C9.02379 3.7185 9.06005 3.45834 9.15272 3.23463C9.35571 2.74458 9.74505 2.35523 10.2351 2.15224C10.6027 2 11.0686 2 12.0005 2Z\"></path></svg></span>Settings</a></li></ul></nav></header>"
         }
       ],
       "file": "registry/components/app-bar.json",
       "tokens": [
+        "icon-stroke",
+        "icon-size",
+        "icon-stroke-bold",
         "space-2",
+        "space-1",
         "space-5",
         "space-3",
         "color-line",
@@ -2748,7 +2932,6 @@
         "text-l",
         "weight-heavy",
         "leading-tight",
-        "space-1",
         "color-quiet",
         "radius-m",
         "color-ink",
@@ -2872,6 +3055,7 @@
       "whenToUse": "Free text where many people type the same few things: a city, a search term used before, a tag that already exists. The suggestions save typing; nothing forces a choice from the list.",
       "whenNotToUse": "A value that must come from a list (Combobox, or Select for a few options); addresses, names and e-mail, where the browser's own autocomplete attribute on a TextField fills them better; a search that shows results as a page (a TextField of type search).",
       "css": [
+        "icons.css",
         "components/text-field.css",
         "components/combobox.css",
         "components/autocomplete.css"
@@ -3088,10 +3272,13 @@
       ],
       "file": "registry/components/autocomplete.json",
       "tokens": [
+        "icon-stroke",
+        "icon-size",
+        "icon-stroke-bold",
+        "space-2",
         "space-1",
         "weight-bold",
         "size-target",
-        "space-2",
         "space-3",
         "text-m",
         "color-quiet",
@@ -3701,6 +3888,7 @@
       "whenToUse": "Phones and other compact windows (under 600px) with three to five main sections.",
       "whenNotToUse": "Medium and expanded windows: NavRail. More than five destinations: keep the five most used and link the rest from a page, not a hamburger.",
       "css": [
+        "icons.css",
         "components/bottom-bar.css"
       ],
       "anatomy": [
@@ -3727,6 +3915,10 @@
         {
           "part": "jn-compact-only",
           "role": "Put it on the <nav> to show the bar only under 600px; from there on it also gives back the room it keeps at the bottom."
+        },
+        {
+          "part": "jn-icon-slot",
+          "role": "<span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end)."
         }
       ],
       "attributes": "jn-bar",
@@ -3738,8 +3930,8 @@
         },
         {
           "name": "items",
-          "type": "{ href, label, icon?, current? }[]",
-          "description": "Three to five destinations."
+          "type": "{ href, label, icon?, current?, iconStart?, iconEnd? }[]",
+          "description": "Three to five destinations. iconStart and iconEnd are icons before and after the label: a name, or your own element. icon sits above the label."
         }
       ],
       "states": [
@@ -3832,6 +4024,38 @@
             ]
           },
           "html": "<nav class=\"jn-bar\" aria-label=\"Main\"><ul class=\"jn-bar__list\"><li><a class=\"jn-bar__item\" href=\"/\" aria-current=\"page\"><span class=\"jn-bar__label\">Queue</span></a></li><li><a class=\"jn-bar__item\" href=\"/found\"><span class=\"jn-bar__label\">Found</span></a></li><li><a class=\"jn-bar__item\" href=\"/search\"><span class=\"jn-bar__label\">Search</span></a></li><li><a class=\"jn-bar__item\" href=\"/settings\"><span class=\"jn-bar__label\">Settings</span></a></li></ul></nav>"
+        },
+        {
+          "name": "With icons",
+          "shows": "Four destinations, each with an icon above its label; the label stays, because few icons are understood without one.",
+          "viewport": "phone",
+          "props": {
+            "label": "Main",
+            "items": [
+              {
+                "href": "/",
+                "label": "Queue",
+                "current": true,
+                "icon": "home"
+              },
+              {
+                "href": "/found",
+                "label": "Found",
+                "icon": "star"
+              },
+              {
+                "href": "/search",
+                "label": "Search",
+                "icon": "search"
+              },
+              {
+                "href": "/settings",
+                "label": "Settings",
+                "icon": "settings"
+              }
+            ]
+          },
+          "html": "<nav class=\"jn-bar\" aria-label=\"Main\"><ul class=\"jn-bar__list\"><li><a class=\"jn-bar__item\" href=\"/\" aria-current=\"page\"><span class=\"jn-bar__icon\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M7.88403 3.86687L5.88403 5.10813C3.98695 6.28551 3.0384 6.87421 2.5192 7.82274C2 8.77128 2 9.91549 2 12.2039V13.725C2 17.6258 2 19.5763 3.17157 20.7881C4.34315 22 6.22876 22 10 22H14C17.7712 22 19.6569 22 20.8284 20.7881C22 19.5763 22 17.6258 22 13.725V12.2039C22 9.91549 22 8.77128 21.4808 7.82274C20.9616 6.87421 20.0131 6.28551 18.116 5.10812L16.116 3.86687C14.1106 2.62229 13.1079 2 12 2C10.8921 2 9.88939 2.62229 7.88403 3.86687Z\"></path><path d=\"M12 15L12 18\"></path></svg></span><span class=\"jn-bar__label\">Queue</span></a></li><li><a class=\"jn-bar__item\" href=\"/found\"><span class=\"jn-bar__icon\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M6.67589 7.62805L6.03954 7.77203C3.57986 8.32856 2.35002 8.60682 2.05742 9.54773C1.76482 10.4886 2.60325 11.4691 4.2801 13.4299L4.71392 13.9372C5.19043 14.4944 5.42868 14.773 5.53586 15.1177C5.64305 15.4624 5.60703 15.8341 5.53498 16.5776L5.4694 17.2544C5.21588 19.8706 5.08912 21.1787 5.85515 21.7602C6.62118 22.3417 7.77268 21.8115 10.0757 20.7512L10.6715 20.4768C11.3259 20.1755 11.6531 20.0248 12 20.0248C12.3469 20.0248 12.6741 20.1755 13.3285 20.4768L13.9243 20.7512C16.2273 21.8115 17.3788 22.3417 18.1449 21.7602C18.9109 21.1787 18.7841 19.8706 18.5306 17.2544L18.465 16.5776C18.393 15.8341 18.357 15.4624 18.4641 15.1177C18.5713 14.773 18.8096 14.4944 19.2861 13.9372L19.7199 13.4299C21.3968 11.4691 22.2352 10.4886 21.9426 9.54773C21.65 8.60682 20.4201 8.32856 17.9605 7.77203L17.3241 7.62805C16.6251 7.4699 16.2757 7.39083 15.9951 7.17781C15.7144 6.96479 15.5345 6.64193 15.1745 5.99623L14.8468 5.40837C13.5802 3.13612 12.9469 2 12 2C11.0531 2 10.4198 3.13613 9.15316 5.40838L8.82547 5.99623C8.46553 6.64194 8.28555 6.96479 8.00494 7.17781C7.72433 7.39083 7.37485 7.4699 6.67589 7.62805Z\"></path></svg></span><span class=\"jn-bar__label\">Found</span></a></li><li><a class=\"jn-bar__item\" href=\"/search\"><span class=\"jn-bar__icon\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M2 11.5a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0Z\"></path><path d=\"M18.2168 18.2178L21.9994 22.0004\"></path></svg></span><span class=\"jn-bar__label\">Search</span></a></li><li><a class=\"jn-bar__item\" href=\"/settings\"><span class=\"jn-bar__icon\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z\"></path><path d=\"M12.0005 2C12.9324 2 13.3983 2 13.7658 2.15224C14.2559 2.35523 14.6452 2.74458 14.8482 3.23463C14.9409 3.45833 14.9772 3.71848 14.9914 4.09794C15.0122 4.65566 15.2982 5.17191 15.7816 5.45096C16.2649 5.73002 16.855 5.71959 17.3484 5.4588C17.6841 5.28136 17.9276 5.18269 18.1676 5.15109C18.6935 5.08185 19.2254 5.22436 19.6462 5.54727C19.9618 5.78945 20.1948 6.19297 20.6607 7C21.1267 7.80703 21.3596 8.21055 21.4116 8.60497C21.4808 9.13087 21.3383 9.66273 21.0154 10.0835C20.868 10.2757 20.6608 10.4371 20.3392 10.6392C19.8667 10.9361 19.5626 11.4418 19.5626 11.9999C19.5626 12.558 19.8666 13.0639 20.3392 13.3608C20.6607 13.5628 20.8679 13.7243 21.0153 13.9164C21.3382 14.3372 21.4807 14.8691 21.4115 15.395C21.3595 15.7894 21.1266 16.1929 20.6606 16.9999C20.1947 17.807 19.9617 18.2105 19.6461 18.4527C19.2253 18.7756 18.6934 18.9181 18.1675 18.8488C17.9275 18.8172 17.6841 18.7186 17.3484 18.5412C16.8549 18.2804 16.2648 18.2699 15.7815 18.549C15.2982 18.8281 15.0122 19.3443 14.9914 19.902C14.9772 20.2815 14.9409 20.5417 14.8482 20.7654C14.6452 21.2554 14.2559 21.6448 13.7658 21.8478C13.3983 22 12.9324 22 12.0005 22C11.0686 22 10.6027 22 10.2351 21.8478C9.74505 21.6448 9.35571 21.2554 9.15272 20.7654C9.06006 20.5417 9.0238 20.2815 9.0096 19.9021C8.98874 19.3443 8.70273 18.8281 8.21939 18.549C7.73605 18.27 7.14596 18.2804 6.65253 18.5412C6.31681 18.7186 6.07338 18.8173 5.83333 18.8489C5.30743 18.9181 4.77557 18.7756 4.35475 18.4527C4.03913 18.2106 3.80616 17.807 3.34022 17C2.87428 16.193 2.64131 15.7894 2.58938 15.395C2.52015 14.8691 2.66266 14.3373 2.98557 13.9165C3.13297 13.7244 3.34013 13.5629 3.66167 13.3608C4.13424 13.0639 4.43832 12.5581 4.43835 12C4.43838 11.4419 4.13429 10.936 3.66167 10.639C3.34019 10.437 3.13305 10.2756 2.98566 10.0835C2.66276 9.66266 2.52025 9.1308 2.58948 8.60491C2.64141 8.21048 2.87438 7.80697 3.34032 6.99993C3.80626 6.1929 4.03923 5.78938 4.35485 5.5472C4.77567 5.22429 5.30753 5.08178 5.83342 5.15102C6.07349 5.18262 6.31693 5.2813 6.65268 5.45876C7.14608 5.71954 7.73612 5.72996 8.21943 5.45093C8.70274 5.17189 8.98875 4.65568 9.0096 4.09799C9.02379 3.7185 9.06005 3.45834 9.15272 3.23463C9.35571 2.74458 9.74505 2.35523 10.2351 2.15224C10.6027 2 11.0686 2 12.0005 2Z\"></path></svg></span><span class=\"jn-bar__label\">Settings</span></a></li></ul></nav>"
         }
       ],
       "cssVars": [
@@ -3842,11 +4066,14 @@
       ],
       "file": "registry/components/bottom-bar.json",
       "tokens": [
+        "icon-stroke",
+        "icon-size",
+        "icon-stroke-bold",
+        "space-2",
+        "space-1",
         "color-paper",
         "color-line",
-        "space-1",
         "size-target",
-        "space-2",
         "text-s",
         "color-quiet",
         "color-ink",
@@ -3857,7 +4084,6 @@
         "radius-s",
         "color-accent",
         "focus-width",
-        "icon-size",
         "text-m",
         "leading-body"
       ]
@@ -3873,6 +4099,7 @@
       "whenToUse": "Short, temporary context on small screens: a few options or details about the thing behind it, in reach of the thumb.",
       "whenNotToUse": "Long or complex content, a replacement for a page (product details), or a sheet on top of a sheet. On wide screens a Dialog is usually clearer.",
       "css": [
+        "icons.css",
         "components/dialog.css",
         "components/bottom-sheet.css"
       ],
@@ -4028,11 +4255,16 @@
             "title": "Share video"
           },
           "text": "Copy the link or send it to the queue.",
-          "html": "<dialog id=\"share\" class=\"jn-dialog jn-sheet\" aria-labelledby=\"share-title\"><div class=\"jn-sheet__bar\"><span class=\"jn-sheet__grabber\" aria-hidden=\"true\"></span><h2 class=\"jn-dialog__title\" id=\"share-title\">Share video</h2><button type=\"button\" class=\"jn-sheet__close\" aria-label=\"Close\"><span aria-hidden=\"true\">✕</span></button></div><div class=\"jn-dialog__body\">Copy the link or send it to the queue.</div></dialog>"
+          "html": "<dialog id=\"share\" class=\"jn-dialog jn-sheet\" aria-labelledby=\"share-title\"><div class=\"jn-sheet__bar\"><span class=\"jn-sheet__grabber\" aria-hidden=\"true\"></span><h2 class=\"jn-dialog__title\" id=\"share-title\">Share video</h2><button type=\"button\" class=\"jn-sheet__close\" aria-label=\"Close\"><span class=\"jn-glyph jn-glyph--close\" aria-hidden=\"true\"></span></button></div><div class=\"jn-dialog__body\">Copy the link or send it to the queue.</div></dialog>"
         }
       ],
       "file": "registry/components/bottom-sheet.json",
       "tokens": [
+        "icon-stroke",
+        "icon-size",
+        "icon-stroke-bold",
+        "space-2",
+        "space-1",
         "space-3",
         "space-4",
         "color-edge",
@@ -4045,7 +4277,6 @@
         "motion-enter",
         "color-paper",
         "size-blur",
-        "space-2",
         "text-l",
         "leading-tight",
         "size-target",
@@ -4054,7 +4285,6 @@
         "space-5",
         "motion-slow",
         "space-6",
-        "space-1",
         "radius-round",
         "color-line"
       ]
@@ -4070,6 +4300,7 @@
       "whenToUse": "Sites with three or more levels, under the main navigation.",
       "whenNotToUse": "Flat (one or two levels) or linear sites. Never as a history of visited pages.",
       "css": [
+        "icons.css",
         "components/breadcrumbs.css"
       ],
       "anatomy": [
@@ -4093,6 +4324,10 @@
         {
           "part": "jn-crumbs__current",
           "role": "The current page: text with aria-current=page, not a link."
+        },
+        {
+          "part": "jn-icon-slot",
+          "role": "<span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end)."
         }
       ],
       "attributes": "jn-crumbs",
@@ -4105,8 +4340,8 @@
         },
         {
           "name": "items",
-          "type": "{ href, label }[]",
-          "description": "From home to the current page; the last item is the current page and needs no href."
+          "type": "{ href, label, iconStart?, iconEnd? }[]",
+          "description": "From home to the current page; the last item is the current page and needs no href. iconStart and iconEnd are icons before and after the label: a name, or your own element."
         }
       ],
       "states": [
@@ -4188,12 +4423,37 @@
             ]
           },
           "html": "<nav class=\"jn-crumbs\" aria-label=\"Breadcrumb\"><ol class=\"jn-crumbs__list\"><li class=\"jn-crumbs__item\"><a class=\"jn-crumbs__link\" href=\"/\">Home</a></li><li class=\"jn-crumbs__item\"><a class=\"jn-crumbs__link\" href=\"/components\">Components</a></li><li class=\"jn-crumbs__item\"><span class=\"jn-crumbs__current\" aria-current=\"page\">Breadcrumbs</span></li></ol></nav>"
+        },
+        {
+          "name": "With icons",
+          "shows": "A home icon before the first level.",
+          "props": {
+            "items": [
+              {
+                "href": "/",
+                "label": "Home",
+                "iconStart": "home"
+              },
+              {
+                "href": "/components",
+                "label": "Components"
+              },
+              {
+                "label": "Breadcrumbs"
+              }
+            ]
+          },
+          "html": "<nav class=\"jn-crumbs\" aria-label=\"Breadcrumb\"><ol class=\"jn-crumbs__list\"><li class=\"jn-crumbs__item\"><a class=\"jn-crumbs__link\" href=\"/\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M7.88403 3.86687L5.88403 5.10813C3.98695 6.28551 3.0384 6.87421 2.5192 7.82274C2 8.77128 2 9.91549 2 12.2039V13.725C2 17.6258 2 19.5763 3.17157 20.7881C4.34315 22 6.22876 22 10 22H14C17.7712 22 19.6569 22 20.8284 20.7881C22 19.5763 22 17.6258 22 13.725V12.2039C22 9.91549 22 8.77128 21.4808 7.82274C20.9616 6.87421 20.0131 6.28551 18.116 5.10812L16.116 3.86687C14.1106 2.62229 13.1079 2 12 2C10.8921 2 9.88939 2.62229 7.88403 3.86687Z\"></path><path d=\"M12 15L12 18\"></path></svg></span>Home</a></li><li class=\"jn-crumbs__item\"><a class=\"jn-crumbs__link\" href=\"/components\">Components</a></li><li class=\"jn-crumbs__item\"><span class=\"jn-crumbs__current\" aria-current=\"page\">Breadcrumbs</span></li></ol></nav>"
         }
       ],
       "file": "registry/components/breadcrumbs.json",
       "tokens": [
-        "text-s",
+        "icon-stroke",
+        "icon-size",
+        "icon-stroke-bold",
         "space-2",
+        "space-1",
+        "text-s",
         "color-quiet",
         "color-ink",
         "size-mark",
@@ -4213,6 +4473,7 @@
       "whenToUse": "For actions on the current page: save, add, export, open a dialog.",
       "whenNotToUse": "For going to another page: use a link. For a destructive action that can't be undone: use Hold button.",
       "css": [
+        "icons.css",
         "components/button.css"
       ],
       "anatomy": [
@@ -4223,6 +4484,10 @@
         {
           "part": "jn-button__label",
           "role": "The text. Stays in place while loading so the width doesn't change."
+        },
+        {
+          "part": "jn-icon-slot",
+          "role": "<span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end)."
         }
       ],
       "attributes": "jn-button",
@@ -4256,6 +4521,16 @@
           "type": "boolean",
           "default": "false",
           "description": "Sets aria-busy, keeps the width, shows a running line, blocks clicks."
+        },
+        {
+          "name": "iconStart",
+          "type": "icon",
+          "description": "An icon before the label: the name of an icon (see Icon), or your own element (React element, Vue component or slot, Svelte snippet, Jinja Markup). Decoration: the label stays the name."
+        },
+        {
+          "name": "iconEnd",
+          "type": "icon",
+          "description": "The same after the label."
         },
         {
           "name": "children / default slot",
@@ -4367,11 +4642,25 @@
           },
           "text": "Retry",
           "html": "<button type=\"button\" class=\"jn-button jn-button--secondary jn-button--small\"><span class=\"jn-button__label\">Retry</span></button>"
+        },
+        {
+          "name": "With icons",
+          "shows": "An icon before the label for what the button does, and in the second place after it for where it leads.",
+          "props": {
+            "iconStart": "add",
+            "iconEnd": "arrow-right"
+          },
+          "text": "New project",
+          "html": "<button type=\"button\" class=\"jn-button jn-button--primary\"><span class=\"jn-button__label\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M4 12L20 12\"></path><path d=\"M12.0204 4L12.0205 20.0003\"></path></svg></span>New project<span class=\"jn-icon-slot jn-icon-slot--end\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M4 12H20M14 18L20 12L14 6\"></path></svg></span></span></button>"
         }
       ],
       "file": "registry/components/button.json",
       "tokens": [
+        "icon-stroke",
+        "icon-size",
+        "icon-stroke-bold",
         "space-2",
+        "space-1",
         "size-target",
         "space-3",
         "weight-bold",
@@ -4386,7 +4675,6 @@
         "color-error",
         "size-mark",
         "size-target-min",
-        "space-1",
         "text-s",
         "opacity-disabled",
         "size-line",
@@ -4913,6 +5201,7 @@
       "whenToUse": "Below a ChatLog, for writing messages to people or an assistant.",
       "whenNotToUse": "Longer text that is written once and reviewed (a TextField with a textarea and a submit button), or search (Combobox).",
       "css": [
+        "icons.css",
         "components/chat-composer.css",
         "components/button.css"
       ],
@@ -4944,6 +5233,10 @@
         {
           "part": "jn-button__label",
           "role": "Its label."
+        },
+        {
+          "part": "jn-icon-slot",
+          "role": "<span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end)."
         }
       ],
       "attributes": "jn-composer",
@@ -4963,6 +5256,16 @@
           "type": "string",
           "default": "\"Send\"",
           "description": "The button's label."
+        },
+        {
+          "name": "iconStart",
+          "type": "icon",
+          "description": "An icon before the send button's label: the name of an icon (see Icon), or your own element (React element, Vue component or slot, Svelte snippet, Jinja Markup). Decoration: the label stays the name."
+        },
+        {
+          "name": "iconEnd",
+          "type": "icon",
+          "description": "The same after the label."
         },
         {
           "name": "name",
@@ -5051,7 +5354,11 @@
       ],
       "file": "registry/components/chat-composer.json",
       "tokens": [
+        "icon-stroke",
+        "icon-size",
+        "icon-stroke-bold",
         "space-2",
+        "space-1",
         "size-target",
         "text-m",
         "leading-body",
@@ -5069,7 +5376,6 @@
         "color-error",
         "size-mark",
         "size-target-min",
-        "space-1",
         "text-s",
         "opacity-disabled",
         "size-line",
@@ -5714,6 +6020,7 @@
       "whenToUse": "Choosing from many options people know by name (countries, people, tags), or from results the app looks up as they type.",
       "whenNotToUse": "A few known options (Select, a native select, or SegmentedControl); free text (TextField); running commands (CommandMenu); actions on a thing (Menu).",
       "css": [
+        "icons.css",
         "components/text-field.css",
         "components/combobox.css"
       ],
@@ -5995,10 +6302,13 @@
       ],
       "file": "registry/components/combobox.json",
       "tokens": [
+        "icon-stroke",
+        "icon-size",
+        "icon-stroke-bold",
+        "space-2",
         "space-1",
         "weight-bold",
         "size-target",
-        "space-2",
         "space-3",
         "text-m",
         "color-quiet",
@@ -6032,6 +6342,7 @@
       "whenToUse": "Apps with many actions, some of them buried in menus, used by people who come back often.",
       "whenNotToUse": "A handful of actions: show them as buttons. As the only way to an action: every command also lives somewhere visible.",
       "css": [
+        "icons.css",
         "components/dialog.css",
         "keyboard.css",
         "components/command-menu.css"
@@ -6073,6 +6384,10 @@
         {
           "part": "jn-command__footer",
           "role": "Names the main action and its key: Run ↩."
+        },
+        {
+          "part": "jn-icon-slot",
+          "role": "<span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end)."
         }
       ],
       "attributes": "jn-dialog",
@@ -6090,8 +6405,8 @@
         },
         {
           "name": "commands",
-          "type": "{ id, label, keywords?, shortcut? }[]",
-          "description": "shortcut is written with Mod, e.g. \"Mod+Shift+L\"."
+          "type": "{ id, label, keywords?, shortcut?, iconStart?, iconEnd? }[]",
+          "description": "shortcut is written with Mod, e.g. \"Mod+Shift+L\". iconStart and iconEnd are icons before and after the label: a name, or your own element."
         },
         {
           "name": "recent",
@@ -6239,6 +6554,11 @@
       ],
       "file": "registry/components/command-menu.json",
       "tokens": [
+        "icon-stroke",
+        "icon-size",
+        "icon-stroke-bold",
+        "space-2",
+        "space-1",
         "space-3",
         "space-4",
         "color-edge",
@@ -6251,7 +6571,6 @@
         "motion-enter",
         "color-paper",
         "size-blur",
-        "space-2",
         "text-l",
         "leading-tight",
         "size-target",
@@ -6261,7 +6580,6 @@
         "text-s",
         "weight-bold",
         "color-quiet",
-        "space-1",
         "size-border",
         "radius-s",
         "color-line",
@@ -6333,6 +6651,16 @@
           "name": "cancelLabel",
           "type": "string",
           "description": "The safe outcome: \"Keep file\". Never \"Cancel\"."
+        },
+        {
+          "name": "iconStart",
+          "type": "icon",
+          "description": "An icon before the confirming button's label: the name of an icon (see Icon), or your own element (React element, Vue component or slot, Svelte snippet, Jinja Markup). Decoration: the label stays the name."
+        },
+        {
+          "name": "iconEnd",
+          "type": "icon",
+          "description": "The same after the label."
         },
         {
           "name": "children / default slot",
@@ -6679,6 +7007,7 @@
       "whenToUse": "A value people paste elsewhere: a link, a transcript, all found text at once (\"Copy all\").",
       "whenNotToUse": "Sharing to apps (the Web Share API), or text that is short and selectable anyway.",
       "css": [
+        "icons.css",
         "components/button.css",
         "components/copy-button.css"
       ],
@@ -6695,6 +7024,10 @@
         {
           "part": "jn-copy__status",
           "role": "role=status beside the button: \"Copied\" for two seconds, or how to copy by hand."
+        },
+        {
+          "part": "jn-icon-slot",
+          "role": "<span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end)."
         }
       ],
       "attributes": "jn-copy",
@@ -6720,6 +7053,16 @@
           "type": "\"medium\" | \"small\"",
           "default": "\"medium\"",
           "description": "The button's size."
+        },
+        {
+          "name": "iconStart",
+          "type": "icon",
+          "description": "An icon before the label: the name of an icon (see Icon), or your own element (React element, Vue component or slot, Svelte snippet, Jinja Markup). Decoration: the label stays the name."
+        },
+        {
+          "name": "iconEnd",
+          "type": "icon",
+          "description": "The same after the label."
         },
         {
           "name": "children / default slot",
@@ -6782,11 +7125,25 @@
           },
           "text": "Copy link",
           "html": "<span class=\"jn-copy\"><button type=\"button\" class=\"jn-button jn-button--secondary jn-copy__button\" data-value=\"https://example.com/v/42\"><span class=\"jn-button__label\">Copy link</span></button><span class=\"jn-copy__status\" role=\"status\"></span></span>"
+        },
+        {
+          "name": "With icons",
+          "shows": "The copy icon before the label.",
+          "props": {
+            "value": "https://example.com/v/42",
+            "iconStart": "copy"
+          },
+          "text": "Copy link",
+          "html": "<span class=\"jn-copy\"><button type=\"button\" class=\"jn-button jn-button--secondary jn-copy__button\" data-value=\"https://example.com/v/42\"><span class=\"jn-button__label\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M12 22H15C17.8284 22 19.2426 22 20.1213 21.1213C21 20.2426 21 18.8284 21 16V11C21 8.17157 21 6.75736 20.1213 5.87868C19.2426 5 17.8284 5 15 5H12C9.17157 5 7.75736 5 6.87868 5.87868C6 6.75736 6 8.17157 6 11V16C6 18.8284 6 20.2426 6.87868 21.1213C7.75736 22 9.17157 22 12 22Z\"></path><path d=\"M6 19C4.34315 19 3 17.6569 3 16V10C3 6.22876 3 4.34315 4.17157 3.17157C5.34315 2 7.22876 2 11 2H15C16.6569 2 18 3.34315 18 5\"></path></svg></span>Copy link</span></button><span class=\"jn-copy__status\" role=\"status\"></span></span>"
         }
       ],
       "file": "registry/components/copy-button.json",
       "tokens": [
+        "icon-stroke",
+        "icon-size",
+        "icon-stroke-bold",
         "space-2",
+        "space-1",
         "size-target",
         "space-3",
         "weight-bold",
@@ -6801,7 +7158,6 @@
         "color-error",
         "size-mark",
         "size-target-min",
-        "space-1",
         "text-s",
         "opacity-disabled",
         "size-line",
@@ -6821,6 +7177,7 @@
       "whenToUse": "When the user must read or decide something before going on.",
       "whenNotToUse": "Confirming a rare destructive action (use Hold button), or showing a message that needs no answer (show it inline).",
       "css": [
+        "icons.css",
         "components/dialog.css"
       ],
       "anatomy": [
@@ -6949,11 +7306,16 @@
             "title": "Remove 3 items?"
           },
           "text": "They are removed from the queue.",
-          "html": "<dialog id=\"confirm\" class=\"jn-dialog\" aria-labelledby=\"confirm-title\"><div class=\"jn-dialog__bar\"><h2 class=\"jn-dialog__title\" id=\"confirm-title\">Remove 3 items?</h2><button type=\"button\" class=\"jn-dialog__close\" aria-label=\"Close\"><span aria-hidden=\"true\">✕</span></button></div><div class=\"jn-dialog__body\">They are removed from the queue.</div></dialog>"
+          "html": "<dialog id=\"confirm\" class=\"jn-dialog\" aria-labelledby=\"confirm-title\"><div class=\"jn-dialog__bar\"><h2 class=\"jn-dialog__title\" id=\"confirm-title\">Remove 3 items?</h2><button type=\"button\" class=\"jn-dialog__close\" aria-label=\"Close\"><span class=\"jn-glyph jn-glyph--close\" aria-hidden=\"true\"></span></button></div><div class=\"jn-dialog__body\">They are removed from the queue.</div></dialog>"
         }
       ],
       "file": "registry/components/dialog.json",
       "tokens": [
+        "icon-stroke",
+        "icon-size",
+        "icon-stroke-bold",
+        "space-2",
+        "space-1",
         "space-3",
         "space-4",
         "color-edge",
@@ -6966,7 +7328,6 @@
         "motion-enter",
         "color-paper",
         "size-blur",
-        "space-2",
         "text-l",
         "leading-tight",
         "size-target",
@@ -6986,6 +7347,7 @@
       "whenToUse": "Secondary content most people don't need first: settings, explanations, raw output.",
       "whenNotToUse": "Content everyone needs; hiding it only adds a click.",
       "css": [
+        "icons.css",
         "components/disclosure.css"
       ],
       "anatomy": [
@@ -7000,6 +7362,10 @@
         {
           "part": "jn-disclosure__body",
           "role": "The content."
+        },
+        {
+          "part": "jn-icon-slot",
+          "role": "<span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end)."
         }
       ],
       "attributes": "jn-disclosure",
@@ -7019,6 +7385,16 @@
           "name": "name",
           "type": "string",
           "description": "Same name on several = exclusive accordion."
+        },
+        {
+          "name": "iconStart",
+          "type": "icon",
+          "description": "An icon before the label: the name of an icon (see Icon), or your own element (React element, Vue component or slot, Svelte snippet, Jinja Markup). Decoration: the label stays the name."
+        },
+        {
+          "name": "iconEnd",
+          "type": "icon",
+          "description": "The same after the label."
         }
       ],
       "events": [
@@ -7082,12 +7458,27 @@
           },
           "text": "Speech and on-screen text.",
           "html": "<details class=\"jn-disclosure\" open><summary class=\"jn-disclosure__summary\">What is read</summary><div class=\"jn-disclosure__body\">Speech and on-screen text.</div></details>"
+        },
+        {
+          "name": "With icons",
+          "shows": "A summary with an icon between the chevron and its text.",
+          "props": {
+            "summary": "What is read",
+            "open": true,
+            "iconStart": "info"
+          },
+          "text": "Speech and on-screen text.",
+          "html": "<details class=\"jn-disclosure\" open=\"\"><summary class=\"jn-disclosure__summary\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0Z\"></path><path d=\"M12 17V11\"></path><path d=\"M12 8H12.0001\"></path></svg></span>What is read</summary><div class=\"jn-disclosure__body\">Speech and on-screen text.</div></details>"
         }
       ],
       "file": "registry/components/disclosure.json",
       "tokens": [
-        "color-line",
+        "icon-stroke",
+        "icon-size",
+        "icon-stroke-bold",
         "space-2",
+        "space-1",
+        "color-line",
         "size-target",
         "weight-bold",
         "size-border",
@@ -7109,6 +7500,7 @@
       "whenToUse": "Many destinations, or areas used rarely, that need not be visible all the time.",
       "whenNotToUse": "The two or three most important destinations: they belong in a NavRail or BottomBar, visible. A drawer that stays open beside the content is a layout column with a NavRail, not this.",
       "css": [
+        "icons.css",
         "components/dialog.css",
         "components/drawer.css"
       ],
@@ -7148,6 +7540,10 @@
         {
           "part": "jn-drawer__footer",
           "role": "Optional content below the list, e.g. account and settings."
+        },
+        {
+          "part": "jn-icon-slot",
+          "role": "<span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end)."
         }
       ],
       "attributes": "jn-dialog",
@@ -7164,8 +7560,8 @@
         },
         {
           "name": "items",
-          "type": "{ href, label, current? }[]",
-          "description": "Destinations; hrefs pass safeHref."
+          "type": "{ href, label, current?, iconStart?, iconEnd? }[]",
+          "description": "Destinations; hrefs pass safeHref. iconStart and iconEnd are icons before and after the label: a name, or your own element."
         },
         {
           "name": "open",
@@ -7284,11 +7680,16 @@
               }
             ]
           },
-          "html": "<dialog id=\"menu\" class=\"jn-dialog jn-drawer\" aria-labelledby=\"menu-title\" closedby=\"any\"><div class=\"jn-drawer__bar\"><h2 class=\"jn-dialog__title\" id=\"menu-title\">Menu</h2><button type=\"button\" class=\"jn-drawer__close\" aria-label=\"Close\"><span aria-hidden=\"true\">✕</span></button></div><nav class=\"jn-drawer__nav\" aria-labelledby=\"menu-title\"><ul class=\"jn-drawer__list\"><li><a class=\"jn-drawer__item\" href=\"/queue\">Queue</a></li><li><a class=\"jn-drawer__item\" href=\"/library\" aria-current=\"page\">Library</a></li><li><a class=\"jn-drawer__item\" href=\"/found\">Found</a></li><li><a class=\"jn-drawer__item\" href=\"/settings\">Settings</a></li></ul></nav></dialog>"
+          "html": "<dialog id=\"menu\" class=\"jn-dialog jn-drawer\" aria-labelledby=\"menu-title\" closedby=\"any\"><div class=\"jn-drawer__bar\"><h2 class=\"jn-dialog__title\" id=\"menu-title\">Menu</h2><button type=\"button\" class=\"jn-drawer__close\" aria-label=\"Close\"><span class=\"jn-glyph jn-glyph--close\" aria-hidden=\"true\"></span></button></div><nav class=\"jn-drawer__nav\" aria-labelledby=\"menu-title\"><ul class=\"jn-drawer__list\"><li><a class=\"jn-drawer__item\" href=\"/queue\">Queue</a></li><li><a class=\"jn-drawer__item\" href=\"/library\" aria-current=\"page\">Library</a></li><li><a class=\"jn-drawer__item\" href=\"/found\">Found</a></li><li><a class=\"jn-drawer__item\" href=\"/settings\">Settings</a></li></ul></nav></dialog>"
         }
       ],
       "file": "registry/components/drawer.json",
       "tokens": [
+        "icon-stroke",
+        "icon-size",
+        "icon-stroke-bold",
+        "space-2",
+        "space-1",
         "space-3",
         "space-4",
         "color-edge",
@@ -7301,7 +7702,6 @@
         "motion-enter",
         "color-paper",
         "size-blur",
-        "space-2",
         "text-l",
         "leading-tight",
         "size-target",
@@ -8063,6 +8463,7 @@
       "whenToUse": "Narrowing a collection by tags or categories, several at once, with the choice visible.",
       "whenNotToUse": "One choice out of a few (SegmentedControl or Select), main actions (Button), status (StatusTag) or decoration (anti-pattern 1).",
       "css": [
+        "icons.css",
         "components/button.css",
         "components/filter-chips.css"
       ],
@@ -8096,6 +8497,10 @@
         {
           "part": "jn-chips__more",
           "role": "A small quiet Button, \"Show n more\" / \"Show fewer\", aria-expanded."
+        },
+        {
+          "part": "jn-icon-slot",
+          "role": "<span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end)."
         }
       ],
       "attributes": "jn-chips",
@@ -8112,8 +8517,8 @@
         },
         {
           "name": "options",
-          "type": "{ value, label, count? }[]",
-          "description": "The chips, in the order shown."
+          "type": "{ value, label, count?, iconStart?, iconEnd? }[]",
+          "description": "The chips, in the order shown. iconStart and iconEnd are icons before and after the label: a name, or your own element."
         },
         {
           "name": "value",
@@ -8240,11 +8645,39 @@
             ]
           },
           "html": "<div class=\"jn-chips\" role=\"group\" aria-labelledby=\"tags-label\" data-visible=\"3\"><span class=\"jn-chips__label\" id=\"tags-label\">Tags</span><ul class=\"jn-chips__list\" id=\"tags-list\"><li><button type=\"button\" class=\"jn-chip\" aria-pressed=\"true\" data-value=\"css\"><span class=\"jn-chip__label\">CSS</span><span class=\"jn-chip__count\">12</span></button></li><li><button type=\"button\" class=\"jn-chip\" aria-pressed=\"false\" data-value=\"git\"><span class=\"jn-chip__label\">Git</span><span class=\"jn-chip__count\">7</span></button></li><li><button type=\"button\" class=\"jn-chip\" aria-pressed=\"false\" data-value=\"ai\"><span class=\"jn-chip__label\">AI</span><span class=\"jn-chip__count\">31</span></button></li><li hidden=\"\"><button type=\"button\" class=\"jn-chip\" aria-pressed=\"false\" data-value=\"a11y\"><span class=\"jn-chip__label\">Accessibility</span><span class=\"jn-chip__count\">4</span></button></li><li hidden=\"\"><button type=\"button\" class=\"jn-chip\" aria-pressed=\"false\" data-value=\"sql\"><span class=\"jn-chip__label\">SQL</span><span class=\"jn-chip__count\">2</span></button></li></ul><button type=\"button\" class=\"jn-button jn-button--quiet jn-button--small jn-chips__more\" aria-expanded=\"false\" aria-controls=\"tags-list\" data-more=\"Show {n} more\" data-less=\"Show fewer\"><span class=\"jn-button__label\">Show 2 more</span></button></div>"
+        },
+        {
+          "name": "With icons",
+          "shows": "Two chips with an icon before each label; a chosen chip keeps its check mark.",
+          "props": {
+            "id": "show",
+            "label": "Show",
+            "value": [
+              "starred"
+            ],
+            "options": [
+              {
+                "value": "starred",
+                "label": "Starred",
+                "iconStart": "star"
+              },
+              {
+                "value": "shared",
+                "label": "Shared",
+                "iconStart": "share"
+              }
+            ]
+          },
+          "html": "<div class=\"jn-chips\" role=\"group\" aria-labelledby=\"show-label\"><span class=\"jn-chips__label\" id=\"show-label\">Show</span><ul class=\"jn-chips__list\" id=\"show-list\"><li><button type=\"button\" class=\"jn-chip\" aria-pressed=\"true\" data-value=\"starred\"><span class=\"jn-chip__label\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M6.67589 7.62805L6.03954 7.77203C3.57986 8.32856 2.35002 8.60682 2.05742 9.54773C1.76482 10.4886 2.60325 11.4691 4.2801 13.4299L4.71392 13.9372C5.19043 14.4944 5.42868 14.773 5.53586 15.1177C5.64305 15.4624 5.60703 15.8341 5.53498 16.5776L5.4694 17.2544C5.21588 19.8706 5.08912 21.1787 5.85515 21.7602C6.62118 22.3417 7.77268 21.8115 10.0757 20.7512L10.6715 20.4768C11.3259 20.1755 11.6531 20.0248 12 20.0248C12.3469 20.0248 12.6741 20.1755 13.3285 20.4768L13.9243 20.7512C16.2273 21.8115 17.3788 22.3417 18.1449 21.7602C18.9109 21.1787 18.7841 19.8706 18.5306 17.2544L18.465 16.5776C18.393 15.8341 18.357 15.4624 18.4641 15.1177C18.5713 14.773 18.8096 14.4944 19.2861 13.9372L19.7199 13.4299C21.3968 11.4691 22.2352 10.4886 21.9426 9.54773C21.65 8.60682 20.4201 8.32856 17.9605 7.77203L17.3241 7.62805C16.6251 7.4699 16.2757 7.39083 15.9951 7.17781C15.7144 6.96479 15.5345 6.64193 15.1745 5.99623L14.8468 5.40837C13.5802 3.13612 12.9469 2 12 2C11.0531 2 10.4198 3.13613 9.15316 5.40838L8.82547 5.99623C8.46553 6.64194 8.28555 6.96479 8.00494 7.17781C7.72433 7.39083 7.37485 7.4699 6.67589 7.62805Z\"></path></svg></span>Starred</span></button></li><li><button type=\"button\" class=\"jn-chip\" aria-pressed=\"false\" data-value=\"shared\"><span class=\"jn-chip__label\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M19.5 5.5C19.5 6.88071 18.3807 8 17 8C15.6193 8 14.5 6.88071 14.5 5.5C14.5 4.11929 15.6193 3 17 3C18.3807 3 19.5 4.11929 19.5 5.5Z\"></path><path d=\"M14.5 18.5C14.5 17.1193 15.6193 16 17 16C18.3807 16 19.5 17.1193 19.5 18.5C19.5 19.8807 18.3807 21 17 21C15.6193 21 14.5 19.8807 14.5 18.5Z\"></path><path d=\"M4.5 12C4.5 10.6193 5.61929 9.5 7 9.5C8.38071 9.5 9.5 10.6193 9.5 12C9.5 13.3807 8.38071 14.5 7 14.5C5.61929 14.5 4.5 13.3807 4.5 12Z\"></path><path d=\"M9.09668 13.3628L14.9038 17.1374\"></path><path d=\"M9.09668 10.6372L14.9039 6.86258\"></path></svg></span>Shared</span></button></li></ul></div>"
         }
       ],
       "file": "registry/components/filter-chips.json",
       "tokens": [
+        "icon-stroke",
+        "icon-size",
+        "icon-stroke-bold",
         "space-2",
+        "space-1",
         "size-target",
         "space-3",
         "weight-bold",
@@ -8259,7 +8692,6 @@
         "color-error",
         "size-mark",
         "size-target-min",
-        "space-1",
         "text-s",
         "opacity-disabled",
         "size-line",
@@ -9032,6 +9464,7 @@
       "whenToUse": "Destructive actions that cannot be undone and happen rarely: delete all, reset, remove account.",
       "whenNotToUse": "Anything that can be undone: do it at once and offer Undo. Frequent actions: holding every time is slow.",
       "css": [
+        "icons.css",
         "components/button.css",
         "components/hold-button.css"
       ],
@@ -9056,6 +9489,10 @@
         {
           "part": "jn-sr",
           "role": "Hidden instruction: press and hold, or press twice."
+        },
+        {
+          "part": "jn-icon-slot",
+          "role": "<span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end)."
         }
       ],
       "attributes": "jn-hold",
@@ -9083,6 +9520,16 @@
           "type": "string",
           "default": "\"Confirmed:\"",
           "description": "Said to screen readers before the action once it is confirmed: \"Confirmed: Delete all\"."
+        },
+        {
+          "name": "iconStart",
+          "type": "icon",
+          "description": "An icon before the label: the name of an icon (see Icon), or your own element (React element, Vue component or slot, Svelte snippet, Jinja Markup). Decoration: the label stays the name."
+        },
+        {
+          "name": "iconEnd",
+          "type": "icon",
+          "description": "The same after the label."
         },
         {
           "name": "children / default slot",
@@ -9171,6 +9618,16 @@
           },
           "text": "Delete all",
           "html": "<button type=\"button\" class=\"jn-button jn-button--danger jn-hold\" data-state=\"idle\" data-duration=\"1500\"><span class=\"jn-hold__fill\" aria-hidden=\"true\"></span><span class=\"jn-button__label\"><span class=\"jn-hold__ask\">Confirm: </span>Delete all</span><span class=\"jn-sr\">Press and hold to confirm, or press twice.</span></button>"
+        },
+        {
+          "name": "With icons",
+          "shows": "A bin before the label.",
+          "props": {
+            "duration": 1500,
+            "iconStart": "trash"
+          },
+          "text": "Delete all",
+          "html": "<button type=\"button\" class=\"jn-button jn-button--danger jn-hold\" data-state=\"idle\" data-duration=\"1500\"><span class=\"jn-hold__fill\" aria-hidden=\"true\"></span><span class=\"jn-button__label\"><span class=\"jn-hold__ask\">Confirm: </span><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M20.5001 6H3.5\"></path><path d=\"M18.8332 8.5L18.3732 15.3991C18.1962 18.054 18.1077 19.3815 17.2427 20.1907C16.3777 21 15.0473 21 12.3865 21H11.6132C8.95235 21 7.62195 21 6.75694 20.1907C5.89194 19.3815 5.80344 18.054 5.62644 15.3991L5.1665 8.5\"></path><path d=\"M9.5 11L10 16\"></path><path d=\"M14.5 11L14 16\"></path><path d=\"M6.5 6C6.55588 6 6.58382 6 6.60915 5.99936C7.43259 5.97849 8.15902 5.45491 8.43922 4.68032C8.44784 4.65649 8.45667 4.62999 8.47434 4.57697L8.57143 4.28571L8.57143 4.2857C8.65431 4.03708 8.69575 3.91275 8.75071 3.8072C8.97001 3.38607 9.37574 3.09364 9.84461 3.01877C9.96213 3 10.0932 3 10.3553 3H13.6447C13.9068 3 14.0379 3 14.1554 3.01877C14.6243 3.09364 15.03 3.38607 15.2493 3.8072C15.3043 3.91276 15.3457 4.03708 15.4286 4.28571L15.5257 4.57697L15.5258 4.57733C15.5433 4.63004 15.5522 4.65656 15.5608 4.68032C15.841 5.45491 16.5674 5.97849 17.3909 5.99936C17.4162 6 17.4441 6 17.5 6\"></path></svg></span>Delete all</span><span class=\"jn-sr\">Press and hold to confirm, or press twice.</span></button>"
         }
       ],
       "cssVars": [
@@ -9181,7 +9638,11 @@
       ],
       "file": "registry/components/hold-button.json",
       "tokens": [
+        "icon-stroke",
+        "icon-size",
+        "icon-stroke-bold",
         "space-2",
+        "space-1",
         "size-target",
         "space-3",
         "weight-bold",
@@ -9196,7 +9657,6 @@
         "color-error",
         "size-mark",
         "size-target-min",
-        "space-1",
         "text-s",
         "opacity-disabled",
         "size-line",
@@ -9219,7 +9679,7 @@
         "icons.css",
         "components/icon.css"
       ],
-      "behavior": "packages/core/behaviors/icon-paths.js",
+      "behavior": "packages/core/behaviors/icons.js",
       "anatomy": [
         {
           "part": "jn-icon",
@@ -9231,7 +9691,7 @@
         {
           "name": "name",
           "type": "string",
-          "description": "Which icon: `add`, `minus`, `close`, `check`, `check-circle`, `chevron-down`, `chevron-up`, `chevron-left`, `chevron-right`, `arrow-left`, `arrow-right`, `search`, `menu`, `more`, `home`, `settings`, `user`, `calendar`, `eye`, `eye-closed`, `copy`, `trash`, `upload`, `download`, `filter`, `sort`, `bell`, `heart`, `star`, `play`, `pause`, `info`, `warning`, `edit`, `link`, `share`, `logout`, `refresh`. An unknown name renders nothing."
+          "description": "Which icon: `add`, `minus`, `close`, `check`, `check-circle`, `chevron-down`, `chevron-up`, `chevron-left`, `chevron-right`, `arrow-left`, `arrow-right`, `search`, `menu`, `more`, `home`, `settings`, `user`, `calendar`, `eye`, `eye-closed`, `copy`, `trash`, `upload`, `download`, `filter`, `sort`, `bell`, `heart`, `star`, `play`, `pause`, `info`, `warning`, `edit`, `link`, `share`, `logout`, `refresh`. setIcons() replaces any of them or adds names of your own. An unknown name renders nothing."
         },
         {
           "name": "label",
@@ -9276,7 +9736,7 @@
           ]
         },
         {
-          "text": "An app may bring other icons: icons.css styles any svg with class jn-icon the same way, as long as it is drawn with strokes on a 24px grid.",
+          "text": "Every named icon can be replaced, once for the whole app: setIcons({ close: faXmark }) in JavaScript, joinery.setup(env, icons={...}) in Python. An icon font's classes, Font Awesome's icon objects and your own stroked or filled paths all work, and the names stay the same in the templates.",
           "sources": []
         }
       ],
@@ -9324,9 +9784,11 @@
       ],
       "file": "registry/components/icon.json",
       "tokens": [
-        "icon-size",
         "icon-stroke",
-        "icon-stroke-bold"
+        "icon-size",
+        "icon-stroke-bold",
+        "space-2",
+        "space-1"
       ]
     },
     {
@@ -10058,6 +10520,7 @@
       "whenToUse": "Lists of jobs, uploads, imports or tasks that each have a state and a few actions.",
       "whenNotToUse": "Items people browse by picture (use Card) or compare by many values (use a table).",
       "css": [
+        "icons.css",
         "components/list-row.css"
       ],
       "parent": "ul",
@@ -10101,6 +10564,10 @@
         {
           "part": "jn-row__actions",
           "role": "The row's buttons (children / default slot); under the text in narrow windows."
+        },
+        {
+          "part": "jn-icon-slot",
+          "role": "<span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end)."
         }
       ],
       "attributes": "jn-row",
@@ -10151,6 +10618,16 @@
           "name": "hint",
           "type": "string",
           "description": "What to do next."
+        },
+        {
+          "name": "iconStart",
+          "type": "icon",
+          "description": "An icon before the label: the name of an icon (see Icon), or your own element (React element, Vue component or slot, Svelte snippet, Jinja Markup). Decoration: the label stays the name."
+        },
+        {
+          "name": "iconEnd",
+          "type": "icon",
+          "description": "The same after the label."
         },
         {
           "name": "children / default slot",
@@ -10271,10 +10748,28 @@
             "source": "youtube.com"
           },
           "html": "<li class=\"jn-row\"><span class=\"jn-status jn-status--neutral jn-row__state\">Waiting</span><div class=\"jn-row__body\"><p class=\"jn-row__title\">Recipe video</p><p class=\"jn-row__source\">youtube.com</p></div></li>"
+        },
+        {
+          "name": "With icons",
+          "shows": "A row whose title carries an icon.",
+          "props": {
+            "state": "running",
+            "stateLabel": "Running",
+            "title": "Interview, part 2",
+            "href": "/r/42",
+            "source": "tiktok.com/@codecaros",
+            "progress": 40,
+            "iconStart": "play"
+          },
+          "html": "<li class=\"jn-row\"><span class=\"jn-status jn-status--running jn-row__state\">Running</span><div class=\"jn-row__body\"><p class=\"jn-row__title\"><a class=\"jn-row__link\" href=\"/r/42\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M3 5.0329L3 18.9671C3 21.2763 5.53435 22.736 7.59662 21.6145L20.4086 14.6474C22.5305 13.4935 22.5305 10.5065 20.4086 9.35258L7.59661 2.38548C5.53435 1.26402 3 2.72368 3 5.0329Z\"></path></svg></span>Interview, part 2</a></p><p class=\"jn-row__source\">tiktok.com/@codecaros</p><div class=\"jn-progress jn-row__progress\" role=\"progressbar\" aria-label=\"Interview, part 2: progress\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"40\"><span class=\"jn-progress__fill\"></span></div></div></li>"
         }
       ],
       "file": "registry/components/list-row.json",
       "tokens": [
+        "icon-stroke",
+        "icon-size",
+        "icon-stroke-bold",
+        "space-2",
         "space-1",
         "space-3",
         "color-line",
@@ -10282,8 +10777,7 @@
         "size-mark",
         "color-quiet",
         "text-s",
-        "color-error",
-        "space-2"
+        "color-error"
       ]
     },
     {
@@ -10454,6 +10948,16 @@
           "name": "texts",
           "type": "object",
           "description": "status, statusOpen, more, end, with {shown}, {total} and {step}."
+        },
+        {
+          "name": "iconStart",
+          "type": "icon",
+          "description": "An icon before the button's label: the name of an icon (see Icon), or your own element (React element, Vue component or slot, Svelte snippet, Jinja Markup). Decoration: the label stays the name."
+        },
+        {
+          "name": "iconEnd",
+          "type": "icon",
+          "description": "The same after the label."
         }
       ],
       "events": [
@@ -10648,6 +11152,7 @@
       "whenToUse": "A few actions on one thing that don't need room on the screen all the time: rename, duplicate, delete, export.",
       "whenNotToUse": "Picking a value that stays shown (Select), searching and running many commands (CommandMenu), site navigation (AppBar, NavRail), or the only way to reach an action (a context menu is hidden).",
       "css": [
+        "icons.css",
         "components/button.css",
         "components/menu.css"
       ],
@@ -10700,6 +11205,10 @@
         {
           "part": "jn-menu__separator",
           "role": "role=separator: a thin line between items."
+        },
+        {
+          "part": "jn-icon-slot",
+          "role": "<span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end)."
         }
       ],
       "attributes": "jn-menu",
@@ -10717,7 +11226,7 @@
         {
           "name": "items",
           "type": "array",
-          "description": "{ value, label, shortcut?, danger?, disabled? }, { separator: true } or { group: \"Label\", items: [...] }. shortcut is written with Mod; a disabled item stays visible, greyed, and is skipped."
+          "description": "{ value, label, shortcut?, danger?, disabled?, iconStart?, iconEnd? }, { separator: true } or { group: \"Label\", items: [...] }. shortcut is written with Mod; a disabled item stays visible, greyed, and is skipped. iconStart and iconEnd are icons before and after the label: a name, or your own element."
         },
         {
           "name": "variant",
@@ -10735,6 +11244,16 @@
           "name": "apple",
           "type": "boolean",
           "description": "Mac signs for shortcuts; in the browser it is detected, on the server say it."
+        },
+        {
+          "name": "iconStart",
+          "type": "icon",
+          "description": "An icon before the button's label: the name of an icon (see Icon), or your own element (React element, Vue component or slot, Svelte snippet, Jinja Markup). Decoration: the label stays the name."
+        },
+        {
+          "name": "iconEnd",
+          "type": "icon",
+          "description": "The same after the button's label, for example chevron-down."
         },
         {
           "name": "children / default slot",
@@ -10900,6 +11419,46 @@
           },
           "text": "Right-click or long-press this row.",
           "html": "<div class=\"jn-menu jn-menu--context\"><div class=\"jn-menu__area\" tabindex=\"0\" role=\"group\" aria-label=\"Row actions\" aria-keyshortcuts=\"Shift+F10\">Right-click or long-press this row.</div><div id=\"row-menu\" class=\"jn-menu__list\" role=\"menu\" aria-label=\"Row actions\" popover=\"auto\"><div class=\"jn-menu__group\" role=\"group\" aria-labelledby=\"row-menu-g0\"><div class=\"jn-menu__heading\" id=\"row-menu-g0\" role=\"presentation\">Edit</div><button type=\"button\" class=\"jn-menu__item\" role=\"menuitem\" tabindex=\"-1\" data-value=\"copy\" aria-keyshortcuts=\"Control+C\"><span class=\"jn-menu__label\">Copy</span><kbd class=\"jn-kbd\" aria-hidden=\"true\">Ctrl+C</kbd></button><button type=\"button\" class=\"jn-menu__item\" role=\"menuitem\" tabindex=\"-1\" data-value=\"paste\" aria-keyshortcuts=\"Control+V\"><span class=\"jn-menu__label\">Paste</span><kbd class=\"jn-kbd\" aria-hidden=\"true\">Ctrl+V</kbd></button></div><div class=\"jn-menu__separator\" role=\"separator\"></div><button type=\"button\" class=\"jn-menu__item jn-menu__item--danger\" role=\"menuitem\" tabindex=\"-1\" data-value=\"remove\"><span class=\"jn-menu__label\">Remove row</span></button></div></div>"
+        },
+        {
+          "name": "With icons",
+          "shows": "Actions with an icon before each label, and an arrow at the end of the button.",
+          "props": {
+            "id": "file-actions-icons",
+            "label": "Actions",
+            "apple": false,
+            "items": [
+              {
+                "value": "rename",
+                "label": "Rename",
+                "shortcut": "F2",
+                "iconStart": "edit"
+              },
+              {
+                "value": "duplicate",
+                "label": "Duplicate",
+                "shortcut": "Mod+Shift+U",
+                "iconStart": "copy"
+              },
+              {
+                "value": "share",
+                "label": "Share",
+                "disabled": true,
+                "iconStart": "share"
+              },
+              {
+                "separator": true
+              },
+              {
+                "value": "delete",
+                "label": "Delete",
+                "danger": true,
+                "iconStart": "trash"
+              }
+            ],
+            "iconEnd": "chevron-down"
+          },
+          "html": "<div class=\"jn-menu\"><button type=\"button\" class=\"jn-button jn-button--secondary jn-menu__button\" popoverTarget=\"file-actions-icons\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"file-actions-icons\"><span class=\"jn-button__label\">Actions<span class=\"jn-icon-slot jn-icon-slot--end\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M19 9L12 15L5 9\"></path></svg></span></span></button><div id=\"file-actions-icons\" class=\"jn-menu__list\" role=\"menu\" aria-label=\"Actions\" popover=\"auto\"><button type=\"button\" class=\"jn-menu__item\" role=\"menuitem\" tabindex=\"-1\" data-value=\"rename\" aria-keyshortcuts=\"F2\"><span class=\"jn-menu__label\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M14.3601 4.07866L15.2869 3.15178C16.8226 1.61607 19.3125 1.61607 20.8482 3.15178C22.3839 4.68748 22.3839 7.17735 20.8482 8.71306L19.9213 9.63993M14.3601 4.07866C14.3601 4.07866 14.4759 6.04828 16.2138 7.78618C17.9517 9.52407 19.9213 9.63993 19.9213 9.63993M19.9213 9.63993L11.4001 18.1612C10.8229 18.7383 10.5344 19.0269 10.2162 19.2751C9.84082 19.5679 9.43469 19.8189 9.00498 20.0237C8.6407 20.1973 8.25352 20.3263 7.47918 20.5844L4.19792 21.6782L3.39584 21.9456C3.01478 22.0726 2.59466 21.9734 2.31063 21.6894C2.0266 21.4053 1.92743 20.9852 2.05445 20.6042L2.32181 19.8021L3.41556 16.5208C3.67368 15.7465 3.80273 15.3593 3.97634 14.995C4.18114 14.5653 4.43213 14.1592 4.7249 13.7838C4.97308 13.4656 5.26166 13.1771 5.83882 12.5999L14.3601 4.07866M4.19792 21.6782L2.32181 19.8021\"></path></svg></span>Rename</span><kbd class=\"jn-kbd\" aria-hidden=\"true\">F2</kbd></button><button type=\"button\" class=\"jn-menu__item\" role=\"menuitem\" tabindex=\"-1\" data-value=\"duplicate\" aria-keyshortcuts=\"Control+Shift+U\"><span class=\"jn-menu__label\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M12 22H15C17.8284 22 19.2426 22 20.1213 21.1213C21 20.2426 21 18.8284 21 16V11C21 8.17157 21 6.75736 20.1213 5.87868C19.2426 5 17.8284 5 15 5H12C9.17157 5 7.75736 5 6.87868 5.87868C6 6.75736 6 8.17157 6 11V16C6 18.8284 6 20.2426 6.87868 21.1213C7.75736 22 9.17157 22 12 22Z\"></path><path d=\"M6 19C4.34315 19 3 17.6569 3 16V10C3 6.22876 3 4.34315 4.17157 3.17157C5.34315 2 7.22876 2 11 2H15C16.6569 2 18 3.34315 18 5\"></path></svg></span>Duplicate</span><kbd class=\"jn-kbd\" aria-hidden=\"true\">Ctrl+Shift+U</kbd></button><button type=\"button\" class=\"jn-menu__item\" role=\"menuitem\" tabindex=\"-1\" data-value=\"share\" aria-disabled=\"true\"><span class=\"jn-menu__label\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M19.5 5.5C19.5 6.88071 18.3807 8 17 8C15.6193 8 14.5 6.88071 14.5 5.5C14.5 4.11929 15.6193 3 17 3C18.3807 3 19.5 4.11929 19.5 5.5Z\"></path><path d=\"M14.5 18.5C14.5 17.1193 15.6193 16 17 16C18.3807 16 19.5 17.1193 19.5 18.5C19.5 19.8807 18.3807 21 17 21C15.6193 21 14.5 19.8807 14.5 18.5Z\"></path><path d=\"M4.5 12C4.5 10.6193 5.61929 9.5 7 9.5C8.38071 9.5 9.5 10.6193 9.5 12C9.5 13.3807 8.38071 14.5 7 14.5C5.61929 14.5 4.5 13.3807 4.5 12Z\"></path><path d=\"M9.09668 13.3628L14.9038 17.1374\"></path><path d=\"M9.09668 10.6372L14.9039 6.86258\"></path></svg></span>Share</span></button><div class=\"jn-menu__separator\" role=\"separator\"></div><button type=\"button\" class=\"jn-menu__item jn-menu__item--danger\" role=\"menuitem\" tabindex=\"-1\" data-value=\"delete\"><span class=\"jn-menu__label\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M20.5001 6H3.5\"></path><path d=\"M18.8332 8.5L18.3732 15.3991C18.1962 18.054 18.1077 19.3815 17.2427 20.1907C16.3777 21 15.0473 21 12.3865 21H11.6132C8.95235 21 7.62195 21 6.75694 20.1907C5.89194 19.3815 5.80344 18.054 5.62644 15.3991L5.1665 8.5\"></path><path d=\"M9.5 11L10 16\"></path><path d=\"M14.5 11L14 16\"></path><path d=\"M6.5 6C6.55588 6 6.58382 6 6.60915 5.99936C7.43259 5.97849 8.15902 5.45491 8.43922 4.68032C8.44784 4.65649 8.45667 4.62999 8.47434 4.57697L8.57143 4.28571L8.57143 4.2857C8.65431 4.03708 8.69575 3.91275 8.75071 3.8072C8.97001 3.38607 9.37574 3.09364 9.84461 3.01877C9.96213 3 10.0932 3 10.3553 3H13.6447C13.9068 3 14.0379 3 14.1554 3.01877C14.6243 3.09364 15.03 3.38607 15.2493 3.8072C15.3043 3.91276 15.3457 4.03708 15.4286 4.28571L15.5257 4.57697L15.5258 4.57733C15.5433 4.63004 15.5522 4.65656 15.5608 4.68032C15.841 5.45491 16.5674 5.97849 17.3909 5.99936C17.4162 6 17.4441 6 17.5 6\"></path></svg></span>Delete</span></button></div></div>"
         }
       ],
       "cssVars": [
@@ -10914,7 +11473,11 @@
       ],
       "file": "registry/components/menu.json",
       "tokens": [
+        "icon-stroke",
+        "icon-size",
+        "icon-stroke-bold",
         "space-2",
+        "space-1",
         "size-target",
         "space-3",
         "weight-bold",
@@ -10929,7 +11492,6 @@
         "color-error",
         "size-mark",
         "size-target-min",
-        "space-1",
         "text-s",
         "opacity-disabled",
         "size-line",
@@ -10955,6 +11517,7 @@
       "whenToUse": "Apps with a handful of main sections on tablet and desktop widths.",
       "whenNotToUse": "More than seven destinations or deep trees: use a full sidebar with at most two levels. Phones: use a bottom bar in the thumb zone.",
       "css": [
+        "icons.css",
         "components/nav-rail.css"
       ],
       "anatomy": [
@@ -10977,6 +11540,10 @@
         {
           "part": "jn-rail__label",
           "role": "Always visible text."
+        },
+        {
+          "part": "jn-icon-slot",
+          "role": "<span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end)."
         }
       ],
       "attributes": "jn-rail",
@@ -10988,8 +11555,8 @@
         },
         {
           "name": "items",
-          "type": "{ href, label, icon?, current? }[]",
-          "description": "Destinations."
+          "type": "{ href, label, icon?, current?, iconStart?, iconEnd? }[]",
+          "description": "Destinations. iconStart and iconEnd are icons before and after the label: a name, or your own element. icon sits above the label."
         }
       ],
       "states": [
@@ -11066,13 +11633,42 @@
             ]
           },
           "html": "<nav class=\"jn-rail\" aria-label=\"Main\"><ul class=\"jn-rail__list\"><li><a class=\"jn-rail__item\" href=\"/\" aria-current=\"page\"><span class=\"jn-rail__label\">Queue</span></a></li><li><a class=\"jn-rail__item\" href=\"/found\"><span class=\"jn-rail__label\">Found</span></a></li><li><a class=\"jn-rail__item\" href=\"/settings\"><span class=\"jn-rail__label\">Settings</span></a></li></ul></nav>"
+        },
+        {
+          "name": "With icons",
+          "shows": "Destinations with an icon above each label; the current one is drawn heavier.",
+          "props": {
+            "label": "Main",
+            "items": [
+              {
+                "href": "/",
+                "label": "Queue",
+                "current": true,
+                "icon": "home"
+              },
+              {
+                "href": "/found",
+                "label": "Found",
+                "icon": "search"
+              },
+              {
+                "href": "/settings",
+                "label": "Settings",
+                "icon": "settings"
+              }
+            ]
+          },
+          "html": "<nav class=\"jn-rail\" aria-label=\"Main\"><ul class=\"jn-rail__list\"><li><a class=\"jn-rail__item\" href=\"/\" aria-current=\"page\"><span class=\"jn-rail__icon\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M7.88403 3.86687L5.88403 5.10813C3.98695 6.28551 3.0384 6.87421 2.5192 7.82274C2 8.77128 2 9.91549 2 12.2039V13.725C2 17.6258 2 19.5763 3.17157 20.7881C4.34315 22 6.22876 22 10 22H14C17.7712 22 19.6569 22 20.8284 20.7881C22 19.5763 22 17.6258 22 13.725V12.2039C22 9.91549 22 8.77128 21.4808 7.82274C20.9616 6.87421 20.0131 6.28551 18.116 5.10812L16.116 3.86687C14.1106 2.62229 13.1079 2 12 2C10.8921 2 9.88939 2.62229 7.88403 3.86687Z\"></path><path d=\"M12 15L12 18\"></path></svg></span><span class=\"jn-rail__label\">Queue</span></a></li><li><a class=\"jn-rail__item\" href=\"/found\"><span class=\"jn-rail__icon\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M2 11.5a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0Z\"></path><path d=\"M18.2168 18.2178L21.9994 22.0004\"></path></svg></span><span class=\"jn-rail__label\">Found</span></a></li><li><a class=\"jn-rail__item\" href=\"/settings\"><span class=\"jn-rail__icon\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z\"></path><path d=\"M12.0005 2C12.9324 2 13.3983 2 13.7658 2.15224C14.2559 2.35523 14.6452 2.74458 14.8482 3.23463C14.9409 3.45833 14.9772 3.71848 14.9914 4.09794C15.0122 4.65566 15.2982 5.17191 15.7816 5.45096C16.2649 5.73002 16.855 5.71959 17.3484 5.4588C17.6841 5.28136 17.9276 5.18269 18.1676 5.15109C18.6935 5.08185 19.2254 5.22436 19.6462 5.54727C19.9618 5.78945 20.1948 6.19297 20.6607 7C21.1267 7.80703 21.3596 8.21055 21.4116 8.60497C21.4808 9.13087 21.3383 9.66273 21.0154 10.0835C20.868 10.2757 20.6608 10.4371 20.3392 10.6392C19.8667 10.9361 19.5626 11.4418 19.5626 11.9999C19.5626 12.558 19.8666 13.0639 20.3392 13.3608C20.6607 13.5628 20.8679 13.7243 21.0153 13.9164C21.3382 14.3372 21.4807 14.8691 21.4115 15.395C21.3595 15.7894 21.1266 16.1929 20.6606 16.9999C20.1947 17.807 19.9617 18.2105 19.6461 18.4527C19.2253 18.7756 18.6934 18.9181 18.1675 18.8488C17.9275 18.8172 17.6841 18.7186 17.3484 18.5412C16.8549 18.2804 16.2648 18.2699 15.7815 18.549C15.2982 18.8281 15.0122 19.3443 14.9914 19.902C14.9772 20.2815 14.9409 20.5417 14.8482 20.7654C14.6452 21.2554 14.2559 21.6448 13.7658 21.8478C13.3983 22 12.9324 22 12.0005 22C11.0686 22 10.6027 22 10.2351 21.8478C9.74505 21.6448 9.35571 21.2554 9.15272 20.7654C9.06006 20.5417 9.0238 20.2815 9.0096 19.9021C8.98874 19.3443 8.70273 18.8281 8.21939 18.549C7.73605 18.27 7.14596 18.2804 6.65253 18.5412C6.31681 18.7186 6.07338 18.8173 5.83333 18.8489C5.30743 18.9181 4.77557 18.7756 4.35475 18.4527C4.03913 18.2106 3.80616 17.807 3.34022 17C2.87428 16.193 2.64131 15.7894 2.58938 15.395C2.52015 14.8691 2.66266 14.3373 2.98557 13.9165C3.13297 13.7244 3.34013 13.5629 3.66167 13.3608C4.13424 13.0639 4.43832 12.5581 4.43835 12C4.43838 11.4419 4.13429 10.936 3.66167 10.639C3.34019 10.437 3.13305 10.2756 2.98566 10.0835C2.66276 9.66266 2.52025 9.1308 2.58948 8.60491C2.64141 8.21048 2.87438 7.80697 3.34032 6.99993C3.80626 6.1929 4.03923 5.78938 4.35485 5.5472C4.77567 5.22429 5.30753 5.08178 5.83342 5.15102C6.07349 5.18262 6.31693 5.2813 6.65268 5.45876C7.14608 5.71954 7.73612 5.72996 8.21943 5.45093C8.70274 5.17189 8.98875 4.65568 9.0096 4.09799C9.02379 3.7185 9.06005 3.45834 9.15272 3.23463C9.35571 2.74458 9.74505 2.35523 10.2351 2.15224C10.6027 2 11.0686 2 12.0005 2Z\"></path></svg></span><span class=\"jn-rail__label\">Settings</span></a></li></ul></nav>"
         }
       ],
       "file": "registry/components/nav-rail.json",
       "tokens": [
-        "size-rail",
+        "icon-stroke",
+        "icon-size",
+        "icon-stroke-bold",
         "space-2",
         "space-1",
+        "size-rail",
         "size-target",
         "text-s",
         "color-quiet",
@@ -11083,7 +11679,6 @@
         "size-mark",
         "radius-round",
         "color-accent",
-        "icon-size",
         "text-m"
       ]
     },
@@ -11099,6 +11694,7 @@
       "whenToUse": "Amounts people count up or down: quantity, guests, servings, a weight or a duration, where typing and stepping both make sense.",
       "whenNotToUse": "Numbers that are really codes (card number, postcode, one-time code): use a TextField with inputmode=numeric. A rough value on a scale: RangeSlider.",
       "css": [
+        "icons.css",
         "components/text-field.css",
         "components/number-field.css"
       ],
@@ -11286,7 +11882,7 @@
             "max": 12,
             "width": "xs"
           },
-          "html": "<div class=\"jn-field jn-number jn-field--xs\"><label class=\"jn-field__label\" for=\"guests\">Guests</label><div class=\"jn-field__group\"><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"guests\" aria-label=\"Decrease Guests\">−</button><input type=\"number\" id=\"guests\" class=\"jn-field__control jn-number__input\" inputMode=\"decimal\" min=\"1\" max=\"12\" step=\"1\" value=\"2\"/><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"guests\" aria-label=\"Increase Guests\">+</button></div><span class=\"jn-sr\" role=\"status\"></span></div>"
+          "html": "<div class=\"jn-field jn-number jn-field--xs\"><label class=\"jn-field__label\" for=\"guests\">Guests</label><div class=\"jn-field__group\"><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"guests\" aria-label=\"Decrease Guests\"><span class=\"jn-glyph jn-glyph--minus\" aria-hidden=\"true\"></span></button><input type=\"number\" id=\"guests\" class=\"jn-field__control jn-number__input\" inputMode=\"decimal\" min=\"1\" max=\"12\" step=\"1\" value=\"2\"/><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"guests\" aria-label=\"Increase Guests\"><span class=\"jn-glyph jn-glyph--plus\" aria-hidden=\"true\"></span></button></div><span class=\"jn-sr\" role=\"status\"></span></div>"
         },
         {
           "name": "Weight with a unit and a hint",
@@ -11300,7 +11896,7 @@
             "unit": "kg",
             "hint": "In steps of half a kilo."
           },
-          "html": "<div class=\"jn-field jn-number jn-field--s\"><label class=\"jn-field__label\" for=\"weight\">Weight</label><div class=\"jn-field__group\"><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"weight\" aria-label=\"Decrease Weight\">−</button><input type=\"number\" id=\"weight\" class=\"jn-field__control jn-number__input\" inputMode=\"decimal\" min=\"0\" step=\"0.5\" aria-describedby=\"weight-unit weight-hint\" value=\"2.5\"/><span class=\"jn-field__affix\" id=\"weight-unit\">kg</span><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"weight\" aria-label=\"Increase Weight\">+</button></div><span class=\"jn-sr\" role=\"status\"></span><p class=\"jn-field__hint\" id=\"weight-hint\">In steps of half a kilo.</p></div>"
+          "html": "<div class=\"jn-field jn-number jn-field--s\"><label class=\"jn-field__label\" for=\"weight\">Weight</label><div class=\"jn-field__group\"><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"weight\" aria-label=\"Decrease Weight\"><span class=\"jn-glyph jn-glyph--minus\" aria-hidden=\"true\"></span></button><input type=\"number\" id=\"weight\" class=\"jn-field__control jn-number__input\" inputMode=\"decimal\" min=\"0\" step=\"0.5\" aria-describedby=\"weight-unit weight-hint\" value=\"2.5\"/><span class=\"jn-field__affix\" id=\"weight-unit\">kg</span><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"weight\" aria-label=\"Increase Weight\"><span class=\"jn-glyph jn-glyph--plus\" aria-hidden=\"true\"></span></button></div><span class=\"jn-sr\" role=\"status\"></span><p class=\"jn-field__hint\" id=\"weight-hint\">In steps of half a kilo.</p></div>"
         },
         {
           "name": "Empty with an error",
@@ -11314,15 +11910,18 @@
             "unit": "min",
             "error": "Enter a duration between 5 and 240 minutes."
           },
-          "html": "<div class=\"jn-field jn-number jn-field--s\"><label class=\"jn-field__label\" for=\"minutes\">Duration</label><div class=\"jn-field__group\"><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"minutes\" aria-label=\"Decrease Duration\">−</button><input type=\"number\" id=\"minutes\" class=\"jn-field__control jn-number__input\" inputMode=\"decimal\" min=\"5\" max=\"240\" step=\"5\" aria-describedby=\"minutes-unit minutes-error\" aria-invalid=\"true\" value=\"\"/><span class=\"jn-field__affix\" id=\"minutes-unit\">min</span><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"minutes\" aria-label=\"Increase Duration\">+</button></div><span class=\"jn-sr\" role=\"status\"></span><p class=\"jn-field__error\" id=\"minutes-error\">Enter a duration between 5 and 240 minutes.</p></div>"
+          "html": "<div class=\"jn-field jn-number jn-field--s\"><label class=\"jn-field__label\" for=\"minutes\">Duration</label><div class=\"jn-field__group\"><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"minutes\" aria-label=\"Decrease Duration\"><span class=\"jn-glyph jn-glyph--minus\" aria-hidden=\"true\"></span></button><input type=\"number\" id=\"minutes\" class=\"jn-field__control jn-number__input\" inputMode=\"decimal\" min=\"5\" max=\"240\" step=\"5\" aria-describedby=\"minutes-unit minutes-error\" aria-invalid=\"true\" value=\"\"/><span class=\"jn-field__affix\" id=\"minutes-unit\">min</span><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"minutes\" aria-label=\"Increase Duration\"><span class=\"jn-glyph jn-glyph--plus\" aria-hidden=\"true\"></span></button></div><span class=\"jn-sr\" role=\"status\"></span><p class=\"jn-field__error\" id=\"minutes-error\">Enter a duration between 5 and 240 minutes.</p></div>"
         }
       ],
       "file": "registry/components/number-field.json",
       "tokens": [
+        "icon-stroke",
+        "icon-size",
+        "icon-stroke-bold",
+        "space-2",
         "space-1",
         "weight-bold",
         "size-target",
-        "space-2",
         "space-3",
         "text-m",
         "color-quiet",
@@ -11350,6 +11949,7 @@
       "whenToUse": "Lists people search or compare in, where jumping to a page or coming back to one matters (offset pagination).",
       "whenNotToUse": "Feeds whose items change between loads: offsets shift and show doubles; use LoadMore with a cursor.",
       "css": [
+        "icons.css",
         "components/pagination.css"
       ],
       "behavior": "packages/core/behaviors/pages.js",
@@ -11370,6 +11970,10 @@
         {
           "part": "jn-pagination__gap",
           "role": "\"…\" where pages are left out; hidden from screen readers."
+        },
+        {
+          "part": "jn-icon-slot",
+          "role": "<span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end)."
         }
       ],
       "attributes": "jn-pagination",
@@ -11401,6 +12005,16 @@
           "name": "texts",
           "type": "object",
           "description": "label, previous, next, page (\"Page {page}\"), gap (\"more pages\", the hidden words for a … between pages)."
+        },
+        {
+          "name": "iconStart",
+          "type": "icon",
+          "description": "An icon before \"Previous\": the name of an icon (see Icon), or your own element (React element, Vue component or slot, Svelte snippet, Jinja Markup). Decoration: the label stays the name."
+        },
+        {
+          "name": "iconEnd",
+          "type": "icon",
+          "description": "The same after \"Next\"."
         }
       ],
       "events": [
@@ -11479,13 +12093,28 @@
             "count": 3
           },
           "html": "<nav class=\"jn-pagination\" aria-label=\"Pages\"><ul class=\"jn-pagination__list\"><li><span class=\"jn-pagination__link\" role=\"link\" aria-disabled=\"true\">Previous</span></li><li><button class=\"jn-pagination__link\" aria-label=\"Page 1\" aria-current=\"page\" type=\"button\" data-page=\"1\">1</button></li><li><button class=\"jn-pagination__link\" aria-label=\"Page 2\" type=\"button\" data-page=\"2\">2</button></li><li><button class=\"jn-pagination__link\" aria-label=\"Page 3\" type=\"button\" data-page=\"3\">3</button></li><li><button class=\"jn-pagination__link\" type=\"button\" data-page=\"2\">Next</button></li></ul></nav>"
+        },
+        {
+          "name": "With icons",
+          "shows": "Arrows beside Previous and Next.",
+          "props": {
+            "page": 5,
+            "count": 10,
+            "href": "?page={page}",
+            "iconStart": "arrow-left",
+            "iconEnd": "arrow-right"
+          },
+          "html": "<nav class=\"jn-pagination\" aria-label=\"Pages\"><ul class=\"jn-pagination__list\"><li><a class=\"jn-pagination__link\" rel=\"prev\" href=\"?page=4\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M20 12H4M10 18L4 12L10 6\"></path></svg></span>Previous</a></li><li><a class=\"jn-pagination__link\" aria-label=\"Page 1\" href=\"?page=1\">1</a></li><li><span class=\"jn-pagination__gap\"><span aria-hidden=\"true\">…</span><span class=\"jn-sr\">more pages</span></span></li><li><a class=\"jn-pagination__link\" aria-label=\"Page 4\" href=\"?page=4\">4</a></li><li><a class=\"jn-pagination__link\" aria-label=\"Page 5\" aria-current=\"page\" href=\"?page=5\">5</a></li><li><a class=\"jn-pagination__link\" aria-label=\"Page 6\" href=\"?page=6\">6</a></li><li><span class=\"jn-pagination__gap\"><span aria-hidden=\"true\">…</span><span class=\"jn-sr\">more pages</span></span></li><li><a class=\"jn-pagination__link\" aria-label=\"Page 10\" href=\"?page=10\">10</a></li><li><a class=\"jn-pagination__link\" rel=\"next\" href=\"?page=6\">Next<span class=\"jn-icon-slot jn-icon-slot--end\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M4 12H20M14 18L20 12L14 6\"></path></svg></span></a></li></ul></nav>"
         }
       ],
       "file": "registry/components/pagination.json",
       "tokens": [
+        "icon-stroke",
+        "icon-size",
+        "icon-stroke-bold",
+        "space-2",
         "space-1",
         "size-target",
-        "space-2",
         "radius-m",
         "color-soft",
         "weight-bold",
@@ -11698,6 +12327,7 @@
       "whenToUse": "Menus, a few options, hints and small forms, when the rest of the page should stay usable.",
       "whenNotToUse": "A decision the user must make before going on (ConfirmDialog or Dialog), long content, or a hint on hover and focus (Tooltip).",
       "css": [
+        "icons.css",
         "components/button.css",
         "components/popover.css"
       ],
@@ -11714,6 +12344,10 @@
         {
           "part": "jn-popover__panel",
           "role": "<div popover=\"auto\">, in the top layer while open. Has no role of its own: give its content one."
+        },
+        {
+          "part": "jn-icon-slot",
+          "role": "<span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end)."
         }
       ],
       "attributes": "jn-popover",
@@ -11739,6 +12373,16 @@
           "type": "string",
           "default": "\"secondary\"",
           "description": "The button's variant."
+        },
+        {
+          "name": "iconStart",
+          "type": "icon",
+          "description": "An icon before the button's label: the name of an icon (see Icon), or your own element (React element, Vue component or slot, Svelte snippet, Jinja Markup). Decoration: the label stays the name."
+        },
+        {
+          "name": "iconEnd",
+          "type": "icon",
+          "description": "The same after the label."
         },
         {
           "name": "children / default slot",
@@ -11830,7 +12474,11 @@
       ],
       "file": "registry/components/popover.json",
       "tokens": [
+        "icon-stroke",
+        "icon-size",
+        "icon-stroke-bold",
         "space-2",
+        "space-1",
         "size-target",
         "space-3",
         "weight-bold",
@@ -11845,7 +12493,6 @@
         "color-error",
         "size-mark",
         "size-target-min",
-        "space-1",
         "text-s",
         "opacity-disabled",
         "size-line",
@@ -12437,6 +13084,7 @@
       "whenToUse": "Asking for or showing a judgment on a short scale: a recipe, a product, how helpful a page was.",
       "whenNotToUse": "Exact numbers (show the number), more than ten steps (RangeSlider or NumberField), or a yes or no (two buttons).",
       "css": [
+        "icons.css",
         "components/rating.css"
       ],
       "model": "value",
@@ -12598,6 +13246,10 @@
       ],
       "file": "registry/components/rating.json",
       "tokens": [
+        "icon-stroke",
+        "icon-size",
+        "icon-stroke-bold",
+        "space-2",
         "space-1",
         "weight-bold",
         "size-target",
@@ -12621,6 +13273,7 @@
       "whenToUse": "Switching a view or a setting that applies at once: theme, list or grid, day or week.",
       "whenNotToUse": "More than five options (use a select), or choices inside a form that is submitted later (use radio buttons).",
       "css": [
+        "icons.css",
         "components/segmented-control.css"
       ],
       "model": "value",
@@ -12632,6 +13285,10 @@
         {
           "part": "jn-segmented__option",
           "role": "A toggle button with aria-pressed."
+        },
+        {
+          "part": "jn-icon-slot",
+          "role": "<span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end)."
         }
       ],
       "attributes": "jn-segmented",
@@ -12643,8 +13300,8 @@
         },
         {
           "name": "options",
-          "type": "{ value, label }[]",
-          "description": "The choices."
+          "type": "{ value, label, iconStart?, iconEnd? }[]",
+          "description": "The choices. iconStart and iconEnd are icons before and after the label: a name, or your own element."
         },
         {
           "name": "value",
@@ -12703,14 +13360,44 @@
             ]
           },
           "html": "<div class=\"jn-segmented\" role=\"group\" aria-label=\"Theme\"><button type=\"button\" class=\"jn-segmented__option\" data-value=\"plain\" aria-pressed=\"true\">plain</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"blue\" aria-pressed=\"false\">blue</button></div>"
+        },
+        {
+          "name": "With icons",
+          "shows": "Three views, each with an icon before its label.",
+          "props": {
+            "label": "View",
+            "value": "list",
+            "options": [
+              {
+                "value": "list",
+                "label": "List",
+                "iconStart": "menu"
+              },
+              {
+                "value": "calendar",
+                "label": "Calendar",
+                "iconStart": "calendar"
+              },
+              {
+                "value": "starred",
+                "label": "Starred",
+                "iconStart": "star"
+              }
+            ]
+          },
+          "html": "<div class=\"jn-segmented\" role=\"group\" aria-label=\"View\"><button type=\"button\" class=\"jn-segmented__option\" data-value=\"list\" aria-pressed=\"true\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M20 7L4 7\"></path><path d=\"M20 12L4 12\"></path><path d=\"M20 17L4 17\"></path></svg></span>List</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"calendar\" aria-pressed=\"false\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M10 21.75H14C17.7712 21.75 19.6569 21.75 20.8284 20.5784C22 19.4069 22 17.5212 22 13.75V11.75C22 7.97876 22 6.09315 20.8284 4.92157C19.6569 3.75 17.7712 3.75 14 3.75H10C6.22876 3.75 4.34315 3.75 3.17157 4.92157C2 6.09315 2 7.97876 2 11.75V13.75C2 17.5212 2 19.4069 3.17157 20.5784C4.34315 21.75 6.22876 21.75 10 21.75Z\"></path><path d=\"M2.03516 8.75H21.965\"></path><path d=\"M17 12.75H17.0001\"></path><path d=\"M12 12.75H12.0001\"></path><path d=\"M7 12.75H7.0001\"></path><path d=\"M17 16.7734H17.0001\"></path><path d=\"M12 16.7734H12.0001\"></path><path d=\"M7 16.7734H7.0001\"></path><path d=\"M7 3.78496V2.25\"></path><path d=\"M17 3.78496V2.25\"></path></svg></span>Calendar</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"starred\" aria-pressed=\"false\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M6.67589 7.62805L6.03954 7.77203C3.57986 8.32856 2.35002 8.60682 2.05742 9.54773C1.76482 10.4886 2.60325 11.4691 4.2801 13.4299L4.71392 13.9372C5.19043 14.4944 5.42868 14.773 5.53586 15.1177C5.64305 15.4624 5.60703 15.8341 5.53498 16.5776L5.4694 17.2544C5.21588 19.8706 5.08912 21.1787 5.85515 21.7602C6.62118 22.3417 7.77268 21.8115 10.0757 20.7512L10.6715 20.4768C11.3259 20.1755 11.6531 20.0248 12 20.0248C12.3469 20.0248 12.6741 20.1755 13.3285 20.4768L13.9243 20.7512C16.2273 21.8115 17.3788 22.3417 18.1449 21.7602C18.9109 21.1787 18.7841 19.8706 18.5306 17.2544L18.465 16.5776C18.393 15.8341 18.357 15.4624 18.4641 15.1177C18.5713 14.773 18.8096 14.4944 19.2861 13.9372L19.7199 13.4299C21.3968 11.4691 22.2352 10.4886 21.9426 9.54773C21.65 8.60682 20.4201 8.32856 17.9605 7.77203L17.3241 7.62805C16.6251 7.4699 16.2757 7.39083 15.9951 7.17781C15.7144 6.96479 15.5345 6.64193 15.1745 5.99623L14.8468 5.40837C13.5802 3.13612 12.9469 2 12 2C11.0531 2 10.4198 3.13613 9.15316 5.40838L8.82547 5.99623C8.46553 6.64194 8.28555 6.96479 8.00494 7.17781C7.72433 7.39083 7.37485 7.4699 6.67589 7.62805Z\"></path></svg></span>Starred</button></div>"
         }
       ],
       "file": "registry/components/segmented-control.json",
       "tokens": [
+        "icon-stroke",
+        "icon-size",
+        "icon-stroke-bold",
+        "space-2",
+        "space-1",
         "color-line",
         "radius-m",
         "size-target-min",
-        "space-1",
         "space-3",
         "text-s",
         "color-paper",
@@ -13641,6 +14328,7 @@
       "whenToUse": "Results of an action on this page (\"Saved 3 videos\"), and errors that need action, next to their cause.",
       "whenNotToUse": "A field's own error (TextField error), a confirmation the user may miss without harm away from the action (Toast), or progress (ProgressLine).",
       "css": [
+        "icons.css",
         "components/status-message.css"
       ],
       "anatomy": [
@@ -13718,7 +14406,7 @@
             "tone": "ok"
           },
           "text": "Saved 3 videos",
-          "html": "<p class=\"jn-message jn-message--ok\" role=\"status\"><span class=\"jn-message__icon\" aria-hidden=\"true\">✓</span><span class=\"jn-message__text\">Saved 3 videos</span></p>"
+          "html": "<p class=\"jn-message jn-message--ok\" role=\"status\"><span class=\"jn-message__icon jn-glyph jn-glyph--check\" aria-hidden=\"true\"></span><span class=\"jn-message__text\">Saved 3 videos</span></p>"
         },
         {
           "name": "Error",
@@ -13727,7 +14415,7 @@
             "tone": "error"
           },
           "text": "Could not reach the server. Try again in a minute.",
-          "html": "<p class=\"jn-message jn-message--error\" role=\"alert\"><span class=\"jn-message__icon\" aria-hidden=\"true\">!</span><span class=\"jn-message__text\">Could not reach the server. Try again in a minute.</span></p>"
+          "html": "<p class=\"jn-message jn-message--error\" role=\"alert\"><span class=\"jn-message__icon jn-glyph jn-glyph--alert\" aria-hidden=\"true\"></span><span class=\"jn-message__text\">Could not reach the server. Try again in a minute.</span></p>"
         },
         {
           "name": "Empty, waiting",
@@ -13740,7 +14428,11 @@
       ],
       "file": "registry/components/status-message.json",
       "tokens": [
+        "icon-stroke",
+        "icon-size",
+        "icon-stroke-bold",
         "space-2",
+        "space-1",
         "text-s",
         "weight-heavy",
         "radius-s",
@@ -13867,6 +14559,7 @@
       "whenToUse": "Rare or first-time flows with a fixed order where later steps depend on earlier ones: setup, checkout, configuration.",
       "whenNotToUse": "Tasks people repeat often (offer one form or a shortcut), sections that can be filled in any order (use Disclosure), or a position in a hierarchy (use Breadcrumbs).",
       "css": [
+        "icons.css",
         "components/stepper.css"
       ],
       "anatomy": [
@@ -13901,14 +14594,18 @@
         {
           "part": "jn-sr",
           "role": "\" (done)\" after the name of a done step."
+        },
+        {
+          "part": "jn-icon-slot",
+          "role": "<span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end)."
         }
       ],
       "attributes": "jn-stepper",
       "props": [
         {
           "name": "steps",
-          "type": "{ label: string, href?: string }[]",
-          "description": "The steps in order. href makes a done step a link back."
+          "type": "{ label, href?, iconStart?, iconEnd? }[]",
+          "description": "The steps in order. href makes a done step a link back. iconStart and iconEnd are icons before and after the label: a name, or your own element."
         },
         {
           "name": "current",
@@ -14028,7 +14725,7 @@
               }
             ]
           },
-          "html": "<div class=\"jn-stepper\"><p class=\"jn-stepper__count\">Step 2 of 4: Payment</p><ol class=\"jn-stepper__list\" aria-label=\"Steps\"><li class=\"jn-stepper__step jn-stepper__step--done\"><a class=\"jn-stepper__link\" href=\"#account\"><span class=\"jn-stepper__mark\" aria-hidden=\"true\">✓</span><span class=\"jn-stepper__label\">Account<span class=\"jn-sr\"> (done)</span></span></a></li><li class=\"jn-stepper__step jn-stepper__step--current\" aria-current=\"step\"><span class=\"jn-stepper__mark\" aria-hidden=\"true\">2</span><span class=\"jn-stepper__label\">Payment</span></li><li class=\"jn-stepper__step jn-stepper__step--upcoming\"><span class=\"jn-stepper__mark\" aria-hidden=\"true\">3</span><span class=\"jn-stepper__label\">Address</span></li><li class=\"jn-stepper__step jn-stepper__step--upcoming\"><span class=\"jn-stepper__mark\" aria-hidden=\"true\">4</span><span class=\"jn-stepper__label\">Review</span></li></ol></div>"
+          "html": "<div class=\"jn-stepper\"><p class=\"jn-stepper__count\">Step 2 of 4: Payment</p><ol class=\"jn-stepper__list\" aria-label=\"Steps\"><li class=\"jn-stepper__step jn-stepper__step--done\"><a class=\"jn-stepper__link\" href=\"#account\"><span class=\"jn-stepper__mark jn-glyph jn-glyph--check\" aria-hidden=\"true\"></span><span class=\"jn-stepper__label\">Account<span class=\"jn-sr\"> (done)</span></span></a></li><li class=\"jn-stepper__step jn-stepper__step--current\" aria-current=\"step\"><span class=\"jn-stepper__mark\" aria-hidden=\"true\">2</span><span class=\"jn-stepper__label\">Payment</span></li><li class=\"jn-stepper__step jn-stepper__step--upcoming\"><span class=\"jn-stepper__mark\" aria-hidden=\"true\">3</span><span class=\"jn-stepper__label\">Address</span></li><li class=\"jn-stepper__step jn-stepper__step--upcoming\"><span class=\"jn-stepper__mark\" aria-hidden=\"true\">4</span><span class=\"jn-stepper__label\">Review</span></li></ol></div>"
         },
         {
           "name": "Last step",
@@ -14047,12 +14744,40 @@
               }
             ]
           },
-          "html": "<div class=\"jn-stepper\"><p class=\"jn-stepper__count\">Step 3 of 3: Publish</p><ol class=\"jn-stepper__list\" aria-label=\"Steps\"><li class=\"jn-stepper__step jn-stepper__step--done\"><span class=\"jn-stepper__mark\" aria-hidden=\"true\">✓</span><span class=\"jn-stepper__label\">Upload<span class=\"jn-sr\"> (done)</span></span></li><li class=\"jn-stepper__step jn-stepper__step--done\"><span class=\"jn-stepper__mark\" aria-hidden=\"true\">✓</span><span class=\"jn-stepper__label\">Check<span class=\"jn-sr\"> (done)</span></span></li><li class=\"jn-stepper__step jn-stepper__step--current\" aria-current=\"step\"><span class=\"jn-stepper__mark\" aria-hidden=\"true\">3</span><span class=\"jn-stepper__label\">Publish</span></li></ol></div>"
+          "html": "<div class=\"jn-stepper\"><p class=\"jn-stepper__count\">Step 3 of 3: Publish</p><ol class=\"jn-stepper__list\" aria-label=\"Steps\"><li class=\"jn-stepper__step jn-stepper__step--done\"><span class=\"jn-stepper__mark jn-glyph jn-glyph--check\" aria-hidden=\"true\"></span><span class=\"jn-stepper__label\">Upload<span class=\"jn-sr\"> (done)</span></span></li><li class=\"jn-stepper__step jn-stepper__step--done\"><span class=\"jn-stepper__mark jn-glyph jn-glyph--check\" aria-hidden=\"true\"></span><span class=\"jn-stepper__label\">Check<span class=\"jn-sr\"> (done)</span></span></li><li class=\"jn-stepper__step jn-stepper__step--current\" aria-current=\"step\"><span class=\"jn-stepper__mark\" aria-hidden=\"true\">3</span><span class=\"jn-stepper__label\">Publish</span></li></ol></div>"
+        },
+        {
+          "name": "With icons",
+          "shows": "A finished step that links back, with an icon after its label.",
+          "props": {
+            "current": 1,
+            "steps": [
+              {
+                "label": "Account",
+                "href": "#account",
+                "iconEnd": "edit"
+              },
+              {
+                "label": "Payment"
+              },
+              {
+                "label": "Address"
+              },
+              {
+                "label": "Review"
+              }
+            ]
+          },
+          "html": "<div class=\"jn-stepper\"><p class=\"jn-stepper__count\">Step 2 of 4: Payment</p><ol class=\"jn-stepper__list\" aria-label=\"Steps\"><li class=\"jn-stepper__step jn-stepper__step--done\"><a class=\"jn-stepper__link\" href=\"#account\"><span class=\"jn-stepper__mark jn-glyph jn-glyph--check\" aria-hidden=\"true\"></span><span class=\"jn-stepper__label\">Account<span class=\"jn-icon-slot jn-icon-slot--end\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M14.3601 4.07866L15.2869 3.15178C16.8226 1.61607 19.3125 1.61607 20.8482 3.15178C22.3839 4.68748 22.3839 7.17735 20.8482 8.71306L19.9213 9.63993M14.3601 4.07866C14.3601 4.07866 14.4759 6.04828 16.2138 7.78618C17.9517 9.52407 19.9213 9.63993 19.9213 9.63993M19.9213 9.63993L11.4001 18.1612C10.8229 18.7383 10.5344 19.0269 10.2162 19.2751C9.84082 19.5679 9.43469 19.8189 9.00498 20.0237C8.6407 20.1973 8.25352 20.3263 7.47918 20.5844L4.19792 21.6782L3.39584 21.9456C3.01478 22.0726 2.59466 21.9734 2.31063 21.6894C2.0266 21.4053 1.92743 20.9852 2.05445 20.6042L2.32181 19.8021L3.41556 16.5208C3.67368 15.7465 3.80273 15.3593 3.97634 14.995C4.18114 14.5653 4.43213 14.1592 4.7249 13.7838C4.97308 13.4656 5.26166 13.1771 5.83882 12.5999L14.3601 4.07866M4.19792 21.6782L2.32181 19.8021\"></path></svg></span><span class=\"jn-sr\"> (done)</span></span></a></li><li class=\"jn-stepper__step jn-stepper__step--current\" aria-current=\"step\"><span class=\"jn-stepper__mark\" aria-hidden=\"true\">2</span><span class=\"jn-stepper__label\">Payment</span></li><li class=\"jn-stepper__step jn-stepper__step--upcoming\"><span class=\"jn-stepper__mark\" aria-hidden=\"true\">3</span><span class=\"jn-stepper__label\">Address</span></li><li class=\"jn-stepper__step jn-stepper__step--upcoming\"><span class=\"jn-stepper__mark\" aria-hidden=\"true\">4</span><span class=\"jn-stepper__label\">Review</span></li></ol></div>"
         }
       ],
       "file": "registry/components/stepper.json",
       "tokens": [
+        "icon-stroke",
+        "icon-size",
+        "icon-stroke-bold",
         "space-2",
+        "space-1",
         "text-s",
         "color-quiet",
         "space-4",
@@ -14076,6 +14801,7 @@
       "whenToUse": "Data with the same fields per row that people scan, compare or sort: files, orders, prices, results.",
       "whenNotToUse": "Layout, or items with one main line each (use ListRow). On a phone with more than about four columns, set stack so rows become cards; stacked rows can no longer be compared down a column, so keep the sideways scroll when comparing is the point.",
       "css": [
+        "icons.css",
         "components/table.css"
       ],
       "behavior": "packages/core/behaviors/table.js",
@@ -14386,9 +15112,13 @@
       ],
       "file": "registry/components/table.json",
       "tokens": [
+        "icon-stroke",
+        "icon-size",
+        "icon-stroke-bold",
+        "space-2",
+        "space-1",
         "focus-width",
         "focus-offset",
-        "space-2",
         "weight-heavy",
         "space-3",
         "color-line",
@@ -14397,7 +15127,6 @@
         "color-quiet",
         "color-ink",
         "color-soft",
-        "space-1",
         "size-target-min",
         "size-target",
         "text-m"
@@ -14414,6 +15143,7 @@
       "whenToUse": "Two to about six views of related content on one page that people switch between and rarely need side by side: profile, security and billing settings; code in three languages.",
       "whenNotToUse": "Steps in a flow (Stepper), filtering one list (FilterChips or SegmentedControl), navigating to other pages (links with aria-current, NavRail or AppBar), or content people compare at once (show it together). A single section that opens and closes: Disclosure.",
       "css": [
+        "icons.css",
         "components/tabs.css"
       ],
       "behavior": "packages/core/behaviors/tabs.js",
@@ -14434,6 +15164,10 @@
         {
           "part": "jn-tabs__panel",
           "role": "role=tabpanel, labelled by its tab, tabindex=0 so Tab reaches it; hidden when not selected."
+        },
+        {
+          "part": "jn-icon-slot",
+          "role": "<span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end)."
         }
       ],
       "attributes": "jn-tabs",
@@ -14450,8 +15184,8 @@
         },
         {
           "name": "tabs",
-          "type": "{ value, label, content }[]",
-          "description": "The tabs. content is the panel's text; panel renders richer content. Values become part of ids: keep them id-safe (letters, digits, dashes)."
+          "type": "{ value, label, content, iconStart?, iconEnd? }[]",
+          "description": "The tabs. content is the panel's text; panel renders richer content. Values become part of ids: keep them id-safe (letters, digits, dashes). iconStart and iconEnd are icons before and after the label: a name, or your own element."
         },
         {
           "name": "value",
@@ -14597,12 +15331,45 @@
             ]
           },
           "html": "<div class=\"jn-tabs\" data-activation=\"manual\"><div class=\"jn-tabs__list\" role=\"tablist\" aria-label=\"Example code\"><button type=\"button\" role=\"tab\" class=\"jn-tabs__tab\" id=\"code-tab-react\" data-value=\"react\" aria-selected=\"false\" aria-controls=\"code-panel-react\" tabindex=\"-1\">React</button><button type=\"button\" role=\"tab\" class=\"jn-tabs__tab\" id=\"code-tab-vue\" data-value=\"vue\" aria-selected=\"true\" aria-controls=\"code-panel-vue\" tabindex=\"0\">Vue</button></div><div class=\"jn-tabs__panel\" role=\"tabpanel\" id=\"code-panel-react\" aria-labelledby=\"code-tab-react\" tabindex=\"0\" hidden=\"\">import { Tabs } from &quot;@codecaros/joinery-react&quot;</div><div class=\"jn-tabs__panel\" role=\"tabpanel\" id=\"code-panel-vue\" aria-labelledby=\"code-tab-vue\" tabindex=\"0\">import { Tabs } from &quot;@codecaros/joinery-vue&quot;</div></div>"
+        },
+        {
+          "name": "With icons",
+          "shows": "Tabs with an icon before each label.",
+          "props": {
+            "id": "account-icons",
+            "label": "Account",
+            "tabs": [
+              {
+                "value": "profile",
+                "label": "Profile",
+                "content": "Name, picture and the e-mail address others see.",
+                "iconStart": "user"
+              },
+              {
+                "value": "security",
+                "label": "Security",
+                "content": "Password and two-step sign-in.",
+                "iconStart": "eye-closed"
+              },
+              {
+                "value": "billing",
+                "label": "Billing",
+                "content": "Plan, invoices and payment method.",
+                "iconStart": "calendar"
+              }
+            ]
+          },
+          "html": "<div class=\"jn-tabs\"><div class=\"jn-tabs__list\" role=\"tablist\" aria-label=\"Account\"><button type=\"button\" role=\"tab\" class=\"jn-tabs__tab\" id=\"account-icons-tab-profile\" data-value=\"profile\" aria-selected=\"true\" aria-controls=\"account-icons-panel-profile\" tabindex=\"0\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M8 6a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z\"></path><path d=\"M20 17.5C20 19.9853 20 22 12 22C4 22 4 19.9853 4 17.5C4 15.0147 7.58172 13 12 13C16.4183 13 20 15.0147 20 17.5Z\"></path></svg></span>Profile</button><button type=\"button\" role=\"tab\" class=\"jn-tabs__tab\" id=\"account-icons-tab-security\" data-value=\"security\" aria-selected=\"false\" aria-controls=\"account-icons-panel-security\" tabindex=\"-1\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M2 7C2 7 2.94141 9.19661 5 11.1288C6.61629 12.6459 8.92126 14 12 14M22 7C22 7 21.0586 9.19661 19 11.1288C18.0872 11.9856 16.9547 12.7904 15.5872 13.3287C14.5334 13.7435 13.34 14 12 14M12 14V16.5M5 11.1288L3.5 12.6288M15.5872 13.3287L17 15.5M19 11.1288L20.5 12.6288M8.41281 13.3287L7 15.5\"></path></svg></span>Security</button><button type=\"button\" role=\"tab\" class=\"jn-tabs__tab\" id=\"account-icons-tab-billing\" data-value=\"billing\" aria-selected=\"false\" aria-controls=\"account-icons-panel-billing\" tabindex=\"-1\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M10 21.75H14C17.7712 21.75 19.6569 21.75 20.8284 20.5784C22 19.4069 22 17.5212 22 13.75V11.75C22 7.97876 22 6.09315 20.8284 4.92157C19.6569 3.75 17.7712 3.75 14 3.75H10C6.22876 3.75 4.34315 3.75 3.17157 4.92157C2 6.09315 2 7.97876 2 11.75V13.75C2 17.5212 2 19.4069 3.17157 20.5784C4.34315 21.75 6.22876 21.75 10 21.75Z\"></path><path d=\"M2.03516 8.75H21.965\"></path><path d=\"M17 12.75H17.0001\"></path><path d=\"M12 12.75H12.0001\"></path><path d=\"M7 12.75H7.0001\"></path><path d=\"M17 16.7734H17.0001\"></path><path d=\"M12 16.7734H12.0001\"></path><path d=\"M7 16.7734H7.0001\"></path><path d=\"M7 3.78496V2.25\"></path><path d=\"M17 3.78496V2.25\"></path></svg></span>Billing</button></div><div class=\"jn-tabs__panel\" role=\"tabpanel\" id=\"account-icons-panel-profile\" aria-labelledby=\"account-icons-tab-profile\" tabindex=\"0\">Name, picture and the e-mail address others see.</div><div class=\"jn-tabs__panel\" role=\"tabpanel\" id=\"account-icons-panel-security\" aria-labelledby=\"account-icons-tab-security\" tabindex=\"0\" hidden=\"\">Password and two-step sign-in.</div><div class=\"jn-tabs__panel\" role=\"tabpanel\" id=\"account-icons-panel-billing\" aria-labelledby=\"account-icons-tab-billing\" tabindex=\"0\" hidden=\"\">Plan, invoices and payment method.</div></div>"
         }
       ],
       "file": "registry/components/tabs.json",
       "tokens": [
-        "space-3",
+        "icon-stroke",
+        "icon-size",
+        "icon-stroke-bold",
+        "space-2",
         "space-1",
+        "space-3",
         "color-line",
         "size-target",
         "color-quiet",
@@ -14624,6 +15391,7 @@
       "whenToUse": "Any free text entry.",
       "whenNotToUse": "Choosing from known values (segmented control, select, radios).",
       "css": [
+        "icons.css",
         "components/text-field.css"
       ],
       "model": "value",
@@ -14943,7 +15711,7 @@
             "clearLabel": "Clear {label}",
             "value": "chairs"
           },
-          "html": "<div class=\"jn-field\"><label class=\"jn-field__label\" for=\"q\">Search</label><div class=\"jn-field__group\"><input type=\"search\" id=\"q\" class=\"jn-field__control\" value=\"chairs\"/><button type=\"button\" class=\"jn-field__clear\" aria-controls=\"q\" aria-label=\"Clear Search\"><span aria-hidden=\"true\">×</span></button></div></div>"
+          "html": "<div class=\"jn-field\"><label class=\"jn-field__label\" for=\"q\">Search</label><div class=\"jn-field__group\"><input type=\"search\" id=\"q\" class=\"jn-field__control\" value=\"chairs\"/><button type=\"button\" class=\"jn-field__clear\" aria-controls=\"q\" aria-label=\"Clear Search\"><span class=\"jn-glyph jn-glyph--clear\" aria-hidden=\"true\"></span></button></div></div>"
         },
         {
           "name": "Read-only with a hint",
@@ -14995,10 +15763,13 @@
       ],
       "file": "registry/components/text-field.json",
       "tokens": [
+        "icon-stroke",
+        "icon-size",
+        "icon-stroke-bold",
+        "space-2",
         "space-1",
         "weight-bold",
         "size-target",
-        "space-2",
         "space-3",
         "text-m",
         "color-quiet",
@@ -15762,6 +16533,7 @@
       "whenToUse": "Several settings that apply at once and can be combined: text styles in an editor, columns shown in a view, layers on a map.",
       "whenNotToUse": "One choice out of several (use SegmentedControl, or RadioGroup in a form), a single on/off setting (ToggleSwitch), or actions that do not stay on (buttons).",
       "css": [
+        "icons.css",
         "components/toggle-group.css",
         "components/separator.css"
       ],
@@ -15778,6 +16550,10 @@
         {
           "part": "jn-separator",
           "role": "Between groups of buttons: an upright Separator with role=separator."
+        },
+        {
+          "part": "jn-icon-slot",
+          "role": "<span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end)."
         }
       ],
       "attributes": "jn-toggle-group",
@@ -15789,8 +16565,8 @@
         },
         {
           "name": "items",
-          "type": "({ value, label } | { separator: true })[]",
-          "description": "The buttons in order; { separator: true } splits them into groups."
+          "type": "({ value, label, iconStart?, iconEnd? } | { separator: true })[]",
+          "description": "The buttons in order; { separator: true } splits them into groups. iconStart and iconEnd are icons before and after the label: a name, or your own element."
         },
         {
           "name": "value",
@@ -15901,10 +16677,37 @@
             ]
           },
           "html": "<div class=\"jn-toggle-group\" role=\"toolbar\" aria-label=\"Text style\"><button type=\"button\" class=\"jn-toggle-group__item\" data-value=\"bold\" aria-pressed=\"true\" tabindex=\"0\">Bold</button><button type=\"button\" class=\"jn-toggle-group__item\" data-value=\"italic\" aria-pressed=\"false\" tabindex=\"-1\">Italic</button><button type=\"button\" class=\"jn-toggle-group__item\" data-value=\"underline\" aria-pressed=\"false\" tabindex=\"-1\">Underline</button><div class=\"jn-separator jn-separator--vertical\" role=\"separator\" aria-orientation=\"vertical\"></div><button type=\"button\" class=\"jn-toggle-group__item\" data-value=\"code\" aria-pressed=\"false\" tabindex=\"-1\">Code</button></div>"
+        },
+        {
+          "name": "With icons",
+          "shows": "Two toggles, each with an icon before its label.",
+          "props": {
+            "label": "Show",
+            "value": [
+              "starred"
+            ],
+            "items": [
+              {
+                "value": "starred",
+                "label": "Starred",
+                "iconStart": "star"
+              },
+              {
+                "value": "hidden",
+                "label": "Hidden",
+                "iconStart": "eye-closed"
+              }
+            ]
+          },
+          "html": "<div class=\"jn-toggle-group\" role=\"toolbar\" aria-label=\"Show\"><button type=\"button\" class=\"jn-toggle-group__item\" data-value=\"starred\" aria-pressed=\"true\" tabindex=\"0\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M6.67589 7.62805L6.03954 7.77203C3.57986 8.32856 2.35002 8.60682 2.05742 9.54773C1.76482 10.4886 2.60325 11.4691 4.2801 13.4299L4.71392 13.9372C5.19043 14.4944 5.42868 14.773 5.53586 15.1177C5.64305 15.4624 5.60703 15.8341 5.53498 16.5776L5.4694 17.2544C5.21588 19.8706 5.08912 21.1787 5.85515 21.7602C6.62118 22.3417 7.77268 21.8115 10.0757 20.7512L10.6715 20.4768C11.3259 20.1755 11.6531 20.0248 12 20.0248C12.3469 20.0248 12.6741 20.1755 13.3285 20.4768L13.9243 20.7512C16.2273 21.8115 17.3788 22.3417 18.1449 21.7602C18.9109 21.1787 18.7841 19.8706 18.5306 17.2544L18.465 16.5776C18.393 15.8341 18.357 15.4624 18.4641 15.1177C18.5713 14.773 18.8096 14.4944 19.2861 13.9372L19.7199 13.4299C21.3968 11.4691 22.2352 10.4886 21.9426 9.54773C21.65 8.60682 20.4201 8.32856 17.9605 7.77203L17.3241 7.62805C16.6251 7.4699 16.2757 7.39083 15.9951 7.17781C15.7144 6.96479 15.5345 6.64193 15.1745 5.99623L14.8468 5.40837C13.5802 3.13612 12.9469 2 12 2C11.0531 2 10.4198 3.13613 9.15316 5.40838L8.82547 5.99623C8.46553 6.64194 8.28555 6.96479 8.00494 7.17781C7.72433 7.39083 7.37485 7.4699 6.67589 7.62805Z\"></path></svg></span>Starred</button><button type=\"button\" class=\"jn-toggle-group__item\" data-value=\"hidden\" aria-pressed=\"false\" tabindex=\"-1\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M2 7C2 7 2.94141 9.19661 5 11.1288C6.61629 12.6459 8.92126 14 12 14M22 7C22 7 21.0586 9.19661 19 11.1288C18.0872 11.9856 16.9547 12.7904 15.5872 13.3287C14.5334 13.7435 13.34 14 12 14M12 14V16.5M5 11.1288L3.5 12.6288M15.5872 13.3287L17 15.5M19 11.1288L20.5 12.6288M8.41281 13.3287L7 15.5\"></path></svg></span>Hidden</button></div>"
         }
       ],
       "file": "registry/components/toggle-group.json",
       "tokens": [
+        "icon-stroke",
+        "icon-size",
+        "icon-stroke-bold",
+        "space-2",
         "space-1",
         "size-target",
         "space-3",
@@ -16271,6 +17074,7 @@
       "whenToUse": "Choosing one item inside an app from a hierarchy people know: folders, categories, the outline of a document.",
       "whenNotToUse": "Site navigation (nested lists of links), two levels or less (ListGroup or Accordion), or choosing several (Checkboxes).",
       "css": [
+        "icons.css",
         "components/tree-view.css"
       ],
       "model": "value",
@@ -16290,6 +17094,10 @@
         {
           "part": "jn-tree__group",
           "role": "<ul role=group>: the children, hidden while the item is closed."
+        },
+        {
+          "part": "jn-icon-slot",
+          "role": "<span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end)."
         }
       ],
       "attributes": "jn-tree",
@@ -16306,8 +17114,8 @@
         },
         {
           "name": "items",
-          "type": "{ value, label, children?, expanded? }[]",
-          "description": "The items; values become part of ids, so keep them id-safe. expanded starts an item open."
+          "type": "{ value, label, children?, expanded?, iconStart?, iconEnd? }[]",
+          "description": "The items; values become part of ids, so keep them id-safe. expanded starts an item open. iconStart and iconEnd are icons before and after the label: a name, or your own element."
         },
         {
           "name": "value",
@@ -16489,13 +17297,71 @@
             "density": "compact"
           },
           "html": "<ul class=\"jn-tree jn-tree--compact\" role=\"tree\" aria-label=\"Folders\"><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-compact-inbox\" data-value=\"inbox\" aria-labelledby=\"folders-compact-inbox-label\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"jn-tree__label\" id=\"folders-compact-inbox-label\">Inbox</span></li><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-compact-projects\" data-value=\"projects\" aria-labelledby=\"folders-compact-projects-label\" aria-expanded=\"true\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"jn-tree__label\" id=\"folders-compact-projects-label\">Projects</span><ul class=\"jn-tree__group\" role=\"group\"><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-compact-notes\" data-value=\"notes\" aria-labelledby=\"folders-compact-notes-label\" aria-selected=\"true\" tabindex=\"0\"><span class=\"jn-tree__label\" id=\"folders-compact-notes-label\">Notes</span></li><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-compact-designs\" data-value=\"designs\" aria-labelledby=\"folders-compact-designs-label\" aria-expanded=\"false\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"jn-tree__label\" id=\"folders-compact-designs-label\">Designs</span><ul class=\"jn-tree__group\" role=\"group\" hidden=\"\"><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-compact-logos\" data-value=\"logos\" aria-labelledby=\"folders-compact-logos-label\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"jn-tree__label\" id=\"folders-compact-logos-label\">Logos</span></li><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-compact-icons\" data-value=\"icons\" aria-labelledby=\"folders-compact-icons-label\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"jn-tree__label\" id=\"folders-compact-icons-label\">Icons</span></li></ul></li></ul></li><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-compact-archive\" data-value=\"archive\" aria-labelledby=\"folders-compact-archive-label\" aria-expanded=\"false\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"jn-tree__label\" id=\"folders-compact-archive-label\">Archive</span><ul class=\"jn-tree__group\" role=\"group\" hidden=\"\"><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-compact-archive-2025\" data-value=\"archive-2025\" aria-labelledby=\"folders-compact-archive-2025-label\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"jn-tree__label\" id=\"folders-compact-archive-2025-label\">2025</span></li></ul></li></ul>"
+        },
+        {
+          "name": "With icons",
+          "shows": "The same folders with an icon before each label.",
+          "props": {
+            "id": "folders-icons",
+            "label": "Folders",
+            "value": "notes",
+            "items": [
+              {
+                "value": "inbox",
+                "label": "Inbox",
+                "iconStart": "bell"
+              },
+              {
+                "value": "projects",
+                "label": "Projects",
+                "expanded": true,
+                "children": [
+                  {
+                    "value": "notes",
+                    "label": "Notes"
+                  },
+                  {
+                    "value": "designs",
+                    "label": "Designs",
+                    "children": [
+                      {
+                        "value": "logos",
+                        "label": "Logos"
+                      },
+                      {
+                        "value": "icons",
+                        "label": "Icons"
+                      }
+                    ]
+                  }
+                ],
+                "iconStart": "edit"
+              },
+              {
+                "value": "archive",
+                "label": "Archive",
+                "children": [
+                  {
+                    "value": "archive-2025",
+                    "label": "2025"
+                  }
+                ],
+                "iconStart": "download"
+              }
+            ]
+          },
+          "html": "<ul class=\"jn-tree\" role=\"tree\" aria-label=\"Folders\"><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-icons-inbox\" data-value=\"inbox\" aria-labelledby=\"folders-icons-inbox-label\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"jn-tree__label\" id=\"folders-icons-inbox-label\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M18.7491 9.70957V9.00496C18.7491 5.13623 15.7274 2 12 2C8.27256 2 5.25087 5.13623 5.25087 9.00496V9.70957C5.25087 10.5552 5.00972 11.3818 4.5578 12.0854L3.45036 13.8095C2.43882 15.3843 3.21105 17.5249 4.97036 18.0229C9.57274 19.3257 14.4273 19.3257 19.0296 18.0229C20.789 17.5249 21.5612 15.3843 20.5496 13.8095L19.4422 12.0854C18.9903 11.3818 18.7491 10.5552 18.7491 9.70957Z\"></path><path d=\"M7.5 19C8.15503 20.7478 9.92246 22 12 22C14.0775 22 15.845 20.7478 16.5 19\"></path></svg></span>Inbox</span></li><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-icons-projects\" data-value=\"projects\" aria-labelledby=\"folders-icons-projects-label\" aria-expanded=\"true\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"jn-tree__label\" id=\"folders-icons-projects-label\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M14.3601 4.07866L15.2869 3.15178C16.8226 1.61607 19.3125 1.61607 20.8482 3.15178C22.3839 4.68748 22.3839 7.17735 20.8482 8.71306L19.9213 9.63993M14.3601 4.07866C14.3601 4.07866 14.4759 6.04828 16.2138 7.78618C17.9517 9.52407 19.9213 9.63993 19.9213 9.63993M19.9213 9.63993L11.4001 18.1612C10.8229 18.7383 10.5344 19.0269 10.2162 19.2751C9.84082 19.5679 9.43469 19.8189 9.00498 20.0237C8.6407 20.1973 8.25352 20.3263 7.47918 20.5844L4.19792 21.6782L3.39584 21.9456C3.01478 22.0726 2.59466 21.9734 2.31063 21.6894C2.0266 21.4053 1.92743 20.9852 2.05445 20.6042L2.32181 19.8021L3.41556 16.5208C3.67368 15.7465 3.80273 15.3593 3.97634 14.995C4.18114 14.5653 4.43213 14.1592 4.7249 13.7838C4.97308 13.4656 5.26166 13.1771 5.83882 12.5999L14.3601 4.07866M4.19792 21.6782L2.32181 19.8021\"></path></svg></span>Projects</span><ul class=\"jn-tree__group\" role=\"group\"><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-icons-notes\" data-value=\"notes\" aria-labelledby=\"folders-icons-notes-label\" aria-selected=\"true\" tabindex=\"0\"><span class=\"jn-tree__label\" id=\"folders-icons-notes-label\">Notes</span></li><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-icons-designs\" data-value=\"designs\" aria-labelledby=\"folders-icons-designs-label\" aria-expanded=\"false\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"jn-tree__label\" id=\"folders-icons-designs-label\">Designs</span><ul class=\"jn-tree__group\" role=\"group\" hidden=\"\"><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-icons-logos\" data-value=\"logos\" aria-labelledby=\"folders-icons-logos-label\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"jn-tree__label\" id=\"folders-icons-logos-label\">Logos</span></li><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-icons-icons\" data-value=\"icons\" aria-labelledby=\"folders-icons-icons-label\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"jn-tree__label\" id=\"folders-icons-icons-label\">Icons</span></li></ul></li></ul></li><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-icons-archive\" data-value=\"archive\" aria-labelledby=\"folders-icons-archive-label\" aria-expanded=\"false\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"jn-tree__label\" id=\"folders-icons-archive-label\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M17 9.00195C19.175 9.01406 20.3529 9.11051 21.1213 9.8789C22 10.7576 22 12.1718 22 15.0002V16.0002C22 18.8286 22 20.2429 21.1213 21.1215C20.2426 22.0002 18.8284 22.0002 16 22.0002H16H8C5.17157 22.0002 3.75736 22.0002 2.87868 21.1215C2 20.2429 2 18.8286 2 16.0002V15.0002C2 12.1718 2 10.7576 2.87868 9.87889C3.64706 9.11051 4.82497 9.01406 7 9.00195\"></path><path d=\"M12 2L12 15M15 11.5L12 15L9 11.5\"></path></svg></span>Archive</span><ul class=\"jn-tree__group\" role=\"group\" hidden=\"\"><li class=\"jn-tree__item\" role=\"treeitem\" id=\"folders-icons-archive-2025\" data-value=\"archive-2025\" aria-labelledby=\"folders-icons-archive-2025-label\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"jn-tree__label\" id=\"folders-icons-archive-2025-label\">2025</span></li></ul></li></ul>"
         }
       ],
       "file": "registry/components/tree-view.json",
       "tokens": [
+        "icon-stroke",
+        "icon-size",
+        "icon-stroke-bold",
+        "space-2",
+        "space-1",
         "space-4",
         "focus-width",
-        "space-2",
         "size-target",
         "size-mark",
         "radius-m",
@@ -16508,7 +17374,6 @@
         "text-s",
         "space-3",
         "size-target-min",
-        "space-1",
         "radius-s"
       ]
     },
@@ -18251,14 +19116,14 @@
       "from": "accordion",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-2, space-3",
+      "note": "space-2, space-1, space-3",
       "declared": false
     },
     {
       "from": "space",
       "to": "accordion",
       "type": "used-by",
-      "note": "space-2, space-3",
+      "note": "space-2, space-1, space-3",
       "declared": false
     },
     {
@@ -18363,14 +19228,14 @@
       "from": "active-filters",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-2, space-3, space-1",
+      "note": "space-2, space-1, space-3",
       "declared": false
     },
     {
       "from": "space",
       "to": "active-filters",
       "type": "used-by",
-      "note": "space-2, space-3, space-1",
+      "note": "space-2, space-1, space-3",
       "declared": false
     },
     {
@@ -18601,14 +19466,14 @@
       "from": "app-bar",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-2, space-5, space-3, space-1",
+      "note": "space-2, space-1, space-5, space-3",
       "declared": false
     },
     {
       "from": "space",
       "to": "app-bar",
       "type": "used-by",
-      "note": "space-2, space-5, space-3, space-1",
+      "note": "space-2, space-1, space-5, space-3",
       "declared": false
     },
     {
@@ -18769,14 +19634,14 @@
       "from": "autocomplete",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-1, space-2, space-3",
+      "note": "space-2, space-1, space-3",
       "declared": false
     },
     {
       "from": "space",
       "to": "autocomplete",
       "type": "used-by",
-      "note": "space-1, space-2, space-3",
+      "note": "space-2, space-1, space-3",
       "declared": false
     },
     {
@@ -19301,14 +20166,14 @@
       "from": "bottom-bar",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-1, space-2, space-3",
+      "note": "space-2, space-1, space-3",
       "declared": false
     },
     {
       "from": "space",
       "to": "bottom-bar",
       "type": "used-by",
-      "note": "space-1, space-2, space-3",
+      "note": "space-2, space-1, space-3",
       "declared": false
     },
     {
@@ -19427,14 +20292,14 @@
       "from": "bottom-sheet",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-3, space-4, space-2, space-5, space-6, space-1",
+      "note": "space-2, space-1, space-3, space-4, space-5, space-6",
       "declared": false
     },
     {
       "from": "space",
       "to": "bottom-sheet",
       "type": "used-by",
-      "note": "space-3, space-4, space-2, space-5, space-6, space-1",
+      "note": "space-2, space-1, space-3, space-4, space-5, space-6",
       "declared": false
     },
     {
@@ -19511,14 +20376,14 @@
       "from": "breadcrumbs",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-2",
+      "note": "space-2, space-1",
       "declared": false
     },
     {
       "from": "space",
       "to": "breadcrumbs",
       "type": "used-by",
-      "note": "space-2",
+      "note": "space-2, space-1",
       "declared": false
     },
     {
@@ -19609,14 +20474,14 @@
       "from": "button",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-2, space-3, space-1",
+      "note": "space-2, space-1, space-3",
       "declared": false
     },
     {
       "from": "space",
       "to": "button",
       "type": "used-by",
-      "note": "space-2, space-3, space-1",
+      "note": "space-2, space-1, space-3",
       "declared": false
     },
     {
@@ -19987,14 +20852,14 @@
       "from": "chat-composer",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-2, space-3, space-1",
+      "note": "space-2, space-1, space-3",
       "declared": false
     },
     {
       "from": "space",
       "to": "chat-composer",
       "type": "used-by",
-      "note": "space-2, space-3, space-1",
+      "note": "space-2, space-1, space-3",
       "declared": false
     },
     {
@@ -20449,14 +21314,14 @@
       "from": "combobox",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-1, space-2, space-3",
+      "note": "space-2, space-1, space-3",
       "declared": false
     },
     {
       "from": "space",
       "to": "combobox",
       "type": "used-by",
-      "note": "space-1, space-2, space-3",
+      "note": "space-2, space-1, space-3",
       "declared": false
     },
     {
@@ -20589,14 +21454,14 @@
       "from": "command-menu",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-3, space-4, space-2, space-5, space-1",
+      "note": "space-2, space-1, space-3, space-4, space-5",
       "declared": false
     },
     {
       "from": "space",
       "to": "command-menu",
       "type": "used-by",
-      "note": "space-3, space-4, space-2, space-5, space-1",
+      "note": "space-2, space-1, space-3, space-4, space-5",
       "declared": false
     },
     {
@@ -20995,14 +21860,14 @@
       "from": "copy-button",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-2, space-3, space-1",
+      "note": "space-2, space-1, space-3",
       "declared": false
     },
     {
       "from": "space",
       "to": "copy-button",
       "type": "used-by",
-      "note": "space-2, space-3, space-1",
+      "note": "space-2, space-1, space-3",
       "declared": false
     },
     {
@@ -21107,14 +21972,14 @@
       "from": "dialog",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-3, space-4, space-2, space-5",
+      "note": "space-2, space-1, space-3, space-4, space-5",
       "declared": false
     },
     {
       "from": "space",
       "to": "dialog",
       "type": "used-by",
-      "note": "space-3, space-4, space-2, space-5",
+      "note": "space-2, space-1, space-3, space-4, space-5",
       "declared": false
     },
     {
@@ -21205,14 +22070,14 @@
       "from": "disclosure",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-2, space-3",
+      "note": "space-2, space-1, space-3",
       "declared": false
     },
     {
       "from": "space",
       "to": "disclosure",
       "type": "used-by",
-      "note": "space-2, space-3",
+      "note": "space-2, space-1, space-3",
       "declared": false
     },
     {
@@ -21345,14 +22210,14 @@
       "from": "drawer",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-3, space-4, space-2, space-5",
+      "note": "space-2, space-1, space-3, space-4, space-5",
       "declared": false
     },
     {
       "from": "space",
       "to": "drawer",
       "type": "used-by",
-      "note": "space-3, space-4, space-2, space-5",
+      "note": "space-2, space-1, space-3, space-4, space-5",
       "declared": false
     },
     {
@@ -21961,14 +22826,14 @@
       "from": "filter-chips",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-2, space-3, space-1",
+      "note": "space-2, space-1, space-3",
       "declared": false
     },
     {
       "from": "space",
       "to": "filter-chips",
       "type": "used-by",
-      "note": "space-2, space-3, space-1",
+      "note": "space-2, space-1, space-3",
       "declared": false
     },
     {
@@ -22213,14 +23078,14 @@
       "from": "hold-button",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-2, space-3, space-1",
+      "note": "space-2, space-1, space-3",
       "declared": false
     },
     {
       "from": "space",
       "to": "hold-button",
       "type": "used-by",
-      "note": "space-2, space-3, space-1",
+      "note": "space-2, space-1, space-3",
       "declared": false
     },
     {
@@ -22277,6 +23142,20 @@
       "to": "icon",
       "type": "used-by",
       "note": "",
+      "declared": false
+    },
+    {
+      "from": "icon",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-2, space-1",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "icon",
+      "type": "used-by",
+      "note": "space-2, space-1",
       "declared": false
     },
     {
@@ -22787,14 +23666,14 @@
       "from": "list-row",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-1, space-3, space-2",
+      "note": "space-2, space-1, space-3",
       "declared": false
     },
     {
       "from": "space",
       "to": "list-row",
       "type": "used-by",
-      "note": "space-1, space-3, space-2",
+      "note": "space-2, space-1, space-3",
       "declared": false
     },
     {
@@ -23193,14 +24072,14 @@
       "from": "menu",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-2, space-3, space-1, space-4",
+      "note": "space-2, space-1, space-3, space-4",
       "declared": false
     },
     {
       "from": "space",
       "to": "menu",
       "type": "used-by",
-      "note": "space-2, space-3, space-1, space-4",
+      "note": "space-2, space-1, space-3, space-4",
       "declared": false
     },
     {
@@ -23417,14 +24296,14 @@
       "from": "number-field",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-1, space-2, space-3",
+      "note": "space-2, space-1, space-3",
       "declared": false
     },
     {
       "from": "space",
       "to": "number-field",
       "type": "used-by",
-      "note": "space-1, space-2, space-3",
+      "note": "space-2, space-1, space-3",
       "declared": false
     },
     {
@@ -23529,14 +24408,14 @@
       "from": "pagination",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-1, space-2",
+      "note": "space-2, space-1",
       "declared": false
     },
     {
       "from": "space",
       "to": "pagination",
       "type": "used-by",
-      "note": "space-1, space-2",
+      "note": "space-2, space-1",
       "declared": false
     },
     {
@@ -23781,14 +24660,14 @@
       "from": "popover",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-2, space-3, space-1",
+      "note": "space-2, space-1, space-3",
       "declared": false
     },
     {
       "from": "space",
       "to": "popover",
       "type": "used-by",
-      "note": "space-2, space-3, space-1",
+      "note": "space-2, space-1, space-3",
       "declared": false
     },
     {
@@ -24215,14 +25094,14 @@
       "from": "rating",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-1",
+      "note": "space-2, space-1",
       "declared": false
     },
     {
       "from": "space",
       "to": "rating",
       "type": "used-by",
-      "note": "space-1",
+      "note": "space-2, space-1",
       "declared": false
     },
     {
@@ -24327,14 +25206,14 @@
       "from": "segmented-control",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-1, space-3",
+      "note": "space-2, space-1, space-3",
       "declared": false
     },
     {
       "from": "space",
       "to": "segmented-control",
       "type": "used-by",
-      "note": "space-1, space-3",
+      "note": "space-2, space-1, space-3",
       "declared": false
     },
     {
@@ -24971,14 +25850,14 @@
       "from": "status-message",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-2",
+      "note": "space-2, space-1",
       "declared": false
     },
     {
       "from": "space",
       "to": "status-message",
       "type": "used-by",
-      "note": "space-2",
+      "note": "space-2, space-1",
       "declared": false
     },
     {
@@ -25209,14 +26088,14 @@
       "from": "stepper",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-2, space-4",
+      "note": "space-2, space-1, space-4",
       "declared": false
     },
     {
       "from": "space",
       "to": "stepper",
       "type": "used-by",
-      "note": "space-2, space-4",
+      "note": "space-2, space-1, space-4",
       "declared": false
     },
     {
@@ -25307,14 +26186,14 @@
       "from": "table",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-2, space-3, space-1",
+      "note": "space-2, space-1, space-3",
       "declared": false
     },
     {
       "from": "space",
       "to": "table",
       "type": "used-by",
-      "note": "space-2, space-3, space-1",
+      "note": "space-2, space-1, space-3",
       "declared": false
     },
     {
@@ -25433,14 +26312,14 @@
       "from": "tabs",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-3, space-1",
+      "note": "space-2, space-1, space-3",
       "declared": false
     },
     {
       "from": "space",
       "to": "tabs",
       "type": "used-by",
-      "note": "space-3, space-1",
+      "note": "space-2, space-1, space-3",
       "declared": false
     },
     {
@@ -25545,14 +26424,14 @@
       "from": "text-field",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-1, space-2, space-3",
+      "note": "space-2, space-1, space-3",
       "declared": false
     },
     {
       "from": "space",
       "to": "text-field",
       "type": "used-by",
-      "note": "space-1, space-2, space-3",
+      "note": "space-2, space-1, space-3",
       "declared": false
     },
     {
@@ -26105,14 +26984,14 @@
       "from": "toggle-group",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-1, space-3",
+      "note": "space-2, space-1, space-3",
       "declared": false
     },
     {
       "from": "space",
       "to": "toggle-group",
       "type": "used-by",
-      "note": "space-1, space-3",
+      "note": "space-2, space-1, space-3",
       "declared": false
     },
     {
@@ -26483,14 +27362,14 @@
       "from": "tree-view",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-4, space-2, space-3, space-1",
+      "note": "space-2, space-1, space-4, space-3",
       "declared": false
     },
     {
       "from": "space",
       "to": "tree-view",
       "type": "used-by",
-      "note": "space-4, space-2, space-3, space-1",
+      "note": "space-2, space-1, space-4, space-3",
       "declared": false
     },
     {

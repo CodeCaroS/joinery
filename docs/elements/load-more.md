@@ -70,6 +70,8 @@ Source files: [react](../../packages/react/src/LoadMore.jsx), [vue](../../packag
 | loading | `boolean` | `false` | The next batch is on its way. |
 | done | `boolean` | `false` | No more items (a cursor came back empty). |
 | texts | `object` |  | status, statusOpen, more, end, with {shown}, {total} and {step}. |
+| iconStart | `icon` |  | An icon before the button's label: the name of an icon (see Icon), or your own element (React element, Vue component or slot, Svelte snippet, Jinja Markup). Decoration: the label stays the name. |
+| iconEnd | `icon` |  | The same after the label. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-more`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
@@ -154,6 +156,13 @@ Feature: LoadMore
     Then "more" is reported 1 time
     When the app shows the last batch
     Then the status "All 134 shown" is focused
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the LoadMore with:
+      """
+      {"props": {"shown": 20, "total": 134, "iconEnd": "chevron-down"}}
+      """
+    Then the button "Show 20 more" shows an icon after its label
 ```
 
 ## Relations

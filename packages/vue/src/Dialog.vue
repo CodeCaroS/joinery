@@ -22,7 +22,7 @@ watch(() => props.open, sync);
     <h2 v-if="!closeLabel" class="jn-dialog__title" :id="`${id}-title`">{{ title }}</h2>
     <div v-else class="jn-dialog__bar">
       <h2 class="jn-dialog__title" :id="`${id}-title`">{{ title }}</h2>
-      <button type="button" class="jn-dialog__close" :aria-label="closeLabel" @click="el?.close()"><span aria-hidden="true">✕</span></button>
+      <button type="button" class="jn-dialog__close" :aria-label="closeLabel" @click="el?.close()"><span class="jn-glyph jn-glyph--close" aria-hidden="true"></span></button>
     </div>
     <div class="jn-dialog__body"><slot /></div>
     <div v-if="$slots.actions" class="jn-dialog__actions"><slot name="actions" /></div>

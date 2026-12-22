@@ -7,7 +7,7 @@ Feature: StatusMessage
       """
       { "props": { "tone": "ok" }, "text": "Saved 3 videos" }
       """
-    Then the status reads "✓Saved 3 videos"
+    Then the status reads "Saved 3 videos"
     And the symbol is hidden from screen readers
 
   Scenario: An error is an alert
@@ -15,7 +15,7 @@ Feature: StatusMessage
       """
       { "props": { "tone": "error" }, "text": "Could not reach the server" }
       """
-    Then the alert reads "!Could not reach the server"
+    Then the alert reads "Could not reach the server"
 
   Scenario: Waiting for a message, it is in place and silent
     Given the StatusMessage with:

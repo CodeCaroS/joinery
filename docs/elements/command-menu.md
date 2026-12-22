@@ -36,9 +36,9 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 | Vue | `import { CommandMenu } from "@codecaros/joinery-vue"` |
 | Svelte | `import { CommandMenu } from "@codecaros/joinery-svelte"` |
 | Jinja (Python) | `{% from "joinery/command-menu.jinja" import CommandMenu %}`, behavior from `behaviors/auto.js` |
-| CSS | `@codecaros/joinery-core/css/components/dialog.css`, `@codecaros/joinery-core/css/keyboard.css`, `@codecaros/joinery-core/css/components/command-menu.css` (or all of `@codecaros/joinery-core/joinery.css`) |
+| CSS | `@codecaros/joinery-core/css/icons.css`, `@codecaros/joinery-core/css/components/dialog.css`, `@codecaros/joinery-core/css/keyboard.css`, `@codecaros/joinery-core/css/components/command-menu.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
-Source files: [react](../../packages/react/src/CommandMenu.jsx), [vue](../../packages/vue/src/CommandMenu.vue), [svelte](../../packages/svelte/src/CommandMenu.svelte), [components/dialog.css](../../packages/core/css/components/dialog.css), [keyboard.css](../../packages/core/css/keyboard.css), [components/command-menu.css](../../packages/core/css/components/command-menu.css), [behavior](../../packages/core/behaviors/commands.js).
+Source files: [react](../../packages/react/src/CommandMenu.jsx), [vue](../../packages/vue/src/CommandMenu.vue), [svelte](../../packages/svelte/src/CommandMenu.svelte), [icons.css](../../packages/core/css/icons.css), [components/dialog.css](../../packages/core/css/components/dialog.css), [keyboard.css](../../packages/core/css/keyboard.css), [components/command-menu.css](../../packages/core/css/components/command-menu.css), [behavior](../../packages/core/behaviors/commands.js).
 
 ## Props
 
@@ -46,7 +46,7 @@ Source files: [react](../../packages/react/src/CommandMenu.jsx), [vue](../../pac
 |---|---|---|---|
 | id | `string` |  | Required; ids of the list and options are derived from it. |
 | open | `boolean` | `false` | Opens with showModal() and clears the search. |
-| commands | `{ id, label, keywords?, shortcut? }[]` |  | shortcut is written with Mod, e.g. "Mod+Shift+L". |
+| commands | `{ id, label, keywords?, shortcut?, iconStart?, iconEnd? }[]` |  | shortcut is written with Mod, e.g. "Mod+Shift+L". iconStart and iconEnd are icons before and after the label: a name, or your own element. |
 | recent | `string[]` | `[]` | Command ids used last, most recent first; shown first while the search is empty. |
 | label | `string` | `"Commands"` | Accessible name of the dialog, field and list. |
 | placeholder | `string` | `"Type a command"` | Placeholder of the search field. |
@@ -186,6 +186,15 @@ Feature: CommandMenu
       { "props": { "id": "cmd2", "open": true, "apple": false, "commands": [ { "id": "theme", "label": "Switch theme" } ] } }
       """
     Then the dialog is open
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the CommandMenu with:
+      """
+      {"props": {"id": "cmd-icon", "open": true, "apple": false, "commands": [{"id": "queue", "label": "Open queue", "iconStart": "★"}, {"id": "theme", "label": "Switch theme", "iconStart": "settings"}]}}
+      """
+    Then the option "Switch theme" shows an icon before its label
+    When I type "open" into the combobox "Commands"
+    Then the option "Open queue" is active
 ```
 
 ## Relations
@@ -202,7 +211,7 @@ Feature: CommandMenu
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-enter`
 - uses foundation [Radius](radius.md) via `--jn-radius-l`, `--jn-radius-m`, `--jn-radius-s`
 - uses foundation [Sizing](sizing.md) via `--jn-size-blur`, `--jn-size-target`, `--jn-size-border`, `--jn-size-line`
-- uses foundation [Space](space.md) via `--jn-space-3`, `--jn-space-4`, `--jn-space-2`, `--jn-space-5`, `--jn-space-1`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`, `--jn-space-3`, `--jn-space-4`, `--jn-space-5`
 - uses foundation [Typography](typography.md) via `--jn-text-l`, `--jn-leading-tight`, `--jn-text-s`, `--jn-weight-bold`
 
 ## Anatomy
@@ -218,11 +227,17 @@ Feature: CommandMenu
 | `.jn-kbd` | The shortcut, formatted for the platform; hidden from screen readers, which get aria-keyshortcuts. |
 | `.jn-command__empty` | role=status, shown when nothing matches. |
 | `.jn-command__footer` | Names the main action and its key: Run ↩. |
+| `.jn-icon-slot` | <span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end). |
 
 ## Tokens
 
 | Token | Value |
 |---|---|
+| `--jn-icon-stroke` | `1.5px` |
+| `--jn-icon-size` | `1.25em` |
+| `--jn-icon-stroke-bold` | `2px` |
+| `--jn-space-2` | `8px` |
+| `--jn-space-1` | `4px` |
 | `--jn-space-3` | `16px` |
 | `--jn-space-4` | `24px` |
 | `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, pencil #24262b1f / #ecedf01f |
@@ -235,7 +250,6 @@ Feature: CommandMenu
 | `--jn-motion-enter` | `0.97` |
 | `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #0b1222, pencil #ffffff / #141518 |
 | `--jn-size-blur` | `6px` |
-| `--jn-space-2` | `8px` |
 | `--jn-text-l` | `1.375rem` |
 | `--jn-leading-tight` | `1.1` |
 | `--jn-size-target` | `44px` |
@@ -245,7 +259,6 @@ Feature: CommandMenu
 | `--jn-text-s` | `0.875rem` |
 | `--jn-weight-bold` | `700` |
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
-| `--jn-space-1` | `4px` |
 | `--jn-size-border` | `2px` |
 | `--jn-radius-s` | `3px` |
 | `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2c3650, pencil #e1e2e5 / #33363c |

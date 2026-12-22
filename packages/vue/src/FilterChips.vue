@@ -4,6 +4,7 @@
 // fold behind "Show n more"; a chosen chip never folds away. texts: { more, less }.
 import { computed, ref } from "vue";
 import { CHIP_TEXTS, fill, folded, toggleValue } from "@codecaros/joinery-core/behaviors/chips.js";
+import { IconText } from "./icon-text.js";
 const props = defineProps({ id: { type: String, required: true }, label: { type: String, required: true },
   options: { type: Array, required: true }, modelValue: { type: Array, default: () => [] },
   visible: { type: Number, default: Infinity }, texts: Object });
@@ -21,7 +22,7 @@ const fold = computed(() => folded(props.options, props.modelValue, props.visibl
       <li v-for="(o, i) in options" :key="o.value" :hidden="fold.hidden[i] || undefined">
         <button type="button" class="jn-chip" :aria-pressed="modelValue.includes(o.value) ? 'true' : 'false'" :data-value="o.value"
           @click="keep = o.value; emit('update:modelValue', toggleValue(options, modelValue, o.value))">
-          <span class="jn-chip__label">{{ o.label }}</span>
+          <span class="jn-chip__label"><IconText :icons="o">{{ o.label }}</IconText></span>
           <span v-if="o.count !== undefined" class="jn-chip__count">{{ o.count }}</span>
         </button>
       </li>

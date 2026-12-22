@@ -7,12 +7,15 @@ import { onBeforeUnmount, onMounted, ref, watchEffect } from "vue";
 import { createAnnouncer } from "@codecaros/joinery-core/behaviors/announce.js";
 import { createHold, HOLD_KEYS, holdSpeech, pointerOutside } from "@codecaros/joinery-core/behaviors/hold.js";
 import { setVar } from "@codecaros/joinery-core/behaviors/css-var.js";
+import { ICON, IconText } from "./icon-text.js";
 
 const props = defineProps({
   duration: { type: Number, default: 1200 },
   hint: { type: String, default: "Press and hold to confirm, or press twice." },
   confirmLabel: { type: String, default: "Confirm:" },
   confirmedLabel: { type: String, default: "Confirmed:" },
+  iconStart: ICON,
+  iconEnd: ICON,
 });
 const emit = defineEmits(["confirm"]);
 const state = ref("idle");
@@ -49,5 +52,5 @@ function keyup(event) { if (HOLD_KEYS.includes(event.key)) { event.preventDefaul
     @keyup="keyup"
     @blur="hold.leave()"
     @contextmenu.prevent
-  ><span class="jn-hold__fill" aria-hidden="true"></span><span class="jn-button__label"><span class="jn-hold__ask">{{ confirmLabel }}{{ " " }}</span><slot /></span><span class="jn-sr">{{ hint }}</span></button>
+  ><span class="jn-hold__fill" aria-hidden="true"></span><span class="jn-button__label"><span class="jn-hold__ask">{{ confirmLabel }}{{ " " }}</span><IconText :icons="{ iconStart: $slots.iconStart ?? iconStart, iconEnd: $slots.iconEnd ?? iconEnd }"><slot /></IconText></span><span class="jn-sr">{{ hint }}</span></button>
 </template>

@@ -7,10 +7,11 @@
 // was, and onSelect gets the item's data-value. Escape (the browser) and Tab close it. Items with
 // aria-disabled="true" are skipped and never picked.
 import { setVar } from "./css-var.js";
+import { labelText } from "./label-text.js";
 
 export const MENU_LONG_PRESS = 500;
 const enabled = list => [...list.querySelectorAll('[role="menuitem"]')].filter(i => i.getAttribute("aria-disabled") !== "true");
-const label = item => (item.querySelector(".jn-menu__label")?.textContent ?? item.textContent).trim().toLowerCase();
+const label = item => labelText(item.querySelector(".jn-menu__label") ?? item).trim().toLowerCase();
 
 // Where the next item is: index i in a list of n, moved by key; -1 when the key does not move.
 export function nextIndex(key, i, n) {

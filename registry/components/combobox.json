@@ -10,6 +10,7 @@
   "whenToUse": "Choosing from many options people know by name (countries, people, tags), or from results the app looks up as they type.",
   "whenNotToUse": "A few known options (Select, a native select, or SegmentedControl); free text (TextField); running commands (CommandMenu); actions on a thing (Menu).",
   "css": [
+    "icons.css",
     "components/text-field.css",
     "components/combobox.css"
   ],

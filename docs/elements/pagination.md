@@ -38,6 +38,16 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 <nav class="jn-pagination" aria-label="Pages"><ul class="jn-pagination__list"><li><span class="jn-pagination__link" role="link" aria-disabled="true">Previous</span></li><li><button class="jn-pagination__link" aria-label="Page 1" aria-current="page" type="button" data-page="1">1</button></li><li><button class="jn-pagination__link" aria-label="Page 2" type="button" data-page="2">2</button></li><li><button class="jn-pagination__link" aria-label="Page 3" type="button" data-page="3">3</button></li><li><button class="jn-pagination__link" type="button" data-page="2">Next</button></li></ul></nav>
 ```
 
+### With icons
+
+```json
+{"props":{"page":5,"count":10,"href":"?page={page}","iconStart":"arrow-left","iconEnd":"arrow-right"}}
+```
+
+```html
+<nav class="jn-pagination" aria-label="Pages"><ul class="jn-pagination__list"><li><a class="jn-pagination__link" rel="prev" href="?page=4"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true"><svg class="jn-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M20 12H4M10 18L4 12L10 6"></path></svg></span>Previous</a></li><li><a class="jn-pagination__link" aria-label="Page 1" href="?page=1">1</a></li><li><span class="jn-pagination__gap"><span aria-hidden="true">…</span><span class="jn-sr">more pages</span></span></li><li><a class="jn-pagination__link" aria-label="Page 4" href="?page=4">4</a></li><li><a class="jn-pagination__link" aria-label="Page 5" aria-current="page" href="?page=5">5</a></li><li><a class="jn-pagination__link" aria-label="Page 6" href="?page=6">6</a></li><li><span class="jn-pagination__gap"><span aria-hidden="true">…</span><span class="jn-sr">more pages</span></span></li><li><a class="jn-pagination__link" aria-label="Page 10" href="?page=10">10</a></li><li><a class="jn-pagination__link" rel="next" href="?page=6">Next<span class="jn-icon-slot jn-icon-slot--end" aria-hidden="true"><svg class="jn-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M4 12H20M14 18L20 12L14 6"></path></svg></span></a></li></ul></nav>
+```
+
 ## Import
 
 | Framework | Import |
@@ -46,9 +56,9 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 | Vue | `import { Pagination } from "@codecaros/joinery-vue"` |
 | Svelte | `import { Pagination } from "@codecaros/joinery-svelte"` |
 | Jinja (Python) | `{% from "joinery/pagination.jinja" import Pagination %}`, behavior from `behaviors/auto.js` |
-| CSS | `@codecaros/joinery-core/css/components/pagination.css` (or all of `@codecaros/joinery-core/joinery.css`) |
+| CSS | `@codecaros/joinery-core/css/icons.css`, `@codecaros/joinery-core/css/components/pagination.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
-Source files: [react](../../packages/react/src/Pagination.jsx), [vue](../../packages/vue/src/Pagination.vue), [svelte](../../packages/svelte/src/Pagination.svelte), [components/pagination.css](../../packages/core/css/components/pagination.css), [behavior](../../packages/core/behaviors/pages.js).
+Source files: [react](../../packages/react/src/Pagination.jsx), [vue](../../packages/vue/src/Pagination.vue), [svelte](../../packages/svelte/src/Pagination.svelte), [icons.css](../../packages/core/css/icons.css), [components/pagination.css](../../packages/core/css/components/pagination.css), [behavior](../../packages/core/behaviors/pages.js).
 
 ## Props
 
@@ -59,6 +69,8 @@ Source files: [react](../../packages/react/src/Pagination.jsx), [vue](../../pack
 | href | `string` |  | URL template, e.g. "?page={page}". Without it the pages are buttons. |
 | around | `number` | `1` | Pages shown on each side of the current one. |
 | texts | `object` |  | label, previous, next, page ("Page {page}"), gap ("more pages", the hidden words for a … between pages). |
+| iconStart | `icon` |  | An icon before "Previous": the name of an icon (see Icon), or your own element (React element, Vue component or slot, Svelte snippet, Jinja Markup). Decoration: the label stays the name. |
+| iconEnd | `icon` |  | The same after "Next". |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-pagination`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
@@ -151,6 +163,13 @@ Feature: Pagination
       { "props": { "page": 5, "count": 10, "href": "?page={page}" } }
       """
     Then the text "more pages" is shown
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the Pagination with:
+      """
+      {"props": {"page": 5, "count": 10, "href": "?page={page}", "iconStart": "arrow-left", "iconEnd": "arrow-right"}}
+      """
+    Then the link "Previous" shows an icon before its label
 ```
 
 ## Relations
@@ -162,7 +181,7 @@ Feature: Pagination
 - uses foundation [Color](color.md) via `--jn-color-soft`, `--jn-color-accent`, `--jn-color-quiet`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-line`
-- uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-2`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`
 - uses foundation [Typography](typography.md) via `--jn-weight-bold`
 
 ## Anatomy
@@ -173,14 +192,18 @@ Feature: Pagination
 | `.jn-pagination__list` | <ul> of the steps. |
 | `.jn-pagination__link` | A link (with href) or button; aria-current="page" on the current one, aria-disabled where there is no previous or next. |
 | `.jn-pagination__gap` | "…" where pages are left out; hidden from screen readers. |
+| `.jn-icon-slot` | <span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end). |
 
 ## Tokens
 
 | Token | Value |
 |---|---|
+| `--jn-icon-stroke` | `1.5px` |
+| `--jn-icon-size` | `1.25em` |
+| `--jn-icon-stroke-bold` | `2px` |
+| `--jn-space-2` | `8px` |
 | `--jn-space-1` | `4px` |
 | `--jn-size-target` | `44px` |
-| `--jn-space-2` | `8px` |
 | `--jn-radius-m` | `6px` |
 | `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #131b2e, pencil #f5f5f6 / #1c1d21 |
 | `--jn-weight-bold` | `700` |

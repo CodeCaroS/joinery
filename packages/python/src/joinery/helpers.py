@@ -148,6 +148,21 @@ def cx(*classes):
     return " ".join(c for c in classes if c)
 
 
+def icon_drawing(icon):
+    """How to draw an icon: {"className"} or {"viewBox", "paths", "filled"}. Same as iconDrawing() in icons.js."""
+    if not icon:
+        return None
+    if isinstance(icon, str):
+        return {"className": icon}
+    if isinstance(icon, dict):
+        if "icon" in icon:  # an icon object of Font Awesome's SVG packages
+            width, height, _, _, path = icon["icon"]
+            pad = int(height / 12 + 0.5)
+            return {"viewBox": f"{-pad} {-pad} {width + 2 * pad} {height + 2 * pad}", "paths": [path] if isinstance(path, str) else path, "filled": True}
+        return {"viewBox": icon.get("viewBox", "0 0 24 24"), "paths": icon["paths"], "filled": bool(icon.get("filled"))}
+    return {"viewBox": "0 0 24 24", "paths": icon, "filled": False}
+
+
 def attrs(*groups):
     """Renders attributes from dicts; later dicts win. None and False leave an attribute out,
     True writes it without a value. Values are escaped; names must be plain attribute names."""

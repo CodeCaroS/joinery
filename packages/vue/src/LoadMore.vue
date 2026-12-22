@@ -5,9 +5,10 @@
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import { fill, keepFocusIn } from "@codecaros/joinery-core/behaviors/pages.js";
 import Button from "./Button.vue";
+import { ICON } from "./icon-text.js";
 const TEXTS = { status: "Showing {shown} of {total}", statusOpen: "Showing {shown}", more: "Show {step} more", end: "All {total} shown" };
 const props = defineProps({ shown: { type: Number, default: 0 }, total: Number, step: { type: Number, default: 20 },
-  loading: Boolean, done: Boolean, texts: Object });
+  loading: Boolean, done: Boolean, texts: Object, iconStart: ICON, iconEnd: ICON });
 const emit = defineEmits(["more"]);
 const t = computed(() => ({ ...TEXTS, ...props.texts }));
 const root = ref(null);
@@ -23,6 +24,6 @@ const status = computed(() => fill(finished.value && known.value ? t.value.end :
 <template>
   <div ref="root" class="jn-more">
     <p class="jn-more__status" role="status">{{ status }}</p>
-    <Button v-if="!finished" variant="secondary" :loading="loading" @click="emit('more')">{{ fill(t.more, { step }) }}</Button>
+    <Button v-if="!finished" variant="secondary" :loading="loading" :icon-start="$slots.iconStart ?? iconStart" :icon-end="$slots.iconEnd ?? iconEnd" @click="emit('more')">{{ fill(t.more, { step }) }}</Button>
   </div>
 </template>

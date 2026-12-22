@@ -34,3 +34,10 @@ Feature: NavRail
     Then the link "Found" is focused
     When I press Tab
     Then the link "Settings" is focused
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the NavRail with:
+      """
+      {"props": {"label": "Main", "items": [{"href": "/", "label": "Queue", "current": true, "icon": "home"}, {"href": "/found", "label": "Found", "icon": "search"}, {"href": "/settings", "label": "Settings", "icon": "settings"}]}}
+      """
+    Then the link "Queue" shows an icon above its label

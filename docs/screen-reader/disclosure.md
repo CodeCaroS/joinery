@@ -11,3 +11,11 @@ Read from start to end with Guidepup's virtual screen reader, in React, Vue, Sve
 1. What is read Speech and on-screen text.
 1. end of group
 1. end of document
+
+## With icons
+
+1. document
+1. group
+1. What is read Speech and on-screen text.
+1. end of group
+1. end of document

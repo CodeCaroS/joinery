@@ -18,7 +18,7 @@
 .jn-chip { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .jn-chip:active { background: var(--jn-color-soft); }
 .jn-chip[aria-pressed="true"] { color: var(--jn-color-paper); background: var(--jn-color-ink); border-color: var(--jn-color-ink); }
-.jn-chip[aria-pressed="true"]::before { content: "✓" / ""; font-weight: var(--jn-weight-bold); }
+.jn-chip[aria-pressed="true"]::before { content: var(--jn-glyph-check) / ""; font-family: var(--jn-glyph-font, inherit); font-weight: var(--jn-glyph-weight, var(--jn-weight-bold)); }
 .jn-chip__label { overflow-wrap: anywhere; }
 .jn-chip__count { font-variant-numeric: tabular-nums; color: var(--jn-color-quiet); }
 .jn-chip[aria-pressed="true"] .jn-chip__count { color: inherit; }

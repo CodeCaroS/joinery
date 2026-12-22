@@ -3,6 +3,7 @@
   // bind:value: the chosen values, as an array in the order of the options; onchange gets the new array.
   // Past visible options the rest fold behind "Show n more"; a chosen chip never folds away.
   import { CHIP_TEXTS, fill, folded, toggleValue } from "@codecaros/joinery-core/behaviors/chips.js";
+  import IconText from "./IconText.svelte";
   let { id, label, options, value = $bindable([]), visible = Infinity, texts, onchange, class: className, ...rest } = $props();
   const t = $derived({ ...CHIP_TEXTS, ...texts });
   let expanded = $state(false);
@@ -18,7 +19,7 @@
     {#each options as o, i (o.value)}
       <li hidden={fold.hidden[i] || undefined}>
         <button type="button" class="jn-chip" aria-pressed={value.includes(o.value) ? "true" : "false"} data-value={o.value} onclick={() => toggle(o.value)}>
-          <span class="jn-chip__label">{o.label}</span>
+          <span class="jn-chip__label"><IconText icons={o}>{o.label}</IconText></span>
           {#if o.count !== undefined}<span class="jn-chip__count">{o.count}</span>{/if}
         </button>
       </li>

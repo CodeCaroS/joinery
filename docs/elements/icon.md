@@ -58,13 +58,13 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 | Jinja (Python) | `{% from "joinery/icon.jinja" import Icon %}`, behavior from `behaviors/auto.js` |
 | CSS | `@codecaros/joinery-core/css/icons.css`, `@codecaros/joinery-core/css/components/icon.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
-Source files: [react](../../packages/react/src/Icon.jsx), [vue](../../packages/vue/src/Icon.vue), [svelte](../../packages/svelte/src/Icon.svelte), [icons.css](../../packages/core/css/icons.css), [components/icon.css](../../packages/core/css/components/icon.css), [behavior](../../packages/core/behaviors/icon-paths.js).
+Source files: [react](../../packages/react/src/Icon.jsx), [vue](../../packages/vue/src/Icon.vue), [svelte](../../packages/svelte/src/Icon.svelte), [icons.css](../../packages/core/css/icons.css), [components/icon.css](../../packages/core/css/components/icon.css), [behavior](../../packages/core/behaviors/icons.js).
 
 ## Props
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| name | `string` |  | Which icon: `add`, `minus`, `close`, `check`, `check-circle`, `chevron-down`, `chevron-up`, `chevron-left`, `chevron-right`, `arrow-left`, `arrow-right`, `search`, `menu`, `more`, `home`, `settings`, `user`, `calendar`, `eye`, `eye-closed`, `copy`, `trash`, `upload`, `download`, `filter`, `sort`, `bell`, `heart`, `star`, `play`, `pause`, `info`, `warning`, `edit`, `link`, `share`, `logout`, `refresh`. An unknown name renders nothing. |
+| name | `string` |  | Which icon: `add`, `minus`, `close`, `check`, `check-circle`, `chevron-down`, `chevron-up`, `chevron-left`, `chevron-right`, `arrow-left`, `arrow-right`, `search`, `menu`, `more`, `home`, `settings`, `user`, `calendar`, `eye`, `eye-closed`, `copy`, `trash`, `upload`, `download`, `filter`, `sort`, `bell`, `heart`, `star`, `play`, `pause`, `info`, `warning`, `edit`, `link`, `share`, `logout`, `refresh`. setIcons() replaces any of them or adds names of your own. An unknown name renders nothing. |
 | label | `string` |  | Only for an icon that stands alone: its name (role=img). Beside words leave it out, the words name it. |
 | optical | `boolean` | `false` | Nudges a one-sided glyph (play, arrow) an eighth of its size toward its open side. Glyphs are not mirrored right to left, so neither is the nudge. |
 
@@ -92,7 +92,7 @@ What a screen reader announces for each example: [screen-reader/icon.md](../scre
 - The set is Solar's Linear style: a 1.5px stroke on a 24px grid, the same stroke as --jn-icon-stroke, so icons need no adjusting. The shapes keep no stroke of their own; icons.css draws them, 2px on the current item. ([solar-icons](#source-solar-icons), [gitlab-icons-lighten](#source-gitlab-icons-lighten))
 - Solar is licensed CC BY 4.0: a product that ships these icons credits "Solar by 480 Design" with the license link, for example on its about or licenses page. joinery's docs and packages carry that credit. ([cc-by-4](#source-cc-by-4))
 - Icons next to a label are decorative (aria-hidden); an icon that stands alone gets a name. ([wcag-non-text-content](#source-wcag-non-text-content))
-- An app may bring other icons: icons.css styles any svg with class jn-icon the same way, as long as it is drawn with strokes on a 24px grid. (*no source: own assessment*)
+- Every named icon can be replaced, once for the whole app: setIcons({ close: faXmark }) in JavaScript, joinery.setup(env, icons={...}) in Python. An icon font's classes, Font Awesome's icon objects and your own stroked or filled paths all work, and the names stay the same in the templates. (*no source: own assessment*)
 
 ## Behavior
 
@@ -130,6 +130,7 @@ Feature: Icon
 - pairs with [Button](button.md): An icon beside the label, or alone in an icon-only button that carries the name.
 - pairs with [NavRail](nav-rail.md): Destination icons, bold on the current item.
 - uses foundation [Base](base.md) via its base styles
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`
 
 ## Anatomy
 
@@ -141,9 +142,11 @@ Feature: Icon
 
 | Token | Value |
 |---|---|
-| `--jn-icon-size` | `1.25em` |
 | `--jn-icon-stroke` | `1.5px` |
+| `--jn-icon-size` | `1.25em` |
 | `--jn-icon-stroke-bold` | `2px` |
+| `--jn-space-2` | `8px` |
+| `--jn-space-1` | `4px` |
 
 ## Sources
 

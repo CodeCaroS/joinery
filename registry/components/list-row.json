@@ -9,6 +9,7 @@
   "whenToUse": "Lists of jobs, uploads, imports or tasks that each have a state and a few actions.",
   "whenNotToUse": "Items people browse by picture (use Card) or compare by many values (use a table).",
   "css": [
+    "icons.css",
     "components/list-row.css"
   ],
   "parent": "ul",
@@ -52,6 +53,10 @@
     {
       "part": "jn-row__actions",
       "role": "The row's buttons (children / default slot); under the text in narrow windows."
+    },
+    {
+      "part": "jn-icon-slot",
+      "role": "<span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end)."
     }
   ],
   "attributes": "jn-row",
@@ -102,6 +107,16 @@
       "name": "hint",
       "type": "string",
       "description": "What to do next."
+    },
+    {
+      "name": "iconStart",
+      "type": "icon",
+      "description": "An icon before the label: the name of an icon (see Icon), or your own element (React element, Vue component or slot, Svelte snippet, Jinja Markup). Decoration: the label stays the name."
+    },
+    {
+      "name": "iconEnd",
+      "type": "icon",
+      "description": "The same after the label."
     },
     {
       "name": "children / default slot",
@@ -206,7 +221,9 @@
       },
       "child": {
         "tag": "button",
-        "attrs": { "class": "jn-button jn-button--secondary" },
+        "attrs": {
+          "class": "jn-button jn-button--secondary"
+        },
         "text": "Retry"
       },
       "html": "<li class=\"jn-row\"><span class=\"jn-status jn-status--failed jn-row__state\">Failed</span><div class=\"jn-row__body\"><p class=\"jn-row__title\">Lecture 7</p><p class=\"jn-row__source\">lecture-7.mp4</p><p class=\"jn-row__error\">The file has no audio track.</p><p class=\"jn-row__hint\">Check the export settings, then retry.</p></div><div class=\"jn-row__actions\"><button type=\"button\" class=\"jn-button jn-button--secondary\">Retry</button></div></li>"
@@ -220,6 +237,20 @@
         "source": "youtube.com"
       },
       "html": "<li class=\"jn-row\"><span class=\"jn-status jn-status--neutral jn-row__state\">Waiting</span><div class=\"jn-row__body\"><p class=\"jn-row__title\">Recipe video</p><p class=\"jn-row__source\">youtube.com</p></div></li>"
+    },
+    {
+      "name": "With icons",
+      "shows": "A row whose title carries an icon.",
+      "props": {
+        "state": "running",
+        "stateLabel": "Running",
+        "title": "Interview, part 2",
+        "href": "/r/42",
+        "source": "tiktok.com/@codecaros",
+        "progress": 40,
+        "iconStart": "play"
+      },
+      "html": "<li class=\"jn-row\"><span class=\"jn-status jn-status--running jn-row__state\">Running</span><div class=\"jn-row__body\"><p class=\"jn-row__title\"><a class=\"jn-row__link\" href=\"/r/42\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M3 5.0329L3 18.9671C3 21.2763 5.53435 22.736 7.59662 21.6145L20.4086 14.6474C22.5305 13.4935 22.5305 10.5065 20.4086 9.35258L7.59661 2.38548C5.53435 1.26402 3 2.72368 3 5.0329Z\"></path></svg></span>Interview, part 2</a></p><p class=\"jn-row__source\">tiktok.com/@codecaros</p><div class=\"jn-progress jn-row__progress\" role=\"progressbar\" aria-label=\"Interview, part 2: progress\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"40\"><span class=\"jn-progress__fill\"></span></div></div></li>"
     }
   ]
 }

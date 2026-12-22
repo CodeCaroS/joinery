@@ -77,6 +77,7 @@ GLOBALS = {
     "jn_day_names": helpers.DAY_NAMES,
     "jn_themes": THEMES,
     "jn_icons": ICONS,
+    "jn_icon_drawing": helpers.icon_drawing,
 }
 
 
@@ -85,10 +86,13 @@ def loader():
     return PackageLoader("joinery", "templates")
 
 
-def setup(env: Environment) -> Environment:
-    """Adds the joinery templates and helpers to an existing environment (FastAPI, Flask, Django-Jinja)."""
+def setup(env: Environment, icons: dict | None = None) -> Environment:
+    """Adds the joinery templates and helpers to an existing environment (FastAPI, Flask, Django-Jinja).
+
+    icons replaces named icons or adds your own, as setIcons() does in JavaScript: {"close": "fa-solid fa-xmark"}
+    (classes of an icon font), {"viewBox", "paths", "filled"} or a list of stroke paths on a 24px grid."""
     env.loader = ChoiceLoader([env.loader, loader()]) if env.loader else loader()
-    env.globals.update(GLOBALS)
+    env.globals.update(GLOBALS, jn_icons={**ICONS, **{k: v for k, v in (icons or {}).items() if v is not None}})
     # The macros render user text, so their props are always escaped, whatever the host app decided
     # for its own templates (Flask only escapes .html/.xml, a bare Environment() escapes nothing).
     # What a non-escaping template passes in through {% call %} is that template's own output, so the
@@ -108,7 +112,7 @@ def setup(env: Environment) -> Environment:
     return env
 
 
-def environment(**options) -> Environment:
+def environment(icons: dict | None = None, **options) -> Environment:
     """A new environment with autoescaping on, the joinery templates and helpers."""
     options.setdefault("autoescape", select_autoescape(default=True, default_for_string=True))
-    return setup(Environment(**options))
+    return setup(Environment(**options), icons=icons)

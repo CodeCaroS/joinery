@@ -53,3 +53,10 @@ Feature: FilterChips
     When I press Enter
     Then there is no button named "SQL"
     And there is a button named "Show 2 more"
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the FilterChips with:
+      """
+      {"props": {"id": "show", "label": "Show", "value": ["starred"], "options": [{"value": "starred", "label": "Starred", "iconStart": "star"}, {"value": "shared", "label": "Shared", "iconStart": "share"}]}}
+      """
+    Then the button "Shared" shows an icon before its label

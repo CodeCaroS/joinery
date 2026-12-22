@@ -7,8 +7,9 @@
   import { createAnnouncer } from "@codecaros/joinery-core/behaviors/announce.js";
   import { createHold, HOLD_KEYS, holdSpeech, pointerOutside } from "@codecaros/joinery-core/behaviors/hold.js";
   import { setVar } from "@codecaros/joinery-core/behaviors/css-var.js";
+  import IconText from "./IconText.svelte";
 
-  let { duration = 1200, onconfirm, hint = "Press and hold to confirm, or press twice.", confirmLabel = "Confirm:", confirmedLabel = "Confirmed:", class: className, children, ...rest } = $props();
+  let { duration = 1200, onconfirm, hint = "Press and hold to confirm, or press twice.", confirmLabel = "Confirm:", confirmedLabel = "Confirmed:", iconStart, iconEnd, class: className, children, ...rest } = $props();
   let state = $state("idle");
   let el = $state(null);
   let announce = null;
@@ -44,4 +45,4 @@
   onkeyup={keyup}
   onblur={() => hold.leave()}
   oncontextmenu={event => event.preventDefault()}
-><span class="jn-hold__fill" aria-hidden="true"></span><span class="jn-button__label"><span class="jn-hold__ask">{confirmLabel}{" "}</span>{@render children?.()}</span><span class="jn-sr">{hint}</span></button>
+><span class="jn-hold__fill" aria-hidden="true"></span><span class="jn-button__label"><span class="jn-hold__ask">{confirmLabel}{" "}</span><IconText icons={{ iconStart, iconEnd }}>{@render children?.()}</IconText></span><span class="jn-sr">{hint}</span></button>

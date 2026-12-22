@@ -46,9 +46,9 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 | Vue | `import { Rating } from "@codecaros/joinery-vue"` |
 | Svelte | `import { Rating } from "@codecaros/joinery-svelte"` |
 | Jinja (Python) | `{% from "joinery/rating.jinja" import Rating %}`, behavior from `behaviors/auto.js` |
-| CSS | `@codecaros/joinery-core/css/components/rating.css` (or all of `@codecaros/joinery-core/joinery.css`) |
+| CSS | `@codecaros/joinery-core/css/icons.css`, `@codecaros/joinery-core/css/components/rating.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
-Source files: [react](../../packages/react/src/Rating.jsx), [vue](../../packages/vue/src/Rating.vue), [svelte](../../packages/svelte/src/Rating.svelte), [components/rating.css](../../packages/core/css/components/rating.css).
+Source files: [react](../../packages/react/src/Rating.jsx), [vue](../../packages/vue/src/Rating.vue), [svelte](../../packages/svelte/src/Rating.svelte), [icons.css](../../packages/core/css/icons.css), [components/rating.css](../../packages/core/css/components/rating.css).
 
 ## Props
 
@@ -157,7 +157,7 @@ Feature: Rating
 - uses foundation [Focus](focus.md) via `--jn-focus-width`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`
-- uses foundation [Space](space.md) via `--jn-space-1`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`
 - uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-text-l`, `--jn-text-s`
 
 ## Anatomy
@@ -178,6 +178,10 @@ Feature: Rating
 
 | Token | Value |
 |---|---|
+| `--jn-icon-stroke` | `1.5px` |
+| `--jn-icon-size` | `1.25em` |
+| `--jn-icon-stroke-bold` | `2px` |
+| `--jn-space-2` | `8px` |
 | `--jn-space-1` | `4px` |
 | `--jn-weight-bold` | `700` |
 | `--jn-size-target` | `44px` |

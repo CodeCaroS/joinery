@@ -56,9 +56,9 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 | Vue | `import { Combobox } from "@codecaros/joinery-vue"` |
 | Svelte | `import { Combobox } from "@codecaros/joinery-svelte"` |
 | Jinja (Python) | `{% from "joinery/combobox.jinja" import Combobox %}`, behavior from `behaviors/auto.js` |
-| CSS | `@codecaros/joinery-core/css/components/text-field.css`, `@codecaros/joinery-core/css/components/combobox.css` (or all of `@codecaros/joinery-core/joinery.css`) |
+| CSS | `@codecaros/joinery-core/css/icons.css`, `@codecaros/joinery-core/css/components/text-field.css`, `@codecaros/joinery-core/css/components/combobox.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
-Source files: [react](../../packages/react/src/Combobox.jsx), [vue](../../packages/vue/src/Combobox.vue), [svelte](../../packages/svelte/src/Combobox.svelte), [components/text-field.css](../../packages/core/css/components/text-field.css), [components/combobox.css](../../packages/core/css/components/combobox.css), [behavior](../../packages/core/behaviors/combobox.js).
+Source files: [react](../../packages/react/src/Combobox.jsx), [vue](../../packages/vue/src/Combobox.vue), [svelte](../../packages/svelte/src/Combobox.svelte), [icons.css](../../packages/core/css/icons.css), [components/text-field.css](../../packages/core/css/components/text-field.css), [components/combobox.css](../../packages/core/css/components/combobox.css), [behavior](../../packages/core/behaviors/combobox.js).
 
 ## Props
 
@@ -271,7 +271,7 @@ Feature: Combobox
 - uses foundation [Motion](motion.md) via `--jn-motion-slow`, `--jn-motion-ease`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`, `--jn-radius-s`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-line`, `--jn-size-target-min`
-- uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-2`, `--jn-space-3`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`, `--jn-space-3`
 - uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-text-m`, `--jn-text-s`, `--jn-text-l`, `--jn-leading-tight`
 
 ## Anatomy
@@ -294,10 +294,13 @@ Feature: Combobox
 
 | Token | Value |
 |---|---|
+| `--jn-icon-stroke` | `1.5px` |
+| `--jn-icon-size` | `1.25em` |
+| `--jn-icon-stroke-bold` | `2px` |
+| `--jn-space-2` | `8px` |
 | `--jn-space-1` | `4px` |
 | `--jn-weight-bold` | `700` |
 | `--jn-size-target` | `44px` |
-| `--jn-space-2` | `8px` |
 | `--jn-space-3` | `16px` |
 | `--jn-text-m` | `1rem` |
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |

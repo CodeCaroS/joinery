@@ -17,7 +17,7 @@
   {#if closeLabel}
     <div class="jn-dialog__bar">
       <h2 class="jn-dialog__title" id="{id}-title">{title}</h2>
-      <button type="button" class="jn-dialog__close" aria-label={closeLabel} onclick={() => el?.close()}><span aria-hidden="true">✕</span></button>
+      <button type="button" class="jn-dialog__close" aria-label={closeLabel} onclick={() => el?.close()}><span class="jn-glyph jn-glyph--close" aria-hidden="true"></span></button>
     </div>
   {:else}
     <h2 class="jn-dialog__title" id="{id}-title">{title}</h2>

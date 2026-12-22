@@ -9,6 +9,7 @@
   "whenToUse": "Below a ChatLog, for writing messages to people or an assistant.",
   "whenNotToUse": "Longer text that is written once and reviewed (a TextField with a textarea and a submit button), or search (Combobox).",
   "css": [
+    "icons.css",
     "components/chat-composer.css",
     "components/button.css"
   ],
@@ -40,6 +41,10 @@
     {
       "part": "jn-button__label",
       "role": "Its label."
+    },
+    {
+      "part": "jn-icon-slot",
+      "role": "<span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end)."
     }
   ],
   "attributes": "jn-composer",
@@ -59,6 +64,16 @@
       "type": "string",
       "default": "\"Send\"",
       "description": "The button's label."
+    },
+    {
+      "name": "iconStart",
+      "type": "icon",
+      "description": "An icon before the send button's label: the name of an icon (see Icon), or your own element (React element, Vue component or slot, Svelte snippet, Jinja Markup). Decoration: the label stays the name."
+    },
+    {
+      "name": "iconEnd",
+      "type": "icon",
+      "description": "The same after the label."
     },
     {
       "name": "name",

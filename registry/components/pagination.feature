@@ -43,3 +43,10 @@ Feature: Pagination
       { "props": { "page": 5, "count": 10, "href": "?page={page}" } }
       """
     Then the text "more pages" is shown
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the Pagination with:
+      """
+      {"props": {"page": 5, "count": 10, "href": "?page={page}", "iconStart": "arrow-left", "iconEnd": "arrow-right"}}
+      """
+    Then the link "Previous" shows an icon before its label

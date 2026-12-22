@@ -9,6 +9,7 @@
   "whenToUse": "Menus, a few options, hints and small forms, when the rest of the page should stay usable.",
   "whenNotToUse": "A decision the user must make before going on (ConfirmDialog or Dialog), long content, or a hint on hover and focus (Tooltip).",
   "css": [
+    "icons.css",
     "components/button.css",
     "components/popover.css"
   ],
@@ -25,6 +26,10 @@
     {
       "part": "jn-popover__panel",
       "role": "<div popover=\"auto\">, in the top layer while open. Has no role of its own: give its content one."
+    },
+    {
+      "part": "jn-icon-slot",
+      "role": "<span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end)."
     }
   ],
   "attributes": "jn-popover",
@@ -50,6 +55,16 @@
       "type": "string",
       "default": "\"secondary\"",
       "description": "The button's variant."
+    },
+    {
+      "name": "iconStart",
+      "type": "icon",
+      "description": "An icon before the button's label: the name of an icon (see Icon), or your own element (React element, Vue component or slot, Svelte snippet, Jinja Markup). Decoration: the label stays the name."
+    },
+    {
+      "name": "iconEnd",
+      "type": "icon",
+      "description": "The same after the label."
     },
     {
       "name": "children / default slot",

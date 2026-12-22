@@ -1,7 +1,7 @@
 ---
 version: "alpha"
 name: "joinery"
-description: "joinery 0.51.0, theme plain: Black and white with one yellow highlighter: the marker is the only accent."
+description: "joinery 0.52.0, theme plain: Black and white with one yellow highlighter: the marker is the only accent."
 colors:
   primary: "#111111"
   tertiary: "#ffe14d"

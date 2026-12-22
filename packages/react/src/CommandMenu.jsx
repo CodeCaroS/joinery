@@ -3,6 +3,7 @@ import { filterCommands, moveActive } from "@codecaros/joinery-core/behaviors/co
 import { isComposing } from "@codecaros/joinery-core/behaviors/keys.js";
 import { formatShortcut, ariaKeyShortcuts, isApple } from "@codecaros/joinery-core/behaviors/shortcut.js";
 import { cx } from "./cx.js";
+import { IconText } from "./IconText.jsx";
 
 /**
  * Command menu: a modal search over commands ({ id, label, keywords?, shortcut? }). Type to filter,
@@ -50,7 +51,7 @@ export function CommandMenu({ id, open = false, commands = [], recent = [], labe
             aria-selected={command === current ? "true" : "false"} data-id={command.id} data-keywords={command.keywords?.join(",")}
             aria-keyshortcuts={command.shortcut ? ariaKeyShortcuts(command.shortcut, { apple: mac }) : undefined}
             onPointerMove={() => setActive(shown.indexOf(command))} onClick={() => run(command)}>
-            <span className="jn-command__label">{command.label}</span>
+            <span className="jn-command__label"><IconText icons={command}>{command.label}</IconText></span>
             {command.shortcut && <kbd className="jn-kbd" aria-hidden="true">{formatShortcut(command.shortcut, { apple: mac })}</kbd>}
           </li>
         ))}

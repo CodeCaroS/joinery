@@ -9,6 +9,7 @@
   "whenToUse": "For actions on the current page: save, add, export, open a dialog.",
   "whenNotToUse": "For going to another page: use a link. For a destructive action that can't be undone: use Hold button.",
   "css": [
+    "icons.css",
     "components/button.css"
   ],
   "anatomy": [
@@ -19,6 +20,10 @@
     {
       "part": "jn-button__label",
       "role": "The text. Stays in place while loading so the width doesn't change."
+    },
+    {
+      "part": "jn-icon-slot",
+      "role": "<span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end)."
     }
   ],
   "attributes": "jn-button",
@@ -52,6 +57,16 @@
       "type": "boolean",
       "default": "false",
       "description": "Sets aria-busy, keeps the width, shows a running line, blocks clicks."
+    },
+    {
+      "name": "iconStart",
+      "type": "icon",
+      "description": "An icon before the label: the name of an icon (see Icon), or your own element (React element, Vue component or slot, Svelte snippet, Jinja Markup). Decoration: the label stays the name."
+    },
+    {
+      "name": "iconEnd",
+      "type": "icon",
+      "description": "The same after the label."
     },
     {
       "name": "children / default slot",
@@ -163,6 +178,16 @@
       },
       "text": "Retry",
       "html": "<button type=\"button\" class=\"jn-button jn-button--secondary jn-button--small\"><span class=\"jn-button__label\">Retry</span></button>"
+    },
+    {
+      "name": "With icons",
+      "shows": "An icon before the label for what the button does, and in the second place after it for where it leads.",
+      "props": {
+        "iconStart": "add",
+        "iconEnd": "arrow-right"
+      },
+      "text": "New project",
+      "html": "<button type=\"button\" class=\"jn-button jn-button--primary\"><span class=\"jn-button__label\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M4 12L20 12\"></path><path d=\"M12.0204 4L12.0205 20.0003\"></path></svg></span>New project<span class=\"jn-icon-slot jn-icon-slot--end\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M4 12H20M14 18L20 12L14 6\"></path></svg></span></span></button>"
     }
   ]
 }

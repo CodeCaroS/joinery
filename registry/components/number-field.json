@@ -10,6 +10,7 @@
   "whenToUse": "Amounts people count up or down: quantity, guests, servings, a weight or a duration, where typing and stepping both make sense.",
   "whenNotToUse": "Numbers that are really codes (card number, postcode, one-time code): use a TextField with inputmode=numeric. A rough value on a scale: RangeSlider.",
   "css": [
+    "icons.css",
     "components/text-field.css",
     "components/number-field.css"
   ],
@@ -197,7 +198,7 @@
         "max": 12,
         "width": "xs"
       },
-      "html": "<div class=\"jn-field jn-number jn-field--xs\"><label class=\"jn-field__label\" for=\"guests\">Guests</label><div class=\"jn-field__group\"><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"guests\" aria-label=\"Decrease Guests\">−</button><input type=\"number\" id=\"guests\" class=\"jn-field__control jn-number__input\" inputMode=\"decimal\" min=\"1\" max=\"12\" step=\"1\" value=\"2\"/><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"guests\" aria-label=\"Increase Guests\">+</button></div><span class=\"jn-sr\" role=\"status\"></span></div>"
+      "html": "<div class=\"jn-field jn-number jn-field--xs\"><label class=\"jn-field__label\" for=\"guests\">Guests</label><div class=\"jn-field__group\"><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"guests\" aria-label=\"Decrease Guests\"><span class=\"jn-glyph jn-glyph--minus\" aria-hidden=\"true\"></span></button><input type=\"number\" id=\"guests\" class=\"jn-field__control jn-number__input\" inputMode=\"decimal\" min=\"1\" max=\"12\" step=\"1\" value=\"2\"/><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"guests\" aria-label=\"Increase Guests\"><span class=\"jn-glyph jn-glyph--plus\" aria-hidden=\"true\"></span></button></div><span class=\"jn-sr\" role=\"status\"></span></div>"
     },
     {
       "name": "Weight with a unit and a hint",
@@ -211,7 +212,7 @@
         "unit": "kg",
         "hint": "In steps of half a kilo."
       },
-      "html": "<div class=\"jn-field jn-number jn-field--s\"><label class=\"jn-field__label\" for=\"weight\">Weight</label><div class=\"jn-field__group\"><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"weight\" aria-label=\"Decrease Weight\">−</button><input type=\"number\" id=\"weight\" class=\"jn-field__control jn-number__input\" inputMode=\"decimal\" min=\"0\" step=\"0.5\" aria-describedby=\"weight-unit weight-hint\" value=\"2.5\"/><span class=\"jn-field__affix\" id=\"weight-unit\">kg</span><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"weight\" aria-label=\"Increase Weight\">+</button></div><span class=\"jn-sr\" role=\"status\"></span><p class=\"jn-field__hint\" id=\"weight-hint\">In steps of half a kilo.</p></div>"
+      "html": "<div class=\"jn-field jn-number jn-field--s\"><label class=\"jn-field__label\" for=\"weight\">Weight</label><div class=\"jn-field__group\"><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"weight\" aria-label=\"Decrease Weight\"><span class=\"jn-glyph jn-glyph--minus\" aria-hidden=\"true\"></span></button><input type=\"number\" id=\"weight\" class=\"jn-field__control jn-number__input\" inputMode=\"decimal\" min=\"0\" step=\"0.5\" aria-describedby=\"weight-unit weight-hint\" value=\"2.5\"/><span class=\"jn-field__affix\" id=\"weight-unit\">kg</span><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"weight\" aria-label=\"Increase Weight\"><span class=\"jn-glyph jn-glyph--plus\" aria-hidden=\"true\"></span></button></div><span class=\"jn-sr\" role=\"status\"></span><p class=\"jn-field__hint\" id=\"weight-hint\">In steps of half a kilo.</p></div>"
     },
     {
       "name": "Empty with an error",
@@ -225,7 +226,7 @@
         "unit": "min",
         "error": "Enter a duration between 5 and 240 minutes."
       },
-      "html": "<div class=\"jn-field jn-number jn-field--s\"><label class=\"jn-field__label\" for=\"minutes\">Duration</label><div class=\"jn-field__group\"><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"minutes\" aria-label=\"Decrease Duration\">−</button><input type=\"number\" id=\"minutes\" class=\"jn-field__control jn-number__input\" inputMode=\"decimal\" min=\"5\" max=\"240\" step=\"5\" aria-describedby=\"minutes-unit minutes-error\" aria-invalid=\"true\" value=\"\"/><span class=\"jn-field__affix\" id=\"minutes-unit\">min</span><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"minutes\" aria-label=\"Increase Duration\">+</button></div><span class=\"jn-sr\" role=\"status\"></span><p class=\"jn-field__error\" id=\"minutes-error\">Enter a duration between 5 and 240 minutes.</p></div>"
+      "html": "<div class=\"jn-field jn-number jn-field--s\"><label class=\"jn-field__label\" for=\"minutes\">Duration</label><div class=\"jn-field__group\"><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"minutes\" aria-label=\"Decrease Duration\"><span class=\"jn-glyph jn-glyph--minus\" aria-hidden=\"true\"></span></button><input type=\"number\" id=\"minutes\" class=\"jn-field__control jn-number__input\" inputMode=\"decimal\" min=\"5\" max=\"240\" step=\"5\" aria-describedby=\"minutes-unit minutes-error\" aria-invalid=\"true\" value=\"\"/><span class=\"jn-field__affix\" id=\"minutes-unit\">min</span><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"minutes\" aria-label=\"Increase Duration\"><span class=\"jn-glyph jn-glyph--plus\" aria-hidden=\"true\"></span></button></div><span class=\"jn-sr\" role=\"status\"></span><p class=\"jn-field__error\" id=\"minutes-error\">Enter a duration between 5 and 240 minutes.</p></div>"
     }
   ]
 }

@@ -6,7 +6,8 @@
   // goes back. To pick a value that stays shown, use Select; to search and run commands, CommandMenu.
   import { createMenu } from "@codecaros/joinery-core/behaviors/menu.js";
   import { formatShortcut, ariaKeyShortcuts, isApple } from "@codecaros/joinery-core/behaviors/shortcut.js";
-  let { id, label, items = [], variant = "secondary", context = false, apple, onselect, class: className, children, ...rest } = $props();
+  import IconText from "./IconText.svelte";
+  let { id, label, items = [], variant = "secondary", context = false, iconStart, iconEnd, apple, onselect, class: className, children, ...rest } = $props();
   let el = $state();
   const mac = $derived(apple ?? isApple());
   $effect(() => { const menu = createMenu(el, { onSelect: value => onselect?.(value) }); return () => menu.destroy(); });
@@ -15,7 +16,7 @@
 {#snippet entry(item)}
   {#if item.separator}<div class="jn-menu__separator" role="separator"></div>{:else}<button type="button" class={["jn-menu__item", item.danger && "jn-menu__item--danger"]} role="menuitem" tabindex="-1"
     data-value={item.value} aria-disabled={item.disabled ? "true" : undefined}
-    aria-keyshortcuts={item.shortcut ? ariaKeyShortcuts(item.shortcut, { apple: mac }) : undefined}><span class="jn-menu__label">{item.label}</span>{#if item.shortcut}<kbd class="jn-kbd" aria-hidden="true">{formatShortcut(item.shortcut, { apple: mac })}</kbd>{/if}</button>{/if}
+    aria-keyshortcuts={item.shortcut ? ariaKeyShortcuts(item.shortcut, { apple: mac }) : undefined}><span class="jn-menu__label"><IconText icons={item}>{item.label}</IconText></span>{#if item.shortcut}<kbd class="jn-kbd" aria-hidden="true">{formatShortcut(item.shortcut, { apple: mac })}</kbd>{/if}</button>{/if}
 {/snippet}
 
 <div {...rest} bind:this={el} class={["jn-menu", context && "jn-menu--context", className]}>
@@ -23,7 +24,7 @@
     <div class="jn-menu__area" tabindex="0" role="group" aria-label={label} aria-keyshortcuts="Shift+F10">{@render children?.()}</div>
   {:else}
     <button type="button" class={["jn-button", `jn-button--${variant}`, "jn-menu__button"]} popovertarget={id}
-      aria-haspopup="menu" aria-expanded="false" aria-controls={id}><span class="jn-button__label">{label}</span></button>
+      aria-haspopup="menu" aria-expanded="false" aria-controls={id}><span class="jn-button__label"><IconText icons={{ iconStart, iconEnd }}>{label}</IconText></span></button>
   {/if}
   <div {id} class="jn-menu__list" role="menu" aria-label={label} popover="auto">
     {#each items as item, i}

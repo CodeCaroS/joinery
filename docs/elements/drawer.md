@@ -25,7 +25,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<dialog id="menu" class="jn-dialog jn-drawer" aria-labelledby="menu-title" closedby="any"><div class="jn-drawer__bar"><h2 class="jn-dialog__title" id="menu-title">Menu</h2><button type="button" class="jn-drawer__close" aria-label="Close"><span aria-hidden="true">✕</span></button></div><nav class="jn-drawer__nav" aria-labelledby="menu-title"><ul class="jn-drawer__list"><li><a class="jn-drawer__item" href="/queue">Queue</a></li><li><a class="jn-drawer__item" href="/library" aria-current="page">Library</a></li><li><a class="jn-drawer__item" href="/found">Found</a></li><li><a class="jn-drawer__item" href="/settings">Settings</a></li></ul></nav></dialog>
+<dialog id="menu" class="jn-dialog jn-drawer" aria-labelledby="menu-title" closedby="any"><div class="jn-drawer__bar"><h2 class="jn-dialog__title" id="menu-title">Menu</h2><button type="button" class="jn-drawer__close" aria-label="Close"><span class="jn-glyph jn-glyph--close" aria-hidden="true"></span></button></div><nav class="jn-drawer__nav" aria-labelledby="menu-title"><ul class="jn-drawer__list"><li><a class="jn-drawer__item" href="/queue">Queue</a></li><li><a class="jn-drawer__item" href="/library" aria-current="page">Library</a></li><li><a class="jn-drawer__item" href="/found">Found</a></li><li><a class="jn-drawer__item" href="/settings">Settings</a></li></ul></nav></dialog>
 ```
 
 ## Import
@@ -36,9 +36,9 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 | Vue | `import { Drawer } from "@codecaros/joinery-vue"` |
 | Svelte | `import { Drawer } from "@codecaros/joinery-svelte"` |
 | Jinja (Python) | `{% from "joinery/drawer.jinja" import Drawer %}`, behavior from `behaviors/auto.js` |
-| CSS | `@codecaros/joinery-core/css/components/dialog.css`, `@codecaros/joinery-core/css/components/drawer.css` (or all of `@codecaros/joinery-core/joinery.css`) |
+| CSS | `@codecaros/joinery-core/css/icons.css`, `@codecaros/joinery-core/css/components/dialog.css`, `@codecaros/joinery-core/css/components/drawer.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
-Source files: [react](../../packages/react/src/Drawer.jsx), [vue](../../packages/vue/src/Drawer.vue), [svelte](../../packages/svelte/src/Drawer.svelte), [components/dialog.css](../../packages/core/css/components/dialog.css), [components/drawer.css](../../packages/core/css/components/drawer.css).
+Source files: [react](../../packages/react/src/Drawer.jsx), [vue](../../packages/vue/src/Drawer.vue), [svelte](../../packages/svelte/src/Drawer.svelte), [icons.css](../../packages/core/css/icons.css), [components/dialog.css](../../packages/core/css/components/dialog.css), [components/drawer.css](../../packages/core/css/components/drawer.css).
 
 ## Props
 
@@ -46,7 +46,7 @@ Source files: [react](../../packages/react/src/Drawer.jsx), [vue](../../packages
 |---|---|---|---|
 | id | `string` |  | Required; the title id is derived from it. |
 | title | `string` |  | Names the drawer and its navigation. |
-| items | `{ href, label, current? }[]` |  | Destinations; hrefs pass safeHref. |
+| items | `{ href, label, current?, iconStart?, iconEnd? }[]` |  | Destinations; hrefs pass safeHref. iconStart and iconEnd are icons before and after the label: a name, or your own element. |
 | open | `boolean` | `false` | Opens with showModal(), closes with close(). |
 | closeLabel | `string` | `"Close"` | Accessible name of the close button. |
 | children / default slot | `content` |  | Below the list, e.g. account and settings. |
@@ -148,6 +148,13 @@ Feature: Drawer
       { "props": { "id": "menu", "title": "Menu", "open": true, "items": [{ "href": "/queue", "label": "Queue" }] } }
       """
     Then the dialog is open
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the Drawer with:
+      """
+      {"props": {"id": "menu-icon", "title": "Menu", "open": true, "items": [{"href": "/queue", "label": "Queue", "iconStart": "home"}, {"href": "/settings", "label": "Settings"}]}}
+      """
+    Then the link "Queue" shows an icon before its label
 ```
 
 ## Relations
@@ -163,7 +170,7 @@ Feature: Drawer
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-enter`, `--jn-motion-slow`
 - uses foundation [Radius](radius.md) via `--jn-radius-l`, `--jn-radius-m`, `--jn-radius-round`
 - uses foundation [Sizing](sizing.md) via `--jn-size-blur`, `--jn-size-target`, `--jn-size-mark`
-- uses foundation [Space](space.md) via `--jn-space-3`, `--jn-space-4`, `--jn-space-2`, `--jn-space-5`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`, `--jn-space-3`, `--jn-space-4`, `--jn-space-5`
 - uses foundation [Typography](typography.md) via `--jn-text-l`, `--jn-leading-tight`, `--jn-weight-bold`
 
 ## Anatomy
@@ -179,11 +186,17 @@ Feature: Drawer
 | `.jn-drawer__list` | <ul> of destinations. |
 | `.jn-drawer__item` | <a> per destination; aria-current="page" on the current one, with a fill and a bar. |
 | `.jn-drawer__footer` | Optional content below the list, e.g. account and settings. |
+| `.jn-icon-slot` | <span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end). |
 
 ## Tokens
 
 | Token | Value |
 |---|---|
+| `--jn-icon-stroke` | `1.5px` |
+| `--jn-icon-size` | `1.25em` |
+| `--jn-icon-stroke-bold` | `2px` |
+| `--jn-space-2` | `8px` |
+| `--jn-space-1` | `4px` |
 | `--jn-space-3` | `16px` |
 | `--jn-space-4` | `24px` |
 | `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, pencil #24262b1f / #ecedf01f |
@@ -196,7 +209,6 @@ Feature: Drawer
 | `--jn-motion-enter` | `0.97` |
 | `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #0b1222, pencil #ffffff / #141518 |
 | `--jn-size-blur` | `6px` |
-| `--jn-space-2` | `8px` |
 | `--jn-text-l` | `1.375rem` |
 | `--jn-leading-tight` | `1.1` |
 | `--jn-size-target` | `44px` |

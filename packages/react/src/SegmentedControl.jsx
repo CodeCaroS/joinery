@@ -1,4 +1,5 @@
 import { cx } from "./cx.js";
+import { IconText } from "./IconText.jsx";
 
 /**
  * Segmented control. options: [{ value, label }]; value: the selected value; onChange(value).
@@ -15,7 +16,7 @@ export function SegmentedControl({ label, options, value, onChange, className, .
           data-value={option.value}
           aria-pressed={option.value === value ? "true" : "false"}
           onClick={() => onChange?.(option.value)}
-        >{option.label}</button>
+        ><IconText icons={option}>{option.label}</IconText></button>
       ))}
     </div>
   );

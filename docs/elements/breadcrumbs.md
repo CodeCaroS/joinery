@@ -28,6 +28,16 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 <nav class="jn-crumbs" aria-label="Breadcrumb"><ol class="jn-crumbs__list"><li class="jn-crumbs__item"><a class="jn-crumbs__link" href="/">Home</a></li><li class="jn-crumbs__item"><a class="jn-crumbs__link" href="/components">Components</a></li><li class="jn-crumbs__item"><span class="jn-crumbs__current" aria-current="page">Breadcrumbs</span></li></ol></nav>
 ```
 
+### With icons
+
+```json
+{"props":{"items":[{"href":"/","label":"Home","iconStart":"home"},{"href":"/components","label":"Components"},{"label":"Breadcrumbs"}]}}
+```
+
+```html
+<nav class="jn-crumbs" aria-label="Breadcrumb"><ol class="jn-crumbs__list"><li class="jn-crumbs__item"><a class="jn-crumbs__link" href="/"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true"><svg class="jn-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M7.88403 3.86687L5.88403 5.10813C3.98695 6.28551 3.0384 6.87421 2.5192 7.82274C2 8.77128 2 9.91549 2 12.2039V13.725C2 17.6258 2 19.5763 3.17157 20.7881C4.34315 22 6.22876 22 10 22H14C17.7712 22 19.6569 22 20.8284 20.7881C22 19.5763 22 17.6258 22 13.725V12.2039C22 9.91549 22 8.77128 21.4808 7.82274C20.9616 6.87421 20.0131 6.28551 18.116 5.10812L16.116 3.86687C14.1106 2.62229 13.1079 2 12 2C10.8921 2 9.88939 2.62229 7.88403 3.86687Z"></path><path d="M12 15L12 18"></path></svg></span>Home</a></li><li class="jn-crumbs__item"><a class="jn-crumbs__link" href="/components">Components</a></li><li class="jn-crumbs__item"><span class="jn-crumbs__current" aria-current="page">Breadcrumbs</span></li></ol></nav>
+```
+
 ## Import
 
 | Framework | Import |
@@ -36,16 +46,16 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 | Vue | `import { Breadcrumbs } from "@codecaros/joinery-vue"` |
 | Svelte | `import { Breadcrumbs } from "@codecaros/joinery-svelte"` |
 | Jinja (Python) | `{% from "joinery/breadcrumbs.jinja" import Breadcrumbs %}`, behavior from `behaviors/auto.js` |
-| CSS | `@codecaros/joinery-core/css/components/breadcrumbs.css` (or all of `@codecaros/joinery-core/joinery.css`) |
+| CSS | `@codecaros/joinery-core/css/icons.css`, `@codecaros/joinery-core/css/components/breadcrumbs.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
-Source files: [react](../../packages/react/src/Breadcrumbs.jsx), [vue](../../packages/vue/src/Breadcrumbs.vue), [svelte](../../packages/svelte/src/Breadcrumbs.svelte), [components/breadcrumbs.css](../../packages/core/css/components/breadcrumbs.css).
+Source files: [react](../../packages/react/src/Breadcrumbs.jsx), [vue](../../packages/vue/src/Breadcrumbs.vue), [svelte](../../packages/svelte/src/Breadcrumbs.svelte), [icons.css](../../packages/core/css/icons.css), [components/breadcrumbs.css](../../packages/core/css/components/breadcrumbs.css).
 
 ## Props
 
 | Name | Type | Default | Description |
 |---|---|---|---|
 | label | `string` | `"Breadcrumb"` | Names the navigation. |
-| items | `{ href, label }[]` |  | From home to the current page; the last item is the current page and needs no href. |
+| items | `{ href, label, iconStart?, iconEnd? }[]` |  | From home to the current page; the last item is the current page and needs no href. iconStart and iconEnd are icons before and after the label: a name, or your own element. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-crumbs`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
@@ -121,6 +131,14 @@ Feature: Breadcrumbs
     When I focus the link "Home"
     And I press Tab
     Then the link "Components" is focused
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the Breadcrumbs with:
+      """
+      {"props": {"items": [{"href": "/", "label": "Home", "iconStart": "home"}, {"href": "/components", "label": "Components"}, {"label": "Breadcrumbs"}]}}
+      """
+    And the window is 900 px wide
+    Then the link "Home" shows an icon before its label
 ```
 
 ## Relations
@@ -131,7 +149,7 @@ Feature: Breadcrumbs
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-ink`
 - uses foundation [Sizing](sizing.md) via `--jn-size-mark`, `--jn-size-target-min`, `--jn-size-target`
-- uses foundation [Space](space.md) via `--jn-space-2`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`
 - uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`
 
 ## Anatomy
@@ -143,13 +161,18 @@ Feature: Breadcrumbs
 | `.jn-crumbs__item` | <li> per level. |
 | `.jn-crumbs__link` | Link to an ancestor page. |
 | `.jn-crumbs__current` | The current page: text with aria-current=page, not a link. |
+| `.jn-icon-slot` | <span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end). |
 
 ## Tokens
 
 | Token | Value |
 |---|---|
-| `--jn-text-s` | `0.875rem` |
+| `--jn-icon-stroke` | `1.5px` |
+| `--jn-icon-size` | `1.25em` |
+| `--jn-icon-stroke-bold` | `2px` |
 | `--jn-space-2` | `8px` |
+| `--jn-space-1` | `4px` |
+| `--jn-text-s` | `0.875rem` |
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
 | `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
 | `--jn-size-mark` | `3px` |

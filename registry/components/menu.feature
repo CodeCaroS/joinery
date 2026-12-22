@@ -98,3 +98,10 @@ Feature: Menu
     When I press Shift+F10
     Then the popover is open
     And the menuitem "Copy" is focused
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the Menu with:
+      """
+      {"props": {"id": "file-actions-icons", "label": "Actions", "apple": false, "items": [{"value": "rename", "label": "Rename", "shortcut": "F2", "iconStart": "edit"}, {"value": "duplicate", "label": "Duplicate", "shortcut": "Mod+Shift+U", "iconStart": "copy"}, {"value": "share", "label": "Share", "disabled": true, "iconStart": "share"}, {"separator": true}, {"value": "delete", "label": "Delete", "danger": true, "iconStart": "trash"}], "iconEnd": "chevron-down"}}
+      """
+    Then the button "Actions" shows an icon after its label

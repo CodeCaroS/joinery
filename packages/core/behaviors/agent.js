@@ -13,6 +13,8 @@
 // refuses disabled controls, and asks confirm() first for any control marked [data-agent-confirm]. It does
 // not replace the server's checks: an agent's request is a user's request, checked for auth and input.
 
+import { labelText } from "./label-text.js";
+
 const CONTROLS = "button, a[href], input:not([type=hidden]), select, textarea, [role=switch], [role=tab], [role=option], [role=menuitem], [role=checkbox], [role=radio]";
 const SECRET_AUTOCOMPLETE = /\b(current-password|new-password|one-time-code|cc-number|cc-csc|cc-exp)\b/;
 
@@ -23,19 +25,18 @@ const visible = el => !el.closest("[hidden], [inert], [aria-hidden=true]") && !b
 const disabled = el => el.disabled || el.closest("fieldset:disabled") != null || el.getAttribute("aria-disabled") === "true" || el.getAttribute("aria-busy") === "true";
 const secret = el => el.type === "password" || el.classList.contains("jn-password__input") || SECRET_AUTOCOMPLETE.test(el.autocomplete ?? "") || el.closest("[data-agent-private]") != null;
 const text = node => (node?.textContent ?? "").replace(/\s+/g, " ").trim();
+const words = node => labelText(node).replace(/\s+/g, " ").trim();
 
 /** The accessible name, as far as a page script can tell: aria-labelledby, aria-label, label, alt, text. */
 export function nameOf(el) {
   const ids = el.getAttribute("aria-labelledby");
-  if (ids) return ids.split(/\s+/).map(id => text(el.ownerDocument.getElementById(id))).filter(Boolean).join(" ");
+  if (ids) return ids.split(/\s+/).map(id => words(el.ownerDocument.getElementById(id))).filter(Boolean).join(" ");
   if (el.getAttribute("aria-label")) return el.getAttribute("aria-label").trim();
   // A label that wraps its control would otherwise also read the control's own text (a select's options).
   if (el.labels?.length) return [...el.labels].map(l => { const c = l.cloneNode(true); c.querySelectorAll("select, textarea").forEach(n => n.remove()); return text(c); }).join(" ");
   if (el.tagName === "INPUT" && ["submit", "button", "reset"].includes(el.type)) return el.value;
   // Text of the control without parts hidden from screen readers (a badge's visible number, icons).
-  const copy = el.cloneNode(true);
-  copy.querySelectorAll("[aria-hidden=true]").forEach(n => n.remove());
-  return text(copy) || el.getAttribute("title") || el.getAttribute("placeholder") || "";
+  return words(el) || el.getAttribute("title") || el.getAttribute("placeholder") || "";
 }
 
 /** What kind of control it is, in ARIA words, and so what can be done with it. */

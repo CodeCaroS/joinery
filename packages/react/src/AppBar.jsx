@@ -1,6 +1,7 @@
 import { safeHref } from "@codecaros/joinery-core/behaviors/url.js";
 import { SkipLink } from "./SkipLink.jsx";
 import { cx } from "./cx.js";
+import { IconText } from "./IconText.jsx";
 
 /**
  * App bar: the page header with a skip link, the name linking home (logo optional, decorative), the main
@@ -20,7 +21,7 @@ export function AppBar({ title, home = "/", logo, items = [], navLabel = "Main",
         <nav className="jn-appbar__nav" aria-label={navLabel}>
           <ul className="jn-appbar__list">
             {items.map(item => (
-              <li key={item.href}><a className="jn-appbar__item" href={safeHref(item.href)} aria-current={item.current ? "page" : undefined}>{item.label}</a></li>
+              <li key={item.href}><a className="jn-appbar__item" href={safeHref(item.href)} aria-current={item.current ? "page" : undefined}><IconText icons={item}>{item.label}</IconText></a></li>
             ))}
           </ul>
         </nav>

@@ -25,7 +25,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<div class="jn-active-filters" role="group" aria-labelledby="active-label"><span class="jn-chips__label" id="active-label">Active filters</span><ul class="jn-chips__list"><li><span class="jn-chip jn-chip--input"><span class="jn-chip__label">CSS</span><button type="button" class="jn-chip__remove" aria-label="Remove CSS" data-id="css"><span aria-hidden="true">✕</span></button></span></li><li><span class="jn-chip jn-chip--input"><span class="jn-chip__label">Not read</span><button type="button" class="jn-chip__remove" aria-label="Remove Not read" data-id="unread"><span aria-hidden="true">✕</span></button></span></li></ul><button type="button" class="jn-button jn-button--quiet jn-button--small jn-active-filters__clear"><span class="jn-button__label">Clear filters</span></button></div>
+<div class="jn-active-filters" role="group" aria-labelledby="active-label"><span class="jn-chips__label" id="active-label">Active filters</span><ul class="jn-chips__list"><li><span class="jn-chip jn-chip--input"><span class="jn-chip__label">CSS</span><button type="button" class="jn-chip__remove" aria-label="Remove CSS" data-id="css"><span class="jn-glyph jn-glyph--close" aria-hidden="true"></span></button></span></li><li><span class="jn-chip jn-chip--input"><span class="jn-chip__label">Not read</span><button type="button" class="jn-chip__remove" aria-label="Remove Not read" data-id="unread"><span class="jn-glyph jn-glyph--close" aria-hidden="true"></span></button></span></li></ul><button type="button" class="jn-button jn-button--quiet jn-button--small jn-active-filters__clear"><span class="jn-button__label">Clear filters</span></button></div>
 ```
 
 ## Import
@@ -36,9 +36,9 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 | Vue | `import { ActiveFilters } from "@codecaros/joinery-vue"` |
 | Svelte | `import { ActiveFilters } from "@codecaros/joinery-svelte"` |
 | Jinja (Python) | `{% from "joinery/active-filters.jinja" import ActiveFilters %}`, behavior from `behaviors/auto.js` |
-| CSS | `@codecaros/joinery-core/css/components/button.css`, `@codecaros/joinery-core/css/components/filter-chips.css`, `@codecaros/joinery-core/css/components/active-filters.css` (or all of `@codecaros/joinery-core/joinery.css`) |
+| CSS | `@codecaros/joinery-core/css/icons.css`, `@codecaros/joinery-core/css/components/button.css`, `@codecaros/joinery-core/css/components/filter-chips.css`, `@codecaros/joinery-core/css/components/active-filters.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
-Source files: [react](../../packages/react/src/ActiveFilters.jsx), [vue](../../packages/vue/src/ActiveFilters.vue), [svelte](../../packages/svelte/src/ActiveFilters.svelte), [components/button.css](../../packages/core/css/components/button.css), [components/filter-chips.css](../../packages/core/css/components/filter-chips.css), [components/active-filters.css](../../packages/core/css/components/active-filters.css), [behavior](../../packages/core/behaviors/chips.js).
+Source files: [react](../../packages/react/src/ActiveFilters.jsx), [vue](../../packages/vue/src/ActiveFilters.vue), [svelte](../../packages/svelte/src/ActiveFilters.svelte), [icons.css](../../packages/core/css/icons.css), [components/button.css](../../packages/core/css/components/button.css), [components/filter-chips.css](../../packages/core/css/components/filter-chips.css), [components/active-filters.css](../../packages/core/css/components/active-filters.css), [behavior](../../packages/core/behaviors/chips.js).
 
 ## Props
 
@@ -154,7 +154,7 @@ Feature: ActiveFilters
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`, `--jn-motion-press`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`, `--jn-radius-s`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-border`, `--jn-size-mark`, `--jn-size-target-min`, `--jn-size-line`
-- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-1`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`, `--jn-space-3`
 - uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-weight-regular`, `--jn-text-s`, `--jn-leading-tight`
 
 ## Anatomy
@@ -170,7 +170,11 @@ Feature: ActiveFilters
 
 | Token | Value |
 |---|---|
+| `--jn-icon-stroke` | `1.5px` |
+| `--jn-icon-size` | `1.25em` |
+| `--jn-icon-stroke-bold` | `2px` |
 | `--jn-space-2` | `8px` |
+| `--jn-space-1` | `4px` |
 | `--jn-size-target` | `44px` |
 | `--jn-space-3` | `16px` |
 | `--jn-weight-bold` | `700` |
@@ -185,7 +189,6 @@ Feature: ActiveFilters
 | `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
 | `--jn-size-mark` | `3px` |
 | `--jn-size-target-min` | `24px` |
-| `--jn-space-1` | `4px` |
 | `--jn-text-s` | `0.875rem` |
 | `--jn-opacity-disabled` | `0.45` |
 | `--jn-size-line` | `4px` |

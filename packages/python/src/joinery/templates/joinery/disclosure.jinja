@@ -1,7 +1,8 @@
 {#- Disclosure on native details/summary. Several with the same name: only one stays open. -#}
-{%- macro Disclosure(summary, open=false, name=none, class_=none) -%}
+{%- from "joinery/icon.jinja" import icon_text -%}
+{%- macro Disclosure(summary, open=false, name=none, iconStart=none, iconEnd=none, class_=none) -%}
 <details{{ jn_attrs(kwargs, {"class": jn_cx("jn-disclosure", class_), "open": open, "name": name}) }}>
-<summary class="jn-disclosure__summary">{{ summary }}</summary>
+<summary class="jn-disclosure__summary">{{ icon_text(summary, {"iconStart": iconStart, "iconEnd": iconEnd}) }}</summary>
 <div class="jn-disclosure__body">{{ caller() if caller else "" }}</div>
 </details>
 {%- endmacro %}

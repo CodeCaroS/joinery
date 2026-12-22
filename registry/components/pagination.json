@@ -9,6 +9,7 @@
   "whenToUse": "Lists people search or compare in, where jumping to a page or coming back to one matters (offset pagination).",
   "whenNotToUse": "Feeds whose items change between loads: offsets shift and show doubles; use LoadMore with a cursor.",
   "css": [
+    "icons.css",
     "components/pagination.css"
   ],
   "behavior": "packages/core/behaviors/pages.js",
@@ -29,6 +30,10 @@
     {
       "part": "jn-pagination__gap",
       "role": "\"…\" where pages are left out; hidden from screen readers."
+    },
+    {
+      "part": "jn-icon-slot",
+      "role": "<span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end)."
     }
   ],
   "attributes": "jn-pagination",
@@ -60,6 +65,16 @@
       "name": "texts",
       "type": "object",
       "description": "label, previous, next, page (\"Page {page}\"), gap (\"more pages\", the hidden words for a … between pages)."
+    },
+    {
+      "name": "iconStart",
+      "type": "icon",
+      "description": "An icon before \"Previous\": the name of an icon (see Icon), or your own element (React element, Vue component or slot, Svelte snippet, Jinja Markup). Decoration: the label stays the name."
+    },
+    {
+      "name": "iconEnd",
+      "type": "icon",
+      "description": "The same after \"Next\"."
     }
   ],
   "events": [
@@ -138,6 +153,18 @@
         "count": 3
       },
       "html": "<nav class=\"jn-pagination\" aria-label=\"Pages\"><ul class=\"jn-pagination__list\"><li><span class=\"jn-pagination__link\" role=\"link\" aria-disabled=\"true\">Previous</span></li><li><button class=\"jn-pagination__link\" aria-label=\"Page 1\" aria-current=\"page\" type=\"button\" data-page=\"1\">1</button></li><li><button class=\"jn-pagination__link\" aria-label=\"Page 2\" type=\"button\" data-page=\"2\">2</button></li><li><button class=\"jn-pagination__link\" aria-label=\"Page 3\" type=\"button\" data-page=\"3\">3</button></li><li><button class=\"jn-pagination__link\" type=\"button\" data-page=\"2\">Next</button></li></ul></nav>"
+    },
+    {
+      "name": "With icons",
+      "shows": "Arrows beside Previous and Next.",
+      "props": {
+        "page": 5,
+        "count": 10,
+        "href": "?page={page}",
+        "iconStart": "arrow-left",
+        "iconEnd": "arrow-right"
+      },
+      "html": "<nav class=\"jn-pagination\" aria-label=\"Pages\"><ul class=\"jn-pagination__list\"><li><a class=\"jn-pagination__link\" rel=\"prev\" href=\"?page=4\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M20 12H4M10 18L4 12L10 6\"></path></svg></span>Previous</a></li><li><a class=\"jn-pagination__link\" aria-label=\"Page 1\" href=\"?page=1\">1</a></li><li><span class=\"jn-pagination__gap\"><span aria-hidden=\"true\">…</span><span class=\"jn-sr\">more pages</span></span></li><li><a class=\"jn-pagination__link\" aria-label=\"Page 4\" href=\"?page=4\">4</a></li><li><a class=\"jn-pagination__link\" aria-label=\"Page 5\" aria-current=\"page\" href=\"?page=5\">5</a></li><li><a class=\"jn-pagination__link\" aria-label=\"Page 6\" href=\"?page=6\">6</a></li><li><span class=\"jn-pagination__gap\"><span aria-hidden=\"true\">…</span><span class=\"jn-sr\">more pages</span></span></li><li><a class=\"jn-pagination__link\" aria-label=\"Page 10\" href=\"?page=10\">10</a></li><li><a class=\"jn-pagination__link\" rel=\"next\" href=\"?page=6\">Next<span class=\"jn-icon-slot jn-icon-slot--end\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M4 12H20M14 18L20 12L14 6\"></path></svg></span></a></li></ul></nav>"
     }
   ]
 }

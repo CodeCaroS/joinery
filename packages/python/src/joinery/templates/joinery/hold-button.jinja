@@ -1,6 +1,7 @@
 {#- Hold-to-confirm for destructive actions: the action runs only after the button was held for duration ms. A
     shorter press or a plain click asks instead: the label starts with confirmLabel and a second press confirms. Screen readers hear the question
     and, after it, confirmedLabel with the action. -#}
-{%- macro HoldButton(duration=1200, hint="Press and hold to confirm, or press twice.", confirmLabel="Confirm:", confirmedLabel="Confirmed:", class_=none) -%}
-<button{{ jn_attrs(kwargs, {"type": "button", "class": jn_cx("jn-button", "jn-button--danger", "jn-hold", class_), "data-state": "idle", "data-duration": duration, "data-confirmed-label": confirmedLabel if confirmedLabel != "Confirmed:" else none}) }}><span class="jn-hold__fill" aria-hidden="true"></span><span class="jn-button__label"><span class="jn-hold__ask">{{ confirmLabel }} </span>{{ caller() if caller else "" }}</span><span class="jn-sr">{{ hint }}</span></button>
+{%- from "joinery/icon.jinja" import icon_text -%}
+{%- macro HoldButton(duration=1200, hint="Press and hold to confirm, or press twice.", confirmLabel="Confirm:", confirmedLabel="Confirmed:", iconStart=none, iconEnd=none, class_=none) -%}
+<button{{ jn_attrs(kwargs, {"type": "button", "class": jn_cx("jn-button", "jn-button--danger", "jn-hold", class_), "data-state": "idle", "data-duration": duration, "data-confirmed-label": confirmedLabel if confirmedLabel != "Confirmed:" else none}) }}><span class="jn-hold__fill" aria-hidden="true"></span><span class="jn-button__label"><span class="jn-hold__ask">{{ confirmLabel }} </span>{{ icon_text(caller() if caller else "", {"iconStart": iconStart, "iconEnd": iconEnd}) }}</span><span class="jn-sr">{{ hint }}</span></button>
 {%- endmacro %}

@@ -4,6 +4,7 @@
 // closes an open item, or moves to its parent (both swapped in right to left). Enter and Space select;
 // typing a letter moves to the next visible item starting with it.
 import { isComposing } from "./keys.js";
+import { labelText } from "./label-text.js";
 
 const ITEM = '[role="treeitem"]';
 
@@ -14,7 +15,7 @@ export function visibleItems(root) {
 
 const hasGroup = item => !!item.querySelector(':scope > [role="group"]');
 const isOpen = item => item.getAttribute("aria-expanded") === "true";
-const labelOf = item => (item.querySelector(":scope > .jn-tree__label")?.textContent ?? "").trim();
+const labelOf = item => labelText(item.querySelector(":scope > .jn-tree__label")).trim();
 
 /**
  * For a keydown in a tree: what to do, or null. { focus: item } moves focus; { open: item } and

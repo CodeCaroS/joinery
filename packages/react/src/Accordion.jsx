@@ -1,4 +1,5 @@
 import { cx } from "./cx.js";
+import { IconText } from "./IconText.jsx";
 
 /**
  * Accordion: a stack of native disclosures; several can be open at once, so people can compare.
@@ -12,7 +13,7 @@ export function Accordion({ name, items, panel, onToggle, className, ...rest }) 
       {items.map((item, i) => (
         <details key={i} className="jn-disclosure" name={name} open={item.open || undefined}
           onToggle={event => onToggle?.({ index: i, open: event.currentTarget.open })}>
-          <summary className="jn-disclosure__summary">{item.summary}</summary>
+          <summary className="jn-disclosure__summary"><IconText icons={item}>{item.summary}</IconText></summary>
           <div className="jn-disclosure__body">{panel ? panel(item) : item.content}</div>
         </details>
       ))}

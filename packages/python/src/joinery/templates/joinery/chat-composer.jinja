@@ -3,6 +3,7 @@
     empties the field and keeps the focus. Without script the form is posted as usual (method post, so
     the message never lands in the address bar; the field's name is name, "message" by default; pass action).
     hint and touchHint say how it sends (the field's description); CSS keeps the one that fits the pointer. -#}
-{%- macro ChatComposer(id, label, sendLabel="Send", name="message", hint="Enter sends, Shift+Enter adds a line", touchHint="Enter adds a line, the button sends", class_=none) -%}
-<form{{ jn_attrs(kwargs, {"method": "post", "class": jn_cx("jn-composer", class_)}) }}><label class="jn-sr" for="{{ id }}">{{ label }}</label><span class="jn-sr" id="{{ id }}-hint"><span class="jn-composer__keys">{{ hint }}</span><span class="jn-composer__touch">{{ touchHint }}</span></span><textarea class="jn-composer__input" id="{{ id }}" name="{{ name }}" rows="1" aria-describedby="{{ id }}-hint"></textarea><button type="submit" class="jn-button jn-button--primary jn-composer__send"><span class="jn-button__label">{{ sendLabel }}</span></button></form>
+{%- from "joinery/icon.jinja" import icon_text -%}
+{%- macro ChatComposer(id, label, sendLabel="Send", name="message", hint="Enter sends, Shift+Enter adds a line", touchHint="Enter adds a line, the button sends", iconStart=none, iconEnd=none, class_=none) -%}
+<form{{ jn_attrs(kwargs, {"method": "post", "class": jn_cx("jn-composer", class_)}) }}><label class="jn-sr" for="{{ id }}">{{ label }}</label><span class="jn-sr" id="{{ id }}-hint"><span class="jn-composer__keys">{{ hint }}</span><span class="jn-composer__touch">{{ touchHint }}</span></span><textarea class="jn-composer__input" id="{{ id }}" name="{{ name }}" rows="1" aria-describedby="{{ id }}-hint"></textarea><button type="submit" class="jn-button jn-button--primary jn-composer__send"><span class="jn-button__label">{{ icon_text(sendLabel, {"iconStart": iconStart, "iconEnd": iconEnd}) }}</span></button></form>
 {%- endmacro %}

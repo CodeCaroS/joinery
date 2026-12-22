@@ -48,6 +48,16 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 <li class="jn-row"><span class="jn-status jn-status--neutral jn-row__state">Waiting</span><div class="jn-row__body"><p class="jn-row__title">Recipe video</p><p class="jn-row__source">youtube.com</p></div></li>
 ```
 
+### With icons
+
+```json
+{"props":{"state":"running","stateLabel":"Running","title":"Interview, part 2","href":"/r/42","source":"tiktok.com/@codecaros","progress":40,"iconStart":"play"}}
+```
+
+```html
+<li class="jn-row"><span class="jn-status jn-status--running jn-row__state">Running</span><div class="jn-row__body"><p class="jn-row__title"><a class="jn-row__link" href="/r/42"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true"><svg class="jn-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M3 5.0329L3 18.9671C3 21.2763 5.53435 22.736 7.59662 21.6145L20.4086 14.6474C22.5305 13.4935 22.5305 10.5065 20.4086 9.35258L7.59661 2.38548C5.53435 1.26402 3 2.72368 3 5.0329Z"></path></svg></span>Interview, part 2</a></p><p class="jn-row__source">tiktok.com/@codecaros</p><div class="jn-progress jn-row__progress" role="progressbar" aria-label="Interview, part 2: progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"><span class="jn-progress__fill"></span></div></div></li>
+```
+
 ## Import
 
 | Framework | Import |
@@ -56,9 +66,9 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 | Vue | `import { ListRow } from "@codecaros/joinery-vue"` |
 | Svelte | `import { ListRow } from "@codecaros/joinery-svelte"` |
 | Jinja (Python) | `{% from "joinery/list-row.jinja" import ListRow %}`, behavior from `behaviors/auto.js` |
-| CSS | `@codecaros/joinery-core/css/components/list-row.css` (or all of `@codecaros/joinery-core/joinery.css`) |
+| CSS | `@codecaros/joinery-core/css/icons.css`, `@codecaros/joinery-core/css/components/list-row.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
-Source files: [react](../../packages/react/src/ListRow.jsx), [vue](../../packages/vue/src/ListRow.vue), [svelte](../../packages/svelte/src/ListRow.svelte), [components/list-row.css](../../packages/core/css/components/list-row.css).
+Source files: [react](../../packages/react/src/ListRow.jsx), [vue](../../packages/vue/src/ListRow.vue), [svelte](../../packages/svelte/src/ListRow.svelte), [icons.css](../../packages/core/css/icons.css), [components/list-row.css](../../packages/core/css/components/list-row.css).
 
 Sits inside a `<ul>` (the component renders the item, the page the list).
 
@@ -75,6 +85,8 @@ Sits inside a `<ul>` (the component renders the item, the page the list).
 | progressLabel | `string` | `"{title}: progress"` | The progress bar's name; {title} is the row's title. |
 | error | `string` |  | What went wrong. |
 | hint | `string` |  | What to do next. |
+| iconStart | `icon` |  | An icon before the label: the name of an icon (see Icon), or your own element (React element, Vue component or slot, Svelte snippet, Jinja Markup). Decoration: the label stays the name. |
+| iconEnd | `icon` |  | The same after the label. |
 | children / default slot | `content` |  | Actions, usually small Buttons. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-row`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
@@ -157,6 +169,13 @@ Feature: ListRow
       { "props": { "stateLabel": "Waiting", "title": "Recipe video" } }
       """
     Then there is no progressbar named "Recipe video: progress"
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the ListRow with:
+      """
+      {"props": {"state": "running", "stateLabel": "Running", "title": "Interview, part 2", "href": "/r/42", "source": "tiktok.com/@codecaros", "progress": 40, "iconStart": "play"}}
+      """
+    Then the link "Interview, part 2" shows an icon before its label
 ```
 
 ## Relations
@@ -174,7 +193,7 @@ Feature: ListRow
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-quiet`, `--jn-color-error`
 - uses foundation [Sizing](sizing.md) via `--jn-size-mark`
-- uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-3`, `--jn-space-2`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`, `--jn-space-3`
 - uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-text-s`
 
 ## Anatomy
@@ -191,11 +210,16 @@ Feature: ListRow
 | `.jn-row__error` | What went wrong, in the error color and in words. |
 | `.jn-row__hint` | What to do next, or a quiet detail. |
 | `.jn-row__actions` | The row's buttons (children / default slot); under the text in narrow windows. |
+| `.jn-icon-slot` | <span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end). |
 
 ## Tokens
 
 | Token | Value |
 |---|---|
+| `--jn-icon-stroke` | `1.5px` |
+| `--jn-icon-size` | `1.25em` |
+| `--jn-icon-stroke-bold` | `2px` |
+| `--jn-space-2` | `8px` |
 | `--jn-space-1` | `4px` |
 | `--jn-space-3` | `16px` |
 | `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2c3650, pencil #e1e2e5 / #33363c |
@@ -204,7 +228,6 @@ Feature: ListRow
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
 | `--jn-text-s` | `0.875rem` |
 | `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
-| `--jn-space-2` | `8px` |
 
 ## Sources
 

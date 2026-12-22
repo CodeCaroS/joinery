@@ -79,3 +79,42 @@ Security Policy without `'unsafe-inline'`.
 By hand, a theme is one block with all seventeen colors (fourteen plus the three code colors) as `light-dark(light, dark)` pairs. Copy one from
 `packages/core/css/tokens.css` and change the values; check them against the pairs in
 `packages/core/behaviors/create-theme.js` (`CONTRAST_PAIRS`).
+
+## Icons
+
+An app can use its own icon set. There are two kinds of icons, and each is swapped in one place.
+
+**Named icons** are what `Icon`, `iconStart`, `iconEnd` and the `icon` of NavRail and BottomBar draw. Replace
+them, or add names, once before the first render (on the server too):
+
+```js
+import { setIcons } from "@codecaros/joinery-react"; // or -vue, -svelte
+import { faXmark, faHouse } from "@fortawesome/free-solid-svg-icons";
+
+setIcons({
+  close: faXmark,                                    // Font Awesome's SVG packages
+  home: faHouse,
+  search: "fa-solid fa-magnifying-glass",            // classes of an icon font: draws <i class="…">
+  rocket: { viewBox: "0 0 16 16", paths: ["M…"], filled: true }, // your own shape, under a new name
+});
+```
+
+In Python: `joinery.setup(env, icons={"search": "fa-solid fa-magnifying-glass"})`. The set of an app is shared by
+all its requests, so don't change it per user.
+
+An `iconStart` or `iconEnd` can also be an element of your own: a React element, a Vue component or slot, a
+Svelte snippet, a Jinja `Markup` string. `<Button iconStart={<FontAwesomeIcon icon={faPlus} />}>` works without
+`setIcons`.
+
+**Glyphs** are the small marks components draw themselves: the cross that closes a Dialog, the check of a
+chosen chip, the stars of Rating. Each is a character in a `--jn-glyph-*` property, listed in
+[Icons](docs/elements/icons.md#glyphs). For Font Awesome, load its CSS and then the ready-made set:
+
+```css
+@import "@codecaros/joinery-core/joinery.css";
+@import "@fortawesome/fontawesome-free/css/all.css";
+@import "@codecaros/joinery-core/css/icon-sets/font-awesome.css";
+```
+
+For another icon font, copy that file and change the font and the characters. The properties also work on a
+single container. Font Awesome is not part of joinery; its license applies.

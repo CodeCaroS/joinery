@@ -12,3 +12,13 @@ Read from start to end with Guidepup's virtual screen reader, in React, Vue, Sve
 1. button, blue, not pressed
 1. end of group, Theme
 1. end of document
+
+## With icons
+
+1. document
+1. group, View
+1. button, List, pressed
+1. button, Calendar, not pressed
+1. button, Starred, not pressed
+1. end of group, View
+1. end of document

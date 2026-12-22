@@ -36,9 +36,9 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 | Vue | `import { ChatComposer } from "@codecaros/joinery-vue"` |
 | Svelte | `import { ChatComposer } from "@codecaros/joinery-svelte"` |
 | Jinja (Python) | `{% from "joinery/chat-composer.jinja" import ChatComposer %}`, behavior from `behaviors/auto.js` |
-| CSS | `@codecaros/joinery-core/css/components/chat-composer.css`, `@codecaros/joinery-core/css/components/button.css` (or all of `@codecaros/joinery-core/joinery.css`) |
+| CSS | `@codecaros/joinery-core/css/icons.css`, `@codecaros/joinery-core/css/components/chat-composer.css`, `@codecaros/joinery-core/css/components/button.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
-Source files: [react](../../packages/react/src/ChatComposer.jsx), [vue](../../packages/vue/src/ChatComposer.vue), [svelte](../../packages/svelte/src/ChatComposer.svelte), [components/chat-composer.css](../../packages/core/css/components/chat-composer.css), [components/button.css](../../packages/core/css/components/button.css).
+Source files: [react](../../packages/react/src/ChatComposer.jsx), [vue](../../packages/vue/src/ChatComposer.vue), [svelte](../../packages/svelte/src/ChatComposer.svelte), [icons.css](../../packages/core/css/icons.css), [components/chat-composer.css](../../packages/core/css/components/chat-composer.css), [components/button.css](../../packages/core/css/components/button.css).
 
 ## Props
 
@@ -47,6 +47,8 @@ Source files: [react](../../packages/react/src/ChatComposer.jsx), [vue](../../pa
 | id | `string` |  | The field's id. |
 | label | `string` |  | Names the field for screen readers, e.g. "Message to Ana". |
 | sendLabel | `string` | `"Send"` | The button's label. |
+| iconStart | `icon` |  | An icon before the send button's label: the name of an icon (see Icon), or your own element (React element, Vue component or slot, Svelte snippet, Jinja Markup). Decoration: the label stays the name. |
+| iconEnd | `icon` |  | The same after the label. |
 | name | `string` | `"message"` | The field's name, for a form sent without script. |
 | hint | `string` | `"Enter sends, Shift+Enter adds a line"` | Hidden description of the field with a keyboard. |
 | touchHint | `string` | `"Enter adds a line, the button sends"` | The same on touch screens. |
@@ -140,6 +142,13 @@ Feature: ChatComposer
     When I type "こんにちは" into the textbox "Message to Ana"
     And I press Enter while an input method is composing
     Then "send" is not reported
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the ChatComposer with:
+      """
+      {"props": {"id": "message-icon", "label": "Message to Ana", "iconEnd": "arrow-right"}}
+      """
+    Then the button "Send" shows an icon after its label
 ```
 
 ## Relations
@@ -151,7 +160,7 @@ Feature: ChatComposer
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`, `--jn-motion-press`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-border`, `--jn-size-mark`, `--jn-size-target-min`, `--jn-size-line`
-- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-1`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`, `--jn-space-3`
 - uses foundation [Typography](typography.md) via `--jn-text-m`, `--jn-leading-body`, `--jn-weight-bold`, `--jn-weight-regular`, `--jn-text-s`
 
 ## Anatomy
@@ -165,12 +174,17 @@ Feature: ChatComposer
 | `.jn-composer__send` | The send button: a primary Button (jn-button jn-button--primary). |
 | `.jn-button` | The Button the send button is made of. |
 | `.jn-button__label` | Its label. |
+| `.jn-icon-slot` | <span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end). |
 
 ## Tokens
 
 | Token | Value |
 |---|---|
+| `--jn-icon-stroke` | `1.5px` |
+| `--jn-icon-size` | `1.25em` |
+| `--jn-icon-stroke-bold` | `2px` |
 | `--jn-space-2` | `8px` |
+| `--jn-space-1` | `4px` |
 | `--jn-size-target` | `44px` |
 | `--jn-text-m` | `1rem` |
 | `--jn-leading-body` | `1.55` |
@@ -188,7 +202,6 @@ Feature: ChatComposer
 | `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
 | `--jn-size-mark` | `3px` |
 | `--jn-size-target-min` | `24px` |
-| `--jn-space-1` | `4px` |
 | `--jn-text-s` | `0.875rem` |
 | `--jn-opacity-disabled` | `0.45` |
 | `--jn-size-line` | `4px` |

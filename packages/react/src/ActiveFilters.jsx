@@ -26,7 +26,7 @@ export function ActiveFilters({ id, items, texts, emptyFocus, onRemove, onClear,
             <span className="jn-chip jn-chip--input">
               <span className="jn-chip__label">{item.label}</span>
               <button type="button" className="jn-chip__remove" aria-label={fill(t.remove, { label: item.label })} data-id={item.id}
-                onClick={() => remove(item.id, i)}><span aria-hidden="true">✕</span></button>
+                onClick={() => remove(item.id, i)}><span className="jn-glyph jn-glyph--close" aria-hidden="true"></span></button>
             </span>
           </li>
         ))}

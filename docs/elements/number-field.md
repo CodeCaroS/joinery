@@ -25,7 +25,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<div class="jn-field jn-number jn-field--xs"><label class="jn-field__label" for="guests">Guests</label><div class="jn-field__group"><button type="button" class="jn-number__step" tabindex="-1" aria-controls="guests" aria-label="Decrease Guests">−</button><input type="number" id="guests" class="jn-field__control jn-number__input" inputMode="decimal" min="1" max="12" step="1" value="2"/><button type="button" class="jn-number__step" tabindex="-1" aria-controls="guests" aria-label="Increase Guests">+</button></div><span class="jn-sr" role="status"></span></div>
+<div class="jn-field jn-number jn-field--xs"><label class="jn-field__label" for="guests">Guests</label><div class="jn-field__group"><button type="button" class="jn-number__step" tabindex="-1" aria-controls="guests" aria-label="Decrease Guests"><span class="jn-glyph jn-glyph--minus" aria-hidden="true"></span></button><input type="number" id="guests" class="jn-field__control jn-number__input" inputMode="decimal" min="1" max="12" step="1" value="2"/><button type="button" class="jn-number__step" tabindex="-1" aria-controls="guests" aria-label="Increase Guests"><span class="jn-glyph jn-glyph--plus" aria-hidden="true"></span></button></div><span class="jn-sr" role="status"></span></div>
 ```
 
 ### Weight with a unit and a hint
@@ -35,7 +35,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<div class="jn-field jn-number jn-field--s"><label class="jn-field__label" for="weight">Weight</label><div class="jn-field__group"><button type="button" class="jn-number__step" tabindex="-1" aria-controls="weight" aria-label="Decrease Weight">−</button><input type="number" id="weight" class="jn-field__control jn-number__input" inputMode="decimal" min="0" step="0.5" aria-describedby="weight-unit weight-hint" value="2.5"/><span class="jn-field__affix" id="weight-unit">kg</span><button type="button" class="jn-number__step" tabindex="-1" aria-controls="weight" aria-label="Increase Weight">+</button></div><span class="jn-sr" role="status"></span><p class="jn-field__hint" id="weight-hint">In steps of half a kilo.</p></div>
+<div class="jn-field jn-number jn-field--s"><label class="jn-field__label" for="weight">Weight</label><div class="jn-field__group"><button type="button" class="jn-number__step" tabindex="-1" aria-controls="weight" aria-label="Decrease Weight"><span class="jn-glyph jn-glyph--minus" aria-hidden="true"></span></button><input type="number" id="weight" class="jn-field__control jn-number__input" inputMode="decimal" min="0" step="0.5" aria-describedby="weight-unit weight-hint" value="2.5"/><span class="jn-field__affix" id="weight-unit">kg</span><button type="button" class="jn-number__step" tabindex="-1" aria-controls="weight" aria-label="Increase Weight"><span class="jn-glyph jn-glyph--plus" aria-hidden="true"></span></button></div><span class="jn-sr" role="status"></span><p class="jn-field__hint" id="weight-hint">In steps of half a kilo.</p></div>
 ```
 
 ### Empty with an error
@@ -45,7 +45,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<div class="jn-field jn-number jn-field--s"><label class="jn-field__label" for="minutes">Duration</label><div class="jn-field__group"><button type="button" class="jn-number__step" tabindex="-1" aria-controls="minutes" aria-label="Decrease Duration">−</button><input type="number" id="minutes" class="jn-field__control jn-number__input" inputMode="decimal" min="5" max="240" step="5" aria-describedby="minutes-unit minutes-error" aria-invalid="true" value=""/><span class="jn-field__affix" id="minutes-unit">min</span><button type="button" class="jn-number__step" tabindex="-1" aria-controls="minutes" aria-label="Increase Duration">+</button></div><span class="jn-sr" role="status"></span><p class="jn-field__error" id="minutes-error">Enter a duration between 5 and 240 minutes.</p></div>
+<div class="jn-field jn-number jn-field--s"><label class="jn-field__label" for="minutes">Duration</label><div class="jn-field__group"><button type="button" class="jn-number__step" tabindex="-1" aria-controls="minutes" aria-label="Decrease Duration"><span class="jn-glyph jn-glyph--minus" aria-hidden="true"></span></button><input type="number" id="minutes" class="jn-field__control jn-number__input" inputMode="decimal" min="5" max="240" step="5" aria-describedby="minutes-unit minutes-error" aria-invalid="true" value=""/><span class="jn-field__affix" id="minutes-unit">min</span><button type="button" class="jn-number__step" tabindex="-1" aria-controls="minutes" aria-label="Increase Duration"><span class="jn-glyph jn-glyph--plus" aria-hidden="true"></span></button></div><span class="jn-sr" role="status"></span><p class="jn-field__error" id="minutes-error">Enter a duration between 5 and 240 minutes.</p></div>
 ```
 
 ## Import
@@ -56,9 +56,9 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 | Vue | `import { NumberField } from "@codecaros/joinery-vue"` |
 | Svelte | `import { NumberField } from "@codecaros/joinery-svelte"` |
 | Jinja (Python) | `{% from "joinery/number-field.jinja" import NumberField %}`, behavior from `behaviors/auto.js` |
-| CSS | `@codecaros/joinery-core/css/components/text-field.css`, `@codecaros/joinery-core/css/components/number-field.css` (or all of `@codecaros/joinery-core/joinery.css`) |
+| CSS | `@codecaros/joinery-core/css/icons.css`, `@codecaros/joinery-core/css/components/text-field.css`, `@codecaros/joinery-core/css/components/number-field.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
-Source files: [react](../../packages/react/src/NumberField.jsx), [vue](../../packages/vue/src/NumberField.vue), [svelte](../../packages/svelte/src/NumberField.svelte), [components/text-field.css](../../packages/core/css/components/text-field.css), [components/number-field.css](../../packages/core/css/components/number-field.css).
+Source files: [react](../../packages/react/src/NumberField.jsx), [vue](../../packages/vue/src/NumberField.vue), [svelte](../../packages/svelte/src/NumberField.svelte), [icons.css](../../packages/core/css/icons.css), [components/text-field.css](../../packages/core/css/components/text-field.css), [components/number-field.css](../../packages/core/css/components/number-field.css).
 
 ## Props
 
@@ -218,7 +218,7 @@ Feature: NumberField
 - uses foundation [Motion](motion.md) via `--jn-motion-slow`, `--jn-motion-ease`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`, `--jn-radius-s`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`
-- uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-2`, `--jn-space-3`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`, `--jn-space-3`
 - uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-text-m`, `--jn-text-s`, `--jn-text-l`
 
 ## Anatomy
@@ -239,10 +239,13 @@ Feature: NumberField
 
 | Token | Value |
 |---|---|
+| `--jn-icon-stroke` | `1.5px` |
+| `--jn-icon-size` | `1.25em` |
+| `--jn-icon-stroke-bold` | `2px` |
+| `--jn-space-2` | `8px` |
 | `--jn-space-1` | `4px` |
 | `--jn-weight-bold` | `700` |
 | `--jn-size-target` | `44px` |
-| `--jn-space-2` | `8px` |
 | `--jn-space-3` | `16px` |
 | `--jn-text-m` | `1rem` |
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |

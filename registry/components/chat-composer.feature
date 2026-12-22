@@ -39,3 +39,10 @@ Feature: ChatComposer
     When I type "こんにちは" into the textbox "Message to Ana"
     And I press Enter while an input method is composing
     Then "send" is not reported
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the ChatComposer with:
+      """
+      {"props": {"id": "message-icon", "label": "Message to Ana", "iconEnd": "arrow-right"}}
+      """
+    Then the button "Send" shows an icon after its label

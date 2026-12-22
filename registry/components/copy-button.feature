@@ -33,3 +33,10 @@ Feature: CopyButton
     When I focus the button "Copy link"
     And I press Enter
     Then the clipboard holds "https://example.com/v/42"
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the CopyButton with:
+      """
+      {"props": {"value": "https://example.com/v/42", "iconStart": "copy"}, "text": "Copy link"}
+      """
+    Then the button "Copy link" shows an icon before its label

@@ -59,3 +59,20 @@ Read from start to end with Guidepup's virtual screen reader, in React, Vue, Sve
 1. end of listitem, level 1, position 1, set size 1
 1. end of list
 1. end of document
+
+## With icons
+
+1. document
+1. list
+1. listitem, level 1, position 1, set size 1
+1. Running
+1. paragraph
+1. link, Interview, part 2
+1. end of paragraph
+1. paragraph
+1. tiktok.com/@codecaros
+1. end of paragraph
+1. progressbar, Interview, part 2: progress, max value 100, min value 0, current value 40%
+1. end of listitem, level 1, position 1, set size 1
+1. end of list
+1. end of document

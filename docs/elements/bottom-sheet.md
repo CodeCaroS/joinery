@@ -25,7 +25,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<dialog id="share" class="jn-dialog jn-sheet" aria-labelledby="share-title"><div class="jn-sheet__bar"><span class="jn-sheet__grabber" aria-hidden="true"></span><h2 class="jn-dialog__title" id="share-title">Share video</h2><button type="button" class="jn-sheet__close" aria-label="Close"><span aria-hidden="true">✕</span></button></div><div class="jn-dialog__body">Copy the link or send it to the queue.</div></dialog>
+<dialog id="share" class="jn-dialog jn-sheet" aria-labelledby="share-title"><div class="jn-sheet__bar"><span class="jn-sheet__grabber" aria-hidden="true"></span><h2 class="jn-dialog__title" id="share-title">Share video</h2><button type="button" class="jn-sheet__close" aria-label="Close"><span class="jn-glyph jn-glyph--close" aria-hidden="true"></span></button></div><div class="jn-dialog__body">Copy the link or send it to the queue.</div></dialog>
 ```
 
 ## Import
@@ -36,9 +36,9 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 | Vue | `import { BottomSheet } from "@codecaros/joinery-vue"` |
 | Svelte | `import { BottomSheet } from "@codecaros/joinery-svelte"` |
 | Jinja (Python) | `{% from "joinery/bottom-sheet.jinja" import BottomSheet %}`, behavior from `behaviors/auto.js` |
-| CSS | `@codecaros/joinery-core/css/components/dialog.css`, `@codecaros/joinery-core/css/components/bottom-sheet.css` (or all of `@codecaros/joinery-core/joinery.css`) |
+| CSS | `@codecaros/joinery-core/css/icons.css`, `@codecaros/joinery-core/css/components/dialog.css`, `@codecaros/joinery-core/css/components/bottom-sheet.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
-Source files: [react](../../packages/react/src/BottomSheet.jsx), [vue](../../packages/vue/src/BottomSheet.vue), [svelte](../../packages/svelte/src/BottomSheet.svelte), [components/dialog.css](../../packages/core/css/components/dialog.css), [components/bottom-sheet.css](../../packages/core/css/components/bottom-sheet.css), [behavior](../../packages/core/behaviors/sheet.js).
+Source files: [react](../../packages/react/src/BottomSheet.jsx), [vue](../../packages/vue/src/BottomSheet.vue), [svelte](../../packages/svelte/src/BottomSheet.svelte), [icons.css](../../packages/core/css/icons.css), [components/dialog.css](../../packages/core/css/components/dialog.css), [components/bottom-sheet.css](../../packages/core/css/components/bottom-sheet.css), [behavior](../../packages/core/behaviors/sheet.js).
 
 ## Props
 
@@ -173,7 +173,7 @@ Feature: BottomSheet
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-enter`, `--jn-motion-slow`
 - uses foundation [Radius](radius.md) via `--jn-radius-l`, `--jn-radius-m`, `--jn-radius-round`
 - uses foundation [Sizing](sizing.md) via `--jn-size-blur`, `--jn-size-target`
-- uses foundation [Space](space.md) via `--jn-space-3`, `--jn-space-4`, `--jn-space-2`, `--jn-space-5`, `--jn-space-6`, `--jn-space-1`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`, `--jn-space-3`, `--jn-space-4`, `--jn-space-5`, `--jn-space-6`
 - uses foundation [Typography](typography.md) via `--jn-text-l`, `--jn-leading-tight`
 
 ## Anatomy
@@ -192,6 +192,11 @@ Feature: BottomSheet
 
 | Token | Value |
 |---|---|
+| `--jn-icon-stroke` | `1.5px` |
+| `--jn-icon-size` | `1.25em` |
+| `--jn-icon-stroke-bold` | `2px` |
+| `--jn-space-2` | `8px` |
+| `--jn-space-1` | `4px` |
 | `--jn-space-3` | `16px` |
 | `--jn-space-4` | `24px` |
 | `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, pencil #24262b1f / #ecedf01f |
@@ -204,7 +209,6 @@ Feature: BottomSheet
 | `--jn-motion-enter` | `0.97` |
 | `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #0b1222, pencil #ffffff / #141518 |
 | `--jn-size-blur` | `6px` |
-| `--jn-space-2` | `8px` |
 | `--jn-text-l` | `1.375rem` |
 | `--jn-leading-tight` | `1.1` |
 | `--jn-size-target` | `44px` |
@@ -213,7 +217,6 @@ Feature: BottomSheet
 | `--jn-space-5` | `32px` |
 | `--jn-motion-slow` | `400ms` |
 | `--jn-space-6` | `48px` |
-| `--jn-space-1` | `4px` |
 | `--jn-radius-round` | `999px` |
 | `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2c3650, pencil #e1e2e5 / #33363c |
 

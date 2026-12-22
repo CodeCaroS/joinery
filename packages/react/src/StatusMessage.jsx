@@ -1,6 +1,6 @@
 import { cx } from "./cx.js";
 
-const ICONS = { ok: "✓", error: "!" };
+const ICONS = { ok: "check", error: "alert" };
 
 /**
  * Status message: a line that is announced when its text changes. tone: "info" | "ok" | "error".
@@ -10,7 +10,7 @@ const ICONS = { ok: "✓", error: "!" };
 export function StatusMessage({ tone = "info", className, children, ...rest }) {
   return (
     <p {...rest} className={cx("jn-message", `jn-message--${tone}`, className)} role={tone === "error" ? "alert" : "status"}>
-      {children && ICONS[tone] && <span className="jn-message__icon" aria-hidden="true">{ICONS[tone]}</span>}
+      {children && ICONS[tone] && <span className={`jn-message__icon jn-glyph jn-glyph--${ICONS[tone]}`} aria-hidden="true" />}
       {children && <span className="jn-message__text">{children}</span>}
     </p>
   );

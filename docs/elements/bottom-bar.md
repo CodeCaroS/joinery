@@ -28,6 +28,16 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 <nav class="jn-bar" aria-label="Main"><ul class="jn-bar__list"><li><a class="jn-bar__item" href="/" aria-current="page"><span class="jn-bar__label">Queue</span></a></li><li><a class="jn-bar__item" href="/found"><span class="jn-bar__label">Found</span></a></li><li><a class="jn-bar__item" href="/search"><span class="jn-bar__label">Search</span></a></li><li><a class="jn-bar__item" href="/settings"><span class="jn-bar__label">Settings</span></a></li></ul></nav>
 ```
 
+### With icons
+
+```json
+{"props":{"label":"Main","items":[{"href":"/","label":"Queue","current":true,"icon":"home"},{"href":"/found","label":"Found","icon":"star"},{"href":"/search","label":"Search","icon":"search"},{"href":"/settings","label":"Settings","icon":"settings"}]}}
+```
+
+```html
+<nav class="jn-bar" aria-label="Main"><ul class="jn-bar__list"><li><a class="jn-bar__item" href="/" aria-current="page"><span class="jn-bar__icon" aria-hidden="true"><svg class="jn-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M7.88403 3.86687L5.88403 5.10813C3.98695 6.28551 3.0384 6.87421 2.5192 7.82274C2 8.77128 2 9.91549 2 12.2039V13.725C2 17.6258 2 19.5763 3.17157 20.7881C4.34315 22 6.22876 22 10 22H14C17.7712 22 19.6569 22 20.8284 20.7881C22 19.5763 22 17.6258 22 13.725V12.2039C22 9.91549 22 8.77128 21.4808 7.82274C20.9616 6.87421 20.0131 6.28551 18.116 5.10812L16.116 3.86687C14.1106 2.62229 13.1079 2 12 2C10.8921 2 9.88939 2.62229 7.88403 3.86687Z"></path><path d="M12 15L12 18"></path></svg></span><span class="jn-bar__label">Queue</span></a></li><li><a class="jn-bar__item" href="/found"><span class="jn-bar__icon" aria-hidden="true"><svg class="jn-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M6.67589 7.62805L6.03954 7.77203C3.57986 8.32856 2.35002 8.60682 2.05742 9.54773C1.76482 10.4886 2.60325 11.4691 4.2801 13.4299L4.71392 13.9372C5.19043 14.4944 5.42868 14.773 5.53586 15.1177C5.64305 15.4624 5.60703 15.8341 5.53498 16.5776L5.4694 17.2544C5.21588 19.8706 5.08912 21.1787 5.85515 21.7602C6.62118 22.3417 7.77268 21.8115 10.0757 20.7512L10.6715 20.4768C11.3259 20.1755 11.6531 20.0248 12 20.0248C12.3469 20.0248 12.6741 20.1755 13.3285 20.4768L13.9243 20.7512C16.2273 21.8115 17.3788 22.3417 18.1449 21.7602C18.9109 21.1787 18.7841 19.8706 18.5306 17.2544L18.465 16.5776C18.393 15.8341 18.357 15.4624 18.4641 15.1177C18.5713 14.773 18.8096 14.4944 19.2861 13.9372L19.7199 13.4299C21.3968 11.4691 22.2352 10.4886 21.9426 9.54773C21.65 8.60682 20.4201 8.32856 17.9605 7.77203L17.3241 7.62805C16.6251 7.4699 16.2757 7.39083 15.9951 7.17781C15.7144 6.96479 15.5345 6.64193 15.1745 5.99623L14.8468 5.40837C13.5802 3.13612 12.9469 2 12 2C11.0531 2 10.4198 3.13613 9.15316 5.40838L8.82547 5.99623C8.46553 6.64194 8.28555 6.96479 8.00494 7.17781C7.72433 7.39083 7.37485 7.4699 6.67589 7.62805Z"></path></svg></span><span class="jn-bar__label">Found</span></a></li><li><a class="jn-bar__item" href="/search"><span class="jn-bar__icon" aria-hidden="true"><svg class="jn-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M2 11.5a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0Z"></path><path d="M18.2168 18.2178L21.9994 22.0004"></path></svg></span><span class="jn-bar__label">Search</span></a></li><li><a class="jn-bar__item" href="/settings"><span class="jn-bar__icon" aria-hidden="true"><svg class="jn-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z"></path><path d="M12.0005 2C12.9324 2 13.3983 2 13.7658 2.15224C14.2559 2.35523 14.6452 2.74458 14.8482 3.23463C14.9409 3.45833 14.9772 3.71848 14.9914 4.09794C15.0122 4.65566 15.2982 5.17191 15.7816 5.45096C16.2649 5.73002 16.855 5.71959 17.3484 5.4588C17.6841 5.28136 17.9276 5.18269 18.1676 5.15109C18.6935 5.08185 19.2254 5.22436 19.6462 5.54727C19.9618 5.78945 20.1948 6.19297 20.6607 7C21.1267 7.80703 21.3596 8.21055 21.4116 8.60497C21.4808 9.13087 21.3383 9.66273 21.0154 10.0835C20.868 10.2757 20.6608 10.4371 20.3392 10.6392C19.8667 10.9361 19.5626 11.4418 19.5626 11.9999C19.5626 12.558 19.8666 13.0639 20.3392 13.3608C20.6607 13.5628 20.8679 13.7243 21.0153 13.9164C21.3382 14.3372 21.4807 14.8691 21.4115 15.395C21.3595 15.7894 21.1266 16.1929 20.6606 16.9999C20.1947 17.807 19.9617 18.2105 19.6461 18.4527C19.2253 18.7756 18.6934 18.9181 18.1675 18.8488C17.9275 18.8172 17.6841 18.7186 17.3484 18.5412C16.8549 18.2804 16.2648 18.2699 15.7815 18.549C15.2982 18.8281 15.0122 19.3443 14.9914 19.902C14.9772 20.2815 14.9409 20.5417 14.8482 20.7654C14.6452 21.2554 14.2559 21.6448 13.7658 21.8478C13.3983 22 12.9324 22 12.0005 22C11.0686 22 10.6027 22 10.2351 21.8478C9.74505 21.6448 9.35571 21.2554 9.15272 20.7654C9.06006 20.5417 9.0238 20.2815 9.0096 19.9021C8.98874 19.3443 8.70273 18.8281 8.21939 18.549C7.73605 18.27 7.14596 18.2804 6.65253 18.5412C6.31681 18.7186 6.07338 18.8173 5.83333 18.8489C5.30743 18.9181 4.77557 18.7756 4.35475 18.4527C4.03913 18.2106 3.80616 17.807 3.34022 17C2.87428 16.193 2.64131 15.7894 2.58938 15.395C2.52015 14.8691 2.66266 14.3373 2.98557 13.9165C3.13297 13.7244 3.34013 13.5629 3.66167 13.3608C4.13424 13.0639 4.43832 12.5581 4.43835 12C4.43838 11.4419 4.13429 10.936 3.66167 10.639C3.34019 10.437 3.13305 10.2756 2.98566 10.0835C2.66276 9.66266 2.52025 9.1308 2.58948 8.60491C2.64141 8.21048 2.87438 7.80697 3.34032 6.99993C3.80626 6.1929 4.03923 5.78938 4.35485 5.5472C4.77567 5.22429 5.30753 5.08178 5.83342 5.15102C6.07349 5.18262 6.31693 5.2813 6.65268 5.45876C7.14608 5.71954 7.73612 5.72996 8.21943 5.45093C8.70274 5.17189 8.98875 4.65568 9.0096 4.09799C9.02379 3.7185 9.06005 3.45834 9.15272 3.23463C9.35571 2.74458 9.74505 2.35523 10.2351 2.15224C10.6027 2 11.0686 2 12.0005 2Z"></path></svg></span><span class="jn-bar__label">Settings</span></a></li></ul></nav>
+```
+
 ## Import
 
 | Framework | Import |
@@ -36,16 +46,16 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 | Vue | `import { BottomBar } from "@codecaros/joinery-vue"` |
 | Svelte | `import { BottomBar } from "@codecaros/joinery-svelte"` |
 | Jinja (Python) | `{% from "joinery/bottom-bar.jinja" import BottomBar %}`, behavior from `behaviors/auto.js` |
-| CSS | `@codecaros/joinery-core/css/components/bottom-bar.css` (or all of `@codecaros/joinery-core/joinery.css`) |
+| CSS | `@codecaros/joinery-core/css/icons.css`, `@codecaros/joinery-core/css/components/bottom-bar.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
-Source files: [react](../../packages/react/src/BottomBar.jsx), [vue](../../packages/vue/src/BottomBar.vue), [svelte](../../packages/svelte/src/BottomBar.svelte), [components/bottom-bar.css](../../packages/core/css/components/bottom-bar.css).
+Source files: [react](../../packages/react/src/BottomBar.jsx), [vue](../../packages/vue/src/BottomBar.vue), [svelte](../../packages/svelte/src/BottomBar.svelte), [icons.css](../../packages/core/css/icons.css), [components/bottom-bar.css](../../packages/core/css/components/bottom-bar.css).
 
 ## Props
 
 | Name | Type | Default | Description |
 |---|---|---|---|
 | label | `string` |  | Names the navigation, e.g. "Main". |
-| items | `{ href, label, icon?, current? }[]` |  | Three to five destinations. |
+| items | `{ href, label, icon?, current?, iconStart?, iconEnd? }[]` |  | Three to five destinations. iconStart and iconEnd are icons before and after the label: a name, or your own element. icon sits above the label. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-bar`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
@@ -116,6 +126,13 @@ Feature: BottomBar
     Then the link "Queue" is focused
     When I press Tab
     Then the link "Found" is focused
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the BottomBar with:
+      """
+      {"props": {"label": "Main", "items": [{"href": "/", "label": "Queue", "current": true, "icon": "home"}, {"href": "/found", "label": "Found", "icon": "star"}, {"href": "/search", "label": "Search", "icon": "search"}, {"href": "/settings", "label": "Settings", "icon": "settings"}]}}
+      """
+    Then the link "Queue" shows an icon above its label
 ```
 
 ## Relations
@@ -131,7 +148,7 @@ Feature: BottomBar
 - uses foundation [Focus](focus.md) via `--jn-focus-width`
 - uses foundation [Radius](radius.md) via `--jn-radius-s`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-mark`
-- uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-2`, `--jn-space-3`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`, `--jn-space-3`
 - uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`, `--jn-text-m`, `--jn-leading-body`
 
 ## Anatomy
@@ -144,16 +161,20 @@ Feature: BottomBar
 | `.jn-bar__icon` | Optional icon above the label, hidden from screen readers. |
 | `.jn-bar__label` | Always visible text. |
 | `.jn-compact-only` | Put it on the <nav> to show the bar only under 600px; from there on it also gives back the room it keeps at the bottom. |
+| `.jn-icon-slot` | <span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end). |
 
 ## Tokens
 
 | Token | Value |
 |---|---|
+| `--jn-icon-stroke` | `1.5px` |
+| `--jn-icon-size` | `1.25em` |
+| `--jn-icon-stroke-bold` | `2px` |
+| `--jn-space-2` | `8px` |
+| `--jn-space-1` | `4px` |
 | `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #0b1222, pencil #ffffff / #141518 |
 | `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2c3650, pencil #e1e2e5 / #33363c |
-| `--jn-space-1` | `4px` |
 | `--jn-size-target` | `44px` |
-| `--jn-space-2` | `8px` |
 | `--jn-text-s` | `0.875rem` |
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
 | `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
@@ -164,7 +185,6 @@ Feature: BottomBar
 | `--jn-radius-s` | `3px` |
 | `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
 | `--jn-focus-width` | `3px` |
-| `--jn-icon-size` | `1.25em` |
 | `--jn-text-m` | `1rem` |
 | `--jn-leading-body` | `1.55` |
 

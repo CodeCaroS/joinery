@@ -9,6 +9,7 @@
   "whenToUse": "Many destinations, or areas used rarely, that need not be visible all the time.",
   "whenNotToUse": "The two or three most important destinations: they belong in a NavRail or BottomBar, visible. A drawer that stays open beside the content is a layout column with a NavRail, not this.",
   "css": [
+    "icons.css",
     "components/dialog.css",
     "components/drawer.css"
   ],
@@ -48,6 +49,10 @@
     {
       "part": "jn-drawer__footer",
       "role": "Optional content below the list, e.g. account and settings."
+    },
+    {
+      "part": "jn-icon-slot",
+      "role": "<span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end)."
     }
   ],
   "attributes": "jn-dialog",
@@ -64,8 +69,8 @@
     },
     {
       "name": "items",
-      "type": "{ href, label, current? }[]",
-      "description": "Destinations; hrefs pass safeHref."
+      "type": "{ href, label, current?, iconStart?, iconEnd? }[]",
+      "description": "Destinations; hrefs pass safeHref. iconStart and iconEnd are icons before and after the label: a name, or your own element."
     },
     {
       "name": "open",
@@ -184,7 +189,7 @@
           }
         ]
       },
-      "html": "<dialog id=\"menu\" class=\"jn-dialog jn-drawer\" aria-labelledby=\"menu-title\" closedby=\"any\"><div class=\"jn-drawer__bar\"><h2 class=\"jn-dialog__title\" id=\"menu-title\">Menu</h2><button type=\"button\" class=\"jn-drawer__close\" aria-label=\"Close\"><span aria-hidden=\"true\">✕</span></button></div><nav class=\"jn-drawer__nav\" aria-labelledby=\"menu-title\"><ul class=\"jn-drawer__list\"><li><a class=\"jn-drawer__item\" href=\"/queue\">Queue</a></li><li><a class=\"jn-drawer__item\" href=\"/library\" aria-current=\"page\">Library</a></li><li><a class=\"jn-drawer__item\" href=\"/found\">Found</a></li><li><a class=\"jn-drawer__item\" href=\"/settings\">Settings</a></li></ul></nav></dialog>"
+      "html": "<dialog id=\"menu\" class=\"jn-dialog jn-drawer\" aria-labelledby=\"menu-title\" closedby=\"any\"><div class=\"jn-drawer__bar\"><h2 class=\"jn-dialog__title\" id=\"menu-title\">Menu</h2><button type=\"button\" class=\"jn-drawer__close\" aria-label=\"Close\"><span class=\"jn-glyph jn-glyph--close\" aria-hidden=\"true\"></span></button></div><nav class=\"jn-drawer__nav\" aria-labelledby=\"menu-title\"><ul class=\"jn-drawer__list\"><li><a class=\"jn-drawer__item\" href=\"/queue\">Queue</a></li><li><a class=\"jn-drawer__item\" href=\"/library\" aria-current=\"page\">Library</a></li><li><a class=\"jn-drawer__item\" href=\"/found\">Found</a></li><li><a class=\"jn-drawer__item\" href=\"/settings\">Settings</a></li></ul></nav></dialog>"
     }
   ]
 }

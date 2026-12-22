@@ -32,3 +32,10 @@ Feature: SegmentedControl
     Then the button "blue" is focused
     When I press Space
     Then "change" is reported with "blue"
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the SegmentedControl with:
+      """
+      {"props": {"label": "View", "value": "list", "options": [{"value": "list", "label": "List", "iconStart": "menu"}, {"value": "calendar", "label": "Calendar", "iconStart": "calendar"}, {"value": "starred", "label": "Starred", "iconStart": "star"}]}}
+      """
+    Then the button "Calendar" shows an icon before its label

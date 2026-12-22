@@ -79,3 +79,10 @@ Feature: Tabs
     When I focus the tab "Profile"
     And I press ArrowLeft
     Then the tab "Security" is focused
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the Tabs with:
+      """
+      {"props": {"id": "account-icons", "label": "Account", "tabs": [{"value": "profile", "label": "Profile", "content": "Name, picture and the e-mail address others see.", "iconStart": "user"}, {"value": "security", "label": "Security", "content": "Password and two-step sign-in.", "iconStart": "eye-closed"}, {"value": "billing", "label": "Billing", "content": "Plan, invoices and payment method.", "iconStart": "calendar"}]}}
+      """
+    Then the tab "Profile" shows an icon before its label

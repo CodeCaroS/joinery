@@ -1,6 +1,7 @@
 {#- Filter chips: toggle buttons (aria-pressed) that narrow a list. options: [{value, label, count?}];
     value: the chosen values. Past visible options the rest fold behind "Show n more"; joinery.js toggles
     and sends joinery:change with the new array. texts: {more, less}. -#}
+{%- from "joinery/icon.jinja" import icon_text -%}
 {%- macro FilterChips(id, label, options, value=[], visible=none, texts=none, class_=none) -%}
 {%- set t = {"more": "Show {n} more", "less": "Show fewer"} -%}
 {%- if texts %}{% set t = dict(t, **texts) %}{% endif -%}
@@ -12,7 +13,7 @@
 {%- for o in options -%}
 {%- set fold = visible is not none and loop.index0 >= visible and o.value not in chosen -%}
 {%- if fold %}{% set ns.hidden = ns.hidden + 1 %}{% endif -%}
-<li{{ jn_attrs({"hidden": fold}) }}><button{{ jn_attrs({"type": "button", "class": "jn-chip", "aria-pressed": "true" if o.value in chosen else "false", "data-value": o.value}) }}><span class="jn-chip__label">{{ o.label }}</span>
+<li{{ jn_attrs({"hidden": fold}) }}><button{{ jn_attrs({"type": "button", "class": "jn-chip", "aria-pressed": "true" if o.value in chosen else "false", "data-value": o.value}) }}><span class="jn-chip__label">{{ icon_text(o.label, o) }}</span>
 {%- if o.count is defined and o.count is not none %}<span class="jn-chip__count">{{ o.count }}</span>{% endif -%}
 </button></li>
 {%- endfor -%}

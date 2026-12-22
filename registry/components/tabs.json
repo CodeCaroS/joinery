@@ -9,6 +9,7 @@
   "whenToUse": "Two to about six views of related content on one page that people switch between and rarely need side by side: profile, security and billing settings; code in three languages.",
   "whenNotToUse": "Steps in a flow (Stepper), filtering one list (FilterChips or SegmentedControl), navigating to other pages (links with aria-current, NavRail or AppBar), or content people compare at once (show it together). A single section that opens and closes: Disclosure.",
   "css": [
+    "icons.css",
     "components/tabs.css"
   ],
   "behavior": "packages/core/behaviors/tabs.js",
@@ -29,6 +30,10 @@
     {
       "part": "jn-tabs__panel",
       "role": "role=tabpanel, labelled by its tab, tabindex=0 so Tab reaches it; hidden when not selected."
+    },
+    {
+      "part": "jn-icon-slot",
+      "role": "<span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end)."
     }
   ],
   "attributes": "jn-tabs",
@@ -45,8 +50,8 @@
     },
     {
       "name": "tabs",
-      "type": "{ value, label, content }[]",
-      "description": "The tabs. content is the panel's text; panel renders richer content. Values become part of ids: keep them id-safe (letters, digits, dashes)."
+      "type": "{ value, label, content, iconStart?, iconEnd? }[]",
+      "description": "The tabs. content is the panel's text; panel renders richer content. Values become part of ids: keep them id-safe (letters, digits, dashes). iconStart and iconEnd are icons before and after the label: a name, or your own element."
     },
     {
       "name": "value",
@@ -192,6 +197,35 @@
         ]
       },
       "html": "<div class=\"jn-tabs\" data-activation=\"manual\"><div class=\"jn-tabs__list\" role=\"tablist\" aria-label=\"Example code\"><button type=\"button\" role=\"tab\" class=\"jn-tabs__tab\" id=\"code-tab-react\" data-value=\"react\" aria-selected=\"false\" aria-controls=\"code-panel-react\" tabindex=\"-1\">React</button><button type=\"button\" role=\"tab\" class=\"jn-tabs__tab\" id=\"code-tab-vue\" data-value=\"vue\" aria-selected=\"true\" aria-controls=\"code-panel-vue\" tabindex=\"0\">Vue</button></div><div class=\"jn-tabs__panel\" role=\"tabpanel\" id=\"code-panel-react\" aria-labelledby=\"code-tab-react\" tabindex=\"0\" hidden=\"\">import { Tabs } from &quot;@codecaros/joinery-react&quot;</div><div class=\"jn-tabs__panel\" role=\"tabpanel\" id=\"code-panel-vue\" aria-labelledby=\"code-tab-vue\" tabindex=\"0\">import { Tabs } from &quot;@codecaros/joinery-vue&quot;</div></div>"
+    },
+    {
+      "name": "With icons",
+      "shows": "Tabs with an icon before each label.",
+      "props": {
+        "id": "account-icons",
+        "label": "Account",
+        "tabs": [
+          {
+            "value": "profile",
+            "label": "Profile",
+            "content": "Name, picture and the e-mail address others see.",
+            "iconStart": "user"
+          },
+          {
+            "value": "security",
+            "label": "Security",
+            "content": "Password and two-step sign-in.",
+            "iconStart": "eye-closed"
+          },
+          {
+            "value": "billing",
+            "label": "Billing",
+            "content": "Plan, invoices and payment method.",
+            "iconStart": "calendar"
+          }
+        ]
+      },
+      "html": "<div class=\"jn-tabs\"><div class=\"jn-tabs__list\" role=\"tablist\" aria-label=\"Account\"><button type=\"button\" role=\"tab\" class=\"jn-tabs__tab\" id=\"account-icons-tab-profile\" data-value=\"profile\" aria-selected=\"true\" aria-controls=\"account-icons-panel-profile\" tabindex=\"0\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M8 6a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z\"></path><path d=\"M20 17.5C20 19.9853 20 22 12 22C4 22 4 19.9853 4 17.5C4 15.0147 7.58172 13 12 13C16.4183 13 20 15.0147 20 17.5Z\"></path></svg></span>Profile</button><button type=\"button\" role=\"tab\" class=\"jn-tabs__tab\" id=\"account-icons-tab-security\" data-value=\"security\" aria-selected=\"false\" aria-controls=\"account-icons-panel-security\" tabindex=\"-1\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M2 7C2 7 2.94141 9.19661 5 11.1288C6.61629 12.6459 8.92126 14 12 14M22 7C22 7 21.0586 9.19661 19 11.1288C18.0872 11.9856 16.9547 12.7904 15.5872 13.3287C14.5334 13.7435 13.34 14 12 14M12 14V16.5M5 11.1288L3.5 12.6288M15.5872 13.3287L17 15.5M19 11.1288L20.5 12.6288M8.41281 13.3287L7 15.5\"></path></svg></span>Security</button><button type=\"button\" role=\"tab\" class=\"jn-tabs__tab\" id=\"account-icons-tab-billing\" data-value=\"billing\" aria-selected=\"false\" aria-controls=\"account-icons-panel-billing\" tabindex=\"-1\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M10 21.75H14C17.7712 21.75 19.6569 21.75 20.8284 20.5784C22 19.4069 22 17.5212 22 13.75V11.75C22 7.97876 22 6.09315 20.8284 4.92157C19.6569 3.75 17.7712 3.75 14 3.75H10C6.22876 3.75 4.34315 3.75 3.17157 4.92157C2 6.09315 2 7.97876 2 11.75V13.75C2 17.5212 2 19.4069 3.17157 20.5784C4.34315 21.75 6.22876 21.75 10 21.75Z\"></path><path d=\"M2.03516 8.75H21.965\"></path><path d=\"M17 12.75H17.0001\"></path><path d=\"M12 12.75H12.0001\"></path><path d=\"M7 12.75H7.0001\"></path><path d=\"M17 16.7734H17.0001\"></path><path d=\"M12 16.7734H12.0001\"></path><path d=\"M7 16.7734H7.0001\"></path><path d=\"M7 3.78496V2.25\"></path><path d=\"M17 3.78496V2.25\"></path></svg></span>Billing</button></div><div class=\"jn-tabs__panel\" role=\"tabpanel\" id=\"account-icons-panel-profile\" aria-labelledby=\"account-icons-tab-profile\" tabindex=\"0\">Name, picture and the e-mail address others see.</div><div class=\"jn-tabs__panel\" role=\"tabpanel\" id=\"account-icons-panel-security\" aria-labelledby=\"account-icons-tab-security\" tabindex=\"0\" hidden=\"\">Password and two-step sign-in.</div><div class=\"jn-tabs__panel\" role=\"tabpanel\" id=\"account-icons-panel-billing\" aria-labelledby=\"account-icons-tab-billing\" tabindex=\"0\" hidden=\"\">Plan, invoices and payment method.</div></div>"
     }
   ]
 }

@@ -1,5 +1,6 @@
 import { safeHref } from "@codecaros/joinery-core/behaviors/url.js";
 import { cx } from "./cx.js";
+import { IconText, drawIcon } from "./IconText.jsx";
 
 /**
  * Bottom navigation bar for compact windows: three to five top-level destinations in the thumb zone.
@@ -13,8 +14,8 @@ export function BottomBar({ label, items, className, ...rest }) {
         {items.map(item => (
           <li key={item.href}>
             <a className="jn-bar__item" href={safeHref(item.href)} aria-current={item.current ? "page" : undefined}>
-              {item.icon && <span className="jn-bar__icon" aria-hidden="true">{item.icon}</span>}
-              <span className="jn-bar__label">{item.label}</span>
+              {item.icon && <span className="jn-bar__icon" aria-hidden="true">{drawIcon(item.icon)}</span>}
+              <span className="jn-bar__label"><IconText icons={item}>{item.label}</IconText></span>
             </a>
           </li>
         ))}

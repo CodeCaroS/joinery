@@ -23,13 +23,13 @@
   <label class="jn-field__label" for={id}>{label}</label>
   <div class="jn-field__group">
     <button type="button" class="jn-number__step" tabindex="-1" aria-controls={id} aria-label={stepLabel(decreaseLabel, label)}
-      aria-disabled={atLimit(value, -1, limits) ? "true" : undefined} onclick={() => press(-1)}>−</button>
+      aria-disabled={atLimit(value, -1, limits) ? "true" : undefined} onclick={() => press(-1)}><span class="jn-glyph jn-glyph--minus" aria-hidden="true"></span></button>
     <input {...rest} type="number" {id} class="jn-field__control jn-number__input" inputmode={numberInputMode(min)} {min} {max} {step}
       value={value ?? ""} aria-describedby={described} aria-invalid={error ? "true" : undefined}
       oninput={event => set(readNumber(event.target))} />
     {#if unit}<span class="jn-field__affix" id="{id}-unit">{unit}</span>{/if}
     <button type="button" class="jn-number__step" tabindex="-1" aria-controls={id} aria-label={stepLabel(increaseLabel, label)}
-      aria-disabled={atLimit(value, 1, limits) ? "true" : undefined} onclick={() => press(1)}>+</button>
+      aria-disabled={atLimit(value, 1, limits) ? "true" : undefined} onclick={() => press(1)}><span class="jn-glyph jn-glyph--plus" aria-hidden="true"></span></button>
   </div>
   <span class="jn-sr" role="status">{said}</span>
   {#if hint}<p class="jn-field__hint" id="{id}-hint">{hint}</p>{/if}

@@ -37,3 +37,10 @@ Feature: AppBar
     Then the link "unsaid" is focused
     When I press Tab
     Then the link "Queue" is focused
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the AppBar with:
+      """
+      {"props": {"title": "unsaid", "items": [{"href": "/", "label": "Queue", "current": true, "iconStart": "home"}, {"href": "/library", "label": "Library", "iconStart": "search"}, {"href": "/settings", "label": "Settings", "iconStart": "settings"}]}}
+      """
+    Then the link "Queue" shows an icon before its label

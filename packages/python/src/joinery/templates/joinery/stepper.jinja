@@ -1,7 +1,8 @@
 {#- Stepper: the steps of a wizard and where you are. steps: [{label, href?}]; current is the 0-based index of the
     current step. Done steps with href link back. countText ("Step {n} of {total}") and doneLabel are the words. -#}
+{%- from "joinery/icon.jinja" import icon_text -%}
 {%- macro _inner(step, i, state, done_label) -%}
-<span class="jn-stepper__mark" aria-hidden="true">{{ "✓" if state == "done" else i + 1 }}</span><span class="jn-stepper__label">{{ step.label }}{% if state == "done" %}<span class="jn-sr"> ({{ done_label }})</span>{% endif %}</span>
+<span class="{{ jn_cx("jn-stepper__mark", "jn-glyph jn-glyph--check" if state == "done" else none) }}" aria-hidden="true">{{ "" if state == "done" else i + 1 }}</span><span class="jn-stepper__label">{{ icon_text(step.label, step) }}{% if state == "done" %}<span class="jn-sr"> ({{ done_label }})</span>{% endif %}</span>
 {%- endmacro -%}
 {%- macro Stepper(steps=[], current=0, label="Steps", countText="Step {n} of {total}", doneLabel="done", class_=none) -%}
 <div{{ jn_attrs(kwargs, {"class": jn_cx("jn-stepper", class_)}) }}>

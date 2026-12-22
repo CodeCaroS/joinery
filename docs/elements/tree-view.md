@@ -38,6 +38,16 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 <ul class="jn-tree jn-tree--compact" role="tree" aria-label="Folders"><li class="jn-tree__item" role="treeitem" id="folders-compact-inbox" data-value="inbox" aria-labelledby="folders-compact-inbox-label" aria-selected="false" tabindex="-1"><span class="jn-tree__label" id="folders-compact-inbox-label">Inbox</span></li><li class="jn-tree__item" role="treeitem" id="folders-compact-projects" data-value="projects" aria-labelledby="folders-compact-projects-label" aria-expanded="true" aria-selected="false" tabindex="-1"><span class="jn-tree__label" id="folders-compact-projects-label">Projects</span><ul class="jn-tree__group" role="group"><li class="jn-tree__item" role="treeitem" id="folders-compact-notes" data-value="notes" aria-labelledby="folders-compact-notes-label" aria-selected="true" tabindex="0"><span class="jn-tree__label" id="folders-compact-notes-label">Notes</span></li><li class="jn-tree__item" role="treeitem" id="folders-compact-designs" data-value="designs" aria-labelledby="folders-compact-designs-label" aria-expanded="false" aria-selected="false" tabindex="-1"><span class="jn-tree__label" id="folders-compact-designs-label">Designs</span><ul class="jn-tree__group" role="group" hidden=""><li class="jn-tree__item" role="treeitem" id="folders-compact-logos" data-value="logos" aria-labelledby="folders-compact-logos-label" aria-selected="false" tabindex="-1"><span class="jn-tree__label" id="folders-compact-logos-label">Logos</span></li><li class="jn-tree__item" role="treeitem" id="folders-compact-icons" data-value="icons" aria-labelledby="folders-compact-icons-label" aria-selected="false" tabindex="-1"><span class="jn-tree__label" id="folders-compact-icons-label">Icons</span></li></ul></li></ul></li><li class="jn-tree__item" role="treeitem" id="folders-compact-archive" data-value="archive" aria-labelledby="folders-compact-archive-label" aria-expanded="false" aria-selected="false" tabindex="-1"><span class="jn-tree__label" id="folders-compact-archive-label">Archive</span><ul class="jn-tree__group" role="group" hidden=""><li class="jn-tree__item" role="treeitem" id="folders-compact-archive-2025" data-value="archive-2025" aria-labelledby="folders-compact-archive-2025-label" aria-selected="false" tabindex="-1"><span class="jn-tree__label" id="folders-compact-archive-2025-label">2025</span></li></ul></li></ul>
 ```
 
+### With icons
+
+```json
+{"props":{"id":"folders-icons","label":"Folders","value":"notes","items":[{"value":"inbox","label":"Inbox","iconStart":"bell"},{"value":"projects","label":"Projects","expanded":true,"children":[{"value":"notes","label":"Notes"},{"value":"designs","label":"Designs","children":[{"value":"logos","label":"Logos"},{"value":"icons","label":"Icons"}]}],"iconStart":"edit"},{"value":"archive","label":"Archive","children":[{"value":"archive-2025","label":"2025"}],"iconStart":"download"}]}}
+```
+
+```html
+<ul class="jn-tree" role="tree" aria-label="Folders"><li class="jn-tree__item" role="treeitem" id="folders-icons-inbox" data-value="inbox" aria-labelledby="folders-icons-inbox-label" aria-selected="false" tabindex="-1"><span class="jn-tree__label" id="folders-icons-inbox-label"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true"><svg class="jn-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M18.7491 9.70957V9.00496C18.7491 5.13623 15.7274 2 12 2C8.27256 2 5.25087 5.13623 5.25087 9.00496V9.70957C5.25087 10.5552 5.00972 11.3818 4.5578 12.0854L3.45036 13.8095C2.43882 15.3843 3.21105 17.5249 4.97036 18.0229C9.57274 19.3257 14.4273 19.3257 19.0296 18.0229C20.789 17.5249 21.5612 15.3843 20.5496 13.8095L19.4422 12.0854C18.9903 11.3818 18.7491 10.5552 18.7491 9.70957Z"></path><path d="M7.5 19C8.15503 20.7478 9.92246 22 12 22C14.0775 22 15.845 20.7478 16.5 19"></path></svg></span>Inbox</span></li><li class="jn-tree__item" role="treeitem" id="folders-icons-projects" data-value="projects" aria-labelledby="folders-icons-projects-label" aria-expanded="true" aria-selected="false" tabindex="-1"><span class="jn-tree__label" id="folders-icons-projects-label"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true"><svg class="jn-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M14.3601 4.07866L15.2869 3.15178C16.8226 1.61607 19.3125 1.61607 20.8482 3.15178C22.3839 4.68748 22.3839 7.17735 20.8482 8.71306L19.9213 9.63993M14.3601 4.07866C14.3601 4.07866 14.4759 6.04828 16.2138 7.78618C17.9517 9.52407 19.9213 9.63993 19.9213 9.63993M19.9213 9.63993L11.4001 18.1612C10.8229 18.7383 10.5344 19.0269 10.2162 19.2751C9.84082 19.5679 9.43469 19.8189 9.00498 20.0237C8.6407 20.1973 8.25352 20.3263 7.47918 20.5844L4.19792 21.6782L3.39584 21.9456C3.01478 22.0726 2.59466 21.9734 2.31063 21.6894C2.0266 21.4053 1.92743 20.9852 2.05445 20.6042L2.32181 19.8021L3.41556 16.5208C3.67368 15.7465 3.80273 15.3593 3.97634 14.995C4.18114 14.5653 4.43213 14.1592 4.7249 13.7838C4.97308 13.4656 5.26166 13.1771 5.83882 12.5999L14.3601 4.07866M4.19792 21.6782L2.32181 19.8021"></path></svg></span>Projects</span><ul class="jn-tree__group" role="group"><li class="jn-tree__item" role="treeitem" id="folders-icons-notes" data-value="notes" aria-labelledby="folders-icons-notes-label" aria-selected="true" tabindex="0"><span class="jn-tree__label" id="folders-icons-notes-label">Notes</span></li><li class="jn-tree__item" role="treeitem" id="folders-icons-designs" data-value="designs" aria-labelledby="folders-icons-designs-label" aria-expanded="false" aria-selected="false" tabindex="-1"><span class="jn-tree__label" id="folders-icons-designs-label">Designs</span><ul class="jn-tree__group" role="group" hidden=""><li class="jn-tree__item" role="treeitem" id="folders-icons-logos" data-value="logos" aria-labelledby="folders-icons-logos-label" aria-selected="false" tabindex="-1"><span class="jn-tree__label" id="folders-icons-logos-label">Logos</span></li><li class="jn-tree__item" role="treeitem" id="folders-icons-icons" data-value="icons" aria-labelledby="folders-icons-icons-label" aria-selected="false" tabindex="-1"><span class="jn-tree__label" id="folders-icons-icons-label">Icons</span></li></ul></li></ul></li><li class="jn-tree__item" role="treeitem" id="folders-icons-archive" data-value="archive" aria-labelledby="folders-icons-archive-label" aria-expanded="false" aria-selected="false" tabindex="-1"><span class="jn-tree__label" id="folders-icons-archive-label"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true"><svg class="jn-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M17 9.00195C19.175 9.01406 20.3529 9.11051 21.1213 9.8789C22 10.7576 22 12.1718 22 15.0002V16.0002C22 18.8286 22 20.2429 21.1213 21.1215C20.2426 22.0002 18.8284 22.0002 16 22.0002H16H8C5.17157 22.0002 3.75736 22.0002 2.87868 21.1215C2 20.2429 2 18.8286 2 16.0002V15.0002C2 12.1718 2 10.7576 2.87868 9.87889C3.64706 9.11051 4.82497 9.01406 7 9.00195"></path><path d="M12 2L12 15M15 11.5L12 15L9 11.5"></path></svg></span>Archive</span><ul class="jn-tree__group" role="group" hidden=""><li class="jn-tree__item" role="treeitem" id="folders-icons-archive-2025" data-value="archive-2025" aria-labelledby="folders-icons-archive-2025-label" aria-selected="false" tabindex="-1"><span class="jn-tree__label" id="folders-icons-archive-2025-label">2025</span></li></ul></li></ul>
+```
+
 ## Import
 
 | Framework | Import |
@@ -46,9 +56,9 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 | Vue | `import { TreeView } from "@codecaros/joinery-vue"` |
 | Svelte | `import { TreeView } from "@codecaros/joinery-svelte"` |
 | Jinja (Python) | `{% from "joinery/tree-view.jinja" import TreeView %}`, behavior from `behaviors/auto.js` |
-| CSS | `@codecaros/joinery-core/css/components/tree-view.css` (or all of `@codecaros/joinery-core/joinery.css`) |
+| CSS | `@codecaros/joinery-core/css/icons.css`, `@codecaros/joinery-core/css/components/tree-view.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
-Source files: [react](../../packages/react/src/TreeView.jsx), [vue](../../packages/vue/src/TreeView.vue), [svelte](../../packages/svelte/src/TreeView.svelte), [components/tree-view.css](../../packages/core/css/components/tree-view.css).
+Source files: [react](../../packages/react/src/TreeView.jsx), [vue](../../packages/vue/src/TreeView.vue), [svelte](../../packages/svelte/src/TreeView.svelte), [icons.css](../../packages/core/css/icons.css), [components/tree-view.css](../../packages/core/css/components/tree-view.css).
 
 ## Props
 
@@ -56,7 +66,7 @@ Source files: [react](../../packages/react/src/TreeView.jsx), [vue](../../packag
 |---|---|---|---|
 | id | `string` |  | Prefixes the item ids (<id>-<value>). |
 | label | `string` |  | Names the tree, e.g. "Folders". |
-| items | `{ value, label, children?, expanded? }[]` |  | The items; values become part of ids, so keep them id-safe. expanded starts an item open. |
+| items | `{ value, label, children?, expanded?, iconStart?, iconEnd? }[]` |  | The items; values become part of ids, so keep them id-safe. expanded starts an item open. iconStart and iconEnd are icons before and after the label: a name, or your own element. |
 | value | `string` |  | The selected item. React: value + onChange, Vue: v-model, Svelte: bind:value. |
 | density | `"default" | "compact"` | `"default"` | compact: rows at the minimum target of 24px instead of 44px with a mouse (touch keeps 44px), a smaller step per level and smaller text, for file trees and sidebars with many items. The keys and signals stay the same. |
 
@@ -197,6 +207,13 @@ Feature: TreeView
     Then the treeitem "index.js" is focused
     When I press Enter
     Then "change" is reported with "index"
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the TreeView with:
+      """
+      {"props": {"id": "folders-icons", "label": "Folders", "value": "notes", "items": [{"value": "inbox", "label": "Inbox", "iconStart": "bell"}, {"value": "projects", "label": "Projects", "expanded": true, "children": [{"value": "notes", "label": "Notes"}, {"value": "designs", "label": "Designs", "children": [{"value": "logos", "label": "Logos"}, {"value": "icons", "label": "Icons"}]}], "iconStart": "edit"}, {"value": "archive", "label": "Archive", "children": [{"value": "archive-2025", "label": "2025"}], "iconStart": "download"}]}}
+      """
+    Then the treeitem "Inbox" shows an icon before its label
 ```
 
 ## Relations
@@ -208,7 +225,7 @@ Feature: TreeView
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`, `--jn-radius-s`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-mark`, `--jn-size-border`, `--jn-size-target-min`
-- uses foundation [Space](space.md) via `--jn-space-4`, `--jn-space-2`, `--jn-space-3`, `--jn-space-1`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`, `--jn-space-4`, `--jn-space-3`
 - uses foundation [Typography](typography.md) via `--jn-text-s`
 
 ## Anatomy
@@ -219,14 +236,19 @@ Feature: TreeView
 | `.jn-tree__item` | <li role=treeitem> with aria-selected, aria-expanded on items with children, named by its label. |
 | `.jn-tree__label` | The item's own row: 44 px high, with a chevron on items with children. |
 | `.jn-tree__group` | <ul role=group>: the children, hidden while the item is closed. |
+| `.jn-icon-slot` | <span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end). |
 
 ## Tokens
 
 | Token | Value |
 |---|---|
+| `--jn-icon-stroke` | `1.5px` |
+| `--jn-icon-size` | `1.25em` |
+| `--jn-icon-stroke-bold` | `2px` |
+| `--jn-space-2` | `8px` |
+| `--jn-space-1` | `4px` |
 | `--jn-space-4` | `24px` |
 | `--jn-focus-width` | `3px` |
-| `--jn-space-2` | `8px` |
 | `--jn-size-target` | `44px` |
 | `--jn-size-mark` | `3px` |
 | `--jn-radius-m` | `6px` |
@@ -239,7 +261,6 @@ Feature: TreeView
 | `--jn-text-s` | `0.875rem` |
 | `--jn-space-3` | `16px` |
 | `--jn-size-target-min` | `24px` |
-| `--jn-space-1` | `4px` |
 | `--jn-radius-s` | `3px` |
 
 ## Sources

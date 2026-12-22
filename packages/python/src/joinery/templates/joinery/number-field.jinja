@@ -14,10 +14,10 @@
 <div class="{{ jn_cx('jn-field', 'jn-number', 'jn-field--' ~ width if width != 'full', class_) }}">
 <label class="jn-field__label" for="{{ id }}">{{ label }}</label>
 <div class="jn-field__group">
-<button{{ jn_attrs({"type": "button", "class": "jn-number__step", "tabindex": "-1", "aria-controls": id, "aria-label": decreaseLabel.replace("{label}", label), "aria-disabled": "true" if at_min else none}) }}>−</button>
+<button{{ jn_attrs({"type": "button", "class": "jn-number__step", "tabindex": "-1", "aria-controls": id, "aria-label": decreaseLabel.replace("{label}", label), "aria-disabled": "true" if at_min else none}) }}><span class="jn-glyph jn-glyph--minus" aria-hidden="true"></span></button>
 <input{{ jn_attrs(kwargs, {"type": "number", "id": id, "class": "jn-field__control jn-number__input", "inputmode": inputmode, "min": min, "max": max, "step": step, "value": value if has_value else "", "aria-describedby": described or none, "aria-invalid": "true" if error else none}) }}>
 {%- if unit %}<span class="jn-field__affix" id="{{ id }}-unit">{{ unit }}</span>{% endif -%}
-<button{{ jn_attrs({"type": "button", "class": "jn-number__step", "tabindex": "-1", "aria-controls": id, "aria-label": increaseLabel.replace("{label}", label), "aria-disabled": "true" if at_max else none}) }}>+</button>
+<button{{ jn_attrs({"type": "button", "class": "jn-number__step", "tabindex": "-1", "aria-controls": id, "aria-label": increaseLabel.replace("{label}", label), "aria-disabled": "true" if at_max else none}) }}><span class="jn-glyph jn-glyph--plus" aria-hidden="true"></span></button>
 </div>
 <span class="jn-sr" role="status"></span>
 {%- if hint %}<p class="jn-field__hint" id="{{ id }}-hint">{{ hint }}</p>{% endif -%}

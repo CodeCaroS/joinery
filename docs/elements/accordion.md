@@ -38,6 +38,16 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 <div class="jn-accordion"><details class="jn-disclosure" name="setup-steps" open=""><summary class="jn-disclosure__summary">1. Install</summary><div class="jn-disclosure__body">Download the installer and run it.</div></details><details class="jn-disclosure" name="setup-steps"><summary class="jn-disclosure__summary">2. Connect</summary><div class="jn-disclosure__body">Sign in and choose the folder to watch.</div></details><details class="jn-disclosure" name="setup-steps"><summary class="jn-disclosure__summary">3. Sort</summary><div class="jn-disclosure__body">Pick the first files to sort.</div></details></div>
 ```
 
+### With icons
+
+```json
+{"props":{"items":[{"summary":"Which files can I add?","content":"Videos, photos and screenshots up to 2 GB each.","open":true,"iconStart":"info"},{"summary":"Does it work without internet?","content":"Yes, once the models are downloaded everything runs on your computer.","iconStart":"upload"},{"summary":"Where are my notes kept?","content":"In a folder you choose, as plain Markdown files.","iconStart":"settings"}]}}
+```
+
+```html
+<div class="jn-accordion"><details class="jn-disclosure" open=""><summary class="jn-disclosure__summary"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true"><svg class="jn-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0Z"></path><path d="M12 17V11"></path><path d="M12 8H12.0001"></path></svg></span>Which files can I add?</summary><div class="jn-disclosure__body">Videos, photos and screenshots up to 2 GB each.</div></details><details class="jn-disclosure"><summary class="jn-disclosure__summary"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true"><svg class="jn-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M17 9.00195C19.175 9.01406 20.3529 9.11051 21.1213 9.8789C22 10.7576 22 12.1718 22 15.0002V16.0002C22 18.8286 22 20.2429 21.1213 21.1215C20.2426 22.0002 18.8284 22.0002 16 22.0002H16H8C5.17157 22.0002 3.75736 22.0002 2.87868 21.1215C2 20.2429 2 18.8286 2 16.0002V15.0002C2 12.1718 2 10.7576 2.87868 9.87889C3.64706 9.11051 4.82497 9.01406 7 9.00195"></path><path d="M12 15L12 2M9 5.5L12 2L15 5.5"></path></svg></span>Does it work without internet?</summary><div class="jn-disclosure__body">Yes, once the models are downloaded everything runs on your computer.</div></details><details class="jn-disclosure"><summary class="jn-disclosure__summary"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true"><svg class="jn-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z"></path><path d="M12.0005 2C12.9324 2 13.3983 2 13.7658 2.15224C14.2559 2.35523 14.6452 2.74458 14.8482 3.23463C14.9409 3.45833 14.9772 3.71848 14.9914 4.09794C15.0122 4.65566 15.2982 5.17191 15.7816 5.45096C16.2649 5.73002 16.855 5.71959 17.3484 5.4588C17.6841 5.28136 17.9276 5.18269 18.1676 5.15109C18.6935 5.08185 19.2254 5.22436 19.6462 5.54727C19.9618 5.78945 20.1948 6.19297 20.6607 7C21.1267 7.80703 21.3596 8.21055 21.4116 8.60497C21.4808 9.13087 21.3383 9.66273 21.0154 10.0835C20.868 10.2757 20.6608 10.4371 20.3392 10.6392C19.8667 10.9361 19.5626 11.4418 19.5626 11.9999C19.5626 12.558 19.8666 13.0639 20.3392 13.3608C20.6607 13.5628 20.8679 13.7243 21.0153 13.9164C21.3382 14.3372 21.4807 14.8691 21.4115 15.395C21.3595 15.7894 21.1266 16.1929 20.6606 16.9999C20.1947 17.807 19.9617 18.2105 19.6461 18.4527C19.2253 18.7756 18.6934 18.9181 18.1675 18.8488C17.9275 18.8172 17.6841 18.7186 17.3484 18.5412C16.8549 18.2804 16.2648 18.2699 15.7815 18.549C15.2982 18.8281 15.0122 19.3443 14.9914 19.902C14.9772 20.2815 14.9409 20.5417 14.8482 20.7654C14.6452 21.2554 14.2559 21.6448 13.7658 21.8478C13.3983 22 12.9324 22 12.0005 22C11.0686 22 10.6027 22 10.2351 21.8478C9.74505 21.6448 9.35571 21.2554 9.15272 20.7654C9.06006 20.5417 9.0238 20.2815 9.0096 19.9021C8.98874 19.3443 8.70273 18.8281 8.21939 18.549C7.73605 18.27 7.14596 18.2804 6.65253 18.5412C6.31681 18.7186 6.07338 18.8173 5.83333 18.8489C5.30743 18.9181 4.77557 18.7756 4.35475 18.4527C4.03913 18.2106 3.80616 17.807 3.34022 17C2.87428 16.193 2.64131 15.7894 2.58938 15.395C2.52015 14.8691 2.66266 14.3373 2.98557 13.9165C3.13297 13.7244 3.34013 13.5629 3.66167 13.3608C4.13424 13.0639 4.43832 12.5581 4.43835 12C4.43838 11.4419 4.13429 10.936 3.66167 10.639C3.34019 10.437 3.13305 10.2756 2.98566 10.0835C2.66276 9.66266 2.52025 9.1308 2.58948 8.60491C2.64141 8.21048 2.87438 7.80697 3.34032 6.99993C3.80626 6.1929 4.03923 5.78938 4.35485 5.5472C4.77567 5.22429 5.30753 5.08178 5.83342 5.15102C6.07349 5.18262 6.31693 5.2813 6.65268 5.45876C7.14608 5.71954 7.73612 5.72996 8.21943 5.45093C8.70274 5.17189 8.98875 4.65568 9.0096 4.09799C9.02379 3.7185 9.06005 3.45834 9.15272 3.23463C9.35571 2.74458 9.74505 2.35523 10.2351 2.15224C10.6027 2 11.0686 2 12.0005 2Z"></path></svg></span>Where are my notes kept?</summary><div class="jn-disclosure__body">In a folder you choose, as plain Markdown files.</div></details></div>
+```
+
 ## Import
 
 | Framework | Import |
@@ -46,15 +56,15 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 | Vue | `import { Accordion } from "@codecaros/joinery-vue"` |
 | Svelte | `import { Accordion } from "@codecaros/joinery-svelte"` |
 | Jinja (Python) | `{% from "joinery/accordion.jinja" import Accordion %}`, behavior from `behaviors/auto.js` |
-| CSS | `@codecaros/joinery-core/css/components/disclosure.css`, `@codecaros/joinery-core/css/components/accordion.css` (or all of `@codecaros/joinery-core/joinery.css`) |
+| CSS | `@codecaros/joinery-core/css/icons.css`, `@codecaros/joinery-core/css/components/disclosure.css`, `@codecaros/joinery-core/css/components/accordion.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
-Source files: [react](../../packages/react/src/Accordion.jsx), [vue](../../packages/vue/src/Accordion.vue), [svelte](../../packages/svelte/src/Accordion.svelte), [components/disclosure.css](../../packages/core/css/components/disclosure.css), [components/accordion.css](../../packages/core/css/components/accordion.css).
+Source files: [react](../../packages/react/src/Accordion.jsx), [vue](../../packages/vue/src/Accordion.vue), [svelte](../../packages/svelte/src/Accordion.svelte), [icons.css](../../packages/core/css/icons.css), [components/disclosure.css](../../packages/core/css/components/disclosure.css), [components/accordion.css](../../packages/core/css/components/accordion.css).
 
 ## Props
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| items | `{ summary, content?, open? }[]` |  | The panels in order; content is the panel's text, open starts it open. |
+| items | `{ summary, content?, open?, iconStart?, iconEnd? }[]` |  | The panels in order; content is the panel's text, open starts it open. iconStart and iconEnd are icons before and after the label: a name, or your own element. |
 | name | `string` |  | Makes it exclusive: only one panel open at a time (the HTML name attribute on details). Unique on the page. |
 | panel | `(item) => content` |  | Richer panel content. React: a function, Vue: the scoped slot panel, Svelte: a snippet, Jinja: a macro. |
 
@@ -135,6 +145,13 @@ Feature: Accordion
     When I click the summary "Connect"
     Then the disclosure "Connect" is open
     And the disclosure "Install" is closed
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the Accordion with:
+      """
+      {"props": {"items": [{"summary": "Which files can I add?", "content": "Videos and photos.", "iconStart": "info"}]}}
+      """
+    Then the summary "Which files can I add?" shows an icon before its label
 ```
 
 ## Relations
@@ -147,7 +164,7 @@ Feature: Accordion
 - uses foundation [Focus](focus.md) via `--jn-focus-width`, `--jn-focus-offset`
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-border`
-- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`, `--jn-space-3`
 - uses foundation [Typography](typography.md) via `--jn-weight-bold`
 
 ## Anatomy
@@ -158,13 +175,18 @@ Feature: Accordion
 | `.jn-disclosure` | Each panel: a native <details>; with a name they share it, so opening one closes the others. |
 | `.jn-disclosure__summary` | The <summary>: the panel's heading, with a chevron that turns. |
 | `.jn-disclosure__body` | The panel's content. |
+| `.jn-icon-slot` | <span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end). |
 
 ## Tokens
 
 | Token | Value |
 |---|---|
-| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2c3650, pencil #e1e2e5 / #33363c |
+| `--jn-icon-stroke` | `1.5px` |
+| `--jn-icon-size` | `1.25em` |
+| `--jn-icon-stroke-bold` | `2px` |
 | `--jn-space-2` | `8px` |
+| `--jn-space-1` | `4px` |
+| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2c3650, pencil #e1e2e5 / #33363c |
 | `--jn-size-target` | `44px` |
 | `--jn-weight-bold` | `700` |
 | `--jn-size-border` | `2px` |

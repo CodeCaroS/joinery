@@ -14,7 +14,7 @@
 {%- if prefix %}<span class="jn-field__affix" id="{{ id }}-prefix">{{ prefix }}</span>{% endif -%}
 <input{{ jn_attrs(kwargs, control, {"value": value}) }}>
 {%- if suffix %}<span class="jn-field__affix" id="{{ id }}-suffix">{{ suffix }}</span>{% endif -%}
-{%- if clearLabel %}<button{{ jn_attrs({"type": "button", "class": "jn-field__clear", "aria-controls": id, "aria-label": clearLabel.replace("{label}", label), "hidden": not value or kwargs.get("disabled") or kwargs.get("readonly") or kwargs.get("readOnly")}) }}><span aria-hidden="true">×</span></button>{% endif -%}
+{%- if clearLabel %}<button{{ jn_attrs({"type": "button", "class": "jn-field__clear", "aria-controls": id, "aria-label": clearLabel.replace("{label}", label), "hidden": not value or kwargs.get("disabled") or kwargs.get("readonly") or kwargs.get("readOnly")}) }}><span class="jn-glyph jn-glyph--clear" aria-hidden="true"></span></button>{% endif -%}
 </div>
 {%- else -%}
 <input{{ jn_attrs(kwargs, control, {"value": value}) }}>

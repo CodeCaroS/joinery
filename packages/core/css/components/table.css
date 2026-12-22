@@ -25,10 +25,10 @@
 @media (pointer: coarse) { .jn-table__sort { min-height: var(--jn-size-target); } }
 .jn-table__head--numeric .jn-table__sort { flex-direction: row-reverse; }
 .jn-table__head[aria-sort] { color: var(--jn-color-ink); }
-.jn-table__arrow { display: inline-block; width: 1ch; text-align: center; }
-.jn-table__arrow::before { content: "\2195\FE0E" / ""; /* ↕ as text: without the variation selector iOS draws an emoji */ color: var(--jn-color-quiet); }
-.jn-table__head[aria-sort="ascending"] .jn-table__arrow::before { content: "↑" / ""; color: var(--jn-color-ink); }
-.jn-table__head[aria-sort="descending"] .jn-table__arrow::before { content: "↓" / ""; color: var(--jn-color-ink); }
+.jn-table__arrow { display: inline-block; width: var(--jn-glyph-sort-size, 1ch); text-align: center; }
+.jn-table__arrow::before { content: var(--jn-glyph-sort) / ""; font-family: var(--jn-glyph-font, inherit); font-weight: var(--jn-glyph-weight, inherit); color: var(--jn-color-quiet); }
+.jn-table__head[aria-sort="ascending"] .jn-table__arrow::before { content: var(--jn-glyph-sort-up) / ""; color: var(--jn-color-ink); }
+.jn-table__head[aria-sort="descending"] .jn-table__arrow::before { content: var(--jn-glyph-sort-down) / ""; color: var(--jn-color-ink); }
 
 /* Density: only the cell padding changes. Compact keeps the sort buttons at the minimum target size. */
 .jn-table--compact .jn-table__head, .jn-table--compact .jn-table__cell { padding: var(--jn-space-1) var(--jn-space-2); }

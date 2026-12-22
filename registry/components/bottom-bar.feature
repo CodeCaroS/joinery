@@ -24,3 +24,10 @@ Feature: BottomBar
     Then the link "Queue" is focused
     When I press Tab
     Then the link "Found" is focused
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the BottomBar with:
+      """
+      {"props": {"label": "Main", "items": [{"href": "/", "label": "Queue", "current": true, "icon": "home"}, {"href": "/found", "label": "Found", "icon": "star"}, {"href": "/search", "label": "Search", "icon": "search"}, {"href": "/settings", "label": "Settings", "icon": "settings"}]}}
+      """
+    Then the link "Queue" shows an icon above its label

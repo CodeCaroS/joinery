@@ -86,3 +86,10 @@ Feature: TreeView
     Then the treeitem "index.js" is focused
     When I press Enter
     Then "change" is reported with "index"
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the TreeView with:
+      """
+      {"props": {"id": "folders-icons", "label": "Folders", "value": "notes", "items": [{"value": "inbox", "label": "Inbox", "iconStart": "bell"}, {"value": "projects", "label": "Projects", "expanded": true, "children": [{"value": "notes", "label": "Notes"}, {"value": "designs", "label": "Designs", "children": [{"value": "logos", "label": "Logos"}, {"value": "icons", "label": "Icons"}]}], "iconStart": "edit"}, {"value": "archive", "label": "Archive", "children": [{"value": "archive-2025", "label": "2025"}], "iconStart": "download"}]}}
+      """
+    Then the treeitem "Inbox" shows an icon before its label

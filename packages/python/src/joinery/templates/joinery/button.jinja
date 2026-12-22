@@ -1,6 +1,7 @@
 {#- Button. variant: primary | secondary | quiet | danger. disabled uses aria-disabled, so the button stays
     focusable and its reason is read; loading keeps the width and shows a running line. -#}
-{%- macro Button(variant="primary", size="medium", type="button", disabled=false, loading=false, class_=none) -%}
+{%- from "joinery/icon.jinja" import icon_text -%}
+{%- macro Button(variant="primary", size="medium", type="button", disabled=false, loading=false, iconStart=none, iconEnd=none, class_=none) -%}
 <button{{ jn_attrs(kwargs, {"type": type, "class": jn_cx("jn-button", "jn-button--" ~ variant, "jn-button--small" if size == "small" else none, class_),
-  "aria-disabled": "true" if disabled else none, "aria-busy": "true" if loading else none}) }}><span class="jn-button__label">{{ caller() if caller else "" }}</span></button>
+  "aria-disabled": "true" if disabled else none, "aria-busy": "true" if loading else none}) }}><span class="jn-button__label">{{ icon_text(caller() if caller else "", {"iconStart": iconStart, "iconEnd": iconEnd}) }}</span></button>
 {%- endmacro %}

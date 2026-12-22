@@ -4,6 +4,7 @@
 // Escape and a click beside it. The default slot goes below the list (account, settings).
 import { onMounted, ref, watch } from "vue";
 import { safeHref } from "@codecaros/joinery-core/behaviors/url.js";
+import { IconText } from "./icon-text.js";
 const props = defineProps({ id: { type: String, required: true }, title: { type: String, required: true },
   items: { type: Array, required: true }, open: Boolean, closeLabel: { type: String, default: "Close" } });
 const emit = defineEmits(["close"]);
@@ -22,12 +23,12 @@ watch(() => props.open, sync);
   <dialog ref="el" :id="id" class="jn-dialog jn-drawer" :aria-labelledby="`${id}-title`" :data-open="open ? '' : undefined" closedby="any" @close="emit('close')">
     <div class="jn-drawer__bar">
       <h2 class="jn-dialog__title" :id="`${id}-title`">{{ title }}</h2>
-      <button type="button" class="jn-drawer__close" :aria-label="closeLabel" @click="el?.close()"><span aria-hidden="true">✕</span></button>
+      <button type="button" class="jn-drawer__close" :aria-label="closeLabel" @click="el?.close()"><span class="jn-glyph jn-glyph--close" aria-hidden="true"></span></button>
     </div>
     <nav class="jn-drawer__nav" :aria-labelledby="`${id}-title`">
       <ul class="jn-drawer__list">
         <li v-for="item in items" :key="item.href">
-          <a class="jn-drawer__item" :href="safeHref(item.href)" :aria-current="item.current ? 'page' : undefined">{{ item.label }}</a>
+          <a class="jn-drawer__item" :href="safeHref(item.href)" :aria-current="item.current ? 'page' : undefined"><IconText :icons="item">{{ item.label }}</IconText></a>
         </li>
       </ul>
     </nav>

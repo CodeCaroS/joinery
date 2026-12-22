@@ -28,6 +28,16 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 <span class="jn-copy"><button type="button" class="jn-button jn-button--secondary jn-copy__button" data-value="https://example.com/v/42"><span class="jn-button__label">Copy link</span></button><span class="jn-copy__status" role="status"></span></span>
 ```
 
+### With icons
+
+```json
+{"props":{"value":"https://example.com/v/42","iconStart":"copy"},"text":"Copy link"}
+```
+
+```html
+<span class="jn-copy"><button type="button" class="jn-button jn-button--secondary jn-copy__button" data-value="https://example.com/v/42"><span class="jn-button__label"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true"><svg class="jn-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M12 22H15C17.8284 22 19.2426 22 20.1213 21.1213C21 20.2426 21 18.8284 21 16V11C21 8.17157 21 6.75736 20.1213 5.87868C19.2426 5 17.8284 5 15 5H12C9.17157 5 7.75736 5 6.87868 5.87868C6 6.75736 6 8.17157 6 11V16C6 18.8284 6 20.2426 6.87868 21.1213C7.75736 22 9.17157 22 12 22Z"></path><path d="M6 19C4.34315 19 3 17.6569 3 16V10C3 6.22876 3 4.34315 4.17157 3.17157C5.34315 2 7.22876 2 11 2H15C16.6569 2 18 3.34315 18 5"></path></svg></span>Copy link</span></button><span class="jn-copy__status" role="status"></span></span>
+```
+
 ## Import
 
 | Framework | Import |
@@ -36,9 +46,9 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 | Vue | `import { CopyButton } from "@codecaros/joinery-vue"` |
 | Svelte | `import { CopyButton } from "@codecaros/joinery-svelte"` |
 | Jinja (Python) | `{% from "joinery/copy-button.jinja" import CopyButton %}`, behavior from `behaviors/auto.js` |
-| CSS | `@codecaros/joinery-core/css/components/button.css`, `@codecaros/joinery-core/css/components/copy-button.css` (or all of `@codecaros/joinery-core/joinery.css`) |
+| CSS | `@codecaros/joinery-core/css/icons.css`, `@codecaros/joinery-core/css/components/button.css`, `@codecaros/joinery-core/css/components/copy-button.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
-Source files: [react](../../packages/react/src/CopyButton.jsx), [vue](../../packages/vue/src/CopyButton.vue), [svelte](../../packages/svelte/src/CopyButton.svelte), [components/button.css](../../packages/core/css/components/button.css), [components/copy-button.css](../../packages/core/css/components/copy-button.css), [behavior](../../packages/core/behaviors/copy.js).
+Source files: [react](../../packages/react/src/CopyButton.jsx), [vue](../../packages/vue/src/CopyButton.vue), [svelte](../../packages/svelte/src/CopyButton.svelte), [icons.css](../../packages/core/css/icons.css), [components/button.css](../../packages/core/css/components/button.css), [components/copy-button.css](../../packages/core/css/components/copy-button.css), [behavior](../../packages/core/behaviors/copy.js).
 
 ## Props
 
@@ -48,6 +58,8 @@ Source files: [react](../../packages/react/src/CopyButton.jsx), [vue](../../pack
 | texts | `{ label, copied, failed }` |  | Overrides the English defaults (COPY_TEXTS). |
 | variant | `string` | `"secondary"` | The button's variant. |
 | size | `"medium" | "small"` | `"medium"` | The button's size. |
+| iconStart | `icon` |  | An icon before the label: the name of an icon (see Icon), or your own element (React element, Vue component or slot, Svelte snippet, Jinja Markup). Decoration: the label stays the name. |
+| iconEnd | `icon` |  | The same after the label. |
 | children / default slot | `content` |  | The button's label, e.g. "Copy link". |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-copy`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
@@ -129,6 +141,13 @@ Feature: CopyButton
     When I focus the button "Copy link"
     And I press Enter
     Then the clipboard holds "https://example.com/v/42"
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the CopyButton with:
+      """
+      {"props": {"value": "https://example.com/v/42", "iconStart": "copy"}, "text": "Copy link"}
+      """
+    Then the button "Copy link" shows an icon before its label
 ```
 
 ## Relations
@@ -141,7 +160,7 @@ Feature: CopyButton
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`, `--jn-motion-press`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-border`, `--jn-size-mark`, `--jn-size-target-min`, `--jn-size-line`
-- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-1`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`, `--jn-space-3`
 - uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-weight-regular`, `--jn-text-s`
 
 ## Anatomy
@@ -151,12 +170,17 @@ Feature: CopyButton
 | `.jn-copy` | Wrapper with the button and its status. |
 | `.jn-copy__button` | A Button carrying the value in data-value. Its name never changes. |
 | `.jn-copy__status` | role=status beside the button: "Copied" for two seconds, or how to copy by hand. |
+| `.jn-icon-slot` | <span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end). |
 
 ## Tokens
 
 | Token | Value |
 |---|---|
+| `--jn-icon-stroke` | `1.5px` |
+| `--jn-icon-size` | `1.25em` |
+| `--jn-icon-stroke-bold` | `2px` |
 | `--jn-space-2` | `8px` |
+| `--jn-space-1` | `4px` |
 | `--jn-size-target` | `44px` |
 | `--jn-space-3` | `16px` |
 | `--jn-weight-bold` | `700` |
@@ -171,7 +195,6 @@ Feature: CopyButton
 | `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
 | `--jn-size-mark` | `3px` |
 | `--jn-size-target-min` | `24px` |
-| `--jn-space-1` | `4px` |
 | `--jn-text-s` | `0.875rem` |
 | `--jn-opacity-disabled` | `0.45` |
 | `--jn-size-line` | `4px` |

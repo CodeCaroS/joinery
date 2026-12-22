@@ -20,20 +20,20 @@ export function NumberField({ id, label, hint, error, value, min, max, step = 1,
     setSaid(previous => saidText(next, unit, previous));
     onChange?.(next);
   };
-  const button = (direction, text, name) => (
+  const button = (direction, glyph, name) => (
     <button type="button" className="jn-number__step" tabIndex={-1} aria-controls={id} aria-label={stepLabel(name, label)}
-      aria-disabled={atLimit(value, direction, limits) ? "true" : undefined} onClick={() => press(direction)}>{text}</button>
+      aria-disabled={atLimit(value, direction, limits) ? "true" : undefined} onClick={() => press(direction)}><span className={`jn-glyph jn-glyph--${glyph}`} aria-hidden="true" /></button>
   );
   return (
     <div className={cx("jn-field", "jn-number", width !== "full" && `jn-field--${width}`, className)}>
       <label className="jn-field__label" htmlFor={id}>{label}</label>
       <div className="jn-field__group">
-        {button(-1, "−", decreaseLabel)}
+        {button(-1, "minus", decreaseLabel)}
         <input {...rest} type="number" id={id} className="jn-field__control jn-number__input" inputMode={numberInputMode(min)}
           min={min} max={max} step={step} value={value ?? ""} aria-describedby={described} aria-invalid={error ? "true" : undefined}
           onChange={event => onChange?.(readNumber(event.target))} />
         {unit && <span className="jn-field__affix" id={`${id}-unit`}>{unit}</span>}
-        {button(1, "+", increaseLabel)}
+        {button(1, "plus", increaseLabel)}
       </div>
       <span className="jn-sr" role="status">{said}</span>
       {hint && <p className="jn-field__hint" id={`${id}-hint`}>{hint}</p>}

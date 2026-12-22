@@ -17,3 +17,9 @@ Read from start to end with Guidepup's virtual screen reader, in React, Vue, Sve
 1. Right-click or long-press this row.
 1. end of group, Row actions, key shortcuts Shift+F10
 1. end of document
+
+## With icons
+
+1. document
+1. button, Actions, 1 control, not expanded, has popup menu
+1. end of document

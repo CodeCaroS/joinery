@@ -51,7 +51,7 @@ const described = computed(() =>
       />
       <span v-if="suffix" class="jn-field__affix" :id="`${id}-suffix`">{{ suffix }}</span>
       <button v-if="clearLabel" type="button" class="jn-field__clear" :aria-controls="id" :aria-label="fieldActionName(clearLabel, label)"
-        :hidden="!filled || locked" @click="clearInput(input)"><span aria-hidden="true">×</span></button>
+        :hidden="!filled || locked" @click="clearInput(input)"><span class="jn-glyph jn-glyph--clear" aria-hidden="true"></span></button>
     </div>
     <component v-else
       :is="multiline ? 'textarea' : 'input'"

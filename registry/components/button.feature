@@ -79,3 +79,10 @@ Feature: Button
     And I press Enter
     And I press Enter
     Then the form is sent 1 time
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the Button with:
+      """
+      {"props": {"iconStart": "add", "iconEnd": "arrow-right"}, "text": "New project"}
+      """
+    Then the button "New project" shows an icon before its label

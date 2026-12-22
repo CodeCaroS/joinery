@@ -9,6 +9,7 @@
   "whenToUse": "Asking for or showing a judgment on a short scale: a recipe, a product, how helpful a page was.",
   "whenNotToUse": "Exact numbers (show the number), more than ten steps (RangeSlider or NumberField), or a yes or no (two buttons).",
   "css": [
+    "icons.css",
     "components/rating.css"
   ],
   "model": "value",

@@ -15,3 +15,12 @@ Read from start to end with Guidepup's virtual screen reader, in React, Vue, Sve
 1. button, Code, not pressed
 1. end of toolbar, Text style, orientated horizontally
 1. end of document
+
+## With icons
+
+1. document
+1. toolbar, Show, orientated horizontally
+1. button, Starred, pressed
+1. button, Hidden, not pressed
+1. end of toolbar, Show, orientated horizontally
+1. end of document

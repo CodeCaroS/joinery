@@ -28,6 +28,16 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 <button type="button" class="jn-button jn-button--danger jn-hold" data-state="idle" data-duration="1500"><span class="jn-hold__fill" aria-hidden="true"></span><span class="jn-button__label"><span class="jn-hold__ask">Confirm: </span>Delete all</span><span class="jn-sr">Press and hold to confirm, or press twice.</span></button>
 ```
 
+### With icons
+
+```json
+{"props":{"duration":1500,"iconStart":"trash"},"text":"Delete all"}
+```
+
+```html
+<button type="button" class="jn-button jn-button--danger jn-hold" data-state="idle" data-duration="1500"><span class="jn-hold__fill" aria-hidden="true"></span><span class="jn-button__label"><span class="jn-hold__ask">Confirm: </span><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true"><svg class="jn-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M20.5001 6H3.5"></path><path d="M18.8332 8.5L18.3732 15.3991C18.1962 18.054 18.1077 19.3815 17.2427 20.1907C16.3777 21 15.0473 21 12.3865 21H11.6132C8.95235 21 7.62195 21 6.75694 20.1907C5.89194 19.3815 5.80344 18.054 5.62644 15.3991L5.1665 8.5"></path><path d="M9.5 11L10 16"></path><path d="M14.5 11L14 16"></path><path d="M6.5 6C6.55588 6 6.58382 6 6.60915 5.99936C7.43259 5.97849 8.15902 5.45491 8.43922 4.68032C8.44784 4.65649 8.45667 4.62999 8.47434 4.57697L8.57143 4.28571L8.57143 4.2857C8.65431 4.03708 8.69575 3.91275 8.75071 3.8072C8.97001 3.38607 9.37574 3.09364 9.84461 3.01877C9.96213 3 10.0932 3 10.3553 3H13.6447C13.9068 3 14.0379 3 14.1554 3.01877C14.6243 3.09364 15.03 3.38607 15.2493 3.8072C15.3043 3.91276 15.3457 4.03708 15.4286 4.28571L15.5257 4.57697L15.5258 4.57733C15.5433 4.63004 15.5522 4.65656 15.5608 4.68032C15.841 5.45491 16.5674 5.97849 17.3909 5.99936C17.4162 6 17.4441 6 17.5 6"></path></svg></span>Delete all</span><span class="jn-sr">Press and hold to confirm, or press twice.</span></button>
+```
+
 ## Import
 
 | Framework | Import |
@@ -36,9 +46,9 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 | Vue | `import { HoldButton } from "@codecaros/joinery-vue"` |
 | Svelte | `import { HoldButton } from "@codecaros/joinery-svelte"` |
 | Jinja (Python) | `{% from "joinery/hold-button.jinja" import HoldButton %}`, behavior from `behaviors/auto.js` |
-| CSS | `@codecaros/joinery-core/css/components/button.css`, `@codecaros/joinery-core/css/components/hold-button.css` (or all of `@codecaros/joinery-core/joinery.css`) |
+| CSS | `@codecaros/joinery-core/css/icons.css`, `@codecaros/joinery-core/css/components/button.css`, `@codecaros/joinery-core/css/components/hold-button.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
-Source files: [react](../../packages/react/src/HoldButton.jsx), [vue](../../packages/vue/src/HoldButton.vue), [svelte](../../packages/svelte/src/HoldButton.svelte), [components/button.css](../../packages/core/css/components/button.css), [components/hold-button.css](../../packages/core/css/components/hold-button.css), [behavior](../../packages/core/behaviors/hold.js).
+Source files: [react](../../packages/react/src/HoldButton.jsx), [vue](../../packages/vue/src/HoldButton.vue), [svelte](../../packages/svelte/src/HoldButton.svelte), [icons.css](../../packages/core/css/icons.css), [components/button.css](../../packages/core/css/components/button.css), [components/hold-button.css](../../packages/core/css/components/hold-button.css), [behavior](../../packages/core/behaviors/hold.js).
 
 ## Props
 
@@ -48,6 +58,8 @@ Source files: [react](../../packages/react/src/HoldButton.jsx), [vue](../../pack
 | hint | `string` | `"Press and hold to confirm, or press twice."` | Instruction read by screen readers. |
 | confirmLabel | `string` | `"Confirm:"` | Comes before the action after a press that was not held: "Confirm: Delete all". |
 | confirmedLabel | `string` | `"Confirmed:"` | Said to screen readers before the action once it is confirmed: "Confirmed: Delete all". |
+| iconStart | `icon` |  | An icon before the label: the name of an icon (see Icon), or your own element (React element, Vue component or slot, Svelte snippet, Jinja Markup). Decoration: the label stays the name. |
+| iconEnd | `icon` |  | The same after the label. |
 | children / default slot | `content` |  | The action, e.g. "Delete all". |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-hold`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
@@ -200,6 +212,13 @@ Feature: HoldButton
     When I wait 600 ms
     And I click the button "Confirm: Delete all Press and hold to confirm, or press twice."
     Then "Confirmed: Delete all" is announced
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the HoldButton with:
+      """
+      {"props": {"duration": 300, "iconStart": "trash"}, "text": "Delete all"}
+      """
+    Then the button "Delete all Press and hold to confirm, or press twice." shows an icon before its label
 ```
 
 ## Relations
@@ -218,7 +237,7 @@ Feature: HoldButton
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`, `--jn-motion-press`, `--jn-motion-hold`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-border`, `--jn-size-mark`, `--jn-size-target-min`, `--jn-size-line`
-- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-1`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`, `--jn-space-3`
 - uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-weight-regular`, `--jn-text-s`
 
 ## Anatomy
@@ -230,12 +249,17 @@ Feature: HoldButton
 | `.jn-button__label` | The action. |
 | `.jn-hold__ask` | "Confirm:" before the action, shown and read only while it asks. |
 | `.jn-sr` | Hidden instruction: press and hold, or press twice. |
+| `.jn-icon-slot` | <span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end). |
 
 ## Tokens
 
 | Token | Value |
 |---|---|
+| `--jn-icon-stroke` | `1.5px` |
+| `--jn-icon-size` | `1.25em` |
+| `--jn-icon-stroke-bold` | `2px` |
 | `--jn-space-2` | `8px` |
+| `--jn-space-1` | `4px` |
 | `--jn-size-target` | `44px` |
 | `--jn-space-3` | `16px` |
 | `--jn-weight-bold` | `700` |
@@ -250,7 +274,6 @@ Feature: HoldButton
 | `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
 | `--jn-size-mark` | `3px` |
 | `--jn-size-target-min` | `24px` |
-| `--jn-space-1` | `4px` |
 | `--jn-text-s` | `0.875rem` |
 | `--jn-opacity-disabled` | `0.45` |
 | `--jn-size-line` | `4px` |

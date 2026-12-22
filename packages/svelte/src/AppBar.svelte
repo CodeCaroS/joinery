@@ -4,6 +4,7 @@
   // skipTo: id of the main content, null for no skip link. Put it first in <body>.
   import { safeHref } from "@codecaros/joinery-core/behaviors/url.js";
   import SkipLink from "./SkipLink.svelte";
+  import IconText from "./IconText.svelte";
   let { title, home = "/", logo, items = [], navLabel = "Main", skipTo = "main", skipLabel = "Skip to content",
         class: className, children, ...rest } = $props();
 </script>
@@ -17,7 +18,7 @@
   {#if items.length}
     <nav class="jn-appbar__nav" aria-label={navLabel}>
       <ul class="jn-appbar__list">
-        {#each items as item (item.href)}<li><a class="jn-appbar__item" href={safeHref(item.href)} aria-current={item.current ? "page" : undefined}>{item.label}</a></li>{/each}
+        {#each items as item (item.href)}<li><a class="jn-appbar__item" href={safeHref(item.href)} aria-current={item.current ? "page" : undefined}><IconText icons={item}>{item.label}</IconText></a></li>{/each}
       </ul>
     </nav>
   {/if}

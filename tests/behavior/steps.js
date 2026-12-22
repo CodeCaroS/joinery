@@ -10,7 +10,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 // CSS alternative text (content: "✓" / ""), which browsers and axe leave out of the name; it reads it
 // as the text ✓" / ", so that prefix is allowed and nothing else.
 const escapeRe = text => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-const wholeName = name => new RegExp(`^(?:\\S+" / " )?${escapeRe(name)}$`);
+const wholeName = name => new RegExp(`^(?:\\S*" / " )?${escapeRe(name)}$`);
 const byRole = (w, role, name) => page.elementLocator(w.mounted.target).getByRole(role, { name: wholeName(name) });
 const el = (w, role, name) => byRole(w, role, name).element();
 const pointer = (target, type) => target.dispatchEvent(new PointerEvent(type, { bubbles: type !== "pointerleave", pointerId: 1, isPrimary: true }));
@@ -228,6 +228,22 @@ export const steps = [
   [/^"(\w+)" is reported (\d+) times?$/, async (w, type, n) => {
     // Polled: a dialog's close event comes a task after close().
     await expect.poll(() => reported(w, type).length).toBe(Number(n));
+  }],
+  // Found by its exact name, so the icon adds nothing to it.
+  [/^the (\w+) "(.+)" shows an icon (before|after|above) its label$/, async (w, role, name, side) => {
+    const control = role === "summary" ? summary(w, name) : el(w, role, name);
+    const slot = control.querySelector({ before: ".jn-icon-slot--start", after: ".jn-icon-slot--end", above: ".jn-rail__icon, .jn-bar__icon" }[side]);
+    expect(slot.getAttribute("aria-hidden")).toBe("true");
+    const icon = slot.querySelector("svg.jn-icon").getBoundingClientRect();
+    expect(icon.width).toBeGreaterThan(12);
+    const text = document.createRange();
+    const walker = document.createTreeWalker(control, NodeFilter.SHOW_TEXT);
+    let node; while ((node = walker.nextNode()) && (!name.startsWith(node.data.trim()) || !node.data.trim()));
+    text.selectNodeContents(node);
+    const box = text.getBoundingClientRect();
+    const gap = { before: box.left - icon.right, after: icon.left - box.right, above: box.top - icon.bottom }[side];
+    expect(gap).toBeGreaterThanOrEqual(2);
+    expect(gap).toBeLessThanOrEqual(12);
   }],
   [/^"(\w+)" is not reported$/, async (w, type) => { expect(reported(w, type)).toHaveLength(0); }],
   [/^"(\w+)" is reported with (true|false|\d+)$/, async (w, type, json) => { expect(reported(w, type).at(-1)?.value).toBe(JSON.parse(json)); }],

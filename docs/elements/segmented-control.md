@@ -28,6 +28,16 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 <div class="jn-segmented" role="group" aria-label="Theme"><button type="button" class="jn-segmented__option" data-value="plain" aria-pressed="true">plain</button><button type="button" class="jn-segmented__option" data-value="blue" aria-pressed="false">blue</button></div>
 ```
 
+### With icons
+
+```json
+{"props":{"label":"View","value":"list","options":[{"value":"list","label":"List","iconStart":"menu"},{"value":"calendar","label":"Calendar","iconStart":"calendar"},{"value":"starred","label":"Starred","iconStart":"star"}]}}
+```
+
+```html
+<div class="jn-segmented" role="group" aria-label="View"><button type="button" class="jn-segmented__option" data-value="list" aria-pressed="true"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true"><svg class="jn-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M20 7L4 7"></path><path d="M20 12L4 12"></path><path d="M20 17L4 17"></path></svg></span>List</button><button type="button" class="jn-segmented__option" data-value="calendar" aria-pressed="false"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true"><svg class="jn-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M10 21.75H14C17.7712 21.75 19.6569 21.75 20.8284 20.5784C22 19.4069 22 17.5212 22 13.75V11.75C22 7.97876 22 6.09315 20.8284 4.92157C19.6569 3.75 17.7712 3.75 14 3.75H10C6.22876 3.75 4.34315 3.75 3.17157 4.92157C2 6.09315 2 7.97876 2 11.75V13.75C2 17.5212 2 19.4069 3.17157 20.5784C4.34315 21.75 6.22876 21.75 10 21.75Z"></path><path d="M2.03516 8.75H21.965"></path><path d="M17 12.75H17.0001"></path><path d="M12 12.75H12.0001"></path><path d="M7 12.75H7.0001"></path><path d="M17 16.7734H17.0001"></path><path d="M12 16.7734H12.0001"></path><path d="M7 16.7734H7.0001"></path><path d="M7 3.78496V2.25"></path><path d="M17 3.78496V2.25"></path></svg></span>Calendar</button><button type="button" class="jn-segmented__option" data-value="starred" aria-pressed="false"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true"><svg class="jn-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M6.67589 7.62805L6.03954 7.77203C3.57986 8.32856 2.35002 8.60682 2.05742 9.54773C1.76482 10.4886 2.60325 11.4691 4.2801 13.4299L4.71392 13.9372C5.19043 14.4944 5.42868 14.773 5.53586 15.1177C5.64305 15.4624 5.60703 15.8341 5.53498 16.5776L5.4694 17.2544C5.21588 19.8706 5.08912 21.1787 5.85515 21.7602C6.62118 22.3417 7.77268 21.8115 10.0757 20.7512L10.6715 20.4768C11.3259 20.1755 11.6531 20.0248 12 20.0248C12.3469 20.0248 12.6741 20.1755 13.3285 20.4768L13.9243 20.7512C16.2273 21.8115 17.3788 22.3417 18.1449 21.7602C18.9109 21.1787 18.7841 19.8706 18.5306 17.2544L18.465 16.5776C18.393 15.8341 18.357 15.4624 18.4641 15.1177C18.5713 14.773 18.8096 14.4944 19.2861 13.9372L19.7199 13.4299C21.3968 11.4691 22.2352 10.4886 21.9426 9.54773C21.65 8.60682 20.4201 8.32856 17.9605 7.77203L17.3241 7.62805C16.6251 7.4699 16.2757 7.39083 15.9951 7.17781C15.7144 6.96479 15.5345 6.64193 15.1745 5.99623L14.8468 5.40837C13.5802 3.13612 12.9469 2 12 2C11.0531 2 10.4198 3.13613 9.15316 5.40838L8.82547 5.99623C8.46553 6.64194 8.28555 6.96479 8.00494 7.17781C7.72433 7.39083 7.37485 7.4699 6.67589 7.62805Z"></path></svg></span>Starred</button></div>
+```
+
 ## Import
 
 | Framework | Import |
@@ -36,16 +46,16 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 | Vue | `import { SegmentedControl } from "@codecaros/joinery-vue"` |
 | Svelte | `import { SegmentedControl } from "@codecaros/joinery-svelte"` |
 | Jinja (Python) | `{% from "joinery/segmented-control.jinja" import SegmentedControl %}`, behavior from `behaviors/auto.js` |
-| CSS | `@codecaros/joinery-core/css/components/segmented-control.css` (or all of `@codecaros/joinery-core/joinery.css`) |
+| CSS | `@codecaros/joinery-core/css/icons.css`, `@codecaros/joinery-core/css/components/segmented-control.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
-Source files: [react](../../packages/react/src/SegmentedControl.jsx), [vue](../../packages/vue/src/SegmentedControl.vue), [svelte](../../packages/svelte/src/SegmentedControl.svelte), [components/segmented-control.css](../../packages/core/css/components/segmented-control.css).
+Source files: [react](../../packages/react/src/SegmentedControl.jsx), [vue](../../packages/vue/src/SegmentedControl.vue), [svelte](../../packages/svelte/src/SegmentedControl.svelte), [icons.css](../../packages/core/css/icons.css), [components/segmented-control.css](../../packages/core/css/components/segmented-control.css).
 
 ## Props
 
 | Name | Type | Default | Description |
 |---|---|---|---|
 | label | `string` |  | Names the group for screen readers, e.g. "Theme". |
-| options | `{ value, label }[]` |  | The choices. |
+| options | `{ value, label, iconStart?, iconEnd? }[]` |  | The choices. iconStart and iconEnd are icons before and after the label: a name, or your own element. |
 | value | `string | number` |  | The pressed option. React: value + onChange, Vue: v-model, Svelte: bind:value. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-segmented`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
@@ -125,6 +135,13 @@ Feature: SegmentedControl
     Then the button "blue" is focused
     When I press Space
     Then "change" is reported with "blue"
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the SegmentedControl with:
+      """
+      {"props": {"label": "View", "value": "list", "options": [{"value": "list", "label": "List", "iconStart": "menu"}, {"value": "calendar", "label": "Calendar", "iconStart": "calendar"}, {"value": "starred", "label": "Starred", "iconStart": "star"}]}}
+      """
+    Then the button "Calendar" shows an icon before its label
 ```
 
 ## Relations
@@ -144,7 +161,7 @@ Feature: SegmentedControl
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-press`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target-min`, `--jn-size-target`
-- uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-3`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`, `--jn-space-3`
 - uses foundation [Typography](typography.md) via `--jn-text-s`
 
 ## Anatomy
@@ -153,15 +170,20 @@ Feature: SegmentedControl
 |---|---|
 | `.jn-segmented` | role=group with an aria-label naming the choice. |
 | `.jn-segmented__option` | A toggle button with aria-pressed. |
+| `.jn-icon-slot` | <span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end). |
 
 ## Tokens
 
 | Token | Value |
 |---|---|
+| `--jn-icon-stroke` | `1.5px` |
+| `--jn-icon-size` | `1.25em` |
+| `--jn-icon-stroke-bold` | `2px` |
+| `--jn-space-2` | `8px` |
+| `--jn-space-1` | `4px` |
 | `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2c3650, pencil #e1e2e5 / #33363c |
 | `--jn-radius-m` | `6px` |
 | `--jn-size-target-min` | `24px` |
-| `--jn-space-1` | `4px` |
 | `--jn-space-3` | `16px` |
 | `--jn-text-s` | `0.875rem` |
 | `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #0b1222, pencil #ffffff / #141518 |

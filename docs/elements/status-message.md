@@ -25,7 +25,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<p class="jn-message jn-message--ok" role="status"><span class="jn-message__icon" aria-hidden="true">✓</span><span class="jn-message__text">Saved 3 videos</span></p>
+<p class="jn-message jn-message--ok" role="status"><span class="jn-message__icon jn-glyph jn-glyph--check" aria-hidden="true"></span><span class="jn-message__text">Saved 3 videos</span></p>
 ```
 
 ### Error
@@ -35,7 +35,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<p class="jn-message jn-message--error" role="alert"><span class="jn-message__icon" aria-hidden="true">!</span><span class="jn-message__text">Could not reach the server. Try again in a minute.</span></p>
+<p class="jn-message jn-message--error" role="alert"><span class="jn-message__icon jn-glyph jn-glyph--alert" aria-hidden="true"></span><span class="jn-message__text">Could not reach the server. Try again in a minute.</span></p>
 ```
 
 ### Empty, waiting
@@ -56,9 +56,9 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 | Vue | `import { StatusMessage } from "@codecaros/joinery-vue"` |
 | Svelte | `import { StatusMessage } from "@codecaros/joinery-svelte"` |
 | Jinja (Python) | `{% from "joinery/status-message.jinja" import StatusMessage %}`, behavior from `behaviors/auto.js` |
-| CSS | `@codecaros/joinery-core/css/components/status-message.css` (or all of `@codecaros/joinery-core/joinery.css`) |
+| CSS | `@codecaros/joinery-core/css/icons.css`, `@codecaros/joinery-core/css/components/status-message.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
-Source files: [react](../../packages/react/src/StatusMessage.jsx), [vue](../../packages/vue/src/StatusMessage.vue), [svelte](../../packages/svelte/src/StatusMessage.svelte), [components/status-message.css](../../packages/core/css/components/status-message.css).
+Source files: [react](../../packages/react/src/StatusMessage.jsx), [vue](../../packages/vue/src/StatusMessage.vue), [svelte](../../packages/svelte/src/StatusMessage.svelte), [icons.css](../../packages/core/css/icons.css), [components/status-message.css](../../packages/core/css/components/status-message.css).
 
 ## Props
 
@@ -105,7 +105,7 @@ Feature: StatusMessage
       """
       { "props": { "tone": "ok" }, "text": "Saved 3 videos" }
       """
-    Then the status reads "✓Saved 3 videos"
+    Then the status reads "Saved 3 videos"
     And the symbol is hidden from screen readers
 
   Scenario: An error is an alert
@@ -113,7 +113,7 @@ Feature: StatusMessage
       """
       { "props": { "tone": "error" }, "text": "Could not reach the server" }
       """
-    Then the alert reads "!Could not reach the server"
+    Then the alert reads "Could not reach the server"
 
   Scenario: Waiting for a message, it is in place and silent
     Given the StatusMessage with:
@@ -133,7 +133,7 @@ Feature: StatusMessage
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-ok`, `--jn-color-error`
 - uses foundation [Radius](radius.md) via `--jn-radius-s`
-- uses foundation [Space](space.md) via `--jn-space-2`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`
 - uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-heavy`, `--jn-weight-bold`
 
 ## Anatomy
@@ -148,7 +148,11 @@ Feature: StatusMessage
 
 | Token | Value |
 |---|---|
+| `--jn-icon-stroke` | `1.5px` |
+| `--jn-icon-size` | `1.25em` |
+| `--jn-icon-stroke-bold` | `2px` |
 | `--jn-space-2` | `8px` |
+| `--jn-space-1` | `4px` |
 | `--jn-text-s` | `0.875rem` |
 | `--jn-weight-heavy` | `800` |
 | `--jn-radius-s` | `3px` |
