@@ -139,7 +139,9 @@ html:has(.site-tiles) { scroll-padding-block-end: 0; }
 /* One frame around picture and name, so it is clear which belong together. */
 .site-tiles > li { position: relative; overflow: clip; border: 1px solid var(--jn-color-quiet); border-radius: var(--jn-radius-m); }
 @media (hover: hover) { .site-tiles > li:hover { border-color: var(--jn-color-ink); } }
-.site-tiles > li:focus-within { overflow: visible; }
+/* The focus ring goes around the whole tile, which is the link's target. */
+.site-tiles > li:has(> a:focus-visible) { outline: var(--jn-focus-width) solid var(--jn-color-ink); outline-offset: var(--jn-focus-offset); }
+.jn-root .site-tiles > li > a:focus-visible { outline-style: none; }
 .site-tiles > li > a, .site-list a { font-weight: var(--jn-weight-heavy); }
 .site-tiles > li > a { display: block; padding: var(--jn-space-2); overflow-wrap: anywhere; }
 /* The whole tile is the link's target. */
