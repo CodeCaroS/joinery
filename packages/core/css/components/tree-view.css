@@ -8,7 +8,7 @@
 /* The item itself takes focus, but its ring is drawn on its own row (below), not around its open children. */
 .jn-tree__item:focus-visible { outline: var(--jn-focus-width) solid transparent; }
 .jn-tree__label {
-  position: relative; display: flex; align-items: center; gap: var(--jn-space-2); min-block-size: var(--jn-size-target);
+  position: relative; display: flex; align-items: center; gap: max(var(--jn-space-2), .5em); min-block-size: var(--jn-size-target);
   padding-inline: var(--jn-space-2); border-inline-start: var(--jn-size-mark) solid transparent; border-radius: var(--jn-radius-m); cursor: pointer; overflow-wrap: anywhere;
   -webkit-tap-highlight-color: transparent; touch-action: manipulation;
 }

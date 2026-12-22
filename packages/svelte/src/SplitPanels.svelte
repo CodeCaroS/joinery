@@ -20,6 +20,6 @@
   <div class="jn-split__pane" id="{id}-start">{#if typeof start === "function"}{@render start()}{:else}{start ?? ""}{/if}</div>
   <!-- svelte-ignore a11y_no_noninteractive_tabindex (a window splitter is a focusable separator, WAI-ARIA APG) -->
   <div class="jn-split__separator" role="separator" tabindex="0" aria-label={label} aria-orientation="vertical"
-    aria-controls="{id}-start" aria-valuenow={value} aria-valuetext="{value}%" aria-valuemin={min} aria-valuemax={max}></div>
+    aria-controls="{id}-start" aria-valuenow={value} aria-valuetext="{value}%" aria-valuemin={min} aria-valuemax={max}><span class="jn-split__step" data-step="-1" aria-hidden="true"></span><span class="jn-split__step" data-step="1" aria-hidden="true"></span></div>
   <div class="jn-split__pane" id="{id}-end">{#if typeof end === "function"}{@render end()}{:else}{end ?? ""}{/if}</div>
 </div>

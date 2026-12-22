@@ -298,6 +298,10 @@ Feature: Calendar
 | `--jn-size-dot` | `8px` |
 | `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #131b2e, pencil #f5f5f6 / #1c1d21 |
 
+Component variables (set by the component, not tokens):
+
+- `--jn-calendar-inset`: Room between a day's circle and the edge of its cell: 4px in a 44px cell, 1px in a compact one.
+
 ## Sources
 
 - <a id="source-apg-datepicker"></a>**apg-datepicker** (docs): [WAI-ARIA Authoring Practices: Date Picker Dialog example](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/)

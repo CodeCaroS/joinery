@@ -1,0 +1,45 @@
+{
+  "id": "density",
+  "kind": "foundation",
+  "name": "Density",
+  "summary": "One attribute, data-density=\"compact\", makes everything inside it smaller: less space in and between components, lower controls with a mouse, the same text.",
+  "tokenGroups": [],
+  "rules": [
+    {
+      "text": "data-density=\"compact\" works on <html>, on any container and on a single component in every integration, since components pass extra attributes on. On a form field it lands on the control, and the field around it follows. data-density=\"default\" switches back inside a compact area.",
+      "sources": []
+    },
+    {
+      "text": "The normal density is the default; compact is a choice for lists, tables and long forms that people work in all day. Offer it as a setting when an app has such screens.",
+      "sources": [
+        "material-density-web"
+      ]
+    },
+    {
+      "text": "Compact changes space and heights, never the text size: the scale becomes 4, 6, 12, 16, 24, 32 px and buttons, fields, options and tabs are 32 px high instead of 44, so controls in a row stay level.",
+      "sources": [
+        "material-density"
+      ]
+    },
+    {
+      "text": "With a mouse no target goes below 24 by 24 px in compact either.",
+      "sources": [
+        "wcag-target-aa"
+      ]
+    },
+    {
+      "text": "On touch screens (pointer: coarse) targets keep 44 px; only the space gets smaller.",
+      "sources": [
+        "wcag-target-aaa"
+      ]
+    },
+    {
+      "text": "A component needs no CSS of its own for it: it takes its space and heights from --jn-space-*, --jn-size-target and --jn-size-control-pad. tests/behavior/density.test.js shows every example in compact: none grows (except pictures in a grid, which take the room the gaps give up), none is wider than a phone, targets hold.",
+      "sources": []
+    },
+    {
+      "text": "density=\"compact\" on Table and TreeView goes one step further than data-density, for those two only: tighter cells, and tree rows of 24 px with small text. Both can be combined.",
+      "sources": []
+    }
+  ]
+}

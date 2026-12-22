@@ -159,7 +159,7 @@ Feature: ChatComposer
 - uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-paper`, `--jn-color-ink`, `--jn-color-soft`, `--jn-color-error`
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`, `--jn-motion-press`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-border`, `--jn-size-mark`, `--jn-size-target-min`, `--jn-size-line`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-control-pad`, `--jn-size-border`, `--jn-size-mark`, `--jn-size-target-min`, `--jn-size-line`
 - uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`, `--jn-space-3`
 - uses foundation [Typography](typography.md) via `--jn-text-m`, `--jn-leading-body`, `--jn-weight-bold`, `--jn-weight-regular`, `--jn-text-s`
 
@@ -188,6 +188,7 @@ Feature: ChatComposer
 | `--jn-size-target` | `44px` |
 | `--jn-text-m` | `1rem` |
 | `--jn-leading-body` | `1.55` |
+| `--jn-size-control-pad` | `8px` |
 | `--jn-size-border` | `2px` |
 | `--jn-space-3` | `16px` |
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |

@@ -24,7 +24,7 @@ onBeforeUnmount(() => split?.destroy());
   <div ref="root" class="jn-split" :data-step="step">
     <div class="jn-split__pane" :id="`${id}-start`"><slot name="start">{{ start }}</slot></div>
     <div class="jn-split__separator" role="separator" tabindex="0" :aria-label="label" aria-orientation="vertical"
-      :aria-controls="`${id}-start`" :aria-valuenow="value" :aria-valuetext="`${value}%`" :aria-valuemin="min" :aria-valuemax="max"></div>
+      :aria-controls="`${id}-start`" :aria-valuenow="value" :aria-valuetext="`${value}%`" :aria-valuemin="min" :aria-valuemax="max"><span class="jn-split__step" data-step="-1" aria-hidden="true"></span><span class="jn-split__step" data-step="1" aria-hidden="true"></span></div>
     <div class="jn-split__pane" :id="`${id}-end`"><slot name="end">{{ end }}</slot></div>
   </div>
 </template>

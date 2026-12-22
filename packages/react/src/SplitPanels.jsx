@@ -24,7 +24,7 @@ export function SplitPanels({ id, label, start, end, value = 50, min = 20, max =
     <div {...rest} ref={ref} className={cx("jn-split", className)} data-step={step}>
       <div className="jn-split__pane" id={`${id}-start`}>{start}</div>
       <div className="jn-split__separator" role="separator" tabIndex={0} aria-label={label} aria-orientation="vertical"
-        aria-controls={`${id}-start`} aria-valuenow={value} aria-valuetext={`${value}%`} aria-valuemin={min} aria-valuemax={max}></div>
+        aria-controls={`${id}-start`} aria-valuenow={value} aria-valuetext={`${value}%`} aria-valuemin={min} aria-valuemax={max}><span className="jn-split__step" data-step="-1" aria-hidden="true"></span><span className="jn-split__step" data-step="1" aria-hidden="true"></span></div>
       <div className="jn-split__pane" id={`${id}-end`}>{end}</div>
     </div>
   );

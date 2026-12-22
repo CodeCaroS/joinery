@@ -12,11 +12,11 @@ A six-step spacing scale. Distances inside a group are smaller than distances be
 
 | # | Check | Status | Why | Checked |
 |---|---|---|---|---|
-| 1 | Spacing outside the scale | never | gap, margin, padding, inset, top, bottom, scroll-margin, scroll-padding, border-spacing and --jn-gap take --jn-space-* tokens (or calc() of them), 0 or auto. Raw lengths of 1 or 2px are allowed as optical nudges and border compensation; a comment says why (Review). A multiplier inside calc() is not caught. Allowed in: `components/mark.css` (the marker hugs the glyphs, so its padding is in em of the marked text); `components/disclosure.css` (the label starts after the chevron, which is .5em wide); `components/command-menu.css` (the palette sits 12svh from the top of the screen, a share of the viewport, not a distance between elements). | yes, in CSS |
+| 1 | Spacing outside the scale | never | gap, margin, padding, inset, top, bottom, scroll-margin, scroll-padding, border-spacing and --jn-gap take --jn-space-* tokens (or calc() of them), 0 or auto. Raw lengths of 1 or 2px are allowed as optical nudges and border compensation; a comment says why (Review). A multiplier inside calc() is not caught. Allowed in: `components/mark.css` (the marker hugs the glyphs, so its padding is in em of the marked text); `components/disclosure.css` (the label starts after the chevron, which is .5em wide); `components/command-menu.css` (the palette sits 12svh from the top of the screen, a share of the viewport, not a distance between elements); `components/tree-view.css` (the tip of the turned chevron takes part of the gap, so it is at least half an em). | yes, in CSS |
 
 ## Rules
 
-- Only values from the scale: 4, 8, 16, 24, 32, 48 px. ([lead-spacing](#source-lead-spacing))
+- Only values from the scale: 4, 8, 16, 24, 32, 48 px. Compact areas set the same six steps to smaller values (see Density). ([lead-spacing](#source-lead-spacing))
 - Inside a group use a smaller step than between groups; about three steps per screen are enough. ([lead-spacing](#source-lead-spacing))
 - Line elements up on as few edges as possible; three alignment lines in a sidebar read calmer than six. ([lead-alignment](#source-lead-alignment))
 

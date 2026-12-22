@@ -9,6 +9,10 @@
     if (v.scheme === "light" || v.scheme === "dark") root.dataset.scheme = v.scheme; else delete root.dataset.scheme;
     if (typeof v.theme === "string" && NAME.test(v.theme) && v.theme !== "plain") root.dataset.theme = v.theme; else delete root.dataset.theme;
   };
+  // Compact or not is a choice of its own; the previews follow it too, also in the theme comparison.
+  var dense = function (v) { if (v === "compact") root.dataset.density = v; else delete root.dataset.density; };
+  try { dense(localStorage.getItem("joinery-docs-density")); } catch (e) { /* storage blocked */ }
+  addEventListener("storage", function (event) { if (event.key === "joinery-docs-density") dense(event.newValue); });
   var query = new URLSearchParams(location.search);
   if (query.has("theme") || query.has("scheme")) {
     root.dataset.fixedLook = "";

@@ -149,7 +149,7 @@ Feature: ToggleSwitch
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`
 - uses foundation [Radius](radius.md) via `--jn-radius-round`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target-min`, `--jn-size-target`
-- uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-3`, `--jn-space-6`
+- uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-3`
 
 ## Anatomy
 
@@ -168,7 +168,6 @@ Feature: ToggleSwitch
 | `--jn-space-1` | `4px` |
 | `--jn-space-3` | `16px` |
 | `--jn-size-target` | `44px` |
-| `--jn-space-6` | `48px` |
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
 | `--jn-radius-round` | `999px` |
 | `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #0b1222, pencil #ffffff / #141518 |

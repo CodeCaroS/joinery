@@ -1199,6 +1199,11 @@
     "title": "Nielsen Norman Group: Mobile Tables: Comparisons and Other Data Tables (keep columns comparable; for row-by-row reading, stack each row)",
     "url": "https://www.nngroup.com/articles/mobile-tables/"
   },
+  "material-density-web": {
+    "kind": "docs",
+    "title": "Material Components Web: Density (low density by default, high density as an option for lists, tables and long forms; steps of 4px)",
+    "url": "https://cdn.jsdelivr.net/npm/@material/density@14.0.0/README.md"
+  },
   "material-density": {
     "kind": "docs",
     "title": "Material Design 2: Applying density (density changes the space in components, never the text size)",

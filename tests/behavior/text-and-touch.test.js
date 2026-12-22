@@ -3,6 +3,7 @@
 import { afterEach, beforeAll, describe, expect, test } from "vitest";
 import { page } from "vitest/browser";
 import "@codecaros/joinery-core/joinery.css";
+import { asTouch } from "./as-touch.js";
 import { placeRange } from "@codecaros/joinery-core/behaviors/range.js";
 
 const components = Object.values(import.meta.glob("../../registry/components/*.json", { import: "default", eager: true }));
@@ -13,21 +14,6 @@ const $ = sel => document.querySelector(sel);
 const height = sel => $(sel).getBoundingClientRect().height;
 beforeAll(() => document.body.classList.add("jn-root"));
 afterEach(async () => { root.style.removeProperty("font-size"); show(""); await page.viewport(414, 896); });
-
-// Turns every (pointer: coarse) block on, as a touch screen would, and returns how to switch it off again.
-function asTouch() {
-  const found = [];
-  const walk = list => {
-    for (const rule of list) {
-      if (rule.styleSheet) walk(rule.styleSheet.cssRules);
-      if (rule.media?.mediaText.startsWith("(pointer: coarse)")) found.push([rule, rule.media.mediaText]);
-      if (rule.cssRules) walk(rule.cssRules);
-    }
-  };
-  for (const sheet of document.styleSheets) walk(sheet.cssRules);
-  for (const [rule, media] of found) rule.media.mediaText = media.replace("(pointer: coarse)", "all");
-  return () => { for (const [rule, media] of found) rule.media.mediaText = media; };
-}
 
 describe("Text at 200 % on a phone", () => {
   test("every example fits 390 px", async () => {
@@ -110,6 +96,10 @@ describe("On touch", () => {
     try {
       show(html("SplitPanels"));
       expect($(".jn-split__separator").getBoundingClientRect().width).toBeGreaterThanOrEqual(43.9);
+      for (const arrow of document.querySelectorAll(".jn-split__step")) {
+        const r = arrow.getBoundingClientRect();
+        expect([r.width, r.height]).toEqual([44, 44]);
+      }
       show(withTarget("ActiveFilters", ".jn-chip__remove"));
       expect($(".jn-chip__remove").getBoundingClientRect().width).toBeGreaterThanOrEqual(43.9);
     } finally { off(); }

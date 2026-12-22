@@ -25,20 +25,21 @@
   -webkit-tap-highlight-color: transparent; touch-action: manipulation;
   /* Every surface (chosen, hover, pressed) is drawn inside the same inset as today's ring, so two circles side
      by side keep a gap; the target stays the whole cell. */
-  box-sizing: border-box; padding: var(--jn-space-1); background-clip: content-box;
+  --jn-calendar-inset: calc((var(--jn-size-target) - 28px) / 4); /* 4px in a 44px cell, 1px in a compact 32px one */
+  box-sizing: border-box; padding: var(--jn-calendar-inset); background-clip: content-box;
 }
 /* The focus ring hugs the drawn circle, not the cell, so it keeps clear of the circle next door. */
-.jn-calendar__day:focus-visible { outline-offset: calc(var(--jn-focus-offset) - var(--jn-space-1)); }
+.jn-calendar__day:focus-visible { outline-offset: calc(var(--jn-focus-offset) - var(--jn-calendar-inset)); }
 /* Today: a ring of its own (an even border on a circle, not an outline, which Safari draws unevenly on round
    boxes), inset from the cell so it keeps a gap to a chosen day beside it. */
 .jn-calendar__day[aria-current="date"]::before {
-  content: ""; position: absolute; inset: var(--jn-space-1); border: var(--jn-size-border) solid currentColor;
+  content: ""; position: absolute; inset: var(--jn-calendar-inset); border: var(--jn-size-border) solid currentColor;
   border-radius: var(--jn-radius-round); pointer-events: none;
 }
 .jn-calendar__day[aria-current="date"]:focus-visible::before { content: none; }
 .jn-calendar__slot[aria-selected="true"] > .jn-calendar__day { color: var(--jn-color-on-accent); background-color: var(--jn-color-accent); font-weight: var(--jn-weight-bold); }
 .jn-calendar__day[data-marked]::after {
-  content: ""; position: absolute; inset-block-end: calc(var(--jn-space-1) * 2); inset-inline-start: 50%; inline-size: calc(var(--jn-size-dot) * 0.75); block-size: calc(var(--jn-size-dot) * 0.75);
+  content: ""; position: absolute; inset-block-end: calc(var(--jn-calendar-inset) * 2); inset-inline-start: 50%; inline-size: calc(var(--jn-size-dot) * 0.75); block-size: calc(var(--jn-size-dot) * 0.75);
   border-radius: var(--jn-radius-round); background: currentColor; translate: -50% 0;
 }
 .jn-calendar__day[data-marked]:dir(rtl)::after { translate: 50% 0; }

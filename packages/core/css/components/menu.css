@@ -33,7 +33,7 @@
 
 .jn-menu__item {
   display: flex; align-items: center; justify-content: space-between; gap: var(--jn-space-4);
-  box-sizing: border-box; width: 100%; min-height: var(--jn-size-target); padding: var(--jn-space-2) var(--jn-space-3);
+  box-sizing: border-box; width: 100%; min-height: var(--jn-size-target); padding: var(--jn-size-control-pad) var(--jn-space-3);
   font: inherit; text-align: start; color: inherit; background: none; border: 0; cursor: pointer;
   border-radius: max(0px, calc(var(--jn-radius-m) - var(--jn-space-1))); /* concentric: list radius minus its padding */
 }

@@ -13,7 +13,8 @@ body { margin: 0; }
 .site-nav ul { display: flex; gap: var(--jn-space-3); list-style: none; margin: 0; padding: 0; }
 .site-nav a { display: inline-block; padding-block: var(--jn-space-2); }
 .site-nav a[aria-current="page"] { text-decoration-thickness: 3px; text-decoration-color: var(--jn-color-accent); }
-.site-bar .jn-theme-switch { margin-inline-start: auto; }
+.site-looks { display: flex; flex-wrap: wrap; gap: var(--jn-space-2); }
+@media (width >= 600px) { .site-looks { margin-inline-start: auto; } }
 
 main { max-width: 52rem; margin: 0 auto; padding: var(--jn-space-4) var(--jn-space-3) var(--jn-space-6); }
 main:focus { outline-color: transparent; }

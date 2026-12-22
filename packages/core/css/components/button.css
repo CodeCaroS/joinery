@@ -3,7 +3,7 @@
   position: relative;
   display: inline-flex; align-items: center; justify-content: center; gap: var(--jn-space-2);
   min-height: var(--jn-size-target); min-width: var(--jn-size-target);
-  padding: var(--jn-space-2) var(--jn-space-3);
+  padding: var(--jn-size-control-pad) var(--jn-space-3);
   font: inherit; font-weight: var(--jn-weight-bold);
   border: var(--jn-size-border) solid var(--jn-color-ink); border-radius: var(--jn-radius-m);
   background: var(--jn-color-ink); color: var(--jn-color-paper);

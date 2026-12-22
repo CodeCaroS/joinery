@@ -12,7 +12,7 @@ A list and its details, or source and preview, where people want to choose how m
 
 ## When not to use
 
-Phones and narrow containers (the panes stack anyway), or a fixed layout nobody needs to change (use a grid).
+Phones and narrow containers (the panes stack anyway), or a fixed layout nobody needs to change (use a grid). Not in a box lower than 72px (112px on touch): the line and its two arrows need that much.
 
 ## Examples
 
@@ -25,7 +25,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<div class="jn-split" data-step="5"><div class="jn-split__pane" id="mail-start">Inbox: 3 new messages</div><div class="jn-split__separator" role="separator" tabindex="0" aria-label="Resize the message list" aria-orientation="vertical" aria-controls="mail-start" aria-valuenow="40" aria-valuetext="40%" aria-valuemin="20" aria-valuemax="80"></div><div class="jn-split__pane" id="mail-end">Ana: The photos from the trip are in the shared folder.</div></div>
+<div class="jn-split" data-step="5"><div class="jn-split__pane" id="mail-start">Inbox: 3 new messages</div><div class="jn-split__separator" role="separator" tabindex="0" aria-label="Resize the message list" aria-orientation="vertical" aria-controls="mail-start" aria-valuenow="40" aria-valuetext="40%" aria-valuemin="20" aria-valuemax="80"><span class="jn-split__step" data-step="-1" aria-hidden="true"></span><span class="jn-split__step" data-step="1" aria-hidden="true"></span></div><div class="jn-split__pane" id="mail-end">Ana: The photos from the trip are in the shared folder.</div></div>
 ```
 
 ### Stacked
@@ -35,7 +35,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<div class="jn-split" data-step="5"><div class="jn-split__pane" id="mail-phone-start">Inbox: 3 new messages</div><div class="jn-split__separator" role="separator" tabindex="0" aria-label="Resize the message list" aria-orientation="vertical" aria-controls="mail-phone-start" aria-valuenow="50" aria-valuetext="50%" aria-valuemin="20" aria-valuemax="80"></div><div class="jn-split__pane" id="mail-phone-end">Ana: The photos from the trip are in the shared folder.</div></div>
+<div class="jn-split" data-step="5"><div class="jn-split__pane" id="mail-phone-start">Inbox: 3 new messages</div><div class="jn-split__separator" role="separator" tabindex="0" aria-label="Resize the message list" aria-orientation="vertical" aria-controls="mail-phone-start" aria-valuenow="50" aria-valuetext="50%" aria-valuemin="20" aria-valuemax="80"><span class="jn-split__step" data-step="-1" aria-hidden="true"></span><span class="jn-split__step" data-step="1" aria-hidden="true"></span></div><div class="jn-split__pane" id="mail-phone-end">Ana: The photos from the trip are in the shared folder.</div></div>
 ```
 
 ## Import
@@ -61,7 +61,7 @@ Source files: [react](../../packages/react/src/SplitPanels.jsx), [vue](../../pac
 | value | `number` | `50` | The first pane's share in percent at the start. |
 | min | `number` | `20` | The smallest share. |
 | max | `number` | `80` | The largest share. |
-| step | `number` | `5` | How far one arrow key moves the separator, in percent. |
+| step | `number` | `5` | How far an arrow key or a tap on an arrow moves the separator, in percent. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-split`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
@@ -82,9 +82,9 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 | State | Look |
 |---|---|
 | default | a thin line between the panes |
-| hover | the line in ink and a resize cursor (only with a pointer that hovers) |
+| hover | the line in ink and a resize cursor (only with a pointer that hovers); an arrow under the pointer in ink on the soft surface |
 | focus | the shared focus ring around the separator's target |
-| active | the line in ink while it is dragged |
+| active | the line in ink while it is dragged; an arrow under the pointer in ink on the soft surface |
 | disabled | n/a: use a fixed grid when the share must not change |
 | loading | n/a: nothing is fetched |
 | error | n/a: nothing can fail |
@@ -93,7 +93,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 ## Accessibility
 
 - The APG window splitter: the separator is focusable, ArrowLeft and ArrowRight move it by step (swapped in right to left), Home and End to min and max.
-- Enter shrinks the first pane to min and Enter again puts it back, as the APG pattern describes. A click on the separator without dragging does the same, so a pointer that cannot drag can still make room; finer positions without dragging need the keyboard. That is short of WCAG 2.5.7, which asks for a single pointer to reach any position too.
+- Enter shrinks the first pane to min and Enter again puts it back, as the APG pattern describes. A click on the line without dragging does the same.
 - Screen readers say the separator's name and the first pane's share (aria-valuetext "40%").
 
 What a screen reader announces for each example: [screen-reader/split-panels.md](../screen-reader/split-panels.md).
@@ -101,7 +101,7 @@ What a screen reader announces for each example: [screen-reader/split-panels.md]
 ## Rules
 
 - A movable splitter is a focusable separator with a value; the arrow keys move it. ([apg-windowsplitter](#source-apg-windowsplitter))
-- Change the split without dragging: the keyboard reaches any position; a single pointer can only shrink and restore, which is an open gap for WCAG 2.5.7. ([wcag-dragging](#source-wcag-dragging))
+- Change the split without dragging: a tap on one of the two arrows moves it one step, as the arrow keys do. ([wcag-dragging](#source-wcag-dragging))
 - At 320 px the panes stack instead of scrolling sideways. ([wcag-reflow](#source-wcag-reflow))
 
 ## Behavior
@@ -170,16 +170,56 @@ Feature: SplitPanels
     Given the page runs right to left
     When I drag the separator "Resize the list" to 70 percent
     Then the separator "Resize the list" has "aria-valuenow" set to "70"
+
+  Scenario: A tap on an arrow moves the separator one step, without dragging
+    When I tap the arrow after the line of the separator "Resize the list"
+    Then the separator "Resize the list" has "aria-valuenow" set to "45"
+    And "change" is reported with 45
+    When I tap the arrow before the line of the separator "Resize the list"
+    And I tap the arrow before the line of the separator "Resize the list"
+    Then the separator "Resize the list" has "aria-valuenow" set to "35"
+
+  Scenario: The arrows stop at the limits
+    When I focus the separator "Resize the list"
+    And I press End
+    And I tap the arrow after the line of the separator "Resize the list"
+    Then the separator "Resize the list" has "aria-valuenow" set to "80"
+    And the separator "Resize the list" has "data-at" set to "max"
+
+  Scenario: An unsteady press is still a tap
+    When I press the arrow after the line of the separator "Resize the list" and move 3 px sideways
+    Then the separator "Resize the list" has "aria-valuenow" set to "45"
+    When I press the line of the separator "Resize the list" and move 3 px sideways
+    Then the separator "Resize the list" has "aria-valuenow" set to "20"
+
+  Scenario: Sliding off an arrow does nothing
+    When I press the arrow after the line of the separator "Resize the list" and move 300 px down
+    Then the separator "Resize the list" has "aria-valuenow" set to "40"
+
+  Scenario: A drag may begin on an arrow
+    When I press the arrow after the line of the separator "Resize the list" and move 102 px sideways
+    Then the separator "Resize the list" has "aria-valuenow" set to "50"
+
+  Scenario: The arrows follow the reading direction
+    Given the page runs right to left
+    When I tap the arrow after the line of the separator "Resize the list"
+    Then the separator "Resize the list" has "aria-valuenow" set to "45"
+
+  Scenario: Enter after the arrows reached the limit goes back to the last share
+    When I press the arrow after the line of the separator "Resize the list" and move 3 px sideways
+    And I press Enter
+    And I press Enter
+    Then the separator "Resize the list" has "aria-valuenow" set to "45"
 ```
 
 ## Relations
 
 - uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-ink`
+- uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-quiet`, `--jn-color-paper`, `--jn-color-ink`, `--jn-color-soft`
 - uses foundation [Focus](focus.md) via `--jn-focus-width`
 - uses foundation [Radius](radius.md) via `--jn-radius-s`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target-min`, `--jn-size-target`
-- uses foundation [Space](space.md) via `--jn-space-2`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target-min`, `--jn-size-target`, `--jn-size-border`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-4`
 
 ## Anatomy
 
@@ -188,6 +228,7 @@ Feature: SplitPanels
 | `.jn-split` | The container: a grid whose first column is --jn-split wide, set through the CSSOM. |
 | `.jn-split__pane` | A pane, scrolling on its own; the first one has the id the separator controls. |
 | `.jn-split__separator` | role=separator, focusable, aria-orientation=vertical, with aria-valuenow, -min and -max in percent and aria-valuetext ("40%"); a thin line in a 24 px target, 44 px on touch. |
+| `.jn-split__step` | Two arrows on the line, hidden from screen readers (the separator has the arrow keys): a tap moves it one step. data-step is -1 or 1; at a limit the arrow fades (data-at on the separator). |
 
 ## Tokens
 
@@ -196,14 +237,21 @@ Feature: SplitPanels
 | `--jn-size-target-min` | `24px` |
 | `--jn-size-target` | `44px` |
 | `--jn-space-2` | `8px` |
+| `--jn-space-4` | `24px` |
 | `--jn-radius-s` | `3px` |
 | `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2c3650, pencil #e1e2e5 / #33363c |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #0b1222, pencil #ffffff / #141518 |
+| `--jn-size-border` | `2px` |
 | `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
+| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #131b2e, pencil #f5f5f6 / #1c1d21 |
+| `--jn-opacity-disabled` | `0.45` |
 | `--jn-focus-width` | `3px` |
 
 Component variables (set by the component, not tokens):
 
 - `--jn-split`: The first pane's share of the width; set by the script from value.
+- `--jn-split-arrow`: Size of the two arrows: 24px with a mouse, 44px on touch.
 
 ## Sources
 

@@ -1,0 +1,8 @@
+{
+  "$description": "What data-density changes: these tokens and nothing else, so every component follows without CSS of its own. Values not listed keep the ones in tokens.json. targets apply with a mouse only; touch screens keep 44px.",
+  "compact": {
+    "$description": "Smaller space in and between components, and lower controls with a mouse. Text sizes stay.",
+    "space": { "1": "4px", "2": "6px", "3": "12px", "4": "16px", "5": "24px", "6": "32px" },
+    "targets": { "target": "32px", "control-pad": "1px" }
+  }
+}

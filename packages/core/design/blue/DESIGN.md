@@ -1,7 +1,7 @@
 ---
 version: "alpha"
 name: "joinery blue"
-description: "joinery 0.52.0, theme blue: Navy, powder blue and a red underline (coolors e63946 f1faee a8dadc 457b9d 1d3557) as accents on a white or neutral dark page."
+description: "joinery 0.53.0, theme blue: Navy, powder blue and a red underline (coolors e63946 f1faee a8dadc 457b9d 1d3557) as accents on a white or neutral dark page."
 colors:
   primary: "#1d3557"
   tertiary: "#a8dadc"
@@ -194,7 +194,7 @@ Spacing scale 4px, 8px, 16px, 24px, 32px, 48px (`--jn-space-1` to `--jn-space-6`
 - Scroll areas inside overlays (Dialog, BottomSheet, CommandMenu list) set overscroll-behavior: contain, so scrolling stops at their end instead of moving the page behind. Normal pages keep the platform's bounce.
 - Layout uses logical properties (inline-start and inline-end instead of left and right), so a component mirrors when the page runs right to left; parts that point a direction (a fill that grows, a separator, an active edge) get a :dir(rtl) variant where a logical property can't say it. The check catches left, right and their physical properties by name; it cannot see the side order inside shorthands (margin: 0 1rem 0 0, inset: 0 auto auto 0) or a direction in a value (translate, transform-origin, linear-gradient(to right), a box-shadow offset), so those still need review.
 - Place components with the layout primitives instead of ad-hoc flex or grid CSS: .jn-stack for a vertical rhythm, .jn-cluster for a wrapping row (buttons, chips), .jn-grid for as many columns as fit (each at least 16rem, .jn-grid--s 10rem, .jn-grid--l 22rem), .jn-container for a centered page width of 72rem (.jn-container--narrow 42rem) with side padding. Gaps come from the space scale: .jn-gap-1 to .jn-gap-6. Smaller steps inside a group than between groups.
-- Only values from the scale: 4, 8, 16, 24, 32, 48 px.
+- Only values from the scale: 4, 8, 16, 24, 32, 48 px. Compact areas set the same six steps to smaller values (see Density).
 - Inside a group use a smaller step than between groups; about three steps per screen are enough.
 - Line elements up on as few edges as possible; three alignment lines in a sidebar read calmer than six.
 - On touch screens (@media (pointer: coarse)) what you tap is at least 44 by 44 px (size-target). Links inside a sentence are excepted.
@@ -325,7 +325,7 @@ Use these instead of writing your own. Each has the same props in React, Vue, Sv
 - **Skeleton**: Static grey blocks in the shape of the content to come, for the first load of a page or list whose layout is known. Use: First load of a whole page or list with a known structure, expected to take about one to ten seconds. Not: Under a second (show nothing), longer than ten seconds or with known progress (ProgressLine with a value), uploads and downloads (FileUpload), and reloads: keep the old content and show the line instead.
 - **SkipLink**: The first link on a page: hidden until a keyboard reaches it, then it jumps past the header to the main content. Use: Every page with a header or navigation before the main content. AppBar includes one. Not: As a way to hide other content, or several of them in a row: one link to the main content is enough.
 - **Sparkline**: A word-sized line beside a number that shows the trend and nothing else; its label says the trend in words. Use: Next to a figure that changes over time: in a StatTile, a table cell, a list row. Not: When the values themselves matter (LineChart with its table), or when there is no number beside it to anchor it.
-- **SplitPanels**: Two panes side by side with a separator people move with the pointer or the arrow keys; below 40rem they stack. Use: A list and its details, or source and preview, where people want to choose how much room each side gets. Not: Phones and narrow containers (the panes stack anyway), or a fixed layout nobody needs to change (use a grid).
+- **SplitPanels**: Two panes side by side with a separator people move with the pointer or the arrow keys; below 40rem they stack. Use: A list and its details, or source and preview, where people want to choose how much room each side gets. Not: Phones and narrow containers (the panes stack anyway), or a fixed layout nobody needs to change (use a grid). Not in a box lower than 72px (112px on touch): the line and its two arrows need that much.
 - **StatTile**: One number with its label and a comparison, without a box around it. Only the outlier is flagged. Use: Dashboards and summaries, for numbers that change a decision. Not: Numbers nobody acts on: leave the tile out.
 - **StatusMessage**: A line next to what it is about, announced when its text changes: a result, or an error that needs action. Use: Results of an action on this page ("Saved 3 videos"), and errors that need action, next to their cause. Not: A field's own error (TextField error), a confirmation the user may miss without harm away from the action (Toast), or progress (ProgressLine).
 - **StatusTag**: A short state word in a thin frame: queued, running, failed, done. Use: Next to an item whose state changes: a job, an upload, a build. Not: For categories or tags that never change: plain text is enough.

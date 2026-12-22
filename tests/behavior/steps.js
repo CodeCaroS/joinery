@@ -190,9 +190,21 @@ export const steps = [
     const sep = el(w, "separator", name), box = sep.parentElement.getBoundingClientRect(), r = sep.getBoundingClientRect();
     const at = (type, x) => sep.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId: 1, isPrimary: true, button: 0, clientX: x, clientY: r.top + r.height / 2 }));
     const rtl = getComputedStyle(sep.parentElement).direction === "rtl";
+    // Taken in its middle, the line's edge ends up at the share.
+    const to = box.left + box.width * (rtl ? 100 - Number(pct) : Number(pct)) / 100 + (rtl ? -r.width : r.width) / 2;
     at("pointerdown", r.left + r.width / 2);
-    at("pointermove", box.left + box.width * (rtl ? 100 - Number(pct) : Number(pct)) / 100);
-    at("pointerup", box.left + box.width * (rtl ? 100 - Number(pct) : Number(pct)) / 100);
+    at("pointermove", to);
+    at("pointerup", to);
+  }],
+  [/^I tap the arrow (before|after) the line of the separator "(.+)"$/, async (w, side, name) => {
+    await userEvent.click(el(w, "separator", name).querySelector(`.jn-split__step[data-step="${side === "after" ? 1 : -1}"]`));
+  }],
+  // An unsteady press: down on the arrow or the line, a few px of movement, up.
+  [/^I press the (arrow after the line|line) of the separator "(.+)" and move (\d+) px (sideways|down)$/, async (w, part, name, px, way) => {
+    const sep = el(w, "separator", name), on = part === "line" ? sep : sep.querySelector('.jn-split__step[data-step="1"]'), r = on.getBoundingClientRect();
+    const x = r.left + r.width / 2, y = r.top + r.height / 2, dx = way === "sideways" ? Number(px) : 0, dy = way === "down" ? Number(px) : 0;
+    const at = (type, ax, ay) => on.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId: 1, isPrimary: true, button: 0, clientX: ax, clientY: ay }));
+    at("pointerdown", x, y); at("pointermove", x + dx, y + dy); at("pointerup", x + dx, y + dy);
   }],
   // A real click on the track beside the thumbs, where the thumb's center would be at that share of the range.
   [/^I tap the slider track at (\d+) percent$/, async (w, pct) => {

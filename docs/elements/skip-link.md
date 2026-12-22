@@ -122,6 +122,7 @@ Feature: SkipLink
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-paper`, `--jn-color-ink`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-control-pad`
 - uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-4`
 - uses foundation [Typography](typography.md) via `--jn-weight-bold`
 
@@ -136,6 +137,8 @@ Feature: SkipLink
 | Token | Value |
 |---|---|
 | `--jn-space-2` | `8px` |
+| `--jn-size-target` | `44px` |
+| `--jn-size-control-pad` | `8px` |
 | `--jn-space-3` | `16px` |
 | `--jn-weight-bold` | `700` |
 | `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #0b1222, pencil #ffffff / #141518 |

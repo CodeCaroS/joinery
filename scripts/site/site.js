@@ -13,6 +13,22 @@ fillCopy();
 for (const swatch of document.querySelectorAll("[data-swatch]")) swatch.style.setProperty("background", swatch.dataset.swatch);
 document.addEventListener("joinery:theme-css", fillCopy);
 
+// Density: sets data-density on this page; the previews follow through the storage event (boot.js).
+const densitySwitch = document.querySelector("[data-density-switch]");
+if (densitySwitch) {
+  const root = document.documentElement;
+  const show = () => { for (const o of densitySwitch.children) o.setAttribute("aria-pressed", String(o.dataset.value === (root.dataset.density ?? "default"))); };
+  show();
+  addEventListener("storage", show); // chosen in another tab: boot.js has set the attribute by now
+  densitySwitch.addEventListener("click", event => {
+    const o = event.target.closest(".jn-segmented__option");
+    if (!o) return;
+    if (o.dataset.value === "compact") root.dataset.density = "compact"; else delete root.dataset.density;
+    show();
+    try { localStorage.setItem("joinery-docs-density", o.dataset.value); } catch { /* not remembered */ }
+  });
+}
+
 // One framework switch per page, remembered for the whole site.
 const fwSwitch = document.querySelector("[data-fw-switch]");
 if (fwSwitch) {

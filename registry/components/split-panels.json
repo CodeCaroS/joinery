@@ -7,7 +7,7 @@
   "state": "own",
   "summary": "Two panes side by side with a separator people move with the pointer or the arrow keys; below 40rem they stack.",
   "whenToUse": "A list and its details, or source and preview, where people want to choose how much room each side gets.",
-  "whenNotToUse": "Phones and narrow containers (the panes stack anyway), or a fixed layout nobody needs to change (use a grid).",
+  "whenNotToUse": "Phones and narrow containers (the panes stack anyway), or a fixed layout nobody needs to change (use a grid). Not in a box lower than 72px (112px on touch): the line and its two arrows need that much.",
   "css": [
     "components/split-panels.css"
   ],
@@ -23,6 +23,10 @@
     {
       "part": "jn-split__separator",
       "role": "role=separator, focusable, aria-orientation=vertical, with aria-valuenow, -min and -max in percent and aria-valuetext (\"40%\"); a thin line in a 24 px target, 44 px on touch."
+    },
+    {
+      "part": "jn-split__step",
+      "role": "Two arrows on the line, hidden from screen readers (the separator has the arrow keys): a tap moves it one step. data-step is -1 or 1; at a limit the arrow fades (data-at on the separator)."
     }
   ],
   "attributes": "jn-split",
@@ -30,6 +34,10 @@
     {
       "name": "split",
       "description": "The first pane's share of the width; set by the script from value."
+    },
+    {
+      "name": "split-arrow",
+      "description": "Size of the two arrows: 24px with a mouse, 44px on touch."
     }
   ],
   "props": [
@@ -75,7 +83,7 @@
       "name": "step",
       "type": "number",
       "default": "5",
-      "description": "How far one arrow key moves the separator, in percent."
+      "description": "How far an arrow key or a tap on an arrow moves the separator, in percent."
     }
   ],
   "events": [
@@ -90,9 +98,9 @@
   ],
   "interaction": {
     "default": "a thin line between the panes",
-    "hover": "the line in ink and a resize cursor (only with a pointer that hovers)",
+    "hover": "the line in ink and a resize cursor (only with a pointer that hovers); an arrow under the pointer in ink on the soft surface",
     "focus": "the shared focus ring around the separator's target",
-    "active": "the line in ink while it is dragged",
+    "active": "the line in ink while it is dragged; an arrow under the pointer in ink on the soft surface",
     "disabled": "n/a: use a fixed grid when the share must not change",
     "loading": "n/a: nothing is fetched",
     "error": "n/a: nothing can fail",
@@ -100,7 +108,7 @@
   },
   "a11y": [
     "The APG window splitter: the separator is focusable, ArrowLeft and ArrowRight move it by step (swapped in right to left), Home and End to min and max.",
-    "Enter shrinks the first pane to min and Enter again puts it back, as the APG pattern describes. A click on the separator without dragging does the same, so a pointer that cannot drag can still make room; finer positions without dragging need the keyboard. That is short of WCAG 2.5.7, which asks for a single pointer to reach any position too.",
+    "Enter shrinks the first pane to min and Enter again puts it back, as the APG pattern describes. A click on the line without dragging does the same.",
     "Screen readers say the separator's name and the first pane's share (aria-valuetext \"40%\")."
   ],
   "rules": [
@@ -111,7 +119,7 @@
       ]
     },
     {
-      "text": "Change the split without dragging: the keyboard reaches any position; a single pointer can only shrink and restore, which is an open gap for WCAG 2.5.7.",
+      "text": "Change the split without dragging: a tap on one of the two arrows moves it one step, as the arrow keys do.",
       "sources": [
         "wcag-dragging"
       ]
@@ -135,7 +143,7 @@
         "end": "Ana: The photos from the trip are in the shared folder.",
         "value": 40
       },
-      "html": "<div class=\"jn-split\" data-step=\"5\"><div class=\"jn-split__pane\" id=\"mail-start\">Inbox: 3 new messages</div><div class=\"jn-split__separator\" role=\"separator\" tabindex=\"0\" aria-label=\"Resize the message list\" aria-orientation=\"vertical\" aria-controls=\"mail-start\" aria-valuenow=\"40\" aria-valuetext=\"40%\" aria-valuemin=\"20\" aria-valuemax=\"80\"></div><div class=\"jn-split__pane\" id=\"mail-end\">Ana: The photos from the trip are in the shared folder.</div></div>"
+      "html": "<div class=\"jn-split\" data-step=\"5\"><div class=\"jn-split__pane\" id=\"mail-start\">Inbox: 3 new messages</div><div class=\"jn-split__separator\" role=\"separator\" tabindex=\"0\" aria-label=\"Resize the message list\" aria-orientation=\"vertical\" aria-controls=\"mail-start\" aria-valuenow=\"40\" aria-valuetext=\"40%\" aria-valuemin=\"20\" aria-valuemax=\"80\"><span class=\"jn-split__step\" data-step=\"-1\" aria-hidden=\"true\"></span><span class=\"jn-split__step\" data-step=\"1\" aria-hidden=\"true\"></span></div><div class=\"jn-split__pane\" id=\"mail-end\">Ana: The photos from the trip are in the shared folder.</div></div>"
     },
     {
       "name": "Stacked",
@@ -147,7 +155,7 @@
         "end": "Ana: The photos from the trip are in the shared folder."
       },
       "viewport": "phone",
-      "html": "<div class=\"jn-split\" data-step=\"5\"><div class=\"jn-split__pane\" id=\"mail-phone-start\">Inbox: 3 new messages</div><div class=\"jn-split__separator\" role=\"separator\" tabindex=\"0\" aria-label=\"Resize the message list\" aria-orientation=\"vertical\" aria-controls=\"mail-phone-start\" aria-valuenow=\"50\" aria-valuetext=\"50%\" aria-valuemin=\"20\" aria-valuemax=\"80\"></div><div class=\"jn-split__pane\" id=\"mail-phone-end\">Ana: The photos from the trip are in the shared folder.</div></div>"
+      "html": "<div class=\"jn-split\" data-step=\"5\"><div class=\"jn-split__pane\" id=\"mail-phone-start\">Inbox: 3 new messages</div><div class=\"jn-split__separator\" role=\"separator\" tabindex=\"0\" aria-label=\"Resize the message list\" aria-orientation=\"vertical\" aria-controls=\"mail-phone-start\" aria-valuenow=\"50\" aria-valuetext=\"50%\" aria-valuemin=\"20\" aria-valuemax=\"80\"><span class=\"jn-split__step\" data-step=\"-1\" aria-hidden=\"true\"></span><span class=\"jn-split__step\" data-step=\"1\" aria-hidden=\"true\"></span></div><div class=\"jn-split__pane\" id=\"mail-phone-end\">Ana: The photos from the trip are in the shared folder.</div></div>"
     }
   ]
 }

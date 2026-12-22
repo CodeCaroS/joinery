@@ -242,6 +242,24 @@ Copy `app.css` from the React quickstart to `static/app.css`, run `.venv/bin/uvi
 
 `Icon` draws one of 38 recommended icons (`<Icon name="search" label="Search" />`, `{{ Icon("copy") }}` in Jinja); the list is on the [Icon page](docs/elements/icon.md). They come from Solar by 480 Design, Linear style, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): if your product shows them, credit "Icons: Solar by 480 Design, CC BY 4.0" somewhere people can find it, such as an about or licenses page. The text is exported as `ICON_CREDIT` (`@codecaros/joinery-core/behaviors/icon-paths.js`, `joinery.ICON_CREDIT` in Python). Other icons work too: any stroked 24px `svg` with the class `jn-icon` gets the same size and stroke.
 
+## Compact
+
+`data-density="compact"` makes everything inside it smaller: less space, lower controls with a mouse, the same text size. Put it on `<html>` for the whole app, on a container for one area, or on one component:
+
+```html
+<section data-density="compact">…</section>
+```
+
+```jsx
+<Button data-density="compact">Save</Button>
+```
+
+```jinja
+{% call Button(**{"data-density": "compact"}) %}Save{% endcall %}
+```
+
+`data-density="default"` switches back inside a compact area. Touch screens keep targets of 44 px. The rules are on the [Density page](docs/elements/density.md).
+
 ## Text on photos
 
 Put `jn-scrim` on the box that holds the picture and write the text after it. A dark fade with eased stops sits under the text, so light text stays readable on bright photos and the fade has no visible edge:

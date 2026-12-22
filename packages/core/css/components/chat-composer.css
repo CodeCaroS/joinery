@@ -3,8 +3,8 @@
 .jn-composer { display: flex; align-items: flex-end; gap: var(--jn-space-2); min-width: 0; }
 .jn-composer__input {
   flex: 1 1 auto; min-width: 0; min-height: var(--jn-size-target);
-  max-height: calc(var(--jn-text-m) * var(--jn-leading-body) * 6 + 2 * var(--jn-space-2) + 2 * var(--jn-size-border));
-  padding: var(--jn-space-2) var(--jn-space-3);
+  max-height: calc(var(--jn-text-m) * var(--jn-leading-body) * 6 + 2 * var(--jn-size-control-pad) + 2 * var(--jn-size-border));
+  padding: var(--jn-size-control-pad) var(--jn-space-3);
   font: inherit; font-size: max(var(--jn-text-m), 1em); /* never below 16px: iOS zooms into smaller fields */
   border: var(--jn-size-border) solid var(--jn-color-quiet); border-radius: var(--jn-radius-m);
   background: var(--jn-color-paper); color: inherit; caret-color: var(--jn-color-ink);
