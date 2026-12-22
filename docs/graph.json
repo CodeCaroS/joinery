@@ -16124,7 +16124,7 @@
           "name": "Mode and theme",
           "shows": "Two button groups side by side, one for Light, Dark or System and one for the theme; a choice applies to the page at once.",
           "props": {},
-          "html": "<div class=\"jn-theme-switch\"><div class=\"jn-segmented\" role=\"group\" aria-label=\"Color mode\"><button type=\"button\" class=\"jn-segmented__option\" data-value=\"light\" aria-pressed=\"false\">Light</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"dark\" aria-pressed=\"false\">Dark</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"system\" aria-pressed=\"true\">System</button></div><div class=\"jn-segmented\" role=\"group\" aria-label=\"Theme\"><button type=\"button\" class=\"jn-segmented__option\" data-value=\"plain\" aria-pressed=\"true\">plain</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"blue\" aria-pressed=\"false\">blue</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"contrast\" aria-pressed=\"false\">contrast</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"csv\" aria-pressed=\"false\">csv</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"pencil\" aria-pressed=\"false\">pencil</button></div></div>"
+          "html": "<div class=\"jn-theme-switch\"><div class=\"jn-segmented\" role=\"group\" aria-label=\"Color mode\"><button type=\"button\" class=\"jn-segmented__option\" data-value=\"light\" aria-pressed=\"false\">Light</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"dark\" aria-pressed=\"false\">Dark</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"system\" aria-pressed=\"true\">System</button></div><div class=\"jn-segmented\" role=\"group\" aria-label=\"Theme\"><button type=\"button\" class=\"jn-segmented__option\" data-value=\"plain\" aria-pressed=\"true\">plain</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"blue\" aria-pressed=\"false\">blue</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"contrast\" aria-pressed=\"false\">contrast</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"csv\" aria-pressed=\"false\">csv</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"lunnoki\" aria-pressed=\"false\">lunnoki</button><button type=\"button\" class=\"jn-segmented__option\" data-value=\"pencil\" aria-pressed=\"false\">pencil</button></div></div>"
         },
         {
           "name": "One theme, mode only",
@@ -29600,6 +29600,10 @@
           "#ffffff",
           "#0b1222"
         ],
+        "lunnoki": [
+          "#ffffff",
+          "#000814"
+        ],
         "pencil": [
           "#ffffff",
           "#141518"
@@ -29627,6 +29631,10 @@
         "csv": [
           "#14213d",
           "#e5e5e5"
+        ],
+        "lunnoki": [
+          "#001d3d",
+          "#f0ebd8"
         ],
         "pencil": [
           "#24262b",
@@ -29656,6 +29664,10 @@
           "#5c5c5c",
           "#a8a8a8"
         ],
+        "lunnoki": [
+          "#3e5c76",
+          "#c3cddb"
+        ],
         "pencil": [
           "#5d6169",
           "#a9adb5"
@@ -29683,6 +29695,10 @@
         "csv": [
           "#e5e5e5",
           "#2c3650"
+        ],
+        "lunnoki": [
+          "#dbe1e8",
+          "#1c3557"
         ],
         "pencil": [
           "#e1e2e5",
@@ -29712,6 +29728,10 @@
           "#14213d1f",
           "#e5e5e51f"
         ],
+        "lunnoki": [
+          "#001d3d1f",
+          "#f0ebd81f"
+        ],
         "pencil": [
           "#24262b1f",
           "#ecedf01f"
@@ -29739,6 +29759,10 @@
         "csv": [
           "#f2f2f2",
           "#131b2e"
+        ],
+        "lunnoki": [
+          "#f1f4f7",
+          "#00132a"
         ],
         "pencil": [
           "#f5f5f6",
@@ -29768,6 +29792,10 @@
           "#ffffff",
           "#1b2439"
         ],
+        "lunnoki": [
+          "#ffffff",
+          "#00234a"
+        ],
         "pencil": [
           "#ffffff",
           "#2d2f34"
@@ -29795,6 +29823,10 @@
         "csv": [
           "#fca311",
           "#fca311"
+        ],
+        "lunnoki": [
+          "#ffc300",
+          "#ffc300"
         ],
         "pencil": [
           "#ffc9bd",
@@ -29824,6 +29856,10 @@
           "#14213d",
           "#000000"
         ],
+        "lunnoki": [
+          "#000814",
+          "#000814"
+        ],
         "pencil": [
           "#24262b",
           "#24262b"
@@ -29849,6 +29885,10 @@
           "#ffffff"
         ],
         "csv": [
+          "transparent",
+          "transparent"
+        ],
+        "lunnoki": [
           "transparent",
           "transparent"
         ],
@@ -29880,6 +29920,10 @@
           "#a65f00",
           "#fca311"
         ],
+        "lunnoki": [
+          "#003566",
+          "#ffc300"
+        ],
         "pencil": [
           "#4a5160",
           "#b9bfca"
@@ -29908,6 +29952,10 @@
           "#ffffff",
           "#000000"
         ],
+        "lunnoki": [
+          "#ffffff",
+          "#000814"
+        ],
         "pencil": [
           "#ffffff",
           "#141518"
@@ -29933,6 +29981,10 @@
           "#ff9c9c"
         ],
         "csv": [
+          "#b32322",
+          "#ff958d"
+        ],
+        "lunnoki": [
           "#b32322",
           "#ff958d"
         ],
@@ -29964,6 +30016,10 @@
           "#206b38",
           "#7cd591"
         ],
+        "lunnoki": [
+          "#206b38",
+          "#7cd591"
+        ],
         "pencil": [
           "#206b38",
           "#7cd591"
@@ -29989,6 +30045,10 @@
           "#bfcbff"
         ],
         "csv": [
+          "#444da4",
+          "#aab9ff"
+        ],
+        "lunnoki": [
           "#444da4",
           "#aab9ff"
         ],
@@ -30020,6 +30080,10 @@
           "#006a3a",
           "#81d39f"
         ],
+        "lunnoki": [
+          "#006a3a",
+          "#81d39f"
+        ],
         "pencil": [
           "#006a3a",
           "#81d39f"
@@ -30045,6 +30109,10 @@
           "#ffbd98"
         ],
         "csv": [
+          "#8b3f00",
+          "#f7a97c"
+        ],
+        "lunnoki": [
           "#8b3f00",
           "#f7a97c"
         ],

@@ -225,15 +225,15 @@ Feature: ToggleGroup
 | `--jn-size-target` | `44px` |
 | `--jn-space-3` | `16px` |
 | `--jn-text-s` | `0.875rem` |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #0b1222, pencil #ffffff / #141518 |
-| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2c3650, pencil #e1e2e5 / #33363c |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, lunnoki #001d3d / #f0ebd8, pencil #24262b / #ecedf0 |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #0b1222, lunnoki #ffffff / #000814, pencil #ffffff / #141518 |
+| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2c3650, lunnoki #dbe1e8 / #1c3557, pencil #e1e2e5 / #33363c |
 | `--jn-radius-m` | `6px` |
 | `--jn-motion-fast` | `120ms` |
 | `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
-| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #131b2e, pencil #f5f5f6 / #1c1d21 |
-| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
-| `--jn-color-on-accent` | plain #ffffff / #121212, blue #ffffff / #ffffff, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
+| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #131b2e, lunnoki #f1f4f7 / #00132a, pencil #f5f5f6 / #1c1d21 |
+| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, lunnoki #003566 / #ffc300, pencil #4a5160 / #b9bfca |
+| `--jn-color-on-accent` | plain #ffffff / #121212, blue #ffffff / #ffffff, contrast #ffffff / #000000, csv #ffffff / #000000, lunnoki #ffffff / #000814, pencil #ffffff / #141518 |
 | `--jn-size-line` | `4px` |
 | `--jn-motion-press` | `0.97` |
 

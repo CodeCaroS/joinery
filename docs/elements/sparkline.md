@@ -115,7 +115,7 @@ Feature: Sparkline
 
 | Token | Value |
 |---|---|
-| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
+| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, lunnoki #003566 / #ffc300, pencil #4a5160 / #b9bfca |
 
 ## Sources
 

@@ -156,13 +156,13 @@ Feature: ActivityIndicator
 | Token | Value |
 |---|---|
 | `--jn-space-1` | `4px` |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, lunnoki #3e5c76 / #c3cddb, pencil #5d6169 / #a9adb5 |
 | `--jn-icon-size` | `1.25em` |
 | `--jn-icon-stroke-bold` | `2px` |
 | `--jn-text-s` | `0.875rem` |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
-| `--jn-color-ok` | plain #1e6b34 / #7fd69a, blue #2f6f5e / #a8dadc, contrast #206b38 / #7cd591, csv #206b38 / #7cd591, pencil #206b38 / #7cd591 |
-| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, lunnoki #001d3d / #f0ebd8, pencil #24262b / #ecedf0 |
+| `--jn-color-ok` | plain #1e6b34 / #7fd69a, blue #2f6f5e / #a8dadc, contrast #206b38 / #7cd591, csv #206b38 / #7cd591, lunnoki #206b38 / #7cd591, pencil #206b38 / #7cd591 |
+| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, lunnoki #b32322 / #ff958d, pencil #b32322 / #ff958d |
 | `--jn-motion-loop` | `1200ms` |
 
 ## Sources

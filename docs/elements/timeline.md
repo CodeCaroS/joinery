@@ -190,17 +190,17 @@ Feature: Timeline
 | `--jn-space-2` | `8px` |
 | `--jn-space-3` | `16px` |
 | `--jn-weight-bold` | `700` |
-| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
-| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #131b2e, pencil #f5f5f6 / #1c1d21 |
-| `--jn-color-marker` | plain #ffe14d / #ffe14d, blue #a8dadc / #a8dadc, contrast #00e5ff / #00e5ff, csv #fca311 / #fca311, pencil #ffc9bd / #ffc9bd |
-| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2c3650, pencil #e1e2e5 / #33363c |
+| `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, lunnoki #001d3d / #f0ebd8, pencil #24262b / #ecedf0 |
+| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #131b2e, lunnoki #f1f4f7 / #00132a, pencil #f5f5f6 / #1c1d21 |
+| `--jn-color-marker` | plain #ffe14d / #ffe14d, blue #a8dadc / #a8dadc, contrast #00e5ff / #00e5ff, csv #fca311 / #fca311, lunnoki #ffc300 / #ffc300, pencil #ffc9bd / #ffc9bd |
+| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2c3650, lunnoki #dbe1e8 / #1c3557, pencil #e1e2e5 / #33363c |
 | `--jn-space-1` | `4px` |
 | `--jn-leading-tight` | `1.1` |
 | `--jn-radius-s` | `3px` |
-| `--jn-color-marker-text` | plain #111111 / #111111, blue #1d3557 / #1d3557, contrast #000000 / #000000, csv #14213d / #000000, pencil #24262b / #24262b |
+| `--jn-color-marker-text` | plain #111111 / #111111, blue #1d3557 / #1d3557, contrast #000000 / #000000, csv #14213d / #000000, lunnoki #000814 / #000814, pencil #24262b / #24262b |
 | `--jn-size-border` | `2px` |
-| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #0b1222, pencil #ffffff / #141518 |
-| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #0b1222, lunnoki #ffffff / #000814, pencil #ffffff / #141518 |
+| `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, lunnoki #3e5c76 / #c3cddb, pencil #5d6169 / #a9adb5 |
 
 Component variables (set by the component, not tokens):
 

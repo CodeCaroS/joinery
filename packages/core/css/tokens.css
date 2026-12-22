@@ -147,6 +147,29 @@
   --jn-font-sans: Archivo, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
+/* Theme "lunnoki": The Lunnoki brand: deep blue ink on white, moonlight on a night sky in the dark scheme, a gold marker, Alegreya Sans where it is installed. */
+:root[data-theme="lunnoki"] {
+  --jn-color-paper: light-dark(#ffffff, #000814);
+  --jn-color-ink: light-dark(#001d3d, #f0ebd8);
+  --jn-color-quiet: light-dark(#3e5c76, #c3cddb);
+  --jn-color-line: light-dark(#dbe1e8, #1c3557);
+  --jn-color-edge: light-dark(#001d3d1f, #f0ebd81f);
+  --jn-color-soft: light-dark(#f1f4f7, #00132a);
+  --jn-color-raised: light-dark(#ffffff, #00234a);
+  --jn-color-marker: light-dark(#ffc300, #ffc300);
+  --jn-color-marker-text: light-dark(#000814, #000814);
+  --jn-color-marker-edge: light-dark(transparent, transparent);
+  --jn-color-accent: light-dark(#003566, #ffc300);
+  --jn-color-on-accent: light-dark(#ffffff, #000814);
+  --jn-color-error: light-dark(#b32322, #ff958d);
+  --jn-color-ok: light-dark(#206b38, #7cd591);
+  --jn-color-code-keyword: light-dark(#444da4, #aab9ff);
+  --jn-color-code-string: light-dark(#006a3a, #81d39f);
+  --jn-color-code-literal: light-dark(#8b3f00, #f7a97c);
+  --jn-shadow-raised: 0 16px 48px 0 light-dark(#001d3d2e, #0000002e);
+  --jn-font-sans: "Alegreya Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
 /* Theme "pencil": Graphite on white and the salmon red of a carpenter's pencil mark, the mark on the workpiece that joinery is named after. Rounded system font where there is one. */
 :root[data-theme="pencil"] {
   --jn-color-paper: light-dark(#ffffff, #141518);

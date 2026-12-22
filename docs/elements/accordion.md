@@ -194,7 +194,7 @@ Feature: Accordion
 | `--jn-icon-stroke-bold` | `2px` |
 | `--jn-space-2` | `8px` |
 | `--jn-space-1` | `4px` |
-| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2c3650, pencil #e1e2e5 / #33363c |
+| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2c3650, lunnoki #dbe1e8 / #1c3557, pencil #e1e2e5 / #33363c |
 | `--jn-size-target` | `44px` |
 | `--jn-size-control-pad` | `8px` |
 | `--jn-weight-bold` | `700` |
