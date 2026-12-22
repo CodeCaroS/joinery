@@ -8,13 +8,11 @@ Read from start to end with Guidepup's virtual screen reader, in React, Vue, Sve
 
 1. document
 1. status
-1. status
 1. end of document
 
 ## Closed (as rendered on the server), open
 
 1. document
-1. status
 1. status
 1. paragraph
 1. Link copied

@@ -7,7 +7,6 @@ Read from start to end with Guidepup's virtual screen reader, in React, Vue, Sve
 ## Page 5 of 10, as links
 
 1. document
-1. status
 1. navigation, Pages
 1. list
 1. listitem, level 1, position 1, set size 9
@@ -44,7 +43,6 @@ Read from start to end with Guidepup's virtual screen reader, in React, Vue, Sve
 ## First of 3, as buttons
 
 1. document
-1. status
 1. navigation, Pages
 1. list
 1. listitem, level 1, position 1, set size 5

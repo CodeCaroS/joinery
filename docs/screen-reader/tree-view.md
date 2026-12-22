@@ -7,7 +7,6 @@ Read from start to end with Guidepup's virtual screen reader, in React, Vue, Sve
 ## Folders
 
 1. document
-1. status
 1. tree, Folders, orientated vertically
 1. treeitem, Inbox, level 1, position 1, not selected, set size 3
 1. treeitem, Projects, expanded, level 1, position 2, not selected, set size 3
@@ -24,7 +23,6 @@ Read from start to end with Guidepup's virtual screen reader, in React, Vue, Sve
 ## Compact
 
 1. document
-1. status
 1. tree, Folders, orientated vertically
 1. treeitem, Inbox, level 1, position 1, not selected, set size 3
 1. treeitem, Projects, expanded, level 1, position 2, not selected, set size 3

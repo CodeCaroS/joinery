@@ -8,7 +8,6 @@ Read from start to end with Guidepup's virtual screen reader, in React, Vue, Sve
 
 1. document
 1. status
-1. status
 1. paragraph
 1. Moved 3 videos to the archive Control Z or Command Z undoes it.
 1. end of paragraph
