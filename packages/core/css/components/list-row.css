@@ -9,7 +9,7 @@
 .jn-row__body { min-width: 0; display: grid; gap: var(--jn-space-1); }
 .jn-row__body > p { margin: 0; }
 .jn-row__title { font-weight: var(--jn-weight-bold); overflow-wrap: anywhere; }
-.jn-row__link { color: inherit; padding-block: 2px; } /* 2px: an inline link's padding grows the target to 24 px and moves nothing */
+.jn-row__link { color: inherit; padding-block: 3px; } /* 3px: an inline link's padding grows the target to 24 px and moves nothing */
 .jn-row__link { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .jn-row__link:active { text-decoration-thickness: var(--jn-size-mark); }
 @media (pointer: coarse) { .jn-row__link { padding-block: var(--jn-space-3); } } /* 44 px on touch */

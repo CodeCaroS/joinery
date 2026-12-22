@@ -22,7 +22,7 @@
   color: inherit; text-decoration: underline; text-decoration-color: var(--jn-color-error);
   text-decoration-thickness: 1px; text-underline-offset: 0.2em; overflow-wrap: anywhere;
 }
-.jn-error-summary__link { padding-block: 2px; } /* 2px: grows the target of the inline link to 24 px and moves nothing */
+.jn-error-summary__link { padding-block: 3px; } /* 3px: grows the target of the inline link to 24 px and moves nothing */
 @media (pointer: coarse) {
   .jn-error-summary__link { display: inline-block; padding-block: calc((var(--jn-size-target) - var(--jn-text-m) * var(--jn-leading-body)) / 2); }
 }
