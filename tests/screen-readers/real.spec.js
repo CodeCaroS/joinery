@@ -2,6 +2,7 @@
 // announced by the real one: NVDA on Windows, VoiceOver on macOS. The spoken log of each example is saved
 // to screen-reader-logs/ and uploaded by the workflow, so a person can read what was said.
 import { screenReaderTest as test } from "@guidepup/playwright";
+import { WindowsKeyCodes, WindowsModifiers } from "@guidepup/guidepup";
 import { expect } from "@playwright/test";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
@@ -30,27 +31,30 @@ function expectedNames(id, exampleName) {
 }
 
 /**
- * Puts the reader at the top of the page. Guidepup clicks the middle of the page and then presses Tab. Where
- * nothing focusable follows (a page without a control, or the click already landed in its only field), Tab
- * leaves the page for the browser's address bar, and NVDA read only that: "expanded, list" and silence (#154).
- * A stop at the end of the page catches the Tab. A shield over the page catches the click: in the Combobox it
- * landed in the field and opened the list, and NVDA stayed in focus mode without a word. Both are gone before
- * the reader starts to read.
+ * Puts the reader at the top of the page. For NVDA, Guidepup clicks the page, presses Tab and switches focus
+ * mode on and off. When Tab lands in a field, NVDA stays in focus mode (Escape only leaves it when NVDA entered
+ * it by itself) and says nothing or "blank" from then on; when nothing focusable follows, Tab leaves the page
+ * for the address bar (#154). So the page is inert for that moment and a plain stop is all Tab can reach. Then
+ * the page comes back and the reader goes to its top.
  */
 async function toWebContent(page, screenReader) {
+  if (reader !== "nvda") return screenReader.navigateToWebContent();
   await page.evaluate(() => {
     const stop = document.createElement("div");
     stop.tabIndex = 0;
     stop.dataset.stop = "";
-    stop.textContent = "End of the page";
-    const shield = document.createElement("div");
-    shield.dataset.stop = "";
-    Object.assign(shield.style, { position: "fixed", inset: "0", zIndex: "9" });
-    document.body.append(shield, stop);
+    stop.textContent = "Start";
+    for (const el of document.body.children) el.inert = true;
+    document.body.append(stop);
   });
   await page.bringToFront();
   await screenReader.navigateToWebContent();
-  await page.evaluate(() => document.querySelectorAll("[data-stop]").forEach(el => el.remove()));
+  await page.evaluate(() => {
+    document.querySelector("[data-stop]")?.remove();
+    for (const el of document.body.children) el.inert = false;
+  });
+  await page.waitForTimeout(500); // NVDA reads the page anew
+  await screenReader.perform({ keyCode: [WindowsKeyCodes.Home], modifiers: [WindowsModifiers.Control] });
 }
 
 mkdirSync(new URL("screen-reader-logs/", root), { recursive: true });
