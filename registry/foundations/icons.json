@@ -11,15 +11,22 @@
   ],
   "rules": [
     {
-      "text": "The stroke matches the weight of the text beside it: 1.5px next to regular text (--jn-icon-stroke), 2px next to bold text and on the current item (--jn-icon-stroke-bold). Heavier icons compete with the text.",
+      "text": "The stroke next to regular text is 1.5px (--jn-icon-stroke), which matches its weight. Heavier icons compete with the text.",
       "sources": [
         "gitlab-icons-lighten"
       ]
     },
     {
-      "text": "One stroke width across the set; vector-effect: non-scaling-stroke keeps it in px whatever the viewBox.",
+      "text": "A heavier 2px stroke (--jn-icon-stroke-bold) marks the current item, and goes with bold text in <strong>, <th> and primary buttons.",
+      "sources": []
+    },
+    {
+      "text": "One stroke width across the set, so no icon looks heavier than its neighbour.",
+      "sources": []
+    },
+    {
+      "text": "vector-effect: non-scaling-stroke on every shape inside the svg keeps the stroke in px whatever the viewBox and size. It is set on the shapes because the property is not inherited.",
       "sources": [
-        "lucide-stroke",
         "mdn-vector-effect"
       ]
     },
@@ -36,16 +43,24 @@
       ]
     },
     {
-      "text": "An asymmetric glyph (play, send, a forward arrow) in an icon-only button is centered by eye, not by its box: jn-icon--optical moves it an eighth of its size toward its open side, mirrored right to left.",
+      "text": "An asymmetric glyph, such as a play triangle, looks off-center when only its box is centered, so it is placed by eye.",
       "sources": [
         "shestopalov-optical-alignment"
       ]
     },
     {
-      "text": "Round shapes look smaller than square ones of the same size, so a circle is drawn a little larger: on a 24 grid a circle of 20 matches a square of 18. The Solar icons are drawn to such keylines, and native radio circles already fill their 24px box while the checkbox square sits inset. A round dot or badge placed beside a square part gets the same allowance instead of the same width.",
+      "text": "In an icon-only button, jn-icon--optical moves a glyph that opens to one side (play, send, a forward arrow) an eighth of its size toward that side. joinery mirrors no glyph, so the move is the same right to left; an app that mirrors a glyph moves it the other way.",
+      "sources": []
+    },
+    {
+      "text": "Round shapes look smaller than square ones of the same size, so a circle is drawn a little larger: on a 24 grid a circle of 20 matches a square of 18.",
       "sources": [
         "material-icon-keylines"
       ]
+    },
+    {
+      "text": "A round dot or badge placed beside a square part gets the same allowance instead of the same width.",
+      "sources": []
     }
   ],
   "relations": [

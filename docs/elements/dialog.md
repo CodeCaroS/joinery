@@ -134,9 +134,11 @@ Feature: Dialog
     And the app sets "open" to false
     Then the dialog is closed
 
-  Scenario: Focus goes in when it opens and returns to the opener
+  Scenario: Focus goes in when it opens, stays in on Tab, and returns to the opener
     Given the focus is on a button "Open" outside it
     When the app sets "open" to true
+    Then the focus is inside the dialog
+    When I press Tab 6 times
     Then the focus is inside the dialog
     When I press Escape
     Then the button "Open" outside it is focused again
@@ -190,7 +192,7 @@ Feature: Dialog
 | `--jn-space-4` | `24px` |
 | `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, pencil #24262b1f / #ecedf01f |
 | `--jn-radius-l` | `8px` |
-| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2e3033, contrast #ffffff / #1f1f1f, csv #ffffff / #1b2439, pencil #ffffff / #2d2f34 |
+| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2b2d30, contrast #ffffff / #1f1f1f, csv #ffffff / #1b2439, pencil #ffffff / #2d2f34 |
 | `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
 | `--jn-shadow-raised` | `0 16px 48px 0 #0000002e` |
 | `--jn-motion-fast` | `120ms` |

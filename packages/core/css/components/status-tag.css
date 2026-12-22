@@ -10,7 +10,8 @@
 .jn-status--running { border-color: var(--jn-color-accent); color: var(--jn-color-ink); }
 .jn-status--running::before {
   content: ""; width: calc(var(--jn-size-dot) * .75); height: calc(var(--jn-size-dot) * .75); border-radius: var(--jn-radius-round); background: var(--jn-color-accent);
-  animation: jn-status-pulse var(--jn-motion-loop) ease-in-out infinite;
+  /* Four pulses, under 5 seconds, then the dot rests: motion beside other content stops by itself (WCAG 2.2.2). */
+  animation: jn-status-pulse var(--jn-motion-loop) ease-in-out 4;
 }
 .jn-status--failed { border-color: var(--jn-color-error); color: var(--jn-color-error); }
 .jn-status--ok { border-color: var(--jn-color-ok); color: var(--jn-color-ok); }

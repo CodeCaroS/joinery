@@ -97,7 +97,8 @@ test("a button keeps its icon beside its text", () => {
   expect(icon.bottom).toBeLessThanOrEqual(label.getBoundingClientRect().bottom);
 });
 
-// #84: an asymmetric glyph is moved toward its open side, mirrored right to left.
+// #84: an asymmetric glyph is moved toward its open side. The glyphs are not mirrored right to left, so the
+// open side, and with it the move, is the same there (#223).
 test("an optical icon moves an eighth of its size toward its open side", () => {
   box = document.createElement("div");
   box.innerHTML = '<svg class="jn-icon jn-icon--optical" aria-hidden="true"></svg><div dir="rtl"><svg class="jn-icon jn-icon--optical" aria-hidden="true"></svg></div>';
@@ -105,7 +106,8 @@ test("an optical icon moves an eighth of its size toward its open side", () => {
   const [ltr, rtl] = box.querySelectorAll("svg");
   const size = parseFloat(getComputedStyle(ltr).inlineSize);
   expect(parseFloat(getComputedStyle(ltr).translate)).toBeCloseTo(size / 8, 1);
-  expect(parseFloat(getComputedStyle(rtl).translate)).toBeCloseTo(-size / 8, 1);
+  expect(parseFloat(getComputedStyle(rtl).translate)).toBeCloseTo(size / 8, 1);
+  expect(getComputedStyle(rtl).transform).toBe("none");
 });
 
 test("a quiet button's label keeps its underline", () => {

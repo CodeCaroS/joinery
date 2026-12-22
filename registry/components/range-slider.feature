@@ -44,3 +44,37 @@ Feature: RangeSlider
       { "props": { "label": "Price", "value": [200, 200], "min": 0, "max": 200, "step": 5, "format": "{value} €" } }
       """
     Then a press at the end of the track reaches the slider "Minimum"
+
+  Scenario: A tap on the track moves the nearest thumb there, without dragging
+    When I tap the slider track at 75 percent
+    Then the slider "Maximum" is at 150
+    And "change" is reported with [20, 150]
+    And the slider "Maximum" reads "150 €"
+    And the slider "Maximum" is focused
+    When I tap the slider track at 5 percent
+    Then the slider "Minimum" is at 10
+    And "change" is reported with [10, 150]
+    And the text "10 € to 150 €" is shown
+
+  Scenario: A tap on the track follows right to left
+    Given the page runs right to left
+    When I tap the slider track at 75 percent
+    Then the slider "Maximum" is at 150
+
+  Scenario: With one thumb a tap sets the value
+    Given the RangeSlider with:
+      """
+      { "props": { "label": "Volume", "value": 40 } }
+      """
+    When I tap the slider track at 90 percent
+    Then the slider "Volume" is at 90
+    And "change" is reported with 90
+
+  Scenario: A tap on a disabled slider changes nothing
+    Given the RangeSlider with:
+      """
+      { "props": { "label": "Volume", "value": 40, "disabled": true } }
+      """
+    When I tap the slider track at 90 percent
+    Then the slider "Volume" is at 40
+    And "change" is not reported

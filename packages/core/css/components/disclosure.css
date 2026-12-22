@@ -21,7 +21,7 @@
 @supports (interpolate-size: allow-keywords) {
   .jn-disclosure { interpolate-size: allow-keywords; }
   .jn-disclosure::details-content {
-    block-size: 0; overflow: hidden;
+    block-size: 0; overflow: clip; overflow-clip-margin: calc(var(--jn-focus-width) + var(--jn-focus-offset)); /* a focus ring at the edge is not cut */
     transition: block-size var(--jn-motion-fast) var(--jn-motion-ease), content-visibility var(--jn-motion-fast) allow-discrete;
   }
   .jn-disclosure[open]::details-content { block-size: auto; }

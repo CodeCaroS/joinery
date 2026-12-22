@@ -11,10 +11,8 @@
   ],
   "rules": [
     {
-      "text": "No serif display face. Headings are heavy system sans in the font's own letter spacing.",
-      "sources": [
-        "unsaid-ui"
-      ]
+      "text": "No serif display face. Headings are system sans, bold or heavier, in the font's own letter spacing.",
+      "sources": []
     },
     {
       "text": "Form controls never go below 1rem (16px by default), or iOS Safari zooms in on focus.",
@@ -35,7 +33,7 @@
       ]
     },
     {
-      "text": "Running text in .jn-prose: about 65 characters per line (max-inline-size: 65ch), under the 80 of WCAG 1.4.8, unitless line height of 1.55.",
+      "text": "Running text in .jn-prose: max-inline-size: 60ch, about 70 to 78 characters of English in common sans fonts (ch is the width of \"0\", wider than the average letter), under the 80 of WCAG 1.4.8, with a unitless line height of 1.55.",
       "sources": [
         "wcag-visual-presentation"
       ]
@@ -49,8 +47,7 @@
     {
       "text": "Numbers that are compared or that count use tabular figures (font-variant-numeric: tabular-nums): StatTile, Pagination, LoadMore, .jn-kbd. Not in running text.",
       "sources": [
-        "mdn-font-variant-numeric",
-        "unsaid-ui"
+        "mdn-font-variant-numeric"
       ]
     },
     {
@@ -58,7 +55,7 @@
       "sources": []
     },
     {
-      "text": "The larger the text, the smaller its line height: body text 1.55 (--jn-leading-body), headings 1.25 (--jn-leading-heading), large titles in components 1.1 (--jn-leading-tight). base.css sets headings in .jn-root at zero specificity, so a two-line heading in running text holds together and a component's own title wins. Text still survives a reader's line height of 1.5 (WCAG 1.4.12): nothing that holds text has a fixed height.",
+      "text": "The larger the text, the smaller its line height: body text 1.55 (--jn-leading-body), headings 1.25 (--jn-leading-heading), large titles in components 1.1 (--jn-leading-tight). base.css sets headings in .jn-root at zero specificity, so a two-line heading in running text holds together and a component's own title wins. h1 to h4 keep the browser's sizes; h5 and h6 take the body size, so no heading is smaller than the text. Text still survives a reader's line height of 1.5 (WCAG 1.4.12): nothing that holds text has a fixed height.",
       "sources": [
         "m3-type-scale",
         "wcag-text-spacing"

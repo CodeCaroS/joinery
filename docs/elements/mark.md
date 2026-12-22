@@ -62,8 +62,8 @@ What a screen reader announces for each example: [screen-reader/mark.md](../scre
 ## Rules
 
 - Search matches in a list are painted with the CSS Custom Highlight API (highlightMatches): no elements are added, so the text that is read and the rendered DOM stay as they are. Where the API is missing, wrap the matches in Mark. ([mdn-custom-highlight](#source-mdn-custom-highlight))
-- The marker is the plain theme's only accent and means one thing per product. ([unsaid-ui](#source-unsaid-ui))
-- In blue the powder blue alone is too weak behind text, so a red edge is the second signal. ([unsaid-ui](#source-unsaid-ui), [wcag-use-of-color](#source-wcag-use-of-color))
+- The marker is the plain theme's only accent and means one thing per product. (*no source: own assessment*)
+- In blue the powder blue alone is too weak behind text, so a red edge is the second signal. ([wcag-use-of-color](#source-wcag-use-of-color))
 
 ## Behavior
 
@@ -111,5 +111,4 @@ Feature: Mark
 ## Sources
 
 - <a id="source-mdn-custom-highlight"></a>**mdn-custom-highlight** (docs): [MDN: CSS Custom Highlight API (style text ranges without adding elements; ::highlight sets colors and decorations only)](https://developer.mozilla.org/en-US/docs/Web/API/CSS_Custom_Highlight_API)
-- <a id="source-unsaid-ui"></a>**unsaid-ui** (product): [unsaid web UI, themes plain and blue (CodeCaroS/unsaid, src/unsaid/static/app.css)](https://github.com/CodeCaroS/unsaid)
 - <a id="source-wcag-use-of-color"></a>**wcag-use-of-color** (standard): [WCAG 2.2 SC 1.4.1 Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)

@@ -21,11 +21,11 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ### Three commands, one recent (closed, as rendered on the server)
 
 ```json
-{"props":{"id":"cmd","apple":false,"recent":["found"],"commands":[{"id":"queue","label":"Open queue","shortcut":"Mod+1"},{"id":"found","label":"Show found text","keywords":["results"],"shortcut":"Mod+2"},{"id":"theme","label":"Switch theme"}]}}
+{"props":{"id":"cmd","apple":false,"recent":["found"],"commands":[{"id":"queue","label":"Open queue","shortcut":"Mod+Shift+L"},{"id":"found","label":"Show found text","keywords":["results"],"shortcut":"Mod+Shift+F"},{"id":"theme","label":"Switch theme"}]}}
 ```
 
 ```html
-<dialog id="cmd" class="jn-dialog jn-command" aria-label="Commands"><input class="jn-command__input" type="text" role="combobox" aria-label="Commands" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list" aria-activedescendant="cmd-found" placeholder="Type a command" autoComplete="off" value=""/><ul class="jn-command__list" id="cmd-list" role="listbox" aria-label="Commands"><li class="jn-command__option" id="cmd-found" role="option" aria-selected="true" data-id="found" data-keywords="results" aria-keyshortcuts="Control+2"><span class="jn-command__label">Show found text</span><kbd class="jn-kbd" aria-hidden="true">Ctrl+2</kbd></li><li class="jn-command__option" id="cmd-queue" role="option" aria-selected="false" data-id="queue" aria-keyshortcuts="Control+1"><span class="jn-command__label">Open queue</span><kbd class="jn-kbd" aria-hidden="true">Ctrl+1</kbd></li><li class="jn-command__option" id="cmd-theme" role="option" aria-selected="false" data-id="theme"><span class="jn-command__label">Switch theme</span></li></ul><p class="jn-command__empty" role="status" data-empty-text="No command found"></p><p class="jn-command__footer" aria-hidden="true"><span>Run</span><kbd class="jn-kbd">Enter</kbd></p></dialog>
+<dialog id="cmd" class="jn-dialog jn-command" aria-label="Commands"><input class="jn-command__input" type="text" role="combobox" aria-label="Commands" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list" aria-activedescendant="cmd-found" placeholder="Type a command" autoComplete="off" value=""/><ul class="jn-command__list" id="cmd-list" role="listbox" aria-label="Commands"><li class="jn-command__option" id="cmd-found" role="option" aria-selected="true" data-id="found" data-keywords="results" aria-keyshortcuts="Control+Shift+F"><span class="jn-command__label">Show found text</span><kbd class="jn-kbd" aria-hidden="true">Ctrl+Shift+F</kbd></li><li class="jn-command__option" id="cmd-queue" role="option" aria-selected="false" data-id="queue" aria-keyshortcuts="Control+Shift+L"><span class="jn-command__label">Open queue</span><kbd class="jn-kbd" aria-hidden="true">Ctrl+Shift+L</kbd></li><li class="jn-command__option" id="cmd-theme" role="option" aria-selected="false" data-id="theme"><span class="jn-command__label">Switch theme</span></li></ul><p class="jn-command__empty" role="status" data-empty-text="No command found"></p><p class="jn-command__footer" aria-hidden="true"><span>Run</span><kbd class="jn-kbd">Enter</kbd></p></dialog>
 ```
 
 ## Import
@@ -46,7 +46,7 @@ Source files: [react](../../packages/react/src/CommandMenu.jsx), [vue](../../pac
 |---|---|---|---|
 | id | `string` |  | Required; ids of the list and options are derived from it. |
 | open | `boolean` | `false` | Opens with showModal() and clears the search. |
-| commands | `{ id, label, keywords?, shortcut? }[]` |  | shortcut is written with Mod, e.g. "Mod+Shift+P". |
+| commands | `{ id, label, keywords?, shortcut? }[]` |  | shortcut is written with Mod, e.g. "Mod+Shift+L". |
 | recent | `string[]` | `[]` | Command ids used last, most recent first; shown first while the search is empty. |
 | label | `string` | `"Commands"` | Accessible name of the dialog, field and list. |
 | placeholder | `string` | `"Type a command"` | Placeholder of the search field. |
@@ -92,7 +92,7 @@ What a screen reader announces for each example: [screen-reader/command-menu.md]
 
 ## Rules
 
-- Open with a shortcut (Mod+K or Mod+Shift+P), search incrementally or fuzzily, and show recent commands first. ([wikipedia-command-palette](#source-wikipedia-command-palette))
+- Open with a shortcut (Mod+K), search incrementally or fuzzily, and show recent commands first. ([wikipedia-command-palette](#source-wikipedia-command-palette))
 - Entries show their shortcut, so the menu teaches the faster way. ([nng-accelerators](#source-nng-accelerators), [wikipedia-command-palette](#source-wikipedia-command-palette))
 - The footer names the main action and its key; the page behind is blurred, not darkened. ([lead-raycast](#source-lead-raycast))
 - Use the combobox pattern: focus stays in the field and the active option is referenced with aria-activedescendant. ([apg-combobox](#source-apg-combobox))
@@ -111,8 +111,8 @@ Feature: CommandMenu
     Given the CommandMenu with:
       """
       { "props": { "id": "cmd", "open": false, "apple": false, "recent": ["found"],
-                   "commands": [ { "id": "queue", "label": "Open queue", "shortcut": "Mod+1" },
-                                 { "id": "found", "label": "Show found text", "keywords": ["results"], "shortcut": "Mod+2" },
+                   "commands": [ { "id": "queue", "label": "Open queue", "shortcut": "Mod+Shift+L" },
+                                 { "id": "found", "label": "Show found text", "keywords": ["results"], "shortcut": "Mod+Shift+F" },
                                  { "id": "theme", "label": "Switch theme" } ] } }
       """
 
@@ -120,7 +120,7 @@ Feature: CommandMenu
     When the app sets "open" to true
     Then the combobox "Commands" is focused
     And the option "Show found text" is active
-    And the option "Show found text" has "aria-keyshortcuts" set to "Control+2"
+    And the option "Show found text" has "aria-keyshortcuts" set to "Control+Shift+F"
 
   Scenario: Typing filters, Enter runs the first match
     When the app sets "open" to true
@@ -227,7 +227,7 @@ Feature: CommandMenu
 | `--jn-space-4` | `24px` |
 | `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, pencil #24262b1f / #ecedf01f |
 | `--jn-radius-l` | `8px` |
-| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2e3033, contrast #ffffff / #1f1f1f, csv #ffffff / #1b2439, pencil #ffffff / #2d2f34 |
+| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2b2d30, contrast #ffffff / #1f1f1f, csv #ffffff / #1b2439, pencil #ffffff / #2d2f34 |
 | `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
 | `--jn-shadow-raised` | `0 16px 48px 0 #0000002e` |
 | `--jn-motion-fast` | `120ms` |

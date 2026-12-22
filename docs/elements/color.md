@@ -9,9 +9,9 @@ Five built-in themes (plain, blue, contrast, csv, pencil) and your own, each wit
 ## Rules
 
 - Two tiers: the theme files hold the base values, the --jn-color-* names are what components use, so a theme changes values without touching a component. The neutrals form a scale in OKLCH lightness (paper, soft, line, quiet, ink, each further from the paper than the one before, checked in tests/lightness.test.js), and createTheme derives its colors in OKLCH, where equal steps look equal. ([w3c-design-tokens](#source-w3c-design-tokens), [oklch-evil-martians](#source-oklch-evil-martians))
-- One accent, and it means one thing. In plain it is the yellow marker; nothing else is yellow. ([unsaid-ui](#source-unsaid-ui), [impeccable](#source-impeccable))
-- No tinted page backgrounds (no beige, no sage, no cream). Paper is #fff or #121212. ([unsaid-ui](#source-unsaid-ui))
-- Text colors reach 4.5:1 against paper and soft; tests/contrast.test.js checks every pair in both themes and both schemes. ([wcag-contrast](#source-wcag-contrast))
+- One accent, and it means one thing. In plain it is the yellow marker; nothing else is yellow. ([impeccable](#source-impeccable))
+- No tinted page backgrounds (no beige, no sage, no cream). Light paper is #fff; dark paper is a dark grey or a deep tint of the brand color (see below). (*no source: own assessment*)
+- Text colors reach 4.5:1 against the surfaces they sit on (paper, soft, raised), and the accent reaches 3:1 against paper and raised; tests/contrast.test.js checks these pairs in every built-in theme and both schemes. ([wcag-contrast](#source-wcag-contrast), [wcag-non-text](#source-wcag-non-text))
 - Color is never the only signal: a state also has a word, an edge or a shape. ([wcag-use-of-color](#source-wcag-use-of-color))
 - Light and dark come from light-dark() and color-scheme, so one token holds both values. ([mdn-light-dark](#source-mdn-light-dark), [lead-ania-kubow](#source-lead-ania-kubow))
 - Dark paper is a dark grey or a deep tint of the brand color (plain #121212, csv a navy near-black), never pure black; only the contrast theme uses black on purpose. Checked by tests/contrast.test.js. ([material-dark-theme](#source-material-dark-theme))
@@ -32,7 +32,7 @@ Five built-in themes (plain, blue, contrast, csv, pencil) and your own, each wit
 | `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2c3650, pencil #e1e2e5 / #33363c |
 | `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, pencil #24262b1f / #ecedf01f |
 | `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #131b2e, pencil #f5f5f6 / #1c1d21 |
-| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2e3033, contrast #ffffff / #1f1f1f, csv #ffffff / #1b2439, pencil #ffffff / #2d2f34 |
+| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2b2d30, contrast #ffffff / #1f1f1f, csv #ffffff / #1b2439, pencil #ffffff / #2d2f34 |
 | `--jn-color-marker` | plain #ffe14d / #ffe14d, blue #a8dadc / #a8dadc, contrast #00e5ff / #00e5ff, csv #fca311 / #fca311, pencil #ffc9bd / #ffc9bd |
 | `--jn-color-marker-text` | plain #111111 / #111111, blue #1d3557 / #1d3557, contrast #000000 / #000000, csv #14213d / #000000, pencil #24262b / #24262b |
 | `--jn-color-marker-edge` | plain transparent / transparent, blue #e63946 / #e63946, contrast #000000 / #ffffff, csv transparent / transparent, pencil transparent / transparent |
@@ -49,9 +49,9 @@ Five built-in themes (plain, blue, contrast, csv, pencil) and your own, each wit
 
 - <a id="source-w3c-design-tokens"></a>**w3c-design-tokens** (standard): [W3C Design Tokens Community Group: Format module (aliases let semantic tokens refer to base values)](https://www.designtokens.org/tr/drafts/format/)
 - <a id="source-oklch-evil-martians"></a>**oklch-evil-martians** (article): [Evil Martians: OKLCH in CSS, why we moved from RGB and HSL (equal lightness steps look equal; predictable palettes)](https://evilmartians.com/chronicles/oklch-in-css-why-quit-rgb-hsl)
-- <a id="source-unsaid-ui"></a>**unsaid-ui** (product): [unsaid web UI, themes plain and blue (CodeCaroS/unsaid, src/unsaid/static/app.css)](https://github.com/CodeCaroS/unsaid)
 - <a id="source-impeccable"></a>**impeccable** (docs): [impeccable design rules by Paul Bakaus, used for the unsaid UI](https://github.com/pbakaus/impeccable)
 - <a id="source-wcag-contrast"></a>**wcag-contrast** (standard): [WCAG 2.2 SC 1.4.3 Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
+- <a id="source-wcag-non-text"></a>**wcag-non-text** (standard): [WCAG 2.2 SC 1.4.11 Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
 - <a id="source-wcag-use-of-color"></a>**wcag-use-of-color** (standard): [WCAG 2.2 SC 1.4.1 Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)
 - <a id="source-mdn-light-dark"></a>**mdn-light-dark** (docs): [MDN: light-dark() CSS function](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark)
 - <a id="source-lead-ania-kubow"></a>**lead-ania-kubow** (lead): [Ania Kubow's CSS videos (@aniakubow): light-dark(), details name, dialog, accent-color, 16 px inputs on iOS, prefers-reduced-motion](https://www.tiktok.com/@aniakubow)

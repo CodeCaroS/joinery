@@ -78,7 +78,7 @@
     "default": "messages in a column; others on paper with a line at the start side, own on the soft surface at the end side",
     "hover": "n/a: only the attachment links react, as links do",
     "focus": "the shared focus ring on attachment links",
-    "active": "n/a: messages are text, not controls",
+    "active": "the attachment link gets a thicker underline; messages are text",
     "disabled": "n/a: nothing to switch off",
     "loading": "n/a: show an ActivityIndicator above the log while older messages load",
     "error": "n/a: report a message that failed to send with a StatusMessage under the composer",

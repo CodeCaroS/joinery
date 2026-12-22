@@ -23,7 +23,7 @@
     },
     {
       "part": "jn-range__track",
-      "role": "The line and the fill between the thumbs (--jn-low, --jn-high)."
+      "role": "The line and the fill between the thumbs (--jn-low, --jn-high). A tap on it moves the nearest thumb there."
     },
     {
       "part": "jn-range__input",
@@ -108,6 +108,18 @@
     {
       "name": "high",
       "description": "High thumb's position as a fraction (0 to 1), set by script."
+    },
+    {
+      "name": "range-clip",
+      "description": "Set by the CSS on touch: how much of its clear border each of two close thumbs gives up."
+    },
+    {
+      "name": "range-clip-left",
+      "description": "Set by the CSS: the clip on the left of this thumb."
+    },
+    {
+      "name": "range-clip-right",
+      "description": "Set by the CSS: the clip on the right of this thumb."
     }
   ],
   "states": [],
@@ -122,6 +134,7 @@
     "success": "n/a: the values in words are the result"
   },
   "a11y": [
+    "A tap or click on the track moves the nearest thumb there, so no value needs dragging.",
     "Native range inputs: role slider, arrow keys, Home, End and Page Up/Down come from the browser, and so does support in touch screen readers.",
     "Each thumb has its own name (\"Minimum\", \"Maximum\") inside a fieldset named by the legend.",
     "aria-valuetext reads the value with its unit (\"20 €\").",
@@ -152,6 +165,12 @@
     {
       "text": "Use a slider for approximate values; offer number fields where the exact value matters.",
       "sources": []
+    },
+    {
+      "text": "A tap on the track moves the nearest thumb there: dragging is never the only way with a single pointer.",
+      "sources": [
+        "wcag-dragging"
+      ]
     },
     {
       "text": "Every thumb works with the keyboard.",

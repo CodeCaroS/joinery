@@ -75,7 +75,7 @@ Source files: [react](../../packages/react/src/Button.jsx), [vue](../../packages
 | Name | Type | Default | Description |
 |---|---|---|---|
 | variant | `"primary" | "secondary" | "quiet" | "danger"` | `"primary"` | Visual weight. One primary per screen. |
-| size | `"medium" | "small"` | `"medium"` | small for dense rows and cards: 24 px high, the WCAG 2.5.8 minimum. Space small buttons at least 24 px apart; never for the main action. |
+| size | `"medium" | "small"` | `"medium"` | small for dense rows and cards: 24 px high with a mouse, the WCAG 2.5.8 minimum, 44 px on touch. Never for the main action. |
 | type | `"button" | "submit" | "reset"` | `"button"` | Native button type. Defaults to button so it never submits a form by accident. |
 | disabled | `boolean` | `false` | Sets aria-disabled and blocks clicks. Point aria-describedby at the text that says why. |
 | loading | `boolean` | `false` | Sets aria-busy, keeps the width, shows a running line, blocks clicks. |
@@ -100,9 +100,9 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 | State | Look |
 |---|---|
 | default | primary: ink fill with paper text; secondary and danger: paper with an edge; quiet: underlined text |
-| hover | primary brighter, secondary and danger on soft, quiet with a thicker underline (pointer devices only) |
+| hover | primary on a lighter fill of its ink, secondary and danger on soft, quiet with a thicker underline (pointer devices only, not when disabled or busy) |
 | focus | the shared focus ring: a 3px ink outline on :focus-visible |
-| active | darker (primary) or on soft (secondary, danger), slightly smaller when motion is allowed; quiet gets a 3px underline |
+| active | primary on a fill mixed further towards the paper, secondary and danger on soft, slightly smaller when motion is allowed; quiet gets a 3px underline |
 | disabled | aria-disabled: faded, stays focusable so the reason can be read, clicks ignored |
 | loading | aria-busy: a running line, the label stays, clicks ignored |
 | error | n/a: the result of the action is told by StatusMessage, Toast or the field |
@@ -112,7 +112,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 - Uses aria-disabled instead of the disabled attribute: the button stays in the tab order and screen readers can reach the reason.
 - aria-busy tells assistive tech that the action is running; the label is still read.
-- Minimum size 44 by 44 px by default; size small keeps 24 by 24 px with spacing (WCAG 2.5.8).
+- Minimum size 44 by 44 px by default; size small keeps 24 by 24 px with a mouse (WCAG 2.5.8) and 44 by 44 px on touch.
 
 What a screen reader announces for each example: [screen-reader/button.md](../screen-reader/button.md).
 
@@ -123,7 +123,7 @@ What a screen reader announces for each example: [screen-reader/button.md](../sc
 - While loading keep the width and ignore further clicks. ([lead-button-rules](#source-lead-button-rules))
 - A disabled button says why, in visible text next to it. ([lead-button-rules](#source-lead-button-rules), [mdn-aria-disabled](#source-mdn-aria-disabled))
 - At least 44 by 44 px. ([wcag-target-aaa](#source-wcag-target-aaa))
-- A small size still keeps 24 by 24 CSS px, and small targets are spaced so a 24 px circle around each touches no other. ([wcag-target-aa](#source-wcag-target-aa))
+- A small size still keeps 24 by 24 CSS px with a mouse, and 44 by 44 on touch. ([wcag-target-aa](#source-wcag-target-aa))
 
 ## Behavior
 

@@ -204,7 +204,7 @@ Feature: HoldButton
 
 ## Relations
 
-- is constrained by [Keyboard and access](keyboard.md): Holding Space or Enter does what holding the pointer does; letting go or losing focus cancels.
+- is constrained by [Keyboard and access](keyboard.md): Holding Space or Enter does what holding the pointer does; a press that is not held asks, and a second press confirms.
 - is constrained by [Security](security.md): Duration through the CSSOM.
 - is an alternative to [ConfirmDialog](confirm-dialog.md): HoldButton when one rare destructive button needs friction without a dialog; ConfirmDialog when the consequence needs words.
 - extends [Button](button.md): Uses the danger variant of Button and adds the hold behavior.

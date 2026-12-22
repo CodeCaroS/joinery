@@ -35,7 +35,7 @@
       "name": "optical",
       "type": "boolean",
       "default": "false",
-      "description": "Nudges a one-sided glyph (play, arrow) an eighth of its size toward its open side, mirrored right to left."
+      "description": "Nudges a one-sided glyph (play, arrow) an eighth of its size toward its open side. Glyphs are not mirrored right to left, so neither is the nudge."
     }
   ],
   "states": [

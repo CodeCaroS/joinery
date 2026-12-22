@@ -2,7 +2,7 @@
    scope; cells don't wrap (a value like 2026-01-15 stays whole, the region scrolls instead); numbers sit right-aligned in tabular figures so their digits line up. A sortable column has a
    button in its header and aria-sort, and an arrow that shows the direction. The wrapper is a focusable,
    named region that scrolls sideways on narrow screens, so the page itself never does (WCAG 1.4.10). */
-.jn-table { max-width: 100%; overflow-x: auto; }
+.jn-table { max-width: 100%; overflow-x: auto; scroll-padding-inline: calc(var(--jn-focus-width) + var(--jn-focus-offset)); } /* a sort button scrolled to on focus keeps its ring */
 .jn-table__table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .jn-table__caption { padding-block-end: var(--jn-space-2); text-align: start; font-weight: var(--jn-weight-heavy); }
 .jn-table__head, .jn-table__cell {
@@ -20,6 +20,9 @@
   min-height: var(--jn-size-target-min); margin: calc(-1 * var(--jn-space-1)) 0; padding: 0;
   font: inherit; color: inherit; background: none; border: 0; cursor: pointer;
 }
+.jn-table__sort { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.jn-table__sort:active { text-decoration: underline; text-underline-offset: 3px; }
+@media (pointer: coarse) { .jn-table__sort { min-height: var(--jn-size-target); } }
 .jn-table__head--numeric .jn-table__sort { flex-direction: row-reverse; }
 .jn-table__head[aria-sort] { color: var(--jn-color-ink); }
 .jn-table__arrow { display: inline-block; width: 1ch; text-align: center; }
@@ -41,7 +44,7 @@
   /* Headers without a sort button are hidden for the eye (each cell names its column); sortable ones stay
      as a row of buttons above the cards, so sorting still works on a phone. */
   .jn-table--stack .jn-table__table > thead { display: block; }
-  .jn-table--stack .jn-table__table > thead tr { display: flex; flex-wrap: wrap; gap: var(--jn-space-2); padding-block-end: var(--jn-space-2); border-bottom: 1px solid var(--jn-color-line); }
+  .jn-table--stack .jn-table__table > thead tr { display: flex; flex-wrap: wrap; gap: var(--jn-space-2); padding-block-end: var(--jn-space-2); padding-inline: calc(var(--jn-focus-width) + var(--jn-focus-offset)); /* room for the sort buttons' focus ring, which the scrolling region would cut */ border-bottom: 1px solid var(--jn-color-line); }
   .jn-table--stack .jn-table__table > thead th { display: block; padding: 0; border: 0; }
   .jn-table--stack .jn-table__table > thead th:not(:has(.jn-table__sort)) {
     position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;

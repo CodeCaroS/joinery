@@ -2,26 +2,30 @@
   "id": "sizing",
   "kind": "foundation",
   "name": "Sizing",
-  "summary": "Minimum target sizes and the height of thin progress lines.",
+  "summary": "Target sizes on touch and with a mouse, and the sizes of lines, borders, marks, dots and the navigation rail.",
   "tokenGroups": [
     "size"
   ],
   "rules": [
     {
-      "text": "Anything you tap is at least 44 by 44 px (size-target).",
+      "text": "On touch screens (@media (pointer: coarse)) what you tap is at least 44 by 44 px (size-target). Links inside a sentence are excepted.",
       "sources": [
         "wcag-target-aaa",
         "lead-button-rules"
       ]
     },
     {
-      "text": "Only dense, secondary controls may go down to 24 px (size-target-min), and then they need spacing around them.",
+      "text": "With a mouse a dense, secondary control may be smaller, never below 24 by 24 px (size-target-min). WCAG asks for space only around targets under 24 px.",
       "sources": [
         "wcag-target-aa"
       ]
     },
     {
-      "text": "Give spacing between adjacent targets to the targets themselves, so the pointer never falls into a gap.",
+      "text": "Small cells that stand for a position stay at 24 px on touch too: Heatmap days and Timeline events (at least 24 px wide, as long as they last).",
+      "sources": []
+    },
+    {
+      "text": "In stacked navigation (bottom bar, rail, drawer, menus) give the spacing to the targets themselves, so the pointer never falls into a gap. Separate buttons, tabs and chips may keep a small gap.",
       "sources": [
         "lead-nav-gaps"
       ]

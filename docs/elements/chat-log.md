@@ -75,7 +75,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 | default | messages in a column; others on paper with a line at the start side, own on the soft surface at the end side |
 | hover | n/a: only the attachment links react, as links do |
 | focus | the shared focus ring on attachment links |
-| active | n/a: messages are text, not controls |
+| active | the attachment link gets a thicker underline; messages are text |
 | disabled | n/a: nothing to switch off |
 | loading | n/a: show an ActivityIndicator above the log while older messages load |
 | error | n/a: report a message that failed to send with a StatusMessage under the composer |
@@ -121,11 +121,12 @@ Feature: ChatLog
 
 ## Relations
 
+- is constrained by [Security](security.md): safeHref() on every link from props.
 - pairs with [ChatComposer](chat-composer.md): The field below the log where the next message is written.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-line`, `--jn-color-paper`, `--jn-color-soft`
 - uses foundation [Radius](radius.md) via `--jn-radius-l`
-- uses foundation [Sizing](sizing.md) via `--jn-size-border`, `--jn-size-target`
+- uses foundation [Sizing](sizing.md) via `--jn-size-border`, `--jn-size-target`, `--jn-size-mark`
 - uses foundation [Space](space.md) via `--jn-space-3`, `--jn-space-1`, `--jn-space-2`
 - uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`
 
@@ -162,6 +163,7 @@ Feature: ChatLog
 | `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #0b1222, pencil #ffffff / #141518 |
 | `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #131b2e, pencil #f5f5f6 / #1c1d21 |
 | `--jn-size-target` | `44px` |
+| `--jn-size-mark` | `3px` |
 
 ## Sources
 

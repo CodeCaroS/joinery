@@ -43,14 +43,11 @@
     },
     {
       "text": "The marker is the plain theme's only accent and means one thing per product.",
-      "sources": [
-        "unsaid-ui"
-      ]
+      "sources": []
     },
     {
       "text": "In blue the powder blue alone is too weak behind text, so a red edge is the second signal.",
       "sources": [
-        "unsaid-ui",
         "wcag-use-of-color"
       ]
     }

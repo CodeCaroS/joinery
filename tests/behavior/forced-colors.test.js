@@ -104,6 +104,36 @@ for (const framework of ["react", "vue", "svelte", "jinja"]) {
     expect(getComputedStyle(other).outlineStyle).toBe("none");
   });
 
+  test(`a range slider keeps its line and its chosen part (${framework})`, async () => {
+    mounted = await mount(framework, "range");
+    const track = mounted.target.querySelector(".jn-range__track");
+    const line = getComputedStyle(track, "::before"), chosen = getComputedStyle(track, "::after");
+    expect(line.backgroundColor).not.toBe(page());
+    expect(chosen.backgroundColor).not.toBe(page());
+    expect(chosen.height).not.toBe(line.height);
+  });
+
+  test(`a disabled menu item looks different from an enabled one (${framework})`, async () => {
+    mounted = await mount(framework, "menu");
+    const [on, off] = mounted.target.querySelectorAll('[role="menuitem"]');
+    expect(getComputedStyle(off).color).not.toBe(getComputedStyle(on).color);
+  });
+
+  test(`a disabled month button looks different from an enabled one (${framework})`, async () => {
+    mounted = await mount(framework, "monthEdge");
+    const [back, ahead] = mounted.target.querySelectorAll(".jn-calendar__step");
+    expect(getComputedStyle(back).color).not.toBe(getComputedStyle(ahead).color);
+  });
+
+  test(`the focus ring shows on a filled segment (${framework})`, async () => {
+    mounted = await mount(framework, "pressed");
+    const [on, off] = mounted.target.querySelectorAll(".jn-segmented__option");
+    on.focus({ focusVisible: true });
+    expect(getComputedStyle(on).outlineColor).not.toBe(bg(on));
+    off.focus({ focusVisible: true });
+    expect(getComputedStyle(off).outlineColor).not.toBe(bg(off));
+  });
+
   test(`a floating surface keeps an edge (${framework})`, async () => {
     mounted = await mount(framework, "toast");
     expect(getComputedStyle(mounted.target.querySelector(".jn-toast__box")).borderTopStyle).toBe("solid");

@@ -24,6 +24,9 @@
   translate: calc(var(--jn-space-6) - 4px - var(--jn-switch-thumb) - 2 * var(--jn-space-1)) 0;
 }
 .jn-switch:dir(rtl)[aria-checked="true"] .jn-switch__thumb { translate: calc((var(--jn-space-6) - 4px - var(--jn-switch-thumb) - 2 * var(--jn-space-1)) * -1) 0; }
+/* Pressed: the thumb gets smaller, which shows in every theme and in both positions. */
+.jn-switch { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.jn-switch:active:not([aria-disabled="true"]) .jn-switch__thumb { scale: 0.75; }
 .jn-switch__label { min-width: 0; }
 .jn-switch[aria-disabled="true"] { opacity: var(--jn-opacity-disabled); cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) { .jn-switch__track, .jn-switch__thumb { transition: none; } }

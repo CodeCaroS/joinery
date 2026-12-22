@@ -98,7 +98,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 | default | text input with a list button, list closed |
 | hover | option on soft (pointer devices only) |
 | focus | the shared focus ring: a 3px ink outline on :focus-visible on the input; the active option (aria-activedescendant) is marked in the list |
-| active | option on the soft surface |
+| active | option on the soft surface; a chosen chip turns to ink on soft |
 | disabled | n/a: use a read-only TextField instead |
 | loading | a status line in the list says it is loading |
 | error | aria-invalid with the error text below, as TextField |
@@ -261,6 +261,7 @@ Feature: Combobox
 
 ## Relations
 
+- is constrained by [Elevation and surfaces](elevation.md): Raised list, alpha edge, no shadow.
 - is extended by [Autocomplete](autocomplete.md): The same field and list, in free-text mode: the text is the value, the list only suggests.
 - extends [TextField](text-field.md): The same frame, label, hint and error.
 - is an alternative to [Select](select.md): Select for a few known options; Combobox when there are many or the app looks them up.
@@ -312,7 +313,7 @@ Feature: Combobox
 | `--jn-radius-s` | `3px` |
 | `--jn-text-l` | `1.375rem` |
 | `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, pencil #24262b1f / #ecedf01f |
-| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2e3033, contrast #ffffff / #1f1f1f, csv #ffffff / #1b2439, pencil #ffffff / #2d2f34 |
+| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2b2d30, contrast #ffffff / #1f1f1f, csv #ffffff / #1b2439, pencil #ffffff / #2d2f34 |
 | `--jn-size-line` | `4px` |
 | `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
 | `--jn-size-target-min` | `24px` |

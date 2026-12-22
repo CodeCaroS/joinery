@@ -4,12 +4,12 @@
 
 Foundation · id `radius`
 
-Small radii keep the look technical. round is only for dots and thin lines.
+Small radii keep the look technical. round is for dots, thin lines and circles that are part of a control's shape.
 
 ## Rules
 
-- Controls use m (6px), surfaces l (8px), marks and tags s (3px). ([unsaid-ui](#source-unsaid-ui))
-- A theme may choose its corners as one set: sharp (0), slight (3, 6, 8px, the default) or round (6, 12, 16px). Never a radius per component: marks, controls and surfaces keep their order in every set, and round stays for dots and thin lines. contrast is sharp, pencil round. (*no source: own assessment*)
+- l (8px) for modal and page-level surfaces (Dialog, sheets, ConsentBanner, the UndoToast, the drop zone), m (6px) for controls, cards' pictures and anchored popups (Menu, Popover, the Combobox list, CodeBlock), s (3px) for small dense parts (chips, tags, marks, tooltips, heatmap cells, timeline blocks). round is for dots, thin lines and circles that are part of a control's shape (switch, calendar days, step marks, slider thumbs, count badges). (*no source: own assessment*)
+- A theme may choose its corners as one set: sharp (0), slight (3, 6, 8px, the default) or round (6, 12, 16px). Never a radius of its own per component: s, m and l keep their order in every set, and the round circles and lines stay round in all three. contrast is sharp, pencil round. (*no source: own assessment*)
 
 ## Relations
 
@@ -23,7 +23,3 @@ Small radii keep the look technical. round is only for dots and thin lines.
 | `--jn-radius-m` | `6px` |
 | `--jn-radius-l` | `8px` |
 | `--jn-radius-round` | `999px` |
-
-## Sources
-
-- <a id="source-unsaid-ui"></a>**unsaid-ui** (product): [unsaid web UI, themes plain and blue (CodeCaroS/unsaid, src/unsaid/static/app.css)](https://github.com/CodeCaroS/unsaid)

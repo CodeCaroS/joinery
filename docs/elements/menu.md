@@ -21,11 +21,11 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ### Actions for a file
 
 ```json
-{"props":{"id":"file-actions","label":"Actions","apple":false,"items":[{"value":"rename","label":"Rename","shortcut":"F2"},{"value":"duplicate","label":"Duplicate","shortcut":"Mod+D"},{"value":"share","label":"Share","disabled":true},{"separator":true},{"value":"delete","label":"Delete","danger":true}]}}
+{"props":{"id":"file-actions","label":"Actions","apple":false,"items":[{"value":"rename","label":"Rename","shortcut":"F2"},{"value":"duplicate","label":"Duplicate","shortcut":"Mod+Shift+U"},{"value":"share","label":"Share","disabled":true},{"separator":true},{"value":"delete","label":"Delete","danger":true}]}}
 ```
 
 ```html
-<div class="jn-menu"><button type="button" class="jn-button jn-button--secondary jn-menu__button" popoverTarget="file-actions" aria-haspopup="menu" aria-expanded="false" aria-controls="file-actions"><span class="jn-button__label">Actions</span></button><div id="file-actions" class="jn-menu__list" role="menu" aria-label="Actions" popover="auto"><button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="rename" aria-keyshortcuts="F2"><span class="jn-menu__label">Rename</span><kbd class="jn-kbd" aria-hidden="true">F2</kbd></button><button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="duplicate" aria-keyshortcuts="Control+D"><span class="jn-menu__label">Duplicate</span><kbd class="jn-kbd" aria-hidden="true">Ctrl+D</kbd></button><button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="share" aria-disabled="true"><span class="jn-menu__label">Share</span></button><div class="jn-menu__separator" role="separator"></div><button type="button" class="jn-menu__item jn-menu__item--danger" role="menuitem" tabindex="-1" data-value="delete"><span class="jn-menu__label">Delete</span></button></div></div>
+<div class="jn-menu"><button type="button" class="jn-button jn-button--secondary jn-menu__button" popoverTarget="file-actions" aria-haspopup="menu" aria-expanded="false" aria-controls="file-actions"><span class="jn-button__label">Actions</span></button><div id="file-actions" class="jn-menu__list" role="menu" aria-label="Actions" popover="auto"><button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="rename" aria-keyshortcuts="F2"><span class="jn-menu__label">Rename</span><kbd class="jn-kbd" aria-hidden="true">F2</kbd></button><button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="duplicate" aria-keyshortcuts="Control+Shift+U"><span class="jn-menu__label">Duplicate</span><kbd class="jn-kbd" aria-hidden="true">Ctrl+Shift+U</kbd></button><button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="share" aria-disabled="true"><span class="jn-menu__label">Share</span></button><div class="jn-menu__separator" role="separator"></div><button type="button" class="jn-menu__item jn-menu__item--danger" role="menuitem" tabindex="-1" data-value="delete"><span class="jn-menu__label">Delete</span></button></div></div>
 ```
 
 ### Grouped, as a context menu
@@ -84,7 +84,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 | hover | item on soft with the accent marker on the start edge (pointer devices only) |
 | focus | the focused item looks like the hovered one, and keys move focus |
 | active | item on the soft surface |
-| disabled | aria-disabled item: quiet, not-allowed cursor, no marker, still focusable |
+| disabled | aria-disabled item: faded, not-allowed cursor, no marker, still focusable |
 | loading | n/a: nothing is fetched |
 | error | n/a: nothing can fail |
 | success | n/a: choosing closes the menu |
@@ -121,14 +121,14 @@ Feature: Menu
   Scenario: The button opens it with focus on the first item
     Given the Menu with:
       """
-      { "props": { "id": "file-actions", "label": "Actions", "apple": false, "items": [ { "value": "rename", "label": "Rename", "shortcut": "F2" }, { "value": "duplicate", "label": "Duplicate", "shortcut": "Mod+D" }, { "value": "share", "label": "Share", "disabled": true }, { "separator": true }, { "value": "delete", "label": "Delete", "danger": true } ] } }
+      { "props": { "id": "file-actions", "label": "Actions", "apple": false, "items": [ { "value": "rename", "label": "Rename", "shortcut": "F2" }, { "value": "duplicate", "label": "Duplicate", "shortcut": "Mod+Shift+U" }, { "value": "share", "label": "Share", "disabled": true }, { "separator": true }, { "value": "delete", "label": "Delete", "danger": true } ] } }
       """
     Then the button "Actions" has "aria-expanded" set to "false"
     When I click the button "Actions"
     Then the popover is open
     And the menuitem "Rename" is focused
     And the button "Actions" has "aria-expanded" set to "true"
-    And the menuitem "Duplicate" has "aria-keyshortcuts" set to "Control+D"
+    And the menuitem "Duplicate" has "aria-keyshortcuts" set to "Control+Shift+U"
 
   Scenario: Arrows move, wrap and skip disabled items; Enter picks
     Given the Menu with:
@@ -217,6 +217,7 @@ Feature: Menu
 
 ## Relations
 
+- is constrained by [Elevation and surfaces](elevation.md): Raised surface, alpha edge, no shadow.
 - contains [Button](button.md): The trigger is a Button with popovertarget.
 - is an alternative to [Select](select.md): Select picks a value that stays shown; Menu runs an action and closes.
 - is an alternative to [CommandMenu](command-menu.md): CommandMenu searches many commands; Menu lists a few for one thing.
@@ -273,7 +274,7 @@ Feature: Menu
 | `--jn-motion-slow` | `400ms` |
 | `--jn-motion-press` | `0.97` |
 | `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, pencil #24262b1f / #ecedf01f |
-| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2e3033, contrast #ffffff / #1f1f1f, csv #ffffff / #1b2439, pencil #ffffff / #2d2f34 |
+| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2b2d30, contrast #ffffff / #1f1f1f, csv #ffffff / #1b2439, pencil #ffffff / #2d2f34 |
 | `--jn-space-4` | `24px` |
 | `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
 | `--jn-focus-width` | `3px` |

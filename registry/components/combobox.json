@@ -144,7 +144,7 @@
     "default": "text input with a list button, list closed",
     "hover": "option on soft (pointer devices only)",
     "focus": "the shared focus ring: a 3px ink outline on :focus-visible on the input; the active option (aria-activedescendant) is marked in the list",
-    "active": "option on the soft surface",
+    "active": "option on the soft surface; a chosen chip turns to ink on soft",
     "disabled": "n/a: use a read-only TextField instead",
     "loading": "a status line in the list says it is loading",
     "error": "aria-invalid with the error text below, as TextField",

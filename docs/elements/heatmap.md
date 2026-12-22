@@ -314,6 +314,7 @@ Feature: Heatmap
 - is an alternative to [Table](table.md): A Table when exact numbers matter more than the shape of the year.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-paper`, `--jn-color-quiet`, `--jn-color-soft`, `--jn-color-ink`, `--jn-color-accent`
+- uses foundation [Focus](focus.md) via `--jn-focus-width`, `--jn-focus-offset`
 - uses foundation [Radius](radius.md) via `--jn-radius-s`, `--jn-radius-round`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target-min`, `--jn-size-border`
 - uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`, `--jn-space-3`
@@ -345,6 +346,8 @@ Feature: Heatmap
 | `--jn-size-target-min` | `24px` |
 | `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #0b1222, pencil #ffffff / #141518 |
 | `--jn-space-2` | `8px` |
+| `--jn-focus-width` | `3px` |
+| `--jn-focus-offset` | `2px` |
 | `--jn-size-border` | `2px` |
 | `--jn-text-s` | `0.875rem` |
 | `--jn-weight-bold` | `700` |

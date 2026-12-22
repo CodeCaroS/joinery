@@ -145,9 +145,10 @@
       },
       "child": {
         "tag": "button",
+        "attrs": { "class": "jn-button jn-button--secondary" },
         "text": "Copy"
       },
-      "html": "<span class=\"jn-tooltip\"><button type=\"button\">Copy</button><span class=\"jn-tooltip__bubble\" id=\"copy-tip\" role=\"tooltip\" data-keyshortcuts=\"Control+C\">Copy link<kbd class=\"jn-kbd\" aria-hidden=\"true\">Ctrl+C</kbd></span></span>"
+      "html": "<span class=\"jn-tooltip\"><button type=\"button\" class=\"jn-button jn-button--secondary\">Copy</button><span class=\"jn-tooltip__bubble\" id=\"copy-tip\" role=\"tooltip\" data-keyshortcuts=\"Control+C\">Copy link<kbd class=\"jn-kbd\" aria-hidden=\"true\">Ctrl+C</kbd></span></span>"
     }
   ]
 }

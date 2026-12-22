@@ -15,3 +15,8 @@
 /* Disabled: faded box and label, no pointer cursor. */
 .jn-check:has(.jn-check__input:disabled) { opacity: var(--jn-opacity-disabled); }
 .jn-check__input:disabled, .jn-check:has(.jn-check__input:disabled) .jn-check__label { cursor: not-allowed; }
+/* Touch: the label row is a full 44 px target; the box stays centered on the label's first line. */
+@media (pointer: coarse) {
+  .jn-check__label { padding-block: calc((var(--jn-size-target) - var(--jn-text-m) * var(--jn-leading-body)) / 2); }
+  .jn-check__input { margin-block-start: max(calc((var(--jn-size-target) - var(--jn-size-target-min)) / 2), calc((var(--jn-text-m) * var(--jn-leading-body) - var(--jn-size-target-min)) / 2)); }
+}

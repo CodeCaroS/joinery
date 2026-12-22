@@ -6,14 +6,14 @@
   "tokenGroups": [],
   "rules": [
     {
-      "text": "Data is rendered as text through the framework's escaping. No component uses an HTML sink (innerHTML, outerHTML, insertAdjacentHTML, document.write, dangerouslySetInnerHTML, v-html, {@html}) or builds code from strings (eval, new Function, string timers). A check enforces it.",
+      "text": "Data is rendered as text through the framework's escaping. No component uses an HTML sink (innerHTML, outerHTML, insertAdjacentHTML, document.write, srcdoc, dangerouslySetInnerHTML, v-html, {@html}) or builds code from strings (eval, Function, string timers). A check looks for them by name in the components, macros, behaviors and Python helpers; review covers what a name search can't see, such as a string handed to a timer through a variable.",
       "sources": [
         "owasp-xss",
         "owasp-top10-2025"
       ]
     },
     {
-      "text": "Links that come from props (NavRail, BottomBar, Breadcrumbs, Pagination) pass safeHref(): relative URLs and http, https, mailto and tel stay; javascript:, data:, vbscript: and the rest become no href at all. Control characters and spaces are removed before the scheme is read, like browsers do.",
+      "text": "Links that come from props (AppBar, BottomBar, Breadcrumbs, Card, ChatLog, ConsentBanner, Drawer, ListGroup, ListRow, NavRail, Pagination, Stepper) pass safeHref(): relative URLs and http, https, mailto and tel stay; javascript:, data:, vbscript: and the rest become no href at all. Control characters and spaces are removed wherever they are before the scheme is read. That is stricter than browsers, which only trim them at the ends and drop tabs and newlines, so a rare relative link such as \"my page: draft\" is dropped too.",
       "sources": [
         "owasp-xss",
         "whatwg-url-scheme"
@@ -32,7 +32,7 @@
       ]
     },
     {
-      "text": "CSP is defense in depth, not the main protection: escaping comes first. Recommended headers for pages that use joinery: Content-Security-Policy as above, X-Content-Type-Options: nosniff, and HSTS on HTTPS.",
+      "text": "CSP is defense in depth, not the main protection: escaping comes first. Recommended headers for pages that use joinery: Content-Security-Policy as above (add img-src 'self' blob: when you show local previews with preview() from behaviors/upload.js), X-Content-Type-Options: nosniff, and HSTS on HTTPS.",
       "sources": [
         "owasp-xss",
         "mdn-nosniff",
@@ -47,13 +47,23 @@
       ]
     },
     {
-      "text": "Supply chain: npm ci from the committed lockfile, npm audit in CI, Dependabot for npm and GitHub Actions, actions pinned to full commit SHAs, the workflow token read-only. Packages are published only by the Release workflow, through npm trusted publishing (no stored npm token) and with a provenance statement.",
+      "text": "Supply chain: npm ci from the committed lockfile, pip installs pinned by hash, npm audit in CI, Dependabot for npm, pip and GitHub Actions, actions pinned to full commit SHAs. The workflow token only reads, apart from the jobs that publish or deploy.",
       "sources": [
         "owasp-dependencies",
-        "github-actions-hardening",
-        "npm-provenance",
-        "npm-trusted-publishers"
+        "github-actions-hardening"
       ]
+    },
+    {
+      "text": "Packages are published by the Release workflow: to npm with a provenance statement through trusted publishing, and to PyPI through trusted publishing, without a long-lived token. One exception: npm can only trust a package that exists, so the first npm release uses a short-lived token from the NPM_TOKEN secret of the npm environment. The workflow still passes that secret; after the first release it is deleted and the token revoked (RELEASING.md).",
+      "sources": [
+        "npm-provenance",
+        "npm-trusted-publishers",
+        "pypi-trusted-publishers"
+      ]
+    },
+    {
+      "text": "The agent bridge (behaviors/agent.js) is for an agent acting as the person in the page, not a security boundary. It reaches only controls inside allow, never reports what is in password, one-time-code and card fields or inside [data-agent-private], refuses disabled controls and asks confirm() before a control marked [data-agent-confirm]. Names and labels of controls are reported, so keep secrets out of them. The server still checks every request.",
+      "sources": []
     },
     {
       "text": "No secrets in the repository, the examples or the docs; CI needs none to verify.",
@@ -64,7 +74,7 @@
     {
       "text": "Vulnerabilities are reported privately as SECURITY.md describes, not in public issues.",
       "sources": [
-        "owasp-dependencies"
+        "owasp-vulnerability-disclosure"
       ]
     }
   ],
@@ -75,7 +85,15 @@
       "text": "HTML sinks and code from strings",
       "status": "never",
       "reason": "Data is rendered as text; a sink turns it into markup or code (XSS).",
-      "source": "innerHTML|outerHTML|insertAdjacentHTML|document\\.write|dangerouslySetInnerHTML|v-html|\\{@html|\\beval\\(|new Function\\(|set(Timeout|Interval)\\(\\s*[\"'`]|\\|\\s*safe\\b|Markup\\(|autoescape\\s+false"
+      "source": "innerHTML|outerHTML|insertAdjacentHTML|document\\.write|dangerouslySetInnerHTML|v-html|\\{@html|srcdoc|createContextualFragment|parseFromString|(set|parse)HTMLUnsafe|\\beval\\s*\\(|(?<![\\w.])Function\\(|set(Timeout|Interval)\\(\\s*[\"'`]|\\|\\s*safe\\b|\\bMarkup\\s*\\(|autoescape\\s+[Ff]alse",
+      "caseSensitive": true,
+      "allow": [
+        {
+          "file": "packages/python/src/joinery/helpers.py",
+          "lines": "^\\s*return Markup\\(\"\"\\.join\\(out\\)\\)$",
+          "reason": "attrs() escapes every value before it joins them"
+        }
+      ]
     },
     {
       "id": "style-attributes",
@@ -83,24 +101,24 @@
       "text": "style attributes in components or examples",
       "status": "never",
       "reason": "A strict CSP blocks them; set custom properties with setVar().",
-      "source": "\\bstyle=\\{|:style=|\\bstyle:[\\w-]|\\bstyle=\"",
-      "html": "\\sstyle=\""
+      "source": "\\bstyle=\\{|:style=|v-bind:style|\\bstyle:[\\w-]|\\bstyle:\\s*\\{|\\{style\\}|\\bstyle=[\"']|[\"']style[\"']\\s*:|(setAttribute|createElement)\\(\\s*[\"']style[\"']",
+      "html": "\\sstyle\\s*=|<style\\b"
     },
     {
       "id": "unsafe-urls",
       "number": 3,
-      "text": "javascript:, data: or vbscript: URLs and inline handlers in examples",
+      "text": "javascript:, data: or vbscript: URLs, inline handlers and scripts in examples",
       "status": "never",
       "reason": "Examples are copied; they must not show code in URLs or attributes.",
-      "html": "(javascript|vbscript|data):|\\son[a-z]+=\""
+      "html": "(javascript|vbscript):\\S|=\\s*[\"']?\\s*(javascript|vbscript):|\\s(href|src|action|formaction|xlink:href|data)\\s*=\\s*[\"']?\\s*(data:|[^\"'\\s>]*&#)|\\son[a-z]+\\s*=|<script\\b"
     },
     {
       "id": "raw-href",
       "number": 4,
       "text": "A link href straight from data",
       "status": "never",
-      "reason": "hrefs from props go through safeHref().",
-      "source": "href=\\{item\\.href\\}|:href=\"item\\.href\""
+      "reason": "hrefs from props go through safeHref() (jn_safe_href in Jinja); only a fragment written as \"#…\" needs none.",
+      "source": "\\bhref=\\{(?!\\s*(safeHref\\(|url\\(|fieldHref\\(|[`\"']#))|:href=\"(?!\\s*(safeHref\\(|url\\(|fieldHref\\(|[`']#))|\\s:href(?![=\\w])|\\bhref=\"\\{|<a\\b[^>]*\\s\\{href\\}|[\"']href[\"']\\s*:\\s*(?!\\s*(jn_safe_href\\(|[\"']#))|\\.href\\s*=(?!=)|setAttribute\\(\\s*[\"'](xlink:)?href[\"']|<a\\b[^>]*\\{\\.\\.\\.(?!rest\\b|attrs\\b|props\\b|common\\b)|\\bhref:\\s*(?!\\s*(safeHref\\(|url\\(|fieldHref\\(|[\"'`]#|String\\b|\\{ type))"
     }
   ],
   "relations": [
@@ -123,6 +141,46 @@
       "type": "constrains",
       "target": "breadcrumbs",
       "note": "safeHref() on every ancestor."
+    },
+    {
+      "type": "constrains",
+      "target": "list-group",
+      "note": "safeHref() on every link from props."
+    },
+    {
+      "type": "constrains",
+      "target": "consent-banner",
+      "note": "safeHref() on every link from props."
+    },
+    {
+      "type": "constrains",
+      "target": "chat-log",
+      "note": "safeHref() on every link from props."
+    },
+    {
+      "type": "constrains",
+      "target": "list-row",
+      "note": "safeHref() on every link from props."
+    },
+    {
+      "type": "constrains",
+      "target": "stepper",
+      "note": "safeHref() on every link from props."
+    },
+    {
+      "type": "constrains",
+      "target": "app-bar",
+      "note": "safeHref() on every link from props."
+    },
+    {
+      "type": "constrains",
+      "target": "drawer",
+      "note": "safeHref() on every link from props."
+    },
+    {
+      "type": "constrains",
+      "target": "card",
+      "note": "safeHref() on every link from props."
     },
     {
       "type": "constrains",

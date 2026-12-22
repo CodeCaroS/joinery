@@ -11,6 +11,8 @@
 /* Touch: the own pressed state replaces the grey tap flash, and a double tap does not zoom. */
 .jn-crumbs__link { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .jn-crumbs__link:active { color: var(--jn-color-ink); text-decoration-thickness: var(--jn-size-mark); }
+.jn-crumbs__link { display: inline-flex; align-items: center; min-height: var(--jn-size-target-min); }
+@media (pointer: coarse) { .jn-crumbs__link { min-height: var(--jn-size-target); min-width: var(--jn-size-target); } }
 .jn-crumbs__current { color: var(--jn-color-ink); font-weight: var(--jn-weight-bold); }
 @media (width < 600px) {
   .jn-crumbs__list { flex-wrap: nowrap; }

@@ -1,5 +1,39 @@
 # Changelog
 
+## 0.51.0
+
+A critical audit of all 17 foundations: what they say now matches what ships, and what they ask for now holds everywhere (closes #223).
+
+Breaking, and how to move:
+
+- Your own theme files: the build now also checks error and ok on soft, and ok and accent on raised surfaces (3:1 or 4.5:1 as for the other pairs). If a theme fails, change that color in its file; a theme made with `npm run theme -- new` passes from the start.
+- `.jn-prose` is 60ch wide (was 65ch), so a line stays under 80 characters. To keep the old width, set `max-inline-size: 65ch` on it.
+- h5 and h6 inside `.jn-root` have the size of the body text (they were smaller than it).
+- `jn-icon--optical` is no longer mirrored right to left. If your app mirrors a glyph itself, add `.your-glyph:dir(rtl) { translate: calc(var(--jn-icon-size) / -8) 0; }`.
+- RangeSlider: a tap on the track moves the nearest thumb there and reports `change`. Tests that click the track and expect nothing need the new value.
+- `matchesShortcut`: Shift with a character (Shift+K) no longer fires while typing in a field. An app that wants it there handles that key itself.
+- StatusTag: the running dot pulses four times, then rests (WCAG 2.2.2). To keep it going, set `.jn-status--running::before { animation-iteration-count: infinite; }` and offer a way to stop it.
+- Screenshots change: see the visible changes below.
+
+Visible changes:
+
+- Primary button: hover and press now show in every theme (a mixed fill instead of `brightness()`, which leaves black black). Disabled and busy buttons no longer react to hover.
+- Icons keep their line width in px at every size, so they look slightly heavier than before.
+- Touch targets are at least 44px on touch screens for small buttons, chips, segmented options, sort buttons, checkbox and radio rows, list rows, breadcrumbs, stepper steps, ErrorSummary links, slider thumbs (the thumb you see stays 24px) and compact TreeView rows. The SplitPanels divider and the remove buttons of ActiveFilters too. With a mouse nothing grows, except the links in Breadcrumbs, ListRow and ErrorSummary, to 24px.
+- Disabled menu items fade like other disabled controls. The blue theme's dark raised surface is slightly darker, so the accent on it reaches 3:1.
+
+Fixed:
+
+- The focus ring is drawn whole in SegmentedControl, ThemeSwitch, Table, Heatmap and Disclosure; it was cut off at some edges.
+- Windows high contrast: RangeSlider shows its line and the chosen range; disabled menu items and month buttons are grey.
+- Every button and link answers a press, also with reduced motion: number steps, chosen filter chips, pressed toggle items, the ToggleSwitch, chosen Combobox chips, sort buttons and the links in AppBar, ChatLog, ConsentBanner, ListGroup, ListRow and Stepper did not. A test now holds down every one in the examples. iOS Safari shows pressed states at all (`behaviors/press.js`, loaded by every integration).
+- At 200 % text, fields with a width hint no longer overflow a phone, and Timeline, Avatar and Calendar no longer cut their text.
+- A BottomBar hidden on wide screens (`jn-compact-only`) no longer leaves room behind. Safe-area insets now cover the sides of BottomBar and BottomSheet, the Drawer's top, the SkipLink and the sticky FilterBar.
+- `hidden="until-found"` content stays findable with the browser's search.
+- The registry checks catch common forms they missed (unfiltered links in every integration, HTML sinks, styles, colors, radii, fonts, gradients, copy), and are tested with samples.
+- The examples no longer suggest shortcuts that browsers already use (Ctrl+D, Ctrl+1).
+- Rules without a source that carries them are marked as our own assessment; wrong citations are replaced or removed.
+
 ## 0.50.0
 
 Deprecated parts removed, twelve accessibility findings fixed, a compact TreeView, and the components page filters by group (closes #216, #217, #218, #219).

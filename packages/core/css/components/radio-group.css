@@ -18,3 +18,8 @@
 .jn-radios:disabled .jn-radios__option { opacity: 1; }
 .jn-radios:disabled { opacity: var(--jn-opacity-disabled); }
 .jn-radios__input:disabled, .jn-radios__option:has(.jn-radios__input:disabled) .jn-radios__label { cursor: not-allowed; }
+/* Touch: the label row is a full 44 px target; the box stays centered on the label's first line. */
+@media (pointer: coarse) {
+  .jn-radios__label { padding-block: calc((var(--jn-size-target) - var(--jn-text-m) * var(--jn-leading-body)) / 2); }
+  .jn-radios__input { margin-block-start: max(calc((var(--jn-size-target) - var(--jn-size-target-min)) / 2), calc((var(--jn-text-m) * var(--jn-leading-body) - var(--jn-size-target-min)) / 2)); }
+}

@@ -77,7 +77,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 | default | steps in a row: done, current (aria-current) and upcoming |
 | hover | n/a: steps are not links |
 | focus | n/a: steps are not links |
-| active | n/a: steps are not links |
+| active | the link of a finished step gets a thicker underline |
 | disabled | n/a: upcoming steps are quiet, not disabled |
 | loading | n/a: the current step shows the work |
 | error | n/a: the step's form shows its errors |
@@ -143,6 +143,7 @@ Feature: Stepper
 
 ## Relations
 
+- is constrained by [Security](security.md): safeHref() on every link from props.
 - is an alternative to [Breadcrumbs](breadcrumbs.md): Breadcrumbs for a place in a hierarchy, Stepper for a place in a flow.
 - is an alternative to [Disclosure](disclosure.md): Disclosure sections when the order is free.
 - pairs with [Button](button.md): Back and next buttons below the step, labelled with what happens ("Continue to payment").
@@ -150,7 +151,7 @@ Feature: Stepper
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-paper`
 - uses foundation [Radius](radius.md) via `--jn-radius-round`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target-min`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target-min`, `--jn-size-mark`, `--jn-size-target`
 - uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-4`
 - uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`
 
@@ -180,6 +181,8 @@ Feature: Stepper
 | `--jn-weight-bold` | `700` |
 | `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
 | `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #0b1222, pencil #ffffff / #141518 |
+| `--jn-size-mark` | `3px` |
+| `--jn-size-target` | `44px` |
 
 ## Sources
 

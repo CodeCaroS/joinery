@@ -3,7 +3,8 @@
    leaks into the page behind, and the home indicator's safe area stays free. */
 .jn-dialog.jn-sheet {
   box-sizing: border-box; width: min(40rem, 100%); max-width: none; max-height: 85dvh;
-  margin: auto auto 0; padding: 0 var(--jn-space-4) calc(var(--jn-space-4) + env(safe-area-inset-bottom));
+  margin: auto auto 0;
+  padding: 0 max(var(--jn-space-4), env(safe-area-inset-right)) calc(var(--jn-space-4) + env(safe-area-inset-bottom)) max(var(--jn-space-4), env(safe-area-inset-left));
   border-bottom: 0; border-radius: var(--jn-radius-l) var(--jn-radius-l) 0 0;
   overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable both-edges; /* no sideways jump when the list starts or stops scrolling */
   scale: none;

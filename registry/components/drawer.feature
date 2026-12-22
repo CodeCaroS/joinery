@@ -32,9 +32,11 @@ Feature: Drawer
     Then the dialog is closed
     And "close" is reported 1 time
 
-  Scenario: Focus goes in when it opens and returns to the menu button
+  Scenario: Focus goes in when it opens, stays in on Tab, and returns to the menu button
     Given the focus is on a button "Open menu" outside it
     When the app sets "open" to true
+    Then the focus is inside the dialog
+    When I press Tab 6 times
     Then the focus is inside the dialog
     When I press Escape
     Then the dialog is closed

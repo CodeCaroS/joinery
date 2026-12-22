@@ -8,6 +8,8 @@ describe("safeHref", () => {
   test.each(["javascript:alert(1)", "JavaScript:alert(1)", " javascript:alert(1)", "java\tscript:alert(1)", "java\nscript:x",
     "\u0001javascript:x", "data:text/html,<script>alert(1)</script>", "vbscript:msgbox(1)", "file:///etc/passwd"])(
     "drops %j", href => expect(safeHref(href)).toBeUndefined());
+  // Stricter than browsers, which would read this as a relative link: documented in the Security foundation.
+  test("drops a relative link with a space before its first colon", () => expect(safeHref("my page: draft")).toBeUndefined());
   test("leaves undefined alone", () => expect(safeHref(undefined)).toBeUndefined());
 });
 

@@ -2,8 +2,8 @@
 // Range slider: v-model is a number (one thumb) or [low, high] (two thumbs that cannot pass each other).
 // label names the group; lowLabel / highLabel name the thumbs. format ("{value} €") is shown below the track
 // and read as each thumb's value; toText joins low and high.
-import { computed, ref, watchEffect } from "vue";
-import { rangeValues, rangeText, moveThumb, placeRange } from "@codecaros/joinery-core/behaviors/range.js";
+import { computed, onBeforeUnmount, onMounted, ref, watchEffect } from "vue";
+import { rangeValues, rangeText, moveThumb, placeRange, createRangeTrack } from "@codecaros/joinery-core/behaviors/range.js";
 const props = defineProps({
   label: { type: String, required: true }, modelValue: { type: [Number, Array], default: 0 },
   min: { type: Number, default: 0 }, max: { type: Number, default: 100 }, step: { type: Number, default: 1 },
@@ -15,6 +15,9 @@ const values = computed(() => rangeValues(props.modelValue));
 const names = computed(() => (values.value.length === 2 ? [props.lowLabel, props.highLabel] : [props.label]));
 const track = ref(null);
 watchEffect(() => { values.value; placeRange(track.value); }, { flush: "post" });
+let taps;
+onMounted(() => { taps = createRangeTrack(track.value); });
+onBeforeUnmount(() => taps?.destroy());
 function move(i, event) {
   const next = moveThumb(values.value, i, event.target.value);
   event.target.value = String(next[i]);

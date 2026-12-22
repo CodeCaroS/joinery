@@ -1,7 +1,7 @@
 ---
 version: "alpha"
 name: "joinery csv"
-description: "joinery 0.50.0, theme csv: The CSV & Co. brand: navy ink, amber marker, Archivo where it is installed. Dark amber #a65f00 carries small accents on white."
+description: "joinery 0.51.0, theme csv: The CSV & Co. brand: navy ink, amber marker, Archivo where it is installed. Dark amber #a65f00 carries small accents on white."
 colors:
   primary: "#14213d"
   tertiary: "#fca311"
@@ -132,13 +132,13 @@ Packages: `@codecaros/joinery-react`, `@codecaros/joinery-vue`, `@codecaros/join
 
 Neutral paper and ink carry almost everything. The marker (#fca311) is the highlight: it means attention, and nothing else gets that color. The accent (#a65f00) fills progress and pressed states. Token names map one to one to custom properties: `colors.light.ink` and `colors.dark.ink` are the two values of `--jn-color-ink`.
 
-- **paper** (`--jn-color-paper`, #ffffff / #0b1222): Page background. Always white or neutral dark, never tinted.
+- **paper** (`--jn-color-paper`, #ffffff / #0b1222): Page background. White in light mode; in dark mode a dark grey or a deep tint of the brand color, never a tinted light page.
 - **ink** (`--jn-color-ink`, #14213d / #e5e5e5): Main text, primary buttons, focus ring.
 - **quiet** (`--jn-color-quiet`, #5c5c5c / #a8a8a8): Secondary text: hints, meta data, inactive tabs. Passes 4.5:1 on paper and soft.
 - **line** (`--jn-color-line`, #e5e5e5 / #2c3650): Borders and dividers. Decorative only, never the only signal of a state.
 - **edge** (`--jn-color-edge`, #14213d1f / #e5e5e51f): Semi-transparent border for raised surfaces: it mixes with whatever is behind it. Use with background-clip: padding-box so the surface does not show through.
 - **soft** (`--jn-color-soft`, #f2f2f2 / #131b2e): Recessed surfaces: input areas, tracks, panels.
-- **raised** (`--jn-color-raised`, #ffffff / #1b2439): Surfaces above the page: Dialog, BottomSheet, CommandMenu. White in light mode, where a shadow lifts them; in dark mode lighter than paper, because shadows barely show on dark ground (white overlay of 11.9 %, elevation 8 in the Material formula).
+- **raised** (`--jn-color-raised`, #ffffff / #1b2439): Surfaces above the page: dialogs and sheets, Menu, Popover, the Combobox list, ConsentBanner. White in light mode, where the edge sets them apart (dialogs also cast a shadow); in dark mode lighter than paper, because shadows barely show on dark ground (a white overlay of about 11 % in the grey themes, a lighter shade of the tint in csv).
 - **accent** (`--jn-color-accent`, #a65f00 / #fca311): Fill for progress and the pressed state in the blue theme; equals ink in plain.
 - **on-accent** (`--jn-color-on-accent`, #ffffff / #000000): Text on accent fills.
 - **marker** (`--jn-color-marker`, #fca311 / #fca311): The highlighter. The only accent of the plain theme.
@@ -152,8 +152,8 @@ Neutral paper and ink carry almost everything. The marker (#fca311) is the highl
 
 - Two tiers: the theme files hold the base values, the --jn-color-* names are what components use, so a theme changes values without touching a component. The neutrals form a scale in OKLCH lightness (paper, soft, line, quiet, ink, each further from the paper than the one before, checked in tests/lightness.test.js), and createTheme derives its colors in OKLCH, where equal steps look equal.
 - One accent, and it means one thing. In plain it is the yellow marker; nothing else is yellow.
-- No tinted page backgrounds (no beige, no sage, no cream). Paper is #fff or #121212.
-- Text colors reach 4.5:1 against paper and soft; tests/contrast.test.js checks every pair in both themes and both schemes.
+- No tinted page backgrounds (no beige, no sage, no cream). Light paper is #fff; dark paper is a dark grey or a deep tint of the brand color (see below).
+- Text colors reach 4.5:1 against the surfaces they sit on (paper, soft, raised), and the accent reaches 3:1 against paper and raised; tests/contrast.test.js checks these pairs in every built-in theme and both schemes.
 - Color is never the only signal: a state also has a word, an edge or a shape.
 - Light and dark come from light-dark() and color-scheme, so one token holds both values.
 - Dark paper is a dark grey or a deep tint of the brand color (plain #121212, csv a navy near-black), never pure black; only the contrast theme uses black on purpose. Checked by tests/contrast.test.js.
@@ -170,15 +170,15 @@ One family: `Archivo, system-ui, -apple-system, "Segoe UI", sans-serif`. No webf
 - **small** (`--jn-text-s`, weight regular): Hints, meta data, table cells in dense tables.
 - **label** (`--jn-text-m`, weight bold): Button text and field labels.
 
-- No serif display face. Headings are heavy system sans in the font's own letter spacing.
+- No serif display face. Headings are system sans, bold or heavier, in the font's own letter spacing.
 - Form controls never go below 1rem (16px by default), or iOS Safari zooms in on focus.
 - Sizes are rem, so text follows the reader's font size setting, not only zoom; text can be enlarged to 200 % without losing content.
 - Nothing breaks when readers set line height 1.5, paragraph spacing 2, letter spacing 0.12 and word spacing 0.16 times the font size: no fixed heights on boxes that hold text, min-height instead.
-- Running text in .jn-prose: about 65 characters per line (max-inline-size: 65ch), under the 80 of WCAG 1.4.8, unitless line height of 1.55.
+- Running text in .jn-prose: max-inline-size: 60ch, about 70 to 78 characters of English in common sans fonts (ch is the width of "0", wider than the average letter), under the 80 of WCAG 1.4.8, with a unitless line height of 1.55.
 - Headings use text-wrap: balance (Chromium balances up to 6 lines, Firefox up to 10), paragraphs text-wrap: pretty against a lone last word.
 - Numbers that are compared or that count use tabular figures (font-variant-numeric: tabular-nums): StatTile, Pagination, LoadMore, .jn-kbd. Not in running text.
 - A rule of thumb, not a law: a screen gets by with about three type sizes, and a component uses at most three of the scale's four. Before adding a size, make the step with weight, color, space or position; size, weight, line height and width are tuned together, so changing one usually means adjusting the others. tests/registry.test.js counts the sizes per component.
-- The larger the text, the smaller its line height: body text 1.55 (--jn-leading-body), headings 1.25 (--jn-leading-heading), large titles in components 1.1 (--jn-leading-tight). base.css sets headings in .jn-root at zero specificity, so a two-line heading in running text holds together and a component's own title wins. Text still survives a reader's line height of 1.5 (WCAG 1.4.12): nothing that holds text has a fixed height.
+- The larger the text, the smaller its line height: body text 1.55 (--jn-leading-body), headings 1.25 (--jn-leading-heading), large titles in components 1.1 (--jn-leading-tight). base.css sets headings in .jn-root at zero specificity, so a two-line heading in running text holds together and a component's own title wins. h1 to h4 keep the browser's sizes; h5 and h6 take the body size, so no heading is smaller than the text. Text still survives a reader's line height of 1.5 (WCAG 1.4.12): nothing that holds text has a fixed height.
 
 ## Layout
 
@@ -188,62 +188,67 @@ Spacing scale 4px, 8px, 16px, 24px, 32px, 48px (`--jn-space-1` to `--jn-space-6`
 - **medium**, 600px to 839px: NavRail
 - **expanded**, 840px and wider: NavRail
 
-- One page adapts to the device with fluid sizes, flexible images and media queries; no separate mobile site.
-- Switch layout at window size classes, not device names: compact under 600px, medium under 840px, expanded from 840px (Android's dp, here CSS px). Media queries cannot read custom properties, so the numbers are written in the query: @media (width >= 600px), @media (width >= 840px).
+- One page adapts to the device with fluid grids, flexible images and media queries; a separate mobile site is not the default.
+- Switch layout at window size classes, not device names: compact under 600px, medium under 840px, expanded from 840px (Android's dp, here CSS px). Media queries cannot read custom properties, so the numbers are written in the query: @media (width >= 600px), @media (width >= 840px). Android's large (1200) and extra-large (1600) classes are left out on purpose: expanded covers them. A component that only reflows itself may use its own width instead (a container query or a rem breakpoint).
 - Navigation follows the window, not the device: bottom bar in compact windows, NavRail in medium and expanded ones. The same bottom bar on every size is wrong.
 - .jn-compact-only shows a part only under 600px, .jn-wide-only only from 600px: put BottomBar and NavRail on the page with the same destinations and one class each.
 - No vh: on phones it equals lvh and pushes content under the address bar. Use svh for heights that must stay visible (command list, offsets) and dvh where a surface fills the screen exactly (BottomSheet's 85dvh); dvh can jump while scrolling.
-- Anything fixed to an edge pads itself with env(safe-area-inset-*) so the notch and the home indicator never cover it: padding-bottom: calc(var(--jn-space-4) + env(safe-area-inset-bottom)). Names are case-sensitive.
+- A page that draws to the screen edges (viewport-fit=cover in its viewport meta tag; without it the browser insets the page itself and env() is 0) keeps everything fixed to an edge clear of the notch and the home indicator with env(safe-area-inset-*): padding-bottom: calc(var(--jn-space-4) + env(safe-area-inset-bottom)). What scrolls with the page, such as the AppBar, does not add insets: there the page itself pads its body. Names are case-sensitive.
 - Scroll areas inside overlays (Dialog, BottomSheet, CommandMenu list) set overscroll-behavior: contain, so scrolling stops at their end instead of moving the page behind. Normal pages keep the platform's bounce.
-- Layout uses logical properties (inline-start and inline-end instead of left and right), so a component mirrors when the page runs right to left; parts that point a direction (a fill that grows, a separator, an active edge) get a :dir(rtl) variant where a logical property can't say it. The check catches left, right and their physical properties by name; it cannot see the side order inside shorthands (margin: 0 1rem 0 0, inset: 0 auto auto 0), so those still need review.
+- Layout uses logical properties (inline-start and inline-end instead of left and right), so a component mirrors when the page runs right to left; parts that point a direction (a fill that grows, a separator, an active edge) get a :dir(rtl) variant where a logical property can't say it. The check catches left, right and their physical properties by name; it cannot see the side order inside shorthands (margin: 0 1rem 0 0, inset: 0 auto auto 0) or a direction in a value (translate, transform-origin, linear-gradient(to right), a box-shadow offset), so those still need review.
 - Place components with the layout primitives instead of ad-hoc flex or grid CSS: .jn-stack for a vertical rhythm, .jn-cluster for a wrapping row (buttons, chips), .jn-grid for as many columns as fit (each at least 16rem, .jn-grid--s 10rem, .jn-grid--l 22rem), .jn-container for a centered page width of 72rem (.jn-container--narrow 42rem) with side padding. Gaps come from the space scale: .jn-gap-1 to .jn-gap-6. Smaller steps inside a group than between groups.
 - Only values from the scale: 4, 8, 16, 24, 32, 48 px.
 - Inside a group use a smaller step than between groups; about three steps per screen are enough.
 - Line elements up on as few edges as possible; three alignment lines in a sidebar read calmer than six.
-- Anything you tap is at least 44 by 44 px (size-target).
-- Only dense, secondary controls may go down to 24 px (size-target-min), and then they need spacing around them.
-- Give spacing between adjacent targets to the targets themselves, so the pointer never falls into a gap.
+- On touch screens (@media (pointer: coarse)) what you tap is at least 44 by 44 px (size-target). Links inside a sentence are excepted.
+- With a mouse a dense, secondary control may be smaller, never below 24 by 24 px (size-target-min). WCAG asks for space only around targets under 24 px.
+- Small cells that stand for a position stay at 24 px on touch too: Heatmap days and Timeline events (at least 24 px wide, as long as they last).
+- In stacked navigation (bottom bar, rail, drawer, menus) give the spacing to the targets themselves, so the pointer never falls into a gap. Separate buttons, tabs and chips may keep a small gap.
 - Where a visible element must stay small, grow its hit area beyond its edges instead of moving it.
 
 ## Elevation & Depth
 
-Two levels: paper for the page, raised for what floats above it (Dialog, BottomSheet, CommandMenu). In light mode a shadow lifts the raised surface; in dark mode it is lighter instead. Edges are semi-transparent, nested corners concentric, and scroll areas fade only where there is more.
+Two levels: paper for the page, raised for what floats above it (Dialog, ConfirmDialog, BottomSheet, Drawer, CommandMenu, Menu, Popover, the Combobox list) and for the ConsentBanner. In light mode a semi-transparent edge sets a raised surface apart, and dialogs and sheets also cast a shadow; in dark mode it is lighter. Edges are semi-transparent, nested corners concentric, and scroll areas fade only where there is more.
 
-- Higher is lighter in dark mode: raised is paper with a white overlay of about 12 % (#2e2e2e on #121212), because shadows barely show on dark ground. The shadow stays as an extra.
-- Two levels are enough for now: paper and raised (--jn-color-raised). soft is recessed, not raised. A new level needs a component that sits on a raised surface and must stand out from it.
-- One shadow token, --jn-shadow-raised, for every raised surface that casts one, never stacked or made heavier for emphasis. At most two shadow strengths (own assessment: joinery has two levels, paper and raised).
+- Higher is lighter in dark mode: raised is lighter than paper, because shadows barely show on dark ground. The grey themes lay about 11 to 12 % white over the paper (#2e2e2e on #121212); csv takes a lighter shade of its navy. Where there is a shadow, it stays as an extra.
+- Two levels are enough for now: paper and raised (--jn-color-raised). soft is not a level: in light mode it is recessed, in dark mode it is a slight lift on paper, and on a raised surface it is recessed in both. A new level needs a component that sits on a raised surface and must stand out from it.
+- One shadow token, --jn-shadow-raised, at one strength, never stacked or made heavier for emphasis. Dialogs, sheets and the UndoToast cast it. Menus, popovers, the Combobox list and the ConsentBanner keep their edge without a shadow.
 - Raised surfaces have a semi-transparent edge (--jn-color-edge) instead of a solid line, with background-clip: padding-box so their own background does not show through it.
-- Nested corners are concentric: inner radius = outer radius minus the gap (and border), never below 0. CommandMenu's options: 8px dialog radius minus 8px list padding = square. Where the gap is larger than the outer radius, the inner element keeps its own radius (own reading: its corner no longer reads as nested).
+- Nested corners are concentric: inner radius = outer radius minus the gap, never below 0 (a 1px border may be left out of the gap). CommandMenu's options: 8px dialog radius minus 8px list padding = square. Where the gap is larger than the outer radius, the inner element keeps its own radius (own reading: its corner no longer reads as nested).
 - Scroll areas fade at an edge only where there is more to scroll: .jn-scroll-fade uses mask-image with stops moved by a scroll-driven animation. A list that fits shows no fade, and browsers without scroll timelines show none either.
 - Text on a photo sits in .jn-scrim__text: a floor of 74 % black behind the text (4.5:1 and more for white text even on a white photo) that grows with the text, and above it a fade with eased stops, so it has no visible edge. The colors are tokens of their own (--jn-photo-scrim, --jn-photo-text), the same in every theme. It is the one gradient joinery ships.
 - The shadow takes the theme's ink, not pure black: each theme tints --jn-shadow-raised with its light ink at the same strength (18 %), so a blue theme casts a blue-grey shadow; dark mode keeps black. Compared side by side in the blue, csv and pencil themes before it was chosen.
 
 ## Shapes
 
-Small radii keep the look technical. round is only for dots and thin lines.
+Small radii keep the look technical. round is for dots, thin lines and circles that are part of a control's shape.
 
-- Controls use m (6px), surfaces l (8px), marks and tags s (3px).
-- A theme may choose its corners as one set: sharp (0), slight (3, 6, 8px, the default) or round (6, 12, 16px). Never a radius per component: marks, controls and surfaces keep their order in every set, and round stays for dots and thin lines. contrast is sharp, pencil round.
+- l (8px) for modal and page-level surfaces (Dialog, sheets, ConsentBanner, the UndoToast, the drop zone), m (6px) for controls, cards' pictures and anchored popups (Menu, Popover, the Combobox list, CodeBlock), s (3px) for small dense parts (chips, tags, marks, tooltips, heatmap cells, timeline blocks). round is for dots, thin lines and circles that are part of a control's shape (switch, calendar days, step marks, slider thumbs, count badges).
+- A theme may choose its corners as one set: sharp (0), slight (3, 6, 8px, the default) or round (6, 12, 16px). Never a radius of its own per component: s, m and l keep their order in every set, and the round circles and lines stay round in all three. contrast is sharp, pencil round.
 
 ## Motion & Micro-interaction
 
-Short transitions on transform and opacity, one easing, and a reduced-motion branch in every file that moves. Decoration stops under prefers-reduced-motion; motion that carries information stays.
+Movement is short transitions on transform and opacity, one easing, and a reduced-motion branch in every file that moves. Decoration stops under prefers-reduced-motion and within 5 seconds; motion that shows work is running stays.
 
 - **state-change** (`--jn-motion-fast`): Hover, press and toggles.
 - **surface-enter** (`--jn-motion-fast`): Dialog, Popover and Menu appearing, from scale --jn-motion-enter with opacity 0.
 - **sheet-enter** (`--jn-motion-slow`): BottomSheet and Drawer sliding in from an edge.
 
 - Every animation has a prefers-reduced-motion branch. Decorative ones stop; informative ones (hold progress, loading) stay without easing tricks.
+- Motion that starts by itself beside other content stops within 5 seconds: the dot of a running StatusTag pulses four times, a Skeleton twice. The busy line of a Button, the indeterminate ProgressLine and the ActivityIndicator run as long as the work does: they are how it shows, so they are essential.
 - Prefer a thin running line to a spinner for loading.
-- Animate transform (translate, scale, rotate) and opacity only. They stay on the compositor; left, top, width and height relayout every frame. ProgressLine fills by moving a full-width bar, not by growing its width.
-- Press feedback: Button, HoldButton and SegmentedControl scale to --jn-motion-press (0.97) while pressed, inside prefers-reduced-motion: no-preference. Not for quiet (text-like), disabled or busy buttons.
-- Surfaces that appear (Dialog now, popovers and tooltips later) start at --jn-motion-enter (0.97) with opacity 0, never at scale 0. Top-layer elements use @starting-style and transition overlay and display with allow-discrete, so they also fade out. Under reduced motion they only fade.
-- State changes use transitions, not keyframes: a transition interrupted halfway turns around from where it is (release a HoldButton early and the fill runs back). Keyframes are for loops only (loading).
+- Move things with transform (translate, scale, rotate) and fade them with opacity only. These stay on the compositor; left, top, width and height relayout every frame. ProgressLine fills by moving a full-width bar, not by growing its width.
+- The colors of a small control may fade (a switch's track, the upload zone): that repaints it, but nothing moves or reflows.
+- Press feedback: Button, HoldButton, SegmentedControl and ToggleGroup scale to --jn-motion-press (0.97) while pressed, inside prefers-reduced-motion: no-preference. Not for quiet (text-like), disabled or busy buttons.
+- Surfaces that appear never grow from scale 0: Dialog and Tooltip start at --jn-motion-enter (0.97) with opacity 0, a popover fades as it moves a little, a menu only fades, sheets and drawers slide in from their edge. Top-layer elements use @starting-style and transition overlay and display with allow-discrete, so they also leave smoothly. Under reduced motion nothing slides or grows.
+- State changes use transitions, not keyframes: a transition interrupted halfway turns around from where it is (release a HoldButton early and the fill runs back). Keyframes are for loops, short signals that play by themselves (the shake on error, the running dot) and view transitions.
 - Switching theme or scheme changes every color in the same frame: setTheme() from behaviors/theme.js turns transitions off for that frame.
 - Height is animated only where nothing else works: Disclosure grows to height auto with interpolate-size inside @supports, and opens at once in browsers without it.
-- Changing views goes through changeView() from behaviors/view.js: a view transition with feature detection, so the DOM changes at once without the API or under reduced motion. Each view-transition-name is unique on the page.
-- Direction says where you went: forward slides the old view out to the left and the new one in from the right, back the opposite. A short distance with a fade, not a full-screen sweep.
-- When an icon swaps in place (copy to check), cross-fade opacity and scale with a slight blur instead of a hard cut. No component swaps icons yet; this rule is for the first one that does. The blur is the one filter transition allowed: that file gets an allow entry in the transition check.
+- Changing views goes through changeView() from behaviors/view.js: a view transition with feature detection, so the DOM changes at once without the API or under reduced motion. Each view-transition-name is unique on the page, or the transition is skipped.
+- Direction says where you went: forward slides the old view out to the left and the new one in from the right, back the opposite.
+- A view slides only a short distance and fades, not across the whole screen.
+- When an icon swaps in place (copy to check), cross-fade opacity and scale instead of a hard cut. No component swaps icons yet; this rule is for the first one that does.
+- No animated blur or other filter: it is repainted on every frame.
 
 ## Voice & Content Strategy
 
@@ -375,17 +380,17 @@ How components are combined and when a technique fits; these are guidance, not c
 - Don't: Overly detailed UI. Every element must change a decision or carry a state; the registry's whenNotToUse says when to leave a component out.
 - Don't: Overly detailed charts. Charts show the one comparison that matters (see StatTile); no decoration, gridlines only where values are read.
 - Don't: Verbose, redundant text. Labels name the action; hints say one thing. Docs and examples follow the same rule.
-- Don't: Code breadcrumbs. No file paths, slashes or code comments as decoration in the interface.
+- Don't: Code breadcrumbs. No file paths, slashes or code comments as decoration in the interface. The separators of the Breadcrumbs component are not decoration: they show the order of the levels.
 - Don't: Eyebrows (small label above a title). A title stands alone; context goes into the title or below it.
 - Don't: Dithering. No texture or noise on surfaces.
 - Don't: ASCII art. No text-drawn graphics.
-- Don't: Squircles (heavily rounded corners). Radii only from the radius tokens (3, 6, 8 px) or derived from them for concentric corners; round is for dots and thin lines.
+- Don't: Squircles (heavily rounded corners). Radii only from the radius tokens (at most 16 px in any theme) or derived from them for concentric corners. Round is for dots, thin lines and circles that are part of a control's shape (switch, slider thumb, step number, today ring, status icon), never a pill-shaped button or badge.
 - Don't: Too many monospace fonts. No monospace in the interface; code only where code is shown.
 - Don't: ALL CAPS subtitles. Words keep their case. StatusTag used to be uppercase and is now in normal case.
 - Don't: Gradient backgrounds. Flat paper; the only colored areas are the marker and accents with meaning.
 - Don't: Periods at the end of titles. Titles, labels and summaries end without a period; the registry check tests every example's headings, labels and summaries.
 - Only where it earns it: Tags and pills. Only StatusTag for a state that changes, Badge as a square-cornered count or a dot, and square-cornered filter and input chips that do something. No decorative tags, no pill-shaped buttons or badges.
 - Only where it earns it: Too many dividers. Lines only where they are the only separation (between Disclosure items, between list rows). Groups are separated by space from the scale, not by lines.
-- Only where it earns it: Many color shades and opacity steps. Colors come only from tokens. color-mix is allowed in the places listed here, each mixing one token with transparent.
-- Only where it earns it: Containers with borders. Content sits on the page, not in boxes. Borders only where they mark a control's edge (fields, segmented control, buttons) or a layer above the page (Dialog).
+- Only where it earns it: Many color shades and opacity steps. Colors come only from tokens. color-mix is allowed in the places listed here: one token mixed with transparent, or the opaque hover and pressed fills listed; opacity below 1 only where listed, for something that pulses, runs or steps back.
+- Only where it earns it: Containers with borders. Content sits on the page, not in boxes. Borders only where they mark a control's edge (fields, segmented control, buttons, the drop zone), a layer above the page (Dialog), or where one piece of content must be told from the text around it (a code block, a chat message).
 - Only where it earns it: Numbered sections. Numbers only for a real sequence the user follows (step 1, step 2), never as decoration of headings.

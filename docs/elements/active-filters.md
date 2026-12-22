@@ -163,7 +163,7 @@ Feature: ActiveFilters
 |---|---|
 | `.jn-active-filters` | role=group labelled "Active filters"; rendered only with items. |
 | `.jn-chip` | An input chip (jn-chip--input): the filter's name and a remove button. |
-| `.jn-chip__remove` | <button> named "Remove {label}", at least 24 px. |
+| `.jn-chip__remove` | <button> named "Remove {label}", at least 24 px, 44 px on touch. |
 | `.jn-active-filters__clear` | A small quiet Button that removes all. |
 
 ## Tokens

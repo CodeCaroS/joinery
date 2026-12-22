@@ -98,7 +98,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 | default | input with minus and plus buttons in the TextField frame |
 | hover | step button on paper, input edge in ink (pointer devices only) |
 | focus | the shared focus ring: a 3px ink outline on :focus-visible |
-| active | step button on the soft surface |
+| active | step button on a fill mixed from soft and ink |
 | disabled | aria-disabled step buttons at the limits fade; a disabled field fades as a whole |
 | loading | n/a: the value is local |
 | error | aria-invalid with the error text below |

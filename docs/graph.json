@@ -12,7 +12,7 @@
       ],
       "rules": [
         {
-          "text": "axe-core checks every registry example in React, Vue, Svelte and Jinja, closed and open, in every built-in theme, light and dark, against all WCAG 2.0, 2.1 and 2.2 A and AA rules (tests/behavior/a11y.test.js). One violation fails CI. That covers contrast in the real rendering, names, roles and states, labels, list and landmark structure and target size, among others.",
+          "text": "axe-core checks every component example in React, Vue, Svelte and Jinja, also with its dialog or popup open, in every built-in theme, light and dark, with its WCAG 2.0, 2.1 and 2.2 A and AA rules (tests/behavior/a11y.test.js). One violation fails CI. That covers names, roles and states, labels, list and landmark structure, target size and text contrast, among others. It looks at the page at rest, not at hover or pressed looks, and what axe cannot decide (the contrast of a symbol or of partly covered text) is reported as incomplete and does not fail.",
           "sources": [
             "axe-core-rules",
             "wcag-contrast",
@@ -36,7 +36,7 @@
           ]
         },
         {
-          "text": "Forced colors (Windows high contrast): every state shown with a fill (pressed option, on switch, progress and hold fill, current rail item, marker, running dot) gets a system color pair, and floating surfaces get an edge. tests/behavior/forced-colors.test.js emulates forced colors and checks that the states stay apart.",
+          "text": "Forced colors (Windows high contrast): every state shown with a fill (pressed option, on switch, progress, hold and slider fill, current rail item, marker, running dot) gets a system color pair, a disabled control is GrayText, and floating surfaces get an edge. tests/behavior/forced-colors.test.js emulates forced colors and checks the states it lists.",
           "sources": [
             "mdn-forced-colors",
             "mdn-forced-color-adjust",
@@ -44,7 +44,7 @@
           ]
         },
         {
-          "text": "Modal surfaces (Dialog, ConfirmDialog, BottomSheet, CommandMenu) take focus when they open, keep Tab inside, and give focus back to the control that opened them; each feature file has a scenario for it.",
+          "text": "Modal surfaces (Dialog, ConfirmDialog, BottomSheet, CommandMenu, Drawer) take focus when they open, keep Tab inside, and give focus back to the control that opened them; each feature file has a scenario for it.",
           "sources": [
             "apg-dialog",
             "wcag-focus-order"
@@ -57,23 +57,29 @@
           ]
         },
         {
-          "text": "The focus ring is the same everywhere and never removed (see Focus); keyboard paths are in the Gherkin scenarios (see Keyboard and access).",
+          "text": "The focus ring is never removed or cut off (see Focus); keyboard paths are in the Gherkin scenarios (see Keyboard and access).",
           "sources": [
             "wcag-focus-visible",
             "wcag-keyboard"
           ]
         },
         {
-          "text": "Dragging is never the only way: the BottomSheet closes by button and Escape too, uploads have a file button besides the drop zone.",
+          "text": "Dragging is never the only way: the BottomSheet closes by button and Escape too, uploads have a file button besides the drop zone, and a tap on a RangeSlider's track moves the nearest thumb there. One gap is open: SplitPanels' separator takes a click to shrink and restore, but any other share needs dragging or the keyboard.",
           "sources": [
             "wcag-dragging"
           ]
         },
         {
-          "text": "Motion respects prefers-reduced-motion in every file that moves (see Motion), and the undo window pauses on hover and focus.",
+          "text": "A time limit can be turned off: duration={0} keeps an UndoToast or a Toast until it is dismissed, and an app offers that as a setting. The pause on hover and focus and Ctrl+Z (Command+Z) help, but do not meet 2.2.1 by themselves.",
+          "sources": [
+            "wcag-timing"
+          ]
+        },
+        {
+          "text": "Motion respects prefers-reduced-motion in every file that moves, and what moves beside other content stops by itself within 5 seconds unless it shows that work is running (see Motion).",
           "sources": [
             "wcag-motion",
-            "wcag-timing"
+            "wcag-pause-stop-hide"
           ]
         },
         {
@@ -122,7 +128,7 @@
           "text": "Excessive italics",
           "status": "never",
           "reason": "Emphasis comes from weight and the marker, not from slanted type.",
-          "css": "font-style:\\s*italic"
+          "decl": "^(font-style: (italic|oblique)|font: [^\"']*(?<![\\w-])(italic|oblique)(?![\\w-]))"
         },
         {
           "id": "instrument-serif",
@@ -130,7 +136,7 @@
           "text": "Instrument Serif (and serif display faces)",
           "status": "never",
           "reason": "One sans family; hierarchy from size and weight.",
-          "css": "(?<!sans-)serif|Instrument"
+          "decl": "^(font|font-family|--[\\w-]*font[\\w-]*): .*((?<!sans[- ])serif|Instrument|Georgia|\\bTimes\\b|Garamond|Playfair|Merriweather|Cambria)"
         },
         {
           "id": "negative-kerning",
@@ -138,7 +144,7 @@
           "text": "Negative letter spacing",
           "status": "never",
           "reason": "Headings keep the font's own spacing.",
-          "css": "letter-spacing:\\s*-"
+          "decl": "^letter-spacing: (.*[\\s(,*])?-\\s*\\.?\\d"
         },
         {
           "id": "overly-detailed-ui",
@@ -159,25 +165,72 @@
           "number": 7,
           "text": "Many color shades and opacity steps",
           "status": "limited",
-          "reason": "Colors come only from tokens. color-mix is allowed in the places listed here, each mixing one token with transparent.",
-          "css": "color-mix\\(",
+          "reason": "Colors come only from tokens. color-mix is allowed in the places listed here: one token mixed with transparent, or the opaque hover and pressed fills listed; opacity below 1 only where listed, for something that pulses, runs or steps back.",
+          "decl": "^(?!(-webkit-)?mask)[\\w-]+: .*(color-mix\\(|#[0-9a-f]{3,8}\\b|(?<![\\w-])(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\\()|^opacity: (0?\\.\\d|[1-9]\\d?%)|^(color|background(-color)?|background-image|border(-(top|right|bottom|left|block|inline)(-(start|end))?)?(-color)?|outline(-color)?|caret-color|accent-color|text-decoration(-color)?|column-rule(-color)?|scrollbar-color|fill|stroke|(box|text)-shadow): .*(?<![\\w-])(aliceblue|antiquewhite|aqua|aquamarine|azure|beige|bisque|black|blanchedalmond|blue|blueviolet|brown|burlywood|cadetblue|chartreuse|chocolate|coral|cornflowerblue|cornsilk|crimson|cyan|dark\\w+|deeppink|deepskyblue|dimgr[ae]y|dodgerblue|firebrick|floralwhite|forestgreen|fuchsia|gainsboro|ghostwhite|gold|goldenrod|gr[ae]y|green|greenyellow|honeydew|hotpink|indianred|indigo|ivory|khaki|lavender|lavenderblush|lawngreen|lemonchiffon|light\\w+|lime|limegreen|linen|magenta|maroon|medium\\w+|midnightblue|mintcream|mistyrose|moccasin|navajowhite|navy|oldlace|olive|olivedrab|orange|orangered|orchid|pale\\w+|papayawhip|peachpuff|peru|pink|plum|powderblue|purple|rebeccapurple|red|rosybrown|royalblue|saddlebrown|salmon|sandybrown|seagreen|seashell|sienna|silver|skyblue|slateblue|slategr[ae]y|snow|springgreen|steelblue|tan|teal|thistle|tomato|turquoise|violet|wheat|white|whitesmoke|yellow|yellowgreen)(?![\\w-])",
           "allow": [
             {
+              "file": "tokens.css",
+              "reason": "where the theme colors are defined"
+            },
+            {
               "file": "components/hold-button.css",
+              "lines": "color-mix\\(in srgb, var\\(--jn-color-[\\w-]+\\) [\\d.]+%, transparent\\)",
               "reason": "the hold fill is a light error tint behind the label"
             },
             {
               "file": "components/dialog.css",
+              "lines": "color-mix\\(in srgb, var\\(--jn-color-[\\w-]+\\) [\\d.]+%, transparent\\)",
               "reason": "the backdrop derives from paper"
             },
             {
+              "file": "components/dialog.css",
+              "lines": "^opacity: 0?\\.\\d+$",
+              "reason": "with reduced transparency the backdrop is nearly opaque paper"
+            },
+            {
               "file": "components/undo-toast.css",
+              "lines": "color-mix\\(in srgb, var\\(--jn-color-[\\w-]+\\) [\\d.]+%, transparent\\)",
               "reason": "shadow from ink, hover tint from paper on the dark box"
             },
             {
               "file": "surfaces.css",
-              "lines": "^\\s*color-mix\\(in srgb, var\\(--jn-photo-scrim\\) [\\d.]+%, transparent\\)",
+              "lines": "^background: linear-gradient\\(to top, color-mix\\(in srgb, var\\(--jn-photo-scrim\\)",
               "reason": "The eased steps of the scrim under text on photos: one token mixed with transparent."
+            },
+            {
+              "file": "components/status-tag.css",
+              "lines": "^opacity: 0?\\.\\d+$",
+              "reason": "the pulse of the running dot"
+            },
+            {
+              "file": "components/activity-indicator.css",
+              "lines": "^opacity: 0?\\.\\d+$",
+              "reason": "the pulse of the running glyph"
+            },
+            {
+              "file": "components/button.css",
+              "lines": "^opacity: 0?\\.\\d+$",
+              "reason": "the loading line at rest with reduced motion"
+            },
+            {
+              "file": "components/progress-line.css",
+              "lines": "^opacity: 0?\\.\\d+$",
+              "reason": "the unknown amount at rest with reduced motion"
+            },
+            {
+              "file": "components/tooltip.css",
+              "lines": "^opacity: 0?\\.\\d+$",
+              "reason": "the shortcut steps back behind the label"
+            },
+            {
+              "file": "components/button.css",
+              "lines": "^(background|border-color): color-mix\\(in srgb, var\\(--jn-color-ink\\) (86|72)%, var\\(--jn-color-paper\\)\\)$",
+              "reason": "the hover and pressed fill of the primary button: ink mixed with paper, opaque on any surface"
+            },
+            {
+              "file": "components/number-field.css",
+              "lines": "^background: color-mix\\(in srgb, var\\(--jn-color-ink\\) 14%, var\\(--jn-color-soft\\)\\)$",
+              "reason": "the pressed step rests on soft, so ink is mixed into it"
             }
           ]
         },
@@ -186,7 +239,7 @@
           "number": 8,
           "text": "Containers with borders",
           "status": "limited",
-          "reason": "Content sits on the page, not in boxes. Borders only where they mark a control's edge (fields, segmented control, buttons) or a layer above the page (Dialog)."
+          "reason": "Content sits on the page, not in boxes. Borders only where they mark a control's edge (fields, segmented control, buttons, the drop zone), a layer above the page (Dialog), or where one piece of content must be told from the text around it (a code block, a chat message)."
         },
         {
           "id": "detailed-charts",
@@ -207,7 +260,7 @@
           "number": 11,
           "text": "Code breadcrumbs",
           "status": "never",
-          "reason": "No file paths, slashes or code comments as decoration in the interface."
+          "reason": "No file paths, slashes or code comments as decoration in the interface. The separators of the Breadcrumbs component are not decoration: they show the order of the levels."
         },
         {
           "id": "numbered-sections",
@@ -229,7 +282,7 @@
           "text": "Dithering",
           "status": "never",
           "reason": "No texture or noise on surfaces.",
-          "css": "url\\([^)]*noise|dither"
+          "decl": "url\\([^)]*(noise|grain)|dither|feTurbulence"
         },
         {
           "id": "ascii-art",
@@ -243,8 +296,70 @@
           "number": 16,
           "text": "Squircles (heavily rounded corners)",
           "status": "never",
-          "reason": "Radii only from the radius tokens (3, 6, 8 px) or derived from them for concentric corners; round is for dots and thin lines.",
-          "css": "corner-shape|border-radius:(?!\\s*(0[\\s;]|var\\(|inherit|max\\(0px,\\s*calc\\(var\\())"
+          "reason": "Radii only from the radius tokens (at most 16 px in any theme) or derived from them for concentric corners. Round is for dots, thin lines and circles that are part of a control's shape (switch, slider thumb, step number, today ring, status icon), never a pill-shaped button or badge.",
+          "decl": "^(corner-shape: |--jn-radius-[sml]: (?!(([0-9]|1[0-6])px|0)$)|(-webkit-)?border(-(top|bottom|start|end)-(left|right|start|end))?-radius: (?!(0|inherit|var\\(--jn-radius-[sml]\\)|max\\(0px, calc\\(var\\(--jn-radius-[sml]\\) - (var\\(--jn-space-\\d\\)|[12]px)\\)\\))([ /]+(0|inherit|var\\(--jn-radius-[sml]\\)|max\\(0px, calc\\(var\\(--jn-radius-[sml]\\) - (var\\(--jn-space-\\d\\)|[12]px)\\)\\)))*$))",
+          "allow": [
+            {
+              "file": "components/progress-line.css",
+              "lines": "^border-radius: var\\(--jn-radius-round\\)$",
+              "reason": "a thin line"
+            },
+            {
+              "file": "components/calendar.css",
+              "lines": "^border-radius: var\\(--jn-radius-round\\)$",
+              "reason": "the today ring and the event dot"
+            },
+            {
+              "file": "components/range-slider.css",
+              "lines": "^border-radius: var\\(--jn-radius-round\\)$",
+              "reason": "the track line and the slider thumbs"
+            },
+            {
+              "file": "components/status-tag.css",
+              "lines": "^border-radius: var\\(--jn-radius-round\\)$",
+              "reason": "the state dot"
+            },
+            {
+              "file": "components/error-summary.css",
+              "lines": "^border-radius: var\\(--jn-radius-round\\)$",
+              "reason": "the icon disc"
+            },
+            {
+              "file": "components/badge.css",
+              "lines": "^border-radius: var\\(--jn-radius-round\\)$",
+              "reason": "the dot"
+            },
+            {
+              "file": "components/bottom-sheet.css",
+              "lines": "^border-radius: var\\(--jn-radius-round\\)$",
+              "reason": "the grab handle, a thin line"
+            },
+            {
+              "file": "components/stepper.css",
+              "lines": "^border-radius: var\\(--jn-radius-round\\)$",
+              "reason": "the step number circle"
+            },
+            {
+              "file": "components/nav-rail.css",
+              "lines": "^border-radius: var\\(--jn-radius-round\\)$",
+              "reason": "the mark of the current item, a thin line"
+            },
+            {
+              "file": "components/heatmap.css",
+              "lines": "^border-radius: var\\(--jn-radius-round\\)$",
+              "reason": "the dot"
+            },
+            {
+              "file": "components/toggle-switch.css",
+              "lines": "^border-radius: var\\(--jn-radius-round\\)$",
+              "reason": "the switch track and thumb"
+            },
+            {
+              "file": "components/drawer.css",
+              "lines": "^border-radius: var\\(--jn-radius-round\\)$",
+              "reason": "the mark of the current item, a thin line"
+            }
+          ]
         },
         {
           "id": "monospace",
@@ -252,7 +367,7 @@
           "text": "Too many monospace fonts",
           "status": "never",
           "reason": "No monospace in the interface; code only where code is shown.",
-          "css": "monospace",
+          "decl": "^(font|font-family|--[\\w-]*font[\\w-]*): .*(monospace|ui-mono|Courier|Menlo|Consolas|Monaco|Cascadia|font-mono)",
           "allow": [
             {
               "file": "components/code-block.css",
@@ -266,7 +381,7 @@
           "text": "ALL CAPS subtitles",
           "status": "never",
           "reason": "Words keep their case. StatusTag used to be uppercase and is now in normal case.",
-          "css": "text-transform:\\s*uppercase"
+          "decl": "^(text-transform: uppercase|font(-variant(-caps)?)?: .*(small-caps|petite-caps|unicase|titling-caps))"
         },
         {
           "id": "gradient-backgrounds",
@@ -274,12 +389,12 @@
           "text": "Gradient backgrounds",
           "status": "never",
           "reason": "Flat paper; the only colored areas are the marker and accents with meaning.",
-          "css": "^(?!\\s*(-webkit-)?mask).*(linear|radial|conic)-gradient",
+          "decl": "^(?!(-webkit-)?mask)[\\w-]+: .*(linear|radial|conic)-gradient\\(",
           "allow": [
             {
               "file": "surfaces.css",
               "reason": "The scrim under text on photos: a dark eased fade that keeps the text readable, never a decoration on the page.",
-              "lines": "^\\s*background: linear-gradient\\(to top,$"
+              "lines": "^background: linear-gradient\\(to top, color-mix\\(in srgb, var\\(--jn-photo-scrim\\)"
             }
           ]
         },
@@ -371,20 +486,18 @@
         {
           "text": "One accent, and it means one thing. In plain it is the yellow marker; nothing else is yellow.",
           "sources": [
-            "unsaid-ui",
             "impeccable"
           ]
         },
         {
-          "text": "No tinted page backgrounds (no beige, no sage, no cream). Paper is #fff or #121212.",
-          "sources": [
-            "unsaid-ui"
-          ]
+          "text": "No tinted page backgrounds (no beige, no sage, no cream). Light paper is #fff; dark paper is a dark grey or a deep tint of the brand color (see below).",
+          "sources": []
         },
         {
-          "text": "Text colors reach 4.5:1 against paper and soft; tests/contrast.test.js checks every pair in both themes and both schemes.",
+          "text": "Text colors reach 4.5:1 against the surfaces they sit on (paper, soft, raised), and the accent reaches 3:1 against paper and raised; tests/contrast.test.js checks these pairs in every built-in theme and both schemes.",
           "sources": [
-            "wcag-contrast"
+            "wcag-contrast",
+            "wcag-non-text"
           ]
         },
         {
@@ -452,10 +565,14 @@
           "sources": []
         },
         {
-          "text": "A button label names the action and, where it is not obvious, its object, in sentence case: \"Copy code\", \"Save changes\", \"Delete 3 files\". Never \"Click here\", \"Submit\" or \"OK\" on their own.",
+          "text": "A button label describes the action it performs, in sentence case: \"Copy code\", \"Save changes\".",
           "sources": [
             "govuk-button"
           ]
+        },
+        {
+          "text": "Where the action alone is not obvious, the label names its object too (\"Delete 3 files\"), and it is never \"Click here\", \"Submit\" or \"OK\" on its own.",
+          "sources": []
         },
         {
           "text": "No template residue in examples and docs: no lorem ipsum, no [Company Name], no Jane Doe or John Doe. Examples use real-looking content from the domain they show.",
@@ -472,15 +589,15 @@
           "checkedIn": "the registry, hand-written docs and example labels",
           "words": [
             {
-              "word": "seamless(ly)?",
+              "word": "seamless(ly|ness)?",
               "instead": "say what does not break (\"keeps the scroll position\")"
             },
             {
-              "word": "robust",
+              "word": "robust(ly|ness)?",
               "instead": "say what it survives (\"works without JavaScript\")"
             },
             {
-              "word": "empower(s|ing)?",
+              "word": "empower(s|ed|ing|ment)?",
               "instead": "say what people can now do"
             },
             {
@@ -488,35 +605,35 @@
               "instead": "say what changes"
             },
             {
-              "word": "unlock(s|ing)?",
+              "word": "unlock(s|ed|ing)?",
               "instead": "say what becomes possible"
             },
             {
-              "word": "leverag(e|es|ing)",
+              "word": "leverag(e|es|ed|ing)",
               "instead": "use"
             },
             {
-              "word": "cutting-edge",
+              "word": "cutting[- ]edge",
               "instead": "name the feature"
             },
             {
-              "word": "state-of-the-art",
+              "word": "state[- ]of[- ]the[- ]art",
               "instead": "name the feature"
             },
             {
-              "word": "game-?changer",
+              "word": "game[- ]?chang(er|ers|ing)",
               "instead": "say what it changes"
             },
             {
-              "word": "effortless(ly)?",
+              "word": "effortless(ly|ness)?",
               "instead": "say how many steps it takes"
             },
             {
-              "word": "supercharge(s|d)?",
+              "word": "supercharg(e|es|ed|ing)",
               "instead": "say what gets faster, and by how much"
             },
             {
-              "word": "delightful",
+              "word": "delightful(ly)?",
               "instead": "say what people notice"
             },
             {
@@ -576,15 +693,15 @@
           "checkedIn": "the registry, hand-written docs and example labels",
           "phrases": [
             {
-              "phrase": "lorem ipsum",
+              "phrase": "lorem\\s+ipsum",
               "instead": "real content from the domain"
             },
             {
-              "phrase": "\\[(company|product|your) name\\]",
+              "phrase": "\\[(your )?(company|product)( name)?\\]|\\[your name\\]",
               "instead": "a real name"
             },
             {
-              "phrase": "(jane|john) doe",
+              "phrase": "(jane|john)\\s+doe",
               "instead": "a real-looking name"
             }
           ]
@@ -615,7 +732,7 @@
       "id": "elevation",
       "kind": "foundation",
       "name": "Elevation and surfaces",
-      "summary": "Two levels: paper for the page, raised for what floats above it (Dialog, BottomSheet, CommandMenu). In light mode a shadow lifts the raised surface; in dark mode it is lighter instead. Edges are semi-transparent, nested corners concentric, and scroll areas fade only where there is more.",
+      "summary": "Two levels: paper for the page, raised for what floats above it (Dialog, ConfirmDialog, BottomSheet, Drawer, CommandMenu, Menu, Popover, the Combobox list) and for the ConsentBanner. In light mode a semi-transparent edge sets a raised surface apart, and dialogs and sheets also cast a shadow; in dark mode it is lighter. Edges are semi-transparent, nested corners concentric, and scroll areas fade only where there is more.",
       "tokenGroups": [
         "shadow",
         "photo"
@@ -625,20 +742,18 @@
       ],
       "rules": [
         {
-          "text": "Higher is lighter in dark mode: raised is paper with a white overlay of about 12 % (#2e2e2e on #121212), because shadows barely show on dark ground. The shadow stays as an extra.",
+          "text": "Higher is lighter in dark mode: raised is lighter than paper, because shadows barely show on dark ground. The grey themes lay about 11 to 12 % white over the paper (#2e2e2e on #121212); csv takes a lighter shade of its navy. Where there is a shadow, it stays as an extra.",
           "sources": [
             "material-dark-theme",
             "atlassian-elevation"
           ]
         },
         {
-          "text": "Two levels are enough for now: paper and raised (--jn-color-raised). soft is recessed, not raised. A new level needs a component that sits on a raised surface and must stand out from it.",
-          "sources": [
-            "atlassian-elevation"
-          ]
+          "text": "Two levels are enough for now: paper and raised (--jn-color-raised). soft is not a level: in light mode it is recessed, in dark mode it is a slight lift on paper, and on a raised surface it is recessed in both. A new level needs a component that sits on a raised surface and must stand out from it.",
+          "sources": []
         },
         {
-          "text": "One shadow token, --jn-shadow-raised, for every raised surface that casts one, never stacked or made heavier for emphasis. At most two shadow strengths (own assessment: joinery has two levels, paper and raised).",
+          "text": "One shadow token, --jn-shadow-raised, at one strength, never stacked or made heavier for emphasis. Dialogs, sheets and the UndoToast cast it. Menus, popovers, the Combobox list and the ConsentBanner keep their edge without a shadow.",
           "sources": []
         },
         {
@@ -649,7 +764,7 @@
           ]
         },
         {
-          "text": "Nested corners are concentric: inner radius = outer radius minus the gap (and border), never below 0. CommandMenu's options: 8px dialog radius minus 8px list padding = square. Where the gap is larger than the outer radius, the inner element keeps its own radius (own reading: its corner no longer reads as nested).",
+          "text": "Nested corners are concentric: inner radius = outer radius minus the gap, never below 0 (a 1px border may be left out of the gap). CommandMenu's options: 8px dialog radius minus 8px list padding = square. Where the gap is larger than the outer radius, the inner element keeps its own radius (own reading: its corner no longer reads as nested).",
           "sources": [
             "cloudfour-nested-radius",
             "krehel-concentric"
@@ -689,6 +804,36 @@
           "type": "constrains",
           "target": "bottom-sheet",
           "note": "Raised surface, bar on the same surface."
+        },
+        {
+          "type": "constrains",
+          "target": "menu",
+          "note": "Raised surface, alpha edge, no shadow."
+        },
+        {
+          "type": "constrains",
+          "target": "popover",
+          "note": "Raised surface, alpha edge, no shadow."
+        },
+        {
+          "type": "constrains",
+          "target": "combobox",
+          "note": "Raised list, alpha edge, no shadow."
+        },
+        {
+          "type": "constrains",
+          "target": "consent-banner",
+          "note": "Raised panel in the page, no shadow."
+        },
+        {
+          "type": "constrains",
+          "target": "drawer",
+          "note": "Raised surface, bar on the same surface."
+        },
+        {
+          "type": "constrains",
+          "target": "confirm-dialog",
+          "note": "Raised surface, as Dialog."
         }
       ],
       "cssVars": [
@@ -707,8 +852,15 @@
           "number": 1,
           "text": "Shadows that are not the elevation token",
           "status": "never",
-          "reason": "box-shadow is var(--jn-shadow-*), none, or an inset line without blur in a token color that marks the current item. No text-shadow or drop-shadow. Heavy or stacked shadows make a surface look cheap.",
-          "css": "box-shadow\\s*:(?!\\s*(none\\b|var\\(--jn-shadow-[a-z]+\\)\\s*([;}!]|$)|inset\\s+(0|var\\([^()]+\\)|calc\\((?:[^()]|\\([^()]*\\))*\\))\\s+(0|var\\([^()]+\\)|calc\\((?:[^()]|\\([^()]*\\))*\\))\\s+var\\(--jn-color-[a-z-]+\\)\\s*([;}!]|$)))|text-shadow\\s*:(?!\\s*none)|drop-shadow\\("
+          "reason": "box-shadow is var(--jn-shadow-*), none, or an inset line without blur in a token color that marks the current item. The one exception is listed here. No text-shadow or drop-shadow. Heavy or stacked shadows make a surface look cheap.",
+          "css": "box-shadow\\s*:(?!\\s*(none\\b|var\\(--jn-shadow-[a-z]+\\)\\s*([;}!]|$)|inset\\s+(0|var\\([^()]+\\)|calc\\((?:[^()]|\\([^()]*\\))*\\))\\s+(0|var\\([^()]+\\)|calc\\((?:[^()]|\\([^()]*\\))*\\))\\s+var\\(--jn-color-[a-z-]+\\)\\s*([;}!]|$)))|text-shadow\\s*:(?!\\s*none)|drop-shadow\\(",
+          "allow": [
+            {
+              "file": "components/range-slider.css",
+              "lines": "box-shadow: inset 0 0 0 2px var\\(--jn-color-ink\\);\\s*$",
+              "reason": "the edge of the slider thumb on touch: a hard line inside its clear 44px border, not a shadow"
+            }
+          ]
         }
       ],
       "file": "registry/foundations/elevation.json",
@@ -724,7 +876,7 @@
       "id": "focus",
       "kind": "foundation",
       "name": "Focus",
-      "summary": "A 3px ink outline on :focus-visible, everywhere, never removed.",
+      "summary": "A 3px outline on :focus-visible, never removed and never cut off: ink, or the color that shows on a filled or inverted surface.",
       "tokenGroups": [
         "focus"
       ],
@@ -735,16 +887,40 @@
             "wcag-focus-visible",
             "lead-button-rules"
           ]
+        },
+        {
+          "text": "The ring is drawn whole. A box that scrolls or clips keeps room for it, or the control draws it inside itself; tests/behavior/a11y.test.js focuses every control in every example and checks this.",
+          "sources": [
+            "wcag-focus-visible"
+          ]
+        },
+        {
+          "text": "The ring stands out 3:1 from what it lies on: ink on paper, paper on the inverted toast, the on-accent color inside the filled option of a SegmentedControl.",
+          "sources": [
+            "wcag-non-text"
+          ]
         }
       ],
       "checks": [
         {
           "id": "outline-none",
           "number": 1,
-          "text": "outline: none or 0",
+          "text": "outline: none, 0 or transparent",
           "status": "never",
           "reason": "The focus ring is styled, never removed.",
-          "css": "outline(-style|-width)?:\\s*(none|0)\\b"
+          "css": "outline(-style|-width|-color)?:\\s*(none|transparent|0(px|rem|em)?)(?![\\w.%-])|outline:[^;}]*\\bnone\\b",
+          "allow": [
+            {
+              "file": "components/card.css",
+              "lines": "outline-color:\\s*transparent",
+              "reason": "the ring is drawn on the stretched link's ::after instead"
+            },
+            {
+              "file": "components/range-slider.css",
+              "lines": "outline-color:\\s*transparent",
+              "reason": "the ring is drawn on the thumb instead of the whole track"
+            }
+          ]
         }
       ],
       "file": "registry/foundations/focus.json",
@@ -766,15 +942,22 @@
       ],
       "rules": [
         {
-          "text": "The stroke matches the weight of the text beside it: 1.5px next to regular text (--jn-icon-stroke), 2px next to bold text and on the current item (--jn-icon-stroke-bold). Heavier icons compete with the text.",
+          "text": "The stroke next to regular text is 1.5px (--jn-icon-stroke), which matches its weight. Heavier icons compete with the text.",
           "sources": [
             "gitlab-icons-lighten"
           ]
         },
         {
-          "text": "One stroke width across the set; vector-effect: non-scaling-stroke keeps it in px whatever the viewBox.",
+          "text": "A heavier 2px stroke (--jn-icon-stroke-bold) marks the current item, and goes with bold text in <strong>, <th> and primary buttons.",
+          "sources": []
+        },
+        {
+          "text": "One stroke width across the set, so no icon looks heavier than its neighbour.",
+          "sources": []
+        },
+        {
+          "text": "vector-effect: non-scaling-stroke on every shape inside the svg keeps the stroke in px whatever the viewBox and size. It is set on the shapes because the property is not inherited.",
           "sources": [
-            "lucide-stroke",
             "mdn-vector-effect"
           ]
         },
@@ -791,16 +974,24 @@
           ]
         },
         {
-          "text": "An asymmetric glyph (play, send, a forward arrow) in an icon-only button is centered by eye, not by its box: jn-icon--optical moves it an eighth of its size toward its open side, mirrored right to left.",
+          "text": "An asymmetric glyph, such as a play triangle, looks off-center when only its box is centered, so it is placed by eye.",
           "sources": [
             "shestopalov-optical-alignment"
           ]
         },
         {
-          "text": "Round shapes look smaller than square ones of the same size, so a circle is drawn a little larger: on a 24 grid a circle of 20 matches a square of 18. The Solar icons are drawn to such keylines, and native radio circles already fill their 24px box while the checkbox square sits inset. A round dot or badge placed beside a square part gets the same allowance instead of the same width.",
+          "text": "In an icon-only button, jn-icon--optical moves a glyph that opens to one side (play, send, a forward arrow) an eighth of its size toward that side. joinery mirrors no glyph, so the move is the same right to left; an app that mirrors a glyph moves it the other way.",
+          "sources": []
+        },
+        {
+          "text": "Round shapes look smaller than square ones of the same size, so a circle is drawn a little larger: on a 24 grid a circle of 20 matches a square of 18.",
           "sources": [
             "material-icon-keylines"
           ]
+        },
+        {
+          "text": "A round dot or badge placed beside a square part gets the same allowance instead of the same width.",
+          "sources": []
         }
       ],
       "relations": [
@@ -841,7 +1032,7 @@
           ]
         },
         {
-          "text": "A component that listens for the pointer also listens for keys that do the same (HoldButton: pointer down or Space and Enter held).",
+          "text": "A component that listens for the pointer also listens for keys that do the same. HoldButton: holding with the pointer, Space or Enter confirms, and so do two presses without holding, so nothing depends on timing.",
           "sources": [
             "wcag-keyboard"
           ]
@@ -874,7 +1065,7 @@
           ]
         },
         {
-          "text": "A shortcut is an extra, never the only way to an action, and is used sparingly. It must not clash with the browser, the system or assistive technology. A single-character shortcut never fires while typing in a field and can be switched off.",
+          "text": "A shortcut is an extra, never the only way to an action, and is used sparingly. It must not clash with the browser, the system or assistive technology. A shortcut of one character, with or without Shift, never fires while typing in a field, and an app that adds one offers a way to switch it off.",
           "sources": [
             "wcag-character-shortcuts",
             "cognite-kbd",
@@ -885,13 +1076,15 @@
           "text": "Key handlers on a text field ignore keys while an input method composes (event.isComposing, or keyCode 229 in older browsers): with Pinyin or kana, Enter confirms the characters and Escape or the arrows pick candidates, so a handler that picks, runs or closes on them would act on a half-typed word. isComposing() from behaviors/keys.js does the test.",
           "sources": [
             "w3c-uievents-composition",
-            "mdn-iscomposing"
+            "mdn-iscomposing",
+            "mdn-keydown-ime"
           ]
         },
         {
-          "text": "Accessibility is planned from the start, not added at the end: WCAG 2.1 AA is the legal floor for public bodies in the EU, and in Germany the BFSG applies to many products since 28 June 2025. Not every criterion can be tested automatically, so the checks here are a floor, not proof.",
+          "text": "Accessibility is planned from the start, not added at the end: WCAG 2.1 AA (through EN 301 549) is the legal floor for public bodies in the EU, and in Germany the BFSG applies to many products and services, online shops among them, since 28 June 2025. Not every criterion can be tested automatically, so the checks here are a floor, not proof.",
           "sources": [
             "eu-2016-2102",
+            "ec-en301549",
             "bfsg",
             "wai-eval-tools"
           ]
@@ -901,18 +1094,50 @@
         {
           "id": "click-on-div",
           "number": 1,
-          "text": "Click handler on a div or span",
+          "text": "Click handler on an element that cannot be focused (div, span, li, table cell, p)",
           "status": "never",
           "reason": "It cannot be focused or pressed with a key; use a button.",
-          "source": "<(div|span)\\b[^>]*(onClick|onclick|@click)"
+          "tag": "^<(div|span|li|td|th|tr|p)\\b.*?\\s(onClick|onclick|@click|v-on:click|on:click)(\\.\\w+)*\\s*=",
+          "allow": [
+            {
+              "file": "packages/react/src/TreeView.jsx",
+              "lines": "role=\"treeitem\"",
+              "reason": "the option of a composite widget: the keys are handled on the tree, as the APG pattern does"
+            },
+            {
+              "file": "packages/vue/src/TreeView.vue",
+              "lines": "role=\"treeitem\"",
+              "reason": "the option of a composite widget: the keys are handled on the tree, as the APG pattern does"
+            },
+            {
+              "file": "packages/svelte/src/TreeView.svelte",
+              "lines": "role=\"treeitem\"",
+              "reason": "the option of a composite widget: the keys are handled on the tree, as the APG pattern does"
+            },
+            {
+              "file": "packages/react/src/CommandMenu.jsx",
+              "lines": "role=\"option\"",
+              "reason": "the option of a composite widget: the keys are handled on the input, as the APG pattern does"
+            },
+            {
+              "file": "packages/vue/src/CommandMenu.vue",
+              "lines": "role=\"option\"",
+              "reason": "the option of a composite widget: the keys are handled on the input, as the APG pattern does"
+            },
+            {
+              "file": "packages/svelte/src/CommandMenu.svelte",
+              "lines": "role=\"option\"",
+              "reason": "the option of a composite widget: the keys are handled on the input, as the APG pattern does"
+            }
+          ]
         },
         {
           "id": "pointer-only",
           "number": 2,
           "text": "Pointer or mouse events without key events",
           "status": "never",
-          "reason": "A file that handles pointer or mouse down also handles keydown.",
-          "source": "(pointerdown|mousedown)",
+          "reason": "A file that handles pointer or mouse events also handles keydown.",
+          "source": "(pointer(down|up|enter|over)|mouse(down|up|enter|over)|dblclick|contextmenu)",
           "unless": "keydown",
           "allow": [
             {
@@ -927,7 +1152,7 @@
           "text": "Positive tabindex",
           "status": "never",
           "reason": "It moves the element out of the reading order.",
-          "source": "tab[iI]ndex=[\"{]\\s*[1-9]",
+          "source": "tab[iI]ndex\\s*(=\\s*[\"'{]?|:\\s*[\"']?)\\s*[1-9]",
           "html": "tabindex=\"\\s*[1-9]"
         },
         {
@@ -936,8 +1161,8 @@
           "text": "Image without alt",
           "status": "never",
           "reason": "Every img has alt: a description, or empty when it only decorates.",
-          "source": "<img\\b(?![^>]*\\balt)",
-          "html": "<img\\b(?![^>]*\\balt=)"
+          "html": "<img\\b(?![^>]*[\\s:]alt=)",
+          "tag": "^<img\\b(?!.*[\\s\\\"':]alt\\b)"
         },
         {
           "id": "enter-while-composing",
@@ -945,7 +1170,7 @@
           "text": "Enter handler that ignores input method composition",
           "status": "never",
           "reason": "A file that acts on Enter in a keydown also tests isComposing, so the Enter that confirms Pinyin or kana characters does not submit, pick or run.",
-          "source": "(key === |case )[\"']Enter[\"']",
+          "source": "((key\\s*[!=]==?|\\bcase)\\s*[\"']Enter[\"'])|(\\[[^\\]]*[\"']Enter[\"'][^\\]]*\\]\\.includes)",
           "unless": "isComposing"
         }
       ],
@@ -963,7 +1188,7 @@
         {
           "type": "constrains",
           "target": "hold-button",
-          "note": "Holding Space or Enter does what holding the pointer does; letting go or losing focus cancels."
+          "note": "Holding Space or Enter does what holding the pointer does; a press that is not held asks, and a second press confirms."
         },
         {
           "type": "constrains",
@@ -1014,13 +1239,13 @@
       ],
       "rules": [
         {
-          "text": "One page adapts to the device with fluid sizes, flexible images and media queries; no separate mobile site.",
+          "text": "One page adapts to the device with fluid grids, flexible images and media queries; a separate mobile site is not the default.",
           "sources": [
             "marcotte-rwd"
           ]
         },
         {
-          "text": "Switch layout at window size classes, not device names: compact under 600px, medium under 840px, expanded from 840px (Android's dp, here CSS px). Media queries cannot read custom properties, so the numbers are written in the query: @media (width >= 600px), @media (width >= 840px).",
+          "text": "Switch layout at window size classes, not device names: compact under 600px, medium under 840px, expanded from 840px (Android's dp, here CSS px). Media queries cannot read custom properties, so the numbers are written in the query: @media (width >= 600px), @media (width >= 840px). Android's large (1200) and extra-large (1600) classes are left out on purpose: expanded covers them. A component that only reflows itself may use its own width instead (a container query or a rem breakpoint).",
           "sources": [
             "android-window-size-classes"
           ]
@@ -1044,7 +1269,7 @@
           ]
         },
         {
-          "text": "Anything fixed to an edge pads itself with env(safe-area-inset-*) so the notch and the home indicator never cover it: padding-bottom: calc(var(--jn-space-4) + env(safe-area-inset-bottom)). Names are case-sensitive.",
+          "text": "A page that draws to the screen edges (viewport-fit=cover in its viewport meta tag; without it the browser insets the page itself and env() is 0) keeps everything fixed to an edge clear of the notch and the home indicator with env(safe-area-inset-*): padding-bottom: calc(var(--jn-space-4) + env(safe-area-inset-bottom)). What scrolls with the page, such as the AppBar, does not add insets: there the page itself pads its body. Names are case-sensitive.",
           "sources": [
             "mdn-env"
           ]
@@ -1056,7 +1281,7 @@
           ]
         },
         {
-          "text": "Layout uses logical properties (inline-start and inline-end instead of left and right), so a component mirrors when the page runs right to left; parts that point a direction (a fill that grows, a separator, an active edge) get a :dir(rtl) variant where a logical property can't say it. The check catches left, right and their physical properties by name; it cannot see the side order inside shorthands (margin: 0 1rem 0 0, inset: 0 auto auto 0), so those still need review.",
+          "text": "Layout uses logical properties (inline-start and inline-end instead of left and right), so a component mirrors when the page runs right to left; parts that point a direction (a fill that grows, a separator, an active edge) get a :dir(rtl) variant where a logical property can't say it. The check catches left, right and their physical properties by name; it cannot see the side order inside shorthands (margin: 0 1rem 0 0, inset: 0 auto auto 0) or a direction in a value (translate, transform-origin, linear-gradient(to right), a box-shadow offset), so those still need review.",
           "sources": [
             "mdn-logical-properties"
           ]
@@ -1141,7 +1366,7 @@
       "id": "motion",
       "kind": "foundation",
       "name": "Motion",
-      "summary": "Short transitions on transform and opacity, one easing, and a reduced-motion branch in every file that moves. Decoration stops under prefers-reduced-motion; motion that carries information stays.",
+      "summary": "Movement is short transitions on transform and opacity, one easing, and a reduced-motion branch in every file that moves. Decoration stops under prefers-reduced-motion and within 5 seconds; motion that shows work is running stays.",
       "tokenGroups": [
         "motion"
       ],
@@ -1157,32 +1382,42 @@
           ]
         },
         {
+          "text": "Motion that starts by itself beside other content stops within 5 seconds: the dot of a running StatusTag pulses four times, a Skeleton twice. The busy line of a Button, the indeterminate ProgressLine and the ActivityIndicator run as long as the work does: they are how it shows, so they are essential.",
+          "sources": [
+            "wcag-pause-stop-hide"
+          ]
+        },
+        {
           "text": "Prefer a thin running line to a spinner for loading.",
           "sources": [
             "lead-raycast"
           ]
         },
         {
-          "text": "Animate transform (translate, scale, rotate) and opacity only. They stay on the compositor; left, top, width and height relayout every frame. ProgressLine fills by moving a full-width bar, not by growing its width.",
+          "text": "Move things with transform (translate, scale, rotate) and fade them with opacity only. These stay on the compositor; left, top, width and height relayout every frame. ProgressLine fills by moving a full-width bar, not by growing its width.",
           "sources": [
             "webdev-animations"
           ]
         },
         {
-          "text": "Press feedback: Button, HoldButton and SegmentedControl scale to --jn-motion-press (0.97) while pressed, inside prefers-reduced-motion: no-preference. Not for quiet (text-like), disabled or busy buttons.",
+          "text": "The colors of a small control may fade (a switch's track, the upload zone): that repaints it, but nothing moves or reflows.",
+          "sources": []
+        },
+        {
+          "text": "Press feedback: Button, HoldButton, SegmentedControl and ToggleGroup scale to --jn-motion-press (0.97) while pressed, inside prefers-reduced-motion: no-preference. Not for quiet (text-like), disabled or busy buttons.",
           "sources": [
             "chrome-natural-interactions"
           ]
         },
         {
-          "text": "Surfaces that appear (Dialog now, popovers and tooltips later) start at --jn-motion-enter (0.97) with opacity 0, never at scale 0. Top-layer elements use @starting-style and transition overlay and display with allow-discrete, so they also fade out. Under reduced motion they only fade.",
+          "text": "Surfaces that appear never grow from scale 0: Dialog and Tooltip start at --jn-motion-enter (0.97) with opacity 0, a popover fades as it moves a little, a menu only fades, sheets and drawers slide in from their edge. Top-layer elements use @starting-style and transition overlay and display with allow-discrete, so they also leave smoothly. Under reduced motion nothing slides or grows.",
           "sources": [
             "chrome-top-layer",
             "kowalski-animation-tips"
           ]
         },
         {
-          "text": "State changes use transitions, not keyframes: a transition interrupted halfway turns around from where it is (release a HoldButton early and the fill runs back). Keyframes are for loops only (loading).",
+          "text": "State changes use transitions, not keyframes: a transition interrupted halfway turns around from where it is (release a HoldButton early and the fill runs back). Keyframes are for loops, short signals that play by themselves (the shake on error, the running dot) and view transitions.",
           "sources": [
             "css-transitions-reversing"
           ]
@@ -1201,21 +1436,31 @@
           ]
         },
         {
-          "text": "Changing views goes through changeView() from behaviors/view.js: a view transition with feature detection, so the DOM changes at once without the API or under reduced motion. Each view-transition-name is unique on the page.",
+          "text": "Changing views goes through changeView() from behaviors/view.js: a view transition with feature detection, so the DOM changes at once without the API or under reduced motion. Each view-transition-name is unique on the page, or the transition is skipped.",
           "sources": [
-            "mdn-view-transitions"
+            "mdn-view-transitions",
+            "mdn-view-transition-name"
           ]
         },
         {
-          "text": "Direction says where you went: forward slides the old view out to the left and the new one in from the right, back the opposite. A short distance with a fade, not a full-screen sweep.",
+          "text": "Direction says where you went: forward slides the old view out to the left and the new one in from the right, back the opposite.",
           "sources": [
             "chrome-directional"
           ]
         },
         {
-          "text": "When an icon swaps in place (copy to check), cross-fade opacity and scale with a slight blur instead of a hard cut. No component swaps icons yet; this rule is for the first one that does. The blur is the one filter transition allowed: that file gets an allow entry in the transition check.",
+          "text": "A view slides only a short distance and fades, not across the whole screen.",
+          "sources": []
+        },
+        {
+          "text": "When an icon swaps in place (copy to check), cross-fade opacity and scale instead of a hard cut. No component swaps icons yet; this rule is for the first one that does.",
           "sources": [
-            "krehel-animating-icons",
+            "krehel-animating-icons"
+          ]
+        },
+        {
+          "text": "No animated blur or other filter: it is repainted on every frame.",
+          "sources": [
             "chrome-animated-blur"
           ]
         }
@@ -1224,10 +1469,10 @@
         {
           "id": "layout-transition",
           "number": 1,
-          "text": "Transitions on layout properties (left, top, width, height, margin, padding), on filter or box-shadow, or on all",
+          "text": "Transitions on layout properties (position, size, margin, padding, gap, flex, grid, font size, border width), on filter or box-shadow, or on all",
           "status": "limited",
-          "reason": "Only transform and opacity animate.",
-          "css": "transition(-property)?:[^;]*\\b(all|left|top|right|bottom|width|height|(min-|max-)?(inline|block)-size|margin|padding|(backdrop-)?filter|box-shadow)\\b",
+          "reason": "Only transform and opacity move; colors may fade.",
+          "css": "transition(-property)?:([^;]*[\\s,])?(all|left|top|right|bottom|inset(-[a-z-]+)?|width|height|(min-|max-)?(inline|block)-size|(margin|padding)(-[a-z-]+)?|gap|flex(-basis|-grow)?|grid(-template)?(-rows|-columns)?|font-size|border(-[a-z]+)*-width|(backdrop-)?filter|box-shadow)(?![\\w-])|^\\s+(all|left|top|right|bottom|inset(-[a-z-]+)?|width|height|(min-|max-)?(inline|block)-size|(margin|padding)(-[a-z-]+)?|gap|flex(-basis|-grow)?|grid(-template)?(-rows|-columns)?|font-size|border(-[a-z]+)*-width|(backdrop-)?filter|box-shadow)\\s+(var\\(--jn-motion|[\\d.]+m?s)|transition:\\s*(var\\(--jn-motion|[\\d.]+m?s)",
           "allow": [
             {
               "file": "components/disclosure.css",
@@ -1241,7 +1486,7 @@
           "text": "Appearing from scale 0",
           "status": "never",
           "reason": "Appearing surfaces start at --jn-motion-enter.",
-          "css": "(^|[^\\w-])scale(\\(\\s*0\\s*\\)|:\\s*0\\s*[;}])"
+          "css": "(^|[^\\w-])scale(\\(\\s*0*\\.?0+\\s*[,)]|:\\s*0*\\.?0+(\\s|[;}]))"
         },
         {
           "id": "keyframes",
@@ -1265,7 +1510,7 @@
             },
             {
               "file": "components/status-tag.css",
-              "reason": "running dot, a loop"
+              "reason": "running dot, four pulses"
             },
             {
               "file": "motion.css",
@@ -1291,7 +1536,7 @@
           "text": "Motion without a reduced-motion branch",
           "status": "never",
           "reason": "A file that animates or transitions anything also has a prefers-reduced-motion rule.",
-          "css": "\\b(transition|animation)\\s*:",
+          "css": "\\b(transition|animation)(-duration|-name|-property)?\\s*:|scroll-behavior\\s*:\\s*smooth",
           "unless": "prefers-reduced-motion",
           "allow": [
             {
@@ -1312,19 +1557,17 @@
       "id": "radius",
       "kind": "foundation",
       "name": "Radius",
-      "summary": "Small radii keep the look technical. round is only for dots and thin lines.",
+      "summary": "Small radii keep the look technical. round is for dots, thin lines and circles that are part of a control's shape.",
       "tokenGroups": [
         "radius"
       ],
       "rules": [
         {
-          "text": "Controls use m (6px), surfaces l (8px), marks and tags s (3px).",
-          "sources": [
-            "unsaid-ui"
-          ]
+          "text": "l (8px) for modal and page-level surfaces (Dialog, sheets, ConsentBanner, the UndoToast, the drop zone), m (6px) for controls, cards' pictures and anchored popups (Menu, Popover, the Combobox list, CodeBlock), s (3px) for small dense parts (chips, tags, marks, tooltips, heatmap cells, timeline blocks). round is for dots, thin lines and circles that are part of a control's shape (switch, calendar days, step marks, slider thumbs, count badges).",
+          "sources": []
         },
         {
-          "text": "A theme may choose its corners as one set: sharp (0), slight (3, 6, 8px, the default) or round (6, 12, 16px). Never a radius per component: marks, controls and surfaces keep their order in every set, and round stays for dots and thin lines. contrast is sharp, pencil round.",
+          "text": "A theme may choose its corners as one set: sharp (0), slight (3, 6, 8px, the default) or round (6, 12, 16px). Never a radius of its own per component: s, m and l keep their order in every set, and the round circles and lines stay round in all three. contrast is sharp, pencil round.",
           "sources": []
         }
       ],
@@ -1344,14 +1587,14 @@
       "tokenGroups": [],
       "rules": [
         {
-          "text": "Data is rendered as text through the framework's escaping. No component uses an HTML sink (innerHTML, outerHTML, insertAdjacentHTML, document.write, dangerouslySetInnerHTML, v-html, {@html}) or builds code from strings (eval, new Function, string timers). A check enforces it.",
+          "text": "Data is rendered as text through the framework's escaping. No component uses an HTML sink (innerHTML, outerHTML, insertAdjacentHTML, document.write, srcdoc, dangerouslySetInnerHTML, v-html, {@html}) or builds code from strings (eval, Function, string timers). A check looks for them by name in the components, macros, behaviors and Python helpers; review covers what a name search can't see, such as a string handed to a timer through a variable.",
           "sources": [
             "owasp-xss",
             "owasp-top10-2025"
           ]
         },
         {
-          "text": "Links that come from props (NavRail, BottomBar, Breadcrumbs, Pagination) pass safeHref(): relative URLs and http, https, mailto and tel stay; javascript:, data:, vbscript: and the rest become no href at all. Control characters and spaces are removed before the scheme is read, like browsers do.",
+          "text": "Links that come from props (AppBar, BottomBar, Breadcrumbs, Card, ChatLog, ConsentBanner, Drawer, ListGroup, ListRow, NavRail, Pagination, Stepper) pass safeHref(): relative URLs and http, https, mailto and tel stay; javascript:, data:, vbscript: and the rest become no href at all. Control characters and spaces are removed wherever they are before the scheme is read. That is stricter than browsers, which only trim them at the ends and drop tabs and newlines, so a rare relative link such as \"my page: draft\" is dropped too.",
           "sources": [
             "owasp-xss",
             "whatwg-url-scheme"
@@ -1370,7 +1613,7 @@
           ]
         },
         {
-          "text": "CSP is defense in depth, not the main protection: escaping comes first. Recommended headers for pages that use joinery: Content-Security-Policy as above, X-Content-Type-Options: nosniff, and HSTS on HTTPS.",
+          "text": "CSP is defense in depth, not the main protection: escaping comes first. Recommended headers for pages that use joinery: Content-Security-Policy as above (add img-src 'self' blob: when you show local previews with preview() from behaviors/upload.js), X-Content-Type-Options: nosniff, and HSTS on HTTPS.",
           "sources": [
             "owasp-xss",
             "mdn-nosniff",
@@ -1385,13 +1628,23 @@
           ]
         },
         {
-          "text": "Supply chain: npm ci from the committed lockfile, npm audit in CI, Dependabot for npm and GitHub Actions, actions pinned to full commit SHAs, the workflow token read-only. Packages are published only by the Release workflow, through npm trusted publishing (no stored npm token) and with a provenance statement.",
+          "text": "Supply chain: npm ci from the committed lockfile, pip installs pinned by hash, npm audit in CI, Dependabot for npm, pip and GitHub Actions, actions pinned to full commit SHAs. The workflow token only reads, apart from the jobs that publish or deploy.",
           "sources": [
             "owasp-dependencies",
-            "github-actions-hardening",
-            "npm-provenance",
-            "npm-trusted-publishers"
+            "github-actions-hardening"
           ]
+        },
+        {
+          "text": "Packages are published by the Release workflow: to npm with a provenance statement through trusted publishing, and to PyPI through trusted publishing, without a long-lived token. One exception: npm can only trust a package that exists, so the first npm release uses a short-lived token from the NPM_TOKEN secret of the npm environment. The workflow still passes that secret; after the first release it is deleted and the token revoked (RELEASING.md).",
+          "sources": [
+            "npm-provenance",
+            "npm-trusted-publishers",
+            "pypi-trusted-publishers"
+          ]
+        },
+        {
+          "text": "The agent bridge (behaviors/agent.js) is for an agent acting as the person in the page, not a security boundary. It reaches only controls inside allow, never reports what is in password, one-time-code and card fields or inside [data-agent-private], refuses disabled controls and asks confirm() before a control marked [data-agent-confirm]. Names and labels of controls are reported, so keep secrets out of them. The server still checks every request.",
+          "sources": []
         },
         {
           "text": "No secrets in the repository, the examples or the docs; CI needs none to verify.",
@@ -1402,7 +1655,7 @@
         {
           "text": "Vulnerabilities are reported privately as SECURITY.md describes, not in public issues.",
           "sources": [
-            "owasp-dependencies"
+            "owasp-vulnerability-disclosure"
           ]
         }
       ],
@@ -1413,7 +1666,15 @@
           "text": "HTML sinks and code from strings",
           "status": "never",
           "reason": "Data is rendered as text; a sink turns it into markup or code (XSS).",
-          "source": "innerHTML|outerHTML|insertAdjacentHTML|document\\.write|dangerouslySetInnerHTML|v-html|\\{@html|\\beval\\(|new Function\\(|set(Timeout|Interval)\\(\\s*[\"'`]|\\|\\s*safe\\b|Markup\\(|autoescape\\s+false"
+          "source": "innerHTML|outerHTML|insertAdjacentHTML|document\\.write|dangerouslySetInnerHTML|v-html|\\{@html|srcdoc|createContextualFragment|parseFromString|(set|parse)HTMLUnsafe|\\beval\\s*\\(|(?<![\\w.])Function\\(|set(Timeout|Interval)\\(\\s*[\"'`]|\\|\\s*safe\\b|\\bMarkup\\s*\\(|autoescape\\s+[Ff]alse",
+          "caseSensitive": true,
+          "allow": [
+            {
+              "file": "packages/python/src/joinery/helpers.py",
+              "lines": "^\\s*return Markup\\(\"\"\\.join\\(out\\)\\)$",
+              "reason": "attrs() escapes every value before it joins them"
+            }
+          ]
         },
         {
           "id": "style-attributes",
@@ -1421,24 +1682,24 @@
           "text": "style attributes in components or examples",
           "status": "never",
           "reason": "A strict CSP blocks them; set custom properties with setVar().",
-          "source": "\\bstyle=\\{|:style=|\\bstyle:[\\w-]|\\bstyle=\"",
-          "html": "\\sstyle=\""
+          "source": "\\bstyle=\\{|:style=|v-bind:style|\\bstyle:[\\w-]|\\bstyle:\\s*\\{|\\{style\\}|\\bstyle=[\"']|[\"']style[\"']\\s*:|(setAttribute|createElement)\\(\\s*[\"']style[\"']",
+          "html": "\\sstyle\\s*=|<style\\b"
         },
         {
           "id": "unsafe-urls",
           "number": 3,
-          "text": "javascript:, data: or vbscript: URLs and inline handlers in examples",
+          "text": "javascript:, data: or vbscript: URLs, inline handlers and scripts in examples",
           "status": "never",
           "reason": "Examples are copied; they must not show code in URLs or attributes.",
-          "html": "(javascript|vbscript|data):|\\son[a-z]+=\""
+          "html": "(javascript|vbscript):\\S|=\\s*[\"']?\\s*(javascript|vbscript):|\\s(href|src|action|formaction|xlink:href|data)\\s*=\\s*[\"']?\\s*(data:|[^\"'\\s>]*&#)|\\son[a-z]+\\s*=|<script\\b"
         },
         {
           "id": "raw-href",
           "number": 4,
           "text": "A link href straight from data",
           "status": "never",
-          "reason": "hrefs from props go through safeHref().",
-          "source": "href=\\{item\\.href\\}|:href=\"item\\.href\""
+          "reason": "hrefs from props go through safeHref() (jn_safe_href in Jinja); only a fragment written as \"#…\" needs none.",
+          "source": "\\bhref=\\{(?!\\s*(safeHref\\(|url\\(|fieldHref\\(|[`\"']#))|:href=\"(?!\\s*(safeHref\\(|url\\(|fieldHref\\(|[`']#))|\\s:href(?![=\\w])|\\bhref=\"\\{|<a\\b[^>]*\\s\\{href\\}|[\"']href[\"']\\s*:\\s*(?!\\s*(jn_safe_href\\(|[\"']#))|\\.href\\s*=(?!=)|setAttribute\\(\\s*[\"'](xlink:)?href[\"']|<a\\b[^>]*\\{\\.\\.\\.(?!rest\\b|attrs\\b|props\\b|common\\b)|\\bhref:\\s*(?!\\s*(safeHref\\(|url\\(|fieldHref\\(|[\"'`]#|String\\b|\\{ type))"
         }
       ],
       "relations": [
@@ -1464,6 +1725,46 @@
         },
         {
           "type": "constrains",
+          "target": "list-group",
+          "note": "safeHref() on every link from props."
+        },
+        {
+          "type": "constrains",
+          "target": "consent-banner",
+          "note": "safeHref() on every link from props."
+        },
+        {
+          "type": "constrains",
+          "target": "chat-log",
+          "note": "safeHref() on every link from props."
+        },
+        {
+          "type": "constrains",
+          "target": "list-row",
+          "note": "safeHref() on every link from props."
+        },
+        {
+          "type": "constrains",
+          "target": "stepper",
+          "note": "safeHref() on every link from props."
+        },
+        {
+          "type": "constrains",
+          "target": "app-bar",
+          "note": "safeHref() on every link from props."
+        },
+        {
+          "type": "constrains",
+          "target": "drawer",
+          "note": "safeHref() on every link from props."
+        },
+        {
+          "type": "constrains",
+          "target": "card",
+          "note": "safeHref() on every link from props."
+        },
+        {
+          "type": "constrains",
           "target": "pagination",
           "note": "safeHref() on the filled template."
         },
@@ -1485,26 +1786,30 @@
       "id": "sizing",
       "kind": "foundation",
       "name": "Sizing",
-      "summary": "Minimum target sizes and the height of thin progress lines.",
+      "summary": "Target sizes on touch and with a mouse, and the sizes of lines, borders, marks, dots and the navigation rail.",
       "tokenGroups": [
         "size"
       ],
       "rules": [
         {
-          "text": "Anything you tap is at least 44 by 44 px (size-target).",
+          "text": "On touch screens (@media (pointer: coarse)) what you tap is at least 44 by 44 px (size-target). Links inside a sentence are excepted.",
           "sources": [
             "wcag-target-aaa",
             "lead-button-rules"
           ]
         },
         {
-          "text": "Only dense, secondary controls may go down to 24 px (size-target-min), and then they need spacing around them.",
+          "text": "With a mouse a dense, secondary control may be smaller, never below 24 by 24 px (size-target-min). WCAG asks for space only around targets under 24 px.",
           "sources": [
             "wcag-target-aa"
           ]
         },
         {
-          "text": "Give spacing between adjacent targets to the targets themselves, so the pointer never falls into a gap.",
+          "text": "Small cells that stand for a position stay at 24 px on touch too: Heatmap days and Timeline events (at least 24 px wide, as long as they last).",
+          "sources": []
+        },
+        {
+          "text": "In stacked navigation (bottom bar, rail, drawer, menus) give the spacing to the targets themselves, so the pointer never falls into a gap. Separate buttons, tabs and chips may keep a small gap.",
           "sources": [
             "lead-nav-gaps"
           ]
@@ -1563,8 +1868,8 @@
           "number": 1,
           "text": "Spacing outside the scale",
           "status": "never",
-          "reason": "gap, margin, padding and inset take --jn-space-* tokens (or calc() of them), 0 or auto. Raw lengths of 1 or 2px are allowed as optical nudges and border compensation; a comment says why (Review).",
-          "css": "(^|[;{\\s])(gap|row-gap|column-gap|margin|padding|inset)(-[a-z-]+)?\\s*:[^;}]*(?<![\\w.#-])-?(?!(0|1|2)px\\b)\\d*\\.?\\d+(px|rem|em|ch|ex|lh|vw|vh|vi|vb|vmin|vmax)(?![\\w-])",
+          "reason": "gap, margin, padding, inset, top, bottom, scroll-margin, scroll-padding, border-spacing and --jn-gap take --jn-space-* tokens (or calc() of them), 0 or auto. Raw lengths of 1 or 2px are allowed as optical nudges and border compensation; a comment says why (Review). A multiplier inside calc() is not caught.",
+          "css": "(^|[;{\\s])(gap|row-gap|column-gap|grid-gap|grid-row-gap|grid-column-gap|margin|padding|inset|scroll-margin|scroll-padding|border-spacing|top|bottom|--jn-gap)(-[a-z-]+)?\\s*:[^;}]*(?<![\\w.#-])-?(?!(0|1|2)px\\b)\\d*\\.?\\d+(px|pt|pc|cm|mm|in|rem|em|ch|ex|lh|vw|vh|vi|vb|vmin|vmax|svh|dvh|lvh|svw|dvw|lvw|cqw|cqh|cqi|cqb)(?![\\w-])",
           "allow": [
             {
               "file": "components/mark.css",
@@ -1603,14 +1908,12 @@
         },
         {
           "text": "Hover styles sit inside @media (hover: hover). On a touch screen a tap leaves :hover behind until the next tap elsewhere, so a bare hover looks like a stuck selection.",
-          "sources": [
-            "w3c-mediaqueries-hover"
-          ]
+          "sources": []
         },
         {
-          "text": "Every control with a hover state also has a pressed state (:active) that works without motion too, so a tap on a touch screen, where hover never shows, still answers. Pressed uses the soft surface (or an underline for links), never the line color, which is too faint for text in some themes.",
+          "text": "Every control with a hover state also has a pressed state (:active) that works without motion too and differs from the resting look, so a tap on a touch screen, where hover never shows, still answers. Pressed uses the soft surface (an underline for links, a mix with the ink for a control that is filled or rests on soft), never the line color, which is too faint for text in some themes. Safari on iOS shows :active only when a touch listener exists, so joinery adds an empty one (behaviors/press.js).",
           "sources": [
-            "w3c-selectors-active"
+            "webdev-touch"
           ]
         },
         {
@@ -1621,7 +1924,7 @@
           ]
         },
         {
-          "text": "Disabled controls fade to --jn-opacity-disabled and show the not-allowed cursor; loading keeps the label and says so with aria-busy or a status line; error is told in words next to the cause; success needs no green decoration when the result itself shows.",
+          "text": "Disabled controls fade to --jn-opacity-disabled, show the not-allowed cursor and do not react to hover; loading keeps the label and says so with aria-busy or a status line; error is told in words next to the cause; success needs no green decoration when the result itself shows.",
           "sources": [
             "mdn-aria-disabled",
             "mdn-aria-busy",
@@ -1652,7 +1955,7 @@
           "text": "A hover state without a pressed (:active) state",
           "status": "limited",
           "reason": "Touch screens never show hover; the pressed state is their feedback.",
-          "checkedIn": "component CSS",
+          "checkedIn": "component CSS, and press.test.js holds every button and link of the examples down",
           "allow": [
             {
               "file": "components/text-field.css",
@@ -1696,10 +1999,8 @@
       ],
       "rules": [
         {
-          "text": "No serif display face. Headings are heavy system sans in the font's own letter spacing.",
-          "sources": [
-            "unsaid-ui"
-          ]
+          "text": "No serif display face. Headings are system sans, bold or heavier, in the font's own letter spacing.",
+          "sources": []
         },
         {
           "text": "Form controls never go below 1rem (16px by default), or iOS Safari zooms in on focus.",
@@ -1720,7 +2021,7 @@
           ]
         },
         {
-          "text": "Running text in .jn-prose: about 65 characters per line (max-inline-size: 65ch), under the 80 of WCAG 1.4.8, unitless line height of 1.55.",
+          "text": "Running text in .jn-prose: max-inline-size: 60ch, about 70 to 78 characters of English in common sans fonts (ch is the width of \"0\", wider than the average letter), under the 80 of WCAG 1.4.8, with a unitless line height of 1.55.",
           "sources": [
             "wcag-visual-presentation"
           ]
@@ -1734,8 +2035,7 @@
         {
           "text": "Numbers that are compared or that count use tabular figures (font-variant-numeric: tabular-nums): StatTile, Pagination, LoadMore, .jn-kbd. Not in running text.",
           "sources": [
-            "mdn-font-variant-numeric",
-            "unsaid-ui"
+            "mdn-font-variant-numeric"
           ]
         },
         {
@@ -1743,7 +2043,7 @@
           "sources": []
         },
         {
-          "text": "The larger the text, the smaller its line height: body text 1.55 (--jn-leading-body), headings 1.25 (--jn-leading-heading), large titles in components 1.1 (--jn-leading-tight). base.css sets headings in .jn-root at zero specificity, so a two-line heading in running text holds together and a component's own title wins. Text still survives a reader's line height of 1.5 (WCAG 1.4.12): nothing that holds text has a fixed height.",
+          "text": "The larger the text, the smaller its line height: body text 1.55 (--jn-leading-body), headings 1.25 (--jn-leading-heading), large titles in components 1.1 (--jn-leading-tight). base.css sets headings in .jn-root at zero specificity, so a two-line heading in running text holds together and a component's own title wins. h1 to h4 keep the browser's sizes; h5 and h6 take the body size, so no heading is smaller than the text. Text still survives a reader's line height of 1.5 (WCAG 1.4.12): nothing that holds text has a fixed height.",
           "sources": [
             "m3-type-scale",
             "wcag-text-spacing"
@@ -1948,7 +2248,9 @@
         "size-border",
         "motion-fast",
         "motion-ease",
-        "space-3"
+        "space-3",
+        "focus-width",
+        "focus-offset"
       ]
     },
     {
@@ -1978,7 +2280,7 @@
         },
         {
           "part": "jn-chip__remove",
-          "role": "<button> named \"Remove {label}\", at least 24 px."
+          "role": "<button> named \"Remove {label}\", at least 24 px, 44 px on touch."
         },
         {
           "part": "jn-active-filters__clear",
@@ -2344,7 +2646,7 @@
         "default": "quiet items, the current one in ink with aria-current",
         "hover": "item in ink on soft (pointer devices only)",
         "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
-        "active": "item on the soft surface",
+        "active": "item on the soft surface; the name is underlined",
         "disabled": "n/a: leave out what cannot be used",
         "loading": "n/a: nothing is fetched",
         "error": "n/a: nothing can fail",
@@ -2445,6 +2747,7 @@
         "size-target",
         "text-l",
         "weight-heavy",
+        "leading-tight",
         "space-1",
         "color-quiet",
         "radius-m",
@@ -2919,15 +3222,15 @@
       "file": "registry/components/avatar-group.json",
       "tokens": [
         "size-target",
+        "text-m",
         "radius-m",
         "color-soft",
         "color-ink",
-        "text-m",
         "weight-bold",
         "leading-tight",
         "size-target-min",
-        "radius-s",
         "text-s",
+        "radius-s",
         "space-1",
         "color-paper",
         "color-quiet",
@@ -3051,15 +3354,15 @@
       "file": "registry/components/avatar.json",
       "tokens": [
         "size-target",
+        "text-m",
         "radius-m",
         "color-soft",
         "color-ink",
-        "text-m",
         "weight-bold",
         "leading-tight",
         "size-target-min",
-        "radius-s",
-        "text-s"
+        "text-s",
+        "radius-s"
       ]
     },
     {
@@ -3420,6 +3723,10 @@
         {
           "part": "jn-bar__label",
           "role": "Always visible text."
+        },
+        {
+          "part": "jn-compact-only",
+          "role": "Put it on the <nav> to show the bar only under 600px; from there on it also gives back the room it keeps at the bottom."
         }
       ],
       "attributes": "jn-bar",
@@ -3890,8 +4197,9 @@
         "color-quiet",
         "color-ink",
         "size-mark",
-        "weight-bold",
-        "size-target"
+        "size-target-min",
+        "size-target",
+        "weight-bold"
       ]
     },
     {
@@ -3929,7 +4237,7 @@
           "name": "size",
           "type": "\"medium\" | \"small\"",
           "default": "\"medium\"",
-          "description": "small for dense rows and cards: 24 px high, the WCAG 2.5.8 minimum. Space small buttons at least 24 px apart; never for the main action."
+          "description": "small for dense rows and cards: 24 px high with a mouse, the WCAG 2.5.8 minimum, 44 px on touch. Never for the main action."
         },
         {
           "name": "type",
@@ -3969,9 +4277,9 @@
       ],
       "interaction": {
         "default": "primary: ink fill with paper text; secondary and danger: paper with an edge; quiet: underlined text",
-        "hover": "primary brighter, secondary and danger on soft, quiet with a thicker underline (pointer devices only)",
+        "hover": "primary on a lighter fill of its ink, secondary and danger on soft, quiet with a thicker underline (pointer devices only, not when disabled or busy)",
         "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
-        "active": "darker (primary) or on soft (secondary, danger), slightly smaller when motion is allowed; quiet gets a 3px underline",
+        "active": "primary on a fill mixed further towards the paper, secondary and danger on soft, slightly smaller when motion is allowed; quiet gets a 3px underline",
         "disabled": "aria-disabled: faded, stays focusable so the reason can be read, clicks ignored",
         "loading": "aria-busy: a running line, the label stays, clicks ignored",
         "error": "n/a: the result of the action is told by StatusMessage, Toast or the field",
@@ -3980,7 +4288,7 @@
       "a11y": [
         "Uses aria-disabled instead of the disabled attribute: the button stays in the tab order and screen readers can reach the reason.",
         "aria-busy tells assistive tech that the action is running; the label is still read.",
-        "Minimum size 44 by 44 px by default; size small keeps 24 by 24 px with spacing (WCAG 2.5.8)."
+        "Minimum size 44 by 44 px by default; size small keeps 24 by 24 px with a mouse (WCAG 2.5.8) and 44 by 44 px on touch."
       ],
       "rules": [
         {
@@ -4015,7 +4323,7 @@
           ]
         },
         {
-          "text": "A small size still keeps 24 by 24 CSS px, and small targets are spaced so a 24 px circle around each touches no other.",
+          "text": "A small size still keeps 24 by 24 CSS px with a mouse, and 44 by 44 on touch.",
           "sources": [
             "wcag-target-aa"
           ]
@@ -4849,7 +5157,7 @@
         "default": "messages in a column; others on paper with a line at the start side, own on the soft surface at the end side",
         "hover": "n/a: only the attachment links react, as links do",
         "focus": "the shared focus ring on attachment links",
-        "active": "n/a: messages are text, not controls",
+        "active": "the attachment link gets a thicker underline; messages are text",
         "disabled": "n/a: nothing to switch off",
         "loading": "n/a: show an ActivityIndicator above the log while older messages load",
         "error": "n/a: report a message that failed to send with a StatusMessage under the composer",
@@ -4970,7 +5278,8 @@
         "radius-l",
         "color-paper",
         "color-soft",
-        "size-target"
+        "size-target",
+        "size-mark"
       ]
     },
     {
@@ -5124,7 +5433,8 @@
         "color-quiet",
         "weight-bold",
         "color-error",
-        "opacity-disabled"
+        "opacity-disabled",
+        "size-target"
       ]
     },
     {
@@ -5538,7 +5848,7 @@
         "default": "text input with a list button, list closed",
         "hover": "option on soft (pointer devices only)",
         "focus": "the shared focus ring: a 3px ink outline on :focus-visible on the input; the active option (aria-activedescendant) is marked in the list",
-        "active": "option on the soft surface",
+        "active": "option on the soft surface; a chosen chip turns to ink on soft",
         "disabled": "n/a: use a read-only TextField instead",
         "loading": "a status line in the list says it is loading",
         "error": "aria-invalid with the error text below, as TextField",
@@ -5781,7 +6091,7 @@
         {
           "name": "commands",
           "type": "{ id, label, keywords?, shortcut? }[]",
-          "description": "shortcut is written with Mod, e.g. \"Mod+Shift+P\"."
+          "description": "shortcut is written with Mod, e.g. \"Mod+Shift+L\"."
         },
         {
           "name": "recent",
@@ -5851,7 +6161,7 @@
       ],
       "rules": [
         {
-          "text": "Open with a shortcut (Mod+K or Mod+Shift+P), search incrementally or fuzzily, and show recent commands first.",
+          "text": "Open with a shortcut (Mod+K), search incrementally or fuzzily, and show recent commands first.",
           "sources": [
             "wikipedia-command-palette"
           ]
@@ -5908,7 +6218,7 @@
               {
                 "id": "queue",
                 "label": "Open queue",
-                "shortcut": "Mod+1"
+                "shortcut": "Mod+Shift+L"
               },
               {
                 "id": "found",
@@ -5916,7 +6226,7 @@
                 "keywords": [
                   "results"
                 ],
-                "shortcut": "Mod+2"
+                "shortcut": "Mod+Shift+F"
               },
               {
                 "id": "theme",
@@ -5924,7 +6234,7 @@
               }
             ]
           },
-          "html": "<dialog id=\"cmd\" class=\"jn-dialog jn-command\" aria-label=\"Commands\"><input class=\"jn-command__input\" type=\"text\" role=\"combobox\" aria-label=\"Commands\" aria-expanded=\"true\" aria-controls=\"cmd-list\" aria-autocomplete=\"list\" aria-activedescendant=\"cmd-found\" placeholder=\"Type a command\" autoComplete=\"off\" value=\"\"/><ul class=\"jn-command__list\" id=\"cmd-list\" role=\"listbox\" aria-label=\"Commands\"><li class=\"jn-command__option\" id=\"cmd-found\" role=\"option\" aria-selected=\"true\" data-id=\"found\" data-keywords=\"results\" aria-keyshortcuts=\"Control+2\"><span class=\"jn-command__label\">Show found text</span><kbd class=\"jn-kbd\" aria-hidden=\"true\">Ctrl+2</kbd></li><li class=\"jn-command__option\" id=\"cmd-queue\" role=\"option\" aria-selected=\"false\" data-id=\"queue\" aria-keyshortcuts=\"Control+1\"><span class=\"jn-command__label\">Open queue</span><kbd class=\"jn-kbd\" aria-hidden=\"true\">Ctrl+1</kbd></li><li class=\"jn-command__option\" id=\"cmd-theme\" role=\"option\" aria-selected=\"false\" data-id=\"theme\"><span class=\"jn-command__label\">Switch theme</span></li></ul><p class=\"jn-command__empty\" role=\"status\" data-empty-text=\"No command found\"></p><p class=\"jn-command__footer\" aria-hidden=\"true\"><span>Run</span><kbd class=\"jn-kbd\">Enter</kbd></p></dialog>"
+          "html": "<dialog id=\"cmd\" class=\"jn-dialog jn-command\" aria-label=\"Commands\"><input class=\"jn-command__input\" type=\"text\" role=\"combobox\" aria-label=\"Commands\" aria-expanded=\"true\" aria-controls=\"cmd-list\" aria-autocomplete=\"list\" aria-activedescendant=\"cmd-found\" placeholder=\"Type a command\" autoComplete=\"off\" value=\"\"/><ul class=\"jn-command__list\" id=\"cmd-list\" role=\"listbox\" aria-label=\"Commands\"><li class=\"jn-command__option\" id=\"cmd-found\" role=\"option\" aria-selected=\"true\" data-id=\"found\" data-keywords=\"results\" aria-keyshortcuts=\"Control+Shift+F\"><span class=\"jn-command__label\">Show found text</span><kbd class=\"jn-kbd\" aria-hidden=\"true\">Ctrl+Shift+F</kbd></li><li class=\"jn-command__option\" id=\"cmd-queue\" role=\"option\" aria-selected=\"false\" data-id=\"queue\" aria-keyshortcuts=\"Control+Shift+L\"><span class=\"jn-command__label\">Open queue</span><kbd class=\"jn-kbd\" aria-hidden=\"true\">Ctrl+Shift+L</kbd></li><li class=\"jn-command__option\" id=\"cmd-theme\" role=\"option\" aria-selected=\"false\" data-id=\"theme\"><span class=\"jn-command__label\">Switch theme</span></li></ul><p class=\"jn-command__empty\" role=\"status\" data-empty-text=\"No command found\"></p><p class=\"jn-command__footer\" aria-hidden=\"true\"><span>Run</span><kbd class=\"jn-kbd\">Enter</kbd></p></dialog>"
         }
       ],
       "file": "registry/components/command-menu.json",
@@ -6254,7 +6564,7 @@
         "default": "banner with equal accept and reject Buttons and a choose link",
         "hover": "n/a: its actions are Buttons, which carry their own eight states",
         "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
-        "active": "n/a: its actions are Buttons, which carry their own eight states",
+        "active": "the policy link gets a thicker underline; its actions are Buttons with their own states",
         "disabled": "n/a: every choice is always possible",
         "loading": "n/a: nothing is fetched",
         "error": "n/a: nothing can fail",
@@ -6354,6 +6664,7 @@
         "color-raised",
         "text-l",
         "leading-tight",
+        "size-mark",
         "space-2"
       ]
     },
@@ -6782,7 +7093,9 @@
         "size-border",
         "motion-fast",
         "motion-ease",
-        "space-3"
+        "space-3",
+        "focus-width",
+        "focus-offset"
       ]
     },
     {
@@ -7298,7 +7611,9 @@
         "text-m",
         "weight-bold",
         "color-paper",
-        "radius-round"
+        "radius-round",
+        "size-target",
+        "leading-body"
       ]
     },
     {
@@ -7834,7 +8149,7 @@
         "default": "toggle chips, pressed ones filled (aria-pressed)",
         "hover": "chip on soft (pointer devices only)",
         "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
-        "active": "an unpressed chip on soft; a pressed chip keeps its fill",
+        "active": "an unpressed chip on soft; a pressed chip shows soft while held",
         "disabled": "n/a: a filter without results says 0 instead",
         "loading": "n/a: nothing is fetched",
         "error": "n/a: nothing can fail",
@@ -7843,7 +8158,7 @@
       "a11y": [
         "Each chip is a toggle button: aria-pressed says whether it is on.",
         "The check mark has empty alternative text, so it is not read; the pressed state is.",
-        "Chips are at least 24 px high with 8 px between them (WCAG 2.5.8)."
+        "Chips are at least 24 px high with a mouse (WCAG 2.5.8) and 44 px on touch, with 8 px between them."
       ],
       "rules": [
         {
@@ -8688,6 +9003,8 @@
         "size-target-min",
         "color-paper",
         "space-2",
+        "focus-width",
+        "focus-offset",
         "size-border",
         "text-s",
         "weight-bold",
@@ -8925,7 +9242,7 @@
           "name": "optical",
           "type": "boolean",
           "default": "false",
-          "description": "Nudges a one-sided glyph (play, arrow) an eighth of its size toward its open side, mirrored right to left."
+          "description": "Nudges a one-sided glyph (play, arrow) an eighth of its size toward its open side. Glyphs are not mirrored right to left, so neither is the nudge."
         }
       ],
       "states": [
@@ -9652,7 +9969,7 @@
         "default": "titled list of ListRows",
         "hover": "n/a: the rows carry their own states",
         "focus": "n/a: the rows carry their own states",
-        "active": "n/a: the rows carry their own states",
+        "active": "the \"more\" link gets a thicker underline; the rows carry their own states",
         "disabled": "n/a: the rows carry their own states",
         "loading": "n/a: use LoadMore or Skeleton",
         "error": "n/a: the rows carry their own states",
@@ -9726,7 +10043,8 @@
         "color-quiet",
         "weight-regular",
         "color-ink",
-        "size-target"
+        "size-target",
+        "size-mark"
       ]
     },
     {
@@ -9850,7 +10168,7 @@
         "default": "title, meta and a status tag in one row",
         "hover": "n/a: the title link shows the link states",
         "focus": "the shared focus ring: a 3px ink outline on :focus-visible on the title link",
-        "active": "n/a: the title link shows the link states",
+        "active": "the title link gets a thicker underline",
         "disabled": "n/a: a row that cannot be opened has no link",
         "loading": "running status tag",
         "error": "failed status tag in words",
@@ -9937,9 +10255,12 @@
           },
           "child": {
             "tag": "button",
+            "attrs": {
+              "class": "jn-button jn-button--secondary"
+            },
             "text": "Retry"
           },
-          "html": "<li class=\"jn-row\"><span class=\"jn-status jn-status--failed jn-row__state\">Failed</span><div class=\"jn-row__body\"><p class=\"jn-row__title\">Lecture 7</p><p class=\"jn-row__source\">lecture-7.mp4</p><p class=\"jn-row__error\">The file has no audio track.</p><p class=\"jn-row__hint\">Check the export settings, then retry.</p></div><div class=\"jn-row__actions\"><button type=\"button\">Retry</button></div></li>"
+          "html": "<li class=\"jn-row\"><span class=\"jn-status jn-status--failed jn-row__state\">Failed</span><div class=\"jn-row__body\"><p class=\"jn-row__title\">Lecture 7</p><p class=\"jn-row__source\">lecture-7.mp4</p><p class=\"jn-row__error\">The file has no audio track.</p><p class=\"jn-row__hint\">Check the export settings, then retry.</p></div><div class=\"jn-row__actions\"><button type=\"button\" class=\"jn-button jn-button--secondary\">Retry</button></div></li>"
         },
         {
           "name": "Waiting",
@@ -9958,6 +10279,7 @@
         "space-3",
         "color-line",
         "weight-bold",
+        "size-mark",
         "color-quiet",
         "text-s",
         "color-error",
@@ -10287,14 +10609,11 @@
         },
         {
           "text": "The marker is the plain theme's only accent and means one thing per product.",
-          "sources": [
-            "unsaid-ui"
-          ]
+          "sources": []
         },
         {
           "text": "In blue the powder blue alone is too weak behind text, so a red edge is the second signal.",
           "sources": [
-            "unsaid-ui",
             "wcag-use-of-color"
           ]
         }
@@ -10440,7 +10759,7 @@
         "hover": "item on soft with the accent marker on the start edge (pointer devices only)",
         "focus": "the focused item looks like the hovered one, and keys move focus",
         "active": "item on the soft surface",
-        "disabled": "aria-disabled item: quiet, not-allowed cursor, no marker, still focusable",
+        "disabled": "aria-disabled item: faded, not-allowed cursor, no marker, still focusable",
         "loading": "n/a: nothing is fetched",
         "error": "n/a: nothing can fail",
         "success": "n/a: choosing closes the menu"
@@ -10526,7 +10845,7 @@
               {
                 "value": "duplicate",
                 "label": "Duplicate",
-                "shortcut": "Mod+D"
+                "shortcut": "Mod+Shift+U"
               },
               {
                 "value": "share",
@@ -10543,7 +10862,7 @@
               }
             ]
           },
-          "html": "<div class=\"jn-menu\"><button type=\"button\" class=\"jn-button jn-button--secondary jn-menu__button\" popoverTarget=\"file-actions\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"file-actions\"><span class=\"jn-button__label\">Actions</span></button><div id=\"file-actions\" class=\"jn-menu__list\" role=\"menu\" aria-label=\"Actions\" popover=\"auto\"><button type=\"button\" class=\"jn-menu__item\" role=\"menuitem\" tabindex=\"-1\" data-value=\"rename\" aria-keyshortcuts=\"F2\"><span class=\"jn-menu__label\">Rename</span><kbd class=\"jn-kbd\" aria-hidden=\"true\">F2</kbd></button><button type=\"button\" class=\"jn-menu__item\" role=\"menuitem\" tabindex=\"-1\" data-value=\"duplicate\" aria-keyshortcuts=\"Control+D\"><span class=\"jn-menu__label\">Duplicate</span><kbd class=\"jn-kbd\" aria-hidden=\"true\">Ctrl+D</kbd></button><button type=\"button\" class=\"jn-menu__item\" role=\"menuitem\" tabindex=\"-1\" data-value=\"share\" aria-disabled=\"true\"><span class=\"jn-menu__label\">Share</span></button><div class=\"jn-menu__separator\" role=\"separator\"></div><button type=\"button\" class=\"jn-menu__item jn-menu__item--danger\" role=\"menuitem\" tabindex=\"-1\" data-value=\"delete\"><span class=\"jn-menu__label\">Delete</span></button></div></div>"
+          "html": "<div class=\"jn-menu\"><button type=\"button\" class=\"jn-button jn-button--secondary jn-menu__button\" popoverTarget=\"file-actions\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"file-actions\"><span class=\"jn-button__label\">Actions</span></button><div id=\"file-actions\" class=\"jn-menu__list\" role=\"menu\" aria-label=\"Actions\" popover=\"auto\"><button type=\"button\" class=\"jn-menu__item\" role=\"menuitem\" tabindex=\"-1\" data-value=\"rename\" aria-keyshortcuts=\"F2\"><span class=\"jn-menu__label\">Rename</span><kbd class=\"jn-kbd\" aria-hidden=\"true\">F2</kbd></button><button type=\"button\" class=\"jn-menu__item\" role=\"menuitem\" tabindex=\"-1\" data-value=\"duplicate\" aria-keyshortcuts=\"Control+Shift+U\"><span class=\"jn-menu__label\">Duplicate</span><kbd class=\"jn-kbd\" aria-hidden=\"true\">Ctrl+Shift+U</kbd></button><button type=\"button\" class=\"jn-menu__item\" role=\"menuitem\" tabindex=\"-1\" data-value=\"share\" aria-disabled=\"true\"><span class=\"jn-menu__label\">Share</span></button><div class=\"jn-menu__separator\" role=\"separator\"></div><button type=\"button\" class=\"jn-menu__item jn-menu__item--danger\" role=\"menuitem\" tabindex=\"-1\" data-value=\"delete\"><span class=\"jn-menu__label\">Delete</span></button></div></div>"
         },
         {
           "name": "Grouped, as a context menu",
@@ -10904,7 +11223,7 @@
         "default": "input with minus and plus buttons in the TextField frame",
         "hover": "step button on paper, input edge in ink (pointer devices only)",
         "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
-        "active": "step button on the soft surface",
+        "active": "step button on a fill mixed from soft and ink",
         "disabled": "aria-disabled step buttons at the limits fade; a disabled field fades as a whole",
         "loading": "n/a: the value is local",
         "error": "aria-invalid with the error text below",
@@ -11851,7 +12170,8 @@
         "color-accent",
         "text-m",
         "leading-body",
-        "opacity-disabled"
+        "opacity-disabled",
+        "size-target"
       ]
     },
     {
@@ -11879,7 +12199,7 @@
         },
         {
           "part": "jn-range__track",
-          "role": "The line and the fill between the thumbs (--jn-low, --jn-high)."
+          "role": "The line and the fill between the thumbs (--jn-low, --jn-high). A tap on it moves the nearest thumb there."
         },
         {
           "part": "jn-range__input",
@@ -11964,6 +12284,18 @@
         {
           "name": "high",
           "description": "High thumb's position as a fraction (0 to 1), set by script."
+        },
+        {
+          "name": "range-clip",
+          "description": "Set by the CSS on touch: how much of its clear border each of two close thumbs gives up."
+        },
+        {
+          "name": "range-clip-left",
+          "description": "Set by the CSS: the clip on the left of this thumb."
+        },
+        {
+          "name": "range-clip-right",
+          "description": "Set by the CSS: the clip on the right of this thumb."
         }
       ],
       "states": [],
@@ -11978,6 +12310,7 @@
         "success": "n/a: the values in words are the result"
       },
       "a11y": [
+        "A tap or click on the track moves the nearest thumb there, so no value needs dragging.",
         "Native range inputs: role slider, arrow keys, Home, End and Page Up/Down come from the browser, and so does support in touch screen readers.",
         "Each thumb has its own name (\"Minimum\", \"Maximum\") inside a fieldset named by the legend.",
         "aria-valuetext reads the value with its unit (\"20 €\").",
@@ -12008,6 +12341,12 @@
         {
           "text": "Use a slider for approximate values; offer number fields where the exact value matters.",
           "sources": []
+        },
+        {
+          "text": "A tap on the track moves the nearest thumb there: dragging is never the only way with a single pointer.",
+          "sources": [
+            "wcag-dragging"
+          ]
         },
         {
           "text": "Every thumb works with the keyboard.",
@@ -12080,9 +12419,11 @@
         "color-paper",
         "focus-width",
         "focus-offset",
+        "size-target",
         "text-s",
         "color-quiet",
-        "opacity-disabled"
+        "opacity-disabled",
+        "size-border"
       ]
     },
     {
@@ -12324,7 +12665,7 @@
         "default": "a row of options, the pressed one filled (aria-pressed)",
         "hover": "n/a: the options are big enough; the pointer cursor shows them",
         "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
-        "active": "option on the soft surface, slightly smaller when motion is allowed",
+        "active": "option on the soft surface, slightly smaller when motion is allowed; the chosen one keeps its look",
         "disabled": "n/a: leave out what cannot be chosen",
         "loading": "n/a: nothing is fetched",
         "error": "n/a: nothing can fail",
@@ -12339,12 +12680,6 @@
           "text": "Toggle buttons expose their state with aria-pressed.",
           "sources": [
             "apg-button"
-          ]
-        },
-        {
-          "text": "The theme switch in unsaid is a segmented control with plain and blue.",
-          "sources": [
-            "unsaid-ui"
           ]
         }
       ],
@@ -12382,8 +12717,10 @@
         "color-quiet",
         "motion-fast",
         "motion-ease",
+        "size-target",
         "color-accent",
         "color-on-accent",
+        "focus-width",
         "color-soft",
         "motion-press"
       ]
@@ -13034,7 +13371,7 @@
         },
         {
           "part": "jn-split__separator",
-          "role": "role=separator, focusable, aria-orientation=vertical, with aria-valuenow, -min and -max in percent and aria-valuetext (\"40%\"); a thin line in a 24 px target."
+          "role": "role=separator, focusable, aria-orientation=vertical, with aria-valuenow, -min and -max in percent and aria-valuetext (\"40%\"); a thin line in a 24 px target, 44 px on touch."
         }
       ],
       "attributes": "jn-split",
@@ -13112,7 +13449,7 @@
       },
       "a11y": [
         "The APG window splitter: the separator is focusable, ArrowLeft and ArrowRight move it by step (swapped in right to left), Home and End to min and max.",
-        "Enter shrinks the first pane to min and Enter again puts it back, as the APG pattern describes. A click on the separator without dragging does the same, so a pointer that cannot drag can still make room; finer positions without dragging need the keyboard.",
+        "Enter shrinks the first pane to min and Enter again puts it back, as the APG pattern describes. A click on the separator without dragging does the same, so a pointer that cannot drag can still make room; finer positions without dragging need the keyboard. That is short of WCAG 2.5.7, which asks for a single pointer to reach any position too.",
         "Screen readers say the separator's name and the first pane's share (aria-valuetext \"40%\")."
       ],
       "rules": [
@@ -13123,7 +13460,7 @@
           ]
         },
         {
-          "text": "Offer a way to change the split without dragging: the keyboard for any position, a click to shrink and restore.",
+          "text": "Change the split without dragging: the keyboard reaches any position; a single pointer can only shrink and restore, which is an open gap for WCAG 2.5.7.",
           "sources": [
             "wcag-dragging"
           ]
@@ -13165,6 +13502,7 @@
       "file": "registry/components/split-panels.json",
       "tokens": [
         "size-target-min",
+        "size-target",
         "space-2",
         "radius-s",
         "color-line",
@@ -13427,7 +13765,7 @@
       "anatomy": [
         {
           "part": "jn-status",
-          "role": "The tag. Running adds a pulsing dot before the word."
+          "role": "The tag. Running adds a dot before the word that pulses four times, then rests."
         }
       ],
       "attributes": "jn-status",
@@ -13452,7 +13790,7 @@
       ],
       "a11y": [
         "The word carries the state; color and dot only repeat it.",
-        "The pulse stops under reduced motion."
+        "The pulse stops by itself within 5 seconds, and there is none under reduced motion."
       ],
       "rules": [
         {
@@ -13463,9 +13801,7 @@
         },
         {
           "text": "Hide the tag for the normal end state (done) when the list shows results anyway.",
-          "sources": [
-            "unsaid-ui"
-          ]
+          "sources": []
         },
         {
           "text": "Normal case: the state word is not set in capitals.",
@@ -13608,7 +13944,7 @@
         "default": "steps in a row: done, current (aria-current) and upcoming",
         "hover": "n/a: steps are not links",
         "focus": "n/a: steps are not links",
-        "active": "n/a: steps are not links",
+        "active": "the link of a finished step gets a thicker underline",
         "disabled": "n/a: upcoming steps are quiet, not disabled",
         "loading": "n/a: the current step shows the work",
         "error": "n/a: the step's form shows its errors",
@@ -13724,7 +14060,9 @@
         "radius-round",
         "weight-bold",
         "color-ink",
-        "color-paper"
+        "color-paper",
+        "size-mark",
+        "size-target"
       ]
     },
     {
@@ -13845,7 +14183,7 @@
         "default": "header row with sort buttons, rows under it",
         "hover": "row on soft (pointer devices only)",
         "focus": "the shared focus ring: a 3px ink outline on :focus-visible on the sort buttons",
-        "active": "n/a: the sort button is a Button inside the header",
+        "active": "the sort button is underlined",
         "disabled": "n/a: columns that cannot be sorted have no button",
         "loading": "n/a: use Skeleton rows",
         "error": "n/a: an EmptyState or StatusMessage instead of rows",
@@ -14048,6 +14386,8 @@
       ],
       "file": "registry/components/table.json",
       "tokens": [
+        "focus-width",
+        "focus-offset",
         "space-2",
         "weight-heavy",
         "space-3",
@@ -14059,6 +14399,7 @@
         "color-soft",
         "space-1",
         "size-target-min",
+        "size-target",
         "text-m"
       ]
     },
@@ -15070,15 +15411,16 @@
       "file": "registry/components/timeline.json",
       "tokens": [
         "size-target-min",
+        "text-s",
         "space-2",
         "space-3",
-        "text-s",
         "weight-bold",
         "color-ink",
         "color-soft",
         "color-marker",
         "color-line",
         "space-1",
+        "leading-tight",
         "radius-s",
         "color-marker-text",
         "size-border",
@@ -15264,7 +15606,6 @@
         "motion-slow",
         "size-target",
         "weight-bold",
-        "radius-m",
         "focus-width",
         "space-2"
       ]
@@ -15406,7 +15747,6 @@
         "motion-slow",
         "size-target",
         "weight-bold",
-        "radius-m",
         "focus-width",
         "space-2"
       ]
@@ -15473,7 +15813,7 @@
         "default": "a row of outlined buttons; pressed ones filled with the accent with a line along their bottom edge",
         "hover": "unpressed buttons on the soft surface (only with a pointer that hovers)",
         "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
-        "active": "button on the soft surface, slightly smaller when motion is allowed",
+        "active": "button on the soft surface, a pressed one too (its underline in the accent), slightly smaller when motion is allowed",
         "disabled": "n/a: leave out what cannot be used",
         "loading": "n/a: nothing is fetched",
         "error": "n/a: nothing can fail",
@@ -15649,7 +15989,7 @@
         "default": "track and thumb, the label says what is on",
         "hover": "n/a: the whole row is the target; the pointer cursor shows it",
         "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
-        "active": "n/a: the thumb slides across (at once with reduced motion)",
+        "active": "the thumb gets smaller, then slides across (at once with reduced motion)",
         "disabled": "aria-disabled: faded, not-allowed cursor, still focusable",
         "loading": "n/a: the setting applies at once; a failure flips it back with a StatusMessage",
         "error": "n/a: a failure flips it back with a StatusMessage",
@@ -15893,9 +16233,12 @@
           },
           "child": {
             "tag": "button",
+            "attrs": {
+              "class": "jn-button jn-button--secondary"
+            },
             "text": "Copy"
           },
-          "html": "<span class=\"jn-tooltip\"><button type=\"button\">Copy</button><span class=\"jn-tooltip__bubble\" id=\"copy-tip\" role=\"tooltip\" data-keyshortcuts=\"Control+C\">Copy link<kbd class=\"jn-kbd\" aria-hidden=\"true\">Ctrl+C</kbd></span></span>"
+          "html": "<span class=\"jn-tooltip\"><button type=\"button\" class=\"jn-button jn-button--secondary\">Copy</button><span class=\"jn-tooltip__bubble\" id=\"copy-tip\" role=\"tooltip\" data-keyshortcuts=\"Control+C\">Copy link<kbd class=\"jn-kbd\" aria-hidden=\"true\">Ctrl+C</kbd></span></span>"
         }
       ],
       "file": "registry/components/tooltip.json",
@@ -15934,7 +16277,7 @@
       "anatomy": [
         {
           "part": "jn-tree",
-          "role": "<ul role=tree> named by label; one Tab stop (roving tabindex). Modifier jn-tree--compact (density=\"compact\"): 24px rows, smaller indent and text."
+          "role": "<ul role=tree> named by label; one Tab stop (roving tabindex). Modifier jn-tree--compact (density=\"compact\"): 24px rows with a mouse (44px on touch), smaller indent and text."
         },
         {
           "part": "jn-tree__item",
@@ -15975,7 +16318,7 @@
           "name": "density",
           "type": "\"default\" | \"compact\"",
           "default": "\"default\"",
-          "description": "compact: rows at the minimum target of 24px instead of 44px, a smaller step per level and smaller text, for file trees and sidebars with many items. The keys and signals stay the same."
+          "description": "compact: rows at the minimum target of 24px instead of 44px with a mouse (touch keeps 44px), a smaller step per level and smaller text, for file trees and sidebars with many items. The keys and signals stay the same."
         }
       ],
       "events": [
@@ -16030,7 +16373,7 @@
           ]
         },
         {
-          "text": "Compact rows are 24px high, the minimum target size: use them where many items must fit and the pointer is precise or the list is scanned more than tapped (a file tree, a desktop sidebar). On a phone menu people tap through, keep the default 44px.",
+          "text": "Compact rows are 24px high with a mouse, the minimum target size, and stay 44px on touch. Use them where many items must fit and the list is scanned more than tapped (a file tree, a desktop sidebar).",
           "sources": [
             "wcag-target-size"
           ]
@@ -16097,7 +16440,7 @@
         },
         {
           "name": "Compact",
-          "shows": "The same folders in the compact density: 24px rows and a smaller step per level, so a long file tree fits a sidebar.",
+          "shows": "The same folders in the compact density: 24px rows with a mouse and a smaller step per level, so a long file tree fits a sidebar.",
           "props": {
             "id": "folders-compact",
             "label": "Folders",
@@ -16353,7 +16696,6 @@
         "motion-slow",
         "size-target",
         "weight-bold",
-        "radius-m",
         "focus-width"
       ]
     },
@@ -17388,6 +17730,90 @@
       "declared": false
     },
     {
+      "from": "elevation",
+      "to": "menu",
+      "type": "constrains",
+      "note": "Raised surface, alpha edge, no shadow.",
+      "declared": true
+    },
+    {
+      "from": "menu",
+      "to": "elevation",
+      "type": "constrained-by",
+      "note": "Raised surface, alpha edge, no shadow.",
+      "declared": false
+    },
+    {
+      "from": "elevation",
+      "to": "popover",
+      "type": "constrains",
+      "note": "Raised surface, alpha edge, no shadow.",
+      "declared": true
+    },
+    {
+      "from": "popover",
+      "to": "elevation",
+      "type": "constrained-by",
+      "note": "Raised surface, alpha edge, no shadow.",
+      "declared": false
+    },
+    {
+      "from": "elevation",
+      "to": "combobox",
+      "type": "constrains",
+      "note": "Raised list, alpha edge, no shadow.",
+      "declared": true
+    },
+    {
+      "from": "combobox",
+      "to": "elevation",
+      "type": "constrained-by",
+      "note": "Raised list, alpha edge, no shadow.",
+      "declared": false
+    },
+    {
+      "from": "elevation",
+      "to": "consent-banner",
+      "type": "constrains",
+      "note": "Raised panel in the page, no shadow.",
+      "declared": true
+    },
+    {
+      "from": "consent-banner",
+      "to": "elevation",
+      "type": "constrained-by",
+      "note": "Raised panel in the page, no shadow.",
+      "declared": false
+    },
+    {
+      "from": "elevation",
+      "to": "drawer",
+      "type": "constrains",
+      "note": "Raised surface, bar on the same surface.",
+      "declared": true
+    },
+    {
+      "from": "drawer",
+      "to": "elevation",
+      "type": "constrained-by",
+      "note": "Raised surface, bar on the same surface.",
+      "declared": false
+    },
+    {
+      "from": "elevation",
+      "to": "confirm-dialog",
+      "type": "constrains",
+      "note": "Raised surface, as Dialog.",
+      "declared": true
+    },
+    {
+      "from": "confirm-dialog",
+      "to": "elevation",
+      "type": "constrained-by",
+      "note": "Raised surface, as Dialog.",
+      "declared": false
+    },
+    {
       "from": "icons",
       "to": "nav-rail",
       "type": "constrains",
@@ -17433,14 +17859,14 @@
       "from": "keyboard",
       "to": "hold-button",
       "type": "constrains",
-      "note": "Holding Space or Enter does what holding the pointer does; letting go or losing focus cancels.",
+      "note": "Holding Space or Enter does what holding the pointer does; a press that is not held asks, and a second press confirms.",
       "declared": true
     },
     {
       "from": "hold-button",
       "to": "keyboard",
       "type": "constrained-by",
-      "note": "Holding Space or Enter does what holding the pointer does; letting go or losing focus cancels.",
+      "note": "Holding Space or Enter does what holding the pointer does; a press that is not held asks, and a second press confirms.",
       "declared": false
     },
     {
@@ -17571,6 +17997,118 @@
     },
     {
       "from": "security",
+      "to": "list-group",
+      "type": "constrains",
+      "note": "safeHref() on every link from props.",
+      "declared": true
+    },
+    {
+      "from": "list-group",
+      "to": "security",
+      "type": "constrained-by",
+      "note": "safeHref() on every link from props.",
+      "declared": false
+    },
+    {
+      "from": "security",
+      "to": "consent-banner",
+      "type": "constrains",
+      "note": "safeHref() on every link from props.",
+      "declared": true
+    },
+    {
+      "from": "consent-banner",
+      "to": "security",
+      "type": "constrained-by",
+      "note": "safeHref() on every link from props.",
+      "declared": false
+    },
+    {
+      "from": "security",
+      "to": "chat-log",
+      "type": "constrains",
+      "note": "safeHref() on every link from props.",
+      "declared": true
+    },
+    {
+      "from": "chat-log",
+      "to": "security",
+      "type": "constrained-by",
+      "note": "safeHref() on every link from props.",
+      "declared": false
+    },
+    {
+      "from": "security",
+      "to": "list-row",
+      "type": "constrains",
+      "note": "safeHref() on every link from props.",
+      "declared": true
+    },
+    {
+      "from": "list-row",
+      "to": "security",
+      "type": "constrained-by",
+      "note": "safeHref() on every link from props.",
+      "declared": false
+    },
+    {
+      "from": "security",
+      "to": "stepper",
+      "type": "constrains",
+      "note": "safeHref() on every link from props.",
+      "declared": true
+    },
+    {
+      "from": "stepper",
+      "to": "security",
+      "type": "constrained-by",
+      "note": "safeHref() on every link from props.",
+      "declared": false
+    },
+    {
+      "from": "security",
+      "to": "app-bar",
+      "type": "constrains",
+      "note": "safeHref() on every link from props.",
+      "declared": true
+    },
+    {
+      "from": "app-bar",
+      "to": "security",
+      "type": "constrained-by",
+      "note": "safeHref() on every link from props.",
+      "declared": false
+    },
+    {
+      "from": "security",
+      "to": "drawer",
+      "type": "constrains",
+      "note": "safeHref() on every link from props.",
+      "declared": true
+    },
+    {
+      "from": "drawer",
+      "to": "security",
+      "type": "constrained-by",
+      "note": "safeHref() on every link from props.",
+      "declared": false
+    },
+    {
+      "from": "security",
+      "to": "card",
+      "type": "constrains",
+      "note": "safeHref() on every link from props.",
+      "declared": true
+    },
+    {
+      "from": "card",
+      "to": "security",
+      "type": "constrained-by",
+      "note": "safeHref() on every link from props.",
+      "declared": false
+    },
+    {
+      "from": "security",
       "to": "pagination",
       "type": "constrains",
       "note": "safeHref() on the filled template.",
@@ -17665,6 +18203,20 @@
       "to": "accordion",
       "type": "used-by",
       "note": "color-line",
+      "declared": false
+    },
+    {
+      "from": "accordion",
+      "to": "focus",
+      "type": "uses-foundation",
+      "note": "focus-width, focus-offset",
+      "declared": false
+    },
+    {
+      "from": "focus",
+      "to": "accordion",
+      "type": "used-by",
+      "note": "focus-width, focus-offset",
       "declared": false
     },
     {
@@ -18063,14 +18615,14 @@
       "from": "app-bar",
       "to": "typography",
       "type": "uses-foundation",
-      "note": "text-l, weight-heavy, weight-bold",
+      "note": "text-l, weight-heavy, leading-tight, weight-bold",
       "declared": false
     },
     {
       "from": "typography",
       "to": "app-bar",
       "type": "used-by",
-      "note": "text-l, weight-heavy, weight-bold",
+      "note": "text-l, weight-heavy, leading-tight, weight-bold",
       "declared": false
     },
     {
@@ -18945,14 +19497,14 @@
       "from": "breadcrumbs",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-mark, size-target",
+      "note": "size-mark, size-target-min, size-target",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "breadcrumbs",
       "type": "used-by",
-      "note": "size-mark, size-target",
+      "note": "size-mark, size-target-min, size-target",
       "declared": false
     },
     {
@@ -19519,14 +20071,14 @@
       "from": "chat-log",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-border, size-target",
+      "note": "size-border, size-target, size-mark",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "chat-log",
       "type": "used-by",
-      "note": "size-border, size-target",
+      "note": "size-border, size-target, size-mark",
       "declared": false
     },
     {
@@ -19617,14 +20169,14 @@
       "from": "checkbox",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-target-min",
+      "note": "size-target-min, size-target",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "checkbox",
       "type": "used-by",
-      "note": "size-target-min",
+      "note": "size-target-min, size-target",
       "declared": false
     },
     {
@@ -20315,6 +20867,20 @@
     },
     {
       "from": "consent-banner",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-mark",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "consent-banner",
+      "type": "used-by",
+      "note": "size-mark",
+      "declared": false
+    },
+    {
+      "from": "consent-banner",
       "to": "space",
       "type": "uses-foundation",
       "note": "space-3, space-4, space-2",
@@ -20591,6 +21157,20 @@
       "to": "disclosure",
       "type": "used-by",
       "note": "color-line",
+      "declared": false
+    },
+    {
+      "from": "disclosure",
+      "to": "focus",
+      "type": "uses-foundation",
+      "note": "focus-width, focus-offset",
+      "declared": false
+    },
+    {
+      "from": "focus",
+      "to": "disclosure",
+      "type": "used-by",
+      "note": "focus-width, focus-offset",
       "declared": false
     },
     {
@@ -20961,14 +21541,14 @@
       "from": "error-summary",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-mark",
+      "note": "size-mark, size-target",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "error-summary",
       "type": "used-by",
-      "note": "size-mark",
+      "note": "size-mark, size-target",
       "declared": false
     },
     {
@@ -20989,14 +21569,14 @@
       "from": "error-summary",
       "to": "typography",
       "type": "uses-foundation",
-      "note": "text-m, weight-bold",
+      "note": "text-m, weight-bold, leading-body",
       "declared": false
     },
     {
       "from": "typography",
       "to": "error-summary",
       "type": "used-by",
-      "note": "text-m, weight-bold",
+      "note": "text-m, weight-bold, leading-body",
       "declared": false
     },
     {
@@ -21445,6 +22025,20 @@
       "to": "heatmap",
       "type": "used-by",
       "note": "color-paper, color-quiet, color-soft, color-ink, color-accent",
+      "declared": false
+    },
+    {
+      "from": "heatmap",
+      "to": "focus",
+      "type": "uses-foundation",
+      "note": "focus-width, focus-offset",
+      "declared": false
+    },
+    {
+      "from": "focus",
+      "to": "heatmap",
+      "type": "used-by",
+      "note": "focus-width, focus-offset",
       "declared": false
     },
     {
@@ -22053,14 +22647,14 @@
       "from": "list-group",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-target",
+      "note": "size-target, size-mark",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "list-group",
       "type": "used-by",
-      "note": "size-target",
+      "note": "size-target, size-mark",
       "declared": false
     },
     {
@@ -22173,6 +22767,20 @@
       "to": "list-row",
       "type": "used-by",
       "note": "color-line, color-quiet, color-error",
+      "declared": false
+    },
+    {
+      "from": "list-row",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-mark",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "list-row",
+      "type": "used-by",
+      "note": "size-mark",
       "declared": false
     },
     {
@@ -23341,14 +23949,14 @@
       "from": "radio-group",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-target-min",
+      "note": "size-target-min, size-target",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "radio-group",
       "type": "used-by",
-      "note": "size-target-min",
+      "note": "size-target-min, size-target",
       "declared": false
     },
     {
@@ -23481,14 +24089,14 @@
       "from": "range-slider",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-target-min, size-line",
+      "note": "size-target-min, size-line, size-target, size-border",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "range-slider",
       "type": "used-by",
-      "note": "size-target-min, size-line",
+      "note": "size-target-min, size-line, size-target, size-border",
       "declared": false
     },
     {
@@ -23661,6 +24269,20 @@
     },
     {
       "from": "segmented-control",
+      "to": "focus",
+      "type": "uses-foundation",
+      "note": "focus-width",
+      "declared": false
+    },
+    {
+      "from": "focus",
+      "to": "segmented-control",
+      "type": "used-by",
+      "note": "focus-width",
+      "declared": false
+    },
+    {
+      "from": "segmented-control",
       "to": "motion",
       "type": "uses-foundation",
       "note": "motion-fast, motion-ease, motion-press",
@@ -23691,14 +24313,14 @@
       "from": "segmented-control",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-target-min",
+      "note": "size-target-min, size-target",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "segmented-control",
       "type": "used-by",
-      "note": "size-target-min",
+      "note": "size-target-min, size-target",
       "declared": false
     },
     {
@@ -24181,14 +24803,14 @@
       "from": "split-panels",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-target-min",
+      "note": "size-target-min, size-target",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "split-panels",
       "type": "used-by",
-      "note": "size-target-min",
+      "note": "size-target-min, size-target",
       "declared": false
     },
     {
@@ -24573,14 +25195,14 @@
       "from": "stepper",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-target-min",
+      "note": "size-target-min, size-mark, size-target",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "stepper",
       "type": "used-by",
-      "note": "size-target-min",
+      "note": "size-target-min, size-mark, size-target",
       "declared": false
     },
     {
@@ -24655,16 +25277,30 @@
     },
     {
       "from": "table",
+      "to": "focus",
+      "type": "uses-foundation",
+      "note": "focus-width, focus-offset",
+      "declared": false
+    },
+    {
+      "from": "focus",
+      "to": "table",
+      "type": "used-by",
+      "note": "focus-width, focus-offset",
+      "declared": false
+    },
+    {
+      "from": "table",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-target-min",
+      "note": "size-target-min, size-target",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "table",
       "type": "used-by",
-      "note": "size-target-min",
+      "note": "size-target-min, size-target",
       "declared": false
     },
     {
@@ -25077,14 +25713,14 @@
       "from": "timeline",
       "to": "typography",
       "type": "uses-foundation",
-      "note": "text-s, weight-bold",
+      "note": "text-s, weight-bold, leading-tight",
       "declared": false
     },
     {
       "from": "typography",
       "to": "timeline",
       "type": "used-by",
-      "note": "text-s, weight-bold",
+      "note": "text-s, weight-bold, leading-tight",
       "declared": false
     },
     {
@@ -25175,14 +25811,14 @@
       "from": "toast-stack",
       "to": "radius",
       "type": "uses-foundation",
-      "note": "radius-l, radius-m",
+      "note": "radius-l",
       "declared": false
     },
     {
       "from": "radius",
       "to": "toast-stack",
       "type": "used-by",
-      "note": "radius-l, radius-m",
+      "note": "radius-l",
       "declared": false
     },
     {
@@ -25301,14 +25937,14 @@
       "from": "toast",
       "to": "radius",
       "type": "uses-foundation",
-      "note": "radius-l, radius-m",
+      "note": "radius-l",
       "declared": false
     },
     {
       "from": "radius",
       "to": "toast",
       "type": "used-by",
-      "note": "radius-l, radius-m",
+      "note": "radius-l",
       "declared": false
     },
     {
@@ -25973,14 +26609,14 @@
       "from": "undo-toast",
       "to": "radius",
       "type": "uses-foundation",
-      "note": "radius-l, radius-m",
+      "note": "radius-l",
       "declared": false
     },
     {
       "from": "radius",
       "to": "undo-toast",
       "type": "used-by",
-      "note": "radius-l, radius-m",
+      "note": "radius-l",
       "declared": false
     },
     {
@@ -26563,7 +27199,7 @@
       "name": "color-paper",
       "group": "color",
       "var": "--jn-color-paper",
-      "description": "Page background. Always white or neutral dark, never tinted.",
+      "description": "Page background. White in light mode; in dark mode a dark grey or a deep tint of the brand color, never a tinted light page.",
       "themes": {
         "plain": [
           "#ffffff",
@@ -26731,7 +27367,7 @@
       "name": "color-raised",
       "group": "color",
       "var": "--jn-color-raised",
-      "description": "Surfaces above the page: Dialog, BottomSheet, CommandMenu. White in light mode, where a shadow lifts them; in dark mode lighter than paper, because shadows barely show on dark ground (white overlay of 11.9 %, elevation 8 in the Material formula).",
+      "description": "Surfaces above the page: dialogs and sheets, Menu, Popover, the Combobox list, ConsentBanner. White in light mode, where the edge sets them apart (dialogs also cast a shadow); in dark mode lighter than paper, because shadows barely show on dark ground (a white overlay of about 11 % in the grey themes, a lighter shade of the tint in csv).",
       "themes": {
         "plain": [
           "#ffffff",
@@ -26739,7 +27375,7 @@
         ],
         "blue": [
           "#ffffff",
-          "#2e3033"
+          "#2b2d30"
         ],
         "contrast": [
           "#ffffff",
@@ -27352,11 +27988,6 @@
     }
   ],
   "sources": {
-    "unsaid-ui": {
-      "kind": "product",
-      "title": "unsaid web UI, themes plain and blue (CodeCaroS/unsaid, src/unsaid/static/app.css)",
-      "url": "https://github.com/CodeCaroS/unsaid"
-    },
     "impeccable": {
       "kind": "docs",
       "title": "impeccable design rules by Paul Bakaus, used for the unsaid UI",
@@ -27446,6 +28077,11 @@
       "kind": "standard",
       "title": "WCAG 2.2 SC 2.3.3 Animation from Interactions",
       "url": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html"
+    },
+    "wcag-pause-stop-hide": {
+      "kind": "standard",
+      "title": "WCAG 2.2, 2.2.2 Pause, Stop, Hide (A)",
+      "url": "https://www.w3.org/TR/WCAG22/#pause-stop-hide"
     },
     "wcag-labels": {
       "kind": "standard",
@@ -27586,6 +28222,11 @@
       "kind": "docs",
       "title": "MDN: View Transition API",
       "url": "https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API"
+    },
+    "mdn-view-transition-name": {
+      "kind": "docs",
+      "title": "MDN: view-transition-name (unique per rendered element)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/view-transition-name"
     },
     "wcag-keyboard": {
       "kind": "standard",
@@ -27947,11 +28588,6 @@
       "title": "Nielsen Norman Group: Carousel Usability (2013)",
       "url": "https://www.nngroup.com/articles/designing-effective-carousels/"
     },
-    "wcag-pause-stop-hide": {
-      "kind": "standard",
-      "title": "WCAG 2.2, 2.2.2 Pause, Stop, Hide (A)",
-      "url": "https://www.w3.org/TR/WCAG22/#pause-stop-hide"
-    },
     "android-navigation-drawer": {
       "kind": "docs",
       "title": "Android Developers: Navigation drawer (Jetpack Compose)",
@@ -28271,10 +28907,15 @@
       "title": "Directive (EU) 2016/2102 on the accessibility of public sector websites and apps",
       "url": "https://eur-lex.europa.eu/eli/dir/2016/2102/oj"
     },
+    "ec-en301549": {
+      "kind": "docs",
+      "title": "European Commission: Web Accessibility Directive, standards and harmonisation (EN 301 549 v3.2.1, based on WCAG 2.1)",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/web-accessibility-directive-standards-and-harmonisation"
+    },
     "bfsg": {
       "kind": "standard",
       "title": "Barrierefreiheitsstärkungsgesetz (BFSG), Germany, applies from 28 June 2025",
-      "url": "https://www.gesetze-im-internet.de/bfsg/"
+      "url": "https://www.gesetze-im-internet.de/bfsg/__1.html"
     },
     "hobday-alpha-border": {
       "kind": "article",
@@ -28295,11 +28936,6 @@
       "kind": "article",
       "title": "Jakub Krehel: Concentric border radius",
       "url": "https://jakub.kr/work/concentric-border-radius"
-    },
-    "lucide-stroke": {
-      "kind": "docs",
-      "title": "Lucide: Stroke width (one width across the set)",
-      "url": "https://lucide.dev/guide/react-native/basics/stroke-width"
     },
     "mdn-vector-effect": {
       "kind": "docs",
@@ -28345,6 +28981,11 @@
       "kind": "docs",
       "title": "MDN: KeyboardEvent: isComposing property",
       "url": "https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/isComposing"
+    },
+    "mdn-keydown-ime": {
+      "kind": "docs",
+      "title": "MDN: Element keydown event (composition and keyCode 229)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/keydown_event"
     },
     "govuk-error-summary": {
       "kind": "docs",
@@ -28435,16 +29076,6 @@
       "kind": "article",
       "title": "Slava Shestopalov: Eyeballing, or Optical Alignment in Design (RingCentral UX; the play triangle moved toward its point)",
       "url": "https://medium.com/ringcentral-ux/eyeballing-or-optical-alignment-in-design-4ef5ab2d326f"
-    },
-    "w3c-mediaqueries-hover": {
-      "kind": "standard",
-      "title": "W3C Media Queries Level 4: the hover feature",
-      "url": "https://www.w3.org/TR/mediaqueries-4/#hover"
-    },
-    "w3c-selectors-active": {
-      "kind": "standard",
-      "title": "W3C Selectors Level 4: the :active pseudo-class",
-      "url": "https://www.w3.org/TR/selectors-4/#active-pseudo"
     },
     "mdn-tap-highlight": {
       "kind": "docs",
@@ -28685,6 +29316,21 @@
       "kind": "docs",
       "title": "Material Design 3: Type scale tokens (line height falls as size grows: body large 16/24, headline large 32/40, display large 57/64)",
       "url": "https://m3.material.io/styles/typography/type-scale-tokens"
+    },
+    "webdev-touch": {
+      "kind": "docs",
+      "title": "web.dev: Add touch to your site (:active on iOS needs a touchstart listener; tap highlight)",
+      "url": "https://web.dev/articles/add-touch-to-your-site"
+    },
+    "owasp-vulnerability-disclosure": {
+      "kind": "docs",
+      "title": "OWASP Cheat Sheet Series: Vulnerability Disclosure (a clear, private way to report)",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Vulnerability_Disclosure_Cheat_Sheet.html"
+    },
+    "pypi-trusted-publishers": {
+      "kind": "docs",
+      "title": "PyPI Docs: Trusted publishers (short-lived tokens through OpenID Connect instead of API tokens)",
+      "url": "https://docs.pypi.org/trusted-publishers/"
     }
   }
 }

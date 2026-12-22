@@ -3,13 +3,15 @@
 .jn-icon, .jn-rail__icon > svg, .jn-bar__icon > svg {
   inline-size: var(--jn-icon-size); block-size: var(--jn-icon-size); flex: none;
   fill: none; stroke: currentColor; stroke-width: var(--jn-icon-stroke);
-  stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke;
+  stroke-linecap: round; stroke-linejoin: round;
 }
+/* The stroke stays in px at every size and viewBox. vector-effect is not inherited: it goes on the shapes. */
+:is(.jn-icon, .jn-rail__icon > svg, .jn-bar__icon > svg) * { vector-effect: non-scaling-stroke; }
 :is(strong, b, th, [aria-current], .jn-button--primary) > .jn-icon,
 .jn-rail__item[aria-current] .jn-rail__icon > svg, .jn-bar__item[aria-current] .jn-bar__icon > svg { stroke-width: var(--jn-icon-stroke-bold); }
 
 /* Optical centering: a glyph whose weight sits to one side (play ▶, send, a forward arrow) looks off-center
-   when its box is centered. jn-icon--optical moves it an eighth of its size toward its open side, mirrored
-   right to left. Use it in icon-only buttons; beside a label the gap already balances it. */
+   when its box is centered. jn-icon--optical moves it an eighth of its size toward its open side. The
+   glyphs are not mirrored right to left, so neither is the move. Use it in icon-only buttons; beside a label
+   the gap already balances it. */
 .jn-icon--optical { translate: calc(var(--jn-icon-size) / 8) 0; }
-.jn-icon--optical:dir(rtl) { translate: calc(var(--jn-icon-size) / -8) 0; }

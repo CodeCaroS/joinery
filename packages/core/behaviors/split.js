@@ -3,7 +3,8 @@
 // and aria-valuetext "40%", so screen readers say the share itself rather than a percentage of the range). ArrowLeft and
 // ArrowRight move it by step (swapped in right to left), Home and End to min and max. Enter shrinks the
 // first pane to min, and Enter again puts it back where it was; a click on the separator without dragging
-// does the same, so a single pointer can change the split without dragging (WCAG 2.5.7). The share of the first pane is the CSS variable --jn-split, set through the CSSOM.
+// does the same, so a single pointer can shrink and restore without dragging (not reach any share, which WCAG 2.5.7
+// would ask for). The share of the first pane is the CSS variable --jn-split, set through the CSSOM.
 import { setVar } from "./css-var.js";
 import { isComposing } from "./keys.js";
 

@@ -19,9 +19,18 @@ let mounted;
 afterEach(() => { mounted?.destroy(); mounted = undefined; delete root.dataset.theme; delete root.dataset.scheme; });
 
 const components = Object.values(import.meta.glob("../../registry/components/*.json", { import: "default", eager: true }));
+// Popups without an "open" prop, opened the way a person opens them.
+const POPUPS = {
+  Menu: t => t.querySelector(".jn-menu__button")?.click(),
+  Combobox: t => pressDown(t.querySelector('[role="combobox"]')),
+  Autocomplete: t => pressDown(t.querySelector('[role="combobox"]')),
+  Tooltip: t => t.querySelector(".jn-tooltip > :first-child")?.dispatchEvent(new PointerEvent("pointerenter", { pointerType: "mouse" })),
+};
+const pressDown = input => { input?.focus(); input?.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true, cancelable: true })); };
 const variants = el => el.examples.flatMap(ex => {
   const opens = (el.props ?? []).some(p => p.name === "open") && !ex.props?.open;
-  return opens ? [ex, { ...ex, name: `${ex.name}, open`, props: { ...ex.props, open: true } }] : [ex];
+  if (opens) return [ex, { ...ex, name: `${ex.name}, open`, props: { ...ex.props, open: true } }];
+  return POPUPS[el.name] ? [ex, { ...ex, name: `${ex.name}, popup open`, popup: POPUPS[el.name] }] : [ex];
 });
 // Rules turned off for one component, each with its reason. Keep this list short.
 const OFF = {
@@ -38,6 +47,7 @@ for (const el of components) {
       for (const framework of ["react", "vue", "svelte", "jinja"]) {
         test(`${ex.name} (${framework})`, async () => {
           mounted = await mountComponent(framework, el.name, ex);
+          if (ex.popup) { ex.popup(mounted.target); await new Promise(r => setTimeout(r, 800)); } // the tooltip waits 700 ms
           for (const [theme, scheme] of LOOKS) {
             await setTheme(root, { theme, scheme });
             // Colors are checked at rest: after a dialog's entrance and any other running animation.
@@ -90,6 +100,91 @@ describe("Form controls are at least 16px", () => {
         // Native checkboxes, radios, ranges and file inputs show no text to zoom into.
         const controls = [...document.querySelectorAll("input, select, textarea")].filter(c => !["checkbox", "radio", "range", "file", "hidden", "color", "submit", "button", "image", "reset"].includes(c.type));
         for (const c of controls) expect(parseFloat(getComputedStyle(c).fontSize), `${ex.name}: ${c.outerHTML.slice(0, 80)}`).toBeGreaterThanOrEqual(16);
+        mounted.destroy(); mounted = undefined;
+      }
+    });
+  }
+});
+
+// Focus (the Focus foundation): the ring of every control in every example is drawn whole. No box that
+// scrolls or clips (overflow other than visible) cuts it, and an inset ring differs from the fill it lies on.
+const FOCUSABLE = "a[href], button, input, select, textarea, summary, [tabindex]";
+const shown = s => s.outlineStyle !== "none" && parseFloat(s.outlineWidth) >= 2 && !/transparent|rgba\(0, 0, 0, 0\)/.test(s.outlineColor);
+function ringProblem(control) {
+  // The ring is the control's own, or drawn for it: by a stretched link's ::after, a child (tree rows) or a
+  // wrapper (file zone, rating). A thumb's ring (range) is a pseudo-element the browser does not expose.
+  const candidates = [[control], [control, "::after"], ...[...control.children].map(c => [c]), [control.parentElement], [control.parentElement?.parentElement]];
+  const found = candidates.find(([e, pseudo]) => e && shown(getComputedStyle(e, pseudo)));
+  if (!found) return control.matches('input[type="range"]') ? null : "no focus ring";
+  const [owner] = found, style = getComputedStyle(...found);
+  const out = parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset);
+  // An inset ring must not vanish into the fill; a fill clipped to the content box starts inside the padding.
+  const own = getComputedStyle(owner), offset = parseFloat(style.outlineOffset);
+  const gap = own.backgroundClip === "content-box" ? parseFloat(own.paddingTop) : 0;
+  if (-offset > gap && style.outlineColor === own.backgroundColor) return "ring in the color of the fill";
+  const r = owner.getBoundingClientRect();
+  for (let box = owner.parentElement; box && box !== document.body; box = box.parentElement) {
+    const s = getComputedStyle(box);
+    if (s.overflowX === "visible" && s.overflowY === "visible") continue;
+    const b = box.getBoundingClientRect(), edge = side => parseFloat(s[`border${side}Width`]);
+    const margin = s.overflowX === "clip" ? parseFloat(s.overflowClipMargin) || 0 : 0;
+    const cut = Math.max(b.left + edge("Left") - margin - (r.left - out), b.top + edge("Top") - margin - (r.top - out),
+      r.right + out - (b.right - edge("Right") + margin), r.bottom + out - (b.bottom - edge("Bottom") + margin));
+    if (cut > 0.5) return `ring cut by ${cut.toFixed(1)} px by .${[...box.classList].join(".") || box.tagName}`;
+  }
+  return null;
+}
+function ringProblems(target) {
+  const problems = [];
+  for (const control of target.querySelectorAll(FOCUSABLE)) {
+    if (control.disabled || !control.getClientRects().length) continue;
+    control.focus({ focusVisible: true });
+    control.scrollIntoView({ block: "nearest", inline: "nearest" }); // as tabbing to a half-hidden control does
+    if (document.activeElement !== control) continue;
+    const problem = ringProblem(control);
+    if (problem) problems.push(`${control.className || control.tagName} "${control.textContent.trim().slice(0, 30)}": ${problem}`);
+  }
+  return problems;
+}
+const settled = () => Promise.all(document.getAnimations().filter(a => a.timeline === document.timeline && a.effect?.getComputedTiming().endTime !== Infinity).map(a => a.finished.catch(() => {})));
+
+describe("Focus ring is drawn whole", () => {
+  for (const el of components) {
+    test(el.name, async () => {
+      for (const ex of variants(el)) {
+        mounted = await mountComponent("react", el.name, ex);
+        if (ex.popup) ex.popup(mounted.target);
+        await settled();
+        expect(ringProblems(mounted.target), ex.name).toEqual([]);
+        mounted.destroy(); mounted = undefined;
+      }
+    });
+  }
+  // No example puts a control inside a Disclosure, but apps do: its growing box must not cut the ring.
+  test("a control at the edge of an open Disclosure", async () => {
+    const el = components.find(c => c.name === "Disclosure");
+    mounted = await mountComponent("react", "Disclosure", { ...el.examples[0], props: { ...el.examples[0].props, open: true } });
+    mounted.target.querySelector(".jn-disclosure__body").prepend(Object.assign(document.createElement("button"), { type: "button", className: "jn-button jn-button--secondary", textContent: "Inside" }));
+    await settled();
+    expect(ringProblems(mounted.target)).toEqual([]);
+  });
+});
+
+// Motion (WCAG 2.2.2): what moves beside other content stops within 5 seconds, unless it shows that work is
+// still running (loading and progress indicators), which is essential.
+const ENDLESS = ".jn-progress__fill, .jn-button[aria-busy='true'], .jn-activity__glyph";
+describe("Motion that does not stop", () => {
+  for (const el of components) {
+    test(el.name, async () => {
+      for (const ex of variants(el)) {
+        mounted = await mountComponent("react", el.name, ex);
+        for (const a of document.getAnimations()) {
+          if (!a.animationName || a.timeline !== document.timeline) continue;
+          const { endTime } = a.effect.getComputedTiming();
+          const target = a.effect.target, what = `${ex.name}: ${a.animationName} on .${target.className}`;
+          if (endTime === Infinity) expect(target.matches(ENDLESS), `${what} never stops`).toBe(true);
+          else expect(endTime, what).toBeLessThanOrEqual(5000);
+        }
         mounted.destroy(); mounted = undefined;
       }
     });

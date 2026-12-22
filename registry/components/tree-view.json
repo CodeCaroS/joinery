@@ -15,7 +15,7 @@
   "anatomy": [
     {
       "part": "jn-tree",
-      "role": "<ul role=tree> named by label; one Tab stop (roving tabindex). Modifier jn-tree--compact (density=\"compact\"): 24px rows, smaller indent and text."
+      "role": "<ul role=tree> named by label; one Tab stop (roving tabindex). Modifier jn-tree--compact (density=\"compact\"): 24px rows with a mouse (44px on touch), smaller indent and text."
     },
     {
       "part": "jn-tree__item",
@@ -56,7 +56,7 @@
       "name": "density",
       "type": "\"default\" | \"compact\"",
       "default": "\"default\"",
-      "description": "compact: rows at the minimum target of 24px instead of 44px, a smaller step per level and smaller text, for file trees and sidebars with many items. The keys and signals stay the same."
+      "description": "compact: rows at the minimum target of 24px instead of 44px with a mouse (touch keeps 44px), a smaller step per level and smaller text, for file trees and sidebars with many items. The keys and signals stay the same."
     }
   ],
   "events": [
@@ -111,7 +111,7 @@
       ]
     },
     {
-      "text": "Compact rows are 24px high, the minimum target size: use them where many items must fit and the pointer is precise or the list is scanned more than tapped (a file tree, a desktop sidebar). On a phone menu people tap through, keep the default 44px.",
+      "text": "Compact rows are 24px high with a mouse, the minimum target size, and stay 44px on touch. Use them where many items must fit and the list is scanned more than tapped (a file tree, a desktop sidebar).",
       "sources": [
         "wcag-target-size"
       ]
@@ -178,7 +178,7 @@
     },
     {
       "name": "Compact",
-      "shows": "The same folders in the compact density: 24px rows and a smaller step per level, so a long file tree fits a sidebar.",
+      "shows": "The same folders in the compact density: 24px rows with a mouse and a smaller step per level, so a long file tree fits a sidebar.",
       "props": {
         "id": "folders-compact",
         "label": "Folders",

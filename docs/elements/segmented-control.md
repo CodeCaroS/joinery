@@ -69,7 +69,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 | default | a row of options, the pressed one filled (aria-pressed) |
 | hover | n/a: the options are big enough; the pointer cursor shows them |
 | focus | the shared focus ring: a 3px ink outline on :focus-visible |
-| active | option on the soft surface, slightly smaller when motion is allowed |
+| active | option on the soft surface, slightly smaller when motion is allowed; the chosen one keeps its look |
 | disabled | n/a: leave out what cannot be chosen |
 | loading | n/a: nothing is fetched |
 | error | n/a: nothing can fail |
@@ -85,7 +85,6 @@ What a screen reader announces for each example: [screen-reader/segmented-contro
 ## Rules
 
 - Toggle buttons expose their state with aria-pressed. ([apg-button](#source-apg-button))
-- The theme switch in unsaid is a segmented control with plain and blue. ([unsaid-ui](#source-unsaid-ui))
 
 ## Behavior
 
@@ -141,9 +140,10 @@ Feature: SegmentedControl
 - is an alternative to [ToggleSwitch](toggle-switch.md): SegmentedControl when both states need a name of their own (plain / blue); a switch for on and off.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-paper`, `--jn-color-quiet`, `--jn-color-accent`, `--jn-color-on-accent`, `--jn-color-soft`
+- uses foundation [Focus](focus.md) via `--jn-focus-width`
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-press`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target-min`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target-min`, `--jn-size-target`
 - uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-3`
 - uses foundation [Typography](typography.md) via `--jn-text-s`
 
@@ -168,12 +168,13 @@ Feature: SegmentedControl
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
 | `--jn-motion-fast` | `120ms` |
 | `--jn-motion-ease` | `cubic-bezier(.2, 0, 0, 1)` |
+| `--jn-size-target` | `44px` |
 | `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, pencil #4a5160 / #b9bfca |
 | `--jn-color-on-accent` | plain #ffffff / #121212, blue #ffffff / #ffffff, contrast #ffffff / #000000, csv #ffffff / #000000, pencil #ffffff / #141518 |
+| `--jn-focus-width` | `3px` |
 | `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #131b2e, pencil #f5f5f6 / #1c1d21 |
 | `--jn-motion-press` | `0.97` |
 
 ## Sources
 
 - <a id="source-apg-button"></a>**apg-button** (docs): [WAI-ARIA Authoring Practices: Button pattern (toggle buttons with aria-pressed)](https://www.w3.org/WAI/ARIA/apg/patterns/button/)
-- <a id="source-unsaid-ui"></a>**unsaid-ui** (product): [unsaid web UI, themes plain and blue (CodeCaroS/unsaid, src/unsaid/static/app.css)](https://github.com/CodeCaroS/unsaid)

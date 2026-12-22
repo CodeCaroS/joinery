@@ -18,20 +18,18 @@
     {
       "text": "One accent, and it means one thing. In plain it is the yellow marker; nothing else is yellow.",
       "sources": [
-        "unsaid-ui",
         "impeccable"
       ]
     },
     {
-      "text": "No tinted page backgrounds (no beige, no sage, no cream). Paper is #fff or #121212.",
-      "sources": [
-        "unsaid-ui"
-      ]
+      "text": "No tinted page backgrounds (no beige, no sage, no cream). Light paper is #fff; dark paper is a dark grey or a deep tint of the brand color (see below).",
+      "sources": []
     },
     {
-      "text": "Text colors reach 4.5:1 against paper and soft; tests/contrast.test.js checks every pair in both themes and both schemes.",
+      "text": "Text colors reach 4.5:1 against the surfaces they sit on (paper, soft, raised), and the accent reaches 3:1 against paper and raised; tests/contrast.test.js checks these pairs in every built-in theme and both schemes.",
       "sources": [
-        "wcag-contrast"
+        "wcag-contrast",
+        "wcag-non-text"
       ]
     },
     {

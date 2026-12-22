@@ -15,15 +15,15 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [Base](elements/base.md) | The few page-wide rules every component relies on: font, background, box sizing, focus ring, screen-reader-only text. Scoped to .jn-root so joinery can live inside an existing page. |
 | [Color](elements/color.md) | Five built-in themes (plain, blue, contrast, csv, pencil) and your own, each with a light and a dark side. The page stays white or neutral dark; color is spent on meaning, not decoration. |
 | [Copy](elements/copy.md) | Plain words that say a fact: no filler words that stand in for one, no stock lines, no template residue, and button labels that name the action and its object. |
-| [Elevation and surfaces](elements/elevation.md) | Two levels: paper for the page, raised for what floats above it (Dialog, BottomSheet, CommandMenu). In light mode a shadow lifts the raised surface; in dark mode it is lighter instead. Edges are semi-transparent, nested corners concentric, and scroll areas fade only where there is more. |
-| [Focus](elements/focus.md) | A 3px ink outline on :focus-visible, everywhere, never removed. |
+| [Elevation and surfaces](elements/elevation.md) | Two levels: paper for the page, raised for what floats above it (Dialog, ConfirmDialog, BottomSheet, Drawer, CommandMenu, Menu, Popover, the Combobox list) and for the ConsentBanner. In light mode a semi-transparent edge sets a raised surface apart, and dialogs and sheets also cast a shadow; in dark mode it is lighter. Edges are semi-transparent, nested corners concentric, and scroll areas fade only where there is more. |
+| [Focus](elements/focus.md) | A 3px outline on :focus-visible, never removed and never cut off: ink, or the color that shows on a filled or inverted surface. |
 | [Icons](elements/icons.md) | Stroke icons sized in em, with a stroke width matched to the text next to them. An icon names nothing on its own: the label stays. |
 | [Keyboard and access](elements/keyboard.md) | Everything works without a mouse, in the order it is read, with a visible focus ring. Images say what they show. Shortcuts are shown where their action lives and are never the only way in. |
 | [Layout and viewport](elements/layout.md) | One page for every width, switched at three window sizes. Heights use the small or dynamic viewport, edges keep the safe area free, and scroll areas inside overlays stop at their end. Four layout primitives (stack, cluster, grid, container) place things with gaps from the space scale. |
-| [Motion](elements/motion.md) | Short transitions on transform and opacity, one easing, and a reduced-motion branch in every file that moves. Decoration stops under prefers-reduced-motion; motion that carries information stays. |
-| [Radius](elements/radius.md) | Small radii keep the look technical. round is only for dots and thin lines. |
+| [Motion](elements/motion.md) | Movement is short transitions on transform and opacity, one easing, and a reduced-motion branch in every file that moves. Decoration stops under prefers-reduced-motion and within 5 seconds; motion that shows work is running stays. |
+| [Radius](elements/radius.md) | Small radii keep the look technical. round is for dots, thin lines and circles that are part of a control's shape. |
 | [Security](elements/security.md) | What a component library can do about the OWASP Top 10:2025: render data as text, let only navigating URLs into links, work under a strict Content Security Policy, help but never replace server checks for uploads, and keep its own supply chain pinned and audited. |
-| [Sizing](elements/sizing.md) | Minimum target sizes and the height of thin progress lines. |
+| [Sizing](elements/sizing.md) | Target sizes on touch and with a mouse, and the sizes of lines, borders, marks, dots and the navigation rail. |
 | [Space](elements/space.md) | A six-step spacing scale. Distances inside a group are smaller than distances between groups. |
 | [States](elements/states.md) | Every interactive component names eight states (default, hover, focus, active, disabled, loading, error, success), hover only where a pointer can hover, and its own pressed state on touch. |
 | [Typography](elements/typography.md) | The system sans at four sizes in rem and four weights. Hierarchy comes from weight and size, not from a second typeface. Text survives zoom and the reader's own spacing. |
@@ -187,7 +187,6 @@ Kinds: **standard** and **docs** are primary sources; **article** is a practitio
 
 | Id | Kind | Source |
 |---|---|---|
-| unsaid-ui | product | [unsaid web UI, themes plain and blue (CodeCaroS/unsaid, src/unsaid/static/app.css)](https://github.com/CodeCaroS/unsaid) |
 | impeccable | docs | [impeccable design rules by Paul Bakaus, used for the unsaid UI](https://github.com/pbakaus/impeccable) |
 | wcag-content-on-hover | standard | [WCAG 2.2, 1.4.13 Content on Hover or Focus](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html) |
 | wcag-link-purpose | standard | [WCAG 2.2, 2.4.4 Link Purpose (In Context)](https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html) |
@@ -206,6 +205,7 @@ Kinds: **standard** and **docs** are primary sources; **article** is a practitio
 | mdn-forced-color-adjust | docs | [MDN: forced-color-adjust](https://developer.mozilla.org/en-US/docs/Web/CSS/forced-color-adjust) |
 | wcag-target-aa | standard | [WCAG 2.2 SC 2.5.8 Target Size (Minimum), 24 by 24 CSS px](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) |
 | wcag-motion | standard | [WCAG 2.2 SC 2.3.3 Animation from Interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html) |
+| wcag-pause-stop-hide | standard | [WCAG 2.2, 2.2.2 Pause, Stop, Hide (A)](https://www.w3.org/TR/WCAG22/#pause-stop-hide) |
 | wcag-labels | standard | [WCAG 2.2 SC 3.3.2 Labels or Instructions](https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html) |
 | wcag-error-id | standard | [WCAG 2.2 SC 3.3.1 Error Identification](https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html) |
 | apg-button | docs | [WAI-ARIA Authoring Practices: Button pattern (toggle buttons with aria-pressed)](https://www.w3.org/WAI/ARIA/apg/patterns/button/) |
@@ -234,6 +234,7 @@ Kinds: **standard** and **docs** are primary sources; **article** is a practitio
 | webdev-animations | docs | [web.dev: Animations guide (transform and opacity stay on the compositor)](https://web.dev/articles/animations-guide) |
 | mdn-interpolate-size | docs | [MDN: interpolate-size (animate to height auto; limited availability)](https://developer.mozilla.org/en-US/docs/Web/CSS/interpolate-size) |
 | mdn-view-transitions | docs | [MDN: View Transition API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API) |
+| mdn-view-transition-name | docs | [MDN: view-transition-name (unique per rendered element)](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/view-transition-name) |
 | wcag-keyboard | standard | [WCAG 2.2 SC 2.1.1 Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html) |
 | wcag-focus-order | standard | [WCAG 2.2 SC 2.4.3 Focus Order](https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html) |
 | wcag-character-shortcuts | standard | [WCAG 2.2 SC 2.1.4 Character Key Shortcuts](https://www.w3.org/WAI/WCAG22/Understanding/character-key-shortcuts.html) |
@@ -306,7 +307,6 @@ Kinds: **standard** and **docs** are primary sources; **article** is a practitio
 | eugh-planet49 | standard | [CJEU C-673/17 Planet49 (2019): pre-ticked boxes are no valid consent](https://curia.europa.eu/juris/liste.jsf?num=C-673/17) |
 | nng-accordions | docs | [Nielsen Norman Group: Accordions on Desktop, When and How to Use (2023)](https://www.nngroup.com/articles/accordions-on-desktop/) |
 | nng-carousels | docs | [Nielsen Norman Group: Carousel Usability (2013)](https://www.nngroup.com/articles/designing-effective-carousels/) |
-| wcag-pause-stop-hide | standard | [WCAG 2.2, 2.2.2 Pause, Stop, Hide (A)](https://www.w3.org/TR/WCAG22/#pause-stop-hide) |
 | android-navigation-drawer | docs | [Android Developers: Navigation drawer (Jetpack Compose)](https://developer.android.com/develop/ui/compose/components/drawer) |
 | mdn-closedby | docs | [MDN: <dialog> closedby attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog#closedby) |
 | mdn-popover-api | docs | [MDN: Using the Popover API](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using) |
@@ -371,12 +371,12 @@ Kinds: **standard** and **docs** are primary sources; **article** is a practitio
 | undo-soft-delete | article | [137 Foundry, DEV Community: Confirmation dialogs, undo windows and soft delete patterns](https://dev.to/137foundry/how-to-choose-between-confirmation-dialogs-undo-windows-and-soft-delete-patterns-1opj) |
 | wai-eval-tools | standard | [W3C WAI: Selecting Web Accessibility Evaluation Tools (tools cannot check every criterion)](https://www.w3.org/WAI/test-evaluate/tools/selecting/) |
 | eu-2016-2102 | standard | [Directive (EU) 2016/2102 on the accessibility of public sector websites and apps](https://eur-lex.europa.eu/eli/dir/2016/2102/oj) |
-| bfsg | standard | [Barrierefreiheitsstärkungsgesetz (BFSG), Germany, applies from 28 June 2025](https://www.gesetze-im-internet.de/bfsg/) |
+| ec-en301549 | docs | [European Commission: Web Accessibility Directive, standards and harmonisation (EN 301 549 v3.2.1, based on WCAG 2.1)](https://digital-strategy.ec.europa.eu/en/policies/web-accessibility-directive-standards-and-harmonisation) |
+| bfsg | standard | [Barrierefreiheitsstärkungsgesetz (BFSG), Germany, applies from 28 June 2025](https://www.gesetze-im-internet.de/bfsg/__1.html) |
 | hobday-alpha-border | article | [Anthony Hobday: Semi-transparent border as element contrast helper](https://anthonyhobday.com/sideprojects/visualtechniques/techniques/borders/semi-transparent-border-as-element-contrast-helper) |
 | mdn-background-clip | docs | [MDN: background-clip](https://developer.mozilla.org/en-US/docs/Web/CSS/background-clip) |
 | cloudfour-nested-radius | article | [Cloud Four: The math behind nesting rounded corners](https://cloudfour.com/thinks/the-math-behind-nesting-rounded-corners/) |
 | krehel-concentric | article | [Jakub Krehel: Concentric border radius](https://jakub.kr/work/concentric-border-radius) |
-| lucide-stroke | docs | [Lucide: Stroke width (one width across the set)](https://lucide.dev/guide/react-native/basics/stroke-width) |
 | mdn-vector-effect | docs | [MDN: vector-effect (non-scaling-stroke)](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/vector-effect) |
 | mdn-nosniff | docs | [MDN: X-Content-Type-Options](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options) |
 | owasp-secrets | docs | [OWASP Cheat Sheet Series: Secrets Management](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html) |
@@ -386,6 +386,7 @@ Kinds: **standard** and **docs** are primary sources; **article** is a practitio
 | android-predictive-back | docs | [Android Developers: Predictive back gesture](https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture) |
 | w3c-uievents-composition | standard | [W3C UI Events: key events during composition (keydown carries isComposing, also for the key that ends it)](https://w3c.github.io/uievents/#events-composition-key-events) |
 | mdn-iscomposing | docs | [MDN: KeyboardEvent: isComposing property](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/isComposing) |
+| mdn-keydown-ime | docs | [MDN: Element keydown event (composition and keyCode 229)](https://developer.mozilla.org/en-US/docs/Web/API/Element/keydown_event) |
 | govuk-error-summary | docs | [GOV.UK Design System: Error summary (focus, heading, one link per error, placement, same text as the field)](https://design-system.service.gov.uk/components/error-summary/) |
 | govuk-validation | docs | [GOV.UK Design System: Recover from validation errors (when to validate, keep answers, "Error:" in the title, turn off HTML5 validation)](https://design-system.service.gov.uk/patterns/validation/) |
 | govuk-error-message | docs | [GOV.UK Design System: Error message (wording, words from the label, hidden "Error:" prefix)](https://design-system.service.gov.uk/components/error-message/) |
@@ -404,8 +405,6 @@ Kinds: **standard** and **docs** are primary sources; **article** is a practitio
 | govuk-password-input | docs | [GOV.UK Design System: Password input (Show / Hide button, announce the change, hide again on submit, autocomplete)](https://design-system.service.gov.uk/components/password-input/) |
 | whatwg-autofill | standard | [HTML Standard: Autofill (autocomplete tokens such as current-password and new-password)](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofill) |
 | shestopalov-optical-alignment | article | [Slava Shestopalov: Eyeballing, or Optical Alignment in Design (RingCentral UX; the play triangle moved toward its point)](https://medium.com/ringcentral-ux/eyeballing-or-optical-alignment-in-design-4ef5ab2d326f) |
-| w3c-mediaqueries-hover | standard | [W3C Media Queries Level 4: the hover feature](https://www.w3.org/TR/mediaqueries-4/#hover) |
-| w3c-selectors-active | standard | [W3C Selectors Level 4: the :active pseudo-class](https://www.w3.org/TR/selectors-4/#active-pseudo) |
 | mdn-tap-highlight | docs | [MDN: -webkit-tap-highlight-color](https://developer.mozilla.org/en-US/docs/Web/CSS/-webkit-tap-highlight-color) |
 | mdn-touch-action | docs | [MDN: touch-action (manipulation turns off double-tap zoom only)](https://developer.mozilla.org/en-US/docs/Web/CSS/touch-action) |
 | mdn-aria-busy | docs | [MDN: aria-busy](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-busy) |
@@ -454,3 +453,6 @@ Kinds: **standard** and **docs** are primary sources; **article** is a practitio
 | nng-search-suggestions | docs | [Nielsen Norman Group: Site Search Suggestions (mark what differs from the typed text, let people keep their own query)](https://www.nngroup.com/articles/site-search-suggestions/) |
 | material-icon-keylines | docs | [Material Design (2014): System icons, keyline shapes (on a 24dp grid a circle is 20dp across, a square 18dp, so both look the same size)](https://m1.material.io/style/icons.html) |
 | m3-type-scale | docs | [Material Design 3: Type scale tokens (line height falls as size grows: body large 16/24, headline large 32/40, display large 57/64)](https://m3.material.io/styles/typography/type-scale-tokens) |
+| webdev-touch | docs | [web.dev: Add touch to your site (:active on iOS needs a touchstart listener; tap highlight)](https://web.dev/articles/add-touch-to-your-site) |
+| owasp-vulnerability-disclosure | docs | [OWASP Cheat Sheet Series: Vulnerability Disclosure (a clear, private way to report)](https://cheatsheetseries.owasp.org/cheatsheets/Vulnerability_Disclosure_Cheat_Sheet.html) |
+| pypi-trusted-publishers | docs | [PyPI Docs: Trusted publishers (short-lived tokens through OpenID Connect instead of API tokens)](https://docs.pypi.org/trusted-publishers/) |
