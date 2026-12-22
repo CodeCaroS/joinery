@@ -101,14 +101,55 @@ for (const page of [...pages, ...compare]) {
   }
 }
 
-// Elements page: the kind filter sits on the search input's row and is as tall as it (#156); on a phone it
-// goes below the hint.
-for (const [width, beside] of [[1280, true], [360, false]]) {
+// Overview and element page (#229): no sideways scrolling, search and groups stay in reach, the pictures
+// are out of reach for keyboard and screen readers, and a link to a closed reference section opens it.
+const elementCount = pages.length - ["index.html", "themes.html", "start.html"].length;
+for (const width of [320, 390, 1280]) {
   const tab = await browser.newPage({ viewport: { width, height: 800 } });
+  const say = text => problems.push(`${width}px: ${text}`);
+  for (const page of ["index.html", "button.html", "color.html", "start.html"]) {
+    await tab.goto(base + page, { waitUntil: "load" });
+    const [scroll, client] = await tab.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+    if (scroll > client) say(`${page}: ${scroll - client}px wider than the window`);
+  }
+  await tab.goto(`${base}button.html#rules`, { waitUntil: "load" });
+  if (!(await tab.$eval("#rules", d => d.open))) say("button.html#rules: the section stays closed");
+  await tab.waitForTimeout(700); // the previews above it have grown by then
+  const top = await tab.$eval("#rules", d => d.getBoundingClientRect().top);
+  if (top < 0 || top > 120) say(`button.html#rules: the section is ${Math.round(top)}px from the top`);
+  const overlaps = () => tab.$$eval(".site-example__foot", feet => feet.some(f => {
+    const a = f.querySelector("summary").getBoundingClientRect(), b = f.querySelector(".site-example__links").getBoundingClientRect();
+    return a.right > b.left && a.bottom > b.top && a.left < b.right && a.top < b.bottom;
+  }));
+  if (await overlaps()) say("button.html: Show code and the links beside it overlap");
+  await tab.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+  if (await overlaps()) say("button.html at 200 % text: Show code and the links beside it overlap");
+  if (await tab.$eval("#behavior", d => d.open)) say("button.html: Behavior is open without being asked for");
+
   await tab.goto(base + "index.html", { waitUntil: "load" });
-  const [input, filter, hint] = await Promise.all(["#q", "[data-kind-filter]", "#q-hint"].map(s => tab.$eval(s, e => e.getBoundingClientRect().toJSON())));
-  if (beside && (Math.abs(input.top - filter.top) > 1 || Math.abs(input.height - filter.height) > 1)) problems.push(`index.html ${width}px: kind filter not level with the search input`);
-  if (!beside && filter.top < hint.bottom) problems.push(`index.html ${width}px: kind filter not below the hint`);
+  const shown = () => tab.$$eval("[data-search]", items => items.filter(i => !i.hidden).length);
+  if (await shown() !== elementCount) say(`index.html: ${await shown()} of ${elementCount} elements listed`);
+  if (await tab.$$eval(".site-pic", pics => pics.some(p => !p.inert || p.getAttribute("aria-hidden") !== "true"))) say("index.html: a picture can be reached");
+  const twice = await tab.evaluate(() => { const seen = new Set(); return [...document.querySelectorAll("[id]")].map(e => e.id).filter(id => seen.size === seen.add(id).size); });
+  if (twice.length) say(`index.html: ids used twice: ${twice.slice(0, 5).join(", ")}`);
+  await tab.click("h1"); // closedby="any" would close a pictured dialog
+  if (await tab.$$eval(".site-pic dialog", d => d.some(x => !x.open))) say("index.html: a pictured dialog closed");
+  if (await tab.$$eval("[data-search] > p", p => p.some(x => /\b(e\.g|i\.e)\.$/.test(x.textContent)))) say("index.html: a summary is cut inside an abbreviation");
+  await tab.evaluate(() => scrollTo(0, 3000));
+  if (await tab.$eval("#q", e => { const r = e.getBoundingClientRect(); return r.top < 0 || r.bottom > innerHeight; })) say("index.html: the search is out of reach after scrolling");
+  await tab.click('.jn-chip[data-value="overlays"]');
+  if (await shown() !== await tab.$$eval('[data-group="overlays"] [data-search]', i => i.length)) say("index.html: the group chip does not filter");
+  if (!tab.url().includes("group=overlays")) say("index.html: the group is not in the URL");
+  await tab.fill("#q", "tooltip label");
+  if (await shown() !== 1) say("index.html: search within a group fails");
+  await tab.click("[data-clear]");
+  await tab.fill("#q", "color");
+  const firstName = await tab.$eval("[data-search]:not([hidden]) > a", a => a.textContent);
+  if (firstName !== "Color") say(`index.html: searching "color" lists ${firstName} first`);
+  await tab.click("[data-clear]");
+  if (await shown() !== elementCount) say("index.html: Show all does not show all");
+  await tab.goto(`${base}index.html?kind=foundation`, { waitUntil: "load" }); // links from before #229
+  if (await tab.$$eval(".site-group:not([hidden])", g => g.map(x => x.dataset.group).join()) !== "foundations") say("index.html?kind=foundation: old links no longer filter");
   await tab.close();
 }
 await browser.close();

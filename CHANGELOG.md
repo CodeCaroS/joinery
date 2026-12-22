@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.53.1
+
+The docs are easier to find your way in (closes #229). The packages are unchanged.
+
+- The overview starts with the components, each as a tile with a picture of it in the look you chose; patterns and foundations follow as short lists.
+- One row of groups replaces the kind switch and the group chips. Search and groups stay in reach while you scroll, and Show all takes every filter back. Old links with `?kind=` still work.
+- Element pages show when to use an element and its examples; props, accessibility, rules, behavior and the rest are closed sections that a link or a click opens. On wide screens the table of contents stays beside the text, and every page ends with the other elements of its group.
+- Density, color mode and theme are behind one Look button, so the header is one row, two on a phone.
+
 ## 0.53.0
 
 A compact version of everything (closes #222), and SplitPanels that resize without dragging (closes #225).
