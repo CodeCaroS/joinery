@@ -17,7 +17,7 @@
   <div bind:this={bar} class="jn-sheet__bar">
     <span class="jn-sheet__grabber" aria-hidden="true"></span>
     <h2 class="jn-dialog__title" id="{id}-title">{title}</h2>
-    <button type="button" class="jn-sheet__close" aria-label={closeLabel} onclick={() => el?.close()}><span aria-hidden="true">✕</span></button>
+    <button type="button" class="jn-sheet__close" aria-label={closeLabel} onclick={() => el?.close()}><span class="jn-glyph jn-glyph--close" aria-hidden="true"></span></button>
   </div>
   <div class="jn-dialog__body">{@render children?.()}</div>
 </dialog>

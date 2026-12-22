@@ -7,6 +7,7 @@ import { computed, nextTick, onMounted, ref, watch } from "vue";
 import { filterCommands, moveActive } from "@codecaros/joinery-core/behaviors/commands.js";
 import { isComposing } from "@codecaros/joinery-core/behaviors/keys.js";
 import { formatShortcut, ariaKeyShortcuts, isApple } from "@codecaros/joinery-core/behaviors/shortcut.js";
+import { IconText } from "./icon-text.js";
 const props = defineProps({
   id: { type: String, required: true }, open: Boolean,
   commands: { type: Array, default: () => [] }, recent: { type: Array, default: () => [] },
@@ -51,7 +52,7 @@ function keydown(event) {
         :aria-selected="command === current ? 'true' : 'false'" :data-id="command.id" :data-keywords="command.keywords?.join(',')"
         :aria-keyshortcuts="command.shortcut ? ariaKeyShortcuts(command.shortcut, { apple: mac }) : undefined"
         @pointermove="active = shown.indexOf(command)" @click="run(command)">
-        <span class="jn-command__label">{{ command.label }}</span>
+        <span class="jn-command__label"><IconText :icons="command">{{ command.label }}</IconText></span>
         <kbd v-if="command.shortcut" class="jn-kbd" aria-hidden="true">{{ formatShortcut(command.shortcut, { apple: mac }) }}</kbd>
       </li>
     </ul>

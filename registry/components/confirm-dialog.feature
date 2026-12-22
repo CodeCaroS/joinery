@@ -42,3 +42,10 @@ Feature: ConfirmDialog
     Then the focus is inside the dialog
     When I press Escape
     Then the button "Open" outside it is focused again
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the ConfirmDialog with:
+      """
+      {"props": {"id": "delete-icon", "title": "Delete notes.txt?", "confirmLabel": "Delete file", "cancelLabel": "Keep file", "open": true, "iconStart": "trash"}, "text": "It cannot be restored."}
+      """
+    Then the button "Delete file" shows an icon before its label

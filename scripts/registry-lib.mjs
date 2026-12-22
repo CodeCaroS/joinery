@@ -64,6 +64,11 @@ export function loadRegistry() {
     }
   }
 
+  // The glyphs (--jn-glyph-*) are named by the icons foundation, not by tokens.
+  const icons = byId.get("icons");
+  const glyphs = new Set([...(icons?.glyphs ?? []), ...(icons?.glyphSettings ?? [])].map(g => `glyph-${g.name}`));
+  for (const el of elements) el._tokens = el._tokens.filter(t => !glyphs.has(t));
+
   // Edges: declared ones, their inverse, and derived "uses foundation" edges.
   const edges = [];
   for (const el of elements) {

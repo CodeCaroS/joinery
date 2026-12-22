@@ -10,7 +10,7 @@ export const LOAD_MORE_TEXTS = { status: "Showing {shown} of {total}", statusOpe
  * it (cursor pagination); set done once the last batch came. onMore asks for the next batch;
  * loading keeps the button's width and blocks double clicks.
  */
-export function LoadMore({ shown = 0, total, step = 20, loading = false, done = false, texts, onMore, className, ...rest }) {
+export function LoadMore({ shown = 0, total, step = 20, loading = false, done = false, texts, iconStart, iconEnd, onMore, className, ...rest }) {
   const t = { ...LOAD_MORE_TEXTS, ...texts };
   const root = useRef(null);
   useEffect(() => keepFocusIn(root.current, where => where.querySelector(".jn-more__status")), []);
@@ -19,7 +19,7 @@ export function LoadMore({ shown = 0, total, step = 20, loading = false, done = 
   return (
     <div {...rest} ref={root} className={cx("jn-more", className)}>
       <p className="jn-more__status" role="status">{fill(status, { shown, total, step })}</p>
-      {!finished && <Button variant="secondary" loading={loading} onClick={() => onMore?.()}>{fill(t.more, { step })}</Button>}
+      {!finished && <Button variant="secondary" loading={loading} iconStart={iconStart} iconEnd={iconEnd} onClick={() => onMore?.()}>{fill(t.more, { step })}</Button>}
     </div>
   );
 }

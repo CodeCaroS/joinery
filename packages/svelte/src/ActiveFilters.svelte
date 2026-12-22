@@ -21,7 +21,7 @@
           <span class="jn-chip jn-chip--input">
             <span class="jn-chip__label">{item.label}</span>
             <button type="button" class="jn-chip__remove" aria-label={fill(t.remove, { label: item.label })} data-id={item.id}
-              onclick={() => remove(item.id, i)}><span aria-hidden="true">✕</span></button>
+              onclick={() => remove(item.id, i)}><span class="jn-glyph jn-glyph--close" aria-hidden="true"></span></button>
           </span>
         </li>
       {/each}

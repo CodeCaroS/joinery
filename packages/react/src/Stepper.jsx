@@ -1,5 +1,6 @@
 import { safeHref } from "@codecaros/joinery-core/behaviors/url.js";
 import { cx } from "./cx.js";
+import { IconText } from "./IconText.jsx";
 
 const count = (text, n, total) => text.replace("{n}", n).replace("{total}", total);
 
@@ -16,8 +17,8 @@ export function Stepper({ steps = [], current = 0, label = "Steps", countText = 
         {steps.map((step, i) => {
           const state = i < current ? "done" : i === current ? "current" : "upcoming";
           const inner = <>
-            <span className="jn-stepper__mark" aria-hidden="true">{state === "done" ? "✓" : i + 1}</span>
-            <span className="jn-stepper__label">{step.label}{state === "done" && <span className="jn-sr">{` (${doneLabel})`}</span>}</span>
+            <span className={cx("jn-stepper__mark", state === "done" && "jn-glyph jn-glyph--check")} aria-hidden="true">{state === "done" ? null : i + 1}</span>
+            <span className="jn-stepper__label"><IconText icons={step}>{step.label}</IconText>{state === "done" && <span className="jn-sr">{` (${doneLabel})`}</span>}</span>
           </>;
           return (
             <li key={step.label} className={cx("jn-stepper__step", `jn-stepper__step--${state}`)} aria-current={state === "current" ? "step" : undefined}>

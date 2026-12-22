@@ -5,13 +5,13 @@
   // onconfirm and oncancel (also on Escape) fire once each; set open to false in both.
   import Dialog from "./Dialog.svelte";
   import Button from "./Button.svelte";
-  let { id, title, open = false, confirmLabel, cancelLabel, onconfirm, oncancel, class: className, children, ...rest } = $props();
+  let { id, title, open = false, confirmLabel, cancelLabel, iconStart, iconEnd, onconfirm, oncancel, class: className, children, ...rest } = $props();
   let decided = false;
   function choose(fn) { decided = true; fn?.(); }
   function closed() { if (!decided) oncancel?.(); decided = false; }
 </script>
 
 <Dialog {...rest} {id} {title} {open} closeLabel={null} class={className ? `jn-confirm ${className}` : "jn-confirm"} onclose={closed}>
-  {#snippet actions()}<Button variant="secondary" onclick={() => choose(oncancel)}>{cancelLabel}</Button><Button variant="danger" onclick={() => choose(onconfirm)}>{confirmLabel}</Button>{/snippet}
+  {#snippet actions()}<Button variant="secondary" onclick={() => choose(oncancel)}>{cancelLabel}</Button><Button variant="danger" {iconStart} {iconEnd} onclick={() => choose(onconfirm)}>{confirmLabel}</Button>{/snippet}
   {@render children?.()}
 </Dialog>

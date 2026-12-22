@@ -66,3 +66,10 @@ Feature: ToggleGroup
     When I focus the button "Bold"
     And I press ArrowLeft
     Then the button "Italic" is focused
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the ToggleGroup with:
+      """
+      {"props": {"label": "Show", "value": ["starred"], "items": [{"value": "starred", "label": "Starred", "iconStart": "star"}, {"value": "hidden", "label": "Hidden", "iconStart": "eye-closed"}]}}
+      """
+    Then the button "Hidden" shows an icon before its label

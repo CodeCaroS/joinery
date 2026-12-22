@@ -1,12 +1,12 @@
 {%- from "joinery/button.jinja" import Button -%}
 {#- Confirmation dialog: the title asks and names the thing, both buttons name an outcome, the safe one first. -#}
-{%- macro ConfirmDialog(id, title, confirmLabel, cancelLabel, open=false, class_=none) -%}
+{%- macro ConfirmDialog(id, title, confirmLabel, cancelLabel, open=false, iconStart=none, iconEnd=none, class_=none) -%}
 <dialog{{ jn_attrs(kwargs, {"id": id, "class": jn_cx("jn-dialog", "jn-confirm", class_), "aria-labelledby": id ~ "-title", "data-open": "" if open else none}) }}>
 <h2 class="jn-dialog__title" id="{{ id }}-title">{{ title }}</h2>
 <div class="jn-dialog__body">{{ caller() if caller else "" }}</div>
 <div class="jn-dialog__actions">
 {%- call Button(variant="secondary") %}{{ cancelLabel }}{% endcall -%}
-{%- call Button(variant="danger") %}{{ confirmLabel }}{% endcall -%}
+{%- call Button(variant="danger", iconStart=iconStart, iconEnd=iconEnd) %}{{ confirmLabel }}{% endcall -%}
 </div>
 </dialog>
 {%- endmacro %}

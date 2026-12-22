@@ -7,8 +7,9 @@
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import { createMenu } from "@codecaros/joinery-core/behaviors/menu.js";
 import { formatShortcut, ariaKeyShortcuts, isApple } from "@codecaros/joinery-core/behaviors/shortcut.js";
+import { ICON, IconText } from "./icon-text.js";
 const props = defineProps({ id: { type: String, required: true }, label: { type: String, required: true },
-  items: { type: Array, default: () => [] }, variant: { type: String, default: "secondary" }, context: Boolean,
+  items: { type: Array, default: () => [] }, variant: { type: String, default: "secondary" }, context: Boolean, iconStart: ICON, iconEnd: ICON,
   apple: { type: Boolean, default: undefined } });
 const emit = defineEmits(["select"]);
 const el = ref(null);
@@ -27,7 +28,7 @@ onBeforeUnmount(() => menu?.destroy());
   <div ref="el" :class="['jn-menu', context && 'jn-menu--context']">
     <div v-if="context" class="jn-menu__area" tabindex="0" role="group" :aria-label="label" aria-keyshortcuts="Shift+F10"><slot /></div>
     <button v-else type="button" :class="['jn-button', `jn-button--${variant}`, 'jn-menu__button']" :popovertarget="id"
-      aria-haspopup="menu" aria-expanded="false" :aria-controls="id"><span class="jn-button__label">{{ label }}</span></button>
+      aria-haspopup="menu" aria-expanded="false" :aria-controls="id"><span class="jn-button__label"><IconText :icons="{ iconStart: $slots.iconStart ?? iconStart, iconEnd: $slots.iconEnd ?? iconEnd }">{{ label }}</IconText></span></button>
     <div :id="id" class="jn-menu__list" role="menu" :aria-label="label" popover="auto">
       <template v-for="(item, i) in items" :key="i">
         <div v-if="item.separator" class="jn-menu__separator" role="separator"></div>
@@ -35,10 +36,10 @@ onBeforeUnmount(() => menu?.destroy());
           <div class="jn-menu__heading" :id="`${id}-g${i}`" role="presentation">{{ item.group }}</div>
           <template v-for="(child, j) in item.items" :key="j">
             <div v-if="child.separator" class="jn-menu__separator" role="separator"></div>
-            <button v-else type="button" v-bind="itemAttrs(child)"><span class="jn-menu__label">{{ child.label }}</span><kbd v-if="child.shortcut" class="jn-kbd" aria-hidden="true">{{ formatShortcut(child.shortcut, { apple: mac }) }}</kbd></button>
+            <button v-else type="button" v-bind="itemAttrs(child)"><span class="jn-menu__label"><IconText :icons="child">{{ child.label }}</IconText></span><kbd v-if="child.shortcut" class="jn-kbd" aria-hidden="true">{{ formatShortcut(child.shortcut, { apple: mac }) }}</kbd></button>
           </template>
         </div>
-        <button v-else type="button" v-bind="itemAttrs(item)"><span class="jn-menu__label">{{ item.label }}</span><kbd v-if="item.shortcut" class="jn-kbd" aria-hidden="true">{{ formatShortcut(item.shortcut, { apple: mac }) }}</kbd></button>
+        <button v-else type="button" v-bind="itemAttrs(item)"><span class="jn-menu__label"><IconText :icons="item">{{ item.label }}</IconText></span><kbd v-if="item.shortcut" class="jn-kbd" aria-hidden="true">{{ formatShortcut(item.shortcut, { apple: mac }) }}</kbd></button>
       </template>
     </div>
   </div>

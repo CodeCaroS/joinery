@@ -23,7 +23,7 @@
         aria-invalid={error ? "true" : undefined} />
       {#if suffix}<span class="jn-field__affix" id="{id}-suffix">{suffix}</span>{/if}
       {#if clearLabel}<button type="button" class="jn-field__clear" aria-controls={id} aria-label={fieldActionName(clearLabel, label)}
-        hidden={!value || Boolean(rest.disabled || rest.readonly || rest.readOnly)} onclick={() => clearInput(input)}><span aria-hidden="true">×</span></button>{/if}
+        hidden={!value || Boolean(rest.disabled || rest.readonly || rest.readOnly)} onclick={() => clearInput(input)}><span class="jn-glyph jn-glyph--clear" aria-hidden="true"></span></button>{/if}
     </div>
   {:else}
     <input {...rest} {id} class="jn-field__control" bind:value aria-describedby={described}

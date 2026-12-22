@@ -8,13 +8,14 @@
 .jn-disclosure__summary::-webkit-details-marker { display: none; }
 /* Closed, the chevron points to where the text runs: right, or left in right-to-left. */
 .jn-disclosure__summary::before {
-  content: ""; width: .5em; height: .5em; flex: none;
-  border-inline-end: var(--jn-size-border) solid currentColor; border-block-end: var(--jn-size-border) solid currentColor;
-  rotate: -45deg; transition: rotate var(--jn-motion-fast) var(--jn-motion-ease);
+  content: var(--jn-glyph-chevron) / ""; display: grid; place-content: center; font-family: var(--jn-glyph-font, inherit); font-weight: var(--jn-glyph-weight, inherit); line-height: 1;
+  width: .5em; height: .5em; flex: none;
+  border: 0 solid currentColor; border-inline-end-width: var(--jn-glyph-chevron-line, var(--jn-size-border)); border-block-end-width: var(--jn-glyph-chevron-line, var(--jn-size-border));
+  rotate: var(--jn-glyph-chevron-turn, -45deg); transition: rotate var(--jn-motion-fast) var(--jn-motion-ease);
 }
-.jn-disclosure[open] > .jn-disclosure__summary::before { rotate: 45deg; }
-.jn-disclosure__summary:dir(rtl)::before { rotate: 45deg; }
-.jn-disclosure[open] > .jn-disclosure__summary:dir(rtl)::before { rotate: -45deg; }
+.jn-disclosure[open] > .jn-disclosure__summary::before { rotate: calc(var(--jn-glyph-chevron-turn, -45deg) + 90deg); }
+.jn-disclosure__summary:dir(rtl)::before { rotate: calc(var(--jn-glyph-chevron-turn, -45deg) * -1); scale: var(--jn-glyph-chevron-mirror, 1) 1; }
+.jn-disclosure[open] > .jn-disclosure__summary:dir(rtl)::before { rotate: calc(var(--jn-glyph-chevron-turn, -45deg) * -1 - 90deg); }
 .jn-disclosure__body { padding: 0 0 var(--jn-space-3); padding-inline-start: calc(.5em + var(--jn-space-2)); }
 @media (prefers-reduced-motion: reduce) { .jn-disclosure__summary::before { transition: none; } }
 /* Smooth height: the content grows from 0 to auto where the browser can interpolate to auto; elsewhere it opens at once. */

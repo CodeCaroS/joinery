@@ -9,6 +9,7 @@
   "whenToUse": "Any free text entry.",
   "whenNotToUse": "Choosing from known values (segmented control, select, radios).",
   "css": [
+    "icons.css",
     "components/text-field.css"
   ],
   "model": "value",
@@ -328,7 +329,7 @@
         "clearLabel": "Clear {label}",
         "value": "chairs"
       },
-      "html": "<div class=\"jn-field\"><label class=\"jn-field__label\" for=\"q\">Search</label><div class=\"jn-field__group\"><input type=\"search\" id=\"q\" class=\"jn-field__control\" value=\"chairs\"/><button type=\"button\" class=\"jn-field__clear\" aria-controls=\"q\" aria-label=\"Clear Search\"><span aria-hidden=\"true\">×</span></button></div></div>"
+      "html": "<div class=\"jn-field\"><label class=\"jn-field__label\" for=\"q\">Search</label><div class=\"jn-field__group\"><input type=\"search\" id=\"q\" class=\"jn-field__control\" value=\"chairs\"/><button type=\"button\" class=\"jn-field__clear\" aria-controls=\"q\" aria-label=\"Clear Search\"><span class=\"jn-glyph jn-glyph--clear\" aria-hidden=\"true\"></span></button></div></div>"
     },
     {
       "name": "Read-only with a hint",

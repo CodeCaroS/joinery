@@ -17,7 +17,7 @@
       ]
     },
     {
-      "text": "A heavier 2px stroke (--jn-icon-stroke-bold) marks the current item, and goes with bold text in <strong>, <th> and primary buttons.",
+      "text": "A heavier 2px stroke (--jn-icon-stroke-bold) marks the current item, and goes with bold text in <strong>, <th>, disclosure summaries and every button but the quiet one.",
       "sources": []
     },
     {
@@ -61,6 +61,14 @@
     {
       "text": "A round dot or badge placed beside a square part gets the same allowance instead of the same width.",
       "sources": []
+    },
+    {
+      "text": "An icon can go before and after the label of the button of every component that has one main button (Button, CopyButton, HoldButton, Menu, Popover, ConfirmDialog, LoadMore, ChatComposer, Pagination) and of every navigation item, through iconStart and iconEnd. Before it stands for what the item is or does, after it for where it leads or that it opens something. One is enough in most cases, beside a short label. Icons are not mirrored right to left: an app that runs in both directions passes the opposite arrow there.",
+      "sources": []
+    },
+    {
+      "text": "The marks components draw themselves are characters in --jn-glyph-* properties. An app replaces them for the whole page or for one container, for example with an icon font (css/icon-sets/font-awesome.css). ErrorSummary's mark, ActivityIndicator's glyphs and the native checkbox and radio marks are drawings of the component and stay.",
+      "sources": []
     }
   ],
   "relations": [
@@ -68,6 +76,107 @@
       "type": "constrains",
       "target": "nav-rail",
       "note": "Rail icons: size and stroke, bold on the current item."
+    }
+  ],
+  "glyphs": [
+    {
+      "name": "close",
+      "default": "✕",
+      "use": "Closes a Dialog, Drawer or BottomSheet; removes an active filter."
+    },
+    {
+      "name": "clear",
+      "default": "×",
+      "use": "Empties a search field; removes a chosen Combobox option."
+    },
+    {
+      "name": "check",
+      "default": "✓",
+      "use": "A chosen chip or option, a finished step, a success message."
+    },
+    {
+      "name": "alert",
+      "default": "!",
+      "use": "An error message."
+    },
+    {
+      "name": "minus",
+      "default": "−",
+      "use": "NumberField, one step down."
+    },
+    {
+      "name": "plus",
+      "default": "+",
+      "use": "NumberField, one step up."
+    },
+    {
+      "name": "separator",
+      "default": "/",
+      "use": "Between two levels of Breadcrumbs."
+    },
+    {
+      "name": "star",
+      "default": "★",
+      "use": "A filled star in Rating."
+    },
+    {
+      "name": "star-empty",
+      "default": "☆",
+      "use": "An empty star in Rating; its weight is --jn-glyph-star-empty-weight."
+    },
+    {
+      "name": "sort",
+      "default": "↕︎",
+      "use": "A column that can be sorted."
+    },
+    {
+      "name": "sort-up",
+      "default": "↑",
+      "use": "Sorted ascending."
+    },
+    {
+      "name": "sort-down",
+      "default": "↓",
+      "use": "Sorted descending."
+    },
+    {
+      "name": "chevron",
+      "default": "",
+      "use": "Opens a Disclosure, Accordion or TreeView item. Empty draws it with two borders; with a character that points right, also set --jn-glyph-chevron-line: 0, --jn-glyph-chevron-turn: 0deg and --jn-glyph-chevron-mirror: -1 (mirrors it right to left)."
+    }
+  ],
+  "glyphSettings": [
+    {
+      "name": "font",
+      "use": "The font family of all glyphs; the text's own by default."
+    },
+    {
+      "name": "weight",
+      "use": "Their font weight; the text's own by default."
+    },
+    {
+      "name": "star-empty-weight",
+      "use": "See above."
+    },
+    {
+      "name": "separator-weight",
+      "use": "The weight of the breadcrumb slash; the glyphs' weight by default."
+    },
+    {
+      "name": "sort-size",
+      "use": "The room for the sort arrows in a Table header, 1ch by default."
+    },
+    {
+      "name": "chevron-line",
+      "use": "See above."
+    },
+    {
+      "name": "chevron-turn",
+      "use": "See above."
+    },
+    {
+      "name": "chevron-mirror",
+      "use": "See above."
     }
   ]
 }

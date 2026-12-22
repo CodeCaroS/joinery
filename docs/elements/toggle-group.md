@@ -28,6 +28,16 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 <div class="jn-toggle-group" role="toolbar" aria-label="Text style"><button type="button" class="jn-toggle-group__item" data-value="bold" aria-pressed="true" tabindex="0">Bold</button><button type="button" class="jn-toggle-group__item" data-value="italic" aria-pressed="false" tabindex="-1">Italic</button><button type="button" class="jn-toggle-group__item" data-value="underline" aria-pressed="false" tabindex="-1">Underline</button><div class="jn-separator jn-separator--vertical" role="separator" aria-orientation="vertical"></div><button type="button" class="jn-toggle-group__item" data-value="code" aria-pressed="false" tabindex="-1">Code</button></div>
 ```
 
+### With icons
+
+```json
+{"props":{"label":"Show","value":["starred"],"items":[{"value":"starred","label":"Starred","iconStart":"star"},{"value":"hidden","label":"Hidden","iconStart":"eye-closed"}]}}
+```
+
+```html
+<div class="jn-toggle-group" role="toolbar" aria-label="Show"><button type="button" class="jn-toggle-group__item" data-value="starred" aria-pressed="true" tabindex="0"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true"><svg class="jn-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M6.67589 7.62805L6.03954 7.77203C3.57986 8.32856 2.35002 8.60682 2.05742 9.54773C1.76482 10.4886 2.60325 11.4691 4.2801 13.4299L4.71392 13.9372C5.19043 14.4944 5.42868 14.773 5.53586 15.1177C5.64305 15.4624 5.60703 15.8341 5.53498 16.5776L5.4694 17.2544C5.21588 19.8706 5.08912 21.1787 5.85515 21.7602C6.62118 22.3417 7.77268 21.8115 10.0757 20.7512L10.6715 20.4768C11.3259 20.1755 11.6531 20.0248 12 20.0248C12.3469 20.0248 12.6741 20.1755 13.3285 20.4768L13.9243 20.7512C16.2273 21.8115 17.3788 22.3417 18.1449 21.7602C18.9109 21.1787 18.7841 19.8706 18.5306 17.2544L18.465 16.5776C18.393 15.8341 18.357 15.4624 18.4641 15.1177C18.5713 14.773 18.8096 14.4944 19.2861 13.9372L19.7199 13.4299C21.3968 11.4691 22.2352 10.4886 21.9426 9.54773C21.65 8.60682 20.4201 8.32856 17.9605 7.77203L17.3241 7.62805C16.6251 7.4699 16.2757 7.39083 15.9951 7.17781C15.7144 6.96479 15.5345 6.64193 15.1745 5.99623L14.8468 5.40837C13.5802 3.13612 12.9469 2 12 2C11.0531 2 10.4198 3.13613 9.15316 5.40838L8.82547 5.99623C8.46553 6.64194 8.28555 6.96479 8.00494 7.17781C7.72433 7.39083 7.37485 7.4699 6.67589 7.62805Z"></path></svg></span>Starred</button><button type="button" class="jn-toggle-group__item" data-value="hidden" aria-pressed="false" tabindex="-1"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true"><svg class="jn-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M2 7C2 7 2.94141 9.19661 5 11.1288C6.61629 12.6459 8.92126 14 12 14M22 7C22 7 21.0586 9.19661 19 11.1288C18.0872 11.9856 16.9547 12.7904 15.5872 13.3287C14.5334 13.7435 13.34 14 12 14M12 14V16.5M5 11.1288L3.5 12.6288M15.5872 13.3287L17 15.5M19 11.1288L20.5 12.6288M8.41281 13.3287L7 15.5"></path></svg></span>Hidden</button></div>
+```
+
 ## Import
 
 | Framework | Import |
@@ -36,16 +46,16 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 | Vue | `import { ToggleGroup } from "@codecaros/joinery-vue"` |
 | Svelte | `import { ToggleGroup } from "@codecaros/joinery-svelte"` |
 | Jinja (Python) | `{% from "joinery/toggle-group.jinja" import ToggleGroup %}`, behavior from `behaviors/auto.js` |
-| CSS | `@codecaros/joinery-core/css/components/toggle-group.css`, `@codecaros/joinery-core/css/components/separator.css` (or all of `@codecaros/joinery-core/joinery.css`) |
+| CSS | `@codecaros/joinery-core/css/icons.css`, `@codecaros/joinery-core/css/components/toggle-group.css`, `@codecaros/joinery-core/css/components/separator.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
-Source files: [react](../../packages/react/src/ToggleGroup.jsx), [vue](../../packages/vue/src/ToggleGroup.vue), [svelte](../../packages/svelte/src/ToggleGroup.svelte), [components/toggle-group.css](../../packages/core/css/components/toggle-group.css), [components/separator.css](../../packages/core/css/components/separator.css).
+Source files: [react](../../packages/react/src/ToggleGroup.jsx), [vue](../../packages/vue/src/ToggleGroup.vue), [svelte](../../packages/svelte/src/ToggleGroup.svelte), [icons.css](../../packages/core/css/icons.css), [components/toggle-group.css](../../packages/core/css/components/toggle-group.css), [components/separator.css](../../packages/core/css/components/separator.css).
 
 ## Props
 
 | Name | Type | Default | Description |
 |---|---|---|---|
 | label | `string` |  | Names the toolbar for screen readers, e.g. "Text style". |
-| items | `({ value, label } | { separator: true })[]` |  | The buttons in order; { separator: true } splits them into groups. |
+| items | `({ value, label, iconStart?, iconEnd? } | { separator: true })[]` |  | The buttons in order; { separator: true } splits them into groups. iconStart and iconEnd are icons before and after the label: a name, or your own element. |
 | value | `string[]` | `[]` | The pressed buttons. React: value + onChange, Vue: v-model, Svelte: bind:value. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-toggle-group`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
@@ -164,6 +174,13 @@ Feature: ToggleGroup
     When I focus the button "Bold"
     And I press ArrowLeft
     Then the button "Italic" is focused
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the ToggleGroup with:
+      """
+      {"props": {"label": "Show", "value": ["starred"], "items": [{"value": "starred", "label": "Starred", "iconStart": "star"}, {"value": "hidden", "label": "Hidden", "iconStart": "eye-closed"}]}}
+      """
+    Then the button "Hidden" shows an icon before its label
 ```
 
 ## Relations
@@ -176,7 +193,7 @@ Feature: ToggleGroup
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-press`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-line`
-- uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-3`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`, `--jn-space-3`
 - uses foundation [Typography](typography.md) via `--jn-text-s`
 
 ## Anatomy
@@ -186,11 +203,16 @@ Feature: ToggleGroup
 | `.jn-toggle-group` | role=toolbar with an aria-label naming it. One Tab stop: only one button has tabindex=0 (roving tabindex). |
 | `.jn-toggle-group__item` | A <button> with aria-pressed; the label stays the same whether it is on or off. |
 | `.jn-separator` | Between groups of buttons: an upright Separator with role=separator. |
+| `.jn-icon-slot` | <span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end). |
 
 ## Tokens
 
 | Token | Value |
 |---|---|
+| `--jn-icon-stroke` | `1.5px` |
+| `--jn-icon-size` | `1.25em` |
+| `--jn-icon-stroke-bold` | `2px` |
+| `--jn-space-2` | `8px` |
 | `--jn-space-1` | `4px` |
 | `--jn-size-target` | `44px` |
 | `--jn-space-3` | `16px` |

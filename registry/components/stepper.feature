@@ -31,3 +31,10 @@ Feature: Stepper
   Scenario: Tab reaches the link back, and only that
     When I press Tab
     Then the link "Account (done)" is focused
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the Stepper with:
+      """
+      {"props": {"current": 1, "steps": [{"label": "Account", "href": "#account", "iconEnd": "edit"}, {"label": "Payment"}, {"label": "Address"}, {"label": "Review"}]}}
+      """
+    Then the link "Account (done)" shows an icon after its label

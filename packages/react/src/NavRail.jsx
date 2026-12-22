@@ -1,5 +1,6 @@
 import { safeHref } from "@codecaros/joinery-core/behaviors/url.js";
 import { cx } from "./cx.js";
+import { IconText, drawIcon } from "./IconText.jsx";
 
 /**
  * Navigation rail. items: [{ href, label, icon?, current? }]. Three to seven top-level destinations.
@@ -12,8 +13,8 @@ export function NavRail({ label, items, className, ...rest }) {
         {items.map(item => (
           <li key={item.href}>
             <a className="jn-rail__item" href={safeHref(item.href)} aria-current={item.current ? "page" : undefined}>
-              {item.icon && <span className="jn-rail__icon" aria-hidden="true">{item.icon}</span>}
-              <span className="jn-rail__label">{item.label}</span>
+              {item.icon && <span className="jn-rail__icon" aria-hidden="true">{drawIcon(item.icon)}</span>}
+              <span className="jn-rail__label"><IconText icons={item}>{item.label}</IconText></span>
             </a>
           </li>
         ))}

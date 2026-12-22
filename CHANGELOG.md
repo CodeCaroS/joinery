@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.52.0
+
+Icons before and after the label on buttons and navigation items, and icons an app can swap for its own set (closes #220, #221).
+
+Breaking, and how to move:
+
+- NavRail and BottomBar: an svg you pass as `icon` is no longer forced into strokes, so filled sets such as Font Awesome look right. A stroke icon without stroke attributes of its own needs `class="jn-icon"`.
+- NavRail and BottomBar: an `icon` that is the name of a joinery icon ("home") now draws that icon; any other text is still shown as it is.
+- The marks in Dialog, Drawer, BottomSheet, TextField, NumberField, Stepper, StatusMessage and ActiveFilters are drawn by CSS (`<span class="jn-glyph jn-glyph--close">`) and are no longer text in the HTML. Your own markup or tests that look for "✕" need the new span. If you import single CSS files instead of joinery.css, add `icons.css`.
+
+- `iconStart` and `iconEnd` on Button, CopyButton, HoldButton, ConfirmDialog (its confirming button), LoadMore, ChatComposer, Popover and Menu (their buttons), Disclosure, ListRow and Pagination, and on the items of AppBar, NavRail, BottomBar, Drawer, Tabs, Menu, CommandMenu, Breadcrumbs, SegmentedControl, ToggleGroup, FilterChips, TreeView, Stepper and Accordion. Each takes the name of an icon or your own element, and is decoration: the label stays the name.
+- `setIcons({ close: faXmark })` replaces named icons everywhere at once: Font Awesome's icon objects, an icon font's classes, or your own paths. In Python `joinery.setup(env, icons={...})`.
+- The marks components draw are characters in `--jn-glyph-*` properties; `css/icon-sets/font-awesome.css` sets them all for Font Awesome 6 and 7 and is the template for other icon fonts. See THEMES.md.
+- Icons in secondary and danger buttons and in disclosure summaries have the 2px stroke that goes with their bold text.
+- Stepper: the underline of a finished step's link no longer runs under its check mark.
+
 ## 0.51.0
 
 A critical audit of all 17 foundations: what they say now matches what ships, and what they ask for now holds everywhere (closes #223).

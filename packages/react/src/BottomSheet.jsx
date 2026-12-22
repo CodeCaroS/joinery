@@ -26,7 +26,7 @@ export function BottomSheet({ id, title, open = false, closeLabel = "Close", onC
         <span className="jn-sheet__grabber" aria-hidden="true"></span>
         <h2 className="jn-dialog__title" id={`${id}-title`}>{title}</h2>
         <button type="button" className="jn-sheet__close" aria-label={closeLabel} onClick={() => ref.current?.close()}>
-          <span aria-hidden="true">✕</span>
+          <span className="jn-glyph jn-glyph--close" aria-hidden="true"></span>
         </button>
       </div>
       <div className="jn-dialog__body">{children}</div>

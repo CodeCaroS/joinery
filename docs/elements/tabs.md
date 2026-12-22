@@ -38,6 +38,16 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 <div class="jn-tabs" data-activation="manual"><div class="jn-tabs__list" role="tablist" aria-label="Example code"><button type="button" role="tab" class="jn-tabs__tab" id="code-tab-react" data-value="react" aria-selected="false" aria-controls="code-panel-react" tabindex="-1">React</button><button type="button" role="tab" class="jn-tabs__tab" id="code-tab-vue" data-value="vue" aria-selected="true" aria-controls="code-panel-vue" tabindex="0">Vue</button></div><div class="jn-tabs__panel" role="tabpanel" id="code-panel-react" aria-labelledby="code-tab-react" tabindex="0" hidden="">import { Tabs } from &quot;@codecaros/joinery-react&quot;</div><div class="jn-tabs__panel" role="tabpanel" id="code-panel-vue" aria-labelledby="code-tab-vue" tabindex="0">import { Tabs } from &quot;@codecaros/joinery-vue&quot;</div></div>
 ```
 
+### With icons
+
+```json
+{"props":{"id":"account-icons","label":"Account","tabs":[{"value":"profile","label":"Profile","content":"Name, picture and the e-mail address others see.","iconStart":"user"},{"value":"security","label":"Security","content":"Password and two-step sign-in.","iconStart":"eye-closed"},{"value":"billing","label":"Billing","content":"Plan, invoices and payment method.","iconStart":"calendar"}]}}
+```
+
+```html
+<div class="jn-tabs"><div class="jn-tabs__list" role="tablist" aria-label="Account"><button type="button" role="tab" class="jn-tabs__tab" id="account-icons-tab-profile" data-value="profile" aria-selected="true" aria-controls="account-icons-panel-profile" tabindex="0"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true"><svg class="jn-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M8 6a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z"></path><path d="M20 17.5C20 19.9853 20 22 12 22C4 22 4 19.9853 4 17.5C4 15.0147 7.58172 13 12 13C16.4183 13 20 15.0147 20 17.5Z"></path></svg></span>Profile</button><button type="button" role="tab" class="jn-tabs__tab" id="account-icons-tab-security" data-value="security" aria-selected="false" aria-controls="account-icons-panel-security" tabindex="-1"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true"><svg class="jn-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M2 7C2 7 2.94141 9.19661 5 11.1288C6.61629 12.6459 8.92126 14 12 14M22 7C22 7 21.0586 9.19661 19 11.1288C18.0872 11.9856 16.9547 12.7904 15.5872 13.3287C14.5334 13.7435 13.34 14 12 14M12 14V16.5M5 11.1288L3.5 12.6288M15.5872 13.3287L17 15.5M19 11.1288L20.5 12.6288M8.41281 13.3287L7 15.5"></path></svg></span>Security</button><button type="button" role="tab" class="jn-tabs__tab" id="account-icons-tab-billing" data-value="billing" aria-selected="false" aria-controls="account-icons-panel-billing" tabindex="-1"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true"><svg class="jn-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M10 21.75H14C17.7712 21.75 19.6569 21.75 20.8284 20.5784C22 19.4069 22 17.5212 22 13.75V11.75C22 7.97876 22 6.09315 20.8284 4.92157C19.6569 3.75 17.7712 3.75 14 3.75H10C6.22876 3.75 4.34315 3.75 3.17157 4.92157C2 6.09315 2 7.97876 2 11.75V13.75C2 17.5212 2 19.4069 3.17157 20.5784C4.34315 21.75 6.22876 21.75 10 21.75Z"></path><path d="M2.03516 8.75H21.965"></path><path d="M17 12.75H17.0001"></path><path d="M12 12.75H12.0001"></path><path d="M7 12.75H7.0001"></path><path d="M17 16.7734H17.0001"></path><path d="M12 16.7734H12.0001"></path><path d="M7 16.7734H7.0001"></path><path d="M7 3.78496V2.25"></path><path d="M17 3.78496V2.25"></path></svg></span>Billing</button></div><div class="jn-tabs__panel" role="tabpanel" id="account-icons-panel-profile" aria-labelledby="account-icons-tab-profile" tabindex="0">Name, picture and the e-mail address others see.</div><div class="jn-tabs__panel" role="tabpanel" id="account-icons-panel-security" aria-labelledby="account-icons-tab-security" tabindex="0" hidden="">Password and two-step sign-in.</div><div class="jn-tabs__panel" role="tabpanel" id="account-icons-panel-billing" aria-labelledby="account-icons-tab-billing" tabindex="0" hidden="">Plan, invoices and payment method.</div></div>
+```
+
 ## Import
 
 | Framework | Import |
@@ -46,9 +56,9 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 | Vue | `import { Tabs } from "@codecaros/joinery-vue"` |
 | Svelte | `import { Tabs } from "@codecaros/joinery-svelte"` |
 | Jinja (Python) | `{% from "joinery/tabs.jinja" import Tabs %}`, behavior from `behaviors/auto.js` |
-| CSS | `@codecaros/joinery-core/css/components/tabs.css` (or all of `@codecaros/joinery-core/joinery.css`) |
+| CSS | `@codecaros/joinery-core/css/icons.css`, `@codecaros/joinery-core/css/components/tabs.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
-Source files: [react](../../packages/react/src/Tabs.jsx), [vue](../../packages/vue/src/Tabs.vue), [svelte](../../packages/svelte/src/Tabs.svelte), [components/tabs.css](../../packages/core/css/components/tabs.css), [behavior](../../packages/core/behaviors/tabs.js).
+Source files: [react](../../packages/react/src/Tabs.jsx), [vue](../../packages/vue/src/Tabs.vue), [svelte](../../packages/svelte/src/Tabs.svelte), [icons.css](../../packages/core/css/icons.css), [components/tabs.css](../../packages/core/css/components/tabs.css), [behavior](../../packages/core/behaviors/tabs.js).
 
 ## Props
 
@@ -56,7 +66,7 @@ Source files: [react](../../packages/react/src/Tabs.jsx), [vue](../../packages/v
 |---|---|---|---|
 | id | `string` |  | Required. Prefixes the ids: id-tab-value and id-panel-value. |
 | label | `string` |  | Names the tab list for screen readers, e.g. "Account". |
-| tabs | `{ value, label, content }[]` |  | The tabs. content is the panel's text; panel renders richer content. Values become part of ids: keep them id-safe (letters, digits, dashes). |
+| tabs | `{ value, label, content, iconStart?, iconEnd? }[]` |  | The tabs. content is the panel's text; panel renders richer content. Values become part of ids: keep them id-safe (letters, digits, dashes). iconStart and iconEnd are icons before and after the label: a name, or your own element. |
 | value | `string` |  | The selected tab; the first one when left out or not among the tabs. React: value + onChange, Vue: v-model, Svelte: bind:value. |
 | activation | `"automatic" | "manual"` | `"automatic"` | automatic: the arrow keys select as they move. manual: they only move focus, Enter or Space selects; for panels that are slow to show. |
 | panel | `(tab) => content` |  | Optional, renders a panel from its tab. React: a function prop, Vue: the scoped slot panel ({ tab }), Svelte: a snippet, Jinja: a macro that takes the tab. |
@@ -191,6 +201,13 @@ Feature: Tabs
     When I focus the tab "Profile"
     And I press ArrowLeft
     Then the tab "Security" is focused
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the Tabs with:
+      """
+      {"props": {"id": "account-icons", "label": "Account", "tabs": [{"value": "profile", "label": "Profile", "content": "Name, picture and the e-mail address others see.", "iconStart": "user"}, {"value": "security", "label": "Security", "content": "Password and two-step sign-in.", "iconStart": "eye-closed"}, {"value": "billing", "label": "Billing", "content": "Plan, invoices and payment method.", "iconStart": "calendar"}]}}
+      """
+    Then the tab "Profile" shows an icon before its label
 ```
 
 ## Relations
@@ -203,7 +220,7 @@ Feature: Tabs
 - uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-soft`, `--jn-color-accent`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-line`
-- uses foundation [Space](space.md) via `--jn-space-3`, `--jn-space-1`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`, `--jn-space-3`
 
 ## Anatomy
 
@@ -213,13 +230,18 @@ Feature: Tabs
 | `.jn-tabs__list` | role=tablist with aria-label; the arrow keys move between its tabs. |
 | `.jn-tabs__tab` | <button role=tab> with aria-selected and aria-controls; only the selected one has tabindex=0. |
 | `.jn-tabs__panel` | role=tabpanel, labelled by its tab, tabindex=0 so Tab reaches it; hidden when not selected. |
+| `.jn-icon-slot` | <span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end). |
 
 ## Tokens
 
 | Token | Value |
 |---|---|
-| `--jn-space-3` | `16px` |
+| `--jn-icon-stroke` | `1.5px` |
+| `--jn-icon-size` | `1.25em` |
+| `--jn-icon-stroke-bold` | `2px` |
+| `--jn-space-2` | `8px` |
 | `--jn-space-1` | `4px` |
+| `--jn-space-3` | `16px` |
 | `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2c3650, pencil #e1e2e5 / #33363c |
 | `--jn-size-target` | `44px` |
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |

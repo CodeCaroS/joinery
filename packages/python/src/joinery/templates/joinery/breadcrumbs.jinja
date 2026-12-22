@@ -1,11 +1,12 @@
 {#- Breadcrumbs: home to the current page. items: [{href, label}]; the last is the current page, as text. -#}
+{%- from "joinery/icon.jinja" import icon_text -%}
 {%- macro Breadcrumbs(items, label="Breadcrumb", class_=none) -%}
 <nav{{ jn_attrs(kwargs, {"class": jn_cx("jn-crumbs", class_), "aria-label": label}) }}>
 <ol class="jn-crumbs__list">
 {%- for item in items -%}
 <li class="jn-crumbs__item">
-{%- if loop.last %}<span class="jn-crumbs__current" aria-current="page">{{ item.label }}</span>
-{%- else %}<a{{ jn_attrs({"class": "jn-crumbs__link", "href": jn_safe_href(item.href)}) }}>{{ item.label }}</a>{% endif -%}
+{%- if loop.last %}<span class="jn-crumbs__current" aria-current="page">{{ icon_text(item.label, item) }}</span>
+{%- else %}<a{{ jn_attrs({"class": "jn-crumbs__link", "href": jn_safe_href(item.href)}) }}>{{ icon_text(item.label, item) }}</a>{% endif -%}
 </li>
 {%- endfor -%}
 </ol>

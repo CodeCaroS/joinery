@@ -6,10 +6,38 @@ Foundation · id `icons`
 
 Stroke icons sized in em, with a stroke width matched to the text next to them. An icon names nothing on its own: the label stays.
 
+## Glyphs
+
+Characters that components draw, each in a custom property. Set them on `:root` or on any container.
+
+| Property | Default | Use |
+| --- | --- | --- |
+| `--jn-glyph-close` | ✕ | Closes a Dialog, Drawer or BottomSheet; removes an active filter. |
+| `--jn-glyph-clear` | × | Empties a search field; removes a chosen Combobox option. |
+| `--jn-glyph-check` | ✓ | A chosen chip or option, a finished step, a success message. |
+| `--jn-glyph-alert` | ! | An error message. |
+| `--jn-glyph-minus` | − | NumberField, one step down. |
+| `--jn-glyph-plus` | + | NumberField, one step up. |
+| `--jn-glyph-separator` | / | Between two levels of Breadcrumbs. |
+| `--jn-glyph-star` | ★ | A filled star in Rating. |
+| `--jn-glyph-star-empty` | ☆ | An empty star in Rating; its weight is --jn-glyph-star-empty-weight. |
+| `--jn-glyph-sort` | ↕︎ | A column that can be sorted. |
+| `--jn-glyph-sort-up` | ↑ | Sorted ascending. |
+| `--jn-glyph-sort-down` | ↓ | Sorted descending. |
+| `--jn-glyph-chevron` | (empty) | Opens a Disclosure, Accordion or TreeView item. Empty draws it with two borders; with a character that points right, also set --jn-glyph-chevron-line: 0, --jn-glyph-chevron-turn: 0deg and --jn-glyph-chevron-mirror: -1 (mirrors it right to left). |
+| `--jn-glyph-font` | | The font family of all glyphs; the text's own by default. |
+| `--jn-glyph-weight` | | Their font weight; the text's own by default. |
+| `--jn-glyph-star-empty-weight` | | See above. |
+| `--jn-glyph-separator-weight` | | The weight of the breadcrumb slash; the glyphs' weight by default. |
+| `--jn-glyph-sort-size` | | The room for the sort arrows in a Table header, 1ch by default. |
+| `--jn-glyph-chevron-line` | | See above. |
+| `--jn-glyph-chevron-turn` | | See above. |
+| `--jn-glyph-chevron-mirror` | | See above. |
+
 ## Rules
 
 - The stroke next to regular text is 1.5px (--jn-icon-stroke), which matches its weight. Heavier icons compete with the text. ([gitlab-icons-lighten](#source-gitlab-icons-lighten))
-- A heavier 2px stroke (--jn-icon-stroke-bold) marks the current item, and goes with bold text in <strong>, <th> and primary buttons. (*no source: own assessment*)
+- A heavier 2px stroke (--jn-icon-stroke-bold) marks the current item, and goes with bold text in <strong>, <th>, disclosure summaries and every button but the quiet one. (*no source: own assessment*)
 - One stroke width across the set, so no icon looks heavier than its neighbour. (*no source: own assessment*)
 - vector-effect: non-scaling-stroke on every shape inside the svg keeps the stroke in px whatever the viewBox and size. It is set on the shapes because the property is not inherited. ([mdn-vector-effect](#source-mdn-vector-effect))
 - Icons are sized in em (--jn-icon-size, 1.25em) so they grow with the text when it is zoomed or enlarged. ([wcag-resize-text](#source-wcag-resize-text))
@@ -18,6 +46,8 @@ Stroke icons sized in em, with a stroke width matched to the text next to them. 
 - In an icon-only button, jn-icon--optical moves a glyph that opens to one side (play, send, a forward arrow) an eighth of its size toward that side. joinery mirrors no glyph, so the move is the same right to left; an app that mirrors a glyph moves it the other way. (*no source: own assessment*)
 - Round shapes look smaller than square ones of the same size, so a circle is drawn a little larger: on a 24 grid a circle of 20 matches a square of 18. ([material-icon-keylines](#source-material-icon-keylines))
 - A round dot or badge placed beside a square part gets the same allowance instead of the same width. (*no source: own assessment*)
+- An icon can go before and after the label of the button of every component that has one main button (Button, CopyButton, HoldButton, Menu, Popover, ConfirmDialog, LoadMore, ChatComposer, Pagination) and of every navigation item, through iconStart and iconEnd. Before it stands for what the item is or does, after it for where it leads or that it opens something. One is enough in most cases, beside a short label. Icons are not mirrored right to left: an app that runs in both directions passes the opposite arrow there. (*no source: own assessment*)
+- The marks components draw themselves are characters in --jn-glyph-* properties. An app replaces them for the whole page or for one container, for example with an icon font (css/icon-sets/font-awesome.css). ErrorSummary's mark, ActivityIndicator's glyphs and the native checkbox and radio marks are drawings of the component and stay. (*no source: own assessment*)
 
 ## Relations
 
@@ -27,9 +57,11 @@ Stroke icons sized in em, with a stroke width matched to the text next to them. 
 
 | Token | Value |
 |---|---|
-| `--jn-icon-size` | `1.25em` |
 | `--jn-icon-stroke` | `1.5px` |
+| `--jn-icon-size` | `1.25em` |
 | `--jn-icon-stroke-bold` | `2px` |
+| `--jn-space-2` | `8px` |
+| `--jn-space-1` | `4px` |
 
 ## Sources
 

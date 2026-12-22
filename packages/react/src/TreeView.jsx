@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { treeAction, treeTabStop, initialExpanded } from "@codecaros/joinery-core/behaviors/tree.js";
 import { cx } from "./cx.js";
+import { IconText } from "./IconText.jsx";
 
 /**
  * TreeView (APG tree pattern): nested items that open and close, one of them selected, such as folders.
@@ -40,7 +41,7 @@ export function TreeView({ id, label, items, value, density = "default", onChang
         aria-selected={item.value === selected ? "true" : "false"} tabIndex={item.value === stop ? 0 : -1}
         onFocus={event => { if (own(event)) setFocused(item.value); }}
         onClick={event => { if (!row(event)) return; select(item.value); if (parent) toggle(item.value, !open); }}>
-        <span className="jn-tree__label" id={`${id}-${item.value}-label`}>{item.label}</span>
+        <span className="jn-tree__label" id={`${id}-${item.value}-label`}><IconText icons={item}>{item.label}</IconText></span>
         {parent && <ul className="jn-tree__group" role="group" hidden={!open}>{item.children.map(node)}</ul>}
       </li>
     );

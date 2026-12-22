@@ -21,7 +21,7 @@ export function Dialog({ id, title, open = false, closeLabel = "Close", onClose,
       {closeLabel ? (
         <div className="jn-dialog__bar">
           <h2 className="jn-dialog__title" id={`${id}-title`}>{title}</h2>
-          <button type="button" className="jn-dialog__close" aria-label={closeLabel} onClick={() => ref.current?.close()}><span aria-hidden="true">✕</span></button>
+          <button type="button" className="jn-dialog__close" aria-label={closeLabel} onClick={() => ref.current?.close()}><span className="jn-glyph jn-glyph--close" aria-hidden="true"></span></button>
         </div>
       ) : <h2 className="jn-dialog__title" id={`${id}-title`}>{title}</h2>}
       <div className="jn-dialog__body">{children}</div>

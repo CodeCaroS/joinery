@@ -9,6 +9,7 @@
   "whenToUse": "Above a filtered list, when filters come from several controls or from the URL and people need to see and undo them.",
   "whenNotToUse": "A single filter that is visible in its own control already.",
   "css": [
+    "icons.css",
     "components/button.css",
     "components/filter-chips.css",
     "components/active-filters.css"
@@ -122,7 +123,7 @@
           }
         ]
       },
-      "html": "<div class=\"jn-active-filters\" role=\"group\" aria-labelledby=\"active-label\"><span class=\"jn-chips__label\" id=\"active-label\">Active filters</span><ul class=\"jn-chips__list\"><li><span class=\"jn-chip jn-chip--input\"><span class=\"jn-chip__label\">CSS</span><button type=\"button\" class=\"jn-chip__remove\" aria-label=\"Remove CSS\" data-id=\"css\"><span aria-hidden=\"true\">✕</span></button></span></li><li><span class=\"jn-chip jn-chip--input\"><span class=\"jn-chip__label\">Not read</span><button type=\"button\" class=\"jn-chip__remove\" aria-label=\"Remove Not read\" data-id=\"unread\"><span aria-hidden=\"true\">✕</span></button></span></li></ul><button type=\"button\" class=\"jn-button jn-button--quiet jn-button--small jn-active-filters__clear\"><span class=\"jn-button__label\">Clear filters</span></button></div>"
+      "html": "<div class=\"jn-active-filters\" role=\"group\" aria-labelledby=\"active-label\"><span class=\"jn-chips__label\" id=\"active-label\">Active filters</span><ul class=\"jn-chips__list\"><li><span class=\"jn-chip jn-chip--input\"><span class=\"jn-chip__label\">CSS</span><button type=\"button\" class=\"jn-chip__remove\" aria-label=\"Remove CSS\" data-id=\"css\"><span class=\"jn-glyph jn-glyph--close\" aria-hidden=\"true\"></span></button></span></li><li><span class=\"jn-chip jn-chip--input\"><span class=\"jn-chip__label\">Not read</span><button type=\"button\" class=\"jn-chip__remove\" aria-label=\"Remove Not read\" data-id=\"unread\"><span class=\"jn-glyph jn-glyph--close\" aria-hidden=\"true\"></span></button></span></li></ul><button type=\"button\" class=\"jn-button jn-button--quiet jn-button--small jn-active-filters__clear\"><span class=\"jn-button__label\">Clear filters</span></button></div>"
     }
   ]
 }

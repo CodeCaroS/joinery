@@ -1,11 +1,12 @@
 {#- Accordion: a stack of native disclosures; several can be open at once. A name (unique on the page) makes it
     exclusive: opening one closes the others (the name attribute on details). items: [{summary, content, open?}]; panel,
     a macro that takes the item, renders richer content. -#}
+{%- from "joinery/icon.jinja" import icon_text -%}
 {%- macro Accordion(items, name=none, panel=none, class_=none) -%}
 <div{{ jn_attrs(kwargs, {"class": jn_cx("jn-accordion", class_)}) }}>
 {%- for item in items -%}
 <details{{ jn_attrs({"class": "jn-disclosure", "name": name, "open": item.open is defined and item.open}) }}>
-<summary class="jn-disclosure__summary">{{ item.summary }}</summary>
+<summary class="jn-disclosure__summary">{{ icon_text(item.summary, item) }}</summary>
 <div class="jn-disclosure__body">{% if panel %}{{ panel(item) }}{% else %}{{ item.content }}{% endif %}</div>
 </details>
 {%- endfor -%}

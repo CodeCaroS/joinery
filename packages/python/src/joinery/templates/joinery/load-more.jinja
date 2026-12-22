@@ -1,6 +1,6 @@
 {%- from "joinery/button.jinja" import Button -%}
 {#- Load more: the count so far and a button for the next batch. Leave total out when the server doesn't know it. -#}
-{%- macro LoadMore(shown=0, total=none, step=20, loading=false, done=false, texts=none, class_=none) -%}
+{%- macro LoadMore(shown=0, total=none, step=20, loading=false, done=false, texts=none, iconStart=none, iconEnd=none, class_=none) -%}
 {%- set t = {"status": "Showing {shown} of {total}", "statusOpen": "Showing {shown}", "more": "Show {step} more", "end": "All {total} shown"} -%}
 {%- if texts %}{% set t = dict(t, **texts) %}{% endif -%}
 {%- set known = total is number -%}
@@ -8,6 +8,6 @@
 {%- set values = {"shown": shown, "total": total, "step": step} -%}
 <div{{ jn_attrs(kwargs, {"class": jn_cx("jn-more", class_)}) }}>
 <p class="jn-more__status" role="status">{{ jn_fill(t.end if finished and known else (t.status if known else t.statusOpen), values) }}</p>
-{%- if not finished %}{% call Button(variant="secondary", loading=loading) %}{{ jn_fill(t.more, values) }}{% endcall %}{% endif -%}
+{%- if not finished %}{% call Button(variant="secondary", loading=loading, iconStart=iconStart, iconEnd=iconEnd) %}{{ jn_fill(t.more, values) }}{% endcall %}{% endif -%}
 </div>
 {%- endmacro %}

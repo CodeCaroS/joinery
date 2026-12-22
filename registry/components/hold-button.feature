@@ -99,3 +99,10 @@ Feature: HoldButton
     When I wait 600 ms
     And I click the button "Confirm: Delete all Press and hold to confirm, or press twice."
     Then "Confirmed: Delete all" is announced
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the HoldButton with:
+      """
+      {"props": {"duration": 300, "iconStart": "trash"}, "text": "Delete all"}
+      """
+    Then the button "Delete all Press and hold to confirm, or press twice." shows an icon before its label

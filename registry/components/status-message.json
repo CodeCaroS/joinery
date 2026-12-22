@@ -9,6 +9,7 @@
   "whenToUse": "Results of an action on this page (\"Saved 3 videos\"), and errors that need action, next to their cause.",
   "whenNotToUse": "A field's own error (TextField error), a confirmation the user may miss without harm away from the action (Toast), or progress (ProgressLine).",
   "css": [
+    "icons.css",
     "components/status-message.css"
   ],
   "anatomy": [
@@ -86,7 +87,7 @@
         "tone": "ok"
       },
       "text": "Saved 3 videos",
-      "html": "<p class=\"jn-message jn-message--ok\" role=\"status\"><span class=\"jn-message__icon\" aria-hidden=\"true\">✓</span><span class=\"jn-message__text\">Saved 3 videos</span></p>"
+      "html": "<p class=\"jn-message jn-message--ok\" role=\"status\"><span class=\"jn-message__icon jn-glyph jn-glyph--check\" aria-hidden=\"true\"></span><span class=\"jn-message__text\">Saved 3 videos</span></p>"
     },
     {
       "name": "Error",
@@ -95,7 +96,7 @@
         "tone": "error"
       },
       "text": "Could not reach the server. Try again in a minute.",
-      "html": "<p class=\"jn-message jn-message--error\" role=\"alert\"><span class=\"jn-message__icon\" aria-hidden=\"true\">!</span><span class=\"jn-message__text\">Could not reach the server. Try again in a minute.</span></p>"
+      "html": "<p class=\"jn-message jn-message--error\" role=\"alert\"><span class=\"jn-message__icon jn-glyph jn-glyph--alert\" aria-hidden=\"true\"></span><span class=\"jn-message__text\">Could not reach the server. Try again in a minute.</span></p>"
     },
     {
       "name": "Empty, waiting",

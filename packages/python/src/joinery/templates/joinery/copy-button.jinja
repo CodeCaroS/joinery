@@ -1,10 +1,11 @@
 {#- Copy button: puts value on the clipboard and says so beside the button; joinery.js does the copying
     and sends joinery:copy. texts overrides {label, copied, failed}; the caller's content is the label. -#}
-{%- macro CopyButton(value, texts=none, variant="secondary", size="medium", class_=none) -%}
+{%- from "joinery/icon.jinja" import icon_text -%}
+{%- macro CopyButton(value, texts=none, variant="secondary", size="medium", iconStart=none, iconEnd=none, class_=none) -%}
 {%- set t = {"label": "Copy", "copied": "Copied", "failed": "Could not copy. Select the text and press Ctrl+C."} -%}
 {%- if texts %}{% set t = dict(t, **texts) %}{% endif -%}
 <span{{ jn_attrs(kwargs, {"class": jn_cx("jn-copy", class_), "data-copied": texts.get("copied") if texts else none, "data-failed": texts.get("failed") if texts else none}) }}>
-<button type="button" class="{{ jn_cx('jn-button', 'jn-button--' ~ variant, 'jn-button--small' if size == 'small' else none, 'jn-copy__button') }}" data-value="{{ value }}"><span class="jn-button__label">{{ caller() if caller else t.label }}</span></button>
+<button type="button" class="{{ jn_cx('jn-button', 'jn-button--' ~ variant, 'jn-button--small' if size == 'small' else none, 'jn-copy__button') }}" data-value="{{ value }}"><span class="jn-button__label">{{ icon_text(caller() if caller else t.label, {"iconStart": iconStart, "iconEnd": iconEnd}) }}</span></button>
 <span class="jn-copy__status" role="status"></span>
 </span>
 {%- endmacro %}

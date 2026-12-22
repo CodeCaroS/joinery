@@ -90,6 +90,8 @@ for (const el of elements) {
     }
   }
 
+  if (el.glyphs) L.push("## Glyphs", "", "Characters that components draw, each in a custom property. Set them on `:root` or on any container.", "", "| Property | Default | Use |", "| --- | --- | --- |",
+    ...el.glyphs.map(g => `| \`--jn-glyph-${g.name}\` | ${g.default || "(empty)"} | ${g.use} |`), ...el.glyphSettings.map(g => `| \`--jn-glyph-${g.name}\` | | ${g.use} |`), "");
   if (el.rules?.length) L.push("## Rules", "", ...el.rules.map(r => `- ${r.text} (${src(r.sources)})`), "");
 
   const featurePath = `registry/components/${el.id}.feature`;

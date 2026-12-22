@@ -34,3 +34,10 @@ Feature: ListRow
       { "props": { "stateLabel": "Waiting", "title": "Recipe video" } }
       """
     Then there is no progressbar named "Recipe video: progress"
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the ListRow with:
+      """
+      {"props": {"state": "running", "stateLabel": "Running", "title": "Interview, part 2", "href": "/r/42", "source": "tiktok.com/@codecaros", "progress": 40, "iconStart": "play"}}
+      """
+    Then the link "Interview, part 2" shows an icon before its label

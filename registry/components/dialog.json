@@ -9,6 +9,7 @@
   "whenToUse": "When the user must read or decide something before going on.",
   "whenNotToUse": "Confirming a rare destructive action (use Hold button), or showing a message that needs no answer (show it inline).",
   "css": [
+    "icons.css",
     "components/dialog.css"
   ],
   "anatomy": [
@@ -137,7 +138,7 @@
         "title": "Remove 3 items?"
       },
       "text": "They are removed from the queue.",
-      "html": "<dialog id=\"confirm\" class=\"jn-dialog\" aria-labelledby=\"confirm-title\"><div class=\"jn-dialog__bar\"><h2 class=\"jn-dialog__title\" id=\"confirm-title\">Remove 3 items?</h2><button type=\"button\" class=\"jn-dialog__close\" aria-label=\"Close\"><span aria-hidden=\"true\">✕</span></button></div><div class=\"jn-dialog__body\">They are removed from the queue.</div></dialog>"
+      "html": "<dialog id=\"confirm\" class=\"jn-dialog\" aria-labelledby=\"confirm-title\"><div class=\"jn-dialog__bar\"><h2 class=\"jn-dialog__title\" id=\"confirm-title\">Remove 3 items?</h2><button type=\"button\" class=\"jn-dialog__close\" aria-label=\"Close\"><span class=\"jn-glyph jn-glyph--close\" aria-hidden=\"true\"></span></button></div><div class=\"jn-dialog__body\">They are removed from the queue.</div></dialog>"
     }
   ]
 }

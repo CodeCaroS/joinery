@@ -5,6 +5,7 @@
 // One choice out of several is a SegmentedControl (or radio buttons in a form), not this.
 import { computed, ref } from "vue";
 import { toggleItemFromKey, toggleValue, tabStop } from "@codecaros/joinery-core/behaviors/toggle-group.js";
+import { IconText } from "./icon-text.js";
 const props = defineProps({
   label: { type: String, required: true },
   items: { type: Array, required: true },
@@ -32,7 +33,7 @@ const onKeydown = event => {
       <div v-if="item.separator" class="jn-separator jn-separator--vertical" role="separator" aria-orientation="vertical"></div>
       <button v-else type="button" class="jn-toggle-group__item" :data-value="item.value"
         :aria-pressed="pressed.includes(item.value) ? 'true' : 'false'" :tabindex="item.value === stop ? 0 : -1"
-        @focus="focused = item.value" @click="toggle(item.value)">{{ item.label }}</button>
+        @focus="focused = item.value" @click="toggle(item.value)"><IconText :icons="item">{{ item.label }}</IconText></button>
     </template>
   </div>
 </template>

@@ -29,3 +29,11 @@ Feature: Breadcrumbs
     When I focus the link "Home"
     And I press Tab
     Then the link "Components" is focused
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the Breadcrumbs with:
+      """
+      {"props": {"items": [{"href": "/", "label": "Home", "iconStart": "home"}, {"href": "/components", "label": "Components"}, {"label": "Breadcrumbs"}]}}
+      """
+    And the window is 900 px wide
+    Then the link "Home" shows an icon before its label

@@ -27,3 +27,9 @@ Read from start to end with Guidepup's virtual screen reader, in React, Vue, Sve
 1. document
 1. button, Retry
 1. end of document
+
+## With icons
+
+1. document
+1. button, New project
+1. end of document

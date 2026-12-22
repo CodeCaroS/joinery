@@ -46,3 +46,10 @@ Feature: Popover
       { "props": { "id": "filters", "label": "Filters", "open": true }, "text": "Show only finished videos." }
       """
     Then the popover is open
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the Popover with:
+      """
+      {"props": {"id": "filters-icon", "label": "Filters", "iconEnd": "chevron-down"}, "text": "Show only finished videos."}
+      """
+    Then the button "Filters" shows an icon after its label

@@ -36,3 +36,10 @@ Feature: LoadMore
     Then "more" is reported 1 time
     When the app shows the last batch
     Then the status "All 134 shown" is focused
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the LoadMore with:
+      """
+      {"props": {"shown": 20, "total": 134, "iconEnd": "chevron-down"}}
+      """
+    Then the button "Show 20 more" shows an icon after its label

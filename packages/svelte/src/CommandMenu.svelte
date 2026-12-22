@@ -7,6 +7,7 @@
   import { filterCommands, moveActive } from "@codecaros/joinery-core/behaviors/commands.js";
   import { isComposing } from "@codecaros/joinery-core/behaviors/keys.js";
   import { formatShortcut, ariaKeyShortcuts, isApple } from "@codecaros/joinery-core/behaviors/shortcut.js";
+  import IconText from "./IconText.svelte";
   let { id, open = false, commands = [], recent = [], label = "Commands", placeholder = "Type a command",
         emptyText = "No command found", runLabel = "Run", apple, onrun, onclose, class: className, ...rest } = $props();
   let el = $state();
@@ -40,7 +41,7 @@
       <li class="jn-command__option" id="{id}-{command.id}" role="option" aria-selected={command === current ? "true" : "false"} data-id={command.id} data-keywords={command.keywords?.join(",")}
         aria-keyshortcuts={command.shortcut ? ariaKeyShortcuts(command.shortcut, { apple: mac }) : undefined}
         onpointermove={() => (active = shown.indexOf(command))} onclick={() => run(command)}>
-        <span class="jn-command__label">{command.label}</span>
+        <span class="jn-command__label"><IconText icons={command}>{command.label}</IconText></span>
         {#if command.shortcut}<kbd class="jn-kbd" aria-hidden="true">{formatShortcut(command.shortcut, { apple: mac })}</kbd>{/if}
       </li>
     {/each}

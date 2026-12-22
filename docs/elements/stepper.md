@@ -25,7 +25,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<div class="jn-stepper"><p class="jn-stepper__count">Step 2 of 4: Payment</p><ol class="jn-stepper__list" aria-label="Steps"><li class="jn-stepper__step jn-stepper__step--done"><a class="jn-stepper__link" href="#account"><span class="jn-stepper__mark" aria-hidden="true">✓</span><span class="jn-stepper__label">Account<span class="jn-sr"> (done)</span></span></a></li><li class="jn-stepper__step jn-stepper__step--current" aria-current="step"><span class="jn-stepper__mark" aria-hidden="true">2</span><span class="jn-stepper__label">Payment</span></li><li class="jn-stepper__step jn-stepper__step--upcoming"><span class="jn-stepper__mark" aria-hidden="true">3</span><span class="jn-stepper__label">Address</span></li><li class="jn-stepper__step jn-stepper__step--upcoming"><span class="jn-stepper__mark" aria-hidden="true">4</span><span class="jn-stepper__label">Review</span></li></ol></div>
+<div class="jn-stepper"><p class="jn-stepper__count">Step 2 of 4: Payment</p><ol class="jn-stepper__list" aria-label="Steps"><li class="jn-stepper__step jn-stepper__step--done"><a class="jn-stepper__link" href="#account"><span class="jn-stepper__mark jn-glyph jn-glyph--check" aria-hidden="true"></span><span class="jn-stepper__label">Account<span class="jn-sr"> (done)</span></span></a></li><li class="jn-stepper__step jn-stepper__step--current" aria-current="step"><span class="jn-stepper__mark" aria-hidden="true">2</span><span class="jn-stepper__label">Payment</span></li><li class="jn-stepper__step jn-stepper__step--upcoming"><span class="jn-stepper__mark" aria-hidden="true">3</span><span class="jn-stepper__label">Address</span></li><li class="jn-stepper__step jn-stepper__step--upcoming"><span class="jn-stepper__mark" aria-hidden="true">4</span><span class="jn-stepper__label">Review</span></li></ol></div>
 ```
 
 ### Last step
@@ -35,7 +35,17 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<div class="jn-stepper"><p class="jn-stepper__count">Step 3 of 3: Publish</p><ol class="jn-stepper__list" aria-label="Steps"><li class="jn-stepper__step jn-stepper__step--done"><span class="jn-stepper__mark" aria-hidden="true">✓</span><span class="jn-stepper__label">Upload<span class="jn-sr"> (done)</span></span></li><li class="jn-stepper__step jn-stepper__step--done"><span class="jn-stepper__mark" aria-hidden="true">✓</span><span class="jn-stepper__label">Check<span class="jn-sr"> (done)</span></span></li><li class="jn-stepper__step jn-stepper__step--current" aria-current="step"><span class="jn-stepper__mark" aria-hidden="true">3</span><span class="jn-stepper__label">Publish</span></li></ol></div>
+<div class="jn-stepper"><p class="jn-stepper__count">Step 3 of 3: Publish</p><ol class="jn-stepper__list" aria-label="Steps"><li class="jn-stepper__step jn-stepper__step--done"><span class="jn-stepper__mark jn-glyph jn-glyph--check" aria-hidden="true"></span><span class="jn-stepper__label">Upload<span class="jn-sr"> (done)</span></span></li><li class="jn-stepper__step jn-stepper__step--done"><span class="jn-stepper__mark jn-glyph jn-glyph--check" aria-hidden="true"></span><span class="jn-stepper__label">Check<span class="jn-sr"> (done)</span></span></li><li class="jn-stepper__step jn-stepper__step--current" aria-current="step"><span class="jn-stepper__mark" aria-hidden="true">3</span><span class="jn-stepper__label">Publish</span></li></ol></div>
+```
+
+### With icons
+
+```json
+{"props":{"current":1,"steps":[{"label":"Account","href":"#account","iconEnd":"edit"},{"label":"Payment"},{"label":"Address"},{"label":"Review"}]}}
+```
+
+```html
+<div class="jn-stepper"><p class="jn-stepper__count">Step 2 of 4: Payment</p><ol class="jn-stepper__list" aria-label="Steps"><li class="jn-stepper__step jn-stepper__step--done"><a class="jn-stepper__link" href="#account"><span class="jn-stepper__mark jn-glyph jn-glyph--check" aria-hidden="true"></span><span class="jn-stepper__label">Account<span class="jn-icon-slot jn-icon-slot--end" aria-hidden="true"><svg class="jn-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M14.3601 4.07866L15.2869 3.15178C16.8226 1.61607 19.3125 1.61607 20.8482 3.15178C22.3839 4.68748 22.3839 7.17735 20.8482 8.71306L19.9213 9.63993M14.3601 4.07866C14.3601 4.07866 14.4759 6.04828 16.2138 7.78618C17.9517 9.52407 19.9213 9.63993 19.9213 9.63993M19.9213 9.63993L11.4001 18.1612C10.8229 18.7383 10.5344 19.0269 10.2162 19.2751C9.84082 19.5679 9.43469 19.8189 9.00498 20.0237C8.6407 20.1973 8.25352 20.3263 7.47918 20.5844L4.19792 21.6782L3.39584 21.9456C3.01478 22.0726 2.59466 21.9734 2.31063 21.6894C2.0266 21.4053 1.92743 20.9852 2.05445 20.6042L2.32181 19.8021L3.41556 16.5208C3.67368 15.7465 3.80273 15.3593 3.97634 14.995C4.18114 14.5653 4.43213 14.1592 4.7249 13.7838C4.97308 13.4656 5.26166 13.1771 5.83882 12.5999L14.3601 4.07866M4.19792 21.6782L2.32181 19.8021"></path></svg></span><span class="jn-sr"> (done)</span></span></a></li><li class="jn-stepper__step jn-stepper__step--current" aria-current="step"><span class="jn-stepper__mark" aria-hidden="true">2</span><span class="jn-stepper__label">Payment</span></li><li class="jn-stepper__step jn-stepper__step--upcoming"><span class="jn-stepper__mark" aria-hidden="true">3</span><span class="jn-stepper__label">Address</span></li><li class="jn-stepper__step jn-stepper__step--upcoming"><span class="jn-stepper__mark" aria-hidden="true">4</span><span class="jn-stepper__label">Review</span></li></ol></div>
 ```
 
 ## Import
@@ -46,15 +56,15 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 | Vue | `import { Stepper } from "@codecaros/joinery-vue"` |
 | Svelte | `import { Stepper } from "@codecaros/joinery-svelte"` |
 | Jinja (Python) | `{% from "joinery/stepper.jinja" import Stepper %}`, behavior from `behaviors/auto.js` |
-| CSS | `@codecaros/joinery-core/css/components/stepper.css` (or all of `@codecaros/joinery-core/joinery.css`) |
+| CSS | `@codecaros/joinery-core/css/icons.css`, `@codecaros/joinery-core/css/components/stepper.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
-Source files: [react](../../packages/react/src/Stepper.jsx), [vue](../../packages/vue/src/Stepper.vue), [svelte](../../packages/svelte/src/Stepper.svelte), [components/stepper.css](../../packages/core/css/components/stepper.css).
+Source files: [react](../../packages/react/src/Stepper.jsx), [vue](../../packages/vue/src/Stepper.vue), [svelte](../../packages/svelte/src/Stepper.svelte), [icons.css](../../packages/core/css/icons.css), [components/stepper.css](../../packages/core/css/components/stepper.css).
 
 ## Props
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| steps | `{ label: string, href?: string }[]` |  | The steps in order. href makes a done step a link back. |
+| steps | `{ label, href?, iconStart?, iconEnd? }[]` |  | The steps in order. href makes a done step a link back. iconStart and iconEnd are icons before and after the label: a name, or your own element. |
 | current | `number` | `0` | 0-based index of the current step. |
 | label | `string` | `"Steps"` | Name of the list. |
 | countText | `string` | `"Step {n} of {total}"` | The count line; {n} and {total} are filled in, the current step's name follows. |
@@ -139,6 +149,13 @@ Feature: Stepper
   Scenario: Tab reaches the link back, and only that
     When I press Tab
     Then the link "Account (done)" is focused
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the Stepper with:
+      """
+      {"props": {"current": 1, "steps": [{"label": "Account", "href": "#account", "iconEnd": "edit"}, {"label": "Payment"}, {"label": "Address"}, {"label": "Review"}]}}
+      """
+    Then the link "Account (done)" shows an icon after its label
 ```
 
 ## Relations
@@ -152,7 +169,7 @@ Feature: Stepper
 - uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-paper`
 - uses foundation [Radius](radius.md) via `--jn-radius-round`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target-min`, `--jn-size-mark`, `--jn-size-target`
-- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-4`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`, `--jn-space-4`
 - uses foundation [Typography](typography.md) via `--jn-text-s`, `--jn-weight-bold`
 
 ## Anatomy
@@ -167,12 +184,17 @@ Feature: Stepper
 | `.jn-stepper__label` | The step's name; in compact windows only the current one stays visible. |
 | `.jn-stepper__link` | Link back to a done step, mark and name together, so the mark stays a target in compact windows. |
 | `.jn-sr` | " (done)" after the name of a done step. |
+| `.jn-icon-slot` | <span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end). |
 
 ## Tokens
 
 | Token | Value |
 |---|---|
+| `--jn-icon-stroke` | `1.5px` |
+| `--jn-icon-size` | `1.25em` |
+| `--jn-icon-stroke-bold` | `2px` |
 | `--jn-space-2` | `8px` |
+| `--jn-space-1` | `4px` |
 | `--jn-text-s` | `0.875rem` |
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
 | `--jn-space-4` | `24px` |

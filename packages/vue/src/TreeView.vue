@@ -5,6 +5,7 @@
 // opening and closing. One Tab stop; the arrow keys move, open and close; a click selects and toggles.
 import { computed, getCurrentInstance, h, ref } from "vue";
 import { treeAction, treeTabStop, initialExpanded } from "@codecaros/joinery-core/behaviors/tree.js";
+import { IconText } from "./icon-text.js";
 const props = defineProps({
   id: { type: String, required: true }, label: { type: String, required: true }, items: { type: Array, required: true },
   modelValue: { type: String, default: undefined }, density: { type: String, default: "default" },
@@ -45,7 +46,7 @@ const Node = ({ item }) => {
     onFocus: event => { if (mine(event)) focused.value = item.value; },
     onClick: event => { if (!row(event)) return; select(item.value); if (parent) toggle(item.value, !open); },
   }, [
-    h("span", { class: "jn-tree__label", id: `${props.id}-${item.value}-label` }, item.label),
+    h("span", { class: "jn-tree__label", id: `${props.id}-${item.value}-label` }, [h(IconText, { icons: item }, () => item.label)]),
     parent ? h("ul", { class: "jn-tree__group", role: "group", hidden: !open }, item.children.map(child => h(Node, { item: child, key: child.value }))) : null,
   ]);
 };

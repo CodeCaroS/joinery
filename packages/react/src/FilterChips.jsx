@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { CHIP_TEXTS, fill, folded, toggleValue } from "@codecaros/joinery-core/behaviors/chips.js";
 import { cx } from "./cx.js";
+import { IconText } from "./IconText.jsx";
 
 /**
  * Filter chips: toggle buttons (aria-pressed) that narrow a list. options: [{ value, label, count? }];
@@ -21,7 +22,7 @@ export function FilterChips({ id, label, options, value = [], visible = Infinity
           <li key={o.value} hidden={hidden[i] || undefined}>
             <button type="button" className="jn-chip" aria-pressed={value.includes(o.value) ? "true" : "false"} data-value={o.value}
               onClick={() => { setKeep(o.value); onChange?.(toggleValue(options, value, o.value)); }}>
-              <span className="jn-chip__label">{o.label}</span>
+              <span className="jn-chip__label"><IconText icons={o}>{o.label}</IconText></span>
               {o.count !== undefined && <span className="jn-chip__count">{o.count}</span>}
             </button>
           </li>

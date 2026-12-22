@@ -10,6 +10,7 @@
   "whenToUse": "Free text where many people type the same few things: a city, a search term used before, a tag that already exists. The suggestions save typing; nothing forces a choice from the list.",
   "whenNotToUse": "A value that must come from a list (Combobox, or Select for a few options); addresses, names and e-mail, where the browser's own autocomplete attribute on a TextField fills them better; a search that shows results as a page (a TextField of type search).",
   "css": [
+    "icons.css",
     "components/text-field.css",
     "components/combobox.css",
     "components/autocomplete.css"

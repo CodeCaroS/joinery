@@ -1,6 +1,7 @@
 <script>
   // Segmented control. options: [{ value, label }]; bind:value holds the selected value; onchange(value).
   // label names the group for screen readers.
+  import IconText from "./IconText.svelte";
   let { label, options, value = $bindable(), onchange, class: className, ...rest } = $props();
 </script>
 
@@ -12,6 +13,6 @@
       data-value={option.value}
       aria-pressed={option.value === value ? "true" : "false"}
       onclick={() => { value = option.value; onchange?.(option.value); }}
-    >{option.label}</button>
+    ><IconText icons={option}>{option.label}</IconText></button>
   {/each}
 </div>

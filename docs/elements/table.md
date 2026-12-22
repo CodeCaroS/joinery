@@ -56,9 +56,9 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 | Vue | `import { Table } from "@codecaros/joinery-vue"` |
 | Svelte | `import { Table } from "@codecaros/joinery-svelte"` |
 | Jinja (Python) | `{% from "joinery/table.jinja" import Table %}`, behavior from `behaviors/auto.js` |
-| CSS | `@codecaros/joinery-core/css/components/table.css` (or all of `@codecaros/joinery-core/joinery.css`) |
+| CSS | `@codecaros/joinery-core/css/icons.css`, `@codecaros/joinery-core/css/components/table.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
-Source files: [react](../../packages/react/src/Table.jsx), [vue](../../packages/vue/src/Table.vue), [svelte](../../packages/svelte/src/Table.svelte), [components/table.css](../../packages/core/css/components/table.css), [behavior](../../packages/core/behaviors/table.js).
+Source files: [react](../../packages/react/src/Table.jsx), [vue](../../packages/vue/src/Table.vue), [svelte](../../packages/svelte/src/Table.svelte), [icons.css](../../packages/core/css/icons.css), [components/table.css](../../packages/core/css/components/table.css), [behavior](../../packages/core/behaviors/table.js).
 
 ## Props
 
@@ -195,7 +195,7 @@ Feature: Table
 - uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-soft`
 - uses foundation [Focus](focus.md) via `--jn-focus-width`, `--jn-focus-offset`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target-min`, `--jn-size-target`
-- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-1`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`, `--jn-space-3`
 - uses foundation [Typography](typography.md) via `--jn-weight-heavy`, `--jn-text-s`, `--jn-weight-bold`, `--jn-text-m`
 
 ## Anatomy
@@ -217,9 +217,13 @@ Feature: Table
 
 | Token | Value |
 |---|---|
+| `--jn-icon-stroke` | `1.5px` |
+| `--jn-icon-size` | `1.25em` |
+| `--jn-icon-stroke-bold` | `2px` |
+| `--jn-space-2` | `8px` |
+| `--jn-space-1` | `4px` |
 | `--jn-focus-width` | `3px` |
 | `--jn-focus-offset` | `2px` |
-| `--jn-space-2` | `8px` |
 | `--jn-weight-heavy` | `800` |
 | `--jn-space-3` | `16px` |
 | `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2c3650, pencil #e1e2e5 / #33363c |
@@ -228,7 +232,6 @@ Feature: Table
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, pencil #5d6169 / #a9adb5 |
 | `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, pencil #24262b / #ecedf0 |
 | `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #131b2e, pencil #f5f5f6 / #1c1d21 |
-| `--jn-space-1` | `4px` |
 | `--jn-size-target-min` | `24px` |
 | `--jn-size-target` | `44px` |
 | `--jn-text-m` | `1rem` |

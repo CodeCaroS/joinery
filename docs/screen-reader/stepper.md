@@ -44,3 +44,25 @@ Read from start to end with Guidepup's virtual screen reader, in React, Vue, Sve
 1. end of listitem, level 1, current step, position 3, set size 3
 1. end of list, Steps
 1. end of document
+
+## With icons
+
+1. document
+1. paragraph
+1. Step 2 of 4: Payment
+1. end of paragraph
+1. list, Steps
+1. listitem, level 1, position 1, set size 4
+1. link, Account (done)
+1. end of listitem, level 1, position 1, set size 4
+1. listitem, level 1, current step, position 2, set size 4
+1. Payment
+1. end of listitem, level 1, current step, position 2, set size 4
+1. listitem, level 1, position 3, set size 4
+1. Address
+1. end of listitem, level 1, position 3, set size 4
+1. listitem, level 1, position 4, set size 4
+1. Review
+1. end of listitem, level 1, position 4, set size 4
+1. end of list, Steps
+1. end of document

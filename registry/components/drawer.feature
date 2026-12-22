@@ -48,3 +48,10 @@ Feature: Drawer
       { "props": { "id": "menu", "title": "Menu", "open": true, "items": [{ "href": "/queue", "label": "Queue" }] } }
       """
     Then the dialog is open
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the Drawer with:
+      """
+      {"props": {"id": "menu-icon", "title": "Menu", "open": true, "items": [{"href": "/queue", "label": "Queue", "iconStart": "home"}, {"href": "/settings", "label": "Settings"}]}}
+      """
+    Then the link "Queue" shows an icon before its label

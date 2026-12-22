@@ -9,6 +9,7 @@
   "whenToUse": "Secondary content most people don't need first: settings, explanations, raw output.",
   "whenNotToUse": "Content everyone needs; hiding it only adds a click.",
   "css": [
+    "icons.css",
     "components/disclosure.css"
   ],
   "anatomy": [
@@ -23,6 +24,10 @@
     {
       "part": "jn-disclosure__body",
       "role": "The content."
+    },
+    {
+      "part": "jn-icon-slot",
+      "role": "<span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end)."
     }
   ],
   "attributes": "jn-disclosure",
@@ -42,6 +47,16 @@
       "name": "name",
       "type": "string",
       "description": "Same name on several = exclusive accordion."
+    },
+    {
+      "name": "iconStart",
+      "type": "icon",
+      "description": "An icon before the label: the name of an icon (see Icon), or your own element (React element, Vue component or slot, Svelte snippet, Jinja Markup). Decoration: the label stays the name."
+    },
+    {
+      "name": "iconEnd",
+      "type": "icon",
+      "description": "The same after the label."
     }
   ],
   "events": [
@@ -105,6 +120,17 @@
       },
       "text": "Speech and on-screen text.",
       "html": "<details class=\"jn-disclosure\" open><summary class=\"jn-disclosure__summary\">What is read</summary><div class=\"jn-disclosure__body\">Speech and on-screen text.</div></details>"
+    },
+    {
+      "name": "With icons",
+      "shows": "A summary with an icon between the chevron and its text.",
+      "props": {
+        "summary": "What is read",
+        "open": true,
+        "iconStart": "info"
+      },
+      "text": "Speech and on-screen text.",
+      "html": "<details class=\"jn-disclosure\" open=\"\"><summary class=\"jn-disclosure__summary\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0Z\"></path><path d=\"M12 17V11\"></path><path d=\"M12 8H12.0001\"></path></svg></span>What is read</summary><div class=\"jn-disclosure__body\">Speech and on-screen text.</div></details>"
     }
   ]
 }

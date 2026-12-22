@@ -3,6 +3,7 @@
   // items: [{ href, label, current? }]. open drives showModal()/close(); onclose fires on the close button,
   // Escape and a click beside it. children go below the list (account, settings).
   import { safeHref } from "@codecaros/joinery-core/behaviors/url.js";
+  import IconText from "./IconText.svelte";
   let { id, title, items, open = false, closeLabel = "Close", onclose, class: className, children, ...rest } = $props();
   let el = $state();
   $effect(() => {
@@ -15,12 +16,12 @@
 <dialog {...rest} bind:this={el} {id} class={["jn-dialog", "jn-drawer", className]} aria-labelledby="{id}-title" data-open={open ? "" : undefined} closedby="any" onclose={() => onclose?.()}>
   <div class="jn-drawer__bar">
     <h2 class="jn-dialog__title" id="{id}-title">{title}</h2>
-    <button type="button" class="jn-drawer__close" aria-label={closeLabel} onclick={() => el?.close()}><span aria-hidden="true">✕</span></button>
+    <button type="button" class="jn-drawer__close" aria-label={closeLabel} onclick={() => el?.close()}><span class="jn-glyph jn-glyph--close" aria-hidden="true"></span></button>
   </div>
   <nav class="jn-drawer__nav" aria-labelledby="{id}-title">
     <ul class="jn-drawer__list">
       {#each items as item (item.href)}
-        <li><a class="jn-drawer__item" href={safeHref(item.href)} aria-current={item.current ? "page" : undefined}>{item.label}</a></li>
+        <li><a class="jn-drawer__item" href={safeHref(item.href)} aria-current={item.current ? "page" : undefined}><IconText icons={item}>{item.label}</IconText></a></li>
       {/each}
     </ul>
   </nav>

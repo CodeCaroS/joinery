@@ -6,6 +6,7 @@
 // ignored, so a double click or a tremor never confirms.
 // Frameworks only wire events: pointerdown start(), pointerup or leaving cancel(), click press(), keydown start(),
 // keyup keyUp(), blur and Escape leave().
+import { labelText } from "./label-text.js";
 
 /**
  * @param {{ duration?: number, onConfirm?: () => void, onChange?: (state: "idle"|"holding"|"asking"|"done") => void,
@@ -70,7 +71,7 @@ export function createHold({ duration = 1200, onConfirm, onChange, resetAfter = 
 /** What a screen reader should hear when the state changes: the question, then that it was confirmed. */
 export function holdSpeech(el, state, confirmedLabel = "Confirmed:") {
   if (state !== "asking" && state !== "done") return "";
-  const ask = el.querySelector(".jn-hold__ask")?.textContent ?? "", label = el.querySelector(".jn-button__label").textContent;
+  const ask = el.querySelector(".jn-hold__ask")?.textContent ?? "", label = labelText(el.querySelector(".jn-button__label"));
   return (state === "asking" ? label : `${confirmedLabel} ${label.slice(ask.length)}`).trim();
 }
 

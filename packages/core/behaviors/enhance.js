@@ -12,6 +12,7 @@
 // destroy() }, for the state a framework would hold: "open" (Dialog, ConfirmDialog, BottomSheet,
 // CommandMenu, UndoToast, Drawer, Popover), "value" (ProgressLine), "loading" and "options" (Combobox), "loading" and "disabled" (Button), "value", "today", "min", "max", "marked"
 // and "disabled" (Calendar), "value" (SplitPanels; TreeView reads it).
+import { labelText } from "./label-text.js";
 import "./press.js"; // pressed states on iOS
 import { createHold, HOLD_KEYS, holdSpeech, pointerOutside } from "./hold.js";
 import { createTooltip } from "./tooltip.js";
@@ -552,7 +553,7 @@ const ENHANCERS = {
     const options = [...list.children];
     const commands = options.map(o => ({
       id: o.dataset.id ?? o.id.slice(prefix.length),
-      label: o.querySelector(".jn-command__label").textContent,
+      label: labelText(o.querySelector(".jn-command__label")),
       keywords: o.dataset.keywords ? o.dataset.keywords.split(",") : undefined, el: o,
     }));
     let shown = commands, active = 0;

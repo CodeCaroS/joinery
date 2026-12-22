@@ -4,7 +4,7 @@
     actions include a way out. -#}
 {%- macro Dialog(id, title, open=false, closeLabel="Close", actions=none, class_=none) -%}
 <dialog{{ jn_attrs(kwargs, {"id": id, "class": jn_cx("jn-dialog", class_), "aria-labelledby": id ~ "-title", "data-open": "" if open else none}) }}>
-{% if closeLabel %}<div class="jn-dialog__bar"><h2 class="jn-dialog__title" id="{{ id }}-title">{{ title }}</h2><button type="button" class="jn-dialog__close" aria-label="{{ closeLabel }}"><span aria-hidden="true">✕</span></button></div>{% else %}<h2 class="jn-dialog__title" id="{{ id }}-title">{{ title }}</h2>{% endif %}
+{% if closeLabel %}<div class="jn-dialog__bar"><h2 class="jn-dialog__title" id="{{ id }}-title">{{ title }}</h2><button type="button" class="jn-dialog__close" aria-label="{{ closeLabel }}"><span class="jn-glyph jn-glyph--close" aria-hidden="true"></span></button></div>{% else %}<h2 class="jn-dialog__title" id="{{ id }}-title">{{ title }}</h2>{% endif %}
 <div class="jn-dialog__body">{{ caller() if caller else "" }}</div>
 {%- if actions %}<div class="jn-dialog__actions">{{ actions }}</div>{% endif -%}
 </dialog>

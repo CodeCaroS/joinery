@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { safeHref } from "@codecaros/joinery-core/behaviors/url.js";
 import { cx } from "./cx.js";
+import { IconText } from "./IconText.jsx";
 
 /**
  * Drawer: a modal navigation drawer on native <dialog>, sliding in from the inline start edge.
@@ -21,14 +22,14 @@ export function Drawer({ id, title, items, open = false, closeLabel = "Close", o
       <div className="jn-drawer__bar">
         <h2 className="jn-dialog__title" id={`${id}-title`}>{title}</h2>
         <button type="button" className="jn-drawer__close" aria-label={closeLabel} onClick={() => ref.current?.close()}>
-          <span aria-hidden="true">✕</span>
+          <span className="jn-glyph jn-glyph--close" aria-hidden="true"></span>
         </button>
       </div>
       <nav className="jn-drawer__nav" aria-labelledby={`${id}-title`}>
         <ul className="jn-drawer__list">
           {items.map(item => (
             <li key={item.href}>
-              <a className="jn-drawer__item" href={safeHref(item.href)} aria-current={item.current ? "page" : undefined}>{item.label}</a>
+              <a className="jn-drawer__item" href={safeHref(item.href)} aria-current={item.current ? "page" : undefined}><IconText icons={item}>{item.label}</IconText></a>
             </li>
           ))}
         </ul>

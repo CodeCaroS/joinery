@@ -28,6 +28,16 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 <details class="jn-disclosure" open><summary class="jn-disclosure__summary">What is read</summary><div class="jn-disclosure__body">Speech and on-screen text.</div></details>
 ```
 
+### With icons
+
+```json
+{"props":{"summary":"What is read","open":true,"iconStart":"info"},"text":"Speech and on-screen text."}
+```
+
+```html
+<details class="jn-disclosure" open=""><summary class="jn-disclosure__summary"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true"><svg class="jn-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0Z"></path><path d="M12 17V11"></path><path d="M12 8H12.0001"></path></svg></span>What is read</summary><div class="jn-disclosure__body">Speech and on-screen text.</div></details>
+```
+
 ## Import
 
 | Framework | Import |
@@ -36,9 +46,9 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 | Vue | `import { Disclosure } from "@codecaros/joinery-vue"` |
 | Svelte | `import { Disclosure } from "@codecaros/joinery-svelte"` |
 | Jinja (Python) | `{% from "joinery/disclosure.jinja" import Disclosure %}`, behavior from `behaviors/auto.js` |
-| CSS | `@codecaros/joinery-core/css/components/disclosure.css` (or all of `@codecaros/joinery-core/joinery.css`) |
+| CSS | `@codecaros/joinery-core/css/icons.css`, `@codecaros/joinery-core/css/components/disclosure.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
-Source files: [react](../../packages/react/src/Disclosure.jsx), [vue](../../packages/vue/src/Disclosure.vue), [svelte](../../packages/svelte/src/Disclosure.svelte), [components/disclosure.css](../../packages/core/css/components/disclosure.css).
+Source files: [react](../../packages/react/src/Disclosure.jsx), [vue](../../packages/vue/src/Disclosure.vue), [svelte](../../packages/svelte/src/Disclosure.svelte), [icons.css](../../packages/core/css/icons.css), [components/disclosure.css](../../packages/core/css/components/disclosure.css).
 
 ## Props
 
@@ -47,6 +57,8 @@ Source files: [react](../../packages/react/src/Disclosure.jsx), [vue](../../pack
 | summary | `string` |  | The always visible heading. |
 | open | `boolean` | `false` | Starts open. Svelte: bind:open. |
 | name | `string` |  | Same name on several = exclusive accordion. |
+| iconStart | `icon` |  | An icon before the label: the name of an icon (see Icon), or your own element (React element, Vue component or slot, Svelte snippet, Jinja Markup). Decoration: the label stays the name. |
+| iconEnd | `icon` |  | The same after the label. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-disclosure`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
@@ -114,6 +126,13 @@ Feature: Disclosure
     When I focus the summary "What is read"
     And I press Enter
     Then the disclosure "What is read" is open
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the Disclosure with:
+      """
+      {"props": {"summary": "What is read", "iconStart": "info"}, "text": "Speech and on-screen text."}
+      """
+    Then the summary "What is read" shows an icon before its label
 ```
 
 ## Relations
@@ -129,7 +148,7 @@ Feature: Disclosure
 - uses foundation [Focus](focus.md) via `--jn-focus-width`, `--jn-focus-offset`
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-border`
-- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`, `--jn-space-3`
 - uses foundation [Typography](typography.md) via `--jn-weight-bold`
 
 ## Anatomy
@@ -139,13 +158,18 @@ Feature: Disclosure
 | `.jn-disclosure` | <details>. The name attribute groups them into an accordion where only one is open. |
 | `.jn-disclosure__summary` | <summary> with a chevron that turns. |
 | `.jn-disclosure__body` | The content. |
+| `.jn-icon-slot` | <span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end). |
 
 ## Tokens
 
 | Token | Value |
 |---|---|
-| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2c3650, pencil #e1e2e5 / #33363c |
+| `--jn-icon-stroke` | `1.5px` |
+| `--jn-icon-size` | `1.25em` |
+| `--jn-icon-stroke-bold` | `2px` |
 | `--jn-space-2` | `8px` |
+| `--jn-space-1` | `4px` |
+| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2c3650, pencil #e1e2e5 / #33363c |
 | `--jn-size-target` | `44px` |
 | `--jn-weight-bold` | `700` |
 | `--jn-size-border` | `2px` |

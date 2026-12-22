@@ -12,7 +12,7 @@
     "icons.css",
     "components/icon.css"
   ],
-  "behavior": "packages/core/behaviors/icon-paths.js",
+  "behavior": "packages/core/behaviors/icons.js",
   "anatomy": [
     {
       "part": "jn-icon",
@@ -24,7 +24,7 @@
     {
       "name": "name",
       "type": "string",
-      "description": "Which icon: `add`, `minus`, `close`, `check`, `check-circle`, `chevron-down`, `chevron-up`, `chevron-left`, `chevron-right`, `arrow-left`, `arrow-right`, `search`, `menu`, `more`, `home`, `settings`, `user`, `calendar`, `eye`, `eye-closed`, `copy`, `trash`, `upload`, `download`, `filter`, `sort`, `bell`, `heart`, `star`, `play`, `pause`, `info`, `warning`, `edit`, `link`, `share`, `logout`, `refresh`. An unknown name renders nothing."
+      "description": "Which icon: `add`, `minus`, `close`, `check`, `check-circle`, `chevron-down`, `chevron-up`, `chevron-left`, `chevron-right`, `arrow-left`, `arrow-right`, `search`, `menu`, `more`, `home`, `settings`, `user`, `calendar`, `eye`, `eye-closed`, `copy`, `trash`, `upload`, `download`, `filter`, `sort`, `bell`, `heart`, `star`, `play`, `pause`, `info`, `warning`, `edit`, `link`, `share`, `logout`, `refresh`. setIcons() replaces any of them or adds names of your own. An unknown name renders nothing."
     },
     {
       "name": "label",
@@ -69,7 +69,7 @@
       ]
     },
     {
-      "text": "An app may bring other icons: icons.css styles any svg with class jn-icon the same way, as long as it is drawn with strokes on a 24px grid.",
+      "text": "Every named icon can be replaced, once for the whole app: setIcons({ close: faXmark }) in JavaScript, joinery.setup(env, icons={...}) in Python. An icon font's classes, Font Awesome's icon objects and your own stroked or filled paths all work, and the names stay the same in the templates.",
       "sources": []
     }
   ],

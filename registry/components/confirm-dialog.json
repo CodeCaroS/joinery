@@ -63,6 +63,16 @@
       "description": "The safe outcome: \"Keep file\". Never \"Cancel\"."
     },
     {
+      "name": "iconStart",
+      "type": "icon",
+      "description": "An icon before the confirming button's label: the name of an icon (see Icon), or your own element (React element, Vue component or slot, Svelte snippet, Jinja Markup). Decoration: the label stays the name."
+    },
+    {
+      "name": "iconEnd",
+      "type": "icon",
+      "description": "The same after the label."
+    },
+    {
       "name": "children / default slot",
       "type": "content",
       "description": "The consequence."

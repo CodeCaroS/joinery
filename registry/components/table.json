@@ -9,6 +9,7 @@
   "whenToUse": "Data with the same fields per row that people scan, compare or sort: files, orders, prices, results.",
   "whenNotToUse": "Layout, or items with one main line each (use ListRow). On a phone with more than about four columns, set stack so rows become cards; stacked rows can no longer be compared down a column, so keep the sideways scroll when comparing is the point.",
   "css": [
+    "icons.css",
     "components/table.css"
   ],
   "behavior": "packages/core/behaviors/table.js",

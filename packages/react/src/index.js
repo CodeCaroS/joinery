@@ -1,4 +1,5 @@
 import "@codecaros/joinery-core/behaviors/press.js"; // pressed states on iOS
+export { setIcons } from "@codecaros/joinery-core/behaviors/icons.js";
 export { Button } from "./Button.jsx";
 export { Autocomplete } from "./Autocomplete.jsx";
 export { Heatmap } from "./Heatmap.jsx";

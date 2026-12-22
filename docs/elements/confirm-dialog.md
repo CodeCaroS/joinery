@@ -49,6 +49,8 @@ Source files: [react](../../packages/react/src/ConfirmDialog.jsx), [vue](../../p
 | open | `boolean` | `false` | Opens with showModal(), closes with close(). |
 | confirmLabel | `string` |  | The risky outcome as a verb and an object: "Delete file". Add "anyway" when there is a reason not to. |
 | cancelLabel | `string` |  | The safe outcome: "Keep file". Never "Cancel". |
+| iconStart | `icon` |  | An icon before the confirming button's label: the name of an icon (see Icon), or your own element (React element, Vue component or slot, Svelte snippet, Jinja Markup). Decoration: the label stays the name. |
+| iconEnd | `icon` |  | The same after the label. |
 | children / default slot | `content` |  | The consequence. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-dialog`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
@@ -153,6 +155,13 @@ Feature: ConfirmDialog
     Then the focus is inside the dialog
     When I press Escape
     Then the button "Open" outside it is focused again
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the ConfirmDialog with:
+      """
+      {"props": {"id": "delete-icon", "title": "Delete notes.txt?", "confirmLabel": "Delete file", "cancelLabel": "Keep file", "open": true, "iconStart": "trash"}, "text": "It cannot be restored."}
+      """
+    Then the button "Delete file" shows an icon before its label
 ```
 
 ## Relations

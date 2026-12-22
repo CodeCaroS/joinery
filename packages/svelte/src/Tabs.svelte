@@ -5,6 +5,7 @@
   // gets it. activation "automatic" selects as the arrow keys move, "manual" only on Enter, Space or a
   // click. Every panel stays in the page, hidden when not selected. Tab values become part of ids: keep them id-safe.
   import { tabFromKey } from "@codecaros/joinery-core/behaviors/tabs.js";
+  import IconText from "./IconText.svelte";
   let { id, label, tabs, value = $bindable(), activation = "automatic", onchange, panel, class: className, ...rest } = $props();
   // A selection that is not (or no longer) among the tabs falls back to the first, so one tab stays reachable.
   const selected = $derived(tabs.some(t => t.value === value) ? value : tabs[0]?.value);
@@ -22,7 +23,7 @@
     {#each tabs as tab (tab.value)}
       <button type="button" role="tab" class="jn-tabs__tab" id="{id}-tab-{tab.value}" data-value={tab.value}
         aria-selected={tab.value === selected ? "true" : "false"} aria-controls="{id}-panel-{tab.value}"
-        tabindex={tab.value === selected ? 0 : -1} onclick={() => select(tab.value)}>{tab.label}</button>
+        tabindex={tab.value === selected ? 0 : -1} onclick={() => select(tab.value)}><IconText icons={tab}>{tab.label}</IconText></button>
     {/each}
   </div>
   {#each tabs as tab (tab.value)}

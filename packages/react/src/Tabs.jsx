@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { tabFromKey } from "@codecaros/joinery-core/behaviors/tabs.js";
 import { cx } from "./cx.js";
+import { IconText } from "./IconText.jsx";
 
 /**
  * Tabs (APG tabs pattern): panels of one page, one shown at a time. id is required and prefixes the tab and
@@ -29,7 +30,7 @@ export function Tabs({ id, label, tabs, value, activation = "automatic", onChang
         {tabs.map(tab => (
           <button key={tab.value} type="button" role="tab" className="jn-tabs__tab" id={`${id}-tab-${tab.value}`} data-value={tab.value}
             aria-selected={tab.value === selected ? "true" : "false"} aria-controls={`${id}-panel-${tab.value}`}
-            tabIndex={tab.value === selected ? 0 : -1} onClick={() => select(tab.value)}>{tab.label}</button>
+            tabIndex={tab.value === selected ? 0 : -1} onClick={() => select(tab.value)}><IconText icons={tab}>{tab.label}</IconText></button>
         ))}
       </div>
       {tabs.map(tab => (

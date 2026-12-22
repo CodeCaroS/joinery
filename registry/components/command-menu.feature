@@ -81,3 +81,12 @@ Feature: CommandMenu
       { "props": { "id": "cmd2", "open": true, "apple": false, "commands": [ { "id": "theme", "label": "Switch theme" } ] } }
       """
     Then the dialog is open
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the CommandMenu with:
+      """
+      {"props": {"id": "cmd-icon", "open": true, "apple": false, "commands": [{"id": "queue", "label": "Open queue", "iconStart": "★"}, {"id": "theme", "label": "Switch theme", "iconStart": "settings"}]}}
+      """
+    Then the option "Switch theme" shows an icon before its label
+    When I type "open" into the combobox "Commands"
+    Then the option "Open queue" is active

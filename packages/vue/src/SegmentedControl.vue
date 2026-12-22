@@ -1,6 +1,7 @@
 <script setup>
 // Segmented control. options: [{ value, label }]; v-model holds the selected value.
 // label names the group for screen readers.
+import { IconText } from "./icon-text.js";
 defineProps({
   label: { type: String, required: true },
   options: { type: Array, required: true },
@@ -19,6 +20,6 @@ const emit = defineEmits(["update:modelValue"]);
       :data-value="option.value"
       :aria-pressed="option.value === modelValue ? 'true' : 'false'"
       @click="emit('update:modelValue', option.value)"
-    >{{ option.label }}</button>
+    ><IconText :icons="option">{{ option.label }}</IconText></button>
   </div>
 </template>

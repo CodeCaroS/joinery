@@ -9,6 +9,7 @@
   "whenToUse": "A value people paste elsewhere: a link, a transcript, all found text at once (\"Copy all\").",
   "whenNotToUse": "Sharing to apps (the Web Share API), or text that is short and selectable anyway.",
   "css": [
+    "icons.css",
     "components/button.css",
     "components/copy-button.css"
   ],
@@ -25,6 +26,10 @@
     {
       "part": "jn-copy__status",
       "role": "role=status beside the button: \"Copied\" for two seconds, or how to copy by hand."
+    },
+    {
+      "part": "jn-icon-slot",
+      "role": "<span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end)."
     }
   ],
   "attributes": "jn-copy",
@@ -50,6 +55,16 @@
       "type": "\"medium\" | \"small\"",
       "default": "\"medium\"",
       "description": "The button's size."
+    },
+    {
+      "name": "iconStart",
+      "type": "icon",
+      "description": "An icon before the label: the name of an icon (see Icon), or your own element (React element, Vue component or slot, Svelte snippet, Jinja Markup). Decoration: the label stays the name."
+    },
+    {
+      "name": "iconEnd",
+      "type": "icon",
+      "description": "The same after the label."
     },
     {
       "name": "children / default slot",
@@ -112,6 +127,16 @@
       },
       "text": "Copy link",
       "html": "<span class=\"jn-copy\"><button type=\"button\" class=\"jn-button jn-button--secondary jn-copy__button\" data-value=\"https://example.com/v/42\"><span class=\"jn-button__label\">Copy link</span></button><span class=\"jn-copy__status\" role=\"status\"></span></span>"
+    },
+    {
+      "name": "With icons",
+      "shows": "The copy icon before the label.",
+      "props": {
+        "value": "https://example.com/v/42",
+        "iconStart": "copy"
+      },
+      "text": "Copy link",
+      "html": "<span class=\"jn-copy\"><button type=\"button\" class=\"jn-button jn-button--secondary jn-copy__button\" data-value=\"https://example.com/v/42\"><span class=\"jn-button__label\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M12 22H15C17.8284 22 19.2426 22 20.1213 21.1213C21 20.2426 21 18.8284 21 16V11C21 8.17157 21 6.75736 20.1213 5.87868C19.2426 5 17.8284 5 15 5H12C9.17157 5 7.75736 5 6.87868 5.87868C6 6.75736 6 8.17157 6 11V16C6 18.8284 6 20.2426 6.87868 21.1213C7.75736 22 9.17157 22 12 22Z\"></path><path d=\"M6 19C4.34315 19 3 17.6569 3 16V10C3 6.22876 3 4.34315 4.17157 3.17157C5.34315 2 7.22876 2 11 2H15C16.6569 2 18 3.34315 18 5\"></path></svg></span>Copy link</span></button><span class=\"jn-copy__status\" role=\"status\"></span></span>"
     }
   ]
 }

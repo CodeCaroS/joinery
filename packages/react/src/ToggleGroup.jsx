@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { toggleItemFromKey, toggleValue, tabStop } from "@codecaros/joinery-core/behaviors/toggle-group.js";
 import { cx } from "./cx.js";
+import { IconText } from "./IconText.jsx";
 
 /**
  * ToggleGroup: a toolbar of toggle buttons that are each on or off (Bold, Italic, Underline). label names
@@ -28,7 +29,7 @@ export function ToggleGroup({ label, items, value, onChange, className, ...rest 
         ? <div key={`separator-${i}`} className="jn-separator jn-separator--vertical" role="separator" aria-orientation="vertical" />
         : <button key={item.value} type="button" className="jn-toggle-group__item" data-value={item.value}
             aria-pressed={pressed.includes(item.value) ? "true" : "false"} tabIndex={item.value === stop ? 0 : -1}
-            onFocus={() => setFocused(item.value)} onClick={() => toggle(item.value)}>{item.label}</button>)}
+            onFocus={() => setFocused(item.value)} onClick={() => toggle(item.value)}><IconText icons={item}>{item.label}</IconText></button>)}
     </div>
   );
 }

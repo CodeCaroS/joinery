@@ -28,6 +28,16 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 <div class="jn-chips" role="group" aria-labelledby="tags-label" data-visible="3"><span class="jn-chips__label" id="tags-label">Tags</span><ul class="jn-chips__list" id="tags-list"><li><button type="button" class="jn-chip" aria-pressed="true" data-value="css"><span class="jn-chip__label">CSS</span><span class="jn-chip__count">12</span></button></li><li><button type="button" class="jn-chip" aria-pressed="false" data-value="git"><span class="jn-chip__label">Git</span><span class="jn-chip__count">7</span></button></li><li><button type="button" class="jn-chip" aria-pressed="false" data-value="ai"><span class="jn-chip__label">AI</span><span class="jn-chip__count">31</span></button></li><li hidden=""><button type="button" class="jn-chip" aria-pressed="false" data-value="a11y"><span class="jn-chip__label">Accessibility</span><span class="jn-chip__count">4</span></button></li><li hidden=""><button type="button" class="jn-chip" aria-pressed="false" data-value="sql"><span class="jn-chip__label">SQL</span><span class="jn-chip__count">2</span></button></li></ul><button type="button" class="jn-button jn-button--quiet jn-button--small jn-chips__more" aria-expanded="false" aria-controls="tags-list" data-more="Show {n} more" data-less="Show fewer"><span class="jn-button__label">Show 2 more</span></button></div>
 ```
 
+### With icons
+
+```json
+{"props":{"id":"show","label":"Show","value":["starred"],"options":[{"value":"starred","label":"Starred","iconStart":"star"},{"value":"shared","label":"Shared","iconStart":"share"}]}}
+```
+
+```html
+<div class="jn-chips" role="group" aria-labelledby="show-label"><span class="jn-chips__label" id="show-label">Show</span><ul class="jn-chips__list" id="show-list"><li><button type="button" class="jn-chip" aria-pressed="true" data-value="starred"><span class="jn-chip__label"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true"><svg class="jn-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M6.67589 7.62805L6.03954 7.77203C3.57986 8.32856 2.35002 8.60682 2.05742 9.54773C1.76482 10.4886 2.60325 11.4691 4.2801 13.4299L4.71392 13.9372C5.19043 14.4944 5.42868 14.773 5.53586 15.1177C5.64305 15.4624 5.60703 15.8341 5.53498 16.5776L5.4694 17.2544C5.21588 19.8706 5.08912 21.1787 5.85515 21.7602C6.62118 22.3417 7.77268 21.8115 10.0757 20.7512L10.6715 20.4768C11.3259 20.1755 11.6531 20.0248 12 20.0248C12.3469 20.0248 12.6741 20.1755 13.3285 20.4768L13.9243 20.7512C16.2273 21.8115 17.3788 22.3417 18.1449 21.7602C18.9109 21.1787 18.7841 19.8706 18.5306 17.2544L18.465 16.5776C18.393 15.8341 18.357 15.4624 18.4641 15.1177C18.5713 14.773 18.8096 14.4944 19.2861 13.9372L19.7199 13.4299C21.3968 11.4691 22.2352 10.4886 21.9426 9.54773C21.65 8.60682 20.4201 8.32856 17.9605 7.77203L17.3241 7.62805C16.6251 7.4699 16.2757 7.39083 15.9951 7.17781C15.7144 6.96479 15.5345 6.64193 15.1745 5.99623L14.8468 5.40837C13.5802 3.13612 12.9469 2 12 2C11.0531 2 10.4198 3.13613 9.15316 5.40838L8.82547 5.99623C8.46553 6.64194 8.28555 6.96479 8.00494 7.17781C7.72433 7.39083 7.37485 7.4699 6.67589 7.62805Z"></path></svg></span>Starred</span></button></li><li><button type="button" class="jn-chip" aria-pressed="false" data-value="shared"><span class="jn-chip__label"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true"><svg class="jn-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M19.5 5.5C19.5 6.88071 18.3807 8 17 8C15.6193 8 14.5 6.88071 14.5 5.5C14.5 4.11929 15.6193 3 17 3C18.3807 3 19.5 4.11929 19.5 5.5Z"></path><path d="M14.5 18.5C14.5 17.1193 15.6193 16 17 16C18.3807 16 19.5 17.1193 19.5 18.5C19.5 19.8807 18.3807 21 17 21C15.6193 21 14.5 19.8807 14.5 18.5Z"></path><path d="M4.5 12C4.5 10.6193 5.61929 9.5 7 9.5C8.38071 9.5 9.5 10.6193 9.5 12C9.5 13.3807 8.38071 14.5 7 14.5C5.61929 14.5 4.5 13.3807 4.5 12Z"></path><path d="M9.09668 13.3628L14.9038 17.1374"></path><path d="M9.09668 10.6372L14.9039 6.86258"></path></svg></span>Shared</span></button></li></ul></div>
+```
+
 ## Import
 
 | Framework | Import |
@@ -36,9 +46,9 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 | Vue | `import { FilterChips } from "@codecaros/joinery-vue"` |
 | Svelte | `import { FilterChips } from "@codecaros/joinery-svelte"` |
 | Jinja (Python) | `{% from "joinery/filter-chips.jinja" import FilterChips %}`, behavior from `behaviors/auto.js` |
-| CSS | `@codecaros/joinery-core/css/components/button.css`, `@codecaros/joinery-core/css/components/filter-chips.css` (or all of `@codecaros/joinery-core/joinery.css`) |
+| CSS | `@codecaros/joinery-core/css/icons.css`, `@codecaros/joinery-core/css/components/button.css`, `@codecaros/joinery-core/css/components/filter-chips.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
-Source files: [react](../../packages/react/src/FilterChips.jsx), [vue](../../packages/vue/src/FilterChips.vue), [svelte](../../packages/svelte/src/FilterChips.svelte), [components/button.css](../../packages/core/css/components/button.css), [components/filter-chips.css](../../packages/core/css/components/filter-chips.css), [behavior](../../packages/core/behaviors/chips.js).
+Source files: [react](../../packages/react/src/FilterChips.jsx), [vue](../../packages/vue/src/FilterChips.vue), [svelte](../../packages/svelte/src/FilterChips.svelte), [icons.css](../../packages/core/css/icons.css), [components/button.css](../../packages/core/css/components/button.css), [components/filter-chips.css](../../packages/core/css/components/filter-chips.css), [behavior](../../packages/core/behaviors/chips.js).
 
 ## Props
 
@@ -46,7 +56,7 @@ Source files: [react](../../packages/react/src/FilterChips.jsx), [vue](../../pac
 |---|---|---|---|
 | id | `string` |  | Required; label and list ids are derived from it. |
 | label | `string` |  | Names the group, e.g. "Tags". |
-| options | `{ value, label, count? }[]` |  | The chips, in the order shown. |
+| options | `{ value, label, count?, iconStart?, iconEnd? }[]` |  | The chips, in the order shown. iconStart and iconEnd are icons before and after the label: a name, or your own element. |
 | value | `string[]` | `[]` | Chosen values. React: value + onChange(values), Vue: v-model, Svelte: bind:value. |
 | visible | `number` | `all` | How many show before the rest fold behind "Show n more". Chosen chips always show. |
 | texts | `{ more, less }` |  | "Show {n} more" and "Show fewer" by default. |
@@ -153,6 +163,13 @@ Feature: FilterChips
     When I press Enter
     Then there is no button named "SQL"
     And there is a button named "Show 2 more"
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the FilterChips with:
+      """
+      {"props": {"id": "show", "label": "Show", "value": ["starred"], "options": [{"value": "starred", "label": "Starred", "iconStart": "star"}, {"value": "shared", "label": "Shared", "iconStart": "share"}]}}
+      """
+    Then the button "Shared" shows an icon before its label
 ```
 
 ## Relations
@@ -167,7 +184,7 @@ Feature: FilterChips
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`, `--jn-motion-press`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`, `--jn-radius-s`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-border`, `--jn-size-mark`, `--jn-size-target-min`, `--jn-size-line`
-- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-1`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`, `--jn-space-3`
 - uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-weight-regular`, `--jn-text-s`, `--jn-leading-tight`
 
 ## Anatomy
@@ -181,12 +198,17 @@ Feature: FilterChips
 | `.jn-chip__label` | The option's name. |
 | `.jn-chip__count` | Optional number of items, part of the button's name. |
 | `.jn-chips__more` | A small quiet Button, "Show n more" / "Show fewer", aria-expanded. |
+| `.jn-icon-slot` | <span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end). |
 
 ## Tokens
 
 | Token | Value |
 |---|---|
+| `--jn-icon-stroke` | `1.5px` |
+| `--jn-icon-size` | `1.25em` |
+| `--jn-icon-stroke-bold` | `2px` |
 | `--jn-space-2` | `8px` |
+| `--jn-space-1` | `4px` |
 | `--jn-size-target` | `44px` |
 | `--jn-space-3` | `16px` |
 | `--jn-weight-bold` | `700` |
@@ -201,7 +223,6 @@ Feature: FilterChips
 | `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
 | `--jn-size-mark` | `3px` |
 | `--jn-size-target-min` | `24px` |
-| `--jn-space-1` | `4px` |
 | `--jn-text-s` | `0.875rem` |
 | `--jn-opacity-disabled` | `0.45` |
 | `--jn-size-line` | `4px` |

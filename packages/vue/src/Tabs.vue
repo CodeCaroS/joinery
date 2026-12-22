@@ -6,6 +6,7 @@
 // Every panel stays in the page, hidden when not selected. Tab values become part of ids: keep them id-safe.
 import { computed, ref, watch } from "vue";
 import { tabFromKey } from "@codecaros/joinery-core/behaviors/tabs.js";
+import { IconText } from "./icon-text.js";
 const props = defineProps({
   id: { type: String, required: true },
   label: { type: String, required: true },
@@ -32,7 +33,7 @@ const onKeydown = event => {
     <div class="jn-tabs__list" role="tablist" :aria-label="label" @keydown="onKeydown">
       <button v-for="tab in tabs" :key="tab.value" type="button" role="tab" class="jn-tabs__tab" :id="`${id}-tab-${tab.value}`"
         :data-value="tab.value" :aria-selected="tab.value === selected ? 'true' : 'false'" :aria-controls="`${id}-panel-${tab.value}`"
-        :tabindex="tab.value === selected ? 0 : -1" @click="select(tab.value)">{{ tab.label }}</button>
+        :tabindex="tab.value === selected ? 0 : -1" @click="select(tab.value)"><IconText :icons="tab">{{ tab.label }}</IconText></button>
     </div>
     <div v-for="tab in tabs" :key="tab.value" class="jn-tabs__panel" role="tabpanel" :id="`${id}-panel-${tab.value}`"
       :aria-labelledby="`${id}-tab-${tab.value}`" tabindex="0" :hidden="tab.value !== selected">

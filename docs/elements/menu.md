@@ -38,6 +38,16 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 <div class="jn-menu jn-menu--context"><div class="jn-menu__area" tabindex="0" role="group" aria-label="Row actions" aria-keyshortcuts="Shift+F10">Right-click or long-press this row.</div><div id="row-menu" class="jn-menu__list" role="menu" aria-label="Row actions" popover="auto"><div class="jn-menu__group" role="group" aria-labelledby="row-menu-g0"><div class="jn-menu__heading" id="row-menu-g0" role="presentation">Edit</div><button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="copy" aria-keyshortcuts="Control+C"><span class="jn-menu__label">Copy</span><kbd class="jn-kbd" aria-hidden="true">Ctrl+C</kbd></button><button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="paste" aria-keyshortcuts="Control+V"><span class="jn-menu__label">Paste</span><kbd class="jn-kbd" aria-hidden="true">Ctrl+V</kbd></button></div><div class="jn-menu__separator" role="separator"></div><button type="button" class="jn-menu__item jn-menu__item--danger" role="menuitem" tabindex="-1" data-value="remove"><span class="jn-menu__label">Remove row</span></button></div></div>
 ```
 
+### With icons
+
+```json
+{"props":{"id":"file-actions-icons","label":"Actions","apple":false,"items":[{"value":"rename","label":"Rename","shortcut":"F2","iconStart":"edit"},{"value":"duplicate","label":"Duplicate","shortcut":"Mod+Shift+U","iconStart":"copy"},{"value":"share","label":"Share","disabled":true,"iconStart":"share"},{"separator":true},{"value":"delete","label":"Delete","danger":true,"iconStart":"trash"}],"iconEnd":"chevron-down"}}
+```
+
+```html
+<div class="jn-menu"><button type="button" class="jn-button jn-button--secondary jn-menu__button" popoverTarget="file-actions-icons" aria-haspopup="menu" aria-expanded="false" aria-controls="file-actions-icons"><span class="jn-button__label">Actions<span class="jn-icon-slot jn-icon-slot--end" aria-hidden="true"><svg class="jn-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M19 9L12 15L5 9"></path></svg></span></span></button><div id="file-actions-icons" class="jn-menu__list" role="menu" aria-label="Actions" popover="auto"><button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="rename" aria-keyshortcuts="F2"><span class="jn-menu__label"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true"><svg class="jn-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M14.3601 4.07866L15.2869 3.15178C16.8226 1.61607 19.3125 1.61607 20.8482 3.15178C22.3839 4.68748 22.3839 7.17735 20.8482 8.71306L19.9213 9.63993M14.3601 4.07866C14.3601 4.07866 14.4759 6.04828 16.2138 7.78618C17.9517 9.52407 19.9213 9.63993 19.9213 9.63993M19.9213 9.63993L11.4001 18.1612C10.8229 18.7383 10.5344 19.0269 10.2162 19.2751C9.84082 19.5679 9.43469 19.8189 9.00498 20.0237C8.6407 20.1973 8.25352 20.3263 7.47918 20.5844L4.19792 21.6782L3.39584 21.9456C3.01478 22.0726 2.59466 21.9734 2.31063 21.6894C2.0266 21.4053 1.92743 20.9852 2.05445 20.6042L2.32181 19.8021L3.41556 16.5208C3.67368 15.7465 3.80273 15.3593 3.97634 14.995C4.18114 14.5653 4.43213 14.1592 4.7249 13.7838C4.97308 13.4656 5.26166 13.1771 5.83882 12.5999L14.3601 4.07866M4.19792 21.6782L2.32181 19.8021"></path></svg></span>Rename</span><kbd class="jn-kbd" aria-hidden="true">F2</kbd></button><button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="duplicate" aria-keyshortcuts="Control+Shift+U"><span class="jn-menu__label"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true"><svg class="jn-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M12 22H15C17.8284 22 19.2426 22 20.1213 21.1213C21 20.2426 21 18.8284 21 16V11C21 8.17157 21 6.75736 20.1213 5.87868C19.2426 5 17.8284 5 15 5H12C9.17157 5 7.75736 5 6.87868 5.87868C6 6.75736 6 8.17157 6 11V16C6 18.8284 6 20.2426 6.87868 21.1213C7.75736 22 9.17157 22 12 22Z"></path><path d="M6 19C4.34315 19 3 17.6569 3 16V10C3 6.22876 3 4.34315 4.17157 3.17157C5.34315 2 7.22876 2 11 2H15C16.6569 2 18 3.34315 18 5"></path></svg></span>Duplicate</span><kbd class="jn-kbd" aria-hidden="true">Ctrl+Shift+U</kbd></button><button type="button" class="jn-menu__item" role="menuitem" tabindex="-1" data-value="share" aria-disabled="true"><span class="jn-menu__label"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true"><svg class="jn-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M19.5 5.5C19.5 6.88071 18.3807 8 17 8C15.6193 8 14.5 6.88071 14.5 5.5C14.5 4.11929 15.6193 3 17 3C18.3807 3 19.5 4.11929 19.5 5.5Z"></path><path d="M14.5 18.5C14.5 17.1193 15.6193 16 17 16C18.3807 16 19.5 17.1193 19.5 18.5C19.5 19.8807 18.3807 21 17 21C15.6193 21 14.5 19.8807 14.5 18.5Z"></path><path d="M4.5 12C4.5 10.6193 5.61929 9.5 7 9.5C8.38071 9.5 9.5 10.6193 9.5 12C9.5 13.3807 8.38071 14.5 7 14.5C5.61929 14.5 4.5 13.3807 4.5 12Z"></path><path d="M9.09668 13.3628L14.9038 17.1374"></path><path d="M9.09668 10.6372L14.9039 6.86258"></path></svg></span>Share</span></button><div class="jn-menu__separator" role="separator"></div><button type="button" class="jn-menu__item jn-menu__item--danger" role="menuitem" tabindex="-1" data-value="delete"><span class="jn-menu__label"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true"><svg class="jn-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M20.5001 6H3.5"></path><path d="M18.8332 8.5L18.3732 15.3991C18.1962 18.054 18.1077 19.3815 17.2427 20.1907C16.3777 21 15.0473 21 12.3865 21H11.6132C8.95235 21 7.62195 21 6.75694 20.1907C5.89194 19.3815 5.80344 18.054 5.62644 15.3991L5.1665 8.5"></path><path d="M9.5 11L10 16"></path><path d="M14.5 11L14 16"></path><path d="M6.5 6C6.55588 6 6.58382 6 6.60915 5.99936C7.43259 5.97849 8.15902 5.45491 8.43922 4.68032C8.44784 4.65649 8.45667 4.62999 8.47434 4.57697L8.57143 4.28571L8.57143 4.2857C8.65431 4.03708 8.69575 3.91275 8.75071 3.8072C8.97001 3.38607 9.37574 3.09364 9.84461 3.01877C9.96213 3 10.0932 3 10.3553 3H13.6447C13.9068 3 14.0379 3 14.1554 3.01877C14.6243 3.09364 15.03 3.38607 15.2493 3.8072C15.3043 3.91276 15.3457 4.03708 15.4286 4.28571L15.5257 4.57697L15.5258 4.57733C15.5433 4.63004 15.5522 4.65656 15.5608 4.68032C15.841 5.45491 16.5674 5.97849 17.3909 5.99936C17.4162 6 17.4441 6 17.5 6"></path></svg></span>Delete</span></button></div></div>
+```
+
 ## Import
 
 | Framework | Import |
@@ -46,9 +56,9 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 | Vue | `import { Menu } from "@codecaros/joinery-vue"` |
 | Svelte | `import { Menu } from "@codecaros/joinery-svelte"` |
 | Jinja (Python) | `{% from "joinery/menu.jinja" import Menu %}`, behavior from `behaviors/auto.js` |
-| CSS | `@codecaros/joinery-core/css/components/button.css`, `@codecaros/joinery-core/css/components/menu.css` (or all of `@codecaros/joinery-core/joinery.css`) |
+| CSS | `@codecaros/joinery-core/css/icons.css`, `@codecaros/joinery-core/css/components/button.css`, `@codecaros/joinery-core/css/components/menu.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
-Source files: [react](../../packages/react/src/Menu.jsx), [vue](../../packages/vue/src/Menu.vue), [svelte](../../packages/svelte/src/Menu.svelte), [components/button.css](../../packages/core/css/components/button.css), [components/menu.css](../../packages/core/css/components/menu.css), [behavior](../../packages/core/behaviors/menu.js).
+Source files: [react](../../packages/react/src/Menu.jsx), [vue](../../packages/vue/src/Menu.vue), [svelte](../../packages/svelte/src/Menu.svelte), [icons.css](../../packages/core/css/icons.css), [components/button.css](../../packages/core/css/components/button.css), [components/menu.css](../../packages/core/css/components/menu.css), [behavior](../../packages/core/behaviors/menu.js).
 
 ## Props
 
@@ -56,10 +66,12 @@ Source files: [react](../../packages/react/src/Menu.jsx), [vue](../../packages/v
 |---|---|---|---|
 | id | `string` |  | Required; the list's id, which the button points at. |
 | label | `string` |  | The button's text and the menu's accessible name. |
-| items | `array` |  | { value, label, shortcut?, danger?, disabled? }, { separator: true } or { group: "Label", items: [...] }. shortcut is written with Mod; a disabled item stays visible, greyed, and is skipped. |
+| items | `array` |  | { value, label, shortcut?, danger?, disabled?, iconStart?, iconEnd? }, { separator: true } or { group: "Label", items: [...] }. shortcut is written with Mod; a disabled item stays visible, greyed, and is skipped. iconStart and iconEnd are icons before and after the label: a name, or your own element. |
 | variant | `string` | `"secondary"` | The button's variant. |
 | context | `boolean` | `false` | A context menu on the children instead of a button. |
 | apple | `boolean` |  | Mac signs for shortcuts; in the browser it is detected, on the server say it. |
+| iconStart | `icon` |  | An icon before the button's label: the name of an icon (see Icon), or your own element (React element, Vue component or slot, Svelte snippet, Jinja Markup). Decoration: the label stays the name. |
+| iconEnd | `icon` |  | The same after the button's label, for example chevron-down. |
 | children / default slot | `content` |  | Context menu only: the area it opens on. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-menu`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
@@ -213,6 +225,13 @@ Feature: Menu
     When I press Shift+F10
     Then the popover is open
     And the menuitem "Copy" is focused
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the Menu with:
+      """
+      {"props": {"id": "file-actions-icons", "label": "Actions", "apple": false, "items": [{"value": "rename", "label": "Rename", "shortcut": "F2", "iconStart": "edit"}, {"value": "duplicate", "label": "Duplicate", "shortcut": "Mod+Shift+U", "iconStart": "copy"}, {"value": "share", "label": "Share", "disabled": true, "iconStart": "share"}, {"separator": true}, {"value": "delete", "label": "Delete", "danger": true, "iconStart": "trash"}], "iconEnd": "chevron-down"}}
+      """
+    Then the button "Actions" shows an icon after its label
 ```
 
 ## Relations
@@ -228,7 +247,7 @@ Feature: Menu
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`, `--jn-motion-press`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-border`, `--jn-size-mark`, `--jn-size-target-min`, `--jn-size-line`
-- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-1`, `--jn-space-4`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`, `--jn-space-3`, `--jn-space-4`
 - uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-weight-regular`, `--jn-text-s`
 
 ## Anatomy
@@ -247,12 +266,17 @@ Feature: Menu
 | `.jn-menu__group` | role=group, named by its heading. |
 | `.jn-menu__heading` | The group's small visible name. |
 | `.jn-menu__separator` | role=separator: a thin line between items. |
+| `.jn-icon-slot` | <span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end). |
 
 ## Tokens
 
 | Token | Value |
 |---|---|
+| `--jn-icon-stroke` | `1.5px` |
+| `--jn-icon-size` | `1.25em` |
+| `--jn-icon-stroke-bold` | `2px` |
 | `--jn-space-2` | `8px` |
+| `--jn-space-1` | `4px` |
 | `--jn-size-target` | `44px` |
 | `--jn-space-3` | `16px` |
 | `--jn-weight-bold` | `700` |
@@ -267,7 +291,6 @@ Feature: Menu
 | `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
 | `--jn-size-mark` | `3px` |
 | `--jn-size-target-min` | `24px` |
-| `--jn-space-1` | `4px` |
 | `--jn-text-s` | `0.875rem` |
 | `--jn-opacity-disabled` | `0.45` |
 | `--jn-size-line` | `4px` |

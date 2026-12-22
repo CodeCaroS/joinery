@@ -58,6 +58,16 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 <button type="button" class="jn-button jn-button--secondary jn-button--small"><span class="jn-button__label">Retry</span></button>
 ```
 
+### With icons
+
+```json
+{"props":{"iconStart":"add","iconEnd":"arrow-right"},"text":"New project"}
+```
+
+```html
+<button type="button" class="jn-button jn-button--primary"><span class="jn-button__label"><span class="jn-icon-slot jn-icon-slot--start" aria-hidden="true"><svg class="jn-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M4 12L20 12"></path><path d="M12.0204 4L12.0205 20.0003"></path></svg></span>New project<span class="jn-icon-slot jn-icon-slot--end" aria-hidden="true"><svg class="jn-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M4 12H20M14 18L20 12L14 6"></path></svg></span></span></button>
+```
+
 ## Import
 
 | Framework | Import |
@@ -66,9 +76,9 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 | Vue | `import { Button } from "@codecaros/joinery-vue"` |
 | Svelte | `import { Button } from "@codecaros/joinery-svelte"` |
 | Jinja (Python) | `{% from "joinery/button.jinja" import Button %}`, behavior from `behaviors/auto.js` |
-| CSS | `@codecaros/joinery-core/css/components/button.css` (or all of `@codecaros/joinery-core/joinery.css`) |
+| CSS | `@codecaros/joinery-core/css/icons.css`, `@codecaros/joinery-core/css/components/button.css` (or all of `@codecaros/joinery-core/joinery.css`) |
 
-Source files: [react](../../packages/react/src/Button.jsx), [vue](../../packages/vue/src/Button.vue), [svelte](../../packages/svelte/src/Button.svelte), [components/button.css](../../packages/core/css/components/button.css).
+Source files: [react](../../packages/react/src/Button.jsx), [vue](../../packages/vue/src/Button.vue), [svelte](../../packages/svelte/src/Button.svelte), [icons.css](../../packages/core/css/icons.css), [components/button.css](../../packages/core/css/components/button.css).
 
 ## Props
 
@@ -79,6 +89,8 @@ Source files: [react](../../packages/react/src/Button.jsx), [vue](../../packages
 | type | `"button" | "submit" | "reset"` | `"button"` | Native button type. Defaults to button so it never submits a form by accident. |
 | disabled | `boolean` | `false` | Sets aria-disabled and blocks clicks. Point aria-describedby at the text that says why. |
 | loading | `boolean` | `false` | Sets aria-busy, keeps the width, shows a running line, blocks clicks. |
+| iconStart | `icon` |  | An icon before the label: the name of an icon (see Icon), or your own element (React element, Vue component or slot, Svelte snippet, Jinja Markup). Decoration: the label stays the name. |
+| iconEnd | `icon` |  | The same after the label. |
 | children / default slot | `content` |  | The label. It names the action: "Create workspace", not "Submit". |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-button`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
@@ -211,6 +223,13 @@ Feature: Button
     And I press Enter
     And I press Enter
     Then the form is sent 1 time
+
+  Scenario: An icon beside the label is decoration, the label stays the name
+    Given the Button with:
+      """
+      {"props": {"iconStart": "add", "iconEnd": "arrow-right"}, "text": "New project"}
+      """
+    Then the button "New project" shows an icon before its label
 ```
 
 ## Relations
@@ -244,7 +263,7 @@ Feature: Button
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`, `--jn-motion-press`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-border`, `--jn-size-mark`, `--jn-size-target-min`, `--jn-size-line`
-- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-1`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`, `--jn-space-3`
 - uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-weight-regular`, `--jn-text-s`
 
 ## Anatomy
@@ -253,12 +272,17 @@ Feature: Button
 |---|---|
 | `.jn-button` | The <button> element. Carries the variant class and the states. |
 | `.jn-button__label` | The text. Stays in place while loading so the width doesn't change. |
+| `.jn-icon-slot` | <span aria-hidden=true> inside the label with the icon of iconStart (jn-icon-slot--start) or iconEnd (jn-icon-slot--end). |
 
 ## Tokens
 
 | Token | Value |
 |---|---|
+| `--jn-icon-stroke` | `1.5px` |
+| `--jn-icon-size` | `1.25em` |
+| `--jn-icon-stroke-bold` | `2px` |
 | `--jn-space-2` | `8px` |
+| `--jn-space-1` | `4px` |
 | `--jn-size-target` | `44px` |
 | `--jn-space-3` | `16px` |
 | `--jn-weight-bold` | `700` |
@@ -273,7 +297,6 @@ Feature: Button
 | `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, pencil #b32322 / #ff958d |
 | `--jn-size-mark` | `3px` |
 | `--jn-size-target-min` | `24px` |
-| `--jn-space-1` | `4px` |
 | `--jn-text-s` | `0.875rem` |
 | `--jn-opacity-disabled` | `0.45` |
 | `--jn-size-line` | `4px` |
