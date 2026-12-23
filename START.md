@@ -244,10 +244,11 @@ Copy `app.css` from the React quickstart to `static/app.css`, run `.venv/bin/uvi
 
 ## Links and your router
 
-Components draw links as plain `<a href>`, so in an app with a client-side router a click would load the whole page again. Give joinery your router's link component once, before the first render:
+Components draw links as plain `<a href>`, so in an app with a client-side router a click would load the whole page again. Give joinery your router's link component once, before the first render.
+
+Next.js: put `<Joinery>` around the page in your root layout. It comes from a new file `app/joinery.jsx`:
 
 ```jsx
-// Next.js: import this file in your root layout and put <Joinery /> around the page
 "use client";
 import Link from "next/link";
 import { setLink } from "@codecaros/joinery-react";
@@ -255,15 +256,17 @@ setLink(Link);
 export function Joinery({ children }) { return children; }
 ```
 
+React Router, in `src/main.jsx`:
+
 ```jsx
-// React Router
 import { Link } from "react-router";
 import { setLink } from "@codecaros/joinery-react";
 setLink(({ href, ...rest }) => <Link to={href} {...rest} />);
 ```
 
+Vue Router, in `src/main.js`:
+
 ```js
-// Vue Router
 import { h } from "vue";
 import { RouterLink } from "vue-router";
 import { setLink } from "@codecaros/joinery-vue";
