@@ -44,10 +44,10 @@ Source files: [react](../../packages/react/src/ImageViewer.jsx), [vue](../../pac
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| id | `string` |  | Required; the id of the dialog, its title id is derived from it. |
-| title | `string` |  | Names the dialog and, for screen readers, the button. |
-| src | `string` |  | The large picture. |
-| alt | `string` |  | What the picture shows. Required: it is the content of the dialog. |
+| id | `string` | required | Required; the id of the dialog, its title id is derived from it. |
+| title | `string` | required | Names the dialog and, for screen readers, the button. |
+| src | `string` | required | The large picture. |
+| alt | `string` | required | What the picture shows. Required: it is the content of the dialog. |
 | label | `string` | `"Enlarge picture"` | The button's visible text. |
 | panLabel | `string` | `"Picture"` | Names the scrolling region. |
 | closeLabel | `string` | `"Close"` | Accessible name of the close button. |

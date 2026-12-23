@@ -50,7 +50,7 @@ Source files: [react](../../packages/react/src/UndoToast.jsx), [vue](../../packa
 | Name | Type | Default | Description |
 |---|---|---|---|
 | open | `boolean` | `false` | Shows the box and starts the window. |
-| message | `string` |  | What happened. |
+| message | `string` | required | What happened. |
 | undoLabel | `string` | `"Undo"` | Button text. |
 | duration | `number` | `6000` | Milliseconds until the action is final; paused while hovered, focused or the page is hidden. 0 means no time limit: the box stays until Undo or Dismiss is pressed. |
 | undoHint | `string` | `"Control Z or Command Z undoes it."` | Hidden words after the message, for screen readers. |

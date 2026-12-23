@@ -54,16 +54,19 @@
     {
       "name": "id",
       "type": "string",
+      "required": true,
       "description": "Required; label and list ids are derived from it."
     },
     {
       "name": "label",
       "type": "string",
+      "required": true,
       "description": "Names the group, e.g. \"Tags\"."
     },
     {
       "name": "options",
-      "type": "{ value, label, count?, iconStart?, iconEnd? }[]",
+      "type": "{ value, label, count?: number, iconStart?: icon, iconEnd?: icon }[]",
+      "required": true,
       "description": "The chips, in the order shown. iconStart and iconEnd are icons before and after the label: a name, or your own element."
     },
     {
@@ -80,13 +83,14 @@
     },
     {
       "name": "texts",
-      "type": "{ more, less }",
+      "type": "{ more?, less? }",
       "description": "\"Show {n} more\" and \"Show fewer\" by default."
     }
   ],
   "events": [
     {
       "name": "change",
+      "type": "string[]",
       "description": "The new array of values, in the order of the options."
     }
   ],

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { safeHref } from "@codecaros/joinery-core/behaviors/url.js";
+import { AppLink } from "./AppLink.jsx";
 import { cx } from "./cx.js";
 import { IconText } from "./IconText.jsx";
 
@@ -29,7 +29,7 @@ export function Drawer({ id, title, items, open = false, closeLabel = "Close", o
         <ul className="jn-drawer__list">
           {items.map(item => (
             <li key={item.href}>
-              <a className="jn-drawer__item" href={safeHref(item.href)} aria-current={item.current ? "page" : undefined}><IconText icons={item}>{item.label}</IconText></a>
+              <AppLink className="jn-drawer__item" href={item.href} aria-current={item.current ? "page" : undefined}><IconText icons={item}>{item.label}</IconText></AppLink>
             </li>
           ))}
         </ul>

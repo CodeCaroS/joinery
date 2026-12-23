@@ -58,17 +58,18 @@ Source files: [react](../../packages/react/src/Disclosure.jsx), [vue](../../pack
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| summary | `string` |  | The always visible heading. |
+| summary | `string` | required | The always visible heading. |
 | open | `boolean` | `false` | Starts open. Svelte: bind:open. |
 | name | `string` |  | Same name on several = exclusive accordion. |
 | iconStart | `icon` |  | An icon before the label: the name of an icon (see Icon), or your own element (React element, Vue component or slot, Svelte snippet, Jinja Markup). Decoration: the label stays the name. |
 | iconEnd | `icon` |  | The same after the label. |
+| children / default slot | `content` |  | What opens below the summary. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-disclosure`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
-- **toggle**: Opened or closed, by the user or the app; gets true when open. React: onToggle, Vue: @toggle, Svelte: ontoggle (or bind:open), joinery.js: joinery:toggle.
+- **toggle** (`boolean`): Opened or closed, by the user or the app; gets true when open. React: onToggle, Vue: @toggle, Svelte: ontoggle (or bind:open), joinery.js: joinery:toggle.
 
 ## State
 

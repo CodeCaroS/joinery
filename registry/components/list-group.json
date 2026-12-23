@@ -38,6 +38,7 @@
     {
       "name": "title",
       "type": "string",
+      "required": true,
       "description": "Name of the group."
     },
     {
@@ -64,8 +65,8 @@
     },
     {
       "name": "children / default slot",
-      "type": "ListRow",
-      "description": "The rows."
+      "type": "content",
+      "description": "The rows: ListRow elements."
     }
   ],
   "states": [

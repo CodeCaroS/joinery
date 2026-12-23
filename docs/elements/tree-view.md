@@ -64,18 +64,18 @@ Source files: [react](../../packages/react/src/TreeView.jsx), [vue](../../packag
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| id | `string` |  | Prefixes the item ids (<id>-<value>). |
-| label | `string` |  | Names the tree, e.g. "Folders". |
-| items | `{ value, label, children?, expanded?, iconStart?, iconEnd? }[]` |  | The items; values become part of ids, so keep them id-safe. expanded starts an item open. iconStart and iconEnd are icons before and after the label: a name, or your own element. |
+| id | `string` | required | Prefixes the item ids (<id>-<value>). |
+| label | `string` | required | Names the tree, e.g. "Folders". |
+| items | `{ value, label, children?: same[], expanded?: boolean, iconStart?: icon, iconEnd?: icon }[]` | required | The items; values become part of ids, so keep them id-safe. expanded starts an item open. iconStart and iconEnd are icons before and after the label: a name, or your own element. |
 | value | `string` |  | The selected item. React: value + onChange, Vue: v-model, Svelte: bind:value. |
-| density | `"default" | "compact"` | `"default"` | compact: rows at the minimum target of 24px instead of 44px with a mouse (touch keeps 44px), a smaller step per level and smaller text, for file trees and sidebars with many items. The keys and signals stay the same. |
+| density | `"default" \| "compact"` | `"default"` | compact: rows at the minimum target of 24px instead of 44px with a mouse (touch keeps 44px), a smaller step per level and smaller text, for file trees and sidebars with many items. The keys and signals stay the same. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-tree`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
-- **change**: With the newly selected value. React: onChange, Vue: update:modelValue, Svelte: onchange (or bind:value), joinery.js: joinery:change.
-- **toggle**: An item opened or closed, with { value, open }. React: onToggle, Vue: @toggle, Svelte: ontoggle, joinery.js: joinery:toggle.
+- **change** (`string`): With the newly selected value. React: onChange, Vue: update:modelValue, Svelte: onchange (or bind:value), joinery.js: joinery:change.
+- **toggle** (`{ value, open: boolean }`): An item opened or closed, with { value, open }. React: onToggle, Vue: @toggle, Svelte: ontoggle, joinery.js: joinery:toggle.
 
 ## State
 

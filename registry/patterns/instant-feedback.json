@@ -5,6 +5,19 @@
   "summary": "The interface reacts at once: keep showing the last known content, replace it when the new one arrives, and show work with a thin line rather than a spinner.",
   "rules": [
     {
+      "text": "Answer in time. Within about 0.1 seconds a reaction feels caused by the person: show the pressed state or the loading button at once, before the server answers. After about a second people notice that they are waiting: now a ProgressLine or Skeleton helps, earlier it only flashes. After about 10 seconds they think of other things: show how far it is.",
+      "sources": [
+        "nng-response-times",
+        "nng-skeleton"
+      ]
+    },
+    {
+      "text": "Faster answers mean that people get more done, not only that they wait less. In IBM's study of 1982 programmers got through 371 instead of 180 transactions an hour when the answer came after 0.3 instead of 3 seconds. The paper asks for answers in under a second; the 400 ms often quoted for it (Doherty threshold) are not in it.",
+      "sources": [
+        "doherty-thadhani-1982"
+      ]
+    },
+    {
       "text": "Show old results immediately and replace them row by row.",
       "sources": [
         "lead-raycast"

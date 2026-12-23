@@ -35,6 +35,7 @@
     {
       "name": "label",
       "type": "string",
+      "required": true,
       "description": "What is on."
     },
     {
@@ -53,6 +54,7 @@
   "events": [
     {
       "name": "change",
+      "type": "boolean",
       "description": "With the new boolean. React: onChange, Vue: update:modelValue, Svelte: onchange."
     }
   ],

@@ -47,16 +47,19 @@
     {
       "name": "id",
       "type": "string",
+      "required": true,
       "description": "Required. The radios' name and the first radio's id; the others get id-value. Ties hint and error to the group. Option values become part of ids: keep them id-safe."
     },
     {
       "name": "label",
       "type": "string",
+      "required": true,
       "description": "The legend: the question, e.g. \"Delivery\"."
     },
     {
       "name": "options",
       "type": "{ value, label }[]",
+      "required": true,
       "description": "The choices, in a sensible order (not alphabetical by default)."
     },
     {
@@ -84,6 +87,7 @@
   "events": [
     {
       "name": "change",
+      "type": "string",
       "description": "With the chosen value. React: onChange, Vue: update:modelValue, Svelte: onchange."
     }
   ],

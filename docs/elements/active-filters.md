@@ -44,16 +44,16 @@ Source files: [react](../../packages/react/src/ActiveFilters.jsx), [vue](../../p
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| id | `string` |  | Required; the label id is derived from it. |
+| id | `string` | required | Required; the label id is derived from it. |
 | items | `{ id, label }[]` |  | The active filters. |
 | emptyFocus | `string` |  | Id of the element that takes focus when no filter is left (the last one removed, or Clear), such as the search field or the results heading (a heading needs tabindex="-1" to take focus). Without it focus would fall to the page's start. |
-| texts | `{ active, remove, clear }` |  | "Active filters", "Remove {label}", "Clear filters" by default. |
+| texts | `{ active?, remove?, clear? }` |  | "Active filters", "Remove {label}", "Clear filters" by default. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-active-filters`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
-- **remove**: The filter's id. React: onRemove, Vue: @remove, Svelte: onremove.
+- **remove** (`string`): The filter's id. React: onRemove, Vue: @remove, Svelte: onremove.
 - **clear**: Remove all. React: onClear, Vue: @clear, Svelte: onclear.
 
 ## State

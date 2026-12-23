@@ -62,11 +62,13 @@
     {
       "name": "label",
       "type": "string",
+      "required": true,
       "description": "Names the log, e.g. \"Chat with Ana\"."
     },
     {
       "name": "messages",
-      "type": "{ id, author, text, time, datetime?, own?, attachments?: { name, href, size? }[] }[]",
+      "type": "{ id, author, text, time, datetime?, own?: boolean, attachments?: { name, href, size? }[] }[]",
+      "required": true,
       "description": "Oldest first; time is the text shown, datetime the machine-readable moment."
     }
   ],

@@ -33,7 +33,7 @@
   "props": [
     {
       "name": "items",
-      "type": "{ count, label }[]",
+      "type": "{ count: number, label }[]",
       "default": "[]",
       "description": "Counts in reading order."
     },

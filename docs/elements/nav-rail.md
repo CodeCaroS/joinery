@@ -54,8 +54,8 @@ Source files: [react](../../packages/react/src/NavRail.jsx), [vue](../../package
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| label | `string` |  | Names the navigation, e.g. "Main". |
-| items | `{ href, label, icon?, current?, iconStart?, iconEnd? }[]` |  | Destinations. iconStart and iconEnd are icons before and after the label: a name, or your own element. icon sits above the label. |
+| label | `string` | required | Names the navigation, e.g. "Main". |
+| items | `{ href, label, icon?: icon, current?: boolean, iconStart?: icon, iconEnd?: icon }[]` | required | Destinations. iconStart and iconEnd are icons before and after the label: a name, or your own element. icon sits above the label. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-rail`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 

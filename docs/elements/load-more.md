@@ -73,7 +73,7 @@ Source files: [react](../../packages/react/src/LoadMore.jsx), [vue](../../packag
 | step | `number` | `20` | Batch size, named on the button. |
 | loading | `boolean` | `false` | The next batch is on its way. |
 | done | `boolean` | `false` | No more items (a cursor came back empty). |
-| texts | `object` |  | status, statusOpen, more, end, with {shown}, {total} and {step}. |
+| texts | `{ status?, statusOpen?, more?, end? }` |  | status, statusOpen, more, end, with {shown}, {total} and {step}. |
 | iconStart | `icon` |  | An icon before the button's label: the name of an icon (see Icon), or your own element (React element, Vue component or slot, Svelte snippet, Jinja Markup). Decoration: the label stays the name. |
 | iconEnd | `icon` |  | The same after the label. |
 

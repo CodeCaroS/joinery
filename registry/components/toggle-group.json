@@ -37,11 +37,13 @@
     {
       "name": "label",
       "type": "string",
+      "required": true,
       "description": "Names the toolbar for screen readers, e.g. \"Text style\"."
     },
     {
       "name": "items",
-      "type": "({ value, label, iconStart?, iconEnd? } | { separator: true })[]",
+      "type": "({ value, label, iconStart?: icon, iconEnd?: icon } | { separator: true })[]",
+      "required": true,
       "description": "The buttons in order; { separator: true } splits them into groups. iconStart and iconEnd are icons before and after the label: a name, or your own element."
     },
     {
@@ -54,6 +56,7 @@
   "events": [
     {
       "name": "change",
+      "type": "string[]",
       "description": "With the new array of pressed values, in the order of the buttons. React: onChange, Vue: update:modelValue, Svelte: onchange."
     }
   ],

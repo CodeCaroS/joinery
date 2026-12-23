@@ -78,8 +78,8 @@ Source files: [react](../../packages/react/src/Card.jsx), [vue](../../packages/v
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| id | `string` |  | Required; the title id is derived from it. |
-| title | `string` |  | The item's name, the link text. |
+| id | `string` | required | Required; the title id is derived from it. |
+| title | `string` | required | The item's name, the link text. |
 | href | `string` |  | Where the card goes; passes safeHref. Without it the title is plain text, for an item with no page of its own. |
 | image | `{ src, alt? }` |  | The picture; without it emptyText shows. |
 | duration | `string` |  | "1:25", shown on the picture. |
@@ -89,7 +89,7 @@ Source files: [react](../../packages/react/src/Card.jsx), [vue](../../packages/v
 | comparePrice | `string` |  | A second price, crossed out beside the first. Only shown with price. |
 | compareLabel | `string` | `"Before"` | Read before the crossed-out price. Say what it is: "Before", or "Separately" for a bundle. |
 | level | `number` | `3` | Heading level of the title. |
-| ratio | `"landscape" | "portrait" | "square"` | `"landscape"` | Picture ratio: 16:9, 3:4 or 1:1. |
+| ratio | `"landscape" \| "portrait" \| "square"` | `"landscape"` | Picture ratio: 16:9, 3:4 or 1:1. |
 | emptyText | `string` | `"No preview"` | Shown without a picture. |
 | actions | `content` |  | React: actions prop, Vue: #actions slot, Svelte: actions snippet. |
 | children / default slot | `content` |  | Optional body, e.g. found text. |

@@ -66,6 +66,7 @@
     {
       "name": "label",
       "type": "string",
+      "required": true,
       "description": "What to do, e.g. \"Add videos\"."
     },
     {
@@ -86,7 +87,7 @@
     },
     {
       "name": "files",
-      "type": "{ id, name, size?, state, progress?, detail?, error? }[]",
+      "type": "{ id, name, size?: number, state: \"uploading\" | \"processing\" | \"done\" | \"failed\", progress?: number, detail?, error? }[]",
       "description": "The files and their state, kept by the app. id must be unique on the page and without spaces: Retry points to the error by it."
     },
     {
@@ -97,21 +98,24 @@
     },
     {
       "name": "texts",
-      "type": "object",
+      "type": "{ uploading?, processing?, done?, failed?, retry?, remove?, list?, summary?, failedSummary? }",
       "description": "Overrides the words: uploading, processing, done, failed, retry, remove, list, and the status line summary (\"{done} of {total} uploaded\") and failedSummary (\"{failed} failed\")."
     }
   ],
   "events": [
     {
       "name": "add",
+      "type": "File[]",
       "description": "With the chosen or dropped File objects. React: onAdd, Vue: @add, Svelte: onadd. Send them with uploadFile()."
     },
     {
       "name": "retry",
+      "type": "string",
       "description": "With a file id. React: onRetry, Vue: @retry, Svelte: onretry."
     },
     {
       "name": "remove",
+      "type": "string",
       "description": "With a file id. React: onRemove, Vue: @remove, Svelte: onremove."
     }
   ],

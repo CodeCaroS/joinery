@@ -59,7 +59,7 @@
     },
     {
       "name": "texts",
-      "type": "object",
+      "type": "{ status?, statusOpen?, more?, end? }",
       "description": "status, statusOpen, more, end, with {shown}, {total} and {step}."
     },
     {

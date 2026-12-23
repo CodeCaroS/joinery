@@ -59,19 +59,19 @@ Source files: [react](../../packages/react/src/Select.jsx), [vue](../../packages
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| id | `string` |  | Required; ties label, hint and error to the control. |
-| label | `string` |  | Visible label. |
-| options | `{ value, label }[]` |  | The choices, in the order shown. |
+| id | `string` | required | Required; ties label, hint and error to the control. |
+| label | `string` | required | Visible label. |
+| options | `{ value, label }[]` | required | The choices, in the order shown. |
 | value | `string` |  | The chosen value. React: value + onChange(value), Vue: v-model, Svelte: bind:value. |
 | hint | `string` |  | Help below the control. |
 | error | `string` |  | Error below the control. |
-| width | `"xs" | "s" | "m" | "full"` | `"full"` | Width that hints at the expected input: xs about 5 characters (CVC, postcode), s about 10 (date, phone), m about 20 (city, name). Set in ch, never wider than the field. |
+| width | `"xs" \| "s" \| "m" \| "full"` | `"full"` | Width that hints at the expected input: xs about 5 characters (CVC, postcode), s about 10 (date, phone), m about 20 (city, name). Set in ch, never wider than the field. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-select`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
-- **change**: The new value. React: onChange(value), Vue: update:modelValue, Svelte: onchange(value).
+- **change** (`string`): The new value. React: onChange(value), Vue: update:modelValue, Svelte: onchange(value).
 
 ## State
 

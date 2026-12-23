@@ -58,18 +58,18 @@ Source files: [react](../../packages/react/src/FilterChips.jsx), [vue](../../pac
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| id | `string` |  | Required; label and list ids are derived from it. |
-| label | `string` |  | Names the group, e.g. "Tags". |
-| options | `{ value, label, count?, iconStart?, iconEnd? }[]` |  | The chips, in the order shown. iconStart and iconEnd are icons before and after the label: a name, or your own element. |
+| id | `string` | required | Required; label and list ids are derived from it. |
+| label | `string` | required | Names the group, e.g. "Tags". |
+| options | `{ value, label, count?: number, iconStart?: icon, iconEnd?: icon }[]` | required | The chips, in the order shown. iconStart and iconEnd are icons before and after the label: a name, or your own element. |
 | value | `string[]` | `[]` | Chosen values. React: value + onChange(values), Vue: v-model, Svelte: bind:value. |
 | visible | `number` | `all` | How many show before the rest fold behind "Show n more". Chosen chips always show. |
-| texts | `{ more, less }` |  | "Show {n} more" and "Show fewer" by default. |
+| texts | `{ more?, less? }` |  | "Show {n} more" and "Show fewer" by default. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-chips`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
-- **change**: The new array of values, in the order of the options.
+- **change** (`string[]`): The new array of values, in the order of the options.
 
 ## State
 

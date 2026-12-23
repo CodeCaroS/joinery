@@ -32,11 +32,13 @@
     {
       "name": "id",
       "type": "string",
+      "required": true,
       "description": "Required; the bubble's id, set as the trigger's aria-describedby."
     },
     {
       "name": "text",
       "type": "string",
+      "required": true,
       "description": "The label. A few words."
     },
     {
@@ -51,15 +53,15 @@
     },
     {
       "name": "delay",
-      "type": "number (ms)",
+      "type": "number",
       "default": "700",
-      "description": "Wait before the first tooltip on hover."
+      "description": "Milliseconds before the first tooltip on hover."
     },
     {
       "name": "skip",
-      "type": "number (ms)",
+      "type": "number",
       "default": "300",
-      "description": "How long after one closes the next comes without delay and animation."
+      "description": "Milliseconds after one closes in which the next comes without delay and animation."
     },
     {
       "name": "children / default slot",
@@ -145,7 +147,9 @@
       },
       "child": {
         "tag": "button",
-        "attrs": { "class": "jn-button jn-button--secondary" },
+        "attrs": {
+          "class": "jn-button jn-button--secondary"
+        },
         "text": "Copy"
       },
       "html": "<span class=\"jn-tooltip\"><button type=\"button\" class=\"jn-button jn-button--secondary\">Copy</button><span class=\"jn-tooltip__bubble\" id=\"copy-tip\" role=\"tooltip\" data-keyshortcuts=\"Control+C\">Copy link<kbd class=\"jn-kbd\" aria-hidden=\"true\">Ctrl+C</kbd></span></span>"

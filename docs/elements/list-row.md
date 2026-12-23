@@ -76,12 +76,12 @@ Sits inside a `<ul>` (the component renders the item, the page the list).
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| state | `"neutral" | "running" | "failed" | "ok"` | `"neutral"` | Look of the state word. |
-| stateLabel | `string` |  | The state in words: "Waiting", "Running", "Failed", "Done". |
-| title | `string` |  | Name of the item. |
+| state | `"neutral" \| "running" \| "failed" \| "ok"` | `"neutral"` | Look of the state word. |
+| stateLabel | `string` | required | The state in words: "Waiting", "Running", "Failed", "Done". |
+| title | `string` | required | Name of the item. |
 | href | `string` |  | Makes the title a link. |
 | source | `string` |  | Where the item comes from. |
-| progress | `number | null` |  | 0 to 100; null while the amount is unknown; leave out for no bar. |
+| progress | `number \| null` |  | 0 to 100; null while the amount is unknown; leave out for no bar. |
 | progressLabel | `string` | `"{title}: progress"` | The progress bar's name; {title} is the row's title. |
 | error | `string` |  | What went wrong. |
 | hint | `string` |  | What to do next. |

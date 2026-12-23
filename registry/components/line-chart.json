@@ -87,16 +87,19 @@
     {
       "name": "title",
       "type": "string",
+      "required": true,
       "description": "What is measured, with the unit if there is one."
     },
     {
       "name": "summary",
       "type": "string",
+      "required": true,
       "description": "What the line shows. Required: screen readers get the summary and the table, not the picture."
     },
     {
       "name": "points",
-      "type": "{ label, value }[]",
+      "type": "{ label, value: number }[]",
+      "required": true,
       "description": "The points in time order."
     },
     {

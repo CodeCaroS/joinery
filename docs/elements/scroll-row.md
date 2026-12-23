@@ -58,15 +58,15 @@ Source files: [react](../../packages/react/src/ScrollRow.jsx), [vue](../../packa
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| id | `string` |  | Required; the title id is derived from it. |
-| title | `string` |  | The heading; names the region and the buttons. |
+| id | `string` | required | Required; the title id is derived from it. |
+| title | `string` | required | The heading; names the region and the buttons. |
 | items | `Card props[]` |  | Each item as the props of a Card; its title is one heading level below the row's. |
 | level | `number` | `2` | Heading level of the title. |
 | prevLabel | `string` | `"Previous"` | Before the title in the name of the first button. |
 | nextLabel | `string` | `"Next"` | Before the title in the name of the second button. |
 | countText | `string` | `"{from} to {to} of {total}"` | The count with {from}, {to} and {total}. |
 | countOneText | `string` | `"{from} of {total}"` | The count while one item is in view. |
-| children / default slot | `<li> elements` |  | Instead of items: for cards with actions, or other content. |
+| children / default slot | `content` |  | <li> elements instead of items: for cards with actions, or other content. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-scroll-row`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 

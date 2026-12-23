@@ -59,9 +59,9 @@ Source files: [react](../../packages/react/src/RadioGroup.jsx), [vue](../../pack
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| id | `string` |  | Required. The radios' name and the first radio's id; the others get id-value. Ties hint and error to the group. Option values become part of ids: keep them id-safe. |
-| label | `string` |  | The legend: the question, e.g. "Delivery". |
-| options | `{ value, label }[]` |  | The choices, in a sensible order (not alphabetical by default). |
+| id | `string` | required | Required. The radios' name and the first radio's id; the others get id-value. Ties hint and error to the group. Option values become part of ids: keep them id-safe. |
+| label | `string` | required | The legend: the question, e.g. "Delivery". |
+| options | `{ value, label }[]` | required | The choices, in a sensible order (not alphabetical by default). |
 | value | `string` |  | The checked option; none for a question that needs an active answer. React: value + onChange, Vue: v-model, Svelte: bind:value. |
 | hint | `string` |  | Optional help under the legend. |
 | error | `string` |  | Error text. Says what to choose, e.g. "Choose how you want it delivered". |
@@ -71,7 +71,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 ## Events
 
-- **change**: With the chosen value. React: onChange, Vue: update:modelValue, Svelte: onchange.
+- **change** (`string`): With the chosen value. React: onChange, Vue: update:modelValue, Svelte: onchange.
 
 ## State
 

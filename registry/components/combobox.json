@@ -67,16 +67,18 @@
     {
       "name": "id",
       "type": "string",
+      "required": true,
       "description": "Required; the field's id. The list is {id}-list, options {id}-opt-{n}."
     },
     {
       "name": "label",
       "type": "string",
+      "required": true,
       "description": "The visible label."
     },
     {
       "name": "options",
-      "type": "array",
+      "type": "{ value, label }[]",
       "description": "[{ value, label }]."
     },
     {
@@ -119,17 +121,19 @@
     },
     {
       "name": "texts",
-      "type": "object",
+      "type": "{ results?, one?, none?, loading?, remove?, removed? }",
       "description": "{ results: \"{count} results\", one, none, loading, remove: \"Remove {label}\", removed: \"{label} removed\" }."
     }
   ],
   "events": [
     {
       "name": "change",
+      "type": "string | string[]",
       "description": "A value was picked or removed; gets the new value (an array with multiple). React: onChange, Vue: update:modelValue, Svelte: onchange."
     },
     {
       "name": "search",
+      "type": "string",
       "description": "The text changed; gets it. React: onSearch, Vue: @search, Svelte: onsearch, joinery.js: joinery:search."
     }
   ],

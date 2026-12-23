@@ -47,11 +47,13 @@
     {
       "name": "label",
       "type": "string",
+      "required": true,
       "description": "Names the navigation, e.g. \"Main\"."
     },
     {
       "name": "items",
-      "type": "{ href, label, icon?, current?, iconStart?, iconEnd? }[]",
+      "type": "{ href, label, icon?: icon, current?: boolean, iconStart?: icon, iconEnd?: icon }[]",
+      "required": true,
       "description": "Three to five destinations. iconStart and iconEnd are icons before and after the label: a name, or your own element. icon sits above the label."
     }
   ],

@@ -44,18 +44,18 @@ Source files: [react](../../packages/react/src/ConsentBanner.jsx), [vue](../../p
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| id | `string` |  | Required; ties the title and the boxes together. |
-| title | `string` |  | The question. |
-| text | `string` |  | What is stored, by whom, for what. |
+| id | `string` | required | Required; ties the title and the boxes together. |
+| title | `string` | required | The question. |
+| text | `string` | required | What is stored, by whom, for what. |
 | purposes | `{ id, label, hint? }[]` |  | One per purpose; without purposes there is no Choose. |
 | privacyHref | `string` |  | Link to the privacy policy. |
-| texts | `object` |  | Overrides the button words. |
+| texts | `{ reject?, accept?, choose?, save?, privacy?, purposes? }` |  | Overrides the button words. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-consent`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
-- **decide**: With the ids agreed to: [] for Reject all, every id for Accept all, the checked ones for Save choice. React: onDecide, Vue: decide, Svelte: ondecide. Store the choice with a date and offer a way back to it, as easy as this one.
+- **decide** (`string[]`): With the ids agreed to: [] for Reject all, every id for Accept all, the checked ones for Save choice. React: onDecide, Vue: decide, Svelte: ondecide. Store the choice with a date and offer a way back to it, as easy as this one.
 
 ## State
 

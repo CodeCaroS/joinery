@@ -44,8 +44,8 @@ Source files: [react](../../packages/react/src/ChatComposer.jsx), [vue](../../pa
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| id | `string` |  | The field's id. |
-| label | `string` |  | Names the field for screen readers, e.g. "Message to Ana". |
+| id | `string` | required | The field's id. |
+| label | `string` | required | Names the field for screen readers, e.g. "Message to Ana". |
 | sendLabel | `string` | `"Send"` | The button's label. |
 | iconStart | `icon` |  | An icon before the send button's label: the name of an icon (see Icon), or your own element (React element, Vue component or slot, Svelte snippet, Jinja Markup). Decoration: the label stays the name. |
 | iconEnd | `icon` |  | The same after the label. |
@@ -57,7 +57,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 ## Events
 
-- **send**: With the trimmed text; then the field empties and keeps the focus. Empty messages are not sent. React: onSend, Vue: @send, Svelte: onsend, joinery.js: joinery:send.
+- **send** (`string`): With the trimmed text; then the field empties and keeps the focus. Empty messages are not sent. React: onSend, Vue: @send, Svelte: onsend, joinery.js: joinery:send.
 
 ## State
 

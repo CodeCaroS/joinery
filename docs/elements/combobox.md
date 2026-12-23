@@ -69,24 +69,24 @@ Source files: [react](../../packages/react/src/Combobox.jsx), [vue](../../packag
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| id | `string` |  | Required; the field's id. The list is {id}-list, options {id}-opt-{n}. |
-| label | `string` |  | The visible label. |
-| options | `array` |  | [{ value, label }]. |
-| value | `string | string[]` |  | Controlled: the chosen value, or with multiple the chosen values; render what change reports. Vue: v-model, Svelte: bind:value. |
+| id | `string` | required | Required; the field's id. The list is {id}-list, options {id}-opt-{n}. |
+| label | `string` | required | The visible label. |
+| options | `{ value, label }[]` |  | [{ value, label }]. |
+| value | `string \| string[]` |  | Controlled: the chosen value, or with multiple the chosen values; render what change reports. Vue: v-model, Svelte: bind:value. |
 | multiple | `boolean` | `false` | Several choices, shown as chips; the list stays open while picking. |
 | filter | `boolean` | `true` | false: the app filters (it hears search and sets options), e.g. results from a server. |
 | loading | `boolean` | `false` | The app is loading options: the list says so and is aria-busy. |
 | hint | `string` |  | Help below the field. |
 | error | `string` |  | Error below the field; sets aria-invalid. |
 | placeholder | `string` |  | An example, never instead of the label. |
-| texts | `object` |  | { results: "{count} results", one, none, loading, remove: "Remove {label}", removed: "{label} removed" }. |
+| texts | `{ results?, one?, none?, loading?, remove?, removed? }` |  | { results: "{count} results", one, none, loading, remove: "Remove {label}", removed: "{label} removed" }. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-combobox__input`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
-- **change**: A value was picked or removed; gets the new value (an array with multiple). React: onChange, Vue: update:modelValue, Svelte: onchange.
-- **search**: The text changed; gets it. React: onSearch, Vue: @search, Svelte: onsearch, joinery.js: joinery:search.
+- **change** (`string | string[]`): A value was picked or removed; gets the new value (an array with multiple). React: onChange, Vue: update:modelValue, Svelte: onchange.
+- **search** (`string`): The text changed; gets it. React: onSearch, Vue: @search, Svelte: onsearch, joinery.js: joinery:search.
 
 ## State
 

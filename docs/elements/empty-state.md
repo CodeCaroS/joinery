@@ -48,7 +48,7 @@ Source files: [react](../../packages/react/src/EmptyState.jsx), [vue](../../pack
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| title | `string` |  | What is missing. |
+| title | `string` | required | What is missing. |
 | children / default slot | `content` |  | Why, and how it fills. |
 | action | `content` |  | React: action prop, Vue: #action slot, Svelte: action snippet. |
 

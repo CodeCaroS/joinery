@@ -39,7 +39,8 @@
   "props": [
     {
       "name": "items",
-      "type": "{ summary, content?, open?, iconStart?, iconEnd? }[]",
+      "type": "{ summary, content?, open?: boolean, iconStart?: icon, iconEnd?: icon }[]",
+      "required": true,
       "description": "The panels in order; content is the panel's text, open starts it open. iconStart and iconEnd are icons before and after the label: a name, or your own element."
     },
     {
@@ -56,6 +57,7 @@
   "events": [
     {
       "name": "toggle",
+      "type": "{ index: number, open: boolean }",
       "description": "A panel opened or closed, with { index, open }. React: onToggle, Vue: @toggle, Svelte: ontoggle, joinery.js: joinery:toggle on the Accordion."
     }
   ],

@@ -54,7 +54,7 @@
   "props": [
     {
       "name": "steps",
-      "type": "{ label, href?, iconStart?, iconEnd? }[]",
+      "type": "{ label, href?, iconStart?: icon, iconEnd?: icon }[]",
       "description": "The steps in order. href makes a done step a link back. iconStart and iconEnd are icons before and after the label: a name, or your own element."
     },
     {
@@ -133,6 +133,12 @@
       "text": "Keep the steps in a list, so their order and number are in the markup.",
       "sources": [
         "wcag-info-relationships"
+      ]
+    },
+    {
+      "text": "Count what people have already done as a done step, for example the account they just signed in to. People speed up when the goal feels closer: with 2 of 12 stamps given for free customers filled a card in 12.7 days, with an empty card of 10 in 15.6, for the same ten purchases. Only real steps count; an invented one is a trick.",
+      "sources": [
+        "kivetz-goal-gradient"
       ]
     }
   ],

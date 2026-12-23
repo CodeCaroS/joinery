@@ -68,9 +68,9 @@ Source files: [react](../../packages/react/src/ActivityIndicator.jsx), [vue](../
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| state | `"neutral" | "running" | "ok" | "failed"` | `"neutral"` | The state, with StatusTag's names: waiting, running, done, failed. |
+| state | `"neutral" \| "running" \| "ok" \| "failed"` | `"neutral"` | The state, with StatusTag's names: waiting, running, done, failed. |
 | label | `string` |  | Optional visible name; then the glyph is decoration and the text is read. |
-| names | `{ neutral, running, ok, failed }` |  | Names read when no label is shown (ACTIVITY_NAMES by default: Waiting, Running, Done, Failed). |
+| names | `{ neutral?, running?, ok?, failed? }` |  | Names read when no label is shown (ACTIVITY_NAMES by default: Waiting, Running, Done, Failed). |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-activity`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 

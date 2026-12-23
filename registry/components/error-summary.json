@@ -42,13 +42,14 @@
     {
       "name": "id",
       "type": "string",
+      "required": true,
       "description": "Required. Names the summary by its heading and is stable across server and client."
     },
     {
       "name": "errors",
       "type": "{ field, text }[]",
       "default": "[]",
-      "description": "field is the id of the input to focus (required): for a date of three fields the first wrong one, for radios and checkboxes the first option. text is the field's own message, word for word. Empty renders nothing."
+      "description": "field is the id of the input to focus (required): for a date of three fields the first wrong one, for radios and checkboxes the first option. text is the field's own message, word for word. Empty renders nothing. The errors of the last submit, never live ones: the summary takes the focus when it appears."
     },
     {
       "name": "title",
@@ -106,6 +107,12 @@
       "text": "While it is shown, the page title starts with \"Error: \". The app sets the title; the component does not.",
       "sources": [
         "govuk-error-summary",
+        "govuk-validation"
+      ]
+    },
+    {
+      "text": "Pass the errors of the last submit, not errors computed on every keystroke: the summary takes the focus when it appears, so a live list would pull people out of the field they are typing in. Compute the list on submit, keep it in state and count attempt up.",
+      "sources": [
         "govuk-validation"
       ]
     }

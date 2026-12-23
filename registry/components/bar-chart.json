@@ -51,6 +51,7 @@
     {
       "name": "title",
       "type": "string",
+      "required": true,
       "description": "What is measured, with the unit if there is one."
     },
     {
@@ -60,7 +61,8 @@
     },
     {
       "name": "data",
-      "type": "{ label, value }[]",
+      "type": "{ label, value: number }[]",
+      "required": true,
       "description": "The bars in the order to show; sort them when ranking is the point. Values are shown as given, so format them first; negative values draw as empty bars."
     },
     {

@@ -15,7 +15,7 @@ What a component library can do about the OWASP Top 10:2025: render data as text
 | 1 | HTML sinks and code from strings | never | Data is rendered as text; a sink turns it into markup or code (XSS). Allowed in: `packages/python/src/joinery/helpers.py` (attrs() escapes every value before it joins them). | yes, in framework code |
 | 2 | style attributes in components or examples | never | A strict CSP blocks them; set custom properties with setVar(). | yes, in framework code, examples |
 | 3 | javascript:, data: or vbscript: URLs, inline handlers and scripts in examples | never | Examples are copied; they must not show code in URLs or attributes. | yes, in examples |
-| 4 | A link href straight from data | never | hrefs from props go through safeHref() (jn_safe_href in Jinja); only a fragment written as "#…" needs none. | yes, in framework code |
+| 4 | A link href straight from data | never | hrefs from props go through safeHref() (jn_safe_href in Jinja) or AppLink, which calls it; only a fragment written as "#…" needs none. | yes, in framework code |
 
 ## Rules
 

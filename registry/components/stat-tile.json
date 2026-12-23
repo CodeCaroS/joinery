@@ -34,16 +34,19 @@
     {
       "name": "label",
       "type": "string",
+      "required": true,
       "description": "What is counted."
     },
     {
       "name": "value",
       "type": "string | number",
+      "required": true,
       "description": "Formatted number."
     },
     {
       "name": "compare",
       "type": "string",
+      "required": true,
       "description": "Required: the comparison."
     },
     {

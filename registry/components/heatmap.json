@@ -75,6 +75,7 @@
     {
       "name": "label",
       "type": "string",
+      "required": true,
       "description": "Required. What is tracked (\"Reading\"); the caption reads it with the period the preset shows. Without a preset it is the grid's whole name, so the table is never unnamed."
     },
     {
@@ -174,6 +175,7 @@
   "events": [
     {
       "name": "select",
+      "type": "string",
       "description": "Only with selectable: with the key of the cell clicked or pressed. React: onSelect, Vue: select, Svelte: onselect, enhance.js: joinery:select."
     }
   ],

@@ -44,9 +44,9 @@ Source files: [react](../../packages/react/src/StatTile.jsx), [vue](../../packag
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| label | `string` |  | What is counted. |
-| value | `string | number` |  | Formatted number. |
-| compare | `string` |  | Required: the comparison. |
+| label | `string` | required | What is counted. |
+| value | `string \| number` | required | Formatted number. |
+| compare | `string` | required | Required: the comparison. |
 | flag | `boolean` | `false` | Marks the one tile that needs attention: a line for the eye and flagLabel for screen readers. |
 | flagLabel | `string` | `"Needs attention"` | What a flagged tile says to screen readers, after the comparison (WCAG 1.3.1: the flag is not only a line). |
 

@@ -40,16 +40,19 @@
     {
       "name": "id",
       "type": "string",
+      "required": true,
       "description": "Prefixes the item ids (<id>-<value>)."
     },
     {
       "name": "label",
       "type": "string",
+      "required": true,
       "description": "Names the tree, e.g. \"Folders\"."
     },
     {
       "name": "items",
-      "type": "{ value, label, children?, expanded?, iconStart?, iconEnd? }[]",
+      "type": "{ value, label, children?: same[], expanded?: boolean, iconStart?: icon, iconEnd?: icon }[]",
+      "required": true,
       "description": "The items; values become part of ids, so keep them id-safe. expanded starts an item open. iconStart and iconEnd are icons before and after the label: a name, or your own element."
     },
     {
@@ -67,10 +70,12 @@
   "events": [
     {
       "name": "change",
+      "type": "string",
       "description": "With the newly selected value. React: onChange, Vue: update:modelValue, Svelte: onchange (or bind:value), joinery.js: joinery:change."
     },
     {
       "name": "toggle",
+      "type": "{ value, open: boolean }",
       "description": "An item opened or closed, with { value, open }. React: onToggle, Vue: @toggle, Svelte: ontoggle, joinery.js: joinery:toggle."
     }
   ],

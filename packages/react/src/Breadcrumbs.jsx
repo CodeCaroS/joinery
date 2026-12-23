@@ -1,4 +1,4 @@
-import { safeHref } from "@codecaros/joinery-core/behaviors/url.js";
+import { AppLink } from "./AppLink.jsx";
 import { cx } from "./cx.js";
 import { IconText } from "./IconText.jsx";
 
@@ -15,7 +15,7 @@ export function Breadcrumbs({ label = "Breadcrumb", items, className, ...rest })
           <li key={item.href ?? item.label} className="jn-crumbs__item">
             {i === last
               ? <span className="jn-crumbs__current" aria-current="page"><IconText icons={item}>{item.label}</IconText></span>
-              : <a className="jn-crumbs__link" href={safeHref(item.href)}><IconText icons={item}>{item.label}</IconText></a>}
+              : <AppLink className="jn-crumbs__link" href={item.href}><IconText icons={item}>{item.label}</IconText></AppLink>}
           </li>
         ))}
       </ol>

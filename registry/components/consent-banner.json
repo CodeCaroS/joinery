@@ -42,16 +42,19 @@
     {
       "name": "id",
       "type": "string",
+      "required": true,
       "description": "Required; ties the title and the boxes together."
     },
     {
       "name": "title",
       "type": "string",
+      "required": true,
       "description": "The question."
     },
     {
       "name": "text",
       "type": "string",
+      "required": true,
       "description": "What is stored, by whom, for what."
     },
     {
@@ -66,13 +69,14 @@
     },
     {
       "name": "texts",
-      "type": "object",
+      "type": "{ reject?, accept?, choose?, save?, privacy?, purposes? }",
       "description": "Overrides the button words."
     }
   ],
   "events": [
     {
       "name": "decide",
+      "type": "string[]",
       "description": "With the ids agreed to: [] for Reject all, every id for Accept all, the checked ones for Save choice. React: onDecide, Vue: decide, Svelte: ondecide. Store the choice with a date and offer a way back to it, as easy as this one."
     }
   ],

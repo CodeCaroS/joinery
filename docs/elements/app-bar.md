@@ -64,12 +64,12 @@ Source files: [react](../../packages/react/src/AppBar.jsx), [vue](../../packages
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| title | `string` |  | Name of the site or app; names the home link. |
+| title | `string` | required | Name of the site or app; names the home link. |
 | home | `string` | `"/"` | Where the title links to. |
-| logo | `node | snippet | HTML` |  | Optional decorative logo (Vue: #logo slot, Svelte: logo snippet, Jinja: Markup). |
-| items | `{ href, label, current?, iconStart?, iconEnd? }[]` | `[]` | Main destinations; current marks the page you are on. iconStart and iconEnd are icons before and after the label: a name, or your own element. |
+| logo | `content` |  | Optional decorative logo (Vue: #logo slot, Svelte: logo snippet, Jinja: Markup). |
+| items | `{ href, label, current?: boolean, iconStart?: icon, iconEnd?: icon }[]` | `[]` | Main destinations; current marks the page you are on. iconStart and iconEnd are icons before and after the label: a name, or your own element. |
 | navLabel | `string` | `"Main"` | Names the navigation. |
-| skipTo | `string | null` | `"main"` | Id of the main content for the skip link; null for none. |
+| skipTo | `string \| null` | `"main"` | Id of the main content for the skip link; null for none. |
 | skipLabel | `string` | `"Skip to content"` | Text of the skip link. |
 | children / default slot | `content` |  | Tools at the end, such as a ThemeSwitch. |
 

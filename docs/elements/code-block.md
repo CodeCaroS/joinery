@@ -90,19 +90,19 @@ Source files: [react](../../packages/react/src/CodeBlock.jsx), [vue](../../packa
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| code | `string` |  | The code, shown as text (never as HTML) and copied as it is. |
-| label | `string` |  | Visible name in the bar and the name of the code region, e.g. "HTML". |
+| code | `string` | required | The code, shown as text (never as HTML) and copied as it is. |
+| label | `string` | required | Visible name in the bar and the name of the code region, e.g. "HTML". |
 | language | `string` |  | Highlights the code: html, vue, svelte, css, js, ts, jsx, tsx, json, php, python, bash, jinja, sql, yaml (and aliases like typescript, py, sh, yml). Also set as class language-<x> on <code>. Unknown or missing: plain text. |
 | lineNumbers | `boolean` | `false` | Numbers every line; the numbers are not copied. |
 | copyLabel | `string` | `"Copy " + label` | The copy button's label; it names what it copies, so several blocks on one page stay apart. |
-| texts | `{ copied, failed }` |  | Overrides the CopyButton's status texts. |
+| texts | `{ copied?, failed? }` |  | Overrides the CopyButton's status texts. |
 | wrap | `boolean` | `false` | Wrap long lines instead of scrolling. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-code`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
-- **copy**: After a successful copy, with the code. React: onCopy, Vue: @copy, Svelte: oncopy.
+- **copy** (`string`): After a successful copy, with the code. React: onCopy, Vue: @copy, Svelte: oncopy.
 
 ## State
 

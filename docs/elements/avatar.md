@@ -54,9 +54,9 @@ Source files: [react](../../packages/react/src/Avatar.jsx), [vue](../../packages
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| name | `string` |  | The person's name: read as the avatar's name and the source of the initials. |
+| name | `string` | required | The person's name: read as the avatar's name and the source of the initials. |
 | src | `string` |  | Optional picture URL. |
-| size | `"m" | "s"` | `"m"` | m 44px (the touch target), s 24px (the minimum target), for lists and inline text. |
+| size | `"m" \| "s"` | `"m"` | m 44px (the touch target), s 24px (the minimum target), for lists and inline text. |
 | decorative | `boolean` | `false` | Hides the avatar from screen readers when the name is written right beside it, so it isn't read twice. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-avatar`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.

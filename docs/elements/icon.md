@@ -64,7 +64,7 @@ Source files: [react](../../packages/react/src/Icon.jsx), [vue](../../packages/v
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| name | `string` |  | Which icon: `add`, `minus`, `close`, `check`, `check-circle`, `chevron-down`, `chevron-up`, `chevron-left`, `chevron-right`, `arrow-left`, `arrow-right`, `search`, `menu`, `more`, `home`, `settings`, `user`, `calendar`, `eye`, `eye-closed`, `copy`, `trash`, `upload`, `download`, `filter`, `sort`, `bell`, `heart`, `star`, `play`, `pause`, `info`, `warning`, `edit`, `link`, `share`, `logout`, `refresh`. setIcons() replaces any of them or adds names of your own. An unknown name renders nothing. |
+| name | `string` | required | Which icon: `add`, `minus`, `close`, `check`, `check-circle`, `chevron-down`, `chevron-up`, `chevron-left`, `chevron-right`, `arrow-left`, `arrow-right`, `search`, `menu`, `more`, `home`, `settings`, `user`, `calendar`, `eye`, `eye-closed`, `copy`, `trash`, `upload`, `download`, `filter`, `sort`, `bell`, `heart`, `star`, `play`, `pause`, `info`, `warning`, `edit`, `link`, `share`, `logout`, `refresh`. setIcons() replaces any of them or adds names of your own. An unknown name renders nothing. |
 | label | `string` |  | Only for an icon that stands alone: its name (role=img). Beside words leave it out, the words name it. |
 | optical | `boolean` | `false` | Nudges a one-sided glyph (play, arrow) an eighth of its size toward its open side. Glyphs are not mirrored right to left, so neither is the nudge. |
 

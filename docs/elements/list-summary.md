@@ -44,7 +44,7 @@ Source files: [react](../../packages/react/src/ListSummary.jsx), [vue](../../pac
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| items | `{ count, label }[]` | `[]` | Counts in reading order. |
+| items | `{ count: number, label }[]` | `[]` | Counts in reading order. |
 | note | `string` |  | A remark at the end. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-summary`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.

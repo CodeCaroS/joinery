@@ -26,12 +26,13 @@
     {
       "name": "label",
       "type": "string",
+      "required": true,
       "description": "Accessible name, e.g. \"Queue\"."
     },
     {
       "name": "value",
-      "type": "number 0 to 100",
-      "description": "Leave out while unknown."
+      "type": "number",
+      "description": "0 to 100. Leave out while unknown."
     }
   ],
   "states": [
@@ -47,6 +48,12 @@
       "text": "A thin line instead of a spinner.",
       "sources": [
         "lead-raycast"
+      ]
+    },
+    {
+      "text": "value is what is really done, from 0. Don't start the bar part full or let it run ahead of the work: the studies on head starts are about things people do themselves (see Stepper), not about waiting.",
+      "sources": [
+        "kivetz-goal-gradient"
       ]
     }
   ],

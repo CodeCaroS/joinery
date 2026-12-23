@@ -1,7 +1,7 @@
 ---
 version: "alpha"
 name: "joinery csv"
-description: "joinery 0.56.0, theme csv: The CSV & Co. brand: navy ink, amber marker, Archivo where it is installed. Dark amber #a65f00 carries small accents on white."
+description: "joinery 0.57.0, theme csv: The CSV & Co. brand: navy ink, amber marker, Archivo where it is installed. Dark amber #a65f00 carries small accents on white."
 colors:
   primary: "#14213d"
   tertiary: "#fca311"

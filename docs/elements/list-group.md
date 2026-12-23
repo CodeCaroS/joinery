@@ -48,12 +48,12 @@ Source files: [react](../../packages/react/src/ListGroup.jsx), [vue](../../packa
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| title | `string` |  | Name of the group. |
+| title | `string` | required | Name of the group. |
 | count | `number` |  | Number of items in the whole group, not only the shown ones. |
-| level | `2 | 3 | 4` | `2` | Heading level, to fit the page outline. |
+| level | `2 \| 3 \| 4` | `2` | Heading level, to fit the page outline. |
 | moreHref | `string` |  | Where all items are; shows the link. |
 | moreLabel | `string` | `"Show all"` | Text of the link; the count is added. |
-| children / default slot | `ListRow` |  | The rows. |
+| children / default slot | `content` |  | The rows: ListRow elements. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-group`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 

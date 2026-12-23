@@ -3,7 +3,7 @@
 // items: [{ href, label, current? }]. open drives showModal()/close(); emits "close" on the close button,
 // Escape and a click beside it. The default slot goes below the list (account, settings).
 import { onMounted, ref, watch } from "vue";
-import { safeHref } from "@codecaros/joinery-core/behaviors/url.js";
+import { AppLink } from "./app-link.js";
 import { IconText } from "./icon-text.js";
 const props = defineProps({ id: { type: String, required: true }, title: { type: String, required: true },
   items: { type: Array, required: true }, open: Boolean, closeLabel: { type: String, default: "Close" } });
@@ -28,7 +28,7 @@ watch(() => props.open, sync);
     <nav class="jn-drawer__nav" :aria-labelledby="`${id}-title`">
       <ul class="jn-drawer__list">
         <li v-for="item in items" :key="item.href">
-          <a class="jn-drawer__item" :href="safeHref(item.href)" :aria-current="item.current ? 'page' : undefined"><IconText :icons="item">{{ item.label }}</IconText></a>
+          <AppLink class="jn-drawer__item" :href="item.href" :aria-current="item.current ? 'page' : undefined"><IconText :icons="item">{{ item.label }}</IconText></AppLink>
         </li>
       </ul>
     </nav>

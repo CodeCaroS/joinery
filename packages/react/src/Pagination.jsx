@@ -1,5 +1,5 @@
 import { pageWindow, fill } from "@codecaros/joinery-core/behaviors/pages.js";
-import { safeHref } from "@codecaros/joinery-core/behaviors/url.js";
+import { AppLink } from "./AppLink.jsx";
 import { cx } from "./cx.js";
 import { IconText } from "./IconText.jsx";
 
@@ -16,7 +16,7 @@ export function Pagination({ page = 1, count = 1, href, around = 1, texts, iconS
     const common = { className: "jn-pagination__link", ...extra };
     if (off) return <span {...common} role="link" aria-disabled="true">{content}</span>;
     return href
-      ? <a {...common} href={safeHref(fill(href, { page: n }))}>{content}</a>
+      ? <AppLink {...common} href={fill(href, { page: n })}>{content}</AppLink>
       : <button {...common} type="button" data-page={n} onClick={() => onChange?.(n)}>{content}</button>;
   };
   return (

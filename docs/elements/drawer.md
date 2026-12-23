@@ -48,9 +48,9 @@ Source files: [react](../../packages/react/src/Drawer.jsx), [vue](../../packages
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| id | `string` |  | Required; the title id is derived from it. |
-| title | `string` |  | Names the drawer and its navigation. |
-| items | `{ href, label, current?, iconStart?, iconEnd? }[]` |  | Destinations; hrefs pass safeHref. iconStart and iconEnd are icons before and after the label: a name, or your own element. |
+| id | `string` | required | Required; the title id is derived from it. |
+| title | `string` | required | Names the drawer and its navigation. |
+| items | `{ href, label, current?: boolean, iconStart?: icon, iconEnd?: icon }[]` | required | Destinations; hrefs pass safeHref. iconStart and iconEnd are icons before and after the label: a name, or your own element. |
 | open | `boolean` | `false` | Opens with showModal(), closes with close(). |
 | closeLabel | `string` | `"Close"` | Accessible name of the close button. |
 | children / default slot | `content` |  | Below the list, e.g. account and settings. |

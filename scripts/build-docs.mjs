@@ -37,6 +37,9 @@ function fontSizesUsed() {
   return [...used].sort((a, b) => tokens.findIndex(t => t.name === a) - tokens.findIndex(t => t.name === b));
 }
 
+// Text in a table cell: a bare | would end the cell, also inside `code`.
+const cell = text => text.replace(/\|/g, "\\|");
+
 // One page per element. Usage first (summary, when to use, examples, import, props, events, state), then
 // accessibility, rules and behavior, then relations and the reference: anatomy, tokens, sources.
 for (const el of elements) {
@@ -72,9 +75,9 @@ for (const el of elements) {
     if (el.parent) L.push(`Sits inside a \`<${el.parent}>\` (the component renders the item, the page the list).`, "");
 
     L.push("## Props", "", "| Name | Type | Default | Description |", "|---|---|---|---|",
-      ...el.props.map(p => `| ${p.name} | \`${p.type}\` | ${p.default ? `\`${p.default}\`` : ""} | ${p.description} |`), "");
+      ...el.props.map(p => `| ${p.name} | \`${cell(p.type)}\` | ${p.default ? `\`${cell(p.default)}\`` : p.required ? "required" : ""} | ${cell(p.description)} |`), "");
     L.push(`Other attributes (\`aria-*\`, \`data-*\` and native ones such as \`required\`) go to \`.${el.attributes}\`. React and Svelte take \`className\` / \`class\`, Vue \`class\` and Jinja \`class_\` on the root.`, "");
-    if (el.events?.length) L.push("## Events", "", ...el.events.map(e => `- **${e.name}**: ${e.description}`), "");
+    if (el.events?.length) L.push("## Events", "", ...el.events.map(e => `- **${e.name}**${e.type && e.type !== "native" ? ` (\`${e.type}\`)` : ""}: ${e.description}`), "");
     if (el.state) L.push("## State", "", `\`${el.state}\`: ${STATE_MEANING[el.state]}`, "");
     if (el.states?.length) L.push("## States", "", el.states.map(s => `\`${s}\``).join(", "), "");
     if (el.interaction) L.push("## Interaction states", "", "| State | Look |", "|---|---|", ...Object.entries(el.interaction).map(([k, v]) => `| ${k} | ${v.replace(/\|/g, "\\|")} |`), "");

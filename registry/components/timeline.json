@@ -58,16 +58,18 @@
     {
       "name": "label",
       "type": "string",
+      "required": true,
       "description": "Name of the whole timeline, e.g. \"Said and shown\"."
     },
     {
       "name": "duration",
       "type": "number",
+      "required": true,
       "description": "Length of the axis in seconds."
     },
     {
       "name": "lanes",
-      "type": "{ label: string, tone?: \"plain\" | \"marker\", events: { start: number, end: number, text: string }[] }[]",
+      "type": "{ label, tone?: \"plain\" | \"marker\", events: { start: number, end: number, text }[] }[]",
       "description": "The lanes from top to bottom; times in seconds. Events may come in any order."
     },
     {
@@ -80,6 +82,7 @@
   "events": [
     {
       "name": "seek",
+      "type": "number",
       "description": "An event's button was activated; carries its start in seconds. React: onSeek, Vue: @seek, Svelte: onseek, vanilla: joinery:seek."
     }
   ],

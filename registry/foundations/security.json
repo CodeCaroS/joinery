@@ -117,8 +117,8 @@
       "number": 4,
       "text": "A link href straight from data",
       "status": "never",
-      "reason": "hrefs from props go through safeHref() (jn_safe_href in Jinja); only a fragment written as \"#…\" needs none.",
-      "source": "\\bhref=\\{(?!\\s*(safeHref\\(|url\\(|fieldHref\\(|[`\"']#))|:href=\"(?!\\s*(safeHref\\(|url\\(|fieldHref\\(|[`']#))|\\s:href(?![=\\w])|\\bhref=\"\\{|<a\\b[^>]*\\s\\{href\\}|[\"']href[\"']\\s*:\\s*(?!\\s*(jn_safe_href\\(|[\"']#))|\\.href\\s*=(?!=)|setAttribute\\(\\s*[\"'](xlink:)?href[\"']|<a\\b[^>]*\\{\\.\\.\\.(?!rest\\b|attrs\\b|props\\b|common\\b)|\\bhref:\\s*(?!\\s*(safeHref\\(|url\\(|fieldHref\\(|[\"'`]#|String\\b|\\{ type))"
+      "reason": "hrefs from props go through safeHref() (jn_safe_href in Jinja) or AppLink, which calls it; only a fragment written as \"#…\" needs none.",
+      "source": "(?<!<AppLink\\b[^<>]*)\\bhref=\\{(?!\\s*(safeHref\\(|url\\(|fieldHref\\(|[`\"']#))|(?<!<AppLink\\b[^<>]*):href=\"(?!\\s*(safeHref\\(|url\\(|fieldHref\\(|[`']#))|\\s:href(?![=\\w])|\\bhref=\"\\{|<a\\b[^>]*\\s\\{href\\}|[\"']href[\"']\\s*:\\s*(?!\\s*(jn_safe_href\\(|[\"']#))|\\.href\\s*=(?!=)|setAttribute\\(\\s*[\"'](xlink:)?href[\"']|<a\\b[^>]*\\{\\.\\.\\.(?!rest\\b|attrs\\b|props\\b|common\\b)|\\bhref:\\s*(?!\\s*(safeHref\\(|url\\(|fieldHref\\(|[\"'`]#|String\\b|\\{ type))|\\bh\\([^)]*\\{[^}]*\\bhref\\s*\\}"
     }
   ],
   "relations": [

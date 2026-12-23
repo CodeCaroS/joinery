@@ -60,16 +60,19 @@
     {
       "name": "id",
       "type": "string",
+      "required": true,
       "description": "Required; the title id is derived from it."
     },
     {
       "name": "title",
       "type": "string",
+      "required": true,
       "description": "Names the drawer and its navigation."
     },
     {
       "name": "items",
-      "type": "{ href, label, current?, iconStart?, iconEnd? }[]",
+      "type": "{ href, label, current?: boolean, iconStart?: icon, iconEnd?: icon }[]",
+      "required": true,
       "description": "Destinations; hrefs pass safeHref. iconStart and iconEnd are icons before and after the label: a name, or your own element."
     },
     {

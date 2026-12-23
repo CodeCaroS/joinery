@@ -110,7 +110,7 @@
     },
     {
       "name": "texts",
-      "type": "{ previous, next, marked }",
+      "type": "{ previous?, next?, marked? }",
       "default": "English",
       "description": "The words: \"Previous month\", \"Next month\" and \"has entries\", for another language or another meaning of a mark."
     }
@@ -118,10 +118,12 @@
   "events": [
     {
       "name": "change",
+      "type": "string",
       "description": "With the ISO day chosen. React: onChange, Vue: update:modelValue, Svelte: onchange, Jinja: joinery:change."
     },
     {
       "name": "month",
+      "type": "string",
       "description": "With the month now shown (\"2026-04\"), to load its marks. React: onMonth, Vue: @month, Svelte: onmonth, Jinja: joinery:month."
     }
   ],

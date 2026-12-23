@@ -61,6 +61,7 @@
   "events": [
     {
       "name": "expire",
+      "type": "string",
       "description": "A toast's time is up or Dismiss was pressed; carries its id. Take it out of toasts. React: onExpire, Vue: expire, Svelte: onexpire, vanilla: joinery:expire (enhance.js removes it itself). In the frameworks the toast stays until the app takes it out of toasts."
     }
   ],

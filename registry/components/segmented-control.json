@@ -32,11 +32,13 @@
     {
       "name": "label",
       "type": "string",
+      "required": true,
       "description": "Names the group for screen readers, e.g. \"Theme\"."
     },
     {
       "name": "options",
-      "type": "{ value, label, iconStart?, iconEnd? }[]",
+      "type": "{ value: string | number, label, iconStart?: icon, iconEnd?: icon }[]",
+      "required": true,
       "description": "The choices. iconStart and iconEnd are icons before and after the label: a name, or your own element."
     },
     {
@@ -48,6 +50,7 @@
   "events": [
     {
       "name": "change",
+      "type": "string | number",
       "description": "With the new value. React: onChange, Vue: update:modelValue, Svelte: onchange."
     }
   ],

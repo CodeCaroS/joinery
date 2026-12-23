@@ -1,6 +1,6 @@
 {
   "name": "@codecaros/joinery-react",
-  "version": "0.56.0",
+  "version": "0.57.0",
   "description": "joinery components for React.",
   "type": "module",
   "license": "MIT",
@@ -25,16 +25,26 @@
   "files": [
     "dist"
   ],
+  "types": "./dist/index.d.ts",
   "exports": {
-    ".": "./dist/index.js"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
   },
   "sideEffects": [
     "./dist/index.js"
   ],
   "dependencies": {
-    "@codecaros/joinery-core": "0.56.0"
+    "@codecaros/joinery-core": "0.57.0"
   },
   "peerDependencies": {
+    "@types/react": ">=18",
     "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "@types/react": {
+      "optional": true
+    }
   }
 }

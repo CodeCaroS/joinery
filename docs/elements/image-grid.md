@@ -58,9 +58,9 @@ Source files: [react](../../packages/react/src/ImageGrid.jsx), [vue](../../packa
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| items | `{ src, alt, caption? }[]` |  | The pictures; alt says what each shows. Nothing is rendered when empty. |
+| items | `{ src, alt, caption? }[]` | required | The pictures; alt says what each shows. Nothing is rendered when empty. |
 | label | `string` |  | Names the list for screen readers, e.g. "Photos from the trip". |
-| ratio | `AspectRatio ratio` | `"4/3"` | The ratio every picture is cropped to. |
+| ratio | `"1/1" \| "4/3" \| "3/2" \| "16/9" \| "3/4" \| "9/16"` | `"4/3"` | The ratio every picture is cropped to. |
 | eager | `number` | `0` | How many pictures from the start load at once, for a grid at the top of the page; the rest load lazily. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-image-grid`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.

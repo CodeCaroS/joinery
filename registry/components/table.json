@@ -60,21 +60,25 @@
     {
       "name": "id",
       "type": "string",
+      "required": true,
       "description": "Id of the table; the caption gets <id>-caption and names the region."
     },
     {
       "name": "caption",
       "type": "string",
+      "required": true,
       "description": "Visible name of the table."
     },
     {
       "name": "columns",
-      "type": "{ key, label, numeric?, sortable? }[]",
+      "type": "{ key, label, numeric?: boolean, sortable?: boolean }[]",
+      "required": true,
       "description": "The columns in order. numeric aligns and sorts as numbers."
     },
     {
       "name": "rows",
       "type": "object[]",
+      "required": true,
       "description": "One object per row, keyed by column key. Values are shown as text."
     },
     {
@@ -85,7 +89,7 @@
     },
     {
       "name": "sort",
-      "type": "{ key, direction }",
+      "type": "{ key, direction: \"ascending\" | \"descending\" }",
       "description": "Sort to start with; direction \"ascending\" or \"descending\". Rows are rendered in that order, also on the server."
     },
     {
@@ -104,6 +108,7 @@
   "events": [
     {
       "name": "sort",
+      "type": "{ key, direction: \"ascending\" | \"descending\" }",
       "description": "After a header was pressed, with { key, direction }. React: onSort, Vue: @sort, Svelte: onsort."
     }
   ],

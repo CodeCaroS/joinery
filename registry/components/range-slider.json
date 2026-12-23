@@ -39,6 +39,7 @@
     {
       "name": "label",
       "type": "string",
+      "required": true,
       "description": "Name of the control, shown as the legend."
     },
     {
@@ -93,6 +94,7 @@
   "events": [
     {
       "name": "change",
+      "type": "number | [number, number]",
       "description": "A thumb moved; carries the new value in the shape of value. React: onChange, Vue: update:modelValue, Svelte: onchange, vanilla: joinery:change."
     }
   ],

@@ -68,16 +68,16 @@ Source files: [react](../../packages/react/src/NumberField.jsx), [vue](../../pac
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| id | `string` |  | Required. Ties label, unit, hint, error and the buttons to the input. |
-| label | `string` |  | Visible label; also completes the buttons' names. |
+| id | `string` | required | Required. Ties label, unit, hint, error and the buttons to the input. |
+| label | `string` | required | Visible label; also completes the buttons' names. |
 | hint | `string` |  | Optional help below the field. |
 | error | `string` |  | Optional error. Says what to do, not only what is wrong. |
-| value | `number | null` |  | The number; empty when not set, and null after the field is cleared. React: value + onChange, Vue: v-model, Svelte: bind:value. |
+| value | `number \| null` |  | The number; empty when not set, and null after the field is cleared. React: value + onChange, Vue: v-model, Svelte: bind:value. |
 | min | `number` |  | Lowest value; the − button stops here. |
 | max | `number` |  | Highest value; the + button stops here. |
 | step | `number` | `1` | Step of the buttons and arrow keys, counted from min (or 0). |
 | unit | `string` |  | Optional unit in the frame after the input ("kg", "min"), read with it as its description. |
-| width | `"xs" | "s" | "m" | "full"` | `"s"` | Width of the input, as in TextField. |
+| width | `"xs" \| "s" \| "m" \| "full"` | `"s"` | Width of the input, as in TextField. |
 | decreaseLabel | `string` | `"Decrease {label}"` | Name of the − button; {label} is replaced by the label. |
 | increaseLabel | `string` | `"Increase {label}"` | Name of the + button; {label} is replaced by the label. |
 
@@ -85,7 +85,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 ## Events
 
-- **change**: The value changed by typing or a button; carries the number or null. React: onChange, Vue: update:modelValue, Svelte: onchange, vanilla: joinery:change.
+- **change** (`number | null`): The value changed by typing or a button; carries the number or null. React: onChange, Vue: update:modelValue, Svelte: onchange, vanilla: joinery:change.
 
 ## State
 

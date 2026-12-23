@@ -57,11 +57,13 @@
     {
       "name": "id",
       "type": "string",
+      "required": true,
       "description": "Required. Ties label, unit, hint, error and the buttons to the input."
     },
     {
       "name": "label",
       "type": "string",
+      "required": true,
       "description": "Visible label; also completes the buttons' names."
     },
     {
@@ -122,6 +124,7 @@
   "events": [
     {
       "name": "change",
+      "type": "number | null",
       "description": "The value changed by typing or a button; carries the number or null. React: onChange, Vue: update:modelValue, Svelte: onchange, vanilla: joinery:change."
     }
   ],

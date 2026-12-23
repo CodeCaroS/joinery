@@ -56,11 +56,13 @@
     {
       "name": "id",
       "type": "string",
+      "required": true,
       "description": "Required. Ties label, hint and error to the control and is stable across server and client."
     },
     {
       "name": "label",
       "type": "string",
+      "required": true,
       "description": "Visible label."
     },
     {

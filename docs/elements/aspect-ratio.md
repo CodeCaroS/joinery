@@ -54,7 +54,7 @@ Source files: [react](../../packages/react/src/AspectRatio.jsx), [vue](../../pac
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| ratio | `"1/1" | "4/3" | "3/2" | "16/9" | "3/4" | "9/16"` | `"16/9"` | Width to height; an unknown ratio falls back to 16/9. |
+| ratio | `"1/1" \| "4/3" \| "3/2" \| "16/9" \| "3/4" \| "9/16"` | `"16/9"` | Width to height; an unknown ratio falls back to 16/9. |
 | children / slot | `content` |  | The picture, video or iframe; it fills the box (object-fit: cover). |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-ratio`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.

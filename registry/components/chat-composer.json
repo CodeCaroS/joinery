@@ -52,11 +52,13 @@
     {
       "name": "id",
       "type": "string",
+      "required": true,
       "description": "The field's id."
     },
     {
       "name": "label",
       "type": "string",
+      "required": true,
       "description": "Names the field for screen readers, e.g. \"Message to Ana\"."
     },
     {
@@ -97,6 +99,7 @@
   "events": [
     {
       "name": "send",
+      "type": "string",
       "description": "With the trimmed text; then the field empties and keeps the focus. Empty messages are not sent. React: onSend, Vue: @send, Svelte: onsend, joinery.js: joinery:send."
     }
   ],
