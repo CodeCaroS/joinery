@@ -70,11 +70,13 @@
     {
       "name": "stateLabel",
       "type": "string",
+      "required": true,
       "description": "The state in words: \"Waiting\", \"Running\", \"Failed\", \"Done\"."
     },
     {
       "name": "title",
       "type": "string",
+      "required": true,
       "description": "Name of the item."
     },
     {

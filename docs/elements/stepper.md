@@ -68,7 +68,7 @@ Source files: [react](../../packages/react/src/Stepper.jsx), [vue](../../package
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| steps | `{ label, href?, iconStart?, iconEnd? }[]` |  | The steps in order. href makes a done step a link back. iconStart and iconEnd are icons before and after the label: a name, or your own element. |
+| steps | `{ label, href?, iconStart?: icon, iconEnd?: icon }[]` |  | The steps in order. href makes a done step a link back. iconStart and iconEnd are icons before and after the label: a name, or your own element. |
 | current | `number` | `0` | 0-based index of the current step. |
 | label | `string` | `"Steps"` | Name of the list. |
 | countText | `string` | `"Step {n} of {total}"` | The count line; {n} and {total} are filled in, the current step's name follows. |
@@ -118,6 +118,7 @@ No person has checked this component with a screen reader yet. The automated che
 - Mark the current step with aria-current=step. ([aria-current](#source-aria-current))
 - Say a step's state in words and shape, not only in color. ([wcag-use-of-color](#source-wcag-use-of-color))
 - Keep the steps in a list, so their order and number are in the markup. ([wcag-info-relationships](#source-wcag-info-relationships))
+- Count what people have already done as a done step, for example the account they just signed in to. People speed up when the goal feels closer: with 2 of 12 stamps given for free customers filled a card in 12.7 days, with an empty card of 10 in 15.6, for the same ten purchases. Only real steps count; an invented one is a trick. ([kivetz-goal-gradient](#source-kivetz-goal-gradient))
 
 ## Behavior
 
@@ -220,3 +221,4 @@ Feature: Stepper
 - <a id="source-aria-current"></a>**aria-current** (standard): [WAI-ARIA 1.2: aria-current (state) with the value step](https://www.w3.org/TR/wai-aria-1.2/#aria-current)
 - <a id="source-wcag-use-of-color"></a>**wcag-use-of-color** (standard): [WCAG 2.2 SC 1.4.1 Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)
 - <a id="source-wcag-info-relationships"></a>**wcag-info-relationships** (standard): [WCAG 2.2, 1.3.1 Info and Relationships](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html)
+- <a id="source-kivetz-goal-gradient"></a>**kivetz-goal-gradient** (article): [Kivetz, Urminsky and Zheng, 2006: The Goal-Gradient Hypothesis Resurrected (field experiment with 108 customers and two loyalty cards)](https://business.columbia.edu/sites/default/files-efs/pubfiles/1200/goalgradient.pdf)

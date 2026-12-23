@@ -58,7 +58,7 @@ Source files: [react](../../packages/react/src/ToggleSwitch.jsx), [vue](../../pa
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| label | `string` |  | What is on. |
+| label | `string` | required | What is on. |
 | checked | `boolean` | `false` | React and Svelte: checked (bindable in Svelte). Vue: v-model. |
 | disabled | `boolean` | `false` | aria-disabled: stays focusable so the reason can be read. |
 
@@ -66,7 +66,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 ## Events
 
-- **change**: With the new boolean. React: onChange, Vue: update:modelValue, Svelte: onchange.
+- **change** (`boolean`): With the new boolean. React: onChange, Vue: update:modelValue, Svelte: onchange.
 
 ## State
 

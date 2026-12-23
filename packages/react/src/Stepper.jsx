@@ -1,4 +1,4 @@
-import { safeHref } from "@codecaros/joinery-core/behaviors/url.js";
+import { AppLink } from "./AppLink.jsx";
 import { cx } from "./cx.js";
 import { IconText } from "./IconText.jsx";
 
@@ -22,7 +22,7 @@ export function Stepper({ steps = [], current = 0, label = "Steps", countText = 
           </>;
           return (
             <li key={step.label} className={cx("jn-stepper__step", `jn-stepper__step--${state}`)} aria-current={state === "current" ? "step" : undefined}>
-              {state === "done" && step.href ? <a className="jn-stepper__link" href={safeHref(step.href)}>{inner}</a> : inner}
+              {state === "done" && step.href ? <AppLink className="jn-stepper__link" href={step.href}>{inner}</AppLink> : inner}
             </li>
           );
         })}

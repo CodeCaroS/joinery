@@ -41,16 +41,19 @@
     {
       "name": "id",
       "type": "string",
+      "required": true,
       "description": "Required. Prefixes the ids: id-tab-value and id-panel-value."
     },
     {
       "name": "label",
       "type": "string",
+      "required": true,
       "description": "Names the tab list for screen readers, e.g. \"Account\"."
     },
     {
       "name": "tabs",
-      "type": "{ value, label, content, iconStart?, iconEnd? }[]",
+      "type": "{ value, label, content?, iconStart?: icon, iconEnd?: icon }[]",
+      "required": true,
       "description": "The tabs. content is the panel's text; panel renders richer content. Values become part of ids: keep them id-safe (letters, digits, dashes). iconStart and iconEnd are icons before and after the label: a name, or your own element."
     },
     {
@@ -73,6 +76,7 @@
   "events": [
     {
       "name": "change",
+      "type": "string",
       "description": "With the value of the newly selected tab. React: onChange, Vue: update:modelValue, Svelte: onchange."
     }
   ],

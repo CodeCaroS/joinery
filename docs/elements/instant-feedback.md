@@ -8,6 +8,8 @@ The interface reacts at once: keep showing the last known content, replace it wh
 
 ## Rules
 
+- Answer in time. Within about 0.1 seconds a reaction feels caused by the person: show the pressed state or the loading button at once, before the server answers. After about a second people notice that they are waiting: now a ProgressLine or Skeleton helps, earlier it only flashes. After about 10 seconds they think of other things: show how far it is. ([nng-response-times](#source-nng-response-times), [nng-skeleton](#source-nng-skeleton))
+- Faster answers mean that people get more done, not only that they wait less. In IBM's study of 1982 programmers got through 371 instead of 180 transactions an hour when the answer came after 0.3 instead of 3 seconds. The paper asks for answers in under a second; the 400 ms often quoted for it (Doherty threshold) are not in it. ([doherty-thadhani-1982](#source-doherty-thadhani-1982))
 - Show old results immediately and replace them row by row. ([lead-raycast](#source-lead-raycast))
 - A thin line instead of a spinner. ([lead-raycast](#source-lead-raycast))
 - Load what is needed next before it is asked for, when the next step is easy to predict. ([tanstack-prefetching](#source-tanstack-prefetching))
@@ -25,7 +27,9 @@ The interface reacts at once: keep showing the last known content, replace it wh
 
 ## Sources
 
+- <a id="source-nng-response-times"></a>**nng-response-times** (docs): [Nielsen Norman Group: Website Response Times (0.1, 1 and 10 seconds)](https://www.nngroup.com/articles/website-response-times/)
+- <a id="source-nng-skeleton"></a>**nng-skeleton** (docs): [Nielsen Norman Group: Skeleton Screens 101 (progress bars for uploads and long waits)](https://www.nngroup.com/articles/skeleton-screens/)
+- <a id="source-doherty-thadhani-1982"></a>**doherty-thadhani-1982** (article): [Doherty and Thadhani, IBM, 1982: The Economic Value of Rapid Response Time (copy of the paper; sub-second answers, transactions per hour)](https://jlelliotton.blogspot.com/p/the-economic-value-of-rapid-response.html)
 - <a id="source-lead-raycast"></a>**lead-raycast** (lead): [Video: why Raycast feels instant (stale results first, a thin line instead of a spinner, blur instead of darken)](https://vm.tiktok.com/YG7nRhjbn/)
 - <a id="source-tanstack-prefetching"></a>**tanstack-prefetching** (docs): [TanStack Query: Prefetching](https://tanstack.com/query/latest/docs/framework/react/guides/prefetching)
-- <a id="source-nng-skeleton"></a>**nng-skeleton** (docs): [Nielsen Norman Group: Skeleton Screens 101 (progress bars for uploads and long waits)](https://www.nngroup.com/articles/skeleton-screens/)
 - <a id="source-blurhash"></a>**blurhash** (docs): [woltapp/blurhash: compact image placeholders](https://github.com/woltapp/blurhash)

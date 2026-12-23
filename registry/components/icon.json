@@ -24,6 +24,7 @@
     {
       "name": "name",
       "type": "string",
+      "required": true,
       "description": "Which icon: `add`, `minus`, `close`, `check`, `check-circle`, `chevron-down`, `chevron-up`, `chevron-left`, `chevron-right`, `arrow-left`, `arrow-right`, `search`, `menu`, `more`, `home`, `settings`, `user`, `calendar`, `eye`, `eye-closed`, `copy`, `trash`, `upload`, `download`, `filter`, `sort`, `bell`, `heart`, `star`, `play`, `pause`, `info`, `warning`, `edit`, `link`, `share`, `logout`, `refresh`. setIcons() replaces any of them or adds names of your own. An unknown name renders nothing."
     },
     {

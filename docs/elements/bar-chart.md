@@ -44,9 +44,9 @@ Source files: [react](../../packages/react/src/BarChart.jsx), [vue](../../packag
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| title | `string` |  | What is measured, with the unit if there is one. |
+| title | `string` | required | What is measured, with the unit if there is one. |
 | summary | `string` |  | The one thing to take away. |
-| data | `{ label, value }[]` |  | The bars in the order to show; sort them when ranking is the point. Values are shown as given, so format them first; negative values draw as empty bars. |
+| data | `{ label, value: number }[]` | required | The bars in the order to show; sort them when ranking is the point. Values are shown as given, so format them first; negative values draw as empty bars. |
 | max | `number` |  | The value of a full bar. The largest value when left out; set it to compare several charts on one scale. |
 | unit | `string` |  | Written after every value: "videos". |
 

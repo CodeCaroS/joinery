@@ -1388,5 +1388,20 @@
     "kind": "docs",
     "title": "Council of the EU: Accessibility of goods and services (the European Accessibility Act, Directive (EU) 2019/882: covered services, date, exemption for micro-enterprises)",
     "url": "https://www.consilium.europa.eu/en/policies/accessibility-goods-services/"
+  },
+  "nng-response-times": {
+    "kind": "docs",
+    "title": "Nielsen Norman Group: Website Response Times (0.1, 1 and 10 seconds)",
+    "url": "https://www.nngroup.com/articles/website-response-times/"
+  },
+  "doherty-thadhani-1982": {
+    "kind": "article",
+    "title": "Doherty and Thadhani, IBM, 1982: The Economic Value of Rapid Response Time (copy of the paper; sub-second answers, transactions per hour)",
+    "url": "https://jlelliotton.blogspot.com/p/the-economic-value-of-rapid-response.html"
+  },
+  "kivetz-goal-gradient": {
+    "kind": "article",
+    "title": "Kivetz, Urminsky and Zheng, 2006: The Goal-Gradient Hypothesis Resurrected (field experiment with 108 customers and two loyalty cards)",
+    "url": "https://business.columbia.edu/sites/default/files-efs/pubfiles/1200/goalgradient.pdf"
   }
 }

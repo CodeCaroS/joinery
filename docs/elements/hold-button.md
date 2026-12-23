@@ -58,7 +58,7 @@ Source files: [react](../../packages/react/src/HoldButton.jsx), [vue](../../pack
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| duration | `number (ms)` | `1200` | How long to hold. |
+| duration | `number` | `1200` | How long to hold, in milliseconds. |
 | hint | `string` | `"Press and hold to confirm, or press twice."` | Instruction read by screen readers. |
 | confirmLabel | `string` | `"Confirm:"` | Comes before the action after a press that was not held: "Confirm: Delete all". |
 | confirmedLabel | `string` | `"Confirmed:"` | Said to screen readers before the action once it is confirmed: "Confirmed: Delete all". |

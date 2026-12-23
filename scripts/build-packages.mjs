@@ -3,9 +3,11 @@
 // Every file is compiled on its own (no bundling), so imports and tree shaking stay as in src.
 import { copyFileSync, cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { transformWithOxc } from "vite";
 import { compileScript, parse } from "@vue/compiler-sfc";
+import { reactTypes } from "./react-types.mjs";
+import { loadRegistry } from "./registry-lib.mjs";
 
 // fileURLToPath, not .pathname: on Windows .pathname is "/C:/…", which path.join turns into "C:\\C:\\…" (#155).
 const root = fileURLToPath(new URL("../packages/", import.meta.url));
@@ -26,6 +28,8 @@ async function build(pkg, compile) {
 
 await build("react", async (code, file) =>
   (await transformWithOxc(code, file, { lang: "jsx", jsx: { runtime: "automatic" } })).code);
+writeFileSync(join(root, "react", "dist", "index.d.ts"), reactTypes(
+  loadRegistry().elements.filter(e => e.kind === "component"), await import(pathToFileURL(join(root, "react", "dist", "index.js")))));
 
 await build("vue", async (code, file) => {
   const { descriptor, errors } = parse(code, { filename: file });

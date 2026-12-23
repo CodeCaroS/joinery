@@ -41,6 +41,7 @@
     {
       "name": "message",
       "type": "string",
+      "required": true,
       "description": "What happened, in a few words."
     },
     {

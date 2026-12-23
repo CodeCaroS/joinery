@@ -49,7 +49,8 @@
     },
     {
       "name": "items",
-      "type": "{ href, label, iconStart?, iconEnd? }[]",
+      "type": "{ href?, label, iconStart?: icon, iconEnd?: icon }[]",
+      "required": true,
       "description": "From home to the current page; the last item is the current page and needs no href. iconStart and iconEnd are icons before and after the label: a name, or your own element."
     }
   ],

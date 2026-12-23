@@ -37,11 +37,13 @@
     {
       "name": "id",
       "type": "string",
+      "required": true,
       "description": "Required; the button points at it with popovertarget."
     },
     {
       "name": "label",
       "type": "string",
+      "required": true,
       "description": "The button's text."
     },
     {

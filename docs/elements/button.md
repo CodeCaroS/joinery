@@ -84,9 +84,9 @@ Source files: [react](../../packages/react/src/Button.jsx), [vue](../../packages
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| variant | `"primary" | "secondary" | "quiet" | "danger"` | `"primary"` | Visual weight. One primary per screen. |
-| size | `"medium" | "small"` | `"medium"` | small for dense rows and cards: 24 px high with a mouse, the WCAG 2.5.8 minimum, 44 px on touch. Never for the main action. |
-| type | `"button" | "submit" | "reset"` | `"button"` | Native button type. Defaults to button so it never submits a form by accident. |
+| variant | `"primary" \| "secondary" \| "quiet" \| "danger"` | `"primary"` | Visual weight. One primary per screen. |
+| size | `"medium" \| "small"` | `"medium"` | small for dense rows and cards: 24 px high with a mouse, the WCAG 2.5.8 minimum, 44 px on touch. Never for the main action. |
+| type | `"button" \| "submit" \| "reset"` | `"button"` | Native button type. Defaults to button so it never submits a form by accident. |
 | disabled | `boolean` | `false` | Sets aria-disabled and blocks clicks. Point aria-describedby at the text that says why. |
 | loading | `boolean` | `false` | Sets aria-busy, keeps the width, shows a running line, blocks clicks. |
 | iconStart | `icon` |  | An icon before the label: the name of an icon (see Icon), or your own element (React element, Vue component or slot, Svelte snippet, Jinja Markup). Decoration: the label stays the name. |

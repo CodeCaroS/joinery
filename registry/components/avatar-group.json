@@ -27,11 +27,13 @@
     {
       "name": "label",
       "type": "string",
+      "required": true,
       "description": "Names the group, e.g. \"Editors\"."
     },
     {
       "name": "people",
-      "type": "{ name, src }[]",
+      "type": "{ name, src? }[]",
+      "required": true,
       "description": "Everyone in the group, in order."
     },
     {

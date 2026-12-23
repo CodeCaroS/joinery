@@ -44,9 +44,9 @@ Source files: [react](../../packages/react/src/LineChart.jsx), [vue](../../packa
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| title | `string` |  | What is measured, with the unit if there is one. |
-| summary | `string` |  | What the line shows. Required: screen readers get the summary and the table, not the picture. |
-| points | `{ label, value }[]` |  | The points in time order. |
+| title | `string` | required | What is measured, with the unit if there is one. |
+| summary | `string` | required | What the line shows. Required: screen readers get the summary and the table, not the picture. |
+| points | `{ label, value: number }[]` | required | The points in time order. |
 | min | `number` |  | Bottom of the range; the lowest value when left out. Set 0 when the distance from zero matters. |
 | max | `number` |  | Top of the range; the highest value when left out. |
 | unit | `string` |  | Written after the values in the range and the table. |

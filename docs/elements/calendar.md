@@ -64,14 +64,14 @@ Source files: [react](../../packages/react/src/Calendar.jsx), [vue](../../packag
 | weekStart | `number` | `1` | First day of the week: 1 Monday, 0 Sunday. |
 | monthNames | `string[]` | `English` | Twelve month names, for another language. |
 | dayNames | `string[]` | `English` | Seven weekday names starting on Sunday; the header shows the first two letters and reads the full name. |
-| texts | `{ previous, next, marked }` | `English` | The words: "Previous month", "Next month" and "has entries", for another language or another meaning of a mark. |
+| texts | `{ previous?, next?, marked? }` | `English` | The words: "Previous month", "Next month" and "has entries", for another language or another meaning of a mark. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-calendar`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
-- **change**: With the ISO day chosen. React: onChange, Vue: update:modelValue, Svelte: onchange, Jinja: joinery:change.
-- **month**: With the month now shown ("2026-04"), to load its marks. React: onMonth, Vue: @month, Svelte: onmonth, Jinja: joinery:month.
+- **change** (`string`): With the ISO day chosen. React: onChange, Vue: update:modelValue, Svelte: onchange, Jinja: joinery:change.
+- **month** (`string`): With the month now shown ("2026-04"), to load its marks. React: onMonth, Vue: @month, Svelte: onmonth, Jinja: joinery:month.
 
 ## State
 

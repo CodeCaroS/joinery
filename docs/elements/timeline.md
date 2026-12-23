@@ -54,16 +54,16 @@ Source files: [react](../../packages/react/src/Timeline.jsx), [vue](../../packag
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| label | `string` |  | Name of the whole timeline, e.g. "Said and shown". |
-| duration | `number` |  | Length of the axis in seconds. |
-| lanes | `{ label: string, tone?: "plain" | "marker", events: { start: number, end: number, text: string }[] }[]` |  | The lanes from top to bottom; times in seconds. Events may come in any order. |
+| label | `string` | required | Name of the whole timeline, e.g. "Said and shown". |
+| duration | `number` | required | Length of the axis in seconds. |
+| lanes | `{ label, tone?: "plain" \| "marker", events: { start: number, end: number, text }[] }[]` |  | The lanes from top to bottom; times in seconds. Events may come in any order. |
 | rangeLabel | `string` | `"{start} to {end}"` | How each event's span is worded for screen readers; {start} and {end} are the times. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-timeline`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
-- **seek**: An event's button was activated; carries its start in seconds. React: onSeek, Vue: @seek, Svelte: onseek, vanilla: joinery:seek.
+- **seek** (`number`): An event's button was activated; carries its start in seconds. React: onSeek, Vue: @seek, Svelte: onseek, vanilla: joinery:seek.
 
 ## State
 

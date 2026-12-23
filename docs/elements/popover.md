@@ -49,8 +49,8 @@ Source files: [react](../../packages/react/src/Popover.jsx), [vue](../../package
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| id | `string` |  | Required; the button points at it with popovertarget. |
-| label | `string` |  | The button's text. |
+| id | `string` | required | Required; the button points at it with popovertarget. |
+| label | `string` | required | The button's text. |
 | open | `boolean` | `false` | Lets the app open and close it; the button and light dismiss work without it. |
 | variant | `string` | `"secondary"` | The button's variant. |
 | iconStart | `icon` |  | An icon before the button's label: the name of an icon (see Icon), or your own element (React element, Vue component or slot, Svelte snippet, Jinja Markup). Decoration: the label stays the name. |

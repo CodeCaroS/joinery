@@ -49,11 +49,13 @@
     {
       "name": "id",
       "type": "string",
+      "required": true,
       "description": "Required; the title id is derived from it."
     },
     {
       "name": "title",
       "type": "string",
+      "required": true,
       "description": "Sheet title."
     },
     {

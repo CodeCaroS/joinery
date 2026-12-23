@@ -34,6 +34,7 @@
     {
       "name": "shortcut",
       "type": "string",
+      "required": true,
       "description": "Written with Mod (Command on Apple platforms, Ctrl elsewhere), Ctrl, Alt, Shift and a key: \"Mod+Shift+K\"."
     },
     {

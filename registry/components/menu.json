@@ -73,16 +73,18 @@
     {
       "name": "id",
       "type": "string",
+      "required": true,
       "description": "Required; the list's id, which the button points at."
     },
     {
       "name": "label",
       "type": "string",
+      "required": true,
       "description": "The button's text and the menu's accessible name."
     },
     {
       "name": "items",
-      "type": "array",
+      "type": "({ value, label, shortcut?, danger?: boolean, disabled?: boolean, iconStart?: icon, iconEnd?: icon } | { separator: true } | { group, items: { value, label, shortcut?, danger?: boolean, disabled?: boolean, iconStart?: icon, iconEnd?: icon }[] })[]",
       "description": "{ value, label, shortcut?, danger?, disabled?, iconStart?, iconEnd? }, { separator: true } or { group: \"Label\", items: [...] }. shortcut is written with Mod; a disabled item stays visible, greyed, and is skipped. iconStart and iconEnd are icons before and after the label: a name, or your own element."
     },
     {
@@ -121,6 +123,7 @@
   "events": [
     {
       "name": "select",
+      "type": "string",
       "description": "An item was picked; gets its value. React: onSelect, Vue: @select, Svelte: onselect, joinery.js: joinery:select."
     }
   ],

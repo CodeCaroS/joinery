@@ -67,11 +67,13 @@
     {
       "name": "id",
       "type": "string",
+      "required": true,
       "description": "Required; the input's id. The list is {id}-list, suggestions {id}-opt-{n}."
     },
     {
       "name": "label",
       "type": "string",
+      "required": true,
       "description": "The visible label."
     },
     {
@@ -115,13 +117,14 @@
     },
     {
       "name": "texts",
-      "type": "{ results, one, none, loading }",
+      "type": "{ results?, one?, none?, loading? }",
       "description": "Status texts for another language: \"{count} suggestions\", \"1 suggestion\", \"No suggestions\", \"Loading…\"."
     }
   ],
   "events": [
     {
       "name": "change",
+      "type": "string",
       "description": "With the text, as it is typed and when a suggestion is taken. React: onChange, Vue: update:modelValue, Svelte: onchange, enhance.js: joinery:change."
     }
   ],

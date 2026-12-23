@@ -54,7 +54,7 @@ Source files: [react](../../packages/react/src/StatusTag.jsx), [vue](../../packa
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| state | `"neutral" | "running" | "failed" | "ok"` | `"neutral"` | Sets the color and, for running, the dot. |
+| state | `"neutral" \| "running" \| "failed" \| "ok"` | `"neutral"` | Sets the color and, for running, the dot. |
 | children / default slot | `content` |  | The state word. Always present. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-status`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.

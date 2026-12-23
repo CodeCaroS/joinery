@@ -169,12 +169,12 @@ Source files: [react](../../packages/react/src/TextField.jsx), [vue](../../packa
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| id | `string` |  | Required. Ties label, hint and error to the control and is stable across server and client. |
-| label | `string` |  | Visible label. |
+| id | `string` | required | Required. Ties label, hint and error to the control and is stable across server and client. |
+| label | `string` | required | Visible label. |
 | hint | `string` |  | Optional help below the control. |
 | error | `string` |  | Optional error. Says what to do, not only what is wrong. |
 | multiline | `boolean` | `false` | Renders a textarea. |
-| width | `"xs" | "s" | "m" | "full"` | `"full"` | Width that hints at the expected input: xs about 5 characters (CVC, postcode), s about 10 (date, phone), m about 20 (city, name). Set in ch, never wider than the field. |
+| width | `"xs" \| "s" \| "m" \| "full"` | `"full"` | Width that hints at the expected input: xs about 5 characters (CVC, postcode), s about 10 (date, phone), m about 20 (city, name). Set in ch, never wider than the field. |
 | prefix | `string` |  | Optional text in the frame before the input, such as "€" or "https://". Read with the input as its description. Not with multiline. |
 | suffix | `string` |  | Optional text in the frame after the input, such as "kg" or "%". Read with the input as its description. Not with multiline. |
 | clearLabel | `string` |  | Optional name of a clear button in the frame, such as "Clear {label}" ({label} is replaced). Shown while there is text; empties the field as typing would and puts focus back. Not with multiline. |

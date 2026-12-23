@@ -39,11 +39,13 @@
     {
       "name": "id",
       "type": "string",
+      "required": true,
       "description": "Required; the title id is derived from it."
     },
     {
       "name": "title",
       "type": "string",
+      "required": true,
       "description": "The question, with the concrete thing."
     },
     {
@@ -55,11 +57,13 @@
     {
       "name": "confirmLabel",
       "type": "string",
+      "required": true,
       "description": "The risky outcome as a verb and an object: \"Delete file\". Add \"anyway\" when there is a reason not to."
     },
     {
       "name": "cancelLabel",
       "type": "string",
+      "required": true,
       "description": "The safe outcome: \"Keep file\". Never \"Cancel\"."
     },
     {

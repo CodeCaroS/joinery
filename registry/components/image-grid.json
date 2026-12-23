@@ -39,6 +39,7 @@
     {
       "name": "items",
       "type": "{ src, alt, caption? }[]",
+      "required": true,
       "description": "The pictures; alt says what each shows. Nothing is rendered when empty."
     },
     {
@@ -48,7 +49,7 @@
     },
     {
       "name": "ratio",
-      "type": "AspectRatio ratio",
+      "type": "\"1/1\" | \"4/3\" | \"3/2\" | \"16/9\" | \"3/4\" | \"9/16\"",
       "default": "\"4/3\"",
       "description": "The ratio every picture is cropped to."
     },

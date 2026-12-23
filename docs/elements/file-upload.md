@@ -58,21 +58,21 @@ Source files: [react](../../packages/react/src/FileUpload.jsx), [vue](../../pack
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| label | `string` |  | What to do, e.g. "Add videos". |
+| label | `string` | required | What to do, e.g. "Add videos". |
 | hint | `string` |  | Optional second line. |
 | accept | `string` |  | Passed to the input, e.g. "video/*". A hint for the picker only: the server still checks. |
 | multiple | `boolean` | `true` | Allow several files. |
-| files | `{ id, name, size?, state, progress?, detail?, error? }[]` |  | The files and their state, kept by the app. id must be unique on the page and without spaces: Retry points to the error by it. |
+| files | `{ id, name, size?: number, state: "uploading" \| "processing" \| "done" \| "failed", progress?: number, detail?, error? }[]` |  | The files and their state, kept by the app. id must be unique on the page and without spaces: Retry points to the error by it. |
 | removable | `boolean` | `false` | Show a Remove button per file. |
-| texts | `object` |  | Overrides the words: uploading, processing, done, failed, retry, remove, list, and the status line summary ("{done} of {total} uploaded") and failedSummary ("{failed} failed"). |
+| texts | `{ uploading?, processing?, done?, failed?, retry?, remove?, list?, summary?, failedSummary? }` |  | Overrides the words: uploading, processing, done, failed, retry, remove, list, and the status line summary ("{done} of {total} uploaded") and failedSummary ("{failed} failed"). |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-upload`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
-- **add**: With the chosen or dropped File objects. React: onAdd, Vue: @add, Svelte: onadd. Send them with uploadFile().
-- **retry**: With a file id. React: onRetry, Vue: @retry, Svelte: onretry.
-- **remove**: With a file id. React: onRemove, Vue: @remove, Svelte: onremove.
+- **add** (`File[]`): With the chosen or dropped File objects. React: onAdd, Vue: @add, Svelte: onadd. Send them with uploadFile().
+- **retry** (`string`): With a file id. React: onRetry, Vue: @retry, Svelte: onretry.
+- **remove** (`string`): With a file id. React: onRemove, Vue: @remove, Svelte: onremove.
 
 ## State
 

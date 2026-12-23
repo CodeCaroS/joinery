@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.57.0
+
+What an app with a router and TypeScript needs (closes #242, #243, #244, #245, #246, #247).
+
+New:
+
+- React and Vue: `setLink()` takes your router's link component once, and every link to a page of your app goes through it instead of loading the page again. Links to other sites stay plain `<a>`. START.md shows it for Next.js, React Router and Vue Router.
+- React: type declarations for every component, generated from the registry, with the props exported as `ButtonProps` and so on. A choice from a list keeps the type of its values. CI compiles every example of the registry against them.
+- React: the package is marked `"use client"`, so a server component in Next.js can import from it.
+- The docs mark required props, and say what each event carries. Props tables with a `|` in a type are whole again on GitHub.
+- Instant feedback, ProgressLine and Stepper say when feedback has to show (0.1, 1 and 10 seconds), why a bar never starts part full, and that steps already done count as done.
+- ErrorSummary: pass the errors of the last submit, not live ones.
+
+Fixed:
+
+- A Dialog, ConfirmDialog or popover directly inside `.jn-stack` opened at the top edge instead of in the middle.
+
 ## 0.56.0
 
 What a small shop needs: a theme, a price, a look inside and a row to swipe (closes #237, #238, #239, #240).

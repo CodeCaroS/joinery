@@ -1,5 +1,6 @@
 import "@codecaros/joinery-core/behaviors/press.js"; // pressed states on iOS
 export { setIcons } from "@codecaros/joinery-core/behaviors/icons.js";
+export { setLink } from "./app-link.js";
 export { default as Button } from "./Button.vue";
 export { default as Autocomplete } from "./Autocomplete.vue";
 export { default as Heatmap } from "./Heatmap.vue";

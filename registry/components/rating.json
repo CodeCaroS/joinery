@@ -90,6 +90,7 @@
   "events": [
     {
       "name": "change",
+      "type": "number",
       "description": "With the chosen number. React: onChange, Vue: update:modelValue, Svelte: onchange (or bind:value), joinery.js: joinery:change."
     }
   ],

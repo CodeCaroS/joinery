@@ -39,16 +39,19 @@
     {
       "name": "id",
       "type": "string",
+      "required": true,
       "description": "Required; ties label, hint and error to the control."
     },
     {
       "name": "label",
       "type": "string",
+      "required": true,
       "description": "Visible label."
     },
     {
       "name": "options",
       "type": "{ value, label }[]",
+      "required": true,
       "description": "The choices, in the order shown."
     },
     {
@@ -76,6 +79,7 @@
   "events": [
     {
       "name": "change",
+      "type": "string",
       "description": "The new value. React: onChange(value), Vue: update:modelValue, Svelte: onchange(value)."
     }
   ],

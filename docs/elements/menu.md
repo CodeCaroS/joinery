@@ -68,9 +68,9 @@ Source files: [react](../../packages/react/src/Menu.jsx), [vue](../../packages/v
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| id | `string` |  | Required; the list's id, which the button points at. |
-| label | `string` |  | The button's text and the menu's accessible name. |
-| items | `array` |  | { value, label, shortcut?, danger?, disabled?, iconStart?, iconEnd? }, { separator: true } or { group: "Label", items: [...] }. shortcut is written with Mod; a disabled item stays visible, greyed, and is skipped. iconStart and iconEnd are icons before and after the label: a name, or your own element. |
+| id | `string` | required | Required; the list's id, which the button points at. |
+| label | `string` | required | The button's text and the menu's accessible name. |
+| items | `({ value, label, shortcut?, danger?: boolean, disabled?: boolean, iconStart?: icon, iconEnd?: icon } \| { separator: true } \| { group, items: { value, label, shortcut?, danger?: boolean, disabled?: boolean, iconStart?: icon, iconEnd?: icon }[] })[]` |  | { value, label, shortcut?, danger?, disabled?, iconStart?, iconEnd? }, { separator: true } or { group: "Label", items: [...] }. shortcut is written with Mod; a disabled item stays visible, greyed, and is skipped. iconStart and iconEnd are icons before and after the label: a name, or your own element. |
 | variant | `string` | `"secondary"` | The button's variant. |
 | context | `boolean` | `false` | A context menu on the children instead of a button. |
 | apple | `boolean` |  | Mac signs for shortcuts; in the browser it is detected, on the server say it. |
@@ -82,7 +82,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 ## Events
 
-- **select**: An item was picked; gets its value. React: onSelect, Vue: @select, Svelte: onselect, joinery.js: joinery:select.
+- **select** (`string`): An item was picked; gets its value. React: onSelect, Vue: @select, Svelte: onselect, joinery.js: joinery:select.
 
 ## State
 

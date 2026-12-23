@@ -69,18 +69,18 @@ Source files: [react](../../packages/react/src/Tabs.jsx), [vue](../../packages/v
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| id | `string` |  | Required. Prefixes the ids: id-tab-value and id-panel-value. |
-| label | `string` |  | Names the tab list for screen readers, e.g. "Account". |
-| tabs | `{ value, label, content, iconStart?, iconEnd? }[]` |  | The tabs. content is the panel's text; panel renders richer content. Values become part of ids: keep them id-safe (letters, digits, dashes). iconStart and iconEnd are icons before and after the label: a name, or your own element. |
+| id | `string` | required | Required. Prefixes the ids: id-tab-value and id-panel-value. |
+| label | `string` | required | Names the tab list for screen readers, e.g. "Account". |
+| tabs | `{ value, label, content?, iconStart?: icon, iconEnd?: icon }[]` | required | The tabs. content is the panel's text; panel renders richer content. Values become part of ids: keep them id-safe (letters, digits, dashes). iconStart and iconEnd are icons before and after the label: a name, or your own element. |
 | value | `string` |  | The selected tab; the first one when left out or not among the tabs. React: value + onChange, Vue: v-model, Svelte: bind:value. |
-| activation | `"automatic" | "manual"` | `"automatic"` | automatic: the arrow keys select as they move. manual: they only move focus, Enter or Space selects; for panels that are slow to show. |
+| activation | `"automatic" \| "manual"` | `"automatic"` | automatic: the arrow keys select as they move. manual: they only move focus, Enter or Space selects; for panels that are slow to show. |
 | panel | `(tab) => content` |  | Optional, renders a panel from its tab. React: a function prop, Vue: the scoped slot panel ({ tab }), Svelte: a snippet, Jinja: a macro that takes the tab. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-tabs`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
-- **change**: With the value of the newly selected tab. React: onChange, Vue: update:modelValue, Svelte: onchange.
+- **change** (`string`): With the value of the newly selected tab. React: onChange, Vue: update:modelValue, Svelte: onchange.
 
 ## State
 

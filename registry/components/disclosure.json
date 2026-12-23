@@ -35,6 +35,7 @@
     {
       "name": "summary",
       "type": "string",
+      "required": true,
       "description": "The always visible heading."
     },
     {
@@ -57,11 +58,17 @@
       "name": "iconEnd",
       "type": "icon",
       "description": "The same after the label."
+    },
+    {
+      "name": "children / default slot",
+      "type": "content",
+      "description": "What opens below the summary."
     }
   ],
   "events": [
     {
       "name": "toggle",
+      "type": "boolean",
       "description": "Opened or closed, by the user or the app; gets true when open. React: onToggle, Vue: @toggle, Svelte: ontoggle (or bind:open), joinery.js: joinery:toggle."
     }
   ],

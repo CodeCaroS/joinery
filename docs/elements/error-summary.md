@@ -58,8 +58,8 @@ Source files: [react](../../packages/react/src/ErrorSummary.jsx), [vue](../../pa
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| id | `string` |  | Required. Names the summary by its heading and is stable across server and client. |
-| errors | `{ field, text }[]` | `[]` | field is the id of the input to focus (required): for a date of three fields the first wrong one, for radios and checkboxes the first option. text is the field's own message, word for word. Empty renders nothing. |
+| id | `string` | required | Required. Names the summary by its heading and is stable across server and client. |
+| errors | `{ field, text }[]` | `[]` | field is the id of the input to focus (required): for a date of three fields the first wrong one, for radios and checkboxes the first option. text is the field's own message, word for word. Empty renders nothing. The errors of the last submit, never live ones: the summary takes the focus when it appears. |
 | title | `string` | `"There is a problem"` | The heading. |
 | attempt | `number` | `0` | Count of failed submits. When it changes while the summary is shown, focus moves to it again. |
 
@@ -105,6 +105,7 @@ No person has checked this component with a screen reader yet. The automated che
 - Put it first in main, below breadcrumbs or a back link and above the h1, and move focus to it. ([govuk-error-summary](#source-govuk-error-summary))
 - One link per error, to the field to fix: for a date of day, month and year the first wrong field, for radios and checkboxes the first option. The link text is the field's message, word for word. ([govuk-error-summary](#source-govuk-error-summary))
 - While it is shown, the page title starts with "Error: ". The app sets the title; the component does not. ([govuk-error-summary](#source-govuk-error-summary), [govuk-validation](#source-govuk-validation))
+- Pass the errors of the last submit, not errors computed on every keystroke: the summary takes the focus when it appears, so a live list would pull people out of the field they are typing in. Compute the list on submit, keep it in state and count attempt up. ([govuk-validation](#source-govuk-validation))
 
 ## Behavior
 

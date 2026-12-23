@@ -58,8 +58,8 @@ Source files: [react](../../packages/react/src/SplitPanels.jsx), [vue](../../pac
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| id | `string` |  | Prefixes the pane ids (<id>-start and <id>-end). |
-| label | `string` |  | Names the separator, e.g. "Resize the list". |
+| id | `string` | required | Prefixes the pane ids (<id>-start and <id>-end). |
+| label | `string` | required | Names the separator, e.g. "Resize the list". |
 | start | `content` |  | The first pane's content (Jinja: HTML). |
 | end | `content` |  | The second pane's content (Jinja: HTML). |
 | value | `number` | `50` | The first pane's share in percent at the start. |
@@ -71,7 +71,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 ## Events
 
-- **change**: With the new share in percent. React: onChange, Vue: @change, Svelte: onchange, joinery.js: joinery:change.
+- **change** (`number`): With the new share in percent. React: onChange, Vue: @change, Svelte: onchange, joinery.js: joinery:change.
 
 ## State
 

@@ -16,4 +16,6 @@ import { HoldButton } from "@codecaros/joinery-vue";
 </template>
 ```
 
+`setLink()` hands the links to your router, `setIcons()` swaps the icons: see [START.md](https://github.com/CodeCaroS/joinery/blob/main/START.md).
+
 Every component, rule and relation is documented at https://github.com/CodeCaroS/joinery. MIT license.

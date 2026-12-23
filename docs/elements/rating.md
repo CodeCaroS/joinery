@@ -65,7 +65,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 ## Events
 
-- **change**: With the chosen number. React: onChange, Vue: update:modelValue, Svelte: onchange (or bind:value), joinery.js: joinery:change.
+- **change** (`number`): With the chosen number. React: onChange, Vue: update:modelValue, Svelte: onchange (or bind:value), joinery.js: joinery:change.
 
 ## State
 

@@ -1944,8 +1944,8 @@
           "number": 4,
           "text": "A link href straight from data",
           "status": "never",
-          "reason": "hrefs from props go through safeHref() (jn_safe_href in Jinja); only a fragment written as \"#…\" needs none.",
-          "source": "\\bhref=\\{(?!\\s*(safeHref\\(|url\\(|fieldHref\\(|[`\"']#))|:href=\"(?!\\s*(safeHref\\(|url\\(|fieldHref\\(|[`']#))|\\s:href(?![=\\w])|\\bhref=\"\\{|<a\\b[^>]*\\s\\{href\\}|[\"']href[\"']\\s*:\\s*(?!\\s*(jn_safe_href\\(|[\"']#))|\\.href\\s*=(?!=)|setAttribute\\(\\s*[\"'](xlink:)?href[\"']|<a\\b[^>]*\\{\\.\\.\\.(?!rest\\b|attrs\\b|props\\b|common\\b)|\\bhref:\\s*(?!\\s*(safeHref\\(|url\\(|fieldHref\\(|[\"'`]#|String\\b|\\{ type))"
+          "reason": "hrefs from props go through safeHref() (jn_safe_href in Jinja) or AppLink, which calls it; only a fragment written as \"#…\" needs none.",
+          "source": "(?<!<AppLink\\b[^<>]*)\\bhref=\\{(?!\\s*(safeHref\\(|url\\(|fieldHref\\(|[`\"']#))|(?<!<AppLink\\b[^<>]*):href=\"(?!\\s*(safeHref\\(|url\\(|fieldHref\\(|[`']#))|\\s:href(?![=\\w])|\\bhref=\"\\{|<a\\b[^>]*\\s\\{href\\}|[\"']href[\"']\\s*:\\s*(?!\\s*(jn_safe_href\\(|[\"']#))|\\.href\\s*=(?!=)|setAttribute\\(\\s*[\"'](xlink:)?href[\"']|<a\\b[^>]*\\{\\.\\.\\.(?!rest\\b|attrs\\b|props\\b|common\\b)|\\bhref:\\s*(?!\\s*(safeHref\\(|url\\(|fieldHref\\(|[\"'`]#|String\\b|\\{ type))|\\bh\\([^)]*\\{[^}]*\\bhref\\s*\\}"
         }
       ],
       "relations": [
@@ -2382,7 +2382,8 @@
       "props": [
         {
           "name": "items",
-          "type": "{ summary, content?, open?, iconStart?, iconEnd? }[]",
+          "type": "{ summary, content?, open?: boolean, iconStart?: icon, iconEnd?: icon }[]",
+          "required": true,
           "description": "The panels in order; content is the panel's text, open starts it open. iconStart and iconEnd are icons before and after the label: a name, or your own element."
         },
         {
@@ -2399,6 +2400,7 @@
       "events": [
         {
           "name": "toggle",
+          "type": "{ index: number, open: boolean }",
           "description": "A panel opened or closed, with { index, open }. React: onToggle, Vue: @toggle, Svelte: ontoggle, joinery.js: joinery:toggle on the Accordion."
         }
       ],
@@ -2585,6 +2587,7 @@
         {
           "name": "id",
           "type": "string",
+          "required": true,
           "description": "Required; the label id is derived from it."
         },
         {
@@ -2599,13 +2602,14 @@
         },
         {
           "name": "texts",
-          "type": "{ active, remove, clear }",
+          "type": "{ active?, remove?, clear? }",
           "description": "\"Active filters\", \"Remove {label}\", \"Clear filters\" by default."
         }
       ],
       "events": [
         {
           "name": "remove",
+          "type": "string",
           "description": "The filter's id. React: onRemove, Vue: @remove, Svelte: onremove."
         },
         {
@@ -2747,7 +2751,7 @@
         },
         {
           "name": "names",
-          "type": "{ neutral, running, ok, failed }",
+          "type": "{ neutral?, running?, ok?, failed? }",
           "description": "Names read when no label is shown (ACTIVITY_NAMES by default: Waiting, Running, Done, Failed)."
         }
       ],
@@ -2896,6 +2900,7 @@
         {
           "name": "title",
           "type": "string",
+          "required": true,
           "description": "Name of the site or app; names the home link."
         },
         {
@@ -2906,12 +2911,12 @@
         },
         {
           "name": "logo",
-          "type": "node | snippet | HTML",
+          "type": "content",
           "description": "Optional decorative logo (Vue: #logo slot, Svelte: logo snippet, Jinja: Markup)."
         },
         {
           "name": "items",
-          "type": "{ href, label, current?, iconStart?, iconEnd? }[]",
+          "type": "{ href, label, current?: boolean, iconStart?: icon, iconEnd?: icon }[]",
           "default": "[]",
           "description": "Main destinations; current marks the page you are on. iconStart and iconEnd are icons before and after the label: a name, or your own element."
         },
@@ -3270,11 +3275,13 @@
         {
           "name": "id",
           "type": "string",
+          "required": true,
           "description": "Required; the input's id. The list is {id}-list, suggestions {id}-opt-{n}."
         },
         {
           "name": "label",
           "type": "string",
+          "required": true,
           "description": "The visible label."
         },
         {
@@ -3318,13 +3325,14 @@
         },
         {
           "name": "texts",
-          "type": "{ results, one, none, loading }",
+          "type": "{ results?, one?, none?, loading? }",
           "description": "Status texts for another language: \"{count} suggestions\", \"1 suggestion\", \"No suggestions\", \"Loading…\"."
         }
       ],
       "events": [
         {
           "name": "change",
+          "type": "string",
           "description": "With the text, as it is typed and when a suggestion is taken. React: onChange, Vue: update:modelValue, Svelte: onchange, enhance.js: joinery:change."
         }
       ],
@@ -3489,11 +3497,13 @@
         {
           "name": "label",
           "type": "string",
+          "required": true,
           "description": "Names the group, e.g. \"Editors\"."
         },
         {
           "name": "people",
-          "type": "{ name, src }[]",
+          "type": "{ name, src? }[]",
+          "required": true,
           "description": "Everyone in the group, in order."
         },
         {
@@ -3616,6 +3626,7 @@
         {
           "name": "name",
           "type": "string",
+          "required": true,
           "description": "The person's name: read as the avatar's name and the source of the initials."
         },
         {
@@ -3915,6 +3926,7 @@
         {
           "name": "title",
           "type": "string",
+          "required": true,
           "description": "What is measured, with the unit if there is one."
         },
         {
@@ -3924,7 +3936,8 @@
         },
         {
           "name": "data",
-          "type": "{ label, value }[]",
+          "type": "{ label, value: number }[]",
+          "required": true,
           "description": "The bars in the order to show; sort them when ranking is the point. Values are shown as given, so format them first; negative values draw as empty bars."
         },
         {
@@ -4085,11 +4098,13 @@
         {
           "name": "label",
           "type": "string",
+          "required": true,
           "description": "Names the navigation, e.g. \"Main\"."
         },
         {
           "name": "items",
-          "type": "{ href, label, icon?, current?, iconStart?, iconEnd? }[]",
+          "type": "{ href, label, icon?: icon, current?: boolean, iconStart?: icon, iconEnd?: icon }[]",
+          "required": true,
           "description": "Three to five destinations. iconStart and iconEnd are icons before and after the label: a name, or your own element. icon sits above the label."
         }
       ],
@@ -4298,11 +4313,13 @@
         {
           "name": "id",
           "type": "string",
+          "required": true,
           "description": "Required; the title id is derived from it."
         },
         {
           "name": "title",
           "type": "string",
+          "required": true,
           "description": "Sheet title."
         },
         {
@@ -4499,7 +4516,8 @@
         },
         {
           "name": "items",
-          "type": "{ href, label, iconStart?, iconEnd? }[]",
+          "type": "{ href?, label, iconStart?: icon, iconEnd?: icon }[]",
+          "required": true,
           "description": "From home to the current page; the last item is the current page and needs no href. iconStart and iconEnd are icons before and after the label: a name, or your own element."
         }
       ],
@@ -4700,6 +4718,7 @@
       "events": [
         {
           "name": "click",
+          "type": "native",
           "description": "Not fired while disabled or loading."
         }
       ],
@@ -4954,7 +4973,7 @@
         },
         {
           "name": "texts",
-          "type": "{ previous, next, marked }",
+          "type": "{ previous?, next?, marked? }",
           "default": "English",
           "description": "The words: \"Previous month\", \"Next month\" and \"has entries\", for another language or another meaning of a mark."
         }
@@ -4962,10 +4981,12 @@
       "events": [
         {
           "name": "change",
+          "type": "string",
           "description": "With the ISO day chosen. React: onChange, Vue: update:modelValue, Svelte: onchange, Jinja: joinery:change."
         },
         {
           "name": "month",
+          "type": "string",
           "description": "With the month now shown (\"2026-04\"), to load its marks. React: onMonth, Vue: @month, Svelte: onmonth, Jinja: joinery:month."
         }
       ],
@@ -5199,11 +5220,13 @@
         {
           "name": "id",
           "type": "string",
+          "required": true,
           "description": "Required; the title id is derived from it."
         },
         {
           "name": "title",
           "type": "string",
+          "required": true,
           "description": "The item's name, the link text."
         },
         {
@@ -5475,11 +5498,13 @@
         {
           "name": "id",
           "type": "string",
+          "required": true,
           "description": "The field's id."
         },
         {
           "name": "label",
           "type": "string",
+          "required": true,
           "description": "Names the field for screen readers, e.g. \"Message to Ana\"."
         },
         {
@@ -5520,6 +5545,7 @@
       "events": [
         {
           "name": "send",
+          "type": "string",
           "description": "With the trimmed text; then the field empties and keeps the focus. Empty messages are not sent. React: onSend, Vue: @send, Svelte: onsend, joinery.js: joinery:send."
         }
       ],
@@ -5679,11 +5705,13 @@
         {
           "name": "label",
           "type": "string",
+          "required": true,
           "description": "Names the log, e.g. \"Chat with Ana\"."
         },
         {
           "name": "messages",
-          "type": "{ id, author, text, time, datetime?, own?, attachments?: { name, href, size? }[] }[]",
+          "type": "{ id, author, text, time, datetime?, own?: boolean, attachments?: { name, href, size? }[] }[]",
+          "required": true,
           "description": "Oldest first; time is the text shown, datetime the machine-readable moment."
         }
       ],
@@ -5861,11 +5889,13 @@
         {
           "name": "id",
           "type": "string",
+          "required": true,
           "description": "Required; ties label, hint and error to the box."
         },
         {
           "name": "label",
           "type": "string",
+          "required": true,
           "description": "What is chosen."
         },
         {
@@ -5888,6 +5918,7 @@
       "events": [
         {
           "name": "change",
+          "type": "boolean",
           "description": "With the new boolean. React: onChange, Vue: update:modelValue, Svelte: onchange."
         }
       ],
@@ -6062,11 +6093,13 @@
         {
           "name": "code",
           "type": "string",
+          "required": true,
           "description": "The code, shown as text (never as HTML) and copied as it is."
         },
         {
           "name": "label",
           "type": "string",
+          "required": true,
           "description": "Visible name in the bar and the name of the code region, e.g. \"HTML\"."
         },
         {
@@ -6088,7 +6121,7 @@
         },
         {
           "name": "texts",
-          "type": "{ copied, failed }",
+          "type": "{ copied?, failed? }",
           "description": "Overrides the CopyButton's status texts."
         },
         {
@@ -6101,6 +6134,7 @@
       "events": [
         {
           "name": "copy",
+          "type": "string",
           "description": "After a successful copy, with the code. React: onCopy, Vue: @copy, Svelte: oncopy."
         }
       ],
@@ -6310,16 +6344,18 @@
         {
           "name": "id",
           "type": "string",
+          "required": true,
           "description": "Required; the field's id. The list is {id}-list, options {id}-opt-{n}."
         },
         {
           "name": "label",
           "type": "string",
+          "required": true,
           "description": "The visible label."
         },
         {
           "name": "options",
-          "type": "array",
+          "type": "{ value, label }[]",
           "description": "[{ value, label }]."
         },
         {
@@ -6362,17 +6398,19 @@
         },
         {
           "name": "texts",
-          "type": "object",
+          "type": "{ results?, one?, none?, loading?, remove?, removed? }",
           "description": "{ results: \"{count} results\", one, none, loading, remove: \"Remove {label}\", removed: \"{label} removed\" }."
         }
       ],
       "events": [
         {
           "name": "change",
+          "type": "string | string[]",
           "description": "A value was picked or removed; gets the new value (an array with multiple). React: onChange, Vue: update:modelValue, Svelte: onchange."
         },
         {
           "name": "search",
+          "type": "string",
           "description": "The text changed; gets it. React: onSearch, Vue: @search, Svelte: onsearch, joinery.js: joinery:search."
         }
       ],
@@ -6629,6 +6667,7 @@
         {
           "name": "id",
           "type": "string",
+          "required": true,
           "description": "Required; ids of the list and options are derived from it."
         },
         {
@@ -6639,7 +6678,7 @@
         },
         {
           "name": "commands",
-          "type": "{ id, label, keywords?, shortcut?, iconStart?, iconEnd? }[]",
+          "type": "{ id, label, keywords?: string[], shortcut?, iconStart?: icon, iconEnd?: icon }[]",
           "description": "shortcut is written with Mod, e.g. \"Mod+Shift+L\". iconStart and iconEnd are icons before and after the label: a name, or your own element."
         },
         {
@@ -6681,6 +6720,7 @@
       "events": [
         {
           "name": "run",
+          "type": "string",
           "description": "With the command id, on Enter or a click. React: onRun, Vue: @run, Svelte: onrun. Close the menu and run it."
         },
         {
@@ -6864,11 +6904,13 @@
         {
           "name": "id",
           "type": "string",
+          "required": true,
           "description": "Required; the title id is derived from it."
         },
         {
           "name": "title",
           "type": "string",
+          "required": true,
           "description": "The question, with the concrete thing."
         },
         {
@@ -6880,11 +6922,13 @@
         {
           "name": "confirmLabel",
           "type": "string",
+          "required": true,
           "description": "The risky outcome as a verb and an object: \"Delete file\". Add \"anyway\" when there is a reason not to."
         },
         {
           "name": "cancelLabel",
           "type": "string",
+          "required": true,
           "description": "The safe outcome: \"Keep file\". Never \"Cancel\"."
         },
         {
@@ -7085,16 +7129,19 @@
         {
           "name": "id",
           "type": "string",
+          "required": true,
           "description": "Required; ties the title and the boxes together."
         },
         {
           "name": "title",
           "type": "string",
+          "required": true,
           "description": "The question."
         },
         {
           "name": "text",
           "type": "string",
+          "required": true,
           "description": "What is stored, by whom, for what."
         },
         {
@@ -7109,13 +7156,14 @@
         },
         {
           "name": "texts",
-          "type": "object",
+          "type": "{ reject?, accept?, choose?, save?, privacy?, purposes? }",
           "description": "Overrides the button words."
         }
       ],
       "events": [
         {
           "name": "decide",
+          "type": "string[]",
           "description": "With the ids agreed to: [] for Reject all, every id for Accept all, the checked ones for Save choice. React: onDecide, Vue: decide, Svelte: ondecide. Store the choice with a date and offer a way back to it, as easy as this one."
         }
       ],
@@ -7270,11 +7318,12 @@
         {
           "name": "value",
           "type": "string",
+          "required": true,
           "description": "What is copied."
         },
         {
           "name": "texts",
-          "type": "{ label, copied, failed }",
+          "type": "{ label?, copied?, failed? }",
           "description": "Overrides the English defaults (COPY_TEXTS)."
         },
         {
@@ -7308,6 +7357,7 @@
       "events": [
         {
           "name": "copy",
+          "type": "string",
           "description": "After a successful copy, with the value. React: onCopy, Vue: @copy, Svelte: oncopy."
         }
       ],
@@ -7447,11 +7497,13 @@
         {
           "name": "id",
           "type": "string",
+          "required": true,
           "description": "Required; the title id is derived from it."
         },
         {
           "name": "title",
           "type": "string",
+          "required": true,
           "description": "Dialog title."
         },
         {
@@ -7470,6 +7522,11 @@
           "name": "actions",
           "type": "content",
           "description": "React: actions prop, Vue: #actions slot, Svelte: actions snippet, Jinja: HTML. The decisions the dialog asks for, primary last; the close button is always there besides."
+        },
+        {
+          "name": "children / default slot",
+          "type": "content",
+          "description": "What the dialog says or asks."
         }
       ],
       "events": [
@@ -7609,6 +7666,7 @@
         {
           "name": "summary",
           "type": "string",
+          "required": true,
           "description": "The always visible heading."
         },
         {
@@ -7631,11 +7689,17 @@
           "name": "iconEnd",
           "type": "icon",
           "description": "The same after the label."
+        },
+        {
+          "name": "children / default slot",
+          "type": "content",
+          "description": "What opens below the summary."
         }
       ],
       "events": [
         {
           "name": "toggle",
+          "type": "boolean",
           "description": "Opened or closed, by the user or the app; gets true when open. React: onToggle, Vue: @toggle, Svelte: ontoggle (or bind:open), joinery.js: joinery:toggle."
         }
       ],
@@ -7788,16 +7852,19 @@
         {
           "name": "id",
           "type": "string",
+          "required": true,
           "description": "Required; the title id is derived from it."
         },
         {
           "name": "title",
           "type": "string",
+          "required": true,
           "description": "Names the drawer and its navigation."
         },
         {
           "name": "items",
-          "type": "{ href, label, current?, iconStart?, iconEnd? }[]",
+          "type": "{ href, label, current?: boolean, iconStart?: icon, iconEnd?: icon }[]",
+          "required": true,
           "description": "Destinations; hrefs pass safeHref. iconStart and iconEnd are icons before and after the label: a name, or your own element."
         },
         {
@@ -7991,6 +8058,7 @@
         {
           "name": "title",
           "type": "string",
+          "required": true,
           "description": "What is missing."
         },
         {
@@ -8120,13 +8188,14 @@
         {
           "name": "id",
           "type": "string",
+          "required": true,
           "description": "Required. Names the summary by its heading and is stable across server and client."
         },
         {
           "name": "errors",
           "type": "{ field, text }[]",
           "default": "[]",
-          "description": "field is the id of the input to focus (required): for a date of three fields the first wrong one, for radios and checkboxes the first option. text is the field's own message, word for word. Empty renders nothing."
+          "description": "field is the id of the input to focus (required): for a date of three fields the first wrong one, for radios and checkboxes the first option. text is the field's own message, word for word. Empty renders nothing. The errors of the last submit, never live ones: the summary takes the focus when it appears."
         },
         {
           "name": "title",
@@ -8184,6 +8253,12 @@
           "text": "While it is shown, the page title starts with \"Error: \". The app sets the title; the component does not.",
           "sources": [
             "govuk-error-summary",
+            "govuk-validation"
+          ]
+        },
+        {
+          "text": "Pass the errors of the last submit, not errors computed on every keystroke: the summary takes the focus when it appears, so a live list would pull people out of the field they are typing in. Compute the list on submit, keep it in state and count attempt up.",
+          "sources": [
             "govuk-validation"
           ]
         }
@@ -8322,6 +8397,7 @@
         {
           "name": "label",
           "type": "string",
+          "required": true,
           "description": "What to do, e.g. \"Add videos\"."
         },
         {
@@ -8342,7 +8418,7 @@
         },
         {
           "name": "files",
-          "type": "{ id, name, size?, state, progress?, detail?, error? }[]",
+          "type": "{ id, name, size?: number, state: \"uploading\" | \"processing\" | \"done\" | \"failed\", progress?: number, detail?, error? }[]",
           "description": "The files and their state, kept by the app. id must be unique on the page and without spaces: Retry points to the error by it."
         },
         {
@@ -8353,21 +8429,24 @@
         },
         {
           "name": "texts",
-          "type": "object",
+          "type": "{ uploading?, processing?, done?, failed?, retry?, remove?, list?, summary?, failedSummary? }",
           "description": "Overrides the words: uploading, processing, done, failed, retry, remove, list, and the status line summary (\"{done} of {total} uploaded\") and failedSummary (\"{failed} failed\")."
         }
       ],
       "events": [
         {
           "name": "add",
+          "type": "File[]",
           "description": "With the chosen or dropped File objects. React: onAdd, Vue: @add, Svelte: onadd. Send them with uploadFile()."
         },
         {
           "name": "retry",
+          "type": "string",
           "description": "With a file id. React: onRetry, Vue: @retry, Svelte: onretry."
         },
         {
           "name": "remove",
+          "type": "string",
           "description": "With a file id. React: onRemove, Vue: @remove, Svelte: onremove."
         }
       ],
@@ -8747,16 +8826,19 @@
         {
           "name": "id",
           "type": "string",
+          "required": true,
           "description": "Required; label and list ids are derived from it."
         },
         {
           "name": "label",
           "type": "string",
+          "required": true,
           "description": "Names the group, e.g. \"Tags\"."
         },
         {
           "name": "options",
-          "type": "{ value, label, count?, iconStart?, iconEnd? }[]",
+          "type": "{ value, label, count?: number, iconStart?: icon, iconEnd?: icon }[]",
+          "required": true,
           "description": "The chips, in the order shown. iconStart and iconEnd are icons before and after the label: a name, or your own element."
         },
         {
@@ -8773,13 +8855,14 @@
         },
         {
           "name": "texts",
-          "type": "{ more, less }",
+          "type": "{ more?, less? }",
           "description": "\"Show {n} more\" and \"Show fewer\" by default."
         }
       ],
       "events": [
         {
           "name": "change",
+          "type": "string[]",
           "description": "The new array of values, in the order of the options."
         }
       ],
@@ -9019,6 +9102,7 @@
         {
           "name": "label",
           "type": "string",
+          "required": true,
           "description": "Required. What is tracked (\"Reading\"); the caption reads it with the period the preset shows. Without a preset it is the grid's whole name, so the table is never unnamed."
         },
         {
@@ -9118,6 +9202,7 @@
       "events": [
         {
           "name": "select",
+          "type": "string",
           "description": "Only with selectable: with the key of the cell clicked or pressed. React: onSelect, Vue: select, Svelte: onselect, enhance.js: joinery:select."
         }
       ],
@@ -9739,9 +9824,9 @@
       "props": [
         {
           "name": "duration",
-          "type": "number (ms)",
+          "type": "number",
           "default": "1200",
-          "description": "How long to hold."
+          "description": "How long to hold, in milliseconds."
         },
         {
           "name": "hint",
@@ -9932,6 +10017,7 @@
         {
           "name": "name",
           "type": "string",
+          "required": true,
           "description": "Which icon: `add`, `minus`, `close`, `check`, `check-circle`, `chevron-down`, `chevron-up`, `chevron-left`, `chevron-right`, `arrow-left`, `arrow-right`, `search`, `menu`, `more`, `home`, `settings`, `user`, `calendar`, `eye`, `eye-closed`, `copy`, `trash`, `upload`, `download`, `filter`, `sort`, `bell`, `heart`, `star`, `play`, `pause`, `info`, `warning`, `edit`, `link`, `share`, `logout`, `refresh`. setIcons() replaces any of them or adds names of your own. An unknown name renders nothing."
         },
         {
@@ -10073,6 +10159,7 @@
         {
           "name": "items",
           "type": "{ src, alt, caption? }[]",
+          "required": true,
           "description": "The pictures; alt says what each shows. Nothing is rendered when empty."
         },
         {
@@ -10082,7 +10169,7 @@
         },
         {
           "name": "ratio",
-          "type": "AspectRatio ratio",
+          "type": "\"1/1\" | \"4/3\" | \"3/2\" | \"16/9\" | \"3/4\" | \"9/16\"",
           "default": "\"4/3\"",
           "description": "The ratio every picture is cropped to."
         },
@@ -10241,21 +10328,25 @@
         {
           "name": "id",
           "type": "string",
+          "required": true,
           "description": "Required; the id of the dialog, its title id is derived from it."
         },
         {
           "name": "title",
           "type": "string",
+          "required": true,
           "description": "Names the dialog and, for screen readers, the button."
         },
         {
           "name": "src",
           "type": "string",
+          "required": true,
           "description": "The large picture."
         },
         {
           "name": "alt",
           "type": "string",
+          "required": true,
           "description": "What the picture shows. Required: it is the content of the dialog."
         },
         {
@@ -10400,6 +10491,7 @@
         {
           "name": "shortcut",
           "type": "string",
+          "required": true,
           "description": "Written with Mod (Command on Apple platforms, Ctrl elsewhere), Ctrl, Alt, Shift and a key: \"Mod+Shift+K\"."
         },
         {
@@ -10576,16 +10668,19 @@
         {
           "name": "title",
           "type": "string",
+          "required": true,
           "description": "What is measured, with the unit if there is one."
         },
         {
           "name": "summary",
           "type": "string",
+          "required": true,
           "description": "What the line shows. Required: screen readers get the summary and the table, not the picture."
         },
         {
           "name": "points",
-          "type": "{ label, value }[]",
+          "type": "{ label, value: number }[]",
+          "required": true,
           "description": "The points in time order."
         },
         {
@@ -10793,6 +10888,7 @@
         {
           "name": "title",
           "type": "string",
+          "required": true,
           "description": "Name of the group."
         },
         {
@@ -10819,8 +10915,8 @@
         },
         {
           "name": "children / default slot",
-          "type": "ListRow",
-          "description": "The rows."
+          "type": "content",
+          "description": "The rows: ListRow elements."
         }
       ],
       "states": [
@@ -10981,11 +11077,13 @@
         {
           "name": "stateLabel",
           "type": "string",
+          "required": true,
           "description": "The state in words: \"Waiting\", \"Running\", \"Failed\", \"Done\"."
         },
         {
           "name": "title",
           "type": "string",
+          "required": true,
           "description": "Name of the item."
         },
         {
@@ -11216,7 +11314,7 @@
       "props": [
         {
           "name": "items",
-          "type": "{ count, label }[]",
+          "type": "{ count: number, label }[]",
           "default": "[]",
           "description": "Counts in reading order."
         },
@@ -11347,7 +11445,7 @@
         },
         {
           "name": "texts",
-          "type": "object",
+          "type": "{ status?, statusOpen?, more?, end? }",
           "description": "status, statusOpen, more, end, with {shown}, {total} and {step}."
         },
         {
@@ -11618,16 +11716,18 @@
         {
           "name": "id",
           "type": "string",
+          "required": true,
           "description": "Required; the list's id, which the button points at."
         },
         {
           "name": "label",
           "type": "string",
+          "required": true,
           "description": "The button's text and the menu's accessible name."
         },
         {
           "name": "items",
-          "type": "array",
+          "type": "({ value, label, shortcut?, danger?: boolean, disabled?: boolean, iconStart?: icon, iconEnd?: icon } | { separator: true } | { group, items: { value, label, shortcut?, danger?: boolean, disabled?: boolean, iconStart?: icon, iconEnd?: icon }[] })[]",
           "description": "{ value, label, shortcut?, danger?, disabled?, iconStart?, iconEnd? }, { separator: true } or { group: \"Label\", items: [...] }. shortcut is written with Mod; a disabled item stays visible, greyed, and is skipped. iconStart and iconEnd are icons before and after the label: a name, or your own element."
         },
         {
@@ -11666,6 +11766,7 @@
       "events": [
         {
           "name": "select",
+          "type": "string",
           "description": "An item was picked; gets its value. React: onSelect, Vue: @select, Svelte: onselect, joinery.js: joinery:select."
         }
       ],
@@ -11954,11 +12055,13 @@
         {
           "name": "label",
           "type": "string",
+          "required": true,
           "description": "Names the navigation, e.g. \"Main\"."
         },
         {
           "name": "items",
-          "type": "{ href, label, icon?, current?, iconStart?, iconEnd? }[]",
+          "type": "{ href, label, icon?: icon, current?: boolean, iconStart?: icon, iconEnd?: icon }[]",
+          "required": true,
           "description": "Destinations. iconStart and iconEnd are icons before and after the label: a name, or your own element. icon sits above the label."
         }
       ],
@@ -12144,11 +12247,13 @@
         {
           "name": "id",
           "type": "string",
+          "required": true,
           "description": "Required. Ties label, unit, hint, error and the buttons to the input."
         },
         {
           "name": "label",
           "type": "string",
+          "required": true,
           "description": "Visible label; also completes the buttons' names."
         },
         {
@@ -12209,6 +12314,7 @@
       "events": [
         {
           "name": "change",
+          "type": "number | null",
           "description": "The value changed by typing or a button; carries the number or null. React: onChange, Vue: update:modelValue, Svelte: onchange, vanilla: joinery:change."
         }
       ],
@@ -12407,7 +12513,7 @@
         },
         {
           "name": "texts",
-          "type": "object",
+          "type": "{ label?, previous?, next?, page?, gap? }",
           "description": "label, previous, next, page (\"Page {page}\"), gap (\"more pages\", the hidden words for a … between pages)."
         },
         {
@@ -12424,6 +12530,7 @@
       "events": [
         {
           "name": "change",
+          "type": "number",
           "description": "Buttons only: the page number. React: onChange, Vue: @change, Svelte: onchange."
         }
       ],
@@ -12582,11 +12689,13 @@
         {
           "name": "id",
           "type": "string",
+          "required": true,
           "description": "Required. Ties label, hint, error and the toggle to the input."
         },
         {
           "name": "label",
           "type": "string",
+          "required": true,
           "description": "Visible label, such as \"Password\" or \"New password\"."
         },
         {
@@ -12613,7 +12722,7 @@
         },
         {
           "name": "texts",
-          "type": "{ show, hide, showName, hideName, shown, hidden }",
+          "type": "{ show?, hide?, showName?, hideName?, shown?, hidden? }",
           "description": "Overrides the toggle's texts and the status (defaults in PASSWORD_TEXTS)."
         },
         {
@@ -12625,6 +12734,7 @@
       "events": [
         {
           "name": "toggle",
+          "type": "boolean",
           "description": "The password was shown (true) or hidden (false). React: onToggle, Vue: toggle, Svelte: ontoggle, vanilla: joinery:toggle."
         }
       ],
@@ -12760,11 +12870,13 @@
         {
           "name": "id",
           "type": "string",
+          "required": true,
           "description": "Required; the button points at it with popovertarget."
         },
         {
           "name": "label",
           "type": "string",
+          "required": true,
           "description": "The button's text."
         },
         {
@@ -12936,12 +13048,13 @@
         {
           "name": "label",
           "type": "string",
+          "required": true,
           "description": "Accessible name, e.g. \"Queue\"."
         },
         {
           "name": "value",
-          "type": "number 0 to 100",
-          "description": "Leave out while unknown."
+          "type": "number",
+          "description": "0 to 100. Leave out while unknown."
         }
       ],
       "states": [
@@ -12957,6 +13070,12 @@
           "text": "A thin line instead of a spinner.",
           "sources": [
             "lead-raycast"
+          ]
+        },
+        {
+          "text": "value is what is really done, from 0. Don't start the bar part full or let it run ahead of the work: the studies on head starts are about things people do themselves (see Stepper), not about waiting.",
+          "sources": [
+            "kivetz-goal-gradient"
           ]
         }
       ],
@@ -13046,16 +13165,19 @@
         {
           "name": "id",
           "type": "string",
+          "required": true,
           "description": "Required. The radios' name and the first radio's id; the others get id-value. Ties hint and error to the group. Option values become part of ids: keep them id-safe."
         },
         {
           "name": "label",
           "type": "string",
+          "required": true,
           "description": "The legend: the question, e.g. \"Delivery\"."
         },
         {
           "name": "options",
           "type": "{ value, label }[]",
+          "required": true,
           "description": "The choices, in a sensible order (not alphabetical by default)."
         },
         {
@@ -13083,6 +13205,7 @@
       "events": [
         {
           "name": "change",
+          "type": "string",
           "description": "With the chosen value. React: onChange, Vue: update:modelValue, Svelte: onchange."
         }
       ],
@@ -13268,6 +13391,7 @@
         {
           "name": "label",
           "type": "string",
+          "required": true,
           "description": "Name of the control, shown as the legend."
         },
         {
@@ -13322,6 +13446,7 @@
       "events": [
         {
           "name": "change",
+          "type": "number | [number, number]",
           "description": "A thumb moved; carries the new value in the shape of value. React: onChange, Vue: update:modelValue, Svelte: onchange, vanilla: joinery:change."
         }
       ],
@@ -13571,6 +13696,7 @@
       "events": [
         {
           "name": "change",
+          "type": "number",
           "description": "With the chosen number. React: onChange, Vue: update:modelValue, Svelte: onchange (or bind:value), joinery.js: joinery:change."
         }
       ],
@@ -13730,11 +13856,13 @@
         {
           "name": "id",
           "type": "string",
+          "required": true,
           "description": "Required; the title id is derived from it."
         },
         {
           "name": "title",
           "type": "string",
+          "required": true,
           "description": "The heading; names the region and the buttons."
         },
         {
@@ -13774,8 +13902,8 @@
         },
         {
           "name": "children / default slot",
-          "type": "<li> elements",
-          "description": "Instead of items: for cards with actions, or other content."
+          "type": "content",
+          "description": "<li> elements instead of items: for cards with actions, or other content."
         }
       ],
       "states": [
@@ -14001,11 +14129,13 @@
         {
           "name": "label",
           "type": "string",
+          "required": true,
           "description": "Names the group for screen readers, e.g. \"Theme\"."
         },
         {
           "name": "options",
-          "type": "{ value, label, iconStart?, iconEnd? }[]",
+          "type": "{ value: string | number, label, iconStart?: icon, iconEnd?: icon }[]",
+          "required": true,
           "description": "The choices. iconStart and iconEnd are icons before and after the label: a name, or your own element."
         },
         {
@@ -14017,6 +14147,7 @@
       "events": [
         {
           "name": "change",
+          "type": "string | number",
           "description": "With the new value. React: onChange, Vue: update:modelValue, Svelte: onchange."
         }
       ],
@@ -14158,16 +14289,19 @@
         {
           "name": "id",
           "type": "string",
+          "required": true,
           "description": "Required; ties label, hint and error to the control."
         },
         {
           "name": "label",
           "type": "string",
+          "required": true,
           "description": "Visible label."
         },
         {
           "name": "options",
           "type": "{ value, label }[]",
+          "required": true,
           "description": "The choices, in the order shown."
         },
         {
@@ -14195,6 +14329,7 @@
       "events": [
         {
           "name": "change",
+          "type": "string",
           "description": "The new value. React: onChange(value), Vue: update:modelValue, Svelte: onchange(value)."
         }
       ],
@@ -14681,11 +14816,13 @@
         {
           "name": "values",
           "type": "number[]",
+          "required": true,
           "description": "The numbers in time order."
         },
         {
           "name": "label",
           "type": "string",
+          "required": true,
           "description": "The trend in words: \"Rising from 12 to 26 over six weeks\"."
         }
       ],
@@ -14788,11 +14925,13 @@
         {
           "name": "id",
           "type": "string",
+          "required": true,
           "description": "Prefixes the pane ids (<id>-start and <id>-end)."
         },
         {
           "name": "label",
           "type": "string",
+          "required": true,
           "description": "Names the separator, e.g. \"Resize the list\"."
         },
         {
@@ -14833,6 +14972,7 @@
       "events": [
         {
           "name": "change",
+          "type": "number",
           "description": "With the new share in percent. React: onChange, Vue: @change, Svelte: onchange, joinery.js: joinery:change."
         }
       ],
@@ -14955,16 +15095,19 @@
         {
           "name": "label",
           "type": "string",
+          "required": true,
           "description": "What is counted."
         },
         {
           "name": "value",
           "type": "string | number",
+          "required": true,
           "description": "Formatted number."
         },
         {
           "name": "compare",
           "type": "string",
+          "required": true,
           "description": "Required: the comparison."
         },
         {
@@ -15338,7 +15481,7 @@
       "props": [
         {
           "name": "steps",
-          "type": "{ label, href?, iconStart?, iconEnd? }[]",
+          "type": "{ label, href?, iconStart?: icon, iconEnd?: icon }[]",
           "description": "The steps in order. href makes a done step a link back. iconStart and iconEnd are icons before and after the label: a name, or your own element."
         },
         {
@@ -15417,6 +15560,12 @@
           "text": "Keep the steps in a list, so their order and number are in the markup.",
           "sources": [
             "wcag-info-relationships"
+          ]
+        },
+        {
+          "text": "Count what people have already done as a done step, for example the account they just signed in to. People speed up when the goal feels closer: with 2 of 12 stamps given for free customers filled a card in 12.7 days, with an empty card of 10 in 15.6, for the same ten purchases. Only real steps count; an invented one is a trick.",
+          "sources": [
+            "kivetz-goal-gradient"
           ]
         }
       ],
@@ -15586,21 +15735,25 @@
         {
           "name": "id",
           "type": "string",
+          "required": true,
           "description": "Id of the table; the caption gets <id>-caption and names the region."
         },
         {
           "name": "caption",
           "type": "string",
+          "required": true,
           "description": "Visible name of the table."
         },
         {
           "name": "columns",
-          "type": "{ key, label, numeric?, sortable? }[]",
+          "type": "{ key, label, numeric?: boolean, sortable?: boolean }[]",
+          "required": true,
           "description": "The columns in order. numeric aligns and sorts as numbers."
         },
         {
           "name": "rows",
           "type": "object[]",
+          "required": true,
           "description": "One object per row, keyed by column key. Values are shown as text."
         },
         {
@@ -15611,7 +15764,7 @@
         },
         {
           "name": "sort",
-          "type": "{ key, direction }",
+          "type": "{ key, direction: \"ascending\" | \"descending\" }",
           "description": "Sort to start with; direction \"ascending\" or \"descending\". Rows are rendered in that order, also on the server."
         },
         {
@@ -15630,6 +15783,7 @@
       "events": [
         {
           "name": "sort",
+          "type": "{ key, direction: \"ascending\" | \"descending\" }",
           "description": "After a header was pressed, with { key, direction }. React: onSort, Vue: @sort, Svelte: onsort."
         }
       ],
@@ -15909,16 +16063,19 @@
         {
           "name": "id",
           "type": "string",
+          "required": true,
           "description": "Required. Prefixes the ids: id-tab-value and id-panel-value."
         },
         {
           "name": "label",
           "type": "string",
+          "required": true,
           "description": "Names the tab list for screen readers, e.g. \"Account\"."
         },
         {
           "name": "tabs",
-          "type": "{ value, label, content, iconStart?, iconEnd? }[]",
+          "type": "{ value, label, content?, iconStart?: icon, iconEnd?: icon }[]",
+          "required": true,
           "description": "The tabs. content is the panel's text; panel renders richer content. Values become part of ids: keep them id-safe (letters, digits, dashes). iconStart and iconEnd are icons before and after the label: a name, or your own element."
         },
         {
@@ -15941,6 +16098,7 @@
       "events": [
         {
           "name": "change",
+          "type": "string",
           "description": "With the value of the newly selected tab. React: onChange, Vue: update:modelValue, Svelte: onchange."
         }
       ],
@@ -16172,11 +16330,13 @@
         {
           "name": "id",
           "type": "string",
+          "required": true,
           "description": "Required. Ties label, hint and error to the control and is stable across server and client."
         },
         {
           "name": "label",
           "type": "string",
+          "required": true,
           "description": "Visible label."
         },
         {
@@ -16549,7 +16709,7 @@
         },
         {
           "name": "labels",
-          "type": "{ scheme, light, dark, system, theme }",
+          "type": "{ scheme?, light?, dark?, system?, theme? }",
           "description": "The visible words, for other languages. Defaults: Color mode, Light, Dark, System, Theme."
         },
         {
@@ -16562,6 +16722,7 @@
       "events": [
         {
           "name": "change",
+          "type": "{ theme, scheme: \"light\" | \"dark\" | \"system\" }",
           "description": "With { theme, scheme } after each pick. React: onChange, Vue: change, Svelte: onchange."
         }
       ],
@@ -16716,16 +16877,18 @@
         {
           "name": "label",
           "type": "string",
+          "required": true,
           "description": "Name of the whole timeline, e.g. \"Said and shown\"."
         },
         {
           "name": "duration",
           "type": "number",
+          "required": true,
           "description": "Length of the axis in seconds."
         },
         {
           "name": "lanes",
-          "type": "{ label: string, tone?: \"plain\" | \"marker\", events: { start: number, end: number, text: string }[] }[]",
+          "type": "{ label, tone?: \"plain\" | \"marker\", events: { start: number, end: number, text }[] }[]",
           "description": "The lanes from top to bottom; times in seconds. Events may come in any order."
         },
         {
@@ -16738,6 +16901,7 @@
       "events": [
         {
           "name": "seek",
+          "type": "number",
           "description": "An event's button was activated; carries its start in seconds. React: onSeek, Vue: @seek, Svelte: onseek, vanilla: joinery:seek."
         }
       ],
@@ -16997,6 +17161,7 @@
       "events": [
         {
           "name": "expire",
+          "type": "string",
           "description": "A toast's time is up or Dismiss was pressed; carries its id. Take it out of toasts. React: onExpire, Vue: expire, Svelte: onexpire, vanilla: joinery:expire (enhance.js removes it itself). In the frameworks the toast stays until the app takes it out of toasts."
         }
       ],
@@ -17159,6 +17324,7 @@
         {
           "name": "message",
           "type": "string",
+          "required": true,
           "description": "What happened, in a few words."
         },
         {
@@ -17296,11 +17462,13 @@
         {
           "name": "label",
           "type": "string",
+          "required": true,
           "description": "Names the toolbar for screen readers, e.g. \"Text style\"."
         },
         {
           "name": "items",
-          "type": "({ value, label, iconStart?, iconEnd? } | { separator: true })[]",
+          "type": "({ value, label, iconStart?: icon, iconEnd?: icon } | { separator: true })[]",
+          "required": true,
           "description": "The buttons in order; { separator: true } splits them into groups. iconStart and iconEnd are icons before and after the label: a name, or your own element."
         },
         {
@@ -17313,6 +17481,7 @@
       "events": [
         {
           "name": "change",
+          "type": "string[]",
           "description": "With the new array of pressed values, in the order of the buttons. React: onChange, Vue: update:modelValue, Svelte: onchange."
         }
       ],
@@ -17497,6 +17666,7 @@
         {
           "name": "label",
           "type": "string",
+          "required": true,
           "description": "What is on."
         },
         {
@@ -17515,6 +17685,7 @@
       "events": [
         {
           "name": "change",
+          "type": "boolean",
           "description": "With the new boolean. React: onChange, Vue: update:modelValue, Svelte: onchange."
         }
       ],
@@ -17657,11 +17828,13 @@
         {
           "name": "id",
           "type": "string",
+          "required": true,
           "description": "Required; the bubble's id, set as the trigger's aria-describedby."
         },
         {
           "name": "text",
           "type": "string",
+          "required": true,
           "description": "The label. A few words."
         },
         {
@@ -17676,15 +17849,15 @@
         },
         {
           "name": "delay",
-          "type": "number (ms)",
+          "type": "number",
           "default": "700",
-          "description": "Wait before the first tooltip on hover."
+          "description": "Milliseconds before the first tooltip on hover."
         },
         {
           "name": "skip",
-          "type": "number (ms)",
+          "type": "number",
           "default": "300",
-          "description": "How long after one closes the next comes without delay and animation."
+          "description": "Milliseconds after one closes in which the next comes without delay and animation."
         },
         {
           "name": "children / default slot",
@@ -17839,16 +18012,19 @@
         {
           "name": "id",
           "type": "string",
+          "required": true,
           "description": "Prefixes the item ids (<id>-<value>)."
         },
         {
           "name": "label",
           "type": "string",
+          "required": true,
           "description": "Names the tree, e.g. \"Folders\"."
         },
         {
           "name": "items",
-          "type": "{ value, label, children?, expanded?, iconStart?, iconEnd? }[]",
+          "type": "{ value, label, children?: same[], expanded?: boolean, iconStart?: icon, iconEnd?: icon }[]",
+          "required": true,
           "description": "The items; values become part of ids, so keep them id-safe. expanded starts an item open. iconStart and iconEnd are icons before and after the label: a name, or your own element."
         },
         {
@@ -17866,10 +18042,12 @@
       "events": [
         {
           "name": "change",
+          "type": "string",
           "description": "With the newly selected value. React: onChange, Vue: update:modelValue, Svelte: onchange (or bind:value), joinery.js: joinery:change."
         },
         {
           "name": "toggle",
+          "type": "{ value, open: boolean }",
           "description": "An item opened or closed, with { value, open }. React: onToggle, Vue: @toggle, Svelte: ontoggle, joinery.js: joinery:toggle."
         }
       ],
@@ -18157,6 +18335,7 @@
         {
           "name": "message",
           "type": "string",
+          "required": true,
           "description": "What happened."
         },
         {
@@ -18780,6 +18959,19 @@
       "name": "Instant feedback",
       "summary": "The interface reacts at once: keep showing the last known content, replace it when the new one arrives, and show work with a thin line rather than a spinner.",
       "rules": [
+        {
+          "text": "Answer in time. Within about 0.1 seconds a reaction feels caused by the person: show the pressed state or the loading button at once, before the server answers. After about a second people notice that they are waiting: now a ProgressLine or Skeleton helps, earlier it only flashes. After about 10 seconds they think of other things: show how far it is.",
+          "sources": [
+            "nng-response-times",
+            "nng-skeleton"
+          ]
+        },
+        {
+          "text": "Faster answers mean that people get more done, not only that they wait less. In IBM's study of 1982 programmers got through 371 instead of 180 transactions an hour when the answer came after 0.3 instead of 3 seconds. The paper asks for answers in under a second; the 400 ms often quoted for it (Doherty threshold) are not in it.",
+          "sources": [
+            "doherty-thadhani-1982"
+          ]
+        },
         {
           "text": "Show old results immediately and replace them row by row.",
           "sources": [
@@ -32587,6 +32779,21 @@
       "kind": "docs",
       "title": "Council of the EU: Accessibility of goods and services (the European Accessibility Act, Directive (EU) 2019/882: covered services, date, exemption for micro-enterprises)",
       "url": "https://www.consilium.europa.eu/en/policies/accessibility-goods-services/"
+    },
+    "nng-response-times": {
+      "kind": "docs",
+      "title": "Nielsen Norman Group: Website Response Times (0.1, 1 and 10 seconds)",
+      "url": "https://www.nngroup.com/articles/website-response-times/"
+    },
+    "doherty-thadhani-1982": {
+      "kind": "article",
+      "title": "Doherty and Thadhani, IBM, 1982: The Economic Value of Rapid Response Time (copy of the paper; sub-second answers, transactions per hour)",
+      "url": "https://jlelliotton.blogspot.com/p/the-economic-value-of-rapid-response.html"
+    },
+    "kivetz-goal-gradient": {
+      "kind": "article",
+      "title": "Kivetz, Urminsky and Zheng, 2006: The Goal-Gradient Hypothesis Resurrected (field experiment with 108 customers and two loyalty cards)",
+      "url": "https://business.columbia.edu/sites/default/files-efs/pubfiles/1200/goalgradient.pdf"
     }
   }
 }

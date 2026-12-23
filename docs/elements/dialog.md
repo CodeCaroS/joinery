@@ -48,11 +48,12 @@ Source files: [react](../../packages/react/src/Dialog.jsx), [vue](../../packages
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| id | `string` |  | Required; the title id is derived from it. |
-| title | `string` |  | Dialog title. |
+| id | `string` | required | Required; the title id is derived from it. |
+| title | `string` | required | Dialog title. |
 | open | `boolean` | `false` | Opens with showModal(), closes with close(). |
 | closeLabel | `string` | `"Close"` | Accessible name of the close button (✕). null leaves the button out: only for dialogs whose own actions include a way out, such as ConfirmDialog's Cancel. |
 | actions | `content` |  | React: actions prop, Vue: #actions slot, Svelte: actions snippet, Jinja: HTML. The decisions the dialog asks for, primary last; the close button is always there besides. |
+| children / default slot | `content` |  | What the dialog says or asks. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-dialog`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 

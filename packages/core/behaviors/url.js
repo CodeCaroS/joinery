@@ -12,3 +12,6 @@ export function safeHref(href) {
   if (!scheme) return text;
   return SAFE_SCHEMES.includes(scheme[1].toLowerCase()) ? text : undefined;
 }
+
+/** True for a link to another page of the app itself: no scheme, no other host, not just a place on this page. */
+export const isAppLink = href => typeof href === "string" && !/^([a-z][a-z0-9+.-]*:|[/\\]{2}|#)/i.test(href.replace(/[\u0000-\u0020\u007f-\u009f]/g, ""));

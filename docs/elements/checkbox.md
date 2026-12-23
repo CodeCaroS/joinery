@@ -59,8 +59,8 @@ Source files: [react](../../packages/react/src/Checkbox.jsx), [vue](../../packag
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| id | `string` |  | Required; ties label, hint and error to the box. |
-| label | `string` |  | What is chosen. |
+| id | `string` | required | Required; ties label, hint and error to the box. |
+| label | `string` | required | What is chosen. |
 | hint | `string` |  | Optional detail. |
 | error | `string` |  | Error text. |
 | checked | `boolean` | `false` | React and Svelte: checked (bindable in Svelte). Vue: v-model. |
@@ -69,7 +69,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 ## Events
 
-- **change**: With the new boolean. React: onChange, Vue: update:modelValue, Svelte: onchange.
+- **change** (`boolean`): With the new boolean. React: onChange, Vue: update:modelValue, Svelte: onchange.
 
 ## State
 

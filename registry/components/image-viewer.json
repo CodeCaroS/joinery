@@ -34,21 +34,25 @@
     {
       "name": "id",
       "type": "string",
+      "required": true,
       "description": "Required; the id of the dialog, its title id is derived from it."
     },
     {
       "name": "title",
       "type": "string",
+      "required": true,
       "description": "Names the dialog and, for screen readers, the button."
     },
     {
       "name": "src",
       "type": "string",
+      "required": true,
       "description": "The large picture."
     },
     {
       "name": "alt",
       "type": "string",
+      "required": true,
       "description": "What the picture shows. Required: it is the content of the dialog."
     },
     {

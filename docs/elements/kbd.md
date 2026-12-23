@@ -54,7 +54,7 @@ Source files: [react](../../packages/react/src/Kbd.jsx), [vue](../../packages/vu
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| shortcut | `string` |  | Written with Mod (Command on Apple platforms, Ctrl elsewhere), Ctrl, Alt, Shift and a key: "Mod+Shift+K". |
+| shortcut | `string` | required | Written with Mod (Command on Apple platforms, Ctrl elsewhere), Ctrl, Alt, Shift and a key: "Mod+Shift+K". |
 | apple | `boolean` | `detected (Jinja: false)` | Format for Apple platforms. Detected in the browser when left out; pass it when the page is rendered on a server, which cannot see the platform, or the text changes on hydration. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-kbd`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.

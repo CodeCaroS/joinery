@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { safeHref } from "@codecaros/joinery-core/behaviors/url.js";
 import { Button } from "./Button.jsx";
 import { Checkbox } from "./Checkbox.jsx";
+import { AppLink } from "./AppLink.jsx";
 import { cx } from "./cx.js";
 
 export const CONSENT_TEXTS = { reject: "Reject all", accept: "Accept all", choose: "Choose", save: "Save choice", privacy: "Privacy policy", purposes: "Purposes" };
@@ -25,7 +25,7 @@ export function ConsentBanner({ id, title, text, purposes = [], privacyHref, tex
       <h2 className="jn-consent__title" id={`${id}-title`}>{title}</h2>
       <p className="jn-consent__text">
         {text}
-        {privacyHref && <>{" "}<a className="jn-consent__link" href={safeHref(privacyHref)}>{t.privacy}</a></>}
+        {privacyHref && <>{" "}<AppLink className="jn-consent__link" href={privacyHref}>{t.privacy}</AppLink></>}
       </p>
       {purposes.length > 0 && (
         <ul className="jn-consent__purposes" aria-label={t.purposes} hidden={!choosing}>

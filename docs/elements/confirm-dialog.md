@@ -49,11 +49,11 @@ Source files: [react](../../packages/react/src/ConfirmDialog.jsx), [vue](../../p
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| id | `string` |  | Required; the title id is derived from it. |
-| title | `string` |  | The question, with the concrete thing. |
+| id | `string` | required | Required; the title id is derived from it. |
+| title | `string` | required | The question, with the concrete thing. |
 | open | `boolean` | `false` | Opens with showModal(), closes with close(). |
-| confirmLabel | `string` |  | The risky outcome as a verb and an object: "Delete file". Add "anyway" when there is a reason not to. |
-| cancelLabel | `string` |  | The safe outcome: "Keep file". Never "Cancel". |
+| confirmLabel | `string` | required | The risky outcome as a verb and an object: "Delete file". Add "anyway" when there is a reason not to. |
+| cancelLabel | `string` | required | The safe outcome: "Keep file". Never "Cancel". |
 | iconStart | `icon` |  | An icon before the confirming button's label: the name of an icon (see Icon), or your own element (React element, Vue component or slot, Svelte snippet, Jinja Markup). Decoration: the label stays the name. |
 | iconEnd | `icon` |  | The same after the label. |
 | children / default slot | `content` |  | The consequence. |

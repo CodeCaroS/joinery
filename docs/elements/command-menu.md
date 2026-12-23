@@ -48,9 +48,9 @@ Source files: [react](../../packages/react/src/CommandMenu.jsx), [vue](../../pac
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| id | `string` |  | Required; ids of the list and options are derived from it. |
+| id | `string` | required | Required; ids of the list and options are derived from it. |
 | open | `boolean` | `false` | Opens with showModal() and clears the search. |
-| commands | `{ id, label, keywords?, shortcut?, iconStart?, iconEnd? }[]` |  | shortcut is written with Mod, e.g. "Mod+Shift+L". iconStart and iconEnd are icons before and after the label: a name, or your own element. |
+| commands | `{ id, label, keywords?: string[], shortcut?, iconStart?: icon, iconEnd?: icon }[]` |  | shortcut is written with Mod, e.g. "Mod+Shift+L". iconStart and iconEnd are icons before and after the label: a name, or your own element. |
 | recent | `string[]` | `[]` | Command ids used last, most recent first; shown first while the search is empty. |
 | label | `string` | `"Commands"` | Accessible name of the dialog, field and list. |
 | placeholder | `string` | `"Type a command"` | Placeholder of the search field. |
@@ -62,7 +62,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 ## Events
 
-- **run**: With the command id, on Enter or a click. React: onRun, Vue: @run, Svelte: onrun. Close the menu and run it.
+- **run** (`string`): With the command id, on Enter or a click. React: onRun, Vue: @run, Svelte: onrun. Close the menu and run it.
 - **close**: On Escape or close(). Keep your open state in sync here.
 
 ## State

@@ -58,8 +58,8 @@ Source files: [react](../../packages/react/src/RangeSlider.jsx), [vue](../../pac
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| label | `string` |  | Name of the control, shown as the legend. |
-| value | `number | [number, number]` | `0` | One thumb, or low and high. React: value + onChange; Vue: v-model; Svelte: bind:value. |
+| label | `string` | required | Name of the control, shown as the legend. |
+| value | `number \| [number, number]` | `0` | One thumb, or low and high. React: value + onChange; Vue: v-model; Svelte: bind:value. |
 | min | `number` | `0` | Lowest value. |
 | max | `number` | `100` | Highest value. |
 | step | `number` | `1` | Step for arrows and dragging. |
@@ -72,7 +72,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 ## Events
 
-- **change**: A thumb moved; carries the new value in the shape of value. React: onChange, Vue: update:modelValue, Svelte: onchange, vanilla: joinery:change.
+- **change** (`number | [number, number]`): A thumb moved; carries the new value in the shape of value. React: onChange, Vue: update:modelValue, Svelte: onchange, vanilla: joinery:change.
 
 ## State
 

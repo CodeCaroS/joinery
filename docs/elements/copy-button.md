@@ -54,10 +54,10 @@ Source files: [react](../../packages/react/src/CopyButton.jsx), [vue](../../pack
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| value | `string` |  | What is copied. |
-| texts | `{ label, copied, failed }` |  | Overrides the English defaults (COPY_TEXTS). |
+| value | `string` | required | What is copied. |
+| texts | `{ label?, copied?, failed? }` |  | Overrides the English defaults (COPY_TEXTS). |
 | variant | `string` | `"secondary"` | The button's variant. |
-| size | `"medium" | "small"` | `"medium"` | The button's size. |
+| size | `"medium" \| "small"` | `"medium"` | The button's size. |
 | iconStart | `icon` |  | An icon before the label: the name of an icon (see Icon), or your own element (React element, Vue component or slot, Svelte snippet, Jinja Markup). Decoration: the label stays the name. |
 | iconEnd | `icon` |  | The same after the label. |
 | children / default slot | `content` |  | The button's label, e.g. "Copy link". |
@@ -66,7 +66,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 ## Events
 
-- **copy**: After a successful copy, with the value. React: onCopy, Vue: @copy, Svelte: oncopy.
+- **copy** (`string`): After a successful copy, with the value. React: onCopy, Vue: @copy, Svelte: oncopy.
 
 ## State
 

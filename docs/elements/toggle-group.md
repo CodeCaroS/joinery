@@ -58,15 +58,15 @@ Source files: [react](../../packages/react/src/ToggleGroup.jsx), [vue](../../pac
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| label | `string` |  | Names the toolbar for screen readers, e.g. "Text style". |
-| items | `({ value, label, iconStart?, iconEnd? } | { separator: true })[]` |  | The buttons in order; { separator: true } splits them into groups. iconStart and iconEnd are icons before and after the label: a name, or your own element. |
+| label | `string` | required | Names the toolbar for screen readers, e.g. "Text style". |
+| items | `({ value, label, iconStart?: icon, iconEnd?: icon } \| { separator: true })[]` | required | The buttons in order; { separator: true } splits them into groups. iconStart and iconEnd are icons before and after the label: a name, or your own element. |
 | value | `string[]` | `[]` | The pressed buttons. React: value + onChange, Vue: v-model, Svelte: bind:value. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-toggle-group`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
-- **change**: With the new array of pressed values, in the order of the buttons. React: onChange, Vue: update:modelValue, Svelte: onchange.
+- **change** (`string[]`): With the new array of pressed values, in the order of the buttons. React: onChange, Vue: update:modelValue, Svelte: onchange.
 
 ## State
 

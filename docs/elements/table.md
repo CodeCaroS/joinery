@@ -68,20 +68,20 @@ Source files: [react](../../packages/react/src/Table.jsx), [vue](../../packages/
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| id | `string` |  | Id of the table; the caption gets <id>-caption and names the region. |
-| caption | `string` |  | Visible name of the table. |
-| columns | `{ key, label, numeric?, sortable? }[]` |  | The columns in order. numeric aligns and sorts as numbers. |
-| rows | `object[]` |  | One object per row, keyed by column key. Values are shown as text. |
+| id | `string` | required | Id of the table; the caption gets <id>-caption and names the region. |
+| caption | `string` | required | Visible name of the table. |
+| columns | `{ key, label, numeric?: boolean, sortable?: boolean }[]` | required | The columns in order. numeric aligns and sorts as numbers. |
+| rows | `object[]` | required | One object per row, keyed by column key. Values are shown as text. |
 | rowHeader | `string` | `first column` | Key of the column whose cell heads each row. |
-| sort | `{ key, direction }` |  | Sort to start with; direction "ascending" or "descending". Rows are rendered in that order, also on the server. |
-| density | `"compact" | "default" | "comfortable"` | `"default"` | Cell padding only: compact for long lists people scan, comfortable for few rows read closely. Sort buttons never go below the minimum target size. |
+| sort | `{ key, direction: "ascending" \| "descending" }` |  | Sort to start with; direction "ascending" or "descending". Rows are rendered in that order, also on the server. |
+| density | `"compact" \| "default" \| "comfortable"` | `"default"` | Cell padding only: compact for long lists people scan, comfortable for few rows read closely. Sort buttons never go below the minimum target size. |
 | stack | `boolean` | `false` | Below 40rem of its own width, each row becomes a card: the row header as title, every other cell as column name and value. The table roles are written out (role=table, row, cell), so screen readers keep the column names. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-table`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
-- **sort**: After a header was pressed, with { key, direction }. React: onSort, Vue: @sort, Svelte: onsort.
+- **sort** (`{ key, direction: "ascending" | "descending" }`): After a header was pressed, with { key, direction }. React: onSort, Vue: @sort, Svelte: onsort.
 
 ## State
 

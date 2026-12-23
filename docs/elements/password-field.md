@@ -54,20 +54,20 @@ Source files: [react](../../packages/react/src/PasswordField.jsx), [vue](../../p
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| id | `string` |  | Required. Ties label, hint, error and the toggle to the input. |
-| label | `string` |  | Visible label, such as "Password" or "New password". |
+| id | `string` | required | Required. Ties label, hint, error and the toggle to the input. |
+| label | `string` | required | Visible label, such as "Password" or "New password". |
 | hint | `string` |  | Optional help below the field, such as the password rules. |
 | error | `string` |  | Optional error. Says what to do, not only what is wrong. |
-| autocomplete | `"current-password" | "new-password"` | `"current-password"` | current-password to sign in, new-password when choosing one: password managers fill or suggest. |
-| width | `"xs" | "s" | "m" | "full"` | `"full"` | Width, as in TextField. |
-| texts | `{ show, hide, showName, hideName, shown, hidden }` |  | Overrides the toggle's texts and the status (defaults in PASSWORD_TEXTS). |
+| autocomplete | `"current-password" \| "new-password"` | `"current-password"` | current-password to sign in, new-password when choosing one: password managers fill or suggest. |
+| width | `"xs" \| "s" \| "m" \| "full"` | `"full"` | Width, as in TextField. |
+| texts | `{ show?, hide?, showName?, hideName?, shown?, hidden? }` |  | Overrides the toggle's texts and the status (defaults in PASSWORD_TEXTS). |
 | value | `string` |  | The password. React: value + onChange, Vue: v-model, Svelte: bind:value. Jinja never writes it into the page. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-password__input`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
-- **toggle**: The password was shown (true) or hidden (false). React: onToggle, Vue: toggle, Svelte: ontoggle, vanilla: joinery:toggle.
+- **toggle** (`boolean`): The password was shown (true) or hidden (false). React: onToggle, Vue: toggle, Svelte: ontoggle, vanilla: joinery:toggle.
 
 ## State
 

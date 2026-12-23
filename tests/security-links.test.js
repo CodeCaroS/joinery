@@ -38,9 +38,9 @@ describe.each(names)("%s", name => {
   });
 });
 
-test("the Security foundation names every component that calls safeHref", () => {
+test("the Security foundation names every component that links through safeHref", () => {
   const dir = "packages/react/src/";
-  const linking = readdirSync(dir).filter(f => f.endsWith(".jsx") && /\bsafeHref\(/.test(readFileSync(dir + f, "utf8"))).map(f => f.slice(0, -4)).sort();
+  const linking = readdirSync(dir).filter(f => f.endsWith(".jsx") && f !== "AppLink.jsx" && /\bsafeHref\(|<AppLink\b/.test(readFileSync(dir + f, "utf8"))).map(f => f.slice(0, -4)).sort();
   expect(linking).toEqual(names.slice().sort());
   const security = elements.find(e => e.id === "security");
   const constrained = security.relations.map(r => r.target);

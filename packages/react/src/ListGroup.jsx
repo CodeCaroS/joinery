@@ -1,5 +1,5 @@
 import { createElement } from "react";
-import { safeHref } from "@codecaros/joinery-core/behaviors/url.js";
+import { AppLink } from "./AppLink.jsx";
 import { cx } from "./cx.js";
 
 /**
@@ -12,7 +12,7 @@ export function ListGroup({ title, count, level = 2, moreHref, moreLabel = "Show
     <section {...rest} className={cx("jn-group", className)}>
       {createElement(h, { className: "jn-group__title" }, title, " ", count !== undefined && count !== null ? <span className="jn-group__count">{count}</span> : null)}
       <ul className="jn-group__list">{children}</ul>
-      {moreHref && <a className="jn-group__more" href={safeHref(moreHref)}>{count !== undefined && count !== null ? `${moreLabel} ${count}` : moreLabel}</a>}
+      {moreHref && <AppLink className="jn-group__more" href={moreHref}>{count !== undefined && count !== null ? `${moreLabel} ${count}` : moreLabel}</AppLink>}
     </section>
   );
 }

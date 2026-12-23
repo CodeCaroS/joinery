@@ -44,9 +44,9 @@
   "props": [
     {
       "name": "duration",
-      "type": "number (ms)",
+      "type": "number",
       "default": "1200",
-      "description": "How long to hold."
+      "description": "How long to hold, in milliseconds."
     },
     {
       "name": "hint",

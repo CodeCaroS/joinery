@@ -94,8 +94,8 @@ Source files: [react](../../packages/react/src/Heatmap.jsx), [vue](../../package
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| label | `string` |  | Required. What is tracked ("Reading"); the caption reads it with the period the preset shows. Without a preset it is the grid's whole name, so the table is never unnamed. |
-| preset | `"year" | "month" | "week" | "day" | "years"` |  | Lays out time. Without it, rows and columns are free labels. |
+| label | `string` | required | Required. What is tracked ("Reading"); the caption reads it with the period the preset shows. Without a preset it is the grid's whole name, so the table is never unnamed. |
+| preset | `"year" \| "month" \| "week" \| "day" \| "years"` |  | Lays out time. Without it, rows and columns are free labels. |
 | values | `Record<string, number>` | `{}` | Level per cell key; missing cells are level 0. Keys: year and month "2026-03-12", week "2026-03-12T09", day "2026-03-12T09:15", years "2026-03", free "row/column" (the row's and column's key). |
 | levels | `string[]` | `["Nothing", "Done"]` | 2 to 5 names, from nothing to the most; read with each cell and shown in the legend. |
 | current | `string` |  | Key of the cell to mark as now (today, this hour): aria-current, the first Tab stop and where the grid scrolls to (without it, the first cell). Pass it from the app, so the server and the browser agree. |
@@ -106,8 +106,8 @@ Source files: [react](../../packages/react/src/Heatmap.jsx), [vue](../../package
 | toYear | `number` |  | preset years: the last year shown. |
 | start | `string` |  | preset year: first ISO day shown, within the year (default 1 January): a quarter on a phone. |
 | end | `string` |  | preset year: last ISO day shown, within the year (default 31 December). |
-| rows | `(string | { key, label })[]` | `[]` | Without a preset: the row labels, top to bottom. A row's key (its label if not given) makes the first half of a cell key. Keys must be unique and should not contain "/", or two cells share a key and the arrow keys lose their place. |
-| columns | `(string | { key, label })[]` | `[]` | Without a preset: the column labels, start to end. Keys must be unique, as for rows. |
+| rows | `(string \| { key, label })[]` | `[]` | Without a preset: the row labels, top to bottom. A row's key (its label if not given) makes the first half of a cell key. Keys must be unique and should not contain "/", or two cells share a key and the arrow keys lose their place. |
+| columns | `(string \| { key, label })[]` | `[]` | Without a preset: the column labels, start to end. Keys must be unique, as for rows. |
 | weekStart | `number` | `1` | First day of the week: 1 Monday, 0 Sunday. |
 | monthNames | `string[]` | `English` | Twelve month names, for another language; headers show the first three letters. |
 | dayNames | `string[]` | `English` | Seven weekday names starting on Sunday. |
@@ -117,7 +117,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 ## Events
 
-- **select**: Only with selectable: with the key of the cell clicked or pressed. React: onSelect, Vue: select, Svelte: onselect, enhance.js: joinery:select.
+- **select** (`string`): Only with selectable: with the key of the cell clicked or pressed. React: onSelect, Vue: select, Svelte: onselect, enhance.js: joinery:select.
 
 ## State
 

@@ -72,7 +72,7 @@ Source files: [react](../../packages/react/src/Pagination.jsx), [vue](../../pack
 | count | `number` | `1` | Number of pages. |
 | href | `string` |  | URL template, e.g. "?page={page}". Without it the pages are buttons. |
 | around | `number` | `1` | Pages shown on each side of the current one. |
-| texts | `object` |  | label, previous, next, page ("Page {page}"), gap ("more pages", the hidden words for a … between pages). |
+| texts | `{ label?, previous?, next?, page?, gap? }` |  | label, previous, next, page ("Page {page}"), gap ("more pages", the hidden words for a … between pages). |
 | iconStart | `icon` |  | An icon before "Previous": the name of an icon (see Icon), or your own element (React element, Vue component or slot, Svelte snippet, Jinja Markup). Decoration: the label stays the name. |
 | iconEnd | `icon` |  | The same after "Next". |
 
@@ -80,7 +80,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 ## Events
 
-- **change**: Buttons only: the page number. React: onChange, Vue: @change, Svelte: onchange.
+- **change** (`number`): Buttons only: the page number. React: onChange, Vue: @change, Svelte: onchange.
 
 ## State
 

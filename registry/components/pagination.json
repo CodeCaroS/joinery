@@ -63,7 +63,7 @@
     },
     {
       "name": "texts",
-      "type": "object",
+      "type": "{ label?, previous?, next?, page?, gap? }",
       "description": "label, previous, next, page (\"Page {page}\"), gap (\"more pages\", the hidden words for a … between pages)."
     },
     {
@@ -80,6 +80,7 @@
   "events": [
     {
       "name": "change",
+      "type": "number",
       "description": "Buttons only: the page number. React: onChange, Vue: @change, Svelte: onchange."
     }
   ],

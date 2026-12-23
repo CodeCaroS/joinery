@@ -62,6 +62,7 @@
     {
       "name": "id",
       "type": "string",
+      "required": true,
       "description": "Required; ids of the list and options are derived from it."
     },
     {
@@ -72,7 +73,7 @@
     },
     {
       "name": "commands",
-      "type": "{ id, label, keywords?, shortcut?, iconStart?, iconEnd? }[]",
+      "type": "{ id, label, keywords?: string[], shortcut?, iconStart?: icon, iconEnd?: icon }[]",
       "description": "shortcut is written with Mod, e.g. \"Mod+Shift+L\". iconStart and iconEnd are icons before and after the label: a name, or your own element."
     },
     {
@@ -114,6 +115,7 @@
   "events": [
     {
       "name": "run",
+      "type": "string",
       "description": "With the command id, on Enter or a click. React: onRun, Vue: @run, Svelte: onrun. Close the menu and run it."
     },
     {

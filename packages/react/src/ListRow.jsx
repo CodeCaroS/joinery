@@ -1,5 +1,5 @@
-import { safeHref } from "@codecaros/joinery-core/behaviors/url.js";
 import { ProgressLine } from "./ProgressLine.jsx";
+import { AppLink } from "./AppLink.jsx";
 import { cx } from "./cx.js";
 import { IconText } from "./IconText.jsx";
 
@@ -13,7 +13,7 @@ export function ListRow({ state = "neutral", stateLabel, title, href, source, pr
     <li {...rest} className={cx("jn-row", className)}>
       <span className={cx("jn-status", `jn-status--${state}`, "jn-row__state")}>{stateLabel}</span>
       <div className="jn-row__body">
-        <p className="jn-row__title">{href ? <a className="jn-row__link" href={safeHref(href)}><IconText icons={{ iconStart, iconEnd }}>{title}</IconText></a> : <IconText icons={{ iconStart, iconEnd }}>{title}</IconText>}</p>
+        <p className="jn-row__title">{href ? <AppLink className="jn-row__link" href={href}><IconText icons={{ iconStart, iconEnd }}>{title}</IconText></AppLink> : <IconText icons={{ iconStart, iconEnd }}>{title}</IconText>}</p>
         {source && <p className="jn-row__source">{source}</p>}
         {bar && <ProgressLine className="jn-row__progress" label={progressLabel.split("{title}").join(title)} value={typeof progress === "number" ? progress : undefined} />}
         {error && <p className="jn-row__error">{error}</p>}

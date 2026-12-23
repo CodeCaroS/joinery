@@ -54,8 +54,8 @@ Source files: [react](../../packages/react/src/Autocomplete.jsx), [vue](../../pa
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| id | `string` |  | Required; the input's id. The list is {id}-list, suggestions {id}-opt-{n}. |
-| label | `string` |  | The visible label. |
+| id | `string` | required | Required; the input's id. The list is {id}-list, suggestions {id}-opt-{n}. |
+| label | `string` | required | The visible label. |
 | suggestions | `string[]` | `[]` | The texts to suggest. They are filtered by what is typed (case and accents ignored), unless filter is false. |
 | value | `string` | `""` | Controlled: the text. React: value + onChange, Vue: v-model, Svelte: bind:value. |
 | filter | `boolean` | `true` | false: the app filters (it hears change and sets suggestions), e.g. from a server. |
@@ -63,13 +63,13 @@ Source files: [react](../../packages/react/src/Autocomplete.jsx), [vue](../../pa
 | hint | `string` |  | Help below the field. |
 | error | `string` |  | Error below the field; sets aria-invalid. |
 | placeholder | `string` |  | An example, never instead of the label. |
-| texts | `{ results, one, none, loading }` |  | Status texts for another language: "{count} suggestions", "1 suggestion", "No suggestions", "Loading…". |
+| texts | `{ results?, one?, none?, loading? }` |  | Status texts for another language: "{count} suggestions", "1 suggestion", "No suggestions", "Loading…". |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-combobox__input`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
-- **change**: With the text, as it is typed and when a suggestion is taken. React: onChange, Vue: update:modelValue, Svelte: onchange, enhance.js: joinery:change.
+- **change** (`string`): With the text, as it is typed and when a suggestion is taken. React: onChange, Vue: update:modelValue, Svelte: onchange, enhance.js: joinery:change.
 
 ## State
 

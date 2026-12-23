@@ -26,7 +26,7 @@
     },
     {
       "name": "labels",
-      "type": "{ scheme, light, dark, system, theme }",
+      "type": "{ scheme?, light?, dark?, system?, theme? }",
       "description": "The visible words, for other languages. Defaults: Color mode, Light, Dark, System, Theme."
     },
     {
@@ -39,6 +39,7 @@
   "events": [
     {
       "name": "change",
+      "type": "{ theme, scheme: \"light\" | \"dark\" | \"system\" }",
       "description": "With { theme, scheme } after each pick. React: onChange, Vue: change, Svelte: onchange."
     }
   ],

@@ -1,5 +1,5 @@
-import { safeHref } from "@codecaros/joinery-core/behaviors/url.js";
 import { SkipLink } from "./SkipLink.jsx";
+import { AppLink } from "./AppLink.jsx";
 import { cx } from "./cx.js";
 import { IconText } from "./IconText.jsx";
 
@@ -13,15 +13,15 @@ export function AppBar({ title, home = "/", logo, items = [], navLabel = "Main",
   return (
     <header {...rest} className={cx("jn-appbar", className)}>
       {skipTo && <SkipLink target={skipTo} label={skipLabel} />}
-      <a className="jn-appbar__home" href={safeHref(home)}>
+      <AppLink className="jn-appbar__home" href={home}>
         {logo && <span className="jn-appbar__logo" aria-hidden="true">{logo}</span>}
         <span className="jn-appbar__title">{title}</span>
-      </a>
+      </AppLink>
       {items.length > 0 && (
         <nav className="jn-appbar__nav" aria-label={navLabel}>
           <ul className="jn-appbar__list">
             {items.map(item => (
-              <li key={item.href}><a className="jn-appbar__item" href={safeHref(item.href)} aria-current={item.current ? "page" : undefined}><IconText icons={item}>{item.label}</IconText></a></li>
+              <li key={item.href}><AppLink className="jn-appbar__item" href={item.href} aria-current={item.current ? "page" : undefined}><IconText icons={item}>{item.label}</IconText></AppLink></li>
             ))}
           </ul>
         </nav>

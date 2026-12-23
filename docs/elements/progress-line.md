@@ -58,8 +58,8 @@ Source files: [react](../../packages/react/src/ProgressLine.jsx), [vue](../../pa
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| label | `string` |  | Accessible name, e.g. "Queue". |
-| value | `number 0 to 100` |  | Leave out while unknown. |
+| label | `string` | required | Accessible name, e.g. "Queue". |
+| value | `number` |  | 0 to 100. Leave out while unknown. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-progress`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
@@ -81,6 +81,7 @@ What a screen reader announces for each example: [screen-reader/progress-line.md
 ## Rules
 
 - A thin line instead of a spinner. ([lead-raycast](#source-lead-raycast))
+- value is what is really done, from 0. Don't start the bar part full or let it run ahead of the work: the studies on head starts are about things people do themselves (see Stepper), not about waiting. ([kivetz-goal-gradient](#source-kivetz-goal-gradient))
 
 ## Behavior
 
@@ -158,3 +159,4 @@ Component variables (set by the component, not tokens):
 ## Sources
 
 - <a id="source-lead-raycast"></a>**lead-raycast** (lead): [Video: why Raycast feels instant (stale results first, a thin line instead of a spinner, blur instead of darken)](https://vm.tiktok.com/YG7nRhjbn/)
+- <a id="source-kivetz-goal-gradient"></a>**kivetz-goal-gradient** (article): [Kivetz, Urminsky and Zheng, 2006: The Goal-Gradient Hypothesis Resurrected (field experiment with 108 customers and two loyalty cards)](https://business.columbia.edu/sites/default/files-efs/pubfiles/1200/goalgradient.pdf)

@@ -44,8 +44,8 @@ Source files: [react](../../packages/react/src/Sparkline.jsx), [vue](../../packa
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| values | `number[]` |  | The numbers in time order. |
-| label | `string` |  | The trend in words: "Rising from 12 to 26 over six weeks". |
+| values | `number[]` | required | The numbers in time order. |
+| label | `string` | required | The trend in words: "Rising from 12 to 26 over six weeks". |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-sparkline`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 

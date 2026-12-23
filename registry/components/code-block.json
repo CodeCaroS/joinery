@@ -85,11 +85,13 @@
     {
       "name": "code",
       "type": "string",
+      "required": true,
       "description": "The code, shown as text (never as HTML) and copied as it is."
     },
     {
       "name": "label",
       "type": "string",
+      "required": true,
       "description": "Visible name in the bar and the name of the code region, e.g. \"HTML\"."
     },
     {
@@ -111,7 +113,7 @@
     },
     {
       "name": "texts",
-      "type": "{ copied, failed }",
+      "type": "{ copied?, failed? }",
       "description": "Overrides the CopyButton's status texts."
     },
     {
@@ -124,6 +126,7 @@
   "events": [
     {
       "name": "copy",
+      "type": "string",
       "description": "After a successful copy, with the code. React: onCopy, Vue: @copy, Svelte: oncopy."
     }
   ],

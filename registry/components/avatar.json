@@ -31,6 +31,7 @@
     {
       "name": "name",
       "type": "string",
+      "required": true,
       "description": "The person's name: read as the avatar's name and the source of the initials."
     },
     {

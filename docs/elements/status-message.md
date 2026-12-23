@@ -68,7 +68,7 @@ Source files: [react](../../packages/react/src/StatusMessage.jsx), [vue](../../p
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| tone | `"info" | "ok" | "error"` | `"info"` | error makes it an alert, read at once. |
+| tone | `"info" \| "ok" \| "error"` | `"info"` | error makes it an alert, read at once. |
 | children / default slot | `content` |  | The message; empty until there is one. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-message`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.

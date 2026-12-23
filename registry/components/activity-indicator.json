@@ -40,7 +40,7 @@
     },
     {
       "name": "names",
-      "type": "{ neutral, running, ok, failed }",
+      "type": "{ neutral?, running?, ok?, failed? }",
       "description": "Names read when no label is shown (ACTIVITY_NAMES by default: Waiting, Running, Done, Failed)."
     }
   ],

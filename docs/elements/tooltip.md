@@ -48,12 +48,12 @@ Source files: [react](../../packages/react/src/Tooltip.jsx), [vue](../../package
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| id | `string` |  | Required; the bubble's id, set as the trigger's aria-describedby. |
-| text | `string` |  | The label. A few words. |
+| id | `string` | required | Required; the bubble's id, set as the trigger's aria-describedby. |
+| text | `string` | required | The label. A few words. |
 | shortcut | `string` |  | Optional, written with Mod, e.g. "Mod+C". |
 | apple | `boolean` |  | Format the shortcut for Apple platforms. Detected when left out. |
-| delay | `number (ms)` | `700` | Wait before the first tooltip on hover. |
-| skip | `number (ms)` | `300` | How long after one closes the next comes without delay and animation. |
+| delay | `number` | `700` | Milliseconds before the first tooltip on hover. |
+| skip | `number` | `300` | Milliseconds after one closes in which the next comes without delay and animation. |
 | children / default slot | `content` |  | The trigger: one button or link. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-tooltip`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.

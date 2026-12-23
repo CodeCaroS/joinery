@@ -59,15 +59,15 @@ Source files: [react](../../packages/react/src/SegmentedControl.jsx), [vue](../.
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| label | `string` |  | Names the group for screen readers, e.g. "Theme". |
-| options | `{ value, label, iconStart?, iconEnd? }[]` |  | The choices. iconStart and iconEnd are icons before and after the label: a name, or your own element. |
-| value | `string | number` |  | The pressed option. React: value + onChange, Vue: v-model, Svelte: bind:value. |
+| label | `string` | required | Names the group for screen readers, e.g. "Theme". |
+| options | `{ value: string \| number, label, iconStart?: icon, iconEnd?: icon }[]` | required | The choices. iconStart and iconEnd are icons before and after the label: a name, or your own element. |
+| value | `string \| number` |  | The pressed option. React: value + onChange, Vue: v-model, Svelte: bind:value. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-segmented`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
 
-- **change**: With the new value. React: onChange, Vue: update:modelValue, Svelte: onchange.
+- **change** (`string | number`): With the new value. React: onChange, Vue: update:modelValue, Svelte: onchange.
 
 ## State
 

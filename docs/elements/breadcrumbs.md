@@ -55,7 +55,7 @@ Source files: [react](../../packages/react/src/Breadcrumbs.jsx), [vue](../../pac
 | Name | Type | Default | Description |
 |---|---|---|---|
 | label | `string` | `"Breadcrumb"` | Names the navigation. |
-| items | `{ href, label, iconStart?, iconEnd? }[]` |  | From home to the current page; the last item is the current page and needs no href. iconStart and iconEnd are icons before and after the label: a name, or your own element. |
+| items | `{ href?, label, iconStart?: icon, iconEnd?: icon }[]` | required | From home to the current page; the last item is the current page and needs no href. iconStart and iconEnd are icons before and after the label: a name, or your own element. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-crumbs`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 

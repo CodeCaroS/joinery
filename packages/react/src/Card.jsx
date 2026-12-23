@@ -1,4 +1,4 @@
-import { safeHref } from "@codecaros/joinery-core/behaviors/url.js";
+import { AppLink } from "./AppLink.jsx";
 import { cx } from "./cx.js";
 
 /**
@@ -19,7 +19,7 @@ export function Card({ id, title, href, image, duration, durationLabel = "Durati
           : <span className="jn-card__empty">{emptyText}</span>}
         {duration && <span className="jn-card__duration"><span className="jn-sr">{`${durationLabel} `}</span>{duration}</span>}
       </div>
-      <Heading className="jn-card__title" id={`${id}-title`}>{href ? <a className="jn-card__link" href={safeHref(href)}>{title}</a> : title}</Heading>
+      <Heading className="jn-card__title" id={`${id}-title`}>{href ? <AppLink className="jn-card__link" href={href}>{title}</AppLink> : title}</Heading>
       {meta && <p className="jn-card__meta">{meta}</p>}
       {price && <p className="jn-card__price"><strong className="jn-card__amount">{price}</strong>{comparePrice && <s className="jn-card__compare"><span className="jn-sr">{`${compareLabel} `}</span>{comparePrice}</s>}</p>}
       {children && <div className="jn-card__body">{children}</div>}

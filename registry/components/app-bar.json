@@ -55,6 +55,7 @@
     {
       "name": "title",
       "type": "string",
+      "required": true,
       "description": "Name of the site or app; names the home link."
     },
     {
@@ -65,12 +66,12 @@
     },
     {
       "name": "logo",
-      "type": "node | snippet | HTML",
+      "type": "content",
       "description": "Optional decorative logo (Vue: #logo slot, Svelte: logo snippet, Jinja: Markup)."
     },
     {
       "name": "items",
-      "type": "{ href, label, current?, iconStart?, iconEnd? }[]",
+      "type": "{ href, label, current?: boolean, iconStart?: icon, iconEnd?: icon }[]",
       "default": "[]",
       "description": "Main destinations; current marks the page you are on. iconStart and iconEnd are icons before and after the label: a name, or your own element."
     },

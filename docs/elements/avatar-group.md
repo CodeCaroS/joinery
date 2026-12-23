@@ -44,10 +44,10 @@ Source files: [react](../../packages/react/src/AvatarGroup.jsx), [vue](../../pac
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| label | `string` |  | Names the group, e.g. "Editors". |
-| people | `{ name, src }[]` |  | Everyone in the group, in order. |
+| label | `string` | required | Names the group, e.g. "Editors". |
+| people | `{ name, src? }[]` | required | Everyone in the group, in order. |
 | max | `number` | `3` | How many avatars are shown before +n. |
-| size | `"m" | "s"` | `"m"` | Size of every avatar. |
+| size | `"m" \| "s"` | `"m"` | Size of every avatar. |
 | moreText | `string` | `"{n} more"` | What +n is read as; {n} is the number. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-avatars`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.

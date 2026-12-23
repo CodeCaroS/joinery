@@ -49,7 +49,7 @@ Source files: [react](../../packages/react/src/Toast.jsx), [vue](../../packages/
 | Name | Type | Default | Description |
 |---|---|---|---|
 | open | `boolean` | `false` | Shows the box and starts the countdown. |
-| message | `string` |  | What happened, in a few words. |
+| message | `string` | required | What happened, in a few words. |
 | duration | `number` | `4000` | Milliseconds until it goes; paused while the pointer rests on it or the page is hidden. 0 means no time limit: it stays until Dismiss is pressed. |
 | dismissLabel | `string` | `"Dismiss"` | The closing button with duration 0. |
 

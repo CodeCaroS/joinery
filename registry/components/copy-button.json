@@ -37,11 +37,12 @@
     {
       "name": "value",
       "type": "string",
+      "required": true,
       "description": "What is copied."
     },
     {
       "name": "texts",
-      "type": "{ label, copied, failed }",
+      "type": "{ label?, copied?, failed? }",
       "description": "Overrides the English defaults (COPY_TEXTS)."
     },
     {
@@ -75,6 +76,7 @@
   "events": [
     {
       "name": "copy",
+      "type": "string",
       "description": "After a successful copy, with the value. React: onCopy, Vue: @copy, Svelte: oncopy."
     }
   ],

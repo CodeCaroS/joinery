@@ -3,7 +3,7 @@
 // Choose shows one unchecked box per purpose. decide gets the ids agreed to ([] for Reject all). It sits in
 // the page, not over it, so the imprint and privacy policy stay reachable; nothing that tracks may load before.
 import { computed, nextTick, ref, watch } from "vue";
-import { safeHref } from "@codecaros/joinery-core/behaviors/url.js";
+import { AppLink } from "./app-link.js";
 import Button from "./Button.vue";
 import Checkbox from "./Checkbox.vue";
 
@@ -25,7 +25,7 @@ const all = () => props.purposes.map(p => p.id);
 <template>
   <section ref="root" class="jn-consent" :aria-labelledby="`${id}-title`" :data-save-label="purposes.length ? t.save : undefined">
     <h2 class="jn-consent__title" :id="`${id}-title`">{{ title }}</h2>
-    <p class="jn-consent__text">{{ text }}<template v-if="privacyHref">{{ " " }}<a class="jn-consent__link" :href="safeHref(privacyHref)">{{ t.privacy }}</a></template></p>
+    <p class="jn-consent__text">{{ text }}<template v-if="privacyHref">{{ " " }}<AppLink class="jn-consent__link" :href="privacyHref">{{ t.privacy }}</AppLink></template></p>
     <ul v-if="purposes.length" class="jn-consent__purposes" :aria-label="t.purposes" :hidden="!choosing">
       <li v-for="p in purposes" :key="p.id">
         <Checkbox :id="`${id}-${p.id}`" :label="p.label" :hint="p.hint" :model-value="chosen.includes(p.id)" @update:model-value="on => toggle(p.id, on)" />

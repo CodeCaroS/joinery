@@ -21,6 +21,21 @@ test("a stack puts its children below each other, 16px apart by default", () => 
   expect(a.left).toBe(b.left);
 });
 
+// The browser centers an open dialog and popover with auto margins; the stack must leave those alone (#243).
+test("a dialog and a popover inside a stack open centered", () => {
+  make("jn-stack");
+  const dialog = Object.assign(document.createElement("dialog"), { className: "jn-dialog", textContent: "Sure?" });
+  const popover = Object.assign(document.createElement("div"), { popover: "manual", textContent: "Hint" });
+  box.append(dialog, popover);
+  dialog.showModal();
+  popover.showPopover();
+  for (const el of [dialog, popover]) {
+    const r = el.getBoundingClientRect();
+    expect(Math.abs(r.top - (innerHeight - r.bottom))).toBeLessThan(2);
+  }
+  expect(getComputedStyle(box.children[1]).marginTop).toBe("0px");
+});
+
 test("a gap class picks another step of the scale", () => {
   const [a, b] = make("jn-stack jn-gap-5");
   expect(b.top - a.bottom).toBe(parseFloat(space(5)));

@@ -55,8 +55,8 @@ Source files: [react](../../packages/react/src/ChatLog.jsx), [vue](../../package
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| label | `string` |  | Names the log, e.g. "Chat with Ana". |
-| messages | `{ id, author, text, time, datetime?, own?, attachments?: { name, href, size? }[] }[]` |  | Oldest first; time is the text shown, datetime the machine-readable moment. |
+| label | `string` | required | Names the log, e.g. "Chat with Ana". |
+| messages | `{ id, author, text, time, datetime?, own?: boolean, attachments?: { name, href, size? }[] }[]` | required | Oldest first; time is the text shown, datetime the machine-readable moment. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-chat`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 

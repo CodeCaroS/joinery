@@ -48,8 +48,8 @@ Source files: [react](../../packages/react/src/BottomSheet.jsx), [vue](../../pac
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| id | `string` |  | Required; the title id is derived from it. |
-| title | `string` |  | Sheet title. |
+| id | `string` | required | Required; the title id is derived from it. |
+| title | `string` | required | Sheet title. |
 | open | `boolean` | `false` | Opens with showModal(), closes with close(). |
 | closeLabel | `string` | `"Close"` | Accessible name of the close button. |
 | children / default slot | `content` |  | Short content or a few actions. |

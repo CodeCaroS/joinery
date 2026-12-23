@@ -242,6 +242,40 @@ Copy `app.css` from the React quickstart to `static/app.css`, run `.venv/bin/uvi
 
 `Icon` draws one of 38 recommended icons (`<Icon name="search" label="Search" />`, `{{ Icon("copy") }}` in Jinja); the list is on the [Icon page](docs/elements/icon.md). They come from Solar by 480 Design, Linear style, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): if your product shows them, credit "Icons: Solar by 480 Design, CC BY 4.0" somewhere people can find it, such as an about or licenses page. The text is exported as `ICON_CREDIT` (`@codecaros/joinery-core/behaviors/icon-paths.js`, `joinery.ICON_CREDIT` in Python). Other icons work too: any stroked 24px `svg` with the class `jn-icon` gets the same size and stroke.
 
+## Links and your router
+
+Components draw links as plain `<a href>`, so in an app with a client-side router a click would load the whole page again. Give joinery your router's link component once, before the first render:
+
+```jsx
+// Next.js: import this file in your root layout and put <Joinery /> around the page
+"use client";
+import Link from "next/link";
+import { setLink } from "@codecaros/joinery-react";
+setLink(Link);
+export function Joinery({ children }) { return children; }
+```
+
+```jsx
+// React Router
+import { Link } from "react-router";
+import { setLink } from "@codecaros/joinery-react";
+setLink(({ href, ...rest }) => <Link to={href} {...rest} />);
+```
+
+```js
+// Vue Router
+import { h } from "vue";
+import { RouterLink } from "vue-router";
+import { setLink } from "@codecaros/joinery-vue";
+setLink(({ href, ...rest }, { slots }) => h(RouterLink, { to: href, ...rest }, slots));
+```
+
+It draws the links to pages of your app in AppBar, BottomBar, Breadcrumbs, Card, ConsentBanner, Drawer, ListGroup, ListRow, NavRail, Pagination and Stepper. Links to other sites, to a place on the same page and to files in a ChatLog stay plain `<a>`. Your component also gets links to files and server routes of your own site, such as `/report.pdf`: draw those as a plain `<a>` in it if your router doesn't. The Svelte package needs no such call: SvelteKit's router handles plain links by itself.
+
+## Next.js and TypeScript
+
+`@codecaros/joinery-react` is a client module: a server component can import from it directly and pass text, elements and data. Handlers such as `onClick`, and functions such as `panel`, need a client component of your own around them, and so do `setIcons()`, `setLink()` and the exported texts. The package brings its own types, generated from the registry; each component's props are exported as `ButtonProps`, `CardProps` and so on. Native attributes take React's spelling (`autoComplete`). The types leave out `ref`, since some components use it themselves: reach an element by its `id`.
+
 ## Compact
 
 `data-density="compact"` makes everything inside it smaller: less space, lower controls with a mouse, the same text size. Put it on `<html>` for the whole app, on a container for one area, or on one component:
