@@ -1,7 +1,7 @@
 ---
 version: "alpha"
 name: "joinery lunnoki"
-description: "joinery 0.57.0, theme lunnoki: The Lunnoki brand: deep blue ink on white, moonlight on a night sky in the dark scheme, a gold marker, Alegreya Sans where it is installed."
+description: "joinery 0.57.1, theme lunnoki: The Lunnoki brand: deep blue ink on white, moonlight on a night sky in the dark scheme, a gold marker, Alegreya Sans where it is installed."
 colors:
   primary: "#001d3d"
   tertiary: "#ffc300"

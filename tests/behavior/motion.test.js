@@ -36,6 +36,21 @@ describe("changeView (view transitions)", () => {
     await changeView(() => { ran = true; }, { direction: "forward" });
     expect(ran).toBe(true);
   });
+  it("handles a transition skipped by the next view change", async () => {
+    const updates = [];
+    const rejections = [];
+    const recordRejection = (event) => rejections.push(event.reason);
+    window.addEventListener("unhandledrejection", recordRejection);
+    try {
+      const first = changeView(() => { updates.push("first"); });
+      const second = changeView(() => { updates.push("second"); });
+      await Promise.all([first, second]);
+      expect(updates).toEqual(["first", "second"]);
+      expect(rejections).toEqual([]);
+    } finally {
+      window.removeEventListener("unhandledrejection", recordRejection);
+    }
+  });
   it("refuses an unknown direction", () => {
     expect(() => changeView(() => {}, { direction: "sideways" })).toThrow();
   });

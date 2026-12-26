@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.57.1
+
+Fixed:
+
+- Starting a new view change while another is starting no longer reports an unhandled browser rejection.
+
 ## 0.57.0
 
 What an app with a router and TypeScript needs (closes #242, #243, #244, #245, #246, #247).
