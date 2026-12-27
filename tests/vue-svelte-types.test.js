@@ -8,7 +8,7 @@ import { afterAll, beforeAll, expect, test } from "vitest";
 import { loadRegistry } from "../scripts/registry-lib.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const dir = `${root}node_modules/.joinery-types-vs`; // inside node_modules, so that the packages resolve
+const dir = `${root}.types-check`; // not in node_modules, where svelte-check finds no files
 const components = loadRegistry().elements.filter(e => e.kind === "component");
 const compilerOptions = { strict: true, noEmit: true, target: "es2022", module: "esnext", moduleResolution: "bundler", types: [], lib: ["es2023", "dom", "dom.iterable"], skipLibCheck: false };
 const run = (script, args, cwd = dir) => { const r = spawnSync(process.execPath, [...script, ...args], { encoding: "utf8", cwd }); return { out: r.stdout + r.stderr, status: r.status }; };
@@ -118,28 +118,27 @@ const SVELTE = `<script lang="ts">
 <TreeView id="t" label="Files" items={[{ value: "list", label: "List", children: [{ value: "grid", label: "Grid" }] }]} bind:value={layout} />
 <Tabs id="h" label="Parts" tabs={options} bind:value={layout}>{#snippet panel(tab)}{tab.label.toUpperCase()}{/snippet}</Tabs>
 <DescriptionList items={[{ label: "Site", value: "x" }]}>{#snippet display(item)}<a href="/">{item.value}</a>{/snippet}</DescriptionList>
-<Dialog id="i" title="Sure?" bind:open={on} size="wide" onclose={() => (on = false)}>Text{#snippet actions()}<Button>Yes</Button>{/snippet}</Dialog>
+<Dialog id="i" title="Sure?" open={on} size="wide" onclose={() => (on = false)}>Text{#snippet actions()}<Button>Yes</Button>{/snippet}</Dialog>
 <FileUpload label="Add" files={[]} onadd={files => files.map(f => f.name)} />
 <Table id="j" caption="Clips" columns={[{ key: "title", label: "Title" }]} rows={[{ title: "One" }]} stickyHeader onsort={({ key, direction }) => [key, direction === "ascending"]} />
 <ActionBar><Button>Save</Button></ActionBar>
-<!-- @ts-expect-error a title is required -->
+`;
+// svelte-check knows no expected errors in markup: each line of this file must be one.
+const SVELTE_WRONG = `<script lang="ts">import { AppBar, Button, Checkbox, Combobox } from "@codecaros/joinery-svelte";</script>
 <AppBar />
-<!-- @ts-expect-error no such variant -->
 <Button variant="huge">Save</Button>
-<!-- @ts-expect-error a switch reports a boolean -->
 <Checkbox id="k" label="On" onchange={(value: string) => value} />
-<!-- @ts-expect-error one value, not a list, without multiple -->
 <Combobox id="l" label="Country" options={[]} value={["de"]} />
 `;
 
 test("Svelte: every example and an app's usual calls compile with svelte-check, wrong calls don't", () => {
-  const cwd = project("svelte", { "App.svelte": SVELTE, "examples.ts": examples("svelte", (el, k) => (isContent(el, k) ? null : k)),
+  const cwd = project("svelte", { "App.svelte": SVELTE, "Wrong.svelte": SVELTE_WRONG, "examples.ts": examples("svelte", (el, k) => (isContent(el, k) ? null : k)),
     // svelte-check asks for "typescript", which is version 7 here; Svelte apps still have version 5.
     "ts5.cjs": 'const M = require("node:module"), find = M._resolveFilename; M._resolveFilename = (name, ...rest) => find(name.replace(/^typescript(?=$|\\/)/, "typescript-5"), ...rest);' });
   const r = run(["-r", `${cwd}/ts5.cjs`, `${root}node_modules/svelte-check/bin/svelte-check`], ["--workspace", cwd, "--tsconfig", `${cwd}/tsconfig.json`, "--output", "machine"], cwd);
-  expect(r.out.split("\n").filter(l => /ERROR|WARNING/.test(l) && !/COMPLETED/.test(l))).toEqual([]);
-  expect(r.out).toMatch(/COMPLETED \d+ FILES 0 ERRORS/);
-  expect(r.status).toBe(0);
+  const found = r.out.split("\n").filter(l => /^\d+ (ERROR|WARNING|FAILURE)/.test(l));
+  expect(found.filter(l => !l.includes('"Wrong.svelte"'))).toEqual([]);
+  expect(found.map(l => Number(l.match(/" (\d+):/)[1]))).toEqual([2, 3, 4, 5]);
 }, 90_000);
 
 const behaviors = `${root}packages/core/behaviors/`;

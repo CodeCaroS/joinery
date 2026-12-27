@@ -14,7 +14,7 @@
     "build": "npm run tokens && npm run check && npm run docs && npm run packages",
     "test": "vitest run && npm run test:python",
     "test:python": "python3 -m unittest discover -s packages/python/tests",
-    "verify": "npm run build && npm test && npm run site && npm run test:site && git diff --exit-code -- packages/core/css/tokens.css packages/core/behaviors/themes.js packages/python/src/joinery/themes.json packages/python/src/joinery/grammars.json docs README.md DESIGN.md packages/core/design",
+    "verify": "npm run build && npm test && npm run site && npm run test:site && git diff --exit-code -- packages/core/css/tokens.css packages/core/css/tailwind.css packages/core/behaviors/themes.js packages/python/src/joinery/themes.json packages/python/src/joinery/grammars.json docs README.md DESIGN.md packages/core/design",
     "set-version": "node scripts/set-version.mjs",
     "theme": "node scripts/theme.mjs",
     "site": "node scripts/build-site.mjs",

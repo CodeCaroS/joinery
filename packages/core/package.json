@@ -29,6 +29,7 @@
   ],
   "exports": {
     "./joinery.css": "./css/joinery.css",
+    "./tailwind.css": "./css/tailwind.css",
     "./css/*": "./css/*",
     "./behaviors/*": "./behaviors/*",
     "./design/*": "./design/*"

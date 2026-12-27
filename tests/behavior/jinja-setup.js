@@ -4,11 +4,12 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { parseFeature } from "../../scripts/gherkin-lib.mjs";
 import { renderJinjaList } from "../render-jinja.js";
+import { buildTailwind, inlineImports } from "../tailwind-css.js";
 
 import { CASES } from "./forced-colors-cases.js";
 import { jinjaKey } from "./jinja-key.js";
 
-export default function setup({ provide }) {
+export default async function setup({ provide }) {
   const dir = new URL("../../registry/components/", import.meta.url);
   const items = new Map();
   const add = (name, { props, text, child }) => items.set(jinjaKey(name, { props, text, child }), { name, props, text, child });
@@ -33,5 +34,8 @@ export default function setup({ provide }) {
   // The states forced-colors.test.js checks.
   for (const [name, example] of Object.values(CASES)) add(name, example);
   const html = renderJinjaList([...items.values()]);
+  // joinery alone and with Tailwind 4, each as one stylesheet (tests/behavior/tailwind.test.js).
+  const css = path => new URL(`../../packages/core/css/${path}`, import.meta.url);
+  provide("styles", { joinery: inlineImports(css("joinery.css")), tailwind: await buildTailwind(["p-4", "bg-soft", "rounded-md", "dark:bg-marker"]) });
   provide("jinja", Object.fromEntries([...items.keys()].map((key, i) => [key, html[i]])));
 }
