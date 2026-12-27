@@ -21,6 +21,12 @@ New:
 - `.jn-quiet` and `.jn-small` for a remark, a date or a source.
 - React: the types accept an element where the component shows one, such as a label, a hint, a title or the text of an error. The registry calls such a prop `text`.
 
+## 0.57.1
+
+Fixed:
+
+- Starting a new view change while another is starting no longer reports an unhandled browser rejection.
+
 ## 0.57.0
 
 What an app with a router and TypeScript needs (closes #242, #243, #244, #245, #246, #247).

@@ -11,5 +11,7 @@ export function changeView(update, { direction } = {}) {
   let transition;
   try { transition = doc.startViewTransition({ update, types: direction ? [direction] : [] }); }
   catch { transition = doc.startViewTransition(update); } // browsers without transition types
+  // Replacing a transition rejects ready even though its update can still finish.
+  void transition.ready.catch(() => {});
   return transition.finished;
 }
