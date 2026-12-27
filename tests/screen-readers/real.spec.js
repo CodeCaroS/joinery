@@ -1,7 +1,7 @@
 // Every named control that the virtual screen reader announces (docs/screen-reader/<id>.md) must also be
 // announced by the real one: NVDA on Windows, VoiceOver on macOS. The spoken log of each example is saved
 // to screen-reader-logs/ and uploaded by the workflow, so a person can read what was said.
-import { screenReaderTest as test } from "@guidepup/playwright";
+import { test } from "./reader.js";
 import { WindowsKeyCodes, WindowsModifiers } from "@guidepup/guidepup";
 import { expect } from "@playwright/test";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
