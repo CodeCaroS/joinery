@@ -90,3 +90,4 @@
 @import "./components/chat-log.css";
 @import "./components/chat-composer.css";
 @import "./components/undo-toast.css";
+@import "./print.css"; /* last: it overrides components */

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.59.0
+
+Types for every package, Tailwind and paper (closes #259, #260, #261).
+
+New:
+
+- Vue and Svelte: type declarations for every component, generated from the registry like React's, with slots or snippets and `v-model` or `bind:`. CI compiles every example and an app's usual calls with `vue-tsc` and `svelte-check`.
+- core: types for the functions an app calls itself, such as `changeView()`, `matchesShortcut()`, `createTheme()` and `checkFiles()`. Declarations of your own for them can go.
+- Tailwind 4: `@codecaros/joinery-core/tailwind.css` puts joinery in a layer between Tailwind's reset and its utilities, makes the tokens utilities (`bg-soft`, `text-quiet`, `rounded-md`), and lets `dark:` follow `data-scheme`. If you wrote this by hand, replace it.
+- Print: a page comes out in black on white, without the app's bars and buttons, with folded parts and all tabs open and nothing cut. `jn-no-print` and `jn-print-only` change it. If your app has print styles of its own, compare a printed page once.
+
 ## 0.58.0
 
 What three apps still built by hand (closes #249, #251, #255, #256, #257, #258).

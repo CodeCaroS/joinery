@@ -186,6 +186,7 @@ Feature: AppBar
 
 ## Relations
 
+- is constrained by [Print](print.md): Not printed.
 - is constrained by [Security](security.md): safeHref() on every link from props.
 - contains [SkipLink](skip-link.md): The skip link comes first in the header.
 - pairs with [ThemeSwitch](theme-switch.md): Usually at the end of the bar.

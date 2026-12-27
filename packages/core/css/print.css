@@ -1,0 +1,40 @@
+/* Print: what belongs to the page goes on paper, what works the app stays off it. Ink on white in every theme and
+   scheme, nothing cut at a page's edge, folded parts open. .jn-no-print leaves something out, .jn-print-only
+   shows something on paper alone. Checked in tests/behavior/print.test.js. */
+.jn-print-only { display: none; }
+@media print {
+  .jn-print-only { display: revert; }
+  /* Light colors, also where data-scheme says dark. The accents of a theme stay. */
+  :root, :root[data-scheme] { color-scheme: light; }
+
+  /* Navigation, controls and layers do nothing on paper. What is open over the page is not printed: the page is. */
+  .jn-no-print, .jn-appbar, .jn-skip, .jn-bar, .jn-rail, .jn-crumbs, .jn-pagination, .jn-actionbar, .jn-button, .jn-hold, .jn-copy, .jn-more,
+  .jn-toast, .jn-toasts, .jn-tooltip, .jn-consent, .jn-dialog, .jn-popover, .jn-menu, .jn-filterbar__controls, .jn-active-filters,
+  .jn-chips, .jn-composer, .jn-upload__zone, .jn-theme-switch, .jn-segmented, .jn-toggle-group, .jn-tabs__list, .jn-table__arrow { display: none !important; }
+
+  /* A box that scrolls would be cut: it grows to its content. Nothing sticks. */
+  .jn-table, .jn-checks__list--scroll, .jn-chat, .jn-chat__list, .jn-heatmap, .jn-split__pane, .jn-code__body { overflow: visible; max-block-size: none; }
+  .jn-code__body, .jn-code__body code { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .jn-filterbar--sticky, .jn-table .jn-table__head, .jn-table .jn-table__cell { position: static !important; }
+  .jn-table .jn-table__table { font-size: var(--jn-text-s); }
+  .jn-table .jn-table__cell { white-space: normal; }
+  .jn-scroll-row__track { overflow: visible; }
+  .jn-scroll-row__list { grid-auto-flow: row; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); inline-size: auto; }
+
+  /* Folded parts are open: nobody can press on paper. */
+  .jn-disclosure::details-content { content-visibility: visible; block-size: auto; }
+  .jn-disclosure__summary::before { display: none; }
+  .jn-tabs .jn-tabs__panel[hidden]:not([hidden="until-found"]) { display: block !important; }
+  .jn-tabs__panel::before { content: attr(data-label); display: block; font-weight: var(--jn-weight-bold); }
+
+  /* Page breaks fall between things, not through them, and not right after a heading. */
+  .jn-card, .jn-row, .jn-stat, .jn-chart, .jn-facts__item, .jn-chat__message, .jn-message, .jn-table tr, .jn-root :where(figure, img, svg, li, blockquote) { break-inside: avoid; }
+  .jn-root :where(h1, h2, h3, h4, h5, h6), .jn-disclosure__summary, .jn-table__caption, .jn-scroll-row__header { break-after: avoid; }
+  .jn-root :where(p, li) { orphans: 3; widows: 3; }
+
+  /* A browser leaves backgrounds out to save ink. Here the background is the information. */
+  .jn-progress, .jn-progress__fill, .jn-chart, .jn-chart *, .jn-heatmap, .jn-heatmap *, .jn-mark, .jn-badge, .jn-check__input, .jn-radios__input, .jn-switch__track, .jn-timeline * { print-color-adjust: exact; }
+
+  /* Where a link in a text leads can't be pressed either. Links inside the app say nothing on paper. */
+  .jn-prose a[href^="http"]::after { content: " (" attr(href) ")"; font-size: var(--jn-text-s); overflow-wrap: anywhere; }
+}

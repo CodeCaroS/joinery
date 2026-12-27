@@ -40,6 +40,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [Layout and viewport](elements/layout.md) | One page for every width, switched at three window sizes. Heights use the small or dynamic viewport, edges keep the safe area free, and scroll areas inside overlays stop at their end. Four layout primitives (stack, cluster, grid, container) place things with gaps from the space scale. |
 | [What tests cannot see](elements/manual-checks.md) | Automated checks find names, roles, states and contrast. Whether a component makes sense when it is only heard, a person has to judge. This page says what stays open and how to check it in ten minutes per component. |
 | [Motion](elements/motion.md) | Movement is short transitions on transform and opacity, one easing, and a reduced-motion branch in every file that moves. Decoration stops under prefers-reduced-motion and within 5 seconds; motion that shows work is running stays. |
+| [Print](elements/print.md) | Every page comes out readable on paper: content in black on white with folded parts open, without the bars and buttons of the app. |
 | [Radius](elements/radius.md) | Small radii keep the look technical. round is for dots, thin lines and circles that are part of a control's shape. |
 | [Security](elements/security.md) | What a component library can do about the OWASP Top 10:2025: render data as text, let only navigating URLs into links, work under a strict Content Security Policy, help but never replace server checks for uploads, and keep its own supply chain pinned and audited. |
 | [Sizing](elements/sizing.md) | Target sizes on touch and with a mouse, and the sizes of lines, borders, marks, dots and the navigation rail. |
@@ -212,6 +213,9 @@ Kinds: **standard** and **docs** are primary sources; **article** is a practitio
 | Id | Kind | Source |
 |---|---|---|
 | impeccable | docs | [impeccable design rules by Paul Bakaus, used for the unsaid UI](https://github.com/pbakaus/impeccable) |
+| cms-print | docs | [CMS Design System: Print guidelines (interactive elements, buttons, tooltips and modals are not printed, no shadows and background colors, few page breaks inside a section)](https://design.cms.gov/guidelines/print-guidelines) |
+| qld-print | docs | [Queensland Government, Standard Web Experience: Print (navigation hidden, accordions and tabs expanded with their headings, full addresses shown on content links)](https://www.forgov.qld.gov.au/information-and-communication-technology/communication-and-publishing/website-and-digital-publishing/website-standards-guidelines-and-templates/swe/components/print) |
+| mdn-print-color-adjust | docs | [MDN: print-color-adjust (by default a browser may leave out backgrounds in print; exact keeps colors that carry meaning)](https://developer.mozilla.org/en-US/docs/Web/CSS/print-color-adjust) |
 | wcag-content-on-hover | standard | [WCAG 2.2, 1.4.13 Content on Hover or Focus](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html) |
 | wcag-link-purpose | standard | [WCAG 2.2, 2.4.4 Link Purpose (In Context)](https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html) |
 | wcag-contrast | standard | [WCAG 2.2 SC 1.4.3 Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) |

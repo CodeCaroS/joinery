@@ -27,7 +27,7 @@
     {/each}
   </div>
   {#each tabs as tab (tab.value)}
-    <div class="jn-tabs__panel" role="tabpanel" id="{id}-panel-{tab.value}" aria-labelledby="{id}-tab-{tab.value}"
+    <div class="jn-tabs__panel" data-label={tab.label} role="tabpanel" id="{id}-panel-{tab.value}" aria-labelledby="{id}-tab-{tab.value}"
       tabindex="0" hidden={tab.value !== selected}>{#if panel}{@render panel(tab)}{:else}{tab.content}{/if}</div>
   {/each}
 </div>

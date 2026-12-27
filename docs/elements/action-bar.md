@@ -113,6 +113,7 @@ Feature: ActionBar
 ## Relations
 
 - is constrained by [Elevation and surfaces](elevation.md): In a Dialog it takes the dialog's raised surface.
+- is constrained by [Print](print.md): Not printed.
 - contains [Button](button.md): One primary Button, then the others.
 - pairs with [Dialog](dialog.md): In a long Dialog it stays at the dialog's lower edge.
 - is an alternative to [BottomBar](bottom-bar.md): Actions of this page versus the places of the app.

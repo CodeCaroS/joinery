@@ -24,7 +24,7 @@ A design system you can come back to: every element, every rule and every relati
 ## The elements
 
 <!-- elements:start -->
-**Foundations (19):** Accessibility, Anti-patterns, Base, Color, Copy, Density, Elevation and surfaces, Focus, Icons, Keyboard and access, Layout and viewport, What tests cannot see, Motion, Radius, Security, Sizing, Space, States, Typography.
+**Foundations (20):** Accessibility, Anti-patterns, Base, Color, Copy, Density, Elevation and surfaces, Focus, Icons, Keyboard and access, Layout and viewport, What tests cannot see, Motion, Print, Radius, Security, Sizing, Space, States, Typography.
 
 **Components (82):**
 

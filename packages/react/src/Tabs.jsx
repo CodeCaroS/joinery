@@ -34,7 +34,7 @@ export function Tabs({ id, label, tabs, value, activation = "automatic", onChang
         ))}
       </div>
       {tabs.map(tab => (
-        <div key={tab.value} className="jn-tabs__panel" role="tabpanel" id={`${id}-panel-${tab.value}`}
+        <div key={tab.value} className="jn-tabs__panel" data-label={typeof tab.label === "string" ? tab.label : undefined} role="tabpanel" id={`${id}-panel-${tab.value}`}
           aria-labelledby={`${id}-tab-${tab.value}`} tabIndex={0} hidden={tab.value !== selected}>
           {panel ? panel(tab) : tab.content}
         </div>

@@ -32,6 +32,25 @@ The few page-wide rules every component relies on: font, background, box sizing,
 | `--jn-text-l` | `1.375rem` |
 | `--jn-color-quiet` | plain #5c5c5c / #a8a8a8, blue #4f6b82 / #a3b8c2, contrast #333333 / #d6d6d6, csv #5c5c5c / #a8a8a8, lunnoki #3e5c76 / #c3cddb, pencil #5d6169 / #a9adb5 |
 | `--jn-text-s` | `0.875rem` |
+| `--jn-weight-bold` | `700` |
+| `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2c3650, lunnoki #dbe1e8 / #1c3557, pencil #e1e2e5 / #33363c |
+| `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, lunnoki #001d3d1f / #f0ebd81f, pencil #24262b1f / #ecedf01f |
+| `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #131b2e, lunnoki #f1f4f7 / #00132a, pencil #f5f5f6 / #1c1d21 |
+| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2b2d30, contrast #ffffff / #1f1f1f, csv #ffffff / #1b2439, lunnoki #ffffff / #00234a, pencil #ffffff / #2d2f34 |
+| `--jn-color-marker` | plain #ffe14d / #ffe14d, blue #a8dadc / #a8dadc, contrast #00e5ff / #00e5ff, csv #fca311 / #fca311, lunnoki #ffc300 / #ffc300, pencil #ffc9bd / #ffc9bd |
+| `--jn-color-marker-text` | plain #111111 / #111111, blue #1d3557 / #1d3557, contrast #000000 / #000000, csv #14213d / #000000, lunnoki #000814 / #000814, pencil #24262b / #24262b |
+| `--jn-color-marker-edge` | plain transparent / transparent, blue #e63946 / #e63946, contrast #000000 / #ffffff, csv transparent / transparent, lunnoki transparent / transparent, pencil transparent / transparent |
+| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, lunnoki #003566 / #ffc300, pencil #4a5160 / #b9bfca |
+| `--jn-color-on-accent` | plain #ffffff / #121212, blue #ffffff / #ffffff, contrast #ffffff / #000000, csv #ffffff / #000000, lunnoki #ffffff / #000814, pencil #ffffff / #141518 |
+| `--jn-color-error` | plain #b3261e / #ff8a80, blue #c62834 / #ff8f97, contrast #a00000 / #ff9c9c, csv #b32322 / #ff958d, lunnoki #b32322 / #ff958d, pencil #b32322 / #ff958d |
+| `--jn-color-ok` | plain #1e6b34 / #7fd69a, blue #2f6f5e / #a8dadc, contrast #206b38 / #7cd591, csv #206b38 / #7cd591, lunnoki #206b38 / #7cd591, pencil #206b38 / #7cd591 |
+| `--jn-color-code-keyword` | plain #444da4 / #aab9ff, blue #444da4 / #aab9ff, contrast #353b91 / #bfcbff, csv #444da4 / #aab9ff, lunnoki #444da4 / #aab9ff, pencil #444da4 / #aab9ff |
+| `--jn-color-code-string` | plain #006a3a / #81d39f, blue #006a3a / #81d39f, contrast #00572f / #98e2b1, csv #006a3a / #81d39f, lunnoki #006a3a / #81d39f, pencil #006a3a / #81d39f |
+| `--jn-color-code-literal` | plain #8b3f00 / #f7a97c, blue #8b3f00 / #f7a97c, contrast #733200 / #ffbd98, csv #8b3f00 / #f7a97c, lunnoki #8b3f00 / #f7a97c, pencil #8b3f00 / #f7a97c |
+| `--jn-radius-s` | `3px` |
+| `--jn-radius-m` | `6px` |
+| `--jn-radius-l` | `8px` |
+| `--jn-shadow-raised` | `0 16px 48px 0 #0000002e` |
 
 ## Sources
 

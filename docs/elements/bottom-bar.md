@@ -142,6 +142,7 @@ Feature: BottomBar
 ## Relations
 
 - is constrained by [Layout and viewport](layout.md): Compact windows only.
+- is constrained by [Print](print.md): Not printed.
 - is constrained by [Security](security.md): safeHref() on every destination.
 - is an alternative to [ActionBar](action-bar.md): Actions of this page versus the places of the app.
 - implements [Thumb zone](thumb-zone.md)

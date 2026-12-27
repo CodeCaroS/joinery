@@ -176,6 +176,7 @@ Feature: Dialog
 - is constrained by [Anti-patterns](anti-patterns.md): Keeps its border: it is a layer above the page.
 - is constrained by [Elevation and surfaces](elevation.md): Raised surface, alpha edge.
 - is constrained by [Keyboard and access](keyboard.md): Focus moves into the dialog on open and back to the opener on close; Escape closes.
+- is constrained by [Print](print.md): Not printed; the page under it is.
 - pairs with [ActionBar](action-bar.md): In a long Dialog it stays at the dialog's lower edge.
 - is extended by [BottomSheet](bottom-sheet.md): Same native modal; slides up from the bottom instead of scaling in, adds a drag bar and a close button.
 - is extended by [CommandMenu](command-menu.md): Same native modal and backdrop; replaces title and footer with the search field, the list and a key hint.

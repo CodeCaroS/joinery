@@ -35,7 +35,7 @@ const onKeydown = event => {
         :data-value="tab.value" :aria-selected="tab.value === selected ? 'true' : 'false'" :aria-controls="`${id}-panel-${tab.value}`"
         :tabindex="tab.value === selected ? 0 : -1" @click="select(tab.value)"><IconText :icons="tab">{{ tab.label }}</IconText></button>
     </div>
-    <div v-for="tab in tabs" :key="tab.value" class="jn-tabs__panel" role="tabpanel" :id="`${id}-panel-${tab.value}`"
+    <div v-for="tab in tabs" :key="tab.value" class="jn-tabs__panel" :data-label="tab.label" role="tabpanel" :id="`${id}-panel-${tab.value}`"
       :aria-labelledby="`${id}-tab-${tab.value}`" tabindex="0" :hidden="tab.value !== selected">
       <slot name="panel" :tab="tab">{{ tab.content }}</slot>
     </div>

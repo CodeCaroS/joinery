@@ -221,6 +221,7 @@ Feature: Table
 
 ## Relations
 
+- is constrained by [Print](print.md): Not cut, no sticky cells, rows stay whole.
 - is an alternative to [BarChart](bar-chart.md): Many categories, or values people look up exactly: a sortable Table.
 - is an alternative to [DescriptionList](description-list.md): One thing versus several with the same fields.
 - is an alternative to [Heatmap](heatmap.md): A Table when exact numbers matter more than the shape of the year.

@@ -439,7 +439,8 @@
       "summary": "The few page-wide rules every component relies on: font, background, box sizing, focus ring, screen-reader-only text. Scoped to .jn-root so joinery can live inside an existing page.",
       "tokenGroups": [],
       "css": [
-        "base.css"
+        "base.css",
+        "tailwind.css"
       ],
       "rules": [
         {
@@ -467,7 +468,26 @@
         "weight-heavy",
         "text-l",
         "color-quiet",
-        "text-s"
+        "text-s",
+        "weight-bold",
+        "color-line",
+        "color-edge",
+        "color-soft",
+        "color-raised",
+        "color-marker",
+        "color-marker-text",
+        "color-marker-edge",
+        "color-accent",
+        "color-on-accent",
+        "color-error",
+        "color-ok",
+        "color-code-keyword",
+        "color-code-string",
+        "color-code-literal",
+        "radius-s",
+        "radius-m",
+        "radius-l",
+        "shadow-raised"
       ]
     },
     {
@@ -1806,6 +1826,110 @@
         "motion-slow",
         "motion-ease",
         "space-6"
+      ]
+    },
+    {
+      "id": "print",
+      "kind": "foundation",
+      "name": "Print",
+      "summary": "Every page comes out readable on paper: content in black on white with folded parts open, without the bars and buttons of the app.",
+      "css": [
+        "print.css"
+      ],
+      "tokenGroups": [],
+      "rules": [
+        {
+          "text": "What works the app is not printed: navigation, buttons, filters, toasts, tooltips and whatever is open over the page. The page under an open Dialog is printed, not the Dialog.",
+          "sources": [
+            "cms-print",
+            "qld-print"
+          ]
+        },
+        {
+          "text": "Folded parts are printed open: every Disclosure and Accordion, and every panel of Tabs under the name of its tab. Nobody can press on paper.",
+          "sources": [
+            "qld-print"
+          ]
+        },
+        {
+          "text": "Ink on white in every theme and scheme: print always takes the theme's light colors, and no shadows.",
+          "sources": [
+            "cms-print"
+          ]
+        },
+        {
+          "text": "Where a background is the information (chart bars, a Heatmap's levels, a filled ProgressLine, a Mark), it is printed; elsewhere the browser may leave it out to save ink.",
+          "sources": [
+            "mdn-print-color-adjust"
+          ]
+        },
+        {
+          "text": "Boxes that scroll on screen grow to their content, and page breaks fall between rows, cards and pictures, not through them. A heading stays with what follows it.",
+          "sources": [
+            "cms-print"
+          ]
+        },
+        {
+          "text": "A link to another site inside .jn-prose shows its address after its text. Other links don't: an address after every link makes a page hard to read.",
+          "sources": [
+            "qld-print"
+          ]
+        },
+        {
+          "text": "jn-no-print leaves something out on paper, jn-print-only shows something only there, such as the address of the shop on an invoice.",
+          "sources": []
+        },
+        {
+          "text": "Margins and paper size are left to the browser and the person. An app that prints labels or a fixed form sets its own @page.",
+          "sources": []
+        }
+      ],
+      "relations": [
+        {
+          "type": "constrains",
+          "target": "tabs",
+          "note": "All panels, each under its tab's name."
+        },
+        {
+          "type": "constrains",
+          "target": "disclosure",
+          "note": "Printed open."
+        },
+        {
+          "type": "constrains",
+          "target": "accordion",
+          "note": "Printed open."
+        },
+        {
+          "type": "constrains",
+          "target": "table",
+          "note": "Not cut, no sticky cells, rows stay whole."
+        },
+        {
+          "type": "constrains",
+          "target": "app-bar",
+          "note": "Not printed."
+        },
+        {
+          "type": "constrains",
+          "target": "bottom-bar",
+          "note": "Not printed."
+        },
+        {
+          "type": "constrains",
+          "target": "action-bar",
+          "note": "Not printed."
+        },
+        {
+          "type": "constrains",
+          "target": "dialog",
+          "note": "Not printed; the page under it is."
+        }
+      ],
+      "file": "registry/foundations/print.json",
+      "tokens": [
+        "text-s",
+        "weight-bold"
       ]
     },
     {
@@ -16979,7 +17103,7 @@
         },
         {
           "part": "jn-tabs__panel",
-          "role": "role=tabpanel, labelled by its tab, tabindex=0 so Tab reaches it; hidden when not selected."
+          "role": "role=tabpanel, labelled by its tab, tabindex=0 so Tab reaches it; hidden when not selected. data-label holds the tab's name, which print shows above the panel."
         },
         {
           "part": "jn-icon-slot",
@@ -17050,7 +17174,8 @@
         "The APG tabs pattern: tablist, tab with aria-selected and aria-controls, tabpanel labelled by its tab.",
         "Roving tabindex: Tab enters the list on the selected tab and the next Tab goes to the panel. ArrowLeft and ArrowRight move and wrap (swapped in right-to-left), Home and End jump.",
         "The selected tab is underlined, not only colored; in forced colors the underline is a Highlight border.",
-        "Every panel stays in the page (hidden when not selected), so form input in it survives a switch."
+        "Every panel stays in the page (hidden when not selected), so form input in it survives a switch.",
+        "On paper every panel is printed, each under the name of its tab."
       ],
       "rules": [
         {
@@ -17127,7 +17252,7 @@
               }
             ]
           },
-          "html": "<div class=\"jn-tabs\"><div class=\"jn-tabs__list\" role=\"tablist\" aria-label=\"Account\"><button type=\"button\" role=\"tab\" class=\"jn-tabs__tab\" id=\"account-tab-profile\" data-value=\"profile\" aria-selected=\"true\" aria-controls=\"account-panel-profile\" tabindex=\"0\">Profile</button><button type=\"button\" role=\"tab\" class=\"jn-tabs__tab\" id=\"account-tab-security\" data-value=\"security\" aria-selected=\"false\" aria-controls=\"account-panel-security\" tabindex=\"-1\">Security</button><button type=\"button\" role=\"tab\" class=\"jn-tabs__tab\" id=\"account-tab-billing\" data-value=\"billing\" aria-selected=\"false\" aria-controls=\"account-panel-billing\" tabindex=\"-1\">Billing</button></div><div class=\"jn-tabs__panel\" role=\"tabpanel\" id=\"account-panel-profile\" aria-labelledby=\"account-tab-profile\" tabindex=\"0\">Name, picture and the e-mail address others see.</div><div class=\"jn-tabs__panel\" role=\"tabpanel\" id=\"account-panel-security\" aria-labelledby=\"account-tab-security\" tabindex=\"0\" hidden=\"\">Password and two-step sign-in.</div><div class=\"jn-tabs__panel\" role=\"tabpanel\" id=\"account-panel-billing\" aria-labelledby=\"account-tab-billing\" tabindex=\"0\" hidden=\"\">Plan, invoices and payment method.</div></div>"
+          "html": "<div class=\"jn-tabs\"><div class=\"jn-tabs__list\" role=\"tablist\" aria-label=\"Account\"><button type=\"button\" role=\"tab\" class=\"jn-tabs__tab\" id=\"account-tab-profile\" data-value=\"profile\" aria-selected=\"true\" aria-controls=\"account-panel-profile\" tabindex=\"0\">Profile</button><button type=\"button\" role=\"tab\" class=\"jn-tabs__tab\" id=\"account-tab-security\" data-value=\"security\" aria-selected=\"false\" aria-controls=\"account-panel-security\" tabindex=\"-1\">Security</button><button type=\"button\" role=\"tab\" class=\"jn-tabs__tab\" id=\"account-tab-billing\" data-value=\"billing\" aria-selected=\"false\" aria-controls=\"account-panel-billing\" tabindex=\"-1\">Billing</button></div><div class=\"jn-tabs__panel\" data-label=\"Profile\" role=\"tabpanel\" id=\"account-panel-profile\" aria-labelledby=\"account-tab-profile\" tabindex=\"0\">Name, picture and the e-mail address others see.</div><div class=\"jn-tabs__panel\" data-label=\"Security\" role=\"tabpanel\" id=\"account-panel-security\" aria-labelledby=\"account-tab-security\" tabindex=\"0\" hidden=\"\">Password and two-step sign-in.</div><div class=\"jn-tabs__panel\" data-label=\"Billing\" role=\"tabpanel\" id=\"account-panel-billing\" aria-labelledby=\"account-tab-billing\" tabindex=\"0\" hidden=\"\">Plan, invoices and payment method.</div></div>"
         },
         {
           "name": "Manual activation, second tab selected",
@@ -17150,7 +17275,7 @@
               }
             ]
           },
-          "html": "<div class=\"jn-tabs\" data-activation=\"manual\"><div class=\"jn-tabs__list\" role=\"tablist\" aria-label=\"Example code\"><button type=\"button\" role=\"tab\" class=\"jn-tabs__tab\" id=\"code-tab-react\" data-value=\"react\" aria-selected=\"false\" aria-controls=\"code-panel-react\" tabindex=\"-1\">React</button><button type=\"button\" role=\"tab\" class=\"jn-tabs__tab\" id=\"code-tab-vue\" data-value=\"vue\" aria-selected=\"true\" aria-controls=\"code-panel-vue\" tabindex=\"0\">Vue</button></div><div class=\"jn-tabs__panel\" role=\"tabpanel\" id=\"code-panel-react\" aria-labelledby=\"code-tab-react\" tabindex=\"0\" hidden=\"\">import { Tabs } from &quot;@codecaros/joinery-react&quot;</div><div class=\"jn-tabs__panel\" role=\"tabpanel\" id=\"code-panel-vue\" aria-labelledby=\"code-tab-vue\" tabindex=\"0\">import { Tabs } from &quot;@codecaros/joinery-vue&quot;</div></div>"
+          "html": "<div class=\"jn-tabs\" data-activation=\"manual\"><div class=\"jn-tabs__list\" role=\"tablist\" aria-label=\"Example code\"><button type=\"button\" role=\"tab\" class=\"jn-tabs__tab\" id=\"code-tab-react\" data-value=\"react\" aria-selected=\"false\" aria-controls=\"code-panel-react\" tabindex=\"-1\">React</button><button type=\"button\" role=\"tab\" class=\"jn-tabs__tab\" id=\"code-tab-vue\" data-value=\"vue\" aria-selected=\"true\" aria-controls=\"code-panel-vue\" tabindex=\"0\">Vue</button></div><div class=\"jn-tabs__panel\" data-label=\"React\" role=\"tabpanel\" id=\"code-panel-react\" aria-labelledby=\"code-tab-react\" tabindex=\"0\" hidden=\"\">import { Tabs } from &quot;@codecaros/joinery-react&quot;</div><div class=\"jn-tabs__panel\" data-label=\"Vue\" role=\"tabpanel\" id=\"code-panel-vue\" aria-labelledby=\"code-tab-vue\" tabindex=\"0\">import { Tabs } from &quot;@codecaros/joinery-vue&quot;</div></div>"
         },
         {
           "name": "With icons",
@@ -17179,7 +17304,7 @@
               }
             ]
           },
-          "html": "<div class=\"jn-tabs\"><div class=\"jn-tabs__list\" role=\"tablist\" aria-label=\"Account\"><button type=\"button\" role=\"tab\" class=\"jn-tabs__tab\" id=\"account-icons-tab-profile\" data-value=\"profile\" aria-selected=\"true\" aria-controls=\"account-icons-panel-profile\" tabindex=\"0\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M8 6a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z\"></path><path d=\"M20 17.5C20 19.9853 20 22 12 22C4 22 4 19.9853 4 17.5C4 15.0147 7.58172 13 12 13C16.4183 13 20 15.0147 20 17.5Z\"></path></svg></span>Profile</button><button type=\"button\" role=\"tab\" class=\"jn-tabs__tab\" id=\"account-icons-tab-security\" data-value=\"security\" aria-selected=\"false\" aria-controls=\"account-icons-panel-security\" tabindex=\"-1\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M2 7C2 7 2.94141 9.19661 5 11.1288C6.61629 12.6459 8.92126 14 12 14M22 7C22 7 21.0586 9.19661 19 11.1288C18.0872 11.9856 16.9547 12.7904 15.5872 13.3287C14.5334 13.7435 13.34 14 12 14M12 14V16.5M5 11.1288L3.5 12.6288M15.5872 13.3287L17 15.5M19 11.1288L20.5 12.6288M8.41281 13.3287L7 15.5\"></path></svg></span>Security</button><button type=\"button\" role=\"tab\" class=\"jn-tabs__tab\" id=\"account-icons-tab-billing\" data-value=\"billing\" aria-selected=\"false\" aria-controls=\"account-icons-panel-billing\" tabindex=\"-1\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M10 21.75H14C17.7712 21.75 19.6569 21.75 20.8284 20.5784C22 19.4069 22 17.5212 22 13.75V11.75C22 7.97876 22 6.09315 20.8284 4.92157C19.6569 3.75 17.7712 3.75 14 3.75H10C6.22876 3.75 4.34315 3.75 3.17157 4.92157C2 6.09315 2 7.97876 2 11.75V13.75C2 17.5212 2 19.4069 3.17157 20.5784C4.34315 21.75 6.22876 21.75 10 21.75Z\"></path><path d=\"M2.03516 8.75H21.965\"></path><path d=\"M17 12.75H17.0001\"></path><path d=\"M12 12.75H12.0001\"></path><path d=\"M7 12.75H7.0001\"></path><path d=\"M17 16.7734H17.0001\"></path><path d=\"M12 16.7734H12.0001\"></path><path d=\"M7 16.7734H7.0001\"></path><path d=\"M7 3.78496V2.25\"></path><path d=\"M17 3.78496V2.25\"></path></svg></span>Billing</button></div><div class=\"jn-tabs__panel\" role=\"tabpanel\" id=\"account-icons-panel-profile\" aria-labelledby=\"account-icons-tab-profile\" tabindex=\"0\">Name, picture and the e-mail address others see.</div><div class=\"jn-tabs__panel\" role=\"tabpanel\" id=\"account-icons-panel-security\" aria-labelledby=\"account-icons-tab-security\" tabindex=\"0\" hidden=\"\">Password and two-step sign-in.</div><div class=\"jn-tabs__panel\" role=\"tabpanel\" id=\"account-icons-panel-billing\" aria-labelledby=\"account-icons-tab-billing\" tabindex=\"0\" hidden=\"\">Plan, invoices and payment method.</div></div>"
+          "html": "<div class=\"jn-tabs\"><div class=\"jn-tabs__list\" role=\"tablist\" aria-label=\"Account\"><button type=\"button\" role=\"tab\" class=\"jn-tabs__tab\" id=\"account-icons-tab-profile\" data-value=\"profile\" aria-selected=\"true\" aria-controls=\"account-icons-panel-profile\" tabindex=\"0\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M8 6a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z\"></path><path d=\"M20 17.5C20 19.9853 20 22 12 22C4 22 4 19.9853 4 17.5C4 15.0147 7.58172 13 12 13C16.4183 13 20 15.0147 20 17.5Z\"></path></svg></span>Profile</button><button type=\"button\" role=\"tab\" class=\"jn-tabs__tab\" id=\"account-icons-tab-security\" data-value=\"security\" aria-selected=\"false\" aria-controls=\"account-icons-panel-security\" tabindex=\"-1\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M2 7C2 7 2.94141 9.19661 5 11.1288C6.61629 12.6459 8.92126 14 12 14M22 7C22 7 21.0586 9.19661 19 11.1288C18.0872 11.9856 16.9547 12.7904 15.5872 13.3287C14.5334 13.7435 13.34 14 12 14M12 14V16.5M5 11.1288L3.5 12.6288M15.5872 13.3287L17 15.5M19 11.1288L20.5 12.6288M8.41281 13.3287L7 15.5\"></path></svg></span>Security</button><button type=\"button\" role=\"tab\" class=\"jn-tabs__tab\" id=\"account-icons-tab-billing\" data-value=\"billing\" aria-selected=\"false\" aria-controls=\"account-icons-panel-billing\" tabindex=\"-1\"><span class=\"jn-icon-slot jn-icon-slot--start\" aria-hidden=\"true\"><svg class=\"jn-icon\" viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"M10 21.75H14C17.7712 21.75 19.6569 21.75 20.8284 20.5784C22 19.4069 22 17.5212 22 13.75V11.75C22 7.97876 22 6.09315 20.8284 4.92157C19.6569 3.75 17.7712 3.75 14 3.75H10C6.22876 3.75 4.34315 3.75 3.17157 4.92157C2 6.09315 2 7.97876 2 11.75V13.75C2 17.5212 2 19.4069 3.17157 20.5784C4.34315 21.75 6.22876 21.75 10 21.75Z\"></path><path d=\"M2.03516 8.75H21.965\"></path><path d=\"M17 12.75H17.0001\"></path><path d=\"M12 12.75H12.0001\"></path><path d=\"M7 12.75H7.0001\"></path><path d=\"M17 16.7734H17.0001\"></path><path d=\"M12 16.7734H12.0001\"></path><path d=\"M7 16.7734H7.0001\"></path><path d=\"M7 3.78496V2.25\"></path><path d=\"M17 3.78496V2.25\"></path></svg></span>Billing</button></div><div class=\"jn-tabs__panel\" data-label=\"Profile\" role=\"tabpanel\" id=\"account-icons-panel-profile\" aria-labelledby=\"account-icons-tab-profile\" tabindex=\"0\">Name, picture and the e-mail address others see.</div><div class=\"jn-tabs__panel\" data-label=\"Security\" role=\"tabpanel\" id=\"account-icons-panel-security\" aria-labelledby=\"account-icons-tab-security\" tabindex=\"0\" hidden=\"\">Password and two-step sign-in.</div><div class=\"jn-tabs__panel\" data-label=\"Billing\" role=\"tabpanel\" id=\"account-icons-panel-billing\" aria-labelledby=\"account-icons-tab-billing\" tabindex=\"0\" hidden=\"\">Plan, invoices and payment method.</div></div>"
         }
       ],
       "file": "registry/components/tabs.json",
@@ -21197,6 +21322,118 @@
       "to": "layout",
       "type": "constrained-by",
       "note": "Compact windows only.",
+      "declared": false
+    },
+    {
+      "from": "print",
+      "to": "tabs",
+      "type": "constrains",
+      "note": "All panels, each under its tab's name.",
+      "declared": true
+    },
+    {
+      "from": "tabs",
+      "to": "print",
+      "type": "constrained-by",
+      "note": "All panels, each under its tab's name.",
+      "declared": false
+    },
+    {
+      "from": "print",
+      "to": "disclosure",
+      "type": "constrains",
+      "note": "Printed open.",
+      "declared": true
+    },
+    {
+      "from": "disclosure",
+      "to": "print",
+      "type": "constrained-by",
+      "note": "Printed open.",
+      "declared": false
+    },
+    {
+      "from": "print",
+      "to": "accordion",
+      "type": "constrains",
+      "note": "Printed open.",
+      "declared": true
+    },
+    {
+      "from": "accordion",
+      "to": "print",
+      "type": "constrained-by",
+      "note": "Printed open.",
+      "declared": false
+    },
+    {
+      "from": "print",
+      "to": "table",
+      "type": "constrains",
+      "note": "Not cut, no sticky cells, rows stay whole.",
+      "declared": true
+    },
+    {
+      "from": "table",
+      "to": "print",
+      "type": "constrained-by",
+      "note": "Not cut, no sticky cells, rows stay whole.",
+      "declared": false
+    },
+    {
+      "from": "print",
+      "to": "app-bar",
+      "type": "constrains",
+      "note": "Not printed.",
+      "declared": true
+    },
+    {
+      "from": "app-bar",
+      "to": "print",
+      "type": "constrained-by",
+      "note": "Not printed.",
+      "declared": false
+    },
+    {
+      "from": "print",
+      "to": "bottom-bar",
+      "type": "constrains",
+      "note": "Not printed.",
+      "declared": true
+    },
+    {
+      "from": "bottom-bar",
+      "to": "print",
+      "type": "constrained-by",
+      "note": "Not printed.",
+      "declared": false
+    },
+    {
+      "from": "print",
+      "to": "action-bar",
+      "type": "constrains",
+      "note": "Not printed.",
+      "declared": true
+    },
+    {
+      "from": "action-bar",
+      "to": "print",
+      "type": "constrained-by",
+      "note": "Not printed.",
+      "declared": false
+    },
+    {
+      "from": "print",
+      "to": "dialog",
+      "type": "constrains",
+      "note": "Not printed; the page under it is.",
+      "declared": true
+    },
+    {
+      "from": "dialog",
+      "to": "print",
+      "type": "constrained-by",
+      "note": "Not printed; the page under it is.",
       "declared": false
     },
     {
@@ -32685,6 +32922,21 @@
       "kind": "docs",
       "title": "impeccable design rules by Paul Bakaus, used for the unsaid UI",
       "url": "https://github.com/pbakaus/impeccable"
+    },
+    "cms-print": {
+      "kind": "docs",
+      "title": "CMS Design System: Print guidelines (interactive elements, buttons, tooltips and modals are not printed, no shadows and background colors, few page breaks inside a section)",
+      "url": "https://design.cms.gov/guidelines/print-guidelines"
+    },
+    "qld-print": {
+      "kind": "docs",
+      "title": "Queensland Government, Standard Web Experience: Print (navigation hidden, accordions and tabs expanded with their headings, full addresses shown on content links)",
+      "url": "https://www.forgov.qld.gov.au/information-and-communication-technology/communication-and-publishing/website-and-digital-publishing/website-standards-guidelines-and-templates/swe/components/print"
+    },
+    "mdn-print-color-adjust": {
+      "kind": "docs",
+      "title": "MDN: print-color-adjust (by default a browser may leave out backgrounds in print; exact keeps colors that carry meaning)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/print-color-adjust"
     },
     "wcag-content-on-hover": {
       "kind": "standard",
