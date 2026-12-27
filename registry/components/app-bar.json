@@ -15,7 +15,7 @@
   "anatomy": [
     {
       "part": "jn-appbar",
-      "role": "<header>, the banner landmark of the page; a line below, no fill."
+      "role": "<header>, the banner landmark of the page; a line below, no fill. Modifier jn-appbar--with-bar: no navigation under 600px, a BottomBar has it."
     },
     {
       "part": "jn-appbar__home",
@@ -54,7 +54,7 @@
   "props": [
     {
       "name": "title",
-      "type": "string",
+      "type": "text",
       "required": true,
       "description": "Name of the site or app; names the home link."
     },
@@ -92,6 +92,12 @@
       "type": "string",
       "default": "\"Skip to content\"",
       "description": "Text of the skip link."
+    },
+    {
+      "name": "withBottomBar",
+      "type": "boolean",
+      "default": "false",
+      "description": "Leaves the navigation out under 600px, for an app that shows it in a BottomBar there. The same links twice on a phone take room and add stops."
     },
     {
       "name": "children / default slot",

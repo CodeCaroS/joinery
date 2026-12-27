@@ -62,6 +62,8 @@ Source files: [react](../../packages/react/src/ToggleSwitch.jsx), [vue](../../pa
 | checked | `boolean` | `false` | React and Svelte: checked (bindable in Svelte). Vue: v-model. |
 | disabled | `boolean` | `false` | aria-disabled: stays focusable so the reason can be read. |
 
+React also takes elements for label.
+
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-switch`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events

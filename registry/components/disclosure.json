@@ -34,7 +34,7 @@
   "props": [
     {
       "name": "summary",
-      "type": "string",
+      "type": "text",
       "required": true,
       "description": "The always visible heading."
     },

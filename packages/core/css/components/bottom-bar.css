@@ -30,12 +30,14 @@
   /* The bar's height from its parts (top border, padding, icon at 1.25em of the medium text, gap, one line of
      label), for toasts and other fixed things at the bottom to stay above it. */
   --jn-bar-room: calc(1px + max(var(--jn-size-target), var(--jn-space-2) * 2 + var(--jn-text-m) * 1.25 + var(--jn-space-1) + var(--jn-text-s) * var(--jn-leading-body)));
-  scroll-padding-block-end: calc(var(--jn-bar-room) + env(safe-area-inset-bottom, 0px));
+  --jn-bar-safe: env(safe-area-inset-bottom, 0px); /* the bar keeps the home indicator free, on top of its room */
+  scroll-padding-block-end: calc(var(--jn-bar-room) + var(--jn-action-room, 0px) + env(safe-area-inset-bottom, 0px));
 }
 /* A bar that only compact windows show (.jn-compact-only) leaves no room behind where it is hidden. */
 @media (width < 600px) {
   :root:has(.jn-bar.jn-compact-only:not([hidden])) {
     --jn-bar-room: calc(1px + max(var(--jn-size-target), var(--jn-space-2) * 2 + var(--jn-text-m) * 1.25 + var(--jn-space-1) + var(--jn-text-s) * var(--jn-leading-body)));
-    scroll-padding-block-end: calc(var(--jn-bar-room) + env(safe-area-inset-bottom, 0px));
+    --jn-bar-safe: env(safe-area-inset-bottom, 0px);
+    scroll-padding-block-end: calc(var(--jn-bar-room) + var(--jn-action-room, 0px) + env(safe-area-inset-bottom, 0px));
   }
 }

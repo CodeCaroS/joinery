@@ -89,6 +89,8 @@ Sits inside a `<ul>` (the component renders the item, the page the list).
 | iconEnd | `icon` |  | The same after the label. |
 | children / default slot | `content` |  | Actions, usually small Buttons. |
 
+React also takes elements for source, error, hint.
+
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-row`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## State

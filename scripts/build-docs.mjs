@@ -1,7 +1,7 @@
 // Generates docs/ from the registry, the tokens and the CSS. Never edit docs/ by hand: change
 // registry/*.json, tokens/tokens.json or the CSS and run `npm run docs`.
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
-import { loadRegistry, FRAMEWORKS, CSS_DIR, exists, read_, STATE_MEANING, STATUS_MEANING, COMPONENT_GROUPS, isInteractive, testedLines, NOT_TESTED, choicesOf } from "./registry-lib.mjs";
+import { loadRegistry, FRAMEWORKS, CSS_DIR, exists, read_, STATE_MEANING, STATUS_MEANING, COMPONENT_GROUPS, isInteractive, testedLines, NOT_TESTED, choicesOf, shownType, elementsNote } from "./registry-lib.mjs";
 import { groupDescriptions, loadTokens, loadThemes } from "./tokens-lib.mjs";
 import { designMd } from "./design-md.mjs";
 import { dtcg } from "./dtcg.mjs";
@@ -75,7 +75,8 @@ for (const el of elements) {
     if (el.parent) L.push(`Sits inside a \`<${el.parent}>\` (the component renders the item, the page the list).`, "");
 
     L.push("## Props", "", "| Name | Type | Default | Description |", "|---|---|---|---|",
-      ...el.props.map(p => `| ${p.name} | \`${cell(p.type)}\` | ${p.default ? `\`${cell(p.default)}\`` : p.required ? "required" : ""} | ${cell(p.description)} |`), "");
+      ...el.props.map(p => `| ${p.name} | \`${cell(shownType(p.type))}\` | ${p.default ? `\`${cell(p.default)}\`` : p.required ? "required" : ""} | ${cell(p.description)} |`), "");
+    if (elementsNote(el.props)) L.push(elementsNote(el.props), "");
     L.push(`Other attributes (\`aria-*\`, \`data-*\` and native ones such as \`required\`) go to \`.${el.attributes}\`. React and Svelte take \`className\` / \`class\`, Vue \`class\` and Jinja \`class_\` on the root.`, "");
     if (el.events?.length) L.push("## Events", "", ...el.events.map(e => `- **${e.name}**${e.type && e.type !== "native" ? ` (\`${e.type}\`)` : ""}: ${e.description}`), "");
     if (el.state) L.push("## State", "", `\`${el.state}\`: ${STATE_MEANING[el.state]}`, "");

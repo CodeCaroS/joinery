@@ -65,13 +65,13 @@
   "props": [
     {
       "name": "label",
-      "type": "string",
+      "type": "text",
       "required": true,
       "description": "What to do, e.g. \"Add videos\"."
     },
     {
       "name": "hint",
-      "type": "string",
+      "type": "text",
       "description": "Optional second line."
     },
     {

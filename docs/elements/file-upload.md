@@ -66,6 +66,8 @@ Source files: [react](../../packages/react/src/FileUpload.jsx), [vue](../../pack
 | removable | `boolean` | `false` | Show a Remove button per file. |
 | texts | `{ uploading?, processing?, done?, failed?, retry?, remove?, list?, summary?, failedSummary? }` |  | Overrides the words: uploading, processing, done, failed, retry, remove, list, and the status line summary ("{done} of {total} uploaded") and failedSummary ("{failed} failed"). |
 
+React also takes elements for label, hint.
+
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-upload`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events

@@ -65,6 +65,8 @@ Source files: [react](../../packages/react/src/Disclosure.jsx), [vue](../../pack
 | iconEnd | `icon` |  | The same after the label. |
 | children / default slot | `content` |  | What opens below the summary. |
 
+React also takes elements for summary.
+
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-disclosure`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events

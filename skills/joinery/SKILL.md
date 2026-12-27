@@ -29,6 +29,9 @@ joinery has already made the visual decisions. Your job is to pick the right com
 | An on/off setting that applies at once | **ToggleSwitch** | a Checkbox |
 | A yes/no choice sent with a form, or consent | **Checkbox** | a ToggleSwitch |
 | One answer out of two to five, sent with a form | **RadioGroup** | a Select (hides the options) or a SegmentedControl |
+| Several answers to one question, sent with a form | **CheckboxGroup** (`scroll` for a long list) | loose Checkboxes without a legend |
+| Facts about one thing, or the answers before a form is sent | **DescriptionList** | a Table with two columns |
+| Save and Cancel of a form longer than the window | **ActionBar**, last in the form | your own sticky footer |
 | Short input such as a postcode, CVC or date | **TextField** with `width` `"xs"` or `"s"` | a full-width field |
 | Several views of related content on one page | **Tabs** | tabs for steps (Stepper) or for navigation (links) |
 | An amount people count up or down (guests, weight) | **NumberField** (− and +, unit, min and max); TextField `prefix`/`suffix` for "€" or "https://" | type=number for codes or card numbers |
@@ -37,7 +40,7 @@ joinery has already made the visual decisions. Your job is to pick the right com
 | Several confirmations in a row | **ToastStack** (at most three, the rest wait) | stacking Toasts by hand, or errors in toasts |
 | Show who a person is, or who is involved | **Avatar**, **AvatarGroup** (+n for the rest) | a round photo without a name |
 | Arrange components on a page | `.jn-stack`, `.jn-cluster`, `.jn-grid`, `.jn-container` with `.jn-gap-1` to `.jn-gap-6` | your own flex or grid CSS with raw gaps |
-| Data compared across rows | **Table** | a grid of Cards |
+| Data compared across rows | **Table** (`stickyHeader` and `stickyColumn` when it is larger than its place) | a grid of Cards |
 | A queue or a feed of items | **ListGroup** with **ListRow**, **ListSummary** above | a Table |
 | A collection with pictures | **Card** | |
 | One of several groups of cards on a phone | **ScrollRow** | a carousel that moves by itself |
@@ -47,7 +50,7 @@ joinery has already made the visual decisions. Your job is to pick the right com
 | Nothing to show yet | **EmptyState**; **Skeleton** for the first load; **ProgressLine** while working | a spinner |
 | Actions behind a button | **Menu**; **CommandMenu** for search across commands | |
 | A short task in a layer | **Dialog**, **BottomSheet** on phones, **Popover** when the page stays usable | |
-| Navigation | **AppBar** (it includes the skip link; **SkipLink** alone only without AppBar); **BottomBar** under 600px, **NavRail** from 600px; **Drawer**; **Breadcrumbs** for three or more levels | a hamburger button: joinery has none |
+| Navigation | **AppBar** (it includes the skip link; **SkipLink** alone only without AppBar); **BottomBar** under 600px (then `withBottomBar` on the AppBar), **NavRail** from 600px; **Drawer**; **Breadcrumbs** for three or more levels | a hamburger button: joinery has none |
 | A finding, a match, the word that changed | **Mark** | `<strong>` is for emphasis in running text |
 
 Every component, with when to use it and when not, is in `DESIGN.md` under Components. The full detail (anatomy, props, events, state, accessibility) is on its page at https://codecaros.github.io/joinery/ and, for tools, in `docs/graph.json` of the joinery repository: `nodes` holds every element with its rules and tokens, `edges` how they relate.

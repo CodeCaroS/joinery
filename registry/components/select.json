@@ -44,7 +44,7 @@
     },
     {
       "name": "label",
-      "type": "string",
+      "type": "text",
       "required": true,
       "description": "Visible label."
     },
@@ -61,12 +61,12 @@
     },
     {
       "name": "hint",
-      "type": "string",
+      "type": "text",
       "description": "Help below the control."
     },
     {
       "name": "error",
-      "type": "string",
+      "type": "text",
       "description": "Error below the control."
     },
     {

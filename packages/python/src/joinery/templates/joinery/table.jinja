@@ -2,11 +2,12 @@
     by column. The first column (or rowHeader) heads each row. sort: {key, direction} renders the rows in
     that order; joinery.js sorts when a header is pressed and sends joinery:sort. The wrapper is a focusable
     region named by the caption that scrolls sideways when the table is wider than the screen. density
-    "compact" or "comfortable" changes the cell padding; stack shows rows as cards below 40rem. -#}
-{%- macro Table(id, caption, columns, rows, rowHeader=none, sort=none, density="default", stack=false, class_=none) -%}
+    "compact" or "comfortable" changes the cell padding; stack shows rows as cards below 40rem.
+    stickyHeader and stickyColumn keep the column names and the row names in view while the region scrolls. -#}
+{%- macro Table(id, caption, columns, rows, rowHeader=none, sort=none, density="default", stack=false, stickyHeader=false, stickyColumn=false, class_=none) -%}
 {%- set head = rowHeader or (columns[0].key if columns else none) -%}
 {%- set shown = jn_sort_rows(rows, jn_find_column(columns, sort.key) if sort else none, sort.direction if sort else none) -%}
-<div{{ jn_attrs(kwargs, {"class": jn_cx("jn-table", "jn-table--" ~ density if density != "default" else none, "jn-table--stack" if stack else none, class_), "role": "region", "aria-labelledby": id ~ "-caption", "tabindex": "0"}) }}>
+<div{{ jn_attrs(kwargs, {"class": jn_cx("jn-table", "jn-table--" ~ density if density != "default" else none, "jn-table--stack" if stack else none, "jn-table--sticky-header" if stickyHeader else none, "jn-table--sticky-column" if stickyColumn else none, class_), "role": "region", "aria-labelledby": id ~ "-caption", "tabindex": "0"}) }}>
 <table class="jn-table__table" id="{{ id }}"{% if stack %} role="table"{% endif %}>
 <caption class="jn-table__caption" id="{{ id }}-caption">{{ caption }}</caption>
 <thead{% if stack %} role="rowgroup"{% endif %}><tr{% if stack %} role="row"{% endif %}>

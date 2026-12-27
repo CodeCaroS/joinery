@@ -26,15 +26,15 @@ A design system you can come back to: every element, every rule and every relati
 <!-- elements:start -->
 **Foundations (19):** Accessibility, Anti-patterns, Base, Color, Copy, Density, Elevation and surfaces, Focus, Icons, Keyboard and access, Layout and viewport, What tests cannot see, Motion, Radius, Security, Sizing, Space, States, Typography.
 
-**Components (79):**
+**Components (82):**
 
-- Actions: Button, CommandMenu, CopyButton, HoldButton, LoadMore, Menu
-- Forms: Autocomplete, Calendar, ChatComposer, Checkbox, Combobox, ErrorSummary, FileUpload, NumberField, PasswordField, RadioGroup, RangeSlider, Rating, Select, TextField, ToggleSwitch
+- Actions: ActionBar, Button, CommandMenu, CopyButton, HoldButton, LoadMore, Menu
+- Forms: Autocomplete, Calendar, ChatComposer, CheckboxGroup, Checkbox, Combobox, ErrorSummary, FileUpload, NumberField, PasswordField, RadioGroup, RangeSlider, Rating, Select, TextField, ToggleSwitch
 - Choosing: ActiveFilters, FilterBar, FilterChips, SegmentedControl, ThemeSwitch, ToggleGroup
 - Navigation: AppBar, BottomBar, Breadcrumbs, NavRail, Pagination, SkipLink, Stepper, Tabs, TreeView
 - Feedback: ActivityIndicator, Badge, ConsentBanner, EmptyState, ProgressLine, Skeleton, StatusMessage, StatusTag, ToastStack, Toast, UndoToast
 - Overlays: BottomSheet, ConfirmDialog, Dialog, Drawer, Popover, Tooltip
-- Content and data: Accordion, AvatarGroup, Avatar, Card, ChatLog, CodeBlock, Disclosure, Icon, ImageGrid, ImageViewer, Kbd, ListGroup, ListRow, ListSummary, Mark, ScrollRow, StatTile, Table, Timeline
+- Content and data: Accordion, AvatarGroup, Avatar, Card, ChatLog, CodeBlock, DescriptionList, Disclosure, Icon, ImageGrid, ImageViewer, Kbd, ListGroup, ListRow, ListSummary, Mark, ScrollRow, StatTile, Table, Timeline
 - Charts: BarChart, Heatmap, LineChart, Sparkline
 - Layout: AspectRatio, Separator, SplitPanels
 

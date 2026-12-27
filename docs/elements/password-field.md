@@ -63,6 +63,8 @@ Source files: [react](../../packages/react/src/PasswordField.jsx), [vue](../../p
 | texts | `{ show?, hide?, showName?, hideName?, shown?, hidden? }` |  | Overrides the toggle's texts and the status (defaults in PASSWORD_TEXTS). |
 | value | `string` |  | The password. React: value + onChange, Vue: v-model, Svelte: bind:value. Jinja never writes it into the page. |
 
+React also takes elements for label, hint, error.
+
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-password__input`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events

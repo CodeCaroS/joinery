@@ -68,6 +68,8 @@ Source files: [react](../../packages/react/src/RangeSlider.jsx), [vue](../../pac
 | format | `string` | `"{value}"` | How a value reads, e.g. "{value} €"; shown below and used as aria-valuetext. |
 | toText | `string` | `"to"` | Joins low and high in the values line. |
 
+React also takes elements for label.
+
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-range`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events

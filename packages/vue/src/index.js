@@ -80,3 +80,6 @@ export { default as ChatLog } from "./ChatLog.vue";
 export { default as ChatComposer } from "./ChatComposer.vue";
 export { default as ImageViewer } from "./ImageViewer.vue";
 export { default as ScrollRow } from "./ScrollRow.vue";
+export { default as ActionBar } from "./ActionBar.vue";
+export { default as CheckboxGroup } from "./CheckboxGroup.vue";
+export { default as DescriptionList } from "./DescriptionList.vue";

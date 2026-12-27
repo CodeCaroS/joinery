@@ -79,3 +79,6 @@ export { default as ChatLog } from "./ChatLog.svelte";
 export { default as ChatComposer } from "./ChatComposer.svelte";
 export { default as ImageViewer } from "./ImageViewer.svelte";
 export { default as ScrollRow } from "./ScrollRow.svelte";
+export { default as ActionBar } from "./ActionBar.svelte";
+export { default as CheckboxGroup } from "./CheckboxGroup.svelte";
+export { default as DescriptionList } from "./DescriptionList.svelte";

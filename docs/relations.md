@@ -31,6 +31,7 @@ flowchart LR
   end
   subgraph components
     accordion[Accordion]
+    action_bar[ActionBar]
     active_filters[ActiveFilters]
     activity_indicator[ActivityIndicator]
     app_bar[AppBar]
@@ -48,6 +49,7 @@ flowchart LR
     card[Card]
     chat_composer[ChatComposer]
     chat_log[ChatLog]
+    checkbox_group[CheckboxGroup]
     checkbox[Checkbox]
     code_block[CodeBlock]
     combobox[Combobox]
@@ -55,6 +57,7 @@ flowchart LR
     confirm_dialog[ConfirmDialog]
     consent_banner[ConsentBanner]
     copy_button[CopyButton]
+    description_list[DescriptionList]
     dialog[Dialog]
     disclosure[Disclosure]
     drawer[Drawer]
@@ -136,6 +139,7 @@ flowchart LR
   elevation -- constrains --> dialog
   elevation -- constrains --> command_menu
   elevation -- constrains --> bottom_sheet
+  elevation -- constrains --> action_bar
   elevation -- constrains --> menu
   elevation -- constrains --> popover
   elevation -- constrains --> combobox
@@ -158,6 +162,7 @@ flowchart LR
   security -- constrains --> list_group
   security -- constrains --> consent_banner
   security -- constrains --> chat_log
+  security -- constrains --> description_list
   security -- constrains --> list_row
   security -- constrains --> stepper
   security -- constrains --> app_bar
@@ -168,6 +173,9 @@ flowchart LR
   security -- constrains --> hold_button
   accordion -- contains --> disclosure
   accordion -- alternative-to --> tabs
+  action_bar -- contains --> button
+  action_bar -- pairs-with --> dialog
+  action_bar -- alternative-to --> bottom_bar
   active_filters -- pairs-with --> filter_chips
   activity_indicator -- alternative-to --> status_tag
   activity_indicator -- pairs-with --> list_row
@@ -198,6 +206,9 @@ flowchart LR
   card -- pairs-with --> filter_bar
   chat_composer -- contains --> button
   chat_log -- pairs-with --> chat_composer
+  checkbox_group -- alternative-to --> radio_group
+  checkbox_group -- alternative-to --> filter_chips
+  checkbox_group -- contains --> checkbox
   checkbox -- alternative-to --> toggle_switch
   checkbox -- pairs-with --> text_field
   code_block -- contains --> copy_button
@@ -215,6 +226,9 @@ flowchart LR
   consent_banner -- contains --> button
   consent_banner -- pairs-with --> footer
   copy_button -- contains --> button
+  description_list -- alternative-to --> table
+  description_list -- alternative-to --> stat_tile
+  description_list -- pairs-with --> stepper
   dialog -- contains --> button
   drawer -- extends --> dialog
   drawer -- alternative-to --> nav_rail
@@ -358,6 +372,9 @@ flowchart LR
   accordion -.-> sizing
   accordion -.-> space
   accordion -.-> typography
+  action_bar -.-> color
+  action_bar -.-> sizing
+  action_bar -.-> space
   active_filters -.-> color
   active_filters -.-> motion
   active_filters -.-> radius
@@ -442,6 +459,11 @@ flowchart LR
   chat_log -.-> sizing
   chat_log -.-> space
   chat_log -.-> typography
+  checkbox_group -.-> color
+  checkbox_group -.-> radius
+  checkbox_group -.-> sizing
+  checkbox_group -.-> space
+  checkbox_group -.-> typography
   checkbox -.-> color
   checkbox -.-> sizing
   checkbox -.-> space
@@ -483,6 +505,9 @@ flowchart LR
   copy_button -.-> sizing
   copy_button -.-> space
   copy_button -.-> typography
+  description_list -.-> color
+  description_list -.-> space
+  description_list -.-> typography
   dialog -.-> color
   dialog -.-> motion
   dialog -.-> radius
@@ -779,6 +804,7 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [Elevation and surfaces](elements/elevation.md) | constrains | [Dialog](elements/dialog.md) | Raised surface, alpha edge. |
 | [Elevation and surfaces](elements/elevation.md) | constrains | [CommandMenu](elements/command-menu.md) | Concentric option corners, masked list edges. |
 | [Elevation and surfaces](elements/elevation.md) | constrains | [BottomSheet](elements/bottom-sheet.md) | Raised surface, bar on the same surface. |
+| [Elevation and surfaces](elements/elevation.md) | constrains | [ActionBar](elements/action-bar.md) | In a Dialog it takes the dialog's raised surface. |
 | [Elevation and surfaces](elements/elevation.md) | constrains | [Menu](elements/menu.md) | Raised surface, alpha edge, no shadow. |
 | [Elevation and surfaces](elements/elevation.md) | constrains | [Popover](elements/popover.md) | Raised surface, alpha edge, no shadow. |
 | [Elevation and surfaces](elements/elevation.md) | constrains | [Combobox](elements/combobox.md) | Raised list, alpha edge, no shadow. |
@@ -801,6 +827,7 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [Security](elements/security.md) | constrains | [ListGroup](elements/list-group.md) | safeHref() on every link from props. |
 | [Security](elements/security.md) | constrains | [ConsentBanner](elements/consent-banner.md) | safeHref() on every link from props. |
 | [Security](elements/security.md) | constrains | [ChatLog](elements/chat-log.md) | safeHref() on every link from props. |
+| [Security](elements/security.md) | constrains | [DescriptionList](elements/description-list.md) | safeHref() on the link of every row. |
 | [Security](elements/security.md) | constrains | [ListRow](elements/list-row.md) | safeHref() on every link from props. |
 | [Security](elements/security.md) | constrains | [Stepper](elements/stepper.md) | safeHref() on every link from props. |
 | [Security](elements/security.md) | constrains | [AppBar](elements/app-bar.md) | safeHref() on every link from props. |
@@ -811,6 +838,9 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [Security](elements/security.md) | constrains | [HoldButton](elements/hold-button.md) | Duration through the CSSOM. |
 | [Accordion](elements/accordion.md) | contains | [Disclosure](elements/disclosure.md) | Every panel is a Disclosure. |
 | [Accordion](elements/accordion.md) | alternative-to | [Tabs](elements/tabs.md) | Tabs show one section at a time side by side; an Accordion stacks them and fits phones. |
+| [ActionBar](elements/action-bar.md) | contains | [Button](elements/button.md) | One primary Button, then the others. |
+| [ActionBar](elements/action-bar.md) | pairs-with | [Dialog](elements/dialog.md) | In a long Dialog it stays at the dialog's lower edge. |
+| [ActionBar](elements/action-bar.md) | alternative-to | [BottomBar](elements/bottom-bar.md) | Actions of this page versus the places of the app. |
 | [ActiveFilters](elements/active-filters.md) | pairs-with | [FilterChips](elements/filter-chips.md) | FilterChips set filters; ActiveFilters shows and removes them. |
 | [ActivityIndicator](elements/activity-indicator.md) | alternative-to | [StatusTag](elements/status-tag.md) | StatusTag when there is room for the word in a frame. |
 | [ActivityIndicator](elements/activity-indicator.md) | pairs-with | [ListRow](elements/list-row.md) | At the start or end of a row in a queue. |
@@ -841,6 +871,9 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [Card](elements/card.md) | pairs-with | [FilterBar](elements/filter-bar.md) | A FilterBar above a jn-card-grid narrows the collection. |
 | [ChatComposer](elements/chat-composer.md) | contains | [Button](elements/button.md) | The send button is a primary Button. |
 | [ChatLog](elements/chat-log.md) | pairs-with | [ChatComposer](elements/chat-composer.md) | The field below the log where the next message is written. |
+| [CheckboxGroup](elements/checkbox-group.md) | alternative-to | [RadioGroup](elements/radio-group.md) | Several answers versus exactly one. |
+| [CheckboxGroup](elements/checkbox-group.md) | alternative-to | [FilterChips](elements/filter-chips.md) | CheckboxGroup in a form that is sent later, FilterChips to narrow a list at once. |
+| [CheckboxGroup](elements/checkbox-group.md) | contains | [Checkbox](elements/checkbox.md) | Each option is a Checkbox row. |
 | [Checkbox](elements/checkbox.md) | alternative-to | [ToggleSwitch](elements/toggle-switch.md) | Checkbox for choices sent with a form, switch for settings that act at once. |
 | [Checkbox](elements/checkbox.md) | pairs-with | [TextField](elements/text-field.md) | Same label, hint and error structure in a form. |
 | [CodeBlock](elements/code-block.md) | contains | [CopyButton](elements/copy-button.md) | The copy action is a small CopyButton. |
@@ -858,6 +891,9 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [ConsentBanner](elements/consent-banner.md) | contains | [Button](elements/button.md) |  |
 | [ConsentBanner](elements/consent-banner.md) | pairs-with | [Footer](elements/footer.md) | The footer link reopens the choice. |
 | [CopyButton](elements/copy-button.md) | contains | [Button](elements/button.md) | The trigger is a Button. |
+| [DescriptionList](elements/description-list.md) | alternative-to | [Table](elements/table.md) | One thing versus several with the same fields. |
+| [DescriptionList](elements/description-list.md) | alternative-to | [StatTile](elements/stat-tile.md) | A few plain facts versus one number that matters. |
+| [DescriptionList](elements/description-list.md) | pairs-with | [Stepper](elements/stepper.md) | The last step shows the answers as a DescriptionList. |
 | [Dialog](elements/dialog.md) | contains | [Button](elements/button.md) | Actions in the footer are Buttons; at most one primary. |
 | [Drawer](elements/drawer.md) | extends | [Dialog](elements/dialog.md) | Same native modal; slides in from the side instead of scaling in, adds a close button and a navigation list. |
 | [Drawer](elements/drawer.md) | alternative-to | [NavRail](elements/nav-rail.md) | NavRail keeps three to seven destinations visible; Drawer holds many, hidden. |
@@ -1003,6 +1039,7 @@ Which component uses which foundation, and through how many tokens.
 | Component | Accessibility | Anti-patterns | Color | Copy | Density | Elevation and surfaces | Focus | Icons | Keyboard and access | Layout and viewport | What tests cannot see | Motion | Radius | Security | Sizing | Space | States | Typography |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | [Accordion](elements/accordion.md) |  |  | 1 |  |  |  | 2 |  |  |  |  | 2 |  |  | 3 | 3 |  | 1 |
+| [ActionBar](elements/action-bar.md) |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  | 1 | 3 |  |  |
 | [ActiveFilters](elements/active-filters.md) |  |  | 5 |  |  |  |  |  |  |  |  | 4 | 2 |  | 6 | 3 |  | 4 |
 | [ActivityIndicator](elements/activity-indicator.md) |  |  | 4 |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  | 1 |
 | [AppBar](elements/app-bar.md) |  |  | 5 |  |  |  |  |  |  |  |  |  | 1 |  | 1 | 4 |  | 4 |
@@ -1020,6 +1057,7 @@ Which component uses which foundation, and through how many tokens.
 | [Card](elements/card.md) |  |  | 4 |  |  |  | 2 |  |  |  |  |  | 2 |  |  | 4 |  | 5 |
 | [ChatComposer](elements/chat-composer.md) |  |  | 5 |  |  |  |  |  |  |  |  | 4 | 1 |  | 6 | 3 |  | 5 |
 | [ChatLog](elements/chat-log.md) |  |  | 5 |  |  |  |  |  |  |  |  |  | 1 |  | 3 | 3 |  | 2 |
+| [CheckboxGroup](elements/checkbox-group.md) |  |  | 4 |  |  |  |  |  |  |  |  |  | 1 |  | 2 | 3 |  | 4 |
 | [Checkbox](elements/checkbox.md) |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  | 2 | 2 |  | 4 |
 | [CodeBlock](elements/code-block.md) |  |  | 9 |  |  |  | 1 |  |  |  |  | 4 | 1 |  | 6 | 3 |  | 5 |
 | [Combobox](elements/combobox.md) |  |  | 8 |  |  |  |  |  |  |  |  | 2 | 2 |  | 4 | 3 |  | 5 |
@@ -1027,6 +1065,7 @@ Which component uses which foundation, and through how many tokens.
 | [ConfirmDialog](elements/confirm-dialog.md) |  |  | 5 |  |  |  |  |  |  |  |  | 3 | 2 |  | 2 | 4 |  | 2 |
 | [ConsentBanner](elements/consent-banner.md) |  |  | 2 |  |  |  |  |  |  |  |  |  | 1 |  | 1 | 3 |  | 2 |
 | [CopyButton](elements/copy-button.md) |  |  | 5 |  |  |  |  |  |  |  |  | 4 | 1 |  | 6 | 3 |  | 3 |
+| [DescriptionList](elements/description-list.md) |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  | 3 |
 | [Dialog](elements/dialog.md) |  |  | 5 |  |  |  |  |  |  |  |  | 3 | 2 |  | 2 | 5 |  | 2 |
 | [Disclosure](elements/disclosure.md) |  |  | 1 |  |  |  | 2 |  |  |  |  | 2 |  |  | 3 | 3 |  | 1 |
 | [Drawer](elements/drawer.md) |  |  | 8 |  |  |  |  |  |  |  |  | 4 | 3 |  | 4 | 5 |  | 3 |
@@ -1069,7 +1108,7 @@ Which component uses which foundation, and through how many tokens.
 | [StatusMessage](elements/status-message.md) |  |  | 2 |  |  |  |  |  |  |  |  |  | 1 |  |  | 2 |  | 3 |
 | [StatusTag](elements/status-tag.md) |  |  | 6 |  |  |  |  |  |  |  |  | 1 | 2 |  | 1 | 2 |  | 3 |
 | [Stepper](elements/stepper.md) |  |  | 3 |  |  |  |  |  |  |  |  |  | 1 |  | 3 | 3 |  | 2 |
-| [Table](elements/table.md) |  |  | 4 |  |  |  | 2 |  |  |  |  |  |  |  | 2 | 3 |  | 4 |
+| [Table](elements/table.md) |  |  | 5 |  |  |  | 2 |  |  |  |  |  |  |  | 2 | 5 |  | 4 |
 | [Tabs](elements/tabs.md) |  |  | 5 |  |  |  |  |  |  |  |  |  | 1 |  | 2 | 3 |  |  |
 | [TextField](elements/text-field.md) |  |  | 5 |  |  |  |  |  |  |  |  | 2 | 2 |  | 2 | 3 |  | 4 |
 | [ThemeSwitch](elements/theme-switch.md) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |

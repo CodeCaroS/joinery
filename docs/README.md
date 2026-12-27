@@ -53,6 +53,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 
 | Element | Summary |
 |---|---|
+| [ActionBar](elements/action-bar.md) | The buttons of a long form or page, kept at the bottom of the window while the content above scrolls. |
 | [Button](elements/button.md) | Starts an action. Four variants: primary, secondary, quiet and danger. |
 | [CommandMenu](elements/command-menu.md) | A searchable list of commands in a modal: type to filter, arrows to move, Enter to run. Each entry shows its shortcut. |
 | [CopyButton](elements/copy-button.md) | A Button that puts a value on the clipboard and says so beside it, shown and announced; if the browser refuses, it says how to copy by hand. |
@@ -67,6 +68,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [Autocomplete](elements/autocomplete.md) | A text field that suggests completions while people type, and lets them keep their own text: places, earlier searches, tags. The typed part of each suggestion is quieter, so what it adds stands out. |
 | [Calendar](elements/calendar.md) | One month of days to choose one: the chosen day filled, today ringed, days that carry something with a dot, days that can't be chosen faded and struck through. |
 | [ChatComposer](elements/chat-composer.md) | The field to write the next message and its send button; with a keyboard Enter sends and Shift+Enter adds a line, and the field grows with the text where the browser can. |
+| [CheckboxGroup](elements/checkbox-group.md) | A fieldset with a legend and one native checkbox per option: several answers to one question, sent with a form. |
 | [Checkbox](elements/checkbox.md) | A native checkbox with its label beside it, for choices sent with a form and for consent. |
 | [Combobox](elements/combobox.md) | A text field that filters a list of options as you type (APG combobox with a listbox popup). One choice or several as chips, a status line with the number of results, and options the app loads itself. |
 | [ErrorSummary](elements/error-summary.md) | After a failed submit, every problem of the form as a link to its field, at the top of the page. It takes focus when it appears. |
@@ -142,6 +144,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [Card](elements/card.md) | One item of a collection with its picture, title, meta line, an optional price and a few actions. The title is the link and covers the card; actions stay usable above it. |
 | [ChatLog](elements/chat-log.md) | The messages of a conversation, oldest first, in a log region; own messages at the end side on the soft surface, every message named by its author. |
 | [CodeBlock](elements/code-block.md) | Shown code with its name and a copy button in a bar on top, as one box: highlighted by language, line by line with optional line numbers, always the full width, scrolling inside the box. |
+| [DescriptionList](elements/description-list.md) | Facts as name and value in a real <dl>: in rows with an optional link at the end, or a few short ones side by side. |
 | [Disclosure](elements/disclosure.md) | Native details and summary: a heading that opens the content below it. |
 | [Icon](elements/icon.md) | One of 38 recommended icons (Solar, Linear style), drawn with the text color, sized in em and stroked like the text beside it. Decoration next to words, a named image when it stands alone. |
 | [ImageGrid](elements/image-grid.md) | Pictures in even rows, all cropped to one ratio, with an optional caption under each; as many columns as fit. |
@@ -489,3 +492,7 @@ Kinds: **standard** and **docs** are primary sources; **article** is a practitio
 | nng-response-times | docs | [Nielsen Norman Group: Website Response Times (0.1, 1 and 10 seconds)](https://www.nngroup.com/articles/website-response-times/) |
 | doherty-thadhani-1982 | article | [Doherty and Thadhani, IBM, 1982: The Economic Value of Rapid Response Time (copy of the paper; sub-second answers, transactions per hour)](https://jlelliotton.blogspot.com/p/the-economic-value-of-rapid-response.html) |
 | kivetz-goal-gradient | article | [Kivetz, Urminsky and Zheng, 2006: The Goal-Gradient Hypothesis Resurrected (field experiment with 108 customers and two loyalty cards)](https://business.columbia.edu/sites/default/files-efs/pubfiles/1200/goalgradient.pdf) |
+| govuk-checkboxes | docs | [GOV.UK Design System: Checkboxes (legend, "Select all that apply", nothing pre-selected, box before the label)](https://design-system.service.gov.uk/components/checkboxes/) |
+| govuk-summary-list | docs | [GOV.UK Design System: Summary list (key facts, answers before sending, hidden text for row actions)](https://design-system.service.gov.uk/components/summary-list/) |
+| govuk-check-answers | docs | [GOV.UK Design System: Check answers (summary before sending, a Change link per answer, answers kept)](https://design-system.service.gov.uk/patterns/check-answers/) |
+| chrome-responsive-table | docs | [Chrome for Developers: Responsive tables (sticky column and row headers with an opaque background, a focusable region, cards when narrow)](https://developer.chrome.com/docs/modern-web-guidance/guides/ui-atoms/responsive-table) |

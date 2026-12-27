@@ -86,7 +86,7 @@
     },
     {
       "name": "source",
-      "type": "string",
+      "type": "text",
       "description": "Where the item comes from."
     },
     {
@@ -102,12 +102,12 @@
     },
     {
       "name": "error",
-      "type": "string",
+      "type": "text",
       "description": "What went wrong."
     },
     {
       "name": "hint",
-      "type": "string",
+      "type": "text",
       "description": "What to do next."
     },
     {

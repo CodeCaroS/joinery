@@ -68,9 +68,11 @@ Source files: [react](../../packages/react/src/Accordion.jsx), [vue](../../packa
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| items | `{ summary, content?, open?: boolean, iconStart?: icon, iconEnd?: icon }[]` | required | The panels in order; content is the panel's text, open starts it open. iconStart and iconEnd are icons before and after the label: a name, or your own element. |
+| items | `{ summary: string, content?, open?: boolean, iconStart?: icon, iconEnd?: icon }[]` | required | The panels in order; content is the panel's text, open starts it open. iconStart and iconEnd are icons before and after the label: a name, or your own element. |
 | name | `string` |  | Makes it exclusive: only one panel open at a time (the HTML name attribute on details). Unique on the page. |
 | panel | `(item) => content` |  | Richer panel content. React: a function, Vue: the scoped slot panel, Svelte: a snippet, Jinja: a macro. |
+
+React also takes elements for the texts in items.
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-accordion`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 

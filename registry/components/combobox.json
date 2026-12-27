@@ -72,7 +72,7 @@
     },
     {
       "name": "label",
-      "type": "string",
+      "type": "text",
       "required": true,
       "description": "The visible label."
     },
@@ -106,12 +106,12 @@
     },
     {
       "name": "hint",
-      "type": "string",
+      "type": "text",
       "description": "Help below the field."
     },
     {
       "name": "error",
-      "type": "string",
+      "type": "text",
       "description": "Error below the field; sets aria-invalid."
     },
     {

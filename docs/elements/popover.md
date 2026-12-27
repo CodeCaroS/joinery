@@ -57,6 +57,8 @@ Source files: [react](../../packages/react/src/Popover.jsx), [vue](../../package
 | iconEnd | `icon` |  | The same after the label. |
 | children / default slot | `content` |  | The panel's content. |
 
+React also takes elements for label.
+
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-popover`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
@@ -221,6 +223,10 @@ Feature: Popover
 | `--jn-motion-press` | `0.97` |
 | `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, lunnoki #001d3d1f / #f0ebd81f, pencil #24262b1f / #ecedf01f |
 | `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2b2d30, contrast #ffffff / #1f1f1f, csv #ffffff / #1b2439, lunnoki #ffffff / #00234a, pencil #ffffff / #2d2f34 |
+
+Component variables (set by the component, not tokens):
+
+- `--jn-surface`: Set to the raised surface, for opaque parts inside, such as the sticky cells of a Table.
 
 ## Sources
 

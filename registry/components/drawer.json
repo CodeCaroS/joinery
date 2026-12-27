@@ -65,7 +65,7 @@
     },
     {
       "name": "title",
-      "type": "string",
+      "type": "text",
       "required": true,
       "description": "Names the drawer and its navigation."
     },
@@ -193,6 +193,16 @@
         ]
       },
       "html": "<dialog id=\"menu\" class=\"jn-dialog jn-drawer\" aria-labelledby=\"menu-title\" closedby=\"any\"><div class=\"jn-drawer__bar\"><h2 class=\"jn-dialog__title\" id=\"menu-title\">Menu</h2><button type=\"button\" class=\"jn-drawer__close\" aria-label=\"Close\"><span class=\"jn-glyph jn-glyph--close\" aria-hidden=\"true\"></span></button></div><nav class=\"jn-drawer__nav\" aria-labelledby=\"menu-title\"><ul class=\"jn-drawer__list\"><li><a class=\"jn-drawer__item\" href=\"/queue\">Queue</a></li><li><a class=\"jn-drawer__item\" href=\"/library\" aria-current=\"page\">Library</a></li><li><a class=\"jn-drawer__item\" href=\"/found\">Found</a></li><li><a class=\"jn-drawer__item\" href=\"/settings\">Settings</a></li></ul></nav></dialog>"
+    }
+  ],
+  "cssVars": [
+    {
+      "name": "dialog-pad",
+      "description": "Set to the padding at its sides, which an ActionBar in it bridges."
+    },
+    {
+      "name": "dialog-pad-end",
+      "description": "Set to the padding at the bottom, the home indicator included."
     }
   ]
 }

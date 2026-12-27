@@ -6,7 +6,7 @@
 .jn-popover__panel {
   box-sizing: border-box; width: max-content; max-width: min(24rem, calc(100vw - 2 * var(--jn-space-3)));
   padding: var(--jn-space-3); border: 1px solid var(--jn-color-edge); border-radius: var(--jn-radius-m);
-  background: var(--jn-color-raised); background-clip: padding-box; color: var(--jn-color-ink);
+  --jn-surface: var(--jn-color-raised); background: var(--jn-color-raised); background-clip: padding-box; color: var(--jn-color-ink);
   transition: opacity var(--jn-motion-fast) var(--jn-motion-ease), translate var(--jn-motion-fast) var(--jn-motion-ease),
     overlay var(--jn-motion-fast) allow-discrete, display var(--jn-motion-fast) allow-discrete;
 }

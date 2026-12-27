@@ -6,6 +6,9 @@ import { fileURLToPath } from "node:url";
 import { expect, test } from "vitest";
 import { toTs } from "../scripts/react-types.mjs";
 import { loadRegistry } from "../scripts/registry-lib.mjs";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import * as React from "../packages/react/dist/index.js";
 import * as Vue from "../packages/vue/dist/index.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -16,7 +19,7 @@ const props = (el, ex) => Object.fromEntries(Object.entries(ex.props ?? {}).map(
 
 const APP = `
 import { useState, type ChangeEvent, type ReactNode } from "react";
-import { AppBar, Button, Card, Checkbox, Combobox, Dialog, FileUpload, Icon, NumberField, RadioGroup, RangeSlider, ScrollRow, SegmentedControl, Select, Table, Tabs, TextField, ToggleGroup, TreeView,
+import { ActionBar, AppBar, Button, Card, Checkbox, CheckboxGroup, Combobox, DescriptionList, Dialog, FileUpload, Icon, NumberField, Popover, RadioGroup, RangeSlider, ScrollRow, SegmentedControl, Select, Table, Tabs, TextField, ToggleGroup, TreeView,
   PAGINATION_TEXTS, setIcons, setLink, type AppBarItem, type AppLinkProps, type CardProps } from "@codecaros/joinery-react";
 
 const Link = ({ href, ...rest }: AppLinkProps) => <a {...rest} data-to={href} />;
@@ -62,6 +65,13 @@ export function App({ children }: { children: ReactNode }) {
       <Tabs id="q" label="Layout" tabs={layoutOptions} value={layout} onChange={setLayout} panel={tab => tab.value} />
       <TreeView id="r" label="Layout" items={[{ value: "list", label: "List", children: [{ value: "grid", label: "Grid" }] }]} value={layout} onChange={setLayout} />
       <ToggleGroup label="Layouts" items={[{ value: "list", label: "List" }, { separator: true }, { value: "grid", label: "Grid" }]} value={layouts} onChange={setLayouts} />
+      <CheckboxGroup id="x" label="Layouts" options={layoutOptions} value={layouts} onChange={setLayouts} scroll />
+      <CheckboxGroup id="y" label={<em>Topics</em>} options={[{ value: "a", label: <b>A</b>, hint: "First" }]} value={topics} onChange={v => setTopics(v)} />
+      <Checkbox id="z" label={<>200 g <b>flour</b></>} todo />
+      <Popover id="aa" label={<><Icon name="settings" />Account</>}>Text</Popover>
+      <Card id="ab" title="One" emptyText={<svg aria-hidden="true" />} />
+      <DescriptionList layout="line" items={[{ label: "Site", value: <a href="/">Home</a>, href: "/edit", action: "Change" }]} />
+      <ActionBar><Button type="submit">Save</Button></ActionBar>
       <RangeSlider label="Either" value={either} onChange={setEither} />
       <RangeSlider label="Volume" value={30} onChange={v => v.toFixed()} />
       <RangeSlider label="Price" value={range} onChange={([low, high]) => setRange([low, high])} />
@@ -122,6 +132,19 @@ test.each(components.map(c => [c.name, c]))("%s: the registry marks the props Vu
     const calls = [...code.matchAll(new RegExp(`\\bon${e.name[0].toUpperCase()}${e.name.slice(1)}\\?\\.\\((\\)?)`, "g"))];
     for (const [, empty] of calls) expect(Boolean(e.type), `${e.name} in the registry`).toBe(!empty);
   }
+});
+
+// A prop the registry calls "text" may be an element in React (#251): the component shows it, and puts it in no attribute.
+const texts = components.flatMap(el => el.props.filter(p => /(^|: )text\b/.test(p.type)).map(p => [`${el.name} ${p.name}`, el, p]));
+test.each(texts)("%s shows an element in React", (name, el, p) => {
+  const mark = key => createElement("b", { key }, "shown");
+  const ex = el.examples.find(x => x.props?.[p.name] !== undefined) ?? el.examples[0];
+  const value = p.type.startsWith("text") ? mark("m")
+    : (ex.props[p.name] ?? []).map(item => ({ ...item, ...Object.fromEntries([...p.type.matchAll(/(\w+)\??: text\b/g)].map(m => [m[1], mark(m[1])])) }));
+  // A closed Toast draws nothing, and a Card shows its emptyText only without a picture.
+  const html = renderToStaticMarkup(createElement(React[el.name], { ...ex.props, open: true, ...(p.name === "emptyText" ? { image: undefined } : {}), [p.name]: value }, ...(el.props.some(x => /^children\b/.test(x.name)) ? [ex.text ?? "x"] : [])));
+  expect(html).toContain("<b>shown</b>");
+  expect(html).not.toContain("[object Object]");
 });
 
 test("a type nobody can read is an error", () => {

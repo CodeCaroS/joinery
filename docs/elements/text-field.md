@@ -180,6 +180,8 @@ Source files: [react](../../packages/react/src/TextField.jsx), [vue](../../packa
 | clearLabel | `string` |  | Optional name of a clear button in the frame, such as "Clear {label}" ({label} is replaced). Shown while there is text; empties the field as typing would and puts focus back. Not with multiline. |
 | value | `string` |  | React: value + onChange, Vue: v-model, Svelte: bind:value. |
 
+React also takes elements for hint, error, prefix, suffix.
+
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-field__control`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## State

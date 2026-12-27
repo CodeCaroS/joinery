@@ -57,6 +57,7 @@ describe("Text at 200 % on a phone", () => {
 const TARGETS = [
   ["Checkbox", ".jn-check__label"],
   ["RadioGroup", ".jn-radios__label"],
+  ["CheckboxGroup", ".jn-check__label"],
   ["ListRow", ".jn-row__link"],
   ["ErrorSummary", ".jn-error-summary__link"],
   ["Stepper", ".jn-stepper__link"],

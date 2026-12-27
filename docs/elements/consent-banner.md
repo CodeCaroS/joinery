@@ -47,9 +47,11 @@ Source files: [react](../../packages/react/src/ConsentBanner.jsx), [vue](../../p
 | id | `string` | required | Required; ties the title and the boxes together. |
 | title | `string` | required | The question. |
 | text | `string` | required | What is stored, by whom, for what. |
-| purposes | `{ id, label, hint? }[]` |  | One per purpose; without purposes there is no Choose. |
+| purposes | `{ id, label: string, hint?: string }[]` |  | One per purpose; without purposes there is no Choose. |
 | privacyHref | `string` |  | Link to the privacy policy. |
 | texts | `{ reject?, accept?, choose?, save?, privacy?, purposes? }` |  | Overrides the button words. |
+
+React also takes elements for title, text, the texts in purposes.
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-consent`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 

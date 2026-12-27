@@ -4,7 +4,7 @@
   // with; pressing a sortable header sorts by it and calls onsort({ key, direction }). The wrapper is a
   // focusable region named by the caption that scrolls sideways when the table is wider than the screen.
   import { cellText, nextDirection, sortRows } from "@codecaros/joinery-core/behaviors/table.js";
-  let { id, caption, columns, rows, rowHeader, sort: initialSort, density = "default", stack = false, onsort, class: className, ...rest } = $props();
+  let { id, caption, columns, rows, rowHeader, sort: initialSort, density = "default", stack = false, stickyHeader = false, stickyColumn = false, onsort, class: className, ...rest } = $props();
   let current = $state(initialSort ?? null);
   const head = $derived(rowHeader ?? columns[0]?.key);
   const shown = $derived(sortRows(rows, columns.find(c => c.key === current?.key), current?.direction));
@@ -14,7 +14,7 @@
   }
 </script>
 
-<div {...rest} class={["jn-table", density !== "default" && `jn-table--${density}`, stack && "jn-table--stack", className]} role="region" aria-labelledby={`${id}-caption`} tabindex="0">
+<div {...rest} class={["jn-table", density !== "default" && `jn-table--${density}`, stack && "jn-table--stack", stickyHeader && "jn-table--sticky-header", stickyColumn && "jn-table--sticky-column", className]} role="region" aria-labelledby={`${id}-caption`} tabindex="0">
   <table class="jn-table__table" {id} role={stack ? "table" : undefined}>
     <caption class="jn-table__caption" id={`${id}-caption`}>{caption}</caption>
     <thead role={stack ? "rowgroup" : undefined}>

@@ -1,0 +1,307 @@
+{
+  "id": "checkbox-group",
+  "kind": "component",
+  "group": "Forms",
+  "name": "CheckboxGroup",
+  "status": "preview",
+  "state": "both",
+  "summary": "A fieldset with a legend and one native checkbox per option: several answers to one question, sent with a form.",
+  "whenToUse": "Any number of answers out of a list that stays visible: days of the week, allergies, recipes for a shopping list. A long list scrolls in its own box.",
+  "whenNotToUse": "Exactly one answer: RadioGroup. Settings that apply at once: one ToggleSwitch each. Narrowing a list on the page: FilterChips. More options than people can read through: Combobox with multiple.",
+  "css": [
+    "components/checkbox.css",
+    "components/checkbox-group.css"
+  ],
+  "behavior": "packages/core/behaviors/checked.js",
+  "model": "value",
+  "anatomy": [
+    {
+      "part": "jn-checks",
+      "role": "<fieldset>: groups the boxes; hint and error describe it with aria-describedby. Other attributes go here, e.g. disabled for the whole group."
+    },
+    {
+      "part": "jn-checks__legend",
+      "role": "<legend>: the question, read as the group's name."
+    },
+    {
+      "part": "jn-checks__hint",
+      "role": "Optional help under the legend, such as \"Select all that apply\"."
+    },
+    {
+      "part": "jn-checks__error",
+      "role": "Error text under the legend, before the options, so it is read before the choice."
+    },
+    {
+      "part": "jn-checks__list",
+      "role": "The options, one Checkbox row each (jn-check). Modifier jn-checks__list--scroll: a box of its own that scrolls."
+    },
+    {
+      "part": "jn-check",
+      "role": "One option: a Checkbox row with box, label and optional hint."
+    }
+  ],
+  "attributes": "jn-checks",
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "required": true,
+      "description": "Required. The boxes' name and the first box's id, so an ErrorSummary link lands on it; the others get id-value. Option values become part of ids: keep them id-safe. The hint and the error take id-hint and id-error, so no option may have the value \"hint\" or \"error\"."
+    },
+    {
+      "name": "label",
+      "type": "text",
+      "required": true,
+      "description": "The legend: the question, e.g. \"Which days?\"."
+    },
+    {
+      "name": "options",
+      "type": "{ value, label: text, hint?: text }[]",
+      "required": true,
+      "description": "The choices. Alphabetical, unless another order helps people more, such as the days of the week."
+    },
+    {
+      "name": "value",
+      "type": "string[]",
+      "default": "[]",
+      "description": "The ticked options. React: value + onChange, Vue: v-model, Svelte: bind:value."
+    },
+    {
+      "name": "hint",
+      "type": "text",
+      "description": "Optional help under the legend."
+    },
+    {
+      "name": "error",
+      "type": "text",
+      "description": "Error text. Says what to do, e.g. \"Select at least one day\"."
+    },
+    {
+      "name": "scroll",
+      "type": "boolean",
+      "default": "false",
+      "description": "A long list scrolls in its own box, less than half the window high, so what follows it stays in reach."
+    }
+  ],
+  "events": [
+    {
+      "name": "change",
+      "type": "string[]",
+      "description": "With all ticked values, in the order of the options. React: onChange, Vue: update:modelValue, Svelte: onchange. A value that is ticked but not among the options now, say while a search narrows them, stays in the list, at its end."
+    }
+  ],
+  "states": [
+    "unchecked",
+    "checked",
+    "invalid"
+  ],
+  "interaction": {
+    "default": "fieldset with native checkboxes in the accent color",
+    "hover": "n/a: the native box shows the browser's own hover",
+    "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
+    "active": "n/a: the native box shows the browser's own press",
+    "disabled": "the whole group faded, no pointer cursor",
+    "loading": "n/a: the values are sent with the form",
+    "error": "aria-invalid on the boxes with the error text under the legend",
+    "success": "n/a: the ticked boxes are the result"
+  },
+  "a11y": [
+    "A fieldset and legend: screen readers read the question with the first box they reach in it.",
+    "Each box is its own Tab stop and Space toggles it, as people know it from every form; the scrolling list follows the focus.",
+    "Hint and error describe the group, and the error describes each box too, because many screen readers skip a group's description on Tab."
+  ],
+  "rules": [
+    {
+      "text": "Group the boxes in a fieldset whose legend asks the question.",
+      "sources": [
+        "wcag-info-relationships",
+        "govuk-checkboxes"
+      ]
+    },
+    {
+      "text": "Say that several answers are possible when it is not obvious from the question, for example \"Select all that apply\".",
+      "sources": [
+        "govuk-checkboxes"
+      ]
+    },
+    {
+      "text": "Tick nothing in advance in a question: people miss that they were asked, or send an answer that is not theirs. A list of saved settings shows what is saved.",
+      "sources": [
+        "govuk-checkboxes"
+      ]
+    },
+    {
+      "text": "The box sits before its label, one option per line.",
+      "sources": [
+        "govuk-checkboxes"
+      ]
+    },
+    {
+      "text": "The error says what to select, in words next to the question.",
+      "sources": [
+        "wcag-error-id",
+        "govuk-checkboxes"
+      ]
+    },
+    {
+      "text": "A list too long for the screen scrolls in its own box, with half a window left for the rest of the form.",
+      "sources": []
+    }
+  ],
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "radio-group",
+      "note": "Several answers versus exactly one."
+    },
+    {
+      "type": "alternative-to",
+      "target": "filter-chips",
+      "note": "CheckboxGroup in a form that is sent later, FilterChips to narrow a list at once."
+    },
+    {
+      "type": "contains",
+      "target": "checkbox",
+      "note": "Each option is a Checkbox row."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Days of the week",
+      "shows": "A question with seven native checkboxes under one legend; Monday and Thursday are ticked, and the hint says that several can be.",
+      "props": {
+        "id": "days",
+        "label": "Which days?",
+        "hint": "Select all that apply.",
+        "value": [
+          "mon",
+          "thu"
+        ],
+        "options": [
+          {
+            "value": "mon",
+            "label": "Monday"
+          },
+          {
+            "value": "tue",
+            "label": "Tuesday"
+          },
+          {
+            "value": "wed",
+            "label": "Wednesday"
+          },
+          {
+            "value": "thu",
+            "label": "Thursday"
+          },
+          {
+            "value": "fri",
+            "label": "Friday"
+          },
+          {
+            "value": "sat",
+            "label": "Saturday"
+          },
+          {
+            "value": "sun",
+            "label": "Sunday"
+          }
+        ]
+      },
+      "html": "<fieldset class=\"jn-checks\" aria-describedby=\"days-hint\"><legend class=\"jn-checks__legend\">Which days?</legend><p class=\"jn-checks__hint\" id=\"days-hint\">Select all that apply.</p><div class=\"jn-checks__list\"><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"days\" name=\"days\" checked=\"\" value=\"mon\"/><label class=\"jn-check__label\" for=\"days\">Monday</label></div><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"days-tue\" name=\"days\" value=\"tue\"/><label class=\"jn-check__label\" for=\"days-tue\">Tuesday</label></div><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"days-wed\" name=\"days\" value=\"wed\"/><label class=\"jn-check__label\" for=\"days-wed\">Wednesday</label></div><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"days-thu\" name=\"days\" checked=\"\" value=\"thu\"/><label class=\"jn-check__label\" for=\"days-thu\">Thursday</label></div><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"days-fri\" name=\"days\" value=\"fri\"/><label class=\"jn-check__label\" for=\"days-fri\">Friday</label></div><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"days-sat\" name=\"days\" value=\"sat\"/><label class=\"jn-check__label\" for=\"days-sat\">Saturday</label></div><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"days-sun\" name=\"days\" value=\"sun\"/><label class=\"jn-check__label\" for=\"days-sun\">Sunday</label></div></div></fieldset>"
+    },
+    {
+      "name": "A long list that scrolls",
+      "shows": "Fourteen recipes in a box of their own that scrolls, so the button after the list stays in reach.",
+      "props": {
+        "id": "recipes",
+        "label": "Recipes for the shopping list",
+        "scroll": true,
+        "value": [
+          "lentil"
+        ],
+        "options": [
+          {
+            "value": "apple",
+            "label": "Apple crumble"
+          },
+          {
+            "value": "bean",
+            "label": "Bean stew"
+          },
+          {
+            "value": "bread",
+            "label": "Bread with seeds"
+          },
+          {
+            "value": "carrot",
+            "label": "Carrot soup"
+          },
+          {
+            "value": "curry",
+            "label": "Chickpea curry"
+          },
+          {
+            "value": "dumplings",
+            "label": "Dumplings"
+          },
+          {
+            "value": "fried",
+            "label": "Fried rice"
+          },
+          {
+            "value": "lentil",
+            "label": "Lentil salad"
+          },
+          {
+            "value": "noodles",
+            "label": "Noodles with peanut sauce"
+          },
+          {
+            "value": "pancakes",
+            "label": "Pancakes"
+          },
+          {
+            "value": "pizza",
+            "label": "Pizza"
+          },
+          {
+            "value": "potato",
+            "label": "Potato gratin"
+          },
+          {
+            "value": "risotto",
+            "label": "Risotto"
+          },
+          {
+            "value": "tomato",
+            "label": "Tomato tart"
+          }
+        ]
+      },
+      "html": "<fieldset class=\"jn-checks\"><legend class=\"jn-checks__legend\">Recipes for the shopping list</legend><div class=\"jn-checks__list jn-checks__list--scroll\"><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"recipes\" name=\"recipes\" value=\"apple\"/><label class=\"jn-check__label\" for=\"recipes\">Apple crumble</label></div><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"recipes-bean\" name=\"recipes\" value=\"bean\"/><label class=\"jn-check__label\" for=\"recipes-bean\">Bean stew</label></div><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"recipes-bread\" name=\"recipes\" value=\"bread\"/><label class=\"jn-check__label\" for=\"recipes-bread\">Bread with seeds</label></div><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"recipes-carrot\" name=\"recipes\" value=\"carrot\"/><label class=\"jn-check__label\" for=\"recipes-carrot\">Carrot soup</label></div><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"recipes-curry\" name=\"recipes\" value=\"curry\"/><label class=\"jn-check__label\" for=\"recipes-curry\">Chickpea curry</label></div><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"recipes-dumplings\" name=\"recipes\" value=\"dumplings\"/><label class=\"jn-check__label\" for=\"recipes-dumplings\">Dumplings</label></div><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"recipes-fried\" name=\"recipes\" value=\"fried\"/><label class=\"jn-check__label\" for=\"recipes-fried\">Fried rice</label></div><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"recipes-lentil\" name=\"recipes\" checked=\"\" value=\"lentil\"/><label class=\"jn-check__label\" for=\"recipes-lentil\">Lentil salad</label></div><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"recipes-noodles\" name=\"recipes\" value=\"noodles\"/><label class=\"jn-check__label\" for=\"recipes-noodles\">Noodles with peanut sauce</label></div><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"recipes-pancakes\" name=\"recipes\" value=\"pancakes\"/><label class=\"jn-check__label\" for=\"recipes-pancakes\">Pancakes</label></div><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"recipes-pizza\" name=\"recipes\" value=\"pizza\"/><label class=\"jn-check__label\" for=\"recipes-pizza\">Pizza</label></div><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"recipes-potato\" name=\"recipes\" value=\"potato\"/><label class=\"jn-check__label\" for=\"recipes-potato\">Potato gratin</label></div><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"recipes-risotto\" name=\"recipes\" value=\"risotto\"/><label class=\"jn-check__label\" for=\"recipes-risotto\">Risotto</label></div><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"recipes-tomato\" name=\"recipes\" value=\"tomato\"/><label class=\"jn-check__label\" for=\"recipes-tomato\">Tomato tart</label></div></div></fieldset>"
+    },
+    {
+      "name": "With hints and an error",
+      "shows": "Two options with a hint each and an error under the legend that says what to select; every box is marked invalid.",
+      "props": {
+        "id": "notify",
+        "label": "How should we remind you?",
+        "error": "Select at least one way to remind you.",
+        "options": [
+          {
+            "value": "email",
+            "label": "E-mail",
+            "hint": "The evening before"
+          },
+          {
+            "value": "push",
+            "label": "Notification",
+            "hint": "One hour before, on this device"
+          }
+        ]
+      },
+      "html": "<fieldset class=\"jn-checks\" aria-describedby=\"notify-error\"><legend class=\"jn-checks__legend\">How should we remind you?</legend><p class=\"jn-checks__error\" id=\"notify-error\">Select at least one way to remind you.</p><div class=\"jn-checks__list\"><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"notify\" aria-describedby=\"notify-about notify-error\" aria-invalid=\"true\" name=\"notify\" value=\"email\"/><label class=\"jn-check__label\" for=\"notify\">E-mail</label><p class=\"jn-check__hint\" id=\"notify-about\">The evening before</p></div><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"notify-push\" aria-describedby=\"notify-push-about notify-error\" aria-invalid=\"true\" name=\"notify\" value=\"push\"/><label class=\"jn-check__label\" for=\"notify-push\">Notification</label><p class=\"jn-check__hint\" id=\"notify-push-about\">One hour before, on this device</p></div></div></fieldset>"
+    }
+  ]
+}

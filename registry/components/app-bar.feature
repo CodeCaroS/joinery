@@ -44,3 +44,14 @@ Feature: AppBar
       {"props": {"title": "unsaid", "items": [{"href": "/", "label": "Queue", "current": true, "iconStart": "home"}, {"href": "/library", "label": "Library", "iconStart": "search"}, {"href": "/settings", "label": "Settings", "iconStart": "settings"}]}}
       """
     Then the link "Queue" shows an icon before its label
+
+  Scenario: With a BottomBar the phone has no second navigation at the top
+    Given the AppBar with:
+      """
+      { "props": { "title": "unsaid", "withBottomBar": true, "items": [ { "href": "/", "label": "Videos" } ] } }
+      """
+    And the window is 800 px wide
+    Then there is a link named "Videos"
+    Given the window is 320 px wide
+    Then there is no link named "Videos"
+    And there is a link named "unsaid"

@@ -81,6 +81,8 @@ Source files: [react](../../packages/react/src/NumberField.jsx), [vue](../../pac
 | decreaseLabel | `string` | `"Decrease {label}"` | Name of the − button; {label} is replaced by the label. |
 | increaseLabel | `string` | `"Increase {label}"` | Name of the + button; {label} is replaced by the label. |
 
+React also takes elements for hint, error.
+
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-number__input`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events

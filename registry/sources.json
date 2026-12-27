@@ -1403,5 +1403,25 @@
     "kind": "article",
     "title": "Kivetz, Urminsky and Zheng, 2006: The Goal-Gradient Hypothesis Resurrected (field experiment with 108 customers and two loyalty cards)",
     "url": "https://business.columbia.edu/sites/default/files-efs/pubfiles/1200/goalgradient.pdf"
+  },
+  "govuk-checkboxes": {
+    "kind": "docs",
+    "title": "GOV.UK Design System: Checkboxes (legend, \"Select all that apply\", nothing pre-selected, box before the label)",
+    "url": "https://design-system.service.gov.uk/components/checkboxes/"
+  },
+  "govuk-summary-list": {
+    "kind": "docs",
+    "title": "GOV.UK Design System: Summary list (key facts, answers before sending, hidden text for row actions)",
+    "url": "https://design-system.service.gov.uk/components/summary-list/"
+  },
+  "govuk-check-answers": {
+    "kind": "docs",
+    "title": "GOV.UK Design System: Check answers (summary before sending, a Change link per answer, answers kept)",
+    "url": "https://design-system.service.gov.uk/patterns/check-answers/"
+  },
+  "chrome-responsive-table": {
+    "kind": "docs",
+    "title": "Chrome for Developers: Responsive tables (sticky column and row headers with an opaque background, a focusable region, cards when narrow)",
+    "url": "https://developer.chrome.com/docs/modern-web-guidance/guides/ui-atoms/responsive-table"
   }
 }

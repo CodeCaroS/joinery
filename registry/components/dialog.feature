@@ -49,3 +49,11 @@ Feature: Dialog
       { "props": { "id": "confirm", "title": "Remove 3 items?", "open": true }, "text": "They are removed from the queue." }
       """
     Then the dialog is open
+
+  Scenario: A wide dialog still fits a phone
+    Given the window is 320 px wide
+    And the Dialog with:
+      """
+      { "props": { "id": "edit", "title": "Edit habit", "size": "wide", "open": true }, "text": "Name and days" }
+      """
+    Then the dialog "Edit habit" fits in the window

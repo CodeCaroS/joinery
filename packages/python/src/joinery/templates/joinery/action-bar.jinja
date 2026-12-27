@@ -1,0 +1,6 @@
+{#- Action bar: the buttons of a long form or page, kept at the bottom of the window (or of the Dialog it is
+    in) while the content above scrolls. The caller gives the buttons, the main action first. Put it last
+    inside the form, so its submit button sends the form. -#}
+{%- macro ActionBar(class_=none) -%}
+<div{{ jn_attrs(kwargs, {"class": jn_cx("jn-actionbar", class_)}) }}>{{ caller() if caller else "" }}</div>
+{%- endmacro %}

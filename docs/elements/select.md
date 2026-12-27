@@ -67,6 +67,8 @@ Source files: [react](../../packages/react/src/Select.jsx), [vue](../../packages
 | error | `string` |  | Error below the control. |
 | width | `"xs" \| "s" \| "m" \| "full"` | `"full"` | Width that hints at the expected input: xs about 5 characters (CVC, postcode), s about 10 (date, phone), m about 20 (city, name). Set in ch, never wider than the field. |
 
+React also takes elements for label, hint, error.
+
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-select`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events

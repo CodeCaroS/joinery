@@ -54,6 +54,8 @@ Source files: [react](../../packages/react/src/BottomSheet.jsx), [vue](../../pac
 | closeLabel | `string` | `"Close"` | Accessible name of the close button. |
 | children / default slot | `content` |  | Short content or a few actions. |
 
+React also takes elements for title.
+
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-dialog`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
@@ -177,7 +179,7 @@ Feature: BottomSheet
 - pairs with [Calendar](calendar.md): Opens the Calendar on phones.
 - is an alternative to [Drawer](drawer.md): BottomSheet is for short tasks and actions; Drawer for navigation.
 - uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-edge`, `--jn-color-raised`, `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`, `--jn-color-line`
+- uses foundation [Color](color.md) via `--jn-color-raised`, `--jn-color-edge`, `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`, `--jn-color-line`
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-enter`, `--jn-motion-slow`
 - uses foundation [Radius](radius.md) via `--jn-radius-l`, `--jn-radius-m`, `--jn-radius-round`
 - uses foundation [Sizing](sizing.md) via `--jn-size-blur`, `--jn-size-target`
@@ -206,10 +208,10 @@ Feature: BottomSheet
 | `--jn-space-2` | `8px` |
 | `--jn-space-1` | `4px` |
 | `--jn-space-3` | `16px` |
+| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2b2d30, contrast #ffffff / #1f1f1f, csv #ffffff / #1b2439, lunnoki #ffffff / #00234a, pencil #ffffff / #2d2f34 |
 | `--jn-space-4` | `24px` |
 | `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, lunnoki #001d3d1f / #f0ebd81f, pencil #24262b1f / #ecedf01f |
 | `--jn-radius-l` | `8px` |
-| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2b2d30, contrast #ffffff / #1f1f1f, csv #ffffff / #1b2439, lunnoki #ffffff / #00234a, pencil #ffffff / #2d2f34 |
 | `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, lunnoki #001d3d / #f0ebd8, pencil #24262b / #ecedf0 |
 | `--jn-shadow-raised` | `0 16px 48px 0 #0000002e` |
 | `--jn-motion-fast` | `120ms` |
@@ -227,6 +229,10 @@ Feature: BottomSheet
 | `--jn-space-6` | `48px` |
 | `--jn-radius-round` | `999px` |
 | `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2c3650, lunnoki #dbe1e8 / #1c3557, pencil #e1e2e5 / #33363c |
+
+Component variables (set by the component, not tokens):
+
+- `--jn-dialog-pad-end`: Set to its padding at the bottom, the home indicator included, which an ActionBar in it bridges.
 
 ## Sources
 

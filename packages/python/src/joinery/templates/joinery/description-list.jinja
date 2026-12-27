@@ -1,0 +1,13 @@
+{#- Description list: facts as name and value in a real <dl>. items: [{label, value, href?, action?}]; href and
+    action together add a link at the end of the row, such as "Change", which screen readers hear with the
+    label. layout "rows" puts the value beside its label, "line" puts short facts side by side, each under its
+    label. display, a macro that gets the item, draws a value that is more than text. -#}
+{%- macro DescriptionList(items, layout="rows", display=none, class_=none) -%}
+<dl{{ jn_attrs(kwargs, {"class": jn_cx("jn-facts", "jn-facts--" ~ layout if layout != "rows" else none, class_)}) }}>
+{%- for item in items -%}
+<div class="jn-facts__item"><dt class="jn-facts__label">{{ item.label }}</dt><dd class="jn-facts__value">{% if display %}{{ display(item) }}{% else %}{{ item.value }}{% endif %}</dd>
+{%- if item.href and item.action %}<dd class="jn-facts__action"><a{{ jn_attrs({"href": jn_safe_href(item.href)}) }}>{{ item.action }}<span class="jn-sr"> {{ item.label }}</span></a></dd>{% endif -%}
+</div>
+{%- endfor -%}
+</dl>
+{%- endmacro %}

@@ -59,9 +59,11 @@ Source files: [react](../../packages/react/src/ErrorSummary.jsx), [vue](../../pa
 | Name | Type | Default | Description |
 |---|---|---|---|
 | id | `string` | required | Required. Names the summary by its heading and is stable across server and client. |
-| errors | `{ field, text }[]` | `[]` | field is the id of the input to focus (required): for a date of three fields the first wrong one, for radios and checkboxes the first option. text is the field's own message, word for word. Empty renders nothing. The errors of the last submit, never live ones: the summary takes the focus when it appears. |
+| errors | `{ field, text: string }[]` | `[]` | field is the id of the input to focus (required): for a date of three fields the first wrong one, for radios and checkboxes the first option. text is the field's own message, word for word. Empty renders nothing. The errors of the last submit, never live ones: the summary takes the focus when it appears. |
 | title | `string` | `"There is a problem"` | The heading. |
 | attempt | `number` | `0` | Count of failed submits. When it changes while the summary is shown, focus moves to it again. |
+
+React also takes elements for the texts in errors, title.
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-error-summary`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 

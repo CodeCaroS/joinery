@@ -52,8 +52,11 @@ Source files: [react](../../packages/react/src/Dialog.jsx), [vue](../../packages
 | title | `string` | required | Dialog title. |
 | open | `boolean` | `false` | Opens with showModal(), closes with close(). |
 | closeLabel | `string` | `"Close"` | Accessible name of the close button (✕). null leaves the button out: only for dialogs whose own actions include a way out, such as ConfirmDialog's Cancel. |
+| size | `"default" \| "wide"` | `"default"` | wide: 48rem instead of 32rem, for an editor or two columns. A question or a few fields read better at the default width. |
 | actions | `content` |  | React: actions prop, Vue: #actions slot, Svelte: actions snippet, Jinja: HTML. The decisions the dialog asks for, primary last; the close button is always there besides. |
 | children / default slot | `content` |  | What the dialog says or asks. |
+
+React also takes elements for title.
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-dialog`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
@@ -158,6 +161,14 @@ Feature: Dialog
       { "props": { "id": "confirm", "title": "Remove 3 items?", "open": true }, "text": "They are removed from the queue." }
       """
     Then the dialog is open
+
+  Scenario: A wide dialog still fits a phone
+    Given the window is 320 px wide
+    And the Dialog with:
+      """
+      { "props": { "id": "edit", "title": "Edit habit", "size": "wide", "open": true }, "text": "Name and days" }
+      """
+    Then the dialog "Edit habit" fits in the window
 ```
 
 ## Relations
@@ -165,6 +176,7 @@ Feature: Dialog
 - is constrained by [Anti-patterns](anti-patterns.md): Keeps its border: it is a layer above the page.
 - is constrained by [Elevation and surfaces](elevation.md): Raised surface, alpha edge.
 - is constrained by [Keyboard and access](keyboard.md): Focus moves into the dialog on open and back to the opener on close; Escape closes.
+- pairs with [ActionBar](action-bar.md): In a long Dialog it stays at the dialog's lower edge.
 - is extended by [BottomSheet](bottom-sheet.md): Same native modal; slides up from the bottom instead of scaling in, adds a drag bar and a close button.
 - is extended by [CommandMenu](command-menu.md): Same native modal and backdrop; replaces title and footer with the search field, the list and a key hint.
 - is extended by [ConfirmDialog](confirm-dialog.md): Same element and classes; adds the two outcome buttons and the confirm and cancel events.
@@ -176,7 +188,7 @@ Feature: Dialog
 - pairs with [Date input](date-input.md): A custom calendar lives in a modal Dialog.
 - is constrained by [One primary action](one-primary-action.md): A dialog is its own screen: one primary in its footer.
 - uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-edge`, `--jn-color-raised`, `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`
+- uses foundation [Color](color.md) via `--jn-color-raised`, `--jn-color-edge`, `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-enter`
 - uses foundation [Radius](radius.md) via `--jn-radius-l`, `--jn-radius-m`
 - uses foundation [Sizing](sizing.md) via `--jn-size-blur`, `--jn-size-target`
@@ -187,7 +199,7 @@ Feature: Dialog
 
 | Part | Role |
 |---|---|
-| `.jn-dialog` | <dialog>, opened with showModal() so focus is trapped and Escape closes it. |
+| `.jn-dialog` | <dialog>, opened with showModal() so focus is trapped and Escape closes it. Modifier jn-dialog--wide. |
 | `.jn-dialog__bar` | The title and the close button in one row. |
 | `.jn-dialog__title` | <h2>, referenced by aria-labelledby. |
 | `.jn-dialog__close` | A visible close button (✕) named by closeLabel; always there, as touch screens have no Escape key. |
@@ -204,10 +216,10 @@ Feature: Dialog
 | `--jn-space-2` | `8px` |
 | `--jn-space-1` | `4px` |
 | `--jn-space-3` | `16px` |
+| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2b2d30, contrast #ffffff / #1f1f1f, csv #ffffff / #1b2439, lunnoki #ffffff / #00234a, pencil #ffffff / #2d2f34 |
 | `--jn-space-4` | `24px` |
 | `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, lunnoki #001d3d1f / #f0ebd81f, pencil #24262b1f / #ecedf01f |
 | `--jn-radius-l` | `8px` |
-| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2b2d30, contrast #ffffff / #1f1f1f, csv #ffffff / #1b2439, lunnoki #ffffff / #00234a, pencil #ffffff / #2d2f34 |
 | `--jn-color-ink` | plain #111111 / #ededed, blue #1d3557 / #f1faee, contrast #000000 / #ffffff, csv #14213d / #e5e5e5, lunnoki #001d3d / #f0ebd8, pencil #24262b / #ecedf0 |
 | `--jn-shadow-raised` | `0 16px 48px 0 #0000002e` |
 | `--jn-motion-fast` | `120ms` |
@@ -221,6 +233,12 @@ Feature: Dialog
 | `--jn-radius-m` | `6px` |
 | `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #131b2e, lunnoki #f1f4f7 / #00132a, pencil #f5f5f6 / #1c1d21 |
 | `--jn-space-5` | `32px` |
+
+Component variables (set by the component, not tokens):
+
+- `--jn-surface`: Set to the raised surface, for opaque parts inside: an ActionBar, the sticky cells of a Table.
+- `--jn-dialog-pad`: Set to the padding at its sides, which an ActionBar bridges to reach the edges.
+- `--jn-dialog-pad-end`: Set to the padding at the bottom, for the same reason.
 
 ## Sources
 

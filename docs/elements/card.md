@@ -94,6 +94,8 @@ Source files: [react](../../packages/react/src/Card.jsx), [vue](../../packages/v
 | actions | `content` |  | React: actions prop, Vue: #actions slot, Svelte: actions snippet. |
 | children / default slot | `content` |  | Optional body, e.g. found text. |
 
+React also takes elements for title, meta, emptyText.
+
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-card`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## State

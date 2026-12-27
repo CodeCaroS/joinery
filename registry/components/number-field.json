@@ -68,12 +68,12 @@
     },
     {
       "name": "hint",
-      "type": "string",
+      "type": "text",
       "description": "Optional help below the field."
     },
     {
       "name": "error",
-      "type": "string",
+      "type": "text",
       "description": "Optional error. Says what to do, not only what is wrong."
     },
     {

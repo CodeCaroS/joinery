@@ -33,19 +33,19 @@
   "props": [
     {
       "name": "label",
-      "type": "string",
+      "type": "text",
       "required": true,
       "description": "What is counted."
     },
     {
       "name": "value",
-      "type": "string | number",
+      "type": "text | number",
       "required": true,
       "description": "Formatted number."
     },
     {
       "name": "compare",
-      "type": "string",
+      "type": "text",
       "required": true,
       "description": "Required: the comparison."
     },

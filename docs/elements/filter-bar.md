@@ -53,6 +53,8 @@ Source files: [react](../../packages/react/src/FilterBar.jsx), [vue](../../packa
 | sticky | `boolean` | `false` | Stays at the top while the list scrolls. |
 | children / default slot | `content` |  | The controls. |
 
+React also takes elements for result.
+
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-filterbar`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## State
@@ -122,6 +124,7 @@ Feature: FilterBar
 | `.jn-filterbar` | <section> named by label; --sticky keeps it at the top and sets --jn-filterbar-height on the page. |
 | `.jn-filterbar__controls` | The controls: TextField (type=search, visible label), Select, FilterChips, ActiveFilters. |
 | `.jn-filterbar__result` | role=status: "24 of 130 videos", announced when it changes. |
+| `.jn-field` | A field among the controls; one with a search input takes the room the others leave. |
 
 ## Tokens
 

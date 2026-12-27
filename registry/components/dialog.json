@@ -15,7 +15,7 @@
   "anatomy": [
     {
       "part": "jn-dialog",
-      "role": "<dialog>, opened with showModal() so focus is trapped and Escape closes it."
+      "role": "<dialog>, opened with showModal() so focus is trapped and Escape closes it. Modifier jn-dialog--wide."
     },
     {
       "part": "jn-dialog__bar",
@@ -48,7 +48,7 @@
     },
     {
       "name": "title",
-      "type": "string",
+      "type": "text",
       "required": true,
       "description": "Dialog title."
     },
@@ -63,6 +63,12 @@
       "type": "string",
       "default": "\"Close\"",
       "description": "Accessible name of the close button (✕). null leaves the button out: only for dialogs whose own actions include a way out, such as ConfirmDialog's Cancel."
+    },
+    {
+      "name": "size",
+      "type": "\"default\" | \"wide\"",
+      "default": "\"default\"",
+      "description": "wide: 48rem instead of 32rem, for an editor or two columns. A question or a few fields read better at the default width."
     },
     {
       "name": "actions",
@@ -146,6 +152,20 @@
       },
       "text": "They are removed from the queue.",
       "html": "<dialog id=\"confirm\" class=\"jn-dialog\" aria-labelledby=\"confirm-title\"><div class=\"jn-dialog__bar\"><h2 class=\"jn-dialog__title\" id=\"confirm-title\">Remove 3 items?</h2><button type=\"button\" class=\"jn-dialog__close\" aria-label=\"Close\"><span class=\"jn-glyph jn-glyph--close\" aria-hidden=\"true\"></span></button></div><div class=\"jn-dialog__body\">They are removed from the queue.</div></dialog>"
+    }
+  ],
+  "cssVars": [
+    {
+      "name": "surface",
+      "description": "Set to the raised surface, for opaque parts inside: an ActionBar, the sticky cells of a Table."
+    },
+    {
+      "name": "dialog-pad",
+      "description": "Set to the padding at its sides, which an ActionBar bridges to reach the edges."
+    },
+    {
+      "name": "dialog-pad-end",
+      "description": "Set to the padding at the bottom, for the same reason."
     }
   ]
 }
