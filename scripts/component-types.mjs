@@ -79,7 +79,7 @@ function nativeTag(el) {
 const REACT = {
   content: "ReactNode", text: "ReactNode", icon: "ReactNode",
   fn: (arg, entry) => `(${arg}: ${entry}) => ReactNode`,
-  native: tag => `ComponentPropsWithoutRef<"${tag}">`,
+  native: tag => `ComponentPropsWithRef<"${tag}">`,
 };
 const VUE = {
   content: "string", text: "string", icon: "VueIcon",
@@ -236,10 +236,10 @@ export function setIcons(icons: Record<string, IconSource>): void;
 `;
 const HEADS = {
   react: `// Generated from joinery's registry by scripts/component-types.mjs.
-import type { ComponentPropsWithoutRef, ComponentType, ReactElement, ReactNode } from "react";
+import type { ComponentPropsWithRef, ComponentType, ReactElement, ReactNode } from "react";
 ${ICONS}
 /** What a link component gets from setLink(): href, and what else belongs on the <a>. */
-export type AppLinkProps = Omit<ComponentPropsWithoutRef<"a">, "href"> & { href: string };
+export type AppLinkProps = Omit<ComponentPropsWithRef<"a">, "href"> & { href: string };
 /** The component that draws every link to a page of the app, such as next/link. null goes back to <a>. */
 export function setLink(component: ComponentType<AppLinkProps> | null): void;
 `,

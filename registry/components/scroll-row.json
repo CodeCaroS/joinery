@@ -3,6 +3,7 @@
   "kind": "component",
   "group": "Content and data",
   "name": "ScrollRow",
+  "aliases": ["carousel", "slider"],
   "status": "preview",
   "state": "own",
   "summary": "A titled row of cards that scrolls sideways and snaps, with two buttons and a count when not all of them fit.",

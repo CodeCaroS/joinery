@@ -3,6 +3,7 @@
   "kind": "component",
   "group": "Navigation",
   "name": "NavRail",
+  "aliases": ["sidebar"],
   "status": "stable",
   "state": "none",
   "summary": "A narrow vertical column of three to seven top-level destinations, each with a visible label.",

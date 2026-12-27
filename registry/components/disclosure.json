@@ -3,6 +3,7 @@
   "kind": "component",
   "group": "Content and data",
   "name": "Disclosure",
+  "aliases": ["collapse", "collapsible", "expander"],
   "status": "stable",
   "state": "both",
   "summary": "Native details and summary: a heading that opens the content below it.",

@@ -217,6 +217,14 @@
           "reason": "the mask follows the scroll position; nothing moves on its own"
         }
       ]
+    },
+    {
+      "id": "raw-duration",
+      "number": 5,
+      "text": "A duration or delay written out in a transition or an animation",
+      "status": "never",
+      "reason": "Durations come from the motion tokens, so they stay few and one change reaches all.",
+      "decl": "^(transition|animation)(-duration|-delay)?:.*(?<![\\w.-])(?!0*\\.?0*m?s\\b)\\d*\\.?\\d+m?s\\b"
     }
   ]
 }

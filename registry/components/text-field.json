@@ -192,7 +192,7 @@
       ]
     },
     {
-      "text": "A number that is not an amount (postcode, card or customer number) is type=text with inputmode=numeric, not type=number: no spinner, no lost leading zeros, no change by the scroll wheel.",
+      "text": "A number that is not an amount (postcode, card or customer number) is type=text with inputmode=numeric, not type=number: no spinner and no change by the scroll wheel, and leading zeros stay.",
       "sources": [
         "govuk-text-input"
       ]

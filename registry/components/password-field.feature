@@ -42,3 +42,18 @@ Feature: PasswordField
     And the form around it is sent
     Then the field "Password" hides what is typed
     And there is a button named "Show password"
+
+  Scenario: The button works with the keyboard and the password stays
+    Given the PasswordField with:
+      """
+      { "props": { "id": "password", "label": "Password" } }
+      """
+    When I type "sesame" into the field "Password"
+    And I press Tab
+    Then the button "Show password" is focused
+    When I press Enter
+    Then the field "Password" shows what is typed
+    And the field "Password" holds "sesame"
+    When I press Space
+    Then the field "Password" hides what is typed
+    And the field "Password" holds "sesame"

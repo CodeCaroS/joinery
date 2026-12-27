@@ -16,7 +16,7 @@
     ctl = createCombobox(el, { onChange: v => { value = v; onchange?.(v); } });
     return () => ctl.destroy();
   });
-  $effect(() => { suggestions; value; loading; ctl?.refresh(); });
+  $effect(() => { suggestions; value; loading; ctl?.refresh(value); });
 </script>
 
 <div bind:this={el} class={["jn-field", "jn-combobox", "jn-autocomplete", className]} data-free="" data-value={value ?? ""}
@@ -25,7 +25,7 @@
   <div class="jn-combobox__box">
   <input {...rest} {id} class="jn-field__control jn-combobox__input" type="text" role="combobox" aria-expanded="false"
     aria-controls="{id}-list" aria-autocomplete="list" autocomplete="off" {placeholder}
-    value={value ?? ""} aria-describedby={described} aria-invalid={error ? "true" : undefined}>
+    defaultValue={value ?? ""} aria-describedby={described} aria-invalid={error ? "true" : undefined}>
   <div class="jn-combobox__popup" hidden>
     <ul id="{id}-list" class="jn-combobox__list" role="listbox" aria-labelledby="{id}-label" aria-busy={loading ? "true" : undefined}>
       {#each suggestions as s, i (i)}<li id="{id}-opt-{i}" class="jn-combobox__option" role="option" data-value={s} aria-selected="false">{s}</li>{/each}

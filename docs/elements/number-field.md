@@ -126,7 +126,8 @@ No person has checked this component with a screen reader yet. The automated che
 
 ## Rules
 
-- Use a number field for amounts that are counted or measured. Numbers that are codes keep a text input with inputmode=numeric: type=number drops leading zeros and rounds long numbers. ([govuk-text-input](#source-govuk-text-input))
+- Use a number field for amounts that are counted or measured. Numbers that are codes keep a text input with inputmode=numeric, because type=number drops leading zeros and rounds long numbers. (*no source: own assessment*)
+- The scroll wheel never changes the number. GOV.UK advises against type=number for this reason, unless research shows a need for it: people scroll the page and change the number without noticing. ([govuk-text-input](#source-govuk-text-input))
 - Arrow keys step the focused input; the − and + buttons are for pointer and touch and can stay out of the tab order. ([apg-spinbutton](#source-apg-spinbutton))
 - The − and + buttons are at least 44 by 44 CSS px, larger than the browser's own spinners. ([wcag-target-aaa](#source-wcag-target-aaa))
 - A button that cannot act at min or max is marked with aria-disabled rather than disabled, so it keeps focus and stays announced. ([mdn-aria-disabled](#source-mdn-aria-disabled))
@@ -217,6 +218,18 @@ Feature: NumberField
     When I type "7" into the spinbutton "Guests"
     Then "change" is reported 2 times
     And "change" is reported with 7
+
+  Scenario: The scroll wheel leaves the number alone
+    Given the NumberField with:
+      """
+      { "props": { "id": "guests", "label": "Guests", "value": 2, "min": 1, "max": 12 } }
+      """
+    When I focus the spinbutton "Guests"
+    And I turn the wheel over the spinbutton "Guests"
+    Then "change" is not reported
+    And the field "Guests" holds "2"
+    When I press ArrowUp
+    Then "change" is reported with 3
 ```
 
 ## Relations

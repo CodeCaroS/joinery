@@ -2,6 +2,7 @@
   "id": "navigation-rail",
   "kind": "pattern",
   "name": "Navigation rail",
+  "aliases": ["sidebar"],
   "summary": "Top-level navigation as a narrow column at the edge with three to seven destinations: the large-screen counterpart of the bottom bar on phones.",
   "rules": [
     {

@@ -16,6 +16,7 @@ Movement is short transitions on transform and opacity, one easing, and a reduce
 | 2 | Appearing from scale 0 | never | Appearing surfaces start at --jn-motion-enter. | yes, in CSS |
 | 3 | Keyframe animations | limited | Keyframes cannot turn around when interrupted, so state changes use transitions; keyframes are for loops and view transitions. Allowed in: `components/button.css` (loading line, a loop); `components/progress-line.css` (indeterminate line, a loop); `components/skeleton.css` (loading pulse, a loop of three rounds); `components/status-tag.css` (running dot, four pulses); `motion.css` (directional slides for view transitions); `components/text-field.css` (shake on error, plays once); `surfaces.css` (masked edges, driven by scrolling, not by time); `components/activity-indicator.css` (running dots, a loop). | yes, in CSS |
 | 4 | Motion without a reduced-motion branch | never | A file that animates or transitions anything also has a prefers-reduced-motion rule. Allowed in: `surfaces.css` (the mask follows the scroll position; nothing moves on its own). | yes, in CSS |
+| 5 | A duration or delay written out in a transition or an animation | never | Durations come from the motion tokens, so they stay few and one change reaches all. |  |
 
 ## Rules
 

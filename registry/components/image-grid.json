@@ -3,6 +3,7 @@
   "kind": "component",
   "group": "Content and data",
   "name": "ImageGrid",
+  "aliases": ["gallery"],
   "status": "stable",
   "state": "none",
   "summary": "Pictures in even rows, all cropped to one ratio, with an optional caption under each; as many columns as fit.",

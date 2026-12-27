@@ -3,6 +3,7 @@
   "kind": "component",
   "group": "Overlays",
   "name": "ConfirmDialog",
+  "aliases": ["modal"],
   "status": "stable",
   "state": "controlled",
   "summary": "A Dialog that asks before a rare, serious action: it names the consequence, and both buttons name an outcome.",

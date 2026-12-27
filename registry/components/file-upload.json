@@ -3,6 +3,7 @@
   "kind": "component",
   "group": "Forms",
   "name": "FileUpload",
+  "aliases": ["dropzone"],
   "status": "stable",
   "state": "controlled",
   "summary": "A drop zone that is also the file button, and one row per file with its own state, progress and error.",

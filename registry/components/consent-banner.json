@@ -3,6 +3,7 @@
   "kind": "component",
   "group": "Feedback",
   "name": "ConsentBanner",
+  "aliases": ["cookie banner"],
   "status": "stable",
   "state": "own",
   "summary": "Asks before anything that tracks or stores on the device runs. Reject all and Accept all are equal buttons side by side; Choose shows one unchecked box per purpose.",

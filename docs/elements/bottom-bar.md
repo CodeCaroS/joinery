@@ -95,7 +95,7 @@ No person has checked this component with a screen reader yet. The automated che
 ## Rules
 
 - Three to five destinations; navigation in the thumb zone instead of a hamburger menu at the top. ([smashing-one-hand](#source-smashing-one-hand), [android-layout-nav](#source-android-layout-nav))
-- Only in compact windows: from 600px the same destinations move to a NavRail. Render both and let .jn-compact-only and .jn-wide-only pick one. ([android-layout-nav](#source-android-layout-nav), [android-window-size-classes](#source-android-window-size-classes))
+- Only in compact windows: from 600px the same destinations move to a NavRail, or stay as the links in the AppBar (`withBottomBar`). With a NavRail, render both and let .jn-compact-only and .jn-wide-only pick one. ([android-layout-nav](#source-android-layout-nav), [android-window-size-classes](#source-android-window-size-classes))
 - Pads itself with env(safe-area-inset-bottom) so the home indicator never covers it. ([mdn-env](#source-mdn-env))
 - Links navigate: never a button that changes the page. (*no source: own assessment*)
 

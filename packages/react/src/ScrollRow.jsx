@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { createScrollRow } from "@codecaros/joinery-core/behaviors/scroll-row.js";
 import { Card } from "./Card.jsx";
 import { cx } from "./cx.js";
+import { useRefs } from "./refs.js";
 
 /**
  * ScrollRow: a titled row that scrolls sideways and snaps to its items. items are Card props (title level + 1);
@@ -12,10 +13,11 @@ import { cx } from "./cx.js";
 export function ScrollRow({ id, title, items, level = 2, prevLabel = "Previous", nextLabel = "Next",
   countText = "{from} to {to} of {total}", countOneText = "{from} of {total}", className, children, ...rest }) {
   const ref = useRef(null);
+  const refs = useRefs(ref, rest.ref);
   useEffect(() => createScrollRow(ref.current).destroy, []);
   const Heading = `h${level}`;
   return (
-    <div {...rest} ref={ref} className={cx("jn-scroll-row", className)}>
+    <div {...rest} ref={refs} className={cx("jn-scroll-row", className)}>
       <div className="jn-scroll-row__header">
         <Heading className="jn-scroll-row__title" id={`${id}-title`}>{title}</Heading>
         <div className="jn-scroll-row__controls" data-range={countText} data-one={countOneText} hidden>

@@ -3,6 +3,7 @@
   "kind": "component",
   "group": "Overlays",
   "name": "Drawer",
+  "aliases": ["sidebar"],
   "status": "stable",
   "state": "controlled",
   "summary": "A modal navigation drawer on <dialog>, sliding in from the inline start edge. A click beside it, Escape or its close button closes it.",

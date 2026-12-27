@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { layoutTimeline, placeTimeline } from "@codecaros/joinery-core/behaviors/timeline.js";
 import { cx } from "./cx.js";
+import { useRefs } from "./refs.js";
 
 /**
  * Timeline lanes: lanes ([{ label, tone: "plain" | "marker", events: [{ start, end, text }] }]) on one time axis of
@@ -9,10 +10,11 @@ import { cx } from "./cx.js";
  */
 export function Timeline({ label, duration, lanes = [], rangeLabel = "{start} to {end}", onSeek, className, ...rest }) {
   const ref = useRef(null);
+  const refs = useRefs(ref, rest.ref);
   const layout = layoutTimeline({ duration, lanes, rangeLabel });
   useLayoutEffect(() => placeTimeline(ref.current));
   return (
-    <section {...rest} ref={ref} className={cx("jn-timeline", className)} aria-label={label}>
+    <section {...rest} ref={refs} className={cx("jn-timeline", className)} aria-label={label}>
       {layout.lanes.map(lane => (
         <div key={lane.label} className="jn-timeline__lane">
           <p className="jn-timeline__name"><span className={cx("jn-timeline__swatch", lane.tone === "marker" && "jn-timeline__swatch--marker")} aria-hidden="true"></span>{lane.label}</p>

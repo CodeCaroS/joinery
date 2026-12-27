@@ -1438,7 +1438,7 @@
           ]
         },
         {
-          "text": "Navigation follows the window, not the device: bottom bar in compact windows, NavRail in medium and expanded ones. The same bottom bar on every size is wrong.",
+          "text": "Navigation follows the window, not the device: bottom bar in compact windows; from 600px a NavRail, or the links in the AppBar (`withBottomBar`). The same bottom bar on every size is wrong.",
           "sources": [
             "android-layout-nav"
           ]
@@ -1819,6 +1819,14 @@
               "reason": "the mask follows the scroll position; nothing moves on its own"
             }
           ]
+        },
+        {
+          "id": "raw-duration",
+          "number": 5,
+          "text": "A duration or delay written out in a transition or an animation",
+          "status": "never",
+          "reason": "Durations come from the motion tokens, so they stay few and one change reaches all.",
+          "decl": "^(transition|animation)(-duration|-delay)?:.*(?<![\\w.-])(?!0*\\.?0*m?s\\b)\\d*\\.?\\d+m?s\\b"
         }
       ],
       "file": "registry/foundations/motion.json",
@@ -2492,6 +2500,10 @@
       "kind": "component",
       "group": "Content and data",
       "name": "Accordion",
+      "aliases": [
+        "collapse",
+        "collapsible"
+      ],
       "status": "stable",
       "state": "own",
       "summary": "A stack of Disclosures with one shared line between them; several can be open at once, or only one when it has a name.",
@@ -2837,6 +2849,10 @@
       "kind": "component",
       "group": "Choosing",
       "name": "ActiveFilters",
+      "aliases": [
+        "tag",
+        "pill"
+      ],
       "status": "stable",
       "state": "controlled",
       "summary": "What narrows the list right now: one input chip per filter with its own remove button, and \"Clear filters\".",
@@ -2999,6 +3015,10 @@
       "kind": "component",
       "group": "Feedback",
       "name": "ActivityIndicator",
+      "aliases": [
+        "spinner",
+        "loading"
+      ],
       "status": "stable",
       "state": "none",
       "summary": "A small glyph for waiting, running, done or failed, each with its own shape and a name.",
@@ -3133,6 +3153,11 @@
       "kind": "component",
       "group": "Navigation",
       "name": "AppBar",
+      "aliases": [
+        "navbar",
+        "header",
+        "topbar"
+      ],
       "status": "stable",
       "state": "none",
       "summary": "The page header: a skip link, the name linking home, the main navigation with the current page marked, and room for tools such as the ThemeSwitch.",
@@ -3502,6 +3527,9 @@
       "kind": "component",
       "group": "Forms",
       "name": "Autocomplete",
+      "aliases": [
+        "typeahead"
+      ],
       "status": "preview",
       "state": "controlled",
       "model": "value",
@@ -4018,6 +4046,9 @@
       "kind": "component",
       "group": "Feedback",
       "name": "Badge",
+      "aliases": [
+        "pill"
+      ],
       "status": "stable",
       "state": "none",
       "summary": "A count or a dot inside another element, e.g. unread messages on a navigation item. The number is capped on screen; the full count is read as part of the element's name.",
@@ -4345,6 +4376,9 @@
       "kind": "component",
       "group": "Navigation",
       "name": "BottomBar",
+      "aliases": [
+        "tab bar"
+      ],
       "status": "stable",
       "state": "none",
       "summary": "Three to five top-level destinations in a bar at the bottom of compact windows, each with a visible label.",
@@ -4428,7 +4462,7 @@
           ]
         },
         {
-          "text": "Only in compact windows: from 600px the same destinations move to a NavRail. Render both and let .jn-compact-only and .jn-wide-only pick one.",
+          "text": "Only in compact windows: from 600px the same destinations move to a NavRail, or stay as the links in the AppBar (`withBottomBar`). With a NavRail, render both and let .jn-compact-only and .jn-wide-only pick one.",
           "sources": [
             "android-layout-nav",
             "android-window-size-classes"
@@ -4566,6 +4600,9 @@
       "kind": "component",
       "group": "Overlays",
       "name": "BottomSheet",
+      "aliases": [
+        "action sheet"
+      ],
       "status": "stable",
       "state": "controlled",
       "summary": "A modal Dialog anchored to the bottom edge, for short tasks on phones. Slides up, can be swiped down, always has a close button.",
@@ -5171,6 +5208,10 @@
       "kind": "component",
       "group": "Forms",
       "name": "Calendar",
+      "aliases": [
+        "date picker",
+        "datepicker"
+      ],
       "status": "preview",
       "state": "both",
       "summary": "One month of days to choose one: the chosen day filled, today ringed, days that carry something with a dot, days that can't be chosen faded and struck through.",
@@ -5279,8 +5320,7 @@
         {
           "name": "texts",
           "type": "{ previous?, next?, marked? }",
-          "default": "English",
-          "description": "The words: \"Previous month\", \"Next month\" and \"has entries\", for another language or another meaning of a mark."
+          "description": "The words, in English by default: \"Previous month\", \"Next month\" and \"has entries\", for another language or another meaning of a mark."
         }
       ],
       "events": [
@@ -6763,8 +6803,7 @@
         {
           "name": "copyLabel",
           "type": "string",
-          "default": "\"Copy \" + label",
-          "description": "The copy button's label; it names what it copies, so several blocks on one page stay apart."
+          "description": "The copy button's label, by default \"Copy \" and the label; it names what it copies, so several blocks on one page stay apart."
         },
         {
           "name": "texts",
@@ -6927,6 +6966,9 @@
       "kind": "component",
       "group": "Forms",
       "name": "Combobox",
+      "aliases": [
+        "dropdown"
+      ],
       "status": "stable",
       "state": "controlled",
       "model": "value",
@@ -6958,12 +7000,17 @@
           "role": "The chip's cross, hidden from screen readers."
         },
         {
+          "part": "jn-combobox__value",
+          "hook": true,
+          "role": "With name: the hidden input a form sends, holding the value. For several choices each chip has its own."
+        },
+        {
           "part": "jn-combobox__box",
           "role": "Holds the field and its list, so the list sits right below the field."
         },
         {
           "part": "jn-combobox__input",
-          "role": "<input role=combobox> with aria-expanded, aria-controls, aria-autocomplete=list and aria-activedescendant. Extra attributes (name, data-*, aria-*) go here; class goes on the field."
+          "role": "<input role=combobox> with aria-expanded, aria-controls, aria-autocomplete=list and aria-activedescendant. Extra attributes (required, data-*, aria-*) go here; class goes on the field."
         },
         {
           "part": "jn-combobox__popup",
@@ -7042,6 +7089,11 @@
           "name": "placeholder",
           "type": "string",
           "description": "An example, never instead of the label."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "description": "The name in a form. The form sends the value, not the label: once for one choice, once per chosen value for several."
         },
         {
           "name": "texts",
@@ -7255,6 +7307,9 @@
       "kind": "component",
       "group": "Actions",
       "name": "CommandMenu",
+      "aliases": [
+        "command palette"
+      ],
       "status": "stable",
       "state": "controlled",
       "summary": "A searchable list of commands in a modal: type to filter, arrows to move, Enter to run. Each entry shows its shortcut.",
@@ -7515,6 +7570,9 @@
       "kind": "component",
       "group": "Overlays",
       "name": "ConfirmDialog",
+      "aliases": [
+        "modal"
+      ],
       "status": "stable",
       "state": "controlled",
       "summary": "A Dialog that asks before a rare, serious action: it names the consequence, and both buttons name an outcome.",
@@ -7737,6 +7795,9 @@
       "kind": "component",
       "group": "Feedback",
       "name": "ConsentBanner",
+      "aliases": [
+        "cookie banner"
+      ],
       "status": "stable",
       "state": "own",
       "summary": "Asks before anything that tracks or stores on the device runs. Reject all and Accept all are equal buttons side by side; Choose shows one unchecked box per purpose.",
@@ -8502,6 +8563,11 @@
       "kind": "component",
       "group": "Content and data",
       "name": "Disclosure",
+      "aliases": [
+        "collapse",
+        "collapsible",
+        "expander"
+      ],
       "status": "stable",
       "state": "both",
       "summary": "Native details and summary: a heading that opens the content below it.",
@@ -8663,6 +8729,9 @@
       "kind": "component",
       "group": "Overlays",
       "name": "Drawer",
+      "aliases": [
+        "sidebar"
+      ],
       "status": "stable",
       "state": "controlled",
       "summary": "A modal navigation drawer on <dialog>, sliding in from the inline start edge. A click beside it, Escape or its close button closes it.",
@@ -9027,6 +9096,9 @@
       "kind": "component",
       "group": "Forms",
       "name": "ErrorSummary",
+      "aliases": [
+        "alert"
+      ],
       "status": "stable",
       "state": "none",
       "summary": "After a failed submit, every problem of the form as a link to its field, at the top of the page. It takes focus when it appears.",
@@ -9212,6 +9284,9 @@
       "kind": "component",
       "group": "Forms",
       "name": "FileUpload",
+      "aliases": [
+        "dropzone"
+      ],
       "status": "stable",
       "state": "controlled",
       "summary": "A drop zone that is also the file button, and one row per file with its own state, progress and error.",
@@ -9657,6 +9732,10 @@
       "kind": "component",
       "group": "Choosing",
       "name": "FilterChips",
+      "aliases": [
+        "tag",
+        "pill"
+      ],
       "status": "stable",
       "state": "controlled",
       "summary": "Toggle buttons that narrow a list, one per option, with an optional count. Square-cornered, and a pressed chip carries a check mark.",
@@ -11005,6 +11084,9 @@
       "kind": "component",
       "group": "Content and data",
       "name": "ImageGrid",
+      "aliases": [
+        "gallery"
+      ],
       "status": "stable",
       "state": "none",
       "summary": "Pictures in even rows, all cropped to one ratio, with an optional caption under each; as many columns as fit.",
@@ -11179,6 +11261,9 @@
       "kind": "component",
       "group": "Content and data",
       "name": "ImageViewer",
+      "aliases": [
+        "lightbox"
+      ],
       "status": "preview",
       "state": "own",
       "summary": "A small button that opens a picture large in a Dialog; on a phone the picture keeps a readable width and scrolls in its own region.",
@@ -12528,6 +12613,9 @@
       "kind": "component",
       "group": "Actions",
       "name": "Menu",
+      "aliases": [
+        "dropdown"
+      ],
       "status": "stable",
       "state": "own",
       "summary": "A button that opens a list of actions (APG menu button) with groups, separators, shortcuts and destructive items; the same list as a context menu on a right click or a long press.",
@@ -12897,6 +12985,9 @@
       "kind": "component",
       "group": "Navigation",
       "name": "NavRail",
+      "aliases": [
+        "sidebar"
+      ],
       "status": "stable",
       "state": "none",
       "summary": "A narrow vertical column of three to seven top-level destinations, each with a visible label.",
@@ -13225,7 +13316,11 @@
       ],
       "rules": [
         {
-          "text": "Use a number field for amounts that are counted or measured. Numbers that are codes keep a text input with inputmode=numeric: type=number drops leading zeros and rounds long numbers.",
+          "text": "Use a number field for amounts that are counted or measured. Numbers that are codes keep a text input with inputmode=numeric, because type=number drops leading zeros and rounds long numbers.",
+          "sources": []
+        },
+        {
+          "text": "The scroll wheel never changes the number. GOV.UK advises against type=number for this reason, unless research shows a need for it: people scroll the page and change the number without noticing.",
           "sources": [
             "govuk-text-input"
           ]
@@ -13435,7 +13530,7 @@
       "a11y": [
         "A named navigation landmark; the current page has aria-current=\"page\".",
         "Each number is named \"Page n\", which contains its visible text.",
-        "Previous on the first page and Next on the last stay in place but are aria-disabled, so the layout doesn't jump."
+        "Previous on the first page and Next on the last stay in place but are aria-disabled, so the layout doesn't jump. A button keeps the focus when it reaches the end."
       ],
       "rules": [
         {
@@ -13486,7 +13581,7 @@
             "page": 1,
             "count": 3
           },
-          "html": "<nav class=\"jn-pagination\" aria-label=\"Pages\"><ul class=\"jn-pagination__list\"><li><span class=\"jn-pagination__link\" role=\"link\" aria-disabled=\"true\">Previous</span></li><li><button class=\"jn-pagination__link\" aria-label=\"Page 1\" aria-current=\"page\" type=\"button\" data-page=\"1\">1</button></li><li><button class=\"jn-pagination__link\" aria-label=\"Page 2\" type=\"button\" data-page=\"2\">2</button></li><li><button class=\"jn-pagination__link\" aria-label=\"Page 3\" type=\"button\" data-page=\"3\">3</button></li><li><button class=\"jn-pagination__link\" type=\"button\" data-page=\"2\">Next</button></li></ul></nav>"
+          "html": "<nav class=\"jn-pagination\" aria-label=\"Pages\"><ul class=\"jn-pagination__list\"><li><button class=\"jn-pagination__link\" type=\"button\" aria-disabled=\"true\">Previous</button></li><li><button class=\"jn-pagination__link\" aria-label=\"Page 1\" aria-current=\"page\" type=\"button\" data-page=\"1\">1</button></li><li><button class=\"jn-pagination__link\" aria-label=\"Page 2\" type=\"button\" data-page=\"2\">2</button></li><li><button class=\"jn-pagination__link\" aria-label=\"Page 3\" type=\"button\" data-page=\"3\">3</button></li><li><button class=\"jn-pagination__link\" type=\"button\" data-page=\"2\">Next</button></li></ul></nav>"
         },
         {
           "name": "With icons",
@@ -13719,6 +13814,10 @@
       "kind": "component",
       "group": "Overlays",
       "name": "Popover",
+      "aliases": [
+        "popup",
+        "flyout"
+      ],
       "status": "stable",
       "state": "both",
       "summary": "A button and a non-modal layer on the native Popover API. The page stays usable; Escape or a click beside it closes it.",
@@ -13914,6 +14013,11 @@
       "kind": "component",
       "group": "Feedback",
       "name": "ProgressLine",
+      "aliases": [
+        "spinner",
+        "loading",
+        "progress bar"
+      ],
       "status": "stable",
       "state": "none",
       "summary": "A thin bar for progress. With a value it fills; without one it runs.",
@@ -14688,6 +14792,10 @@
       "kind": "component",
       "group": "Content and data",
       "name": "ScrollRow",
+      "aliases": [
+        "carousel",
+        "slider"
+      ],
       "status": "preview",
       "state": "own",
       "summary": "A titled row of cards that scrolls sideways and snaps, with two buttons and a count when not all of them fit.",
@@ -14989,6 +15097,9 @@
       "kind": "component",
       "group": "Choosing",
       "name": "SegmentedControl",
+      "aliases": [
+        "button group"
+      ],
       "status": "stable",
       "state": "controlled",
       "summary": "Two to five mutually exclusive options, all visible, one pressed.",
@@ -15142,11 +15253,14 @@
       "kind": "component",
       "group": "Forms",
       "name": "Select",
+      "aliases": [
+        "dropdown"
+      ],
       "status": "stable",
       "state": "controlled",
       "summary": "A native <select> with a visible label, hint and error, in the TextField frame.",
       "whenToUse": "One choice out of a few known options: sort order, a single filter, a language.",
-      "whenNotToUse": "Two or three options that should stay visible (SegmentedControl), many options people search in (a TextField with suggestions), or several choices at once (Checkbox list, filter chips).",
+      "whenNotToUse": "Two or three options that should stay visible (SegmentedControl), many options people search in (Combobox), or several choices at once (CheckboxGroup or FilterChips).",
       "css": [
         "components/text-field.css",
         "components/select.css"
@@ -15458,6 +15572,9 @@
       "kind": "component",
       "group": "Feedback",
       "name": "Skeleton",
+      "aliases": [
+        "loading"
+      ],
       "status": "stable",
       "state": "none",
       "summary": "Static grey blocks in the shape of the content to come, for the first load of a page or list whose layout is known.",
@@ -15953,6 +16070,9 @@
       "kind": "component",
       "group": "Content and data",
       "name": "StatTile",
+      "aliases": [
+        "kpi"
+      ],
       "status": "stable",
       "state": "none",
       "summary": "One number with its label and a comparison, without a box around it. Only the outlier is flagged.",
@@ -16076,6 +16196,10 @@
       "kind": "component",
       "group": "Feedback",
       "name": "StatusMessage",
+      "aliases": [
+        "alert",
+        "banner"
+      ],
       "status": "stable",
       "state": "none",
       "summary": "A line next to what it is about, announced when its text changes: a result, or an error that needs action.",
@@ -17524,7 +17648,7 @@
           ]
         },
         {
-          "text": "A number that is not an amount (postcode, card or customer number) is type=text with inputmode=numeric, not type=number: no spinner, no lost leading zeros, no change by the scroll wheel.",
+          "text": "A number that is not an amount (postcode, card or customer number) is type=text with inputmode=numeric, not type=number: no spinner and no change by the scroll wheel, and leading zeros stay.",
           "sources": [
             "govuk-text-input"
           ]
@@ -17836,7 +17960,7 @@
           ]
         },
         {
-          "text": "Both themes reach the contrast minimums in light and dark, so every combination the switch offers is readable.",
+          "text": "Every built-in theme reaches the contrast minimums in light and dark, so every combination the switch offers is readable.",
           "sources": [
             "wcag-contrast"
           ]
@@ -18161,6 +18285,10 @@
       "kind": "component",
       "group": "Feedback",
       "name": "ToastStack",
+      "aliases": [
+        "notification",
+        "snackbar"
+      ],
       "status": "stable",
       "state": "controlled",
       "summary": "Several short confirmations at once: at most three shown, the rest waiting, each with its own countdown.",
@@ -18348,6 +18476,10 @@
       "kind": "component",
       "group": "Feedback",
       "name": "Toast",
+      "aliases": [
+        "notification",
+        "snackbar"
+      ],
       "status": "stable",
       "state": "controlled",
       "summary": "A short confirmation that needs no answer (\"Copied\", \"Saved\"): the UndoToast's box without Undo.",
@@ -19360,6 +19492,10 @@
       "kind": "component",
       "group": "Feedback",
       "name": "UndoToast",
+      "aliases": [
+        "notification",
+        "snackbar"
+      ],
       "status": "stable",
       "state": "controlled",
       "summary": "A short message that an action has happened, with an Undo button for a few seconds. The action is already done; Undo takes it back.",
@@ -19720,6 +19856,9 @@
       "id": "date-input",
       "kind": "pattern",
       "name": "Date input",
+      "aliases": [
+        "date picker"
+      ],
       "summary": "Dates go into a native date field first. The Calendar component is for days near now where the calendar itself must show something (entries, blocked days, the week around a day).",
       "rules": [
         {
@@ -20400,6 +20539,9 @@
       "id": "navigation-rail",
       "kind": "pattern",
       "name": "Navigation rail",
+      "aliases": [
+        "sidebar"
+      ],
       "summary": "Top-level navigation as a narrow column at the edge with three to seven destinations: the large-screen counterpart of the bottom bar on phones.",
       "rules": [
         {
@@ -20794,9 +20936,7 @@
       "rules": [
         {
           "text": "A code is not a number: a number input drops leading zeros and rounds long numbers.",
-          "sources": [
-            "govuk-text-input"
-          ]
+          "sources": []
         },
         {
           "text": "Offer number fields next to a slider when the exact value matters.",
@@ -22265,6 +22405,10 @@
       "id": "dashboard-page",
       "kind": "page",
       "name": "Dashboard",
+      "aliases": [
+        "overview",
+        "kpi"
+      ],
       "summary": "What needs attention today, a few figures and how the weeks compare. For an app people open to see where things stand.",
       "route": "/",
       "order": 5,
@@ -22860,6 +23004,11 @@
       "id": "sign-in-page",
       "kind": "page",
       "name": "Sign in",
+      "aliases": [
+        "login",
+        "log in",
+        "signin"
+      ],
       "summary": "Two fields and one button. Nothing else competes, and a password manager can fill it in.",
       "route": "/sign-in",
       "order": 7,

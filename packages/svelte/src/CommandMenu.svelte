@@ -8,6 +8,7 @@
   import { isComposing } from "@codecaros/joinery-core/behaviors/keys.js";
   import { formatShortcut, ariaKeyShortcuts, isApple } from "@codecaros/joinery-core/behaviors/shortcut.js";
   import IconText from "./IconText.svelte";
+  import { leaveDialog, openDialog } from "@codecaros/joinery-core/behaviors/keep-focus.js";
   let { id, open = false, commands = [], recent = [], label = "Commands", placeholder = "Type a command",
         emptyText = "No command found", runLabel = "Run", apple, onrun, onclose, class: className, ...rest } = $props();
   let el = $state();
@@ -18,9 +19,11 @@
   const current = $derived(shown[Math.min(active, shown.length - 1)]);
   $effect(() => {
     if (!el) return;
-    if (open && !el.open) { query = ""; active = 0; el.showModal(); }
+    if (open && !el.open) { query = ""; active = 0; openDialog(el); }
     if (!open && el.open) el.close();
   });
+  // Taken out of the page while open: the focus goes back.
+  $effect(() => { const dialog = el; return () => leaveDialog(dialog); });
   $effect(() => { active; query; tick().then(() => el?.querySelector('[aria-selected="true"]')?.scrollIntoView?.({ block: "nearest" })); });
   function run(command) { if (command) onrun?.(command.id); }
   function keydown(event) {

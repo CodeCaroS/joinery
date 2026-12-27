@@ -1,5 +1,7 @@
 // Filter chips and active filters. Values keep the order of the options, so the app gets the same
 // array for the same choice, whatever order the chips were pressed in.
+import { keepFocus } from "./keep-focus.js";
+import { setRoom } from "./room.js";
 export const CHIP_TEXTS = { more: "Show {n} more", less: "Show fewer", remove: "Remove {label}", clear: "Clear filters", active: "Active filters" };
 export const fill = (text, values) => text.replace(/\{(\w+)\}/g, (m, key) => (key in values ? String(values[key]) : m));
 
@@ -39,7 +41,12 @@ export function focusWhenEmpty(emptyFocus) {
 export function watchStickyHeight(el, name = "--jn-filterbar-height") {
   if (!el || typeof ResizeObserver === "undefined") return () => {};
   const root = el.ownerDocument.documentElement;
-  const observer = new ResizeObserver(() => root.style.setProperty(name, `${Math.ceil(el.getBoundingClientRect().height)}px`));
+  const observer = new ResizeObserver(() => setRoom(root, name, el, el.getBoundingClientRect().height));
   observer.observe(el);
-  return () => { observer.disconnect(); root.style.removeProperty(name); };
+  return () => { observer.disconnect(); setRoom(root, name, el, 0); };
+}
+
+/** "Show fewer" goes away when every chip it would fold is chosen: the focus then goes to the last chip. */
+export function keepChipsFocus(root) {
+  return keepFocus(root, { next: gone => (gone.matches(".jn-chips__more") ? [...root.querySelectorAll("li:not([hidden]) > .jn-chip")].at(-1) : null) });
 }

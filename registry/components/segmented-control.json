@@ -3,6 +3,7 @@
   "kind": "component",
   "group": "Choosing",
   "name": "SegmentedControl",
+  "aliases": ["button group"],
   "status": "stable",
   "state": "controlled",
   "summary": "Two to five mutually exclusive options, all visible, one pressed.",

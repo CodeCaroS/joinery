@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useReducer, useRef } from "react";
 import { createCombobox, COMBOBOX_TEXTS } from "@codecaros/joinery-core/behaviors/combobox.js";
 import { fill } from "@codecaros/joinery-core/behaviors/chips.js";
 import { cx } from "./cx.js";
@@ -11,9 +11,10 @@ import { cx } from "./cx.js";
  * For a few known options, Select (a native select) stays the better choice.
  */
 export function Combobox({ id, label, options = [], value, multiple = false, filter = true, loading = false, hint, error,
-  placeholder, texts, onChange, onSearch, className, ...rest }) {
+  placeholder, texts, name, onChange, onSearch, className, ...rest }) {
   const ref = useRef(null);
   const ctl = useRef(null);
+  const [, again] = useReducer(n => n + 1, 0);
   const handlers = useRef({});
   handlers.current = { onChange, onSearch };
   const t = { ...COMBOBOX_TEXTS, ...texts };
@@ -22,24 +23,26 @@ export function Combobox({ id, label, options = [], value, multiple = false, fil
   const described = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(" ") || undefined;
   useEffect(() => {
     ctl.current = createCombobox(ref.current, {
-      onChange: v => handlers.current.onChange?.(v), onSearch: q => handlers.current.onSearch?.(q),
+      // Rendered again also when the app keeps its value, so the field shows that value and not the one picked.
+      onChange: v => { handlers.current.onChange?.(v); again(); }, onSearch: q => handlers.current.onSearch?.(q),
     });
     return () => ctl.current.destroy();
   }, []);
-  useEffect(() => { ctl.current?.refresh(); });
+  useEffect(() => { ctl.current?.refresh(value); });
   return (
     <div ref={ref} className={cx("jn-field", "jn-combobox", className)}
       data-value={multiple ? undefined : (value ?? "")} data-label={multiple || !value ? undefined : labelOf(value)}
-      data-multiple={multiple ? "" : undefined} data-filter={filter ? undefined : "off"} {...(texts ? { "data-text-results": t.results, "data-text-one": t.one, "data-text-none": t.none, "data-text-loading": t.loading, "data-text-remove": t.remove, "data-text-removed": t.removed } : {})}>
+      data-multiple={multiple ? "" : undefined} data-filter={filter ? undefined : "off"} data-name={multiple ? name : undefined} {...(texts ? { "data-text-results": t.results, "data-text-one": t.one, "data-text-none": t.none, "data-text-loading": t.loading, "data-text-remove": t.remove, "data-text-removed": t.removed } : {})}>
       <label className="jn-field__label" id={`${id}-label`} htmlFor={id}>{label}</label>
       {multiple && (
         <ul className="jn-combobox__chosen" aria-labelledby={`${id}-label`}>
           {values.map(v => (
             <li key={v}><button type="button" className="jn-combobox__chip" data-value={v} aria-label={fill(t.remove, { label: labelOf(v) })}>
-              {labelOf(v)}<span className="jn-combobox__x" aria-hidden="true" /></button></li>
+              {labelOf(v)}<span className="jn-combobox__x" aria-hidden="true" /></button>{name && <input type="hidden" name={name} value={v} disabled={rest.disabled} form={rest.form} />}</li>
           ))}
         </ul>
       )}
+      {name && !multiple && <input className="jn-combobox__value" type="hidden" name={name} defaultValue={value ?? ""} disabled={rest.disabled} form={rest.form} />}
       <div className="jn-combobox__box">
       <input {...rest} id={id} className="jn-field__control jn-combobox__input" type="text" role="combobox" aria-expanded="false"
         aria-controls={`${id}-list`} aria-autocomplete="list" autoComplete="off" placeholder={placeholder}

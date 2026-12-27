@@ -9,13 +9,15 @@
   const t = $derived({ ...TEXTS, ...texts });
   const items = $derived(pageWindow(page, count, around).map((n, i) => (n === "gap" ? { gap: true, key: `gap${i}` } : { n, key: n })));
   const off = n => n < 1 || n > count;
+  // A button at the end stays a button, so it keeps the focus when the last page is reached with it.
+  const go = n => { if (!off(n)) onchange?.(n); };
   const url = n => safeHref(fill(href, { page: n }));
 </script>
 
 {#snippet step(n, content, rel, icons)}
-  {#if off(n)}<span class="jn-pagination__link" role="link" aria-disabled="true"><IconText {icons}>{content}</IconText></span>
+  {#if href && off(n)}<span class="jn-pagination__link" role="link" aria-disabled="true"><IconText {icons}>{content}</IconText></span>
   {:else if href}<a class="jn-pagination__link" {rel} href={url(n)}><IconText {icons}>{content}</IconText></a>
-  {:else}<button class="jn-pagination__link" type="button" data-page={n} onclick={() => onchange?.(n)}><IconText {icons}>{content}</IconText></button>{/if}
+  {:else}<button class="jn-pagination__link" type="button" data-page={off(n) ? undefined : n} aria-disabled={off(n) ? "true" : undefined} onclick={() => go(n)}><IconText {icons}>{content}</IconText></button>{/if}
 {/snippet}
 
 <nav {...rest} class={["jn-pagination", className]} aria-label={t.label}>

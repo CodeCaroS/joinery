@@ -3,6 +3,7 @@
   "kind": "component",
   "group": "Feedback",
   "name": "ActivityIndicator",
+  "aliases": ["spinner", "loading"],
   "status": "stable",
   "state": "none",
   "summary": "A small glyph for waiting, running, done or failed, each with its own shape and a name.",

@@ -1,5 +1,6 @@
 // DESIGN.md (#122) is generated: it must match the tokens and the registry, parse as YAML, follow the
 // section order of the Google Labs spec (version alpha), and every {reference} must point at a value.
+import { python } from "./python.js";
 import { describe, expect, test } from "vitest";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -15,7 +16,7 @@ const themes = loadThemes();
 const SECTIONS = ["Overview", "Colors", "Typography", "Layout", "Elevation & Depth", "Shapes",
   "Motion & Micro-interaction", "Voice & Content Strategy", "Components", "Do's and Don'ts"];
 
-const frontMatter = text => JSON.parse(execFileSync("python3", ["-I", "-c",
+const frontMatter = text => JSON.parse(execFileSync(python(), ["-I", "-c",
   "import json, sys, yaml; print(json.dumps(yaml.safe_load(sys.stdin.read().split('---\\n')[1])))"], { input: text }).toString());
 const at = (tree, path) => path.split(".").reduce((o, k) => (o == null ? undefined : o[k]), tree);
 

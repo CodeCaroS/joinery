@@ -11,7 +11,9 @@ git clone https://github.com/CodeCaroS/joinery.git
 cd joinery
 npm ci
 npm run build
+mkdir -p ../joinery-packages
 npm pack -w packages/core -w packages/react -w packages/vue -w packages/svelte --pack-destination ../joinery-packages
+cd ..
 ```
 
 This writes one `.tgz` file per package to `../joinery-packages`. Install core together with your framework's package, as the quickstarts show. After the first release, `npm install @codecaros/joinery-react` (or `-vue`, `-svelte`) and `pip install codecaros-joinery` replace this step.

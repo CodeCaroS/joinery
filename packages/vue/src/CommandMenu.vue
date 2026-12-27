@@ -3,7 +3,8 @@
 // ArrowUp/ArrowDown to move, Enter or a click to run, Escape to close. Emits "run" with the command id;
 // set open to false on run and close. Opening it with a shortcut (Mod+K) is the app's job:
 // use matchesShortcut() from @codecaros/joinery-core/behaviors/shortcut.js.
-import { computed, nextTick, onMounted, ref, watch } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { leaveDialog, openDialog } from "@codecaros/joinery-core/behaviors/keep-focus.js";
 import { filterCommands, moveActive } from "@codecaros/joinery-core/behaviors/commands.js";
 import { isComposing } from "@codecaros/joinery-core/behaviors/keys.js";
 import { formatShortcut, ariaKeyShortcuts, isApple } from "@codecaros/joinery-core/behaviors/shortcut.js";
@@ -25,11 +26,12 @@ const current = computed(() => shown.value[Math.min(active.value, shown.value.le
 function sync() {
   const dialog = el.value;
   if (!dialog) return;
-  if (props.open && !dialog.open) { query.value = ""; active.value = 0; dialog.showModal(); }
+  if (props.open && !dialog.open) { query.value = ""; active.value = 0; openDialog(dialog); }
   if (!props.open && dialog.open) dialog.close();
 }
 onMounted(sync);
 watch(() => props.open, sync);
+onBeforeUnmount(() => leaveDialog(el.value)); // taken out of the page while open: the focus goes back
 watch([active, query], () => nextTick(() => el.value?.querySelector('[aria-selected="true"]')?.scrollIntoView?.({ block: "nearest" })));
 function run(command) { if (command) emit("run", command.id); }
 function input(event) { query.value = event.target.value; active.value = 0; }

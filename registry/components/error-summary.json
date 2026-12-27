@@ -3,6 +3,7 @@
   "kind": "component",
   "group": "Forms",
   "name": "ErrorSummary",
+  "aliases": ["alert"],
   "status": "stable",
   "state": "none",
   "summary": "After a failed submit, every problem of the form as a link to its field, at the top of the page. It takes focus when it appears.",

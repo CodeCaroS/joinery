@@ -35,7 +35,7 @@
       ]
     },
     {
-      "text": "Navigation follows the window, not the device: bottom bar in compact windows, NavRail in medium and expanded ones. The same bottom bar on every size is wrong.",
+      "text": "Navigation follows the window, not the device: bottom bar in compact windows; from 600px a NavRail, or the links in the AppBar (`withBottomBar`). The same bottom bar on every size is wrong.",
       "sources": [
         "android-layout-nav"
       ]

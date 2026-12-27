@@ -3,6 +3,7 @@
   "kind": "component",
   "group": "Actions",
   "name": "CommandMenu",
+  "aliases": ["command palette"],
   "status": "stable",
   "state": "controlled",
   "summary": "A searchable list of commands in a modal: type to filter, arrows to move, Enter to run. Each entry shows its shortcut.",

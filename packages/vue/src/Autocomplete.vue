@@ -18,8 +18,8 @@ const el = ref(null);
 const t = computed(() => ({ ...AUTOCOMPLETE_TEXTS, ...props.texts }));
 const described = computed(() => [props.hint && `${props.id}-hint`, props.error && `${props.id}-error`].filter(Boolean).join(" ") || undefined);
 let ctl;
-onMounted(() => { ctl = createCombobox(el.value, { onChange: v => emit("update:modelValue", v) }); ctl.refresh(); });
-onUpdated(() => ctl?.refresh());
+onMounted(() => { ctl = createCombobox(el.value, { onChange: v => emit("update:modelValue", v) }); ctl.refresh(props.modelValue); });
+onUpdated(() => ctl?.refresh(props.modelValue));
 onBeforeUnmount(() => ctl?.destroy());
 </script>
 

@@ -3,8 +3,8 @@
 // files: [{ id, name, size?, state: "uploading" | "processing" | "done" | "failed", progress?, detail?, error? }].
 // Emits "add" with the chosen or dropped File objects; sending them is the app's job (uploadFile() in
 // @codecaros/joinery-core/behaviors/upload.js). "retry" and "remove" carry a file id. texts overrides the words.
-import { computed, ref } from "vue";
-import { formatBytes, uploadSummary } from "@codecaros/joinery-core/behaviors/upload.js";
+import { computed, onBeforeUnmount, onMounted, ref } from "vue";
+import { formatBytes, keepUploadFocus, uploadSummary } from "@codecaros/joinery-core/behaviors/upload.js";
 import Button from "./Button.vue";
 import ProgressLine from "./ProgressLine.vue";
 import StatusTag from "./StatusTag.vue";
@@ -27,10 +27,14 @@ function drop(event) {
 }
 function change(event) { const list = [...event.target.files]; event.target.value = ""; if (list.length) emit("add", list); }
 const meta = file => [formatBytes(file.size), file.detail].filter(Boolean).join(" · ");
+const el = ref(null);
+let stop;
+onMounted(() => { stop = keepUploadFocus(el.value); });
+onBeforeUnmount(() => stop?.());
 </script>
 
 <template>
-  <div class="jn-upload">
+  <div ref="el" class="jn-upload">
     <label class="jn-upload__zone" :data-dragging="dragging ? '' : undefined"
       @dragenter="over" @dragover="over" @dragleave="leave" @drop="drop">
       <input class="jn-upload__input" type="file" :accept="accept" :multiple="multiple" @change="change" />

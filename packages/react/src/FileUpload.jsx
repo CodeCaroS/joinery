@@ -1,9 +1,10 @@
-import { useState } from "react";
-import { formatBytes, uploadSummary } from "@codecaros/joinery-core/behaviors/upload.js";
+import { useEffect, useRef, useState } from "react";
+import { formatBytes, keepUploadFocus, uploadSummary } from "@codecaros/joinery-core/behaviors/upload.js";
 import { Button } from "./Button.jsx";
 import { ProgressLine } from "./ProgressLine.jsx";
 import { StatusTag } from "./StatusTag.jsx";
 import { cx } from "./cx.js";
+import { useRefs } from "./refs.js";
 
 export const UPLOAD_TEXTS = { uploading: "Uploading", processing: "Processing", done: "Uploaded", failed: "Failed", retry: "Retry", remove: "Remove", list: "Files", summary: "{done} of {total} uploaded", failedSummary: "{failed} failed" };
 const TAG = { uploading: "running", processing: "running", done: "ok", failed: "failed" };
@@ -19,9 +20,12 @@ export function FileUpload({ label, hint, accept, multiple = true, files = [], t
   className, ...rest }) {
   const t = { ...UPLOAD_TEXTS, ...texts };
   const [dragging, setDragging] = useState(false);
+  const ref = useRef(null);
+  const refs = useRefs(ref, rest.ref);
+  useEffect(() => keepUploadFocus(ref.current), []);
   const over = event => { if (event.dataTransfer?.types?.includes("Files")) { event.preventDefault(); setDragging(true); } };
   return (
-    <div {...rest} className={cx("jn-upload", className)}>
+    <div {...rest} ref={refs} className={cx("jn-upload", className)}>
       <label className="jn-upload__zone" data-dragging={dragging ? "" : undefined}
         onDragEnter={over} onDragOver={over}
         onDragLeave={event => { if (!event.currentTarget.contains(event.relatedTarget)) setDragging(false); }}

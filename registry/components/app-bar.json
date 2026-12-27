@@ -3,6 +3,7 @@
   "kind": "component",
   "group": "Navigation",
   "name": "AppBar",
+  "aliases": ["navbar", "header", "topbar"],
   "status": "stable",
   "state": "none",
   "summary": "The page header: a skip link, the name linking home, the main navigation with the current page marked, and room for tools such as the ThemeSwitch.",

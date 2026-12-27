@@ -1,5 +1,6 @@
 // Calendar math shared by Heatmap and Calendar (packages/core/behaviors/calendar.js), and the same
 // layout from the Python helpers, so the HTML of the macros matches the frameworks for any month.
+import { python } from "./python.js";
 import { describe, expect, test } from "vitest";
 import { execFileSync } from "node:child_process";
 import { addMonths, calendarMonth, clampDay, dayFromKey, monthWeeks, startDay, yearWeeks } from "../packages/core/behaviors/calendar.js";
@@ -81,6 +82,6 @@ sys.path.insert(0, "packages/python/src")
 from joinery.helpers import calendar_month
 months = json.loads(sys.argv[1])
 print(json.dumps([calendar_month(f"{m}-15", f"{m}-03", f"{m}-04", "2024-02-10", "2027-11-20", [f"{m}-05"], [f"{m}-06"], ws) for m in months for ws in (0, 1)]))`;
-  const py = JSON.parse(execFileSync("python3", ["-c", script, JSON.stringify(months)], { encoding: "utf8" }));
+  const py = JSON.parse(execFileSync(python(), ["-c", script, JSON.stringify(months)], { encoding: "utf8" }));
   expect(py).toEqual(js);
 });

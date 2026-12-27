@@ -4,7 +4,7 @@
   // them. unit ("kg") sits in the frame and is read with the input. The buttons are out of the tab order
   // (arrow keys step the focused input) and named from decreaseLabel / increaseLabel ("{label}" is replaced).
   // disabled or readonly also stops the buttons.
-  import { stepValue, atLimit, readNumber, stepLabel, saidText, numberInputMode } from "@codecaros/joinery-core/behaviors/number.js";
+  import { stepValue, atLimit, readNumber, stepLabel, saidText, numberInputMode, ignoreWheel } from "@codecaros/joinery-core/behaviors/number.js";
   let { id, label, hint, error, value = $bindable(), min, max, step = 1, unit, width = "s",
         decreaseLabel = "Decrease {label}", increaseLabel = "Increase {label}", onchange, class: className, ...rest } = $props();
   let said = $state("");
@@ -26,7 +26,7 @@
       aria-disabled={atLimit(value, -1, limits) ? "true" : undefined} onclick={() => press(-1)}><span class="jn-glyph jn-glyph--minus" aria-hidden="true"></span></button>
     <input {...rest} type="number" {id} class="jn-field__control jn-number__input" inputmode={numberInputMode(min)} {min} {max} {step}
       value={value ?? ""} aria-describedby={described} aria-invalid={error ? "true" : undefined}
-      oninput={event => set(readNumber(event.target))} />
+      onwheel={event => { ignoreWheel(event); rest.onwheel?.(event); }} oninput={event => set(readNumber(event.target))} />
     {#if unit}<span class="jn-field__affix" id="{id}-unit">{unit}</span>{/if}
     <button type="button" class="jn-number__step" tabindex="-1" aria-controls={id} aria-label={stepLabel(increaseLabel, label)}
       aria-disabled={atLimit(value, 1, limits) ? "true" : undefined} onclick={() => press(1)}><span class="jn-glyph jn-glyph--plus" aria-hidden="true"></span></button>

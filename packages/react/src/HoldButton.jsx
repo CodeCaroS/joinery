@@ -3,6 +3,7 @@ import { createAnnouncer } from "@codecaros/joinery-core/behaviors/announce.js";
 import { createHold, HOLD_KEYS, holdSpeech, pointerOutside } from "@codecaros/joinery-core/behaviors/hold.js";
 import { setVar } from "@codecaros/joinery-core/behaviors/css-var.js";
 import { cx } from "./cx.js";
+import { useRefs } from "./refs.js";
 import { IconText } from "./IconText.jsx";
 
 /**
@@ -16,6 +17,7 @@ export function HoldButton({ duration = 1200, onConfirm, hint = "Press and hold 
   const confirm = useRef(onConfirm);
   confirm.current = onConfirm;
   const el = useRef(null);
+  const refs = useRefs(el, rest.ref);
   const announce = useRef(null);
   const change = useRef(null);
   change.current = next => { setState(next); if (el.current) announce.current?.(holdSpeech(el.current, next, confirmedLabel)); };
@@ -29,7 +31,7 @@ export function HoldButton({ duration = 1200, onConfirm, hint = "Press and hold 
   return (
     <button
       {...rest}
-      ref={el}
+      ref={refs}
       type="button"
       className={cx("jn-button", "jn-button--danger", "jn-hold", className)}
       data-state={state}

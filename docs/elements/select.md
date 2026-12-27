@@ -12,7 +12,7 @@ One choice out of a few known options: sort order, a single filter, a language.
 
 ## When not to use
 
-Two or three options that should stay visible (SegmentedControl), many options people search in (a TextField with suggestions), or several choices at once (Checkbox list, filter chips).
+Two or three options that should stay visible (SegmentedControl), many options people search in (Combobox), or several choices at once (CheckboxGroup or FilterChips).
 
 ## Or something else
 

@@ -1,31 +1,25 @@
 name: Release
 # Publishes the four npm packages and the Python package when a GitHub release is published.
 # The release tag must be the version in package.json with a leading v, e.g. v0.12.0.
+# Three jobs: "build" runs the checks and hundreds of dev dependencies, and may only read. The two jobs that may
+# publish install nothing from this repository; they get the finished packages.
 on:
   release:
     types: [published]
 permissions:
   contents: read
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
-    # Protection rules (who may approve a release) can be set on this environment in the repository settings.
-    environment: npm
-    permissions:
-      contents: read
-      # npm trusted publishing: the job proves to npm that it runs in this repository and workflow,
-      # so no long-lived npm token is needed, and npm attaches a provenance statement.
-      id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          # Node 24 ships npm 11, which trusted publishing needs (11.5.1 or later).
           node-version: 24
-          registry-url: https://registry.npmjs.org
-          cache: npm
+          # No cache here: a run of another branch could have filled it.
+          package-manager-cache: false
       - name: Tag matches the version
         env:
           TAG: ${{ github.event.release.tag_name }}
@@ -38,9 +32,49 @@ jobs:
       # Pinned with hashes (.github/python/, uv pip compile); Dependabot keeps them current.
       - run: python -m pip install --require-hashes -r .github/python/requirements-ci.txt
       - run: npx playwright install --with-deps chromium
-      # The same checks as CI; also builds packages/react/dist and packages/vue/dist.
+      # The same checks as CI; also builds packages/react/dist and packages/vue/dist, and copies the CSS and
+      # behaviors into the Python package.
       - run: npm run verify
-      - run: npm publish --workspaces --access public
+      - run: mkdir release && npm pack --workspaces --ignore-scripts --pack-destination release
+      - run: python -m pip install --require-hashes -r .github/python/requirements-release.txt
+      # No isolation: the backend (hatchling) comes from the hashed file above, not a fresh download.
+      - run: python -m build --no-isolation packages/python
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: npm
+          path: release/*.tgz
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pypi
+          path: packages/python/dist/*
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    # Protection rules (who may approve a release) can be set on this environment in the repository settings.
+    environment: npm
+    permissions:
+      contents: read
+      # npm trusted publishing: the job proves to npm that it runs in this repository and workflow,
+      # so no long-lived npm token is needed, and npm attaches a provenance statement.
+      id-token: write
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          # Node 24 ships npm 11, which trusted publishing needs (11.5.1 or later).
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: npm
+          path: release
+      # core first: the others depend on it.
+      - run: for name in core react vue svelte; do npm publish ./release/codecaros-joinery-"$name"-*.tgz --access public --ignore-scripts; done
         env:
           # Only for the very first publish, before trusted publishing is set up on npmjs.com
           # (see RELEASING.md). Leave the secret unset afterwards.
@@ -52,26 +86,13 @@ jobs:
     runs-on: ubuntu-latest
     environment: pypi
     permissions:
-      contents: read
       # PyPI trusted publishing: no API token is stored anywhere; attestations are attached.
       id-token: write
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci --ignore-scripts
-      # Copies the CSS and behaviors into the Python package.
-      - run: npm run packages
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: "3.13"
-      - run: python -m pip install --require-hashes -r .github/python/requirements-release.txt
-      # No isolation: the backend (hatchling) comes from the hashed file above, not a fresh download.
-      - run: python -m build --no-isolation packages/python
+          name: pypi
+          path: dist
       - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
         with:
-          packages-dir: packages/python/dist
+          packages-dir: dist

@@ -1,8 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { leaveDialog, openDialog } from "@codecaros/joinery-core/behaviors/keep-focus.js";
 import { filterCommands, moveActive } from "@codecaros/joinery-core/behaviors/commands.js";
 import { isComposing } from "@codecaros/joinery-core/behaviors/keys.js";
 import { formatShortcut, ariaKeyShortcuts, isApple } from "@codecaros/joinery-core/behaviors/shortcut.js";
 import { cx } from "./cx.js";
+import { useRefs } from "./refs.js";
 import { IconText } from "./IconText.jsx";
 
 /**
@@ -15,6 +17,7 @@ export function CommandMenu({ id, open = false, commands = [], recent = [], labe
   placeholder = "Type a command", emptyText = "No command found", runLabel = "Run", apple,
   onRun, onClose, className, ...rest }) {
   const ref = useRef(null);
+  const refs = useRefs(ref, rest.ref);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const mac = apple ?? isApple();
@@ -24,9 +27,11 @@ export function CommandMenu({ id, open = false, commands = [], recent = [], labe
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
-    if (open && !dialog.open) { setQuery(""); setActive(0); dialog.showModal(); }
+    if (open && !dialog.open) { setQuery(""); setActive(0); openDialog(dialog); }
     if (!open && dialog.open) dialog.close();
   }, [open]);
+  // Taken out of the page while open: the focus goes back before the node is gone.
+  useLayoutEffect(() => { const dialog = ref.current; return () => leaveDialog(dialog); }, []);
   useEffect(() => { ref.current?.querySelector('[aria-selected="true"]')?.scrollIntoView?.({ block: "nearest" }); }, [active, query]);
 
   const run = command => { if (command) onRun?.(command.id); };
@@ -39,7 +44,7 @@ export function CommandMenu({ id, open = false, commands = [], recent = [], labe
   };
 
   return (
-    <dialog {...rest} ref={ref} id={id} className={cx("jn-dialog", "jn-command", className)} aria-label={label} data-open={open ? "" : undefined}
+    <dialog {...rest} ref={refs} id={id} className={cx("jn-dialog", "jn-command", className)} aria-label={label} data-open={open ? "" : undefined}
       onClose={() => onClose?.()}>
       <input className="jn-command__input" type="text" role="combobox" aria-label={label} aria-expanded="true"
         aria-controls={`${id}-list`} aria-autocomplete="list" aria-activedescendant={current ? `${id}-${current.id}` : undefined}

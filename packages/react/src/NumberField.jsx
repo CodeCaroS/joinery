@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { stepValue, atLimit, readNumber, stepLabel, saidText, numberInputMode } from "@codecaros/joinery-core/behaviors/number.js";
+import { stepValue, atLimit, readNumber, stepLabel, saidText, numberInputMode, ignoreWheel } from "@codecaros/joinery-core/behaviors/number.js";
 import { cx } from "./cx.js";
 
 /**
@@ -31,7 +31,7 @@ export function NumberField({ id, label, hint, error, value, min, max, step = 1,
         {button(-1, "minus", decreaseLabel)}
         <input {...rest} type="number" id={id} className="jn-field__control jn-number__input" inputMode={numberInputMode(min)}
           min={min} max={max} step={step} value={value ?? ""} aria-describedby={described} aria-invalid={error ? "true" : undefined}
-          onChange={event => onChange?.(readNumber(event.target))} />
+          onWheel={event => { ignoreWheel(event); rest.onWheel?.(event); }} onChange={event => onChange?.(readNumber(event.target))} />
         {unit && <span className="jn-field__affix" id={`${id}-unit`}>{unit}</span>}
         {button(1, "plus", increaseLabel)}
       </div>

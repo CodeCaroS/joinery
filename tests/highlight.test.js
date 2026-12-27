@@ -1,5 +1,6 @@
 // CodeBlock's highlighting: the JavaScript tokenizer and the Python one (Jinja) give the same tokens for
 // the same code, in every language, including unclosed strings and comments, and non-ASCII text.
+import { python } from "./python.js";
 import { describe, expect, test } from "vitest";
 import { execFileSync } from "node:child_process";
 import { highlightLines, languageName } from "../packages/core/behaviors/highlight.js";
@@ -23,7 +24,6 @@ const SAMPLES = {
   yaml: "---\nname: joinery\non:\n  push: { branches: [main] }\nanchor: &a 12 # c\nref: *a",
 };
 
-const python = () => process.env.JOINERY_PYTHON ?? "python3";
 const inPython = items => JSON.parse(execFileSync(python(), ["-c", `import json, sys
 sys.path.insert(0, "packages/python/src")
 from joinery.helpers import highlight_lines

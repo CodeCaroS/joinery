@@ -3,6 +3,7 @@
   "kind": "component",
   "group": "Forms",
   "name": "Autocomplete",
+  "aliases": ["typeahead"],
   "status": "preview",
   "state": "controlled",
   "model": "value",

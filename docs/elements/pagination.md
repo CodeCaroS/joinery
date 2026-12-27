@@ -39,7 +39,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ```
 
 ```html
-<nav class="jn-pagination" aria-label="Pages"><ul class="jn-pagination__list"><li><span class="jn-pagination__link" role="link" aria-disabled="true">Previous</span></li><li><button class="jn-pagination__link" aria-label="Page 1" aria-current="page" type="button" data-page="1">1</button></li><li><button class="jn-pagination__link" aria-label="Page 2" type="button" data-page="2">2</button></li><li><button class="jn-pagination__link" aria-label="Page 3" type="button" data-page="3">3</button></li><li><button class="jn-pagination__link" type="button" data-page="2">Next</button></li></ul></nav>
+<nav class="jn-pagination" aria-label="Pages"><ul class="jn-pagination__list"><li><button class="jn-pagination__link" type="button" aria-disabled="true">Previous</button></li><li><button class="jn-pagination__link" aria-label="Page 1" aria-current="page" type="button" data-page="1">1</button></li><li><button class="jn-pagination__link" aria-label="Page 2" type="button" data-page="2">2</button></li><li><button class="jn-pagination__link" aria-label="Page 3" type="button" data-page="3">3</button></li><li><button class="jn-pagination__link" type="button" data-page="2">Next</button></li></ul></nav>
 ```
 
 ### With icons
@@ -107,7 +107,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 - A named navigation landmark; the current page has aria-current="page".
 - Each number is named "Page n", which contains its visible text.
-- Previous on the first page and Next on the last stay in place but are aria-disabled, so the layout doesn't jump.
+- Previous on the first page and Next on the last stay in place but are aria-disabled, so the layout doesn't jump. A button keeps the focus when it reaches the end.
 
 What a screen reader announces for each example: [screen-reader/pagination.md](../screen-reader/pagination.md).
 
@@ -154,7 +154,9 @@ Feature: Pagination
       """
       { "props": { "page": 1, "count": 3 } }
       """
-    Then the link "Previous" has "aria-disabled" set to "true"
+    Then the button "Previous" has "aria-disabled" set to "true"
+    When I click the button "Previous"
+    Then "change" is not reported
 
   Scenario: Pages can be chosen with the keyboard
     Given the Pagination with:

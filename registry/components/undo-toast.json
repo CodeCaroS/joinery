@@ -3,6 +3,7 @@
   "kind": "component",
   "group": "Feedback",
   "name": "UndoToast",
+  "aliases": ["notification", "snackbar"],
   "status": "stable",
   "state": "controlled",
   "summary": "A short message that an action has happened, with an Undo button for a few seconds. The action is already done; Undo takes it back.",

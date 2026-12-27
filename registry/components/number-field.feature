@@ -79,3 +79,15 @@ Feature: NumberField
     When I type "7" into the spinbutton "Guests"
     Then "change" is reported 2 times
     And "change" is reported with 7
+
+  Scenario: The scroll wheel leaves the number alone
+    Given the NumberField with:
+      """
+      { "props": { "id": "guests", "label": "Guests", "value": 2, "min": 1, "max": 12 } }
+      """
+    When I focus the spinbutton "Guests"
+    And I turn the wheel over the spinbutton "Guests"
+    Then "change" is not reported
+    And the field "Guests" holds "2"
+    When I press ArrowUp
+    Then "change" is reported with 3

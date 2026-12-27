@@ -9,6 +9,7 @@ import builtins
 import json
 import math
 import re
+import unicodedata
 from pathlib import Path
 
 # behaviors/url.js
@@ -347,7 +348,9 @@ def _sort_key(value, numeric):
         except (TypeError, ValueError):
             return -math.inf
         return -math.inf if math.isnan(n) else n
-    return cell_text(value).lower()
+    text = cell_text(value).lower()
+    plain = "".join(c for c in unicodedata.normalize("NFD", text.replace("ß", "ss")) if not unicodedata.category(c).startswith("M"))
+    return f"{plain}\0{text}"
 
 
 def sort_rows(rows, column=None, direction=None):

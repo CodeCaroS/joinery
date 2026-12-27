@@ -3,6 +3,7 @@
   "kind": "component",
   "group": "Actions",
   "name": "Menu",
+  "aliases": ["dropdown"],
   "status": "stable",
   "state": "own",
   "summary": "A button that opens a list of actions (APG menu button) with groups, separators, shortcuts and destructive items; the same list as a context menu on a right click or a long press.",

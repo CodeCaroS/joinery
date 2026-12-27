@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "codecaros-joinery"
-version = "0.60.0"
+version = "0.61.0"
 description = "joinery for Python web apps: Jinja macros that render the same HTML as the React, Vue and Svelte components, plus the CSS."
 readme = "README.md"
 license = "MIT AND CC-BY-4.0"
@@ -30,6 +30,10 @@ Issues = "https://github.com/CodeCaroS/joinery/issues"
 packages = ["src/joinery"]
 # static/ is copied from packages/core by npm run build and is not committed.
 artifacts = ["src/joinery/static/**"]
+
+# Without npm run build there is no CSS: this makes the build fail instead of leaving it out.
+[tool.hatch.build.targets.wheel.force-include]
+"src/joinery/static/css/joinery.css" = "joinery/static/css/joinery.css"
 
 [tool.hatch.build.targets.sdist]
 include = ["src/joinery", "tests", "README.md", "LICENSE"]

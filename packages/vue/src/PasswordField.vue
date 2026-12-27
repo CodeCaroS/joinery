@@ -5,6 +5,7 @@
 // shown, hidden }. v-model holds the password; emits toggle(visible).
 import { computed, onBeforeUnmount, onMounted, ref, useAttrs } from "vue";
 import { PASSWORD_TEXTS } from "@codecaros/joinery-core/behaviors/field.js";
+import { useStartValue } from "./start-value.js";
 defineOptions({ inheritAttrs: false });
 const props = defineProps({
   id: { type: String, required: true },
@@ -18,11 +19,12 @@ const props = defineProps({
 });
 const emit = defineEmits(["update:modelValue", "toggle"]);
 const attrs = useAttrs();
-const controlAttrs = computed(() => { const { class: _, ...rest } = attrs; return rest; });
+const input = ref(null);
+const value = useStartValue(props, attrs, input);
+const controlAttrs = computed(() => { const { class: _, value: __, ...rest } = attrs; return { ...rest, ...value() }; });
 const t = computed(() => ({ ...PASSWORD_TEXTS, ...props.texts }));
 const visible = ref(false);
 const said = ref("");
-const input = ref(null);
 const described = computed(() => [props.hint && `${props.id}-hint`, props.error && `${props.id}-error`].filter(Boolean).join(" ") || undefined);
 function show(next) { visible.value = next; said.value = next ? t.value.shown : t.value.hidden; emit("toggle", next); }
 // Sending the form hides the password again; the document finds the form whenever the field is put into one.
@@ -37,7 +39,7 @@ onBeforeUnmount(() => document.removeEventListener("submit", hide, true));
     <label class="jn-field__label" :for="id">{{ label }}</label>
     <div class="jn-field__group">
       <input v-bind="controlAttrs" ref="input" :type="visible ? 'text' : 'password'" :id="id" class="jn-field__control jn-password__input"
-        :autocomplete="autocomplete" spellcheck="false" autocapitalize="none" :value="modelValue"
+        :autocomplete="autocomplete" spellcheck="false" autocapitalize="none"
         :aria-describedby="described" :aria-invalid="error ? 'true' : undefined"
         @input="emit('update:modelValue', $event.target.value)" />
       <button type="button" class="jn-field__action jn-password__toggle" :aria-controls="id"

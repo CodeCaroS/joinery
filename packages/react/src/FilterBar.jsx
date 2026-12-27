@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { watchStickyHeight } from "@codecaros/joinery-core/behaviors/chips.js";
 import { cx } from "./cx.js";
+import { useRefs } from "./refs.js";
 
 /**
  * Filter bar: the controls that narrow a list (search, Select, FilterChips, ActiveFilters) and one line
@@ -9,9 +10,10 @@ import { cx } from "./cx.js";
  */
 export function FilterBar({ label = "Filters", result, sticky = false, className, children, ...rest }) {
   const ref = useRef(null);
+  const refs = useRefs(ref, rest.ref);
   useEffect(() => (sticky ? watchStickyHeight(ref.current) : undefined), [sticky]);
   return (
-    <section {...rest} ref={ref} className={cx("jn-filterbar", sticky && "jn-filterbar--sticky", className)} aria-label={label}>
+    <section {...rest} ref={refs} className={cx("jn-filterbar", sticky && "jn-filterbar--sticky", className)} aria-label={label}>
       <div className="jn-filterbar__controls">{children}</div>
       <p className="jn-filterbar__result" role="status">{result}</p>
     </section>

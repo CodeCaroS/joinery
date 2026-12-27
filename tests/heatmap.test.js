@@ -1,5 +1,6 @@
 // Heatmap layouts (packages/core/behaviors/heatmap.js): every preset counts days, months and hours right,
 // leap years included, and the Python helper gives the same table, so the macro matches the frameworks.
+import { python } from "./python.js";
 import { describe, expect, test } from "vitest";
 import { execFileSync } from "node:child_process";
 import { dayRange, heatmapFromKey, heatmapLayout, heatmapLevel, heatmapStop } from "../packages/core/behaviors/heatmap.js";
@@ -150,7 +151,7 @@ for c in json.loads(sys.stdin.read()):
     if "weekStart" in c: c["week_start"] = c.pop("weekStart")
     out.append(heatmap_layout(**c))
 print(json.dumps(out, ensure_ascii=False))`;
-    const py = JSON.parse(execFileSync("python3", ["-c", script], { input: JSON.stringify(cases), encoding: "utf8" }));
+    const py = JSON.parse(execFileSync(python(), ["-c", script], { input: JSON.stringify(cases), encoding: "utf8" }));
     expect(py).toEqual(cases.map(c => heatmapLayout(c)));
   });
 });

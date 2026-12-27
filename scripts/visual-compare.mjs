@@ -2,12 +2,12 @@
 // base and its head, in every built-in theme, light and dark, and compares them pixel by pixel.
 // Both sites are photographed in the same run, on the same machine and browser, so fonts and
 // antialiasing are equal and only the change itself shows up. CI runs it on every pull request
-// (.github/workflows/ci.yml, job "visual").
+// (.github/workflows/visual.yml).
 //
 //   node scripts/visual-compare.mjs <base site dir> <head site dir> <report dir>
 //
 // The report dir gets before, after and diff pictures of every change and summary.md. Exit code 1
-// when something changed, unless VISUAL_CHANGE=1 (the pull request carries the label "visual change").
+// when something changed or an example is gone or renamed, unless VISUAL_CHANGE=1 (the pull request carries the label "visual change").
 // Set CHROMIUM to a browser binary if Playwright's own is missing.
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
@@ -56,6 +56,8 @@ const open = async (page, url) => {
   await page.goto(url, { waitUntil: "load" });
   await page.addStyleTag({ content: STILL });
   await page.evaluate(() => document.fonts.ready);
+  // Pictures too: a lazy one below the fold, or one not decoded yet, is missing in one of the two shots.
+  await page.evaluate(() => Promise.all([...document.images].map(img => { img.loading = "eager"; return img.decode().catch(() => {}); })));
 };
 const shot = async (page, theme, scheme) => {
   await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
@@ -113,7 +115,8 @@ lines.push(changed.length ? `${changed.length} pictures changed (before, after a
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "summary.md"), lines.join("\n") + "\n");
 console.log(lines.join("\n"));
-if (changed.length && process.env.VISUAL_CHANGE !== "1") {
-  console.error(`\n${changed.length} pictures changed. If this is intended, add the label "visual change" and a CHANGELOG line.`);
+if ((changed.length || removed.length) && process.env.VISUAL_CHANGE !== "1") {
+  // A renamed example is a removed and a new one: its look was compared with nothing.
+  console.error(`\n${changed.length} pictures changed, ${removed.length} examples removed or renamed. If this is intended, add the label "visual change" and a CHANGELOG line.`);
   process.exit(1);
 }

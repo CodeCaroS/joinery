@@ -12,6 +12,7 @@
 // destroy() }, for the state a framework would hold: "open" (Dialog, ConfirmDialog, BottomSheet,
 // CommandMenu, UndoToast, Drawer, Popover), "value" (ProgressLine), "loading" and "options" (Combobox), "loading" and "disabled" (Button), "value", "today", "min", "max", "marked"
 // and "disabled" (Calendar), "value" (SplitPanels; TreeView reads it).
+import { keepUploadFocus } from "./upload.js";
 import { labelText } from "./label-text.js";
 import { watchActionBar } from "./action-bar.js";
 import { checkedValues } from "./checked.js";
@@ -31,7 +32,7 @@ import { syncPopover, onPopoverClose, isOpen } from "./popover.js";
 import { createMenu } from "./menu.js";
 import { createCombobox, COMBOBOX_TEXTS } from "./combobox.js";
 import { copyText, COPY_TEXTS, COPIED_MS } from "./copy.js";
-import { fill, focusWhenEmpty, folded, toggleValue, refocusAfterRemove, watchStickyHeight } from "./chips.js";
+import { fill, focusWhenEmpty, folded, toggleValue, refocusAfterRemove, watchStickyHeight, keepChipsFocus } from "./chips.js";
 import { nextDirection, sortRows } from "./table.js";
 import { keepFocusIn } from "./pages.js";
 import { createErrorSummary } from "./error-summary.js";
@@ -42,8 +43,8 @@ import { createSplit } from "./split.js";
 import { createScrollRow } from "./scroll-row.js";
 import { messageToSend, sendsOnKey } from "./composer.js";
 import { imageFailed } from "./avatar.js";
-import { stepValue, atLimit, readNumber, saidText } from "./number.js";
-import { clearInput, PASSWORD_TEXTS } from "./field.js";
+import { stepValue, atLimit, readNumber, saidText, ignoreWheel } from "./number.js";
+import { clearInput, onReset, PASSWORD_TEXTS } from "./field.js";
 import { CALENDAR_TEXTS, MONTH_NAMES, addMonths, calendarMonth, clampDay, dayFromEvent, focusDay } from "./calendar.js";
 import { focusCell, heatmapFromEvent, layoutFromGrid, revealCell } from "./heatmap.js";
 import { createLineChart } from "./chart.js";
@@ -219,7 +220,7 @@ const ENHANCERS = {
   // Table: a sortable header sorts the rows in place (by cell text, numbers for numeric columns).
   ".jn-table": (el, c) => {
     const heads = [...el.querySelectorAll("thead th")];
-    let sort = null;
+    let sort = null, order = [...(el.querySelector("tbody")?.rows ?? [])];
     const current = heads.find(th => th.hasAttribute("aria-sort"));
     if (current) sort = { key: current.querySelector(".jn-table__sort")?.dataset.key, direction: current.getAttribute("aria-sort") };
     on(el, "click", event => {
@@ -228,7 +229,10 @@ const ENHANCERS = {
       const key = button.dataset.key, th = button.closest("th"), index = heads.indexOf(th);
       sort = { key, direction: nextDirection(sort, key) };
       const body = el.querySelector("tbody");
-      const rows = [...body.rows].map(tr => ({ tr, [key]: tr.cells[index]?.textContent ?? "" }));
+      // Rows with the same value keep the order the page came with; rows added since come last.
+      for (const tr of body.rows) if (!order.includes(tr)) order.push(tr);
+      order = order.filter(tr => tr.parentElement === body);
+      const rows = order.map(tr => ({ tr, [key]: tr.cells[index]?.textContent ?? "" }));
       for (const r of sortRows(rows, { key, numeric: th.classList.contains("jn-table__head--numeric") }, sort.direction)) body.append(r.tr);
       for (const h of heads) if (h === th) h.setAttribute("aria-sort", sort.direction); else h.removeAttribute("aria-sort");
       emit(el, "sort", { ...sort });
@@ -257,6 +261,7 @@ const ENHANCERS = {
       if (atLimit(readNumber(input), i === 0 ? -1 : 1, limits())) b.setAttribute("aria-disabled", "true");
       else b.removeAttribute("aria-disabled");
     });
+    on(input, "wheel", ignoreWheel, c);
     on(el, "click", event => {
       const i = buttons.indexOf(event.target.closest(".jn-number__step"));
       if (i < 0) return;
@@ -288,6 +293,7 @@ const ENHANCERS = {
     const sync = () => { el.hidden = !input.value || input.disabled || input.readOnly; };
     sync();
     on(input, "input", sync, c);
+    c.push(onReset(input, sync));
     on(el, "click", () => clearInput(input), c);
   },
   // PasswordField: the toggle shows and hides the password, says so once, and hides it again on submit.
@@ -428,6 +434,13 @@ const ENHANCERS = {
         button.setAttribute("aria-label", fill(el.dataset.textRemove ?? COMBOBOX_TEXTS.remove, { label: labels[v] }));
         x.className = "jn-combobox__x"; x.setAttribute("aria-hidden", "true");
         button.append(labels[v], x); li.append(button);
+        if (el.dataset.name) {
+          const field = document.createElement("input");
+          const text = el.querySelector(".jn-combobox__input");
+          Object.assign(field, { type: "hidden", name: el.dataset.name, value: v, disabled: text.disabled });
+          if (text.hasAttribute("form")) field.setAttribute("form", text.getAttribute("form"));
+          li.append(field);
+        }
         return li;
       }));
     };
@@ -527,6 +540,7 @@ const ENHANCERS = {
         emit(el, "change", values);
       } else if (more && event.target.closest(".jn-chips__more")) { keep = null; expanded = !expanded; refold(); }
     }, c);
+    c.push(keepChipsFocus(el));
     return { get: key => (key === "value" ? chosen() : undefined) };
   },
 
@@ -715,12 +729,13 @@ const ENHANCERS = {
       const isRetry = button === button.parentElement.firstElementChild && button.closest(".jn-upload__file").dataset.state === "failed";
       emit(el, isRetry ? "retry" : "remove", id);
     }, c);
+    c.push(keepUploadFocus(el));
   },
 
   ".jn-pagination": (el, c) => {
     on(el, "click", event => {
       const button = event.target.closest("button.jn-pagination__link");
-      if (button) emit(el, "change", Number(button.dataset.page));
+      if (button && button.getAttribute("aria-disabled") !== "true") emit(el, "change", Number(button.dataset.page));
     }, c);
   },
 

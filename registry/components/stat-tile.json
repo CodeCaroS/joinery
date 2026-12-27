@@ -3,6 +3,7 @@
   "kind": "component",
   "group": "Content and data",
   "name": "StatTile",
+  "aliases": ["kpi"],
   "status": "stable",
   "state": "none",
   "summary": "One number with its label and a comparison, without a box around it. Only the outlier is flagged.",

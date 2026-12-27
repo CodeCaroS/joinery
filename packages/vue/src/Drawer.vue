@@ -2,7 +2,8 @@
 // Drawer: a modal navigation drawer on native <dialog>, sliding in from the inline start edge.
 // items: [{ href, label, current? }]. open drives showModal()/close(); emits "close" on the close button,
 // Escape and a click beside it. The default slot goes below the list (account, settings).
-import { onMounted, ref, watch } from "vue";
+import { onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { leaveDialog, openDialog } from "@codecaros/joinery-core/behaviors/keep-focus.js";
 import { AppLink } from "./app-link.js";
 import { IconText } from "./icon-text.js";
 const props = defineProps({ id: { type: String, required: true }, title: { type: String, required: true },
@@ -12,11 +13,12 @@ const el = ref(null);
 function sync() {
   const dialog = el.value;
   if (!dialog) return;
-  if (props.open && !dialog.open) dialog.showModal();
+  if (props.open && !dialog.open) openDialog(dialog);
   if (!props.open && dialog.open) dialog.close();
 }
 onMounted(sync);
 watch(() => props.open, sync);
+onBeforeUnmount(() => leaveDialog(el.value)); // taken out of the page while open: the focus goes back
 </script>
 
 <template>

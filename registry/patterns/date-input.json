@@ -2,6 +2,7 @@
   "id": "date-input",
   "kind": "pattern",
   "name": "Date input",
+  "aliases": ["date picker"],
   "summary": "Dates go into a native date field first. The Calendar component is for days near now where the calendar itself must show something (entries, blocked days, the week around a day).",
   "rules": [
     {

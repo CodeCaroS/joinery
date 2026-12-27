@@ -3,7 +3,8 @@
 // id is required: it ties the title to the dialog. The "actions" slot is the footer, primary action last.
 // The close button (✕, named by closeLabel) is there, as touch screens have no Escape key; :close-label="null"
 // leaves it out, only for dialogs whose own actions include a way out (ConfirmDialog's Cancel). size "wide" is for an editor or two columns.
-import { onMounted, ref, watch } from "vue";
+import { onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { leaveDialog, openDialog } from "@codecaros/joinery-core/behaviors/keep-focus.js";
 const props = defineProps({ id: { type: String, required: true }, title: { type: String, required: true }, open: Boolean, closeLabel: { type: String, default: "Close" },
   size: { type: String, default: "default" } });
 const emit = defineEmits(["close"]);
@@ -11,11 +12,12 @@ const el = ref(null);
 function sync() {
   const dialog = el.value;
   if (!dialog) return;
-  if (props.open && !dialog.open) dialog.showModal();
+  if (props.open && !dialog.open) openDialog(dialog);
   if (!props.open && dialog.open) dialog.close();
 }
 onMounted(sync);
 watch(() => props.open, sync);
+onBeforeUnmount(() => leaveDialog(el.value)); // taken out of the page while open: the focus goes back
 </script>
 
 <template>

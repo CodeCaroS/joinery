@@ -3,6 +3,7 @@
   "kind": "component",
   "group": "Forms",
   "name": "Calendar",
+  "aliases": ["date picker", "datepicker"],
   "status": "preview",
   "state": "both",
   "summary": "One month of days to choose one: the chosen day filled, today ringed, days that carry something with a dot, days that can't be chosen faded and struck through.",
@@ -111,8 +112,7 @@
     {
       "name": "texts",
       "type": "{ previous?, next?, marked? }",
-      "default": "English",
-      "description": "The words: \"Previous month\", \"Next month\" and \"has entries\", for another language or another meaning of a mark."
+      "description": "The words, in English by default: \"Previous month\", \"Next month\" and \"has entries\", for another language or another meaning of a mark."
     }
   ],
   "events": [

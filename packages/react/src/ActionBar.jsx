@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { watchActionBar } from "@codecaros/joinery-core/behaviors/action-bar.js";
 import { cx } from "./cx.js";
+import { useRefs } from "./refs.js";
 
 /**
  * Action bar: the buttons of a long form or page, kept at the bottom of the window (or of the Dialog it is in)
@@ -9,6 +10,7 @@ import { cx } from "./cx.js";
  */
 export function ActionBar({ className, children, ...rest }) {
   const ref = useRef(null);
+  const refs = useRefs(ref, rest.ref);
   useEffect(() => watchActionBar(ref.current), []);
-  return <div {...rest} ref={ref} className={cx("jn-actionbar", className)}>{children}</div>;
+  return <div {...rest} ref={refs} className={cx("jn-actionbar", className)}>{children}</div>;
 }

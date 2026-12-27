@@ -3,6 +3,7 @@
   "kind": "component",
   "group": "Overlays",
   "name": "Popover",
+  "aliases": ["popup", "flyout"],
   "status": "stable",
   "state": "both",
   "summary": "A button and a non-modal layer on the native Popover API. The page stays usable; Escape or a click beside it closes it.",

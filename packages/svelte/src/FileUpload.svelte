@@ -4,7 +4,7 @@
   // onadd gets the chosen or dropped File objects; sending them is the app's job (uploadFile() in
   // @codecaros/joinery-core/behaviors/upload.js). onretry and onremove get a file id; removable shows a Remove button per file.
   // texts overrides the words.
-  import { formatBytes, uploadSummary } from "@codecaros/joinery-core/behaviors/upload.js";
+  import { formatBytes, keepUploadFocus, uploadSummary } from "@codecaros/joinery-core/behaviors/upload.js";
   import Button from "./Button.svelte";
   import ProgressLine from "./ProgressLine.svelte";
   import StatusTag from "./StatusTag.svelte";
@@ -23,9 +23,11 @@
   }
   function change(event) { const list = [...event.target.files]; event.target.value = ""; if (list.length) onadd?.(list); }
   const meta = file => [formatBytes(file.size), file.detail].filter(Boolean).join(" · ");
+  let el = $state();
+  $effect(() => keepUploadFocus(el));
 </script>
 
-<div {...rest} class={["jn-upload", className]}>
+<div {...rest} bind:this={el} class={["jn-upload", className]}>
   <label class="jn-upload__zone" data-dragging={dragging ? "" : undefined}
     ondragenter={over} ondragover={over} ondragleave={leave} ondrop={drop}>
     <input class="jn-upload__input" type="file" {accept} {multiple} onchange={change} />

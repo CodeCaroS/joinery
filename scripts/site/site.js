@@ -66,6 +66,7 @@ const openTarget = () => {
   const stop = new AbortController();
   const sizes = new ResizeObserver(() => target.scrollIntoView());
   follow = () => { sizes.disconnect(); stop.abort(); };
+  if (part) sizes.observe(part); // the section itself grows while it opens
   for (const frame of body.querySelectorAll(".site-frame")) sizes.observe(frame);
   for (const type of ["wheel", "touchstart", "pointerdown", "keydown"]) addEventListener(type, () => follow(), { signal: stop.signal, passive: true });
 };

@@ -64,7 +64,7 @@ Source files: [react](../../packages/react/src/Calendar.jsx), [vue](../../packag
 | weekStart | `number` | `1` | First day of the week: 1 Monday, 0 Sunday. |
 | monthNames | `string[]` | `English` | Twelve month names, for another language. |
 | dayNames | `string[]` | `English` | Seven weekday names starting on Sunday; the header shows the first two letters and reads the full name. |
-| texts | `{ previous?, next?, marked? }` | `English` | The words: "Previous month", "Next month" and "has entries", for another language or another meaning of a mark. |
+| texts | `{ previous?, next?, marked? }` |  | The words, in English by default: "Previous month", "Next month" and "has entries", for another language or another meaning of a mark. |
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-calendar`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 

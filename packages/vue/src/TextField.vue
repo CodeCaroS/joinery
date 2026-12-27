@@ -2,8 +2,9 @@
 // Text field with a visible label. id is required: it ties label, hint and error to the control.
 // multiline renders a textarea. v-model holds the text. Other attributes go to the control. clearLabel
 // ("Clear {label}") adds a clear button in the frame, shown while there is text; not with multiline.
-import { computed, ref, useAttrs } from "vue";
-import { clearInput, fieldActionName } from "@codecaros/joinery-core/behaviors/field.js";
+import { computed, onBeforeUnmount, onMounted, ref, useAttrs } from "vue";
+import { clearInput, fieldActionName, onReset } from "@codecaros/joinery-core/behaviors/field.js";
+import { useStartValue } from "./start-value.js";
 defineOptions({ inheritAttrs: false });
 const props = defineProps({
   id: { type: String, required: true },
@@ -20,11 +21,15 @@ const props = defineProps({
 const emit = defineEmits(["update:modelValue"]);
 // class goes on the field, as in React, Svelte and Jinja; every other attribute on the control.
 const attrs = useAttrs();
-const controlAttrs = computed(() => { const { class: _, ...rest } = attrs; return rest; });
+const input = ref(null);
+const value = useStartValue(props, attrs, input);
+const controlAttrs = computed(() => { const { class: _, value: __, ...rest } = attrs; return { ...rest, ...value() }; });
 // prefix and suffix sit in the field's frame and describe the input; not with multiline.
 const affixed = computed(() => !props.multiline && Boolean(props.prefix || props.suffix || props.clearLabel));
-const input = ref(null);
-const typed = ref(null);
+const typed = ref(undefined);
+let stopReset;
+onMounted(() => { stopReset = onReset(input.value, () => { typed.value = input.value?.value; }); });
+onBeforeUnmount(() => stopReset?.());
 const filled = computed(() => Boolean(props.modelValue !== undefined ? props.modelValue : typed.value ?? attrs.value));
 const set = v => v !== undefined && v !== false;
 const locked = computed(() => set(attrs.disabled) || set(attrs.readonly) || set(attrs.readOnly));
@@ -43,7 +48,6 @@ const described = computed(() =>
         v-bind="controlAttrs"
         :id="id"
         class="jn-field__control"
-        :value="modelValue"
         :aria-describedby="described"
         :aria-invalid="error ? 'true' : undefined"
         ref="input"
@@ -58,10 +62,10 @@ const described = computed(() =>
       v-bind="controlAttrs"
       :id="id"
       class="jn-field__control"
-      :value="modelValue"
       :aria-describedby="described"
       :aria-invalid="error ? 'true' : undefined"
-      @input="emit('update:modelValue', $event.target.value)"
+      ref="input"
+      @input="onInput"
     />
     <p v-if="hint" class="jn-field__hint" :id="`${id}-hint`">{{ hint }}</p>
     <p v-if="error" class="jn-field__error" :id="`${id}-error`">{{ error }}</p>

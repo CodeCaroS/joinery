@@ -41,3 +41,14 @@ export const readNumber = input => (input.value === "" || Number.isNaN(input.val
 
 /** "Decrease {label}" -> "Decrease Weight". */
 export const stepLabel = (template, label) => String(template).replaceAll("{label}", label);
+
+/**
+ * For a wheel event on the input: the wheel scrolls the page and never changes the number. Browsers step a
+ * focused type=number under the wheel, but not a read-only one, so it is read-only for that moment.
+ */
+export function ignoreWheel(event) {
+  const input = event.currentTarget;
+  if (input.readOnly || input.ownerDocument.activeElement !== input) return;
+  input.readOnly = true;
+  requestAnimationFrame(() => { input.readOnly = false; }); // before the next picture, so the field never looks read-only
+}

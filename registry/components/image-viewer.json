@@ -3,6 +3,7 @@
   "kind": "component",
   "group": "Content and data",
   "name": "ImageViewer",
+  "aliases": ["lightbox"],
   "status": "preview",
   "state": "own",
   "summary": "A small button that opens a picture large in a Dialog; on a phone the picture keeps a readable width and scrolls in its own region.",

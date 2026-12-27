@@ -1,4 +1,5 @@
 // Swapping icons (#221) and icons an app passes itself (#220), in the four integrations.
+import { python } from "./python.js";
 import { afterEach, describe, expect, test } from "vitest";
 import { readFileSync } from "node:fs";
 import { createElement } from "react";
@@ -12,7 +13,7 @@ import { renderers } from "./render.js";
 import { normalize } from "./normalize.js";
 
 const FA = { prefix: "fas", iconName: "xmark", icon: [384, 512, ["close"], "f00d", "M1 2L3 4"] };
-const python = code => execFileSync("python3", ["-c", code], { env: { ...process.env, PYTHONPATH: "packages/python/src" }, encoding: "utf8" });
+const runPython = code => execFileSync(python(), ["-c", code], { env: { ...process.env, PYTHONPATH: "packages/python/src" }, encoding: "utf8" });
 afterEach(() => setIcons({ close: undefined, check: undefined, rocket: undefined }));
 
 describe("setIcons", () => {
@@ -34,7 +35,7 @@ describe("setIcons", () => {
   });
 
   test("joinery.setup(icons=...) does the same in Jinja", () => {
-    const out = python(`
+    const out = runPython(`
 import joinery
 env = joinery.environment(icons={"close": {"icon": [384, 512, [], "f00d", "M1 2L3 4"]}, "check": "fa-solid fa-check"})
 print(env.from_string('{% from "joinery/icon.jinja" import Icon %}{% from "joinery/button.jinja" import Button %}{{ Icon("close") }}{{ Icon("add") }}{% call Button(iconStart="check") %}Go{% endcall %}').render())
@@ -53,7 +54,7 @@ describe("An icon can be any element", () => {
     expect(await renderers[fw]({ name: "NavRail" }, { props: { label: "Main", items: [{ href: "/", label: "Home", icon: own[fw] }] } })).toMatch(/jn-rail__icon[^>]*>(<!--.*?-->)*<i class="own">/);
   });
   test("in Jinja: Markup is kept, plain text is escaped", () => {
-    const out = python(`
+    const out = runPython(`
 import joinery
 from markupsafe import Markup
 t = joinery.environment().from_string('{% from "joinery/button.jinja" import Button %}{% call Button(iconStart=a, iconEnd=b) %}Go{% endcall %}')

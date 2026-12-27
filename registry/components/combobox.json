@@ -3,6 +3,7 @@
   "kind": "component",
   "group": "Forms",
   "name": "Combobox",
+  "aliases": ["dropdown"],
   "status": "stable",
   "state": "controlled",
   "model": "value",
@@ -34,12 +35,17 @@
       "role": "The chip's cross, hidden from screen readers."
     },
     {
+      "part": "jn-combobox__value",
+      "hook": true,
+      "role": "With name: the hidden input a form sends, holding the value. For several choices each chip has its own."
+    },
+    {
       "part": "jn-combobox__box",
       "role": "Holds the field and its list, so the list sits right below the field."
     },
     {
       "part": "jn-combobox__input",
-      "role": "<input role=combobox> with aria-expanded, aria-controls, aria-autocomplete=list and aria-activedescendant. Extra attributes (name, data-*, aria-*) go here; class goes on the field."
+      "role": "<input role=combobox> with aria-expanded, aria-controls, aria-autocomplete=list and aria-activedescendant. Extra attributes (required, data-*, aria-*) go here; class goes on the field."
     },
     {
       "part": "jn-combobox__popup",
@@ -118,6 +124,11 @@
       "name": "placeholder",
       "type": "string",
       "description": "An example, never instead of the label."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "The name in a form. The form sends the value, not the label: once for one choice, once per chosen value for several."
     },
     {
       "name": "texts",

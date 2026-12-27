@@ -2,6 +2,7 @@
   "id": "dashboard-page",
   "kind": "page",
   "name": "Dashboard",
+  "aliases": ["overview", "kpi"],
   "summary": "What needs attention today, a few figures and how the weeks compare. For an app people open to see where things stand.",
   "route": "/",
   "order": 5,

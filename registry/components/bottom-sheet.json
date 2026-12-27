@@ -3,6 +3,7 @@
   "kind": "component",
   "group": "Overlays",
   "name": "BottomSheet",
+  "aliases": ["action sheet"],
   "status": "stable",
   "state": "controlled",
   "summary": "A modal Dialog anchored to the bottom edge, for short tasks on phones. Slides up, can be swiped down, always has a close button.",

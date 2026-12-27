@@ -21,7 +21,7 @@ export function Autocomplete({ id, label, suggestions = [], value = "", filter =
     ctl.current = createCombobox(ref.current, { onChange: v => handlers.current.onChange?.(v) });
     return () => ctl.current.destroy();
   }, []);
-  useEffect(() => { ctl.current?.refresh(); });
+  useEffect(() => { ctl.current?.refresh(value); });
   return (
     <div ref={ref} className={cx("jn-field", "jn-combobox", "jn-autocomplete", className)} data-free="" data-value={value ?? ""}
       data-filter={filter ? undefined : "off"} data-text-results={t.results} data-text-one={t.one} data-text-none={t.none} data-text-loading={t.loading}>
