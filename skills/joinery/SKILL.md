@@ -51,7 +51,7 @@ joinery has already made the visual decisions. Your job is to pick the right com
 | Nothing to show yet | **EmptyState**; **Skeleton** for the first load; **ProgressLine** while working | a spinner |
 | Actions behind a button | **Menu**; **CommandMenu** for search across commands | |
 | A short task in a layer | **Dialog**, **BottomSheet** on phones, **Popover** when the page stays usable | |
-| Navigation | **AppBar** (it includes the skip link; **SkipLink** alone only without AppBar); **BottomBar** under 600px (then `withBottomBar` on the AppBar), **NavRail** from 600px; **Drawer**; **Breadcrumbs** for three or more levels | a hamburger button: joinery has none |
+| Navigation | **AppBar** (it includes the skip link; **SkipLink** alone only without AppBar); **BottomBar** under 600px (then `withBottomBar` on the AppBar), from 600px **NavRail**, or the links in the AppBar (`withBottomBar`); **Drawer**; **Breadcrumbs** for three or more levels | a hamburger button: joinery has none |
 | A finding, a match, the word that changed | **Mark** | `<strong>` is for emphasis in running text |
 
 Every component, with when to use it and when not, is in `DESIGN.md` under Components. The full detail (anatomy, props, events, state, accessibility) is on its page at https://codecaros.github.io/joinery/ and, for tools, in `docs/graph.json` of the joinery repository: `nodes` holds every element with its rules and tokens, `edges` how they relate.

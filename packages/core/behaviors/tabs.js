@@ -29,9 +29,10 @@ export function tabFromKey(event, list) {
   return tabs[j];
 }
 
-/** Shows the tab with data-value = value in a server-rendered .jn-tabs: selection, tabindex and panels. */
+/** Shows the tab with data-value = value in a server-rendered .jn-tabs: selection, tabindex and panels. Tabs
+    inside its panels keep their own selection. */
 export function showTab(root, value) {
-  for (const tab of root.querySelectorAll('.jn-tabs__list [role="tab"]')) {
+  for (const tab of root.querySelectorAll(':scope > .jn-tabs__list [role="tab"]')) {
     const on = tab.dataset.value === value;
     tab.setAttribute("aria-selected", String(on));
     tab.tabIndex = on ? 0 : -1;

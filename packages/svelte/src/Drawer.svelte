@@ -4,13 +4,16 @@
   // Escape and a click beside it. children go below the list (account, settings).
   import { safeHref } from "@codecaros/joinery-core/behaviors/url.js";
   import IconText from "./IconText.svelte";
+  import { leaveDialog, openDialog } from "@codecaros/joinery-core/behaviors/keep-focus.js";
   let { id, title, items, open = false, closeLabel = "Close", onclose, class: className, children, ...rest } = $props();
   let el = $state();
   $effect(() => {
     if (!el) return;
-    if (open && !el.open) el.showModal();
+    if (open && !el.open) openDialog(el);
     if (!open && el.open) el.close();
   });
+  // Taken out of the page while open: the focus goes back.
+  $effect(() => { const dialog = el; return () => leaveDialog(dialog); });
 </script>
 
 <dialog {...rest} bind:this={el} {id} class={["jn-dialog", "jn-drawer", className]} aria-labelledby="{id}-title" data-open={open ? "" : undefined} closedby="any" onclose={() => onclose?.()}>

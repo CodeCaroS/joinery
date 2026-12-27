@@ -20,6 +20,9 @@ const emit = defineEmits(["update:modelValue", "toggle"]);
 const attrs = useAttrs();
 const controlAttrs = computed(() => { const { class: _, ...rest } = attrs; return rest; });
 const t = computed(() => ({ ...PASSWORD_TEXTS, ...props.texts }));
+// Without v-model the field still keeps what was typed when it renders again.
+const typed = ref(undefined);
+function onInput(event) { typed.value = event.target.value; emit("update:modelValue", event.target.value); }
 const visible = ref(false);
 const said = ref("");
 const input = ref(null);
@@ -37,9 +40,9 @@ onBeforeUnmount(() => document.removeEventListener("submit", hide, true));
     <label class="jn-field__label" :for="id">{{ label }}</label>
     <div class="jn-field__group">
       <input v-bind="controlAttrs" ref="input" :type="visible ? 'text' : 'password'" :id="id" class="jn-field__control jn-password__input"
-        :autocomplete="autocomplete" spellcheck="false" autocapitalize="none" :value="modelValue"
+        :autocomplete="autocomplete" spellcheck="false" autocapitalize="none" :value="modelValue !== undefined ? modelValue : typed ?? attrs.value"
         :aria-describedby="described" :aria-invalid="error ? 'true' : undefined"
-        @input="emit('update:modelValue', $event.target.value)" />
+        @input="onInput" />
       <button type="button" class="jn-field__action jn-password__toggle" :aria-controls="id"
         :aria-label="visible ? t.hideName : t.showName" @click="show(!visible)">
         <span>{{ visible ? t.hide : t.show }}</span><span aria-hidden="true">{{ visible ? t.show : t.hide }}</span>

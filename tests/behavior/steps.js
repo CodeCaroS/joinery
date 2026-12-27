@@ -20,6 +20,7 @@ const summary = (w, text) => [...w.mounted.target.querySelectorAll("summary")].f
 const files = names => names.split(", ").map(name => new File(["x"], name));
 const reported = (w, type) => w.mounted.events.filter(e => e.type === type);
 
+const field = (w, label) => [...w.mounted.target.querySelectorAll("label")].find(l => l.textContent.trim() === label)?.control;
 export const steps = [
   // Given
   [/^the (\w+) with:$/, async (w, name, doc) => {
@@ -219,6 +220,9 @@ export const steps = [
     input.dispatchEvent(new Event("input", { bubbles: true }));
     input.dispatchEvent(new Event("change", { bubbles: true }));
   }],
+  // A password input has no role to be found by, so its label finds it.
+  [/^I type "(.*)" into the field "(.+)"$/, async (w, text, label) => { await userEvent.fill(field(w, label), text); }],
+  [/^I turn the wheel over the (\w+) "(.+)"$/, async (w, role, name) => { await userEvent.wheel(el(w, role, name), { delta: { y: -100 }, times: 3 }); await wait(50); }],
   [/^I type "(.*)" into the (\w+) "(.+)"$/, async (w, text, role, name) => { await byRole(w, role, name).fill(text); }],
   [/^focus moves away$/, async w => { document.activeElement?.blur(); }],
   // A new visit: the component and the page's theme attributes are gone, storage stays.
@@ -340,6 +344,11 @@ export const steps = [
   [/^the field "(.+)" (shows|hides) what is typed$/, async (w, label, how) => {
     const input = () => document.getElementById(w.mounted.target.querySelector(`label`)?.htmlFor);
     await expect.poll(() => input()?.type).toBe(how === "shows" ? "text" : "password");
+  }],
+  [/^the field "(.+)" holds "(.*)"$/, async (w, label, text) => { await expect.poll(() => field(w, label).value).toBe(text); }],
+  [/^the form holds "(.*)"$/, async (w, text) => { await expect.poll(() => new URLSearchParams(new FormData(w.mounted.target.closest("form"))).toString()).toBe(text); }],
+  [/^the table "(.+)" lists "(.+)"$/, async (w, name, list) => {
+    await expect.poll(() => [...el(w, "table", name).tBodies[0].rows].map(r => r.cells[0].textContent.trim()).join(", ")).toBe(list);
   }],
   // Puts the component into a form that counts how often it is sent (#82, double submit).
   [/^the component sits in a form$/, async w => {

@@ -79,6 +79,7 @@ Source files: [react](../../packages/react/src/Combobox.jsx), [vue](../../packag
 | hint | `string` |  | Help below the field. |
 | error | `string` |  | Error below the field; sets aria-invalid. |
 | placeholder | `string` |  | An example, never instead of the label. |
+| name | `string` |  | The name in a form. The form sends the value, not the label: once for one choice, once per chosen value for several. |
 | texts | `{ results?, one?, none?, loading?, remove?, removed? }` |  | { results: "{count} results", one, none, loading, remove: "Remove {label}", removed: "{label} removed" }. |
 
 React also takes elements for label, hint, error.
@@ -264,10 +265,33 @@ Feature: Combobox
   Scenario: Extra attributes go to the input, the class to the field
     Given the Combobox with:
       """
-      { "props": { "id": "country", "label": "Country", "class": "wide", "name": "country", "aria-required": "true", "options": [ { "value": "at", "label": "Austria" } ] } }
+      { "props": { "id": "country", "label": "Country", "class": "wide", "data-kind": "place", "aria-required": "true", "options": [ { "value": "at", "label": "Austria" } ] } }
       """
     Then the combobox "Country" has "aria-required" set to "true"
-    And the combobox "Country" has "name" set to "country"
+    And the combobox "Country" has "data-kind" set to "place"
+
+  Scenario: A form sends the value, not the label
+    Given the Combobox with:
+      """
+      { "props": { "id": "country", "label": "Country", "name": "country", "value": "at", "options": [ { "value": "at", "label": "Austria" }, { "value": "de", "label": "Germany" } ] } }
+      """
+    And the component sits in a form
+    Then the form holds "country=at"
+    When I type "ger" into the combobox "Country"
+    And I press Enter
+    Then the form holds "country=de"
+
+  Scenario: With several choices a form sends each value
+    Given the Combobox with:
+      """
+      { "props": { "id": "tags", "label": "Tags", "name": "tag", "multiple": true, "value": ["a"], "options": [ { "value": "a", "label": "Design" }, { "value": "b", "label": "Travel" } ] } }
+      """
+    And the component sits in a form
+    When I type "tra" into the combobox "Tags"
+    And I press Enter
+    Then the form holds "tag=a&tag=b"
+    When I click the button "Remove Design"
+    Then the form holds "tag=b"
 ```
 
 ## Relations
@@ -293,8 +317,9 @@ Feature: Combobox
 | `.jn-combobox__chosen` | Several choices: the chosen values as a list named by the label. |
 | `.jn-combobox__chip` | A chosen value; a button that removes it ("Remove Design"). |
 | `.jn-combobox__x` | The chip's cross, hidden from screen readers. |
+| `.jn-combobox__value` | With name: the hidden input a form sends, holding the value. For several choices each chip has its own. |
 | `.jn-combobox__box` | Holds the field and its list, so the list sits right below the field. |
-| `.jn-combobox__input` | <input role=combobox> with aria-expanded, aria-controls, aria-autocomplete=list and aria-activedescendant. Extra attributes (name, data-*, aria-*) go here; class goes on the field. |
+| `.jn-combobox__input` | <input role=combobox> with aria-expanded, aria-controls, aria-autocomplete=list and aria-activedescendant. Extra attributes (required, data-*, aria-*) go here; class goes on the field. |
 | `.jn-combobox__popup` | The open list and its note; hidden while closed. |
 | `.jn-combobox__list` | role=listbox named by the label; aria-multiselectable for several, aria-busy while loading. |
 | `.jn-combobox__option` | role=option; data-active on the active one, aria-selected on the active one (one choice) or the chosen ones (several). |

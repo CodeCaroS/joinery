@@ -3,6 +3,7 @@
   "kind": "component",
   "group": "Feedback",
   "name": "StatusMessage",
+  "aliases": ["alert", "banner"],
   "status": "stable",
   "state": "none",
   "summary": "A line next to what it is about, announced when its text changes: a result, or an error that needs action.",

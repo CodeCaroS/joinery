@@ -17,9 +17,5 @@ People enter an amount. What decides is how exact it must be.
 
 ## Rules
 
-- A code is not a number: a number input drops leading zeros and rounds long numbers. ([govuk-text-input](#source-govuk-text-input))
+- A code is not a number: a number input drops leading zeros and rounds long numbers. (*no source: own assessment*)
 - Offer number fields next to a slider when the exact value matters. (*no source: own assessment*)
-
-## Sources
-
-- <a id="source-govuk-text-input"></a>**govuk-text-input** (docs): [GOV.UK Design System: Text input (appropriately-sized inputs, fixed widths in characters, prefixes and suffixes, asking for numbers)](https://design-system.service.gov.uk/components/text-input/)

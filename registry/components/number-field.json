@@ -153,7 +153,11 @@
   ],
   "rules": [
     {
-      "text": "Use a number field for amounts that are counted or measured. Numbers that are codes keep a text input with inputmode=numeric: type=number drops leading zeros and rounds long numbers.",
+      "text": "Use a number field for amounts that are counted or measured. Numbers that are codes keep a text input with inputmode=numeric, because type=number drops leading zeros and rounds long numbers.",
+      "sources": []
+    },
+    {
+      "text": "The scroll wheel never changes the number. GOV.UK advises against type=number for this reason, unless research shows a need for it: people scroll the page and change the number without noticing.",
       "sources": [
         "govuk-text-input"
       ]

@@ -1,9 +1,10 @@
 // The recommended icon set (#135): a small subset of Solar's Linear style (480 Design, CC BY 4.0), turned
 // into one list of path data per icon, so React, Vue, Svelte, Jinja and enhance.js all draw the same
 // <path> elements and the stroke comes from icons.css (1.5px, 2px on the current item), not from the file.
-// Run `npm run icons` after changing ICONS; the output is committed.
+// npm run build runs it (or npm run icons); the output is committed.
 import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { pathToFileURL } from "node:url";
 
 // joinery name -> Solar name. Names say what the icon shows, not what it is used for.
 export const ICONS = {
@@ -47,7 +48,7 @@ export function iconPaths(body, name) {
   return paths;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const require = createRequire(import.meta.url);
   const { icons } = JSON.parse(readFileSync(require.resolve("@iconify-json/solar/icons.json"), "utf8"));
   const out = Object.fromEntries(Object.entries(ICONS).map(([name, solar]) => {

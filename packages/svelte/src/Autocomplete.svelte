@@ -16,7 +16,7 @@
     ctl = createCombobox(el, { onChange: v => { value = v; onchange?.(v); } });
     return () => ctl.destroy();
   });
-  $effect(() => { suggestions; value; loading; ctl?.refresh(); });
+  $effect(() => { suggestions; value; loading; ctl?.refresh(value); });
 </script>
 
 <div bind:this={el} class={["jn-field", "jn-combobox", "jn-autocomplete", className]} data-free="" data-value={value ?? ""}

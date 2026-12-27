@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.61.0
+
+Focus, typed values and checks: what a review of the whole repository found (closes #268 to #274).
+
+Breaking, and how to move:
+
+- **Combobox** with `name` sends the value in a form, no longer the label, and with `multiple` one entry per chosen value. If the server reads the label (`country=Germany`), read the value (`country=de`) instead. The text field itself has no `name` any more.
+- **Pagination** without `href`: Previous on the first page and Next on the last are now a `<button aria-disabled="true">`, no longer a `<span role="link">`. Tests that look for a link there need `button`.
+
+Fixed:
+
+- The focus no longer falls to the top of the page: when a Dialog, BottomSheet, Drawer, CommandMenu or ConfirmDialog is taken out of the page while open, when Pagination reaches its end, after Retry and Remove in FileUpload, and when "Show fewer" in FilterChips goes away.
+- NumberField: the scroll wheel no longer changes the number.
+- Vue: TextField and PasswordField without `v-model` keep what was typed when they render again.
+- Combobox and Autocomplete show the value the app sets, also while the field has the focus.
+- React: TextField, PasswordField and HoldButton hand out their `ref`.
+- `enhance.js`: Tabs inside Tabs keep their own selection.
+- Table: Ä sorts beside A, not after Z, and with `enhance.js` rows with the same value keep their order.
+- Two ActionBars or filter bars at once: the taller one counts, and one that goes leaves the other's room.
+- `behaviors/theme-boot.js` is no longer dropped by bundlers when imported.
+
+Docs and tools:
+
+- START.md works from a fresh clone, and THEMES.md's command writes a stylesheet that applies. "On this page" links stop at their heading. The search also knows common names such as "date picker", "snackbar" and "sidebar" (registry field `aliases`).
+- Raw durations in CSS, new generated files that were never committed, renamed examples and a Python package without its CSS now fail a check.
+- A release is built in a job that cannot publish; only the finished packages go to the jobs that can.
+
 ## 0.60.0
 
 Whole pages to start from (closes #250, #262, #263).

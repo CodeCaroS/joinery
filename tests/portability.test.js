@@ -11,3 +11,9 @@ test("no file paths from import.meta.url's .pathname", () => {
     .filter(f => /import\.meta\.url\)\.pathname/.test(readFileSync(new URL(`../${f}`, import.meta.url), "utf8")));
   expect(offenders).toEqual([]);
 });
+
+test("a script that asks whether it was started itself compares file URLs", () => {
+  // `file://${path}` is no URL for C:\\… or a folder with a space: the script would do nothing and say nothing.
+  const offenders = [...files("scripts/"), ...files("evals/")].filter(f => /`file:\/\/\$\{/.test(readFileSync(new URL(`../${f}`, import.meta.url), "utf8")));
+  expect(offenders).toEqual([]);
+});

@@ -4,9 +4,10 @@
 {%- set t = {"label": "Pages", "previous": "Previous", "next": "Next", "page": "Page {page}", "gap": "more pages"} -%}
 {%- if texts %}{% set t = dict(t, **texts) %}{% endif -%}
 {%- macro step(n, content, rel, icons) -%}
-{%- if n < 1 or n > count %}<span class="jn-pagination__link" role="link" aria-disabled="true">{{ icon_text(content, icons) }}</span>
+{%- set off = n < 1 or n > count -%}
+{%- if href and off %}<span class="jn-pagination__link" role="link" aria-disabled="true">{{ icon_text(content, icons) }}</span>
 {%- elif href %}<a{{ jn_attrs({"class": "jn-pagination__link", "rel": rel, "href": jn_safe_href(jn_fill(href, page=n))}) }}>{{ icon_text(content, icons) }}</a>
-{%- else %}<button class="jn-pagination__link" type="button" data-page="{{ n }}">{{ icon_text(content, icons) }}</button>{% endif -%}
+{%- else %}<button{{ jn_attrs({"class": "jn-pagination__link", "type": "button", "data-page": none if off else n, "aria-disabled": "true" if off else none}) }}>{{ icon_text(content, icons) }}</button>{% endif -%}
 {%- endmacro -%}
 <nav{{ jn_attrs(kwargs, {"class": jn_cx("jn-pagination", class_), "aria-label": t.label}) }}>
 <ul class="jn-pagination__list">

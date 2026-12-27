@@ -7,7 +7,7 @@
   import { createCombobox, COMBOBOX_TEXTS } from "@codecaros/joinery-core/behaviors/combobox.js";
   import { fill } from "@codecaros/joinery-core/behaviors/chips.js";
   let { id, label, options = [], value = $bindable(), multiple = false, filter = true, loading = false, hint, error, placeholder,
-    texts, onchange, onsearch, class: className, ...rest } = $props();
+    texts, name, onchange, onsearch, class: className, ...rest } = $props();
   let el = $state();
   let ctl;
   const t = $derived({ ...COMBOBOX_TEXTS, ...texts });
@@ -19,19 +19,20 @@
     ctl = createCombobox(el, { onChange: v => { value = v; onchange?.(v); }, onSearch: q => onsearch?.(q) });
     return () => ctl.destroy();
   });
-  $effect(() => { options; value; loading; ctl?.refresh(); });
+  $effect(() => { options; value; loading; ctl?.refresh(value); });
 </script>
 
 <div bind:this={el} class={["jn-field", "jn-combobox", className]} data-value={multiple ? undefined : (value ?? "")}
   data-label={multiple || !value ? undefined : single} data-multiple={multiple ? "" : undefined}
-  data-filter={filter ? undefined : "off"} data-text-results={texts ? t.results : undefined} data-text-one={texts ? t.one : undefined}
+  data-filter={filter ? undefined : "off"} data-name={multiple ? name : undefined} data-text-results={texts ? t.results : undefined} data-text-one={texts ? t.one : undefined}
   data-text-none={texts ? t.none : undefined} data-text-loading={texts ? t.loading : undefined} data-text-remove={texts ? t.remove : undefined} data-text-removed={texts ? t.removed : undefined}>
   <label class="jn-field__label" id="{id}-label" for={id}>{label}</label>
   {#if multiple}
     <ul class="jn-combobox__chosen" aria-labelledby="{id}-label">
-      {#each values as v (v)}<li><button type="button" class="jn-combobox__chip" data-value={v} aria-label={fill(t.remove, { label: labelOf(v) })}>{labelOf(v)}<span class="jn-combobox__x" aria-hidden="true"></span></button></li>{/each}
+      {#each values as v (v)}<li><button type="button" class="jn-combobox__chip" data-value={v} aria-label={fill(t.remove, { label: labelOf(v) })}>{labelOf(v)}<span class="jn-combobox__x" aria-hidden="true"></span></button>{#if name}<input type="hidden" {name} value={v} disabled={rest.disabled} form={rest.form}>{/if}</li>{/each}
     </ul>
   {/if}
+  {#if name && !multiple}<input class="jn-combobox__value" type="hidden" {name} value={value ?? ""} disabled={rest.disabled} form={rest.form}>{/if}
   <div class="jn-combobox__box">
   <input {...rest} {id} class="jn-field__control jn-combobox__input" type="text" role="combobox" aria-expanded="false"
     aria-controls="{id}-list" aria-autocomplete="list" autocomplete="off" {placeholder}

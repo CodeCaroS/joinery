@@ -46,7 +46,7 @@ Read from start to end with Guidepup's virtual screen reader, in React, Vue, Sve
 1. navigation, Pages
 1. list
 1. listitem, level 1, position 1, set size 5
-1. link, Previous, disabled
+1. button, Previous, disabled
 1. end of listitem, level 1, position 1, set size 5
 1. listitem, level 1, position 2, set size 5
 1. button, Page 1, current page

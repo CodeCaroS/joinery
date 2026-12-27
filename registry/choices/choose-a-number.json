@@ -24,9 +24,7 @@
   "rules": [
     {
       "text": "A code is not a number: a number input drops leading zeros and rounds long numbers.",
-      "sources": [
-        "govuk-text-input"
-      ]
+      "sources": []
     },
     {
       "text": "Offer number fields next to a slider when the exact value matters.",

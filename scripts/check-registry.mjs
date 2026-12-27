@@ -26,6 +26,9 @@ for (const el of elements) {
   if (ids.has(el.id)) err(el, `duplicate id "${el.id}"`);
   ids.add(el.id);
   for (const key of ["name", "summary"]) if (!el[key]) err(el, `missing ${key}`);
+  // Other names people search for (the docs search reads them). Optional.
+  const { aliases } = el;
+  if (aliases !== undefined && !(Array.isArray(aliases) && aliases.every(a => typeof a === "string" && a.trim() && a === a.trim().toLowerCase()) && new Set(aliases).size === aliases.length)) err(el, "aliases must be an array of unique, non-empty, lower-case strings");
 
   for (const rule of el.rules ?? []) {
     if (!rule.text) err(el, "rule without text");
@@ -128,6 +131,7 @@ for (const el of elements) {
         const feature = parseFeature(read_(featurePath), featurePath);
         if (feature.name !== el.name) err(el, `${featurePath}: Feature name "${feature.name}" must be "${el.name}"`);
         if (!feature.scenarios.length) err(el, `${featurePath}: no scenarios`);
+        for (const s of feature.scenarios) if (!s.steps.length) err(el, `${featurePath}: scenario "${s.name}" has no steps`);
         el._scenarios = feature.scenarios.length;
       } catch (e) { err(el, `${featurePath}: ${e.message.split("\n")[0]}`); }
     }

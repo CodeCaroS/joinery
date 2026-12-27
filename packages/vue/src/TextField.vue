@@ -24,7 +24,7 @@ const controlAttrs = computed(() => { const { class: _, ...rest } = attrs; retur
 // prefix and suffix sit in the field's frame and describe the input; not with multiline.
 const affixed = computed(() => !props.multiline && Boolean(props.prefix || props.suffix || props.clearLabel));
 const input = ref(null);
-const typed = ref(null);
+const typed = ref(undefined); // without v-model the field still keeps what was typed when it renders again
 const filled = computed(() => Boolean(props.modelValue !== undefined ? props.modelValue : typed.value ?? attrs.value));
 const set = v => v !== undefined && v !== false;
 const locked = computed(() => set(attrs.disabled) || set(attrs.readonly) || set(attrs.readOnly));
@@ -43,7 +43,7 @@ const described = computed(() =>
         v-bind="controlAttrs"
         :id="id"
         class="jn-field__control"
-        :value="modelValue"
+        :value="modelValue !== undefined ? modelValue : typed ?? attrs.value"
         :aria-describedby="described"
         :aria-invalid="error ? 'true' : undefined"
         ref="input"
@@ -58,10 +58,10 @@ const described = computed(() =>
       v-bind="controlAttrs"
       :id="id"
       class="jn-field__control"
-      :value="modelValue"
+      :value="modelValue !== undefined ? modelValue : typed ?? attrs.value"
       :aria-describedby="described"
       :aria-invalid="error ? 'true' : undefined"
-      @input="emit('update:modelValue', $event.target.value)"
+      @input="onInput"
     />
     <p v-if="hint" class="jn-field__hint" :id="`${id}-hint`">{{ hint }}</p>
     <p v-if="error" class="jn-field__error" :id="`${id}-error`">{{ error }}</p>

@@ -66,7 +66,7 @@ Automated accessibility tests find only part of the problems. A new interactive 
 | Logic | Shared state machines and helpers | `tests/*.test.js` (hold, commands, shortcut …) |
 | Parity | The same HTML from React, Vue, Svelte and Jinja, rendered on the server | `tests/parity.test.js` |
 | Accessibility | axe-core, reflow, focus, forced colors, screen readers (virtual on every example, NVDA and VoiceOver on key examples), plus spot checks by a person | `tests/behavior/a11y.test.js`, `tests/behavior/screen-reader.test.js`, `tests/screen-readers/`, #80 |
-| Visual regression | No unintended visual changes: every example in every theme, light and dark, compared with the base branch. A deliberate change gets the label `visual change` and a CHANGELOG line | CI: job `visual` in `ci.yml` (`scripts/visual-compare.mjs`); before, after and diff pictures in its artifact. Review: hover and pressed looks (the pictures are at rest), and any change to `visual-compare.mjs` or the job itself, since the pull request's own copy judges it |
+| Visual regression | No unintended visual changes: every example in every theme, light and dark, compared with the base branch. A deliberate change gets the label `visual change` and a CHANGELOG line | CI: job `visual` in `visual.yml` (`scripts/visual-compare.mjs`); before, after and diff pictures in its artifact. Review: hover and pressed looks (the pictures are at rest), and any change to `visual-compare.mjs` or the job itself, since the pull request's own copy judges it |
 | Browsers | A stated browser baseline | [START.md](START.md#compatibility) |
 | Build | Packages and docs build reproducibly from the lockfile | CI: `npm ci`, `npm run verify` |
 

@@ -26,7 +26,9 @@ Feature: Pagination
       """
       { "props": { "page": 1, "count": 3 } }
       """
-    Then the link "Previous" has "aria-disabled" set to "true"
+    Then the button "Previous" has "aria-disabled" set to "true"
+    When I click the button "Previous"
+    Then "change" is not reported
 
   Scenario: Pages can be chosen with the keyboard
     Given the Pagination with:

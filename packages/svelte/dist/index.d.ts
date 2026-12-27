@@ -258,7 +258,7 @@ export type CalendarProps = Omit<SvelteHTMLElements["div"], "value" | "month" | 
   monthNames?: readonly string[];
   /** Seven weekday names starting on Sunday; the header shows the first two letters and reads the full name. */
   dayNames?: readonly string[];
-  /** The words: "Previous month", "Next month" and "has entries", for another language or another meaning of a mark. */
+  /** The words, in English by default: "Previous month", "Next month" and "has entries", for another language or another meaning of a mark. */
   texts?: { previous?: string; next?: string; marked?: string };
   /** With the ISO day chosen. React: onChange, Vue: update:modelValue, Svelte: onchange, Jinja: joinery:change. */
   onchange?: (value: string) => void;
@@ -390,7 +390,7 @@ export type CodeBlockProps = Omit<SvelteHTMLElements["div"], "code" | "label" | 
   language?: string;
   /** Numbers every line; the numbers are not copied. */
   lineNumbers?: boolean;
-  /** The copy button's label; it names what it copies, so several blocks on one page stay apart. */
+  /** The copy button's label, by default "Copy " and the label; it names what it copies, so several blocks on one page stay apart. */
   copyLabel?: string;
   /** Overrides the CopyButton's status texts. */
   texts?: { copied?: string; failed?: string };
@@ -403,7 +403,7 @@ export type CodeBlockProps = Omit<SvelteHTMLElements["div"], "code" | "label" | 
 export const CodeBlock: Component<CodeBlockProps, {}, "">;
 
 export type ComboboxOption = { value: string; label: string };
-export type ComboboxProps<M extends boolean = boolean> = Omit<SvelteHTMLElements["input"], "id" | "label" | "options" | "value" | "multiple" | "filter" | "loading" | "hint" | "error" | "placeholder" | "texts" | "onchange" | "onsearch" | "children"> & {
+export type ComboboxProps<M extends boolean = boolean> = Omit<SvelteHTMLElements["input"], "id" | "label" | "options" | "value" | "multiple" | "filter" | "loading" | "hint" | "error" | "placeholder" | "name" | "texts" | "onchange" | "onsearch" | "children"> & {
   /** Required; the field's id. The list is {id}-list, options {id}-opt-{n}. */
   id: string;
   /** The visible label. */
@@ -424,6 +424,8 @@ export type ComboboxProps<M extends boolean = boolean> = Omit<SvelteHTMLElements
   error?: string;
   /** An example, never instead of the label. */
   placeholder?: string;
+  /** The name in a form. The form sends the value, not the label: once for one choice, once per chosen value for several. */
+  name?: string;
   /** { results: "{count} results", one, none, loading, remove: "Remove {label}", removed: "{label} removed" }. */
   texts?: { results?: string; one?: string; none?: string; loading?: string; remove?: string; removed?: string };
   /** A value was picked or removed; gets the new value (an array with multiple). React: onChange, Vue: update:modelValue, Svelte: onchange. */

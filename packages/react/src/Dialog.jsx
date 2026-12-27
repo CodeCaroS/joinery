@@ -1,4 +1,5 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
+import { leaveDialog, openDialog } from "@codecaros/joinery-core/behaviors/keep-focus.js";
 import { cx } from "./cx.js";
 
 /**
@@ -13,9 +14,11 @@ export function Dialog({ id, title, open = false, closeLabel = "Close", size = "
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
+    if (open && !dialog.open) openDialog(dialog);
     if (!open && dialog.open) dialog.close();
   }, [open]);
+  // Taken out of the page while open: the focus goes back before the node is gone.
+  useLayoutEffect(() => { const dialog = ref.current; return () => leaveDialog(dialog); }, []);
   return (
     <dialog {...rest} ref={ref} id={id} className={cx("jn-dialog", size !== "default" && `jn-dialog--${size}`, className)} aria-labelledby={`${id}-title`} data-open={open ? "" : undefined}
       onClose={() => onClose?.()}>

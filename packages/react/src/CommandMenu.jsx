@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { leaveDialog, openDialog } from "@codecaros/joinery-core/behaviors/keep-focus.js";
 import { filterCommands, moveActive } from "@codecaros/joinery-core/behaviors/commands.js";
 import { isComposing } from "@codecaros/joinery-core/behaviors/keys.js";
 import { formatShortcut, ariaKeyShortcuts, isApple } from "@codecaros/joinery-core/behaviors/shortcut.js";
@@ -24,9 +25,11 @@ export function CommandMenu({ id, open = false, commands = [], recent = [], labe
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
-    if (open && !dialog.open) { setQuery(""); setActive(0); dialog.showModal(); }
+    if (open && !dialog.open) { setQuery(""); setActive(0); openDialog(dialog); }
     if (!open && dialog.open) dialog.close();
   }, [open]);
+  // Taken out of the page while open: the focus goes back before the node is gone.
+  useLayoutEffect(() => { const dialog = ref.current; return () => leaveDialog(dialog); }, []);
   useEffect(() => { ref.current?.querySelector('[aria-selected="true"]')?.scrollIntoView?.({ block: "nearest" }); }, [active, query]);
 
   const run = command => { if (command) onRun?.(command.id); };

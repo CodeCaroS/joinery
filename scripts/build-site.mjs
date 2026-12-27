@@ -212,7 +212,7 @@ const colorSwatch = n => {
 // What the overview's search looks through. Tokens are apart (data-tokens): nearly every element uses a color
 // token, so "color" would find nearly every element.
 const tokenText = el => (el._tokens ?? []).map(n => `--jn-${n}`).join(" ");
-const searchText = el => [el.name, el.id, el.summary, ...(el.anatomy ?? []).map(a => a.part), ...(el.props ?? []).map(p => p.name)].join(" ").toLowerCase();
+const searchText = el => [el.name, el.id, el.summary, ...(el.anatomy ?? []).map(a => a.part), ...(el.props ?? []).map(p => p.name), ...(el.aliases ?? [])].join(" ").toLowerCase();
 
 const pages = elements.filter(e => e.kind === "page");
 const routes = new Map(pages.map(p => [p.route, p.id])); // the example pages link to each other
@@ -246,7 +246,9 @@ for (const el of elements) {
 </figure>`;
     }).join("\n")}`);
   }
-  if (el.kind === "component") add("Install", `<dl class="site-dl"><dt>React</dt><dd><code>npm i @codecaros/joinery-react</code></dd><dt>Vue</dt><dd><code>npm i @codecaros/joinery-vue</code></dd><dt>Svelte</dt><dd><code>npm i @codecaros/joinery-svelte</code></dd><dt>Python (Jinja)</dt><dd><code>pip install codecaros-joinery</code></dd><dt>CSS</dt><dd>${el.css.map(f => `<code>@codecaros/joinery-core/css/${esc(f)}</code>`).join(", ")}</dd></dl>`);
+  // Remove this note (and its use below) at the first release.
+  const unreleased = `<p>The packages are not on npm or PyPI yet: <a href="start.html">Start here</a> shows how to install them from the repository.</p>`;
+  if (el.kind === "component") add("Install", `${unreleased}<dl class="site-dl"><dt>React</dt><dd><code>npm i @codecaros/joinery-react</code></dd><dt>Vue</dt><dd><code>npm i @codecaros/joinery-vue</code></dd><dt>Svelte</dt><dd><code>npm i @codecaros/joinery-svelte</code></dd><dt>Python (Jinja)</dt><dd><code>pip install codecaros-joinery</code></dd><dt>CSS</dt><dd>${el.css.map(f => `<code>@codecaros/joinery-core/css/${esc(f)}</code>`).join(", ")}</dd></dl>`);
   if (el.props?.length) add("Props", `<div class="site-scroll" tabindex="0" role="region" aria-label="Props table"><table class="site-table"><thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead><tbody>${el.props.map(p => `<tr><th scope="row"><code>${esc(p.name)}</code></th><td><code>${esc(shownType(p.type))}</code></td><td>${p.default ? `<code>${esc(p.default)}</code>` : p.required ? "required" : ""}</td><td>${prose(p.description)}</td></tr>`).join("")}</tbody></table></div>${elementsNote(el.props) ? `<p>${prose(elementsNote(el.props))}</p>` : ""}${el.kind === "component" ? `<p>Other attributes (<code>aria-*</code>, <code>data-*</code> and native ones such as <code>required</code>) go to <code>.${esc(el.attributes)}</code>.</p>` : ""}${el.events?.length ? `<h3>Events</h3><dl class="site-dl">${el.events.map(e => `<dt><code>${esc(e.name)}</code>${e.type && e.type !== "native" ? ` with <code>${esc(e.type)}</code>` : ""}</dt><dd>${prose(e.description)}</dd>`).join("")}</dl>` : ""}${el.state ? `<h3>State</h3><p><code>${esc(el.state)}</code>: ${esc(STATE_MEANING[el.state])}</p>` : ""}${el.states?.length ? `<h3>States</h3><p>${el.states.map(s => `<code>${esc(s)}</code>`).join(", ")}</p>` : ""}${el.interaction ? `<h3>Interaction states</h3><dl class="site-dl">${Object.entries(el.interaction).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${prose(v)}</dd>`).join("")}</dl>` : ""}`);
   if (el.a11y?.length) add("Accessibility", `<ul>${el.a11y.map(a => `<li>${prose(a)}</li>`).join("")}</ul>${isInteractive(el) || el.tested?.length ? `<h3>Checked by hand</h3>${el.tested?.length ? `<ul>${testedLines(el).map(t => `<li>${prose(t)}</li>`).join("")}</ul>` : `<p>${NOT_TESTED.replace("What tests cannot see", '<a href="manual-checks.html">What tests cannot see</a>')}</p>`}` : ""}`);
   if (el.glyphs) add("Glyphs", `<p>Characters that components draw, each in a custom property. Set them on <code>:root</code> or on any container.</p><ul>${[...el.glyphs, ...el.glyphSettings].map(g => `<li><code>--jn-glyph-${esc(g.name)}</code>${g.default ? ` <span>${esc(g.default)}</span>` : ""}: ${prose(g.use)}</li>`).join("")}</ul>`);
@@ -340,7 +342,7 @@ writeFileSync(new URL("elements.html", out), shell({
 <div class="site-results" data-results>
 ${GROUPS.map(([id, label, list]) => `<section class="site-group" data-group="${id}" aria-labelledby="g-${id}"><h2 id="g-${id}">${esc(label)}</h2>
 <ul class="${list[0].kind === "component" ? "site-tiles" : "site-list"}">${list.map(entry).join("")}</ul></section>`).join("\n")}
-<p class="site-empty" hidden data-empty>Nothing matches. Try a shorter word or show all.</p>
+<p class="site-empty" hidden data-empty>Nothing matches. Try a shorter word or show all. Whole pages, such as a sign-in page, are under <a href="pages.html">Pages</a>.</p>
 <section aria-labelledby="status"><h2 id="status">Status</h2><dl class="site-dl">${Object.entries(STATUS_MEANING).map(([k, v]) => `<dt><code>${esc(k)}</code></dt><dd>${prose(v[0].toUpperCase() + v.slice(1))}.</dd>`).join("")}</dl></section>
 </div></div>`,
 }));
@@ -389,7 +391,7 @@ const sample = sampleIds.map(id => byId.get(id).examples[0].html).join("\n");
 writeFileSync(new URL("themes.html", out), shell({
   title: "Themes · joinery", scripts: ["themes-page.js"],
   main: `<h1>Themes</h1>
-<p class="site-lead">A theme is colors and a font, nothing else. Every built-in theme passes the same contrast checks in light and dark; one that fails does not build.</p>
+<p class="site-lead">A theme is colors, a font and corners, nothing else. Every built-in theme passes the same contrast checks in light and dark; one that fails does not build.</p>
 <section aria-labelledby="built-in"><h2 id="built-in">Built in</h2>
 <ul class="site-themes">${themes.map(t => `<li><h3>${esc(t.label ?? t.name)}</h3><p>${prose(t.description)}</p><p class="site-quiet">Font: ${t.font ? `<code>${esc(t.font)}</code>` : "system sans"} · Corners: ${t.corners ?? "slight"}</p>
 <table class="site-table site-table--swatch"><caption class="jn-sr">${esc(t.name)} colors</caption><thead><tr><th scope="col">Color</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead><tbody>${swatchNames.map(k => `<tr><th scope="row">${k}</th>${t.colors[k].map(v => `<td><span class="site-swatch" data-swatch="${esc(v)}" aria-hidden="true"></span><code>${esc(v)}</code></td>`).join("")}</tr>`).join("")}</tbody></table></li>`).join("")}</ul>

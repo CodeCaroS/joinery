@@ -5,7 +5,7 @@
 // (arrow keys step the focused input) and named from decreaseLabel / increaseLabel ("{label}" is replaced).
 // disabled or readonly also stops the buttons.
 import { computed, ref, useAttrs } from "vue";
-import { stepValue, atLimit, readNumber, stepLabel, saidText, numberInputMode } from "@codecaros/joinery-core/behaviors/number.js";
+import { stepValue, atLimit, readNumber, stepLabel, saidText, numberInputMode, ignoreWheel } from "@codecaros/joinery-core/behaviors/number.js";
 defineOptions({ inheritAttrs: false });
 const props = defineProps({
   id: { type: String, required: true },
@@ -46,7 +46,7 @@ function press(direction) {
         :aria-disabled="limit(-1) ? 'true' : undefined" @click="press(-1)"><span class="jn-glyph jn-glyph--minus" aria-hidden="true"></span></button>
       <input v-bind="controlAttrs" type="number" :id="id" class="jn-field__control jn-number__input" :inputmode="numberInputMode(min)"
         :min="min" :max="max" :step="step" :value="modelValue ?? ''" :aria-describedby="described"
-        :aria-invalid="error ? 'true' : undefined" @input="emit('update:modelValue', readNumber($event.target))" />
+        :aria-invalid="error ? 'true' : undefined" @wheel.passive="ignoreWheel" @input="emit('update:modelValue', readNumber($event.target))" />
       <span v-if="unit" class="jn-field__affix" :id="`${id}-unit`">{{ unit }}</span>
       <button type="button" class="jn-number__step" tabindex="-1" :aria-controls="id" :aria-label="stepLabel(increaseLabel, label)"
         :aria-disabled="limit(1) ? 'true' : undefined" @click="press(1)"><span class="jn-glyph jn-glyph--plus" aria-hidden="true"></span></button>

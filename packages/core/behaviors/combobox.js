@@ -10,6 +10,9 @@
 // chosen values are chips before the field; picking toggles one, the list stays open, onChange gets the
 // new array. A chip's button or Backspace in the empty field removes one, and the status line says so.
 // value is controlled: the app renders the chips (and the chosen value) from what onChange reports.
+// The app's value wins: refresh(value) shows it also while the field has the focus, so an app that empties a
+// search after submit, or keeps a picked option out of the field, sees what it set. A form sends the value,
+// not the label: a hidden input (.jn-combobox__value) follows a single choice, and each chip has its own.
 // Emptying the field and leaving it clears a single choice (onChange gets "").
 // Free text (data-free, Autocomplete): the text is the value and the options are only suggestions. onChange
 // gets the text as it is typed and the suggestion taken; Escape closes the list and keeps the text (and
@@ -43,6 +46,7 @@ export function createCombobox(root, { onChange = () => {}, onSearch = () => {} 
   const status = root.querySelector(".jn-combobox__status");
   const note = root.querySelector(".jn-combobox__note");
   if (!input || !list) return { refresh() {}, destroy() {} };
+  const hidden = root.querySelector(":scope > .jn-combobox__value");
   const multiple = root.hasAttribute("data-multiple");
   const free = root.hasAttribute("data-free");
   let marked = null;
@@ -53,6 +57,10 @@ export function createCombobox(root, { onChange = () => {}, onSearch = () => {} 
   const listeners = [];
   const on = (el, type, fn, opts) => { el.addEventListener(type, fn, opts); listeners.push([el, type, fn, opts]); };
   let open = false, active = null, said = null;
+  // known: the value this field stands for. A framework writes data-value itself before it calls refresh.
+  let known = root.dataset.value ?? "";
+  let given = known; // the app's value at the last refresh
+  const setValue = value => { known = value; root.dataset.value = value; if (hidden) hidden.value = value; };
 
   const options = () => [...list.querySelectorAll('[role="option"]')];
   const shown = () => options().filter(o => !o.hidden);
@@ -134,11 +142,11 @@ export function createCombobox(root, { onChange = () => {}, onSearch = () => {} 
     } else if (free) {
       // Through setText, so an app that loads suggestions on onSearch loads them for the text taken.
       setText(label(option));
-      root.dataset.value = input.value;
+      setValue(input.value);
       hide();
       onChange(input.value);
     } else {
-      root.dataset.value = value;
+      setValue(value);
       root.dataset.label = label(option);
       input.value = label(option);
       hide();
@@ -153,7 +161,7 @@ export function createCombobox(root, { onChange = () => {}, onSearch = () => {} 
     const first = !free && input.value.trim() ? shown()[0] ?? null : null;
     setActive(first); report();
     onSearch(input.value);
-    if (free) { root.dataset.value = input.value; onChange(input.value); }
+    if (free) { setValue(input.value); onChange(input.value); }
   });
   on(input, "click", () => { if (!open) show(); });
   on(input, "keydown", event => {
@@ -168,7 +176,7 @@ export function createCombobox(root, { onChange = () => {}, onSearch = () => {} 
       // A free-text list with no suggestion is out of sight: the first Escape already clears the text.
       const seen = open && (!free || shown().length > 0 || loading());
       if (seen) { event.preventDefault(); hide(); if (!multiple && !free) setText(chosenLabel()); }
-      else if (input.value) { event.preventDefault(); hide(); setText(""); if (free) { root.dataset.value = ""; onChange(""); } }
+      else if (input.value) { event.preventDefault(); hide(); setText(""); if (free) { setValue(""); onChange(""); } }
     } else if (event.key === "Backspace" && multiple && !input.value) {
       const values = chosen();
       if (values.length) remove(values.at(-1));
@@ -189,14 +197,25 @@ export function createCombobox(root, { onChange = () => {}, onSearch = () => {} 
     if (multiple || free) return;
     // An emptied field clears an optional choice; any other text goes back to the chosen label.
     if (!input.value.trim() && root.dataset.value) {
-      root.dataset.value = ""; delete root.dataset.label;
+      setValue(""); delete root.dataset.label;
       onChange("");
     } else setText(chosenLabel());
   });
 
   return {
-    // After the app changed options, value or loading: filter, marks and status again.
-    refresh() {
+    // After the app changed options, value or loading: filter, marks and status again. value: the app's value,
+    // when it has one (undefined: the field keeps its own).
+    refresh(value) {
+      if (value !== undefined && !multiple) {
+        const next = value ?? "";
+        // Free text is reported with every key, and the app may answer a moment later: only a new value of the app counts.
+        if (next !== known && (!free || next !== given)) {
+          setValue(next);
+          if (!next) delete root.dataset.label;
+          input.value = free ? next : chosenLabel();
+        } else if (hidden) hidden.value = known;
+        given = next;
+      }
       // The active option may be gone (new results) or have a new id (a framework reused its node).
       if (active && (!active.isConnected || !list.contains(active))) setActive(null);
       if (open) filter(); else options().forEach(o => { o.hidden = false; });

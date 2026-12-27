@@ -36,8 +36,11 @@ const ALLOWED = {
   "Calendar.disabled": "[] and no days disabled render the same",
   "Calendar.monthNames": "the English names; Jinja reads the same list as jn_month_names",
   "Calendar.dayNames": "the English names; Jinja reads the same list as jn_day_names",
+  "ToggleGroup.value": "without a value the component holds its own, which starts empty",
   "Heatmap.dayNames": "the English names; Jinja reads the same list as jn_day_names",
 };
+// Defaults that live in the shared behavior, not in the props.
+const ELSEWHERE = { "Tooltip.delay": constants.TOOLTIP_DELAY, "Tooltip.skip": constants.TOOLTIP_SKIP };
 const ALLOWED_BY_NAME = Object.fromEntries(Object.entries(ALLOWED).map(([k, v]) => [k.includes(".") ? `${k.split(".")[0]}.${name(k.split(".")[1])}` : name(k), v]));
 const allowed = (el, prop) => ALLOWED_BY_NAME[name(prop)] || ALLOWED_BY_NAME[`${el.name}.${name(prop)}`];
 const resolve = v => (v !== undefined && v in constants ? constants[v] : v);
@@ -84,10 +87,11 @@ describe.each(components.map(el => [el.name, el]))("%s", (_, el) => {
     const wrong = [];
     for (const p of el.props ?? []) {
       const key = name(p.name.split(/[\s/]/)[0]);
-      const code = all.react.props[key] ?? all.svelte.props[key];
+      const code = all.react.props[key] ?? all.svelte.props[key] ?? ELSEWHERE[`${el.name}.${key}`];
       let doc;
-      try { doc = p.default === undefined ? undefined : JSON.stringify(JSON.parse(p.default)); } catch { continue; } // prose ("all")
+      try { doc = p.default === undefined ? undefined : JSON.stringify(JSON.parse(p.default)); } catch { doc = p.default; } // prose ("all")
       if (doc !== undefined && code !== undefined && doc !== code && !allowed(el, key)) wrong.push(`${p.name}: registry ${doc}, code ${code}`);
+      if (doc !== undefined && code === undefined && !allowed(el, key)) wrong.push(`${p.name}: registry ${doc}, but the code states no default`);
     }
     // A plain default in the code (not an empty list or object) is written in the registry too.
     for (const [key, code] of Object.entries(all.react.props)) {

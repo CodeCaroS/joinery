@@ -108,8 +108,7 @@
     {
       "name": "copyLabel",
       "type": "string",
-      "default": "\"Copy \" + label",
-      "description": "The copy button's label; it names what it copies, so several blocks on one page stay apart."
+      "description": "The copy button's label, by default \"Copy \" and the label; it names what it copies, so several blocks on one page stay apart."
     },
     {
       "name": "texts",

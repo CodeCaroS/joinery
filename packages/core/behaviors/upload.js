@@ -1,5 +1,6 @@
 // File upload helpers. The component shows files and their state; sending them is the app's job, and
 // checking them is the server's (allowlist, signature, size, own file names: see the OWASP cheat sheet).
+import { keepFocus } from "./keep-focus.js";
 
 // The words for the status line under the files (a polite live region, always rendered): it changes as
 // files finish or fail, so screen readers hear the outcome (WCAG 4.1.3). A failure names the file and why,
@@ -89,4 +90,22 @@ export function checkFiles(files, { accept = "", maxSize = Infinity } = {}) {
     if (reason) rejected.push({ file, reason }); else accepted.push(file);
   }
   return { accepted, rejected };
+}
+
+/**
+ * Retry and Remove take their own button away. The focus then goes to the other button of the same file, else
+ * to the file now in its place, else to the file input. Returns a function that stops it.
+ */
+export function keepUploadFocus(root) {
+  const files = () => [...root.querySelectorAll(".jn-upload__file")];
+  const button = file => file?.querySelector(".jn-upload__actions .jn-button");
+  return keepFocus(root, {
+    note: el => { const file = el.closest(".jn-upload__file"); return file && { id: file.dataset.id, index: files().indexOf(file) }; },
+    next: (_, place) => {
+      if (!place) return null;
+      const list = files();
+      const same = list.find(f => f.dataset.id === place.id);
+      return button(same ?? list[Math.min(place.index, list.length - 1)]) ?? root.querySelector(".jn-upload__input");
+    },
+  });
 }

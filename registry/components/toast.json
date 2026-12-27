@@ -3,6 +3,7 @@
   "kind": "component",
   "group": "Feedback",
   "name": "Toast",
+  "aliases": ["notification", "snackbar"],
   "status": "stable",
   "state": "controlled",
   "summary": "A short confirmation that needs no answer (\"Copied\", \"Saved\"): the UndoToast's box without Undo.",

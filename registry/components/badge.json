@@ -3,6 +3,7 @@
   "kind": "component",
   "group": "Feedback",
   "name": "Badge",
+  "aliases": ["pill"],
   "status": "stable",
   "state": "none",
   "summary": "A count or a dot inside another element, e.g. unread messages on a navigation item. The number is capped on screen; the full count is read as part of the element's name.",

@@ -2,10 +2,10 @@
 // renderJinjaList(items) renders [{ name, props, text?, child? }] in one Python run.
 // renderJinjaSources(list) renders whole templates.
 // Needs Python 3 with Jinja2 (pip install ./packages/python); JOINERY_PYTHON picks the interpreter.
+import { python } from "./python.js";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
-const python = () => process.env.JOINERY_PYTHON ?? "python3";
 const script = fileURLToPath(new URL("./render_jinja.py", import.meta.url));
 const options = { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 };
 

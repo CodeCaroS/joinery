@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { clearInput, fieldActionName } from "@codecaros/joinery-core/behaviors/field.js";
 import { cx } from "./cx.js";
+import { useRefs } from "./refs.js";
 
 /**
  * Text field with a visible label. id is required: it ties label, hint and error to the control.
@@ -16,13 +17,14 @@ export function TextField({ id, label, hint, error, multiline = false, width = "
   const [filled, setFilled] = useState(() => Boolean(rest.value ?? rest.defaultValue));
   useEffect(() => { if (rest.value !== undefined) setFilled(Boolean(rest.value)); }, [rest.value]);
   const input = useRef(null);
+  const refs = useRefs(input, rest.ref);
   const described = [grouped && prefix && `${id}-prefix`, grouped && suffix && `${id}-suffix`, hint && `${id}-hint`, error && `${id}-error`]
     .filter(Boolean).join(" ") || undefined;
   const Control = multiline ? "textarea" : "input";
   const control = (
     <Control
       {...rest}
-      ref={input}
+      ref={refs}
       id={id}
       className="jn-field__control"
       aria-describedby={described}

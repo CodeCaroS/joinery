@@ -94,7 +94,7 @@ Source files: [react](../../packages/react/src/CodeBlock.jsx), [vue](../../packa
 | label | `string` | required | Visible name in the bar and the name of the code region, e.g. "HTML". |
 | language | `string` |  | Highlights the code: html, vue, svelte, css, js, ts, jsx, tsx, json, php, python, bash, jinja, sql, yaml (and aliases like typescript, py, sh, yml). Also set as class language-<x> on <code>. Unknown or missing: plain text. |
 | lineNumbers | `boolean` | `false` | Numbers every line; the numbers are not copied. |
-| copyLabel | `string` | `"Copy " + label` | The copy button's label; it names what it copies, so several blocks on one page stay apart. |
+| copyLabel | `string` |  | The copy button's label, by default "Copy " and the label; it names what it copies, so several blocks on one page stay apart. |
 | texts | `{ copied?, failed? }` |  | Overrides the CopyButton's status texts. |
 | wrap | `boolean` | `false` | Wrap long lines instead of scrolling. |
 

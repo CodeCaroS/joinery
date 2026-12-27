@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { PASSWORD_TEXTS } from "@codecaros/joinery-core/behaviors/field.js";
 import { cx } from "./cx.js";
+import { useRefs } from "./refs.js";
 
 export { PASSWORD_TEXTS };
 
@@ -16,6 +17,7 @@ export function PasswordField({ id, label, hint, error, autocomplete = "current-
   const [visible, setVisible] = useState(false);
   const [said, setSaid] = useState("");
   const input = useRef(null);
+  const refs = useRefs(input, rest.ref);
   const show = next => { setVisible(next); setSaid(next ? t.shown : t.hidden); onToggle?.(next); };
   // Sending the form hides the password again. Listening on the document finds the form whenever the field
   // is put into one, and needs no form at mount.
@@ -34,7 +36,7 @@ export function PasswordField({ id, label, hint, error, autocomplete = "current-
       data-texts={texts ? JSON.stringify(texts) : undefined}>
       <label className="jn-field__label" htmlFor={id}>{label}</label>
       <div className="jn-field__group">
-        <input {...rest} ref={input} type={visible ? "text" : "password"} id={id} className="jn-field__control jn-password__input"
+        <input {...rest} ref={refs} type={visible ? "text" : "password"} id={id} className="jn-field__control jn-password__input"
           autoComplete={autocomplete} spellCheck="false" autoCapitalize="none"
           aria-describedby={described} aria-invalid={error ? "true" : undefined} />
         <button type="button" className="jn-field__action jn-password__toggle" aria-controls={id}

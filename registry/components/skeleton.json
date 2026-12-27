@@ -3,6 +3,7 @@
   "kind": "component",
   "group": "Feedback",
   "name": "Skeleton",
+  "aliases": ["loading"],
   "status": "stable",
   "state": "none",
   "summary": "Static grey blocks in the shape of the content to come, for the first load of a page or list whose layout is known.",

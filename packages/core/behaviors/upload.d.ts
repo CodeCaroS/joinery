@@ -10,6 +10,8 @@ export function uploadFile(url: string, file: File, options?: {
 export function preview(file: Blob): { url: string; revoke: () => void };
 /** Stops the browser from opening a file dropped next to the drop zone. Returns a function that ends it. */
 export function catchStrayDrops(target?: EventTarget): () => void;
+/** Moves the focus on when Retry or Remove takes its own button away. Returns a function that ends it. */
+export function keepUploadFocus(root: Element): () => void;
 /** Sorts chosen files before sending them. For the person, not for security: the server checks again. */
 export function checkFiles(files: Iterable<File>, options?: { accept?: string; maxSize?: number }): {
   accepted: File[]; rejected: { file: File; reason: "type" | "size" | "empty" }[];

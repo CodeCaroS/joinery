@@ -1,6 +1,6 @@
 // Table sorting, shared by every renderer: sortRows(rows, column, direction) returns a new, stably sorted
 // list. Numeric columns compare numbers (an empty or non-numeric value counts as the lowest); the others
-// compare text without case. joinery.helpers.sort_rows does the same in Python, so the server renders
+// compare text without case, with accented letters beside their plain ones (Ä next to A). joinery.helpers.sort_rows does the same in Python, so the server renders
 // the same order. cellText gives the text shown in a cell.
 
 export const SORT_TEXTS = { ascending: "ascending", descending: "descending" };
@@ -14,7 +14,10 @@ function sortKey(value, numeric) {
     const n = value === "" || value === null || value === undefined || typeof value === "boolean" ? NaN : Number(value);
     return Number.isNaN(n) ? -Infinity : n;
   }
-  return cellText(value).toLowerCase();
+  // The plain letters first, the accents only decide between equal ones. No Intl.Collator: Python has to get
+  // the same order, and the order must not depend on the language of the browser.
+  const text = cellText(value).toLowerCase();
+  return `${text.replaceAll("ß", "ss").normalize("NFD").replace(/\p{M}/gu, "")}\u0000${text}`;
 }
 
 /** rows sorted by column.key; direction "ascending" or "descending"; anything else keeps the order. */

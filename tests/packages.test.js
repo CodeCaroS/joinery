@@ -44,7 +44,9 @@ test("the Python package has the same version", () => {
 });
 
 test("the tarballs hold only what ships", () => {
-  const packs = JSON.parse(execFileSync("npm", ["pack", "--dry-run", "--json", "--workspaces", "--ignore-scripts"],
+  // Under npm run, npm_execpath is npm's own script: on Windows the command is npm.cmd, which can't be run directly.
+  const [command, ...first] = process.env.npm_execpath?.endsWith(".js") ? [process.execPath, process.env.npm_execpath] : ["npm"];
+  const packs = JSON.parse(execFileSync(command, [...first, "pack", "--dry-run", "--json", "--workspaces", "--ignore-scripts"],
     { cwd: new URL("..", import.meta.url), encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }));
   for (const pack of packs) {
     const files = pack.files.map(f => f.path);

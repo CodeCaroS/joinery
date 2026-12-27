@@ -217,6 +217,18 @@ Feature: Table
     Then there is a rowheader named "January"
     When I click the button "North"
     Then the table "Sales" starts with "February"
+
+  Scenario: Accented letters sort beside their plain ones, and equal rows keep their order
+    Given the Table with:
+      """
+      { "props": { "id": "people", "caption": "People",
+        "columns": [ { "key": "name", "label": "Name", "sortable": true }, { "key": "city", "label": "City", "sortable": true } ],
+        "rows": [ { "name": "Zoe", "city": "Ulm" }, { "name": "Ärger", "city": "Ulm" }, { "name": "Bob", "city": "Ulm" } ] } }
+      """
+    When I click the button "Name"
+    Then the table "People" lists "Ärger, Bob, Zoe"
+    When I click the button "City"
+    Then the table "People" lists "Zoe, Ärger, Bob"
 ```
 
 ## Relations

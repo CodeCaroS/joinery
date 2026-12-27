@@ -3,6 +3,7 @@
   "kind": "component",
   "group": "Feedback",
   "name": "ProgressLine",
+  "aliases": ["spinner", "loading", "progress bar"],
   "status": "stable",
   "state": "none",
   "summary": "A thin bar for progress. With a value it fills; without one it runs.",

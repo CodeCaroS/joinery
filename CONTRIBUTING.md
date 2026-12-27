@@ -9,7 +9,7 @@ You need Node.js 22 or newer and Python 3.10 or newer with Jinja2.
 ```sh
 npm install                         # uses .npmrc (legacy-peer-deps)
 npx playwright install chromium     # once, for the behavior scenarios
-pip install ./packages/python       # Jinja2 and the joinery macros, for the parity tests
+pip install ./packages/python pyyaml   # Jinja2, the joinery macros and PyYAML, for the tests
 npm run verify                      # everything CI runs
 ```
 
@@ -28,7 +28,7 @@ Smaller loops while you work:
 ## Adding or changing a component
 
 1. **Issue first.** Describe what is missing and why, with sources. Labels: `element` or `infrastructure`, and a priority (`priority: high`, `priority: medium`, `priority: low`).
-2. **Registry entry**: `registry/components/<id>.json`. Summary, when to use and when not to use, anatomy, `attributes` (the part that receives other attributes), props with defaults, events, the state model, accessibility notes, rules with sources from `registry/sources.json`, relations (one side only) and at least one example with its exact HTML.
+2. **Registry entry**: `registry/components/<id>.json`. Summary, when to use and when not to use, anatomy, `attributes` (the part that receives other attributes), props with defaults, events, the state model, accessibility notes, rules with sources from `registry/sources.json`, relations (one side only) and at least one example with its exact HTML. Components, patterns, foundations and pages may also have `aliases`: lower-case names people search for ("date picker", "snackbar") that the docs search would otherwise miss.
 3. **Behavior**: `registry/components/<id>.feature` in Gherkin, with at least one keyboard scenario. Steps speak in roles and accessible names (`tests/behavior/steps.js`); add a step only when none fits.
 4. **CSS**: `packages/core/css/components/<id>.css`, imported in `packages/core/css/joinery.css`. Only `.jn-` selectors, only tokens (`var(--jn-…)`), logical properties, and a `prefers-reduced-motion` branch wherever something moves. A state shown with a fill or shadow also needs a rule in `forced-colors.css`.
 5. **Four implementations** with the same HTML: `packages/react/src/<Name>.jsx`, `packages/vue/src/<Name>.vue`, `packages/svelte/src/<Name>.svelte`, `packages/python/src/joinery/templates/joinery/<id>.jinja`, each exported from its `index.js`. Behavior the Jinja HTML needs goes into `packages/core/behaviors/enhance.js`; logic shared by all four goes into its own file in `packages/core/behaviors/`.

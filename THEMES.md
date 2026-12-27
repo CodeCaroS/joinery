@@ -62,7 +62,7 @@ No build needed. Print the CSS once and add it after joinery's CSS:
 node --input-type=module -e "import { createTheme, themeCss } from '@codecaros/joinery-core/behaviors/create-theme.js'; process.stdout.write(themeCss(createTheme({ name: 'shop', accent: '#2a9d8f' })))" > shop-theme.css
 ```
 
-or, from a clone of this repository, `npm run theme -- css shop --accent "#2a9d8f"`. Or make it in the
+or, from a clone of this repository, `npm run -s theme -- css shop --accent "#2a9d8f"`. Or make it in the
 browser at runtime:
 
 ```js

@@ -2,6 +2,7 @@
   "id": "sign-in-page",
   "kind": "page",
   "name": "Sign in",
+  "aliases": ["login", "log in", "signin"],
   "summary": "Two fields and one button. Nothing else competes, and a password manager can fill it in.",
   "route": "/sign-in",
   "order": 7,

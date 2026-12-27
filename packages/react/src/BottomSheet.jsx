@@ -1,4 +1,5 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
+import { leaveDialog, openDialog } from "@codecaros/joinery-core/behaviors/keep-focus.js";
 import { createSheetDrag } from "@codecaros/joinery-core/behaviors/sheet.js";
 import { cx } from "./cx.js";
 
@@ -12,9 +13,11 @@ export function BottomSheet({ id, title, open = false, closeLabel = "Close", onC
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
+    if (open && !dialog.open) openDialog(dialog);
     if (!open && dialog.open) dialog.close();
   }, [open]);
+  // Taken out of the page while open: the focus goes back before the node is gone.
+  useLayoutEffect(() => { const dialog = ref.current; return () => leaveDialog(dialog); }, []);
   useEffect(() => {
     const drag = createSheetDrag(ref.current, bar.current, { onDismiss: () => ref.current?.close() });
     return () => drag.destroy();

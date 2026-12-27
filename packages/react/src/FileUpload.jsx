@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { formatBytes, uploadSummary } from "@codecaros/joinery-core/behaviors/upload.js";
+import { useEffect, useRef, useState } from "react";
+import { formatBytes, keepUploadFocus, uploadSummary } from "@codecaros/joinery-core/behaviors/upload.js";
 import { Button } from "./Button.jsx";
 import { ProgressLine } from "./ProgressLine.jsx";
 import { StatusTag } from "./StatusTag.jsx";
@@ -19,9 +19,11 @@ export function FileUpload({ label, hint, accept, multiple = true, files = [], t
   className, ...rest }) {
   const t = { ...UPLOAD_TEXTS, ...texts };
   const [dragging, setDragging] = useState(false);
+  const ref = useRef(null);
+  useEffect(() => keepUploadFocus(ref.current), []);
   const over = event => { if (event.dataTransfer?.types?.includes("Files")) { event.preventDefault(); setDragging(true); } };
   return (
-    <div {...rest} className={cx("jn-upload", className)}>
+    <div {...rest} ref={ref} className={cx("jn-upload", className)}>
       <label className="jn-upload__zone" data-dragging={dragging ? "" : undefined}
         onDragEnter={over} onDragOver={over}
         onDragLeave={event => { if (!event.currentTarget.contains(event.relatedTarget)) setDragging(false); }}

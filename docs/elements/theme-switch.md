@@ -103,7 +103,7 @@ No person has checked this component with a screen reader yet. The automated che
 - The stored choice is applied before the first paint by behaviors/theme-boot.js, a blocking script in <head>, so a dark page never flashes white. It is an external file, so a strict CSP needs no nonce for it. ([mdn-csp](#source-mdn-csp))
 - Stored values are checked against the known modes and themes on read; anything else is ignored, never written into the page. ([owasp-xss](#source-owasp-xss))
 - Blocked or full storage only means the choice isn't remembered; the switch keeps working. ([mdn-local-storage](#source-mdn-local-storage))
-- Both themes reach the contrast minimums in light and dark, so every combination the switch offers is readable. ([wcag-contrast](#source-wcag-contrast))
+- Every built-in theme reaches the contrast minimums in light and dark, so every combination the switch offers is readable. ([wcag-contrast](#source-wcag-contrast))
 
 ## Behavior
 

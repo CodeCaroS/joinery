@@ -3,6 +3,7 @@
   "kind": "component",
   "group": "Content and data",
   "name": "Accordion",
+  "aliases": ["collapse", "collapsible"],
   "status": "stable",
   "state": "own",
   "summary": "A stack of Disclosures with one shared line between them; several can be open at once, or only one when it has a name.",

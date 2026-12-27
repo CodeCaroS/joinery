@@ -3,6 +3,7 @@
   "kind": "component",
   "group": "Choosing",
   "name": "FilterChips",
+  "aliases": ["tag", "pill"],
   "status": "stable",
   "state": "controlled",
   "summary": "Toggle buttons that narrow a list, one per option, with an optional count. Square-cornered, and a pressed chip carries a check mark.",

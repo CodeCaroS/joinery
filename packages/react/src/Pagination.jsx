@@ -14,10 +14,10 @@ export function Pagination({ page = 1, count = 1, href, around = 1, texts, iconS
   const item = (n, content, extra = {}) => {
     const off = n < 1 || n > count;
     const common = { className: "jn-pagination__link", ...extra };
+    // A button at the end stays a button, so it keeps the focus when the last page is reached with it.
+    if (!href) return <button {...common} type="button" data-page={off ? undefined : n} aria-disabled={off ? "true" : undefined} onClick={off ? undefined : () => onChange?.(n)}>{content}</button>;
     if (off) return <span {...common} role="link" aria-disabled="true">{content}</span>;
-    return href
-      ? <AppLink {...common} href={fill(href, { page: n })}>{content}</AppLink>
-      : <button {...common} type="button" data-page={n} onClick={() => onChange?.(n)}>{content}</button>;
+    return <AppLink {...common} href={fill(href, { page: n })}>{content}</AppLink>;
   };
   return (
     <nav {...rest} className={cx("jn-pagination", className)} aria-label={t.label}>
