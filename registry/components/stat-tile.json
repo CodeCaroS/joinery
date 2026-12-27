@@ -33,7 +33,7 @@
   "props": [
     {
       "name": "label",
-      "type": "string",
+      "type": "text",
       "required": true,
       "description": "What is counted."
     },
@@ -45,7 +45,7 @@
     },
     {
       "name": "compare",
-      "type": "string",
+      "type": "text",
       "required": true,
       "description": "Required: the comparison."
     },

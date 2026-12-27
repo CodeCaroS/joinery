@@ -1,7 +1,8 @@
-{#- Checkbox with its label beside it. For consent: one box per purpose, never checked in advance. -#}
-{%- macro Checkbox(id, label, hint=none, error=none, checked=false, class_=none) -%}
+{#- Checkbox with its label beside it. For consent: one box per purpose, never checked in advance. todo
+    strikes the label through once ticked, for a list that is worked off. -#}
+{%- macro Checkbox(id, label, hint=none, error=none, checked=false, todo=false, class_=none) -%}
 {%- set described = [id ~ "-hint" if hint, id ~ "-error" if error] | select | join(" ") -%}
-<div class="{{ jn_cx('jn-check', class_) }}">
+<div class="{{ jn_cx('jn-check', 'jn-check--todo' if todo else none, class_) }}">
 <input{{ jn_attrs(kwargs, {"type": "checkbox", "id": id, "class": "jn-check__input", "checked": checked,
   "aria-describedby": described or none, "aria-invalid": "true" if error else none}) }}>
 <label class="jn-check__label" for="{{ id }}">{{ label }}</label>

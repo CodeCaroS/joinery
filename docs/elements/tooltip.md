@@ -56,6 +56,8 @@ Source files: [react](../../packages/react/src/Tooltip.jsx), [vue](../../package
 | skip | `number` | `300` | Milliseconds after one closes in which the next comes without delay and animation. |
 | children / default slot | `content` |  | The trigger: one button or link. |
 
+React also takes elements for text.
+
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-tooltip`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## State

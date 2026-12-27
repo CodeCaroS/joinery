@@ -38,7 +38,7 @@
   "props": [
     {
       "name": "label",
-      "type": "string",
+      "type": "text",
       "required": true,
       "description": "Name of the control, shown as the legend."
     },

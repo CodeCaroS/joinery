@@ -16,7 +16,7 @@ One choice out of several (use SegmentedControl, or RadioGroup in a form), a sin
 
 ## Or something else
 
-- [Several answers at once](choose-several.md): compared with Checkbox, FilterChips
+- [Several answers at once](choose-several.md): compared with CheckboxGroup, FilterChips
 
 ## Examples
 

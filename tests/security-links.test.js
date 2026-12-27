@@ -15,6 +15,7 @@ const CASES = {
   Card: { id: "c1", title: "Clip", href: BAD },
   ChatLog: { label: "Chat", messages: [{ id: "1", author: "Mira", time: "14:02", text: "Here", attachments: [{ name: "a.pdf", href: BAD }] }] },
   ConsentBanner: { title: "Storage", text: "We store one setting.", privacyHref: BAD, purposes: [{ id: "a", label: "Statistics" }] },
+  DescriptionList: { items: [{ label: "Name", value: "Ada", href: BAD, action: "Change" }] },
   Drawer: { id: "d1", label: "Menu", items, open: true },
   ListGroup: { title: "Running", moreHref: BAD, moreLabel: "All" },
   ListRow: { title: "Clip", href: BAD, stateLabel: "Done" },

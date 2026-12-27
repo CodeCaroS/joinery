@@ -33,7 +33,7 @@
   "props": [
     {
       "name": "title",
-      "type": "string",
+      "type": "text",
       "required": true,
       "description": "What is missing."
     },

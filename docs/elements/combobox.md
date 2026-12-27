@@ -81,6 +81,8 @@ Source files: [react](../../packages/react/src/Combobox.jsx), [vue](../../packag
 | placeholder | `string` |  | An example, never instead of the label. |
 | texts | `{ results?, one?, none?, loading?, remove?, removed? }` |  | { results: "{count} results", one, none, loading, remove: "Remove {label}", removed: "{label} removed" }. |
 
+React also takes elements for label, hint, error.
+
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-combobox__input`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events

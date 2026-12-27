@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.58.0
+
+What three apps still built by hand (closes #249, #251, #255, #256, #257, #258).
+
+Breaking, and how to move:
+
+- Headings inside `.jn-root` that have no size of their own take the type scale: h1 the largest step, h2 the next, h3 and h4 the body size. A size your own CSS sets still wins, whatever its specificity. If your page counted on the browser's sizes, set them in your CSS.
+- An empty StatusMessage takes no space, so the gap a grid or `.jn-stack` left for it is gone.
+- The search field of a FilterBar grows into the free width. To keep it narrow, set a `max-inline-size` on it.
+- A Dialog outside `.jn-root` is as wide as one inside it. Its padding used to come on top, and on a phone it ran past the edge.
+
+New:
+
+- CheckboxGroup: several answers to one question, as a fieldset with one hint and one error. The value is the list of ticked values. `scroll` keeps a long list in a box of its own.
+- DescriptionList: facts as name and value, in rows or side by side. A row can end with a link such as "Change", which a screen reader reads as "Change delivery".
+- ActionBar: the buttons of a long form stay at the bottom of the window, above a BottomBar, and a focused field scrolls to above it.
+- Table: `stickyHeader` and `stickyColumn` keep the names in view while a large table scrolls.
+- Checkbox: `todo` crosses a ticked item out. Dialog: `size="wide"`. AppBar: `withBottomBar` hides its links on a phone, where the BottomBar has them.
+- `.jn-quiet` and `.jn-small` for a remark, a date or a source.
+- React: the types accept an element wherever the component shows one, such as a label, a hint or a title. The registry calls such a prop `text`.
+
 ## 0.57.0
 
 What an app with a router and TypeScript needs (closes #242, #243, #244, #245, #246, #247).

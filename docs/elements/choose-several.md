@@ -10,7 +10,7 @@ People pick any number of options, including none.
 
 | Use | When |
 |---|---|
-| [Checkbox](checkbox.md) | Options in a form that is sent later, one Checkbox per option under a shared legend. |
+| [CheckboxGroup](checkbox-group.md) | Options in a form that is sent later, under one legend. A single yes or no is one Checkbox. |
 | [FilterChips](filter-chips.md) | Options that narrow a list on the same page at once, each with its count. |
 | [ToggleGroup](toggle-group.md) | Two to five on/off options that belong to a tool, such as bold and italic. |
 

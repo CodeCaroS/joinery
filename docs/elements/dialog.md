@@ -52,8 +52,11 @@ Source files: [react](../../packages/react/src/Dialog.jsx), [vue](../../packages
 | title | `string` | required | Dialog title. |
 | open | `boolean` | `false` | Opens with showModal(), closes with close(). |
 | closeLabel | `string` | `"Close"` | Accessible name of the close button (✕). null leaves the button out: only for dialogs whose own actions include a way out, such as ConfirmDialog's Cancel. |
+| size | `"default" \| "wide"` | `"default"` | wide: 48rem instead of 32rem, for an editor or two columns. A question or a few fields read better at the default width. |
 | actions | `content` |  | React: actions prop, Vue: #actions slot, Svelte: actions snippet, Jinja: HTML. The decisions the dialog asks for, primary last; the close button is always there besides. |
 | children / default slot | `content` |  | What the dialog says or asks. |
+
+React also takes elements for title.
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-dialog`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
@@ -158,6 +161,14 @@ Feature: Dialog
       { "props": { "id": "confirm", "title": "Remove 3 items?", "open": true }, "text": "They are removed from the queue." }
       """
     Then the dialog is open
+
+  Scenario: A wide dialog still fits a phone
+    Given the window is 320 px wide
+    And the Dialog with:
+      """
+      { "props": { "id": "edit", "title": "Edit habit", "size": "wide", "open": true }, "text": "Name and days" }
+      """
+    Then the dialog "Edit habit" fits in the window
 ```
 
 ## Relations
@@ -165,6 +176,7 @@ Feature: Dialog
 - is constrained by [Anti-patterns](anti-patterns.md): Keeps its border: it is a layer above the page.
 - is constrained by [Elevation and surfaces](elevation.md): Raised surface, alpha edge.
 - is constrained by [Keyboard and access](keyboard.md): Focus moves into the dialog on open and back to the opener on close; Escape closes.
+- pairs with [ActionBar](action-bar.md): In a long Dialog it stays at the dialog's lower edge.
 - is extended by [BottomSheet](bottom-sheet.md): Same native modal; slides up from the bottom instead of scaling in, adds a drag bar and a close button.
 - is extended by [CommandMenu](command-menu.md): Same native modal and backdrop; replaces title and footer with the search field, the list and a key hint.
 - is extended by [ConfirmDialog](confirm-dialog.md): Same element and classes; adds the two outcome buttons and the confirm and cancel events.
@@ -187,7 +199,7 @@ Feature: Dialog
 
 | Part | Role |
 |---|---|
-| `.jn-dialog` | <dialog>, opened with showModal() so focus is trapped and Escape closes it. |
+| `.jn-dialog` | <dialog>, opened with showModal() so focus is trapped and Escape closes it. Modifier jn-dialog--wide. |
 | `.jn-dialog__bar` | The title and the close button in one row. |
 | `.jn-dialog__title` | <h2>, referenced by aria-labelledby. |
 | `.jn-dialog__close` | A visible close button (✕) named by closeLabel; always there, as touch screens have no Escape key. |

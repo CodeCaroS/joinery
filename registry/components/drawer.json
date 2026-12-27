@@ -65,7 +65,7 @@
     },
     {
       "name": "title",
-      "type": "string",
+      "type": "text",
       "required": true,
       "description": "Names the drawer and its navigation."
     },

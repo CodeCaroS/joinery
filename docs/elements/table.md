@@ -52,6 +52,16 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 <div class="jn-table jn-table--compact jn-table--stack" role="region" aria-labelledby="plans-caption" tabindex="0"><table class="jn-table__table" id="plans" role="table"><caption class="jn-table__caption" id="plans-caption">Plans per month</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader" class="jn-table__head">Plan</th><th scope="col" role="columnheader" class="jn-table__head jn-table__head--numeric"><button type="button" class="jn-table__sort" data-key="price">Price (€)<span class="jn-table__arrow" aria-hidden="true"></span></button></th><th scope="col" role="columnheader" class="jn-table__head jn-table__head--numeric">Videos</th><th scope="col" role="columnheader" class="jn-table__head">Folders</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader" class="jn-table__cell jn-table__cell--row">Free</th><td role="cell" data-label="Price (€)" class="jn-table__cell jn-table__cell--numeric">0</td><td role="cell" data-label="Videos" class="jn-table__cell jn-table__cell--numeric">500</td><td role="cell" data-label="Folders" class="jn-table__cell">By hand</td></tr><tr role="row"><th scope="row" role="rowheader" class="jn-table__cell jn-table__cell--row">Archive</th><td role="cell" data-label="Price (€)" class="jn-table__cell jn-table__cell--numeric">4</td><td role="cell" data-label="Videos" class="jn-table__cell jn-table__cell--numeric">20000</td><td role="cell" data-label="Folders" class="jn-table__cell">Suggested</td></tr></tbody></table></div>
 ```
 
+### Names that stay in view
+
+```json
+{"props":{"id":"year","caption":"Sales per region","stickyHeader":true,"stickyColumn":true,"columns":[{"key":"month","label":"Month"},{"key":"north","label":"North (€)","numeric":true},{"key":"east","label":"East (€)","numeric":true},{"key":"south","label":"South (€)","numeric":true},{"key":"west","label":"West (€)","numeric":true},{"key":"online","label":"Online (€)","numeric":true}],"rows":[{"month":"January","north":4100,"east":3650,"south":5020,"west":2900,"online":7400},{"month":"February","north":4230,"east":3740,"south":4950,"west":3110,"online":7720},{"month":"March","north":4360,"east":3830,"south":4880,"west":3320,"online":8040},{"month":"April","north":4490,"east":3920,"south":4810,"west":3530,"online":8360},{"month":"May","north":4620,"east":4010,"south":4740,"west":3740,"online":8680},{"month":"June","north":4750,"east":4100,"south":4670,"west":3950,"online":9000},{"month":"July","north":4880,"east":4190,"south":4600,"west":4160,"online":9320},{"month":"August","north":5010,"east":4280,"south":4530,"west":4370,"online":9640},{"month":"September","north":5140,"east":4370,"south":4460,"west":4580,"online":9960},{"month":"October","north":5270,"east":4460,"south":4390,"west":4790,"online":10280},{"month":"November","north":5400,"east":4550,"south":4320,"west":5000,"online":10600},{"month":"December","north":5530,"east":4640,"south":4250,"west":5210,"online":10920}]}}
+```
+
+```html
+<div class="jn-table jn-table--sticky-header jn-table--sticky-column" role="region" aria-labelledby="year-caption" tabindex="0"><table class="jn-table__table" id="year"><caption class="jn-table__caption" id="year-caption">Sales per region</caption><thead><tr><th scope="col" class="jn-table__head">Month</th><th scope="col" class="jn-table__head jn-table__head--numeric">North (€)</th><th scope="col" class="jn-table__head jn-table__head--numeric">East (€)</th><th scope="col" class="jn-table__head jn-table__head--numeric">South (€)</th><th scope="col" class="jn-table__head jn-table__head--numeric">West (€)</th><th scope="col" class="jn-table__head jn-table__head--numeric">Online (€)</th></tr></thead><tbody><tr><th scope="row" class="jn-table__cell jn-table__cell--row">January</th><td class="jn-table__cell jn-table__cell--numeric">4100</td><td class="jn-table__cell jn-table__cell--numeric">3650</td><td class="jn-table__cell jn-table__cell--numeric">5020</td><td class="jn-table__cell jn-table__cell--numeric">2900</td><td class="jn-table__cell jn-table__cell--numeric">7400</td></tr><tr><th scope="row" class="jn-table__cell jn-table__cell--row">February</th><td class="jn-table__cell jn-table__cell--numeric">4230</td><td class="jn-table__cell jn-table__cell--numeric">3740</td><td class="jn-table__cell jn-table__cell--numeric">4950</td><td class="jn-table__cell jn-table__cell--numeric">3110</td><td class="jn-table__cell jn-table__cell--numeric">7720</td></tr><tr><th scope="row" class="jn-table__cell jn-table__cell--row">March</th><td class="jn-table__cell jn-table__cell--numeric">4360</td><td class="jn-table__cell jn-table__cell--numeric">3830</td><td class="jn-table__cell jn-table__cell--numeric">4880</td><td class="jn-table__cell jn-table__cell--numeric">3320</td><td class="jn-table__cell jn-table__cell--numeric">8040</td></tr><tr><th scope="row" class="jn-table__cell jn-table__cell--row">April</th><td class="jn-table__cell jn-table__cell--numeric">4490</td><td class="jn-table__cell jn-table__cell--numeric">3920</td><td class="jn-table__cell jn-table__cell--numeric">4810</td><td class="jn-table__cell jn-table__cell--numeric">3530</td><td class="jn-table__cell jn-table__cell--numeric">8360</td></tr><tr><th scope="row" class="jn-table__cell jn-table__cell--row">May</th><td class="jn-table__cell jn-table__cell--numeric">4620</td><td class="jn-table__cell jn-table__cell--numeric">4010</td><td class="jn-table__cell jn-table__cell--numeric">4740</td><td class="jn-table__cell jn-table__cell--numeric">3740</td><td class="jn-table__cell jn-table__cell--numeric">8680</td></tr><tr><th scope="row" class="jn-table__cell jn-table__cell--row">June</th><td class="jn-table__cell jn-table__cell--numeric">4750</td><td class="jn-table__cell jn-table__cell--numeric">4100</td><td class="jn-table__cell jn-table__cell--numeric">4670</td><td class="jn-table__cell jn-table__cell--numeric">3950</td><td class="jn-table__cell jn-table__cell--numeric">9000</td></tr><tr><th scope="row" class="jn-table__cell jn-table__cell--row">July</th><td class="jn-table__cell jn-table__cell--numeric">4880</td><td class="jn-table__cell jn-table__cell--numeric">4190</td><td class="jn-table__cell jn-table__cell--numeric">4600</td><td class="jn-table__cell jn-table__cell--numeric">4160</td><td class="jn-table__cell jn-table__cell--numeric">9320</td></tr><tr><th scope="row" class="jn-table__cell jn-table__cell--row">August</th><td class="jn-table__cell jn-table__cell--numeric">5010</td><td class="jn-table__cell jn-table__cell--numeric">4280</td><td class="jn-table__cell jn-table__cell--numeric">4530</td><td class="jn-table__cell jn-table__cell--numeric">4370</td><td class="jn-table__cell jn-table__cell--numeric">9640</td></tr><tr><th scope="row" class="jn-table__cell jn-table__cell--row">September</th><td class="jn-table__cell jn-table__cell--numeric">5140</td><td class="jn-table__cell jn-table__cell--numeric">4370</td><td class="jn-table__cell jn-table__cell--numeric">4460</td><td class="jn-table__cell jn-table__cell--numeric">4580</td><td class="jn-table__cell jn-table__cell--numeric">9960</td></tr><tr><th scope="row" class="jn-table__cell jn-table__cell--row">October</th><td class="jn-table__cell jn-table__cell--numeric">5270</td><td class="jn-table__cell jn-table__cell--numeric">4460</td><td class="jn-table__cell jn-table__cell--numeric">4390</td><td class="jn-table__cell jn-table__cell--numeric">4790</td><td class="jn-table__cell jn-table__cell--numeric">10280</td></tr><tr><th scope="row" class="jn-table__cell jn-table__cell--row">November</th><td class="jn-table__cell jn-table__cell--numeric">5400</td><td class="jn-table__cell jn-table__cell--numeric">4550</td><td class="jn-table__cell jn-table__cell--numeric">4320</td><td class="jn-table__cell jn-table__cell--numeric">5000</td><td class="jn-table__cell jn-table__cell--numeric">10600</td></tr><tr><th scope="row" class="jn-table__cell jn-table__cell--row">December</th><td class="jn-table__cell jn-table__cell--numeric">5530</td><td class="jn-table__cell jn-table__cell--numeric">4640</td><td class="jn-table__cell jn-table__cell--numeric">4250</td><td class="jn-table__cell jn-table__cell--numeric">5210</td><td class="jn-table__cell jn-table__cell--numeric">10920</td></tr></tbody></table></div>
+```
+
 ## Import
 
 | Framework | Import |
@@ -76,6 +86,10 @@ Source files: [react](../../packages/react/src/Table.jsx), [vue](../../packages/
 | sort | `{ key, direction: "ascending" \| "descending" }` |  | Sort to start with; direction "ascending" or "descending". Rows are rendered in that order, also on the server. |
 | density | `"compact" \| "default" \| "comfortable"` | `"default"` | Cell padding only: compact for long lists people scan, comfortable for few rows read closely. Sort buttons never go below the minimum target size. |
 | stack | `boolean` | `false` | Below 40rem of its own width, each row becomes a card: the row header as title, every other cell as column name and value. The table roles are written out (role=table, row, cell), so screen readers keep the column names. |
+| stickyHeader | `boolean` | `false` | The column names stay in view: the region is at most 70 % of the window high and scrolls down inside. For tables longer than that. Rows shown as cards (stack) don't need it. |
+| stickyColumn | `boolean` | `false` | The row names stay in view while the table scrolls sideways. The row header has to be the first column; long names wrap. |
+
+React also takes elements for caption.
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-table`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
@@ -124,6 +138,7 @@ No person has checked this component with a screen reader yet. The automated che
 - A wide table scrolls inside its own focusable region, named by its caption; the page keeps its width. ([wcag-reflow](#source-wcag-reflow), [axe-scrollable-region-focusable](#source-axe-scrollable-region-focusable))
 - On a phone, a table with a few columns scrolls sideways in its region; with many columns people read per row, stack shows each row as a card with the column names beside the values, so nobody scrolls in two directions. ([nng-mobile-tables](#source-nng-mobile-tables))
 - Density changes only the space in the cells, in three steps; text size and targets stay. Compact for long lists people scan, comfortable for few rows read closely. ([material-density](#source-material-density))
+- When a table is larger than its region, keep the column names and the first column in view, so nobody has to remember what a number means. ([chrome-responsive-table](#source-chrome-responsive-table))
 
 ## Behavior
 
@@ -191,26 +206,38 @@ Feature: Table
     When I click the button "Price (€)"
     Then the column "Price (€)" is sorted ascending
     And "sort" is reported with {"key":"price","direction":"ascending"}
+
+  Scenario: Names that stay in view keep their roles, and sorting still works
+    Given the Table with:
+      """
+      { "props": { "id": "year", "caption": "Sales", "stickyHeader": true, "stickyColumn": true,
+        "columns": [ { "key": "month", "label": "Month" }, { "key": "north", "label": "North", "numeric": true, "sortable": true } ],
+        "rows": [ { "month": "January", "north": 3 }, { "month": "February", "north": 1 } ] } }
+      """
+    Then there is a rowheader named "January"
+    When I click the button "North"
+    Then the table "Sales" starts with "February"
 ```
 
 ## Relations
 
 - is an alternative to [BarChart](bar-chart.md): Many categories, or values people look up exactly: a sortable Table.
+- is an alternative to [DescriptionList](description-list.md): One thing versus several with the same fields.
 - is an alternative to [Heatmap](heatmap.md): A Table when exact numbers matter more than the shape of the year.
 - is an alternative to [ListRow](list-row.md): ListRow for items with one main line; Table when fields are compared across rows.
 - pairs with [Landing page](landing-page.md): Prices people compare.
 - uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-soft`
+- uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-soft`, `--jn-color-paper`
 - uses foundation [Focus](focus.md) via `--jn-focus-width`, `--jn-focus-offset`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target-min`, `--jn-size-target`
-- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`, `--jn-space-3`
+- uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`, `--jn-space-3`, `--jn-space-6`
 - uses foundation [Typography](typography.md) via `--jn-weight-heavy`, `--jn-text-s`, `--jn-weight-bold`, `--jn-text-m`
 
 ## Anatomy
 
 | Part | Role |
 |---|---|
-| `.jn-table` | Wrapper: a region named by the caption that takes focus and scrolls sideways when the table is wider than the screen. Modifiers: jn-table--compact and jn-table--comfortable (cell padding), jn-table--stack (rows as cards below 40rem; body cells then carry data-label with their column name). |
+| `.jn-table` | Wrapper: a region named by the caption that takes focus and scrolls sideways when the table is wider than the screen. Modifiers: jn-table--sticky-header and jn-table--sticky-column (column names, row names stay in view), jn-table--compact and jn-table--comfortable (cell padding), jn-table--stack (rows as cards below 40rem; body cells then carry data-label with their column name). |
 | `.jn-table__table` | The <table>. |
 | `.jn-table__caption` | The <caption>: the table's visible name. |
 | `.jn-table__head` | Column header <th scope=col>; aria-sort on the sorted one. |
@@ -242,6 +269,8 @@ Feature: Table
 | `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #131b2e, lunnoki #f1f4f7 / #00132a, pencil #f5f5f6 / #1c1d21 |
 | `--jn-size-target-min` | `24px` |
 | `--jn-size-target` | `44px` |
+| `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #0b1222, lunnoki #ffffff / #000814, pencil #ffffff / #141518 |
+| `--jn-space-6` | `48px` |
 | `--jn-text-m` | `1rem` |
 
 ## Sources
@@ -256,3 +285,4 @@ Feature: Table
 - <a id="source-axe-scrollable-region-focusable"></a>**axe-scrollable-region-focusable** (docs): [axe rule: scrollable regions must be reachable by keyboard](https://dequeuniversity.com/rules/axe/4.10/scrollable-region-focusable)
 - <a id="source-nng-mobile-tables"></a>**nng-mobile-tables** (docs): [Nielsen Norman Group: Mobile Tables: Comparisons and Other Data Tables (keep columns comparable; for row-by-row reading, stack each row)](https://www.nngroup.com/articles/mobile-tables/)
 - <a id="source-material-density"></a>**material-density** (docs): [Material Design 2: Applying density (density changes the space in components, never the text size)](https://material.io/design/layout/applying-density.html)
+- <a id="source-chrome-responsive-table"></a>**chrome-responsive-table** (docs): [Chrome for Developers: Responsive tables (sticky column and row headers with an opaque background, a focusable region, cards when narrow)](https://developer.chrome.com/docs/modern-web-guidance/guides/ui-atoms/responsive-table)

@@ -1,0 +1,23 @@
+{#- Checkbox group: a fieldset with a legend and one native checkbox per option, for several answers to one
+    question. id names the group and is the first box's id; the others get id-value. options:
+    [{value, label, hint?}]; value lists the ticked ones. scroll puts a long list in a box of its own that
+    scrolls. A form sends one id=value per ticked box. Other attributes go to the fieldset. -#}
+{%- macro CheckboxGroup(id, label, options, value=[], hint=none, error=none, scroll=false, class_=none) -%}
+{%- set described = [id ~ "-hint" if hint, id ~ "-error" if error] | select | join(" ") -%}
+<fieldset{{ jn_attrs(kwargs, {"class": jn_cx("jn-checks", class_), "aria-describedby": described or none}) }}>
+<legend class="jn-checks__legend">{{ label }}</legend>
+{%- if hint %}<p class="jn-checks__hint" id="{{ id }}-hint">{{ hint }}</p>{% endif -%}
+{%- if error %}<p class="jn-checks__error" id="{{ id }}-error">{{ error }}</p>{% endif -%}
+<div class="{{ jn_cx('jn-checks__list', 'jn-checks__list--scroll' if scroll else none) }}">
+{%- for o in options -%}
+{%- set box_id = id if loop.first else id ~ "-" ~ o.value -%}
+{%- set about = [box_id ~ "-about" if o.hint, id ~ "-error" if error] | select | join(" ") -%}
+<div class="jn-check">
+<input{{ jn_attrs({"type": "checkbox", "class": "jn-check__input", "id": box_id, "name": id, "value": o.value, "checked": o.value in (value or []), "aria-describedby": about or none, "aria-invalid": "true" if error else none}) }}>
+<label class="jn-check__label" for="{{ box_id }}">{{ o.label }}</label>
+{%- if o.hint %}<p class="jn-check__hint" id="{{ box_id }}-about">{{ o.hint }}</p>{% endif -%}
+</div>
+{%- endfor -%}
+</div>
+</fieldset>
+{%- endmacro %}

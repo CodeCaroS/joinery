@@ -52,6 +52,8 @@ Source files: [react](../../packages/react/src/EmptyState.jsx), [vue](../../pack
 | children / default slot | `content` |  | Why, and how it fills. |
 | action | `content` |  | React: action prop, Vue: #action slot, Svelte: action snippet. |
 
+React also takes elements for title.
+
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-empty`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## State

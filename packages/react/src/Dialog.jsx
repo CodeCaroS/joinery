@@ -5,9 +5,10 @@ import { cx } from "./cx.js";
  * Modal dialog on native <dialog>. open drives showModal()/close(); onClose fires on Escape and close().
  * id is required: it ties the title to the dialog. actions go in the footer, primary action last. The close
  * button (✕, named by closeLabel) is there, as touch screens have no Escape key; closeLabel={null} leaves it
- * out, only for dialogs whose own actions include a way out (ConfirmDialog's Cancel).
+ * out, only for dialogs whose own actions include a way out (ConfirmDialog's Cancel). size "wide" is for an
+ * editor or two columns; one question or a few fields read better at the default width.
  */
-export function Dialog({ id, title, open = false, closeLabel = "Close", onClose, actions, className, children, ...rest }) {
+export function Dialog({ id, title, open = false, closeLabel = "Close", size = "default", onClose, actions, className, children, ...rest }) {
   const ref = useRef(null);
   useEffect(() => {
     const dialog = ref.current;
@@ -16,7 +17,7 @@ export function Dialog({ id, title, open = false, closeLabel = "Close", onClose,
     if (!open && dialog.open) dialog.close();
   }, [open]);
   return (
-    <dialog {...rest} ref={ref} id={id} className={cx("jn-dialog", className)} aria-labelledby={`${id}-title`} data-open={open ? "" : undefined}
+    <dialog {...rest} ref={ref} id={id} className={cx("jn-dialog", size !== "default" && `jn-dialog--${size}`, className)} aria-labelledby={`${id}-title`} data-open={open ? "" : undefined}
       onClose={() => onClose?.()}>
       {closeLabel ? (
         <div className="jn-dialog__bar">

@@ -54,7 +54,7 @@
     },
     {
       "name": "title",
-      "type": "string",
+      "type": "text",
       "required": true,
       "description": "Sheet title."
     },

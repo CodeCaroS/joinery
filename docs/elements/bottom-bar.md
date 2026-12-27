@@ -143,6 +143,7 @@ Feature: BottomBar
 
 - is constrained by [Layout and viewport](layout.md): Compact windows only.
 - is constrained by [Security](security.md): safeHref() on every destination.
+- is an alternative to [ActionBar](action-bar.md): Actions of this page versus the places of the app.
 - implements [Thumb zone](thumb-zone.md)
 - implements [Navigation rail](navigation-rail.md): Its small-window half.
 - is an alternative to [NavRail](nav-rail.md): Same destinations; the window size decides.
@@ -195,6 +196,7 @@ Feature: BottomBar
 Component variables (set by the component, not tokens):
 
 - `--jn-bar-room`: Set on the page while a BottomBar is in it: the bar's height. The page scrolls focus above it, and toasts add it to their distance from the bottom, so neither covers the bar.
+- `--jn-action-room`: Read, not set: an ActionBar on the page sets it to its height, and the distance from the bottom grows by that much (0 without one).
 
 ## Sources
 

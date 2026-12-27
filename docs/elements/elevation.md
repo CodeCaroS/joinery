@@ -30,6 +30,7 @@ Two levels: paper for the page, raised for what floats above it (Dialog, Confirm
 - constrains [Dialog](dialog.md): Raised surface, alpha edge.
 - constrains [CommandMenu](command-menu.md): Concentric option corners, masked list edges.
 - constrains [BottomSheet](bottom-sheet.md): Raised surface, bar on the same surface.
+- constrains [ActionBar](action-bar.md): In a Dialog it takes the dialog's raised surface.
 - constrains [Menu](menu.md): Raised surface, alpha edge, no shadow.
 - constrains [Popover](popover.md): Raised surface, alpha edge, no shadow.
 - constrains [Combobox](combobox.md): Raised list, alpha edge, no shadow.

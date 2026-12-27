@@ -71,7 +71,10 @@ Source files: [react](../../packages/react/src/AppBar.jsx), [vue](../../packages
 | navLabel | `string` | `"Main"` | Names the navigation. |
 | skipTo | `string \| null` | `"main"` | Id of the main content for the skip link; null for none. |
 | skipLabel | `string` | `"Skip to content"` | Text of the skip link. |
+| withBottomBar | `boolean` | `false` | Leaves the navigation out under 600px, for an app that shows it in a BottomBar there. The same links twice on a phone take room and add stops. |
 | children / default slot | `content` |  | Tools at the end, such as a ThemeSwitch. |
+
+React also takes elements for title.
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-appbar`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
@@ -168,6 +171,17 @@ Feature: AppBar
       {"props": {"title": "unsaid", "items": [{"href": "/", "label": "Queue", "current": true, "iconStart": "home"}, {"href": "/library", "label": "Library", "iconStart": "search"}, {"href": "/settings", "label": "Settings", "iconStart": "settings"}]}}
       """
     Then the link "Queue" shows an icon before its label
+
+  Scenario: With a BottomBar the phone has no second navigation at the top
+    Given the AppBar with:
+      """
+      { "props": { "title": "unsaid", "withBottomBar": true, "items": [ { "href": "/", "label": "Videos" } ] } }
+      """
+    And the window is 800 px wide
+    Then there is a link named "Videos"
+    Given the window is 320 px wide
+    Then there is no link named "Videos"
+    And there is a link named "unsaid"
 ```
 
 ## Relations
@@ -187,7 +201,7 @@ Feature: AppBar
 
 | Part | Role |
 |---|---|
-| `.jn-appbar` | <header>, the banner landmark of the page; a line below, no fill. |
+| `.jn-appbar` | <header>, the banner landmark of the page; a line below, no fill. Modifier jn-appbar--with-bar: no navigation under 600px, a BottomBar has it. |
 | `.jn-appbar__home` | Link home, named by the title. |
 | `.jn-appbar__logo` | Optional logo before the title, hidden from screen readers: the title names the link. |
 | `.jn-appbar__title` | The name of the site or app. |

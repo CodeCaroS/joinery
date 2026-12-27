@@ -1,10 +1,11 @@
 {#- App bar: the page header with a skip link, the name linking home (logo: HTML, decorative), the main
     navigation (items: [{href, label, current?}]) and the caller's tools at the end. skipTo: id of the
-    main content, none for no skip link. -#}
+    main content, none for no skip link. withBottomBar leaves the navigation out under 600px, for an app that
+    shows it in a BottomBar there. -#}
 {%- from "joinery/icon.jinja" import icon_text -%}
 {%- from "joinery/skip-link.jinja" import SkipLink -%}
-{%- macro AppBar(title, home="/", logo=none, items=[], navLabel="Main", skipTo="main", skipLabel="Skip to content", class_=none) -%}
-<header{{ jn_attrs(kwargs, {"class": jn_cx("jn-appbar", class_)}) }}>
+{%- macro AppBar(title, home="/", logo=none, items=[], navLabel="Main", skipTo="main", skipLabel="Skip to content", withBottomBar=false, class_=none) -%}
+<header{{ jn_attrs(kwargs, {"class": jn_cx("jn-appbar", "jn-appbar--with-bar" if withBottomBar else none, class_)}) }}>
 {%- if skipTo %}{{ SkipLink(target=skipTo, label=skipLabel) }}{% endif -%}
 <a{{ jn_attrs({"class": "jn-appbar__home", "href": jn_safe_href(home)}) }}>
 {%- if logo %}<span class="jn-appbar__logo" aria-hidden="true">{{ logo }}</span>{% endif -%}

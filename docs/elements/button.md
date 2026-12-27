@@ -238,6 +238,7 @@ Feature: Button
 
 ## Relations
 
+- is used inside [ActionBar](action-bar.md): One primary Button, then the others.
 - is used inside [Card](card.md): Actions are small Buttons.
 - is used inside [ChatComposer](chat-composer.md): The send button is a primary Button.
 - is used inside [ConfirmDialog](confirm-dialog.md): A secondary Button for the safe outcome, a danger Button for the risky one.

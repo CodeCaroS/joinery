@@ -34,7 +34,7 @@
   "props": [
     {
       "name": "label",
-      "type": "string",
+      "type": "text",
       "required": true,
       "description": "What is on."
     },

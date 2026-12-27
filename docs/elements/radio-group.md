@@ -12,7 +12,7 @@ One answer out of two to about five options that all stay visible, in a form tha
 
 ## When not to use
 
-More than about five options: Select. Switching a view or a setting that applies at once: SegmentedControl. Several answers at once: one Checkbox each.
+More than about five options: Select. Switching a view or a setting that applies at once: SegmentedControl. Several answers at once: CheckboxGroup.
 
 ## Or something else
 
@@ -61,11 +61,13 @@ Source files: [react](../../packages/react/src/RadioGroup.jsx), [vue](../../pack
 |---|---|---|---|
 | id | `string` | required | Required. The radios' name and the first radio's id; the others get id-value. Ties hint and error to the group. Option values become part of ids: keep them id-safe. |
 | label | `string` | required | The legend: the question, e.g. "Delivery". |
-| options | `{ value, label }[]` | required | The choices, in a sensible order (not alphabetical by default). |
+| options | `{ value, label: string }[]` | required | The choices, in a sensible order (not alphabetical by default). |
 | value | `string` |  | The checked option; none for a question that needs an active answer. React: value + onChange, Vue: v-model, Svelte: bind:value. |
 | hint | `string` |  | Optional help under the legend. |
 | error | `string` |  | Error text. Says what to choose, e.g. "Choose how you want it delivered". |
 | required | `boolean` | `false` | Sets required on every radio: a fieldset cannot be required, a radio group can. |
+
+React also takes elements for label, the texts in options, hint, error.
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-radios`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
@@ -182,6 +184,7 @@ Feature: RadioGroup
 
 ## Relations
 
+- is an alternative to [CheckboxGroup](checkbox-group.md): Several answers versus exactly one.
 - is an alternative to [Select](select.md): Radios up to about five options, Select for more.
 - is an alternative to [SegmentedControl](segmented-control.md): Radios in a form that is sent later, SegmentedControl for a view or setting that applies at once.
 - pairs with [Checkbox](checkbox.md): Same box size, label and hint/error structure: one choice versus several.

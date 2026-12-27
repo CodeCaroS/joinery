@@ -5,4 +5,5 @@
 .jn-filterbar--sticky { position: sticky; top: 0; z-index: 2; padding-block-start: max(var(--jn-space-3), env(safe-area-inset-top, 0px)); }
 :root:has(.jn-filterbar--sticky) { scroll-padding-block-start: calc(var(--jn-filterbar-height, 0px) + var(--jn-space-2)); }
 .jn-filterbar__controls { display: flex; flex-wrap: wrap; align-items: end; gap: var(--jn-space-3) var(--jn-space-4); }
+.jn-filterbar__controls > .jn-field:has([type="search"]) { flex: 1 1 14rem; } /* the search takes the room the filters leave */
 .jn-filterbar__result { margin: 0; font-size: var(--jn-text-s); color: var(--jn-color-quiet); font-variant-numeric: tabular-nums; }

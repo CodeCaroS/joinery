@@ -198,6 +198,7 @@ Feature: ToastStack
 Component variables (set by the component, not tokens):
 
 - `--jn-bar-room`: Read, not set: a BottomBar on the page sets it to its height, and the toast rises by that much (0 without a bar).
+- `--jn-action-room`: Read, not set: an ActionBar on the page sets it to its height, and the distance from the bottom grows by that much (0 without one).
 
 ## Sources
 

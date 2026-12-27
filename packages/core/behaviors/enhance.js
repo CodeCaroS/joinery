@@ -6,13 +6,14 @@
 // value in event.detail, e.g. joinery:confirm (HoldButton, ConfirmDialog), joinery:change (pressed option,
 // switch, checkbox, text, page, theme, the day chosen in a Calendar), joinery:month (the month a Calendar shows, "2026-03"), joinery:close, joinery:cancel, joinery:run (command id),
 // joinery:add (File objects), joinery:retry / joinery:remove (file id), joinery:more, joinery:undo,
-// joinery:expire, joinery:decide (ids agreed to), joinery:change also for RangeSlider (number or [low, high]), joinery:copy (the value copied), joinery:clear (ActiveFilters), joinery:sort ({ key, direction }, Table), joinery:select (the item's value, Menu; the cell's key, Heatmap), joinery:search (the text typed in a Combobox), joinery:change also for Autocomplete (the text as typed or the suggestion taken), joinery:toggle (open or not, Disclosure and each panel of an Accordion; { value, open } for a TreeView branch), joinery:send (the text, ChatComposer), joinery:change also for Rating (number), TreeView (value) and SplitPanels (share in percent), joinery:click (a Button that is not disabled or busy).
+// joinery:expire, joinery:decide (ids agreed to), joinery:change also for RangeSlider (number or [low, high]), joinery:copy (the value copied), joinery:clear (ActiveFilters), joinery:sort ({ key, direction }, Table), joinery:select (the item's value, Menu; the cell's key, Heatmap), joinery:search (the text typed in a Combobox), joinery:change also for Autocomplete (the text as typed or the suggestion taken), joinery:toggle (open or not, Disclosure and each panel of an Accordion; { value, open } for a TreeView branch), joinery:send (the text, ChatComposer), joinery:change also for CheckboxGroup (the ticked values), Rating (number), TreeView (value) and SplitPanels (share in percent), joinery:click (a Button that is not disabled or busy).
 //
 // What the app can change: every enhanced element has element.joinery = { get(key), set(key, value),
 // destroy() }, for the state a framework would hold: "open" (Dialog, ConfirmDialog, BottomSheet,
 // CommandMenu, UndoToast, Drawer, Popover), "value" (ProgressLine), "loading" and "options" (Combobox), "loading" and "disabled" (Button), "value", "today", "min", "max", "marked"
 // and "disabled" (Calendar), "value" (SplitPanels; TreeView reads it).
 import { labelText } from "./label-text.js";
+import { checkedValues } from "./checked.js";
 import "./press.js"; // pressed states on iOS
 import { createHold, HOLD_KEYS, holdSpeech, pointerOutside } from "./hold.js";
 import { createTooltip } from "./tooltip.js";
@@ -242,7 +243,7 @@ const ENHANCERS = {
     }, c);
   },
 
-  ".jn-check__input": (el, c) => { on(el, "change", () => emit(el, "change", el.checked), c); },
+  ".jn-check__input": (el, c) => { if (!el.closest(".jn-checks")) on(el, "change", () => emit(el, "change", el.checked), c); },
   // Number field: − and + step within min and max, the new value is said in the status; joinery:change with a
   // number, or null when the input is empty.
   ".jn-number": (el, c) => {
@@ -343,6 +344,7 @@ const ENHANCERS = {
     on(el, "submit", event => { event.preventDefault(); send(); }, c);
     on(field, "keydown", event => { if (sendsOnKey(event)) { event.preventDefault(); send(); } }, c);
   },
+  ".jn-checks": (el, c) => { on(el, "change", event => { if (event.target.matches(".jn-check__input")) emit(el, "change", checkedValues(el)); }, c); },
   ".jn-radios": (el, c) => { on(el, "change", event => { if (event.target.matches(".jn-radios__input")) emit(el, "change", event.target.value); }, c); },
   ".jn-field__control:not(.jn-combobox__input, .jn-number__input)": (el, c) => { on(el, "input", () => emit(el, "change", el.value), c); },
 

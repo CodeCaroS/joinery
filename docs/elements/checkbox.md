@@ -12,11 +12,10 @@ Yes/no choices that apply when the form is sent; consent, one box per purpose.
 
 ## When not to use
 
-Settings that apply at once: ToggleSwitch. One of several options: SegmentedControl or radio buttons.
+Settings that apply at once: ToggleSwitch. One of several options: SegmentedControl or RadioGroup. Several answers to one question: CheckboxGroup.
 
 ## Or something else
 
-- [Several answers at once](choose-several.md): compared with FilterChips, ToggleGroup
 - [Yes or no](choose-yes-or-no.md): compared with ToggleSwitch, RadioGroup
 
 ## Examples
@@ -43,6 +42,16 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 <div class="jn-check"><input type="checkbox" id="terms" class="jn-check__input" aria-describedby="terms-error" aria-invalid="true" checked=""><label class="jn-check__label" for="terms">I have read the terms</label><p class="jn-check__error" id="terms-error">Please confirm again after the update.</p></div>
 ```
 
+### Done on a shopping list
+
+```json
+{"props":{"id":"flour","label":"500 g flour","todo":true,"checked":true}}
+```
+
+```html
+<div class="jn-check jn-check--todo"><input type="checkbox" id="flour" class="jn-check__input" checked=""/><label class="jn-check__label" for="flour">500 g flour</label></div>
+```
+
 ## Import
 
 | Framework | Import |
@@ -64,6 +73,9 @@ Source files: [react](../../packages/react/src/Checkbox.jsx), [vue](../../packag
 | hint | `string` |  | Optional detail. |
 | error | `string` |  | Error text. |
 | checked | `boolean` | `false` | React and Svelte: checked (bindable in Svelte). Vue: v-model. |
+| todo | `boolean` | `false` | For a list that is worked off, such as a shopping list: once ticked, the label is struck through and quiet. |
+
+React also takes elements for label, hint, error.
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-check__input`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
@@ -145,6 +157,7 @@ Feature: Checkbox
 
 ## Relations
 
+- is used inside [CheckboxGroup](checkbox-group.md): Each option is a Checkbox row.
 - is an alternative to [ToggleSwitch](toggle-switch.md): Checkbox for choices sent with a form, switch for settings that act at once.
 - pairs with [TextField](text-field.md): Same label, hint and error structure in a form.
 - is used inside [ConsentBanner](consent-banner.md)
@@ -162,7 +175,7 @@ Feature: Checkbox
 
 | Part | Role |
 |---|---|
-| `.jn-check` | Row: box, label, then hint and error under the label. |
+| `.jn-check` | Row: box, label, then hint and error under the label. Modifier jn-check--todo: the label is struck through once ticked. |
 | `.jn-check__input` | Native <input type="checkbox">, 24px, accent color when checked. |
 | `.jn-check__label` | <label for>: what is chosen or agreed to. |
 | `.jn-check__hint` | Optional detail, linked with aria-describedby. |

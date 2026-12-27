@@ -7,7 +7,7 @@
   "state": "controlled",
   "summary": "A native checkbox with its label beside it, for choices sent with a form and for consent.",
   "whenToUse": "Yes/no choices that apply when the form is sent; consent, one box per purpose.",
-  "whenNotToUse": "Settings that apply at once: ToggleSwitch. One of several options: SegmentedControl or radio buttons.",
+  "whenNotToUse": "Settings that apply at once: ToggleSwitch. One of several options: SegmentedControl or RadioGroup. Several answers to one question: CheckboxGroup.",
   "model": "checked",
   "css": [
     "components/checkbox.css"
@@ -15,7 +15,7 @@
   "anatomy": [
     {
       "part": "jn-check",
-      "role": "Row: box, label, then hint and error under the label."
+      "role": "Row: box, label, then hint and error under the label. Modifier jn-check--todo: the label is struck through once ticked."
     },
     {
       "part": "jn-check__input",
@@ -44,18 +44,18 @@
     },
     {
       "name": "label",
-      "type": "string",
+      "type": "text",
       "required": true,
       "description": "What is chosen."
     },
     {
       "name": "hint",
-      "type": "string",
+      "type": "text",
       "description": "Optional detail."
     },
     {
       "name": "error",
-      "type": "string",
+      "type": "text",
       "description": "Error text."
     },
     {
@@ -63,6 +63,12 @@
       "type": "boolean",
       "default": "false",
       "description": "React and Svelte: checked (bindable in Svelte). Vue: v-model."
+    },
+    {
+      "name": "todo",
+      "type": "boolean",
+      "default": "false",
+      "description": "For a list that is worked off, such as a shopping list: once ticked, the label is struck through and quiet."
     }
   ],
   "events": [
@@ -138,6 +144,17 @@
         "error": "Please confirm again after the update."
       },
       "html": "<div class=\"jn-check\"><input type=\"checkbox\" id=\"terms\" class=\"jn-check__input\" aria-describedby=\"terms-error\" aria-invalid=\"true\" checked=\"\"><label class=\"jn-check__label\" for=\"terms\">I have read the terms</label><p class=\"jn-check__error\" id=\"terms-error\">Please confirm again after the update.</p></div>"
+    },
+    {
+      "name": "Done on a shopping list",
+      "shows": "A ticked entry of a shopping list: the label is struck through and quiet, so what is left stands out.",
+      "props": {
+        "id": "flour",
+        "label": "500 g flour",
+        "todo": true,
+        "checked": true
+      },
+      "html": "<div class=\"jn-check jn-check--todo\"><input type=\"checkbox\" id=\"flour\" class=\"jn-check__input\" checked=\"\"/><label class=\"jn-check__label\" for=\"flour\">500 g flour</label></div>"
     }
   ]
 }

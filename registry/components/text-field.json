@@ -67,12 +67,12 @@
     },
     {
       "name": "hint",
-      "type": "string",
+      "type": "text",
       "description": "Optional help below the control."
     },
     {
       "name": "error",
-      "type": "string",
+      "type": "text",
       "description": "Optional error. Says what to do, not only what is wrong."
     },
     {
@@ -89,12 +89,12 @@
     },
     {
       "name": "prefix",
-      "type": "string",
+      "type": "text",
       "description": "Optional text in the frame before the input, such as \"€\" or \"https://\". Read with the input as its description. Not with multiline."
     },
     {
       "name": "suffix",
-      "type": "string",
+      "type": "text",
       "description": "Optional text in the frame after the input, such as \"kg\" or \"%\". Read with the input as its description. Not with multiline."
     },
     {

@@ -170,6 +170,7 @@ Feature: Stepper
 ## Relations
 
 - is constrained by [Security](security.md): safeHref() on every link from props.
+- pairs with [DescriptionList](description-list.md): The last step shows the answers as a DescriptionList.
 - is an alternative to [Breadcrumbs](breadcrumbs.md): Breadcrumbs for a place in a hierarchy, Stepper for a place in a flow.
 - is an alternative to [Disclosure](disclosure.md): Disclosure sections when the order is free.
 - pairs with [Button](button.md): Back and next buttons below the step, labelled with what happens ("Continue to payment").

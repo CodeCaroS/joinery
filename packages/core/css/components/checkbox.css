@@ -12,6 +12,8 @@
 .jn-check__hint, .jn-check__error { grid-column: 2; margin: 0; font-size: var(--jn-text-s); }
 .jn-check__hint { color: var(--jn-color-quiet); }
 .jn-check__error { font-weight: var(--jn-weight-bold); color: var(--jn-color-error); }
+/* A list to tick off (shopping, packing): what is done steps back, and the line says so without color. */
+.jn-check--todo:has(.jn-check__input:checked) .jn-check__label { color: var(--jn-color-quiet); text-decoration: line-through; }
 /* Disabled: faded box and label, no pointer cursor. */
 .jn-check:has(.jn-check__input:disabled) { opacity: var(--jn-opacity-disabled); }
 .jn-check__input:disabled, .jn-check:has(.jn-check__input:disabled) .jn-check__label { cursor: not-allowed; }

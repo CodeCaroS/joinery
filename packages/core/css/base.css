@@ -17,6 +17,10 @@
    :where() keeps it at zero specificity, so a component's own title line height wins. */
 .jn-root :is(h1, h2, h3, h4, h5, h6) { text-wrap: balance; }
 :where(.jn-root) :where(h1, h2, h3, h4, h5, h6) { line-height: var(--jn-leading-heading); }
+/* The type scale for headings an app writes itself. Components size their own titles. */
+:where(.jn-root) :where(h1) { font-size: var(--jn-text-xl); font-weight: var(--jn-weight-heavy); }
+:where(.jn-root) :where(h2) { font-size: var(--jn-text-l); }
+:where(.jn-root) :where(h3, h4) { font-size: var(--jn-text-m); }
 /* The browser draws h5 and h6 smaller than any step of the scale (13 and 11 px): they keep the body size. */
 :where(.jn-root) :where(h5, h6) { font-size: var(--jn-text-m); }
 .jn-root p { text-wrap: pretty; }
@@ -25,6 +29,10 @@
 /* Running text: 60ch is about 70 to 78 characters of English (ch is the width of "0", wider than the average
    letter), under the 80 of WCAG 1.4.8. */
 .jn-prose { max-inline-size: 60ch; line-height: var(--jn-leading-body); }
+
+/* Text that steps back: a date, a source, a remark. The size is the reader's; add .jn-small for a smaller one. */
+.jn-quiet { color: var(--jn-color-quiet); }
+.jn-small { font-size: var(--jn-text-s); }
 
 /* Text only for screen readers. */
 .jn-sr {

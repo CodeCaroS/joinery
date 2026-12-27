@@ -57,6 +57,8 @@ Source files: [react](../../packages/react/src/Popover.jsx), [vue](../../package
 | iconEnd | `icon` |  | The same after the label. |
 | children / default slot | `content` |  | The panel's content. |
 
+React also takes elements for label.
+
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-popover`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events

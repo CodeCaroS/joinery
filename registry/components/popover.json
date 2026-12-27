@@ -42,7 +42,7 @@
     },
     {
       "name": "label",
-      "type": "string",
+      "type": "text",
       "required": true,
       "description": "The button's text."
     },

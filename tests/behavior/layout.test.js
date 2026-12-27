@@ -207,3 +207,69 @@ test("a tag or a button in a stacked table cell keeps its own width", async () =
   expect(box.querySelector(".jn-status").getBoundingClientRect().width).toBeLessThan(100);
   expect(box.querySelector(".jn-progress").getBoundingClientRect().width).toBeGreaterThan(150); // it has no width of its own
 });
+
+// #258: what apps used to write themselves.
+test("headings an app writes follow the type scale, a component's own title does not change", () => {
+  box = document.createElement("div");
+  box.className = "jn-root";
+  box.innerHTML = '<h1>One</h1><h2>Two</h2><h3>Three</h3><h2 class="jn-empty__title">Own</h2><p class="jn-quiet jn-small">Later</p>';
+  document.body.append(box);
+  const px = name => { const probe = document.createElement("i"); probe.style.fontSize = `var(${name})`; box.append(probe); const v = getComputedStyle(probe).fontSize; probe.remove(); return v; };
+  const size = el => getComputedStyle(el).fontSize;
+  expect(size(box.querySelector("h1"))).toBe(px("--jn-text-xl"));
+  expect(size(box.querySelector("h2"))).toBe(px("--jn-text-l"));
+  expect(size(box.querySelector("h3"))).toBe(px("--jn-text-m"));
+  expect(size(box.querySelector("p"))).toBe(px("--jn-text-s"));
+});
+
+test("a status message that waits for its text takes no gap in a stack", () => {
+  box = document.createElement("div");
+  box.className = "jn-stack";
+  box.innerHTML = '<p>One</p><p class="jn-message jn-message--info" role="status"></p><p>Two</p>';
+  document.body.append(box);
+  const [one, message, two] = box.children;
+  expect(Math.round(two.getBoundingClientRect().top - one.getBoundingClientRect().bottom)).toBe(parseInt(space(3)));
+  message.innerHTML = '<span class="jn-message__text">Saved</span>';
+  expect(two.getBoundingClientRect().top - one.getBoundingClientRect().bottom).toBeGreaterThan(parseInt(space(3)) * 2);
+});
+
+// #257: the bar stays at the bottom, and what takes the focus scrolls to above it.
+test("an action bar stays in the window and never covers the focused field", async () => {
+  await page.viewport(400, 500);
+  box = document.createElement("form");
+  box.className = "jn-root";
+  box.innerHTML = Array.from({ length: 30 }, (_, i) => `<p><input id="f${i}" aria-label="Field ${i}"></p>`).join("") + '<div class="jn-actionbar"><button class="jn-button jn-button--primary">Save</button></div>';
+  document.body.append(box);
+  const bar = box.querySelector(".jn-actionbar");
+  window.scrollTo(0, 0);
+  expect(Math.round(bar.getBoundingClientRect().bottom)).toBe(500);
+  for (const i of [9, 15, 22]) {
+    box.querySelector(`#f${i}`).focus();
+    expect(box.querySelector(`#f${i}`).getBoundingClientRect().bottom).toBeLessThanOrEqual(bar.getBoundingClientRect().top);
+  }
+  window.scrollTo(0, 0);
+});
+
+// #249: scrolled in both directions, the names are still there and nothing shows through them.
+test.each(["ltr", "rtl"])("a table keeps its column and row names in view (%s)", async dir => {
+  await page.viewport(400, 500);
+  box = document.createElement("div");
+  box.className = "jn-root";
+  box.dir = dir;
+  const cells = n => Array.from({ length: 8 }, (_, i) => `<td class="jn-table__cell">value ${n}.${i}</td>`).join("");
+  box.innerHTML = `<div class="jn-table jn-table--sticky-header jn-table--sticky-column" tabindex="0"><table class="jn-table__table"><thead><tr>${Array.from({ length: 9 }, (_, i) => `<th class="jn-table__head">Column ${i}</th>`).join("")}</tr></thead><tbody>${Array.from({ length: 30 }, (_, n) => `<tr><th class="jn-table__cell jn-table__cell--row">Row ${n}</th>${cells(n)}</tr>`).join("")}</tbody></table></div>`;
+  document.body.append(box);
+  const region = box.firstChild;
+  region.scrollTo({ top: 400, left: dir === "rtl" ? -300 : 300, behavior: "instant" });
+  await new Promise(requestAnimationFrame);
+  const r = region.getBoundingClientRect(), corner = region.querySelector("thead th").getBoundingClientRect();
+  expect(region.scrollTop).toBe(400);
+  expect(Math.round(corner.top)).toBe(Math.round(r.top));
+  expect(Math.round(dir === "rtl" ? r.right - corner.right : corner.left - r.left)).toBeLessThanOrEqual(1);
+  // The names lie on top of the values.
+  const x = dir === "rtl" ? r.right - 20 : r.left + 20;
+  expect(document.elementFromPoint(x, r.top + 10).textContent).toBe("Column 0");
+  expect(document.elementFromPoint(x, r.top + 200).className).toContain("jn-table__cell--row");
+  expect(document.elementFromPoint(r.left + 200, r.top + 10).className).toContain("jn-table__head");
+  expect(getComputedStyle(region.querySelector("thead th")).backgroundColor).not.toBe("rgba(0, 0, 0, 0)");
+});

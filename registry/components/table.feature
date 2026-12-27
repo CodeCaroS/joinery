@@ -59,3 +59,14 @@ Feature: Table
     When I click the button "Price (€)"
     Then the column "Price (€)" is sorted ascending
     And "sort" is reported with {"key":"price","direction":"ascending"}
+
+  Scenario: Names that stay in view keep their roles, and sorting still works
+    Given the Table with:
+      """
+      { "props": { "id": "year", "caption": "Sales", "stickyHeader": true, "stickyColumn": true,
+        "columns": [ { "key": "month", "label": "Month" }, { "key": "north", "label": "North", "numeric": true, "sortable": true } ],
+        "rows": [ { "month": "January", "north": 3 }, { "month": "February", "north": 1 } ] } }
+      """
+    Then there is a rowheader named "January"
+    When I click the button "North"
+    Then the table "Sales" starts with "February"

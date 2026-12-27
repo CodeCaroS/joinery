@@ -5,8 +5,8 @@
   "summary": "People pick any number of options, including none.",
   "options": [
     {
-      "element": "checkbox",
-      "choose": "Options in a form that is sent later, one Checkbox per option under a shared legend."
+      "element": "checkbox-group",
+      "choose": "Options in a form that is sent later, under one legend. A single yes or no is one Checkbox."
     },
     {
       "element": "filter-chips",

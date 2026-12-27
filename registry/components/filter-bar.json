@@ -24,6 +24,10 @@
     {
       "part": "jn-filterbar__result",
       "role": "role=status: \"24 of 130 videos\", announced when it changes."
+    },
+    {
+      "part": "jn-field",
+      "role": "A field among the controls; one with a search input takes the room the others leave."
     }
   ],
   "attributes": "jn-filterbar",
@@ -36,7 +40,7 @@
     },
     {
       "name": "result",
-      "type": "string",
+      "type": "text",
       "description": "The result count line."
     },
     {

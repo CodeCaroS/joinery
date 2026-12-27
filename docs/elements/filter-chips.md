@@ -16,7 +16,7 @@ One choice out of a few (SegmentedControl or Select), main actions (Button), sta
 
 ## Or something else
 
-- [Several answers at once](choose-several.md): compared with Checkbox, ToggleGroup
+- [Several answers at once](choose-several.md): compared with CheckboxGroup, ToggleGroup
 
 ## Examples
 
@@ -183,6 +183,7 @@ Feature: FilterChips
 ## Relations
 
 - pairs with [ActiveFilters](active-filters.md): FilterChips set filters; ActiveFilters shows and removes them.
+- is an alternative to [CheckboxGroup](checkbox-group.md): CheckboxGroup in a form that is sent later, FilterChips to narrow a list at once.
 - is an alternative to [Combobox](combobox.md): FilterChips show every option at once; Combobox searches many and shows the chosen ones as chips.
 - is used inside [FilterBar](filter-bar.md): Tags and categories.
 - is an alternative to [SegmentedControl](segmented-control.md): SegmentedControl for one choice of a few; FilterChips for several at once.

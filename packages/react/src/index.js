@@ -81,3 +81,6 @@ export { ChatLog } from "./ChatLog.jsx";
 export { ChatComposer } from "./ChatComposer.jsx";
 export { ImageViewer } from "./ImageViewer.jsx";
 export { ScrollRow } from "./ScrollRow.jsx";
+export { ActionBar } from "./ActionBar.jsx";
+export { CheckboxGroup } from "./CheckboxGroup.jsx";
+export { DescriptionList } from "./DescriptionList.jsx";

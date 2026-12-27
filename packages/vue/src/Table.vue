@@ -7,7 +7,8 @@ import { computed, ref } from "vue";
 import { cellText, nextDirection, sortRows } from "@codecaros/joinery-core/behaviors/table.js";
 const props = defineProps({ id: { type: String, required: true }, caption: { type: String, required: true },
   columns: { type: Array, required: true }, rows: { type: Array, required: true }, rowHeader: String, sort: Object,
-  density: { type: String, default: "default" }, stack: { type: Boolean, default: false } });
+  density: { type: String, default: "default" }, stack: { type: Boolean, default: false },
+  stickyHeader: Boolean, stickyColumn: Boolean });
 const emit = defineEmits(["sort"]);
 const current = ref(props.sort ?? null);
 const head = computed(() => props.rowHeader ?? props.columns[0]?.key);
@@ -20,7 +21,7 @@ function press(key) {
 </script>
 
 <template>
-  <div :class="['jn-table', density !== 'default' && `jn-table--${density}`, stack && 'jn-table--stack']" role="region" :aria-labelledby="`${id}-caption`" tabindex="0">
+  <div :class="['jn-table', density !== 'default' && `jn-table--${density}`, stack && 'jn-table--stack', stickyHeader && 'jn-table--sticky-header', stickyColumn && 'jn-table--sticky-column']" role="region" :aria-labelledby="`${id}-caption`" tabindex="0">
     <table class="jn-table__table" :id="id" :role="stack ? 'table' : undefined">
       <caption class="jn-table__caption" :id="`${id}-caption`">{{ caption }}</caption>
       <thead :role="stack ? 'rowgroup' : undefined">

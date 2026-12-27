@@ -37,7 +37,7 @@
     },
     {
       "name": "text",
-      "type": "string",
+      "type": "text",
       "required": true,
       "description": "The label. A few words."
     },

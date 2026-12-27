@@ -30,3 +30,5 @@
   text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; text-decoration-color: var(--jn-color-accent);
 }
 .jn-appbar__end { display: flex; flex-wrap: wrap; align-items: center; gap: var(--jn-space-2); margin-inline-start: auto; }
+/* With a BottomBar the phone has its navigation at the bottom already: the same links at the top go. */
+@media (width < 600px) { .jn-appbar--with-bar .jn-appbar__nav { display: none; } }

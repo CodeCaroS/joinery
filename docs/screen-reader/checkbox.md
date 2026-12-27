@@ -23,3 +23,10 @@ Read from start to end with Guidepup's virtual screen reader, in React, Vue, Sve
 1. Please confirm again after the update.
 1. end of paragraph
 1. end of document
+
+## Done on a shopping list
+
+1. document
+1. checkbox, 500 g flour, checked
+1. 500 g flour
+1. end of document

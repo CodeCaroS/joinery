@@ -83,7 +83,7 @@
     },
     {
       "name": "title",
-      "type": "string",
+      "type": "text",
       "required": true,
       "description": "The item's name, the link text."
     },
@@ -110,7 +110,7 @@
     },
     {
       "name": "meta",
-      "type": "string",
+      "type": "text",
       "description": "One quiet line below the title."
     },
     {
@@ -143,7 +143,7 @@
     },
     {
       "name": "emptyText",
-      "type": "string",
+      "type": "text",
       "default": "\"No preview\"",
       "description": "Shown without a picture."
     },

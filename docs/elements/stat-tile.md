@@ -50,6 +50,8 @@ Source files: [react](../../packages/react/src/StatTile.jsx), [vue](../../packag
 | flag | `boolean` | `false` | Marks the one tile that needs attention: a line for the eye and flagLabel for screen readers. |
 | flagLabel | `string` | `"Needs attention"` | What a flagged tile says to screen readers, after the comparison (WCAG 1.3.1: the flag is not only a line). |
 
+React also takes elements for label, compare.
+
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-stat`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## State
@@ -100,6 +102,7 @@ Feature: StatTile
 
 - is constrained by [Anti-patterns](anti-patterns.md): No box: tiles are set apart by space; the flag is a line under the tile.
 - pairs with [BarChart](bar-chart.md): A StatTile states the total; the chart shows how it splits.
+- is an alternative to [DescriptionList](description-list.md): A few plain facts versus one number that matters.
 - pairs with [Sparkline](sparkline.md): The trend beside the figure.
 - pairs with [Mark](mark.md): A flagged tile uses the marker color as its bottom edge: the same meaning as Mark, so never flag a tile and mark text on the same screen for different reasons.
 - uses foundation [Base](base.md) via its base styles

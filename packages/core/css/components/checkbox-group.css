@@ -1,0 +1,17 @@
+/* Checkbox group: a fieldset with its legend, the hint and error under the legend, and one Checkbox per row.
+   The boxes are Checkbox's own; here is only what groups them, with the same sizes as RadioGroup. */
+.jn-checks { display: grid; gap: var(--jn-space-2); margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+.jn-checks__legend { padding: 0; margin-block-end: var(--jn-space-1); font-weight: var(--jn-weight-bold); }
+.jn-checks__hint, .jn-checks__error { margin: 0; font-size: var(--jn-text-s); }
+.jn-checks__hint { color: var(--jn-color-quiet); }
+.jn-checks__error { font-weight: var(--jn-weight-bold); color: var(--jn-color-error); }
+.jn-checks__list { display: grid; gap: var(--jn-space-2); }
+/* A long list scrolls in its own box, so what follows it stays in reach. The box ends in the middle of the
+   window on any screen; its boxes take the focus, so the keyboard scrolls it too. */
+.jn-checks__list--scroll {
+  max-block-size: 45dvh; overflow-y: auto; padding: var(--jn-space-2) var(--jn-space-3); overscroll-behavior: contain;
+  border: 1px solid var(--jn-color-line); border-radius: var(--jn-radius-m);
+}
+/* Disabled on the fieldset disables every box in it: one fade for all, not two on top of each other. */
+.jn-checks:disabled { opacity: var(--jn-opacity-disabled); }
+.jn-checks:disabled .jn-check { opacity: 1; }

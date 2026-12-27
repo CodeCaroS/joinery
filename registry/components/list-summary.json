@@ -39,7 +39,7 @@
     },
     {
       "name": "note",
-      "type": "string",
+      "type": "text",
       "description": "A remark at the end."
     }
   ],

@@ -55,6 +55,8 @@ Source files: [react](../../packages/react/src/Drawer.jsx), [vue](../../packages
 | closeLabel | `string` | `"Close"` | Accessible name of the close button. |
 | children / default slot | `content` |  | Below the list, e.g. account and settings. |
 
+React also takes elements for title.
+
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-dialog`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events

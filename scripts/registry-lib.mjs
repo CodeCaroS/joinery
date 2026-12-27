@@ -128,3 +128,13 @@ export const STATE_MEANING = {
   controlled: "Controlled: the app holds the value or open state and sets it from the events (v-model, bind:value).",
   both: "Works on its own, and the app can also set the state through a prop and hear the changes.",
 };
+
+const TEXT = /(^|: )text\b/g; // the type, not a field of that name
+/** A prop's type as the docs show it: "text" is a string, and React also takes elements there. */
+export const shownType = type => type.replace(TEXT, "$1string");
+const isText = p => p.type.search(TEXT) >= 0;
+/** The sentence under a props table that says which props take elements in React, or "". */
+export const elementsNote = props => {
+  const names = (props ?? []).filter(isText).map(p => (p.type === "text" ? p.name : `the texts in ${p.name}`));
+  return names.length ? `React also takes elements for ${names.join(", ")}.` : "";
+};

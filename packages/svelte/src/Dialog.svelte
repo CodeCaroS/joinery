@@ -2,8 +2,8 @@
   // Modal dialog on native <dialog>. open drives showModal()/close(); onclose fires on Escape and close().
   // id is required: it ties the title to the dialog. The actions snippet is the footer, primary action last.
   // The close button (✕, named by closeLabel) is there, as touch screens have no Escape key; closeLabel={null}
-  // leaves it out, only for dialogs whose own actions include a way out (ConfirmDialog's Cancel).
-  let { id, title, open = false, closeLabel = "Close", onclose, actions, class: className, children, ...rest } = $props();
+  // leaves it out, only for dialogs whose own actions include a way out (ConfirmDialog's Cancel). size "wide" is for an editor or two columns.
+  let { id, title, open = false, closeLabel = "Close", size = "default", onclose, actions, class: className, children, ...rest } = $props();
   let el = $state();
   $effect(() => {
     if (!el) return;
@@ -12,7 +12,7 @@
   });
 </script>
 
-<dialog {...rest} bind:this={el} {id} class={["jn-dialog", className]} aria-labelledby="{id}-title" data-open={open ? "" : undefined}
+<dialog {...rest} bind:this={el} {id} class={["jn-dialog", size !== "default" && `jn-dialog--${size}`, className]} aria-labelledby="{id}-title" data-open={open ? "" : undefined}
   onclose={() => onclose?.()}>
   {#if closeLabel}
     <div class="jn-dialog__bar">

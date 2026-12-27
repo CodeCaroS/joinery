@@ -9,3 +9,5 @@
 .jn-message--ok .jn-message__icon { color: var(--jn-color-ok); }
 .jn-message--error { color: var(--jn-color-error); font-weight: var(--jn-weight-bold); }
 .jn-message__text { min-width: 0; overflow-wrap: anywhere; }
+/* Waiting for its first text it stays in the page, so the text is announced, but takes no gap in a stack. */
+.jn-message:not(:has(.jn-message__text)) { position: absolute; }

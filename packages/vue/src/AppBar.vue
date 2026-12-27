@@ -1,16 +1,17 @@
 <script setup>
 // App bar: the page header with a skip link, the name linking home (#logo slot, decorative), the main
 // navigation (items: [{ href, label, current? }]) and tools at the end (default slot, e.g. a ThemeSwitch).
+// withBottomBar leaves the navigation out under 600px, for an app that shows it in a BottomBar there.
 // skipTo: id of the main content, null for no skip link. Put it first in <body>.
 import { AppLink } from "./app-link.js";
 import SkipLink from "./SkipLink.vue";
 import { IconText } from "./icon-text.js";
 defineProps({ title: { type: String, required: true }, home: { type: String, default: "/" }, items: { type: Array, default: () => [] },
-  navLabel: { type: String, default: "Main" }, skipTo: { type: String, default: "main" }, skipLabel: { type: String, default: "Skip to content" } });
+  navLabel: { type: String, default: "Main" }, skipTo: { type: String, default: "main" }, skipLabel: { type: String, default: "Skip to content" }, withBottomBar: Boolean });
 </script>
 
 <template>
-  <header class="jn-appbar">
+  <header :class="['jn-appbar', withBottomBar && 'jn-appbar--with-bar']">
     <SkipLink v-if="skipTo" :target="skipTo" :label="skipLabel" />
     <AppLink class="jn-appbar__home" :href="home">
       <span v-if="$slots.logo" class="jn-appbar__logo" aria-hidden="true"><slot name="logo" /></span>

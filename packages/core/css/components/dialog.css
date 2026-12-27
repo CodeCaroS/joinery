@@ -1,7 +1,7 @@
 /* Dialog: native <dialog> opened with showModal(). The page behind is blurred, not darkened. It sits on the
    raised surface (lighter than paper in dark mode) with a semi-transparent edge; scrolling stops at its end. */
 .jn-dialog {
-  width: min(32rem, calc(100vw - 2 * var(--jn-space-3)));
+  box-sizing: border-box; width: min(32rem, calc(100vw - 2 * var(--jn-space-3)));
   padding: var(--jn-space-4); border: 1px solid var(--jn-color-edge); border-radius: var(--jn-radius-l);
   background: var(--jn-color-raised); background-clip: padding-box; color: var(--jn-color-ink);
   overscroll-behavior: contain;
@@ -17,6 +17,7 @@
 }
 .jn-dialog:not([open])::backdrop { opacity: 0; }
 @starting-style { .jn-dialog[open]::backdrop { opacity: 0; } }
+.jn-dialog--wide { width: min(48rem, calc(100vw - 2 * var(--jn-space-3))); }
 .jn-dialog__title { margin: 0 0 var(--jn-space-2); font-size: var(--jn-text-l); line-height: var(--jn-leading-tight); }
 /* Title and close button in one row; the button sits at the end, its 44px target reaching into the padding
    so the title keeps its place. */

@@ -56,6 +56,8 @@ Source files: [react](../../packages/react/src/UndoToast.jsx), [vue](../../packa
 | undoHint | `string` | `"Control Z or Command Z undoes it."` | Hidden words after the message, for screen readers. |
 | dismissLabel | `string` | `"Dismiss"` | The closing button with duration 0. |
 
+React also takes elements for message.
+
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-toast`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
@@ -224,6 +226,7 @@ Feature: UndoToast
 Component variables (set by the component, not tokens):
 
 - `--jn-bar-room`: Read, not set: a BottomBar on the page sets it to its height, and the toast rises by that much (0 without a bar).
+- `--jn-action-room`: Read, not set: an ActionBar on the page sets it to its height, and the distance from the bottom grows by that much (0 without one).
 
 ## Sources
 

@@ -77,6 +77,11 @@
     },
     {
       "type": "constrains",
+      "target": "action-bar",
+      "note": "In a Dialog it takes the dialog's raised surface."
+    },
+    {
+      "type": "constrains",
       "target": "menu",
       "note": "Raised surface, alpha edge, no shadow."
     },

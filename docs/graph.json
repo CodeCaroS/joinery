@@ -463,7 +463,11 @@
         "focus-width",
         "focus-offset",
         "leading-heading",
-        "color-quiet"
+        "text-xl",
+        "weight-heavy",
+        "text-l",
+        "color-quiet",
+        "text-s"
       ]
     },
     {
@@ -851,6 +855,11 @@
           "type": "constrains",
           "target": "bottom-sheet",
           "note": "Raised surface, bar on the same surface."
+        },
+        {
+          "type": "constrains",
+          "target": "action-bar",
+          "note": "In a Dialog it takes the dialog's raised surface."
         },
         {
           "type": "constrains",
@@ -1840,7 +1849,7 @@
           ]
         },
         {
-          "text": "Links that come from props (AppBar, BottomBar, Breadcrumbs, Card, ChatLog, ConsentBanner, Drawer, ListGroup, ListRow, NavRail, Pagination, Stepper) pass safeHref(): relative URLs and http, https, mailto and tel stay; javascript:, data:, vbscript: and the rest become no href at all. Control characters and spaces are removed wherever they are before the scheme is read. That is stricter than browsers, which only trim them at the ends and drop tabs and newlines, so a rare relative link such as \"my page: draft\" is dropped too.",
+          "text": "Links that come from props (AppBar, BottomBar, Breadcrumbs, Card, ChatLog, ConsentBanner, DescriptionList, Drawer, ListGroup, ListRow, NavRail, Pagination, Stepper) pass safeHref(): relative URLs and http, https, mailto and tel stay; javascript:, data:, vbscript: and the rest become no href at all. Control characters and spaces are removed wherever they are before the scheme is read. That is stricter than browsers, which only trim them at the ends and drop tabs and newlines, so a rare relative link such as \"my page: draft\" is dropped too.",
           "sources": [
             "owasp-xss",
             "whatwg-url-scheme"
@@ -1983,6 +1992,11 @@
           "type": "constrains",
           "target": "chat-log",
           "note": "safeHref() on every link from props."
+        },
+        {
+          "type": "constrains",
+          "target": "description-list",
+          "note": "safeHref() on the link of every row."
         },
         {
           "type": "constrains",
@@ -2338,7 +2352,11 @@
         "focus-width",
         "focus-offset",
         "leading-heading",
-        "color-quiet"
+        "text-xl",
+        "weight-heavy",
+        "text-l",
+        "color-quiet",
+        "text-s"
       ]
     },
     {
@@ -2545,6 +2563,130 @@
         "space-3",
         "focus-width",
         "focus-offset"
+      ]
+    },
+    {
+      "id": "action-bar",
+      "kind": "component",
+      "group": "Actions",
+      "name": "ActionBar",
+      "status": "stable",
+      "state": "none",
+      "summary": "The buttons of a long form or page, kept at the bottom of the window while the content above scrolls.",
+      "whenToUse": "A form or editor longer than the window, where people save from any place in it. The end of a long Dialog.",
+      "whenNotToUse": "A form that fits the window: put the buttons under it. Navigation: BottomBar. More than about three actions: keep the main one and put the rest in a Menu.",
+      "css": [
+        "components/action-bar.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-actionbar",
+          "role": "The bar, last inside the form: opaque, a hairline above it, over a BottomBar and the home indicator."
+        },
+        {
+          "part": "jn-button",
+          "role": "The Buttons inside; on phones they share the width."
+        },
+        {
+          "part": "jn-dialog",
+          "role": "Inside a Dialog the bar takes its surface and stays at its lower edge."
+        }
+      ],
+      "attributes": "jn-actionbar",
+      "props": [
+        {
+          "name": "children / default slot",
+          "type": "content",
+          "description": "The buttons, the main action first; a StatusMessage may follow them. Jinja: the caller."
+        }
+      ],
+      "events": [],
+      "states": [
+        "default"
+      ],
+      "interaction": {
+        "default": "buttons in a row on paper, a hairline above",
+        "hover": "n/a: the buttons in it have their own states",
+        "focus": "n/a: the buttons in it have their own states",
+        "active": "n/a: the buttons in it have their own states",
+        "disabled": "n/a: the buttons in it have their own states",
+        "loading": "n/a: the buttons in it have their own states",
+        "error": "n/a: the buttons in it have their own states",
+        "success": "n/a: the buttons in it have their own states"
+      },
+      "a11y": [
+        "The buttons keep their place in the reading and Tab order: after the fields.",
+        "A focused field scrolls to above the bar, never under it (scroll-padding).",
+        "On phones the buttons share the width, so each is a large target."
+      ],
+      "rules": [
+        {
+          "text": "Nothing that takes the focus may end up under the bar: joinery reserves its height when the page scrolls.",
+          "sources": [
+            "wcag-focus-not-obscured"
+          ]
+        },
+        {
+          "text": "One bar per page, with the page's main action. Two bars at the bottom compete with each other.",
+          "sources": []
+        },
+        {
+          "text": "Keep it to two or three buttons: on a phone the bar takes the room of the content.",
+          "sources": []
+        }
+      ],
+      "relations": [
+        {
+          "type": "contains",
+          "target": "button",
+          "note": "One primary Button, then the others."
+        },
+        {
+          "type": "pairs-with",
+          "target": "dialog",
+          "note": "In a long Dialog it stays at the dialog's lower edge."
+        },
+        {
+          "type": "alternative-to",
+          "target": "bottom-bar",
+          "note": "Actions of this page versus the places of the app."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Save a long form",
+          "shows": "A Save button in a bar with a hairline above; in a page longer than the window it stays at the bottom while the form scrolls.",
+          "child": {
+            "tag": "button",
+            "attrs": {
+              "type": "button",
+              "class": "jn-button jn-button--primary"
+            },
+            "text": "Save"
+          },
+          "props": {},
+          "html": "<div class=\"jn-actionbar\"><button type=\"button\" class=\"jn-button jn-button--primary\">Save</button></div>"
+        }
+      ],
+      "cssVars": [
+        {
+          "name": "action-room",
+          "description": "Set on the page while an ActionBar is in it: the height of one row of buttons with its padding. The page scrolls focus above it, and toasts add it to their distance from the bottom."
+        },
+        {
+          "name": "bar-room",
+          "description": "Read, not set: a BottomBar on the page sets it to its height, and the ActionBar sits above it (0 without a bar)."
+        }
+      ],
+      "file": "registry/components/action-bar.json",
+      "tokens": [
+        "space-2",
+        "space-3",
+        "color-paper",
+        "color-line",
+        "color-raised",
+        "space-4",
+        "size-target"
       ]
     },
     {
@@ -2860,7 +3002,7 @@
       "anatomy": [
         {
           "part": "jn-appbar",
-          "role": "<header>, the banner landmark of the page; a line below, no fill."
+          "role": "<header>, the banner landmark of the page; a line below, no fill. Modifier jn-appbar--with-bar: no navigation under 600px, a BottomBar has it."
         },
         {
           "part": "jn-appbar__home",
@@ -2899,7 +3041,7 @@
       "props": [
         {
           "name": "title",
-          "type": "string",
+          "type": "text",
           "required": true,
           "description": "Name of the site or app; names the home link."
         },
@@ -2937,6 +3079,12 @@
           "type": "string",
           "default": "\"Skip to content\"",
           "description": "Text of the skip link."
+        },
+        {
+          "name": "withBottomBar",
+          "type": "boolean",
+          "default": "false",
+          "description": "Leaves the navigation out under 600px, for an app that shows it in a BottomBar there. The same links twice on a phone take room and add stops."
         },
         {
           "name": "children / default slot",
@@ -3280,7 +3428,7 @@
         },
         {
           "name": "label",
-          "type": "string",
+          "type": "text",
           "required": true,
           "description": "The visible label."
         },
@@ -3310,12 +3458,12 @@
         },
         {
           "name": "hint",
-          "type": "string",
+          "type": "text",
           "description": "Help below the field."
         },
         {
           "name": "error",
-          "type": "string",
+          "type": "text",
           "description": "Error below the field; sets aria-invalid."
         },
         {
@@ -4236,6 +4384,10 @@
         {
           "name": "bar-room",
           "description": "Set on the page while a BottomBar is in it: the bar's height. The page scrolls focus above it, and toasts add it to their distance from the bottom, so neither covers the bar."
+        },
+        {
+          "name": "action-room",
+          "description": "Read, not set: an ActionBar on the page sets it to its height, and the distance from the bottom grows by that much (0 without one)."
         }
       ],
       "file": "registry/components/bottom-bar.json",
@@ -4318,7 +4470,7 @@
         },
         {
           "name": "title",
-          "type": "string",
+          "type": "text",
           "required": true,
           "description": "Sheet title."
         },
@@ -5225,7 +5377,7 @@
         },
         {
           "name": "title",
-          "type": "string",
+          "type": "text",
           "required": true,
           "description": "The item's name, the link text."
         },
@@ -5252,7 +5404,7 @@
         },
         {
           "name": "meta",
-          "type": "string",
+          "type": "text",
           "description": "One quiet line below the title."
         },
         {
@@ -5285,7 +5437,7 @@
         },
         {
           "name": "emptyText",
-          "type": "string",
+          "type": "text",
           "default": "\"No preview\"",
           "description": "Shown without a picture."
         },
@@ -5849,6 +6001,331 @@
       ]
     },
     {
+      "id": "checkbox-group",
+      "kind": "component",
+      "group": "Forms",
+      "name": "CheckboxGroup",
+      "status": "stable",
+      "state": "both",
+      "summary": "A fieldset with a legend and one native checkbox per option: several answers to one question, sent with a form.",
+      "whenToUse": "Any number of answers out of a list that stays visible: days of the week, allergies, recipes for a shopping list. A long list scrolls in its own box.",
+      "whenNotToUse": "Exactly one answer: RadioGroup. Settings that apply at once: one ToggleSwitch each. Narrowing a list on the page: FilterChips. More options than people can read through: Combobox with multiple.",
+      "css": [
+        "components/checkbox.css",
+        "components/checkbox-group.css"
+      ],
+      "behavior": "packages/core/behaviors/checked.js",
+      "model": "value",
+      "anatomy": [
+        {
+          "part": "jn-checks",
+          "role": "<fieldset>: groups the boxes; hint and error describe it with aria-describedby. Other attributes go here, e.g. disabled for the whole group."
+        },
+        {
+          "part": "jn-checks__legend",
+          "role": "<legend>: the question, read as the group's name."
+        },
+        {
+          "part": "jn-checks__hint",
+          "role": "Optional help under the legend, such as \"Select all that apply\"."
+        },
+        {
+          "part": "jn-checks__error",
+          "role": "Error text under the legend, before the options, so it is read before the choice."
+        },
+        {
+          "part": "jn-checks__list",
+          "role": "The options, one Checkbox row each (jn-check). Modifier jn-checks__list--scroll: a box of its own that scrolls."
+        },
+        {
+          "part": "jn-check",
+          "role": "One option: a Checkbox row with box, label and optional hint."
+        }
+      ],
+      "attributes": "jn-checks",
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Required. The boxes' name and the first box's id, so an ErrorSummary link lands on it; the others get id-value. Option values become part of ids: keep them id-safe."
+        },
+        {
+          "name": "label",
+          "type": "text",
+          "required": true,
+          "description": "The legend: the question, e.g. \"Which days?\"."
+        },
+        {
+          "name": "options",
+          "type": "{ value, label: text, hint?: text }[]",
+          "required": true,
+          "description": "The choices. Alphabetical, unless another order helps people more, such as the days of the week."
+        },
+        {
+          "name": "value",
+          "type": "string[]",
+          "default": "[]",
+          "description": "The ticked options. React: value + onChange, Vue: v-model, Svelte: bind:value."
+        },
+        {
+          "name": "hint",
+          "type": "text",
+          "description": "Optional help under the legend."
+        },
+        {
+          "name": "error",
+          "type": "text",
+          "description": "Error text. Says what to do, e.g. \"Select at least one day\"."
+        },
+        {
+          "name": "scroll",
+          "type": "boolean",
+          "default": "false",
+          "description": "A long list scrolls in its own box, less than half the window high, so what follows it stays in reach."
+        }
+      ],
+      "events": [
+        {
+          "name": "change",
+          "type": "string[]",
+          "description": "With all ticked values, in the order of the options. React: onChange, Vue: update:modelValue, Svelte: onchange."
+        }
+      ],
+      "states": [
+        "unchecked",
+        "checked",
+        "invalid"
+      ],
+      "interaction": {
+        "default": "fieldset with native checkboxes in the accent color",
+        "hover": "n/a: the native box shows the browser's own hover",
+        "focus": "the shared focus ring: a 3px ink outline on :focus-visible",
+        "active": "n/a: the native box shows the browser's own press",
+        "disabled": "the whole group faded, no pointer cursor",
+        "loading": "n/a: the values are sent with the form",
+        "error": "aria-invalid on the boxes with the error text under the legend",
+        "success": "n/a: the ticked boxes are the result"
+      },
+      "a11y": [
+        "A fieldset and legend: screen readers read the question with the first box they reach in it.",
+        "Each box is its own Tab stop and Space toggles it, as people know it from every form; the scrolling list follows the focus.",
+        "Hint and error describe the group, and the error describes each box too, because many screen readers skip a group's description on Tab."
+      ],
+      "rules": [
+        {
+          "text": "Group the boxes in a fieldset whose legend asks the question.",
+          "sources": [
+            "wcag-info-relationships",
+            "govuk-checkboxes"
+          ]
+        },
+        {
+          "text": "Say that several answers are possible when it is not obvious from the question, for example \"Select all that apply\".",
+          "sources": [
+            "govuk-checkboxes"
+          ]
+        },
+        {
+          "text": "Tick nothing in advance in a question: people miss that they were asked, or send an answer that is not theirs. A list of saved settings shows what is saved.",
+          "sources": [
+            "govuk-checkboxes"
+          ]
+        },
+        {
+          "text": "The box sits before its label, one option per line.",
+          "sources": [
+            "govuk-checkboxes"
+          ]
+        },
+        {
+          "text": "The error says what to select, in words next to the question.",
+          "sources": [
+            "wcag-error-id",
+            "govuk-checkboxes"
+          ]
+        },
+        {
+          "text": "A list too long for the screen scrolls in its own box, with half a window left for the rest of the form.",
+          "sources": []
+        }
+      ],
+      "relations": [
+        {
+          "type": "alternative-to",
+          "target": "radio-group",
+          "note": "Several answers versus exactly one."
+        },
+        {
+          "type": "alternative-to",
+          "target": "filter-chips",
+          "note": "CheckboxGroup in a form that is sent later, FilterChips to narrow a list at once."
+        },
+        {
+          "type": "contains",
+          "target": "checkbox",
+          "note": "Each option is a Checkbox row."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Days of the week",
+          "shows": "A question with seven native checkboxes under one legend; Monday and Thursday are ticked, and the hint says that several can be.",
+          "props": {
+            "id": "days",
+            "label": "Which days?",
+            "hint": "Select all that apply.",
+            "value": [
+              "mon",
+              "thu"
+            ],
+            "options": [
+              {
+                "value": "mon",
+                "label": "Monday"
+              },
+              {
+                "value": "tue",
+                "label": "Tuesday"
+              },
+              {
+                "value": "wed",
+                "label": "Wednesday"
+              },
+              {
+                "value": "thu",
+                "label": "Thursday"
+              },
+              {
+                "value": "fri",
+                "label": "Friday"
+              },
+              {
+                "value": "sat",
+                "label": "Saturday"
+              },
+              {
+                "value": "sun",
+                "label": "Sunday"
+              }
+            ]
+          },
+          "html": "<fieldset class=\"jn-checks\" aria-describedby=\"days-hint\"><legend class=\"jn-checks__legend\">Which days?</legend><p class=\"jn-checks__hint\" id=\"days-hint\">Select all that apply.</p><div class=\"jn-checks__list\"><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"days\" name=\"days\" checked=\"\" value=\"mon\"/><label class=\"jn-check__label\" for=\"days\">Monday</label></div><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"days-tue\" name=\"days\" value=\"tue\"/><label class=\"jn-check__label\" for=\"days-tue\">Tuesday</label></div><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"days-wed\" name=\"days\" value=\"wed\"/><label class=\"jn-check__label\" for=\"days-wed\">Wednesday</label></div><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"days-thu\" name=\"days\" checked=\"\" value=\"thu\"/><label class=\"jn-check__label\" for=\"days-thu\">Thursday</label></div><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"days-fri\" name=\"days\" value=\"fri\"/><label class=\"jn-check__label\" for=\"days-fri\">Friday</label></div><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"days-sat\" name=\"days\" value=\"sat\"/><label class=\"jn-check__label\" for=\"days-sat\">Saturday</label></div><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"days-sun\" name=\"days\" value=\"sun\"/><label class=\"jn-check__label\" for=\"days-sun\">Sunday</label></div></div></fieldset>"
+        },
+        {
+          "name": "A long list that scrolls",
+          "shows": "Fourteen recipes in a box of their own that scrolls, so the button after the list stays in reach.",
+          "props": {
+            "id": "recipes",
+            "label": "Recipes for the shopping list",
+            "scroll": true,
+            "value": [
+              "lentil"
+            ],
+            "options": [
+              {
+                "value": "apple",
+                "label": "Apple crumble"
+              },
+              {
+                "value": "bean",
+                "label": "Bean stew"
+              },
+              {
+                "value": "bread",
+                "label": "Bread with seeds"
+              },
+              {
+                "value": "carrot",
+                "label": "Carrot soup"
+              },
+              {
+                "value": "curry",
+                "label": "Chickpea curry"
+              },
+              {
+                "value": "dumplings",
+                "label": "Dumplings"
+              },
+              {
+                "value": "fried",
+                "label": "Fried rice"
+              },
+              {
+                "value": "lentil",
+                "label": "Lentil salad"
+              },
+              {
+                "value": "noodles",
+                "label": "Noodles with peanut sauce"
+              },
+              {
+                "value": "pancakes",
+                "label": "Pancakes"
+              },
+              {
+                "value": "pizza",
+                "label": "Pizza"
+              },
+              {
+                "value": "potato",
+                "label": "Potato gratin"
+              },
+              {
+                "value": "risotto",
+                "label": "Risotto"
+              },
+              {
+                "value": "tomato",
+                "label": "Tomato tart"
+              }
+            ]
+          },
+          "html": "<fieldset class=\"jn-checks\"><legend class=\"jn-checks__legend\">Recipes for the shopping list</legend><div class=\"jn-checks__list jn-checks__list--scroll\"><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"recipes\" name=\"recipes\" value=\"apple\"/><label class=\"jn-check__label\" for=\"recipes\">Apple crumble</label></div><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"recipes-bean\" name=\"recipes\" value=\"bean\"/><label class=\"jn-check__label\" for=\"recipes-bean\">Bean stew</label></div><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"recipes-bread\" name=\"recipes\" value=\"bread\"/><label class=\"jn-check__label\" for=\"recipes-bread\">Bread with seeds</label></div><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"recipes-carrot\" name=\"recipes\" value=\"carrot\"/><label class=\"jn-check__label\" for=\"recipes-carrot\">Carrot soup</label></div><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"recipes-curry\" name=\"recipes\" value=\"curry\"/><label class=\"jn-check__label\" for=\"recipes-curry\">Chickpea curry</label></div><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"recipes-dumplings\" name=\"recipes\" value=\"dumplings\"/><label class=\"jn-check__label\" for=\"recipes-dumplings\">Dumplings</label></div><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"recipes-fried\" name=\"recipes\" value=\"fried\"/><label class=\"jn-check__label\" for=\"recipes-fried\">Fried rice</label></div><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"recipes-lentil\" name=\"recipes\" checked=\"\" value=\"lentil\"/><label class=\"jn-check__label\" for=\"recipes-lentil\">Lentil salad</label></div><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"recipes-noodles\" name=\"recipes\" value=\"noodles\"/><label class=\"jn-check__label\" for=\"recipes-noodles\">Noodles with peanut sauce</label></div><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"recipes-pancakes\" name=\"recipes\" value=\"pancakes\"/><label class=\"jn-check__label\" for=\"recipes-pancakes\">Pancakes</label></div><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"recipes-pizza\" name=\"recipes\" value=\"pizza\"/><label class=\"jn-check__label\" for=\"recipes-pizza\">Pizza</label></div><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"recipes-potato\" name=\"recipes\" value=\"potato\"/><label class=\"jn-check__label\" for=\"recipes-potato\">Potato gratin</label></div><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"recipes-risotto\" name=\"recipes\" value=\"risotto\"/><label class=\"jn-check__label\" for=\"recipes-risotto\">Risotto</label></div><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"recipes-tomato\" name=\"recipes\" value=\"tomato\"/><label class=\"jn-check__label\" for=\"recipes-tomato\">Tomato tart</label></div></div></fieldset>"
+        },
+        {
+          "name": "With hints and an error",
+          "shows": "Two options with a hint each and an error under the legend that says what to select; every box is marked invalid.",
+          "props": {
+            "id": "notify",
+            "label": "How should we remind you?",
+            "error": "Select at least one way to remind you.",
+            "options": [
+              {
+                "value": "email",
+                "label": "E-mail",
+                "hint": "The evening before"
+              },
+              {
+                "value": "push",
+                "label": "Notification",
+                "hint": "One hour before, on this device"
+              }
+            ]
+          },
+          "html": "<fieldset class=\"jn-checks\" aria-describedby=\"notify-error\"><legend class=\"jn-checks__legend\">How should we remind you?</legend><p class=\"jn-checks__error\" id=\"notify-error\">Select at least one way to remind you.</p><div class=\"jn-checks__list\"><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"notify\" aria-describedby=\"notify-about notify-error\" aria-invalid=\"true\" name=\"notify\" value=\"email\"/><label class=\"jn-check__label\" for=\"notify\">E-mail</label><p class=\"jn-check__hint\" id=\"notify-about\">The evening before</p></div><div class=\"jn-check\"><input type=\"checkbox\" class=\"jn-check__input\" id=\"notify-push\" aria-describedby=\"notify-push-about notify-error\" aria-invalid=\"true\" name=\"notify\" value=\"push\"/><label class=\"jn-check__label\" for=\"notify-push\">Notification</label><p class=\"jn-check__hint\" id=\"notify-push-about\">One hour before, on this device</p></div></div></fieldset>"
+        }
+      ],
+      "file": "registry/components/checkbox-group.json",
+      "tokens": [
+        "space-1",
+        "space-2",
+        "size-target-min",
+        "color-accent",
+        "text-m",
+        "leading-body",
+        "text-s",
+        "color-quiet",
+        "weight-bold",
+        "color-error",
+        "opacity-disabled",
+        "size-target",
+        "space-3",
+        "color-line",
+        "radius-m"
+      ]
+    },
+    {
       "id": "checkbox",
       "kind": "component",
       "group": "Forms",
@@ -5857,7 +6334,7 @@
       "state": "controlled",
       "summary": "A native checkbox with its label beside it, for choices sent with a form and for consent.",
       "whenToUse": "Yes/no choices that apply when the form is sent; consent, one box per purpose.",
-      "whenNotToUse": "Settings that apply at once: ToggleSwitch. One of several options: SegmentedControl or radio buttons.",
+      "whenNotToUse": "Settings that apply at once: ToggleSwitch. One of several options: SegmentedControl or RadioGroup. Several answers to one question: CheckboxGroup.",
       "model": "checked",
       "css": [
         "components/checkbox.css"
@@ -5865,7 +6342,7 @@
       "anatomy": [
         {
           "part": "jn-check",
-          "role": "Row: box, label, then hint and error under the label."
+          "role": "Row: box, label, then hint and error under the label. Modifier jn-check--todo: the label is struck through once ticked."
         },
         {
           "part": "jn-check__input",
@@ -5894,18 +6371,18 @@
         },
         {
           "name": "label",
-          "type": "string",
+          "type": "text",
           "required": true,
           "description": "What is chosen."
         },
         {
           "name": "hint",
-          "type": "string",
+          "type": "text",
           "description": "Optional detail."
         },
         {
           "name": "error",
-          "type": "string",
+          "type": "text",
           "description": "Error text."
         },
         {
@@ -5913,6 +6390,12 @@
           "type": "boolean",
           "default": "false",
           "description": "React and Svelte: checked (bindable in Svelte). Vue: v-model."
+        },
+        {
+          "name": "todo",
+          "type": "boolean",
+          "default": "false",
+          "description": "For a list that is worked off, such as a shopping list: once ticked, the label is struck through and quiet."
         }
       ],
       "events": [
@@ -5988,6 +6471,17 @@
             "error": "Please confirm again after the update."
           },
           "html": "<div class=\"jn-check\"><input type=\"checkbox\" id=\"terms\" class=\"jn-check__input\" aria-describedby=\"terms-error\" aria-invalid=\"true\" checked=\"\"><label class=\"jn-check__label\" for=\"terms\">I have read the terms</label><p class=\"jn-check__error\" id=\"terms-error\">Please confirm again after the update.</p></div>"
+        },
+        {
+          "name": "Done on a shopping list",
+          "shows": "A ticked entry of a shopping list: the label is struck through and quiet, so what is left stands out.",
+          "props": {
+            "id": "flour",
+            "label": "500 g flour",
+            "todo": true,
+            "checked": true
+          },
+          "html": "<div class=\"jn-check jn-check--todo\"><input type=\"checkbox\" id=\"flour\" class=\"jn-check__input\" checked=\"\"/><label class=\"jn-check__label\" for=\"flour\">500 g flour</label></div>"
         }
       ],
       "file": "registry/components/checkbox.json",
@@ -6349,7 +6843,7 @@
         },
         {
           "name": "label",
-          "type": "string",
+          "type": "text",
           "required": true,
           "description": "The visible label."
         },
@@ -6383,12 +6877,12 @@
         },
         {
           "name": "hint",
-          "type": "string",
+          "type": "text",
           "description": "Help below the field."
         },
         {
           "name": "error",
-          "type": "string",
+          "type": "text",
           "description": "Error below the field; sets aria-invalid."
         },
         {
@@ -6909,7 +7403,7 @@
         },
         {
           "name": "title",
-          "type": "string",
+          "type": "text",
           "required": true,
           "description": "The question, with the concrete thing."
         },
@@ -6921,13 +7415,13 @@
         },
         {
           "name": "confirmLabel",
-          "type": "string",
+          "type": "text",
           "required": true,
           "description": "The risky outcome as a verb and an object: \"Delete file\". Add \"anyway\" when there is a reason not to."
         },
         {
           "name": "cancelLabel",
-          "type": "string",
+          "type": "text",
           "required": true,
           "description": "The safe outcome: \"Keep file\". Never \"Cancel\"."
         },
@@ -7453,6 +7947,207 @@
       ]
     },
     {
+      "id": "description-list",
+      "kind": "component",
+      "group": "Content and data",
+      "name": "DescriptionList",
+      "status": "stable",
+      "state": "none",
+      "summary": "Facts as name and value in a real <dl>: in rows with an optional link at the end, or a few short ones side by side.",
+      "whenToUse": "What is known about one thing: an order, a file, a profile. The answers of a form before it is sent, each with a link to change it. A few key facts under a title.",
+      "whenNotToUse": "Several things with the same fields: Table. One large number: StatTile. Links or tasks: ListGroup.",
+      "css": [
+        "components/description-list.css"
+      ],
+      "anatomy": [
+        {
+          "part": "jn-facts",
+          "role": "The <dl>. Modifier jn-facts--line: a few short facts side by side."
+        },
+        {
+          "part": "jn-facts__item",
+          "role": "One name with its value (and link), in a <div>, as HTML allows inside <dl>."
+        },
+        {
+          "part": "jn-facts__label",
+          "role": "<dt>: the name."
+        },
+        {
+          "part": "jn-facts__value",
+          "role": "<dd>: the value."
+        },
+        {
+          "part": "jn-facts__action",
+          "role": "<dd> with the link, such as \"Change\"; its hidden text repeats the name."
+        }
+      ],
+      "attributes": "jn-facts",
+      "props": [
+        {
+          "name": "items",
+          "type": "{ label, value: text, href?, action? }[]",
+          "required": true,
+          "description": "The facts in order; each label once. href and action together add a link, e.g. \"Change\"."
+        },
+        {
+          "name": "layout",
+          "type": "\"rows\" | \"line\"",
+          "default": "\"rows\"",
+          "description": "rows: the value beside its label, a line between the facts. line: short facts side by side, each value under its label."
+        },
+        {
+          "name": "display",
+          "type": "(item) => content",
+          "description": "Optional, draws a value that is more than text, such as a link or a StatusTag. React: a function prop, Vue: the scoped slot display ({ item }), Svelte: a snippet, Jinja: a macro that takes the item."
+        }
+      ],
+      "events": [],
+      "states": [
+        "default"
+      ],
+      "interaction": {
+        "default": "names and values, a link at the end of a row",
+        "hover": "n/a: the link shows the browser's own hover",
+        "focus": "the shared focus ring: a 3px ink outline on :focus-visible on the link",
+        "active": "the link turns quiet",
+        "disabled": "n/a: a fact that cannot be changed has no link",
+        "loading": "n/a: use Skeleton lines",
+        "error": "n/a: the error stands where the value is changed",
+        "success": "n/a: the new value is the result"
+      },
+      "a11y": [
+        "A real <dl>: screen readers read each value with its name.",
+        "The link's name says what it changes (\"Change Delivery\"), so it makes sense in a list of links too.",
+        "In a narrow place the value moves under its name; the reading order stays the same."
+      ],
+      "rules": [
+        {
+          "text": "Facts about one thing are a description list; several things with the same fields are a table.",
+          "sources": [
+            "govuk-summary-list"
+          ]
+        },
+        {
+          "text": "A link in a row says what it acts on, in text for screen readers: \"Change name\", not \"Change\" five times.",
+          "sources": [
+            "govuk-summary-list",
+            "wcag-link-purpose"
+          ]
+        },
+        {
+          "text": "Before a longer form is sent, show the answers once more, each with a link back to its question.",
+          "sources": [
+            "govuk-check-answers"
+          ]
+        },
+        {
+          "text": "Leave out facts that are empty or don't apply instead of showing a dash.",
+          "sources": []
+        }
+      ],
+      "relations": [
+        {
+          "type": "alternative-to",
+          "target": "table",
+          "note": "One thing versus several with the same fields."
+        },
+        {
+          "type": "alternative-to",
+          "target": "stat-tile",
+          "note": "A few plain facts versus one number that matters."
+        },
+        {
+          "type": "pairs-with",
+          "target": "stepper",
+          "note": "The last step shows the answers as a DescriptionList."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Answers before sending",
+          "shows": "Three answers of an order form in rows, each with a Change link back to its step; screen readers hear \"Change Delivery\".",
+          "props": {
+            "items": [
+              {
+                "label": "Name",
+                "value": "Ada Novak",
+                "href": "#name",
+                "action": "Change"
+              },
+              {
+                "label": "Delivery",
+                "value": "Standard, 3 to 5 days",
+                "href": "#delivery",
+                "action": "Change"
+              },
+              {
+                "label": "Payment",
+                "value": "Invoice",
+                "href": "#payment",
+                "action": "Change"
+              }
+            ]
+          },
+          "html": "<dl class=\"jn-facts\"><div class=\"jn-facts__item\"><dt class=\"jn-facts__label\">Name</dt><dd class=\"jn-facts__value\">Ada Novak</dd><dd class=\"jn-facts__action\"><a href=\"#name\">Change<span class=\"jn-sr\"> Name</span></a></dd></div><div class=\"jn-facts__item\"><dt class=\"jn-facts__label\">Delivery</dt><dd class=\"jn-facts__value\">Standard, 3 to 5 days</dd><dd class=\"jn-facts__action\"><a href=\"#delivery\">Change<span class=\"jn-sr\"> Delivery</span></a></dd></div><div class=\"jn-facts__item\"><dt class=\"jn-facts__label\">Payment</dt><dd class=\"jn-facts__value\">Invoice</dd><dd class=\"jn-facts__action\"><a href=\"#payment\">Change<span class=\"jn-sr\"> Payment</span></a></dd></div></dl>"
+        },
+        {
+          "name": "Facts about a file",
+          "shows": "Facts in rows without links: name on the left, value on the right, a line between them.",
+          "props": {
+            "items": [
+              {
+                "label": "Type",
+                "value": "PDF"
+              },
+              {
+                "label": "Size",
+                "value": "348 KB"
+              },
+              {
+                "label": "Changed",
+                "value": "15 January 2026"
+              }
+            ]
+          },
+          "html": "<dl class=\"jn-facts\"><div class=\"jn-facts__item\"><dt class=\"jn-facts__label\">Type</dt><dd class=\"jn-facts__value\">PDF</dd></div><div class=\"jn-facts__item\"><dt class=\"jn-facts__label\">Size</dt><dd class=\"jn-facts__value\">348 KB</dd></div><div class=\"jn-facts__item\"><dt class=\"jn-facts__label\">Changed</dt><dd class=\"jn-facts__value\">15 January 2026</dd></div></dl>"
+        },
+        {
+          "name": "A few facts side by side",
+          "shows": "Three short facts of a recipe in one line, each value under its quiet label.",
+          "props": {
+            "layout": "line",
+            "items": [
+              {
+                "label": "Portions",
+                "value": "4"
+              },
+              {
+                "label": "Preparation",
+                "value": "20 min"
+              },
+              {
+                "label": "In the oven",
+                "value": "45 min"
+              }
+            ]
+          },
+          "html": "<dl class=\"jn-facts jn-facts--line\"><div class=\"jn-facts__item\"><dt class=\"jn-facts__label\">Portions</dt><dd class=\"jn-facts__value\">4</dd></div><div class=\"jn-facts__item\"><dt class=\"jn-facts__label\">Preparation</dt><dd class=\"jn-facts__value\">20 min</dd></div><div class=\"jn-facts__item\"><dt class=\"jn-facts__label\">In the oven</dt><dd class=\"jn-facts__value\">45 min</dd></div></dl>"
+        }
+      ],
+      "file": "registry/components/description-list.json",
+      "tokens": [
+        "space-1",
+        "space-3",
+        "space-2",
+        "color-line",
+        "weight-bold",
+        "color-quiet",
+        "space-5",
+        "text-s",
+        "weight-regular"
+      ]
+    },
+    {
       "id": "dialog",
       "kind": "component",
       "group": "Overlays",
@@ -7469,7 +8164,7 @@
       "anatomy": [
         {
           "part": "jn-dialog",
-          "role": "<dialog>, opened with showModal() so focus is trapped and Escape closes it."
+          "role": "<dialog>, opened with showModal() so focus is trapped and Escape closes it. Modifier jn-dialog--wide."
         },
         {
           "part": "jn-dialog__bar",
@@ -7502,7 +8197,7 @@
         },
         {
           "name": "title",
-          "type": "string",
+          "type": "text",
           "required": true,
           "description": "Dialog title."
         },
@@ -7517,6 +8212,12 @@
           "type": "string",
           "default": "\"Close\"",
           "description": "Accessible name of the close button (✕). null leaves the button out: only for dialogs whose own actions include a way out, such as ConfirmDialog's Cancel."
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"wide\"",
+          "default": "\"default\"",
+          "description": "wide: 48rem instead of 32rem, for an editor or two columns. A question or a few fields read better at the default width."
         },
         {
           "name": "actions",
@@ -7665,7 +8366,7 @@
       "props": [
         {
           "name": "summary",
-          "type": "string",
+          "type": "text",
           "required": true,
           "description": "The always visible heading."
         },
@@ -7857,7 +8558,7 @@
         },
         {
           "name": "title",
-          "type": "string",
+          "type": "text",
           "required": true,
           "description": "Names the drawer and its navigation."
         },
@@ -8057,7 +8758,7 @@
       "props": [
         {
           "name": "title",
-          "type": "string",
+          "type": "text",
           "required": true,
           "description": "What is missing."
         },
@@ -8396,13 +9097,13 @@
       "props": [
         {
           "name": "label",
-          "type": "string",
+          "type": "text",
           "required": true,
           "description": "What to do, e.g. \"Add videos\"."
         },
         {
           "name": "hint",
-          "type": "string",
+          "type": "text",
           "description": "Optional second line."
         },
         {
@@ -8665,6 +9366,10 @@
         {
           "part": "jn-filterbar__result",
           "role": "role=status: \"24 of 130 videos\", announced when it changes."
+        },
+        {
+          "part": "jn-field",
+          "role": "A field among the controls; one with a search input takes the room the others leave."
         }
       ],
       "attributes": "jn-filterbar",
@@ -8677,7 +9382,7 @@
         },
         {
           "name": "result",
-          "type": "string",
+          "type": "text",
           "description": "The result count line."
         },
         {
@@ -11093,7 +11798,7 @@
         },
         {
           "name": "source",
-          "type": "string",
+          "type": "text",
           "description": "Where the item comes from."
         },
         {
@@ -11109,12 +11814,12 @@
         },
         {
           "name": "error",
-          "type": "string",
+          "type": "text",
           "description": "What went wrong."
         },
         {
           "name": "hint",
-          "type": "string",
+          "type": "text",
           "description": "What to do next."
         },
         {
@@ -11320,7 +12025,7 @@
         },
         {
           "name": "note",
-          "type": "string",
+          "type": "text",
           "description": "A remark at the end."
         }
       ],
@@ -12258,12 +12963,12 @@
         },
         {
           "name": "hint",
-          "type": "string",
+          "type": "text",
           "description": "Optional help below the field."
         },
         {
           "name": "error",
-          "type": "string",
+          "type": "text",
           "description": "Optional error. Says what to do, not only what is wrong."
         },
         {
@@ -12694,18 +13399,18 @@
         },
         {
           "name": "label",
-          "type": "string",
+          "type": "text",
           "required": true,
           "description": "Visible label, such as \"Password\" or \"New password\"."
         },
         {
           "name": "hint",
-          "type": "string",
+          "type": "text",
           "description": "Optional help below the field, such as the password rules."
         },
         {
           "name": "error",
-          "type": "string",
+          "type": "text",
           "description": "Optional error. Says what to do, not only what is wrong."
         },
         {
@@ -12875,7 +13580,7 @@
         },
         {
           "name": "label",
-          "type": "string",
+          "type": "text",
           "required": true,
           "description": "The button's text."
         },
@@ -13125,7 +13830,7 @@
       "state": "both",
       "summary": "A fieldset with a legend and native radio buttons: one choice out of a few, sent with a form.",
       "whenToUse": "One answer out of two to about five options that all stay visible, in a form that is sent later: delivery, a plan, a yes/no question that needs an answer.",
-      "whenNotToUse": "More than about five options: Select. Switching a view or a setting that applies at once: SegmentedControl. Several answers at once: one Checkbox each.",
+      "whenNotToUse": "More than about five options: Select. Switching a view or a setting that applies at once: SegmentedControl. Several answers at once: CheckboxGroup.",
       "css": [
         "components/radio-group.css"
       ],
@@ -13170,13 +13875,13 @@
         },
         {
           "name": "label",
-          "type": "string",
+          "type": "text",
           "required": true,
           "description": "The legend: the question, e.g. \"Delivery\"."
         },
         {
           "name": "options",
-          "type": "{ value, label }[]",
+          "type": "{ value, label: text }[]",
           "required": true,
           "description": "The choices, in a sensible order (not alphabetical by default)."
         },
@@ -13187,12 +13892,12 @@
         },
         {
           "name": "hint",
-          "type": "string",
+          "type": "text",
           "description": "Optional help under the legend."
         },
         {
           "name": "error",
-          "type": "string",
+          "type": "text",
           "description": "Error text. Says what to choose, e.g. \"Choose how you want it delivered\"."
         },
         {
@@ -13390,7 +14095,7 @@
       "props": [
         {
           "name": "label",
-          "type": "string",
+          "type": "text",
           "required": true,
           "description": "Name of the control, shown as the legend."
         },
@@ -14134,7 +14839,7 @@
         },
         {
           "name": "options",
-          "type": "{ value: string | number, label, iconStart?: icon, iconEnd?: icon }[]",
+          "type": "{ value: string | number, label: text, iconStart?: icon, iconEnd?: icon }[]",
           "required": true,
           "description": "The choices. iconStart and iconEnd are icons before and after the label: a name, or your own element."
         },
@@ -14294,7 +14999,7 @@
         },
         {
           "name": "label",
-          "type": "string",
+          "type": "text",
           "required": true,
           "description": "Visible label."
         },
@@ -14311,12 +15016,12 @@
         },
         {
           "name": "hint",
-          "type": "string",
+          "type": "text",
           "description": "Help below the control."
         },
         {
           "name": "error",
-          "type": "string",
+          "type": "text",
           "description": "Error below the control."
         },
         {
@@ -15094,7 +15799,7 @@
       "props": [
         {
           "name": "label",
-          "type": "string",
+          "type": "text",
           "required": true,
           "description": "What is counted."
         },
@@ -15106,7 +15811,7 @@
         },
         {
           "name": "compare",
-          "type": "string",
+          "type": "text",
           "required": true,
           "description": "Required: the comparison."
         },
@@ -15691,7 +16396,7 @@
       "anatomy": [
         {
           "part": "jn-table",
-          "role": "Wrapper: a region named by the caption that takes focus and scrolls sideways when the table is wider than the screen. Modifiers: jn-table--compact and jn-table--comfortable (cell padding), jn-table--stack (rows as cards below 40rem; body cells then carry data-label with their column name)."
+          "role": "Wrapper: a region named by the caption that takes focus and scrolls sideways when the table is wider than the screen. Modifiers: jn-table--sticky-header and jn-table--sticky-column (column names, row names stay in view), jn-table--compact and jn-table--comfortable (cell padding), jn-table--stack (rows as cards below 40rem; body cells then carry data-label with their column name)."
         },
         {
           "part": "jn-table__table",
@@ -15740,7 +16445,7 @@
         },
         {
           "name": "caption",
-          "type": "string",
+          "type": "text",
           "required": true,
           "description": "Visible name of the table."
         },
@@ -15778,6 +16483,18 @@
           "type": "boolean",
           "default": "false",
           "description": "Below 40rem of its own width, each row becomes a card: the row header as title, every other cell as column name and value. The table roles are written out (role=table, row, cell), so screen readers keep the column names."
+        },
+        {
+          "name": "stickyHeader",
+          "type": "boolean",
+          "default": "false",
+          "description": "The column names stay in view: the region is at most 70 % of the window high and scrolls down inside. For tables longer than that. Rows shown as cards (stack) don't need it."
+        },
+        {
+          "name": "stickyColumn",
+          "type": "boolean",
+          "default": "false",
+          "description": "The row names stay in view while the table scrolls sideways. The row header has to be the first column; long names wrap."
         }
       ],
       "events": [
@@ -15847,6 +16564,12 @@
           "text": "Density changes only the space in the cells, in three steps; text size and targets stay. Compact for long lists people scan, comfortable for few rows read closely.",
           "sources": [
             "material-density"
+          ]
+        },
+        {
+          "text": "When a table is larger than its region, keep the column names and the first column in view, so nobody has to remember what a number means.",
+          "sources": [
+            "chrome-responsive-table"
           ]
         }
       ],
@@ -15996,6 +16719,147 @@
             ]
           },
           "html": "<div class=\"jn-table jn-table--compact jn-table--stack\" role=\"region\" aria-labelledby=\"plans-caption\" tabindex=\"0\"><table class=\"jn-table__table\" id=\"plans\" role=\"table\"><caption class=\"jn-table__caption\" id=\"plans-caption\">Plans per month</caption><thead role=\"rowgroup\"><tr role=\"row\"><th scope=\"col\" role=\"columnheader\" class=\"jn-table__head\">Plan</th><th scope=\"col\" role=\"columnheader\" class=\"jn-table__head jn-table__head--numeric\"><button type=\"button\" class=\"jn-table__sort\" data-key=\"price\">Price (€)<span class=\"jn-table__arrow\" aria-hidden=\"true\"></span></button></th><th scope=\"col\" role=\"columnheader\" class=\"jn-table__head jn-table__head--numeric\">Videos</th><th scope=\"col\" role=\"columnheader\" class=\"jn-table__head\">Folders</th></tr></thead><tbody role=\"rowgroup\"><tr role=\"row\"><th scope=\"row\" role=\"rowheader\" class=\"jn-table__cell jn-table__cell--row\">Free</th><td role=\"cell\" data-label=\"Price (€)\" class=\"jn-table__cell jn-table__cell--numeric\">0</td><td role=\"cell\" data-label=\"Videos\" class=\"jn-table__cell jn-table__cell--numeric\">500</td><td role=\"cell\" data-label=\"Folders\" class=\"jn-table__cell\">By hand</td></tr><tr role=\"row\"><th scope=\"row\" role=\"rowheader\" class=\"jn-table__cell jn-table__cell--row\">Archive</th><td role=\"cell\" data-label=\"Price (€)\" class=\"jn-table__cell jn-table__cell--numeric\">4</td><td role=\"cell\" data-label=\"Videos\" class=\"jn-table__cell jn-table__cell--numeric\">20000</td><td role=\"cell\" data-label=\"Folders\" class=\"jn-table__cell\">Suggested</td></tr></tbody></table></div>"
+        },
+        {
+          "name": "Names that stay in view",
+          "shows": "Twelve months with six columns: scrolled down the column names stay at the top, scrolled sideways the months stay at the side.",
+          "viewport": "phone",
+          "props": {
+            "id": "year",
+            "caption": "Sales per region",
+            "stickyHeader": true,
+            "stickyColumn": true,
+            "columns": [
+              {
+                "key": "month",
+                "label": "Month"
+              },
+              {
+                "key": "north",
+                "label": "North (€)",
+                "numeric": true
+              },
+              {
+                "key": "east",
+                "label": "East (€)",
+                "numeric": true
+              },
+              {
+                "key": "south",
+                "label": "South (€)",
+                "numeric": true
+              },
+              {
+                "key": "west",
+                "label": "West (€)",
+                "numeric": true
+              },
+              {
+                "key": "online",
+                "label": "Online (€)",
+                "numeric": true
+              }
+            ],
+            "rows": [
+              {
+                "month": "January",
+                "north": 4100,
+                "east": 3650,
+                "south": 5020,
+                "west": 2900,
+                "online": 7400
+              },
+              {
+                "month": "February",
+                "north": 4230,
+                "east": 3740,
+                "south": 4950,
+                "west": 3110,
+                "online": 7720
+              },
+              {
+                "month": "March",
+                "north": 4360,
+                "east": 3830,
+                "south": 4880,
+                "west": 3320,
+                "online": 8040
+              },
+              {
+                "month": "April",
+                "north": 4490,
+                "east": 3920,
+                "south": 4810,
+                "west": 3530,
+                "online": 8360
+              },
+              {
+                "month": "May",
+                "north": 4620,
+                "east": 4010,
+                "south": 4740,
+                "west": 3740,
+                "online": 8680
+              },
+              {
+                "month": "June",
+                "north": 4750,
+                "east": 4100,
+                "south": 4670,
+                "west": 3950,
+                "online": 9000
+              },
+              {
+                "month": "July",
+                "north": 4880,
+                "east": 4190,
+                "south": 4600,
+                "west": 4160,
+                "online": 9320
+              },
+              {
+                "month": "August",
+                "north": 5010,
+                "east": 4280,
+                "south": 4530,
+                "west": 4370,
+                "online": 9640
+              },
+              {
+                "month": "September",
+                "north": 5140,
+                "east": 4370,
+                "south": 4460,
+                "west": 4580,
+                "online": 9960
+              },
+              {
+                "month": "October",
+                "north": 5270,
+                "east": 4460,
+                "south": 4390,
+                "west": 4790,
+                "online": 10280
+              },
+              {
+                "month": "November",
+                "north": 5400,
+                "east": 4550,
+                "south": 4320,
+                "west": 5000,
+                "online": 10600
+              },
+              {
+                "month": "December",
+                "north": 5530,
+                "east": 4640,
+                "south": 4250,
+                "west": 5210,
+                "online": 10920
+              }
+            ]
+          },
+          "html": "<div class=\"jn-table jn-table--sticky-header jn-table--sticky-column\" role=\"region\" aria-labelledby=\"year-caption\" tabindex=\"0\"><table class=\"jn-table__table\" id=\"year\"><caption class=\"jn-table__caption\" id=\"year-caption\">Sales per region</caption><thead><tr><th scope=\"col\" class=\"jn-table__head\">Month</th><th scope=\"col\" class=\"jn-table__head jn-table__head--numeric\">North (€)</th><th scope=\"col\" class=\"jn-table__head jn-table__head--numeric\">East (€)</th><th scope=\"col\" class=\"jn-table__head jn-table__head--numeric\">South (€)</th><th scope=\"col\" class=\"jn-table__head jn-table__head--numeric\">West (€)</th><th scope=\"col\" class=\"jn-table__head jn-table__head--numeric\">Online (€)</th></tr></thead><tbody><tr><th scope=\"row\" class=\"jn-table__cell jn-table__cell--row\">January</th><td class=\"jn-table__cell jn-table__cell--numeric\">4100</td><td class=\"jn-table__cell jn-table__cell--numeric\">3650</td><td class=\"jn-table__cell jn-table__cell--numeric\">5020</td><td class=\"jn-table__cell jn-table__cell--numeric\">2900</td><td class=\"jn-table__cell jn-table__cell--numeric\">7400</td></tr><tr><th scope=\"row\" class=\"jn-table__cell jn-table__cell--row\">February</th><td class=\"jn-table__cell jn-table__cell--numeric\">4230</td><td class=\"jn-table__cell jn-table__cell--numeric\">3740</td><td class=\"jn-table__cell jn-table__cell--numeric\">4950</td><td class=\"jn-table__cell jn-table__cell--numeric\">3110</td><td class=\"jn-table__cell jn-table__cell--numeric\">7720</td></tr><tr><th scope=\"row\" class=\"jn-table__cell jn-table__cell--row\">March</th><td class=\"jn-table__cell jn-table__cell--numeric\">4360</td><td class=\"jn-table__cell jn-table__cell--numeric\">3830</td><td class=\"jn-table__cell jn-table__cell--numeric\">4880</td><td class=\"jn-table__cell jn-table__cell--numeric\">3320</td><td class=\"jn-table__cell jn-table__cell--numeric\">8040</td></tr><tr><th scope=\"row\" class=\"jn-table__cell jn-table__cell--row\">April</th><td class=\"jn-table__cell jn-table__cell--numeric\">4490</td><td class=\"jn-table__cell jn-table__cell--numeric\">3920</td><td class=\"jn-table__cell jn-table__cell--numeric\">4810</td><td class=\"jn-table__cell jn-table__cell--numeric\">3530</td><td class=\"jn-table__cell jn-table__cell--numeric\">8360</td></tr><tr><th scope=\"row\" class=\"jn-table__cell jn-table__cell--row\">May</th><td class=\"jn-table__cell jn-table__cell--numeric\">4620</td><td class=\"jn-table__cell jn-table__cell--numeric\">4010</td><td class=\"jn-table__cell jn-table__cell--numeric\">4740</td><td class=\"jn-table__cell jn-table__cell--numeric\">3740</td><td class=\"jn-table__cell jn-table__cell--numeric\">8680</td></tr><tr><th scope=\"row\" class=\"jn-table__cell jn-table__cell--row\">June</th><td class=\"jn-table__cell jn-table__cell--numeric\">4750</td><td class=\"jn-table__cell jn-table__cell--numeric\">4100</td><td class=\"jn-table__cell jn-table__cell--numeric\">4670</td><td class=\"jn-table__cell jn-table__cell--numeric\">3950</td><td class=\"jn-table__cell jn-table__cell--numeric\">9000</td></tr><tr><th scope=\"row\" class=\"jn-table__cell jn-table__cell--row\">July</th><td class=\"jn-table__cell jn-table__cell--numeric\">4880</td><td class=\"jn-table__cell jn-table__cell--numeric\">4190</td><td class=\"jn-table__cell jn-table__cell--numeric\">4600</td><td class=\"jn-table__cell jn-table__cell--numeric\">4160</td><td class=\"jn-table__cell jn-table__cell--numeric\">9320</td></tr><tr><th scope=\"row\" class=\"jn-table__cell jn-table__cell--row\">August</th><td class=\"jn-table__cell jn-table__cell--numeric\">5010</td><td class=\"jn-table__cell jn-table__cell--numeric\">4280</td><td class=\"jn-table__cell jn-table__cell--numeric\">4530</td><td class=\"jn-table__cell jn-table__cell--numeric\">4370</td><td class=\"jn-table__cell jn-table__cell--numeric\">9640</td></tr><tr><th scope=\"row\" class=\"jn-table__cell jn-table__cell--row\">September</th><td class=\"jn-table__cell jn-table__cell--numeric\">5140</td><td class=\"jn-table__cell jn-table__cell--numeric\">4370</td><td class=\"jn-table__cell jn-table__cell--numeric\">4460</td><td class=\"jn-table__cell jn-table__cell--numeric\">4580</td><td class=\"jn-table__cell jn-table__cell--numeric\">9960</td></tr><tr><th scope=\"row\" class=\"jn-table__cell jn-table__cell--row\">October</th><td class=\"jn-table__cell jn-table__cell--numeric\">5270</td><td class=\"jn-table__cell jn-table__cell--numeric\">4460</td><td class=\"jn-table__cell jn-table__cell--numeric\">4390</td><td class=\"jn-table__cell jn-table__cell--numeric\">4790</td><td class=\"jn-table__cell jn-table__cell--numeric\">10280</td></tr><tr><th scope=\"row\" class=\"jn-table__cell jn-table__cell--row\">November</th><td class=\"jn-table__cell jn-table__cell--numeric\">5400</td><td class=\"jn-table__cell jn-table__cell--numeric\">4550</td><td class=\"jn-table__cell jn-table__cell--numeric\">4320</td><td class=\"jn-table__cell jn-table__cell--numeric\">5000</td><td class=\"jn-table__cell jn-table__cell--numeric\">10600</td></tr><tr><th scope=\"row\" class=\"jn-table__cell jn-table__cell--row\">December</th><td class=\"jn-table__cell jn-table__cell--numeric\">5530</td><td class=\"jn-table__cell jn-table__cell--numeric\">4640</td><td class=\"jn-table__cell jn-table__cell--numeric\">4250</td><td class=\"jn-table__cell jn-table__cell--numeric\">5210</td><td class=\"jn-table__cell jn-table__cell--numeric\">10920</td></tr></tbody></table></div>"
         }
       ],
       "file": "registry/components/table.json",
@@ -16017,6 +16881,8 @@
         "color-soft",
         "size-target-min",
         "size-target",
+        "color-paper",
+        "space-6",
         "text-m"
       ]
     },
@@ -16341,12 +17207,12 @@
         },
         {
           "name": "hint",
-          "type": "string",
+          "type": "text",
           "description": "Optional help below the control."
         },
         {
           "name": "error",
-          "type": "string",
+          "type": "text",
           "description": "Optional error. Says what to do, not only what is wrong."
         },
         {
@@ -16363,12 +17229,12 @@
         },
         {
           "name": "prefix",
-          "type": "string",
+          "type": "text",
           "description": "Optional text in the frame before the input, such as \"€\" or \"https://\". Read with the input as its description. Not with multiline."
         },
         {
           "name": "suffix",
-          "type": "string",
+          "type": "text",
           "description": "Optional text in the frame after the input, such as \"kg\" or \"%\". Read with the input as its description. Not with multiline."
         },
         {
@@ -17261,6 +18127,10 @@
         {
           "name": "bar-room",
           "description": "Read, not set: a BottomBar on the page sets it to its height, and the toast rises by that much (0 without a bar)."
+        },
+        {
+          "name": "action-room",
+          "description": "Read, not set: an ActionBar on the page sets it to its height, and the distance from the bottom grows by that much (0 without one)."
         }
       ],
       "file": "registry/components/toast-stack.json",
@@ -17323,7 +18193,7 @@
         },
         {
           "name": "message",
-          "type": "string",
+          "type": "text",
           "required": true,
           "description": "What happened, in a few words."
         },
@@ -17403,6 +18273,10 @@
         {
           "name": "bar-room",
           "description": "Read, not set: a BottomBar on the page sets it to its height, and the toast rises by that much (0 without a bar)."
+        },
+        {
+          "name": "action-room",
+          "description": "Read, not set: an ActionBar on the page sets it to its height, and the distance from the bottom grows by that much (0 without one)."
         }
       ],
       "file": "registry/components/toast.json",
@@ -17665,7 +18539,7 @@
       "props": [
         {
           "name": "label",
-          "type": "string",
+          "type": "text",
           "required": true,
           "description": "What is on."
         },
@@ -17833,7 +18707,7 @@
         },
         {
           "name": "text",
-          "type": "string",
+          "type": "text",
           "required": true,
           "description": "The label. A few words."
         },
@@ -18334,7 +19208,7 @@
         },
         {
           "name": "message",
-          "type": "string",
+          "type": "text",
           "required": true,
           "description": "What happened."
         },
@@ -18458,6 +19332,10 @@
         {
           "name": "bar-room",
           "description": "Read, not set: a BottomBar on the page sets it to its height, and the toast rises by that much (0 without a bar)."
+        },
+        {
+          "name": "action-room",
+          "description": "Read, not set: an ActionBar on the page sets it to its height, and the distance from the bottom grows by that much (0 without one)."
         }
       ],
       "file": "registry/components/undo-toast.json",
@@ -19833,8 +20711,8 @@
       "summary": "People pick any number of options, including none.",
       "options": [
         {
-          "element": "checkbox",
-          "choose": "Options in a form that is sent later, one Checkbox per option under a shared legend."
+          "element": "checkbox-group",
+          "choose": "Options in a form that is sent later, under one legend. A single yes or no is one Checkbox."
         },
         {
           "element": "filter-chips",
@@ -20033,6 +20911,20 @@
       "to": "elevation",
       "type": "constrained-by",
       "note": "Raised surface, bar on the same surface.",
+      "declared": false
+    },
+    {
+      "from": "elevation",
+      "to": "action-bar",
+      "type": "constrains",
+      "note": "In a Dialog it takes the dialog's raised surface.",
+      "declared": true
+    },
+    {
+      "from": "action-bar",
+      "to": "elevation",
+      "type": "constrained-by",
+      "note": "In a Dialog it takes the dialog's raised surface.",
       "declared": false
     },
     {
@@ -20345,6 +21237,20 @@
     },
     {
       "from": "security",
+      "to": "description-list",
+      "type": "constrains",
+      "note": "safeHref() on the link of every row.",
+      "declared": true
+    },
+    {
+      "from": "description-list",
+      "to": "security",
+      "type": "constrained-by",
+      "note": "safeHref() on the link of every row.",
+      "declared": false
+    },
+    {
+      "from": "security",
       "to": "list-row",
       "type": "constrains",
       "note": "safeHref() on every link from props.",
@@ -20579,6 +21485,104 @@
       "to": "accordion",
       "type": "used-by",
       "note": "weight-bold",
+      "declared": false
+    },
+    {
+      "from": "action-bar",
+      "to": "button",
+      "type": "contains",
+      "note": "One primary Button, then the others.",
+      "declared": true
+    },
+    {
+      "from": "button",
+      "to": "action-bar",
+      "type": "contained-in",
+      "note": "One primary Button, then the others.",
+      "declared": false
+    },
+    {
+      "from": "action-bar",
+      "to": "dialog",
+      "type": "pairs-with",
+      "note": "In a long Dialog it stays at the dialog's lower edge.",
+      "declared": true
+    },
+    {
+      "from": "dialog",
+      "to": "action-bar",
+      "type": "pairs-with",
+      "note": "In a long Dialog it stays at the dialog's lower edge.",
+      "declared": false
+    },
+    {
+      "from": "action-bar",
+      "to": "bottom-bar",
+      "type": "alternative-to",
+      "note": "Actions of this page versus the places of the app.",
+      "declared": true
+    },
+    {
+      "from": "bottom-bar",
+      "to": "action-bar",
+      "type": "alternative-to",
+      "note": "Actions of this page versus the places of the app.",
+      "declared": false
+    },
+    {
+      "from": "action-bar",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "action-bar",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "action-bar",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-paper, color-line, color-raised",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "action-bar",
+      "type": "used-by",
+      "note": "color-paper, color-line, color-raised",
+      "declared": false
+    },
+    {
+      "from": "action-bar",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-target",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "action-bar",
+      "type": "used-by",
+      "note": "size-target",
+      "declared": false
+    },
+    {
+      "from": "action-bar",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-2, space-3, space-4",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "action-bar",
+      "type": "used-by",
+      "note": "space-2, space-3, space-4",
       "declared": false
     },
     {
@@ -22416,6 +23420,132 @@
       "declared": false
     },
     {
+      "from": "checkbox-group",
+      "to": "radio-group",
+      "type": "alternative-to",
+      "note": "Several answers versus exactly one.",
+      "declared": true
+    },
+    {
+      "from": "radio-group",
+      "to": "checkbox-group",
+      "type": "alternative-to",
+      "note": "Several answers versus exactly one.",
+      "declared": false
+    },
+    {
+      "from": "checkbox-group",
+      "to": "filter-chips",
+      "type": "alternative-to",
+      "note": "CheckboxGroup in a form that is sent later, FilterChips to narrow a list at once.",
+      "declared": true
+    },
+    {
+      "from": "filter-chips",
+      "to": "checkbox-group",
+      "type": "alternative-to",
+      "note": "CheckboxGroup in a form that is sent later, FilterChips to narrow a list at once.",
+      "declared": false
+    },
+    {
+      "from": "checkbox-group",
+      "to": "checkbox",
+      "type": "contains",
+      "note": "Each option is a Checkbox row.",
+      "declared": true
+    },
+    {
+      "from": "checkbox",
+      "to": "checkbox-group",
+      "type": "contained-in",
+      "note": "Each option is a Checkbox row.",
+      "declared": false
+    },
+    {
+      "from": "checkbox-group",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "checkbox-group",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "checkbox-group",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-accent, color-quiet, color-error, color-line",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "checkbox-group",
+      "type": "used-by",
+      "note": "color-accent, color-quiet, color-error, color-line",
+      "declared": false
+    },
+    {
+      "from": "checkbox-group",
+      "to": "radius",
+      "type": "uses-foundation",
+      "note": "radius-m",
+      "declared": false
+    },
+    {
+      "from": "radius",
+      "to": "checkbox-group",
+      "type": "used-by",
+      "note": "radius-m",
+      "declared": false
+    },
+    {
+      "from": "checkbox-group",
+      "to": "sizing",
+      "type": "uses-foundation",
+      "note": "size-target-min, size-target",
+      "declared": false
+    },
+    {
+      "from": "sizing",
+      "to": "checkbox-group",
+      "type": "used-by",
+      "note": "size-target-min, size-target",
+      "declared": false
+    },
+    {
+      "from": "checkbox-group",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-1, space-2, space-3",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "checkbox-group",
+      "type": "used-by",
+      "note": "space-1, space-2, space-3",
+      "declared": false
+    },
+    {
+      "from": "checkbox-group",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "text-m, leading-body, text-s, weight-bold",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "checkbox-group",
+      "type": "used-by",
+      "note": "text-m, leading-body, text-s, weight-bold",
+      "declared": false
+    },
+    {
       "from": "checkbox",
       "to": "toggle-switch",
       "type": "alternative-to",
@@ -23323,6 +24453,104 @@
       "to": "copy-button",
       "type": "used-by",
       "note": "weight-bold, weight-regular, text-s",
+      "declared": false
+    },
+    {
+      "from": "description-list",
+      "to": "table",
+      "type": "alternative-to",
+      "note": "One thing versus several with the same fields.",
+      "declared": true
+    },
+    {
+      "from": "table",
+      "to": "description-list",
+      "type": "alternative-to",
+      "note": "One thing versus several with the same fields.",
+      "declared": false
+    },
+    {
+      "from": "description-list",
+      "to": "stat-tile",
+      "type": "alternative-to",
+      "note": "A few plain facts versus one number that matters.",
+      "declared": true
+    },
+    {
+      "from": "stat-tile",
+      "to": "description-list",
+      "type": "alternative-to",
+      "note": "A few plain facts versus one number that matters.",
+      "declared": false
+    },
+    {
+      "from": "description-list",
+      "to": "stepper",
+      "type": "pairs-with",
+      "note": "The last step shows the answers as a DescriptionList.",
+      "declared": true
+    },
+    {
+      "from": "stepper",
+      "to": "description-list",
+      "type": "pairs-with",
+      "note": "The last step shows the answers as a DescriptionList.",
+      "declared": false
+    },
+    {
+      "from": "description-list",
+      "to": "base",
+      "type": "uses-foundation",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "base",
+      "to": "description-list",
+      "type": "used-by",
+      "note": "",
+      "declared": false
+    },
+    {
+      "from": "description-list",
+      "to": "color",
+      "type": "uses-foundation",
+      "note": "color-line, color-quiet",
+      "declared": false
+    },
+    {
+      "from": "color",
+      "to": "description-list",
+      "type": "used-by",
+      "note": "color-line, color-quiet",
+      "declared": false
+    },
+    {
+      "from": "description-list",
+      "to": "space",
+      "type": "uses-foundation",
+      "note": "space-1, space-3, space-2, space-5",
+      "declared": false
+    },
+    {
+      "from": "space",
+      "to": "description-list",
+      "type": "used-by",
+      "note": "space-1, space-3, space-2, space-5",
+      "declared": false
+    },
+    {
+      "from": "description-list",
+      "to": "typography",
+      "type": "uses-foundation",
+      "note": "weight-bold, text-s, weight-regular",
+      "declared": false
+    },
+    {
+      "from": "typography",
+      "to": "description-list",
+      "type": "used-by",
+      "note": "weight-bold, text-s, weight-regular",
       "declared": false
     },
     {
@@ -27823,14 +29051,14 @@
       "from": "table",
       "to": "color",
       "type": "uses-foundation",
-      "note": "color-line, color-quiet, color-ink, color-soft",
+      "note": "color-line, color-quiet, color-ink, color-soft, color-paper",
       "declared": false
     },
     {
       "from": "color",
       "to": "table",
       "type": "used-by",
-      "note": "color-line, color-quiet, color-ink, color-soft",
+      "note": "color-line, color-quiet, color-ink, color-soft, color-paper",
       "declared": false
     },
     {
@@ -27865,14 +29093,14 @@
       "from": "table",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-2, space-1, space-3",
+      "note": "space-2, space-1, space-3, space-6",
       "declared": false
     },
     {
       "from": "space",
       "to": "table",
       "type": "used-by",
-      "note": "space-2, space-1, space-3",
+      "note": "space-2, space-1, space-3, space-6",
       "declared": false
     },
     {
@@ -30369,16 +31597,16 @@
     },
     {
       "from": "choose-several",
-      "to": "checkbox",
+      "to": "checkbox-group",
       "type": "compares",
-      "note": "Options in a form that is sent later, one Checkbox per option under a shared legend.",
+      "note": "Options in a form that is sent later, under one legend. A single yes or no is one Checkbox.",
       "declared": false
     },
     {
-      "from": "checkbox",
+      "from": "checkbox-group",
       "to": "choose-several",
       "type": "compared-in",
-      "note": "Options in a form that is sent later, one Checkbox per option under a shared legend.",
+      "note": "Options in a form that is sent later, under one legend. A single yes or no is one Checkbox.",
       "declared": false
     },
     {
@@ -32794,6 +34022,26 @@
       "kind": "article",
       "title": "Kivetz, Urminsky and Zheng, 2006: The Goal-Gradient Hypothesis Resurrected (field experiment with 108 customers and two loyalty cards)",
       "url": "https://business.columbia.edu/sites/default/files-efs/pubfiles/1200/goalgradient.pdf"
+    },
+    "govuk-checkboxes": {
+      "kind": "docs",
+      "title": "GOV.UK Design System: Checkboxes (legend, \"Select all that apply\", nothing pre-selected, box before the label)",
+      "url": "https://design-system.service.gov.uk/components/checkboxes/"
+    },
+    "govuk-summary-list": {
+      "kind": "docs",
+      "title": "GOV.UK Design System: Summary list (key facts, answers before sending, hidden text for row actions)",
+      "url": "https://design-system.service.gov.uk/components/summary-list/"
+    },
+    "govuk-check-answers": {
+      "kind": "docs",
+      "title": "GOV.UK Design System: Check answers (summary before sending, a Change link per answer, answers kept)",
+      "url": "https://design-system.service.gov.uk/patterns/check-answers/"
+    },
+    "chrome-responsive-table": {
+      "kind": "docs",
+      "title": "Chrome for Developers: Responsive tables (sticky column and row headers with an opaque background, a focusable region, cards when narrow)",
+      "url": "https://developer.chrome.com/docs/modern-web-guidance/guides/ui-atoms/responsive-table"
     }
   }
 }

@@ -6,6 +6,7 @@
 // The types in the registry are written for people and for this file:
 //   string, number, boolean, null, "a" | "b", T[], [T, T], Record<string, number>, object, File
 //   content                 what a component can show: text or elements (a slot in Vue, a snippet in Svelte)
+//   text                    words; in React also elements, because the component only shows them
 //   icon                    the name of an icon, or an element
 //   { a, b?, c: number }    an object; a field without a type is a string, ? marks an optional one
 //   same                    inside an item: the item's own type (a tree)
@@ -39,7 +40,7 @@ export function toTs(type, ctx) {
   }
   const props = t.match(/^(\w+) props$/);
   if (props) return `${props[1]}Props`;
-  if (t === "content" || t === "icon") return "ReactNode";
+  if (t === "content" || t === "text" || t === "icon") return "ReactNode";
   if (t === "same") return ctx.self ?? ctx.fail(`"same" outside a list of items`);
   if (/^("[^"]*"|string|number|boolean|null|true|false|object|File|\d+|Record<string, number>)$/.test(t)) return t;
   return ctx.fail(`unknown type "${t}"`);

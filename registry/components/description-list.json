@@ -1,0 +1,189 @@
+{
+  "id": "description-list",
+  "kind": "component",
+  "group": "Content and data",
+  "name": "DescriptionList",
+  "status": "stable",
+  "state": "none",
+  "summary": "Facts as name and value in a real <dl>: in rows with an optional link at the end, or a few short ones side by side.",
+  "whenToUse": "What is known about one thing: an order, a file, a profile. The answers of a form before it is sent, each with a link to change it. A few key facts under a title.",
+  "whenNotToUse": "Several things with the same fields: Table. One large number: StatTile. Links or tasks: ListGroup.",
+  "css": [
+    "components/description-list.css"
+  ],
+  "anatomy": [
+    {
+      "part": "jn-facts",
+      "role": "The <dl>. Modifier jn-facts--line: a few short facts side by side."
+    },
+    {
+      "part": "jn-facts__item",
+      "role": "One name with its value (and link), in a <div>, as HTML allows inside <dl>."
+    },
+    {
+      "part": "jn-facts__label",
+      "role": "<dt>: the name."
+    },
+    {
+      "part": "jn-facts__value",
+      "role": "<dd>: the value."
+    },
+    {
+      "part": "jn-facts__action",
+      "role": "<dd> with the link, such as \"Change\"; its hidden text repeats the name."
+    }
+  ],
+  "attributes": "jn-facts",
+  "props": [
+    {
+      "name": "items",
+      "type": "{ label, value: text, href?, action? }[]",
+      "required": true,
+      "description": "The facts in order; each label once. href and action together add a link, e.g. \"Change\"."
+    },
+    {
+      "name": "layout",
+      "type": "\"rows\" | \"line\"",
+      "default": "\"rows\"",
+      "description": "rows: the value beside its label, a line between the facts. line: short facts side by side, each value under its label."
+    },
+    {
+      "name": "display",
+      "type": "(item) => content",
+      "description": "Optional, draws a value that is more than text, such as a link or a StatusTag. React: a function prop, Vue: the scoped slot display ({ item }), Svelte: a snippet, Jinja: a macro that takes the item."
+    }
+  ],
+  "events": [],
+  "states": [
+    "default"
+  ],
+  "interaction": {
+    "default": "names and values, a link at the end of a row",
+    "hover": "n/a: the link shows the browser's own hover",
+    "focus": "the shared focus ring: a 3px ink outline on :focus-visible on the link",
+    "active": "the link turns quiet",
+    "disabled": "n/a: a fact that cannot be changed has no link",
+    "loading": "n/a: use Skeleton lines",
+    "error": "n/a: the error stands where the value is changed",
+    "success": "n/a: the new value is the result"
+  },
+  "a11y": [
+    "A real <dl>: screen readers read each value with its name.",
+    "The link's name says what it changes (\"Change Delivery\"), so it makes sense in a list of links too.",
+    "In a narrow place the value moves under its name; the reading order stays the same."
+  ],
+  "rules": [
+    {
+      "text": "Facts about one thing are a description list; several things with the same fields are a table.",
+      "sources": [
+        "govuk-summary-list"
+      ]
+    },
+    {
+      "text": "A link in a row says what it acts on, in text for screen readers: \"Change name\", not \"Change\" five times.",
+      "sources": [
+        "govuk-summary-list",
+        "wcag-link-purpose"
+      ]
+    },
+    {
+      "text": "Before a longer form is sent, show the answers once more, each with a link back to its question.",
+      "sources": [
+        "govuk-check-answers"
+      ]
+    },
+    {
+      "text": "Leave out facts that are empty or don't apply instead of showing a dash.",
+      "sources": []
+    }
+  ],
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "table",
+      "note": "One thing versus several with the same fields."
+    },
+    {
+      "type": "alternative-to",
+      "target": "stat-tile",
+      "note": "A few plain facts versus one number that matters."
+    },
+    {
+      "type": "pairs-with",
+      "target": "stepper",
+      "note": "The last step shows the answers as a DescriptionList."
+    }
+  ],
+  "examples": [
+    {
+      "name": "Answers before sending",
+      "shows": "Three answers of an order form in rows, each with a Change link back to its step; screen readers hear \"Change Delivery\".",
+      "props": {
+        "items": [
+          {
+            "label": "Name",
+            "value": "Ada Novak",
+            "href": "#name",
+            "action": "Change"
+          },
+          {
+            "label": "Delivery",
+            "value": "Standard, 3 to 5 days",
+            "href": "#delivery",
+            "action": "Change"
+          },
+          {
+            "label": "Payment",
+            "value": "Invoice",
+            "href": "#payment",
+            "action": "Change"
+          }
+        ]
+      },
+      "html": "<dl class=\"jn-facts\"><div class=\"jn-facts__item\"><dt class=\"jn-facts__label\">Name</dt><dd class=\"jn-facts__value\">Ada Novak</dd><dd class=\"jn-facts__action\"><a href=\"#name\">Change<span class=\"jn-sr\"> Name</span></a></dd></div><div class=\"jn-facts__item\"><dt class=\"jn-facts__label\">Delivery</dt><dd class=\"jn-facts__value\">Standard, 3 to 5 days</dd><dd class=\"jn-facts__action\"><a href=\"#delivery\">Change<span class=\"jn-sr\"> Delivery</span></a></dd></div><div class=\"jn-facts__item\"><dt class=\"jn-facts__label\">Payment</dt><dd class=\"jn-facts__value\">Invoice</dd><dd class=\"jn-facts__action\"><a href=\"#payment\">Change<span class=\"jn-sr\"> Payment</span></a></dd></div></dl>"
+    },
+    {
+      "name": "Facts about a file",
+      "shows": "Facts in rows without links: name on the left, value on the right, a line between them.",
+      "props": {
+        "items": [
+          {
+            "label": "Type",
+            "value": "PDF"
+          },
+          {
+            "label": "Size",
+            "value": "348 KB"
+          },
+          {
+            "label": "Changed",
+            "value": "15 January 2026"
+          }
+        ]
+      },
+      "html": "<dl class=\"jn-facts\"><div class=\"jn-facts__item\"><dt class=\"jn-facts__label\">Type</dt><dd class=\"jn-facts__value\">PDF</dd></div><div class=\"jn-facts__item\"><dt class=\"jn-facts__label\">Size</dt><dd class=\"jn-facts__value\">348 KB</dd></div><div class=\"jn-facts__item\"><dt class=\"jn-facts__label\">Changed</dt><dd class=\"jn-facts__value\">15 January 2026</dd></div></dl>"
+    },
+    {
+      "name": "A few facts side by side",
+      "shows": "Three short facts of a recipe in one line, each value under its quiet label.",
+      "props": {
+        "layout": "line",
+        "items": [
+          {
+            "label": "Portions",
+            "value": "4"
+          },
+          {
+            "label": "Preparation",
+            "value": "20 min"
+          },
+          {
+            "label": "In the oven",
+            "value": "45 min"
+          }
+        ]
+      },
+      "html": "<dl class=\"jn-facts jn-facts--line\"><div class=\"jn-facts__item\"><dt class=\"jn-facts__label\">Portions</dt><dd class=\"jn-facts__value\">4</dd></div><div class=\"jn-facts__item\"><dt class=\"jn-facts__label\">Preparation</dt><dd class=\"jn-facts__value\">20 min</dd></div><div class=\"jn-facts__item\"><dt class=\"jn-facts__label\">In the oven</dt><dd class=\"jn-facts__value\">45 min</dd></div></dl>"
+    }
+  ]
+}

@@ -53,6 +53,8 @@ Source files: [react](../../packages/react/src/Toast.jsx), [vue](../../packages/
 | duration | `number` | `4000` | Milliseconds until it goes; paused while the pointer rests on it or the page is hidden. 0 means no time limit: it stays until Dismiss is pressed. |
 | dismissLabel | `string` | `"Dismiss"` | The closing button with duration 0. |
 
+React also takes elements for message.
+
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-toast`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## Events
@@ -189,6 +191,7 @@ Feature: Toast
 Component variables (set by the component, not tokens):
 
 - `--jn-bar-room`: Read, not set: a BottomBar on the page sets it to its height, and the toast rises by that much (0 without a bar).
+- `--jn-action-room`: Read, not set: an ActionBar on the page sets it to its height, and the distance from the bottom grows by that much (0 without one).
 
 ## Sources
 
