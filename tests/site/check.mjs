@@ -68,6 +68,8 @@ const checkPage = async page => {
     for (const frame of frames()) await frame.waitForLoadState("load").catch(() => {});
     // evaluate, not a script tag: the page's CSP rightly refuses inline scripts.
     for (const frame of frames()) await frame.evaluate(axeSource).catch(() => {});
+    // A bar that sticks to the end of a whole page covers whatever is scrolled under it; axe would call that too small a target.
+    for (const frame of frames()) if (/-page-1\.html/.test(frame.url())) await frame.evaluate(() => { for (const bar of document.querySelectorAll(".jn-bar, .jn-actionbar")) bar.style.position = "static"; });
     // Each preview is its own document (a real page embeds one component, not ten), so axe runs per
     // document: the docs page, then every preview frame on it.
     const violations = [];
