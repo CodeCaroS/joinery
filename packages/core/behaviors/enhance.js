@@ -44,7 +44,7 @@ import { createScrollRow } from "./scroll-row.js";
 import { messageToSend, sendsOnKey } from "./composer.js";
 import { imageFailed } from "./avatar.js";
 import { stepValue, atLimit, readNumber, saidText, ignoreWheel } from "./number.js";
-import { clearInput, PASSWORD_TEXTS } from "./field.js";
+import { clearInput, onReset, PASSWORD_TEXTS } from "./field.js";
 import { CALENDAR_TEXTS, MONTH_NAMES, addMonths, calendarMonth, clampDay, dayFromEvent, focusDay } from "./calendar.js";
 import { focusCell, heatmapFromEvent, layoutFromGrid, revealCell } from "./heatmap.js";
 import { createLineChart } from "./chart.js";
@@ -293,6 +293,7 @@ const ENHANCERS = {
     const sync = () => { el.hidden = !input.value || input.disabled || input.readOnly; };
     sync();
     on(input, "input", sync, c);
+    c.push(onReset(input, sync));
     on(el, "click", () => clearInput(input), c);
   },
   // PasswordField: the toggle shows and hides the password, says so once, and hides it again on submit.

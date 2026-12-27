@@ -2,8 +2,8 @@
 // Text field with a visible label. id is required: it ties label, hint and error to the control.
 // multiline renders a textarea. v-model holds the text. Other attributes go to the control. clearLabel
 // ("Clear {label}") adds a clear button in the frame, shown while there is text; not with multiline.
-import { computed, ref, useAttrs } from "vue";
-import { clearInput, fieldActionName } from "@codecaros/joinery-core/behaviors/field.js";
+import { computed, onBeforeUnmount, onMounted, ref, useAttrs } from "vue";
+import { clearInput, fieldActionName, onReset } from "@codecaros/joinery-core/behaviors/field.js";
 import { useStartValue } from "./start-value.js";
 defineOptions({ inheritAttrs: false });
 const props = defineProps({
@@ -27,6 +27,9 @@ const controlAttrs = computed(() => { const { class: _, value: __, ...rest } = a
 // prefix and suffix sit in the field's frame and describe the input; not with multiline.
 const affixed = computed(() => !props.multiline && Boolean(props.prefix || props.suffix || props.clearLabel));
 const typed = ref(undefined);
+let stopReset;
+onMounted(() => { stopReset = onReset(input.value, () => { typed.value = input.value?.value; }); });
+onBeforeUnmount(() => stopReset?.());
 const filled = computed(() => Boolean(props.modelValue !== undefined ? props.modelValue : typed.value ?? attrs.value));
 const set = v => v !== undefined && v !== false;
 const locked = computed(() => set(attrs.disabled) || set(attrs.readonly) || set(attrs.readOnly));

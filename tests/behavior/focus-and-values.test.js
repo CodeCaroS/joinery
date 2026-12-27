@@ -57,6 +57,16 @@ const APPS = {
   },
 };
 const button = name => [...document.querySelectorAll("button")].find(b => (b.getAttribute("aria-label") ?? b.textContent.trim()) === name);
+const COUNTRIES = [{ value: "at", label: "Austria" }, { value: "de", label: "Germany" }];
+/** Puts a form around the component a control belongs to. */
+const inForm = control => {
+  const root = control.closest(".jn-field").parentElement;
+  const form = document.createElement("form");
+  root.before(form);
+  form.append(root);
+  cleanup.unshift(() => form.remove());
+  return form;
+};
 
 describe.each(Object.keys(APPS))("%s", fw => {
   test.each([
@@ -161,7 +171,8 @@ describe.each(Object.keys(APPS))("%s", fw => {
     expect(input.value).toBe("");
   });
 
-  test("Autocomplete keeps what is typed when the app answers late", async () => {
+  // Not Svelte: bind:value holds the text at once, so a later value there is always a wish of the app.
+  test.skipIf(fw === "svelte")("Autocomplete keeps what is typed when the app answers late", async () => {
     let app;
     app = APPS[fw]("Autocomplete", { id: "q", label: "Search", value: "", suggestions: [] }, { onChange: (s, value) => { setTimeout(() => app.set({ value }), 60); return {}; } });
     const input = document.getElementById("q");
@@ -169,6 +180,83 @@ describe.each(Object.keys(APPS))("%s", fw => {
     for (const key of "hello wor") { await userEvent.keyboard(key); await new Promise(r => setTimeout(r, 25)); }
     await new Promise(r => setTimeout(r, 150));
     expect(input.value).toBe("hello wor");
+  });
+
+  test("Autocomplete takes a value the app sets, also a text typed a moment ago", async () => {
+    const app = APPS[fw]("Autocomplete", { id: "q", label: "Search", value: "", suggestions: [] }, { onChange: (s, value) => ({ value }) });
+    const input = document.getElementById("q");
+    input.focus();
+    await userEvent.keyboard("x{Backspace}hello");
+    await settle();
+    await app.set({ value: "" });
+    await settle();
+    expect(input.value).toBe("");
+  });
+
+  test("Combobox whose app takes its value away again sends nothing", async () => {
+    const app = APPS[fw]("Combobox", { id: "c", label: "Country", name: "country", options: COUNTRIES, value: "de" });
+    await settle();
+    const hidden = document.querySelector(".jn-combobox__value");
+    expect(hidden.value).toBe("de");
+    await app.set({ value: undefined });
+    await settle();
+    expect([document.getElementById("c").value, hidden.value]).toEqual(["", ""]);
+  });
+
+  test("A form reset goes back to the first value, also when the app changes what it is told", async () => {
+    APPS[fw]("Autocomplete", { id: "q", label: "Search", value: "", suggestions: [] }, { onChange: (s, value) => ({ value: value.toUpperCase() }) });
+    const input = document.getElementById("q");
+    const form = inForm(input);
+    input.focus();
+    await userEvent.keyboard("abc");
+    await settle();
+    expect(input.value.toUpperCase()).toBe("ABC");
+    form.reset();
+    await settle();
+    expect(input.value).toBe("");
+  });
+
+  test("Combobox: Enter without a match closes the list; while results load it keeps the text and sends nothing", async () => {
+    const app = APPS[fw]("Combobox", { id: "c", label: "Country", name: "country", options: COUNTRIES, value: "de" });
+    await settle();
+    const input = document.getElementById("c");
+    let sent = 0;
+    const form = inForm(input);
+    form.append(Object.assign(document.createElement("button"), { textContent: "Send" }));
+    form.addEventListener("submit", event => { event.preventDefault(); sent++; });
+    input.focus();
+    await userEvent.keyboard("xyz{Enter}");
+    await settle();
+    expect([input.value, input.getAttribute("aria-expanded"), sent]).toEqual(["Germany", "false", 1]);
+    await app.set({ loading: true, options: [] });
+    await userEvent.fill(input, "ber");
+    await userEvent.keyboard("{Enter}");
+    await settle();
+    expect([input.value, sent]).toEqual(["ber", 1]);
+  });
+
+  test("The clear button goes when a form reset empties the field", async () => {
+    APPS[fw]("TextField", { id: "t", label: "Name", clearLabel: "Clear {label}" });
+    const input = document.getElementById("t");
+    const form = inForm(input);
+    input.focus();
+    await userEvent.keyboard("hello");
+    await settle();
+    expect(button("Clear Name").hidden).toBe(false);
+    form.reset();
+    await settle();
+    expect([input.value, button("Clear Name").hidden]).toEqual(["", true]);
+  });
+
+  test("A key held on Remove does not open the file picker", async () => {
+    let clicks = 0;
+    APPS[fw]("FileUpload", { label: "Add files", removable: true, files: [{ id: "a", name: "a.txt", state: "done" }] }, { onRemove: () => ({ files: [] }) });
+    document.querySelector(".jn-upload__input").addEventListener("click", event => { event.preventDefault(); clicks++; });
+    button("Remove a.txt").focus();
+    await userEvent.keyboard("{Enter>4/}");
+    await settle();
+    expect(document.activeElement).toBe(document.querySelector(".jn-upload__input"));
+    expect(clicks).toBe(0);
   });
 
   test("A key held on Retry does not go on to Remove", async () => {

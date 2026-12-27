@@ -99,8 +99,8 @@ export function checkFiles(files, { accept = "", maxSize = Infinity } = {}) {
 export function keepUploadFocus(root) {
   const files = () => [...root.querySelectorAll(".jn-upload__file")];
   const button = file => file?.querySelector(".jn-upload__actions .jn-button");
-  // A key held down on Retry must not go on to press what gets the focus next.
-  const held = event => { if (event.repeat && !event.isComposing && event.key === "Enter" && event.target.closest(".jn-upload__actions")) event.preventDefault(); };
+  // A key held down on Retry or Remove must not go on to press what gets the focus next, or open the file picker.
+  const held = event => { if (event.repeat && !event.isComposing && event.key === "Enter" && event.target.closest(".jn-upload__actions, .jn-upload__input")) event.preventDefault(); };
   root.addEventListener("keydown", held);
   const stop = keepFocus(root, {
     note: el => { const file = el.closest(".jn-upload__file"); return file && { id: file.dataset.id, index: files().indexOf(file) }; },

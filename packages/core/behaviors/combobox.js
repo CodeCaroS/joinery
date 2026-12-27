@@ -20,6 +20,7 @@
 // matches is marked (highlight-matches.js); Enter without an active suggestion submits the form as usual.
 import { fill } from "./chips.js";
 import { highlightMatches } from "./highlight-matches.js";
+import { onReset } from "./field.js";
 import { isComposing } from "./keys.js";
 
 export const COMBOBOX_TEXTS = { results: "{count} results", one: "1 result", none: "No results", loading: "Loading…", remove: "Remove {label}", removed: "{label} removed" };
@@ -60,7 +61,9 @@ export function createCombobox(root, { onChange = () => {}, onSearch = () => {} 
   // known: the value this field stands for. A framework writes data-value itself before it calls refresh.
   let known = root.dataset.value ?? "";
   let given = known; // the app's value at the last refresh
-  const recent = new Map(); // free text reported, and when: an answer of the app to it may come a second later
+  let answered; // what the app last passed to refresh, undefined while it leaves the value to the field
+  let edited = false; // chosen or typed by the user since the start or the last reset
+  const recent = new Map(); // free text reported and not answered by the app yet, and when
   let start = { value: known, label: root.dataset.label }; // what a form reset goes back to
   const setValue = value => { known = value; root.dataset.value = value; if (hidden) hidden.value = value; };
 
@@ -124,7 +127,7 @@ export function createCombobox(root, { onChange = () => {}, onSearch = () => {} 
   };
   if (multiple) start = { value: chosen() };
   let reported = start.value; // with multiple: the choice last reported
-  const change = value => { if (multiple) reported = value; onChange(value); };
+  const change = value => { edited = true; if (multiple) reported = value; onChange(value); };
   const chosenLabel = () => {
     const o = options().find(x => x.dataset.value === root.dataset.value);
     return o ? label(o) : root.dataset.label ?? "";
@@ -149,13 +152,13 @@ export function createCombobox(root, { onChange = () => {}, onSearch = () => {} 
       setText(label(option));
       setValue(input.value);
       hide();
-      onChange(input.value);
+      change(input.value);
     } else {
       setValue(value);
       root.dataset.label = label(option);
       input.value = label(option);
       hide();
-      onChange(value);
+      change(value);
     }
   };
 
@@ -166,7 +169,7 @@ export function createCombobox(root, { onChange = () => {}, onSearch = () => {} 
     const first = !free && input.value.trim() ? shown()[0] ?? null : null;
     setActive(first); report();
     onSearch(input.value);
-    if (free) { recent.set(input.value, performance.now()); setValue(input.value); onChange(input.value); }
+    if (free) { recent.delete(input.value); recent.set(input.value, performance.now()); setValue(input.value); change(input.value); }
   });
   on(input, "click", () => { if (!open) show(); });
   on(input, "keydown", event => {
@@ -177,12 +180,16 @@ export function createCombobox(root, { onChange = () => {}, onSearch = () => {} 
       if (!event.altKey) move(event.key === "ArrowDown" ? 1 : -1);
     } else if (event.key === "Enter") {
       if (open && active) { event.preventDefault(); pick(active); }
-      else settle(); // before the form is sent
+      else if (input.form && !multiple && !free) {
+        // Before the form is sent. While results still load, the text is an unfinished search: nothing is sent.
+        if (loading() && input.value !== chosenLabel()) event.preventDefault();
+        else { hide(); settle(); }
+      }
     } else if (event.key === "Escape") {
       // A free-text list with no suggestion is out of sight: the first Escape already clears the text.
       const seen = open && (!free || shown().length > 0 || loading());
       if (seen) { event.preventDefault(); hide(); if (!multiple && !free) setText(chosenLabel()); }
-      else if (input.value) { event.preventDefault(); hide(); setText(""); if (free) { setValue(""); onChange(""); } }
+      else if (input.value) { event.preventDefault(); hide(); setText(""); if (free) { setValue(""); change(""); } }
     } else if (event.key === "Backspace" && multiple && !input.value) {
       const values = chosen();
       if (values.length) remove(values.at(-1));
@@ -203,7 +210,7 @@ export function createCombobox(root, { onChange = () => {}, onSearch = () => {} 
     // An emptied field clears an optional choice; any other text goes back to the chosen label.
     if (!input.value.trim() && root.dataset.value) {
       setValue(""); delete root.dataset.label;
-      onChange("");
+      change("");
     } else setText(chosenLabel());
   };
   on(root, "focusout", event => {
@@ -212,40 +219,43 @@ export function createCombobox(root, { onChange = () => {}, onSearch = () => {} 
     settle();
   });
   // A form that is reset: the value the app gave last, or the one the field started with, and the app hears of it.
-  on(root.ownerDocument, "reset", event => {
-    if (input.form !== event.target) return;
-    setTimeout(() => {
-      if (event.defaultPrevented || !input.isConnected) return;
-      hide();
-      const { value, label: text } = start;
-      const differs = String(chosen()) !== String(value);
-      if (!multiple) {
-        setValue(value);
-        if (text) root.dataset.label = text; else delete root.dataset.label;
-      }
-      input.value = multiple ? "" : free ? value : chosenLabel();
-      if (differs) change(value);
-    });
+  const stopReset = onReset(input, () => {
+    hide();
+    const { value, label: text } = start;
+    const differs = String(chosen()) !== String(value);
+    if (!multiple) {
+      setValue(value);
+      if (text) root.dataset.label = text; else delete root.dataset.label;
+    }
+    input.value = multiple ? "" : free ? value : chosenLabel();
+    recent.clear();
+    if (differs) change(value);
+    edited = false;
   });
 
   return {
     // After the app changed options, value or loading: filter, marks and status again. value: the app's value,
     // when it has one (undefined: the field keeps its own).
     refresh(value) {
+      // An app that had a value and now has none empties the field.
+      if (value === undefined && answered !== undefined) value = multiple ? [] : "";
+      answered = value;
       if (value !== undefined && multiple) {
-        if (String(value ?? []) !== String(reported)) start = { value: [...(value ?? [])] };
+        if (String(value ?? []) !== String(reported) && !edited) start = { value: [...(value ?? [])] };
         reported = value ?? [];
       } else if (value !== undefined) {
         const next = value ?? "";
         // Free text is reported with every key. An app may keep its value, or answer late with a text typed a moment
         // ago: that is no wish to change the field, and must not take away what was typed since.
         const stale = free && (next === given || performance.now() - (recent.get(next) ?? -Infinity) < 1000);
+        // This text is answered, and so are the older ones: given again, it is a new wish of the app.
+        if (recent.has(next)) for (const text of [...recent.keys()]) { recent.delete(text); if (text === next) break; }
         if (next !== known && !stale) {
           recent.clear();
           setValue(next);
           if (!next) delete root.dataset.label;
           input.value = free ? next : chosenLabel();
-          start = { value: next, label: root.dataset.label };
+          if (!edited) start = { value: next, label: root.dataset.label };
         }
         if (root.dataset.value !== known) root.dataset.value = known; // written by the framework
         given = next;
@@ -261,6 +271,6 @@ export function createCombobox(root, { onChange = () => {}, onSearch = () => {} 
       if (free) { if (document.activeElement !== input) input.value = known; }
       else if (!multiple && document.activeElement !== input) input.value = chosenLabel();
     },
-    destroy() { marked?.clear(); for (const [el, type, fn, opts] of listeners) el.removeEventListener(type, fn, opts); },
+    destroy() { stopReset(); marked?.clear(); for (const [el, type, fn, opts] of listeners) el.removeEventListener(type, fn, opts); },
   };
 }

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { clearInput, fieldActionName } from "@codecaros/joinery-core/behaviors/field.js";
+import { clearInput, fieldActionName, onReset } from "@codecaros/joinery-core/behaviors/field.js";
 import { cx } from "./cx.js";
 import { useRefs } from "./refs.js";
 
@@ -18,6 +18,7 @@ export function TextField({ id, label, hint, error, multiline = false, width = "
   useEffect(() => { if (rest.value !== undefined) setFilled(Boolean(rest.value)); }, [rest.value]);
   const input = useRef(null);
   const refs = useRefs(input, rest.ref);
+  useEffect(() => input.current && onReset(input.current, () => setFilled(Boolean(input.current?.value))), []);
   const described = [grouped && prefix && `${id}-prefix`, grouped && suffix && `${id}-suffix`, hint && `${id}-hint`, error && `${id}-error`]
     .filter(Boolean).join(" ") || undefined;
   const Control = multiline ? "textarea" : "input";

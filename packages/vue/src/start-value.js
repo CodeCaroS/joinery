@@ -12,7 +12,9 @@ export function useStartValue(props, attrs, control) {
     if (props.modelValue !== undefined || attrs.value === last) return;
     last = attrs.value;
     const text = String(last ?? "");
-    if (control.value.value !== text) control.value.value = text;
+    if (control.value.value === text) return; // the app only repeats what was typed
+    control.value.defaultValue = text;
+    control.value.value = text;
   });
   return () => {
     if (props.modelValue !== undefined) return { value: props.modelValue };
