@@ -1,0 +1,300 @@
+{
+  "id": "detail-page",
+  "kind": "page",
+  "name": "Detail page",
+  "summary": "One thing in full: what it is, its state, its facts, the one thing people come to do, and what belongs to it.",
+  "route": "/walks/harbor",
+  "order": 2,
+  "parts": [
+    {
+      "element": "breadcrumbs",
+      "why": "The way back to the list, and where this page belongs."
+    },
+    {
+      "element": "description-list",
+      "why": "Facts as name and value, which a screen reader reads in pairs."
+    },
+    {
+      "element": "table",
+      "why": "The dates have the same columns, so they compare; on a phone each row becomes a card."
+    },
+    {
+      "element": "button",
+      "why": "One primary action. What is rare stands beside it, quieter."
+    }
+  ],
+  "rules": [
+    {
+      "text": "One primary action per page; the others are secondary.",
+      "sources": []
+    },
+    {
+      "text": "The heading is the name of the thing, and its state stands beside it in words.",
+      "sources": []
+    }
+  ],
+  "body": [
+    {
+      "c": "AppBar",
+      "props": {
+        "title": "Daytrails",
+        "items": [
+          {
+            "href": "/",
+            "label": "Today"
+          },
+          {
+            "href": "/walks",
+            "label": "Walks",
+            "current": true
+          },
+          {
+            "href": "/settings",
+            "label": "Settings"
+          }
+        ],
+        "withBottomBar": true
+      }
+    },
+    {
+      "tag": "main",
+      "attrs": {
+        "class": "jn-container jn-stack jn-gap-5",
+        "id": "main",
+        "tabindex": "-1"
+      },
+      "children": [
+        {
+          "c": "Breadcrumbs",
+          "props": {
+            "items": [
+              {
+                "href": "/",
+                "label": "Today"
+              },
+              {
+                "href": "/walks",
+                "label": "Walks"
+              },
+              {
+                "label": "Harbor at dusk"
+              }
+            ]
+          }
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "jn-cluster"
+          },
+          "children": [
+            {
+              "tag": "h1",
+              "children": [
+                "Harbor at dusk"
+              ]
+            },
+            {
+              "c": "StatusTag",
+              "props": {
+                "state": "ok"
+              },
+              "children": [
+                "4 places left"
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "jn-grid jn-grid--l jn-gap-5"
+          },
+          "children": [
+            {
+              "c": "AspectRatio",
+              "props": {
+                "ratio": "4/3"
+              },
+              "children": [
+                {
+                  "tag": "img",
+                  "attrs": {
+                    "src": "/photos/harbor.svg",
+                    "alt": "The harbor in the evening, seen from the water"
+                  }
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "jn-stack jn-gap-4"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "jn-prose"
+                  },
+                  "children": [
+                    "Along the quays while the lamps come on, past the old fish hall and out to the lighthouse. Flat all the way, with two stops to sit down."
+                  ]
+                },
+                {
+                  "c": "DescriptionList",
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Next date",
+                        "value": "Today, 16:00"
+                      },
+                      {
+                        "label": "Length",
+                        "value": "2 hours, 4 km"
+                      },
+                      {
+                        "label": "Meeting point",
+                        "value": "Fish hall, east door"
+                      },
+                      {
+                        "label": "Price",
+                        "value": "€18, children free"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "jn-cluster"
+                  },
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "class": "jn-button jn-button--primary",
+                        "href": "/book"
+                      },
+                      "children": [
+                        {
+                          "tag": "span",
+                          "attrs": {
+                            "class": "jn-button__label"
+                          },
+                          "children": [
+                            "Book this walk"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "c": "Button",
+                      "props": {
+                        "variant": "secondary",
+                        "iconStart": "share"
+                      },
+                      "children": [
+                        "Share"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "jn-stack",
+            "aria-labelledby": "dates-title"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "attrs": {
+                "id": "dates-title"
+              },
+              "children": [
+                "More dates"
+              ]
+            },
+            {
+              "c": "Table",
+              "props": {
+                "id": "dates",
+                "caption": "Dates in January",
+                "stack": true,
+                "columns": [
+                  {
+                    "key": "day",
+                    "label": "Day"
+                  },
+                  {
+                    "key": "start",
+                    "label": "Start"
+                  },
+                  {
+                    "key": "guide",
+                    "label": "Guide"
+                  },
+                  {
+                    "key": "free",
+                    "label": "Places left",
+                    "numeric": true
+                  }
+                ],
+                "rows": [
+                  {
+                    "day": "Sunday, 3 January",
+                    "start": "16:15",
+                    "guide": "Ines Kaya",
+                    "free": 12
+                  },
+                  {
+                    "day": "Sunday, 10 January",
+                    "start": "16:30",
+                    "guide": "Ines Kaya",
+                    "free": 7
+                  },
+                  {
+                    "day": "Sunday, 17 January",
+                    "start": "16:45",
+                    "guide": "Jon Petersen",
+                    "free": 15
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "c": "BottomBar",
+      "props": {
+        "label": "Main",
+        "class": "jn-compact-only",
+        "items": [
+          {
+            "href": "/",
+            "label": "Today",
+            "icon": "home"
+          },
+          {
+            "href": "/walks",
+            "label": "Walks",
+            "icon": "search",
+            "current": true
+          },
+          {
+            "href": "/settings",
+            "label": "Settings",
+            "icon": "settings"
+          }
+        ]
+      }
+    }
+  ]
+}

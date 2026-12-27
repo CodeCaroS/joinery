@@ -127,6 +127,7 @@ flowchart LR
     landing_page{{Landing page}}
     long_lists{{Long lists}}
     mega_menu{{Mega menu}}
+    multi_step_form{{Form in steps}}
     navigation_rail{{Navigation rail}}
     one_primary_action{{One primary action}}
     optimistic_updates{{Optimistic updates}}
@@ -367,6 +368,12 @@ flowchart LR
   long_lists -- constrains --> progress_line
   mega_menu -- alternative-to --> hamburger_menu
   mega_menu -- pairs-with --> footer
+  multi_step_form -- constrains --> stepper
+  multi_step_form -- constrains --> description_list
+  multi_step_form -- pairs-with --> forms
+  multi_step_form -- pairs-with --> error_summary
+  multi_step_form -- pairs-with --> toast
+  multi_step_form -- pairs-with --> action_bar
   one_primary_action -- constrains --> button
   one_primary_action -- constrains --> dialog
   optimistic_updates -- constrains --> button
@@ -375,6 +382,8 @@ flowchart LR
   thumb_zone -- constrains --> button
   thumb_zone -- constrains --> hold_button
   thumb_zone -- constrains --> nav_rail
+  form_page -- implements --> multi_step_form
+  check_answers_page -- implements --> multi_step_form
   accordion -.-> color
   accordion -.-> focus
   accordion -.-> motion
@@ -801,6 +810,7 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | constrains | constrained-by | a pattern that sets a rule for where or how often the other element appears |
 | uses-foundation | used-by | derived from the tokens in a component's CSS |
 | compares | compared-in | derived from the options of a choice; the note says when to pick the element |
+| made-of | seen-on | derived from the components a page uses; the note says why |
 
 ## All declared relations
 
@@ -1040,6 +1050,12 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [Long lists](elements/long-lists.md) | constrains | [ProgressLine](elements/progress-line.md) | While the next page loads, a line under the list, not a spinner. |
 | [Mega menu](elements/mega-menu.md) | alternative-to | [Hamburger menu](elements/hamburger-menu.md) | Many options visible at once instead of hidden. |
 | [Mega menu](elements/mega-menu.md) | pairs-with | [Footer](elements/footer.md) | The footer's doormat repeats the menu's groups. |
+| [Form in steps](elements/multi-step-form.md) | constrains | [Stepper](elements/stepper.md) | In words above the form; only finished steps are links. |
+| [Form in steps](elements/multi-step-form.md) | constrains | [DescriptionList](elements/description-list.md) | The answers on the last step, each with a Change link. |
+| [Form in steps](elements/multi-step-form.md) | pairs-with | [Forms](elements/forms.md) | What holds for every form holds for each step. |
+| [Form in steps](elements/multi-step-form.md) | pairs-with | [ErrorSummary](elements/error-summary.md) | On the step with the error, before its heading. |
+| [Form in steps](elements/multi-step-form.md) | pairs-with | [Toast](elements/toast.md) | Says that the draft is saved. |
+| [Form in steps](elements/multi-step-form.md) | pairs-with | [ActionBar](elements/action-bar.md) | Continue stays in reach on a long step. |
 | [One primary action](elements/one-primary-action.md) | constrains | [Button](elements/button.md) |  |
 | [One primary action](elements/one-primary-action.md) | constrains | [Dialog](elements/dialog.md) | A dialog is its own screen: one primary in its footer. |
 | [Optimistic updates](elements/optimistic-updates.md) | constrains | [Button](elements/button.md) | No loading state for an action that is shown optimistically. |
@@ -1048,6 +1064,8 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [Thumb zone](elements/thumb-zone.md) | constrains | [Button](elements/button.md) | On phones the primary Button of a screen sits low and central, not in a corner. |
 | [Thumb zone](elements/thumb-zone.md) | constrains | [HoldButton](elements/hold-button.md) | Keep it apart from the routine controls, not tucked into a corner. |
 | [Thumb zone](elements/thumb-zone.md) | constrains | [NavRail](elements/nav-rail.md) | On phones the rail becomes a BottomBar of at most five items. |
+| [Form in steps](elements/form-page.md) | implements | [Form in steps](elements/multi-step-form.md) | One step: the Stepper, one subject, and a button that names what comes next. |
+| [Check the answers](elements/check-answers-page.md) | implements | [Form in steps](elements/multi-step-form.md) | The last step: every answer, each with a way back to its question. |
 
 ## Token use
 

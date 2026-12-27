@@ -1,5 +1,6 @@
 // Fails when the documentation and the code disagree. Run with `npm run check`.
 import { loadRegistry, FRAMEWORKS, exists, tokensUsedIn, CSS_DIR, read_, STATE_MEANING, STATUS_MEANING, INTERACTION_STATES, isInteractive, COMPONENT_GROUPS } from "./registry-lib.mjs";
+import { usedIn } from "./example-code.mjs";
 import { splitTop } from "./api-lib.mjs";
 import { KINDS, violations, copyPatterns, vagueLabels, testedProblems } from "./check-lib.mjs";
 import { readdirSync } from "node:fs";
@@ -54,6 +55,20 @@ for (const el of elements) {
       if (typeof o.choose !== "string" || !o.choose.trim().endsWith(".")) err(el, `option "${o.element}" needs "choose": when to pick it, as a sentence`);
     }
     if (!el.rules?.length) err(el, "a choice needs at least one rule");
+  }
+
+  // A page is made of known components, says why each important part is there, and has its own address in the demo.
+  if (el.kind === "page") {
+    if (!Array.isArray(el.body) || !el.body.length) err(el, "a page needs a body");
+    if (!/^\/[a-z/-]*$/.test(el.route ?? "")) err(el, "a page needs a route");
+    if (!Number.isInteger(el.order) || elements.some(e => e !== el && e.order === el.order)) err(el, "a page needs an order of its own");
+    if (elements.some(e => e !== el && e.route === el.route)) err(el, `route ${el.route} is taken`);
+    if (!el.examples[0].html) err(el, `missing registry/pages/${el.id}.html; run npx vitest run --project node tests/example-code.test.js -u`);
+    if (/\sstyle="/.test(el.examples[0].html.replace(/<[^>]*class="[^"]*\bjn-[^>]*>/g, ""))) err(el, "a page has no styles of its own");
+    const used = usedIn(el.body ?? []);
+    for (const name of used) if (!elements.some(e => e.kind === "component" && e.name === name)) err(el, `unknown component "${name}"`);
+    if (!el.parts?.length) err(el, "a page says why its parts are there (parts)");
+    for (const p of el.parts ?? []) if (!p.why?.endsWith(".") || !used.includes(elements.find(e => e.id === p.element)?.name)) err(el, `part "${p.element}" needs "why" as a sentence and has to be on the page`);
   }
 
   if (el.kind === "component") {
@@ -252,7 +267,7 @@ for (const a of (statesCheck?.checks ?? []).flatMap(c => c.allow ?? [])) {
 const copyEl = byId.get("copy");
 if (copyEl) {
   const listJson = dir => readdirSync(new URL(`../${dir}`, import.meta.url)).filter(f => /\.(json|feature)$/.test(f)).map(f => dir + f);
-  const copyFiles = [...["foundations", "components", "patterns", "choices"].flatMap(k => listJson(`registry/${k}/`)), "registry/relations.json",
+  const copyFiles = [...["foundations", "components", "patterns", "choices", "pages"].flatMap(k => listJson(`registry/${k}/`)), "registry/relations.json",
     "GUIDELINES.md", "CONTRIBUTING.md", "START.md", "AGENTS.md", "RELEASING.md"].filter(f => f !== "registry/foundations/copy.json" && exists(f));
   const patterns = copyPatterns(copyEl);
   for (const f of copyFiles) read_(f).split("\n").forEach((line, i) => {
@@ -309,4 +324,4 @@ if (errors.length) {
 }
 const count = kind => elements.filter(e => e.kind === kind).length;
 const scenarios = elements.reduce((n, e) => n + (e._scenarios ?? 0), 0);
-console.log(`registry ok: ${count("foundation")} foundations, ${count("component")} components (${scenarios} behavior scenarios), ${count("pattern")} patterns, ${count("choice")} choices, ${tokens.length} tokens, ${Object.keys(sources).length} sources.`);
+console.log(`registry ok: ${count("foundation")} foundations, ${count("component")} components (${scenarios} behavior scenarios), ${count("pattern")} patterns, ${count("choice")} choices, ${count("page")} pages, ${tokens.length} tokens, ${Object.keys(sources).length} sources.`);

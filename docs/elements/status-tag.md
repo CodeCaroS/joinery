@@ -104,6 +104,8 @@ Feature: StatusTag
 - is used inside [FileUpload](file-upload.md): The file's state as a word.
 - is used inside [ListRow](list-row.md): Same classes as StatusTag for the state.
 - pairs with [ProgressLine](progress-line.md): The tag names the state of one item; the line shows progress of the whole set.
+- is part of the page [List with filters](list-page.md): Whether it can be booked, in words and not only in color.
+- is part of the page [Detail page](detail-page.md)
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-quiet`, `--jn-color-accent`, `--jn-color-ink`, `--jn-color-error`, `--jn-color-ok`
 - uses foundation [Motion](motion.md) via `--jn-motion-loop`

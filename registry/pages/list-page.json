@@ -1,0 +1,346 @@
+{
+  "id": "list-page",
+  "kind": "page",
+  "name": "List with filters",
+  "summary": "A collection people search and narrow down: one search, a few filters, the number of results, cards and a way to more.",
+  "route": "/walks",
+  "order": 1,
+  "parts": [
+    {
+      "element": "filter-bar",
+      "why": "Search and filters in one place, with the number of results said aloud when it changes."
+    },
+    {
+      "element": "card",
+      "why": "Each walk with a picture, because people choose by it. For data to compare, use a Table instead."
+    },
+    {
+      "element": "status-tag",
+      "why": "Whether it can be booked, in words and not only in color."
+    },
+    {
+      "element": "load-more",
+      "why": "More results on request, with how many there are, so the end of the page stays in reach."
+    }
+  ],
+  "rules": [
+    {
+      "text": "Say how many results there are, and update the number with every filter.",
+      "sources": []
+    },
+    {
+      "text": "What adds to the list stands beside the heading, not at its end.",
+      "sources": []
+    }
+  ],
+  "body": [
+    {
+      "c": "AppBar",
+      "props": {
+        "title": "Daytrails",
+        "items": [
+          {
+            "href": "/",
+            "label": "Today"
+          },
+          {
+            "href": "/walks",
+            "label": "Walks",
+            "current": true
+          },
+          {
+            "href": "/settings",
+            "label": "Settings"
+          }
+        ],
+        "withBottomBar": true
+      }
+    },
+    {
+      "tag": "main",
+      "attrs": {
+        "class": "jn-container jn-stack jn-gap-5",
+        "id": "main",
+        "tabindex": "-1"
+      },
+      "children": [
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "jn-cluster jn-gap-4"
+          },
+          "children": [
+            {
+              "tag": "h1",
+              "children": [
+                "Walks"
+              ]
+            },
+            {
+              "tag": "a",
+              "attrs": {
+                "class": "jn-button jn-button--secondary",
+                "href": "/walks/new"
+              },
+              "children": [
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "jn-button__label"
+                  },
+                  "children": [
+                    "Add a walk"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "c": "FilterBar",
+          "props": {
+            "label": "Filter walks",
+            "result": "9 of 34 walks"
+          },
+          "children": [
+            {
+              "c": "TextField",
+              "props": {
+                "id": "search",
+                "label": "Search walks",
+                "type": "search",
+                "autocomplete": "off"
+              }
+            },
+            {
+              "c": "Select",
+              "props": {
+                "id": "sort",
+                "label": "Sort by",
+                "value": "next",
+                "options": [
+                  {
+                    "value": "next",
+                    "label": "Next date"
+                  },
+                  {
+                    "value": "name",
+                    "label": "Name"
+                  },
+                  {
+                    "value": "booked",
+                    "label": "Most booked"
+                  }
+                ]
+              }
+            },
+            {
+              "c": "FilterChips",
+              "props": {
+                "id": "kind",
+                "label": "Kind",
+                "value": [
+                  "evening"
+                ],
+                "options": [
+                  {
+                    "value": "evening",
+                    "label": "Evening",
+                    "count": 9
+                  },
+                  {
+                    "value": "nature",
+                    "label": "Nature",
+                    "count": 12
+                  },
+                  {
+                    "value": "history",
+                    "label": "History",
+                    "count": 8
+                  },
+                  {
+                    "value": "family",
+                    "label": "With children",
+                    "count": 5
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "aria-labelledby": "results"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "attrs": {
+                "class": "jn-sr",
+                "id": "results"
+              },
+              "children": [
+                "Results"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attrs": {
+                "class": "jn-card-grid",
+                "role": "list"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "c": "Card",
+                      "props": {
+                        "id": "harbor",
+                        "title": "Harbor at dusk",
+                        "href": "/walks/harbor",
+                        "image": {
+                          "src": "/photos/harbor.svg"
+                        },
+                        "meta": "2 hours, today 16:00"
+                      },
+                      "children": [
+                        {
+                          "c": "StatusTag",
+                          "props": {
+                            "state": "ok"
+                          },
+                          "children": [
+                            "4 places left"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "c": "Card",
+                      "props": {
+                        "id": "roofs",
+                        "title": "City of lights",
+                        "href": "/walks/lights",
+                        "image": {
+                          "src": "/photos/city.svg"
+                        },
+                        "meta": "3 hours, 29 December"
+                      },
+                      "children": [
+                        {
+                          "c": "StatusTag",
+                          "props": {
+                            "state": "failed"
+                          },
+                          "children": [
+                            "Full"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "c": "Card",
+                      "props": {
+                        "id": "dunes",
+                        "title": "Dunes by moonlight",
+                        "href": "/walks/dunes",
+                        "image": {
+                          "src": "/photos/dunes.svg"
+                        },
+                        "meta": "2.5 hours, 3 January"
+                      },
+                      "children": [
+                        {
+                          "c": "StatusTag",
+                          "props": {
+                            "state": "ok"
+                          },
+                          "children": [
+                            "9 places left"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "c": "Card",
+                      "props": {
+                        "id": "forest",
+                        "title": "Owls in the forest",
+                        "href": "/walks/owls",
+                        "image": {
+                          "src": "/photos/forest.svg"
+                        },
+                        "meta": "2 hours, 5 January"
+                      },
+                      "children": [
+                        {
+                          "c": "StatusTag",
+                          "props": {
+                            "state": "ok"
+                          },
+                          "children": [
+                            "6 places left"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "c": "LoadMore",
+          "props": {
+            "shown": 4,
+            "total": 9,
+            "step": 5
+          }
+        }
+      ]
+    },
+    {
+      "c": "BottomBar",
+      "props": {
+        "label": "Main",
+        "class": "jn-compact-only",
+        "items": [
+          {
+            "href": "/",
+            "label": "Today",
+            "icon": "home"
+          },
+          {
+            "href": "/walks",
+            "label": "Walks",
+            "icon": "search",
+            "current": true
+          },
+          {
+            "href": "/settings",
+            "label": "Settings",
+            "icon": "settings"
+          }
+        ]
+      }
+    }
+  ]
+}

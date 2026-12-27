@@ -39,6 +39,7 @@ joinery has already made the visual decisions. Your job is to pick the right com
 | The state of one item in a queue or row | **ActivityIndicator** (waiting, running, done, failed) | a colored dot alone |
 | Several confirmations in a row | **ToastStack** (at most three, the rest wait) | stacking Toasts by hand, or errors in toasts |
 | Show who a person is, or who is involved | **Avatar**, **AvatarGroup** (+n for the rest) | a round photo without a name |
+| A whole screen | the closest example page: list with filters, detail, form in steps, check answers, dashboard, settings, sign-in (docs site, Pages; `docs/elements/<id>-page.md`) | an empty file |
 | Arrange components on a page | `.jn-stack`, `.jn-cluster`, `.jn-grid`, `.jn-container` with `.jn-gap-1` to `.jn-gap-6` | your own flex or grid CSS with raw gaps |
 | Data compared across rows | **Table** (`stickyHeader` and `stickyColumn` when it is larger than its place) | a grid of Cards |
 | A queue or a feed of items | **ListGroup** with **ListRow**, **ListSummary** above | a Table |

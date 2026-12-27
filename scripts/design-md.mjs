@@ -143,6 +143,10 @@ export function designMd(theme, reg, tree, version) {
   if (choices.length) L.push("### Choosing between similar elements", "", "Find the job first, then the option whose sentence fits.", "",
     ...choices.map(e => `- **${e.name}** (${e.summary}) ${e.options.map(o => `${o.label ?? byId.get(o.element).name}: ${o.choose}`).join(" ")}`), "");
 
+  const pages = elements.filter(e => e.kind === "page");
+  if (pages.length) L.push("### Whole pages", "", "Start from one of these instead of an empty file. The code in React, Vue, Svelte and Jinja is on its page in the docs and in `docs/elements/<id>.md`.", "",
+    ...pages.map(e => `- **${e.name}** (\`${e.id}\`): ${e.summary}`), "");
+
   const checks = byId.get("anti-patterns")?.checks ?? [];
   L.push("## Do's and Don'ts", "",
     "- Do use the joinery component for a job before building one; compose new screens from existing components.",

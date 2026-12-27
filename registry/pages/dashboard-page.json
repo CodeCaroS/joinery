@@ -1,0 +1,277 @@
+{
+  "id": "dashboard-page",
+  "kind": "page",
+  "name": "Dashboard",
+  "summary": "What needs attention today, a few figures and how the weeks compare. For an app people open to see where things stand.",
+  "route": "/",
+  "order": 5,
+  "parts": [
+    {
+      "element": "list-group",
+      "why": "What needs doing comes first, each row with its next step."
+    },
+    {
+      "element": "stat-tile",
+      "why": "A figure with what it is compared with, so it means something on its own."
+    },
+    {
+      "element": "line-chart",
+      "why": "The course over weeks, with its numbers as a table for everyone who can't read the line."
+    },
+    {
+      "element": "bottom-bar",
+      "why": "On a phone the navigation is in reach of the thumb; the AppBar leaves it out there."
+    }
+  ],
+  "rules": [
+    {
+      "text": "Put what needs an action first, figures second.",
+      "sources": []
+    },
+    {
+      "text": "A figure stands beside something to compare it with.",
+      "sources": []
+    }
+  ],
+  "body": [
+    {
+      "c": "AppBar",
+      "props": {
+        "title": "Daytrails",
+        "items": [
+          {
+            "href": "/",
+            "label": "Today",
+            "current": true
+          },
+          {
+            "href": "/walks",
+            "label": "Walks"
+          },
+          {
+            "href": "/settings",
+            "label": "Settings"
+          }
+        ],
+        "withBottomBar": true
+      }
+    },
+    {
+      "tag": "main",
+      "attrs": {
+        "class": "jn-container jn-stack jn-gap-5",
+        "id": "main",
+        "tabindex": "-1"
+      },
+      "children": [
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "jn-stack jn-gap-1"
+          },
+          "children": [
+            {
+              "tag": "h1",
+              "children": [
+                "Today"
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "jn-quiet"
+              },
+              "children": [
+                "Sunday, 27 December. Two walks, 19 guests."
+              ]
+            }
+          ]
+        },
+        {
+          "c": "ListGroup",
+          "props": {
+            "title": "To do",
+            "count": 3
+          },
+          "children": [
+            {
+              "c": "ListRow",
+              "props": {
+                "state": "failed",
+                "stateLabel": "No guide",
+                "title": "Harbor at dusk",
+                "href": "/walks/harbor",
+                "source": "Today, 16:00, 11 guests"
+              },
+              "children": [
+                {
+                  "c": "Button",
+                  "props": {
+                    "variant": "secondary",
+                    "size": "small"
+                  },
+                  "children": [
+                    "Find a guide"
+                  ]
+                }
+              ]
+            },
+            {
+              "c": "ListRow",
+              "props": {
+                "stateLabel": "New booking",
+                "title": "Old town roofs",
+                "href": "/walks/roofs",
+                "source": "Mira Lund, 3 guests, 29 December"
+              },
+              "children": [
+                {
+                  "c": "Button",
+                  "props": {
+                    "variant": "secondary",
+                    "size": "small"
+                  },
+                  "children": [
+                    "Confirm"
+                  ]
+                }
+              ]
+            },
+            {
+              "c": "ListRow",
+              "props": {
+                "stateLabel": "New booking",
+                "title": "Winter forest",
+                "href": "/walks/forest",
+                "source": "Tom Berger, 2 guests, 2 January"
+              },
+              "children": [
+                {
+                  "c": "Button",
+                  "props": {
+                    "variant": "secondary",
+                    "size": "small"
+                  },
+                  "children": [
+                    "Confirm"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "jn-stack",
+            "aria-labelledby": "week"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "attrs": {
+                "id": "week"
+              },
+              "children": [
+                "This week"
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "jn-grid jn-grid--s"
+              },
+              "children": [
+                {
+                  "c": "StatTile",
+                  "props": {
+                    "label": "Guests",
+                    "value": "64",
+                    "compare": "51 last week"
+                  }
+                },
+                {
+                  "c": "StatTile",
+                  "props": {
+                    "label": "Walks",
+                    "value": "9",
+                    "compare": "8 last week"
+                  }
+                },
+                {
+                  "c": "StatTile",
+                  "props": {
+                    "label": "Cancelled",
+                    "value": "1",
+                    "compare": "3 last week"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "c": "LineChart",
+          "props": {
+            "title": "Guests per week",
+            "summary": "Guests rose from 32 to 64 a week since mid-November.",
+            "unit": "guests",
+            "labelHeader": "Week from",
+            "valueHeader": "Guests",
+            "points": [
+              {
+                "label": "16 Nov",
+                "value": 32
+              },
+              {
+                "label": "23 Nov",
+                "value": 38
+              },
+              {
+                "label": "30 Nov",
+                "value": 36
+              },
+              {
+                "label": "7 Dec",
+                "value": 47
+              },
+              {
+                "label": "14 Dec",
+                "value": 51
+              },
+              {
+                "label": "21 Dec",
+                "value": 64
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "c": "BottomBar",
+      "props": {
+        "label": "Main",
+        "class": "jn-compact-only",
+        "items": [
+          {
+            "href": "/",
+            "label": "Today",
+            "icon": "home",
+            "current": true
+          },
+          {
+            "href": "/walks",
+            "label": "Walks",
+            "icon": "search"
+          },
+          {
+            "href": "/settings",
+            "label": "Settings",
+            "icon": "settings"
+          }
+        ]
+      }
+    }
+  ]
+}

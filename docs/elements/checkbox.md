@@ -177,6 +177,7 @@ Feature: Checkbox
 - pairs with [RadioGroup](radio-group.md): Same box size, label and hint/error structure: one choice versus several.
 - is constrained by [Dark patterns](dark-patterns.md): Never checked in advance for consent or extras.
 - is constrained by [Forms](forms.md): Consent boxes start unchecked, one per purpose.
+- is part of the page [Check the answers](check-answers-page.md): Consent is its own box, never ticked in advance.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-accent`, `--jn-color-quiet`, `--jn-color-error`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target-min`, `--jn-size-target`

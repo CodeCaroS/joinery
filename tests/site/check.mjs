@@ -25,7 +25,7 @@ const server = createServer((req, res) => {
 const base = `http://127.0.0.1:${server.address().port}/`;
 
 const pages = readdirSync(root).filter(f => f.endsWith(".html"));
-const full = new Set(["index.html", "themes.html", "dialog.html", "button.html"]);
+const full = new Set(["index.html", "elements.html", "themes.html", "dialog.html", "button.html"]);
 const browser = await chromium.launch();
 const problems = [];
 let runs = 0;
@@ -72,7 +72,7 @@ for (const page of [...pages, ...compare]) {
     for (const frame of frames()) {
       const where = frame === tab.mainFrame() ? "" : ` [${frame.url().split("/").pop()}]`;
       // In a preview, a card's h3 has no h2 above it: its level belongs to the page that uses it.
-      const rules = frame === tab.mainFrame() ? {} : { "heading-order": { enabled: false } };
+      const rules = frame === tab.mainFrame() || /-page-1\.html/.test(frame.url()) ? {} : { "heading-order": { enabled: false } };
       // A tree item with a group inside is named by its own label (APG treeview); its visible text also holds
       // the items below it, which axe's label-content-name-mismatch reads as a mismatch (as in a11y.test.js).
       const found = await frame.evaluate(async rules => (await window.axe.run(document, {
@@ -105,11 +105,12 @@ for (const page of [...pages, ...compare]) {
 
 // Overview and element page (#229): no sideways scrolling, search and groups stay in reach, the pictures
 // are out of reach for keyboard and screen readers, and a link to a closed reference section opens it.
-const elementCount = pages.length - ["index.html", "themes.html", "start.html", "playground.html"].length;
+const wholePages = readdirSync(new URL("../../registry/pages/", import.meta.url)).filter(f => f.endsWith(".json")).map(f => f.replace(".json", ""));
+const elementCount = pages.length - ["index.html", "elements.html", "pages.html", "themes.html", "start.html", "playground.html"].length - wholePages.length;
 for (const width of [320, 390, 1280]) {
   const tab = await browser.newPage({ viewport: { width, height: 800 } });
   const say = text => problems.push(`${width}px: ${text}`);
-  for (const page of ["index.html", "button.html", "color.html", "start.html"]) {
+  for (const page of ["index.html", "elements.html", "pages.html", "list-page.html", "button.html", "color.html", "start.html", ...wholePages.map(id => `examples/${id}-1.html`)]) {
     await tab.goto(base + page, { waitUntil: "load" });
     const [scroll, client] = await tab.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
     if (scroll > client) say(`${page}: ${scroll - client}px wider than the window`);
@@ -128,31 +129,33 @@ for (const width of [320, 390, 1280]) {
   if (await overlaps()) say("button.html at 200 % text: Show code and the links beside it overlap");
   if (await tab.$eval("#behavior", d => d.open)) say("button.html: Behavior is open without being asked for");
 
-  await tab.goto(base + "index.html", { waitUntil: "load" });
+  await tab.goto(base + "elements.html", { waitUntil: "load" });
   const shown = () => tab.$$eval("[data-search]", items => items.filter(i => !i.hidden).length);
-  if (await shown() !== elementCount) say(`index.html: ${await shown()} of ${elementCount} elements listed`);
-  if (await tab.$$eval(".site-pic", pics => pics.some(p => !p.inert || p.getAttribute("aria-hidden") !== "true"))) say("index.html: a picture can be reached");
+  if (await shown() !== elementCount) say(`elements.html: ${await shown()} of ${elementCount} elements listed`);
+  if (await tab.$$eval(".site-pic", pics => pics.some(p => !p.inert || p.getAttribute("aria-hidden") !== "true"))) say("elements.html: a picture can be reached");
   const twice = await tab.evaluate(() => { const seen = new Set(); return [...document.querySelectorAll("[id]")].map(e => e.id).filter(id => seen.size === seen.add(id).size); });
-  if (twice.length) say(`index.html: ids used twice: ${twice.slice(0, 5).join(", ")}`);
+  if (twice.length) say(`elements.html: ids used twice: ${twice.slice(0, 5).join(", ")}`);
   await tab.click("h1"); // closedby="any" would close a pictured dialog
   // A dialog that is the picture stands open; one behind a button in the picture (ImageViewer) stays closed.
-  if (await tab.$$eval(".site-pic__stage > dialog", d => !d.length || d.some(x => !x.open))) say("index.html: a pictured dialog closed");
-  if (await tab.$$eval("[data-search] > p", p => p.some(x => /\b(e\.g|i\.e)\.$/.test(x.textContent)))) say("index.html: a summary is cut inside an abbreviation");
+  if (await tab.$$eval(".site-pic__stage > dialog", d => !d.length || d.some(x => !x.open))) say("elements.html: a pictured dialog closed");
+  if (await tab.$$eval("[data-search] > p", p => p.some(x => /\b(e\.g|i\.e)\.$/.test(x.textContent)))) say("elements.html: a summary is cut inside an abbreviation");
   await tab.evaluate(() => scrollTo(0, 3000));
-  if (await tab.$eval("#q", e => { const r = e.getBoundingClientRect(); return r.top < 0 || r.bottom > innerHeight; })) say("index.html: the search is out of reach after scrolling");
+  if (await tab.$eval("#q", e => { const r = e.getBoundingClientRect(); return r.top < 0 || r.bottom > innerHeight; })) say("elements.html: the search is out of reach after scrolling");
   await tab.click('.jn-chip[data-value="overlays"]');
-  if (await shown() !== await tab.$$eval('[data-group="overlays"] [data-search]', i => i.length)) say("index.html: the group chip does not filter");
-  if (!tab.url().includes("group=overlays")) say("index.html: the group is not in the URL");
+  if (await shown() !== await tab.$$eval('[data-group="overlays"] [data-search]', i => i.length)) say("elements.html: the group chip does not filter");
+  if (!tab.url().includes("group=overlays")) say("elements.html: the group is not in the URL");
   await tab.fill("#q", "tooltip label");
-  if (await shown() !== 1) say("index.html: search within a group fails");
+  if (await shown() !== 1) say("elements.html: search within a group fails");
   await tab.click("[data-clear]");
   await tab.fill("#q", "color");
   const firstName = await tab.$eval("[data-search]:not([hidden]) > a", a => a.textContent);
-  if (firstName !== "Color") say(`index.html: searching "color" lists ${firstName} first`);
+  if (firstName !== "Color") say(`elements.html: searching "color" lists ${firstName} first`);
   await tab.click("[data-clear]");
-  if (await shown() !== elementCount) say("index.html: Show all does not show all");
-  await tab.goto(`${base}index.html?kind=foundation`, { waitUntil: "load" }); // links from before #229
-  if (await tab.$$eval(".site-group:not([hidden])", g => g.map(x => x.dataset.group).join()) !== "foundations") say("index.html?kind=foundation: old links no longer filter");
+  if (await shown() !== elementCount) say("elements.html: Show all does not show all");
+  await tab.goto(`${base}index.html?kind=foundation`, { waitUntil: "load" }); // links from before #229, and from when the overview was the first page
+  await tab.waitForURL(/elements\.html/);
+  await tab.waitForLoadState("load");
+  if (await tab.$$eval(".site-group:not([hidden])", g => g.map(x => x.dataset.group).join()) !== "foundations") say("elements.html?kind=foundation: old links no longer filter");
   await tab.close();
 }
 await browser.close();

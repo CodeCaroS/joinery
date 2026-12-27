@@ -134,6 +134,7 @@ Feature: ListGroup
 - contains [ListRow](list-row.md): The rows of the group.
 - pairs with [ListSummary](list-summary.md): The summary above all groups, the counts per group in the headings.
 - is an alternative to [LoadMore](load-more.md): LoadMore extends the list in place, the link leads to a page with all of it.
+- is part of the page [Dashboard](dashboard-page.md): What needs doing comes first, each row with its next step.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-ink`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`, `--jn-size-mark`

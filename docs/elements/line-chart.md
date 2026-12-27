@@ -171,6 +171,7 @@ Feature: LineChart
 
 - is an alternative to [BarChart](bar-chart.md): LineChart shows change over time; BarChart compares categories.
 - pairs with [Sparkline](sparkline.md): The same line without axes, word-sized, beside a number.
+- is part of the page [Dashboard](dashboard-page.md): The course over weeks, with its numbers as a table for everyone who can't read the line.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-line`, `--jn-color-accent`, `--jn-color-ink`, `--jn-color-paper`
 - uses foundation [Radius](radius.md) via `--jn-radius-s`

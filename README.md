@@ -16,7 +16,7 @@ A design system you can come back to: every element, every rule and every relati
 | CSS | [`packages/core/css/`](packages/core/css/) | One stylesheet per component. All four integrations use the same classes, so the look lives in one place. |
 | Behaviors | [`packages/core/behaviors/`](packages/core/behaviors/) | Framework-free logic shared by the wrappers, e.g. the hold-to-confirm state machine, the instant theme switch, view transitions and keyboard shortcuts. |
 | Components | [`packages/react`](packages/react/src/), [`packages/vue`](packages/vue/src/), [`packages/svelte`](packages/svelte/src/), [`packages/python`](packages/python/) | Thin wrappers that render the same HTML; Jinja macros plus `behaviors/auto.js` for server-rendered pages. |
-| Registry | [`registry/`](registry/) | One JSON file per foundation, component and pattern: purpose, anatomy, props, accessibility, rules with sources, relations, examples. |
+| Registry | [`registry/`](registry/) | One JSON file per foundation, component, pattern and choice: purpose, anatomy, props, accessibility, rules with sources, relations, examples. Whole pages are trees of components in `registry/pages/`; `scripts/example-code.mjs` writes their code for each framework. |
 | Behavior | [`registry/components/*.feature`](registry/components/) | What each component does, in Gherkin (Given/When/Then). The same scenarios run as tests in React, Vue, Svelte and Jinja. |
 | Agents | [`DESIGN.md`](DESIGN.md), [`skills/joinery/`](skills/joinery/SKILL.md) | Generated [DESIGN.md](https://github.com/google-labs-code/design.md) per theme (also in `@codecaros/joinery-core/design/<theme>/DESIGN.md`): copy it to your project root so design skills keep joinery's tokens instead of inventing a look. The `joinery` agent skill tells an agent which component fits which job. |
 | Docs | [`docs/`](docs/README.md) | Generated from the registry: a page per element, the [relation map](docs/relations.md), [token tables](docs/tokens.md), [`graph.json`](docs/graph.json) for tools and agents, and a [gallery](docs/gallery.html). |
@@ -38,9 +38,11 @@ A design system you can come back to: every element, every rule and every relati
 - Charts: BarChart, Heatmap, LineChart, Sparkline
 - Layout: AspectRatio, Separator, SplitPanels
 
-**Patterns (17):** Agent bridge, Carousel, Dark patterns, Date input, Footer, Forms, Hamburger menu, Hold to confirm, Instant feedback, Landing page, Long lists, Mega menu, Navigation rail, One primary action, Optimistic updates, Thumb zone, Undo instead of asking.
+**Patterns (18):** Agent bridge, Carousel, Dark patterns, Date input, Footer, Forms, Hamburger menu, Hold to confirm, Instant feedback, Landing page, Long lists, Mega menu, Form in steps, Navigation rail, One primary action, Optimistic updates, Thumb zone, Undo instead of asking.
 
 **Choices (12):** A collection of things, Something on top of the page, Telling people what happened, A number, Before something is deleted, A list behind a button, More items than fit, One answer out of several, A long page in parts, Several answers at once, While people wait, Yes or no.
+
+**Pages (7):** List with filters, Detail page, Form in steps, Check the answers, Dashboard, Settings, Sign in.
 
 Each has a page with live previews on [the docs site](https://codecaros.github.io/joinery/).
 <!-- elements:end -->
@@ -61,6 +63,7 @@ Every rule names its sources, and every source has a kind: **standard** (WCAG), 
 
 - **Registry check** ([`scripts/check-registry.mjs`](scripts/check-registry.mjs)): ids, kinds, relation targets and sources exist; every component has CSS, all three implementations, examples and a feature file; every CSS class is documented in the anatomy and every anatomy part has CSS (unless marked `hook`); every rule names its sources (or `[]` for own assessment); every token used exists; relations aren't declared twice; no CSS uses an anti-pattern (italics, all caps, negative letter spacing, gradients, serif faces, monospace outside CodeBlock, radii outside the tokens); motion stays on transform and opacity with a reduced-motion branch; the framework code, the Jinja macros and the behaviors have no HTML sinks, no click handlers on div or span, no pointer events without key events, no positive tabindex and no image without alt; example titles end without a period. Each check lives in the `checks` list of its foundation.
 - **Parity test** ([`tests/parity.test.js`](tests/parity.test.js)): every example is rendered on the server by React, Vue, Svelte and Jinja and must match the documented HTML exactly.
+- **Shown code** ([`tests/example-code.test.js`](tests/example-code.test.js)): the code the docs show for every example and every whole page runs in each framework and gives the documented HTML.
 - **Contrast test** ([`tests/contrast.test.js`](tests/contrast.test.js)): text pairs reach 4.5:1 and component edges 3:1, in every theme and both schemes, and for themes made from any accent.
 - **Behavior scenarios** ([`tests/behavior/`](tests/behavior/)): every Gherkin scenario runs in a real Chromium against the React, Vue, Svelte and Jinja component, with real clicks, keys and the native dialog. Steps speak in roles and accessible names, so a scenario also checks what a screen reader gets.
 - **Accessibility** ([`tests/behavior/a11y.test.js`](tests/behavior/a11y.test.js), [`forced-colors.test.js`](tests/behavior/forced-colors.test.js)): axe-core (WCAG 2.2 AA) over every example in all four integrations and every built-in theme, reflow at 320 px and 200% text, focus not obscured, Windows high contrast.

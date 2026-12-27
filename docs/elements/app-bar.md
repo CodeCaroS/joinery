@@ -191,6 +191,13 @@ Feature: AppBar
 - contains [SkipLink](skip-link.md): The skip link comes first in the header.
 - pairs with [ThemeSwitch](theme-switch.md): Usually at the end of the bar.
 - is an alternative to [NavRail](nav-rail.md): The rail for many destinations or app-like layouts, the bar for a few.
+- is part of the page [List with filters](list-page.md)
+- is part of the page [Detail page](detail-page.md)
+- is part of the page [Form in steps](form-page.md)
+- is part of the page [Check the answers](check-answers-page.md)
+- is part of the page [Dashboard](dashboard-page.md)
+- is part of the page [Settings](settings-page.md)
+- is part of the page [Sign in](sign-in-page.md)
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-soft`, `--jn-color-accent`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`

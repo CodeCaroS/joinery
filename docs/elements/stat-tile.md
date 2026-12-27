@@ -105,6 +105,7 @@ Feature: StatTile
 - is an alternative to [DescriptionList](description-list.md): A few plain facts versus one number that matters.
 - pairs with [Sparkline](sparkline.md): The trend beside the figure.
 - pairs with [Mark](mark.md): A flagged tile uses the marker color as its bottom edge: the same meaning as Mark, so never flag a tile and mark text on the same screen for different reasons.
+- is part of the page [Dashboard](dashboard-page.md): A figure with what it is compared with, so it means something on its own.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-marker`
 - uses foundation [Sizing](sizing.md) via `--jn-size-line`

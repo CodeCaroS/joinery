@@ -1,0 +1,122 @@
+{
+  "id": "sign-in-page",
+  "kind": "page",
+  "name": "Sign in",
+  "summary": "Two fields and one button. Nothing else competes, and a password manager can fill it in.",
+  "route": "/sign-in",
+  "order": 7,
+  "parts": [
+    {
+      "element": "text-field",
+      "why": "type email and autocomplete username bring the right keyboard and the password manager."
+    },
+    {
+      "element": "password-field",
+      "why": "The password can be shown while typing."
+    },
+    {
+      "element": "button",
+      "why": "One primary button that says Sign in; creating an account is a link."
+    }
+  ],
+  "rules": [
+    {
+      "text": "Say after a failed attempt that the email or the password is wrong, not which of the two.",
+      "sources": [
+        "owasp-authentication"
+      ]
+    }
+  ],
+  "body": [
+    {
+      "c": "AppBar",
+      "props": {
+        "title": "Daytrails"
+      }
+    },
+    {
+      "tag": "main",
+      "attrs": {
+        "class": "jn-container jn-container--narrow jn-stack jn-gap-5",
+        "id": "main",
+        "tabindex": "-1"
+      },
+      "children": [
+        {
+          "tag": "h1",
+          "children": [
+            "Sign in"
+          ]
+        },
+        {
+          "tag": "form",
+          "attrs": {
+            "class": "jn-stack jn-gap-4",
+            "action": "/",
+            "novalidate": true
+          },
+          "children": [
+            {
+              "c": "TextField",
+              "props": {
+                "id": "email",
+                "label": "Email",
+                "type": "email",
+                "autocomplete": "username"
+              }
+            },
+            {
+              "c": "PasswordField",
+              "props": {
+                "id": "password",
+                "label": "Password",
+                "autocomplete": "current-password"
+              }
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "jn-cluster jn-gap-4"
+              },
+              "children": [
+                {
+                  "c": "Button",
+                  "props": {
+                    "type": "submit"
+                  },
+                  "children": [
+                    "Sign in"
+                  ]
+                },
+                {
+                  "tag": "a",
+                  "attrs": {
+                    "href": "/reset"
+                  },
+                  "children": [
+                    "Forgot your password?"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "children": [
+            "New here? ",
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "/sign-up"
+              },
+              "children": [
+                "Create an account"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

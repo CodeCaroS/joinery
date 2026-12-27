@@ -117,6 +117,8 @@ Feature: ActionBar
 - contains [Button](button.md): One primary Button, then the others.
 - pairs with [Dialog](dialog.md): In a long Dialog it stays at the dialog's lower edge.
 - is an alternative to [BottomBar](bottom-bar.md): Actions of this page versus the places of the app.
+- pairs with [Form in steps](multi-step-form.md): Continue stays in reach on a long step.
+- is part of the page [Form in steps](form-page.md): The next step stays in reach while the form scrolls. The main button comes first.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-paper`, `--jn-color-line`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`

@@ -16,3 +16,5 @@
 .pv-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: var(--jn-space-1); }
 /* The skip link appears over the top of the page: room for it above the line that explains it. */
 .pv:has(> .jn-skip) { padding-block-start: calc(var(--jn-size-target) + var(--jn-space-4)); }
+/* On a whole page the line stands over its end, out of the page's own layout. */
+.preview-note--page:not(:empty) { position: fixed; z-index: 2; inset: auto 0 0; margin: 0; padding: var(--jn-space-2) var(--jn-space-3); color: var(--jn-color-ink); background: var(--jn-color-soft); }

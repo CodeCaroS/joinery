@@ -169,6 +169,7 @@ Feature: ErrorSummary
 - pairs with [TextField](text-field.md): Each link leads to a TextField whose error says the same words.
 - is an alternative to [StatusMessage](status-message.md): ErrorSummary for answers that failed the check; StatusMessage for a failure that is not about the answers, next to its cause.
 - is constrained by [Forms](forms.md): After every submit that finds an error; with the answers kept and "Error: " in the page title.
+- pairs with [Form in steps](multi-step-form.md): On the step with the error, before its heading.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-soft`, `--jn-color-ink`, `--jn-color-error`, `--jn-color-paper`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`, `--jn-radius-round`

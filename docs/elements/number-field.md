@@ -223,6 +223,7 @@ Feature: NumberField
 
 - is an alternative to [RangeSlider](range-slider.md): RangeSlider for a rough value; a number field for the exact one, often beside it.
 - is an alternative to [TextField](text-field.md): TextField with inputmode=numeric for codes and long numbers.
+- is part of the page [Form in steps](form-page.md): A small number with buttons beside it, and typing works too.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-paper`, `--jn-color-ink`, `--jn-color-soft`, `--jn-color-error`
 - uses foundation [Motion](motion.md) via `--jn-motion-slow`, `--jn-motion-ease`

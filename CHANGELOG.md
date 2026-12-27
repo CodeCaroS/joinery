@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.60.0
+
+Whole pages to start from (closes #250, #262, #263).
+
+New:
+
+- Seven example pages made only of joinery: a list with filters, a detail page, a form in steps, the page to check the answers, a dashboard, settings and sign-in. Each has its code for React, Vue, Svelte and Jinja, on the docs site under Pages and in `docs/elements/`.
+- Pattern "Form in steps": when to split a form, going back, drafts, errors, and the page to check every answer before sending.
+- The docs site has a first page that says what joinery is. The overview of elements is now `elements.html`; links to a search or a group on the old address still work.
+
+Fixed:
+
+- The code the docs show for each example now works when it is pasted, and a test runs all of it. Vue code used `value` where the component takes `v-model`, and React and Svelte code showed fields that could not be changed.
+
 ## 0.59.0
 
 Types for every package, Tailwind and paper (closes #259, #260, #261).

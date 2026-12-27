@@ -165,6 +165,7 @@ Feature: PasswordField
 ## Relations
 
 - is an alternative to [TextField](text-field.md): TextField for everything that is not a password.
+- is part of the page [Sign in](sign-in-page.md): The password can be shown while typing.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-paper`, `--jn-color-ink`, `--jn-color-soft`, `--jn-color-error`
 - uses foundation [Motion](motion.md) via `--jn-motion-slow`, `--jn-motion-ease`

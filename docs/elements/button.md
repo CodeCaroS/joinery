@@ -264,6 +264,12 @@ Feature: Button
 - is constrained by [One primary action](one-primary-action.md)
 - is constrained by [Optimistic updates](optimistic-updates.md): No loading state for an action that is shown optimistically.
 - is constrained by [Thumb zone](thumb-zone.md): On phones the primary Button of a screen sits low and central, not in a corner.
+- is part of the page [Detail page](detail-page.md): One primary action. What is rare stands beside it, quieter.
+- is part of the page [Form in steps](form-page.md)
+- is part of the page [Check the answers](check-answers-page.md): It says what it does and what it costs, not Submit.
+- is part of the page [Dashboard](dashboard-page.md)
+- is part of the page [Settings](settings-page.md)
+- is part of the page [Sign in](sign-in-page.md): One primary button that says Sign in; creating an account is a link.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`, `--jn-color-error`
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`, `--jn-motion-press`

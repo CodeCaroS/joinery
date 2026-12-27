@@ -364,6 +364,10 @@ Feature: TextField
 - pairs with [ToggleSwitch](toggle-switch.md): In settings: switches act at once, text fields often need Save; keep the two groups apart.
 - is constrained by [Date input](date-input.md): type=date with min and max.
 - is constrained by [Forms](forms.md): Errors after submit with text, aria-invalid and an optional shake; one-time codes with the right input attributes.
+- is part of the page [List with filters](list-page.md)
+- is part of the page [Form in steps](form-page.md)
+- is part of the page [Settings](settings-page.md): What is typed is saved with a button, because half a name should not apply.
+- is part of the page [Sign in](sign-in-page.md): type email and autocomplete username bring the right keyboard and the password manager.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-paper`, `--jn-color-ink`, `--jn-color-soft`, `--jn-color-error`
 - uses foundation [Motion](motion.md) via `--jn-motion-slow`, `--jn-motion-ease`

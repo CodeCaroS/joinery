@@ -189,6 +189,7 @@ Feature: RadioGroup
 - is an alternative to [SegmentedControl](segmented-control.md): Radios in a form that is sent later, SegmentedControl for a view or setting that applies at once.
 - pairs with [Checkbox](checkbox.md): Same box size, label and hint/error structure: one choice versus several.
 - is an alternative to [Rating](rating.md): RadioGroup lists choices with words; Rating is a short scale of stars.
+- is part of the page [Form in steps](form-page.md): A few options that are all visible, instead of a Select.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-error`, `--jn-color-accent`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target-min`, `--jn-size-target`

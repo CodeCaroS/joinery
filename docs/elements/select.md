@@ -159,6 +159,7 @@ Feature: Select
 - is an alternative to [RadioGroup](radio-group.md): Radios up to about five options, Select for more.
 - extends [TextField](text-field.md): Same frame, label, hint and error; a native select instead of an input.
 - is an alternative to [SegmentedControl](segmented-control.md): SegmentedControl keeps two to five options visible; Select folds more away.
+- is part of the page [List with filters](list-page.md)
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-paper`, `--jn-color-ink`, `--jn-color-soft`, `--jn-color-error`
 - uses foundation [Motion](motion.md) via `--jn-motion-slow`, `--jn-motion-ease`

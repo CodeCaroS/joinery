@@ -180,6 +180,7 @@ Feature: LoadMore
 - contains [Button](button.md): A secondary Button with the loading state.
 - is an alternative to [Pagination](pagination.md): Pages to find and compare; LoadMore to keep reading.
 - pairs with [Footer](footer.md)
+- is part of the page [List with filters](list-page.md): More results on request, with how many there are, so the end of the page stays in reach.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`, `--jn-color-error`, `--jn-color-quiet`
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`, `--jn-motion-press`

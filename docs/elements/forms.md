@@ -27,6 +27,7 @@ How forms check input, show errors and ask for codes and consent, beyond the sin
 - constrains [Checkbox](checkbox.md): Consent boxes start unchecked, one per purpose.
 - constrains [ErrorSummary](error-summary.md): After every submit that finds an error; with the answers kept and "Error: " in the page title.
 - pairs with [Button](button.md): One primary submit Button; it shows loading while the form is sent.
+- pairs with [Form in steps](multi-step-form.md): What holds for every form holds for each step.
 
 ## Sources
 

@@ -175,6 +175,9 @@ Feature: Stepper
 - is an alternative to [Disclosure](disclosure.md): Disclosure sections when the order is free.
 - pairs with [Button](button.md): Back and next buttons below the step, labelled with what happens ("Continue to payment").
 - is an alternative to [Tabs](tabs.md): Stepper for steps in an order, Tabs for views in no order.
+- is constrained by [Form in steps](multi-step-form.md): In words above the form; only finished steps are links.
+- is part of the page [Form in steps](form-page.md): The position in words and marks; a finished step leads back.
+- is part of the page [Check the answers](check-answers-page.md): The finished steps lead back too.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-paper`
 - uses foundation [Radius](radius.md) via `--jn-radius-round`

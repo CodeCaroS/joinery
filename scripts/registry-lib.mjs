@@ -2,6 +2,7 @@
 // including the reverse side and the relations to foundations that follow from token use.
 // Used by check-registry, build-docs and the tests, so they can never disagree.
 import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { usedIn } from "./example-code.mjs";
 import { loadTokens, flatten } from "./tokens-lib.mjs";
 
 const root = new URL("../", import.meta.url);
@@ -13,7 +14,7 @@ export const FRAMEWORKS = {
   vue: { dir: "packages/vue/src/", ext: ".vue" },
   svelte: { dir: "packages/svelte/src/", ext: ".svelte" },
 };
-export const KINDS = { foundations: "foundation", components: "component", patterns: "pattern", choices: "choice" };
+export const KINDS = { foundations: "foundation", components: "component", patterns: "pattern", choices: "choice", pages: "page" };
 // Components are grouped by what they are for (#198): the docs site, README and gallery list them under these
 // headings, in this order. check-registry requires one on every component.
 export const COMPONENT_GROUPS = ["Actions", "Forms", "Choosing", "Navigation", "Feedback", "Overlays", "Content and data", "Charts", "Layout"];
@@ -47,9 +48,15 @@ export function loadRegistry() {
       el._file = `registry/${folder}/${file}`;
       el._expectedId = file.replace(/\.json$/, "");
       el._expectedKind = kind;
+      // A whole page is a tree of components (body); its HTML stands beside it (tests/example-code.test.js writes it).
+      if (kind === "page") {
+        const html = `registry/pages/${el._expectedId}.html`;
+        el.examples = [{ name: "The whole page", shows: el.summary, html: exists(html) ? read(html).trim() : "" }];
+      }
       elements.push(el);
     }
   }
+  elements.sort((a, b) => (a.order ?? 0) - (b.order ?? 0)); // the pages, in the order people meet them; the rest stays as read
   const byId = new Map(elements.map(e => [e.id, e]));
 
   // Tokens per element: components and base from their CSS, other foundations from their token groups.
@@ -93,6 +100,13 @@ export function loadRegistry() {
   for (const el of elements) for (const o of el.options ?? []) {
     edges.push({ from: el.id, to: o.element, type: "compares", note: o.choose, declared: false });
     edges.push({ from: o.element, to: el.id, type: "compared-in", note: o.choose, declared: false });
+  }
+  // Likewise a page and the components it is made of.
+  const ids = new Map(elements.filter(e => e.kind === "component").map(e => [e.name, e.id]));
+  for (const el of elements.filter(e => e.body)) for (const name of usedIn(el.body)) if (ids.has(name)) {
+    const note = el.parts?.find(p => p.element === ids.get(name))?.why ?? "";
+    edges.push({ from: el.id, to: ids.get(name), type: "made-of", note, declared: false });
+    edges.push({ from: ids.get(name), to: el.id, type: "seen-on", note, declared: false });
   }
   return { tokens, tokenByName, relationTypes, sources, elements, byId, edges };
 }
