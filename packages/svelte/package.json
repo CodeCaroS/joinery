@@ -1,6 +1,6 @@
 {
   "name": "@codecaros/joinery-svelte",
-  "version": "0.58.0",
+  "version": "0.60.0",
   "description": "joinery components for Svelte 5.",
   "type": "module",
   "license": "MIT",
@@ -23,11 +23,13 @@
     "provenance": true
   },
   "files": [
-    "src"
+    "src",
+    "dist"
   ],
   "svelte": "./src/index.js",
   "exports": {
     ".": {
+      "types": "./dist/index.d.ts",
       "svelte": "./src/index.js",
       "default": "./src/index.js"
     }
@@ -36,9 +38,10 @@
     "./src/index.js"
   ],
   "dependencies": {
-    "@codecaros/joinery-core": "0.58.0"
+    "@codecaros/joinery-core": "0.60.0"
   },
   "peerDependencies": {
     "svelte": "^5.16.0"
-  }
+  },
+  "types": "./dist/index.d.ts"
 }

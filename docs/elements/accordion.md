@@ -166,6 +166,7 @@ Feature: Accordion
 
 ## Relations
 
+- is constrained by [Print](print.md): Printed open.
 - contains [Disclosure](disclosure.md): Every panel is a Disclosure.
 - is an alternative to [Tabs](tabs.md): Tabs show one section at a time side by side; an Accordion stacks them and fits phones.
 - is an alternative to [TreeView](tree-view.md): For two levels of content to read, an Accordion is simpler than a tree to choose from.

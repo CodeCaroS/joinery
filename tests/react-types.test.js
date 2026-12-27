@@ -4,7 +4,7 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { expect, test } from "vitest";
-import { toTs } from "../scripts/react-types.mjs";
+import { toTs } from "../scripts/component-types.mjs";
 import { loadRegistry } from "../scripts/registry-lib.mjs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";

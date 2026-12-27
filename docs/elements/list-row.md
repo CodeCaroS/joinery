@@ -196,6 +196,7 @@ Feature: ListRow
 - is an alternative to [Card](card.md): Card when people pick by picture, ListRow when they watch states.
 - is an alternative to [Table](table.md): ListRow for items with one main line; Table when fields are compared across rows.
 - is an alternative to [Timeline](timeline.md): A list when the order matters more than how events overlap in time.
+- is part of the page [Dashboard](dashboard-page.md)
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-quiet`, `--jn-color-error`
 - uses foundation [Sizing](sizing.md) via `--jn-size-mark`, `--jn-size-target`

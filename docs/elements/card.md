@@ -205,6 +205,7 @@ Feature: Card
 - pairs with [ImageViewer](image-viewer.md): Among a card's actions.
 - is an alternative to [ListRow](list-row.md): Card when people pick by picture, ListRow when they watch states.
 - is used inside [ScrollRow](scroll-row.md): items are the props of Cards.
+- is part of the page [List with filters](list-page.md): Each walk with a picture, because people choose by it. For data to compare, use a Table instead.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-soft`, `--jn-color-quiet`, `--jn-color-paper`, `--jn-color-ink`
 - uses foundation [Focus](focus.md) via `--jn-focus-width`, `--jn-focus-offset`

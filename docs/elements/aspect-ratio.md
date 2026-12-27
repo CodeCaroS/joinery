@@ -95,6 +95,7 @@ Feature: AspectRatio
 ## Relations
 
 - is used inside [ImageGrid](image-grid.md): Every picture sits in an AspectRatio box of the grid's ratio.
+- is part of the page [Detail page](detail-page.md)
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-soft`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`

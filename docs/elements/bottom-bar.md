@@ -142,12 +142,17 @@ Feature: BottomBar
 ## Relations
 
 - is constrained by [Layout and viewport](layout.md): Compact windows only.
+- is constrained by [Print](print.md): Not printed.
 - is constrained by [Security](security.md): safeHref() on every destination.
 - is an alternative to [ActionBar](action-bar.md): Actions of this page versus the places of the app.
 - implements [Thumb zone](thumb-zone.md)
 - implements [Navigation rail](navigation-rail.md): Its small-window half.
 - is an alternative to [NavRail](nav-rail.md): Same destinations; the window size decides.
 - is an alternative to [Hamburger menu](hamburger-menu.md): The bar wins on phones with up to five destinations.
+- is part of the page [List with filters](list-page.md)
+- is part of the page [Detail page](detail-page.md)
+- is part of the page [Dashboard](dashboard-page.md): On a phone the navigation is in reach of the thumb; the AppBar leaves it out there.
+- is part of the page [Settings](settings-page.md)
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-paper`, `--jn-color-line`, `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-soft`, `--jn-color-accent`
 - uses foundation [Focus](focus.md) via `--jn-focus-width`

@@ -112,6 +112,7 @@ Feature: FilterBar
 - contains [Select](select.md): Sort order.
 - contains [TextField](text-field.md): Search, with a visible label.
 - pairs with [RangeSlider](range-slider.md): As a price or duration filter.
+- is part of the page [List with filters](list-page.md): Search and filters in one place, with the number of results said aloud when it changes.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-paper`, `--jn-color-quiet`
 - uses foundation [Space](space.md) via `--jn-space-3`, `--jn-space-2`, `--jn-space-4`

@@ -2,7 +2,8 @@
 
 With no arguments: every registry example, printed as {component: {example: html}} for tests/parity.test.js.
 With --stdin: a JSON list of {name, props, text?, child?} on stdin, printed as a list of html strings,
-for the behavior scenarios (tests/behavior/jinja-setup.js)."""
+for the behavior scenarios (tests/behavior/jinja-setup.js).
+With --sources: a JSON list of whole templates on stdin, for tests/example-code.test.js."""
 import json
 import pathlib
 import sys
@@ -35,7 +36,9 @@ def render(name, example):
     return str(macro(**props, caller=(lambda: inner) if inner is not None else None))
 
 
-if "--stdin" in sys.argv:
+if "--sources" in sys.argv:
+    json.dump([env.from_string(source).render() for source in json.load(sys.stdin)], sys.stdout, ensure_ascii=False)
+elif "--stdin" in sys.argv:
     json.dump([render(item["name"], item) for item in json.load(sys.stdin)], sys.stdout, ensure_ascii=False)
 else:
     json.dump({name: {ex["name"]: render(name, ex) for ex in el["examples"]} for name, el in elements.items()},

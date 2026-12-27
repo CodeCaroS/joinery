@@ -188,6 +188,7 @@ Feature: ThemeSwitch
 
 - pairs with [AppBar](app-bar.md): Usually at the end of the bar.
 - contains [SegmentedControl](segmented-control.md): One for the color mode, one for the theme.
+- is part of the page [Settings](settings-page.md): The look, kept on the device.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Space](space.md) via `--jn-space-2`
 

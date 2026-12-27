@@ -1,0 +1,126 @@
+{
+  "id": "multi-step-form",
+  "kind": "pattern",
+  "name": "Form in steps",
+  "summary": "A long form split into steps with one subject each, a way back, a draft that is kept, and a page to check every answer before sending.",
+  "whenToUse": "A long form people fill in rarely, whose questions fall into groups or depend on earlier answers: a booking, an application, a setup.",
+  "whenNotToUse": "A short form (keep it on one page), or one that people fill in often: they are faster with everything in view.",
+  "rules": [
+    {
+      "text": "Start with one subject per step, named in its heading. Split by what belongs together, such as delivery and payment, not by length.",
+      "sources": [
+        "govuk-question-pages",
+        "wai-multi-page"
+      ]
+    },
+    {
+      "text": "Say where people are in words, also in the page title in front of the step's name (\"Step 2 of 4: Group\"). For a few short steps try it without a Stepper first; the form may not need one.",
+      "sources": [
+        "wai-multi-page",
+        "govuk-question-pages"
+      ]
+    },
+    {
+      "text": "A finished step links back; a step ahead is not a link until the ones before it are done. If the order doesn't matter, don't use steps: offer the sections side by side with Disclosure.",
+      "sources": [
+        "nng-wizards",
+        "wai-multi-page"
+      ]
+    },
+    {
+      "text": "Going back keeps everything, also what was typed in the step people leave.",
+      "sources": [
+        "govuk-check-answers",
+        "wai-multi-page"
+      ]
+    },
+    {
+      "text": "Never ask for the same thing twice: fill it in or offer it to choose, for example the delivery address as the billing address.",
+      "sources": [
+        "wcag-redundant-entry",
+        "govuk-question-pages"
+      ]
+    },
+    {
+      "text": "The button names what comes next (\"Continue to contact\"), not Next.",
+      "sources": [
+        "nng-wizards"
+      ]
+    },
+    {
+      "text": "Let people leave and come back: \"Save and finish later\" saves the draft and says so in a Toast.",
+      "sources": [
+        "nng-wizards"
+      ]
+    },
+    {
+      "text": "Also save the draft on every step, so a reload or a closed tab loses nothing.",
+      "sources": []
+    },
+    {
+      "text": "Check a step when its button is pressed. With an error people stay on the step, with an ErrorSummary on top.",
+      "sources": [
+        "govuk-validation",
+        "govuk-error-summary"
+      ]
+    },
+    {
+      "text": "An error the server finds later links to the step and the field it belongs to.",
+      "sources": []
+    },
+    {
+      "text": "The last step lists every answer with a Change link each. Change opens the step filled in, and its button leads back to the list, not through all the steps again.",
+      "sources": [
+        "govuk-check-answers"
+      ]
+    },
+    {
+      "text": "The last button says what happens (\"Book for €36\"), not Submit.",
+      "sources": [
+        "govuk-check-answers"
+      ]
+    },
+    {
+      "text": "Where the steps change without loading a page, set the page title for each step.",
+      "sources": [
+        "wai-multi-page"
+      ]
+    },
+    {
+      "text": "Move the focus to the new step's heading then, so a screen reader reads on from there.",
+      "sources": []
+    }
+  ],
+  "relations": [
+    {
+      "type": "constrains",
+      "target": "stepper",
+      "note": "In words above the form; only finished steps are links."
+    },
+    {
+      "type": "constrains",
+      "target": "description-list",
+      "note": "The answers on the last step, each with a Change link."
+    },
+    {
+      "type": "pairs-with",
+      "target": "forms",
+      "note": "What holds for every form holds for each step."
+    },
+    {
+      "type": "pairs-with",
+      "target": "error-summary",
+      "note": "On the step with the error, before its heading."
+    },
+    {
+      "type": "pairs-with",
+      "target": "toast",
+      "note": "Says that the draft is saved."
+    },
+    {
+      "type": "pairs-with",
+      "target": "action-bar",
+      "note": "Continue stays in reach on a long step."
+    }
+  ]
+}

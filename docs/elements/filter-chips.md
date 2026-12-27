@@ -188,6 +188,7 @@ Feature: FilterChips
 - is used inside [FilterBar](filter-bar.md): Tags and categories.
 - is an alternative to [SegmentedControl](segmented-control.md): SegmentedControl for one choice of a few; FilterChips for several at once.
 - is an alternative to [Checkbox](checkbox.md): Checkboxes in a form; chips above a list that changes as you press.
+- is part of the page [List with filters](list-page.md)
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`, `--jn-color-error`, `--jn-color-quiet`
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-slow`, `--jn-motion-press`

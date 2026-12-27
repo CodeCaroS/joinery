@@ -279,6 +279,27 @@ It draws the links to pages of your app in AppBar, BottomBar, Breadcrumbs, Card,
 
 `@codecaros/joinery-react` is a client module: a server component can import from it directly and pass text, elements and data. Handlers such as `onClick`, and functions such as `panel`, need a client component of your own around them, and so do `setIcons()`, `setLink()` and the exported texts. The package brings its own types, generated from the registry; each component's props are exported as `ButtonProps`, `CardProps` and so on. Native attributes take React's spelling (`autoComplete`). The types leave out `ref`, since some components use it themselves: reach an element by its `id`.
 
+## Vue, Svelte and core in TypeScript
+
+`@codecaros/joinery-vue` and `@codecaros/joinery-svelte` bring types from the same registry: `vue-tsc`, `svelte-check` and your editor check props, slots or snippets, events and `v-model` or `bind:`. The value of a choice keeps the type of its options, so a ref or a state typed `"list" | "grid"` fits. Each component's props are exported here too, as `ButtonProps` and so on.
+
+The functions of core that an app calls itself have types as well, such as `changeView()`, `matchesShortcut()`, `createTheme()` and `checkFiles()`. If you declared them in a file of your own, delete it.
+
+## Tailwind
+
+joinery works with Tailwind 4. Import both in your stylesheet, joinery first, and leave out `joinery.css`:
+
+```css
+@import "@codecaros/joinery-core/tailwind.css";
+@import "tailwindcss";
+```
+
+joinery then sits in a layer of its own. Tailwind's reset does not reach its components, and a utility on a component wins over it. The tokens become utilities: `bg-paper`, `bg-soft`, `text-quiet`, `border-line`, `text-error`, `rounded-sm` to `rounded-lg`, `shadow-raised`, `font-sans`. They follow the theme and the scheme, and `dark:` follows `data-scheme`. Tailwind's own spacing has joinery's steps in it: `1`, `2`, `4`, `6`, `8` and `12` are 4 to 48 px.
+
+## Print
+
+Every page with `joinery.css` prints as a document: black on white, without bars, buttons and toasts, with Disclosures, Accordions, tree branches and all tabs open, and without rows cut at the end of a page. `jn-no-print` leaves something of yours out, `jn-print-only` shows something only on paper. The rules are on the [Print page](docs/elements/print.md).
+
 ## Compact
 
 `data-density="compact"` makes everything inside it smaller: less space, lower controls with a mouse, the same text size. Put it on `<html>` for the whole app, on a container for one area, or on one component:

@@ -221,11 +221,13 @@ Feature: Table
 
 ## Relations
 
+- is constrained by [Print](print.md): Not cut, no sticky cells, rows stay whole.
 - is an alternative to [BarChart](bar-chart.md): Many categories, or values people look up exactly: a sortable Table.
 - is an alternative to [DescriptionList](description-list.md): One thing versus several with the same fields.
 - is an alternative to [Heatmap](heatmap.md): A Table when exact numbers matter more than the shape of the year.
 - is an alternative to [ListRow](list-row.md): ListRow for items with one main line; Table when fields are compared across rows.
 - pairs with [Landing page](landing-page.md): Prices people compare.
+- is part of the page [Detail page](detail-page.md): The dates have the same columns, so they compare; on a phone each row becomes a card.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-soft`, `--jn-color-paper`
 - uses foundation [Focus](focus.md) via `--jn-focus-width`, `--jn-focus-offset`

@@ -4,6 +4,7 @@ node_modules/
 tests/**/__screenshots__/
 packages/react/dist/
 packages/vue/dist/
+packages/svelte/dist/
 packages/*/LICENSE
 .vitest/
 packages/python/src/joinery/static/
@@ -13,3 +14,6 @@ __pycache__/
 screen-reader-logs/
 screen-reader-report/
 visual-report/
+/.types-check/
+/.examples-check/
+/.examples-browser/

@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.60.0
+
+Whole pages to start from (closes #250, #262, #263).
+
+New:
+
+- Seven example pages made only of joinery: a list with filters, a detail page, a form in steps, the page to check the answers, a dashboard, settings and sign-in. Each has its code for React, Vue, Svelte and Jinja, on the docs site under Pages and in `docs/elements/`.
+- Pattern "Form in steps": when to split a form, going back, drafts, errors, and the page to check every answer before sending.
+- The docs site has a first page that says what joinery is. The overview of elements is now `elements.html`; links to a search or a group on the old address still work.
+
+Fixed:
+
+- The code the docs show for each example works when it is pasted. React code showed fields that could not be changed, Vue code used `value` where the component takes `v-model`, and in Svelte the app did not get the new value. Tests render all of it, and change every field of the React code in a browser.
+
+## 0.59.0
+
+Types for every package, Tailwind and paper (closes #259, #260, #261).
+
+New:
+
+- Vue and Svelte: type declarations for every component, generated from the registry like React's, with slots or snippets and `v-model` or `bind:`. CI compiles every example and an app's usual calls with `vue-tsc` and `svelte-check`.
+- core: types for the functions an app calls itself, such as `changeView()`, `matchesShortcut()`, `createTheme()` and `checkFiles()`. Declarations of your own for them can go.
+- Tailwind 4: `@codecaros/joinery-core/tailwind.css` puts joinery in a layer between Tailwind's reset and its utilities, makes the tokens utilities (`bg-soft`, `text-quiet`, `rounded-md`), and lets `dark:` follow `data-scheme`. If you wrote this by hand, replace it.
+- Print: a page comes out in black on white, without the app's bars and buttons, with Disclosures, Accordions, tree branches and all tabs open, and boxes that scroll grown to their content. `jn-no-print` and `jn-print-only` change it. If your app has print styles of its own, compare a printed page once.
+
 ## 0.58.0
 
 What three apps still built by hand (closes #249, #251, #255, #256, #257, #258).

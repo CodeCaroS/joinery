@@ -150,6 +150,7 @@ Feature: Disclosure
 
 - is constrained by [Anti-patterns](anti-patterns.md): Its lines are the only separation between items, so they stay.
 - is constrained by [Keyboard and access](keyboard.md): The summary is focusable; Enter and Space open and close it.
+- is constrained by [Print](print.md): Printed open.
 - is used inside [Accordion](accordion.md): Every panel is a Disclosure.
 - is an alternative to [Stepper](stepper.md): Disclosure sections when the order is free.
 - is an alternative to [Tabs](tabs.md): Disclosure shows or hides one section in the flow; Tabs show one of several panels in the same place.

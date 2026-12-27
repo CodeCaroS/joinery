@@ -5,6 +5,21 @@
     "title": "impeccable design rules by Paul Bakaus, used for the unsaid UI",
     "url": "https://github.com/pbakaus/impeccable"
   },
+  "cms-print": {
+    "kind": "docs",
+    "title": "CMS Design System: Print guidelines (interactive elements, buttons, tooltips and modals are not printed, no shadows and background colors, few page breaks inside a section)",
+    "url": "https://design.cms.gov/guidelines/print-guidelines"
+  },
+  "qld-print": {
+    "kind": "docs",
+    "title": "Queensland Government, Standard Web Experience: Print (navigation hidden, accordions and tabs expanded with their headings, full addresses shown on content links)",
+    "url": "https://www.forgov.qld.gov.au/information-and-communication-technology/communication-and-publishing/website-and-digital-publishing/website-standards-guidelines-and-templates/swe/components/print"
+  },
+  "mdn-print-color-adjust": {
+    "kind": "docs",
+    "title": "MDN: print-color-adjust (by default a browser may leave out backgrounds in print; exact keeps colors that carry meaning)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/print-color-adjust"
+  },
   "wcag-content-on-hover": {
     "kind": "standard",
     "title": "WCAG 2.2, 1.4.13 Content on Hover or Focus",
@@ -1423,5 +1438,20 @@
     "kind": "docs",
     "title": "Chrome for Developers: Responsive tables (sticky column and row headers with an opaque background, a focusable region, cards when narrow)",
     "url": "https://developer.chrome.com/docs/modern-web-guidance/guides/ui-atoms/responsive-table"
+  },
+  "govuk-question-pages": {
+    "kind": "docs",
+    "title": "GOV.UK Design System: Question pages (one thing per page, a back link, Continue, don't ask twice, start without a progress indicator)",
+    "url": "https://design-system.service.gov.uk/patterns/question-pages"
+  },
+  "wai-multi-page": {
+    "kind": "docs",
+    "title": "W3C WAI Forms Tutorial: Multi-page Forms (logical groups, progress in the title and heading, links to finished steps)",
+    "url": "https://www.w3.org/WAI/tutorials/forms/multi-page/"
+  },
+  "wcag-redundant-entry": {
+    "kind": "standard",
+    "title": "WCAG 2.2 SC 3.3.7 Redundant Entry",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html"
   }
 }

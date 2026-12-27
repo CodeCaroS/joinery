@@ -185,6 +185,7 @@ Feature: ConfirmDialog
 - is an alternative to [UndoToast](undo-toast.md): Undo for reversible actions, asking for irreversible ones.
 - pairs with [Agent bridge](agent-bridge.md): confirm() can open a ConfirmDialog for actions marked data-agent-confirm.
 - is constrained by [Dark patterns](dark-patterns.md): Outcome labels name the action, not a guilt trip.
+- is part of the page [Settings](settings-page.md): Before the one thing here that can't be undone.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-raised`, `--jn-color-edge`, `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-enter`

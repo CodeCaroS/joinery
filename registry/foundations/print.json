@@ -1,0 +1,103 @@
+{
+  "id": "print",
+  "kind": "foundation",
+  "name": "Print",
+  "summary": "Every page comes out readable on paper: content in black on white with folded parts open, without the bars and buttons of the app.",
+  "css": [
+    "print.css"
+  ],
+  "tokenGroups": [],
+  "rules": [
+    {
+      "text": "What works the app is not printed: navigation, buttons, the controls of a FilterBar, toasts, tooltips and whatever is open over the page. The page under an open Dialog is printed, not the Dialog. An app that needs one of them on paper sets its display in print.",
+      "sources": [
+        "cms-print",
+        "qld-print"
+      ]
+    },
+    {
+      "text": "Folded parts are printed open: every Disclosure and Accordion, every branch of a TreeView, and every panel of Tabs under the name of its tab. Nobody can press on paper.",
+      "sources": [
+        "qld-print"
+      ]
+    },
+    {
+      "text": "Ink on white in every theme and scheme: print always takes the theme's light colors. Shadows belong to layers, which are not printed.",
+      "sources": [
+        "cms-print"
+      ]
+    },
+    {
+      "text": "Where a background is the information (chart bars, a Heatmap's levels, a filled ProgressLine, a Mark, the chosen option or day), it is printed; elsewhere the browser may leave it out to save ink.",
+      "sources": [
+        "mdn-print-color-adjust"
+      ]
+    },
+    {
+      "text": "Boxes that scroll on screen grow to their content, and page breaks fall between rows, cards and pictures, not through them. A heading stays with what follows it. A long text in a TextField grows too, where the browser knows field-sizing.",
+      "sources": [
+        "cms-print"
+      ]
+    },
+    {
+      "text": "A link to another site inside .jn-prose shows its address after its text. Other links don't: an address after every link makes a page hard to read.",
+      "sources": [
+        "qld-print"
+      ]
+    },
+    {
+      "text": "Pagination is not printed, so a list that goes on says how much of it is shown, as LoadMore does.",
+      "sources": []
+    },
+    {
+      "text": "jn-no-print leaves something out on paper, jn-print-only shows something only there, such as the address of the shop on an invoice.",
+      "sources": []
+    },
+    {
+      "text": "Margins and paper size are left to the browser and the person. An app that prints labels or a fixed form sets its own @page.",
+      "sources": []
+    }
+  ],
+  "relations": [
+    {
+      "type": "constrains",
+      "target": "tabs",
+      "note": "All panels, each under its tab's name."
+    },
+    {
+      "type": "constrains",
+      "target": "disclosure",
+      "note": "Printed open."
+    },
+    {
+      "type": "constrains",
+      "target": "accordion",
+      "note": "Printed open."
+    },
+    {
+      "type": "constrains",
+      "target": "table",
+      "note": "Not cut, no sticky cells, rows stay whole."
+    },
+    {
+      "type": "constrains",
+      "target": "app-bar",
+      "note": "Not printed."
+    },
+    {
+      "type": "constrains",
+      "target": "bottom-bar",
+      "note": "Not printed."
+    },
+    {
+      "type": "constrains",
+      "target": "action-bar",
+      "note": "Not printed."
+    },
+    {
+      "type": "constrains",
+      "target": "dialog",
+      "note": "Not printed; the page under it is."
+    }
+  ]
+}

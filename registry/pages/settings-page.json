@@ -1,0 +1,298 @@
+{
+  "id": "settings-page",
+  "kind": "page",
+  "name": "Settings",
+  "summary": "Choices people make once and come back to rarely, in named sections. What applies at once is a switch; what is sent is a form.",
+  "route": "/settings",
+  "order": 6,
+  "parts": [
+    {
+      "element": "toggle-switch",
+      "why": "Applies as soon as it is flipped, so it has no Save button."
+    },
+    {
+      "element": "text-field",
+      "why": "What is typed is saved with a button, because half a name should not apply."
+    },
+    {
+      "element": "theme-switch",
+      "why": "The look, kept on the device."
+    },
+    {
+      "element": "confirm-dialog",
+      "why": "Before the one thing here that can't be undone."
+    }
+  ],
+  "rules": [
+    {
+      "text": "Don't mix switches that apply at once and fields that wait for Save in one section.",
+      "sources": [
+        "nng-toggle"
+      ]
+    },
+    {
+      "text": "What deletes something comes last, apart from the rest, and asks before it does.",
+      "sources": [
+        "nng-confirmation"
+      ]
+    }
+  ],
+  "body": [
+    {
+      "c": "AppBar",
+      "props": {
+        "title": "Daytrails",
+        "items": [
+          {
+            "href": "/",
+            "label": "Today"
+          },
+          {
+            "href": "/walks",
+            "label": "Walks"
+          },
+          {
+            "href": "/settings",
+            "label": "Settings",
+            "current": true
+          }
+        ],
+        "withBottomBar": true
+      }
+    },
+    {
+      "tag": "main",
+      "attrs": {
+        "class": "jn-container jn-container--narrow jn-stack jn-gap-6",
+        "id": "main",
+        "tabindex": -1
+      },
+      "children": [
+        {
+          "tag": "h1",
+          "children": [
+            "Settings"
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "jn-stack",
+            "aria-labelledby": "profile"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "attrs": {
+                "id": "profile"
+              },
+              "children": [
+                "Your profile"
+              ]
+            },
+            {
+              "tag": "form",
+              "attrs": {
+                "method": "post",
+                "class": "jn-stack",
+                "novalidate": true,
+                "action": "/settings"
+              },
+              "children": [
+                {
+                  "c": "TextField",
+                  "props": {
+                    "id": "name",
+                    "name": "name",
+                    "label": "Name",
+                    "value": "Ines Kaya",
+                    "autocomplete": "name",
+                    "width": "m"
+                  }
+                },
+                {
+                  "c": "TextField",
+                  "props": {
+                    "id": "email",
+                    "name": "email",
+                    "label": "Email",
+                    "type": "email",
+                    "value": "ines@example.com",
+                    "autocomplete": "email",
+                    "width": "m",
+                    "hint": "Guests see it in their booking."
+                  }
+                },
+                {
+                  "tag": "div",
+                  "children": [
+                    {
+                      "c": "Button",
+                      "props": {
+                        "type": "submit"
+                      },
+                      "children": [
+                        "Save profile"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "jn-stack",
+            "aria-labelledby": "notify"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "attrs": {
+                "id": "notify"
+              },
+              "children": [
+                "Notifications"
+              ]
+            },
+            {
+              "c": "ToggleSwitch",
+              "props": {
+                "label": "New bookings",
+                "checked": true
+              }
+            },
+            {
+              "c": "ToggleSwitch",
+              "props": {
+                "label": "Cancelled bookings",
+                "checked": true
+              }
+            },
+            {
+              "c": "ToggleSwitch",
+              "props": {
+                "label": "Weekly summary",
+                "checked": false
+              }
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "jn-stack",
+            "aria-labelledby": "look"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "attrs": {
+                "id": "look"
+              },
+              "children": [
+                "Look"
+              ]
+            },
+            {
+              "c": "ThemeSwitch",
+              "props": {
+                "themes": [
+                  {
+                    "value": "plain",
+                    "label": "Plain"
+                  },
+                  {
+                    "value": "blue",
+                    "label": "Blue"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "jn-stack",
+            "aria-labelledby": "delete"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "attrs": {
+                "id": "delete"
+              },
+              "children": [
+                "Delete the account"
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "jn-prose"
+              },
+              "children": [
+                "Your walks and the bookings for them are deleted too. This can't be undone."
+              ]
+            },
+            {
+              "tag": "div",
+              "children": [
+                {
+                  "c": "Button",
+                  "props": {
+                    "variant": "danger"
+                  },
+                  "children": [
+                    "Delete account"
+                  ],
+                  "opens": "delete-dialog"
+                }
+              ]
+            },
+            {
+              "c": "ConfirmDialog",
+              "props": {
+                "id": "delete-dialog",
+                "title": "Delete the account of Ines Kaya?",
+                "confirmLabel": "Delete account",
+                "cancelLabel": "Keep account"
+              },
+              "children": [
+                "Your 34 walks and 118 bookings are deleted for good."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "c": "BottomBar",
+      "props": {
+        "label": "Main",
+        "class": "jn-compact-only",
+        "items": [
+          {
+            "href": "/",
+            "label": "Today",
+            "icon": "home"
+          },
+          {
+            "href": "/walks",
+            "label": "Walks",
+            "icon": "search"
+          },
+          {
+            "href": "/settings",
+            "label": "Settings",
+            "icon": "settings",
+            "current": true
+          }
+        ]
+      }
+    }
+  ]
+}

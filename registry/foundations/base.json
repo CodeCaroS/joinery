@@ -5,7 +5,8 @@
   "summary": "The few page-wide rules every component relies on: font, background, box sizing, focus ring, screen-reader-only text. Scoped to .jn-root so joinery can live inside an existing page.",
   "tokenGroups": [],
   "css": [
-    "base.css"
+    "base.css",
+    "tailwind.css"
   ],
   "rules": [
     {

@@ -6,6 +6,18 @@ Browse these docs with live previews at **[codecaros.github.io/joinery](https://
 
 Generated from the registry. Start with [relations](relations.md) for the map, or pick an element.
 
+## Pages
+
+| Element | Summary |
+|---|---|
+| [List with filters](elements/list-page.md) | A collection people search and narrow down: one search, a few filters, the number of results, cards and a way to more. |
+| [Detail page](elements/detail-page.md) | One thing in full: what it is, its state, its facts, the one thing people come to do, and what belongs to it. |
+| [Form in steps](elements/form-page.md) | One step of a longer form: where you are, one subject, and a button that says what comes next. The page to check the answers follows it. |
+| [Check the answers](elements/check-answers-page.md) | The last step of a longer form: every answer in one place, each with a way to change it, and a button that says what happens. |
+| [Dashboard](elements/dashboard-page.md) | What needs attention today, a few figures and how the weeks compare. For an app people open to see where things stand. |
+| [Settings](elements/settings-page.md) | Choices people make once and come back to rarely, in named sections. What applies at once is a switch; what is sent is a form. |
+| [Sign in](elements/sign-in-page.md) | Two fields and one button. Nothing else competes, and a password manager can fill it in. |
+
 ## Choices
 
 | Element | Summary |
@@ -40,6 +52,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [Layout and viewport](elements/layout.md) | One page for every width, switched at three window sizes. Heights use the small or dynamic viewport, edges keep the safe area free, and scroll areas inside overlays stop at their end. Four layout primitives (stack, cluster, grid, container) place things with gaps from the space scale. |
 | [What tests cannot see](elements/manual-checks.md) | Automated checks find names, roles, states and contrast. Whether a component makes sense when it is only heard, a person has to judge. This page says what stays open and how to check it in ten minutes per component. |
 | [Motion](elements/motion.md) | Movement is short transitions on transform and opacity, one easing, and a reduced-motion branch in every file that moves. Decoration stops under prefers-reduced-motion and within 5 seconds; motion that shows work is running stays. |
+| [Print](elements/print.md) | Every page comes out readable on paper: content in black on white with folded parts open, without the bars and buttons of the app. |
 | [Radius](elements/radius.md) | Small radii keep the look technical. round is for dots, thin lines and circles that are part of a control's shape. |
 | [Security](elements/security.md) | What a component library can do about the OWASP Top 10:2025: render data as text, let only navigating URLs into links, work under a strict Content Security Policy, help but never replace server checks for uploads, and keep its own supply chain pinned and audited. |
 | [Sizing](elements/sizing.md) | Target sizes on touch and with a mouse, and the sizes of lines, borders, marks, dots and the navigation rail. |
@@ -192,6 +205,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [Landing page](elements/landing-page.md) | The sections a product page needs, built from joinery's components: a hero with one primary action, what it does, prices, questions, a closing call to action and the footer. |
 | [Long lists](elements/long-lists.md) | Showing more items than fit: numbered pages, a load-more button or infinite scroll. Each fits a different job. |
 | [Mega menu](elements/mega-menu.md) | A large, two-dimensional dropdown that shows many grouped options at once, for sites with many sections. joinery documents the rules; it has no component yet. |
+| [Form in steps](elements/multi-step-form.md) | A long form split into steps with one subject each, a way back, a draft that is kept, and a page to check every answer before sending. |
 | [Navigation rail](elements/navigation-rail.md) | Top-level navigation as a narrow column at the edge with three to seven destinations: the large-screen counterpart of the bottom bar on phones. |
 | [One primary action](elements/one-primary-action.md) | Each screen has at most one primary button: the thing most people came to do. Everything else is secondary or quiet. |
 | [Optimistic updates](elements/optimistic-updates.md) | Show the expected result at once, before the server answers, and take it back if the request fails. |
@@ -212,6 +226,9 @@ Kinds: **standard** and **docs** are primary sources; **article** is a practitio
 | Id | Kind | Source |
 |---|---|---|
 | impeccable | docs | [impeccable design rules by Paul Bakaus, used for the unsaid UI](https://github.com/pbakaus/impeccable) |
+| cms-print | docs | [CMS Design System: Print guidelines (interactive elements, buttons, tooltips and modals are not printed, no shadows and background colors, few page breaks inside a section)](https://design.cms.gov/guidelines/print-guidelines) |
+| qld-print | docs | [Queensland Government, Standard Web Experience: Print (navigation hidden, accordions and tabs expanded with their headings, full addresses shown on content links)](https://www.forgov.qld.gov.au/information-and-communication-technology/communication-and-publishing/website-and-digital-publishing/website-standards-guidelines-and-templates/swe/components/print) |
+| mdn-print-color-adjust | docs | [MDN: print-color-adjust (by default a browser may leave out backgrounds in print; exact keeps colors that carry meaning)](https://developer.mozilla.org/en-US/docs/Web/CSS/print-color-adjust) |
 | wcag-content-on-hover | standard | [WCAG 2.2, 1.4.13 Content on Hover or Focus](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html) |
 | wcag-link-purpose | standard | [WCAG 2.2, 2.4.4 Link Purpose (In Context)](https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html) |
 | wcag-contrast | standard | [WCAG 2.2 SC 1.4.3 Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) |
@@ -496,3 +513,6 @@ Kinds: **standard** and **docs** are primary sources; **article** is a practitio
 | govuk-summary-list | docs | [GOV.UK Design System: Summary list (key facts, answers before sending, hidden text for row actions)](https://design-system.service.gov.uk/components/summary-list/) |
 | govuk-check-answers | docs | [GOV.UK Design System: Check answers (summary before sending, a Change link per answer, answers kept)](https://design-system.service.gov.uk/patterns/check-answers/) |
 | chrome-responsive-table | docs | [Chrome for Developers: Responsive tables (sticky column and row headers with an opaque background, a focusable region, cards when narrow)](https://developer.chrome.com/docs/modern-web-guidance/guides/ui-atoms/responsive-table) |
+| govuk-question-pages | docs | [GOV.UK Design System: Question pages (one thing per page, a back link, Continue, don't ask twice, start without a progress indicator)](https://design-system.service.gov.uk/patterns/question-pages) |
+| wai-multi-page | docs | [W3C WAI Forms Tutorial: Multi-page Forms (logical groups, progress in the title and heading, links to finished steps)](https://www.w3.org/WAI/tutorials/forms/multi-page/) |
+| wcag-redundant-entry | standard | [WCAG 2.2 SC 3.3.7 Redundant Entry](https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html) |

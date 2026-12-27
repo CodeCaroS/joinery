@@ -1,12 +1,12 @@
 name: New element
-description: Propose a component, pattern or foundation
+description: Propose a component, pattern, choice, page or foundation
 labels: ["element"]
 body:
   - type: dropdown
     id: kind
     attributes:
       label: Kind
-      options: [component, pattern, foundation]
+      options: [component, pattern, choice, page, foundation]
     validations: { required: true }
   - type: textarea
     id: what

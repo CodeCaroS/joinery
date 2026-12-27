@@ -1,6 +1,6 @@
 {
   "name": "@codecaros/joinery-core",
-  "version": "0.58.0",
+  "version": "0.60.0",
   "description": "joinery tokens, CSS and framework-free behaviors. The React, Vue and Svelte packages are thin layers over this.",
   "type": "module",
   "license": "MIT AND CC-BY-4.0",
@@ -29,6 +29,7 @@
   ],
   "exports": {
     "./joinery.css": "./css/joinery.css",
+    "./tailwind.css": "./css/tailwind.css",
     "./css/*": "./css/*",
     "./behaviors/*": "./behaviors/*",
     "./design/*": "./design/*"

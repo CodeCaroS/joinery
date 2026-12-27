@@ -195,6 +195,7 @@ Feature: CheckboxGroup
 - is an alternative to [RadioGroup](radio-group.md): Several answers versus exactly one.
 - is an alternative to [FilterChips](filter-chips.md): CheckboxGroup in a form that is sent later, FilterChips to narrow a list at once.
 - contains [Checkbox](checkbox.md): Each option is a Checkbox row.
+- is part of the page [Form in steps](form-page.md)
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-accent`, `--jn-color-quiet`, `--jn-color-error`, `--jn-color-line`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`

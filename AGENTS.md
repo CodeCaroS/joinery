@@ -5,7 +5,7 @@ joinery is a design system whose documentation is data. Read it before you build
 ## When you build UI with joinery
 
 1. Read [DESIGN.md](DESIGN.md) (generated, per theme in `packages/core/design/`) and [skills/joinery/SKILL.md](skills/joinery/SKILL.md) for the component choice. Then `docs/graph.json`. It lists every foundation, component, pattern and choice with its rules, props, tokens and relations, plus all sources.
-2. Pick components by `whenToUse` / `whenNotToUse`; between similar ones, by the choice that compares them (kind `choice`, for example a list behind a button: Menu, Select, Combobox, CommandMenu or Popover). Then follow the edges: a pattern that `constrains` a component sets rules for where and how often it appears (for example: one primary button per screen).
+2. For a whole screen start from the closest page in `registry/pages/` (kind `page`); its code for each framework is in `docs/elements/<id>.md`. Pick components by `whenToUse` / `whenNotToUse`; between similar ones, by the choice that compares them (kind `choice`, for example a list behind a button: Menu, Select, Combobox, CommandMenu or Popover). Then follow the edges: a pattern that `constrains` a component sets rules for where and how often it appears (for example: one primary button per screen).
 3. Every page has `class="jn-root"` on `<body>` (font, background, focus ring) and its content in `<main class="jn-container">`.
 4. Use tokens (`var(--jn-…)`), never raw colors, sizes or durations.
 5. Don't restyle components with new CSS. If something is missing, propose a registry change.

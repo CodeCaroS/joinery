@@ -1,7 +1,7 @@
 ---
 version: "alpha"
 name: "joinery blue"
-description: "joinery 0.58.0, theme blue: Navy, powder blue and a red underline (coolors e63946 f1faee a8dadc 457b9d 1d3557) as accents on a white or neutral dark page."
+description: "joinery 0.60.0, theme blue: Navy, powder blue and a red underline (coolors e63946 f1faee a8dadc 457b9d 1d3557) as accents on a white or neutral dark page."
 colors:
   primary: "#1d3557"
   tertiary: "#a8dadc"
@@ -371,6 +371,7 @@ How components are combined and when a technique fits; these are guidance, not c
 - **Landing page**: The sections a product page needs, built from joinery's components: a hero with one primary action, what it does, prices, questions, a closing call to action and the footer.
 - **Long lists**: Showing more items than fit: numbered pages, a load-more button or infinite scroll. Each fits a different job.
 - **Mega menu**: A large, two-dimensional dropdown that shows many grouped options at once, for sites with many sections. joinery documents the rules; it has no component yet.
+- **Form in steps**: A long form split into steps with one subject each, a way back, a draft that is kept, and a page to check every answer before sending.
 - **Navigation rail**: Top-level navigation as a narrow column at the edge with three to seven destinations: the large-screen counterpart of the bottom bar on phones.
 - **One primary action**: Each screen has at most one primary button: the thing most people came to do. Everything else is secondary or quiet.
 - **Optimistic updates**: Show the expected result at once, before the server answers, and take it back if the request fails.
@@ -393,6 +394,18 @@ Find the job first, then the option whose sentence fits.
 - **Several answers at once** (People pick any number of options, including none.) CheckboxGroup: Options in a form that is sent later, under one legend. A single yes or no is one Checkbox. FilterChips: Options that narrow a list on the same page at once, each with its count. ToggleGroup: Two to five on/off options that belong to a tool, such as bold and italic.
 - **While people wait** (Something takes time. What decides is how long, and how much of the page waits.) ProgressLine: A reload, or a job with known progress. The old content stays in place. Skeleton: The first load of a whole page or list with a known structure, about one to ten seconds. ActivityIndicator: One item of many is working: a row in a queue, a file in a list. FileUpload: Files on their way to the server: each has its own bar. Don't wait: The action almost always succeeds: show the result at once and correct it if it fails.
 - **Yes or no** (One thing is on or off. What decides is when it takes effect.) ToggleSwitch: It takes effect at once, without Save: notifications, autoplay. Checkbox: It is sent with a form, or it is consent. Unchecked is a clear answer. RadioGroup: It is a question that needs an answer, and leaving it empty must not count as no.
+
+### Whole pages
+
+Start from one of these instead of an empty file. The code in React, Vue, Svelte and Jinja is on its page in the docs and in `docs/elements/<id>.md`.
+
+- **List with filters** (`list-page`): A collection people search and narrow down: one search, a few filters, the number of results, cards and a way to more.
+- **Detail page** (`detail-page`): One thing in full: what it is, its state, its facts, the one thing people come to do, and what belongs to it.
+- **Form in steps** (`form-page`): One step of a longer form: where you are, one subject, and a button that says what comes next. The page to check the answers follows it.
+- **Check the answers** (`check-answers-page`): The last step of a longer form: every answer in one place, each with a way to change it, and a button that says what happens.
+- **Dashboard** (`dashboard-page`): What needs attention today, a few figures and how the weeks compare. For an app people open to see where things stand.
+- **Settings** (`settings-page`): Choices people make once and come back to rarely, in named sections. What applies at once is a switch; what is sent is a form.
+- **Sign in** (`sign-in-page`): Two fields and one button. Nothing else competes, and a password manager can fill it in.
 
 ## Do's and Don'ts
 

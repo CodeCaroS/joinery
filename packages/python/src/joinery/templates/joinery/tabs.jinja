@@ -13,7 +13,7 @@
 {%- endfor -%}
 </div>
 {%- for tab in tabs -%}
-<div{{ jn_attrs({"class": "jn-tabs__panel", "role": "tabpanel", "id": id ~ "-panel-" ~ tab.value, "aria-labelledby": id ~ "-tab-" ~ tab.value, "tabindex": "0", "hidden": tab.value != selected}) }}>
+<div{{ jn_attrs({"class": "jn-tabs__panel", "data-label": tab.label, "role": "tabpanel", "id": id ~ "-panel-" ~ tab.value, "aria-labelledby": id ~ "-tab-" ~ tab.value, "tabindex": "0", "hidden": tab.value != selected}) }}>
 {%- if panel %}{{ panel(tab) }}{% else %}{{ tab.content }}{% endif -%}
 </div>
 {%- endfor -%}
