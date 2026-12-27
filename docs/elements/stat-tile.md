@@ -50,7 +50,7 @@ Source files: [react](../../packages/react/src/StatTile.jsx), [vue](../../packag
 | flag | `boolean` | `false` | Marks the one tile that needs attention: a line for the eye and flagLabel for screen readers. |
 | flagLabel | `string` | `"Needs attention"` | What a flagged tile says to screen readers, after the comparison (WCAG 1.3.1: the flag is not only a line). |
 
-React also takes elements for label, compare.
+React also takes elements for label, the texts in value, compare.
 
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-stat`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 

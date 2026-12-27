@@ -197,6 +197,7 @@ Component variables (set by the component, not tokens):
 
 - `--jn-bar-room`: Set on the page while a BottomBar is in it: the bar's height. The page scrolls focus above it, and toasts add it to their distance from the bottom, so neither covers the bar.
 - `--jn-action-room`: Read, not set: an ActionBar on the page sets it to its height, and the distance from the bottom grows by that much (0 without one).
+- `--jn-bar-safe`: Set on the page beside --jn-bar-room: the home indicator's height, which the bar keeps free itself.
 
 ## Sources
 

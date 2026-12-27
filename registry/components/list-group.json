@@ -37,7 +37,7 @@
   "props": [
     {
       "name": "title",
-      "type": "string",
+      "type": "text",
       "required": true,
       "description": "Name of the group."
     },

@@ -48,7 +48,7 @@
       "name": "id",
       "type": "string",
       "required": true,
-      "description": "Required. The radios' name and the first radio's id; the others get id-value. Ties hint and error to the group. Option values become part of ids: keep them id-safe."
+      "description": "Required. The radios' name and the first radio's id; the others get id-value. Ties hint and error to the group. Option values become part of ids: keep them id-safe. No option may have the value \"hint\" or \"error\": those ids belong to the hint and the error."
     },
     {
       "name": "label",

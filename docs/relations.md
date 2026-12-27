@@ -1039,7 +1039,7 @@ Which component uses which foundation, and through how many tokens.
 | Component | Accessibility | Anti-patterns | Color | Copy | Density | Elevation and surfaces | Focus | Icons | Keyboard and access | Layout and viewport | What tests cannot see | Motion | Radius | Security | Sizing | Space | States | Typography |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | [Accordion](elements/accordion.md) |  |  | 1 |  |  |  | 2 |  |  |  |  | 2 |  |  | 3 | 3 |  | 1 |
-| [ActionBar](elements/action-bar.md) |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  | 1 | 3 |  |  |
+| [ActionBar](elements/action-bar.md) |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  | 1 | 3 |  |  |
 | [ActiveFilters](elements/active-filters.md) |  |  | 5 |  |  |  |  |  |  |  |  | 4 | 2 |  | 6 | 3 |  | 4 |
 | [ActivityIndicator](elements/activity-indicator.md) |  |  | 4 |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  | 1 |
 | [AppBar](elements/app-bar.md) |  |  | 5 |  |  |  |  |  |  |  |  |  | 1 |  | 1 | 4 |  | 4 |
@@ -1108,7 +1108,7 @@ Which component uses which foundation, and through how many tokens.
 | [StatusMessage](elements/status-message.md) |  |  | 2 |  |  |  |  |  |  |  |  |  | 1 |  |  | 2 |  | 3 |
 | [StatusTag](elements/status-tag.md) |  |  | 6 |  |  |  |  |  |  |  |  | 1 | 2 |  | 1 | 2 |  | 3 |
 | [Stepper](elements/stepper.md) |  |  | 3 |  |  |  |  |  |  |  |  |  | 1 |  | 3 | 3 |  | 2 |
-| [Table](elements/table.md) |  |  | 5 |  |  |  | 2 |  |  |  |  |  |  |  | 2 | 4 |  | 4 |
+| [Table](elements/table.md) |  |  | 5 |  |  |  | 2 |  |  |  |  |  |  |  | 2 | 5 |  | 4 |
 | [Tabs](elements/tabs.md) |  |  | 5 |  |  |  |  |  |  |  |  |  | 1 |  | 2 | 3 |  |  |
 | [TextField](elements/text-field.md) |  |  | 5 |  |  |  |  |  |  |  |  | 2 | 2 |  | 2 | 3 |  | 4 |
 | [ThemeSwitch](elements/theme-switch.md) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |

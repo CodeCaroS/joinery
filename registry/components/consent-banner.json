@@ -47,19 +47,19 @@
     },
     {
       "name": "title",
-      "type": "string",
+      "type": "text",
       "required": true,
       "description": "The question."
     },
     {
       "name": "text",
-      "type": "string",
+      "type": "text",
       "required": true,
       "description": "What is stored, by whom, for what."
     },
     {
       "name": "purposes",
-      "type": "{ id, label, hint? }[]",
+      "type": "{ id, label: text, hint?: text }[]",
       "description": "One per purpose; without purposes there is no Choose."
     },
     {

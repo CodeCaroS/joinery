@@ -155,5 +155,11 @@
       "text": "Show only finished videos.",
       "html": "<div class=\"jn-popover\"><button type=\"button\" class=\"jn-button jn-button--secondary jn-popover__trigger\" popovertarget=\"filters\"><span class=\"jn-button__label\">Filters</span></button><div id=\"filters\" class=\"jn-popover__panel\" popover=\"auto\">Show only finished videos.</div></div>"
     }
+  ],
+  "cssVars": [
+    {
+      "name": "surface",
+      "description": "Set to the raised surface, for opaque parts inside, such as the sticky cells of a Table."
+    }
   ]
 }

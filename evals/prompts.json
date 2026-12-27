@@ -13,6 +13,8 @@
     { "id": "landing", "prompt": "cool landing page for my note taking app", "expect": [["button"]], "avoid": ["carousel"] },
     { "id": "mobile", "prompt": "home screen of a recipe app for the phone, with navigation", "expect": [["bottom-bar"], ["card", "list-row"]], "avoid": [] },
     { "id": "support", "prompt": "support chat window", "expect": [["chat-log"], ["chat-composer"]], "avoid": [] },
-    { "id": "templates", "prompt": "shop page for my spreadsheet templates, a few groups of them, people should see up close what they get", "expect": [["card"], ["image-viewer", "dialog"]], "avoid": ["table"] }
+    { "id": "templates", "prompt": "shop page for my spreadsheet templates, a few groups of them, people should see up close what they get", "expect": [["card"], ["image-viewer", "dialog"]], "avoid": ["table"] },
+    { "id": "reminders", "prompt": "a form to set up a habit: name, on which days, and what kinds of reminders I get. it is quite long", "expect": [["checkbox-group"], ["text-field"], ["action-bar", "button"]], "avoid": [] },
+    { "id": "order-review", "prompt": "the last page before someone places an order, showing what they entered so they can fix it", "expect": [["description-list"], ["button"]], "avoid": ["table"] }
   ]
 }

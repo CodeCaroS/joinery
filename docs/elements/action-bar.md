@@ -2,7 +2,7 @@
 
 # ActionBar
 
-Component · [stable](../README.md#status) · id `action-bar`
+Component · [preview](../README.md#status) · id `action-bar`
 
 The buttons of a long form or page, kept at the bottom of the window while the content above scrolls.
 
@@ -72,7 +72,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 ## Accessibility
 
 - The buttons keep their place in the reading and Tab order: after the fields.
-- A focused field scrolls to above the bar, never under it (scroll-padding).
+- A focused field scrolls to above the bar, never under it, also when the buttons wrap to two rows (scroll-padding).
 - On phones the buttons share the width, so each is a large target.
 
 What a screen reader announces for each example: [screen-reader/action-bar.md](../screen-reader/action-bar.md).
@@ -117,7 +117,7 @@ Feature: ActionBar
 - pairs with [Dialog](dialog.md): In a long Dialog it stays at the dialog's lower edge.
 - is an alternative to [BottomBar](bottom-bar.md): Actions of this page versus the places of the app.
 - uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-paper`, `--jn-color-line`, `--jn-color-raised`
+- uses foundation [Color](color.md) via `--jn-color-paper`, `--jn-color-line`
 - uses foundation [Sizing](sizing.md) via `--jn-size-target`
 - uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-3`, `--jn-space-4`
 
@@ -137,14 +137,17 @@ Feature: ActionBar
 | `--jn-space-3` | `16px` |
 | `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #0b1222, lunnoki #ffffff / #000814, pencil #ffffff / #141518 |
 | `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2c3650, lunnoki #dbe1e8 / #1c3557, pencil #e1e2e5 / #33363c |
-| `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2b2d30, contrast #ffffff / #1f1f1f, csv #ffffff / #1b2439, lunnoki #ffffff / #00234a, pencil #ffffff / #2d2f34 |
 | `--jn-space-4` | `24px` |
 | `--jn-size-target` | `44px` |
 
 Component variables (set by the component, not tokens):
 
-- `--jn-action-room`: Set on the page while an ActionBar is in it: the height of one row of buttons with its padding. The page scrolls focus above it, and toasts add it to their distance from the bottom.
+- `--jn-action-room`: Set on the page, or on the Dialog the bar is in: its measured height, and one row of buttons until the script runs. Focus scrolls to above it, and toasts add it to their distance from the bottom.
 - `--jn-bar-room`: Read, not set: a BottomBar on the page sets it to its height, and the ActionBar sits above it (0 without a bar).
+- `--jn-bar-safe`: Read, not set: how much of the home indicator a BottomBar below keeps free already.
+- `--jn-surface`: Read, not set: the surface it is on. A Dialog sets it; without one it is paper.
+- `--jn-dialog-pad`: Read, not set: the side padding of the Dialog it is in, which it bridges to reach the edges.
+- `--jn-dialog-pad-end`: Read, not set: the same for the bottom.
 
 ## Sources
 

@@ -47,13 +47,13 @@
     },
     {
       "name": "errors",
-      "type": "{ field, text }[]",
+      "type": "{ field, text: text }[]",
       "default": "[]",
       "description": "field is the id of the input to focus (required): for a date of three fields the first wrong one, for radios and checkboxes the first option. text is the field's own message, word for word. Empty renders nothing. The errors of the last submit, never live ones: the summary takes the focus when it appears."
     },
     {
       "name": "title",
-      "type": "string",
+      "type": "text",
       "default": "\"There is a problem\"",
       "description": "The heading."
     },

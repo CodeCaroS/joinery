@@ -1,22 +1,30 @@
 /* Action bar: sticks to the bottom of the window while the form or page above it scrolls, and ends where its
-   container ends. It is opaque, sits above a BottomBar (--jn-bar-room) and keeps the home indicator free. */
+   container ends. It is opaque, sits above a BottomBar (--jn-bar-room) and keeps the home indicator free,
+   unless the BottomBar does that already (--jn-bar-safe). */
 .jn-actionbar {
-  position: sticky; inset-block-end: var(--jn-bar-room, 0px); z-index: 1;
+  position: sticky; inset-block-end: calc(var(--jn-bar-room, 0px) + var(--jn-bar-safe, 0px)); z-index: 1;
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--jn-space-2);
-  padding-block: var(--jn-space-3) max(var(--jn-space-3), env(safe-area-inset-bottom, 0px));
-  background: var(--jn-color-paper); border-block-start: 1px solid var(--jn-color-line);
+  padding-block: var(--jn-space-3) max(var(--jn-space-3), calc(env(safe-area-inset-bottom, 0px) - var(--jn-bar-safe, 0px)));
+  background: var(--jn-surface, var(--jn-color-paper)); border-block-start: 1px solid var(--jn-color-line);
 }
 /* On a phone the buttons share the width: large targets under either thumb. */
 @media (width < 600px) { .jn-actionbar > .jn-button { flex: 1 1 auto; } }
-/* In a dialog it takes the dialog's surface and reaches its edges. */
+/* In a dialog it reaches the edges: a sticky element stops at the dialog's padding, so the padding is taken
+   back outside the bar and given again inside it. */
 .jn-dialog .jn-actionbar {
-  inset-block-end: 0; background: var(--jn-color-raised);
-  margin-inline: calc(-1 * var(--jn-space-4)); padding-inline: var(--jn-space-4);
+  inset-block-end: calc(-1 * var(--jn-dialog-pad-end)); margin-block-end: calc(-1 * var(--jn-dialog-pad-end));
+  margin-inline: calc(-1 * var(--jn-dialog-pad)); padding-inline: var(--jn-dialog-pad);
+  padding-block-end: max(var(--jn-space-3), var(--jn-dialog-pad-end) - var(--jn-space-4));
 }
-/* Focus Not Obscured (WCAG 2.4.11): a focused field scrolls to above the bar, not under it. The height is
-   that of one row of buttons; --jn-action-room tells the BottomBar's own rule and toasts about it. */
+/* Focus Not Obscured (WCAG 2.4.11): a focused field scrolls to above the bar, not under it. Here --jn-action-room
+   is one row of buttons; behaviors/action-bar.js then sets the measured height. The BottomBar's own rule and
+   toasts add it too. */
 :root:has(.jn-actionbar:not([hidden], .jn-dialog *)) {
   --jn-action-room: calc(1px + var(--jn-size-target) + 2 * var(--jn-space-3));
   scroll-padding-block-end: calc(var(--jn-bar-room, 0px) + var(--jn-action-room) + env(safe-area-inset-bottom, 0px));
 }
-.jn-dialog:has(.jn-actionbar) { scroll-padding-block-end: calc(1px + var(--jn-size-target) + 2 * var(--jn-space-3)); }
+/* The class three times: it has to win over the sheet's and the drawer's own scroll padding. */
+.jn-dialog.jn-dialog.jn-dialog:has(.jn-actionbar) {
+  --jn-action-room: calc(1px + var(--jn-size-target) + 2 * var(--jn-space-3));
+  scroll-padding-block-end: calc(var(--jn-action-room) + env(safe-area-inset-bottom, 0px));
+}

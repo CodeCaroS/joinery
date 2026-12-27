@@ -52,7 +52,7 @@
     },
     {
       "name": "tabs",
-      "type": "{ value, label, content?, iconStart?: icon, iconEnd?: icon }[]",
+      "type": "{ value, label: text, content?, iconStart?: icon, iconEnd?: icon }[]",
       "required": true,
       "description": "The tabs. content is the panel's text; panel renders richer content. Values become part of ids: keep them id-safe (letters, digits, dashes). iconStart and iconEnd are icons before and after the label: a name, or your own element."
     },

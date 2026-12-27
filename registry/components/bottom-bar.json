@@ -189,6 +189,10 @@
     {
       "name": "action-room",
       "description": "Read, not set: an ActionBar on the page sets it to its height, and the distance from the bottom grows by that much (0 without one)."
+    },
+    {
+      "name": "bar-safe",
+      "description": "Set on the page beside --jn-bar-room: the home indicator's height, which the bar keeps free itself."
     }
   ]
 }

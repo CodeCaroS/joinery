@@ -2400,7 +2400,7 @@
       "props": [
         {
           "name": "items",
-          "type": "{ summary, content?, open?: boolean, iconStart?: icon, iconEnd?: icon }[]",
+          "type": "{ summary: text, content?, open?: boolean, iconStart?: icon, iconEnd?: icon }[]",
           "required": true,
           "description": "The panels in order; content is the panel's text, open starts it open. iconStart and iconEnd are icons before and after the label: a name, or your own element."
         },
@@ -2570,7 +2570,7 @@
       "kind": "component",
       "group": "Actions",
       "name": "ActionBar",
-      "status": "stable",
+      "status": "preview",
       "state": "none",
       "summary": "The buttons of a long form or page, kept at the bottom of the window while the content above scrolls.",
       "whenToUse": "A form or editor longer than the window, where people save from any place in it. The end of a long Dialog.",
@@ -2616,7 +2616,7 @@
       },
       "a11y": [
         "The buttons keep their place in the reading and Tab order: after the fields.",
-        "A focused field scrolls to above the bar, never under it (scroll-padding).",
+        "A focused field scrolls to above the bar, never under it, also when the buttons wrap to two rows (scroll-padding).",
         "On phones the buttons share the width, so each is a large target."
       ],
       "rules": [
@@ -2671,11 +2671,27 @@
       "cssVars": [
         {
           "name": "action-room",
-          "description": "Set on the page while an ActionBar is in it: the height of one row of buttons with its padding. The page scrolls focus above it, and toasts add it to their distance from the bottom."
+          "description": "Set on the page, or on the Dialog the bar is in: its measured height, and one row of buttons until the script runs. Focus scrolls to above it, and toasts add it to their distance from the bottom."
         },
         {
           "name": "bar-room",
           "description": "Read, not set: a BottomBar on the page sets it to its height, and the ActionBar sits above it (0 without a bar)."
+        },
+        {
+          "name": "bar-safe",
+          "description": "Read, not set: how much of the home indicator a BottomBar below keeps free already."
+        },
+        {
+          "name": "surface",
+          "description": "Read, not set: the surface it is on. A Dialog sets it; without one it is paper."
+        },
+        {
+          "name": "dialog-pad",
+          "description": "Read, not set: the side padding of the Dialog it is in, which it bridges to reach the edges."
+        },
+        {
+          "name": "dialog-pad-end",
+          "description": "Read, not set: the same for the bottom."
         }
       ],
       "file": "registry/components/action-bar.json",
@@ -2684,7 +2700,6 @@
         "space-3",
         "color-paper",
         "color-line",
-        "color-raised",
         "space-4",
         "size-target"
       ]
@@ -4388,6 +4403,10 @@
         {
           "name": "action-room",
           "description": "Read, not set: an ActionBar on the page sets it to its height, and the distance from the bottom grows by that much (0 without one)."
+        },
+        {
+          "name": "bar-safe",
+          "description": "Set on the page beside --jn-bar-room: the home indicator's height, which the bar keeps free itself."
         }
       ],
       "file": "registry/components/bottom-bar.json",
@@ -4586,6 +4605,12 @@
           "html": "<dialog id=\"share\" class=\"jn-dialog jn-sheet\" aria-labelledby=\"share-title\"><div class=\"jn-sheet__bar\"><span class=\"jn-sheet__grabber\" aria-hidden=\"true\"></span><h2 class=\"jn-dialog__title\" id=\"share-title\">Share video</h2><button type=\"button\" class=\"jn-sheet__close\" aria-label=\"Close\"><span class=\"jn-glyph jn-glyph--close\" aria-hidden=\"true\"></span></button></div><div class=\"jn-dialog__body\">Copy the link or send it to the queue.</div></dialog>"
         }
       ],
+      "cssVars": [
+        {
+          "name": "dialog-pad-end",
+          "description": "Set to its padding at the bottom, the home indicator included, which an ActionBar in it bridges."
+        }
+      ],
       "file": "registry/components/bottom-sheet.json",
       "tokens": [
         "icon-stroke",
@@ -4594,10 +4619,10 @@
         "space-2",
         "space-1",
         "space-3",
+        "color-raised",
         "space-4",
         "color-edge",
         "radius-l",
-        "color-raised",
         "color-ink",
         "shadow-raised",
         "motion-fast",
@@ -4668,7 +4693,7 @@
         },
         {
           "name": "items",
-          "type": "{ href?, label, iconStart?: icon, iconEnd?: icon }[]",
+          "type": "{ href?, label: text, iconStart?: icon, iconEnd?: icon }[]",
           "required": true,
           "description": "From home to the current page; the last item is the current page and needs no href. iconStart and iconEnd are icons before and after the label: a name, or your own element."
         }
@@ -6005,7 +6030,7 @@
       "kind": "component",
       "group": "Forms",
       "name": "CheckboxGroup",
-      "status": "stable",
+      "status": "preview",
       "state": "both",
       "summary": "A fieldset with a legend and one native checkbox per option: several answers to one question, sent with a form.",
       "whenToUse": "Any number of answers out of a list that stays visible: days of the week, allergies, recipes for a shopping list. A long list scrolls in its own box.",
@@ -6048,7 +6073,7 @@
           "name": "id",
           "type": "string",
           "required": true,
-          "description": "Required. The boxes' name and the first box's id, so an ErrorSummary link lands on it; the others get id-value. Option values become part of ids: keep them id-safe."
+          "description": "Required. The boxes' name and the first box's id, so an ErrorSummary link lands on it; the others get id-value. Option values become part of ids: keep them id-safe. The hint and the error take id-hint and id-error, so no option may have the value \"hint\" or \"error\"."
         },
         {
           "name": "label",
@@ -6089,7 +6114,7 @@
         {
           "name": "change",
           "type": "string[]",
-          "description": "With all ticked values, in the order of the options. React: onChange, Vue: update:modelValue, Svelte: onchange."
+          "description": "With all ticked values, in the order of the options. React: onChange, Vue: update:modelValue, Svelte: onchange. A value that is ticked but not among the options now, say while a search narrows them, stays in the list, at its end."
         }
       ],
       "states": [
@@ -7328,10 +7353,10 @@
         "space-2",
         "space-1",
         "space-3",
+        "color-raised",
         "space-4",
         "color-edge",
         "radius-l",
-        "color-raised",
         "color-ink",
         "shadow-raised",
         "motion-fast",
@@ -7559,10 +7584,10 @@
       "file": "registry/components/confirm-dialog.json",
       "tokens": [
         "space-3",
+        "color-raised",
         "space-4",
         "color-edge",
         "radius-l",
-        "color-raised",
         "color-ink",
         "shadow-raised",
         "motion-fast",
@@ -7628,19 +7653,19 @@
         },
         {
           "name": "title",
-          "type": "string",
+          "type": "text",
           "required": true,
           "description": "The question."
         },
         {
           "name": "text",
-          "type": "string",
+          "type": "text",
           "required": true,
           "description": "What is stored, by whom, for what."
         },
         {
           "name": "purposes",
-          "type": "{ id, label, hint? }[]",
+          "type": "{ id, label: text, hint?: text }[]",
           "description": "One per purpose; without purposes there is no Choose."
         },
         {
@@ -7951,7 +7976,7 @@
       "kind": "component",
       "group": "Content and data",
       "name": "DescriptionList",
-      "status": "stable",
+      "status": "preview",
       "state": "none",
       "summary": "Facts as name and value in a real <dl>: in rows with an optional link at the end, or a few short ones side by side.",
       "whenToUse": "What is known about one thing: an order, a file, a profile. The answers of a form before it is sent, each with a link to change it. A few key facts under a title.",
@@ -8136,8 +8161,8 @@
       ],
       "file": "registry/components/description-list.json",
       "tokens": [
-        "space-1",
         "space-3",
+        "space-1",
         "space-2",
         "color-line",
         "weight-bold",
@@ -8303,6 +8328,20 @@
           "html": "<dialog id=\"confirm\" class=\"jn-dialog\" aria-labelledby=\"confirm-title\"><div class=\"jn-dialog__bar\"><h2 class=\"jn-dialog__title\" id=\"confirm-title\">Remove 3 items?</h2><button type=\"button\" class=\"jn-dialog__close\" aria-label=\"Close\"><span class=\"jn-glyph jn-glyph--close\" aria-hidden=\"true\"></span></button></div><div class=\"jn-dialog__body\">They are removed from the queue.</div></dialog>"
         }
       ],
+      "cssVars": [
+        {
+          "name": "surface",
+          "description": "Set to the raised surface, for opaque parts inside: an ActionBar, the sticky cells of a Table."
+        },
+        {
+          "name": "dialog-pad",
+          "description": "Set to the padding at its sides, which an ActionBar bridges to reach the edges."
+        },
+        {
+          "name": "dialog-pad-end",
+          "description": "Set to the padding at the bottom, for the same reason."
+        }
+      ],
       "file": "registry/components/dialog.json",
       "tokens": [
         "icon-stroke",
@@ -8311,10 +8350,10 @@
         "space-2",
         "space-1",
         "space-3",
+        "color-raised",
         "space-4",
         "color-edge",
         "radius-l",
-        "color-raised",
         "color-ink",
         "shadow-raised",
         "motion-fast",
@@ -8688,6 +8727,16 @@
           "html": "<dialog id=\"menu\" class=\"jn-dialog jn-drawer\" aria-labelledby=\"menu-title\" closedby=\"any\"><div class=\"jn-drawer__bar\"><h2 class=\"jn-dialog__title\" id=\"menu-title\">Menu</h2><button type=\"button\" class=\"jn-drawer__close\" aria-label=\"Close\"><span class=\"jn-glyph jn-glyph--close\" aria-hidden=\"true\"></span></button></div><nav class=\"jn-drawer__nav\" aria-labelledby=\"menu-title\"><ul class=\"jn-drawer__list\"><li><a class=\"jn-drawer__item\" href=\"/queue\">Queue</a></li><li><a class=\"jn-drawer__item\" href=\"/library\" aria-current=\"page\">Library</a></li><li><a class=\"jn-drawer__item\" href=\"/found\">Found</a></li><li><a class=\"jn-drawer__item\" href=\"/settings\">Settings</a></li></ul></nav></dialog>"
         }
       ],
+      "cssVars": [
+        {
+          "name": "dialog-pad",
+          "description": "Set to the padding at its sides, which an ActionBar in it bridges."
+        },
+        {
+          "name": "dialog-pad-end",
+          "description": "Set to the padding at the bottom, the home indicator included."
+        }
+      ],
       "file": "registry/components/drawer.json",
       "tokens": [
         "icon-stroke",
@@ -8696,10 +8745,10 @@
         "space-2",
         "space-1",
         "space-3",
+        "color-raised",
         "space-4",
         "color-edge",
         "radius-l",
-        "color-raised",
         "color-ink",
         "shadow-raised",
         "motion-fast",
@@ -8894,13 +8943,13 @@
         },
         {
           "name": "errors",
-          "type": "{ field, text }[]",
+          "type": "{ field, text: text }[]",
           "default": "[]",
           "description": "field is the id of the input to focus (required): for a date of three fields the first wrong one, for radios and checkboxes the first option. text is the field's own message, word for word. Empty renders nothing. The errors of the last submit, never live ones: the summary takes the focus when it appears."
         },
         {
           "name": "title",
-          "type": "string",
+          "type": "text",
           "default": "\"There is a problem\"",
           "description": "The heading."
         },
@@ -10863,7 +10912,7 @@
       "props": [
         {
           "name": "items",
-          "type": "{ src, alt, caption? }[]",
+          "type": "{ src, alt, caption?: text }[]",
           "required": true,
           "description": "The pictures; alt says what each shows. Nothing is rendered when empty."
         },
@@ -11592,7 +11641,7 @@
       "props": [
         {
           "name": "title",
-          "type": "string",
+          "type": "text",
           "required": true,
           "description": "Name of the group."
         },
@@ -13694,6 +13743,12 @@
           "html": "<div class=\"jn-popover\"><button type=\"button\" class=\"jn-button jn-button--secondary jn-popover__trigger\" popovertarget=\"filters\"><span class=\"jn-button__label\">Filters</span></button><div id=\"filters\" class=\"jn-popover__panel\" popover=\"auto\">Show only finished videos.</div></div>"
         }
       ],
+      "cssVars": [
+        {
+          "name": "surface",
+          "description": "Set to the raised surface, for opaque parts inside, such as the sticky cells of a Table."
+        }
+      ],
       "file": "registry/components/popover.json",
       "tokens": [
         "icon-stroke",
@@ -13871,7 +13926,7 @@
           "name": "id",
           "type": "string",
           "required": true,
-          "description": "Required. The radios' name and the first radio's id; the others get id-value. Ties hint and error to the group. Option values become part of ids: keep them id-safe."
+          "description": "Required. The radios' name and the first radio's id; the others get id-value. Ties hint and error to the group. Option values become part of ids: keep them id-safe. No option may have the value \"hint\" or \"error\": those ids belong to the hint and the error."
         },
         {
           "name": "label",
@@ -15805,7 +15860,7 @@
         },
         {
           "name": "value",
-          "type": "string | number",
+          "type": "text | number",
           "required": true,
           "description": "Formatted number."
         },
@@ -16862,6 +16917,12 @@
           "html": "<div class=\"jn-table jn-table--sticky-header jn-table--sticky-column\" role=\"region\" aria-labelledby=\"year-caption\" tabindex=\"0\"><table class=\"jn-table__table\" id=\"year\"><caption class=\"jn-table__caption\" id=\"year-caption\">Sales per region</caption><thead><tr><th scope=\"col\" class=\"jn-table__head\">Month</th><th scope=\"col\" class=\"jn-table__head jn-table__head--numeric\">North (€)</th><th scope=\"col\" class=\"jn-table__head jn-table__head--numeric\">East (€)</th><th scope=\"col\" class=\"jn-table__head jn-table__head--numeric\">South (€)</th><th scope=\"col\" class=\"jn-table__head jn-table__head--numeric\">West (€)</th><th scope=\"col\" class=\"jn-table__head jn-table__head--numeric\">Online (€)</th></tr></thead><tbody><tr><th scope=\"row\" class=\"jn-table__cell jn-table__cell--row\">January</th><td class=\"jn-table__cell jn-table__cell--numeric\">4100</td><td class=\"jn-table__cell jn-table__cell--numeric\">3650</td><td class=\"jn-table__cell jn-table__cell--numeric\">5020</td><td class=\"jn-table__cell jn-table__cell--numeric\">2900</td><td class=\"jn-table__cell jn-table__cell--numeric\">7400</td></tr><tr><th scope=\"row\" class=\"jn-table__cell jn-table__cell--row\">February</th><td class=\"jn-table__cell jn-table__cell--numeric\">4230</td><td class=\"jn-table__cell jn-table__cell--numeric\">3740</td><td class=\"jn-table__cell jn-table__cell--numeric\">4950</td><td class=\"jn-table__cell jn-table__cell--numeric\">3110</td><td class=\"jn-table__cell jn-table__cell--numeric\">7720</td></tr><tr><th scope=\"row\" class=\"jn-table__cell jn-table__cell--row\">March</th><td class=\"jn-table__cell jn-table__cell--numeric\">4360</td><td class=\"jn-table__cell jn-table__cell--numeric\">3830</td><td class=\"jn-table__cell jn-table__cell--numeric\">4880</td><td class=\"jn-table__cell jn-table__cell--numeric\">3320</td><td class=\"jn-table__cell jn-table__cell--numeric\">8040</td></tr><tr><th scope=\"row\" class=\"jn-table__cell jn-table__cell--row\">April</th><td class=\"jn-table__cell jn-table__cell--numeric\">4490</td><td class=\"jn-table__cell jn-table__cell--numeric\">3920</td><td class=\"jn-table__cell jn-table__cell--numeric\">4810</td><td class=\"jn-table__cell jn-table__cell--numeric\">3530</td><td class=\"jn-table__cell jn-table__cell--numeric\">8360</td></tr><tr><th scope=\"row\" class=\"jn-table__cell jn-table__cell--row\">May</th><td class=\"jn-table__cell jn-table__cell--numeric\">4620</td><td class=\"jn-table__cell jn-table__cell--numeric\">4010</td><td class=\"jn-table__cell jn-table__cell--numeric\">4740</td><td class=\"jn-table__cell jn-table__cell--numeric\">3740</td><td class=\"jn-table__cell jn-table__cell--numeric\">8680</td></tr><tr><th scope=\"row\" class=\"jn-table__cell jn-table__cell--row\">June</th><td class=\"jn-table__cell jn-table__cell--numeric\">4750</td><td class=\"jn-table__cell jn-table__cell--numeric\">4100</td><td class=\"jn-table__cell jn-table__cell--numeric\">4670</td><td class=\"jn-table__cell jn-table__cell--numeric\">3950</td><td class=\"jn-table__cell jn-table__cell--numeric\">9000</td></tr><tr><th scope=\"row\" class=\"jn-table__cell jn-table__cell--row\">July</th><td class=\"jn-table__cell jn-table__cell--numeric\">4880</td><td class=\"jn-table__cell jn-table__cell--numeric\">4190</td><td class=\"jn-table__cell jn-table__cell--numeric\">4600</td><td class=\"jn-table__cell jn-table__cell--numeric\">4160</td><td class=\"jn-table__cell jn-table__cell--numeric\">9320</td></tr><tr><th scope=\"row\" class=\"jn-table__cell jn-table__cell--row\">August</th><td class=\"jn-table__cell jn-table__cell--numeric\">5010</td><td class=\"jn-table__cell jn-table__cell--numeric\">4280</td><td class=\"jn-table__cell jn-table__cell--numeric\">4530</td><td class=\"jn-table__cell jn-table__cell--numeric\">4370</td><td class=\"jn-table__cell jn-table__cell--numeric\">9640</td></tr><tr><th scope=\"row\" class=\"jn-table__cell jn-table__cell--row\">September</th><td class=\"jn-table__cell jn-table__cell--numeric\">5140</td><td class=\"jn-table__cell jn-table__cell--numeric\">4370</td><td class=\"jn-table__cell jn-table__cell--numeric\">4460</td><td class=\"jn-table__cell jn-table__cell--numeric\">4580</td><td class=\"jn-table__cell jn-table__cell--numeric\">9960</td></tr><tr><th scope=\"row\" class=\"jn-table__cell jn-table__cell--row\">October</th><td class=\"jn-table__cell jn-table__cell--numeric\">5270</td><td class=\"jn-table__cell jn-table__cell--numeric\">4460</td><td class=\"jn-table__cell jn-table__cell--numeric\">4390</td><td class=\"jn-table__cell jn-table__cell--numeric\">4790</td><td class=\"jn-table__cell jn-table__cell--numeric\">10280</td></tr><tr><th scope=\"row\" class=\"jn-table__cell jn-table__cell--row\">November</th><td class=\"jn-table__cell jn-table__cell--numeric\">5400</td><td class=\"jn-table__cell jn-table__cell--numeric\">4550</td><td class=\"jn-table__cell jn-table__cell--numeric\">4320</td><td class=\"jn-table__cell jn-table__cell--numeric\">5000</td><td class=\"jn-table__cell jn-table__cell--numeric\">10600</td></tr><tr><th scope=\"row\" class=\"jn-table__cell jn-table__cell--row\">December</th><td class=\"jn-table__cell jn-table__cell--numeric\">5530</td><td class=\"jn-table__cell jn-table__cell--numeric\">4640</td><td class=\"jn-table__cell jn-table__cell--numeric\">4250</td><td class=\"jn-table__cell jn-table__cell--numeric\">5210</td><td class=\"jn-table__cell jn-table__cell--numeric\">10920</td></tr></tbody></table></div>"
         }
       ],
+      "cssVars": [
+        {
+          "name": "surface",
+          "description": "Read, not set: the surface the table is on, for its sticky cells. A Dialog and a Popover set it; without them it is paper."
+        }
+      ],
       "file": "registry/components/table.json",
       "tokens": [
         "icon-stroke",
@@ -16881,6 +16942,7 @@
         "color-soft",
         "size-target-min",
         "size-target",
+        "space-5",
         "color-paper",
         "space-6",
         "text-m"
@@ -16940,7 +17002,7 @@
         },
         {
           "name": "tabs",
-          "type": "{ value, label, content?, iconStart?: icon, iconEnd?: icon }[]",
+          "type": "{ value, label: text, content?, iconStart?: icon, iconEnd?: icon }[]",
           "required": true,
           "description": "The tabs. content is the panel's text; panel renders richer content. Values become part of ids: keep them id-safe (letters, digits, dashes). iconStart and iconEnd are icons before and after the label: a name, or your own element."
         },
@@ -21547,14 +21609,14 @@
       "from": "action-bar",
       "to": "color",
       "type": "uses-foundation",
-      "note": "color-paper, color-line, color-raised",
+      "note": "color-paper, color-line",
       "declared": false
     },
     {
       "from": "color",
       "to": "action-bar",
       "type": "used-by",
-      "note": "color-paper, color-line, color-raised",
+      "note": "color-paper, color-line",
       "declared": false
     },
     {
@@ -22681,14 +22743,14 @@
       "from": "bottom-sheet",
       "to": "color",
       "type": "uses-foundation",
-      "note": "color-edge, color-raised, color-ink, color-paper, color-soft, color-line",
+      "note": "color-raised, color-edge, color-ink, color-paper, color-soft, color-line",
       "declared": false
     },
     {
       "from": "color",
       "to": "bottom-sheet",
       "type": "used-by",
-      "note": "color-edge, color-raised, color-ink, color-paper, color-soft, color-line",
+      "note": "color-raised, color-edge, color-ink, color-paper, color-soft, color-line",
       "declared": false
     },
     {
@@ -23955,14 +24017,14 @@
       "from": "command-menu",
       "to": "color",
       "type": "uses-foundation",
-      "note": "color-edge, color-raised, color-ink, color-paper, color-soft, color-quiet, color-line, color-accent",
+      "note": "color-raised, color-edge, color-ink, color-paper, color-soft, color-quiet, color-line, color-accent",
       "declared": false
     },
     {
       "from": "color",
       "to": "command-menu",
       "type": "used-by",
-      "note": "color-edge, color-raised, color-ink, color-paper, color-soft, color-quiet, color-line, color-accent",
+      "note": "color-raised, color-edge, color-ink, color-paper, color-soft, color-quiet, color-line, color-accent",
       "declared": false
     },
     {
@@ -24123,14 +24185,14 @@
       "from": "confirm-dialog",
       "to": "color",
       "type": "uses-foundation",
-      "note": "color-edge, color-raised, color-ink, color-paper, color-soft",
+      "note": "color-raised, color-edge, color-ink, color-paper, color-soft",
       "declared": false
     },
     {
       "from": "color",
       "to": "confirm-dialog",
       "type": "used-by",
-      "note": "color-edge, color-raised, color-ink, color-paper, color-soft",
+      "note": "color-raised, color-edge, color-ink, color-paper, color-soft",
       "declared": false
     },
     {
@@ -24529,14 +24591,14 @@
       "from": "description-list",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-1, space-3, space-2, space-5",
+      "note": "space-3, space-1, space-2, space-5",
       "declared": false
     },
     {
       "from": "space",
       "to": "description-list",
       "type": "used-by",
-      "note": "space-1, space-3, space-2, space-5",
+      "note": "space-3, space-1, space-2, space-5",
       "declared": false
     },
     {
@@ -24585,14 +24647,14 @@
       "from": "dialog",
       "to": "color",
       "type": "uses-foundation",
-      "note": "color-edge, color-raised, color-ink, color-paper, color-soft",
+      "note": "color-raised, color-edge, color-ink, color-paper, color-soft",
       "declared": false
     },
     {
       "from": "color",
       "to": "dialog",
       "type": "used-by",
-      "note": "color-edge, color-raised, color-ink, color-paper, color-soft",
+      "note": "color-raised, color-edge, color-ink, color-paper, color-soft",
       "declared": false
     },
     {
@@ -24823,14 +24885,14 @@
       "from": "drawer",
       "to": "color",
       "type": "uses-foundation",
-      "note": "color-edge, color-raised, color-ink, color-paper, color-soft, color-quiet, color-accent, color-line",
+      "note": "color-raised, color-edge, color-ink, color-paper, color-soft, color-quiet, color-accent, color-line",
       "declared": false
     },
     {
       "from": "color",
       "to": "drawer",
       "type": "used-by",
-      "note": "color-edge, color-raised, color-ink, color-paper, color-soft, color-quiet, color-accent, color-line",
+      "note": "color-raised, color-edge, color-ink, color-paper, color-soft, color-quiet, color-accent, color-line",
       "declared": false
     },
     {
@@ -29093,14 +29155,14 @@
       "from": "table",
       "to": "space",
       "type": "uses-foundation",
-      "note": "space-2, space-1, space-3, space-6",
+      "note": "space-2, space-1, space-3, space-5, space-6",
       "declared": false
     },
     {
       "from": "space",
       "to": "table",
       "type": "used-by",
-      "note": "space-2, space-1, space-3, space-6",
+      "note": "space-2, space-1, space-3, space-5, space-6",
       "declared": false
     },
     {

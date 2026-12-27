@@ -224,6 +224,10 @@ Feature: Popover
 | `--jn-color-edge` | plain #0000001f / #ffffff1f, blue #1d35571f / #f1faee1f, contrast #0000001f / #ffffff1f, csv #14213d1f / #e5e5e51f, lunnoki #001d3d1f / #f0ebd81f, pencil #24262b1f / #ecedf01f |
 | `--jn-color-raised` | plain #ffffff / #2e2e2e, blue #ffffff / #2b2d30, contrast #ffffff / #1f1f1f, csv #ffffff / #1b2439, lunnoki #ffffff / #00234a, pencil #ffffff / #2d2f34 |
 
+Component variables (set by the component, not tokens):
+
+- `--jn-surface`: Set to the raised surface, for opaque parts inside, such as the sticky cells of a Table.
+
 ## Sources
 
 - <a id="source-mdn-popover-api"></a>**mdn-popover-api** (docs): [MDN: Using the Popover API](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using)

@@ -2,7 +2,7 @@
   // Checkbox group: a fieldset with a legend and one native checkbox per option, for several answers to one
   // question. id names the group and is the first box's id; the others get `${id}-${value}`.
   // options: [{ value, label, hint? }]. bind:value holds the list of ticked values, in the order of the
-  // options; onchange gets it. scroll puts a long list in a box of its own that scrolls. Other attributes
+  // options, then those not among them now; onchange gets it. scroll puts a long list in a box of its own that scrolls. Other attributes
   // go to the fieldset.
   import { checkedValues } from "@codecaros/joinery-core/behaviors/checked.js";
   let { id, label, options, hint, error, scroll = false, value = $bindable([]), onchange, class: className, ...rest } = $props();
@@ -21,7 +21,7 @@
         <input type="checkbox" class="jn-check__input" id={boxId(i)} name={id} value={o.value}
           aria-describedby={[o.hint && `${boxId(i)}-about`, error && `${id}-error`].filter(Boolean).join(" ") || undefined}
           aria-invalid={error ? "true" : undefined}
-          checked={value.includes(o.value)} onchange={() => { value = checkedValues(list); onchange?.(value); }} />
+          checked={(value ?? []).includes(o.value)} onchange={() => { value = checkedValues(list, value); onchange?.(value); }} />
         <label class="jn-check__label" for={boxId(i)}>{o.label}</label>
         {#if o.hint}<p class="jn-check__hint" id="{boxId(i)}-about">{o.hint}</p>{/if}
       </div>

@@ -39,7 +39,7 @@
   "props": [
     {
       "name": "items",
-      "type": "{ summary, content?, open?: boolean, iconStart?: icon, iconEnd?: icon }[]",
+      "type": "{ summary: text, content?, open?: boolean, iconStart?: icon, iconEnd?: icon }[]",
       "required": true,
       "description": "The panels in order; content is the panel's text, open starts it open. iconStart and iconEnd are icons before and after the label: a name, or your own element."
     },

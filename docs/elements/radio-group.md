@@ -59,7 +59,7 @@ Source files: [react](../../packages/react/src/RadioGroup.jsx), [vue](../../pack
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| id | `string` | required | Required. The radios' name and the first radio's id; the others get id-value. Ties hint and error to the group. Option values become part of ids: keep them id-safe. |
+| id | `string` | required | Required. The radios' name and the first radio's id; the others get id-value. Ties hint and error to the group. Option values become part of ids: keep them id-safe. No option may have the value "hint" or "error": those ids belong to the hint and the error. |
 | label | `string` | required | The legend: the question, e.g. "Delivery". |
 | options | `{ value, label: string }[]` | required | The choices, in a sensible order (not alphabetical by default). |
 | value | `string` |  | The checked option; none for a question that needs an active answer. React: value + onChange, Vue: v-model, Svelte: bind:value. |

@@ -2,7 +2,7 @@
 
 # CheckboxGroup
 
-Component · [stable](../README.md#status) · id `checkbox-group`
+Component · [preview](../README.md#status) · id `checkbox-group`
 
 A fieldset with a legend and one native checkbox per option: several answers to one question, sent with a form.
 
@@ -68,7 +68,7 @@ Source files: [react](../../packages/react/src/CheckboxGroup.jsx), [vue](../../p
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| id | `string` | required | Required. The boxes' name and the first box's id, so an ErrorSummary link lands on it; the others get id-value. Option values become part of ids: keep them id-safe. |
+| id | `string` | required | Required. The boxes' name and the first box's id, so an ErrorSummary link lands on it; the others get id-value. Option values become part of ids: keep them id-safe. The hint and the error take id-hint and id-error, so no option may have the value "hint" or "error". |
 | label | `string` | required | The legend: the question, e.g. "Which days?". |
 | options | `{ value, label: string, hint?: string }[]` | required | The choices. Alphabetical, unless another order helps people more, such as the days of the week. |
 | value | `string[]` | `[]` | The ticked options. React: value + onChange, Vue: v-model, Svelte: bind:value. |
@@ -82,7 +82,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 ## Events
 
-- **change** (`string[]`): With all ticked values, in the order of the options. React: onChange, Vue: update:modelValue, Svelte: onchange.
+- **change** (`string[]`): With all ticked values, in the order of the options. React: onChange, Vue: update:modelValue, Svelte: onchange. A value that is ticked but not among the options now, say while a search narrows them, stays in the list, at its end.
 
 ## State
 

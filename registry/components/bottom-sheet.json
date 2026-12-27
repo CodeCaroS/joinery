@@ -169,5 +169,11 @@
       "text": "Copy the link or send it to the queue.",
       "html": "<dialog id=\"share\" class=\"jn-dialog jn-sheet\" aria-labelledby=\"share-title\"><div class=\"jn-sheet__bar\"><span class=\"jn-sheet__grabber\" aria-hidden=\"true\"></span><h2 class=\"jn-dialog__title\" id=\"share-title\">Share video</h2><button type=\"button\" class=\"jn-sheet__close\" aria-label=\"Close\"><span class=\"jn-glyph jn-glyph--close\" aria-hidden=\"true\"></span></button></div><div class=\"jn-dialog__body\">Copy the link or send it to the queue.</div></dialog>"
     }
+  ],
+  "cssVars": [
+    {
+      "name": "dialog-pad-end",
+      "description": "Set to its padding at the bottom, the home indicator included, which an ActionBar in it bridges."
+    }
   ]
 }

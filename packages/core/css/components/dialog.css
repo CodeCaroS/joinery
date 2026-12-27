@@ -2,6 +2,8 @@
    raised surface (lighter than paper in dark mode) with a semi-transparent edge; scrolling stops at its end. */
 .jn-dialog {
   box-sizing: border-box; width: min(32rem, calc(100vw - 2 * var(--jn-space-3)));
+  /* What a part that reaches the edges needs to know: the surface it is on, and the padding to bridge. */
+  --jn-surface: var(--jn-color-raised); --jn-dialog-pad: var(--jn-space-4); --jn-dialog-pad-end: var(--jn-space-4);
   padding: var(--jn-space-4); border: 1px solid var(--jn-color-edge); border-radius: var(--jn-radius-l);
   background: var(--jn-color-raised); background-clip: padding-box; color: var(--jn-color-ink);
   overscroll-behavior: contain;

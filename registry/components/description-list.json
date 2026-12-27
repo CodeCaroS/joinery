@@ -3,7 +3,7 @@
   "kind": "component",
   "group": "Content and data",
   "name": "DescriptionList",
-  "status": "stable",
+  "status": "preview",
   "state": "none",
   "summary": "Facts as name and value in a real <dl>: in rows with an optional link at the end, or a few short ones side by side.",
   "whenToUse": "What is known about one thing: an order, a file, a profile. The answers of a form before it is sent, each with a link to change it. A few key facts under a title.",

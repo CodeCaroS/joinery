@@ -139,7 +139,7 @@ const texts = components.flatMap(el => el.props.filter(p => /(^|: )text\b/.test(
 test.each(texts)("%s shows an element in React", (name, el, p) => {
   const mark = key => createElement("b", { key }, "shown");
   const ex = el.examples.find(x => x.props?.[p.name] !== undefined) ?? el.examples[0];
-  const value = p.type === "text" ? mark("m")
+  const value = p.type.startsWith("text") ? mark("m")
     : (ex.props[p.name] ?? []).map(item => ({ ...item, ...Object.fromEntries([...p.type.matchAll(/(\w+)\??: text\b/g)].map(m => [m[1], mark(m[1])])) }));
   // A closed Toast draws nothing, and a Card shows its emptyText only without a picture.
   const html = renderToStaticMarkup(createElement(React[el.name], { ...ex.props, open: true, ...(p.name === "emptyText" ? { image: undefined } : {}), [p.name]: value }, ...(el.props.some(x => /^children\b/.test(x.name)) ? [ex.text ?? "x"] : [])));

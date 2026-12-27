@@ -55,6 +55,8 @@ Source files: [react](../../packages/react/src/ListGroup.jsx), [vue](../../packa
 | moreLabel | `string` | `"Show all"` | Text of the link; the count is added. |
 | children / default slot | `content` |  | The rows: ListRow elements. |
 
+React also takes elements for title.
+
 Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `.jn-group`. React and Svelte take `className` / `class`, Vue `class` and Jinja `class_` on the root.
 
 ## State

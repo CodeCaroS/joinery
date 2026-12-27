@@ -13,6 +13,7 @@
 // CommandMenu, UndoToast, Drawer, Popover), "value" (ProgressLine), "loading" and "options" (Combobox), "loading" and "disabled" (Button), "value", "today", "min", "max", "marked"
 // and "disabled" (Calendar), "value" (SplitPanels; TreeView reads it).
 import { labelText } from "./label-text.js";
+import { watchActionBar } from "./action-bar.js";
 import { checkedValues } from "./checked.js";
 import "./press.js"; // pressed states on iOS
 import { createHold, HOLD_KEYS, holdSpeech, pointerOutside } from "./hold.js";
@@ -557,6 +558,7 @@ const ENHANCERS = {
     }
   },
 
+  ".jn-actionbar": (el, c) => { c.push(watchActionBar(el)); },
   ".jn-filterbar--sticky": (el, c) => { c.push(watchStickyHeight(el)); },
 
   ".jn-command": (el, c) => {

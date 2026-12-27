@@ -38,7 +38,7 @@
   "props": [
     {
       "name": "items",
-      "type": "{ src, alt, caption? }[]",
+      "type": "{ src, alt, caption?: text }[]",
       "required": true,
       "description": "The pictures; alt says what each shows. Nothing is rendered when empty."
     },

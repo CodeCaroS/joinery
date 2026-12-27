@@ -3,6 +3,8 @@
 import { afterEach, expect, test } from "vitest";
 import { page } from "vitest/browser";
 import "@codecaros/joinery-core/joinery.css";
+import { watchActionBar } from "@codecaros/joinery-core/behaviors/action-bar.js";
+import { checkedValues } from "@codecaros/joinery-core/behaviors/checked.js";
 
 let box;
 afterEach(async () => { box?.remove(); await page.viewport(414, 896); });
@@ -272,4 +274,96 @@ test.each(["ltr", "rtl"])("a table keeps its column and row names in view (%s)",
   expect(document.elementFromPoint(x, r.top + 200).className).toContain("jn-table__cell--row");
   expect(document.elementFromPoint(r.left + 200, r.top + 10).className).toContain("jn-table__head");
   expect(getComputedStyle(region.querySelector("thead th")).backgroundColor).not.toBe("rgba(0, 0, 0, 0)");
+});
+
+// #257: with more buttons, a message, inside a Dialog, a sheet or a drawer, the focused field is never under
+// the bar, and nothing shows below it.
+const fields = Array.from({ length: 30 }, (_, i) => `<p><input id="f${i}" aria-label="Field ${i}"></p>`).join("");
+const manyButtons = ["Save", "Save and add another", "Cancel the whole thing"].map(t => `<button type="button" class="jn-button">${t}</button>`).join("");
+test.each([
+  ["the page", "", "", ""],
+  ["a Dialog", '<dialog class="jn-dialog">', "</dialog>", ""],
+  ["a BottomSheet", '<dialog class="jn-dialog jn-sheet">', "</dialog>", ""],
+  ["a Drawer", '<dialog class="jn-dialog jn-drawer">', "</dialog>", ""],
+  ["a page with a BottomBar", "", "", '<nav class="jn-bar"><ul class="jn-bar__list"><li><a class="jn-bar__item" href="#a"><span class="jn-bar__icon"></span><span class="jn-bar__label">Home</span></a></li></ul></nav>'],
+])("three wrapping buttons in %s cover no focused field", async (_, open, close, after) => {
+  await page.viewport(360, 640);
+  box = document.createElement("div");
+  box.className = "jn-root";
+  box.innerHTML = `${open}<form>${fields}<div class="jn-actionbar">${manyButtons}</div></form>${close}${after}`;
+  document.body.append(box);
+  const dialog = box.querySelector("dialog"), bar = box.querySelector(".jn-actionbar"), bottom = box.querySelector(".jn-bar");
+  dialog?.showModal();
+  const stop = watchActionBar(bar);
+  await Promise.allSettled(document.getAnimations().map(a => a.finished));
+  await new Promise(r => setTimeout(r, 50));
+  expect(bar.getBoundingClientRect().height).toBeGreaterThan(100); // it did wrap
+  for (const i of [8, 15, 22]) {
+    const field = box.querySelector(`#f${i}`);
+    field.focus();
+    expect(field.getBoundingClientRect().bottom, `field ${i}`).toBeLessThanOrEqual(bar.getBoundingClientRect().top);
+    if (dialog) {
+      const d = dialog.getBoundingClientRect(), b = bar.getBoundingClientRect(), edge = parseFloat(getComputedStyle(dialog).borderBottomWidth);
+      expect(Math.abs(d.bottom - edge - b.bottom), "at the lower edge").toBeLessThanOrEqual(1);
+      expect(b.left, "inside the dialog").toBeGreaterThanOrEqual(d.left);
+    } else expect(Math.abs((bottom?.getBoundingClientRect().top ?? 640) - bar.getBoundingClientRect().bottom)).toBeLessThanOrEqual(1);
+  }
+  dialog?.close();
+  stop();
+  window.scrollTo(0, 0);
+});
+
+// #249: the sticky names take the surface they are on, and stay under the page's own sticky bars.
+test("a sticky table in a Dialog is on its surface, and lies under an ActionBar on a page", async () => {
+  await page.viewport(400, 500);
+  box = document.createElement("div");
+  box.className = "jn-root";
+  const table = `<div class="jn-table jn-table--sticky-header jn-table--sticky-column"><table class="jn-table__table"><thead><tr><th class="jn-table__head">A</th><th class="jn-table__head">B</th></tr></thead><tbody>${"<tr><th class='jn-table__cell jn-table__cell--row'>Row</th><td class='jn-table__cell'>1</td></tr>".repeat(40)}</tbody></table></div>`;
+  box.innerHTML = `<dialog class="jn-dialog" data-theme="dark">${table}</dialog><div class="page"><div style="height:400px"></div>${table}<div class="jn-actionbar"><button class="jn-button">Save</button></div></div>`;
+  document.body.append(box);
+  const dialog = box.querySelector("dialog");
+  dialog.showModal();
+  for (const cell of dialog.querySelectorAll("thead th:first-child, tbody th")) expect(getComputedStyle(cell).backgroundColor).toBe(getComputedStyle(dialog).backgroundColor);
+  dialog.close();
+  window.scrollTo(0, 0);
+  const bar = box.querySelector(".jn-actionbar").getBoundingClientRect(), head = box.querySelector(".page thead").getBoundingClientRect();
+  const y = Math.max(bar.top, head.top) + 4;
+  expect(y).toBeLessThan(Math.min(bar.bottom, head.bottom)); // they do overlap
+  expect(document.elementFromPoint(20, y).closest(".jn-actionbar")).not.toBe(null);
+});
+
+// #256: the list has a width where its parent asks for one, and the columns line up with and without links.
+test("a description list keeps its columns and its width", async () => {
+  await page.viewport(800, 500);
+  box = document.createElement("div");
+  box.className = "jn-root";
+  const row = (l, a = "") => `<div class="jn-facts__item"><dt class="jn-facts__label">${l}</dt><dd class="jn-facts__value">Value</dd>${a && `<dd class="jn-facts__action"><a href="#x">${a}</a></dd>`}</div>`;
+  const list = `<dl class="jn-facts">${row("Name", "Change")}${row("Size")}${row("Delivery", "Change the address")}</dl>`;
+  box.innerHTML = `${list}<div class="jn-cluster">${list}</div>`;
+  document.body.append(box);
+  const [wide, inCluster] = box.querySelectorAll("dl");
+  expect(new Set([...wide.querySelectorAll(".jn-facts__value")].map(v => Math.round(v.getBoundingClientRect().left))).size).toBe(1);
+  expect(inCluster.getBoundingClientRect().width).toBeGreaterThan(250);
+  await page.viewport(280, 500);
+  expect(inCluster.getBoundingClientRect().right).toBeLessThanOrEqual(280);
+});
+
+// #258: the search takes the room the filters leave.
+test("the search field of a filter bar grows", async () => {
+  await page.viewport(900, 500);
+  box = document.createElement("div");
+  box.className = "jn-root";
+  const field = type => `<div class="jn-field"><label class="jn-field__label">x</label><input class="jn-field__control" type="${type}"></div>`;
+  box.innerHTML = `<div class="jn-filterbar"><div class="jn-filterbar__controls">${field("search")}${field("text")}</div></div>`;
+  document.body.append(box);
+  const [search, other] = [...box.querySelectorAll(".jn-field")].map(f => f.getBoundingClientRect().width);
+  expect(search).toBeGreaterThan(other + 100);
+});
+
+// #255: a search that narrows the options must not untick what it hides.
+test("a checkbox group keeps ticked values that are not shown", () => {
+  box = document.createElement("div");
+  box.innerHTML = '<input type="checkbox" value="b" checked><input type="checkbox" value="c">';
+  expect(checkedValues(box, ["a", "b", "c"])).toEqual(["b", "a"]);
+  expect(checkedValues(box)).toEqual(["b"]);
 });

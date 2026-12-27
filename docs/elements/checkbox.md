@@ -153,6 +153,18 @@ Feature: Checkbox
       """
     Then the checkbox "I have read the terms" is described by "Please confirm the terms."
     And the checkbox "I have read the terms" has "aria-invalid" set to "true"
+
+  Scenario: An item of a to-do list is crossed out once ticked
+    Given the Checkbox with:
+      """
+      { "props": { "id": "flour", "label": "500 g flour", "todo": true } }
+      """
+    Then the label "500 g flour" is not crossed out
+    Given the Checkbox with:
+      """
+      { "props": { "id": "flour", "label": "500 g flour", "todo": true, "checked": true } }
+      """
+    Then the label "500 g flour" is crossed out
 ```
 
 ## Relations

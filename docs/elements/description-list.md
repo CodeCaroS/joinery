@@ -2,7 +2,7 @@
 
 # DescriptionList
 
-Component · [stable](../README.md#status) · id `description-list`
+Component · [preview](../README.md#status) · id `description-list`
 
 Facts as name and value in a real <dl>: in rows with an optional link at the end, or a few short ones side by side.
 
@@ -155,7 +155,7 @@ Feature: DescriptionList
 - pairs with [Stepper](stepper.md): The last step shows the answers as a DescriptionList.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-quiet`
-- uses foundation [Space](space.md) via `--jn-space-1`, `--jn-space-3`, `--jn-space-2`, `--jn-space-5`
+- uses foundation [Space](space.md) via `--jn-space-3`, `--jn-space-1`, `--jn-space-2`, `--jn-space-5`
 - uses foundation [Typography](typography.md) via `--jn-weight-bold`, `--jn-text-s`, `--jn-weight-regular`
 
 ## Anatomy
@@ -172,8 +172,8 @@ Feature: DescriptionList
 
 | Token | Value |
 |---|---|
-| `--jn-space-1` | `4px` |
 | `--jn-space-3` | `16px` |
+| `--jn-space-1` | `4px` |
 | `--jn-space-2` | `8px` |
 | `--jn-color-line` | plain #dedede / #333333, blue #dce6ea / #2b343c, contrast #767676 / #8a8a8a, csv #e5e5e5 / #2c3650, lunnoki #dbe1e8 / #1c3557, pencil #e1e2e5 / #33363c |
 | `--jn-weight-bold` | `700` |
