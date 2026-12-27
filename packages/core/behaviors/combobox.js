@@ -238,8 +238,9 @@ export function createCombobox(root, { onChange = () => {}, onSearch = () => {} 
     // when it has one (undefined: the field keeps its own).
     refresh(value) {
       // An app that had a value and now has none empties the field.
-      if (value === undefined && answered !== undefined) value = multiple ? [] : "";
+      const gone = value === undefined && answered !== undefined;
       answered = value;
+      if (gone) value = multiple ? [] : "";
       if (value !== undefined && multiple) {
         if (String(value ?? []) !== String(reported) && !edited) start = { value: [...(value ?? [])] };
         reported = value ?? [];

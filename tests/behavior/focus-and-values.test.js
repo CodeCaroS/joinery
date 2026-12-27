@@ -201,6 +201,11 @@ describe.each(Object.keys(APPS))("%s", fw => {
     await app.set({ value: undefined });
     await settle();
     expect([document.getElementById("c").value, hidden.value]).toEqual(["", ""]);
+    // From here on the field keeps its own choice.
+    document.getElementById("c").focus();
+    await userEvent.keyboard("ger{Enter}");
+    await settle();
+    expect([document.getElementById("c").value, hidden.value]).toEqual(["Germany", "de"]);
   });
 
   test("A form reset goes back to the first value, also when the app changes what it is told", async () => {
