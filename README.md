@@ -85,7 +85,8 @@ Put `class="jn-root"` on `<body>`. Set `data-theme` on `<html>` for a theme othe
 ```sh
 npm install
 npx playwright install chromium   # once, for the behavior scenarios
-pip install ./packages/python pyyaml   # once, for the parity tests
+npm run build
+pip install ./packages/python pyyaml   # once, for the parity tests; needs the build before it
 npm run verify      # tokens, registry check, docs, tests, docs site
 open docs/gallery.html
 ```

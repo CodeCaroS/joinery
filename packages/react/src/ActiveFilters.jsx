@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { CHIP_TEXTS, fill, focusWhenEmpty, refocusAfterRemove } from "@codecaros/joinery-core/behaviors/chips.js";
 import { cx } from "./cx.js";
+import { useRefs } from "./refs.js";
 
 /**
  * Active filters: what narrows the list right now, as input chips with a remove button each, plus
@@ -11,13 +12,14 @@ import { cx } from "./cx.js";
 export function ActiveFilters({ id, items, texts, emptyFocus, onRemove, onClear, className, ...rest }) {
   const t = { ...CHIP_TEXTS, ...texts };
   const root = useRef(null);
+  const refs = useRefs(root, rest.ref);
   const count = items?.length ?? 0;
   const before = useRef(count);
   useEffect(() => { if (before.current && !count) focusWhenEmpty(emptyFocus); before.current = count; }, [count, emptyFocus]);
   if (!count) return null;
   const remove = (itemId, index) => { onRemove?.(itemId); requestAnimationFrame(() => refocusAfterRemove(root.current, index)); };
   return (
-    <div {...rest} ref={root} className={cx("jn-active-filters", className)} role="group" aria-labelledby={`${id}-label`}
+    <div {...rest} ref={refs} className={cx("jn-active-filters", className)} role="group" aria-labelledby={`${id}-label`}
       data-empty-focus={emptyFocus}>
       <span className="jn-chips__label" id={`${id}-label`}>{t.active}</span>
       <ul className="jn-chips__list">

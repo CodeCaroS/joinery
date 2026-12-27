@@ -8,6 +8,8 @@ Breaking, and how to move:
 
 - **Combobox** with `name` sends the value in a form, no longer the label, and with `multiple` one entry per chosen value. If the server reads the label (`country=Germany`), read the value (`country=de`) instead. The text field itself has no `name` any more.
 - **Pagination** without `href`: Previous on the first page and Next on the last are now a `<button aria-disabled="true">`, no longer a `<span role="link">`. Tests that look for a link there need `button`.
+- **Combobox** and **Autocomplete** follow the app's value. A Combobox that gets a fixed `value` only to start with goes back to it after a pick: keep the value from `onChange`, or leave `value` out. In a form with `enhance.js` or without `value` nothing changes.
+- **Combobox**: text that matches no option does not reach the server. Before the form is sent, the field goes back to the last choice, or to empty when it was emptied.
 
 Fixed:
 
@@ -15,9 +17,10 @@ Fixed:
 - NumberField: the scroll wheel no longer changes the number.
 - Vue: TextField and PasswordField without `v-model` keep what was typed when they render again.
 - Combobox and Autocomplete show the value the app sets, also while the field has the focus.
-- React: TextField, PasswordField and HoldButton hand out their `ref`.
+- React 19: every component that passes its other attributes to one element also passes `ref` to it, and the types allow it. React 18 never hands a `ref` to a function component, so there it still does nothing.
 - `enhance.js`: Tabs inside Tabs keep their own selection.
 - Table: Ä sorts beside A, not after Z, and with `enhance.js` rows with the same value keep their order.
+- A form that is reset also resets a Combobox.
 - Two ActionBars or filter bars at once: the taller one counts, and one that goes leaves the other's room.
 - `behaviors/theme-boot.js` is no longer dropped by bundlers when imported.
 

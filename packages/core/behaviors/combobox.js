@@ -60,6 +60,8 @@ export function createCombobox(root, { onChange = () => {}, onSearch = () => {} 
   // known: the value this field stands for. A framework writes data-value itself before it calls refresh.
   let known = root.dataset.value ?? "";
   let given = known; // the app's value at the last refresh
+  const recent = new Map(); // free text reported, and when: an answer of the app to it may come a second later
+  let start = { value: known, label: root.dataset.label }; // what a form reset goes back to
   const setValue = value => { known = value; root.dataset.value = value; if (hidden) hidden.value = value; };
 
   const options = () => [...list.querySelectorAll('[role="option"]')];
@@ -117,9 +119,12 @@ export function createCombobox(root, { onChange = () => {}, onSearch = () => {} 
   const say = text => { said = text; if (status) status.textContent = text; };
   const remove = value => {
     const chip = [...root.querySelectorAll(".jn-combobox__chip")].find(c => c.dataset.value === value);
-    onChange(chosen().filter(v => v !== value));
+    change(chosen().filter(v => v !== value));
     say(fill(texts().removed, { label: chip?.textContent.trim() || value }));
   };
+  if (multiple) start = { value: chosen() };
+  let reported = start.value; // with multiple: the choice last reported
+  const change = value => { if (multiple) reported = value; onChange(value); };
   const chosenLabel = () => {
     const o = options().find(x => x.dataset.value === root.dataset.value);
     return o ? label(o) : root.dataset.label ?? "";
@@ -137,7 +142,7 @@ export function createCombobox(root, { onChange = () => {}, onSearch = () => {} 
       const next = values.includes(value) ? values.filter(v => v !== value) : [...values, value];
       setText("");
       filter(); report();
-      onChange(next);
+      change(next);
       queueMicrotask(marks);
     } else if (free) {
       // Through setText, so an app that loads suggestions on onSearch loads them for the text taken.
@@ -161,7 +166,7 @@ export function createCombobox(root, { onChange = () => {}, onSearch = () => {} 
     const first = !free && input.value.trim() ? shown()[0] ?? null : null;
     setActive(first); report();
     onSearch(input.value);
-    if (free) { setValue(input.value); onChange(input.value); }
+    if (free) { recent.set(input.value, performance.now()); setValue(input.value); onChange(input.value); }
   });
   on(input, "click", () => { if (!open) show(); });
   on(input, "keydown", event => {
@@ -172,6 +177,7 @@ export function createCombobox(root, { onChange = () => {}, onSearch = () => {} 
       if (!event.altKey) move(event.key === "ArrowDown" ? 1 : -1);
     } else if (event.key === "Enter") {
       if (open && active) { event.preventDefault(); pick(active); }
+      else settle(); // before the form is sent
     } else if (event.key === "Escape") {
       // A free-text list with no suggestion is out of sight: the first Escape already clears the text.
       const seen = open && (!free || shown().length > 0 || loading());
@@ -191,38 +197,68 @@ export function createCombobox(root, { onChange = () => {}, onSearch = () => {} 
     remove(chip.dataset.value);
     input.focus();
   });
-  on(root, "focusout", event => {
-    if (root.contains(event.relatedTarget)) return;
-    hide();
+  // What is in the field and what a form sends agree again.
+  const settle = () => {
     if (multiple || free) return;
     // An emptied field clears an optional choice; any other text goes back to the chosen label.
     if (!input.value.trim() && root.dataset.value) {
       setValue(""); delete root.dataset.label;
       onChange("");
     } else setText(chosenLabel());
+  };
+  on(root, "focusout", event => {
+    if (root.contains(event.relatedTarget)) return;
+    hide();
+    settle();
+  });
+  // A form that is reset: the value the app gave last, or the one the field started with, and the app hears of it.
+  on(root.ownerDocument, "reset", event => {
+    if (input.form !== event.target) return;
+    setTimeout(() => {
+      if (event.defaultPrevented || !input.isConnected) return;
+      hide();
+      const { value, label: text } = start;
+      const differs = String(chosen()) !== String(value);
+      if (!multiple) {
+        setValue(value);
+        if (text) root.dataset.label = text; else delete root.dataset.label;
+      }
+      input.value = multiple ? "" : free ? value : chosenLabel();
+      if (differs) change(value);
+    });
   });
 
   return {
     // After the app changed options, value or loading: filter, marks and status again. value: the app's value,
     // when it has one (undefined: the field keeps its own).
     refresh(value) {
-      if (value !== undefined && !multiple) {
+      if (value !== undefined && multiple) {
+        if (String(value ?? []) !== String(reported)) start = { value: [...(value ?? [])] };
+        reported = value ?? [];
+      } else if (value !== undefined) {
         const next = value ?? "";
-        // Free text is reported with every key, and the app may answer a moment later: only a new value of the app counts.
-        if (next !== known && (!free || next !== given)) {
+        // Free text is reported with every key. An app may keep its value, or answer late with a text typed a moment
+        // ago: that is no wish to change the field, and must not take away what was typed since.
+        const stale = free && (next === given || performance.now() - (recent.get(next) ?? -Infinity) < 1000);
+        if (next !== known && !stale) {
+          recent.clear();
           setValue(next);
           if (!next) delete root.dataset.label;
           input.value = free ? next : chosenLabel();
-        } else if (hidden) hidden.value = known;
+          start = { value: next, label: root.dataset.label };
+        }
+        if (root.dataset.value !== known) root.dataset.value = known; // written by the framework
         given = next;
       }
+      // A framework that renders again writes the value it started with into the hidden field.
+      if (hidden) hidden.value = known;
       // The active option may be gone (new results) or have a new id (a framework reused its node).
       if (active && (!active.isConnected || !list.contains(active))) setActive(null);
       if (open) filter(); else options().forEach(o => { o.hidden = false; });
       if (active) input.setAttribute("aria-activedescendant", active.id);
       if (open && !active && input.value.trim() && !free) setActive(shown()[0] ?? null);
       marks(); report();
-      if (free) { if (document.activeElement !== input) input.value = root.dataset.value ?? ""; }
+      if (free) { if (document.activeElement !== input) input.value = known; }
       else if (!multiple && document.activeElement !== input) input.value = chosenLabel();
     },
     destroy() { marked?.clear(); for (const [el, type, fn, opts] of listeners) el.removeEventListener(type, fn, opts); },

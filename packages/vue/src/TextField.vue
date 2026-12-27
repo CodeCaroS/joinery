@@ -4,6 +4,7 @@
 // ("Clear {label}") adds a clear button in the frame, shown while there is text; not with multiline.
 import { computed, ref, useAttrs } from "vue";
 import { clearInput, fieldActionName } from "@codecaros/joinery-core/behaviors/field.js";
+import { useStartValue } from "./start-value.js";
 defineOptions({ inheritAttrs: false });
 const props = defineProps({
   id: { type: String, required: true },
@@ -20,11 +21,12 @@ const props = defineProps({
 const emit = defineEmits(["update:modelValue"]);
 // class goes on the field, as in React, Svelte and Jinja; every other attribute on the control.
 const attrs = useAttrs();
-const controlAttrs = computed(() => { const { class: _, ...rest } = attrs; return rest; });
+const input = ref(null);
+const value = useStartValue(props, attrs, input);
+const controlAttrs = computed(() => { const { class: _, value: __, ...rest } = attrs; return { ...rest, ...value() }; });
 // prefix and suffix sit in the field's frame and describe the input; not with multiline.
 const affixed = computed(() => !props.multiline && Boolean(props.prefix || props.suffix || props.clearLabel));
-const input = ref(null);
-const typed = ref(undefined); // without v-model the field still keeps what was typed when it renders again
+const typed = ref(undefined);
 const filled = computed(() => Boolean(props.modelValue !== undefined ? props.modelValue : typed.value ?? attrs.value));
 const set = v => v !== undefined && v !== false;
 const locked = computed(() => set(attrs.disabled) || set(attrs.readonly) || set(attrs.readOnly));
@@ -43,7 +45,6 @@ const described = computed(() =>
         v-bind="controlAttrs"
         :id="id"
         class="jn-field__control"
-        :value="modelValue !== undefined ? modelValue : typed ?? attrs.value"
         :aria-describedby="described"
         :aria-invalid="error ? 'true' : undefined"
         ref="input"
@@ -58,9 +59,9 @@ const described = computed(() =>
       v-bind="controlAttrs"
       :id="id"
       class="jn-field__control"
-      :value="modelValue !== undefined ? modelValue : typed ?? attrs.value"
       :aria-describedby="described"
       :aria-invalid="error ? 'true' : undefined"
+      ref="input"
       @input="onInput"
     />
     <p v-if="hint" class="jn-field__hint" :id="`${id}-hint`">{{ hint }}</p>

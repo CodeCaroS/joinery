@@ -50,5 +50,5 @@ export function ignoreWheel(event) {
   const input = event.currentTarget;
   if (input.readOnly || input.ownerDocument.activeElement !== input) return;
   input.readOnly = true;
-  setTimeout(() => { input.readOnly = false; });
+  requestAnimationFrame(() => { input.readOnly = false; }); // before the next picture, so the field never looks read-only
 }

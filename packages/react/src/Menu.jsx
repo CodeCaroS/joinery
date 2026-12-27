@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { createMenu } from "@codecaros/joinery-core/behaviors/menu.js";
 import { formatShortcut, ariaKeyShortcuts, isApple } from "@codecaros/joinery-core/behaviors/shortcut.js";
 import { cx } from "./cx.js";
+import { useRefs } from "./refs.js";
 import { IconText } from "./IconText.jsx";
 
 /**
@@ -13,6 +14,7 @@ import { IconText } from "./IconText.jsx";
  */
 export function Menu({ id, label, items = [], variant = "secondary", context = false, iconStart, iconEnd, apple, onSelect, className, children, ...rest }) {
   const ref = useRef(null);
+  const refs = useRefs(ref, rest.ref);
   const select = useRef(onSelect);
   select.current = onSelect;
   const mac = apple ?? isApple();
@@ -41,7 +43,7 @@ export function Menu({ id, label, items = [], variant = "secondary", context = f
     );
   };
   return (
-    <div {...rest} ref={ref} className={cx("jn-menu", context && "jn-menu--context", className)}>
+    <div {...rest} ref={refs} className={cx("jn-menu", context && "jn-menu--context", className)}>
       {context
         ? <div className="jn-menu__area" tabIndex={0} role="group" aria-label={label} aria-keyshortcuts="Shift+F10">{children}</div>
         : (

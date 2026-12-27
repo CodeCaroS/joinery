@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { createErrorSummary, fieldHref } from "@codecaros/joinery-core/behaviors/error-summary.js";
 import { cx } from "./cx.js";
+import { useRefs } from "./refs.js";
 
 /**
  * Error summary: after a failed submit, every problem of the form as a link to its field, at the top of
@@ -11,6 +12,7 @@ import { cx } from "./cx.js";
  */
 export function ErrorSummary({ id, title = "There is a problem", errors = [], attempt = 0, className, ...rest }) {
   const ref = useRef(null);
+  const refs = useRefs(ref, rest.ref);
   const shown = errors.length > 0;
   useEffect(() => {
     if (!shown || !ref.current) return;
@@ -19,7 +21,7 @@ export function ErrorSummary({ id, title = "There is a problem", errors = [], at
   }, [shown, attempt]);
   if (!shown) return null;
   return (
-    <div {...rest} ref={ref} id={id} className={cx("jn-error-summary", className)} role="group" aria-labelledby={`${id}-title`} tabIndex={-1}>
+    <div {...rest} ref={refs} id={id} className={cx("jn-error-summary", className)} role="group" aria-labelledby={`${id}-title`} tabIndex={-1}>
       <div className="jn-error-summary__body" role="alert">
       <h2 className="jn-error-summary__title" id={`${id}-title`}><span className="jn-error-summary__icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><rect x="7" y="3" width="2" height="6.5" rx="1" /><circle cx="8" cy="11.75" r="1.25" /></svg></span>{title}</h2>
       <ul className="jn-error-summary__list">

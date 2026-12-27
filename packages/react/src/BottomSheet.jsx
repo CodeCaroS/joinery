@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 import { leaveDialog, openDialog } from "@codecaros/joinery-core/behaviors/keep-focus.js";
 import { createSheetDrag } from "@codecaros/joinery-core/behaviors/sheet.js";
 import { cx } from "./cx.js";
+import { useRefs } from "./refs.js";
 
 /**
  * Bottom sheet: a modal native <dialog> at the bottom edge for short, temporary tasks. open drives
@@ -9,6 +10,7 @@ import { cx } from "./cx.js";
  */
 export function BottomSheet({ id, title, open = false, closeLabel = "Close", onClose, className, children, ...rest }) {
   const ref = useRef(null);
+  const refs = useRefs(ref, rest.ref);
   const bar = useRef(null);
   useEffect(() => {
     const dialog = ref.current;
@@ -23,7 +25,7 @@ export function BottomSheet({ id, title, open = false, closeLabel = "Close", onC
     return () => drag.destroy();
   }, []);
   return (
-    <dialog {...rest} ref={ref} id={id} className={cx("jn-dialog", "jn-sheet", className)} aria-labelledby={`${id}-title`} data-open={open ? "" : undefined}
+    <dialog {...rest} ref={refs} id={id} className={cx("jn-dialog", "jn-sheet", className)} aria-labelledby={`${id}-title`} data-open={open ? "" : undefined}
       onClose={() => onClose?.()}>
       <div className="jn-sheet__bar" ref={bar}>
         <span className="jn-sheet__grabber" aria-hidden="true"></span>

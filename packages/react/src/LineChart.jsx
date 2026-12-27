@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { createLineChart, linePoints, lineRange } from "@codecaros/joinery-core/behaviors/chart.js";
 import { cx } from "./cx.js";
+import { useRefs } from "./refs.js";
 
 /**
  * LineChart: one line over time, with the lowest and highest value and the first and last label written
@@ -12,6 +13,7 @@ import { cx } from "./cx.js";
  */
 export function LineChart({ title, summary, points, min, max, unit, labelHeader = "When", valueHeader = "Value", dataLabel = "Show data", className, ...rest }) {
   const ref = useRef(null);
+  const refs = useRefs(ref, rest.ref);
   const ctl = useRef(null);
   useEffect(() => { if (!ref.current) return; ctl.current = createLineChart(ref.current); return () => ctl.current.destroy(); }, [points?.length > 0]);
   useEffect(() => { ctl.current?.refresh(); });
@@ -20,7 +22,7 @@ export function LineChart({ title, summary, points, min, max, unit, labelHeader 
   const range = lineRange(values, { min, max });
   const show = v => (unit ? `${v} ${unit}` : String(v));
   return (
-    <figure {...rest} ref={ref} className={cx("jn-chart", "jn-chart--line", className)}>
+    <figure {...rest} ref={refs} className={cx("jn-chart", "jn-chart--line", className)}>
       <figcaption className="jn-chart__title">{title}</figcaption>
       <p className="jn-chart__summary">{summary}</p>
       <div className="jn-chart__plot">

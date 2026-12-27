@@ -292,6 +292,28 @@ Feature: Combobox
     Then the form holds "tag=a&tag=b"
     When I click the button "Remove Design"
     Then the form holds "tag=b"
+
+  Scenario: The form sends what the field shows, also after clearing it and after a reset
+    Given the Combobox with:
+      """
+      { "props": { "id": "land", "label": "Country", "name": "country", "options": [ { "value": "at", "label": "Austria" }, { "value": "de", "label": "Germany" } ] } }
+      """
+    And the component sits in a form
+    When I type "ger" into the combobox "Country"
+    And I press Enter
+    Then the form holds "country=de"
+    When I type "xyz" into the combobox "Country"
+    And I press Enter
+    Then the combobox "Country" shows "Germany"
+    And the form holds "country=de"
+    When I type "" into the combobox "Country"
+    And I press Enter
+    Then the form holds "country="
+    When I type "aus" into the combobox "Country"
+    And I press Enter
+    And the form around it is reset
+    Then the combobox "Country" shows ""
+    And the form holds "country="
 ```
 
 ## Relations

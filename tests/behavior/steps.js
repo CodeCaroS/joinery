@@ -359,6 +359,7 @@ export const steps = [
     form.append(w.mounted.target);
     w.cleanup = [...(w.cleanup ?? []), () => form.remove()];
   }],
+  [/^the form around it is reset$/, async w => { w.mounted.target.closest("form").reset(); await wait(20); }],
   [/^the form is sent (\d+) times?$/, async (w, n) => { await new Promise(r => setTimeout(r, 0)); expect(w.submits).toBe(Number(n)); }],
   // Puts the component into a form and sends it; the page does not navigate.
   [/^the form around it is sent$/, async w => {

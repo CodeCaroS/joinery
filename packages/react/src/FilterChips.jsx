@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { CHIP_TEXTS, fill, folded, keepChipsFocus, toggleValue } from "@codecaros/joinery-core/behaviors/chips.js";
 import { cx } from "./cx.js";
+import { useRefs } from "./refs.js";
 import { IconText } from "./IconText.jsx";
 
 /**
@@ -13,10 +14,11 @@ export function FilterChips({ id, label, options, value = [], visible = Infinity
   const [expanded, setExpanded] = useState(false);
   const [keep, setKeep] = useState(null);
   const ref = useRef(null);
+  const refs = useRefs(ref, rest.ref);
   useEffect(() => keepChipsFocus(ref.current), []);
   const { hidden, count, foldable } = folded(options, value, visible, expanded, keep);
   return (
-    <div {...rest} ref={ref} className={cx("jn-chips", className)} role="group" aria-labelledby={`${id}-label`}
+    <div {...rest} ref={refs} className={cx("jn-chips", className)} role="group" aria-labelledby={`${id}-label`}
       data-visible={Number.isFinite(visible) ? visible : undefined}>
       <span className="jn-chips__label" id={`${id}-label`}>{label}</span>
       <ul className="jn-chips__list" id={`${id}-list`}>

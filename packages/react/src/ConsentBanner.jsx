@@ -3,6 +3,7 @@ import { Button } from "./Button.jsx";
 import { Checkbox } from "./Checkbox.jsx";
 import { AppLink } from "./AppLink.jsx";
 import { cx } from "./cx.js";
+import { useRefs } from "./refs.js";
 
 export const CONSENT_TEXTS = { reject: "Reject all", accept: "Accept all", choose: "Choose", save: "Save choice", privacy: "Privacy policy", purposes: "Purposes" };
 
@@ -16,11 +17,12 @@ export function ConsentBanner({ id, title, text, purposes = [], privacyHref, tex
   const [choosing, setChoosing] = useState(false);
   const [chosen, setChosen] = useState([]);
   const ref = useRef(null);
+  const refs = useRefs(ref, rest.ref);
   // Choose replaces itself with Save choice: focus goes to the first purpose, the same in every framework.
   useEffect(() => { if (choosing) ref.current?.querySelector(".jn-check__input")?.focus(); }, [choosing]);
   const toggle = (pid, on) => setChosen(list => (on ? [...list, pid] : list.filter(x => x !== pid)));
   return (
-    <section {...rest} ref={ref} className={cx("jn-consent", className)} aria-labelledby={`${id}-title`}
+    <section {...rest} ref={refs} className={cx("jn-consent", className)} aria-labelledby={`${id}-title`}
       data-save-label={purposes.length ? t.save : undefined}>
       <h2 className="jn-consent__title" id={`${id}-title`}>{title}</h2>
       <p className="jn-consent__text">

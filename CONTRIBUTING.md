@@ -9,6 +9,7 @@ You need Node.js 22 or newer and Python 3.10 or newer with Jinja2.
 ```sh
 npm install                         # uses .npmrc (legacy-peer-deps)
 npx playwright install chromium     # once, for the behavior scenarios
+npm run build                       # the Python package takes its CSS from the build
 pip install ./packages/python pyyaml   # Jinja2, the joinery macros and PyYAML, for the tests
 npm run verify                      # everything CI runs
 ```

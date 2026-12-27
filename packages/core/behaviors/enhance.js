@@ -435,7 +435,9 @@ const ENHANCERS = {
         button.append(labels[v], x); li.append(button);
         if (el.dataset.name) {
           const field = document.createElement("input");
-          Object.assign(field, { type: "hidden", name: el.dataset.name, value: v });
+          const text = el.querySelector(".jn-combobox__input");
+          Object.assign(field, { type: "hidden", name: el.dataset.name, value: v, disabled: text.disabled });
+          if (text.hasAttribute("form")) field.setAttribute("form", text.getAttribute("form"));
           li.append(field);
         }
         return li;

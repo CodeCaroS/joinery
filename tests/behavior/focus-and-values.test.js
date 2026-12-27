@@ -152,6 +152,35 @@ describe.each(Object.keys(APPS))("%s", fw => {
     await app.set({ error: "Too short" });
     await settle();
     expect(input.value).toBe("hello");
+    expect(input.getAttribute("value") ?? "").toBe(""); // what is typed is no attribute: a reset empties the field
+    const form = document.createElement("form");
+    input.closest(".jn-field").before(form);
+    form.append(input.closest(".jn-field"));
+    cleanup.push(() => form.replaceWith(...form.childNodes));
+    form.reset();
+    expect(input.value).toBe("");
+  });
+
+  test("Autocomplete keeps what is typed when the app answers late", async () => {
+    let app;
+    app = APPS[fw]("Autocomplete", { id: "q", label: "Search", value: "", suggestions: [] }, { onChange: (s, value) => { setTimeout(() => app.set({ value }), 60); return {}; } });
+    const input = document.getElementById("q");
+    input.focus();
+    for (const key of "hello wor") { await userEvent.keyboard(key); await new Promise(r => setTimeout(r, 25)); }
+    await new Promise(r => setTimeout(r, 150));
+    expect(input.value).toBe("hello wor");
+  });
+
+  test("A key held on Retry does not go on to Remove", async () => {
+    let removed = 0;
+    APPS[fw]("FileUpload", { label: "Add files", removable: true, files: [{ id: "a", name: "a.txt", state: "failed" }] }, {
+      onRemove: () => { removed++; return {}; }, onRetry: s => ({ files: s.files.map(f => ({ ...f, state: "uploading" })) }),
+    });
+    button("Retry a.txt").focus();
+    await userEvent.keyboard("{Enter>4/}");
+    await settle();
+    expect(document.activeElement).toBe(button("Remove a.txt"));
+    expect(removed).toBe(0);
   });
 });
 
@@ -163,12 +192,21 @@ test("React StrictMode, which runs effects twice, leaves an open dialog open", a
   expect(closed).toBe(0);
 });
 
-test.each([["TextField", {}], ["PasswordField", {}], ["HoldButton", { children: "Delete" }]])("React %s hands out its ref", (name, props) => {
+test.each([["TextField", {}], ["PasswordField", {}], ["HoldButton", { children: "Delete" }], ["Dialog", { title: "Rename" }], ["FileUpload", {}]])("React %s hands out its ref", (name, props) => {
   const ref = createRef(), seen = [];
   APPS.react(name, { id: "r", label: "Text", ...props, ref });
   APPS.react(name, { id: "s", label: "Text", ...props, ref: node => { seen.push(node); } });
   expect(ref.current).toBe(document.querySelector("#r"));
   expect(seen).toEqual([document.querySelector("#s")]);
+});
+
+test("Combobox chips keep the form they belong to when they are drawn again (server-rendered)", async () => {
+  const root = div(`<form id="outer"></form><div class="jn-field jn-combobox" data-multiple="" data-name="tag"><label for="k">Tags</label><ul class="jn-combobox__chosen"><li><button type="button" class="jn-combobox__chip" data-value="a">A</button><input type="hidden" name="tag" value="a" form="outer"></li></ul><div class="jn-combobox__box"><input id="k" class="jn-combobox__input" role="combobox" form="outer"><div class="jn-combobox__popup" hidden><ul class="jn-combobox__list" role="listbox"><li id="k-0" role="option" data-value="a">A</li><li id="k-1" role="option" data-value="b">B</li></ul></div></div></div>`);
+  const enhanced = enhance(root);
+  cleanup.push(() => enhanced.destroy());
+  document.getElementById("k").focus();
+  await userEvent.keyboard("b{Enter}");
+  expect(new FormData(document.getElementById("outer")).getAll("tag")).toEqual(["a", "b"]);
 });
 
 test("Tabs inside Tabs keep their own selection (server-rendered)", () => {
