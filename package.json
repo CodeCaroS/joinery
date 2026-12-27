@@ -42,11 +42,14 @@
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "svelte": "^5.63.0",
+    "svelte-check": "^4.8.2",
+    "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2",
     "typescript-5": "npm:typescript@^5.9.3",
     "vite": "^8.4.5",
     "vitest": "^5.1.2",
-    "vue": "^3.5.0"
+    "vue": "^3.5.0",
+    "vue-tsc": "^3.4.5"
   },
   "workspaces": [
     "packages/*"

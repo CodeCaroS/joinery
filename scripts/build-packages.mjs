@@ -6,11 +6,12 @@ import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { transformWithOxc } from "vite";
 import { compileScript, parse } from "@vue/compiler-sfc";
-import { reactTypes } from "./react-types.mjs";
+import { reactTypes, svelteTypes, vueTypes } from "./component-types.mjs";
 import { loadRegistry } from "./registry-lib.mjs";
 
 // fileURLToPath, not .pathname: on Windows .pathname is "/C:/…", which path.join turns into "C:\\C:\\…" (#155).
 const root = fileURLToPath(new URL("../packages/", import.meta.url));
+const components = loadRegistry().elements.filter(e => e.kind === "component");
 // Local imports point at the compiled files.
 const relink = code => code.replace(/(from\s+["']\.\/[^"']+)\.(jsx|vue)(["'])/g, "$1.js$3");
 
@@ -29,7 +30,7 @@ async function build(pkg, compile) {
 await build("react", async (code, file) =>
   (await transformWithOxc(code, file, { lang: "jsx", jsx: { runtime: "automatic" } })).code);
 writeFileSync(join(root, "react", "dist", "index.d.ts"), reactTypes(
-  loadRegistry().elements.filter(e => e.kind === "component"), await import(pathToFileURL(join(root, "react", "dist", "index.js")))));
+  components, await import(pathToFileURL(join(root, "react", "dist", "index.js")))));
 
 await build("vue", async (code, file) => {
   const { descriptor, errors } = parse(code, { filename: file });
@@ -38,6 +39,11 @@ await build("vue", async (code, file) => {
   const id = file.replace(/\.vue$/, "").toLowerCase();
   return compileScript(descriptor, { id, inlineTemplate: true }).content;
 });
+
+writeFileSync(join(root, "vue", "dist", "index.d.ts"), vueTypes(components));
+// Svelte ships its sources; only the declarations are built.
+mkdirSync(join(root, "svelte", "dist"), { recursive: true });
+writeFileSync(join(root, "svelte", "dist", "index.d.ts"), svelteTypes(components));
 
 // Every package carries the license; npm adds LICENSE and README.md from the package folder.
 for (const pkg of ["core", "react", "vue", "svelte", "python"]) copyFileSync(new URL("../LICENSE", import.meta.url), join(root, pkg, "LICENSE"));

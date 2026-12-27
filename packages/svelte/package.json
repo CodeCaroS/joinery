@@ -23,11 +23,13 @@
     "provenance": true
   },
   "files": [
-    "src"
+    "src",
+    "dist"
   ],
   "svelte": "./src/index.js",
   "exports": {
     ".": {
+      "types": "./dist/index.d.ts",
       "svelte": "./src/index.js",
       "default": "./src/index.js"
     }
@@ -40,5 +42,6 @@
   },
   "peerDependencies": {
     "svelte": "^5.16.0"
-  }
+  },
+  "types": "./dist/index.d.ts"
 }

@@ -26,7 +26,10 @@
     "dist"
   ],
   "exports": {
-    ".": "./dist/index.js"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
   },
   "sideEffects": [
     "./dist/index.js"
@@ -36,5 +39,6 @@
   },
   "peerDependencies": {
     "vue": "^3.4"
-  }
+  },
+  "types": "./dist/index.d.ts"
 }
