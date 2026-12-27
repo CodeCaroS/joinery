@@ -11,6 +11,7 @@ const WEBKIT = "org.webkit.Playwright";
 const PAUSES = [5_000, 10_000, 20_000];
 /** The way to the page takes about 15 seconds. */
 const NAVIGATION_LIMIT = 60_000;
+const STOP_LIMIT = 45_000;
 
 async function start() {
   for (let i = 0; ; i++) {
@@ -22,7 +23,13 @@ async function start() {
     }
   }
 }
-const stop = () => voiceOver.stop().catch(() => {}); // not running is fine
+/** Guidepup first waits for what VoiceOver is doing, which can take many minutes when it no longer answers. */
+async function stop() {
+  const limit = new AbortController();
+  const stopped = voiceOver.stop().then(() => true);
+  const done = await Promise.race([stopped, delay(STOP_LIMIT, false, { signal: limit.signal })]).finally(() => limit.abort());
+  if (!done) throw new Error(`VoiceOver did not stop within ${STOP_LIMIT / 1000} s`);
+}
 
 /** Guidepup looks for the page in a loop without an end. When VoiceOver no longer answers, start it anew, once. */
 async function navigate(page) {
@@ -43,8 +50,8 @@ export const test = process.platform !== "darwin" ? screenReaderTest : screenRea
   runningVoiceOver: [async ({}, use) => {
     await start();
     await use(voiceOver);
-    await stop();
-  }, { scope: "worker", timeout: 3 * 60_000 }],
+    await stop().catch(error => console.log(error.message)); // already stopped, or stuck: the worker ends anyway
+  }, { scope: "worker", timeout: 6 * 60_000 }],
   screenReader: async ({ runningVoiceOver, page }, use) => {
     // What it said about the example before does not count for this one.
     await runningVoiceOver.clearSpokenPhraseLog();
