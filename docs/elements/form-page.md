@@ -15,7 +15,7 @@ One step of a longer form: where you are, one subject, and a button that says wh
 
 ## Code
 
-Each version runs as it stands (`tests/example-code.test.js`) and gives the HTML in [form-page.html](../../registry/pages/form-page.html). Texts and numbers are samples; loading, saving and what a button does are the app's.
+Set joinery up once as in [START.md](../../START.md): its CSS, `class="jn-root"` on the body, and `behaviors/auto.js` for HTML and Jinja. Each version then gives the HTML in [form-page.html](../../registry/pages/form-page.html) (`tests/example-code.test.js`). Texts and numbers are samples; loading, saving and what a button does are the app's.
 
 ### React
 
@@ -51,15 +51,16 @@ export default function Example() {
   return (
     <>
       <AppBar title="Daytrails" />
-      <main className="jn-container jn-container--narrow jn-stack jn-gap-5" id="main" tabIndex="-1">
+      <main className="jn-container jn-container--narrow jn-stack jn-gap-5" id="main" tabIndex={-1}>
         <Stepper current={1} steps={stepperSteps} />
         <div className="jn-stack jn-gap-1">
           <h1>Who is coming?</h1>
           <p className="jn-quiet">Harbor at dusk, Sunday, 3 January, 16:15</p>
         </div>
-        <form className="jn-stack jn-gap-4" action="/book/check" noValidate>
+        <form method="post" className="jn-stack jn-gap-4" action="/book/check" noValidate>
           <NumberField
             id="adults"
+            name="adults"
             label="Adults"
             value={adults}
             onChange={setAdults}
@@ -69,6 +70,7 @@ export default function Example() {
           />
           <NumberField
             id="children"
+            name="children"
             label="Children under 14"
             value={children}
             onChange={setChildren}
@@ -92,7 +94,7 @@ export default function Example() {
             onChange={setNeeds}
             options={checkboxGroupOptions}
           />
-          <TextField id="note" label="Anything else (optional)" multiline />
+          <TextField id="note" name="note" label="Anything else (optional)" multiline />
           <ActionBar>
             <Button type="submit">Continue to contact</Button>
             <Button variant="secondary">Save and finish later</Button>
@@ -145,10 +147,11 @@ const needs = ref([]);
       <h1>Who is coming?</h1>
       <p class="jn-quiet">Harbor at dusk, Sunday, 3 January, 16:15</p>
     </div>
-    <form class="jn-stack jn-gap-4" action="/book/check" novalidate>
-      <NumberField id="adults" label="Adults" v-model="adults" :min="1" :max="12" width="xs" />
+    <form method="post" class="jn-stack jn-gap-4" action="/book/check" novalidate>
+      <NumberField id="adults" name="adults" label="Adults" v-model="adults" :min="1" :max="12" width="xs" />
       <NumberField
         id="children"
+        name="children"
         label="Children under 14"
         v-model="children"
         :min="0"
@@ -169,7 +172,7 @@ const needs = ref([]);
         v-model="needs"
         :options="checkboxGroupOptions"
       />
-      <TextField id="note" label="Anything else (optional)" multiline />
+      <TextField id="note" name="note" label="Anything else (optional)" multiline />
       <ActionBar>
         <Button type="submit">Continue to contact</Button>
         <Button variant="secondary">Save and finish later</Button>
@@ -218,10 +221,19 @@ const needs = ref([]);
     <h1>Who is coming?</h1>
     <p class="jn-quiet">Harbor at dusk, Sunday, 3 January, 16:15</p>
   </div>
-  <form class="jn-stack jn-gap-4" action="/book/check" novalidate>
-    <NumberField id="adults" label="Adults" bind:value={adults} min={1} max={12} width="xs" />
+  <form method="post" class="jn-stack jn-gap-4" action="/book/check" novalidate>
+    <NumberField
+      id="adults"
+      name="adults"
+      label="Adults"
+      bind:value={adults}
+      min={1}
+      max={12}
+      width="xs"
+    />
     <NumberField
       id="children"
+      name="children"
       label="Children under 14"
       bind:value={children}
       min={0}
@@ -242,7 +254,7 @@ const needs = ref([]);
       bind:value={needs}
       options={checkboxGroupOptions}
     />
-    <TextField id="note" label="Anything else (optional)" multiline />
+    <TextField id="note" name="note" label="Anything else (optional)" multiline />
     <ActionBar>
       <Button type="submit">Continue to contact</Button>
       <Button variant="secondary">Save and finish later</Button>
@@ -287,10 +299,11 @@ const needs = ref([]);
     <h1>Who is coming?</h1>
     <p class="jn-quiet">Harbor at dusk, Sunday, 3 January, 16:15</p>
   </div>
-  <form class="jn-stack jn-gap-4" action="/book/check" novalidate>
-    {{ NumberField(id="adults", label="Adults", value=2, min=1, max=12, width="xs") }}
+  <form method="post" class="jn-stack jn-gap-4" action="/book/check" novalidate>
+    {{ NumberField(id="adults", name="adults", label="Adults", value=2, min=1, max=12, width="xs") }}
     {{ NumberField(
       id="children",
+      name="children",
       label="Children under 14",
       value=0,
       min=0,
@@ -311,7 +324,7 @@ const needs = ref([]);
       value=[],
       options=checkbox_group_options
     ) }}
-    {{ TextField(id="note", label="Anything else (optional)", multiline=true) }}
+    {{ TextField(id="note", name="note", label="Anything else (optional)", multiline=true) }}
     {% call ActionBar() %}
       {% call Button(type="submit") %}Continue to contact{% endcall %}
       {% call Button(variant="secondary") %}Save and finish later{% endcall %}
@@ -322,7 +335,9 @@ const needs = ref([]);
 
 ## Rules
 
-- Leave the app's navigation out while people are in the flow, and keep a way to save and leave. ([nng-wizards](#source-nng-wizards))
+- Keep a way to save and leave on every step. ([nng-wizards](#source-nng-wizards))
+- The app's navigation stays out here, so nobody leaves by accident; the name in the bar still leads home. (*no source: own assessment*)
+- Opened from the check page to change one answer, the step keeps its form, and its button leads back there. ([govuk-check-answers](#source-govuk-check-answers))
 
 ## Relations
 
@@ -339,3 +354,4 @@ const needs = ref([]);
 ## Sources
 
 - <a id="source-nng-wizards"></a>**nng-wizards** (docs): [Nielsen Norman Group: Wizards, Definition and Design Recommendations](https://www.nngroup.com/articles/wizards/)
+- <a id="source-govuk-check-answers"></a>**govuk-check-answers** (docs): [GOV.UK Design System: Check answers (summary before sending, a Change link per answer, answers kept)](https://design-system.service.gov.uk/patterns/check-answers/)

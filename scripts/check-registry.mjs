@@ -67,6 +67,14 @@ for (const el of elements) {
     if (/\sstyle="/.test(el.examples[0].html.replace(/<[^>]*class="[^"]*\bjn-[^>]*>/g, ""))) err(el, "a page has no styles of its own");
     const used = usedIn(el.body ?? []);
     for (const name of used) if (!elements.some(e => e.kind === "component" && e.name === name)) err(el, `unknown component "${name}"`);
+    // A form sends its fields by name; without one the answer is lost. And with GET they would stand in the address.
+    const inForms = (nodes, form) => { for (const n of nodes) if (typeof n !== "string") {
+      if (n.tag === "form" && n.attrs?.method !== "post") err(el, "a form needs method post");
+      const known = elements.find(e => e.name === n.c);
+      if (form && known?.props.some(p => p.name === "id") && known.model && !["RadioGroup", "CheckboxGroup"].includes(n.c) && !n.props.name) err(el, `${n.c} "${n.props.id}" in a form needs a name`);
+      inForms(n.children ?? [], form || n.tag === "form");
+    } };
+    inForms(el.body ?? [], false);
     if (!el.parts?.length) err(el, "a page says why its parts are there (parts)");
     for (const p of el.parts ?? []) if (!p.why?.endsWith(".") || !used.includes(elements.find(e => e.id === p.element)?.name)) err(el, `part "${p.element}" needs "why" as a sentence and has to be on the page`);
   }

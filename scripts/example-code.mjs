@@ -1,5 +1,6 @@
 // The code the docs show for an example or a whole page, in each framework, from one description of it: a tree of
-//   "text" | { c: "Button", props, slots, children } | { tag: "main", attrs, children }
+//   "text" | { c: "Button", props, slots, children, opens } | { tag: "main", attrs, children }
+// opens: the id of the dialog a button opens; the code gets the state that opens and closes it.
 // Lists and objects become constants, and a value the app holds (the registry field "model") becomes state with the
 // framework's own binding, so the code works when it is pasted. tests/example-code.test.js runs all of it.
 const words = s => String(s).normalize("NFD").replace(/[^A-Za-z0-9]+/g, " ").replace(/([a-z0-9])([A-Z])/g, "$1 $2").trim().toLowerCase().split(/\s+/);
@@ -25,12 +26,14 @@ const py = (v, indent = "") => {
 };
 const pad = text => text.split("\n").map(l => (l ? `  ${l}` : l)).join("\n");
 const VOID = new Set(["img", "input", "br", "hr"]);
-const REACT_ATTRS = { class: "className", for: "htmlFor", novalidate: "noValidate", tabindex: "tabIndex" };
+const REACT_ATTRS = { class: "className", for: "htmlFor", novalidate: "noValidate", tabindex: "tabIndex", autocomplete: "autoComplete", inputmode: "inputMode",
+  spellcheck: "spellCheck", enterkeyhint: "enterKeyHint", readonly: "readOnly", maxlength: "maxLength", minlength: "minLength" };
 const plain = s => !/["{}<>&\\\n]/.test(s); // can stand in markup as it is
 const isObject = v => v !== null && typeof v === "object";
 
 function write(tree, fw, byName) {
   const used = new Set(), names = new Set(), constants = [], states = [], sets = [];
+  const opened = new Map(); // the state behind each dialog that a button opens, by the dialog's id
   const nameIt = (text, style = camel) => {
     let base = style(text);
     if (!/^[a-z]/.test(base) || RESERVED.has(base)) base = style(`${text} value`);
@@ -64,9 +67,12 @@ function write(tree, fw, byName) {
     return fw === "jinja" ? `{{ ${JSON.stringify(s)} }}` : `{${JSON.stringify(s)}}`;
   };
   const prop = (owner, k, v) => {
-    const key = fw === "react" ? REACT_ATTRS[k] ?? k : k;
+    // A component's own prop keeps its name (PasswordField has an autocomplete).
+    const own = byName.get(owner)?.props.some(p => p.name === k);
+    const key = fw === "react" && !own ? REACT_ATTRS[k] ?? k : k;
     if (typeof v === "string") return plain(v) ? `${key}="${v}"` : fw === "vue" ? `:${key}="${constant(`${owner} ${k}`, v)}"` : `${key}={${JSON.stringify(v)}}`;
     if (v === true) return key;
+    if (typeof v === "number" && fw !== "react" && !byName.has(owner)) return `${key}="${v}"`;
     const value = isObject(v) ? constant(`${owner} ${k}`, v) : String(v);
     return fw === "vue" ? `:${key}="${value}"` : `${key}={${value}}`;
   };
@@ -79,11 +85,26 @@ function write(tree, fw, byName) {
     const own = (el.events ?? []).some(e => e.name === "change" && e.type !== "native"); // gives the value itself
     return [`${el.model}={${name}}`, own ? `onChange={${set}}` : `onChange={event => ${set}(event.target.value)}`];
   };
+  // The state of a dialog: a button sets it, and every way the dialog reports its end takes it back.
+  const openState = id => {
+    if (!opened.has(id)) {
+      const name = nameIt(`${id} open`);
+      opened.set(id, { name, react: `set${name[0].toUpperCase()}${name.slice(1)}` });
+      states.push({ value: false, ...opened.get(id) });
+    }
+    return opened.get(id);
+  };
+  const setter = (id, event, value) => {
+    const s = openState(id);
+    if (fw === "react") return `on${event[0].toUpperCase()}${event.slice(1)}={() => ${s.react}(${value})}`;
+    return fw === "vue" ? `@${event}="${s.name} = ${value}"` : `on${event}={() => (${s.name} = ${value})}`;
+  };
   const component = n => {
     const el = byName.get(n.c), props = n.props ?? {}, slots = Object.entries(n.slots ?? {});
     if (!el) throw new Error(`unknown component ${n.c}`);
     used.add(n.c);
     if (fw === "jinja") {
+      if (n.opens) sets.push(`{# "${n.children.join("")}" opens the dialog from your script: document.getElementById("${n.opens}").joinery.set("open", true) #}`);
       const given = slots.map(([slot, nodes]) => {
         const inner = body(nodes), name = nameIt(`${props.id ?? n.c} ${slot}`, snake);
         sets.push(`{% set ${name} %}${inner}{% endset %}`);
@@ -103,8 +124,10 @@ function write(tree, fw, byName) {
       const call = one.length > 100 ? `${n.c}(\n  ${args.join(",\n  ")}\n)` : one;
       return n.children?.length ? `{% call ${call} %}${body(n.children)}{% endcall %}` : `{{ ${call} }}`;
     }
-    const stateful = el.model && props[el.model] !== undefined && props[el.model] !== null;
+    const stateful = el.model && el.model in props;
     const attrs = Object.entries(props).flatMap(([k, v]) => (stateful && k === el.model ? bound(el, props) : [prop(n.c, k, v)]));
+    if (n.opens) attrs.push(setter(n.opens, "click", true));
+    if (targets.has(props.id)) attrs.push(fw === "vue" ? `:open="${openState(props.id).name}"` : `open={${openState(props.id).name}}`, ...el.events.map(e => setter(props.id, e.name, false)));
     let inner = body(n.children);
     if (fw === "react") attrs.push(...slots.map(([slot, nodes]) => { const c = nodes.length === 1 && !isText(nodes[0]) ? node(nodes[0]) : `<>${body(nodes)}</>`; return c.includes("\n") ? `${slot}={\n${pad(c)}\n}` : `${slot}={${c}}`; }));
     else if (slots.length) {
@@ -121,6 +144,8 @@ function write(tree, fw, byName) {
     return markup(n.tag, attrs, body(n.children), VOID.has(n.tag));
   };
 
+  const findTargets = nodes => nodes.flatMap(n => (isText(n) ? [] : [...(n.opens ? [n.opens] : []), ...findTargets(n.children ?? []), ...Object.values(n.slots ?? {}).flatMap(findTargets)]));
+  const targets = new Set(findTargets(tree));
   const code = tree.map(node).join("\n");
   const imports = [...used].sort();
   const from = `import { ${imports.join(", ")} } from "@codecaros/joinery-${fw}";`;

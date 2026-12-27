@@ -15,7 +15,7 @@ What needs attention today, a few figures and how the weeks compare. For an app 
 
 ## Code
 
-Each version runs as it stands (`tests/example-code.test.js`) and gives the HTML in [dashboard-page.html](../../registry/pages/dashboard-page.html). Texts and numbers are samples; loading, saving and what a button does are the app's.
+Set joinery up once as in [START.md](../../START.md): its CSS, `class="jn-root"` on the body, and `behaviors/auto.js` for HTML and Jinja. Each version then gives the HTML in [dashboard-page.html](../../registry/pages/dashboard-page.html) (`tests/example-code.test.js`). Texts and numbers are samples; loading, saving and what a button does are the app's.
 
 ### React
 
@@ -45,7 +45,7 @@ export default function Example() {
   return (
     <>
       <AppBar title="Daytrails" items={appBarItems} withBottomBar />
-      <main className="jn-container jn-stack jn-gap-5" id="main" tabIndex="-1">
+      <main className="jn-container jn-stack jn-gap-5" id="main" tabIndex={-1}>
         <div className="jn-stack jn-gap-1">
           <h1>Today</h1>
           <p className="jn-quiet">Sunday, 27 December. Two walks, 19 guests.</p>
@@ -66,7 +66,7 @@ export default function Example() {
             href="/walks/roofs"
             source="Mira Lund, 3 guests, 29 December"
           >
-            <Button variant="secondary" size="small">Confirm</Button>
+            <Button variant="secondary" size="small" aria-label="Confirm Old town roofs">Confirm</Button>
           </ListRow>
           <ListRow
             stateLabel="New booking"
@@ -74,7 +74,7 @@ export default function Example() {
             href="/walks/forest"
             source="Tom Berger, 2 guests, 2 January"
           >
-            <Button variant="secondary" size="small">Confirm</Button>
+            <Button variant="secondary" size="small" aria-label="Confirm Winter forest">Confirm</Button>
           </ListRow>
         </ListGroup>
         <section className="jn-stack" aria-labelledby="week">
@@ -149,7 +149,7 @@ const bottomBarItems = [
         href="/walks/roofs"
         source="Mira Lund, 3 guests, 29 December"
       >
-        <Button variant="secondary" size="small">Confirm</Button>
+        <Button variant="secondary" size="small" aria-label="Confirm Old town roofs">Confirm</Button>
       </ListRow>
       <ListRow
         stateLabel="New booking"
@@ -157,7 +157,7 @@ const bottomBarItems = [
         href="/walks/forest"
         source="Tom Berger, 2 guests, 2 January"
       >
-        <Button variant="secondary" size="small">Confirm</Button>
+        <Button variant="secondary" size="small" aria-label="Confirm Winter forest">Confirm</Button>
       </ListRow>
     </ListGroup>
     <section class="jn-stack" aria-labelledby="week">
@@ -231,7 +231,7 @@ const bottomBarItems = [
       href="/walks/roofs"
       source="Mira Lund, 3 guests, 29 December"
     >
-      <Button variant="secondary" size="small">Confirm</Button>
+      <Button variant="secondary" size="small" aria-label="Confirm Old town roofs">Confirm</Button>
     </ListRow>
     <ListRow
       stateLabel="New booking"
@@ -239,7 +239,7 @@ const bottomBarItems = [
       href="/walks/forest"
       source="Tom Berger, 2 guests, 2 January"
     >
-      <Button variant="secondary" size="small">Confirm</Button>
+      <Button variant="secondary" size="small" aria-label="Confirm Winter forest">Confirm</Button>
     </ListRow>
   </ListGroup>
   <section class="jn-stack" aria-labelledby="week">
@@ -314,7 +314,7 @@ const bottomBarItems = [
       href="/walks/roofs",
       source="Mira Lund, 3 guests, 29 December"
     ) %}
-      {% call Button(variant="secondary", size="small") %}Confirm{% endcall %}
+      {% call Button(variant="secondary", size="small", **{"aria-label": "Confirm Old town roofs"}) %}Confirm{% endcall %}
     {% endcall %}
     {% call ListRow(
       stateLabel="New booking",
@@ -322,7 +322,7 @@ const bottomBarItems = [
       href="/walks/forest",
       source="Tom Berger, 2 guests, 2 January"
     ) %}
-      {% call Button(variant="secondary", size="small") %}Confirm{% endcall %}
+      {% call Button(variant="secondary", size="small", **{"aria-label": "Confirm Winter forest"}) %}Confirm{% endcall %}
     {% endcall %}
   {% endcall %}
   <section class="jn-stack" aria-labelledby="week">

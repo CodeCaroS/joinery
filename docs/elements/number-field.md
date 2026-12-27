@@ -45,7 +45,7 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 ### Empty with an error
 
 ```json
-{"props":{"id":"minutes","label":"Duration","min":5,"max":240,"step":5,"unit":"min","error":"Enter a duration between 5 and 240 minutes."}}
+{"props":{"id":"minutes","label":"Duration","min":5,"max":240,"step":5,"unit":"min","error":"Enter a duration between 5 and 240 minutes.","value":null}}
 ```
 
 ```html

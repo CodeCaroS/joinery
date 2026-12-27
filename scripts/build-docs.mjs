@@ -60,7 +60,7 @@ for (const el of elements) {
 
   if (el.kind === "page") {
     L.push("## Parts", "", ...el.parts.map(p => `- ${link(p.element)}: ${p.why}`), "");
-    L.push("## Code", "", `Each version runs as it stands (\`tests/example-code.test.js\`) and gives the HTML in [${el.id}.html](../../registry/pages/${el.id}.html). Texts and numbers are samples; loading, saving and what a button does are the app's.`, "");
+    L.push("## Code", "", `Set joinery up once as in [START.md](../../START.md): its CSS, \`class="jn-root"\` on the body, and \`behaviors/auto.js\` for HTML and Jinja. Each version then gives the HTML in [${el.id}.html](../../registry/pages/${el.id}.html) (\`tests/example-code.test.js\`). Texts and numbers are samples; loading, saving and what a button does are the app's.`, "");
     for (const [fw, code] of Object.entries(codeOf(el.body, byName))) L.push(`### ${{ react: "React", vue: "Vue", svelte: "Svelte", jinja: "Jinja" }[fw]}`, "", `\`\`\`${fw === "react" ? "jsx" : fw}`, code, "```", "");
   } else if (el.examples?.length) {
     L.push("## Examples", "", "Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/parity.test.js` and must produce exactly this HTML.", "");

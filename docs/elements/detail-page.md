@@ -15,7 +15,7 @@ One thing in full: what it is, its state, its facts, the one thing people come t
 
 ## Code
 
-Each version runs as it stands (`tests/example-code.test.js`) and gives the HTML in [detail-page.html](../../registry/pages/detail-page.html). Texts and numbers are samples; loading, saving and what a button does are the app's.
+Set joinery up once as in [START.md](../../START.md): its CSS, `class="jn-root"` on the body, and `behaviors/auto.js` for HTML and Jinja. Each version then gives the HTML in [detail-page.html](../../registry/pages/detail-page.html) (`tests/example-code.test.js`). Texts and numbers are samples; loading, saving and what a button does are the app's.
 
 ### React
 
@@ -58,7 +58,7 @@ export default function Example() {
   return (
     <>
       <AppBar title="Daytrails" items={appBarItems} withBottomBar />
-      <main className="jn-container jn-stack jn-gap-5" id="main" tabIndex="-1">
+      <main className="jn-container jn-stack jn-gap-5" id="main" tabIndex={-1}>
         <Breadcrumbs items={breadcrumbsItems} />
         <div className="jn-cluster">
           <h1>Harbor at dusk</h1>

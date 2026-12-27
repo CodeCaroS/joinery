@@ -12,7 +12,7 @@ New:
 
 Fixed:
 
-- The code the docs show for each example now works when it is pasted, and a test runs all of it. Vue code used `value` where the component takes `v-model`, and React and Svelte code showed fields that could not be changed.
+- The code the docs show for each example works when it is pasted. React code showed fields that could not be changed, Vue code used `value` where the component takes `v-model`, and in Svelte the app did not get the new value. Tests render all of it, and change every field of the React code in a browser.
 
 ## 0.59.0
 

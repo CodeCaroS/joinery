@@ -14,7 +14,7 @@ Two fields and one button. Nothing else competes, and a password manager can fil
 
 ## Code
 
-Each version runs as it stands (`tests/example-code.test.js`) and gives the HTML in [sign-in-page.html](../../registry/pages/sign-in-page.html). Texts and numbers are samples; loading, saving and what a button does are the app's.
+Set joinery up once as in [START.md](../../START.md): its CSS, `class="jn-root"` on the body, and `behaviors/auto.js` for HTML and Jinja. Each version then gives the HTML in [sign-in-page.html](../../registry/pages/sign-in-page.html) (`tests/example-code.test.js`). Texts and numbers are samples; loading, saving and what a button does are the app's.
 
 ### React
 
@@ -25,11 +25,11 @@ export default function Example() {
   return (
     <>
       <AppBar title="Daytrails" />
-      <main className="jn-container jn-container--narrow jn-stack jn-gap-5" id="main" tabIndex="-1">
+      <main className="jn-container jn-container--narrow jn-stack jn-gap-5" id="main" tabIndex={-1}>
         <h1>Sign in</h1>
-        <form className="jn-stack jn-gap-4" action="/" noValidate>
-          <TextField id="email" label="Email" type="email" autocomplete="username" />
-          <PasswordField id="password" label="Password" autocomplete="current-password" />
+        <form method="post" className="jn-stack jn-gap-4" action="/" noValidate>
+          <TextField id="email" name="email" label="Email" type="email" autoComplete="username" />
+          <PasswordField id="password" name="password" label="Password" autocomplete="current-password" />
           <div className="jn-cluster jn-gap-4">
             <Button type="submit">Sign in</Button>
             <a href="/reset">Forgot your password?</a>
@@ -53,9 +53,9 @@ import { AppBar, Button, PasswordField, TextField } from "@codecaros/joinery-vue
   <AppBar title="Daytrails" />
   <main class="jn-container jn-container--narrow jn-stack jn-gap-5" id="main" tabindex="-1">
     <h1>Sign in</h1>
-    <form class="jn-stack jn-gap-4" action="/" novalidate>
-      <TextField id="email" label="Email" type="email" autocomplete="username" />
-      <PasswordField id="password" label="Password" autocomplete="current-password" />
+    <form method="post" class="jn-stack jn-gap-4" action="/" novalidate>
+      <TextField id="email" name="email" label="Email" type="email" autocomplete="username" />
+      <PasswordField id="password" name="password" label="Password" autocomplete="current-password" />
       <div class="jn-cluster jn-gap-4">
         <Button type="submit">Sign in</Button>
         <a href="/reset">Forgot your password?</a>
@@ -76,9 +76,9 @@ import { AppBar, Button, PasswordField, TextField } from "@codecaros/joinery-vue
 <AppBar title="Daytrails" />
 <main class="jn-container jn-container--narrow jn-stack jn-gap-5" id="main" tabindex="-1">
   <h1>Sign in</h1>
-  <form class="jn-stack jn-gap-4" action="/" novalidate>
-    <TextField id="email" label="Email" type="email" autocomplete="username" />
-    <PasswordField id="password" label="Password" autocomplete="current-password" />
+  <form method="post" class="jn-stack jn-gap-4" action="/" novalidate>
+    <TextField id="email" name="email" label="Email" type="email" autocomplete="username" />
+    <PasswordField id="password" name="password" label="Password" autocomplete="current-password" />
     <div class="jn-cluster jn-gap-4">
       <Button type="submit">Sign in</Button>
       <a href="/reset">Forgot your password?</a>
@@ -99,9 +99,9 @@ import { AppBar, Button, PasswordField, TextField } from "@codecaros/joinery-vue
 {{ AppBar(title="Daytrails") }}
 <main class="jn-container jn-container--narrow jn-stack jn-gap-5" id="main" tabindex="-1">
   <h1>Sign in</h1>
-  <form class="jn-stack jn-gap-4" action="/" novalidate>
-    {{ TextField(id="email", label="Email", type="email", autocomplete="username") }}
-    {{ PasswordField(id="password", label="Password", autocomplete="current-password") }}
+  <form method="post" class="jn-stack jn-gap-4" action="/" novalidate>
+    {{ TextField(id="email", name="email", label="Email", type="email", autocomplete="username") }}
+    {{ PasswordField(id="password", name="password", label="Password", autocomplete="current-password") }}
     <div class="jn-cluster jn-gap-4">
       {% call Button(type="submit") %}Sign in{% endcall %}
       <a href="/reset">Forgot your password?</a>

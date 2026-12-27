@@ -15,7 +15,7 @@ Choices people make once and come back to rarely, in named sections. What applie
 
 ## Code
 
-Each version runs as it stands (`tests/example-code.test.js`) and gives the HTML in [settings-page.html](../../registry/pages/settings-page.html). Texts and numbers are samples; loading, saving and what a button does are the app's.
+Set joinery up once as in [START.md](../../START.md): its CSS, `class="jn-root"` on the body, and `behaviors/auto.js` for HTML and Jinja. Each version then gives the HTML in [settings-page.html](../../registry/pages/settings-page.html) (`tests/example-code.test.js`). Texts and numbers are samples; loading, saving and what a button does are the app's.
 
 ### React
 
@@ -44,29 +44,32 @@ export default function Example() {
   const [newBookings, setNewBookings] = useState(true);
   const [cancelledBookings, setCancelledBookings] = useState(true);
   const [weeklySummary, setWeeklySummary] = useState(false);
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   return (
     <>
       <AppBar title="Daytrails" items={appBarItems} withBottomBar />
-      <main className="jn-container jn-container--narrow jn-stack jn-gap-6" id="main" tabIndex="-1">
+      <main className="jn-container jn-container--narrow jn-stack jn-gap-6" id="main" tabIndex={-1}>
         <h1>Settings</h1>
         <section className="jn-stack" aria-labelledby="profile">
           <h2 id="profile">Your profile</h2>
-          <form className="jn-stack" noValidate>
+          <form method="post" className="jn-stack" noValidate action="/settings">
             <TextField
               id="name"
+              name="name"
               label="Name"
               value={name}
               onChange={event => setName(event.target.value)}
-              autocomplete="name"
+              autoComplete="name"
               width="m"
             />
             <TextField
               id="email"
+              name="email"
               label="Email"
               type="email"
               value={email}
               onChange={event => setEmail(event.target.value)}
-              autocomplete="email"
+              autoComplete="email"
               width="m"
               hint="Guests see it in their booking."
             />
@@ -89,13 +92,16 @@ export default function Example() {
           <h2 id="delete">Delete the account</h2>
           <p className="jn-prose">Your walks and the bookings for them are deleted too. This can't be undone.</p>
           <div>
-            <Button variant="danger">Delete account</Button>
+            <Button variant="danger" onClick={() => setDeleteDialogOpen(true)}>Delete account</Button>
           </div>
           <ConfirmDialog
             id="delete-dialog"
             title="Delete the account of Ines Kaya?"
             confirmLabel="Delete account"
             cancelLabel="Keep account"
+            open={deleteDialogOpen}
+            onConfirm={() => setDeleteDialogOpen(false)}
+            onCancel={() => setDeleteDialogOpen(false)}
           >Your 34 walks and 118 bookings are deleted for good.</ConfirmDialog>
         </section>
       </main>
@@ -132,6 +138,7 @@ const email = ref("ines@example.com");
 const newBookings = ref(true);
 const cancelledBookings = ref(true);
 const weeklySummary = ref(false);
+const deleteDialogOpen = ref(false);
 </script>
 
 <template>
@@ -140,10 +147,11 @@ const weeklySummary = ref(false);
     <h1>Settings</h1>
     <section class="jn-stack" aria-labelledby="profile">
       <h2 id="profile">Your profile</h2>
-      <form class="jn-stack" novalidate>
-        <TextField id="name" label="Name" v-model="name" autocomplete="name" width="m" />
+      <form method="post" class="jn-stack" novalidate action="/settings">
+        <TextField id="name" name="name" label="Name" v-model="name" autocomplete="name" width="m" />
         <TextField
           id="email"
+          name="email"
           label="Email"
           type="email"
           v-model="email"
@@ -170,13 +178,16 @@ const weeklySummary = ref(false);
       <h2 id="delete">Delete the account</h2>
       <p class="jn-prose">Your walks and the bookings for them are deleted too. This can't be undone.</p>
       <div>
-        <Button variant="danger">Delete account</Button>
+        <Button variant="danger" @click="deleteDialogOpen = true">Delete account</Button>
       </div>
       <ConfirmDialog
         id="delete-dialog"
         title="Delete the account of Ines Kaya?"
         confirmLabel="Delete account"
         cancelLabel="Keep account"
+        :open="deleteDialogOpen"
+        @confirm="deleteDialogOpen = false"
+        @cancel="deleteDialogOpen = false"
       >Your 34 walks and 118 bookings are deleted for good.</ConfirmDialog>
     </section>
   </main>
@@ -210,6 +221,7 @@ const weeklySummary = ref(false);
   let newBookings = $state(true);
   let cancelledBookings = $state(true);
   let weeklySummary = $state(false);
+  let deleteDialogOpen = $state(false);
 </script>
 
 <AppBar title="Daytrails" items={appBarItems} withBottomBar />
@@ -217,10 +229,11 @@ const weeklySummary = ref(false);
   <h1>Settings</h1>
   <section class="jn-stack" aria-labelledby="profile">
     <h2 id="profile">Your profile</h2>
-    <form class="jn-stack" novalidate>
-      <TextField id="name" label="Name" bind:value={name} autocomplete="name" width="m" />
+    <form method="post" class="jn-stack" novalidate action="/settings">
+      <TextField id="name" name="name" label="Name" bind:value={name} autocomplete="name" width="m" />
       <TextField
         id="email"
+        name="email"
         label="Email"
         type="email"
         bind:value={email}
@@ -247,13 +260,16 @@ const weeklySummary = ref(false);
     <h2 id="delete">Delete the account</h2>
     <p class="jn-prose">Your walks and the bookings for them are deleted too. This can't be undone.</p>
     <div>
-      <Button variant="danger">Delete account</Button>
+      <Button variant="danger" onclick={() => (deleteDialogOpen = true)}>Delete account</Button>
     </div>
     <ConfirmDialog
       id="delete-dialog"
       title="Delete the account of Ines Kaya?"
       confirmLabel="Delete account"
       cancelLabel="Keep account"
+      open={deleteDialogOpen}
+      onconfirm={() => (deleteDialogOpen = false)}
+      oncancel={() => (deleteDialogOpen = false)}
     >Your 34 walks and 118 bookings are deleted for good.</ConfirmDialog>
   </section>
 </main>
@@ -277,6 +293,7 @@ const weeklySummary = ref(false);
   {"href": "/settings", "label": "Settings", "current": true},
 ] %}
 {% set theme_switch_themes = [{"value": "plain", "label": "Plain"}, {"value": "blue", "label": "Blue"}] %}
+{# "Delete account" opens the dialog from your script: document.getElementById("delete-dialog").joinery.set("open", true) #}
 {% set bottom_bar_items = [
   {"href": "/", "label": "Today", "icon": "home"},
   {"href": "/walks", "label": "Walks", "icon": "search"},
@@ -288,10 +305,11 @@ const weeklySummary = ref(false);
   <h1>Settings</h1>
   <section class="jn-stack" aria-labelledby="profile">
     <h2 id="profile">Your profile</h2>
-    <form class="jn-stack" novalidate>
-      {{ TextField(id="name", label="Name", value="Ines Kaya", autocomplete="name", width="m") }}
+    <form method="post" class="jn-stack" novalidate action="/settings">
+      {{ TextField(id="name", name="name", label="Name", value="Ines Kaya", autocomplete="name", width="m") }}
       {{ TextField(
         id="email",
+        name="email",
         label="Email",
         type="email",
         value="ines@example.com",

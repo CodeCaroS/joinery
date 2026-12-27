@@ -5,6 +5,7 @@
 //   node tests/site/check.mjs [--shots <dir>]
 import { createServer } from "node:http";
 import { readFileSync, readdirSync, existsSync, mkdirSync } from "node:fs";
+import { availableParallelism } from "node:os";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
@@ -34,7 +35,8 @@ const seenLinks = new Set();
 // Every page: the full pages in every theme, the others in plain light and dark, the compare pages
 // (each already shows its example in every theme) once.
 const compare = readdirSync(join(root, "compare")).filter(f => f.endsWith(".html")).map(f => `compare/${f}`);
-for (const page of [...pages, ...compare]) {
+const work = [...pages, ...compare];
+const checkPage = async page => {
   const looks = full.has(page) ? themes.flatMap(t => [[t, "light"], [t, "dark"]])
     : page.startsWith("compare/") ? [["plain", "light"]] : [["plain", "light"], ["plain", "dark"]];
   for (const [theme, scheme] of looks) {
@@ -101,7 +103,11 @@ for (const page of [...pages, ...compare]) {
     }
     await context.close();
   }
-}
+};
+// Several pages at a time: a page mostly waits for its previews to load.
+await Promise.all(Array.from({ length: Math.min(4, availableParallelism()) }, async () => {
+  for (let page; (page = work.shift());) await checkPage(page);
+}));
 
 // Overview and element page (#229): no sideways scrolling, search and groups stay in reach, the pictures
 // are out of reach for keyboard and screen readers, and a link to a closed reference section opens it.

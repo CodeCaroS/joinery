@@ -21,12 +21,15 @@ A short form (keep it on one page), or one that people fill in often: they are f
 - A finished step links back; a step ahead is not a link until the ones before it are done. If the order doesn't matter, don't use steps: offer the sections side by side with Disclosure. ([nng-wizards](#source-nng-wizards), [wai-multi-page](#source-wai-multi-page))
 - Going back keeps everything, also what was typed in the step people leave. ([govuk-check-answers](#source-govuk-check-answers), [wai-multi-page](#source-wai-multi-page))
 - Never ask for the same thing twice: fill it in or offer it to choose, for example the delivery address as the billing address. ([wcag-redundant-entry](#source-wcag-redundant-entry), [govuk-question-pages](#source-govuk-question-pages))
-- The button names what comes next ("Continue to contact"), not Next. ([nng-wizards](#source-nng-wizards), [govuk-question-pages](#source-govuk-question-pages))
-- Let people leave and come back: "Save and finish later" saves the draft and says so in a Toast. Also save on every step, so a reload or a closed tab loses nothing. ([nng-wizards](#source-nng-wizards))
-- Check a step when its button is pressed. With an error people stay on the step, with an ErrorSummary on top; an error the server finds later links to the step and the field. ([govuk-validation](#source-govuk-validation), [govuk-error-summary](#source-govuk-error-summary))
+- The button names what comes next ("Continue to contact"), not Next. ([nng-wizards](#source-nng-wizards))
+- Let people leave and come back: "Save and finish later" saves the draft and says so in a Toast. ([nng-wizards](#source-nng-wizards))
+- Also save the draft on every step, so a reload or a closed tab loses nothing. (*no source: own assessment*)
+- Check a step when its button is pressed. With an error people stay on the step, with an ErrorSummary on top. ([govuk-validation](#source-govuk-validation), [govuk-error-summary](#source-govuk-error-summary))
+- An error the server finds later links to the step and the field it belongs to. (*no source: own assessment*)
 - The last step lists every answer with a Change link each. Change opens the step filled in, and its button leads back to the list, not through all the steps again. ([govuk-check-answers](#source-govuk-check-answers))
 - The last button says what happens ("Book for €36"), not Submit. ([govuk-check-answers](#source-govuk-check-answers))
-- Where the steps change without loading a page, set the page title and move the focus to the new step's heading, so a screen reader reads on from there. ([wai-multi-page](#source-wai-multi-page), [wcag-focus-order](#source-wcag-focus-order))
+- Where the steps change without loading a page, set the page title for each step. ([wai-multi-page](#source-wai-multi-page))
+- Move the focus to the new step's heading then, so a screen reader reads on from there. (*no source: own assessment*)
 
 ## Relations
 
@@ -48,4 +51,3 @@ A short form (keep it on one page), or one that people fill in often: they are f
 - <a id="source-wcag-redundant-entry"></a>**wcag-redundant-entry** (standard): [WCAG 2.2 SC 3.3.7 Redundant Entry](https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html)
 - <a id="source-govuk-validation"></a>**govuk-validation** (docs): [GOV.UK Design System: Recover from validation errors (when to validate, keep answers, "Error:" in the title, turn off HTML5 validation)](https://design-system.service.gov.uk/patterns/validation/)
 - <a id="source-govuk-error-summary"></a>**govuk-error-summary** (docs): [GOV.UK Design System: Error summary (focus, heading, one link per error, placement, same text as the field)](https://design-system.service.gov.uk/components/error-summary/)
-- <a id="source-wcag-focus-order"></a>**wcag-focus-order** (standard): [WCAG 2.2 SC 2.4.3 Focus Order](https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html)

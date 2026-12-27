@@ -15,7 +15,7 @@ A collection people search and narrow down: one search, a few filters, the numbe
 
 ## Code
 
-Each version runs as it stands (`tests/example-code.test.js`) and gives the HTML in [list-page.html](../../registry/pages/list-page.html). Texts and numbers are samples; loading, saving and what a button does are the app's.
+Set joinery up once as in [START.md](../../START.md): its CSS, `class="jn-root"` on the body, and `behaviors/auto.js` for HTML and Jinja. Each version then gives the HTML in [list-page.html](../../registry/pages/list-page.html) (`tests/example-code.test.js`). Texts and numbers are samples; loading, saving and what a button does are the app's.
 
 ### React
 
@@ -58,7 +58,7 @@ export default function Example() {
   return (
     <>
       <AppBar title="Daytrails" items={appBarItems} withBottomBar />
-      <main className="jn-container jn-stack jn-gap-5" id="main" tabIndex="-1">
+      <main className="jn-container jn-stack jn-gap-5" id="main" tabIndex={-1}>
         <div className="jn-cluster jn-gap-4">
           <h1>Walks</h1>
           <a className="jn-button jn-button--secondary" href="/walks/new">
@@ -66,7 +66,7 @@ export default function Example() {
           </a>
         </div>
         <FilterBar label="Filter walks" result="9 of 34 walks">
-          <TextField id="search" label="Search walks" type="search" autocomplete="off" />
+          <TextField id="search" label="Search walks" type="search" autoComplete="off" />
           <Select id="sort" label="Sort by" value={sort} onChange={setSort} options={selectOptions} />
           <FilterChips id="kind" label="Kind" value={kind} onChange={setKind} options={filterChipsOptions} />
         </FilterBar>
@@ -86,7 +86,7 @@ export default function Example() {
             </li>
             <li>
               <Card
-                id="roofs"
+                id="lights"
                 title="City of lights"
                 href="/walks/lights"
                 image={cardImage2}
@@ -197,7 +197,7 @@ const kind = ref(["evening"]);
         </li>
         <li>
           <Card
-            id="roofs"
+            id="lights"
             title="City of lights"
             href="/walks/lights"
             :image="cardImage2"
@@ -304,7 +304,7 @@ const kind = ref(["evening"]);
       </li>
       <li>
         <Card
-          id="roofs"
+          id="lights"
           title="City of lights"
           href="/walks/lights"
           image={cardImage2}
@@ -406,7 +406,7 @@ const kind = ref(["evening"]);
       </li>
       <li>
         {% call Card(
-          id="roofs",
+          id="lights",
           title="City of lights",
           href="/walks/lights",
           image={"src": "/photos/city.svg"},

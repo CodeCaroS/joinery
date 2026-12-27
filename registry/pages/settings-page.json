@@ -65,7 +65,7 @@
       "attrs": {
         "class": "jn-container jn-container--narrow jn-stack jn-gap-6",
         "id": "main",
-        "tabindex": "-1"
+        "tabindex": -1
       },
       "children": [
         {
@@ -93,14 +93,17 @@
             {
               "tag": "form",
               "attrs": {
+                "method": "post",
                 "class": "jn-stack",
-                "novalidate": true
+                "novalidate": true,
+                "action": "/settings"
               },
               "children": [
                 {
                   "c": "TextField",
                   "props": {
                     "id": "name",
+                    "name": "name",
                     "label": "Name",
                     "value": "Ines Kaya",
                     "autocomplete": "name",
@@ -111,6 +114,7 @@
                   "c": "TextField",
                   "props": {
                     "id": "email",
+                    "name": "email",
                     "label": "Email",
                     "type": "email",
                     "value": "ines@example.com",
@@ -244,7 +248,8 @@
                   },
                   "children": [
                     "Delete account"
-                  ]
+                  ],
+                  "opens": "delete-dialog"
                 }
               ]
             },

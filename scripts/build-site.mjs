@@ -231,7 +231,7 @@ for (const el of elements) {
 <h3 id="phone">On a phone</h3><figure class="site-example" aria-labelledby="phone"><iframe class="site-page site-page--phone" src="examples/${el.id}-1.html" title="${esc(el.name)} on a phone" loading="lazy"></iframe></figure>
 <p class="site-example__links"><a href="examples/${el.id}-1.html">Open alone</a> <a href="compare/${el.id}-1.html">All themes</a></p>`);
     add("Why these parts", `<dl class="site-dl">${el.parts.map(p => `<dt>${elLink(p.element)}</dt><dd>${prose(p.why)}</dd>`).join("")}</dl>`);
-    add("Code", `<p>It runs as it stands. The texts and numbers are samples; loading, saving and what a button does are your app's.</p><div class="site-fw">${segmented("Code for", FW.map(([k, l], i) => [k, l, i === 0]), " data-fw-switch")}</div><div class="site-code" data-code>${FW.map(([k, label]) => `<div class="site-code__panel" data-fw="${k}"${k === "html" ? "" : " hidden"}>${codeBlock(`code-0-${k}`, label, code[k], FW_LANGUAGE[k], `${el.name} ${label}`)}</div>`).join("")}</div>`);
+    add("Code", `<p>Set joinery up once as in <a href="start.html">Start here</a> (its CSS, <code>class="jn-root"</code> on the body, and <code>behaviors/auto.js</code> for HTML and Jinja); then this runs. The texts and numbers are samples; loading, saving and what a button does are your app's.</p><div class="site-fw">${segmented("Code for", FW.map(([k, l], i) => [k, l, i === 0]), " data-fw-switch")}</div><div class="site-code" data-code>${FW.map(([k, label]) => `<div class="site-code__panel" data-fw="${k}"${k === "html" ? "" : " hidden"}>${codeBlock(`code-0-${k}`, label, code[k], FW_LANGUAGE[k], `${el.name} ${label}`)}</div>`).join("")}</div>`);
   } else if (el.examples?.length) {
     add("Examples", `${el.kind === "component" ? `<div class="site-fw">${segmented("Code for", FW.map(([k, l], i) => [k, l, i === 0]), " data-fw-switch")}</div>` : ""}${el.examples.map((ex, i) => {
       const code = codeFor(el, ex);
@@ -376,7 +376,7 @@ writeFileSync(new URL("index.html", out), shell({
 <section aria-labelledby="different"><h2 id="different">What is different here</h2>
 <ul class="site-points">
 <li><h3>Rules with their sources</h3><p>Each element says when to use it, when not, and where each rule comes from. A rule without a source says so.</p></li>
-<li><h3>Four integrations, one result</h3><p>Every example is rendered by all four and has to give the same HTML. The code shown here is run in the tests.</p></li>
+<li><h3>Four integrations, one result</h3><p>Every example is rendered by all four and has to give the same HTML, also the code shown here.</p></li>
 <li><h3>Behavior in plain sentences</h3><p>What a component does is written as Given, When, Then, and runs in a real browser.</p></li>
 <li><h3>Made for coding agents too</h3><p>The whole system is also one data file and a DESIGN.md, so an agent picks the right part instead of inventing one.</p></li>
 </ul></section>`,

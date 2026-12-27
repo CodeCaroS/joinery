@@ -224,7 +224,8 @@ html:has(.site-tiles) { scroll-padding-block-end: 0; }
 .site-shots > li:has(a:focus-visible) { outline: var(--jn-focus-width) solid var(--jn-color-ink); outline-offset: var(--jn-focus-offset); }
 @media (hover: hover) { .site-shots > li:has(a):hover { border-color: var(--jn-color-ink); } }
 
-/* Whole pages at two widths. */
+/* Whole pages at two widths, and at phone size in the theme comparison. */
+.site-compare:not(.site-play) .site-page { block-size: 44rem; }
 .site-page--phone { max-inline-size: 390px; block-size: 44rem; }
 
 /* The start page. */

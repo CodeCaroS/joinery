@@ -15,7 +15,7 @@ The last step of a longer form: every answer in one place, each with a way to ch
 
 ## Code
 
-Each version runs as it stands (`tests/example-code.test.js`) and gives the HTML in [check-answers-page.html](../../registry/pages/check-answers-page.html). Texts and numbers are samples; loading, saving and what a button does are the app's.
+Set joinery up once as in [START.md](../../START.md): its CSS, `class="jn-root"` on the body, and `behaviors/auto.js` for HTML and Jinja. Each version then gives the HTML in [check-answers-page.html](../../registry/pages/check-answers-page.html) (`tests/example-code.test.js`). Texts and numbers are samples; loading, saving and what a button does are the app's.
 
 ### React
 
@@ -43,7 +43,7 @@ export default function Example() {
   return (
     <>
       <AppBar title="Daytrails" />
-      <main className="jn-container jn-container--narrow jn-stack jn-gap-5" id="main" tabIndex="-1">
+      <main className="jn-container jn-container--narrow jn-stack jn-gap-5" id="main" tabIndex={-1}>
         <Stepper current={3} steps={stepperSteps} />
         <h1>Check your booking</h1>
         <section className="jn-stack" aria-labelledby="walk">
@@ -54,8 +54,13 @@ export default function Example() {
           <h2 id="contact">Your contact details</h2>
           <DescriptionList items={descriptionListItems2} />
         </section>
-        <form className="jn-stack jn-gap-4" action="/" noValidate>
-          <Checkbox id="terms" label="I have read the terms" hint="Free to cancel until the day before." />
+        <form method="post" className="jn-stack jn-gap-4" action="/" noValidate>
+          <Checkbox
+            id="terms"
+            name="terms"
+            label="I have read the terms"
+            hint="Free to cancel until the day before."
+          />
           <div className="jn-cluster">
             <Button type="submit">Book for €36</Button>
             <Button variant="secondary">Save and finish later</Button>
@@ -104,8 +109,13 @@ const descriptionListItems2 = [
       <h2 id="contact">Your contact details</h2>
       <DescriptionList :items="descriptionListItems2" />
     </section>
-    <form class="jn-stack jn-gap-4" action="/" novalidate>
-      <Checkbox id="terms" label="I have read the terms" hint="Free to cancel until the day before." />
+    <form method="post" class="jn-stack jn-gap-4" action="/" novalidate>
+      <Checkbox
+        id="terms"
+        name="terms"
+        label="I have read the terms"
+        hint="Free to cancel until the day before."
+      />
       <div class="jn-cluster">
         <Button type="submit">Book for €36</Button>
         <Button variant="secondary">Save and finish later</Button>
@@ -151,8 +161,13 @@ const descriptionListItems2 = [
     <h2 id="contact">Your contact details</h2>
     <DescriptionList items={descriptionListItems2} />
   </section>
-  <form class="jn-stack jn-gap-4" action="/" novalidate>
-    <Checkbox id="terms" label="I have read the terms" hint="Free to cancel until the day before." />
+  <form method="post" class="jn-stack jn-gap-4" action="/" novalidate>
+    <Checkbox
+      id="terms"
+      name="terms"
+      label="I have read the terms"
+      hint="Free to cancel until the day before."
+    />
     <div class="jn-cluster">
       <Button type="submit">Book for €36</Button>
       <Button variant="secondary">Save and finish later</Button>
@@ -204,8 +219,13 @@ const descriptionListItems2 = [
     <h2 id="contact">Your contact details</h2>
     {{ DescriptionList(items=description_list_items_2) }}
   </section>
-  <form class="jn-stack jn-gap-4" action="/" novalidate>
-    {{ Checkbox(id="terms", label="I have read the terms", hint="Free to cancel until the day before.") }}
+  <form method="post" class="jn-stack jn-gap-4" action="/" novalidate>
+    {{ Checkbox(
+      id="terms",
+      name="terms",
+      label="I have read the terms",
+      hint="Free to cancel until the day before."
+    ) }}
     <div class="jn-cluster">
       {% call Button(type="submit") %}Book for €36{% endcall %}
       {% call Button(variant="secondary") %}Save and finish later{% endcall %}

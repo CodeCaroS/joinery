@@ -61,7 +61,7 @@
       "attrs": {
         "class": "jn-container jn-stack jn-gap-5",
         "id": "main",
-        "tabindex": "-1"
+        "tabindex": -1
       },
       "children": [
         {
@@ -225,7 +225,7 @@
                     {
                       "c": "Card",
                       "props": {
-                        "id": "roofs",
+                        "id": "lights",
                         "title": "City of lights",
                         "href": "/walks/lights",
                         "image": {

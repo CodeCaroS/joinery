@@ -61,7 +61,7 @@
       "attrs": {
         "class": "jn-container jn-stack jn-gap-5",
         "id": "main",
-        "tabindex": "-1"
+        "tabindex": -1
       },
       "children": [
         {
@@ -129,7 +129,8 @@
                   "c": "Button",
                   "props": {
                     "variant": "secondary",
-                    "size": "small"
+                    "size": "small",
+                    "aria-label": "Confirm Old town roofs"
                   },
                   "children": [
                     "Confirm"
@@ -150,7 +151,8 @@
                   "c": "Button",
                   "props": {
                     "variant": "secondary",
-                    "size": "small"
+                    "size": "small",
+                    "aria-label": "Confirm Winter forest"
                   },
                   "children": [
                     "Confirm"

@@ -38,6 +38,17 @@ const render = {
   jinja: async c => jinja[cases.indexOf(c)],
 };
 
+test("a value the app holds is bound both ways, and a dialog gets its state", () => {
+  const code = codeOf([{ c: "TextField", props: { id: "first-name", label: "Name", value: "Ada" } }, { c: "Select", props: { id: "sort", label: "Sort", value: "new", options: [] } },
+    { c: "Checkbox", props: { id: "terms", label: "Terms", checked: true } }, { c: "Button", opens: "gone", children: ["Delete"] },
+    { c: "ConfirmDialog", props: { id: "gone", title: "Delete it?", confirmLabel: "Delete", cancelLabel: "Keep" }, children: ["For good."] }], byName);
+  const has = (fw, ...lines) => { for (const line of lines) expect(code[fw]).toContain(line); };
+  has("react", 'const [firstName, setFirstName] = useState("Ada");', "value={firstName}", "onChange={event => setFirstName(event.target.value)}", "value={sort} onChange={setSort}", "checked={terms} onChange={setTerms}",
+    "onClick={() => setGoneOpen(true)}", "open={goneOpen}", "onConfirm={() => setGoneOpen(false)}", "onCancel={() => setGoneOpen(false)}");
+  has("vue", 'const firstName = ref("Ada");', 'v-model="firstName"', 'v-model="sort"', 'v-model="terms"', '@click="goneOpen = true"', ':open="goneOpen"', '@confirm="goneOpen = false"', '@cancel="goneOpen = false"');
+  has("svelte", 'let firstName = $state("Ada");', "bind:value={firstName}", "bind:value={sort}", "bind:checked={terms}", "onclick={() => (goneOpen = true)}", "open={goneOpen}", "onconfirm={() => (goneOpen = false)}");
+});
+
 describe.each(Object.keys(render))("%s", fw => {
   test.each(cases.map(c => [c.name, c]))("%s", async (_, c) => {
     const html = await render[fw](c);

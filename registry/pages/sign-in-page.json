@@ -39,7 +39,7 @@
       "attrs": {
         "class": "jn-container jn-container--narrow jn-stack jn-gap-5",
         "id": "main",
-        "tabindex": "-1"
+        "tabindex": -1
       },
       "children": [
         {
@@ -51,6 +51,7 @@
         {
           "tag": "form",
           "attrs": {
+            "method": "post",
             "class": "jn-stack jn-gap-4",
             "action": "/",
             "novalidate": true
@@ -60,6 +61,7 @@
               "c": "TextField",
               "props": {
                 "id": "email",
+                "name": "email",
                 "label": "Email",
                 "type": "email",
                 "autocomplete": "username"
@@ -69,6 +71,7 @@
               "c": "PasswordField",
               "props": {
                 "id": "password",
+                "name": "password",
                 "label": "Password",
                 "autocomplete": "current-password"
               }

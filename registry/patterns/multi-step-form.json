@@ -44,22 +44,29 @@
     {
       "text": "The button names what comes next (\"Continue to contact\"), not Next.",
       "sources": [
-        "nng-wizards",
-        "govuk-question-pages"
+        "nng-wizards"
       ]
     },
     {
-      "text": "Let people leave and come back: \"Save and finish later\" saves the draft and says so in a Toast. Also save on every step, so a reload or a closed tab loses nothing.",
+      "text": "Let people leave and come back: \"Save and finish later\" saves the draft and says so in a Toast.",
       "sources": [
         "nng-wizards"
       ]
     },
     {
-      "text": "Check a step when its button is pressed. With an error people stay on the step, with an ErrorSummary on top; an error the server finds later links to the step and the field.",
+      "text": "Also save the draft on every step, so a reload or a closed tab loses nothing.",
+      "sources": []
+    },
+    {
+      "text": "Check a step when its button is pressed. With an error people stay on the step, with an ErrorSummary on top.",
       "sources": [
         "govuk-validation",
         "govuk-error-summary"
       ]
+    },
+    {
+      "text": "An error the server finds later links to the step and the field it belongs to.",
+      "sources": []
     },
     {
       "text": "The last step lists every answer with a Change link each. Change opens the step filled in, and its button leads back to the list, not through all the steps again.",
@@ -74,11 +81,14 @@
       ]
     },
     {
-      "text": "Where the steps change without loading a page, set the page title and move the focus to the new step's heading, so a screen reader reads on from there.",
+      "text": "Where the steps change without loading a page, set the page title for each step.",
       "sources": [
-        "wai-multi-page",
-        "wcag-focus-order"
+        "wai-multi-page"
       ]
+    },
+    {
+      "text": "Move the focus to the new step's heading then, so a screen reader reads on from there.",
+      "sources": []
     }
   ],
   "relations": [

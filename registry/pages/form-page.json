@@ -25,9 +25,19 @@
   ],
   "rules": [
     {
-      "text": "Leave the app's navigation out while people are in the flow, and keep a way to save and leave.",
+      "text": "Keep a way to save and leave on every step.",
       "sources": [
         "nng-wizards"
+      ]
+    },
+    {
+      "text": "The app's navigation stays out here, so nobody leaves by accident; the name in the bar still leads home.",
+      "sources": []
+    },
+    {
+      "text": "Opened from the check page to change one answer, the step keeps its form, and its button leads back there.",
+      "sources": [
+        "govuk-check-answers"
       ]
     }
   ],
@@ -50,7 +60,7 @@
       "attrs": {
         "class": "jn-container jn-container--narrow jn-stack jn-gap-5",
         "id": "main",
-        "tabindex": "-1"
+        "tabindex": -1
       },
       "children": [
         {
@@ -100,6 +110,7 @@
         {
           "tag": "form",
           "attrs": {
+            "method": "post",
             "class": "jn-stack jn-gap-4",
             "action": "/book/check",
             "novalidate": true
@@ -109,6 +120,7 @@
               "c": "NumberField",
               "props": {
                 "id": "adults",
+                "name": "adults",
                 "label": "Adults",
                 "value": 2,
                 "min": 1,
@@ -120,6 +132,7 @@
               "c": "NumberField",
               "props": {
                 "id": "children",
+                "name": "children",
                 "label": "Children under 14",
                 "value": 0,
                 "min": 0,
@@ -177,6 +190,7 @@
               "c": "TextField",
               "props": {
                 "id": "note",
+                "name": "note",
                 "label": "Anything else (optional)",
                 "multiline": true
               }

@@ -16,3 +16,4 @@ screen-reader-report/
 visual-report/
 /.types-check/
 /.examples-check/
+/.examples-browser/

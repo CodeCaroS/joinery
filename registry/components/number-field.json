@@ -227,7 +227,8 @@
         "max": 240,
         "step": 5,
         "unit": "min",
-        "error": "Enter a duration between 5 and 240 minutes."
+        "error": "Enter a duration between 5 and 240 minutes.",
+        "value": null
       },
       "html": "<div class=\"jn-field jn-number jn-field--s\"><label class=\"jn-field__label\" for=\"minutes\">Duration</label><div class=\"jn-field__group\"><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"minutes\" aria-label=\"Decrease Duration\"><span class=\"jn-glyph jn-glyph--minus\" aria-hidden=\"true\"></span></button><input type=\"number\" id=\"minutes\" class=\"jn-field__control jn-number__input\" inputMode=\"decimal\" min=\"5\" max=\"240\" step=\"5\" aria-describedby=\"minutes-unit minutes-error\" aria-invalid=\"true\" value=\"\"/><span class=\"jn-field__affix\" id=\"minutes-unit\">min</span><button type=\"button\" class=\"jn-number__step\" tabindex=\"-1\" aria-controls=\"minutes\" aria-label=\"Increase Duration\"><span class=\"jn-glyph jn-glyph--plus\" aria-hidden=\"true\"></span></button></div><span class=\"jn-sr\" role=\"status\"></span><p class=\"jn-field__error\" id=\"minutes-error\">Enter a duration between 5 and 240 minutes.</p></div>"
     }
