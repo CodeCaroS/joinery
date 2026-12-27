@@ -1,6 +1,7 @@
 export type ColorName =
   | "paper" | "ink" | "quiet" | "line" | "edge" | "soft" | "raised" | "marker" | "marker-text" | "marker-edge" | "accent" | "on-accent"
   | "error" | "ok" | "code-keyword" | "code-string" | "code-literal";
+type CodeColorName = "code-keyword" | "code-string" | "code-literal";
 export type Corners = "sharp" | "slight" | "round";
 export interface Theme {
   name: string; label: string; description: string; font?: string; corners?: Corners;
@@ -18,7 +19,7 @@ export const SHADOW_RAISED: string;
 export function hexToOklch(hex: string): { l: number; c: number; h: number };
 export function oklchToHex(color: { l: number; c: number; h: number }): string;
 /** Fills in the code colors a theme leaves out. */
-export function withCodeColors<T extends { colors: Record<string, [string, string]> }>(theme: T): T;
+export function withCodeColors<T extends { colors: Omit<Theme["colors"], CodeColorName> & Partial<Theme["colors"]> }>(theme: T): T & { colors: Theme["colors"] };
 export function tintShadowColor(color: string, ink?: string): string;
 export function tintShadow(shadow: string, ink?: string): string;
 /** A full theme from one accent color, with every pair checked for contrast. */

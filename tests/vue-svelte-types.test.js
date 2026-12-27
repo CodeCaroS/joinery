@@ -5,6 +5,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { afterAll, beforeAll, expect, test } from "vitest";
+import { vueApi } from "../scripts/api-lib.mjs";
 import { loadRegistry } from "../scripts/registry-lib.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -30,7 +31,7 @@ const isContent = (el, k) => /^content$|=>/.test(el.props.find(p => p.name === k
 
 const VUE = `<script setup lang="ts">
 import { ref } from "vue";
-import { ActionBar, AppBar, Button, Checkbox, CheckboxGroup, Combobox, DescriptionList, Dialog, FileUpload, Icon, NumberField, RangeSlider, SegmentedControl, Select, Table, Tabs, TextField, ToggleGroup, TreeView,
+import { ActionBar, AppBar, Button, Checkbox, CheckboxGroup, Combobox, DescriptionList, Dialog, FileUpload, Icon, NumberField, PasswordField, RangeSlider, SegmentedControl, Select, Table, Tabs, TextField, ToggleGroup, TreeView,
   setIcons, setLink, type AppBarItem } from "@codecaros/joinery-vue";
 
 setIcons({ close: "fa-solid fa-xmark", add: ["M4 12L20 12"] });
@@ -44,6 +45,8 @@ const topics = ref<string[]>([]);
 const count = ref<number | null>(null);
 const range = ref<[number, number]>([20, 80]);
 const on = ref(false);
+const button = ref<InstanceType<typeof Button>>();
+const height = () => (button.value?.$el as HTMLElement).offsetHeight + (button.value?.$props.size ?? "").length;
 const rows = [{ title: "One", length: 3 }];
 </script>
 
@@ -52,6 +55,8 @@ const rows = [{ title: "One", length: 3 }];
   <Button type="submit" variant="danger" aria-describedby="x" class="wide" @click="event => event.preventDefault()"><template #iconStart><b /></template>Save</Button>
   <TextField id="a" label="Name" v-model="name" type="email" autocomplete="email" required />
   <TextField id="b" label="Note" multiline rows="4" />
+  <PasswordField id="p" label="Password" v-model="name" @toggle="visible => (on = visible)" />
+  <Button ref="button" @click="height()">Measure</Button>
   <Checkbox id="c" label="On" v-model="on" todo />
   <CheckboxGroup id="d" label="Layouts" :options="options" v-model="layouts" scroll />
   <SegmentedControl label="Layout" :options="options" v-model="layout" />
@@ -71,6 +76,8 @@ const rows = [{ title: "One", length: 3 }];
   <AppBar />
   <!-- @vue-expect-error no such variant -->
   <Button variant="huge">Save</Button>
+  <!-- @vue-expect-error a password is text -->
+  <PasswordField id="q" label="Password" @update:model-value="(value: number) => value" />
   <!-- @vue-expect-error a switch reports a boolean -->
   <Checkbox id="k" label="On" @update:model-value="(value: string) => value" />
   <!-- @vue-expect-error one value, not a list, without multiple -->
@@ -147,7 +154,7 @@ const CORE = `
 import { changeView } from "@codecaros/joinery-core/behaviors/view.js";
 import { matchesShortcut, formatShortcut } from "@codecaros/joinery-core/behaviors/shortcut.js";
 import { ICON_CREDIT } from "@codecaros/joinery-core/behaviors/icon-paths.js";
-import { createTheme, themeCss } from "@codecaros/joinery-core/behaviors/create-theme.js";
+import { createTheme, themeCss, withCodeColors, type Theme } from "@codecaros/joinery-core/behaviors/create-theme.js";
 import { readTheme, applyTheme } from "@codecaros/joinery-core/behaviors/theme-store.js";
 import { enhance } from "@codecaros/joinery-core/behaviors/enhance.js";
 import { checkFiles, uploadFile } from "@codecaros/joinery-core/behaviors/upload.js";
@@ -155,6 +162,7 @@ import { createAgentBridge } from "@codecaros/joinery-core/behaviors/agent.js";
 import { highlightMatches } from "@codecaros/joinery-core/behaviors/highlight-matches.js";
 import "@codecaros/joinery-core/behaviors/auto.js";
 
+export const complete = (file: Omit<Theme, "colors"> & { colors: Omit<Theme["colors"], "code-keyword" | "code-string" | "code-literal"> }) => themeCss(withCodeColors(file));
 export const credit: string = ICON_CREDIT.trim();
 export async function app(list: HTMLElement, files: FileList) {
   await changeView(() => { list.hidden = true; }, { direction: "back" });
@@ -177,6 +185,15 @@ test.each(["typescript", "typescript-5"])("core: an app's usual calls compile wi
   const r = run([`${root}node_modules/${compiler}/${tsc}`], ["-p", cwd]);
   expect(r.out).toBe("");
 }, 60_000);
+
+test("Vue: every event a component emits is declared", () => {
+  const types = readFileSync(`${root}packages/vue/dist/index.d.ts`, "utf8");
+  for (const el of components) {
+    const props = types.match(new RegExp(`export type ${el.name}Props[\\s\\S]*?\\n};`))[0];
+    const native = (el.events ?? []).filter(e => e.type === "native").map(e => e.name);
+    for (const e of vueApi(el.name).events.filter(e => !native.includes(e))) expect(props, `${el.name} ${e}`).toContain(`on${e[0].toUpperCase()}${e.slice(1)}`);
+  }
+});
 
 test.each(typed)("core: %s.d.ts declares what %s.js exports", name => {
   expect(existsSync(`${behaviors}${name}.js`)).toBe(true);

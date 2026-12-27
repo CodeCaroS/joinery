@@ -1,6 +1,6 @@
 // joinery with Tailwind 4 (#260): Tailwind's reset changes no component, and utilities and dark: follow joinery.
 import { afterAll, beforeAll, expect, inject, test } from "vitest";
-import { page } from "vitest/browser";
+import { commands, page } from "vitest/browser";
 
 const components = Object.values(import.meta.glob("../../registry/components/*.json", { import: "default", eager: true }));
 const frames = {};
@@ -57,5 +57,24 @@ test("a utility wins over a component, and tokens and dark: follow joinery's att
   root.dataset.theme = "blue";
   expect(bg(button)).not.toBe("rgb(28, 28, 28)");
   delete root.dataset.theme;
+  delete root.dataset.scheme;
+});
+
+test("a running text keeps its paragraphs and bullets", () => {
+  const text = '<div class="jn-prose"><h2>Title</h2><p>One</p><p>Two <a href="/">link</a></p><ul><li>First</li></ul><ol><li>First</li></ol><blockquote>Said</blockquote></div>';
+  expect(look(frames.tailwind, text)).toEqual(look(frames.joinery, text));
+  const ul = frames.tailwind.contentDocument.querySelector("ul");
+  expect(frames.tailwind.contentWindow.getComputedStyle(ul).listStyleType).toBe("disc");
+});
+
+test("on paper dark: does not apply, and jn-print-only stays off the screen beside a layout class", async () => {
+  const frame = frames.tailwind, win = frame.contentWindow, root = frame.contentDocument.documentElement, box = frame.contentDocument.querySelector("#box");
+  root.dataset.scheme = "dark";
+  box.innerHTML = '<p class="dark:bg-marker">Text</p><p class="jn-print-only flex">Paper</p><button class="jn-button print:inline-flex">Kept</button>';
+  const [dark, paper, button] = [...box.children].map(el => win.getComputedStyle(el));
+  expect([dark.backgroundColor, paper.display]).toEqual(["rgb(255, 225, 77)", "none"]);
+  await commands.emulateMedia({ media: "print" });
+  expect([dark.backgroundColor, paper.display, button.display]).toEqual(["rgba(0, 0, 0, 0)", "flex", "inline-flex"]);
+  await commands.emulateMedia({ media: "screen" });
   delete root.dataset.scheme;
 });

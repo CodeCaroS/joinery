@@ -8,12 +8,13 @@
 @import "./joinery.css" layer(joinery);
 
 /* Tailwind's reset takes from every element what joinery leaves to the browser: bold headings, underlined links,
-   the place of a dialog in the middle. Back again, without specificity, so any class still decides. */
+   the place of a dialog in the middle, paragraphs and bullets in a running text. Back again, without specificity, so any class still decides. */
 @layer joinery {
   :where(.jn-root) :where(h1, h2, h3, h4, h5, h6), :where(h1, h2, h3, h4, h5, h6):where([class*="jn-"]) { font-weight: var(--jn-weight-bold); }
   :where(.jn-root) :where(h1) { font-weight: var(--jn-weight-heavy); }
   :where(.jn-root) :where(a), :where(a):where([class*="jn-"]) { text-decoration-line: underline; }
   :where(dialog, [popover]) { margin: auto; }
+  :where(.jn-prose) :where(p, h1, h2, h3, h4, h5, h6, ul, ol, dl, dd, blockquote, figure, pre) { margin: revert; padding: revert; list-style: revert; }
 }
 
 /* bg-paper, text-quiet, border-line, rounded-md, shadow-raised, font-sans: joinery's tokens. inline: a
@@ -43,10 +44,10 @@
   --font-sans: var(--jn-font-sans);
 }
 
-/* dark: follows data-scheme like joinery itself, and the system where none is set. */
+/* dark: follows data-scheme like joinery itself, and the system where none is set. Paper is always light. */
 @custom-variant dark {
-  &:where(:root[data-scheme="dark"], :root[data-scheme="dark"] *) { @slot; }
-  @media (prefers-color-scheme: dark) {
+  @media not print { &:where(:root[data-scheme="dark"], :root[data-scheme="dark"] *) { @slot; } }
+  @media not print and (prefers-color-scheme: dark) {
     &:where(:root:not([data-scheme="light"], [data-scheme="dark"]), :root:not([data-scheme="light"], [data-scheme="dark"]) *) { @slot; }
   }
 }

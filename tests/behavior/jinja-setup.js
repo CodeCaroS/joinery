@@ -36,6 +36,6 @@ export default async function setup({ provide }) {
   const html = renderJinjaList([...items.values()]);
   // joinery alone and with Tailwind 4, each as one stylesheet (tests/behavior/tailwind.test.js).
   const css = path => new URL(`../../packages/core/css/${path}`, import.meta.url);
-  provide("styles", { joinery: inlineImports(css("joinery.css")), tailwind: await buildTailwind(["p-4", "bg-soft", "rounded-md", "dark:bg-marker"]) });
+  provide("styles", { joinery: inlineImports(css("joinery.css")), tailwind: await buildTailwind(["p-4", "bg-soft", "rounded-md", "dark:bg-marker", "flex", "print:inline-flex"]) });
   provide("jinja", Object.fromEntries([...items.keys()].map((key, i) => [key, html[i]])));
 }

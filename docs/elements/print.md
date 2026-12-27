@@ -8,12 +8,13 @@ Every page comes out readable on paper: content in black on white with folded pa
 
 ## Rules
 
-- What works the app is not printed: navigation, buttons, filters, toasts, tooltips and whatever is open over the page. The page under an open Dialog is printed, not the Dialog. ([cms-print](#source-cms-print), [qld-print](#source-qld-print))
-- Folded parts are printed open: every Disclosure and Accordion, and every panel of Tabs under the name of its tab. Nobody can press on paper. ([qld-print](#source-qld-print))
-- Ink on white in every theme and scheme: print always takes the theme's light colors, and no shadows. ([cms-print](#source-cms-print))
-- Where a background is the information (chart bars, a Heatmap's levels, a filled ProgressLine, a Mark), it is printed; elsewhere the browser may leave it out to save ink. ([mdn-print-color-adjust](#source-mdn-print-color-adjust))
-- Boxes that scroll on screen grow to their content, and page breaks fall between rows, cards and pictures, not through them. A heading stays with what follows it. ([cms-print](#source-cms-print))
+- What works the app is not printed: navigation, buttons, the controls of a FilterBar, toasts, tooltips and whatever is open over the page. The page under an open Dialog is printed, not the Dialog. An app that needs one of them on paper sets its display in print. ([cms-print](#source-cms-print), [qld-print](#source-qld-print))
+- Folded parts are printed open: every Disclosure and Accordion, every branch of a TreeView, and every panel of Tabs under the name of its tab. Nobody can press on paper. ([qld-print](#source-qld-print))
+- Ink on white in every theme and scheme: print always takes the theme's light colors. Shadows belong to layers, which are not printed. ([cms-print](#source-cms-print))
+- Where a background is the information (chart bars, a Heatmap's levels, a filled ProgressLine, a Mark, the chosen option or day), it is printed; elsewhere the browser may leave it out to save ink. ([mdn-print-color-adjust](#source-mdn-print-color-adjust))
+- Boxes that scroll on screen grow to their content, and page breaks fall between rows, cards and pictures, not through them. A heading stays with what follows it. A long text in a TextField grows too, where the browser knows field-sizing. ([cms-print](#source-cms-print))
 - A link to another site inside .jn-prose shows its address after its text. Other links don't: an address after every link makes a page hard to read. ([qld-print](#source-qld-print))
+- Pagination is not printed, so a list that goes on says how much of it is shown, as LoadMore does. (*no source: own assessment*)
 - jn-no-print leaves something out on paper, jn-print-only shows something only there, such as the address of the shop on an invoice. (*no source: own assessment*)
 - Margins and paper size are left to the browser and the person. An app that prints labels or a fixed form sets its own @page. (*no source: own assessment*)
 

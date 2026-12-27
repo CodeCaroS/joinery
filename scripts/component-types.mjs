@@ -183,7 +183,8 @@ function declareVue(el) {
   const isSlot = p => p.name === "children" || p.source.type === "content" || p.source.type.includes("=>");
   const props = d.props.filter(p => !isSlot(p)).map(p => (p.name === model && "modelValue" in api.props ? { ...p, name: "modelValue" } : p));
   const events = d.events.map(e => ({ ...e, name: e.name === "change" && api.events.includes("update:modelValue") ? "onUpdate:modelValue" : `on${cap(e.name)}` }));
-  if (el.name === "TextField") {
+  // The text of a field reports at every key; the registry calls that the native event.
+  if (api.events.includes("update:modelValue") && !events.some(e => e.name === "onUpdate:modelValue")) {
     events.push({ name: "onUpdate:modelValue", type: "(value: string) => void", description: "With the new text at every key." });
   }
   const members = [...props, ...events];
@@ -197,7 +198,7 @@ function declareVue(el) {
     ...members.map(m => member(m)),
     "};",
     doc(el.summary, ""),
-    `export const ${el.name}: { new ${d.generic}(props: ${el.name}Props${d.args}): { $props: ${el.name}Props${d.args}; $slots: { ${slots.join("; ")} } } };`,
+    `export const ${el.name}: { new ${d.generic}(props: ${el.name}Props${d.args}): VueInstance & { $props: ${el.name}Props${d.args}; $slots: { ${slots.join("; ")} } } };`,
   ].join("\n");
 }
 
@@ -243,10 +244,11 @@ export type AppLinkProps = Omit<ComponentPropsWithoutRef<"a">, "href"> & { href:
 export function setLink(component: ComponentType<AppLinkProps> | null): void;
 `,
   vue: `// Generated from joinery's registry by scripts/component-types.mjs.
-import type { Component, IntrinsicElementAttributes, VNode } from "vue";
+import type { Component, ComponentPublicInstance, IntrinsicElementAttributes, VNode } from "vue";
 ${ICONS}
 /** An icon beside a label: the name of an icon, a component, or an element made with h(). */
 export type VueIcon = string | Component | VNode;
+type VueInstance = Omit<ComponentPublicInstance, "$props" | "$slots">;
 /** The component that draws every link to a page of the app; it gets href. null goes back to <a>. */
 export function setLink(component: Component | null): void;
 `,

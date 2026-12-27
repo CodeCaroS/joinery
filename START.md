@@ -298,7 +298,7 @@ joinery then sits in a layer of its own. Tailwind's reset does not reach its com
 
 ## Print
 
-Every page with `joinery.css` prints as a document: black on white, without bars, buttons and toasts, with folded parts and all tabs open, and without rows cut at the end of a page. `jn-no-print` leaves something of yours out, `jn-print-only` shows something only on paper. The rules are on the [Print page](docs/elements/print.md).
+Every page with `joinery.css` prints as a document: black on white, without bars, buttons and toasts, with Disclosures, Accordions, tree branches and all tabs open, and without rows cut at the end of a page. `jn-no-print` leaves something of yours out, `jn-print-only` shows something only on paper. The rules are on the [Print page](docs/elements/print.md).
 
 ## Compact
 

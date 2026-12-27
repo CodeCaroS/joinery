@@ -9,7 +9,7 @@ New:
 - Vue and Svelte: type declarations for every component, generated from the registry like React's, with slots or snippets and `v-model` or `bind:`. CI compiles every example and an app's usual calls with `vue-tsc` and `svelte-check`.
 - core: types for the functions an app calls itself, such as `changeView()`, `matchesShortcut()`, `createTheme()` and `checkFiles()`. Declarations of your own for them can go.
 - Tailwind 4: `@codecaros/joinery-core/tailwind.css` puts joinery in a layer between Tailwind's reset and its utilities, makes the tokens utilities (`bg-soft`, `text-quiet`, `rounded-md`), and lets `dark:` follow `data-scheme`. If you wrote this by hand, replace it.
-- Print: a page comes out in black on white, without the app's bars and buttons, with folded parts and all tabs open and nothing cut. `jn-no-print` and `jn-print-only` change it. If your app has print styles of its own, compare a printed page once.
+- Print: a page comes out in black on white, without the app's bars and buttons, with Disclosures, Accordions, tree branches and all tabs open, and boxes that scroll grown to their content. `jn-no-print` and `jn-print-only` change it. If your app has print styles of its own, compare a printed page once.
 
 ## 0.58.0
 

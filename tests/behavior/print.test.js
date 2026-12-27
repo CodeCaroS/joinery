@@ -34,6 +34,17 @@ test("closed parts are printed open", () => {
   expect(getComputedStyle(document.querySelector(".jn-tabs__panel[hidden]"), "::before").content).toMatch(/"\w+"/);
 });
 
+test("what a control says or wraps stays on the paper", () => {
+  const menu = components.find(c => c.name === "Menu").examples[1].html;
+  show(`${menu}<p>Read <span class="jn-tooltip"><a href="/terms">the terms</a><span class="jn-tooltip__bubble" role="tooltip">Opens a page</span></span> first.</p>${html("LoadMore")}${html("SegmentedControl")}${html("TreeView")}
+    <textarea class="jn-field__control" rows="3">${"line\n".repeat(40)}</textarea>`);
+  document.querySelector(".jn-tree__group").hidden = true;
+  for (const part of [".jn-menu__area", ".jn-tooltip a", ".jn-more__status", ".jn-segmented__option[aria-pressed=true]", ".jn-tree__group"]) expect(seen(document.querySelector(part)), part).toBe(true);
+  for (const part of [".jn-menu__list", ".jn-tooltip__bubble", ".jn-more .jn-button"]) expect(seen(document.querySelector(part)), part).toBe(false);
+  const text = document.querySelector("textarea");
+  expect(text.scrollHeight).toBeLessThanOrEqual(text.clientHeight + 1);
+});
+
 test("ink on white, also in the dark scheme", () => {
   document.documentElement.dataset.scheme = "dark";
   show("<p>Text</p>");
