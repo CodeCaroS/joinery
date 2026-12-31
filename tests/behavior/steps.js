@@ -539,6 +539,15 @@ export const steps = [
   [/^the link "(.+)" is marked as the current page$/, async (w, name) => {
     expect(el(w, "link", name).getAttribute("aria-current")).toBe("page");
   }],
+  [/^the link "(.+)" is marked as the open row$/, async (w, name) => {
+    await expect.poll(() => [...w.mounted.target.querySelectorAll("a[aria-current]")].map(a => `${a.textContent.trim()} ${a.getAttribute("aria-current")}`)).toEqual([`${name} true`]);
+  }],
+  [/^there is no navigation$/, async w => { expect(w.mounted.target.querySelector("nav")).toBe(null); }],
+  [/^the drawer is at the end edge$/, async w => {
+    const box = w.mounted.target.querySelector("dialog").getBoundingClientRect();
+    expect(Math.round(box.right)).toBe(document.documentElement.clientWidth);
+    expect(box.left).toBeGreaterThan(0);
+  }],
   [/^the text "(.+)" is marked as the current page$/, async (w, text) => {
     const current = w.mounted.target.querySelector("[aria-current=page]");
     expect(current?.textContent.trim()).toBe(text);

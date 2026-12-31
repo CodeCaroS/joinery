@@ -1,0 +1,90 @@
+{
+  "id": "row-details",
+  "kind": "pattern",
+  "name": "Details of a table row",
+  "summary": "Pressing a row opens its details over or beside the table, and the table keeps its page, order, filters and place.",
+  "whenToUse": "A table whose rows people check one after another: bookings, orders, files, users.",
+  "whenNotToUse": "Details as long as a page, or a task of several steps: link to a page of its own, and bring people back to the same place in the table.",
+  "rules": [
+    {
+      "text": "The row header is a link to the row's own address (Table with rowHref). A plain press opens the details here; a new tab still works.",
+      "sources": []
+    },
+    {
+      "text": "Behind the details the table stays as it was: same page, order, filters and scroll position. Don't unmount it and don't load it again.",
+      "sources": []
+    },
+    {
+      "text": "Over the table, use a Drawer with side \"end\". Where people go through many rows or compare them with the table, put the details beside it in SplitPanels instead, because a modal blocks the table.",
+      "sources": [
+        "patternfly-primary-detail",
+        "nng-modal"
+      ]
+    },
+    {
+      "text": "Beside the table, mark the row that is open (current).",
+      "sources": [
+        "patternfly-primary-detail"
+      ]
+    },
+    {
+      "text": "The details have a close button in their top corner.",
+      "sources": [
+        "patternfly-primary-detail"
+      ]
+    },
+    {
+      "text": "The title names the row (\"Ana Weber\"), not \"Details\", and stays in view with the close button while the rest scrolls.",
+      "sources": []
+    },
+    {
+      "text": "Closing puts the focus back on the link of that row.",
+      "sources": [
+        "apg-dialog"
+      ]
+    },
+    {
+      "text": "If the row is gone by then, because it was deleted or no longer fits the filter, focus the next row, or the table when none is left.",
+      "sources": []
+    },
+    {
+      "text": "Put the open row in the address, so a reload or a shared link shows it and Back closes it.",
+      "sources": []
+    },
+    {
+      "text": "After a change in the details, update that one row in place.",
+      "sources": []
+    },
+    {
+      "text": "Test it: go to page 2, sort and scroll, open a row and close it. Page, order, filters and scroll position are the same, and the focus is on that row.",
+      "sources": []
+    }
+  ],
+  "relations": [
+    {
+      "type": "constrains",
+      "target": "table",
+      "note": "rowHref makes the row header a link; open says which row was pressed."
+    },
+    {
+      "type": "constrains",
+      "target": "drawer",
+      "note": "side \"end\", with the row's name as title and no items."
+    },
+    {
+      "type": "pairs-with",
+      "target": "split-panels",
+      "note": "The details beside the table when people go through many rows."
+    },
+    {
+      "type": "pairs-with",
+      "target": "description-list",
+      "note": "The facts in the details."
+    },
+    {
+      "type": "pairs-with",
+      "target": "pagination",
+      "note": "Keeps its page while a row is open."
+    }
+  ]
+}

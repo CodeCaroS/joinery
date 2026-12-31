@@ -153,6 +153,7 @@ Feature: BottomBar
 - is part of the page [Detail page](detail-page.md)
 - is part of the page [Dashboard](dashboard-page.md): On a phone the navigation is in reach of the thumb; the AppBar leaves it out there.
 - is part of the page [Settings](settings-page.md)
+- is part of the page [Table with details](table-page.md)
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-paper`, `--jn-color-line`, `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-soft`, `--jn-color-accent`
 - uses foundation [Focus](focus.md) via `--jn-focus-width`

@@ -111,6 +111,36 @@ Read from start to end with Guidepup's virtual screen reader, in React, Vue, Sve
 1. end of region, Plans per month
 1. end of document
 
+## Rows that open
+
+1. document
+1. region, Bookings
+1. table, Bookings
+1. caption, Bookings
+1. rowgroup
+1. row, Name People
+1. columnheader, Name
+1. columnheader, People
+1. end of row, Name People
+1. end of rowgroup
+1. rowgroup
+1. row, Ana Weber 4
+1. rowheader, Ana Weber
+1. link, Ana Weber, current item
+1. end of rowheader, Ana Weber
+1. cell, 4
+1. end of row, Ana Weber 4
+1. row, Jo Lind 2
+1. rowheader, Jo Lind
+1. link, Jo Lind
+1. end of rowheader, Jo Lind
+1. cell, 2
+1. end of row, Jo Lind 2
+1. end of rowgroup
+1. end of table, Bookings
+1. end of region, Bookings
+1. end of document
+
 ## Names that stay in view
 
 1. document

@@ -51,6 +51,10 @@
       "role": "The cell that heads its row: <th scope=row> (the first column or rowHeader)."
     },
     {
+      "part": "jn-table__link",
+      "role": "<a> in that cell with rowHref; aria-current=true on the open row, which gets a fill and a bar."
+    },
+    {
       "part": "jn-table__cell--numeric",
       "role": "A number, right-aligned in tabular figures, so digits line up."
     }
@@ -115,6 +119,16 @@
       "type": "boolean",
       "default": "false",
       "description": "The row names stay in view while the table scrolls sideways. The row header has to be the first column; long names wrap."
+    },
+    {
+      "name": "rowHref",
+      "type": "string",
+      "description": "Key of the field with the address of a row, such as \"href\". The row header becomes a link to it; a row without an address, or with an unsafe one, stays text. Give rows an id when their address can change, so the focus stays with the row."
+    },
+    {
+      "name": "current",
+      "type": "string",
+      "description": "The address of the row that is open beside the table; that row is marked."
     }
   ],
   "events": [
@@ -122,19 +136,25 @@
       "name": "sort",
       "type": "{ key, direction: \"ascending\" | \"descending\" }",
       "description": "After a header was pressed, with { key, direction }. React: onSort, Vue: @sort, Svelte: onsort."
+    },
+    {
+      "name": "open",
+      "type": "string",
+      "description": "A plain press on a row's link, with the row's address: show the row here, for example in a Drawer. With this handler the page stays; Ctrl or Cmd and a press still open a new tab. React: onOpen, Vue: @open, Svelte: onopen, joinery.js: joinery:open, whose preventDefault() keeps the page."
     }
   ],
   "states": [
     "unsorted",
     "ascending",
     "descending",
+    "row open",
     "focus-visible"
   ],
   "interaction": {
     "default": "header row with sort buttons, rows under it",
     "hover": "row on soft (pointer devices only)",
     "focus": "the shared focus ring: a 3px ink outline on :focus-visible on the sort buttons",
-    "active": "the sort button is underlined",
+    "active": "the sort button is underlined; a row's link on soft",
     "disabled": "n/a: columns that cannot be sorted have no button",
     "loading": "n/a: use Skeleton rows",
     "error": "n/a: an EmptyState or StatusMessage instead of rows",
@@ -143,7 +163,8 @@
   "a11y": [
     "The caption names the table and its scroll region; header cells have scope, the first cell of each row is a row header.",
     "A sortable header holds a button and the cell carries aria-sort; the arrow is decoration.",
-    "The region takes focus only to scroll with the keyboard on narrow screens; the page never scrolls sideways."
+    "The region takes focus only to scroll with the keyboard on narrow screens; the page never scrolls sideways.",
+    "With rowHref only the row header is a link, not the whole row, so text in the cells can be selected and a screen reader hears one short name; the open row carries aria-current."
   ],
   "rules": [
     {
@@ -339,6 +360,40 @@
         ]
       },
       "html": "<div class=\"jn-table jn-table--compact jn-table--stack\" role=\"region\" aria-labelledby=\"plans-caption\" tabindex=\"0\"><table class=\"jn-table__table\" id=\"plans\" role=\"table\"><caption class=\"jn-table__caption\" id=\"plans-caption\">Plans per month</caption><thead role=\"rowgroup\"><tr role=\"row\"><th scope=\"col\" role=\"columnheader\" class=\"jn-table__head\">Plan</th><th scope=\"col\" role=\"columnheader\" class=\"jn-table__head jn-table__head--numeric\"><button type=\"button\" class=\"jn-table__sort\" data-key=\"price\">Price (€)<span class=\"jn-table__arrow\" aria-hidden=\"true\"></span></button></th><th scope=\"col\" role=\"columnheader\" class=\"jn-table__head jn-table__head--numeric\">Videos</th><th scope=\"col\" role=\"columnheader\" class=\"jn-table__head\">Folders</th></tr></thead><tbody role=\"rowgroup\"><tr role=\"row\"><th scope=\"row\" role=\"rowheader\" class=\"jn-table__cell jn-table__cell--row\">Free</th><td role=\"cell\" data-label=\"Price (€)\" class=\"jn-table__cell jn-table__cell--numeric\">0</td><td role=\"cell\" data-label=\"Videos\" class=\"jn-table__cell jn-table__cell--numeric\">500</td><td role=\"cell\" data-label=\"Folders\" class=\"jn-table__cell\">By hand</td></tr><tr role=\"row\"><th scope=\"row\" role=\"rowheader\" class=\"jn-table__cell jn-table__cell--row\">Archive</th><td role=\"cell\" data-label=\"Price (€)\" class=\"jn-table__cell jn-table__cell--numeric\">4</td><td role=\"cell\" data-label=\"Videos\" class=\"jn-table__cell jn-table__cell--numeric\">20000</td><td role=\"cell\" data-label=\"Folders\" class=\"jn-table__cell\">Suggested</td></tr></tbody></table></div>"
+    },
+    {
+      "name": "Rows that open",
+      "shows": "Each name is a link to its booking; the open one is marked with a fill and a bar.",
+      "props": {
+        "id": "bookings",
+        "caption": "Bookings",
+        "rowHref": "href",
+        "current": "/bookings/12",
+        "columns": [
+          {
+            "key": "name",
+            "label": "Name"
+          },
+          {
+            "key": "people",
+            "label": "People",
+            "numeric": true
+          }
+        ],
+        "rows": [
+          {
+            "name": "Ana Weber",
+            "people": 4,
+            "href": "/bookings/12"
+          },
+          {
+            "name": "Jo Lind",
+            "people": 2,
+            "href": "/bookings/13"
+          }
+        ]
+      },
+      "html": "<div class=\"jn-table\" role=\"region\" aria-labelledby=\"bookings-caption\" tabindex=\"0\"><table class=\"jn-table__table\" id=\"bookings\"><caption class=\"jn-table__caption\" id=\"bookings-caption\">Bookings</caption><thead><tr><th scope=\"col\" class=\"jn-table__head\">Name</th><th scope=\"col\" class=\"jn-table__head jn-table__head--numeric\">People</th></tr></thead><tbody><tr><th scope=\"row\" class=\"jn-table__cell jn-table__cell--row\"><a class=\"jn-table__link\" href=\"/bookings/12\" aria-current=\"true\">Ana Weber</a></th><td class=\"jn-table__cell jn-table__cell--numeric\">4</td></tr><tr><th scope=\"row\" class=\"jn-table__cell jn-table__cell--row\"><a class=\"jn-table__link\" href=\"/bookings/13\">Jo Lind</a></th><td class=\"jn-table__cell jn-table__cell--numeric\">2</td></tr></tbody></table></div>"
     },
     {
       "name": "Names that stay in view",

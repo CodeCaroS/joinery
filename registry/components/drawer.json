@@ -6,9 +6,9 @@
   "aliases": ["sidebar"],
   "status": "stable",
   "state": "controlled",
-  "summary": "A modal navigation drawer on <dialog>, sliding in from the inline start edge. A click beside it, Escape or its close button closes it.",
-  "whenToUse": "Many destinations, or areas used rarely, that need not be visible all the time.",
-  "whenNotToUse": "The two or three most important destinations: they belong in a NavRail or BottomBar, visible. A drawer that stays open beside the content is a layout column with a NavRail, not this.",
+  "summary": "A modal side panel on <dialog>: the app's navigation at the start edge, or the details of what was pressed at the end edge. A click beside it, Escape or its close button closes it.",
+  "whenToUse": "Many destinations, or areas used rarely, that need not be visible all the time. With side \"end\", the details of a table row or list item, so the list stays where it is.",
+  "whenNotToUse": "The two or three most important destinations: they belong in a NavRail or BottomBar, visible. A drawer that stays open beside the content is a layout column: a NavRail for navigation, SplitPanels for a table and its details.",
   "css": [
     "icons.css",
     "components/dialog.css",
@@ -24,12 +24,20 @@
       "role": "Full height at the inline start edge, at most 20rem wide, leaving a touch target of page beside it; scrolls inside."
     },
     {
+      "part": "jn-drawer--end",
+      "role": "At the inline end edge and up to 30rem wide, for details."
+    },
+    {
+      "part": "jn-drawer__body",
+      "role": "The content of a drawer without items."
+    },
+    {
       "part": "jn-drawer__bar",
       "role": "Sticky top row with the title and the close button."
     },
     {
       "part": "jn-dialog__title",
-      "role": "<h2>, names the dialog and the navigation."
+      "role": "<h2>, names the dialog and, with items, the navigation."
     },
     {
       "part": "jn-drawer__close",
@@ -37,7 +45,7 @@
     },
     {
       "part": "jn-drawer__nav",
-      "role": "<nav> labelled by the title."
+      "role": "<nav> labelled by the title; only with items."
     },
     {
       "part": "jn-drawer__list",
@@ -68,13 +76,18 @@
       "name": "title",
       "type": "text",
       "required": true,
-      "description": "Names the drawer and its navigation."
+      "description": "Names the drawer and its navigation: \"Menu\", or what the details are about."
     },
     {
       "name": "items",
       "type": "{ href, label, current?: boolean, iconStart?: icon, iconEnd?: icon }[]",
-      "required": true,
-      "description": "Destinations; hrefs pass safeHref. iconStart and iconEnd are icons before and after the label: a name, or your own element."
+      "description": "Destinations. Leave it out for a panel with content of its own; hrefs pass safeHref. iconStart and iconEnd are icons before and after the label: a name, or your own element."
+    },
+    {
+      "name": "side",
+      "type": "\"start\" | \"end\"",
+      "default": "\"start\"",
+      "description": "The edge it slides in from: start for navigation, end (and wider) for details."
     },
     {
       "name": "open",
@@ -91,7 +104,7 @@
     {
       "name": "children / default slot",
       "type": "content",
-      "description": "Below the list, e.g. account and settings."
+      "description": "The content; with items it stands below the list, e.g. account and settings."
     }
   ],
   "events": [
@@ -115,9 +128,9 @@
     "success": "n/a: nothing to confirm"
   },
   "a11y": [
-    "A modal dialog: the page behind is inert, focus goes in, Escape closes it and focus returns to the menu button.",
-    "The navigation is labelled by the drawer's title; the current page is marked with aria-current.",
-    "Under reduced motion it fades instead of sliding; in right-to-left pages it comes from the right."
+    "A modal dialog: the page behind is inert, focus goes in, Escape closes it and focus returns to the button or link that opened it.",
+    "With items, the navigation is labelled by the drawer's title; the current page is marked with aria-current.",
+    "Under reduced motion it fades instead of sliding; in right-to-left pages the edges are swapped."
   ],
   "rules": [
     {
@@ -163,7 +176,7 @@
     {
       "type": "alternative-to",
       "target": "bottom-sheet",
-      "note": "BottomSheet is for short tasks and actions; Drawer for navigation."
+      "note": "BottomSheet is for short tasks and actions on a phone; Drawer for navigation, or for details that need the height."
     }
   ],
   "examples": [
@@ -194,6 +207,17 @@
         ]
       },
       "html": "<dialog id=\"menu\" class=\"jn-dialog jn-drawer\" aria-labelledby=\"menu-title\" closedby=\"any\"><div class=\"jn-drawer__bar\"><h2 class=\"jn-dialog__title\" id=\"menu-title\">Menu</h2><button type=\"button\" class=\"jn-drawer__close\" aria-label=\"Close\"><span class=\"jn-glyph jn-glyph--close\" aria-hidden=\"true\"></span></button></div><nav class=\"jn-drawer__nav\" aria-labelledby=\"menu-title\"><ul class=\"jn-drawer__list\"><li><a class=\"jn-drawer__item\" href=\"/queue\">Queue</a></li><li><a class=\"jn-drawer__item\" href=\"/library\" aria-current=\"page\">Library</a></li><li><a class=\"jn-drawer__item\" href=\"/found\">Found</a></li><li><a class=\"jn-drawer__item\" href=\"/settings\">Settings</a></li></ul></nav></dialog>"
+    },
+    {
+      "name": "Details at the end edge",
+      "shows": "A panel with the details of one booking that slides in from the end edge over the table it belongs to; shown closed.",
+      "props": {
+        "id": "booking",
+        "title": "Ana Weber",
+        "side": "end"
+      },
+      "text": "4 people, paid on 12 December.",
+      "html": "<dialog id=\"booking\" class=\"jn-dialog jn-drawer jn-drawer--end\" aria-labelledby=\"booking-title\" closedby=\"any\"><div class=\"jn-drawer__bar\"><h2 class=\"jn-dialog__title\" id=\"booking-title\">Ana Weber</h2><button type=\"button\" class=\"jn-drawer__close\" aria-label=\"Close\"><span class=\"jn-glyph jn-glyph--close\" aria-hidden=\"true\"></span></button></div><div class=\"jn-drawer__body\">4 people, paid on 12 December.</div></dialog>"
     }
   ],
   "cssVars": [

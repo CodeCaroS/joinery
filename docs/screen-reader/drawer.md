@@ -33,3 +33,18 @@ Read from start to end with Guidepup's virtual screen reader, in React, Vue, Sve
 1. end of navigation, Menu
 1. end of dialog, Menu
 1. end of document
+
+## Details at the end edge
+
+1. document
+
+## Details at the end edge, open
+
+1. document
+1. dialog, Ana Weber
+1. dialog, Ana Weber
+1. heading, Ana Weber, level 2
+1. button, Close
+1. 4 people, paid on 12 December.
+1. end of dialog, Ana Weber
+1. end of document

@@ -20,6 +20,7 @@
   .jn-rail__item[aria-current="page"]::before,
   .jn-bar__item[aria-current="page"]::before,
   .jn-drawer__item[aria-current="page"]::before,
+  .jn-table__cell--row:has(.jn-table__link[aria-current])::before,
   .jn-badge,
   .jn-status--running::before,
   .jn-button[aria-busy="true"]::after {

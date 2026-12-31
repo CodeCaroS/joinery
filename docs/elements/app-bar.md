@@ -198,6 +198,7 @@ Feature: AppBar
 - is part of the page [Dashboard](dashboard-page.md)
 - is part of the page [Settings](settings-page.md)
 - is part of the page [Sign in](sign-in-page.md)
+- is part of the page [Table with details](table-page.md)
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-soft`, `--jn-color-accent`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`

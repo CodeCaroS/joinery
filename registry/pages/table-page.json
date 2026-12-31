@@ -1,0 +1,249 @@
+{
+  "id": "table-page",
+  "kind": "page",
+  "name": "Table with details",
+  "summary": "Rows to check one after another: a table that sorts, pages of it, and the details of a row in a panel over it.",
+  "route": "/walks/harbor/bookings",
+  "order": 8,
+  "parts": [
+    {
+      "element": "table",
+      "why": "The same fields per booking, to compare and sort; each name is a link that opens the row."
+    },
+    {
+      "element": "drawer",
+      "why": "The details come in from the side, so page, order and place in the table are kept."
+    },
+    {
+      "element": "description-list",
+      "why": "The facts of one booking as name and value."
+    },
+    {
+      "element": "pagination",
+      "why": "A long list in pages with an address each."
+    }
+  ],
+  "rules": [
+    {
+      "text": "The code opens the same booking for every row: give the Drawer the row whose address the open event carries.",
+      "sources": []
+    },
+    {
+      "text": "Load the details when the row is opened, and show the name at once: the table already has it.",
+      "sources": []
+    }
+  ],
+  "body": [
+    {
+      "c": "AppBar",
+      "props": {
+        "title": "Daytrails",
+        "items": [
+          {
+            "href": "/",
+            "label": "Today"
+          },
+          {
+            "href": "/walks",
+            "label": "Walks",
+            "current": true
+          },
+          {
+            "href": "/settings",
+            "label": "Settings"
+          }
+        ],
+        "withBottomBar": true
+      }
+    },
+    {
+      "tag": "main",
+      "attrs": {
+        "class": "jn-container jn-stack jn-gap-5",
+        "id": "main",
+        "tabindex": -1
+      },
+      "children": [
+        {
+          "c": "Breadcrumbs",
+          "props": {
+            "items": [
+              {
+                "href": "/walks",
+                "label": "Walks"
+              },
+              {
+                "href": "/walks/harbor",
+                "label": "Harbor at dusk"
+              },
+              {
+                "label": "Bookings"
+              }
+            ]
+          }
+        },
+        {
+          "tag": "h1",
+          "children": [
+            "Bookings"
+          ]
+        },
+        {
+          "c": "Table",
+          "opens": "booking",
+          "props": {
+            "id": "bookings",
+            "caption": "Harbor at dusk, today 16:00",
+            "rowHref": "href",
+            "stack": true,
+            "columns": [
+              {
+                "key": "name",
+                "label": "Name",
+                "sortable": true
+              },
+              {
+                "key": "people",
+                "label": "People",
+                "numeric": true,
+                "sortable": true
+              },
+              {
+                "key": "paid",
+                "label": "Paid (€)",
+                "numeric": true,
+                "sortable": true
+              },
+              {
+                "key": "date",
+                "label": "Booked on",
+                "sortable": true
+              }
+            ],
+            "rows": [
+              {
+                "name": "Ana Weber",
+                "people": 4,
+                "paid": 72,
+                "date": "2026-12-12",
+                "href": "/bookings/12"
+              },
+              {
+                "name": "Jo Lind",
+                "people": 2,
+                "paid": 36,
+                "date": "2026-12-14",
+                "href": "/bookings/13"
+              },
+              {
+                "name": "Mika Sato",
+                "people": 1,
+                "paid": 18,
+                "date": "2026-12-15",
+                "href": "/bookings/14"
+              },
+              {
+                "name": "Noor Haddad",
+                "people": 3,
+                "paid": 54,
+                "date": "2026-12-15",
+                "href": "/bookings/15"
+              },
+              {
+                "name": "Tom Berg",
+                "people": 2,
+                "paid": 0,
+                "date": "2026-12-17",
+                "href": "/bookings/16"
+              }
+            ],
+            "sort": {
+              "key": "date",
+              "direction": "ascending"
+            }
+          }
+        },
+        {
+          "c": "Pagination",
+          "props": {
+            "page": 2,
+            "count": 3,
+            "href": "/walks/harbor/bookings?page={page}"
+          }
+        },
+        {
+          "c": "Drawer",
+          "props": {
+            "id": "booking",
+            "title": "Ana Weber",
+            "side": "end"
+          },
+          "children": [
+            {
+              "c": "DescriptionList",
+              "props": {
+                "items": [
+                  {
+                    "label": "People",
+                    "value": "4"
+                  },
+                  {
+                    "label": "Paid",
+                    "value": "€72 on 12 December"
+                  },
+                  {
+                    "label": "Phone",
+                    "value": "0170 555 0101"
+                  },
+                  {
+                    "label": "Note",
+                    "value": "Comes with a pram, needs the route without steps."
+                  }
+                ]
+              }
+            },
+            {
+              "tag": "p",
+              "children": [
+                {
+                  "tag": "a",
+                  "attrs": {
+                    "href": "/bookings/12"
+                  },
+                  "children": [
+                    "Open as a page"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "c": "BottomBar",
+      "props": {
+        "label": "Main",
+        "class": "jn-compact-only",
+        "items": [
+          {
+            "href": "/",
+            "label": "Today",
+            "icon": "home"
+          },
+          {
+            "href": "/walks",
+            "label": "Walks",
+            "icon": "search",
+            "current": true
+          },
+          {
+            "href": "/settings",
+            "label": "Settings",
+            "icon": "settings"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -177,7 +177,7 @@ Feature: BottomSheet
 - extends [Dialog](dialog.md): Same native modal; slides up from the bottom instead of scaling in, adds a drag bar and a close button.
 - implements [Thumb zone](thumb-zone.md): Its actions sit low on small screens; check the thumb zone rules before relying on that.
 - pairs with [Calendar](calendar.md): Opens the Calendar on phones.
-- is an alternative to [Drawer](drawer.md): BottomSheet is for short tasks and actions; Drawer for navigation.
+- is an alternative to [Drawer](drawer.md): BottomSheet is for short tasks and actions on a phone; Drawer for navigation, or for details that need the height.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-raised`, `--jn-color-edge`, `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`, `--jn-color-line`
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-enter`, `--jn-motion-slow`

@@ -17,6 +17,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [Dashboard](elements/dashboard-page.md) | What needs attention today, a few figures and how the weeks compare. For an app people open to see where things stand. |
 | [Settings](elements/settings-page.md) | Choices people make once and come back to rarely, in named sections. What applies at once is a switch; what is sent is a form. |
 | [Sign in](elements/sign-in-page.md) | Two fields and one button. Nothing else competes, and a password manager can fill it in. |
+| [Table with details](elements/table-page.md) | Rows to check one after another: a table that sorts, pages of it, and the details of a row in a panel over it. |
 
 ## Choices
 
@@ -143,7 +144,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [BottomSheet](elements/bottom-sheet.md) | A modal Dialog anchored to the bottom edge, for short tasks on phones. Slides up, can be swiped down, always has a close button. |
 | [ConfirmDialog](elements/confirm-dialog.md) | A Dialog that asks before a rare, serious action: it names the consequence, and both buttons name an outcome. |
 | [Dialog](elements/dialog.md) | A modal on native <dialog>. The page behind is blurred, not darkened. |
-| [Drawer](elements/drawer.md) | A modal navigation drawer on <dialog>, sliding in from the inline start edge. A click beside it, Escape or its close button closes it. |
+| [Drawer](elements/drawer.md) | A modal side panel on <dialog>: the app's navigation at the start edge, or the details of what was pressed at the end edge. A click beside it, Escape or its close button closes it. |
 | [Popover](elements/popover.md) | A button and a non-modal layer on the native Popover API. The page stays usable; Escape or a click beside it closes it. |
 | [Tooltip](elements/tooltip.md) | A short label above its trigger, with the shortcut if there is one. The first waits, the following ones come at once. |
 
@@ -209,6 +210,7 @@ Generated from the registry. Start with [relations](relations.md) for the map, o
 | [Navigation rail](elements/navigation-rail.md) | Top-level navigation as a narrow column at the edge with three to seven destinations: the large-screen counterpart of the bottom bar on phones. |
 | [One primary action](elements/one-primary-action.md) | Each screen has at most one primary button: the thing most people came to do. Everything else is secondary or quiet. |
 | [Optimistic updates](elements/optimistic-updates.md) | Show the expected result at once, before the server answers, and take it back if the request fails. |
+| [Details of a table row](elements/row-details.md) | Pressing a row opens its details over or beside the table, and the table keeps its page, order, filters and place. |
 | [Thumb zone](elements/thumb-zone.md) | On phones held in one hand, some areas are easy to reach and others need a stretch or a change of grip. The grip changes all the time, and touches are most accurate towards the middle of the screen. |
 | [Undo instead of asking](elements/undo.md) | Do the action at once and offer to take it back, instead of asking first. Asking only works for actions that cannot be undone. |
 
@@ -468,6 +470,7 @@ Kinds: **standard** and **docs** are primary sources; **article** is a practitio
 | nng-faqs | docs | [Nielsen Norman Group: FAQs Still Deliver Great Value (real questions, short answers, grouped)](https://www.nngroup.com/articles/faqs-deliver-value/) |
 | plainlanguage-avoid-faqs | docs | [plainlanguage.gov: Avoid FAQs (put the answer where people look for it first)](https://plainlanguage.gov/guidelines/web/avoid-faqs/) |
 | smashing-pricing-plans | article | [Vitaly Friedman, Smashing Magazine: Designing Better Pricing Pages (comparable plans, real prices, the same features in the same order)](https://www.smashingmagazine.com/2022/07/designing-better-pricing-page/) |
+| patternfly-primary-detail | docs | [PatternFly: Primary-detail (a selected state for the open item, a close button in the details, beside the list or over it)](https://www.patternfly.org/patterns/primary-detail/design-guidelines) |
 | nng-mobile-tables | docs | [Nielsen Norman Group: Mobile Tables: Comparisons and Other Data Tables (keep columns comparable; for row-by-row reading, stack each row)](https://www.nngroup.com/articles/mobile-tables/) |
 | material-density-web | docs | [Material Components Web: Density (low density by default, high density as an option for lists, tables and long forms; steps of 4px)](https://cdn.jsdelivr.net/npm/@material/density@14.0.0/README.md) |
 | material-density | docs | [Material Design 2: Applying density (density changes the space in components, never the text size)](https://material.io/design/layout/applying-density.html) |

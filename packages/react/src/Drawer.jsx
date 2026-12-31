@@ -6,11 +6,13 @@ import { useRefs } from "./refs.js";
 import { IconText } from "./IconText.jsx";
 
 /**
- * Drawer: a modal navigation drawer on native <dialog>, sliding in from the inline start edge.
+ * Drawer: a modal side panel on native <dialog>. With items it is the app's navigation and slides in from the
+ * inline start edge; without them it shows children, such as the details of a table row, with side="end".
  * items: [{ href, label, current? }]. open drives showModal()/close(); onClose fires on the close button,
- * Escape and a click beside it. children go below the list (account, settings). Close it on route changes.
+ * Escape and a click beside it. With items, children go below the list (account, settings). Close it on route changes.
  */
-export function Drawer({ id, title, items, open = false, closeLabel = "Close", onClose, className, children, ...rest }) {
+export function Drawer({ id, title, items, side = "start", open = false, closeLabel = "Close", onClose, className, children, ...rest }) {
+  const nav = items?.length > 0;
   const ref = useRef(null);
   const refs = useRefs(ref, rest.ref);
   useEffect(() => {
@@ -22,7 +24,7 @@ export function Drawer({ id, title, items, open = false, closeLabel = "Close", o
   // Taken out of the page while open: the focus goes back before the node is gone.
   useLayoutEffect(() => { const dialog = ref.current; return () => leaveDialog(dialog); }, []);
   return (
-    <dialog {...rest} ref={refs} id={id} className={cx("jn-dialog", "jn-drawer", className)} aria-labelledby={`${id}-title`} data-open={open ? "" : undefined}
+    <dialog {...rest} ref={refs} id={id} className={cx("jn-dialog", "jn-drawer", side === "end" && "jn-drawer--end", className)} aria-labelledby={`${id}-title`} data-open={open ? "" : undefined}
       closedby="any" onClose={() => onClose?.()}>
       <div className="jn-drawer__bar">
         <h2 className="jn-dialog__title" id={`${id}-title`}>{title}</h2>
@@ -30,7 +32,7 @@ export function Drawer({ id, title, items, open = false, closeLabel = "Close", o
           <span className="jn-glyph jn-glyph--close" aria-hidden="true"></span>
         </button>
       </div>
-      <nav className="jn-drawer__nav" aria-labelledby={`${id}-title`}>
+      {nav && <nav className="jn-drawer__nav" aria-labelledby={`${id}-title`}>
         <ul className="jn-drawer__list">
           {items.map(item => (
             <li key={item.href}>
@@ -38,8 +40,8 @@ export function Drawer({ id, title, items, open = false, closeLabel = "Close", o
             </li>
           ))}
         </ul>
-      </nav>
-      {children && <div className="jn-drawer__footer">{children}</div>}
+      </nav>}
+      {children && <div className={nav ? "jn-drawer__footer" : "jn-drawer__body"}>{children}</div>}
     </dialog>
   );
 }

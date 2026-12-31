@@ -38,11 +38,11 @@ A design system you can come back to: every element, every rule and every relati
 - Charts: BarChart, Heatmap, LineChart, Sparkline
 - Layout: AspectRatio, Separator, SplitPanels
 
-**Patterns (18):** Agent bridge, Carousel, Dark patterns, Date input, Footer, Forms, Hamburger menu, Hold to confirm, Instant feedback, Landing page, Long lists, Mega menu, Form in steps, Navigation rail, One primary action, Optimistic updates, Thumb zone, Undo instead of asking.
+**Patterns (19):** Agent bridge, Carousel, Dark patterns, Date input, Footer, Forms, Hamburger menu, Hold to confirm, Instant feedback, Landing page, Long lists, Mega menu, Form in steps, Navigation rail, One primary action, Optimistic updates, Details of a table row, Thumb zone, Undo instead of asking.
 
 **Choices (12):** A collection of things, Something on top of the page, Telling people what happened, A number, Before something is deleted, A list behind a button, More items than fit, One answer out of several, A long page in parts, Several answers at once, While people wait, Yes or no.
 
-**Pages (7):** List with filters, Detail page, Form in steps, Check the answers, Dashboard, Settings, Sign in.
+**Pages (8):** List with filters, Detail page, Form in steps, Check the answers, Dashboard, Settings, Sign in, Table with details.
 
 Each has a page with live previews on [the docs site](https://codecaros.github.io/joinery/).
 <!-- elements:end -->

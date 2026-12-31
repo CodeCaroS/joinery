@@ -52,6 +52,16 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 <div class="jn-table jn-table--compact jn-table--stack" role="region" aria-labelledby="plans-caption" tabindex="0"><table class="jn-table__table" id="plans" role="table"><caption class="jn-table__caption" id="plans-caption">Plans per month</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader" class="jn-table__head">Plan</th><th scope="col" role="columnheader" class="jn-table__head jn-table__head--numeric"><button type="button" class="jn-table__sort" data-key="price">Price (€)<span class="jn-table__arrow" aria-hidden="true"></span></button></th><th scope="col" role="columnheader" class="jn-table__head jn-table__head--numeric">Videos</th><th scope="col" role="columnheader" class="jn-table__head">Folders</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader" class="jn-table__cell jn-table__cell--row">Free</th><td role="cell" data-label="Price (€)" class="jn-table__cell jn-table__cell--numeric">0</td><td role="cell" data-label="Videos" class="jn-table__cell jn-table__cell--numeric">500</td><td role="cell" data-label="Folders" class="jn-table__cell">By hand</td></tr><tr role="row"><th scope="row" role="rowheader" class="jn-table__cell jn-table__cell--row">Archive</th><td role="cell" data-label="Price (€)" class="jn-table__cell jn-table__cell--numeric">4</td><td role="cell" data-label="Videos" class="jn-table__cell jn-table__cell--numeric">20000</td><td role="cell" data-label="Folders" class="jn-table__cell">Suggested</td></tr></tbody></table></div>
 ```
 
+### Rows that open
+
+```json
+{"props":{"id":"bookings","caption":"Bookings","rowHref":"href","current":"/bookings/12","columns":[{"key":"name","label":"Name"},{"key":"people","label":"People","numeric":true}],"rows":[{"name":"Ana Weber","people":4,"href":"/bookings/12"},{"name":"Jo Lind","people":2,"href":"/bookings/13"}]}}
+```
+
+```html
+<div class="jn-table" role="region" aria-labelledby="bookings-caption" tabindex="0"><table class="jn-table__table" id="bookings"><caption class="jn-table__caption" id="bookings-caption">Bookings</caption><thead><tr><th scope="col" class="jn-table__head">Name</th><th scope="col" class="jn-table__head jn-table__head--numeric">People</th></tr></thead><tbody><tr><th scope="row" class="jn-table__cell jn-table__cell--row"><a class="jn-table__link" href="/bookings/12" aria-current="true">Ana Weber</a></th><td class="jn-table__cell jn-table__cell--numeric">4</td></tr><tr><th scope="row" class="jn-table__cell jn-table__cell--row"><a class="jn-table__link" href="/bookings/13">Jo Lind</a></th><td class="jn-table__cell jn-table__cell--numeric">2</td></tr></tbody></table></div>
+```
+
 ### Names that stay in view
 
 ```json
@@ -88,6 +98,8 @@ Source files: [react](../../packages/react/src/Table.jsx), [vue](../../packages/
 | stack | `boolean` | `false` | Below 40rem of its own width, each row becomes a card: the row header as title, every other cell as column name and value. The table roles are written out (role=table, row, cell), so screen readers keep the column names. |
 | stickyHeader | `boolean` | `false` | The column names stay in view: the region is at most 70 % of the window high and scrolls down inside. For tables longer than that. Rows shown as cards (stack) don't need it. |
 | stickyColumn | `boolean` | `false` | The row names stay in view while the table scrolls sideways. The row header has to be the first column; long names wrap. |
+| rowHref | `string` |  | Key of the field with the address of a row, such as "href". The row header becomes a link to it; a row without an address, or with an unsafe one, stays text. Give rows an id when their address can change, so the focus stays with the row. |
+| current | `string` |  | The address of the row that is open beside the table; that row is marked. |
 
 React also takes elements for caption.
 
@@ -96,6 +108,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 ## Events
 
 - **sort** (`{ key, direction: "ascending" | "descending" }`): After a header was pressed, with { key, direction }. React: onSort, Vue: @sort, Svelte: onsort.
+- **open** (`string`): A plain press on a row's link, with the row's address: show the row here, for example in a Drawer. With this handler the page stays; Ctrl or Cmd and a press still open a new tab. React: onOpen, Vue: @open, Svelte: onopen, joinery.js: joinery:open, whose preventDefault() keeps the page.
 
 ## State
 
@@ -103,7 +116,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 ## States
 
-`unsorted`, `ascending`, `descending`, `focus-visible`
+`unsorted`, `ascending`, `descending`, `row open`, `focus-visible`
 
 ## Interaction states
 
@@ -112,7 +125,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 | default | header row with sort buttons, rows under it |
 | hover | row on soft (pointer devices only) |
 | focus | the shared focus ring: a 3px ink outline on :focus-visible on the sort buttons |
-| active | the sort button is underlined |
+| active | the sort button is underlined; a row's link on soft |
 | disabled | n/a: columns that cannot be sorted have no button |
 | loading | n/a: use Skeleton rows |
 | error | n/a: an EmptyState or StatusMessage instead of rows |
@@ -123,6 +136,7 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 - The caption names the table and its scroll region; header cells have scope, the first cell of each row is a row header.
 - A sortable header holds a button and the cell carries aria-sort; the arrow is decoration.
 - The region takes focus only to scroll with the keyboard on narrow screens; the page never scrolls sideways.
+- With rowHref only the row header is a link, not the whole row, so text in the cells can be selected and a screen reader hears one short name; the open row carries aria-current.
 
 What a screen reader announces for each example: [screen-reader/table.md](../screen-reader/table.md).
 
@@ -229,21 +243,52 @@ Feature: Table
     Then the table "People" lists "Ärger, Bob, Zoe"
     When I click the button "City"
     Then the table "People" lists "Zoe, Ärger, Bob"
+
+  Scenario: A row that opens says which one and stays on the page
+    Given the Table with:
+      """
+      { "props": { "id": "bookings", "caption": "Bookings", "rowHref": "href",
+        "columns": [ { "key": "name", "label": "Name", "sortable": true }, { "key": "people", "label": "People", "numeric": true } ],
+        "rows": [ { "name": "Jo", "people": 2, "href": "/bookings/2" }, { "name": "Ana", "people": 4, "href": "/bookings/1" }, { "name": "Walk-in", "people": 1 } ] } }
+      """
+    Then there is a rowheader named "Walk-in"
+    And there is no link named "Walk-in"
+    When I click the button "Name"
+    And I click the link "Jo"
+    Then "open" is reported with "/bookings/2"
+    And the column "Name" is sorted ascending
+    When I press Tab until the link "Ana" is focused
+    And I press Enter
+    Then "open" is reported with "/bookings/1"
+
+  Scenario: The open row is marked
+    Given the Table with:
+      """
+      { "props": { "id": "bookings", "caption": "Bookings", "rowHref": "href", "current": "/bookings/1",
+        "columns": [ { "key": "name", "label": "Name" } ],
+        "rows": [ { "name": "Ana", "href": "/bookings/1" }, { "name": "Jo", "href": "/bookings/2" } ] } }
+      """
+    Then the link "Ana" is marked as the open row
+    When the app sets "current" to "/bookings/2"
+    Then the link "Jo" is marked as the open row
 ```
 
 ## Relations
 
 - is constrained by [Print](print.md): Not cut, no sticky cells, rows stay whole.
+- is constrained by [Security](security.md): safeHref() on every link from props.
 - is an alternative to [BarChart](bar-chart.md): Many categories, or values people look up exactly: a sortable Table.
 - is an alternative to [DescriptionList](description-list.md): One thing versus several with the same fields.
 - is an alternative to [Heatmap](heatmap.md): A Table when exact numbers matter more than the shape of the year.
 - is an alternative to [ListRow](list-row.md): ListRow for items with one main line; Table when fields are compared across rows.
 - pairs with [Landing page](landing-page.md): Prices people compare.
+- is constrained by [Details of a table row](row-details.md): rowHref makes the row header a link; open says which row was pressed.
 - is part of the page [Detail page](detail-page.md): The dates have the same columns, so they compare; on a phone each row becomes a card.
+- is part of the page [Table with details](table-page.md): The same fields per booking, to compare and sort; each name is a link that opens the row.
 - uses foundation [Base](base.md) via its base styles
-- uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-soft`, `--jn-color-paper`
+- uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-soft`, `--jn-color-accent`, `--jn-color-paper`
 - uses foundation [Focus](focus.md) via `--jn-focus-width`, `--jn-focus-offset`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target-min`, `--jn-size-target`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target-min`, `--jn-size-target`, `--jn-size-control-pad`, `--jn-size-mark`
 - uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`, `--jn-space-3`, `--jn-space-5`, `--jn-space-6`
 - uses foundation [Typography](typography.md) via `--jn-weight-heavy`, `--jn-text-s`, `--jn-weight-bold`, `--jn-text-m`
 
@@ -260,6 +305,7 @@ Feature: Table
 | `.jn-table__arrow` | Direction arrow (↕ ↑ ↓) as generated content, hidden from screen readers; aria-sort says the same. |
 | `.jn-table__cell` | A data cell <td>. |
 | `.jn-table__cell--row` | The cell that heads its row: <th scope=row> (the first column or rowHeader). |
+| `.jn-table__link` | <a> in that cell with rowHref; aria-current=true on the open row, which gets a fill and a bar. |
 | `.jn-table__cell--numeric` | A number, right-aligned in tabular figures, so digits line up. |
 
 ## Tokens
@@ -283,6 +329,9 @@ Feature: Table
 | `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #131b2e, lunnoki #f1f4f7 / #00132a, pencil #f5f5f6 / #1c1d21 |
 | `--jn-size-target-min` | `24px` |
 | `--jn-size-target` | `44px` |
+| `--jn-size-control-pad` | `8px` |
+| `--jn-size-mark` | `3px` |
+| `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, lunnoki #003566 / #ffc300, pencil #4a5160 / #b9bfca |
 | `--jn-space-5` | `32px` |
 | `--jn-color-paper` | plain #ffffff / #121212, blue #ffffff / #121417, contrast #ffffff / #000000, csv #ffffff / #0b1222, lunnoki #ffffff / #000814, pencil #ffffff / #141518 |
 | `--jn-space-6` | `48px` |

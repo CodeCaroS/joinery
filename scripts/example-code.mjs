@@ -1,6 +1,6 @@
 // The code the docs show for an example or a whole page, in each framework, from one description of it: a tree of
 //   "text" | { c: "Button", props, slots, children, opens } | { tag: "main", attrs, children }
-// opens: the id of the dialog a button opens; the code gets the state that opens and closes it.
+// opens: the id of the dialog a button or a table's rows open; the code gets the state that opens and closes it.
 // Lists and objects become constants, and a value the app holds (the registry field "model") becomes state with the
 // framework's own binding, so the code works when it is pasted. tests/example-code.test.js runs all of it.
 const words = s => String(s).normalize("NFD").replace(/[^A-Za-z0-9]+/g, " ").replace(/([a-z0-9])([A-Z])/g, "$1 $2").trim().toLowerCase().split(/\s+/);
@@ -104,7 +104,8 @@ function write(tree, fw, byName) {
     if (!el) throw new Error(`unknown component ${n.c}`);
     used.add(n.c);
     if (fw === "jinja") {
-      if (n.opens) sets.push(`{# "${n.children.join("")}" opens the dialog from your script: document.getElementById("${n.opens}").joinery.set("open", true) #}`);
+      if (n.opens) sets.push(n.children ? `{# "${n.children.join("")}" opens the dialog from your script: document.getElementById("${n.opens}").joinery.set("open", true) #}`
+        : `{# A row opens the drawer from your script: document.addEventListener("joinery:open", event => { event.preventDefault(); document.getElementById("${n.opens}").joinery.set("open", true); }) #}`);
       const given = slots.map(([slot, nodes]) => {
         const inner = body(nodes), name = nameIt(`${props.id ?? n.c} ${slot}`, snake);
         sets.push(`{% set ${name} %}${inner}{% endset %}`);
@@ -126,7 +127,7 @@ function write(tree, fw, byName) {
     }
     const stateful = el.model && el.model in props;
     const attrs = Object.entries(props).flatMap(([k, v]) => (stateful && k === el.model ? bound(el, props) : [prop(n.c, k, v)]));
-    if (n.opens) attrs.push(setter(n.opens, "click", true));
+    if (n.opens) attrs.push(setter(n.opens, el.events?.some(e => e.name === "open") ? "open" : "click", true));
     if (targets.has(props.id)) attrs.push(fw === "vue" ? `:open="${openState(props.id).name}"` : `open={${openState(props.id).name}}`, ...el.events.map(e => setter(props.id, e.name, false)));
     let inner = body(n.children);
     if (fw === "react") attrs.push(...slots.map(([slot, nodes]) => { const c = nodes.length === 1 && !isText(nodes[0]) ? node(nodes[0]) : `<>${body(nodes)}</>`; return c.includes("\n") ? `${slot}={\n${pad(c)}\n}` : `${slot}={${c}}`; }));

@@ -222,6 +222,7 @@ Feature: SplitPanels
 
 ## Relations
 
+- pairs with [Details of a table row](row-details.md): The details beside the table when people go through many rows.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-quiet`, `--jn-color-paper`, `--jn-color-ink`, `--jn-color-soft`
 - uses foundation [Focus](focus.md) via `--jn-focus-width`

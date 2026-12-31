@@ -55,3 +55,18 @@ Feature: Drawer
       {"props": {"id": "menu-icon", "title": "Menu", "open": true, "items": [{"href": "/queue", "label": "Queue", "iconStart": "home"}, {"href": "/settings", "label": "Settings"}]}}
       """
     Then the link "Queue" shows an icon before its label
+
+  Scenario: Without items it is a panel for details at the end edge
+    Given the Drawer with:
+      """
+      { "props": { "id": "booking", "title": "Ana Weber", "side": "end", "open": false }, "text": "4 people" }
+      """
+    And the focus is on a button "Ana Weber" outside it
+    When the app sets "open" to true
+    Then the drawer has slid in
+    And there is a dialog named "Ana Weber"
+    And there is no navigation
+    And the drawer is at the end edge
+    When I press Escape
+    Then the dialog is closed
+    And the button "Ana Weber" outside it is focused again

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.62.0
+
+The details of a table row, without leaving the table (closes #276).
+
+New:
+
+- **Table**: `rowHref` names the field with a row's address and makes the row's name a link. `onOpen` (`@open`, `onopen`, `joinery:open`) gets that address and keeps the page, so the app can show the row here; Ctrl or Cmd and a press still open a new tab. `current` marks the row that is open.
+- **Drawer**: `side="end"` slides in from the other edge and is wider, for details. `items` can be left out: then the drawer shows your own content and has no navigation.
+- Pattern "Details of a table row" and the example page "Table with details", with code for React, Vue, Svelte and Jinja.
+
 ## 0.61.0
 
 Focus, typed values and checks: what a review of the whole repository found (closes #268 to #274).

@@ -4,15 +4,15 @@
 
 Component · [stable](../README.md#status) · id `drawer`
 
-A modal navigation drawer on <dialog>, sliding in from the inline start edge. A click beside it, Escape or its close button closes it.
+A modal side panel on <dialog>: the app's navigation at the start edge, or the details of what was pressed at the end edge. A click beside it, Escape or its close button closes it.
 
 ## When to use
 
-Many destinations, or areas used rarely, that need not be visible all the time.
+Many destinations, or areas used rarely, that need not be visible all the time. With side "end", the details of a table row or list item, so the list stays where it is.
 
 ## When not to use
 
-The two or three most important destinations: they belong in a NavRail or BottomBar, visible. A drawer that stays open beside the content is a layout column with a NavRail, not this.
+The two or three most important destinations: they belong in a NavRail or BottomBar, visible. A drawer that stays open beside the content is a layout column: a NavRail for navigation, SplitPanels for a table and its details.
 
 ## Or something else
 
@@ -32,6 +32,16 @@ Every example is rendered by React, Vue, Svelte and the Jinja macro in `tests/pa
 <dialog id="menu" class="jn-dialog jn-drawer" aria-labelledby="menu-title" closedby="any"><div class="jn-drawer__bar"><h2 class="jn-dialog__title" id="menu-title">Menu</h2><button type="button" class="jn-drawer__close" aria-label="Close"><span class="jn-glyph jn-glyph--close" aria-hidden="true"></span></button></div><nav class="jn-drawer__nav" aria-labelledby="menu-title"><ul class="jn-drawer__list"><li><a class="jn-drawer__item" href="/queue">Queue</a></li><li><a class="jn-drawer__item" href="/library" aria-current="page">Library</a></li><li><a class="jn-drawer__item" href="/found">Found</a></li><li><a class="jn-drawer__item" href="/settings">Settings</a></li></ul></nav></dialog>
 ```
 
+### Details at the end edge
+
+```json
+{"props":{"id":"booking","title":"Ana Weber","side":"end"},"text":"4 people, paid on 12 December."}
+```
+
+```html
+<dialog id="booking" class="jn-dialog jn-drawer jn-drawer--end" aria-labelledby="booking-title" closedby="any"><div class="jn-drawer__bar"><h2 class="jn-dialog__title" id="booking-title">Ana Weber</h2><button type="button" class="jn-drawer__close" aria-label="Close"><span class="jn-glyph jn-glyph--close" aria-hidden="true"></span></button></div><div class="jn-drawer__body">4 people, paid on 12 December.</div></dialog>
+```
+
 ## Import
 
 | Framework | Import |
@@ -49,11 +59,12 @@ Source files: [react](../../packages/react/src/Drawer.jsx), [vue](../../packages
 | Name | Type | Default | Description |
 |---|---|---|---|
 | id | `string` | required | Required; the title id is derived from it. |
-| title | `string` | required | Names the drawer and its navigation. |
-| items | `{ href, label, current?: boolean, iconStart?: icon, iconEnd?: icon }[]` | required | Destinations; hrefs pass safeHref. iconStart and iconEnd are icons before and after the label: a name, or your own element. |
+| title | `string` | required | Names the drawer and its navigation: "Menu", or what the details are about. |
+| items | `{ href, label, current?: boolean, iconStart?: icon, iconEnd?: icon }[]` |  | Destinations. Leave it out for a panel with content of its own; hrefs pass safeHref. iconStart and iconEnd are icons before and after the label: a name, or your own element. |
+| side | `"start" \| "end"` | `"start"` | The edge it slides in from: start for navigation, end (and wider) for details. |
 | open | `boolean` | `false` | Opens with showModal(), closes with close(). |
 | closeLabel | `string` | `"Close"` | Accessible name of the close button. |
-| children / default slot | `content` |  | Below the list, e.g. account and settings. |
+| children / default slot | `content` |  | The content; with items it stands below the list, e.g. account and settings. |
 
 React also takes elements for title.
 
@@ -86,9 +97,9 @@ Other attributes (`aria-*`, `data-*` and native ones such as `required`) go to `
 
 ## Accessibility
 
-- A modal dialog: the page behind is inert, focus goes in, Escape closes it and focus returns to the menu button.
-- The navigation is labelled by the drawer's title; the current page is marked with aria-current.
-- Under reduced motion it fades instead of sliding; in right-to-left pages it comes from the right.
+- A modal dialog: the page behind is inert, focus goes in, Escape closes it and focus returns to the button or link that opened it.
+- With items, the navigation is labelled by the drawer's title; the current page is marked with aria-current.
+- Under reduced motion it fades instead of sliding; in right-to-left pages the edges are swapped.
 
 What a screen reader announces for each example: [screen-reader/drawer.md](../screen-reader/drawer.md).
 
@@ -165,6 +176,21 @@ Feature: Drawer
       {"props": {"id": "menu-icon", "title": "Menu", "open": true, "items": [{"href": "/queue", "label": "Queue", "iconStart": "home"}, {"href": "/settings", "label": "Settings"}]}}
       """
     Then the link "Queue" shows an icon before its label
+
+  Scenario: Without items it is a panel for details at the end edge
+    Given the Drawer with:
+      """
+      { "props": { "id": "booking", "title": "Ana Weber", "side": "end", "open": false }, "text": "4 people" }
+      """
+    And the focus is on a button "Ana Weber" outside it
+    When the app sets "open" to true
+    Then the drawer has slid in
+    And there is a dialog named "Ana Weber"
+    And there is no navigation
+    And the drawer is at the end edge
+    When I press Escape
+    Then the dialog is closed
+    And the button "Ana Weber" outside it is focused again
 ```
 
 ## Relations
@@ -173,8 +199,10 @@ Feature: Drawer
 - is constrained by [Security](security.md): safeHref() on every link from props.
 - extends [Dialog](dialog.md): Same native modal; slides in from the side instead of scaling in, adds a close button and a navigation list.
 - is an alternative to [NavRail](nav-rail.md): NavRail keeps three to seven destinations visible; Drawer holds many, hidden.
-- is an alternative to [BottomSheet](bottom-sheet.md): BottomSheet is for short tasks and actions; Drawer for navigation.
+- is an alternative to [BottomSheet](bottom-sheet.md): BottomSheet is for short tasks and actions on a phone; Drawer for navigation, or for details that need the height.
 - is constrained by [Hamburger menu](hamburger-menu.md): What sits in the drawer is hidden: the top two or three destinations stay visible outside it.
+- is constrained by [Details of a table row](row-details.md): side "end", with the row's name as title and no items.
+- is part of the page [Table with details](table-page.md): The details come in from the side, so page, order and place in the table are kept.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-raised`, `--jn-color-edge`, `--jn-color-ink`, `--jn-color-paper`, `--jn-color-soft`, `--jn-color-quiet`, `--jn-color-accent`, `--jn-color-line`
 - uses foundation [Motion](motion.md) via `--jn-motion-fast`, `--jn-motion-ease`, `--jn-motion-enter`, `--jn-motion-slow`
@@ -189,10 +217,12 @@ Feature: Drawer
 |---|---|
 | `.jn-dialog` | The native <dialog> (class jn-dialog jn-drawer), opened with showModal(), closedby="any". |
 | `.jn-drawer` | Full height at the inline start edge, at most 20rem wide, leaving a touch target of page beside it; scrolls inside. |
+| `.jn-drawer--end` | At the inline end edge and up to 30rem wide, for details. |
+| `.jn-drawer__body` | The content of a drawer without items. |
 | `.jn-drawer__bar` | Sticky top row with the title and the close button. |
-| `.jn-dialog__title` | <h2>, names the dialog and the navigation. |
+| `.jn-dialog__title` | <h2>, names the dialog and, with items, the navigation. |
 | `.jn-drawer__close` | A visible close button, named by closeLabel. |
-| `.jn-drawer__nav` | <nav> labelled by the title. |
+| `.jn-drawer__nav` | <nav> labelled by the title; only with items. |
 | `.jn-drawer__list` | <ul> of destinations. |
 | `.jn-drawer__item` | <a> per destination; aria-current="page" on the current one, with a fill and a bar. |
 | `.jn-drawer__footer` | Optional content below the list, e.g. account and settings. |

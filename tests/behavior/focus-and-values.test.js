@@ -48,7 +48,7 @@ const APPS = {
   },
   svelte(name, state, on = {}) {
     let there = true;
-    const events = { change: "onChange", retry: "onRetry", remove: "onRemove" };
+    const events = { change: "onChange", open: "onOpen", retry: "onRetry", remove: "onRemove" };
     const app = mountSvelte(name, { props: { ...state } }, (type, value) => { const fn = on[events[type]]; if (fn) queueMicrotask(() => set(fn(new Proxy({}, { get: (_, k) => app.get(k) }), value))); }, div());
     const set = next => { for (const [k, v] of Object.entries(next)) app.set(k, v); };
     const gone = () => { if (there) app.destroy(); there = false; };
@@ -262,6 +262,83 @@ describe.each(Object.keys(APPS))("%s", fw => {
     await settle();
     expect(document.activeElement).toBe(document.querySelector(".jn-upload__input"));
     expect(clicks).toBe(0);
+  });
+
+  test("A row opened in a Drawer leaves the table as it was, and closing gives the focus back to the row", async () => {
+    const all = Array.from({ length: 60 }, (_, i) => ({ id: i + 1, name: `Row ${String(i + 1).padStart(2, "0")}`, href: `/rows/${i + 1}` }));
+    const pageOf = page => all.slice((page - 1) * 30, page * 30);
+    let drawer;
+    const table = APPS[fw]("Table", { id: "rows", caption: "Rows", stickyHeader: true, rowHref: "href", columns: [{ key: "name", label: "Name", sortable: true }], rows: pageOf(1) },
+      { onOpen: (_, href) => { opened.push(href); drawer.set({ open: true }); return {}; } });
+    const opened = [];
+    drawer = APPS[fw]("Drawer", { id: "d", title: "Row", side: "end", open: false }, { onClose: () => ({ open: false }) });
+    await table.set({ rows: pageOf(2) });
+    await settle();
+    await userEvent.click(button("Name"));
+    await userEvent.click(button("Name")); // descending: 60 to 31
+    const link = [...document.querySelectorAll(".jn-table__link")].find(a => a.textContent === "Row 35");
+    link.focus();
+    const region = document.querySelector(".jn-table");
+    const before = [region.scrollTop, document.querySelector(".jn-table__link").textContent];
+    expect(before[0]).toBeGreaterThan(0);
+    expect(before[1]).toBe("Row 60");
+    await userEvent.keyboard("{Enter}");
+    await settle();
+    expect(opened).toEqual(["/rows/35"]);
+    expect(document.querySelector("dialog").open).toBe(true);
+    await userEvent.keyboard("{Escape}");
+    await settle();
+    expect(document.querySelector("dialog").open).toBe(false);
+    expect(document.activeElement).toBe(link);
+    expect([region.scrollTop, document.querySelector(".jn-table__link").textContent]).toEqual(before);
+  });
+
+  test("A row keeps its link when a new value sorts it elsewhere, so a Drawer gives the focus back to that row", async () => {
+    const columns = [{ key: "name", label: "Name" }];
+    const rows = ["Ana", "Bob", "Cy"].map((name, i) => ({ name, href: `/p/${i}` }));
+    const table = APPS[fw]("Table", { id: "people", caption: "People", rowHref: "href", columns, rows, sort: { key: "name", direction: "ascending" } });
+    await settle();
+    const link = [...document.querySelectorAll(".jn-table__link")][1];
+    await table.set({ rows: [rows[0], { name: "Zed", href: "/p/1" }, rows[2]] });
+    await settle();
+    expect([...document.querySelectorAll(".jn-table__link")].map(a => a.textContent)).toEqual(["Ana", "Cy", "Zed"]);
+    expect([link.isConnected, link.textContent]).toEqual([true, "Zed"]);
+  });
+
+  test.skipIf(fw === "svelte")("A router's link does not leave the page when the app shows the row itself", async () => {
+    const went = [], opened = [];
+    const go = event => { if (event.defaultPrevented) return; event.preventDefault(); went.push(event.currentTarget.getAttribute("href")); };
+    // Like React Router: the given onClick first. Like Vue Router: its own handler first, the given one is an attribute.
+    React.setLink(({ onClick, ...rest }) => e("a", { ...rest, onClick: event => { onClick?.(event); go(event); } }));
+    Vue.setLink({ setup: (_, { slots }) => () => h("a", { onClick: go }, slots.default?.()) });
+    cleanup.push(() => { React.setLink(null); Vue.setLink(null); });
+    APPS[fw]("Table", { id: "rows", caption: "Rows", rowHref: "href", columns: [{ key: "name", label: "Name" }], rows: [{ name: "One", href: "/one" }] }, { onOpen: (_, href) => { opened.push(href); return {}; } });
+    await settle();
+    await userEvent.click(document.querySelector(".jn-table__link"));
+    expect([opened, went]).toEqual([["/one"], []]);
+  });
+
+  test("A row's link keeps what the browser does with Ctrl, and without a handler", async () => {
+    let opened = 0;
+    const props = { id: "rows", caption: "Rows", rowHref: "href", columns: [{ key: "name", label: "Name" }], rows: [{ name: "One", href: "#one" }] };
+    const press = init => {
+      const event = new MouseEvent("click", { bubbles: true, cancelable: true, ...init });
+      let kept;
+      window.addEventListener("click", e => { kept = !e.defaultPrevented; e.preventDefault(); }, { once: true });
+      document.querySelector(".jn-table__link").dispatchEvent(event);
+      return kept;
+    };
+    const app = APPS[fw]("Table", props, { onOpen: () => { opened++; return {}; } });
+    await settle();
+    expect([press({ ctrlKey: true }), press({ metaKey: true }), opened]).toEqual([true, true, 0]);
+    expect(press({})).toBe(false);
+    await settle();
+    expect(opened).toBe(1);
+    if (fw === "svelte") return; // its harness always passes every handler
+    await app.gone();
+    APPS[fw]("Table", props);
+    await settle();
+    expect(press({})).toBe(true);
   });
 
   test("A key held on Retry does not go on to Remove", async () => {
