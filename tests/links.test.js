@@ -20,6 +20,7 @@ const CASES = {
   ListRow: [{ title: "Clip", href: "clip/1", stateLabel: "Done" }, 1],
   NavRail: [{ label: "Main", items }, 1],
   Pagination: [{ page: 2, count: 3, href: "?page={page}" }, 5],
+  Table: [{ id: "t", caption: "Rows", rowHref: "href", columns: [{ key: "label", label: "Name" }], rows: items }, 1],
   Stepper: [{ current: 1, steps: [{ label: "Account", href: "/account" }, { label: "Pay" }] }, 1],
 };
 const setups = {

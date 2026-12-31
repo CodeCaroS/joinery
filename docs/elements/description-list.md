@@ -154,8 +154,10 @@ Feature: DescriptionList
 - is an alternative to [StatTile](stat-tile.md): A few plain facts versus one number that matters.
 - pairs with [Stepper](stepper.md): The last step shows the answers as a DescriptionList.
 - is constrained by [Form in steps](multi-step-form.md): The answers on the last step, each with a Change link.
+- pairs with [Details of a table row](row-details.md): The facts in the details.
 - is part of the page [Detail page](detail-page.md): Facts as name and value, which a screen reader reads in pairs.
 - is part of the page [Check the answers](check-answers-page.md): The answers with a Change link each; its hidden words say what it changes.
+- is part of the page [Table with details](table-page.md): The facts of one booking as name and value.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-quiet`
 - uses foundation [Space](space.md) via `--jn-space-3`, `--jn-space-1`, `--jn-space-2`, `--jn-space-5`

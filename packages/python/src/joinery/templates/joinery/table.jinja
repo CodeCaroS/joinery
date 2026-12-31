@@ -3,8 +3,10 @@
     that order; joinery.js sorts when a header is pressed and sends joinery:sort. The wrapper is a focusable
     region named by the caption that scrolls sideways when the table is wider than the screen. density
     "compact" or "comfortable" changes the cell padding; stack shows rows as cards below 40rem.
-    stickyHeader and stickyColumn keep the column names and the row names in view while the region scrolls. -#}
-{%- macro Table(id, caption, columns, rows, rowHeader=none, sort=none, density="default", stack=false, stickyHeader=false, stickyColumn=false, class_=none) -%}
+    stickyHeader and stickyColumn keep the column names and the row names in view while the region scrolls.
+    rowHref: the key of the field with a row's address; the row header is a link to it then, and joinery.js sends
+    joinery:open with it (preventDefault() stays on the page). current: the address of the open row. -#}
+{%- macro Table(id, caption, columns, rows, rowHeader=none, sort=none, density="default", stack=false, stickyHeader=false, stickyColumn=false, rowHref=none, current=none, class_=none) -%}
 {%- set head = rowHeader or (columns[0].key if columns else none) -%}
 {%- set shown = jn_sort_rows(rows, jn_find_column(columns, sort.key) if sort else none, sort.direction if sort else none) -%}
 <div{{ jn_attrs(kwargs, {"class": jn_cx("jn-table", "jn-table--" ~ density if density != "default" else none, "jn-table--stack" if stack else none, "jn-table--sticky-header" if stickyHeader else none, "jn-table--sticky-column" if stickyColumn else none, class_), "role": "region", "aria-labelledby": id ~ "-caption", "tabindex": "0"}) }}>
@@ -22,7 +24,7 @@
 <tr{% if stack %} role="row"{% endif %}>
 {%- for c in columns -%}
 {%- if c.key == head -%}
-<th scope="row"{% if stack %} role="rowheader"{% endif %} class="{{ jn_cx('jn-table__cell', 'jn-table__cell--row', 'jn-table__cell--numeric' if c.numeric else none) }}">{{ jn_cell_text(row.get(c.key)) }}</th>
+<th scope="row"{% if stack %} role="rowheader"{% endif %} class="{{ jn_cx('jn-table__cell', 'jn-table__cell--row', 'jn-table__cell--numeric' if c.numeric else none) }}">{% set href = row.get(rowHref) if rowHref else none %}{% if href %}<a{{ jn_attrs({"class": "jn-table__link", "href": jn_safe_href(href), "aria-current": "true" if current == href else none}) }}>{{ jn_cell_text(row.get(c.key)) }}</a>{% else %}{{ jn_cell_text(row.get(c.key)) }}{% endif %}</th>
 {%- else -%}
 <td{% if stack %} role="cell" data-label="{{ c.label }}"{% endif %} class="{{ jn_cx('jn-table__cell', 'jn-table__cell--numeric' if c.numeric else none) }}">{{ jn_cell_text(row.get(c.key)) }}</td>
 {%- endif -%}

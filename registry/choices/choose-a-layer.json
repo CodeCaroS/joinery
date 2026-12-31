@@ -22,7 +22,7 @@
     },
     {
       "element": "drawer",
-      "choose": "The app's navigation when there are too many destinations to keep visible."
+      "choose": "The app's navigation when there are too many destinations to keep visible, or the details of a table row while the table stays as it is."
     },
     {
       "element": "tooltip",

@@ -30,6 +30,17 @@
 .jn-table__head[aria-sort="ascending"] .jn-table__arrow::before { content: var(--jn-glyph-sort-up) / ""; color: var(--jn-color-ink); }
 .jn-table__head[aria-sort="descending"] .jn-table__arrow::before { content: var(--jn-glyph-sort-down) / ""; color: var(--jn-color-ink); }
 
+/* A row that opens: its header is a link. The open one has two signals, a fill and a bar, as in the Drawer. */
+.jn-table__link { color: inherit; text-underline-offset: 3px; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+@media (hover: hover) { .jn-table__link:hover { text-decoration-thickness: 2px; } }
+.jn-table__link:active { background: var(--jn-color-soft); }
+@media (pointer: coarse) { .jn-table__link { display: inline-flex; align-items: center; min-height: var(--jn-size-target); min-width: var(--jn-size-target); } }
+.jn-table__table tbody tr:has(.jn-table__link[aria-current]), .jn-table .jn-table__cell--row:has(.jn-table__link[aria-current]) { background: var(--jn-color-soft); }
+.jn-table__cell--row:has(.jn-table__link[aria-current]) { position: relative; }
+.jn-table__cell--row:has(.jn-table__link[aria-current])::before {
+  content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: var(--jn-size-mark); background: var(--jn-color-accent);
+}
+
 /* Sticky: when the table is larger than its region, the column names (header) and the row names (column) stay
    in view, so every value keeps its two names. The cells are opaque, or the rows would show through, and
    the borders are separate, because collapsed ones do not move with a sticky cell. scroll-padding keeps a focused
@@ -81,5 +92,7 @@
   .jn-table--stack .jn-table__cell { display: grid; grid-template-columns: minmax(6rem, 40%) 1fr; gap: var(--jn-space-2); padding: var(--jn-space-1) 0; border: 0; white-space: normal; overflow-wrap: anywhere; text-align: start; }
   .jn-table--stack .jn-table__cell > :is(span, a, button) { justify-self: start; } /* a tag or a button keeps its width; a progress line or a field takes the column */
   .jn-table--stack .jn-table__cell--row { display: block; font-size: var(--jn-text-m); }
+  /* The bar of the open row runs along the whole card; cards that open have room for it at both sides. */
+  .jn-table--stack .jn-table__table tbody tr:has(.jn-table__link) { position: relative; padding-inline: var(--jn-space-3); }
   .jn-table--stack .jn-table__cell[data-label]::before { content: attr(data-label) / ""; font-size: var(--jn-text-s); color: var(--jn-color-quiet); }
 }

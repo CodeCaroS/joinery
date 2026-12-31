@@ -35,6 +35,7 @@ export const decisions = (record, close) => ({
   onClear: () => record("clear"),
   onSeek: start => record("seek", start),
   onSort: sort => record("sort", sort),
+  onOpen: href => record("open", href),
   onSelect: value => record("select", value),
   onSearch: query => record("search", query),
   onToggle: open => record("toggle", open),
@@ -110,7 +111,7 @@ function mountVue(name, { props, text, child }, record, target) {
 
 // Jinja: the HTML comes from the macros (rendered in Node by jinja-setup.js), the behavior from
 // enhance() in @codecaros/joinery-core/behaviors/enhance.js, the events from "joinery:<name>".
-const EVENTS = ["click", "confirm", "change", "close", "cancel", "run", "add", "retry", "remove", "more", "undo", "expire", "decide", "copy", "clear", "seek", "sort", "select", "search", "toggle", "month", "send"];
+const EVENTS = ["click", "confirm", "change", "close", "cancel", "run", "add", "retry", "remove", "more", "undo", "expire", "decide", "copy", "clear", "seek", "sort", "open", "select", "search", "toggle", "month", "send"];
 function mountJinja(name, example, record, target) {
   const html = inject("jinja")[jinjaKey(name, example)];
   if (html === undefined) throw new Error(`no Jinja rendering for ${name}; is it mounted by a "Given the ${name} with:" step?`);
@@ -118,6 +119,7 @@ function mountJinja(name, example, record, target) {
   const state = { ...example.props };
   const listeners = EVENTS.map(type => [`joinery:${type}`, event => {
     let value = event.detail;
+    if (type === "open") event.preventDefault(); // stays on the page, as the frameworks do with a handler
     if (type === "add") value = value.map(f => f.name).join(", ");
     if (type === "decide") value = value.join(", ");
     if (type === "change") state[modelKey(state)] = value;

@@ -14,7 +14,7 @@ New content appears over the page. What decides is whether the page may still be
 | [Dialog](dialog.md) | The user must read or decide something before going on. |
 | [ConfirmDialog](confirm-dialog.md) | The decision is whether to run one action with serious or unexpected consequences. |
 | [BottomSheet](bottom-sheet.md) | The same as a short Dialog on a phone: a few options or details about the thing behind it. |
-| [Drawer](drawer.md) | The app's navigation when there are too many destinations to keep visible. |
+| [Drawer](drawer.md) | The app's navigation when there are too many destinations to keep visible, or the details of a table row while the table stays as it is. |
 | [Tooltip](tooltip.md) | A few words about the control under the pointer or the focus, nothing to click. |
 
 ## Rules

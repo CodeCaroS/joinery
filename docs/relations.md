@@ -131,6 +131,7 @@ flowchart LR
     navigation_rail{{Navigation rail}}
     one_primary_action{{One primary action}}
     optimistic_updates{{Optimistic updates}}
+    row_details{{Details of a table row}}
     thumb_zone{{Thumb zone}}
     undo{{Undo instead of asking}}
   end
@@ -177,6 +178,7 @@ flowchart LR
   security -- constrains --> stepper
   security -- constrains --> app_bar
   security -- constrains --> drawer
+  security -- constrains --> table
   security -- constrains --> card
   security -- constrains --> pagination
   security -- constrains --> progress_line
@@ -379,6 +381,11 @@ flowchart LR
   optimistic_updates -- constrains --> button
   optimistic_updates -- pairs-with --> instant_feedback
   optimistic_updates -- pairs-with --> undo
+  row_details -- constrains --> table
+  row_details -- constrains --> drawer
+  row_details -- pairs-with --> split_panels
+  row_details -- pairs-with --> description_list
+  row_details -- pairs-with --> pagination
   thumb_zone -- constrains --> button
   thumb_zone -- constrains --> hold_button
   thumb_zone -- constrains --> nav_rail
@@ -859,6 +866,7 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [Security](elements/security.md) | constrains | [Stepper](elements/stepper.md) | safeHref() on every link from props. |
 | [Security](elements/security.md) | constrains | [AppBar](elements/app-bar.md) | safeHref() on every link from props. |
 | [Security](elements/security.md) | constrains | [Drawer](elements/drawer.md) | safeHref() on every link from props. |
+| [Security](elements/security.md) | constrains | [Table](elements/table.md) | safeHref() on every link from props. |
 | [Security](elements/security.md) | constrains | [Card](elements/card.md) | safeHref() on every link from props. |
 | [Security](elements/security.md) | constrains | [Pagination](elements/pagination.md) | safeHref() on the filled template. |
 | [Security](elements/security.md) | constrains | [ProgressLine](elements/progress-line.md) | Value through the CSSOM and attr(), no style attribute. |
@@ -924,7 +932,7 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [Dialog](elements/dialog.md) | contains | [Button](elements/button.md) | Actions in the footer are Buttons; at most one primary. |
 | [Drawer](elements/drawer.md) | extends | [Dialog](elements/dialog.md) | Same native modal; slides in from the side instead of scaling in, adds a close button and a navigation list. |
 | [Drawer](elements/drawer.md) | alternative-to | [NavRail](elements/nav-rail.md) | NavRail keeps three to seven destinations visible; Drawer holds many, hidden. |
-| [Drawer](elements/drawer.md) | alternative-to | [BottomSheet](elements/bottom-sheet.md) | BottomSheet is for short tasks and actions; Drawer for navigation. |
+| [Drawer](elements/drawer.md) | alternative-to | [BottomSheet](elements/bottom-sheet.md) | BottomSheet is for short tasks and actions on a phone; Drawer for navigation, or for details that need the height. |
 | [EmptyState](elements/empty-state.md) | contains | [Button](elements/button.md) | One primary Button at most. |
 | [EmptyState](elements/empty-state.md) | pairs-with | [Long lists](elements/long-lists.md) | What a list shows when it has no items or no matches. |
 | [EmptyState](elements/empty-state.md) | pairs-with | [FileUpload](elements/file-upload.md) | An empty queue can lead straight to adding files. |
@@ -1061,6 +1069,11 @@ Solid arrows are declared relations, dotted ones are token use. Every component 
 | [Optimistic updates](elements/optimistic-updates.md) | constrains | [Button](elements/button.md) | No loading state for an action that is shown optimistically. |
 | [Optimistic updates](elements/optimistic-updates.md) | pairs-with | [Instant feedback](elements/instant-feedback.md) | Optimistic updates are instant feedback for actions that need a server. |
 | [Optimistic updates](elements/optimistic-updates.md) | pairs-with | [Undo instead of asking](elements/undo.md) | A failed optimistic change is rolled back; a successful one can still be undone. |
+| [Details of a table row](elements/row-details.md) | constrains | [Table](elements/table.md) | rowHref makes the row header a link; open says which row was pressed. |
+| [Details of a table row](elements/row-details.md) | constrains | [Drawer](elements/drawer.md) | side "end", with the row's name as title and no items. |
+| [Details of a table row](elements/row-details.md) | pairs-with | [SplitPanels](elements/split-panels.md) | The details beside the table when people go through many rows. |
+| [Details of a table row](elements/row-details.md) | pairs-with | [DescriptionList](elements/description-list.md) | The facts in the details. |
+| [Details of a table row](elements/row-details.md) | pairs-with | [Pagination](elements/pagination.md) | Keeps its page while a row is open. |
 | [Thumb zone](elements/thumb-zone.md) | constrains | [Button](elements/button.md) | On phones the primary Button of a screen sits low and central, not in a corner. |
 | [Thumb zone](elements/thumb-zone.md) | constrains | [HoldButton](elements/hold-button.md) | Keep it apart from the routine controls, not tucked into a corner. |
 | [Thumb zone](elements/thumb-zone.md) | constrains | [NavRail](elements/nav-rail.md) | On phones the rail becomes a BottomBar of at most five items. |
@@ -1143,7 +1156,7 @@ Which component uses which foundation, and through how many tokens.
 | [StatusMessage](elements/status-message.md) |  |  | 2 |  |  |  |  |  |  |  |  |  |  | 1 |  |  | 2 |  | 3 |
 | [StatusTag](elements/status-tag.md) |  |  | 6 |  |  |  |  |  |  |  |  | 1 |  | 2 |  | 1 | 2 |  | 3 |
 | [Stepper](elements/stepper.md) |  |  | 3 |  |  |  |  |  |  |  |  |  |  | 1 |  | 3 | 3 |  | 2 |
-| [Table](elements/table.md) |  |  | 5 |  |  |  | 2 |  |  |  |  |  |  |  |  | 2 | 5 |  | 4 |
+| [Table](elements/table.md) |  |  | 6 |  |  |  | 2 |  |  |  |  |  |  |  |  | 3 | 5 |  | 4 |
 | [Tabs](elements/tabs.md) |  |  | 5 |  |  |  |  |  |  |  |  |  |  | 1 |  | 2 | 3 |  |  |
 | [TextField](elements/text-field.md) |  |  | 5 |  |  |  |  |  |  |  |  | 2 |  | 2 |  | 2 | 3 |  | 4 |
 | [ThemeSwitch](elements/theme-switch.md) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |

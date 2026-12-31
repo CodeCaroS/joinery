@@ -587,23 +587,25 @@ export type DisclosureProps = Omit<SvelteHTMLElements["details"], "summary" | "o
 export const Disclosure: Component<DisclosureProps, {}, "open">;
 
 export type DrawerItem = { href: string; label: string; current?: boolean; iconStart?: string | Snippet; iconEnd?: string | Snippet };
-export type DrawerProps = Omit<SvelteHTMLElements["dialog"], "id" | "title" | "items" | "open" | "closeLabel" | "children" | "onclose"> & {
+export type DrawerProps = Omit<SvelteHTMLElements["dialog"], "id" | "title" | "items" | "side" | "open" | "closeLabel" | "children" | "onclose"> & {
   /** Required; the title id is derived from it. */
   id: string;
-  /** Names the drawer and its navigation. */
+  /** Names the drawer and its navigation: "Menu", or what the details are about. */
   title: string;
-  /** Destinations; hrefs pass safeHref. iconStart and iconEnd are icons before and after the label: a name, or your own element. */
-  items: readonly DrawerItem[];
+  /** Destinations. Leave it out for a panel with content of its own; hrefs pass safeHref. iconStart and iconEnd are icons before and after the label: a name, or your own element. */
+  items?: readonly DrawerItem[];
+  /** The edge it slides in from: start for navigation, end (and wider) for details. */
+  side?: "start" | "end";
   /** Opens with showModal(), closes with close(). */
   open?: boolean;
   /** Accessible name of the close button. */
   closeLabel?: string;
-  /** Below the list, e.g. account and settings. */
+  /** The content; with items it stands below the list, e.g. account and settings. */
   children?: Snippet;
   /** On the close button, Escape or a click beside it. Keep your open state in sync here, and close it when the route changes. React: onClose, Vue: @close, Svelte: onclose. */
   onclose?: () => void;
 };
-/** A modal navigation drawer on <dialog>, sliding in from the inline start edge. A click beside it, Escape or its close button closes it. */
+/** A modal side panel on <dialog>: the app's navigation at the start edge, or the details of what was pressed at the end edge. A click beside it, Escape or its close button closes it. */
 export const Drawer: Component<DrawerProps, {}, "">;
 
 export type EmptyStateProps = Omit<SvelteHTMLElements["div"], "title" | "children" | "action"> & {
@@ -1318,7 +1320,7 @@ export type StepperProps = Omit<SvelteHTMLElements["div"], "steps" | "current" |
 export const Stepper: Component<StepperProps, {}, "">;
 
 export type TableColumn = { key: string; label: string; numeric?: boolean; sortable?: boolean };
-export type TableProps = Omit<SvelteHTMLElements["div"], "id" | "caption" | "columns" | "rows" | "rowHeader" | "sort" | "density" | "stack" | "stickyHeader" | "stickyColumn" | "onsort" | "children"> & {
+export type TableProps = Omit<SvelteHTMLElements["div"], "id" | "caption" | "columns" | "rows" | "rowHeader" | "sort" | "density" | "stack" | "stickyHeader" | "stickyColumn" | "rowHref" | "current" | "onsort" | "onopen" | "children"> & {
   /** Id of the table; the caption gets <id>-caption and names the region. */
   id: string;
   /** Visible name of the table. */
@@ -1339,8 +1341,14 @@ export type TableProps = Omit<SvelteHTMLElements["div"], "id" | "caption" | "col
   stickyHeader?: boolean;
   /** The row names stay in view while the table scrolls sideways. The row header has to be the first column; long names wrap. */
   stickyColumn?: boolean;
+  /** Key of the field with the address of a row, such as "href". The row header becomes a link to it; a row without an address stays text. */
+  rowHref?: string;
+  /** The address of the row that is open beside the table; that row is marked. */
+  current?: string;
   /** After a header was pressed, with { key, direction }. React: onSort, Vue: @sort, Svelte: onsort. */
   onsort?: (value: { key: string; direction: "ascending" | "descending" }) => void;
+  /** A plain press on a row's link, with the row's address: show the row here, for example in a Drawer. With this handler the page stays; Ctrl or Cmd and a press still open a new tab. React: onOpen, Vue: @open, Svelte: onopen, joinery.js: joinery:open, whose preventDefault() keeps the page. */
+  onopen?: (value: string) => void;
 };
 /** A real table for data people compare across rows: caption, header cells with scope, numbers right-aligned in tabular figures, optional sorting from the header, and a scrolling region on narrow screens. */
 export const Table: Component<TableProps, {}, "">;

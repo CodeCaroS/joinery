@@ -33,6 +33,15 @@ const stay = event => {
 document.addEventListener("click", stay);
 document.addEventListener("auxclick", stay); // the middle button would open the missing page in a new tab
 
+// A row of a table opens the page's Drawer, as the app would do it.
+let fromRow = null;
+document.addEventListener("joinery:open", event => {
+  fromRow = document.querySelector("dialog.jn-drawer:not([open])");
+  if (!fromRow) return;
+  event.preventDefault();
+  fromRow.joinery?.set("open", true);
+});
+
 // A dialog shown in place (Dialog, CommandMenu, Drawer, ConfirmDialog...) closes when it is used, as in an app:
 // running a command, confirming, cancelling. In a preview that would leave an empty frame, so the preview
 // says what happened and offers to show it again.
@@ -45,7 +54,7 @@ again.append(button);
 document.body.append(again);
 let closed = null;
 document.addEventListener("close", event => {
-  if (!(event.target instanceof HTMLDialogElement)) return;
+  if (!(event.target instanceof HTMLDialogElement) || event.target === fromRow) return;
   closed = event.target;
   again.hidden = false;
   if (!note.textContent) note.textContent = "Closed, as it would in an app.";

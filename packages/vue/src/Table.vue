@@ -3,20 +3,31 @@
 // keyed by column. The first column (or rowHeader) heads each row. sort: { key, direction } to start with;
 // pressing a sortable header sorts by it and emits "sort" with { key, direction }. The wrapper is a
 // focusable region named by the caption that scrolls sideways when the table is wider than the screen.
-import { computed, ref } from "vue";
-import { cellText, nextDirection, sortRows } from "@codecaros/joinery-core/behaviors/table.js";
+// rowHref: the key of the field with a row's address; the row header is a link to it then. With @open (the
+// address) a plain press stays on the page, so the app can show the row in a Drawer. current: the open row's address.
+import { computed, getCurrentInstance, ref } from "vue";
+import { cellText, nextDirection, opensHere, sortRows } from "@codecaros/joinery-core/behaviors/table.js";
+import { AppLink } from "./app-link.js";
 const props = defineProps({ id: { type: String, required: true }, caption: { type: String, required: true },
   columns: { type: Array, required: true }, rows: { type: Array, required: true }, rowHeader: String, sort: Object,
   density: { type: String, default: "default" }, stack: { type: Boolean, default: false },
-  stickyHeader: Boolean, stickyColumn: Boolean });
-const emit = defineEmits(["sort"]);
-const current = ref(props.sort ?? null);
+  stickyHeader: Boolean, stickyColumn: Boolean,
+  rowHref: String, current: String });
+const emit = defineEmits(["sort", "open"]);
+const self = getCurrentInstance();
+const sorted = ref(props.sort ?? null);
 const head = computed(() => props.rowHeader ?? props.columns[0]?.key);
-const shown = computed(() => sortRows(props.rows, props.columns.find(c => c.key === current.value?.key), current.value?.direction));
+const shown = computed(() => sortRows(props.rows, props.columns.find(c => c.key === sorted.value?.key), sorted.value?.direction));
 function press(key) {
-  const next = { key, direction: nextDirection(current.value, key) };
-  current.value = next;
+  const next = { key, direction: nextDirection(sorted.value, key) };
+  sorted.value = next;
   emit("sort", next);
+}
+const hrefOf = row => (props.rowHref ? row[props.rowHref] : undefined);
+function open(event, href) {
+  if (!self.vnode.props?.onOpen || !opensHere(event)) return;
+  event.preventDefault();
+  emit("open", href);
 }
 </script>
 
@@ -27,7 +38,7 @@ function press(key) {
       <thead :role="stack ? 'rowgroup' : undefined">
         <tr :role="stack ? 'row' : undefined">
           <th v-for="c in columns" :key="c.key" scope="col" :role="stack ? 'columnheader' : undefined" :class="['jn-table__head', c.numeric && 'jn-table__head--numeric']"
-            :aria-sort="c.sortable && current?.key === c.key ? current.direction : undefined">
+            :aria-sort="c.sortable && sorted?.key === c.key ? sorted.direction : undefined">
             <button v-if="c.sortable" type="button" class="jn-table__sort" :data-key="c.key" @click="press(c.key)">{{ c.label }}<span class="jn-table__arrow" aria-hidden="true"></span></button>
             <template v-else>{{ c.label }}</template>
           </th>
@@ -36,7 +47,7 @@ function press(key) {
       <tbody :role="stack ? 'rowgroup' : undefined">
         <tr v-for="(row, i) in shown" :key="row.id ?? i" :role="stack ? 'row' : undefined">
           <template v-for="c in columns" :key="c.key">
-            <th v-if="c.key === head" scope="row" :role="stack ? 'rowheader' : undefined" :class="['jn-table__cell', 'jn-table__cell--row', c.numeric && 'jn-table__cell--numeric']">{{ cellText(row[c.key]) }}</th>
+            <th v-if="c.key === head" scope="row" :role="stack ? 'rowheader' : undefined" :class="['jn-table__cell', 'jn-table__cell--row', c.numeric && 'jn-table__cell--numeric']"><AppLink v-if="hrefOf(row)" class="jn-table__link" :href="hrefOf(row)" :aria-current="current === hrefOf(row) ? 'true' : undefined" @click="open($event, hrefOf(row))">{{ cellText(row[c.key]) }}</AppLink><template v-else>{{ cellText(row[c.key]) }}</template></th>
             <td v-else :role="stack ? 'cell' : undefined" :data-label="stack ? c.label : undefined" :class="['jn-table__cell', c.numeric && 'jn-table__cell--numeric']">{{ cellText(row[c.key]) }}</td>
           </template>
         </tr>

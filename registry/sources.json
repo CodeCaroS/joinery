@@ -1214,6 +1214,11 @@
     "title": "Vitaly Friedman, Smashing Magazine: Designing Better Pricing Pages (comparable plans, real prices, the same features in the same order)",
     "url": "https://www.smashingmagazine.com/2022/07/designing-better-pricing-page/"
   },
+  "patternfly-primary-detail": {
+    "kind": "docs",
+    "title": "PatternFly: Primary-detail (a selected state for the open item, a close button in the details, beside the list or over it)",
+    "url": "https://www.patternfly.org/patterns/primary-detail/design-guidelines"
+  },
   "nng-mobile-tables": {
     "kind": "docs",
     "title": "Nielsen Norman Group: Mobile Tables: Comparisons and Other Data Tables (keep columns comparable; for row-by-row reading, stack each row)",

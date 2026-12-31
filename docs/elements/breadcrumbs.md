@@ -153,6 +153,7 @@ Feature: Breadcrumbs
 - pairs with [NavRail](nav-rail.md): The rail shows the top level, breadcrumbs the way down from it.
 - is an alternative to [Stepper](stepper.md): Breadcrumbs for a place in a hierarchy, Stepper for a place in a flow.
 - is part of the page [Detail page](detail-page.md): The way back to the list, and where this page belongs.
+- is part of the page [Table with details](table-page.md)
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-quiet`, `--jn-color-ink`
 - uses foundation [Sizing](sizing.md) via `--jn-size-mark`, `--jn-size-target-min`, `--jn-size-target`

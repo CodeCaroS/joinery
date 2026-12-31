@@ -21,6 +21,7 @@ const CASES = {
   ListRow: { title: "Clip", href: BAD, stateLabel: "Done" },
   NavRail: { label: "Main", items },
   Pagination: { page: 2, count: 3, href: `${BAD}//{page}` },
+  Table: { id: "t1", caption: "Rows", rowHref: "href", columns: [{ key: "label", label: "Name" }], rows: items },
   Stepper: { current: 1, steps: [{ label: "Account", href: BAD }, { label: "Pay" }] },
 };
 

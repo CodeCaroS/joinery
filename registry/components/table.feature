@@ -82,3 +82,31 @@ Feature: Table
     Then the table "People" lists "Ärger, Bob, Zoe"
     When I click the button "City"
     Then the table "People" lists "Zoe, Ärger, Bob"
+
+  Scenario: A row that opens says which one and stays on the page
+    Given the Table with:
+      """
+      { "props": { "id": "bookings", "caption": "Bookings", "rowHref": "href",
+        "columns": [ { "key": "name", "label": "Name", "sortable": true }, { "key": "people", "label": "People", "numeric": true } ],
+        "rows": [ { "name": "Jo", "people": 2, "href": "/bookings/2" }, { "name": "Ana", "people": 4, "href": "/bookings/1" }, { "name": "Walk-in", "people": 1 } ] } }
+      """
+    Then there is a rowheader named "Walk-in"
+    And there is no link named "Walk-in"
+    When I click the button "Name"
+    And I click the link "Jo"
+    Then "open" is reported with "/bookings/2"
+    And the column "Name" is sorted ascending
+    When I press Tab until the link "Ana" is focused
+    And I press Enter
+    Then "open" is reported with "/bookings/1"
+
+  Scenario: The open row is marked
+    Given the Table with:
+      """
+      { "props": { "id": "bookings", "caption": "Bookings", "rowHref": "href", "current": "/bookings/1",
+        "columns": [ { "key": "name", "label": "Name" } ],
+        "rows": [ { "name": "Ana", "href": "/bookings/1" }, { "name": "Jo", "href": "/bookings/2" } ] } }
+      """
+    Then the link "Ana" is marked as the open row
+    When the app sets "current" to "/bookings/2"
+    Then the link "Jo" is marked as the open row

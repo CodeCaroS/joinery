@@ -6,12 +6,12 @@
 // value in event.detail, e.g. joinery:confirm (HoldButton, ConfirmDialog), joinery:change (pressed option,
 // switch, checkbox, text, page, theme, the day chosen in a Calendar), joinery:month (the month a Calendar shows, "2026-03"), joinery:close, joinery:cancel, joinery:run (command id),
 // joinery:add (File objects), joinery:retry / joinery:remove (file id), joinery:more, joinery:undo,
-// joinery:expire, joinery:decide (ids agreed to), joinery:change also for RangeSlider (number or [low, high]), joinery:copy (the value copied), joinery:clear (ActiveFilters), joinery:sort ({ key, direction }, Table), joinery:select (the item's value, Menu; the cell's key, Heatmap), joinery:search (the text typed in a Combobox), joinery:change also for Autocomplete (the text as typed or the suggestion taken), joinery:toggle (open or not, Disclosure and each panel of an Accordion; { value, open } for a TreeView branch), joinery:send (the text, ChatComposer), joinery:change also for CheckboxGroup (the ticked values), Rating (number), TreeView (value) and SplitPanels (share in percent), joinery:click (a Button that is not disabled or busy).
+// joinery:expire, joinery:decide (ids agreed to), joinery:change also for RangeSlider (number or [low, high]), joinery:copy (the value copied), joinery:clear (ActiveFilters), joinery:sort ({ key, direction }, Table), joinery:open (the address of the row, Table), joinery:select (the item's value, Menu; the cell's key, Heatmap), joinery:search (the text typed in a Combobox), joinery:change also for Autocomplete (the text as typed or the suggestion taken), joinery:toggle (open or not, Disclosure and each panel of an Accordion; { value, open } for a TreeView branch), joinery:send (the text, ChatComposer), joinery:change also for CheckboxGroup (the ticked values), Rating (number), TreeView (value) and SplitPanels (share in percent), joinery:click (a Button that is not disabled or busy).
 //
 // What the app can change: every enhanced element has element.joinery = { get(key), set(key, value),
 // destroy() }, for the state a framework would hold: "open" (Dialog, ConfirmDialog, BottomSheet,
 // CommandMenu, UndoToast, Drawer, Popover), "value" (ProgressLine), "loading" and "options" (Combobox), "loading" and "disabled" (Button), "value", "today", "min", "max", "marked"
-// and "disabled" (Calendar), "value" (SplitPanels; TreeView reads it).
+// and "disabled" (Calendar), "current" (Table), "value" (SplitPanels; TreeView reads it).
 import { keepUploadFocus } from "./upload.js";
 import { labelText } from "./label-text.js";
 import { watchActionBar } from "./action-bar.js";
@@ -33,7 +33,7 @@ import { createMenu } from "./menu.js";
 import { createCombobox, COMBOBOX_TEXTS } from "./combobox.js";
 import { copyText, COPY_TEXTS, COPIED_MS } from "./copy.js";
 import { fill, focusWhenEmpty, folded, toggleValue, refocusAfterRemove, watchStickyHeight, keepChipsFocus } from "./chips.js";
-import { nextDirection, sortRows } from "./table.js";
+import { nextDirection, opensHere, sortRows } from "./table.js";
 import { keepFocusIn } from "./pages.js";
 import { createErrorSummary } from "./error-summary.js";
 import { tabFromKey, showTab } from "./tabs.js";
@@ -49,7 +49,7 @@ import { CALENDAR_TEXTS, MONTH_NAMES, addMonths, calendarMonth, clampDay, dayFro
 import { focusCell, heatmapFromEvent, layoutFromGrid, revealCell } from "./heatmap.js";
 import { createLineChart } from "./chart.js";
 
-const emit = (el, name, detail) => el.dispatchEvent(new CustomEvent(`joinery:${name}`, { bubbles: true, detail }));
+const emit = (el, name, detail, cancelable = false) => el.dispatchEvent(new CustomEvent(`joinery:${name}`, { bubbles: true, cancelable, detail }));
 const num = (value, fallback) => (value === undefined || value === "" || Number.isNaN(Number(value)) ? fallback : Number(value));
 const on = (el, type, fn, cleanups, options) => { el.addEventListener(type, fn, options); cleanups.push(() => el.removeEventListener(type, fn, options)); };
 
@@ -217,7 +217,8 @@ const ENHANCERS = {
     if (dialog && button) on(button, "click", () => { if (!dialog.open) dialog.showModal(); }, c);
   },
 
-  // Table: a sortable header sorts the rows in place (by cell text, numbers for numeric columns).
+  // Table: a sortable header sorts the rows in place (by cell text, numbers for numeric columns). A press on a
+  // row's link sends joinery:open with its address; preventDefault() on that event keeps the page, for a Drawer.
   ".jn-table": (el, c) => {
     const heads = [...el.querySelectorAll("thead th")];
     let sort = null, order = [...(el.querySelector("tbody")?.rows ?? [])];
@@ -237,6 +238,19 @@ const ENHANCERS = {
       for (const h of heads) if (h === th) h.setAttribute("aria-sort", sort.direction); else h.removeAttribute("aria-sort");
       emit(el, "sort", { ...sort });
     }, c);
+    const links = () => [...el.querySelectorAll(".jn-table__link[href]")];
+    on(el, "click", event => {
+      const link = event.target.closest(".jn-table__link[href]");
+      if (!link || !opensHere(event)) return;
+      if (!emit(el, "open", link.getAttribute("href"), true)) event.preventDefault();
+    }, c);
+    return {
+      get: key => (key === "current" ? links().find(a => a.hasAttribute("aria-current"))?.getAttribute("href") : undefined),
+      set: (key, value) => {
+        if (key !== "current") return;
+        for (const a of links()) if (value && a.getAttribute("href") === value) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+      },
+    };
   },
 
   ".jn-switch": (el, c) => {

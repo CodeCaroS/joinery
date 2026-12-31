@@ -13,7 +13,7 @@
       ]
     },
     {
-      "text": "Links that come from props (AppBar, BottomBar, Breadcrumbs, Card, ChatLog, ConsentBanner, DescriptionList, Drawer, ListGroup, ListRow, NavRail, Pagination, Stepper) pass safeHref(): relative URLs and http, https, mailto and tel stay; javascript:, data:, vbscript: and the rest become no href at all. Control characters and spaces are removed wherever they are before the scheme is read. That is stricter than browsers, which only trim them at the ends and drop tabs and newlines, so a rare relative link such as \"my page: draft\" is dropped too.",
+      "text": "Links that come from props (AppBar, BottomBar, Breadcrumbs, Card, ChatLog, ConsentBanner, DescriptionList, Drawer, ListGroup, ListRow, NavRail, Pagination, Stepper, Table) pass safeHref(): relative URLs and http, https, mailto and tel stay; javascript:, data:, vbscript: and the rest become no href at all. Control characters and spaces are removed wherever they are before the scheme is read. That is stricter than browsers, which only trim them at the ends and drop tabs and newlines, so a rare relative link such as \"my page: draft\" is dropped too.",
       "sources": [
         "owasp-xss",
         "whatwg-url-scheme"
@@ -180,6 +180,11 @@
     {
       "type": "constrains",
       "target": "drawer",
+      "note": "safeHref() on every link from props."
+    },
+    {
+      "type": "constrains",
+      "target": "table",
       "note": "safeHref() on every link from props."
     },
     {

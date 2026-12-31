@@ -187,6 +187,8 @@ Feature: Pagination
 - is constrained by [Security](security.md): safeHref() on the filled template.
 - implements [Long lists](long-lists.md): The numbered-pages way.
 - is an alternative to [LoadMore](load-more.md): Pages to find and compare; LoadMore to keep reading.
+- pairs with [Details of a table row](row-details.md): Keeps its page while a row is open.
+- is part of the page [Table with details](table-page.md): A long list in pages with an address each.
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-soft`, `--jn-color-accent`, `--jn-color-quiet`
 - uses foundation [Radius](radius.md) via `--jn-radius-m`

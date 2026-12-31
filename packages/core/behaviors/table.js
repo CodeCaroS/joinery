@@ -34,3 +34,11 @@ export function sortRows(rows, column, direction) {
 export function nextDirection(sort, key) {
   return sort?.key === key && sort.direction === "ascending" ? "descending" : "ascending";
 }
+
+/**
+ * Whether a press on a row's link opens the row on this page: a plain click or Enter. With Ctrl, Cmd, Shift or
+ * Alt, or another mouse button, the browser does what it always does with a link, such as a new tab.
+ */
+export function opensHere(event) {
+  return !event.defaultPrevented && !event.button && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+}
