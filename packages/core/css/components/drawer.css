@@ -18,7 +18,8 @@
 .jn-dialog.jn-drawer:dir(rtl) { padding-inline-start: max(var(--jn-space-3), env(safe-area-inset-right)); }
 .jn-dialog.jn-drawer:not([open]) { translate: -100% 0; scale: none; opacity: 1; }
 .jn-dialog.jn-drawer:dir(rtl):not([open]) { translate: 100% 0; }
-/* At the end edge: mirrored, and wide enough for facts, a small table or a form. */
+/* At the end edge: mirrored, and wide enough for facts, a small table or a form. Only as a modal it slides in: shown
+   in place (open, without showModal()) it would make the page wider than the screen on its way. */
 .jn-dialog.jn-drawer--end {
   width: min(30rem, calc(100vw - var(--jn-size-target))); margin-inline: auto 0;
   padding-inline: var(--jn-space-4) max(var(--jn-space-4), env(safe-area-inset-right)); --jn-dialog-pad: var(--jn-space-4);
@@ -31,8 +32,9 @@
 @starting-style {
   .jn-dialog.jn-drawer[open] { translate: -100% 0; scale: none; opacity: 1; }
   .jn-dialog.jn-drawer:dir(rtl)[open] { translate: 100% 0; }
-  .jn-dialog.jn-drawer--end[open] { translate: 100% 0; }
-  .jn-dialog.jn-drawer--end:dir(rtl)[open] { translate: -100% 0; }
+  .jn-dialog.jn-drawer--end[open], .jn-dialog.jn-drawer--end:dir(rtl)[open] { translate: none; }
+  .jn-dialog.jn-drawer--end[open]:modal { translate: 100% 0; }
+  .jn-dialog.jn-drawer--end:dir(rtl)[open]:modal { translate: -100% 0; }
 }
 /* The sticky bar must not cover what gets focus while you Tab or Shift+Tab through a long drawer (WCAG 2.4.11):
    the scroll padding keeps room for its height (padding plus the close button's target). */
@@ -71,5 +73,5 @@
 @media (prefers-reduced-motion: reduce) {
   .jn-dialog.jn-drawer, .jn-dialog.jn-drawer:not([open]), .jn-dialog.jn-drawer:dir(rtl):not([open]), .jn-dialog.jn-drawer--end:not([open]), .jn-dialog.jn-drawer--end:dir(rtl):not([open]) { translate: none; }
   .jn-dialog.jn-drawer:not([open]) { opacity: 0; }
-  @starting-style { .jn-dialog.jn-drawer[open], .jn-dialog.jn-drawer:dir(rtl)[open], .jn-dialog.jn-drawer--end[open], .jn-dialog.jn-drawer--end:dir(rtl)[open] { translate: none; opacity: 0; } }
+  @starting-style { .jn-dialog.jn-drawer[open], .jn-dialog.jn-drawer:dir(rtl)[open], .jn-dialog.jn-drawer--end[open]:modal, .jn-dialog.jn-drawer--end:dir(rtl)[open]:modal { translate: none; opacity: 0; } }
 }
