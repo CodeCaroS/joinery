@@ -98,7 +98,7 @@ Source files: [react](../../packages/react/src/Table.jsx), [vue](../../packages/
 | stack | `boolean` | `false` | Below 40rem of its own width, each row becomes a card: the row header as title, every other cell as column name and value. The table roles are written out (role=table, row, cell), so screen readers keep the column names. |
 | stickyHeader | `boolean` | `false` | The column names stay in view: the region is at most 70 % of the window high and scrolls down inside. For tables longer than that. Rows shown as cards (stack) don't need it. |
 | stickyColumn | `boolean` | `false` | The row names stay in view while the table scrolls sideways. The row header has to be the first column; long names wrap. |
-| rowHref | `string` |  | Key of the field with the address of a row, such as "href". The row header becomes a link to it; a row without an address stays text. |
+| rowHref | `string` |  | Key of the field with the address of a row, such as "href". The row header becomes a link to it; a row without an address, or with an unsafe one, stays text. Give rows an id when their address can change, so the focus stays with the row. |
 | current | `string` |  | The address of the row that is open beside the table; that row is marked. |
 
 React also takes elements for caption.

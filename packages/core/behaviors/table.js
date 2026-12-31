@@ -3,6 +3,8 @@
 // compare text without case, with accented letters beside their plain ones (Ä next to A). joinery.helpers.sort_rows does the same in Python, so the server renders
 // the same order. cellText gives the text shown in a cell.
 
+import { safeHref } from "./url.js";
+
 export const SORT_TEXTS = { ascending: "ascending", descending: "descending" };
 
 export function cellText(value) {
@@ -41,4 +43,18 @@ export function nextDirection(sort, key) {
  */
 export function opensHere(event) {
   return !event.defaultPrevented && !event.button && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+}
+
+/** The address a row opens (its field rowHref), or undefined when it has none or an unsafe one: then it stays text. */
+export const rowAddress = (row, rowHref) => (rowHref ? safeHref(row[rowHref]) : undefined);
+
+/** One key per row for a framework's list: its id, else its address, else its place. The focus stays with the row so. */
+export function rowKeys(rows, rowHref) {
+  const seen = new Set();
+  return rows.map((row, i) => {
+    let key = String(row.id ?? rowAddress(row, rowHref) ?? `#${i}`);
+    if (seen.has(key)) key = `${key}#${i}`;
+    seen.add(key);
+    return key;
+  });
 }

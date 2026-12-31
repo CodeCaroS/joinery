@@ -275,7 +275,7 @@ import { setLink } from "@codecaros/joinery-vue";
 setLink(({ href, ...rest }, { slots }) => h(RouterLink, { to: href, ...rest }, slots));
 ```
 
-It draws the links to pages of your app in AppBar, BottomBar, Breadcrumbs, Card, ConsentBanner, Drawer, ListGroup, ListRow, NavRail, Pagination and Stepper. Links to other sites, to a place on the same page and to files in a ChatLog stay plain `<a>`. Your component also gets links to files and server routes of your own site, such as `/report.pdf`: draw those as a plain `<a>` in it if your router doesn't. The Svelte package needs no such call: SvelteKit's router handles plain links by itself.
+It draws the links to pages of your app in AppBar, BottomBar, Breadcrumbs, Card, ConsentBanner, Drawer, ListGroup, ListRow, NavRail, Pagination, Stepper and Table. Links to other sites, to a place on the same page and to files in a ChatLog stay plain `<a>`. Your component also gets links to files and server routes of your own site, such as `/report.pdf`: draw those as a plain `<a>` in it if your router doesn't. The Svelte package needs no such call: SvelteKit's router handles plain links by itself.
 
 ## Next.js and TypeScript
 

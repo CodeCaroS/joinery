@@ -293,6 +293,31 @@ describe.each(Object.keys(APPS))("%s", fw => {
     expect([region.scrollTop, document.querySelector(".jn-table__link").textContent]).toEqual(before);
   });
 
+  test("A row keeps its link when a new value sorts it elsewhere, so a Drawer gives the focus back to that row", async () => {
+    const columns = [{ key: "name", label: "Name" }];
+    const rows = ["Ana", "Bob", "Cy"].map((name, i) => ({ name, href: `/p/${i}` }));
+    const table = APPS[fw]("Table", { id: "people", caption: "People", rowHref: "href", columns, rows, sort: { key: "name", direction: "ascending" } });
+    await settle();
+    const link = [...document.querySelectorAll(".jn-table__link")][1];
+    await table.set({ rows: [rows[0], { name: "Zed", href: "/p/1" }, rows[2]] });
+    await settle();
+    expect([...document.querySelectorAll(".jn-table__link")].map(a => a.textContent)).toEqual(["Ana", "Cy", "Zed"]);
+    expect([link.isConnected, link.textContent]).toEqual([true, "Zed"]);
+  });
+
+  test.skipIf(fw === "svelte")("A router's link does not leave the page when the app shows the row itself", async () => {
+    const went = [], opened = [];
+    const go = event => { if (event.defaultPrevented) return; event.preventDefault(); went.push(event.currentTarget.getAttribute("href")); };
+    // Like React Router: the given onClick first. Like Vue Router: its own handler first, the given one is an attribute.
+    React.setLink(({ onClick, ...rest }) => e("a", { ...rest, onClick: event => { onClick?.(event); go(event); } }));
+    Vue.setLink({ setup: (_, { slots }) => () => h("a", { onClick: go }, slots.default?.()) });
+    cleanup.push(() => { React.setLink(null); Vue.setLink(null); });
+    APPS[fw]("Table", { id: "rows", caption: "Rows", rowHref: "href", columns: [{ key: "name", label: "Name" }], rows: [{ name: "One", href: "/one" }] }, { onOpen: (_, href) => { opened.push(href); return {}; } });
+    await settle();
+    await userEvent.click(document.querySelector(".jn-table__link"));
+    expect([opened, went]).toEqual([["/one"], []]);
+  });
+
   test("A row's link keeps what the browser does with Ctrl, and without a handler", async () => {
     let opened = 0;
     const props = { id: "rows", caption: "Rows", rowHref: "href", columns: [{ key: "name", label: "Name" }], rows: [{ name: "One", href: "#one" }] };

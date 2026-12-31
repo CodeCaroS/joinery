@@ -123,7 +123,7 @@
     {
       "name": "rowHref",
       "type": "string",
-      "description": "Key of the field with the address of a row, such as \"href\". The row header becomes a link to it; a row without an address stays text."
+      "description": "Key of the field with the address of a row, such as \"href\". The row header becomes a link to it; a row without an address, or with an unsafe one, stays text. Give rows an id when their address can change, so the focus stays with the row."
     },
     {
       "name": "current",

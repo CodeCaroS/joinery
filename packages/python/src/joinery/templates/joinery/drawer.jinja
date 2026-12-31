@@ -2,7 +2,7 @@
     inline start edge; without them it shows the caller's content, such as the details of a table row, with side="end".
     items: [{href, label, current?}]; hrefs pass jn_safe_href. With items, the caller's content goes below the list. -#}
 {%- from "joinery/icon.jinja" import icon_text -%}
-{%- macro Drawer(id, title, items=none, side="start", open=false, closeLabel="Close", class_=none) -%}
+{%- macro Drawer(id, title, items=none, open=false, closeLabel="Close", side="start", class_=none) -%}
 <dialog{{ jn_attrs(kwargs, {"id": id, "class": jn_cx("jn-dialog", "jn-drawer", "jn-drawer--end" if side == "end" else none, class_), "aria-labelledby": id ~ "-title", "data-open": "" if open else none, "closedby": "any"}) }}>
 <div class="jn-drawer__bar">
 <h2 class="jn-dialog__title" id="{{ id }}-title">{{ title }}</h2>

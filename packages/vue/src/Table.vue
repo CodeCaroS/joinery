@@ -6,7 +6,7 @@
 // rowHref: the key of the field with a row's address; the row header is a link to it then. With @open (the
 // address) a plain press stays on the page, so the app can show the row in a Drawer. current: the open row's address.
 import { computed, getCurrentInstance, ref } from "vue";
-import { cellText, nextDirection, opensHere, sortRows } from "@codecaros/joinery-core/behaviors/table.js";
+import { cellText, nextDirection, opensHere, rowAddress, rowKeys, sortRows } from "@codecaros/joinery-core/behaviors/table.js";
 import { AppLink } from "./app-link.js";
 const props = defineProps({ id: { type: String, required: true }, caption: { type: String, required: true },
   columns: { type: Array, required: true }, rows: { type: Array, required: true }, rowHeader: String, sort: Object,
@@ -23,7 +23,9 @@ function press(key) {
   sorted.value = next;
   emit("sort", next);
 }
-const hrefOf = row => (props.rowHref ? row[props.rowHref] : undefined);
+const keys = computed(() => rowKeys(shown.value, props.rowHref));
+const hrefOf = row => rowAddress(row, props.rowHref);
+// Listens on the way down: a router link would else go to the address before the app hears of the press.
 function open(event, href) {
   if (!self.vnode.props?.onOpen || !opensHere(event)) return;
   event.preventDefault();
@@ -45,9 +47,9 @@ function open(event, href) {
         </tr>
       </thead>
       <tbody :role="stack ? 'rowgroup' : undefined">
-        <tr v-for="(row, i) in shown" :key="row.id ?? i" :role="stack ? 'row' : undefined">
+        <tr v-for="(row, i) in shown" :key="keys[i]" :role="stack ? 'row' : undefined">
           <template v-for="c in columns" :key="c.key">
-            <th v-if="c.key === head" scope="row" :role="stack ? 'rowheader' : undefined" :class="['jn-table__cell', 'jn-table__cell--row', c.numeric && 'jn-table__cell--numeric']"><AppLink v-if="hrefOf(row)" class="jn-table__link" :href="hrefOf(row)" :aria-current="current === hrefOf(row) ? 'true' : undefined" @click="open($event, hrefOf(row))">{{ cellText(row[c.key]) }}</AppLink><template v-else>{{ cellText(row[c.key]) }}</template></th>
+            <th v-if="c.key === head" scope="row" :role="stack ? 'rowheader' : undefined" :class="['jn-table__cell', 'jn-table__cell--row', c.numeric && 'jn-table__cell--numeric']"><AppLink v-if="hrefOf(row)" class="jn-table__link" :href="hrefOf(row)" :aria-current="current === hrefOf(row) ? 'true' : undefined" @click.capture="open($event, hrefOf(row))">{{ cellText(row[c.key]) }}</AppLink><template v-else>{{ cellText(row[c.key]) }}</template></th>
             <td v-else :role="stack ? 'cell' : undefined" :data-label="stack ? c.label : undefined" :class="['jn-table__cell', c.numeric && 'jn-table__cell--numeric']">{{ cellText(row[c.key]) }}</td>
           </template>
         </tr>

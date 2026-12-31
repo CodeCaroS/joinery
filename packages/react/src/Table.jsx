@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { cellText, nextDirection, opensHere, sortRows } from "@codecaros/joinery-core/behaviors/table.js";
+import { cellText, nextDirection, opensHere, rowAddress, rowKeys, sortRows } from "@codecaros/joinery-core/behaviors/table.js";
 import { AppLink } from "./AppLink.jsx";
 import { cx } from "./cx.js";
 
@@ -19,13 +19,14 @@ export function Table({ id, caption, columns, rows, rowHeader = columns[0]?.key,
   const [sort, setSort] = useState(initialSort ?? null);
   const column = columns.find(c => c.key === sort?.key);
   const shown = sortRows(rows, column, sort?.direction);
+  const keys = rowKeys(shown, rowHref);
   const press = key => {
     const next = { key, direction: nextDirection(sort, key) };
     setSort(next);
     onSort?.(next);
   };
   const cell = (row, c) => {
-    const text = cellText(row[c.key]), href = c.key === rowHeader && rowHref ? row[rowHref] : undefined;
+    const text = cellText(row[c.key]), href = c.key === rowHeader ? rowAddress(row, rowHref) : undefined;
     if (!href) return text;
     return <AppLink className="jn-table__link" href={href} aria-current={current === href ? "true" : undefined}
       onClick={event => { if (onOpen && opensHere(event)) { event.preventDefault(); onOpen(href); } }}>{text}</AppLink>;
@@ -48,7 +49,7 @@ export function Table({ id, caption, columns, rows, rowHeader = columns[0]?.key,
         </thead>
         <tbody role={stack ? "rowgroup" : undefined}>
           {shown.map((row, i) => (
-            <tr key={row.id ?? i} role={stack ? "row" : undefined}>
+            <tr key={keys[i]} role={stack ? "row" : undefined}>
               {columns.map(c => {
                 const Cell = c.key === rowHeader ? "th" : "td";
                 return (

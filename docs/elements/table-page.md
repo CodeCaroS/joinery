@@ -277,7 +277,7 @@ const bookingOpen = ref(false);
   {"href": "/walks/harbor", "label": "Harbor at dusk"},
   {"label": "Bookings"},
 ] %}
-{# The table's joinery:open event opens the dialog from your script: document.getElementById("booking").joinery.set("open", true) #}
+{# A row opens the drawer from your script: document.addEventListener("joinery:open", event => { event.preventDefault(); document.getElementById("booking").joinery.set("open", true); }) #}
 {% set table_columns = [
   {"key": "name", "label": "Name", "sortable": true},
   {"key": "people", "label": "People", "numeric": true, "sortable": true},

@@ -1341,7 +1341,7 @@ export type TableProps = Omit<SvelteHTMLElements["div"], "id" | "caption" | "col
   stickyHeader?: boolean;
   /** The row names stay in view while the table scrolls sideways. The row header has to be the first column; long names wrap. */
   stickyColumn?: boolean;
-  /** Key of the field with the address of a row, such as "href". The row header becomes a link to it; a row without an address stays text. */
+  /** Key of the field with the address of a row, such as "href". The row header becomes a link to it; a row without an address, or with an unsafe one, stays text. Give rows an id when their address can change, so the focus stays with the row. */
   rowHref?: string;
   /** The address of the row that is open beside the table; that row is marked. */
   current?: string;

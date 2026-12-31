@@ -35,7 +35,8 @@ describe.each(names)("%s", name => {
   test.each(Object.keys(renderers))("drops a javascript: link (%s)", async fw => {
     const html = await renderers[fw](byName.get(name), { props: CASES[name] });
     // The component did render its links: each is an <a> that lost its href.
-    expect(html).toMatch(/<a[\s>]/);
+    if (name === "Table") { expect(html).toContain(">One<"); expect(html).not.toMatch(/<a[\s>]/); } // a row without a safe address is text
+    else expect(html).toMatch(/<a[\s>]/);
     expect(html).not.toMatch(/javascript:/i);
   });
 });

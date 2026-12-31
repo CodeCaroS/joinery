@@ -5,7 +5,7 @@
   // focusable region named by the caption that scrolls sideways when the table is wider than the screen.
   // rowHref: the key of the field with a row's address; the row header is a link to it then. With onopen (the
   // address) a plain press stays on the page, so the app can show the row in a Drawer. current: the open row's address.
-  import { cellText, nextDirection, opensHere, sortRows } from "@codecaros/joinery-core/behaviors/table.js";
+  import { cellText, nextDirection, opensHere, rowAddress, rowKeys, sortRows } from "@codecaros/joinery-core/behaviors/table.js";
   import { safeHref } from "@codecaros/joinery-core/behaviors/url.js";
   let { id, caption, columns, rows, rowHeader, sort: initialSort, density = "default", stack = false, stickyHeader = false, stickyColumn = false, rowHref, current, onsort, onopen, class: className, ...rest } = $props();
   let sorted = $state(initialSort ?? null);
@@ -15,7 +15,8 @@
     sorted = { key, direction: nextDirection(sorted, key) };
     onsort?.(sorted);
   }
-  const hrefOf = row => (rowHref ? row[rowHref] : undefined);
+  const keys = $derived(rowKeys(shown, rowHref));
+  const hrefOf = row => rowAddress(row, rowHref);
   function open(event, href) {
     if (!onopen || !opensHere(event)) return;
     event.preventDefault();
@@ -37,7 +38,7 @@
       </tr>
     </thead>
     <tbody role={stack ? "rowgroup" : undefined}>
-      {#each shown as row, i (row.id ?? i)}
+      {#each shown as row, i (keys[i])}
         <tr role={stack ? "row" : undefined}>
           {#each columns as c (c.key)}
             {#if c.key === head}<th scope="row" role={stack ? "rowheader" : undefined} class={["jn-table__cell", "jn-table__cell--row", c.numeric && "jn-table__cell--numeric"]}>{#if hrefOf(row)}<a class="jn-table__link" href={safeHref(hrefOf(row))} aria-current={current === hrefOf(row) ? "true" : undefined} onclick={event => open(event, hrefOf(row))}>{cellText(row[c.key])}</a>{:else}{cellText(row[c.key])}{/if}</th>{:else}<td role={stack ? "cell" : undefined} data-label={stack ? c.label : undefined} class={["jn-table__cell", c.numeric && "jn-table__cell--numeric"]}>{cellText(row[c.key])}</td>{/if}

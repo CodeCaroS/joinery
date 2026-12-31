@@ -24,7 +24,7 @@
 <tr{% if stack %} role="row"{% endif %}>
 {%- for c in columns -%}
 {%- if c.key == head -%}
-<th scope="row"{% if stack %} role="rowheader"{% endif %} class="{{ jn_cx('jn-table__cell', 'jn-table__cell--row', 'jn-table__cell--numeric' if c.numeric else none) }}">{% set href = row.get(rowHref) if rowHref else none %}{% if href %}<a{{ jn_attrs({"class": "jn-table__link", "href": jn_safe_href(href), "aria-current": "true" if current == href else none}) }}>{{ jn_cell_text(row.get(c.key)) }}</a>{% else %}{{ jn_cell_text(row.get(c.key)) }}{% endif %}</th>
+<th scope="row"{% if stack %} role="rowheader"{% endif %} class="{{ jn_cx('jn-table__cell', 'jn-table__cell--row', 'jn-table__cell--numeric' if c.numeric else none) }}">{% set href = jn_safe_href(row.get(rowHref)) if rowHref else none %}{% if href %}<a{{ jn_attrs({"class": "jn-table__link", "href": jn_safe_href(href), "aria-current": "true" if current == href else none}) }}>{{ jn_cell_text(row.get(c.key)) }}</a>{% else %}{{ jn_cell_text(row.get(c.key)) }}{% endif %}</th>
 {%- else -%}
 <td{% if stack %} role="cell" data-label="{{ c.label }}"{% endif %} class="{{ jn_cx('jn-table__cell', 'jn-table__cell--numeric' if c.numeric else none) }}">{{ jn_cell_text(row.get(c.key)) }}</td>
 {%- endif -%}

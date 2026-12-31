@@ -104,7 +104,8 @@ function write(tree, fw, byName) {
     if (!el) throw new Error(`unknown component ${n.c}`);
     used.add(n.c);
     if (fw === "jinja") {
-      if (n.opens) sets.push(`{# ${n.children ? `"${n.children.join("")}" opens` : "The table's joinery:open event opens"} the dialog from your script: document.getElementById("${n.opens}").joinery.set("open", true) #}`);
+      if (n.opens) sets.push(n.children ? `{# "${n.children.join("")}" opens the dialog from your script: document.getElementById("${n.opens}").joinery.set("open", true) #}`
+        : `{# A row opens the drawer from your script: document.addEventListener("joinery:open", event => { event.preventDefault(); document.getElementById("${n.opens}").joinery.set("open", true); }) #}`);
       const given = slots.map(([slot, nodes]) => {
         const inner = body(nodes), name = nameIt(`${props.id ?? n.c} ${slot}`, snake);
         sets.push(`{% set ${name} %}${inner}{% endset %}`);
