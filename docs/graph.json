@@ -17279,6 +17279,7 @@
         "color-soft",
         "size-target-min",
         "size-target",
+        "size-control-pad",
         "size-mark",
         "color-accent",
         "space-5",
@@ -31967,14 +31968,14 @@
       "from": "table",
       "to": "sizing",
       "type": "uses-foundation",
-      "note": "size-target-min, size-target, size-mark",
+      "note": "size-target-min, size-target, size-control-pad, size-mark",
       "declared": false
     },
     {
       "from": "sizing",
       "to": "table",
       "type": "used-by",
-      "note": "size-target-min, size-target, size-mark",
+      "note": "size-target-min, size-target, size-control-pad, size-mark",
       "declared": false
     },
     {

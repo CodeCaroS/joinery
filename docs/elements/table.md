@@ -288,7 +288,7 @@ Feature: Table
 - uses foundation [Base](base.md) via its base styles
 - uses foundation [Color](color.md) via `--jn-color-line`, `--jn-color-quiet`, `--jn-color-ink`, `--jn-color-soft`, `--jn-color-accent`, `--jn-color-paper`
 - uses foundation [Focus](focus.md) via `--jn-focus-width`, `--jn-focus-offset`
-- uses foundation [Sizing](sizing.md) via `--jn-size-target-min`, `--jn-size-target`, `--jn-size-mark`
+- uses foundation [Sizing](sizing.md) via `--jn-size-target-min`, `--jn-size-target`, `--jn-size-control-pad`, `--jn-size-mark`
 - uses foundation [Space](space.md) via `--jn-space-2`, `--jn-space-1`, `--jn-space-3`, `--jn-space-5`, `--jn-space-6`
 - uses foundation [Typography](typography.md) via `--jn-weight-heavy`, `--jn-text-s`, `--jn-weight-bold`, `--jn-text-m`
 
@@ -329,6 +329,7 @@ Feature: Table
 | `--jn-color-soft` | plain #f4f4f4 / #1c1c1c, blue #f6f9fa / #1a1f24, contrast #f2f2f2 / #141414, csv #f2f2f2 / #131b2e, lunnoki #f1f4f7 / #00132a, pencil #f5f5f6 / #1c1d21 |
 | `--jn-size-target-min` | `24px` |
 | `--jn-size-target` | `44px` |
+| `--jn-size-control-pad` | `8px` |
 | `--jn-size-mark` | `3px` |
 | `--jn-color-accent` | plain #111111 / #ededed, blue #457b9d / #457b9d, contrast #0033cc / #7aa2ff, csv #a65f00 / #fca311, lunnoki #003566 / #ffc300, pencil #4a5160 / #b9bfca |
 | `--jn-space-5` | `32px` |

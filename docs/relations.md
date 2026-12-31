@@ -1156,7 +1156,7 @@ Which component uses which foundation, and through how many tokens.
 | [StatusMessage](elements/status-message.md) |  |  | 2 |  |  |  |  |  |  |  |  |  |  | 1 |  |  | 2 |  | 3 |
 | [StatusTag](elements/status-tag.md) |  |  | 6 |  |  |  |  |  |  |  |  | 1 |  | 2 |  | 1 | 2 |  | 3 |
 | [Stepper](elements/stepper.md) |  |  | 3 |  |  |  |  |  |  |  |  |  |  | 1 |  | 3 | 3 |  | 2 |
-| [Table](elements/table.md) |  |  | 6 |  |  |  | 2 |  |  |  |  |  |  |  |  | 3 | 5 |  | 4 |
+| [Table](elements/table.md) |  |  | 6 |  |  |  | 2 |  |  |  |  |  |  |  |  | 4 | 5 |  | 4 |
 | [Tabs](elements/tabs.md) |  |  | 5 |  |  |  |  |  |  |  |  |  |  | 1 |  | 2 | 3 |  |  |
 | [TextField](elements/text-field.md) |  |  | 5 |  |  |  |  |  |  |  |  | 2 |  | 2 |  | 2 | 3 |  | 4 |
 | [ThemeSwitch](elements/theme-switch.md) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |
